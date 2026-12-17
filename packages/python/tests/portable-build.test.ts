@@ -18,8 +18,8 @@ describe('the portable build through the strict table', () => {
 		expect(members.map((member) => [member.$path, member.statements, 'body' in member])).toEqual([
 			['declaration.member.constructor', ['a'], false],
 			['declaration.member.method', ['b'], false],
-			['declaration.member.property.getter', ['c'], false],
-			['declaration.member.property.setter', ['d'], false]
+			['declaration.member.accessor.getter', ['c'], false],
+			['declaration.member.accessor.setter', ['d'], false]
 		]);
 	});
 	it("reads an if's, an elif's and an else's indented and inline suites alike as their statements, and builds each as the indented block", () => {

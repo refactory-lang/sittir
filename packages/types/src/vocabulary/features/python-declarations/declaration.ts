@@ -18,6 +18,14 @@ export namespace Declaration {
 		export interface Method<G extends GrammarMap, K extends Under<'declaration.member.method'> = 'declaration.member.method'> {
 			readonly decorators?: Slot<G, K, 'decorators', V.Attribute.AnyWithExpression<G>>[];
 		}
+		export namespace Accessor {
+			export interface Getter<G extends GrammarMap, K extends Under<'declaration.member.accessor.getter'> = 'declaration.member.accessor.getter'> {
+				readonly decorators?: Slot<G, K, 'decorators', V.Attribute.AnyWithExpression<G>>[];
+			}
+			export interface Setter<G extends GrammarMap, K extends Under<'declaration.member.accessor.setter'> = 'declaration.member.accessor.setter'> {
+				readonly decorators?: Slot<G, K, 'decorators', V.Attribute.AnyWithExpression<G>>[];
+			}
+		}
 		export interface Property<G extends GrammarMap, K extends Under<'declaration.member.property'> = 'declaration.member.property'> {
 			readonly decorators?: Slot<G, K, 'decorators', V.Attribute.AnyWithExpression<G>>[];
 		}

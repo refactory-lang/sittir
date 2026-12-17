@@ -3,20 +3,20 @@
 import sittir from './grammar.sittir.ts';
 import { alias, copy, edit, enrich, field, merge, lead, match, wire } from '../codegen/src/dsl/dsl-authoring.ts';
 
-export const hash = "5ee8eb11b7be699bc7c65d66aae8da0129af1d490e1c619849cfb90acd20d0ae";
+export const hash = "9296a6c705f66375198a80c864b91ebd7379760673ebc446bc9379c9c91e84ce";
 
 export const renames = {
 	program: "file",
 	enum_assignment: "enum_member_declaration",
 	method_definition_plain: "method_declaration",
-	method_definition_getter: "getter_property_declaration",
-	method_definition_setter: "setter_property_declaration",
+	method_definition_getter: "getter_declaration",
+	method_definition_setter: "setter_declaration",
 	method_signature_plain: "signature_method_declaration",
-	method_signature_getter: "getter_signature_property_declaration",
-	method_signature_setter: "setter_signature_property_declaration",
+	method_signature_getter: "signature_getter_declaration",
+	method_signature_setter: "signature_setter_declaration",
 	abstract_method_signature_plain: "abstract_signature_method_declaration",
-	abstract_method_signature_getter: "getter_abstract_signature_property_declaration",
-	abstract_method_signature_setter: "setter_abstract_signature_property_declaration",
+	abstract_method_signature_getter: "abstract_signature_getter_declaration",
+	abstract_method_signature_setter: "abstract_signature_setter_declaration",
 	property_signature: "signature_field_declaration",
 	public_field_definition_plain: "field_declaration",
 	public_field_definition_accessor: "property_declaration",

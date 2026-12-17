@@ -44,7 +44,7 @@ describe('portablePathHasFacts', () => {
 	it('matches a refinement under its own kind across other refinements', () => {
 		expect(portablePathHasFacts('pattern.rest', 'pattern.rest.map')).toBe(true);
 		expect(portablePathHasFacts('pattern.rest.map', 'pattern.rest.map')).toBe(true);
-		expect(portablePathHasFacts('declaration.member.property.getter', 'declaration.member.property.signature.abstract.getter')).toBe(
+		expect(portablePathHasFacts('declaration.member.accessor.getter', 'declaration.member.accessor.getter.signature.abstract')).toBe(
 			true
 		);
 		expect(portablePathHasFacts('literal.number.integer.binary', 'literal.number.integer.big.binary')).toBe(true);

@@ -213,10 +213,10 @@
       ]
     },
     "abstract_method_signature_getter": {
-      "vocab": "declaration.member.property.signature.abstract.getter",
+      "vocab": "declaration.member.accessor.getter.signature.abstract",
       "read": [
         {
-          "vocab": "declaration.member.property.signature.abstract.getter.private",
+          "vocab": "declaration.member.accessor.getter.signature.abstract.private",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -251,7 +251,7 @@
           ]
         },
         {
-          "vocab": "declaration.member.property.signature.abstract.getter.protected",
+          "vocab": "declaration.member.accessor.getter.signature.abstract.protected",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -286,7 +286,7 @@
           ]
         },
         {
-          "vocab": "declaration.member.property.signature.abstract.getter.public",
+          "vocab": "declaration.member.accessor.getter.signature.abstract.public",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -321,7 +321,7 @@
           ]
         },
         {
-          "vocab": "declaration.member.property.signature.abstract.getter",
+          "vocab": "declaration.member.accessor.getter.signature.abstract",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -728,10 +728,10 @@
       ]
     },
     "abstract_method_signature_setter": {
-      "vocab": "declaration.member.property.signature.abstract.setter",
+      "vocab": "declaration.member.accessor.setter.signature.abstract",
       "read": [
         {
-          "vocab": "declaration.member.property.signature.abstract.setter.private",
+          "vocab": "declaration.member.accessor.setter.signature.abstract.private",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -766,7 +766,7 @@
           ]
         },
         {
-          "vocab": "declaration.member.property.signature.abstract.setter.protected",
+          "vocab": "declaration.member.accessor.setter.signature.abstract.protected",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -801,7 +801,7 @@
           ]
         },
         {
-          "vocab": "declaration.member.property.signature.abstract.setter.public",
+          "vocab": "declaration.member.accessor.setter.signature.abstract.public",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -836,7 +836,7 @@
           ]
         },
         {
-          "vocab": "declaration.member.property.signature.abstract.setter",
+          "vocab": "declaration.member.accessor.setter.signature.abstract",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -892,7 +892,7 @@
           "modifier": true
         },
         {
-          "name": "parameters",
+          "name": "parameter",
           "route": "nested",
           "via": [
             {
@@ -9458,10 +9458,10 @@
       "slots": []
     },
     "method_definition_getter": {
-      "vocab": "declaration.member.property.getter",
+      "vocab": "declaration.member.accessor.getter",
       "read": [
         {
-          "vocab": "declaration.member.property.getter.private",
+          "vocab": "declaration.member.accessor.getter.private",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -9496,7 +9496,7 @@
           ]
         },
         {
-          "vocab": "declaration.member.property.getter.protected",
+          "vocab": "declaration.member.accessor.getter.protected",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -9531,7 +9531,7 @@
           ]
         },
         {
-          "vocab": "declaration.member.property.getter.public",
+          "vocab": "declaration.member.accessor.getter.public",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -9566,7 +9566,7 @@
           ]
         },
         {
-          "vocab": "declaration.member.property.getter",
+          "vocab": "declaration.member.accessor.getter",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -10072,10 +10072,10 @@
       ]
     },
     "method_definition_setter": {
-      "vocab": "declaration.member.property.setter",
+      "vocab": "declaration.member.accessor.setter",
       "read": [
         {
-          "vocab": "declaration.member.property.setter.private",
+          "vocab": "declaration.member.accessor.setter.private",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -10110,7 +10110,7 @@
           ]
         },
         {
-          "vocab": "declaration.member.property.setter.protected",
+          "vocab": "declaration.member.accessor.setter.protected",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -10145,7 +10145,7 @@
           ]
         },
         {
-          "vocab": "declaration.member.property.setter.public",
+          "vocab": "declaration.member.accessor.setter.public",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -10180,7 +10180,7 @@
           ]
         },
         {
-          "vocab": "declaration.member.property.setter",
+          "vocab": "declaration.member.accessor.setter",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -10248,7 +10248,7 @@
           "modifier": true
         },
         {
-          "name": "parameters",
+          "name": "parameter",
           "route": "nested",
           "via": [
             {
@@ -10300,10 +10300,10 @@
       ]
     },
     "method_signature_getter": {
-      "vocab": "declaration.member.property.signature.getter",
+      "vocab": "declaration.member.accessor.getter.signature",
       "read": [
         {
-          "vocab": "declaration.member.property.signature.getter.private",
+          "vocab": "declaration.member.accessor.getter.signature.private",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -10338,7 +10338,7 @@
           ]
         },
         {
-          "vocab": "declaration.member.property.signature.getter.protected",
+          "vocab": "declaration.member.accessor.getter.signature.protected",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -10373,7 +10373,7 @@
           ]
         },
         {
-          "vocab": "declaration.member.property.signature.getter.public",
+          "vocab": "declaration.member.accessor.getter.signature.public",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -10408,7 +10408,7 @@
           ]
         },
         {
-          "vocab": "declaration.member.property.signature.getter",
+          "vocab": "declaration.member.accessor.getter.signature",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -10863,10 +10863,10 @@
       ]
     },
     "method_signature_setter": {
-      "vocab": "declaration.member.property.signature.setter",
+      "vocab": "declaration.member.accessor.setter.signature",
       "read": [
         {
-          "vocab": "declaration.member.property.signature.setter.private",
+          "vocab": "declaration.member.accessor.setter.signature.private",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -10901,7 +10901,7 @@
           ]
         },
         {
-          "vocab": "declaration.member.property.signature.setter.protected",
+          "vocab": "declaration.member.accessor.setter.signature.protected",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -10936,7 +10936,7 @@
           ]
         },
         {
-          "vocab": "declaration.member.property.signature.setter.public",
+          "vocab": "declaration.member.accessor.setter.signature.public",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -10971,7 +10971,7 @@
           ]
         },
         {
-          "vocab": "declaration.member.property.signature.setter",
+          "vocab": "declaration.member.accessor.setter.signature",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -11039,7 +11039,7 @@
           "modifier": true
         },
         {
-          "name": "parameters",
+          "name": "parameter",
           "route": "nested",
           "via": [
             {
@@ -16085,7 +16085,7 @@
       },
       {
         "depth": 3,
-        "paths": 102,
+        "paths": 103,
         "kinds": 93,
         "refinements": 67
       },
@@ -16093,13 +16093,13 @@
         "depth": 4,
         "paths": 79,
         "kinds": 32,
-        "refinements": 50
+        "refinements": 48
       },
       {
         "depth": 5,
         "paths": 19,
         "kinds": 11,
-        "refinements": 16
+        "refinements": 18
       },
       {
         "depth": 6,

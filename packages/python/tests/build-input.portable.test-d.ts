@@ -5,7 +5,7 @@ import type { PythonMap } from '../src/portable/map.ts';
 import { TSKindId as PyKindId } from '../src/kinds.ts';
 
 type Expect<X extends true> = X;
-type Getter = V.BuildInput<PythonMap, 'declaration.member.property.getter'>;
+type Getter = V.BuildInput<PythonMap, 'declaration.member.accessor.getter'>;
 
 export type GetterFlagsAdmitAsync = Expect<'async' extends NonNullable<Getter['$modifiers']>[number] ? true : false>;
 export type GetterFlagsAdmitOverride = Expect<'override' extends NonNullable<Getter['$modifiers']>[number] ? true : false>;

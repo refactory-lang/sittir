@@ -206,18 +206,18 @@ describe('deriveVocabulary', () => {
 		expect([...parameters].filter((k) => k.startsWith('<'))).toEqual([]);
 		const members = d.slots.get('expression.class')?.get('members');
 		expect([...(members?.kinds ?? [])].sort()).toEqual([
+			'declaration.member.accessor.getter',
+			'declaration.member.accessor.getter.signature',
+			'declaration.member.accessor.getter.signature.abstract',
+			'declaration.member.accessor.setter',
+			'declaration.member.accessor.setter.signature',
+			'declaration.member.accessor.setter.signature.abstract',
 			'declaration.member.constructor',
 			'declaration.member.field',
 			'declaration.member.method',
 			'declaration.member.method.signature',
 			'declaration.member.method.signature.abstract',
 			'declaration.member.property',
-			'declaration.member.property.getter',
-			'declaration.member.property.setter',
-			'declaration.member.property.signature.abstract.getter',
-			'declaration.member.property.signature.abstract.setter',
-			'declaration.member.property.signature.getter',
-			'declaration.member.property.signature.setter',
 			'declaration.member.signature.index',
 			'declaration.member.static_block'
 		]);

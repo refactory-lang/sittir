@@ -35,19 +35,19 @@
 (method_definition_plain (accessibility_modifier "private")) @declaration.member.method.private
 (method_definition_plain (accessibility_modifier "protected")) @declaration.member.method.protected
 (method_definition_plain (accessibility_modifier "public")) @declaration.member.method.public
-(method_definition_getter) @declaration.member.property.getter
+(method_definition_getter) @declaration.member.accessor.getter
 (method_definition_getter return_type: (_)? @type)
 (method_definition_getter name: (private_property_identifier) @name @privateName)
 (method_definition_getter name: (computed_property_name) @name @computed)
-(method_definition_getter (accessibility_modifier "private")) @declaration.member.property.getter.private
-(method_definition_getter (accessibility_modifier "protected")) @declaration.member.property.getter.protected
-(method_definition_getter (accessibility_modifier "public")) @declaration.member.property.getter.public
-(method_definition_setter) @declaration.member.property.setter
+(method_definition_getter (accessibility_modifier "private")) @declaration.member.accessor.getter.private
+(method_definition_getter (accessibility_modifier "protected")) @declaration.member.accessor.getter.protected
+(method_definition_getter (accessibility_modifier "public")) @declaration.member.accessor.getter.public
+(method_definition_setter) @declaration.member.accessor.setter
 (method_definition_setter name: (private_property_identifier) @name @privateName)
 (method_definition_setter name: (computed_property_name) @name @computed)
-(method_definition_setter (accessibility_modifier "private")) @declaration.member.property.setter.private
-(method_definition_setter (accessibility_modifier "protected")) @declaration.member.property.setter.protected
-(method_definition_setter (accessibility_modifier "public")) @declaration.member.property.setter.public
+(method_definition_setter (accessibility_modifier "private")) @declaration.member.accessor.setter.private
+(method_definition_setter (accessibility_modifier "protected")) @declaration.member.accessor.setter.protected
+(method_definition_setter (accessibility_modifier "public")) @declaration.member.accessor.setter.public
 (class_body_member_method ((method_definition_plain !static !override !readonly !async !accessor_kind !optional !type_parameters !return_type name: (identifier) @_name) @declaration.member.constructor (#eq? @_name "constructor")))
 (constructor_declaration) @declaration.member.constructor
 ((constructor_declaration (accessibility_modifier "private")) @declaration.member.constructor.private)
@@ -60,19 +60,19 @@
 (method_signature_plain (accessibility_modifier "private")) @declaration.member.method.signature.private
 (method_signature_plain (accessibility_modifier "protected")) @declaration.member.method.signature.protected
 (method_signature_plain (accessibility_modifier "public")) @declaration.member.method.signature.public
-(method_signature_getter) @declaration.member.property.signature.getter
+(method_signature_getter) @declaration.member.accessor.getter.signature
 (method_signature_getter return_type: (_)? @type)
 (method_signature_getter name: (private_property_identifier) @name @privateName)
 (method_signature_getter name: (computed_property_name) @name @computed)
-(method_signature_getter (accessibility_modifier "private")) @declaration.member.property.signature.getter.private
-(method_signature_getter (accessibility_modifier "protected")) @declaration.member.property.signature.getter.protected
-(method_signature_getter (accessibility_modifier "public")) @declaration.member.property.signature.getter.public
-(method_signature_setter) @declaration.member.property.signature.setter
+(method_signature_getter (accessibility_modifier "private")) @declaration.member.accessor.getter.signature.private
+(method_signature_getter (accessibility_modifier "protected")) @declaration.member.accessor.getter.signature.protected
+(method_signature_getter (accessibility_modifier "public")) @declaration.member.accessor.getter.signature.public
+(method_signature_setter) @declaration.member.accessor.setter.signature
 (method_signature_setter name: (private_property_identifier) @name @privateName)
 (method_signature_setter name: (computed_property_name) @name @computed)
-(method_signature_setter (accessibility_modifier "private")) @declaration.member.property.signature.setter.private
-(method_signature_setter (accessibility_modifier "protected")) @declaration.member.property.signature.setter.protected
-(method_signature_setter (accessibility_modifier "public")) @declaration.member.property.signature.setter.public
+(method_signature_setter (accessibility_modifier "private")) @declaration.member.accessor.setter.signature.private
+(method_signature_setter (accessibility_modifier "protected")) @declaration.member.accessor.setter.signature.protected
+(method_signature_setter (accessibility_modifier "public")) @declaration.member.accessor.setter.signature.public
 (abstract_method_signature_plain) @declaration.member.method.signature.abstract
 (abstract_method_signature_plain accessor_kind: "*" @generator)
 (abstract_method_signature_plain name: (private_property_identifier) @name @privateName)
@@ -80,19 +80,19 @@
 (abstract_method_signature_plain (accessibility_modifier "private")) @declaration.member.method.signature.abstract.private
 (abstract_method_signature_plain (accessibility_modifier "protected")) @declaration.member.method.signature.abstract.protected
 (abstract_method_signature_plain (accessibility_modifier "public")) @declaration.member.method.signature.abstract.public
-(abstract_method_signature_getter) @declaration.member.property.signature.abstract.getter
+(abstract_method_signature_getter) @declaration.member.accessor.getter.signature.abstract
 (abstract_method_signature_getter return_type: (_)? @type)
 (abstract_method_signature_getter name: (private_property_identifier) @name @privateName)
 (abstract_method_signature_getter name: (computed_property_name) @name @computed)
-(abstract_method_signature_getter (accessibility_modifier "private")) @declaration.member.property.signature.abstract.getter.private
-(abstract_method_signature_getter (accessibility_modifier "protected")) @declaration.member.property.signature.abstract.getter.protected
-(abstract_method_signature_getter (accessibility_modifier "public")) @declaration.member.property.signature.abstract.getter.public
-(abstract_method_signature_setter) @declaration.member.property.signature.abstract.setter
+(abstract_method_signature_getter (accessibility_modifier "private")) @declaration.member.accessor.getter.signature.abstract.private
+(abstract_method_signature_getter (accessibility_modifier "protected")) @declaration.member.accessor.getter.signature.abstract.protected
+(abstract_method_signature_getter (accessibility_modifier "public")) @declaration.member.accessor.getter.signature.abstract.public
+(abstract_method_signature_setter) @declaration.member.accessor.setter.signature.abstract
 (abstract_method_signature_setter name: (private_property_identifier) @name @privateName)
 (abstract_method_signature_setter name: (computed_property_name) @name @computed)
-(abstract_method_signature_setter (accessibility_modifier "private")) @declaration.member.property.signature.abstract.setter.private
-(abstract_method_signature_setter (accessibility_modifier "protected")) @declaration.member.property.signature.abstract.setter.protected
-(abstract_method_signature_setter (accessibility_modifier "public")) @declaration.member.property.signature.abstract.setter.public
+(abstract_method_signature_setter (accessibility_modifier "private")) @declaration.member.accessor.setter.signature.abstract.private
+(abstract_method_signature_setter (accessibility_modifier "protected")) @declaration.member.accessor.setter.signature.abstract.protected
+(abstract_method_signature_setter (accessibility_modifier "public")) @declaration.member.accessor.setter.signature.abstract.public
 (property_signature) @declaration.member.field.signature
 (property_signature name: (private_property_identifier) @name @privateName)
 (property_signature name: (computed_property_name) @name @computed)
@@ -172,7 +172,7 @@
 
 ; Each owner keeps the ordinary list after receiver extraction.
 (abstract_method_signature_plain (formal_parameters (formal_parameters_elements item: (_)* @parameters)?))
-(abstract_method_signature_setter (setter_parameters parameter: (_) @parameters))
+(abstract_method_signature_setter (setter_parameters parameter: (_) @parameter))
 (call_signature (formal_parameters (formal_parameters_elements item: (_)* @parameters)?))
 (construct_signature (formal_parameters (formal_parameters_elements item: (_)* @parameters)?))
 (constructor_declaration (formal_parameters (formal_parameters_elements item: (_)* @parameters)?))
@@ -184,9 +184,9 @@
 (generator_function (formal_parameters (formal_parameters_elements item: (_)* @parameters)?))
 (generator_function_declaration (formal_parameters (formal_parameters_elements item: (_)* @parameters)?))
 (method_definition_plain (formal_parameters (formal_parameters_elements item: (_)* @parameters)?))
-(method_definition_setter (setter_parameters parameter: (_) @parameters))
+(method_definition_setter (setter_parameters parameter: (_) @parameter))
 (method_signature_plain (formal_parameters (formal_parameters_elements item: (_)* @parameters)?))
-(method_signature_setter (setter_parameters parameter: (_) @parameters))
+(method_signature_setter (setter_parameters parameter: (_) @parameter))
 (abstract_method_signature_plain (formal_parameters (formal_parameters_elements . (required_parameter pattern: (this)) @receiver)))
 (call_signature (formal_parameters (formal_parameters_elements . (required_parameter pattern: (this)) @receiver)))
 ((construct_signature (formal_parameters (formal_parameters_elements . (required_parameter pattern: (this)) @dropped))) (#set! reason "a construct signature does not declare a receiver"))

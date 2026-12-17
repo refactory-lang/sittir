@@ -26,8 +26,8 @@ describe.each(STORAGES)('a decorator that states a fact is that fact, in %s', (n
 		String(runtime.engine.render(runtime.build({ $path: 'declaration.type.class', name: 'A', bases: [], members: [member] } as never) as never));
 
 	it.each([
-		[classOf('@property', 'def x(self) -> int:', '    return 1'), 'declaration.member.property.getter', {}, { getter: { index: 0, spelling: 'property' } }],
-		[classOf('@x.setter', 'def x(self, v):', '    pass'), 'declaration.member.property.setter', {}, { setter: { index: 0 } }],
+		[classOf('@property', 'def x(self) -> int:', '    return 1'), 'declaration.member.accessor.getter', {}, { getter: { index: 0, spelling: 'property' } }],
+		[classOf('@x.setter', 'def x(self, v):', '    pass'), 'declaration.member.accessor.setter', {}, { setter: { index: 0 } }],
 		[classOf('@staticmethod', 'def f():', '    pass'), 'declaration.member.method', { $modifiers: ['static'] }, { static: { index: 0, spelling: 'staticmethod' } }],
 		[classOf('@override', 'def f(self):', '    pass'), 'declaration.member.method', { $modifiers: ['override'] }, { override: { index: 0, spelling: 'override' } }],
 		[classOf('@typing.override', 'def f(self):', '    pass'), 'declaration.member.method', { $modifiers: ['override'] }, { override: { index: 0, spelling: 'typing.override' } }]
@@ -39,10 +39,10 @@ describe.each(STORAGES)('a decorator that states a fact is that fact, in %s', (n
 	it("reads a getter's lone self as no parameters, and builds the self back", () => {
 		const source = classOf('@property', 'def x(self):', '    return 1');
 		const member = memberOf(source);
-		expect(member).toMatchObject({ $path: 'declaration.member.property.getter', name: 'x' });
+		expect(member).toMatchObject({ $path: 'declaration.member.accessor.getter', name: 'x' });
 		expect(member.parameters).toBeUndefined();
 		expect(inClass(member)).toBe(source);
-		expect(inClass({ $path: 'declaration.member.property.getter', name: 'x', statements: ['pass'] })).toBe(classOf('@property', 'def x(self):', '    pass'));
+		expect(inClass({ $path: 'declaration.member.accessor.getter', name: 'x', statements: ['pass'] })).toBe(classOf('@property', 'def x(self):', '    pass'));
 	});
 
 	it.each([
@@ -61,7 +61,7 @@ describe.each(STORAGES)('a decorator that states a fact is that fact, in %s', (n
 	it("reads a setter's return annotation as its return type, never as the property's type, and builds it back", () => {
 		const source = classOf('@x.setter', 'def x(self, v: int) -> None:', '    pass');
 		const member = memberOf(source);
-		expect(member).toMatchObject({ $path: 'declaration.member.property.setter', returnType: { $path: 'literal.null' } });
+		expect(member).toMatchObject({ $path: 'declaration.member.accessor.setter', returnType: { $path: 'literal.null' } });
 		expect(member.type).toBeUndefined();
 		expect(inClass(member)).toBe(source);
 	});
@@ -70,7 +70,7 @@ describe.each(STORAGES)('a decorator that states a fact is that fact, in %s', (n
 		const source = classOf('@property', 'def x(self) -> int:', '    """The x."""', '    return 1');
 		const member = memberOf(source);
 		const method = memberOf(classOf('def x(self) -> int:', '    """The x."""', '    return 1'));
-		expect(member).toMatchObject({ $path: 'declaration.member.property.getter', statements: method.statements });
+		expect(member).toMatchObject({ $path: 'declaration.member.accessor.getter', statements: method.statements });
 		expect(member.doc).toEqual(method.doc);
 		expect(inClass(member)).toBe(source);
 	});
@@ -78,7 +78,7 @@ describe.each(STORAGES)('a decorator that states a fact is that fact, in %s', (n
 	it("reads a generic accessor's type parameters and builds them back", () => {
 		const source = classOf('@property', 'def x[T](self) -> T:', '    return self._x');
 		const member = memberOf(source);
-		expect(member).toMatchObject({ $path: 'declaration.member.property.getter', typeParameters: [{}] });
+		expect(member).toMatchObject({ $path: 'declaration.member.accessor.getter', typeParameters: [{}] });
 		expect(inClass(member)).toBe(source);
 	});
 
@@ -87,16 +87,16 @@ describe.each(STORAGES)('a decorator that states a fact is that fact, in %s', (n
 		[classOf('@functools.cache', '@property', 'def x(self):', '    return 1'), 1]
 	])('keeps the order of %j: the getter records its index, the other decorator stays, and a rebuild puts the getter back where it was', (source, index) => {
 		const member = memberOf(source);
-		expect(member).toMatchObject({ $path: 'declaration.member.property.getter', $at: { getter: { index, spelling: 'property' } }, decorators: [cache] });
+		expect(member).toMatchObject({ $path: 'declaration.member.accessor.getter', $at: { getter: { index, spelling: 'property' } }, decorators: [cache] });
 		expect(inClass(member)).toBe(source);
 	});
 
 	it('builds fresh facts outermost, descriptor decorators above @override as PEP 698 orders them', () => {
-		const getter = { $path: 'declaration.member.property.getter', $modifiers: ['override'], name: 'x', statements: ['pass'] };
+		const getter = { $path: 'declaration.member.accessor.getter', $modifiers: ['override'], name: 'x', statements: ['pass'] };
 		expect(inClass(getter)).toBe(classOf('@property', '@override', 'def x(self):', '    pass'));
 		expect(inClass({ ...getter, decorators: [cache] })).toBe(classOf('@property', '@override', '@functools.cache', 'def x(self):', '    pass'));
 		expect(inClass({ $path: 'declaration.member.method', $modifiers: ['static'], name: 'f', parameters: [], statements: ['pass'] })).toBe(classOf('@staticmethod', 'def f():', '    pass'));
-		expect(inClass({ $path: 'declaration.member.property.setter', name: 'x', parameters: ['self', 'v'], statements: ['pass'] })).toBe(classOf('@x.setter', 'def x(self, v):', '    pass'));
+		expect(inClass({ $path: 'declaration.member.accessor.setter', name: 'x', parameter: 'v', statements: ['pass'] })).toBe(classOf('@x.setter', 'def x(self, v):', '    pass'));
 	});
 
 	it('spells a fact as the spelling its $at names, the first spelling when it names none, and refuses a spelling the grammar has none of', () => {
@@ -112,8 +112,8 @@ describe.each(STORAGES)('a decorator that states a fact is that fact, in %s', (n
 	});
 
 	it('refuses a getter built on its own, since only its container spells it', () => {
-		expect(() => runtime.build({ $path: 'declaration.member.property.getter', name: 'x', statements: ['pass'] } as never)).toThrow(
-			/declaration\.member\.property\.getter's getter is spelled in its container's decorators, which a structure built on its own has none of/
+		expect(() => runtime.build({ $path: 'declaration.member.accessor.getter', name: 'x', statements: ['pass'] } as never)).toThrow(
+			/declaration\.member\.accessor\.getter's getter is spelled in its container's decorators, which a structure built on its own has none of/
 		);
 	});
 

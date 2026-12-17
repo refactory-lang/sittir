@@ -670,7 +670,7 @@ describe('portable is: typescript', async () => {
 		expect(froms.map((n) => at('statement.export')(n))).toEqual([true, true, true]);
 	});
 
-	it('reads a getter, a setter and an auto-accessor as properties, and a plain method or field as neither', () => {
+	it('reads a getter and a setter as accessors, an auto-accessor as a property, and a plain method or field as neither', () => {
 		const SOURCE = 'class C { get g() { return 1; } set s(v) {} private get p() { return 2; } m() {} accessor a = 1; f = 2; }\n';
 		const getter = find(SOURCE, 'method_definition_getter');
 		const setter = find(SOURCE, 'method_definition_setter');
@@ -678,12 +678,12 @@ describe('portable is: typescript', async () => {
 		const method = find(SOURCE, 'method_definition_plain');
 		const auto = find(SOURCE, 'public_field_definition_accessor');
 		const field = find(SOURCE, 'public_field_definition_plain');
-		expect(at('declaration.member.property.getter')(getter)).toBe(true);
-		expect(at('declaration.member.property')(getter)).toBe(true);
+		expect(at('declaration.member.accessor.getter')(getter)).toBe(true);
+		expect(at('declaration.member.property')(getter)).toBe(false);
 		expect(at('declaration.member.method')(getter)).toBe(false);
-		expect(at('declaration.member.property.setter')(setter)).toBe(true);
-		expect(at('declaration.member.property.getter')(setter)).toBe(false);
-		expect(at('declaration.member.property.getter.private')(privateGetter)).toBe(true);
+		expect(at('declaration.member.accessor.setter')(setter)).toBe(true);
+		expect(at('declaration.member.accessor.getter')(setter)).toBe(false);
+		expect(at('declaration.member.accessor.getter.private')(privateGetter)).toBe(true);
 		expect(at('declaration.member.method.private')(privateGetter)).toBe(false);
 		expect(at('declaration.member.method')(method)).toBe(true);
 		expect(at('declaration.member.property')(method)).toBe(false);
@@ -693,17 +693,18 @@ describe('portable is: typescript', async () => {
 		expect(at('declaration.member.property')(field)).toBe(false);
 	});
 
-	it('reads an accessor signature as a property signature, abstract or not', () => {
+	it('reads an accessor signature as an accessor\'s signature, abstract or not, and not as a property signature', () => {
 		const SOURCE = 'interface I { get x(): number; m(): void; }\nabstract class A { abstract set y(v: number); abstract n(): void; }\n';
 		const getter = find(SOURCE, 'method_signature_getter');
 		const method = find(SOURCE, 'method_signature_plain');
 		const setter = find(SOURCE, 'abstract_method_signature_setter');
 		const abstractMethod = find(SOURCE, 'abstract_method_signature_plain');
-		expect(at('declaration.member.property.signature.getter')(getter)).toBe(true);
+		expect(at('declaration.member.accessor.getter.signature')(getter)).toBe(true);
 		expect(at('declaration.member.method.signature')(getter)).toBe(false);
 		expect(at('declaration.member.method.signature')(method)).toBe(true);
-		expect(at('declaration.member.property.signature.abstract.setter')(setter)).toBe(true);
-		expect(at('declaration.member.property.signature')(setter)).toBe(true);
+		expect(at('declaration.member.accessor.setter.signature.abstract')(setter)).toBe(true);
+		expect(at('declaration.member.property.signature')(setter)).toBe(false);
+		expect(at('declaration.member.accessor.setter.signature')(setter)).toBe(true);
 		expect(at('declaration.member.method.signature.abstract')(setter)).toBe(false);
 		expect(at('declaration.member.method.signature.abstract')(abstractMethod)).toBe(true);
 	});

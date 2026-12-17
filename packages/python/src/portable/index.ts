@@ -60,13 +60,12 @@ export interface PortableIds {
 		| TSKindId.ConstructorDeclaration
 		| TSKindId.MethodDeclaration
 		| TSKindId.TypeAliasStatement;
+	'declaration.member.accessor': TSKindId.MethodDeclaration;
+	'declaration.member.accessor.getter': TSKindId.MethodDeclaration;
 	'declaration.member.constant': TSKindId.AssignmentEq | TSKindId.AssignmentType | TSKindId.AssignmentTyped;
 	'declaration.member.constructor': TSKindId.ConstructorDeclaration | TSKindId.MethodDeclaration;
 	'declaration.member.method': TSKindId.MethodDeclaration;
 	'declaration.member.method.special': TSKindId.MethodDeclaration;
-	'declaration.member.property': TSKindId.MethodDeclaration;
-	'declaration.member.property.getter': TSKindId.MethodDeclaration;
-	'declaration.member.property.setter': TSKindId.MethodDeclaration;
 	'declaration.member.type': TSKindId.ClassDefinition | TSKindId.TypeAliasStatement;
 	'declaration.parameter':
 		| TSKindId.DefaultParameter
@@ -835,13 +834,12 @@ export interface PortableTexts {
 	'declaration.constant': never;
 	'declaration.function': never;
 	'declaration.member': never;
+	'declaration.member.accessor': never;
+	'declaration.member.accessor.getter': never;
 	'declaration.member.constant': never;
 	'declaration.member.constructor': never;
 	'declaration.member.method': never;
 	'declaration.member.method.special': never;
-	'declaration.member.property': never;
-	'declaration.member.property.getter': never;
-	'declaration.member.property.setter': never;
 	'declaration.member.type': never;
 	'declaration.parameter': never;
 	'declaration.parameter.identifier': never;
@@ -1102,12 +1100,17 @@ export interface PortableKindsAt {
 	'declaration.function': { readonly $path: 'declaration.function' };
 	'declaration.member': {
 		readonly $namespace: 'declaration.member';
+		readonly accessor: PortableKindsAt['declaration.member.accessor'];
 		readonly constant: PortableKindsAt['declaration.member.constant'];
 		readonly constructor: PortableKindsAt['declaration.member.constructor'];
 		readonly method: PortableKindsAt['declaration.member.method'];
-		readonly property: PortableKindsAt['declaration.member.property'];
 		readonly type: PortableKindsAt['declaration.member.type'];
 	};
+	'declaration.member.accessor': {
+		readonly $namespace: 'declaration.member.accessor';
+		readonly getter: PortableKindsAt['declaration.member.accessor.getter'];
+	};
+	'declaration.member.accessor.getter': { readonly $path: 'declaration.member.accessor.getter' };
 	'declaration.member.constant': { readonly $namespace: 'declaration.member.constant' };
 	'declaration.member.constructor': { readonly $path: 'declaration.member.constructor' };
 	'declaration.member.method': {
@@ -1115,13 +1118,6 @@ export interface PortableKindsAt {
 		readonly special: PortableKindsAt['declaration.member.method.special'];
 	};
 	'declaration.member.method.special': { readonly $path: 'declaration.member.method.special' };
-	'declaration.member.property': {
-		readonly $path: 'declaration.member.property';
-		readonly getter: PortableKindsAt['declaration.member.property.getter'];
-		readonly setter: PortableKindsAt['declaration.member.property.setter'];
-	};
-	'declaration.member.property.getter': { readonly $path: 'declaration.member.property.getter' };
-	'declaration.member.property.setter': { readonly $path: 'declaration.member.property.setter' };
 	'declaration.member.type': { readonly $namespace: 'declaration.member.type' };
 	'declaration.parameter': {
 		readonly $path: 'declaration.parameter';
@@ -1737,12 +1733,24 @@ export interface PortableIsAt {
 		TSKindId,
 		PortableTexts['declaration.member']
 	> & {
+		readonly accessor: PortableIsAt['declaration.member.accessor'];
 		readonly constant: PortableIsAt['declaration.member.constant'];
 		readonly constructor: PortableIsAt['declaration.member.constructor'];
 		readonly method: PortableIsAt['declaration.member.method'];
-		readonly property: PortableIsAt['declaration.member.property'];
 		readonly type: PortableIsAt['declaration.member.type'];
 	};
+	'declaration.member.accessor': PortableGuard<
+		PortableIds['declaration.member.accessor'],
+		PythonNode,
+		TSKindId,
+		PortableTexts['declaration.member.accessor']
+	> & { readonly getter: PortableIsAt['declaration.member.accessor.getter'] };
+	'declaration.member.accessor.getter': PortableGuard<
+		PortableIds['declaration.member.accessor.getter'],
+		PythonNode,
+		TSKindId,
+		PortableTexts['declaration.member.accessor.getter']
+	> & {};
 	'declaration.member.constant': PortableGuard<
 		PortableIds['declaration.member.constant'],
 		PythonNode,
@@ -1766,27 +1774,6 @@ export interface PortableIsAt {
 		PythonNode,
 		TSKindId,
 		PortableTexts['declaration.member.method.special']
-	> & {};
-	'declaration.member.property': PortableGuard<
-		PortableIds['declaration.member.property'],
-		PythonNode,
-		TSKindId,
-		PortableTexts['declaration.member.property']
-	> & {
-		readonly getter: PortableIsAt['declaration.member.property.getter'];
-		readonly setter: PortableIsAt['declaration.member.property.setter'];
-	};
-	'declaration.member.property.getter': PortableGuard<
-		PortableIds['declaration.member.property.getter'],
-		PythonNode,
-		TSKindId,
-		PortableTexts['declaration.member.property.getter']
-	> & {};
-	'declaration.member.property.setter': PortableGuard<
-		PortableIds['declaration.member.property.setter'],
-		PythonNode,
-		TSKindId,
-		PortableTexts['declaration.member.property.setter']
 	> & {};
 	'declaration.member.type': PortableGuard<
 		PortableIds['declaration.member.type'],
@@ -3296,6 +3283,8 @@ const table: PortableTable = {
 			exact: false,
 			targets: ['declaration.constant', 'declaration.type']
 		},
+		'declaration.member.accessor': { ids: [TSKindId.MethodDeclaration], exact: false },
+		'declaration.member.accessor.getter': { ids: [TSKindId.MethodDeclaration], exact: false },
 		'declaration.member.constant': {
 			ids: [TSKindId.AssignmentEq, TSKindId.AssignmentType, TSKindId.AssignmentTyped],
 			exact: false,
@@ -3307,9 +3296,6 @@ const table: PortableTable = {
 		},
 		'declaration.member.method': { ids: [TSKindId.MethodDeclaration], exact: false },
 		'declaration.member.method.special': { ids: [TSKindId.MethodDeclaration], exact: false },
-		'declaration.member.property': { ids: [TSKindId.MethodDeclaration], exact: false },
-		'declaration.member.property.getter': { ids: [TSKindId.MethodDeclaration], exact: false },
-		'declaration.member.property.setter': { ids: [TSKindId.MethodDeclaration], exact: false },
 		'declaration.member.type': {
 			ids: [TSKindId.ClassDefinition, TSKindId.TypeAliasStatement],
 			exact: true,
@@ -4923,7 +4909,7 @@ const table: PortableTable = {
 			{
 				container: TSKindId.DecoratedDefinitionClassDeclaration,
 				name: 'getter',
-				path: 'declaration.member.property.getter',
+				path: 'declaration.member.accessor.getter',
 				slot: 'decorators',
 				items: { slots: { '323': 0 } },
 				test: { op: 'eq', text: 'property', slots: { '184': 0 } },
@@ -4952,16 +4938,6 @@ const table: PortableTable = {
 					]
 				},
 				spelled: { slots: { '184': 0 } }
-			},
-			{
-				container: TSKindId.DecoratedDefinitionClassDeclaration,
-				name: 'setter',
-				path: 'declaration.member.property.setter',
-				slot: 'decorators',
-				items: { slots: { '323': 0 } },
-				test: { op: 'child', slots: { '184': 0 }, of: { op: 'eq', text: 'setter', slots: { '225': 1 } } },
-				spelled: { slots: { '184': 0 } },
-				same: { item: [{ slots: { '184': 0 } }, { slots: { '225': 0 } }], node: [{ slots: { '363': 1 } }] }
 			},
 			{
 				container: TSKindId.DecoratedDefinitionClassDeclaration,

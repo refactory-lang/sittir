@@ -33,6 +33,25 @@ export declare namespace Declaration.Function.Signature {
 	}
 }
 
+export declare namespace Declaration.Member.Accessor.Setter.Signature {
+	type Child = V.Declaration.Member.Accessor.Setter.Signature<TypeScriptMap>;
+	type Parent = V.Declaration.Member.Accessor.Setter<TypeScriptMap, 'declaration.member.accessor.setter.signature'>;
+	interface Restated {
+		readonly parameter: Fit<Child['parameter'], Parent['parameter']>;
+	}
+}
+
+export declare namespace Declaration.Member.Accessor.Setter.Signature.Abstract {
+	type Child = V.Declaration.Member.Accessor.Setter.Signature.Abstract<TypeScriptMap>;
+	type Parent = V.Declaration.Member.Accessor.Setter.Signature<
+		TypeScriptMap,
+		'declaration.member.accessor.setter.signature.abstract'
+	>;
+	interface Restated {
+		readonly parameter: Fit<Child['parameter'], Parent['parameter']>;
+	}
+}
+
 export declare namespace Declaration.Member.Field.Signature {
 	type Child = V.Declaration.Member.Field.Signature<TypeScriptMap>;
 	type Parent = V.Declaration.Member.Field<TypeScriptMap, 'declaration.member.field.signature'>;

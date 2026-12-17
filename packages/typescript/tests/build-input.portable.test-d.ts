@@ -13,7 +13,7 @@ declare const callRead: V.Read<TypeScriptMap, 'expression.call'>;
 // @ts-expect-error an import type's source reads only as a string literal
 export const callImportSource: V.BuildInput<TypeScriptMap, 'type.import'>['source'] = callRead;
 
-type Getter = V.BuildInput<TypeScriptMap, 'declaration.member.property.getter'>;
+type Getter = V.BuildInput<TypeScriptMap, 'declaration.member.accessor.getter'>;
 type Expect<X extends true> = X;
 export type GetterTakesNoParameters = Expect<'parameters' extends keyof Getter ? false : true>;
 

@@ -6200,7 +6200,7 @@
           ]
         },
         {
-          "vocab": "declaration.member.property.getter",
+          "vocab": "declaration.member.accessor.getter",
           "toplevel": false,
           "within": [
             "decorated_definition_class_declaration"
@@ -6295,38 +6295,6 @@
                   1
                 ],
                 "self": true
-              }
-            }
-          ]
-        },
-        {
-          "vocab": "declaration.member.property.setter",
-          "toplevel": false,
-          "within": [
-            "decorated_definition_class_declaration"
-          ],
-          "pins": [],
-          "test": [
-            {
-              "up": 1,
-              "via": [
-                {
-                  "slots": {
-                    "323": 0
-                  }
-                },
-                {
-                  "slots": {
-                    "184": 0
-                  }
-                }
-              ],
-              "plan": {
-                "op": "eq",
-                "text": "setter",
-                "slots": {
-                  "225": 1
-                }
               }
             }
           ]
@@ -9535,7 +9503,7 @@
       },
       {
         "depth": 4,
-        "paths": 66,
+        "paths": 65,
         "kinds": 20,
         "refinements": 30
       },

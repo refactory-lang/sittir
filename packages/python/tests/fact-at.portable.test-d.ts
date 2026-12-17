@@ -7,7 +7,7 @@ type At<P extends keyof V.Paths<PythonMap>> = V.BuildInput<PythonMap, P> extends
 
 export type MethodFacts = Expect<Equal<keyof At<'declaration.member.method'>, 'override' | 'static'>>;
 export type OverrideSpellings = Expect<Equal<NonNullable<NonNullable<At<'declaration.member.method'>['override']>['spelling']>, 'override' | 'typing.override'>>;
-export type SetterSpelling = Expect<Equal<NonNullable<NonNullable<At<'declaration.member.property.setter'>['setter']>['spelling']>, `${string}.setter`>>;
+export type SetterSpelling = Expect<Equal<NonNullable<NonNullable<At<'declaration.member.accessor.setter'>['setter']>['spelling']>, `${string}.setter`>>;
 export type ReadsTypeTheSameFacts = Expect<Equal<NonNullable<V.Read<PythonMap, 'declaration.member.method'>['$at']>, At<'declaration.member.method'>>>;
 export type NoFactsNoAt = Expect<'$at' extends keyof V.BuildInput<PythonMap, 'statement.return'> ? false : true>;
 
@@ -18,9 +18,9 @@ export const misspelled: At<'declaration.member.method'> = { override: { index: 
 export const foreign: At<'declaration.member.method'> = { getter: { index: 0 } };
 // @ts-expect-error a fact's place among the container's items is its index
 export const unindexed: At<'declaration.member.method'> = { override: { spelling: 'override' } };
-export const setter: At<'declaration.member.property.setter'> = { setter: { index: 0, spelling: 'x.setter' } };
+export const setter: At<'declaration.member.accessor.setter'> = { setter: { index: 0, spelling: 'x.setter' } };
 // @ts-expect-error a setter's spelling ends in .setter
-export const setterMisspelled: At<'declaration.member.property.setter'> = { setter: { index: 0, spelling: 'x.getter' } };
+export const setterMisspelled: At<'declaration.member.accessor.setter'> = { setter: { index: 0, spelling: 'x.getter' } };
 
 type Statement = NonNullable<V.BuildInput<PythonMap, 'statement.block'>['statements']>[number];
 type NestedMethod = Extract<Statement, { readonly $path?: 'declaration.member.method' }>;

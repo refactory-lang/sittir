@@ -921,6 +921,284 @@ declare module './declaration.ts' {
 				| V.Declaration.Macro.Paren<G>;
 		}
 		namespace Member {
+			namespace Accessor {
+				interface Getter<
+					G extends GrammarMap,
+					K extends gate.Under<'declaration.member.accessor.getter'> = 'declaration.member.accessor.getter'
+				> extends accessors.Declaration.Member.Accessor.Getter<G, K> {
+					readonly attributes?: gate.In<
+						G,
+						features.ClassAttributes,
+						classAttributes.Declaration.Member.Accessor.Getter<G, K>['attributes']
+					>;
+					readonly computed?: gate.In<
+						G,
+						features.ComputedKeys,
+						computedKeys.Declaration.Member.Accessor.Getter<G, K>['computed']
+					>;
+					readonly decorators?: gate.In<
+						G,
+						features.PythonDeclarations,
+						pythonDeclarations.Declaration.Member.Accessor.Getter<G, K>['decorators']
+					>;
+					readonly override?: gate.In<
+						G,
+						features.ExplicitOverrides,
+						explicitOverrides.Declaration.Member.Accessor.Getter<G, K>['override']
+					>;
+					readonly privateName?: gate.In<
+						G,
+						features.FieldEncapsulation,
+						fieldEncapsulation.Declaration.Member.Accessor.Getter<G, K>['privateName']
+					>;
+					readonly static?: gate.In<
+						G,
+						features.JavaScriptClasses,
+						javascriptClasses.Declaration.Member.Accessor.Getter<G, K>['static']
+					>;
+					readonly type?: gate.In<
+						G,
+						features.AccessorAnnotations,
+						accessorAnnotations.Declaration.Member.Accessor.Getter<G, K>['type']
+					>;
+				}
+				namespace Getter {
+					interface Private<
+						G extends GrammarMap,
+						K extends gate.Under<'declaration.member.accessor.getter.private'> =
+							'declaration.member.accessor.getter.private'
+					> extends classVisibility.Declaration.Member.Accessor.Getter.Private<G, K> {}
+					interface Protected<
+						G extends GrammarMap,
+						K extends gate.Under<'declaration.member.accessor.getter.protected'> =
+							'declaration.member.accessor.getter.protected'
+					> extends classVisibility.Declaration.Member.Accessor.Getter.Protected<G, K> {}
+					interface Public<
+						G extends GrammarMap,
+						K extends gate.Under<'declaration.member.accessor.getter.public'> =
+							'declaration.member.accessor.getter.public'
+					> extends classVisibility.Declaration.Member.Accessor.Getter.Public<G, K> {}
+					interface Signature<
+						G extends GrammarMap,
+						K extends gate.Under<'declaration.member.accessor.getter.signature'> =
+							'declaration.member.accessor.getter.signature'
+					> extends accessorSignatures.Declaration.Member.Accessor.Getter.Signature<G, K> {}
+					namespace Signature {
+						interface Abstract<
+							G extends GrammarMap,
+							K extends gate.Under<'declaration.member.accessor.getter.signature.abstract'> =
+								'declaration.member.accessor.getter.signature.abstract'
+						> extends accessorSignatures.Declaration.Member.Accessor.Getter.Signature.Abstract<G, K> {}
+						namespace Abstract {
+							interface Private<
+								G extends GrammarMap,
+								K extends gate.Under<'declaration.member.accessor.getter.signature.abstract.private'> =
+									'declaration.member.accessor.getter.signature.abstract.private'
+							> extends classVisibility.Declaration.Member.Accessor.Getter.Signature.Abstract.Private<G, K> {}
+							interface Protected<
+								G extends GrammarMap,
+								K extends gate.Under<'declaration.member.accessor.getter.signature.abstract.protected'> =
+									'declaration.member.accessor.getter.signature.abstract.protected'
+							> extends classVisibility.Declaration.Member.Accessor.Getter.Signature.Abstract.Protected<G, K> {}
+							interface Public<
+								G extends GrammarMap,
+								K extends gate.Under<'declaration.member.accessor.getter.signature.abstract.public'> =
+									'declaration.member.accessor.getter.signature.abstract.public'
+							> extends classVisibility.Declaration.Member.Accessor.Getter.Signature.Abstract.Public<G, K> {}
+							type Any<G extends GrammarMap> =
+								| V.Declaration.Member.Accessor.Getter.Signature.Abstract<G>
+								| V.Declaration.Member.Accessor.Getter.Signature.Abstract.Private<G>
+								| V.Declaration.Member.Accessor.Getter.Signature.Abstract.Protected<G>
+								| V.Declaration.Member.Accessor.Getter.Signature.Abstract.Public<G>;
+						}
+						interface Private<
+							G extends GrammarMap,
+							K extends gate.Under<'declaration.member.accessor.getter.signature.private'> =
+								'declaration.member.accessor.getter.signature.private'
+						> extends classVisibility.Declaration.Member.Accessor.Getter.Signature.Private<G, K> {}
+						interface Protected<
+							G extends GrammarMap,
+							K extends gate.Under<'declaration.member.accessor.getter.signature.protected'> =
+								'declaration.member.accessor.getter.signature.protected'
+						> extends classVisibility.Declaration.Member.Accessor.Getter.Signature.Protected<G, K> {}
+						interface Public<
+							G extends GrammarMap,
+							K extends gate.Under<'declaration.member.accessor.getter.signature.public'> =
+								'declaration.member.accessor.getter.signature.public'
+						> extends classVisibility.Declaration.Member.Accessor.Getter.Signature.Public<G, K> {}
+						type Any<G extends GrammarMap> =
+							| V.Declaration.Member.Accessor.Getter.Signature<G>
+							| V.Declaration.Member.Accessor.Getter.Signature.Abstract<G>
+							| V.Declaration.Member.Accessor.Getter.Signature.Abstract.Private<G>
+							| V.Declaration.Member.Accessor.Getter.Signature.Abstract.Protected<G>
+							| V.Declaration.Member.Accessor.Getter.Signature.Abstract.Public<G>
+							| V.Declaration.Member.Accessor.Getter.Signature.Private<G>
+							| V.Declaration.Member.Accessor.Getter.Signature.Protected<G>
+							| V.Declaration.Member.Accessor.Getter.Signature.Public<G>;
+					}
+					type Any<G extends GrammarMap> =
+						| V.Declaration.Member.Accessor.Getter<G>
+						| V.Declaration.Member.Accessor.Getter.Private<G>
+						| V.Declaration.Member.Accessor.Getter.Protected<G>
+						| V.Declaration.Member.Accessor.Getter.Public<G>
+						| V.Declaration.Member.Accessor.Getter.Signature<G>
+						| V.Declaration.Member.Accessor.Getter.Signature.Abstract<G>
+						| V.Declaration.Member.Accessor.Getter.Signature.Abstract.Private<G>
+						| V.Declaration.Member.Accessor.Getter.Signature.Abstract.Protected<G>
+						| V.Declaration.Member.Accessor.Getter.Signature.Abstract.Public<G>
+						| V.Declaration.Member.Accessor.Getter.Signature.Private<G>
+						| V.Declaration.Member.Accessor.Getter.Signature.Protected<G>
+						| V.Declaration.Member.Accessor.Getter.Signature.Public<G>;
+				}
+				interface Setter<
+					G extends GrammarMap,
+					K extends gate.Under<'declaration.member.accessor.setter'> = 'declaration.member.accessor.setter'
+				> extends accessors.Declaration.Member.Accessor.Setter<G, K> {
+					readonly attributes?: gate.In<
+						G,
+						features.ClassAttributes,
+						classAttributes.Declaration.Member.Accessor.Setter<G, K>['attributes']
+					>;
+					readonly computed?: gate.In<
+						G,
+						features.ComputedKeys,
+						computedKeys.Declaration.Member.Accessor.Setter<G, K>['computed']
+					>;
+					readonly decorators?: gate.In<
+						G,
+						features.PythonDeclarations,
+						pythonDeclarations.Declaration.Member.Accessor.Setter<G, K>['decorators']
+					>;
+					readonly override?: gate.In<
+						G,
+						features.ExplicitOverrides,
+						explicitOverrides.Declaration.Member.Accessor.Setter<G, K>['override']
+					>;
+					readonly privateName?: gate.In<
+						G,
+						features.FieldEncapsulation,
+						fieldEncapsulation.Declaration.Member.Accessor.Setter<G, K>['privateName']
+					>;
+					readonly static?: gate.In<
+						G,
+						features.JavaScriptClasses,
+						javascriptClasses.Declaration.Member.Accessor.Setter<G, K>['static']
+					>;
+				}
+				namespace Setter {
+					interface Private<
+						G extends GrammarMap,
+						K extends gate.Under<'declaration.member.accessor.setter.private'> =
+							'declaration.member.accessor.setter.private'
+					> extends classVisibility.Declaration.Member.Accessor.Setter.Private<G, K> {}
+					interface Protected<
+						G extends GrammarMap,
+						K extends gate.Under<'declaration.member.accessor.setter.protected'> =
+							'declaration.member.accessor.setter.protected'
+					> extends classVisibility.Declaration.Member.Accessor.Setter.Protected<G, K> {}
+					interface Public<
+						G extends GrammarMap,
+						K extends gate.Under<'declaration.member.accessor.setter.public'> =
+							'declaration.member.accessor.setter.public'
+					> extends classVisibility.Declaration.Member.Accessor.Setter.Public<G, K> {}
+					interface Signature<
+						G extends GrammarMap,
+						K extends gate.Under<'declaration.member.accessor.setter.signature'> =
+							'declaration.member.accessor.setter.signature'
+					> extends accessorSignatures.Declaration.Member.Accessor.Setter.Signature<G, K> {}
+					namespace Signature {
+						interface Abstract<
+							G extends GrammarMap,
+							K extends gate.Under<'declaration.member.accessor.setter.signature.abstract'> =
+								'declaration.member.accessor.setter.signature.abstract'
+						> extends accessorSignatures.Declaration.Member.Accessor.Setter.Signature.Abstract<G, K> {}
+						namespace Abstract {
+							interface Private<
+								G extends GrammarMap,
+								K extends gate.Under<'declaration.member.accessor.setter.signature.abstract.private'> =
+									'declaration.member.accessor.setter.signature.abstract.private'
+							> extends classVisibility.Declaration.Member.Accessor.Setter.Signature.Abstract.Private<G, K> {}
+							interface Protected<
+								G extends GrammarMap,
+								K extends gate.Under<'declaration.member.accessor.setter.signature.abstract.protected'> =
+									'declaration.member.accessor.setter.signature.abstract.protected'
+							> extends classVisibility.Declaration.Member.Accessor.Setter.Signature.Abstract.Protected<G, K> {}
+							interface Public<
+								G extends GrammarMap,
+								K extends gate.Under<'declaration.member.accessor.setter.signature.abstract.public'> =
+									'declaration.member.accessor.setter.signature.abstract.public'
+							> extends classVisibility.Declaration.Member.Accessor.Setter.Signature.Abstract.Public<G, K> {}
+							type Any<G extends GrammarMap> =
+								| V.Declaration.Member.Accessor.Setter.Signature.Abstract<G>
+								| V.Declaration.Member.Accessor.Setter.Signature.Abstract.Private<G>
+								| V.Declaration.Member.Accessor.Setter.Signature.Abstract.Protected<G>
+								| V.Declaration.Member.Accessor.Setter.Signature.Abstract.Public<G>;
+						}
+						interface Private<
+							G extends GrammarMap,
+							K extends gate.Under<'declaration.member.accessor.setter.signature.private'> =
+								'declaration.member.accessor.setter.signature.private'
+						> extends classVisibility.Declaration.Member.Accessor.Setter.Signature.Private<G, K> {}
+						interface Protected<
+							G extends GrammarMap,
+							K extends gate.Under<'declaration.member.accessor.setter.signature.protected'> =
+								'declaration.member.accessor.setter.signature.protected'
+						> extends classVisibility.Declaration.Member.Accessor.Setter.Signature.Protected<G, K> {}
+						interface Public<
+							G extends GrammarMap,
+							K extends gate.Under<'declaration.member.accessor.setter.signature.public'> =
+								'declaration.member.accessor.setter.signature.public'
+						> extends classVisibility.Declaration.Member.Accessor.Setter.Signature.Public<G, K> {}
+						type Any<G extends GrammarMap> =
+							| V.Declaration.Member.Accessor.Setter.Signature<G>
+							| V.Declaration.Member.Accessor.Setter.Signature.Abstract<G>
+							| V.Declaration.Member.Accessor.Setter.Signature.Abstract.Private<G>
+							| V.Declaration.Member.Accessor.Setter.Signature.Abstract.Protected<G>
+							| V.Declaration.Member.Accessor.Setter.Signature.Abstract.Public<G>
+							| V.Declaration.Member.Accessor.Setter.Signature.Private<G>
+							| V.Declaration.Member.Accessor.Setter.Signature.Protected<G>
+							| V.Declaration.Member.Accessor.Setter.Signature.Public<G>;
+					}
+					type Any<G extends GrammarMap> =
+						| V.Declaration.Member.Accessor.Setter<G>
+						| V.Declaration.Member.Accessor.Setter.Private<G>
+						| V.Declaration.Member.Accessor.Setter.Protected<G>
+						| V.Declaration.Member.Accessor.Setter.Public<G>
+						| V.Declaration.Member.Accessor.Setter.Signature<G>
+						| V.Declaration.Member.Accessor.Setter.Signature.Abstract<G>
+						| V.Declaration.Member.Accessor.Setter.Signature.Abstract.Private<G>
+						| V.Declaration.Member.Accessor.Setter.Signature.Abstract.Protected<G>
+						| V.Declaration.Member.Accessor.Setter.Signature.Abstract.Public<G>
+						| V.Declaration.Member.Accessor.Setter.Signature.Private<G>
+						| V.Declaration.Member.Accessor.Setter.Signature.Protected<G>
+						| V.Declaration.Member.Accessor.Setter.Signature.Public<G>;
+				}
+				type Any<G extends GrammarMap> =
+					| V.Declaration.Member.Accessor.Getter<G>
+					| V.Declaration.Member.Accessor.Getter.Private<G>
+					| V.Declaration.Member.Accessor.Getter.Protected<G>
+					| V.Declaration.Member.Accessor.Getter.Public<G>
+					| V.Declaration.Member.Accessor.Getter.Signature<G>
+					| V.Declaration.Member.Accessor.Getter.Signature.Abstract<G>
+					| V.Declaration.Member.Accessor.Getter.Signature.Abstract.Private<G>
+					| V.Declaration.Member.Accessor.Getter.Signature.Abstract.Protected<G>
+					| V.Declaration.Member.Accessor.Getter.Signature.Abstract.Public<G>
+					| V.Declaration.Member.Accessor.Getter.Signature.Private<G>
+					| V.Declaration.Member.Accessor.Getter.Signature.Protected<G>
+					| V.Declaration.Member.Accessor.Getter.Signature.Public<G>
+					| V.Declaration.Member.Accessor.Setter<G>
+					| V.Declaration.Member.Accessor.Setter.Private<G>
+					| V.Declaration.Member.Accessor.Setter.Protected<G>
+					| V.Declaration.Member.Accessor.Setter.Public<G>
+					| V.Declaration.Member.Accessor.Setter.Signature<G>
+					| V.Declaration.Member.Accessor.Setter.Signature.Abstract<G>
+					| V.Declaration.Member.Accessor.Setter.Signature.Abstract.Private<G>
+					| V.Declaration.Member.Accessor.Setter.Signature.Abstract.Protected<G>
+					| V.Declaration.Member.Accessor.Setter.Signature.Abstract.Public<G>
+					| V.Declaration.Member.Accessor.Setter.Signature.Private<G>
+					| V.Declaration.Member.Accessor.Setter.Signature.Protected<G>
+					| V.Declaration.Member.Accessor.Setter.Signature.Public<G>;
+			}
 			type AnyWithStatement<G extends GrammarMap> = executableClassBodies.Declaration.Member.AnyWithStatement<G>;
 			type Attribute<G extends GrammarMap> = gate.In<G, features.RustDeclarations, V.Attribute<G>>;
 			type Constant<G extends GrammarMap> = gate.In<G, features.Constants, V.Declaration.Constant.Any<G>>;
@@ -1672,32 +1950,6 @@ declare module './declaration.ts' {
 				>;
 			}
 			namespace Property {
-				interface Getter<
-					G extends GrammarMap,
-					K extends gate.Under<'declaration.member.property.getter'> = 'declaration.member.property.getter'
-				> extends accessors.Declaration.Member.Property.Getter<G, K> {}
-				namespace Getter {
-					interface Private<
-						G extends GrammarMap,
-						K extends gate.Under<'declaration.member.property.getter.private'> =
-							'declaration.member.property.getter.private'
-					> extends classVisibility.Declaration.Member.Property.Getter.Private<G, K> {}
-					interface Protected<
-						G extends GrammarMap,
-						K extends gate.Under<'declaration.member.property.getter.protected'> =
-							'declaration.member.property.getter.protected'
-					> extends classVisibility.Declaration.Member.Property.Getter.Protected<G, K> {}
-					interface Public<
-						G extends GrammarMap,
-						K extends gate.Under<'declaration.member.property.getter.public'> =
-							'declaration.member.property.getter.public'
-					> extends classVisibility.Declaration.Member.Property.Getter.Public<G, K> {}
-					type Any<G extends GrammarMap> =
-						| V.Declaration.Member.Property.Getter<G>
-						| V.Declaration.Member.Property.Getter.Private<G>
-						| V.Declaration.Member.Property.Getter.Protected<G>
-						| V.Declaration.Member.Property.Getter.Public<G>;
-				}
 				interface Private<
 					G extends GrammarMap,
 					K extends gate.Under<'declaration.member.property.private'> = 'declaration.member.property.private'
@@ -1710,32 +1962,6 @@ declare module './declaration.ts' {
 					G extends GrammarMap,
 					K extends gate.Under<'declaration.member.property.public'> = 'declaration.member.property.public'
 				> extends classVisibility.Declaration.Member.Property.Public<G, K> {}
-				interface Setter<
-					G extends GrammarMap,
-					K extends gate.Under<'declaration.member.property.setter'> = 'declaration.member.property.setter'
-				> extends accessors.Declaration.Member.Property.Setter<G, K> {}
-				namespace Setter {
-					interface Private<
-						G extends GrammarMap,
-						K extends gate.Under<'declaration.member.property.setter.private'> =
-							'declaration.member.property.setter.private'
-					> extends classVisibility.Declaration.Member.Property.Setter.Private<G, K> {}
-					interface Protected<
-						G extends GrammarMap,
-						K extends gate.Under<'declaration.member.property.setter.protected'> =
-							'declaration.member.property.setter.protected'
-					> extends classVisibility.Declaration.Member.Property.Setter.Protected<G, K> {}
-					interface Public<
-						G extends GrammarMap,
-						K extends gate.Under<'declaration.member.property.setter.public'> =
-							'declaration.member.property.setter.public'
-					> extends classVisibility.Declaration.Member.Property.Setter.Public<G, K> {}
-					type Any<G extends GrammarMap> =
-						| V.Declaration.Member.Property.Setter<G>
-						| V.Declaration.Member.Property.Setter.Private<G>
-						| V.Declaration.Member.Property.Setter.Protected<G>
-						| V.Declaration.Member.Property.Setter.Public<G>;
-				}
 				interface Signature<
 					G extends GrammarMap,
 					K extends gate.Under<'declaration.member.property.signature'> = 'declaration.member.property.signature'
@@ -1746,177 +1972,17 @@ declare module './declaration.ts' {
 						K extends gate.Under<'declaration.member.property.signature.abstract'> =
 							'declaration.member.property.signature.abstract'
 					> extends accessorSignatures.Declaration.Member.Property.Signature.Abstract<G, K> {}
-					namespace Abstract {
-						interface Getter<
-							G extends GrammarMap,
-							K extends gate.Under<'declaration.member.property.signature.abstract.getter'> =
-								'declaration.member.property.signature.abstract.getter'
-						> extends accessorSignatures.Declaration.Member.Property.Signature.Abstract.Getter<G, K> {}
-						namespace Getter {
-							interface Private<
-								G extends GrammarMap,
-								K extends gate.Under<'declaration.member.property.signature.abstract.getter.private'> =
-									'declaration.member.property.signature.abstract.getter.private'
-							> extends classVisibility.Declaration.Member.Property.Signature.Abstract.Getter.Private<G, K> {}
-							interface Protected<
-								G extends GrammarMap,
-								K extends gate.Under<'declaration.member.property.signature.abstract.getter.protected'> =
-									'declaration.member.property.signature.abstract.getter.protected'
-							> extends classVisibility.Declaration.Member.Property.Signature.Abstract.Getter.Protected<G, K> {}
-							interface Public<
-								G extends GrammarMap,
-								K extends gate.Under<'declaration.member.property.signature.abstract.getter.public'> =
-									'declaration.member.property.signature.abstract.getter.public'
-							> extends classVisibility.Declaration.Member.Property.Signature.Abstract.Getter.Public<G, K> {}
-							type Any<G extends GrammarMap> =
-								| V.Declaration.Member.Property.Signature.Abstract.Getter<G>
-								| V.Declaration.Member.Property.Signature.Abstract.Getter.Private<G>
-								| V.Declaration.Member.Property.Signature.Abstract.Getter.Protected<G>
-								| V.Declaration.Member.Property.Signature.Abstract.Getter.Public<G>;
-						}
-						interface Setter<
-							G extends GrammarMap,
-							K extends gate.Under<'declaration.member.property.signature.abstract.setter'> =
-								'declaration.member.property.signature.abstract.setter'
-						> extends accessorSignatures.Declaration.Member.Property.Signature.Abstract.Setter<G, K> {}
-						namespace Setter {
-							interface Private<
-								G extends GrammarMap,
-								K extends gate.Under<'declaration.member.property.signature.abstract.setter.private'> =
-									'declaration.member.property.signature.abstract.setter.private'
-							> extends classVisibility.Declaration.Member.Property.Signature.Abstract.Setter.Private<G, K> {}
-							interface Protected<
-								G extends GrammarMap,
-								K extends gate.Under<'declaration.member.property.signature.abstract.setter.protected'> =
-									'declaration.member.property.signature.abstract.setter.protected'
-							> extends classVisibility.Declaration.Member.Property.Signature.Abstract.Setter.Protected<G, K> {}
-							interface Public<
-								G extends GrammarMap,
-								K extends gate.Under<'declaration.member.property.signature.abstract.setter.public'> =
-									'declaration.member.property.signature.abstract.setter.public'
-							> extends classVisibility.Declaration.Member.Property.Signature.Abstract.Setter.Public<G, K> {}
-							type Any<G extends GrammarMap> =
-								| V.Declaration.Member.Property.Signature.Abstract.Setter<G>
-								| V.Declaration.Member.Property.Signature.Abstract.Setter.Private<G>
-								| V.Declaration.Member.Property.Signature.Abstract.Setter.Protected<G>
-								| V.Declaration.Member.Property.Signature.Abstract.Setter.Public<G>;
-						}
-						type Any<G extends GrammarMap> =
-							| V.Declaration.Member.Property.Signature.Abstract<G>
-							| V.Declaration.Member.Property.Signature.Abstract.Getter<G>
-							| V.Declaration.Member.Property.Signature.Abstract.Getter.Private<G>
-							| V.Declaration.Member.Property.Signature.Abstract.Getter.Protected<G>
-							| V.Declaration.Member.Property.Signature.Abstract.Getter.Public<G>
-							| V.Declaration.Member.Property.Signature.Abstract.Setter<G>
-							| V.Declaration.Member.Property.Signature.Abstract.Setter.Private<G>
-							| V.Declaration.Member.Property.Signature.Abstract.Setter.Protected<G>
-							| V.Declaration.Member.Property.Signature.Abstract.Setter.Public<G>;
-					}
-					interface Getter<
-						G extends GrammarMap,
-						K extends gate.Under<'declaration.member.property.signature.getter'> =
-							'declaration.member.property.signature.getter'
-					> extends accessorSignatures.Declaration.Member.Property.Signature.Getter<G, K> {}
-					namespace Getter {
-						interface Private<
-							G extends GrammarMap,
-							K extends gate.Under<'declaration.member.property.signature.getter.private'> =
-								'declaration.member.property.signature.getter.private'
-						> extends classVisibility.Declaration.Member.Property.Signature.Getter.Private<G, K> {}
-						interface Protected<
-							G extends GrammarMap,
-							K extends gate.Under<'declaration.member.property.signature.getter.protected'> =
-								'declaration.member.property.signature.getter.protected'
-						> extends classVisibility.Declaration.Member.Property.Signature.Getter.Protected<G, K> {}
-						interface Public<
-							G extends GrammarMap,
-							K extends gate.Under<'declaration.member.property.signature.getter.public'> =
-								'declaration.member.property.signature.getter.public'
-						> extends classVisibility.Declaration.Member.Property.Signature.Getter.Public<G, K> {}
-						type Any<G extends GrammarMap> =
-							| V.Declaration.Member.Property.Signature.Getter<G>
-							| V.Declaration.Member.Property.Signature.Getter.Private<G>
-							| V.Declaration.Member.Property.Signature.Getter.Protected<G>
-							| V.Declaration.Member.Property.Signature.Getter.Public<G>;
-					}
-					interface Setter<
-						G extends GrammarMap,
-						K extends gate.Under<'declaration.member.property.signature.setter'> =
-							'declaration.member.property.signature.setter'
-					> extends accessorSignatures.Declaration.Member.Property.Signature.Setter<G, K> {}
-					namespace Setter {
-						interface Private<
-							G extends GrammarMap,
-							K extends gate.Under<'declaration.member.property.signature.setter.private'> =
-								'declaration.member.property.signature.setter.private'
-						> extends classVisibility.Declaration.Member.Property.Signature.Setter.Private<G, K> {}
-						interface Protected<
-							G extends GrammarMap,
-							K extends gate.Under<'declaration.member.property.signature.setter.protected'> =
-								'declaration.member.property.signature.setter.protected'
-						> extends classVisibility.Declaration.Member.Property.Signature.Setter.Protected<G, K> {}
-						interface Public<
-							G extends GrammarMap,
-							K extends gate.Under<'declaration.member.property.signature.setter.public'> =
-								'declaration.member.property.signature.setter.public'
-						> extends classVisibility.Declaration.Member.Property.Signature.Setter.Public<G, K> {}
-						type Any<G extends GrammarMap> =
-							| V.Declaration.Member.Property.Signature.Setter<G>
-							| V.Declaration.Member.Property.Signature.Setter.Private<G>
-							| V.Declaration.Member.Property.Signature.Setter.Protected<G>
-							| V.Declaration.Member.Property.Signature.Setter.Public<G>;
-					}
 					type Any<G extends GrammarMap> =
 						| V.Declaration.Member.Property.Signature<G>
-						| V.Declaration.Member.Property.Signature.Abstract<G>
-						| V.Declaration.Member.Property.Signature.Abstract.Getter<G>
-						| V.Declaration.Member.Property.Signature.Abstract.Getter.Private<G>
-						| V.Declaration.Member.Property.Signature.Abstract.Getter.Protected<G>
-						| V.Declaration.Member.Property.Signature.Abstract.Getter.Public<G>
-						| V.Declaration.Member.Property.Signature.Abstract.Setter<G>
-						| V.Declaration.Member.Property.Signature.Abstract.Setter.Private<G>
-						| V.Declaration.Member.Property.Signature.Abstract.Setter.Protected<G>
-						| V.Declaration.Member.Property.Signature.Abstract.Setter.Public<G>
-						| V.Declaration.Member.Property.Signature.Getter<G>
-						| V.Declaration.Member.Property.Signature.Getter.Private<G>
-						| V.Declaration.Member.Property.Signature.Getter.Protected<G>
-						| V.Declaration.Member.Property.Signature.Getter.Public<G>
-						| V.Declaration.Member.Property.Signature.Setter<G>
-						| V.Declaration.Member.Property.Signature.Setter.Private<G>
-						| V.Declaration.Member.Property.Signature.Setter.Protected<G>
-						| V.Declaration.Member.Property.Signature.Setter.Public<G>;
+						| V.Declaration.Member.Property.Signature.Abstract<G>;
 				}
 				type Any<G extends GrammarMap> =
 					| V.Declaration.Member.Property<G>
-					| V.Declaration.Member.Property.Getter<G>
-					| V.Declaration.Member.Property.Getter.Private<G>
-					| V.Declaration.Member.Property.Getter.Protected<G>
-					| V.Declaration.Member.Property.Getter.Public<G>
 					| V.Declaration.Member.Property.Private<G>
 					| V.Declaration.Member.Property.Protected<G>
 					| V.Declaration.Member.Property.Public<G>
-					| V.Declaration.Member.Property.Setter<G>
-					| V.Declaration.Member.Property.Setter.Private<G>
-					| V.Declaration.Member.Property.Setter.Protected<G>
-					| V.Declaration.Member.Property.Setter.Public<G>
 					| V.Declaration.Member.Property.Signature<G>
-					| V.Declaration.Member.Property.Signature.Abstract<G>
-					| V.Declaration.Member.Property.Signature.Abstract.Getter<G>
-					| V.Declaration.Member.Property.Signature.Abstract.Getter.Private<G>
-					| V.Declaration.Member.Property.Signature.Abstract.Getter.Protected<G>
-					| V.Declaration.Member.Property.Signature.Abstract.Getter.Public<G>
-					| V.Declaration.Member.Property.Signature.Abstract.Setter<G>
-					| V.Declaration.Member.Property.Signature.Abstract.Setter.Private<G>
-					| V.Declaration.Member.Property.Signature.Abstract.Setter.Protected<G>
-					| V.Declaration.Member.Property.Signature.Abstract.Setter.Public<G>
-					| V.Declaration.Member.Property.Signature.Getter<G>
-					| V.Declaration.Member.Property.Signature.Getter.Private<G>
-					| V.Declaration.Member.Property.Signature.Getter.Protected<G>
-					| V.Declaration.Member.Property.Signature.Getter.Public<G>
-					| V.Declaration.Member.Property.Signature.Setter<G>
-					| V.Declaration.Member.Property.Signature.Setter.Private<G>
-					| V.Declaration.Member.Property.Signature.Setter.Protected<G>
-					| V.Declaration.Member.Property.Signature.Setter.Public<G>;
+					| V.Declaration.Member.Property.Signature.Abstract<G>;
 			}
 			interface Signature<
 				G extends GrammarMap,
@@ -1970,6 +2036,30 @@ declare module './declaration.ts' {
 			type Type<G extends GrammarMap> = gate.In<G, features.NestedTypes, V.Declaration.Type.Any<G>>;
 			type TypeAlias<G extends GrammarMap> = gate.In<G, features.AssociatedTypes, V.Declaration.Type.TypeAlias.Any<G>>;
 			type Any<G extends GrammarMap> =
+				| V.Declaration.Member.Accessor.Getter<G>
+				| V.Declaration.Member.Accessor.Getter.Private<G>
+				| V.Declaration.Member.Accessor.Getter.Protected<G>
+				| V.Declaration.Member.Accessor.Getter.Public<G>
+				| V.Declaration.Member.Accessor.Getter.Signature<G>
+				| V.Declaration.Member.Accessor.Getter.Signature.Abstract<G>
+				| V.Declaration.Member.Accessor.Getter.Signature.Abstract.Private<G>
+				| V.Declaration.Member.Accessor.Getter.Signature.Abstract.Protected<G>
+				| V.Declaration.Member.Accessor.Getter.Signature.Abstract.Public<G>
+				| V.Declaration.Member.Accessor.Getter.Signature.Private<G>
+				| V.Declaration.Member.Accessor.Getter.Signature.Protected<G>
+				| V.Declaration.Member.Accessor.Getter.Signature.Public<G>
+				| V.Declaration.Member.Accessor.Setter<G>
+				| V.Declaration.Member.Accessor.Setter.Private<G>
+				| V.Declaration.Member.Accessor.Setter.Protected<G>
+				| V.Declaration.Member.Accessor.Setter.Public<G>
+				| V.Declaration.Member.Accessor.Setter.Signature<G>
+				| V.Declaration.Member.Accessor.Setter.Signature.Abstract<G>
+				| V.Declaration.Member.Accessor.Setter.Signature.Abstract.Private<G>
+				| V.Declaration.Member.Accessor.Setter.Signature.Abstract.Protected<G>
+				| V.Declaration.Member.Accessor.Setter.Signature.Abstract.Public<G>
+				| V.Declaration.Member.Accessor.Setter.Signature.Private<G>
+				| V.Declaration.Member.Accessor.Setter.Signature.Protected<G>
+				| V.Declaration.Member.Accessor.Setter.Signature.Public<G>
 				| V.Declaration.Member.Attribute<G>
 				| V.Declaration.Member.Constant<G>
 				| V.Declaration.Member.Constructor<G>
@@ -2029,35 +2119,11 @@ declare module './declaration.ts' {
 				| V.Declaration.Member.Method.Signature.Public.Restricted<G>
 				| V.Declaration.Member.Method.Special<G>
 				| V.Declaration.Member.Property<G>
-				| V.Declaration.Member.Property.Getter<G>
-				| V.Declaration.Member.Property.Getter.Private<G>
-				| V.Declaration.Member.Property.Getter.Protected<G>
-				| V.Declaration.Member.Property.Getter.Public<G>
 				| V.Declaration.Member.Property.Private<G>
 				| V.Declaration.Member.Property.Protected<G>
 				| V.Declaration.Member.Property.Public<G>
-				| V.Declaration.Member.Property.Setter<G>
-				| V.Declaration.Member.Property.Setter.Private<G>
-				| V.Declaration.Member.Property.Setter.Protected<G>
-				| V.Declaration.Member.Property.Setter.Public<G>
 				| V.Declaration.Member.Property.Signature<G>
 				| V.Declaration.Member.Property.Signature.Abstract<G>
-				| V.Declaration.Member.Property.Signature.Abstract.Getter<G>
-				| V.Declaration.Member.Property.Signature.Abstract.Getter.Private<G>
-				| V.Declaration.Member.Property.Signature.Abstract.Getter.Protected<G>
-				| V.Declaration.Member.Property.Signature.Abstract.Getter.Public<G>
-				| V.Declaration.Member.Property.Signature.Abstract.Setter<G>
-				| V.Declaration.Member.Property.Signature.Abstract.Setter.Private<G>
-				| V.Declaration.Member.Property.Signature.Abstract.Setter.Protected<G>
-				| V.Declaration.Member.Property.Signature.Abstract.Setter.Public<G>
-				| V.Declaration.Member.Property.Signature.Getter<G>
-				| V.Declaration.Member.Property.Signature.Getter.Private<G>
-				| V.Declaration.Member.Property.Signature.Getter.Protected<G>
-				| V.Declaration.Member.Property.Signature.Getter.Public<G>
-				| V.Declaration.Member.Property.Signature.Setter<G>
-				| V.Declaration.Member.Property.Signature.Setter.Private<G>
-				| V.Declaration.Member.Property.Signature.Setter.Protected<G>
-				| V.Declaration.Member.Property.Signature.Setter.Public<G>
 				| V.Declaration.Member.Signature<G>
 				| V.Declaration.Member.Signature.Call<G>
 				| V.Declaration.Member.Signature.Construct<G>
@@ -2969,6 +3035,30 @@ declare module './declaration.ts' {
 			| V.Declaration.Macro.Brace<G>
 			| V.Declaration.Macro.Bracket<G>
 			| V.Declaration.Macro.Paren<G>
+			| V.Declaration.Member.Accessor.Getter<G>
+			| V.Declaration.Member.Accessor.Getter.Private<G>
+			| V.Declaration.Member.Accessor.Getter.Protected<G>
+			| V.Declaration.Member.Accessor.Getter.Public<G>
+			| V.Declaration.Member.Accessor.Getter.Signature<G>
+			| V.Declaration.Member.Accessor.Getter.Signature.Abstract<G>
+			| V.Declaration.Member.Accessor.Getter.Signature.Abstract.Private<G>
+			| V.Declaration.Member.Accessor.Getter.Signature.Abstract.Protected<G>
+			| V.Declaration.Member.Accessor.Getter.Signature.Abstract.Public<G>
+			| V.Declaration.Member.Accessor.Getter.Signature.Private<G>
+			| V.Declaration.Member.Accessor.Getter.Signature.Protected<G>
+			| V.Declaration.Member.Accessor.Getter.Signature.Public<G>
+			| V.Declaration.Member.Accessor.Setter<G>
+			| V.Declaration.Member.Accessor.Setter.Private<G>
+			| V.Declaration.Member.Accessor.Setter.Protected<G>
+			| V.Declaration.Member.Accessor.Setter.Public<G>
+			| V.Declaration.Member.Accessor.Setter.Signature<G>
+			| V.Declaration.Member.Accessor.Setter.Signature.Abstract<G>
+			| V.Declaration.Member.Accessor.Setter.Signature.Abstract.Private<G>
+			| V.Declaration.Member.Accessor.Setter.Signature.Abstract.Protected<G>
+			| V.Declaration.Member.Accessor.Setter.Signature.Abstract.Public<G>
+			| V.Declaration.Member.Accessor.Setter.Signature.Private<G>
+			| V.Declaration.Member.Accessor.Setter.Signature.Protected<G>
+			| V.Declaration.Member.Accessor.Setter.Signature.Public<G>
 			| V.Declaration.Member.Attribute<G>
 			| V.Declaration.Member.Constant<G>
 			| V.Declaration.Member.Constructor<G>
@@ -3028,35 +3118,11 @@ declare module './declaration.ts' {
 			| V.Declaration.Member.Method.Signature.Public.Restricted<G>
 			| V.Declaration.Member.Method.Special<G>
 			| V.Declaration.Member.Property<G>
-			| V.Declaration.Member.Property.Getter<G>
-			| V.Declaration.Member.Property.Getter.Private<G>
-			| V.Declaration.Member.Property.Getter.Protected<G>
-			| V.Declaration.Member.Property.Getter.Public<G>
 			| V.Declaration.Member.Property.Private<G>
 			| V.Declaration.Member.Property.Protected<G>
 			| V.Declaration.Member.Property.Public<G>
-			| V.Declaration.Member.Property.Setter<G>
-			| V.Declaration.Member.Property.Setter.Private<G>
-			| V.Declaration.Member.Property.Setter.Protected<G>
-			| V.Declaration.Member.Property.Setter.Public<G>
 			| V.Declaration.Member.Property.Signature<G>
 			| V.Declaration.Member.Property.Signature.Abstract<G>
-			| V.Declaration.Member.Property.Signature.Abstract.Getter<G>
-			| V.Declaration.Member.Property.Signature.Abstract.Getter.Private<G>
-			| V.Declaration.Member.Property.Signature.Abstract.Getter.Protected<G>
-			| V.Declaration.Member.Property.Signature.Abstract.Getter.Public<G>
-			| V.Declaration.Member.Property.Signature.Abstract.Setter<G>
-			| V.Declaration.Member.Property.Signature.Abstract.Setter.Private<G>
-			| V.Declaration.Member.Property.Signature.Abstract.Setter.Protected<G>
-			| V.Declaration.Member.Property.Signature.Abstract.Setter.Public<G>
-			| V.Declaration.Member.Property.Signature.Getter<G>
-			| V.Declaration.Member.Property.Signature.Getter.Private<G>
-			| V.Declaration.Member.Property.Signature.Getter.Protected<G>
-			| V.Declaration.Member.Property.Signature.Getter.Public<G>
-			| V.Declaration.Member.Property.Signature.Setter<G>
-			| V.Declaration.Member.Property.Signature.Setter.Private<G>
-			| V.Declaration.Member.Property.Signature.Setter.Protected<G>
-			| V.Declaration.Member.Property.Signature.Setter.Public<G>
 			| V.Declaration.Member.Signature<G>
 			| V.Declaration.Member.Signature.Call<G>
 			| V.Declaration.Member.Signature.Construct<G>
@@ -5987,6 +6053,126 @@ declare module './map.ts' {
 		readonly 'declaration.macro.brace': gate.In<G, features.SyntacticMetaprogramming, V.Declaration.Macro.Brace<G>>;
 		readonly 'declaration.macro.bracket': gate.In<G, features.SyntacticMetaprogramming, V.Declaration.Macro.Bracket<G>>;
 		readonly 'declaration.macro.paren': gate.In<G, features.SyntacticMetaprogramming, V.Declaration.Macro.Paren<G>>;
+		readonly 'declaration.member.accessor.getter': gate.In<
+			G,
+			features.Accessors,
+			V.Declaration.Member.Accessor.Getter<G>
+		>;
+		readonly 'declaration.member.accessor.getter.private': gate.In<
+			G,
+			features.ClassVisibility,
+			V.Declaration.Member.Accessor.Getter.Private<G>
+		>;
+		readonly 'declaration.member.accessor.getter.protected': gate.In<
+			G,
+			features.ClassVisibility,
+			V.Declaration.Member.Accessor.Getter.Protected<G>
+		>;
+		readonly 'declaration.member.accessor.getter.public': gate.In<
+			G,
+			features.ClassVisibility,
+			V.Declaration.Member.Accessor.Getter.Public<G>
+		>;
+		readonly 'declaration.member.accessor.getter.signature': gate.In<
+			G,
+			features.AccessorSignatures,
+			V.Declaration.Member.Accessor.Getter.Signature<G>
+		>;
+		readonly 'declaration.member.accessor.getter.signature.abstract': gate.In<
+			G,
+			features.AccessorSignatures,
+			V.Declaration.Member.Accessor.Getter.Signature.Abstract<G>
+		>;
+		readonly 'declaration.member.accessor.getter.signature.abstract.private': gate.In<
+			G,
+			features.ClassVisibility,
+			V.Declaration.Member.Accessor.Getter.Signature.Abstract.Private<G>
+		>;
+		readonly 'declaration.member.accessor.getter.signature.abstract.protected': gate.In<
+			G,
+			features.ClassVisibility,
+			V.Declaration.Member.Accessor.Getter.Signature.Abstract.Protected<G>
+		>;
+		readonly 'declaration.member.accessor.getter.signature.abstract.public': gate.In<
+			G,
+			features.ClassVisibility,
+			V.Declaration.Member.Accessor.Getter.Signature.Abstract.Public<G>
+		>;
+		readonly 'declaration.member.accessor.getter.signature.private': gate.In<
+			G,
+			features.ClassVisibility,
+			V.Declaration.Member.Accessor.Getter.Signature.Private<G>
+		>;
+		readonly 'declaration.member.accessor.getter.signature.protected': gate.In<
+			G,
+			features.ClassVisibility,
+			V.Declaration.Member.Accessor.Getter.Signature.Protected<G>
+		>;
+		readonly 'declaration.member.accessor.getter.signature.public': gate.In<
+			G,
+			features.ClassVisibility,
+			V.Declaration.Member.Accessor.Getter.Signature.Public<G>
+		>;
+		readonly 'declaration.member.accessor.setter': gate.In<
+			G,
+			features.Accessors,
+			V.Declaration.Member.Accessor.Setter<G>
+		>;
+		readonly 'declaration.member.accessor.setter.private': gate.In<
+			G,
+			features.ClassVisibility,
+			V.Declaration.Member.Accessor.Setter.Private<G>
+		>;
+		readonly 'declaration.member.accessor.setter.protected': gate.In<
+			G,
+			features.ClassVisibility,
+			V.Declaration.Member.Accessor.Setter.Protected<G>
+		>;
+		readonly 'declaration.member.accessor.setter.public': gate.In<
+			G,
+			features.ClassVisibility,
+			V.Declaration.Member.Accessor.Setter.Public<G>
+		>;
+		readonly 'declaration.member.accessor.setter.signature': gate.In<
+			G,
+			features.AccessorSignatures,
+			V.Declaration.Member.Accessor.Setter.Signature<G>
+		>;
+		readonly 'declaration.member.accessor.setter.signature.abstract': gate.In<
+			G,
+			features.AccessorSignatures,
+			V.Declaration.Member.Accessor.Setter.Signature.Abstract<G>
+		>;
+		readonly 'declaration.member.accessor.setter.signature.abstract.private': gate.In<
+			G,
+			features.ClassVisibility,
+			V.Declaration.Member.Accessor.Setter.Signature.Abstract.Private<G>
+		>;
+		readonly 'declaration.member.accessor.setter.signature.abstract.protected': gate.In<
+			G,
+			features.ClassVisibility,
+			V.Declaration.Member.Accessor.Setter.Signature.Abstract.Protected<G>
+		>;
+		readonly 'declaration.member.accessor.setter.signature.abstract.public': gate.In<
+			G,
+			features.ClassVisibility,
+			V.Declaration.Member.Accessor.Setter.Signature.Abstract.Public<G>
+		>;
+		readonly 'declaration.member.accessor.setter.signature.private': gate.In<
+			G,
+			features.ClassVisibility,
+			V.Declaration.Member.Accessor.Setter.Signature.Private<G>
+		>;
+		readonly 'declaration.member.accessor.setter.signature.protected': gate.In<
+			G,
+			features.ClassVisibility,
+			V.Declaration.Member.Accessor.Setter.Signature.Protected<G>
+		>;
+		readonly 'declaration.member.accessor.setter.signature.public': gate.In<
+			G,
+			features.ClassVisibility,
+			V.Declaration.Member.Accessor.Setter.Signature.Public<G>
+		>;
 		readonly 'declaration.member.constructor': gate.In<G, features.Classes, V.Declaration.Member.Constructor<G>>;
 		readonly 'declaration.member.constructor.compact': gate.In<
 			G,
@@ -6235,26 +6421,6 @@ declare module './map.ts' {
 			V.Declaration.Member.Method.Special<G>
 		>;
 		readonly 'declaration.member.property': gate.In<G, features.Accessors, V.Declaration.Member.Property<G>>;
-		readonly 'declaration.member.property.getter': gate.In<
-			G,
-			features.Accessors,
-			V.Declaration.Member.Property.Getter<G>
-		>;
-		readonly 'declaration.member.property.getter.private': gate.In<
-			G,
-			features.ClassVisibility,
-			V.Declaration.Member.Property.Getter.Private<G>
-		>;
-		readonly 'declaration.member.property.getter.protected': gate.In<
-			G,
-			features.ClassVisibility,
-			V.Declaration.Member.Property.Getter.Protected<G>
-		>;
-		readonly 'declaration.member.property.getter.public': gate.In<
-			G,
-			features.ClassVisibility,
-			V.Declaration.Member.Property.Getter.Public<G>
-		>;
 		readonly 'declaration.member.property.private': gate.In<
 			G,
 			features.ClassVisibility,
@@ -6270,26 +6436,6 @@ declare module './map.ts' {
 			features.ClassVisibility,
 			V.Declaration.Member.Property.Public<G>
 		>;
-		readonly 'declaration.member.property.setter': gate.In<
-			G,
-			features.Accessors,
-			V.Declaration.Member.Property.Setter<G>
-		>;
-		readonly 'declaration.member.property.setter.private': gate.In<
-			G,
-			features.ClassVisibility,
-			V.Declaration.Member.Property.Setter.Private<G>
-		>;
-		readonly 'declaration.member.property.setter.protected': gate.In<
-			G,
-			features.ClassVisibility,
-			V.Declaration.Member.Property.Setter.Protected<G>
-		>;
-		readonly 'declaration.member.property.setter.public': gate.In<
-			G,
-			features.ClassVisibility,
-			V.Declaration.Member.Property.Setter.Public<G>
-		>;
 		readonly 'declaration.member.property.signature': gate.In<
 			G,
 			features.AccessorSignatures,
@@ -6299,86 +6445,6 @@ declare module './map.ts' {
 			G,
 			features.AccessorSignatures,
 			V.Declaration.Member.Property.Signature.Abstract<G>
-		>;
-		readonly 'declaration.member.property.signature.abstract.getter': gate.In<
-			G,
-			features.AccessorSignatures,
-			V.Declaration.Member.Property.Signature.Abstract.Getter<G>
-		>;
-		readonly 'declaration.member.property.signature.abstract.getter.private': gate.In<
-			G,
-			features.ClassVisibility,
-			V.Declaration.Member.Property.Signature.Abstract.Getter.Private<G>
-		>;
-		readonly 'declaration.member.property.signature.abstract.getter.protected': gate.In<
-			G,
-			features.ClassVisibility,
-			V.Declaration.Member.Property.Signature.Abstract.Getter.Protected<G>
-		>;
-		readonly 'declaration.member.property.signature.abstract.getter.public': gate.In<
-			G,
-			features.ClassVisibility,
-			V.Declaration.Member.Property.Signature.Abstract.Getter.Public<G>
-		>;
-		readonly 'declaration.member.property.signature.abstract.setter': gate.In<
-			G,
-			features.AccessorSignatures,
-			V.Declaration.Member.Property.Signature.Abstract.Setter<G>
-		>;
-		readonly 'declaration.member.property.signature.abstract.setter.private': gate.In<
-			G,
-			features.ClassVisibility,
-			V.Declaration.Member.Property.Signature.Abstract.Setter.Private<G>
-		>;
-		readonly 'declaration.member.property.signature.abstract.setter.protected': gate.In<
-			G,
-			features.ClassVisibility,
-			V.Declaration.Member.Property.Signature.Abstract.Setter.Protected<G>
-		>;
-		readonly 'declaration.member.property.signature.abstract.setter.public': gate.In<
-			G,
-			features.ClassVisibility,
-			V.Declaration.Member.Property.Signature.Abstract.Setter.Public<G>
-		>;
-		readonly 'declaration.member.property.signature.getter': gate.In<
-			G,
-			features.AccessorSignatures,
-			V.Declaration.Member.Property.Signature.Getter<G>
-		>;
-		readonly 'declaration.member.property.signature.getter.private': gate.In<
-			G,
-			features.ClassVisibility,
-			V.Declaration.Member.Property.Signature.Getter.Private<G>
-		>;
-		readonly 'declaration.member.property.signature.getter.protected': gate.In<
-			G,
-			features.ClassVisibility,
-			V.Declaration.Member.Property.Signature.Getter.Protected<G>
-		>;
-		readonly 'declaration.member.property.signature.getter.public': gate.In<
-			G,
-			features.ClassVisibility,
-			V.Declaration.Member.Property.Signature.Getter.Public<G>
-		>;
-		readonly 'declaration.member.property.signature.setter': gate.In<
-			G,
-			features.AccessorSignatures,
-			V.Declaration.Member.Property.Signature.Setter<G>
-		>;
-		readonly 'declaration.member.property.signature.setter.private': gate.In<
-			G,
-			features.ClassVisibility,
-			V.Declaration.Member.Property.Signature.Setter.Private<G>
-		>;
-		readonly 'declaration.member.property.signature.setter.protected': gate.In<
-			G,
-			features.ClassVisibility,
-			V.Declaration.Member.Property.Signature.Setter.Protected<G>
-		>;
-		readonly 'declaration.member.property.signature.setter.public': gate.In<
-			G,
-			features.ClassVisibility,
-			V.Declaration.Member.Property.Signature.Setter.Public<G>
 		>;
 		readonly 'declaration.member.signature': gate.In<
 			G,
@@ -7539,6 +7605,150 @@ declare module './utils.ts' {
 			readonly unsafe: features.UnsafeCode;
 		};
 		readonly 'declaration.import.alias': { readonly ambient: features.AmbientDeclarations };
+		readonly 'declaration.member.accessor.getter': {
+			readonly computed: features.ComputedKeys;
+			readonly override: features.ExplicitOverrides;
+			readonly privateName: features.FieldEncapsulation;
+			readonly static: features.JavaScriptClasses;
+		};
+		readonly 'declaration.member.accessor.getter.private': {
+			readonly computed: features.ComputedKeys;
+			readonly override: features.ExplicitOverrides;
+			readonly privateName: features.FieldEncapsulation;
+			readonly static: features.JavaScriptClasses;
+		};
+		readonly 'declaration.member.accessor.getter.protected': {
+			readonly computed: features.ComputedKeys;
+			readonly override: features.ExplicitOverrides;
+			readonly privateName: features.FieldEncapsulation;
+			readonly static: features.JavaScriptClasses;
+		};
+		readonly 'declaration.member.accessor.getter.public': {
+			readonly computed: features.ComputedKeys;
+			readonly override: features.ExplicitOverrides;
+			readonly privateName: features.FieldEncapsulation;
+			readonly static: features.JavaScriptClasses;
+		};
+		readonly 'declaration.member.accessor.getter.signature': {
+			readonly computed: features.ComputedKeys;
+			readonly override: features.ExplicitOverrides;
+			readonly privateName: features.FieldEncapsulation;
+			readonly static: features.JavaScriptClasses;
+		};
+		readonly 'declaration.member.accessor.getter.signature.abstract': {
+			readonly computed: features.ComputedKeys;
+			readonly override: features.ExplicitOverrides;
+			readonly privateName: features.FieldEncapsulation;
+			readonly static: features.JavaScriptClasses;
+		};
+		readonly 'declaration.member.accessor.getter.signature.abstract.private': {
+			readonly computed: features.ComputedKeys;
+			readonly override: features.ExplicitOverrides;
+			readonly privateName: features.FieldEncapsulation;
+			readonly static: features.JavaScriptClasses;
+		};
+		readonly 'declaration.member.accessor.getter.signature.abstract.protected': {
+			readonly computed: features.ComputedKeys;
+			readonly override: features.ExplicitOverrides;
+			readonly privateName: features.FieldEncapsulation;
+			readonly static: features.JavaScriptClasses;
+		};
+		readonly 'declaration.member.accessor.getter.signature.abstract.public': {
+			readonly computed: features.ComputedKeys;
+			readonly override: features.ExplicitOverrides;
+			readonly privateName: features.FieldEncapsulation;
+			readonly static: features.JavaScriptClasses;
+		};
+		readonly 'declaration.member.accessor.getter.signature.private': {
+			readonly computed: features.ComputedKeys;
+			readonly override: features.ExplicitOverrides;
+			readonly privateName: features.FieldEncapsulation;
+			readonly static: features.JavaScriptClasses;
+		};
+		readonly 'declaration.member.accessor.getter.signature.protected': {
+			readonly computed: features.ComputedKeys;
+			readonly override: features.ExplicitOverrides;
+			readonly privateName: features.FieldEncapsulation;
+			readonly static: features.JavaScriptClasses;
+		};
+		readonly 'declaration.member.accessor.getter.signature.public': {
+			readonly computed: features.ComputedKeys;
+			readonly override: features.ExplicitOverrides;
+			readonly privateName: features.FieldEncapsulation;
+			readonly static: features.JavaScriptClasses;
+		};
+		readonly 'declaration.member.accessor.setter': {
+			readonly computed: features.ComputedKeys;
+			readonly override: features.ExplicitOverrides;
+			readonly privateName: features.FieldEncapsulation;
+			readonly static: features.JavaScriptClasses;
+		};
+		readonly 'declaration.member.accessor.setter.private': {
+			readonly computed: features.ComputedKeys;
+			readonly override: features.ExplicitOverrides;
+			readonly privateName: features.FieldEncapsulation;
+			readonly static: features.JavaScriptClasses;
+		};
+		readonly 'declaration.member.accessor.setter.protected': {
+			readonly computed: features.ComputedKeys;
+			readonly override: features.ExplicitOverrides;
+			readonly privateName: features.FieldEncapsulation;
+			readonly static: features.JavaScriptClasses;
+		};
+		readonly 'declaration.member.accessor.setter.public': {
+			readonly computed: features.ComputedKeys;
+			readonly override: features.ExplicitOverrides;
+			readonly privateName: features.FieldEncapsulation;
+			readonly static: features.JavaScriptClasses;
+		};
+		readonly 'declaration.member.accessor.setter.signature': {
+			readonly computed: features.ComputedKeys;
+			readonly override: features.ExplicitOverrides;
+			readonly privateName: features.FieldEncapsulation;
+			readonly static: features.JavaScriptClasses;
+		};
+		readonly 'declaration.member.accessor.setter.signature.abstract': {
+			readonly computed: features.ComputedKeys;
+			readonly override: features.ExplicitOverrides;
+			readonly privateName: features.FieldEncapsulation;
+			readonly static: features.JavaScriptClasses;
+		};
+		readonly 'declaration.member.accessor.setter.signature.abstract.private': {
+			readonly computed: features.ComputedKeys;
+			readonly override: features.ExplicitOverrides;
+			readonly privateName: features.FieldEncapsulation;
+			readonly static: features.JavaScriptClasses;
+		};
+		readonly 'declaration.member.accessor.setter.signature.abstract.protected': {
+			readonly computed: features.ComputedKeys;
+			readonly override: features.ExplicitOverrides;
+			readonly privateName: features.FieldEncapsulation;
+			readonly static: features.JavaScriptClasses;
+		};
+		readonly 'declaration.member.accessor.setter.signature.abstract.public': {
+			readonly computed: features.ComputedKeys;
+			readonly override: features.ExplicitOverrides;
+			readonly privateName: features.FieldEncapsulation;
+			readonly static: features.JavaScriptClasses;
+		};
+		readonly 'declaration.member.accessor.setter.signature.private': {
+			readonly computed: features.ComputedKeys;
+			readonly override: features.ExplicitOverrides;
+			readonly privateName: features.FieldEncapsulation;
+			readonly static: features.JavaScriptClasses;
+		};
+		readonly 'declaration.member.accessor.setter.signature.protected': {
+			readonly computed: features.ComputedKeys;
+			readonly override: features.ExplicitOverrides;
+			readonly privateName: features.FieldEncapsulation;
+			readonly static: features.JavaScriptClasses;
+		};
+		readonly 'declaration.member.accessor.setter.signature.public': {
+			readonly computed: features.ComputedKeys;
+			readonly override: features.ExplicitOverrides;
+			readonly privateName: features.FieldEncapsulation;
+			readonly static: features.JavaScriptClasses;
+		};
 		readonly 'declaration.member.constructor': { readonly async: features.AsyncContexts };
 		readonly 'declaration.member.constructor.compact': { readonly async: features.AsyncContexts };
 		readonly 'declaration.member.constructor.private': { readonly async: features.AsyncContexts };
@@ -8001,30 +8211,6 @@ declare module './utils.ts' {
 			readonly privateName: features.FieldEncapsulation;
 			readonly static: features.JavaScriptClasses;
 		};
-		readonly 'declaration.member.property.getter': {
-			readonly computed: features.ComputedKeys;
-			readonly override: features.ExplicitOverrides;
-			readonly privateName: features.FieldEncapsulation;
-			readonly static: features.JavaScriptClasses;
-		};
-		readonly 'declaration.member.property.getter.private': {
-			readonly computed: features.ComputedKeys;
-			readonly override: features.ExplicitOverrides;
-			readonly privateName: features.FieldEncapsulation;
-			readonly static: features.JavaScriptClasses;
-		};
-		readonly 'declaration.member.property.getter.protected': {
-			readonly computed: features.ComputedKeys;
-			readonly override: features.ExplicitOverrides;
-			readonly privateName: features.FieldEncapsulation;
-			readonly static: features.JavaScriptClasses;
-		};
-		readonly 'declaration.member.property.getter.public': {
-			readonly computed: features.ComputedKeys;
-			readonly override: features.ExplicitOverrides;
-			readonly privateName: features.FieldEncapsulation;
-			readonly static: features.JavaScriptClasses;
-		};
 		readonly 'declaration.member.property.private': {
 			readonly computed: features.ComputedKeys;
 			readonly override: features.ExplicitOverrides;
@@ -8043,30 +8229,6 @@ declare module './utils.ts' {
 			readonly privateName: features.FieldEncapsulation;
 			readonly static: features.JavaScriptClasses;
 		};
-		readonly 'declaration.member.property.setter': {
-			readonly computed: features.ComputedKeys;
-			readonly override: features.ExplicitOverrides;
-			readonly privateName: features.FieldEncapsulation;
-			readonly static: features.JavaScriptClasses;
-		};
-		readonly 'declaration.member.property.setter.private': {
-			readonly computed: features.ComputedKeys;
-			readonly override: features.ExplicitOverrides;
-			readonly privateName: features.FieldEncapsulation;
-			readonly static: features.JavaScriptClasses;
-		};
-		readonly 'declaration.member.property.setter.protected': {
-			readonly computed: features.ComputedKeys;
-			readonly override: features.ExplicitOverrides;
-			readonly privateName: features.FieldEncapsulation;
-			readonly static: features.JavaScriptClasses;
-		};
-		readonly 'declaration.member.property.setter.public': {
-			readonly computed: features.ComputedKeys;
-			readonly override: features.ExplicitOverrides;
-			readonly privateName: features.FieldEncapsulation;
-			readonly static: features.JavaScriptClasses;
-		};
 		readonly 'declaration.member.property.signature': {
 			readonly computed: features.ComputedKeys;
 			readonly override: features.ExplicitOverrides;
@@ -8074,102 +8236,6 @@ declare module './utils.ts' {
 			readonly static: features.JavaScriptClasses;
 		};
 		readonly 'declaration.member.property.signature.abstract': {
-			readonly computed: features.ComputedKeys;
-			readonly override: features.ExplicitOverrides;
-			readonly privateName: features.FieldEncapsulation;
-			readonly static: features.JavaScriptClasses;
-		};
-		readonly 'declaration.member.property.signature.abstract.getter': {
-			readonly computed: features.ComputedKeys;
-			readonly override: features.ExplicitOverrides;
-			readonly privateName: features.FieldEncapsulation;
-			readonly static: features.JavaScriptClasses;
-		};
-		readonly 'declaration.member.property.signature.abstract.getter.private': {
-			readonly computed: features.ComputedKeys;
-			readonly override: features.ExplicitOverrides;
-			readonly privateName: features.FieldEncapsulation;
-			readonly static: features.JavaScriptClasses;
-		};
-		readonly 'declaration.member.property.signature.abstract.getter.protected': {
-			readonly computed: features.ComputedKeys;
-			readonly override: features.ExplicitOverrides;
-			readonly privateName: features.FieldEncapsulation;
-			readonly static: features.JavaScriptClasses;
-		};
-		readonly 'declaration.member.property.signature.abstract.getter.public': {
-			readonly computed: features.ComputedKeys;
-			readonly override: features.ExplicitOverrides;
-			readonly privateName: features.FieldEncapsulation;
-			readonly static: features.JavaScriptClasses;
-		};
-		readonly 'declaration.member.property.signature.abstract.setter': {
-			readonly computed: features.ComputedKeys;
-			readonly override: features.ExplicitOverrides;
-			readonly privateName: features.FieldEncapsulation;
-			readonly static: features.JavaScriptClasses;
-		};
-		readonly 'declaration.member.property.signature.abstract.setter.private': {
-			readonly computed: features.ComputedKeys;
-			readonly override: features.ExplicitOverrides;
-			readonly privateName: features.FieldEncapsulation;
-			readonly static: features.JavaScriptClasses;
-		};
-		readonly 'declaration.member.property.signature.abstract.setter.protected': {
-			readonly computed: features.ComputedKeys;
-			readonly override: features.ExplicitOverrides;
-			readonly privateName: features.FieldEncapsulation;
-			readonly static: features.JavaScriptClasses;
-		};
-		readonly 'declaration.member.property.signature.abstract.setter.public': {
-			readonly computed: features.ComputedKeys;
-			readonly override: features.ExplicitOverrides;
-			readonly privateName: features.FieldEncapsulation;
-			readonly static: features.JavaScriptClasses;
-		};
-		readonly 'declaration.member.property.signature.getter': {
-			readonly computed: features.ComputedKeys;
-			readonly override: features.ExplicitOverrides;
-			readonly privateName: features.FieldEncapsulation;
-			readonly static: features.JavaScriptClasses;
-		};
-		readonly 'declaration.member.property.signature.getter.private': {
-			readonly computed: features.ComputedKeys;
-			readonly override: features.ExplicitOverrides;
-			readonly privateName: features.FieldEncapsulation;
-			readonly static: features.JavaScriptClasses;
-		};
-		readonly 'declaration.member.property.signature.getter.protected': {
-			readonly computed: features.ComputedKeys;
-			readonly override: features.ExplicitOverrides;
-			readonly privateName: features.FieldEncapsulation;
-			readonly static: features.JavaScriptClasses;
-		};
-		readonly 'declaration.member.property.signature.getter.public': {
-			readonly computed: features.ComputedKeys;
-			readonly override: features.ExplicitOverrides;
-			readonly privateName: features.FieldEncapsulation;
-			readonly static: features.JavaScriptClasses;
-		};
-		readonly 'declaration.member.property.signature.setter': {
-			readonly computed: features.ComputedKeys;
-			readonly override: features.ExplicitOverrides;
-			readonly privateName: features.FieldEncapsulation;
-			readonly static: features.JavaScriptClasses;
-		};
-		readonly 'declaration.member.property.signature.setter.private': {
-			readonly computed: features.ComputedKeys;
-			readonly override: features.ExplicitOverrides;
-			readonly privateName: features.FieldEncapsulation;
-			readonly static: features.JavaScriptClasses;
-		};
-		readonly 'declaration.member.property.signature.setter.protected': {
-			readonly computed: features.ComputedKeys;
-			readonly override: features.ExplicitOverrides;
-			readonly privateName: features.FieldEncapsulation;
-			readonly static: features.JavaScriptClasses;
-		};
-		readonly 'declaration.member.property.signature.setter.public': {
 			readonly computed: features.ComputedKeys;
 			readonly override: features.ExplicitOverrides;
 			readonly privateName: features.FieldEncapsulation;

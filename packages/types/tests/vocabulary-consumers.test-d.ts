@@ -65,11 +65,11 @@ type Composed = Contract<Accessors & BoundedQuantification & ScopedVisibility & 
 type Bare = Contract<{}>;
 type Targets = Contract<ForEachTargets>;
 
-// A getter is a property's accessor kind, which `accessors` owns: no slot holds `get`.
-export function getter(name: Declaration.Member.Property.Getter<Composed>['name']): Declaration.Member.Property.Getter<Composed> {
-	return { $path: 'declaration.member.property.getter', name, statements: [] };
+// A getter is an accessor kind, which `accessors` owns: no slot holds `get`.
+export function getter(name: Declaration.Member.Accessor.Getter<Composed>['name']): Declaration.Member.Accessor.Getter<Composed> {
+	return { $path: 'declaration.member.accessor.getter', name, statements: [] };
 }
-export function getterWithAccessor(name: Declaration.Member.Property.Getter<Composed>['name']): Declaration.Member.Property.Getter<Composed> {
+export function getterWithAccessor(name: Declaration.Member.Accessor.Getter<Composed>['name']): Declaration.Member.Accessor.Getter<Composed> {
 	return {
 		...getter(name),
 		// @ts-expect-error no slot holds the accessor kind

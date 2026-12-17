@@ -85524,6 +85524,30 @@ const expression_collection_list$240_elements = (value: expression_collection_li
 };
 type expression_collection_object$236_properties$Item =
 	| Text<TypeScriptMap, 'identifier'>
+	| BuildInput<TypeScriptMap, 'declaration.member.accessor.getter'>
+	| TailInput<TypeScriptMap, 'declaration.member.accessor.getter', 'getter'>
+	| TypeScriptMap['nodes']['declaration.member.accessor.getter']
+	| BuildInput<TypeScriptMap, 'declaration.member.accessor.getter.private'>
+	| TailInput<TypeScriptMap, 'declaration.member.accessor.getter.private', 'getter.private'>
+	| TypeScriptMap['nodes']['declaration.member.accessor.getter.private']
+	| BuildInput<TypeScriptMap, 'declaration.member.accessor.getter.protected'>
+	| TailInput<TypeScriptMap, 'declaration.member.accessor.getter.protected', 'getter.protected'>
+	| TypeScriptMap['nodes']['declaration.member.accessor.getter.protected']
+	| BuildInput<TypeScriptMap, 'declaration.member.accessor.getter.public'>
+	| TailInput<TypeScriptMap, 'declaration.member.accessor.getter.public', 'getter.public'>
+	| TypeScriptMap['nodes']['declaration.member.accessor.getter.public']
+	| BuildInput<TypeScriptMap, 'declaration.member.accessor.setter'>
+	| TailInput<TypeScriptMap, 'declaration.member.accessor.setter', 'setter'>
+	| TypeScriptMap['nodes']['declaration.member.accessor.setter']
+	| BuildInput<TypeScriptMap, 'declaration.member.accessor.setter.private'>
+	| TailInput<TypeScriptMap, 'declaration.member.accessor.setter.private', 'setter.private'>
+	| TypeScriptMap['nodes']['declaration.member.accessor.setter.private']
+	| BuildInput<TypeScriptMap, 'declaration.member.accessor.setter.protected'>
+	| TailInput<TypeScriptMap, 'declaration.member.accessor.setter.protected', 'setter.protected'>
+	| TypeScriptMap['nodes']['declaration.member.accessor.setter.protected']
+	| BuildInput<TypeScriptMap, 'declaration.member.accessor.setter.public'>
+	| TailInput<TypeScriptMap, 'declaration.member.accessor.setter.public', 'setter.public'>
+	| TypeScriptMap['nodes']['declaration.member.accessor.setter.public']
 	| BuildInput<TypeScriptMap, 'declaration.member.method'>
 	| TailInput<TypeScriptMap, 'declaration.member.method', 'method'>
 	| TypeScriptMap['nodes']['declaration.member.method']
@@ -85536,30 +85560,6 @@ type expression_collection_object$236_properties$Item =
 	| BuildInput<TypeScriptMap, 'declaration.member.method.public'>
 	| TailInput<TypeScriptMap, 'declaration.member.method.public', 'method.public'>
 	| TypeScriptMap['nodes']['declaration.member.method.public']
-	| BuildInput<TypeScriptMap, 'declaration.member.property.getter'>
-	| TailInput<TypeScriptMap, 'declaration.member.property.getter', 'getter'>
-	| TypeScriptMap['nodes']['declaration.member.property.getter']
-	| BuildInput<TypeScriptMap, 'declaration.member.property.getter.private'>
-	| TailInput<TypeScriptMap, 'declaration.member.property.getter.private', 'getter.private'>
-	| TypeScriptMap['nodes']['declaration.member.property.getter.private']
-	| BuildInput<TypeScriptMap, 'declaration.member.property.getter.protected'>
-	| TailInput<TypeScriptMap, 'declaration.member.property.getter.protected', 'getter.protected'>
-	| TypeScriptMap['nodes']['declaration.member.property.getter.protected']
-	| BuildInput<TypeScriptMap, 'declaration.member.property.getter.public'>
-	| TailInput<TypeScriptMap, 'declaration.member.property.getter.public', 'getter.public'>
-	| TypeScriptMap['nodes']['declaration.member.property.getter.public']
-	| BuildInput<TypeScriptMap, 'declaration.member.property.setter'>
-	| TailInput<TypeScriptMap, 'declaration.member.property.setter', 'setter'>
-	| TypeScriptMap['nodes']['declaration.member.property.setter']
-	| BuildInput<TypeScriptMap, 'declaration.member.property.setter.private'>
-	| TailInput<TypeScriptMap, 'declaration.member.property.setter.private', 'setter.private'>
-	| TypeScriptMap['nodes']['declaration.member.property.setter.private']
-	| BuildInput<TypeScriptMap, 'declaration.member.property.setter.protected'>
-	| TailInput<TypeScriptMap, 'declaration.member.property.setter.protected', 'setter.protected'>
-	| TypeScriptMap['nodes']['declaration.member.property.setter.protected']
-	| BuildInput<TypeScriptMap, 'declaration.member.property.setter.public'>
-	| TailInput<TypeScriptMap, 'declaration.member.property.setter.public', 'setter.public'>
-	| TypeScriptMap['nodes']['declaration.member.property.setter.public']
 	| BuildInput<TypeScriptMap, 'element.pair'>
 	| TailInput<TypeScriptMap, 'element.pair', 'pair'>
 	| TypeScriptMap['nodes']['element.pair']
@@ -85587,6 +85587,30 @@ const expression_collection_object$236_properties = (value: expression_collectio
 		return unseated('expression.collection.object.properties', value);
 	}
 	switch (value.$path) {
+		case 'getter':
+		case 'declaration.member.accessor.getter':
+			return unbuilt('expression.collection.object.properties', value);
+		case 'getter.private':
+		case 'declaration.member.accessor.getter.private':
+			return unbuilt('expression.collection.object.properties', value);
+		case 'getter.protected':
+		case 'declaration.member.accessor.getter.protected':
+			return unbuilt('expression.collection.object.properties', value);
+		case 'getter.public':
+		case 'declaration.member.accessor.getter.public':
+			return unbuilt('expression.collection.object.properties', value);
+		case 'setter':
+		case 'declaration.member.accessor.setter':
+			return unbuilt('expression.collection.object.properties', value);
+		case 'setter.private':
+		case 'declaration.member.accessor.setter.private':
+			return unbuilt('expression.collection.object.properties', value);
+		case 'setter.protected':
+		case 'declaration.member.accessor.setter.protected':
+			return unbuilt('expression.collection.object.properties', value);
+		case 'setter.public':
+		case 'declaration.member.accessor.setter.public':
+			return unbuilt('expression.collection.object.properties', value);
 		case 'method':
 		case 'declaration.member.method':
 			return unbuilt('expression.collection.object.properties', value);
@@ -85598,30 +85622,6 @@ const expression_collection_object$236_properties = (value: expression_collectio
 			return unbuilt('expression.collection.object.properties', value);
 		case 'method.public':
 		case 'declaration.member.method.public':
-			return unbuilt('expression.collection.object.properties', value);
-		case 'getter':
-		case 'declaration.member.property.getter':
-			return unbuilt('expression.collection.object.properties', value);
-		case 'getter.private':
-		case 'declaration.member.property.getter.private':
-			return unbuilt('expression.collection.object.properties', value);
-		case 'getter.protected':
-		case 'declaration.member.property.getter.protected':
-			return unbuilt('expression.collection.object.properties', value);
-		case 'getter.public':
-		case 'declaration.member.property.getter.public':
-			return unbuilt('expression.collection.object.properties', value);
-		case 'setter':
-		case 'declaration.member.property.setter':
-			return unbuilt('expression.collection.object.properties', value);
-		case 'setter.private':
-		case 'declaration.member.property.setter.private':
-			return unbuilt('expression.collection.object.properties', value);
-		case 'setter.protected':
-		case 'declaration.member.property.setter.protected':
-			return unbuilt('expression.collection.object.properties', value);
-		case 'setter.public':
-		case 'declaration.member.property.setter.public':
 			return unbuilt('expression.collection.object.properties', value);
 		case 'pair':
 		case 'element.pair':
@@ -127809,6 +127809,30 @@ const type_object$357_closing = (value: type_object$357_closing$Item) => {
 	throw new Error('type.object.closing takes no structure');
 };
 type type_object$357_members$item$Item =
+	| BuildInput<TypeScriptMap, 'declaration.member.accessor.getter.signature'>
+	| TailInput<TypeScriptMap, 'declaration.member.accessor.getter.signature', 'getter.signature'>
+	| TypeScriptMap['nodes']['declaration.member.accessor.getter.signature']
+	| BuildInput<TypeScriptMap, 'declaration.member.accessor.getter.signature.private'>
+	| TailInput<TypeScriptMap, 'declaration.member.accessor.getter.signature.private', 'getter.signature.private'>
+	| TypeScriptMap['nodes']['declaration.member.accessor.getter.signature.private']
+	| BuildInput<TypeScriptMap, 'declaration.member.accessor.getter.signature.protected'>
+	| TailInput<TypeScriptMap, 'declaration.member.accessor.getter.signature.protected', 'getter.signature.protected'>
+	| TypeScriptMap['nodes']['declaration.member.accessor.getter.signature.protected']
+	| BuildInput<TypeScriptMap, 'declaration.member.accessor.getter.signature.public'>
+	| TailInput<TypeScriptMap, 'declaration.member.accessor.getter.signature.public', 'getter.signature.public'>
+	| TypeScriptMap['nodes']['declaration.member.accessor.getter.signature.public']
+	| BuildInput<TypeScriptMap, 'declaration.member.accessor.setter.signature'>
+	| TailInput<TypeScriptMap, 'declaration.member.accessor.setter.signature', 'setter.signature'>
+	| TypeScriptMap['nodes']['declaration.member.accessor.setter.signature']
+	| BuildInput<TypeScriptMap, 'declaration.member.accessor.setter.signature.private'>
+	| TailInput<TypeScriptMap, 'declaration.member.accessor.setter.signature.private', 'setter.signature.private'>
+	| TypeScriptMap['nodes']['declaration.member.accessor.setter.signature.private']
+	| BuildInput<TypeScriptMap, 'declaration.member.accessor.setter.signature.protected'>
+	| TailInput<TypeScriptMap, 'declaration.member.accessor.setter.signature.protected', 'setter.signature.protected'>
+	| TypeScriptMap['nodes']['declaration.member.accessor.setter.signature.protected']
+	| BuildInput<TypeScriptMap, 'declaration.member.accessor.setter.signature.public'>
+	| TailInput<TypeScriptMap, 'declaration.member.accessor.setter.signature.public', 'setter.signature.public'>
+	| TypeScriptMap['nodes']['declaration.member.accessor.setter.signature.public']
 	| BuildInput<TypeScriptMap, 'declaration.member.field.signature'>
 	| TailInput<TypeScriptMap, 'declaration.member.field.signature', 'field.signature'>
 	| TypeScriptMap['nodes']['declaration.member.field.signature']
@@ -127833,30 +127857,6 @@ type type_object$357_members$item$Item =
 	| BuildInput<TypeScriptMap, 'declaration.member.method.signature.public'>
 	| TailInput<TypeScriptMap, 'declaration.member.method.signature.public', 'method.signature.public'>
 	| TypeScriptMap['nodes']['declaration.member.method.signature.public']
-	| BuildInput<TypeScriptMap, 'declaration.member.property.signature.getter'>
-	| TailInput<TypeScriptMap, 'declaration.member.property.signature.getter', 'getter'>
-	| TypeScriptMap['nodes']['declaration.member.property.signature.getter']
-	| BuildInput<TypeScriptMap, 'declaration.member.property.signature.getter.private'>
-	| TailInput<TypeScriptMap, 'declaration.member.property.signature.getter.private', 'getter.private'>
-	| TypeScriptMap['nodes']['declaration.member.property.signature.getter.private']
-	| BuildInput<TypeScriptMap, 'declaration.member.property.signature.getter.protected'>
-	| TailInput<TypeScriptMap, 'declaration.member.property.signature.getter.protected', 'getter.protected'>
-	| TypeScriptMap['nodes']['declaration.member.property.signature.getter.protected']
-	| BuildInput<TypeScriptMap, 'declaration.member.property.signature.getter.public'>
-	| TailInput<TypeScriptMap, 'declaration.member.property.signature.getter.public', 'getter.public'>
-	| TypeScriptMap['nodes']['declaration.member.property.signature.getter.public']
-	| BuildInput<TypeScriptMap, 'declaration.member.property.signature.setter'>
-	| TailInput<TypeScriptMap, 'declaration.member.property.signature.setter', 'setter'>
-	| TypeScriptMap['nodes']['declaration.member.property.signature.setter']
-	| BuildInput<TypeScriptMap, 'declaration.member.property.signature.setter.private'>
-	| TailInput<TypeScriptMap, 'declaration.member.property.signature.setter.private', 'setter.private'>
-	| TypeScriptMap['nodes']['declaration.member.property.signature.setter.private']
-	| BuildInput<TypeScriptMap, 'declaration.member.property.signature.setter.protected'>
-	| TailInput<TypeScriptMap, 'declaration.member.property.signature.setter.protected', 'setter.protected'>
-	| TypeScriptMap['nodes']['declaration.member.property.signature.setter.protected']
-	| BuildInput<TypeScriptMap, 'declaration.member.property.signature.setter.public'>
-	| TailInput<TypeScriptMap, 'declaration.member.property.signature.setter.public', 'setter.public'>
-	| TypeScriptMap['nodes']['declaration.member.property.signature.setter.public']
 	| BuildInput<TypeScriptMap, 'declaration.member.signature.call'>
 	| TailInput<TypeScriptMap, 'declaration.member.signature.call', 'call'>
 	| TypeScriptMap['nodes']['declaration.member.signature.call']
@@ -127887,6 +127887,30 @@ const type_object$357_members$item = (value: type_object$357_members$item$Item) 
 		return unseated('type.object.members', value);
 	}
 	switch (value.$path) {
+		case 'getter.signature':
+		case 'declaration.member.accessor.getter.signature':
+			return unbuilt('type.object.members', value);
+		case 'getter.signature.private':
+		case 'declaration.member.accessor.getter.signature.private':
+			return unbuilt('type.object.members', value);
+		case 'getter.signature.protected':
+		case 'declaration.member.accessor.getter.signature.protected':
+			return unbuilt('type.object.members', value);
+		case 'getter.signature.public':
+		case 'declaration.member.accessor.getter.signature.public':
+			return unbuilt('type.object.members', value);
+		case 'setter.signature':
+		case 'declaration.member.accessor.setter.signature':
+			return unbuilt('type.object.members', value);
+		case 'setter.signature.private':
+		case 'declaration.member.accessor.setter.signature.private':
+			return unbuilt('type.object.members', value);
+		case 'setter.signature.protected':
+		case 'declaration.member.accessor.setter.signature.protected':
+			return unbuilt('type.object.members', value);
+		case 'setter.signature.public':
+		case 'declaration.member.accessor.setter.signature.public':
+			return unbuilt('type.object.members', value);
 		case 'field.signature':
 		case 'declaration.member.field.signature':
 			return unbuilt('type.object.members', value);
@@ -127910,30 +127934,6 @@ const type_object$357_members$item = (value: type_object$357_members$item$Item) 
 			return unbuilt('type.object.members', value);
 		case 'method.signature.public':
 		case 'declaration.member.method.signature.public':
-			return unbuilt('type.object.members', value);
-		case 'getter':
-		case 'declaration.member.property.signature.getter':
-			return unbuilt('type.object.members', value);
-		case 'getter.private':
-		case 'declaration.member.property.signature.getter.private':
-			return unbuilt('type.object.members', value);
-		case 'getter.protected':
-		case 'declaration.member.property.signature.getter.protected':
-			return unbuilt('type.object.members', value);
-		case 'getter.public':
-		case 'declaration.member.property.signature.getter.public':
-			return unbuilt('type.object.members', value);
-		case 'setter':
-		case 'declaration.member.property.signature.setter':
-			return unbuilt('type.object.members', value);
-		case 'setter.private':
-		case 'declaration.member.property.signature.setter.private':
-			return unbuilt('type.object.members', value);
-		case 'setter.protected':
-		case 'declaration.member.property.signature.setter.protected':
-			return unbuilt('type.object.members', value);
-		case 'setter.public':
-		case 'declaration.member.property.signature.setter.public':
 			return unbuilt('type.object.members', value);
 		case 'call':
 		case 'declaration.member.signature.call':

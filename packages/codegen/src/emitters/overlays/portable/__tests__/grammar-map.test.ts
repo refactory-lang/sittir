@@ -153,7 +153,7 @@ describe('emitGrammarMap, python', () => {
 		expect(nodes).toContain('\t\treadonly "identifier": TSKindId.Identifier;');
 		expect(nodes).toContain('\t\treadonly "identifier.qualified": TSKindId.DottedName | TSKindId.MemberType;');
 		const flags = map.slice(map.indexOf('\treadonly modifiers: {\n'), map.indexOf('\n\t};\n}', map.indexOf('\treadonly modifiers: {\n')));
-		expect(flags).toContain('\t\treadonly "declaration.member.property.getter": "async" | "override";');
+		expect(flags).toContain('\t\treadonly "declaration.member.accessor.getter": "async" | "override";');
 		expect(flags).toContain('\t\treadonly "declaration.constant": never;');
 	});
 

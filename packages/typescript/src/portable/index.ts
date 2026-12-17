@@ -134,6 +134,77 @@ export interface PortableIds {
 		| TSKindId.PropertySignature
 		| TSKindId.PublicFieldDefinitionAccessor
 		| TSKindId.PublicFieldDefinitionPlain;
+	'declaration.member.accessor':
+		| TSKindId.AbstractMethodSignatureGetter
+		| TSKindId.AbstractMethodSignatureSetter
+		| TSKindId.MethodDefinitionGetter
+		| TSKindId.MethodDefinitionSetter
+		| TSKindId.MethodSignatureGetter
+		| TSKindId.MethodSignatureSetter;
+	'declaration.member.accessor.getter':
+		| TSKindId.AbstractMethodSignatureGetter
+		| TSKindId.MethodDefinitionGetter
+		| TSKindId.MethodSignatureGetter;
+	'declaration.member.accessor.getter.private':
+		| TSKindId.AbstractMethodSignatureGetter
+		| TSKindId.MethodDefinitionGetter
+		| TSKindId.MethodSignatureGetter;
+	'declaration.member.accessor.getter.protected':
+		| TSKindId.AbstractMethodSignatureGetter
+		| TSKindId.MethodDefinitionGetter
+		| TSKindId.MethodSignatureGetter;
+	'declaration.member.accessor.getter.public':
+		| TSKindId.AbstractMethodSignatureGetter
+		| TSKindId.MethodDefinitionGetter
+		| TSKindId.MethodSignatureGetter;
+	'declaration.member.accessor.getter.signature':
+		| TSKindId.AbstractMethodSignatureGetter
+		| TSKindId.MethodSignatureGetter;
+	'declaration.member.accessor.getter.signature.abstract': TSKindId.AbstractMethodSignatureGetter;
+	'declaration.member.accessor.getter.signature.abstract.private': TSKindId.AbstractMethodSignatureGetter;
+	'declaration.member.accessor.getter.signature.abstract.protected': TSKindId.AbstractMethodSignatureGetter;
+	'declaration.member.accessor.getter.signature.abstract.public': TSKindId.AbstractMethodSignatureGetter;
+	'declaration.member.accessor.getter.signature.private':
+		| TSKindId.AbstractMethodSignatureGetter
+		| TSKindId.MethodSignatureGetter;
+	'declaration.member.accessor.getter.signature.protected':
+		| TSKindId.AbstractMethodSignatureGetter
+		| TSKindId.MethodSignatureGetter;
+	'declaration.member.accessor.getter.signature.public':
+		| TSKindId.AbstractMethodSignatureGetter
+		| TSKindId.MethodSignatureGetter;
+	'declaration.member.accessor.setter':
+		| TSKindId.AbstractMethodSignatureSetter
+		| TSKindId.MethodDefinitionSetter
+		| TSKindId.MethodSignatureSetter;
+	'declaration.member.accessor.setter.private':
+		| TSKindId.AbstractMethodSignatureSetter
+		| TSKindId.MethodDefinitionSetter
+		| TSKindId.MethodSignatureSetter;
+	'declaration.member.accessor.setter.protected':
+		| TSKindId.AbstractMethodSignatureSetter
+		| TSKindId.MethodDefinitionSetter
+		| TSKindId.MethodSignatureSetter;
+	'declaration.member.accessor.setter.public':
+		| TSKindId.AbstractMethodSignatureSetter
+		| TSKindId.MethodDefinitionSetter
+		| TSKindId.MethodSignatureSetter;
+	'declaration.member.accessor.setter.signature':
+		| TSKindId.AbstractMethodSignatureSetter
+		| TSKindId.MethodSignatureSetter;
+	'declaration.member.accessor.setter.signature.abstract': TSKindId.AbstractMethodSignatureSetter;
+	'declaration.member.accessor.setter.signature.abstract.private': TSKindId.AbstractMethodSignatureSetter;
+	'declaration.member.accessor.setter.signature.abstract.protected': TSKindId.AbstractMethodSignatureSetter;
+	'declaration.member.accessor.setter.signature.abstract.public': TSKindId.AbstractMethodSignatureSetter;
+	'declaration.member.accessor.setter.signature.private':
+		| TSKindId.AbstractMethodSignatureSetter
+		| TSKindId.MethodSignatureSetter;
+	'declaration.member.accessor.setter.signature.protected':
+		| TSKindId.AbstractMethodSignatureSetter
+		| TSKindId.MethodSignatureSetter;
+	'declaration.member.accessor.setter.signature.public':
+		| TSKindId.AbstractMethodSignatureSetter
+		| TSKindId.MethodSignatureSetter;
 	'declaration.member.constructor': TSKindId.ConstructorDeclaration;
 	'declaration.member.constructor.private': TSKindId.ConstructorDeclaration;
 	'declaration.member.constructor.protected': TSKindId.ConstructorDeclaration;
@@ -175,112 +246,12 @@ export interface PortableIds {
 		| TSKindId.AbstractMethodSignaturePlain
 		| TSKindId.MethodSignaturePlain;
 	'declaration.member.method.signature.public': TSKindId.AbstractMethodSignaturePlain | TSKindId.MethodSignaturePlain;
-	'declaration.member.property':
-		| TSKindId.AbstractMethodSignatureGetter
-		| TSKindId.AbstractMethodSignatureSetter
-		| TSKindId.MethodDefinitionGetter
-		| TSKindId.MethodDefinitionSetter
-		| TSKindId.MethodSignatureGetter
-		| TSKindId.MethodSignatureSetter
-		| TSKindId.PublicFieldDefinitionAccessor;
-	'declaration.member.property.getter':
-		| TSKindId.AbstractMethodSignatureGetter
-		| TSKindId.MethodDefinitionGetter
-		| TSKindId.MethodSignatureGetter;
-	'declaration.member.property.getter.private':
-		| TSKindId.AbstractMethodSignatureGetter
-		| TSKindId.MethodDefinitionGetter
-		| TSKindId.MethodSignatureGetter;
-	'declaration.member.property.getter.protected':
-		| TSKindId.AbstractMethodSignatureGetter
-		| TSKindId.MethodDefinitionGetter
-		| TSKindId.MethodSignatureGetter;
-	'declaration.member.property.getter.public':
-		| TSKindId.AbstractMethodSignatureGetter
-		| TSKindId.MethodDefinitionGetter
-		| TSKindId.MethodSignatureGetter;
-	'declaration.member.property.private':
-		| TSKindId.AbstractMethodSignatureGetter
-		| TSKindId.AbstractMethodSignatureSetter
-		| TSKindId.MethodDefinitionGetter
-		| TSKindId.MethodDefinitionSetter
-		| TSKindId.MethodSignatureGetter
-		| TSKindId.MethodSignatureSetter
-		| TSKindId.PublicFieldDefinitionAccessor;
-	'declaration.member.property.protected':
-		| TSKindId.AbstractMethodSignatureGetter
-		| TSKindId.AbstractMethodSignatureSetter
-		| TSKindId.MethodDefinitionGetter
-		| TSKindId.MethodDefinitionSetter
-		| TSKindId.MethodSignatureGetter
-		| TSKindId.MethodSignatureSetter
-		| TSKindId.PublicFieldDefinitionAccessor;
-	'declaration.member.property.public':
-		| TSKindId.AbstractMethodSignatureGetter
-		| TSKindId.AbstractMethodSignatureSetter
-		| TSKindId.MethodDefinitionGetter
-		| TSKindId.MethodDefinitionSetter
-		| TSKindId.MethodSignatureGetter
-		| TSKindId.MethodSignatureSetter
-		| TSKindId.PublicFieldDefinitionAccessor;
-	'declaration.member.property.setter':
-		| TSKindId.AbstractMethodSignatureSetter
-		| TSKindId.MethodDefinitionSetter
-		| TSKindId.MethodSignatureSetter;
-	'declaration.member.property.setter.private':
-		| TSKindId.AbstractMethodSignatureSetter
-		| TSKindId.MethodDefinitionSetter
-		| TSKindId.MethodSignatureSetter;
-	'declaration.member.property.setter.protected':
-		| TSKindId.AbstractMethodSignatureSetter
-		| TSKindId.MethodDefinitionSetter
-		| TSKindId.MethodSignatureSetter;
-	'declaration.member.property.setter.public':
-		| TSKindId.AbstractMethodSignatureSetter
-		| TSKindId.MethodDefinitionSetter
-		| TSKindId.MethodSignatureSetter;
-	'declaration.member.property.signature':
-		| TSKindId.AbstractMethodSignatureGetter
-		| TSKindId.AbstractMethodSignatureSetter
-		| TSKindId.MethodSignatureGetter
-		| TSKindId.MethodSignatureSetter
-		| TSKindId.PublicFieldDefinitionAccessor;
-	'declaration.member.property.signature.abstract':
-		| TSKindId.AbstractMethodSignatureGetter
-		| TSKindId.AbstractMethodSignatureSetter
-		| TSKindId.PublicFieldDefinitionAccessor;
-	'declaration.member.property.signature.abstract.getter': TSKindId.AbstractMethodSignatureGetter;
-	'declaration.member.property.signature.abstract.getter.private': TSKindId.AbstractMethodSignatureGetter;
-	'declaration.member.property.signature.abstract.getter.protected': TSKindId.AbstractMethodSignatureGetter;
-	'declaration.member.property.signature.abstract.getter.public': TSKindId.AbstractMethodSignatureGetter;
-	'declaration.member.property.signature.abstract.setter': TSKindId.AbstractMethodSignatureSetter;
-	'declaration.member.property.signature.abstract.setter.private': TSKindId.AbstractMethodSignatureSetter;
-	'declaration.member.property.signature.abstract.setter.protected': TSKindId.AbstractMethodSignatureSetter;
-	'declaration.member.property.signature.abstract.setter.public': TSKindId.AbstractMethodSignatureSetter;
-	'declaration.member.property.signature.getter':
-		| TSKindId.AbstractMethodSignatureGetter
-		| TSKindId.MethodSignatureGetter;
-	'declaration.member.property.signature.getter.private':
-		| TSKindId.AbstractMethodSignatureGetter
-		| TSKindId.MethodSignatureGetter;
-	'declaration.member.property.signature.getter.protected':
-		| TSKindId.AbstractMethodSignatureGetter
-		| TSKindId.MethodSignatureGetter;
-	'declaration.member.property.signature.getter.public':
-		| TSKindId.AbstractMethodSignatureGetter
-		| TSKindId.MethodSignatureGetter;
-	'declaration.member.property.signature.setter':
-		| TSKindId.AbstractMethodSignatureSetter
-		| TSKindId.MethodSignatureSetter;
-	'declaration.member.property.signature.setter.private':
-		| TSKindId.AbstractMethodSignatureSetter
-		| TSKindId.MethodSignatureSetter;
-	'declaration.member.property.signature.setter.protected':
-		| TSKindId.AbstractMethodSignatureSetter
-		| TSKindId.MethodSignatureSetter;
-	'declaration.member.property.signature.setter.public':
-		| TSKindId.AbstractMethodSignatureSetter
-		| TSKindId.MethodSignatureSetter;
+	'declaration.member.property': TSKindId.PublicFieldDefinitionAccessor;
+	'declaration.member.property.private': TSKindId.PublicFieldDefinitionAccessor;
+	'declaration.member.property.protected': TSKindId.PublicFieldDefinitionAccessor;
+	'declaration.member.property.public': TSKindId.PublicFieldDefinitionAccessor;
+	'declaration.member.property.signature': TSKindId.PublicFieldDefinitionAccessor;
+	'declaration.member.property.signature.abstract': TSKindId.PublicFieldDefinitionAccessor;
 	'declaration.member.signature': TSKindId.CallSignature | TSKindId.ConstructSignature | TSKindId.IndexSignature;
 	'declaration.member.signature.call': TSKindId.CallSignature;
 	'declaration.member.signature.construct': TSKindId.ConstructSignature;
@@ -1202,6 +1173,31 @@ export interface PortableTexts {
 	'declaration.import': never;
 	'declaration.import.alias': never;
 	'declaration.member': never;
+	'declaration.member.accessor': never;
+	'declaration.member.accessor.getter': never;
+	'declaration.member.accessor.getter.private': never;
+	'declaration.member.accessor.getter.protected': never;
+	'declaration.member.accessor.getter.public': never;
+	'declaration.member.accessor.getter.signature': never;
+	'declaration.member.accessor.getter.signature.abstract': never;
+	'declaration.member.accessor.getter.signature.abstract.private': never;
+	'declaration.member.accessor.getter.signature.abstract.protected': never;
+	'declaration.member.accessor.getter.signature.abstract.public': never;
+	'declaration.member.accessor.getter.signature.private': never;
+	'declaration.member.accessor.getter.signature.protected': never;
+	'declaration.member.accessor.getter.signature.public': never;
+	'declaration.member.accessor.setter': never;
+	'declaration.member.accessor.setter.private': never;
+	'declaration.member.accessor.setter.protected': never;
+	'declaration.member.accessor.setter.public': never;
+	'declaration.member.accessor.setter.signature': never;
+	'declaration.member.accessor.setter.signature.abstract': never;
+	'declaration.member.accessor.setter.signature.abstract.private': never;
+	'declaration.member.accessor.setter.signature.abstract.protected': never;
+	'declaration.member.accessor.setter.signature.abstract.public': never;
+	'declaration.member.accessor.setter.signature.private': never;
+	'declaration.member.accessor.setter.signature.protected': never;
+	'declaration.member.accessor.setter.signature.public': never;
 	'declaration.member.constructor': never;
 	'declaration.member.constructor.private': never;
 	'declaration.member.constructor.protected': never;
@@ -1230,35 +1226,11 @@ export interface PortableTexts {
 	'declaration.member.method.signature.protected': never;
 	'declaration.member.method.signature.public': never;
 	'declaration.member.property': never;
-	'declaration.member.property.getter': never;
-	'declaration.member.property.getter.private': never;
-	'declaration.member.property.getter.protected': never;
-	'declaration.member.property.getter.public': never;
 	'declaration.member.property.private': never;
 	'declaration.member.property.protected': never;
 	'declaration.member.property.public': never;
-	'declaration.member.property.setter': never;
-	'declaration.member.property.setter.private': never;
-	'declaration.member.property.setter.protected': never;
-	'declaration.member.property.setter.public': never;
 	'declaration.member.property.signature': never;
 	'declaration.member.property.signature.abstract': never;
-	'declaration.member.property.signature.abstract.getter': never;
-	'declaration.member.property.signature.abstract.getter.private': never;
-	'declaration.member.property.signature.abstract.getter.protected': never;
-	'declaration.member.property.signature.abstract.getter.public': never;
-	'declaration.member.property.signature.abstract.setter': never;
-	'declaration.member.property.signature.abstract.setter.private': never;
-	'declaration.member.property.signature.abstract.setter.protected': never;
-	'declaration.member.property.signature.abstract.setter.public': never;
-	'declaration.member.property.signature.getter': never;
-	'declaration.member.property.signature.getter.private': never;
-	'declaration.member.property.signature.getter.protected': never;
-	'declaration.member.property.signature.getter.public': never;
-	'declaration.member.property.signature.setter': never;
-	'declaration.member.property.signature.setter.private': never;
-	'declaration.member.property.signature.setter.protected': never;
-	'declaration.member.property.signature.setter.public': never;
 	'declaration.member.signature': never;
 	'declaration.member.signature.call': never;
 	'declaration.member.signature.construct': never;
@@ -1613,6 +1585,7 @@ export interface PortableKindsAt {
 	'declaration.import.alias': { readonly $path: 'declaration.import.alias' };
 	'declaration.member': {
 		readonly $namespace: 'declaration.member';
+		readonly accessor: PortableKindsAt['declaration.member.accessor'];
 		readonly constructor: PortableKindsAt['declaration.member.constructor'];
 		readonly enum_member: PortableKindsAt['declaration.member.enum_member'];
 		readonly field: PortableKindsAt['declaration.member.field'];
@@ -1620,6 +1593,93 @@ export interface PortableKindsAt {
 		readonly property: PortableKindsAt['declaration.member.property'];
 		readonly signature: PortableKindsAt['declaration.member.signature'];
 		readonly static_block: PortableKindsAt['declaration.member.static_block'];
+	};
+	'declaration.member.accessor': {
+		readonly $namespace: 'declaration.member.accessor';
+		readonly getter: PortableKindsAt['declaration.member.accessor.getter'];
+		readonly setter: PortableKindsAt['declaration.member.accessor.setter'];
+	};
+	'declaration.member.accessor.getter': {
+		readonly $path: 'declaration.member.accessor.getter';
+		readonly private: PortableKindsAt['declaration.member.accessor.getter.private'];
+		readonly protected: PortableKindsAt['declaration.member.accessor.getter.protected'];
+		readonly public: PortableKindsAt['declaration.member.accessor.getter.public'];
+		readonly signature: PortableKindsAt['declaration.member.accessor.getter.signature'];
+	};
+	'declaration.member.accessor.getter.private': { readonly $path: 'declaration.member.accessor.getter.private' };
+	'declaration.member.accessor.getter.protected': { readonly $path: 'declaration.member.accessor.getter.protected' };
+	'declaration.member.accessor.getter.public': { readonly $path: 'declaration.member.accessor.getter.public' };
+	'declaration.member.accessor.getter.signature': {
+		readonly $path: 'declaration.member.accessor.getter.signature';
+		readonly abstract: PortableKindsAt['declaration.member.accessor.getter.signature.abstract'];
+		readonly private: PortableKindsAt['declaration.member.accessor.getter.signature.private'];
+		readonly protected: PortableKindsAt['declaration.member.accessor.getter.signature.protected'];
+		readonly public: PortableKindsAt['declaration.member.accessor.getter.signature.public'];
+	};
+	'declaration.member.accessor.getter.signature.abstract': {
+		readonly $path: 'declaration.member.accessor.getter.signature.abstract';
+		readonly private: PortableKindsAt['declaration.member.accessor.getter.signature.abstract.private'];
+		readonly protected: PortableKindsAt['declaration.member.accessor.getter.signature.abstract.protected'];
+		readonly public: PortableKindsAt['declaration.member.accessor.getter.signature.abstract.public'];
+	};
+	'declaration.member.accessor.getter.signature.abstract.private': {
+		readonly $path: 'declaration.member.accessor.getter.signature.abstract.private';
+	};
+	'declaration.member.accessor.getter.signature.abstract.protected': {
+		readonly $path: 'declaration.member.accessor.getter.signature.abstract.protected';
+	};
+	'declaration.member.accessor.getter.signature.abstract.public': {
+		readonly $path: 'declaration.member.accessor.getter.signature.abstract.public';
+	};
+	'declaration.member.accessor.getter.signature.private': {
+		readonly $path: 'declaration.member.accessor.getter.signature.private';
+	};
+	'declaration.member.accessor.getter.signature.protected': {
+		readonly $path: 'declaration.member.accessor.getter.signature.protected';
+	};
+	'declaration.member.accessor.getter.signature.public': {
+		readonly $path: 'declaration.member.accessor.getter.signature.public';
+	};
+	'declaration.member.accessor.setter': {
+		readonly $path: 'declaration.member.accessor.setter';
+		readonly private: PortableKindsAt['declaration.member.accessor.setter.private'];
+		readonly protected: PortableKindsAt['declaration.member.accessor.setter.protected'];
+		readonly public: PortableKindsAt['declaration.member.accessor.setter.public'];
+		readonly signature: PortableKindsAt['declaration.member.accessor.setter.signature'];
+	};
+	'declaration.member.accessor.setter.private': { readonly $path: 'declaration.member.accessor.setter.private' };
+	'declaration.member.accessor.setter.protected': { readonly $path: 'declaration.member.accessor.setter.protected' };
+	'declaration.member.accessor.setter.public': { readonly $path: 'declaration.member.accessor.setter.public' };
+	'declaration.member.accessor.setter.signature': {
+		readonly $path: 'declaration.member.accessor.setter.signature';
+		readonly abstract: PortableKindsAt['declaration.member.accessor.setter.signature.abstract'];
+		readonly private: PortableKindsAt['declaration.member.accessor.setter.signature.private'];
+		readonly protected: PortableKindsAt['declaration.member.accessor.setter.signature.protected'];
+		readonly public: PortableKindsAt['declaration.member.accessor.setter.signature.public'];
+	};
+	'declaration.member.accessor.setter.signature.abstract': {
+		readonly $path: 'declaration.member.accessor.setter.signature.abstract';
+		readonly private: PortableKindsAt['declaration.member.accessor.setter.signature.abstract.private'];
+		readonly protected: PortableKindsAt['declaration.member.accessor.setter.signature.abstract.protected'];
+		readonly public: PortableKindsAt['declaration.member.accessor.setter.signature.abstract.public'];
+	};
+	'declaration.member.accessor.setter.signature.abstract.private': {
+		readonly $path: 'declaration.member.accessor.setter.signature.abstract.private';
+	};
+	'declaration.member.accessor.setter.signature.abstract.protected': {
+		readonly $path: 'declaration.member.accessor.setter.signature.abstract.protected';
+	};
+	'declaration.member.accessor.setter.signature.abstract.public': {
+		readonly $path: 'declaration.member.accessor.setter.signature.abstract.public';
+	};
+	'declaration.member.accessor.setter.signature.private': {
+		readonly $path: 'declaration.member.accessor.setter.signature.private';
+	};
+	'declaration.member.accessor.setter.signature.protected': {
+		readonly $path: 'declaration.member.accessor.setter.signature.protected';
+	};
+	'declaration.member.accessor.setter.signature.public': {
+		readonly $path: 'declaration.member.accessor.setter.signature.public';
 	};
 	'declaration.member.constructor': {
 		readonly $path: 'declaration.member.constructor';
@@ -1691,104 +1751,20 @@ export interface PortableKindsAt {
 	'declaration.member.method.signature.public': { readonly $path: 'declaration.member.method.signature.public' };
 	'declaration.member.property': {
 		readonly $path: 'declaration.member.property';
-		readonly getter: PortableKindsAt['declaration.member.property.getter'];
 		readonly private: PortableKindsAt['declaration.member.property.private'];
 		readonly protected: PortableKindsAt['declaration.member.property.protected'];
 		readonly public: PortableKindsAt['declaration.member.property.public'];
-		readonly setter: PortableKindsAt['declaration.member.property.setter'];
 		readonly signature: PortableKindsAt['declaration.member.property.signature'];
 	};
-	'declaration.member.property.getter': {
-		readonly $path: 'declaration.member.property.getter';
-		readonly private: PortableKindsAt['declaration.member.property.getter.private'];
-		readonly protected: PortableKindsAt['declaration.member.property.getter.protected'];
-		readonly public: PortableKindsAt['declaration.member.property.getter.public'];
-	};
-	'declaration.member.property.getter.private': { readonly $path: 'declaration.member.property.getter.private' };
-	'declaration.member.property.getter.protected': { readonly $path: 'declaration.member.property.getter.protected' };
-	'declaration.member.property.getter.public': { readonly $path: 'declaration.member.property.getter.public' };
 	'declaration.member.property.private': { readonly $path: 'declaration.member.property.private' };
 	'declaration.member.property.protected': { readonly $path: 'declaration.member.property.protected' };
 	'declaration.member.property.public': { readonly $path: 'declaration.member.property.public' };
-	'declaration.member.property.setter': {
-		readonly $path: 'declaration.member.property.setter';
-		readonly private: PortableKindsAt['declaration.member.property.setter.private'];
-		readonly protected: PortableKindsAt['declaration.member.property.setter.protected'];
-		readonly public: PortableKindsAt['declaration.member.property.setter.public'];
-	};
-	'declaration.member.property.setter.private': { readonly $path: 'declaration.member.property.setter.private' };
-	'declaration.member.property.setter.protected': { readonly $path: 'declaration.member.property.setter.protected' };
-	'declaration.member.property.setter.public': { readonly $path: 'declaration.member.property.setter.public' };
 	'declaration.member.property.signature': {
 		readonly $path: 'declaration.member.property.signature';
 		readonly abstract: PortableKindsAt['declaration.member.property.signature.abstract'];
-		readonly getter: PortableKindsAt['declaration.member.property.signature.getter'];
-		readonly setter: PortableKindsAt['declaration.member.property.signature.setter'];
 	};
 	'declaration.member.property.signature.abstract': {
 		readonly $path: 'declaration.member.property.signature.abstract';
-		readonly getter: PortableKindsAt['declaration.member.property.signature.abstract.getter'];
-		readonly setter: PortableKindsAt['declaration.member.property.signature.abstract.setter'];
-	};
-	'declaration.member.property.signature.abstract.getter': {
-		readonly $path: 'declaration.member.property.signature.abstract.getter';
-		readonly private: PortableKindsAt['declaration.member.property.signature.abstract.getter.private'];
-		readonly protected: PortableKindsAt['declaration.member.property.signature.abstract.getter.protected'];
-		readonly public: PortableKindsAt['declaration.member.property.signature.abstract.getter.public'];
-	};
-	'declaration.member.property.signature.abstract.getter.private': {
-		readonly $path: 'declaration.member.property.signature.abstract.getter.private';
-	};
-	'declaration.member.property.signature.abstract.getter.protected': {
-		readonly $path: 'declaration.member.property.signature.abstract.getter.protected';
-	};
-	'declaration.member.property.signature.abstract.getter.public': {
-		readonly $path: 'declaration.member.property.signature.abstract.getter.public';
-	};
-	'declaration.member.property.signature.abstract.setter': {
-		readonly $path: 'declaration.member.property.signature.abstract.setter';
-		readonly private: PortableKindsAt['declaration.member.property.signature.abstract.setter.private'];
-		readonly protected: PortableKindsAt['declaration.member.property.signature.abstract.setter.protected'];
-		readonly public: PortableKindsAt['declaration.member.property.signature.abstract.setter.public'];
-	};
-	'declaration.member.property.signature.abstract.setter.private': {
-		readonly $path: 'declaration.member.property.signature.abstract.setter.private';
-	};
-	'declaration.member.property.signature.abstract.setter.protected': {
-		readonly $path: 'declaration.member.property.signature.abstract.setter.protected';
-	};
-	'declaration.member.property.signature.abstract.setter.public': {
-		readonly $path: 'declaration.member.property.signature.abstract.setter.public';
-	};
-	'declaration.member.property.signature.getter': {
-		readonly $path: 'declaration.member.property.signature.getter';
-		readonly private: PortableKindsAt['declaration.member.property.signature.getter.private'];
-		readonly protected: PortableKindsAt['declaration.member.property.signature.getter.protected'];
-		readonly public: PortableKindsAt['declaration.member.property.signature.getter.public'];
-	};
-	'declaration.member.property.signature.getter.private': {
-		readonly $path: 'declaration.member.property.signature.getter.private';
-	};
-	'declaration.member.property.signature.getter.protected': {
-		readonly $path: 'declaration.member.property.signature.getter.protected';
-	};
-	'declaration.member.property.signature.getter.public': {
-		readonly $path: 'declaration.member.property.signature.getter.public';
-	};
-	'declaration.member.property.signature.setter': {
-		readonly $path: 'declaration.member.property.signature.setter';
-		readonly private: PortableKindsAt['declaration.member.property.signature.setter.private'];
-		readonly protected: PortableKindsAt['declaration.member.property.signature.setter.protected'];
-		readonly public: PortableKindsAt['declaration.member.property.signature.setter.public'];
-	};
-	'declaration.member.property.signature.setter.private': {
-		readonly $path: 'declaration.member.property.signature.setter.private';
-	};
-	'declaration.member.property.signature.setter.protected': {
-		readonly $path: 'declaration.member.property.signature.setter.protected';
-	};
-	'declaration.member.property.signature.setter.public': {
-		readonly $path: 'declaration.member.property.signature.setter.public';
 	};
 	'declaration.member.signature': {
 		readonly $path: 'declaration.member.signature';
@@ -2567,6 +2543,7 @@ export interface PortableIsAt {
 		TSKindId,
 		PortableTexts['declaration.member']
 	> & {
+		readonly accessor: PortableIsAt['declaration.member.accessor'];
 		readonly constructor: PortableIsAt['declaration.member.constructor'];
 		readonly enum_member: PortableIsAt['declaration.member.enum_member'];
 		readonly field: PortableIsAt['declaration.member.field'];
@@ -2575,6 +2552,187 @@ export interface PortableIsAt {
 		readonly signature: PortableIsAt['declaration.member.signature'];
 		readonly static_block: PortableIsAt['declaration.member.static_block'];
 	};
+	'declaration.member.accessor': PortableGuard<
+		PortableIds['declaration.member.accessor'],
+		TypescriptNode,
+		TSKindId,
+		PortableTexts['declaration.member.accessor']
+	> & {
+		readonly getter: PortableIsAt['declaration.member.accessor.getter'];
+		readonly setter: PortableIsAt['declaration.member.accessor.setter'];
+	};
+	'declaration.member.accessor.getter': PortableGuard<
+		PortableIds['declaration.member.accessor.getter'],
+		TypescriptNode,
+		TSKindId,
+		PortableTexts['declaration.member.accessor.getter']
+	> & {
+		readonly private: PortableIsAt['declaration.member.accessor.getter.private'];
+		readonly protected: PortableIsAt['declaration.member.accessor.getter.protected'];
+		readonly public: PortableIsAt['declaration.member.accessor.getter.public'];
+		readonly signature: PortableIsAt['declaration.member.accessor.getter.signature'];
+	};
+	'declaration.member.accessor.getter.private': PortableGuard<
+		PortableIds['declaration.member.accessor.getter.private'],
+		TypescriptNode,
+		TSKindId,
+		PortableTexts['declaration.member.accessor.getter.private']
+	> & {};
+	'declaration.member.accessor.getter.protected': PortableGuard<
+		PortableIds['declaration.member.accessor.getter.protected'],
+		TypescriptNode,
+		TSKindId,
+		PortableTexts['declaration.member.accessor.getter.protected']
+	> & {};
+	'declaration.member.accessor.getter.public': PortableGuard<
+		PortableIds['declaration.member.accessor.getter.public'],
+		TypescriptNode,
+		TSKindId,
+		PortableTexts['declaration.member.accessor.getter.public']
+	> & {};
+	'declaration.member.accessor.getter.signature': PortableGuard<
+		PortableIds['declaration.member.accessor.getter.signature'],
+		TypescriptNode,
+		TSKindId,
+		PortableTexts['declaration.member.accessor.getter.signature']
+	> & {
+		readonly abstract: PortableIsAt['declaration.member.accessor.getter.signature.abstract'];
+		readonly private: PortableIsAt['declaration.member.accessor.getter.signature.private'];
+		readonly protected: PortableIsAt['declaration.member.accessor.getter.signature.protected'];
+		readonly public: PortableIsAt['declaration.member.accessor.getter.signature.public'];
+	};
+	'declaration.member.accessor.getter.signature.abstract': PortableGuard<
+		PortableIds['declaration.member.accessor.getter.signature.abstract'],
+		TypescriptNode,
+		TSKindId,
+		PortableTexts['declaration.member.accessor.getter.signature.abstract']
+	> & {
+		readonly private: PortableIsAt['declaration.member.accessor.getter.signature.abstract.private'];
+		readonly protected: PortableIsAt['declaration.member.accessor.getter.signature.abstract.protected'];
+		readonly public: PortableIsAt['declaration.member.accessor.getter.signature.abstract.public'];
+	};
+	'declaration.member.accessor.getter.signature.abstract.private': PortableGuard<
+		PortableIds['declaration.member.accessor.getter.signature.abstract.private'],
+		TypescriptNode,
+		TSKindId,
+		PortableTexts['declaration.member.accessor.getter.signature.abstract.private']
+	> & {};
+	'declaration.member.accessor.getter.signature.abstract.protected': PortableGuard<
+		PortableIds['declaration.member.accessor.getter.signature.abstract.protected'],
+		TypescriptNode,
+		TSKindId,
+		PortableTexts['declaration.member.accessor.getter.signature.abstract.protected']
+	> & {};
+	'declaration.member.accessor.getter.signature.abstract.public': PortableGuard<
+		PortableIds['declaration.member.accessor.getter.signature.abstract.public'],
+		TypescriptNode,
+		TSKindId,
+		PortableTexts['declaration.member.accessor.getter.signature.abstract.public']
+	> & {};
+	'declaration.member.accessor.getter.signature.private': PortableGuard<
+		PortableIds['declaration.member.accessor.getter.signature.private'],
+		TypescriptNode,
+		TSKindId,
+		PortableTexts['declaration.member.accessor.getter.signature.private']
+	> & {};
+	'declaration.member.accessor.getter.signature.protected': PortableGuard<
+		PortableIds['declaration.member.accessor.getter.signature.protected'],
+		TypescriptNode,
+		TSKindId,
+		PortableTexts['declaration.member.accessor.getter.signature.protected']
+	> & {};
+	'declaration.member.accessor.getter.signature.public': PortableGuard<
+		PortableIds['declaration.member.accessor.getter.signature.public'],
+		TypescriptNode,
+		TSKindId,
+		PortableTexts['declaration.member.accessor.getter.signature.public']
+	> & {};
+	'declaration.member.accessor.setter': PortableGuard<
+		PortableIds['declaration.member.accessor.setter'],
+		TypescriptNode,
+		TSKindId,
+		PortableTexts['declaration.member.accessor.setter']
+	> & {
+		readonly private: PortableIsAt['declaration.member.accessor.setter.private'];
+		readonly protected: PortableIsAt['declaration.member.accessor.setter.protected'];
+		readonly public: PortableIsAt['declaration.member.accessor.setter.public'];
+		readonly signature: PortableIsAt['declaration.member.accessor.setter.signature'];
+	};
+	'declaration.member.accessor.setter.private': PortableGuard<
+		PortableIds['declaration.member.accessor.setter.private'],
+		TypescriptNode,
+		TSKindId,
+		PortableTexts['declaration.member.accessor.setter.private']
+	> & {};
+	'declaration.member.accessor.setter.protected': PortableGuard<
+		PortableIds['declaration.member.accessor.setter.protected'],
+		TypescriptNode,
+		TSKindId,
+		PortableTexts['declaration.member.accessor.setter.protected']
+	> & {};
+	'declaration.member.accessor.setter.public': PortableGuard<
+		PortableIds['declaration.member.accessor.setter.public'],
+		TypescriptNode,
+		TSKindId,
+		PortableTexts['declaration.member.accessor.setter.public']
+	> & {};
+	'declaration.member.accessor.setter.signature': PortableGuard<
+		PortableIds['declaration.member.accessor.setter.signature'],
+		TypescriptNode,
+		TSKindId,
+		PortableTexts['declaration.member.accessor.setter.signature']
+	> & {
+		readonly abstract: PortableIsAt['declaration.member.accessor.setter.signature.abstract'];
+		readonly private: PortableIsAt['declaration.member.accessor.setter.signature.private'];
+		readonly protected: PortableIsAt['declaration.member.accessor.setter.signature.protected'];
+		readonly public: PortableIsAt['declaration.member.accessor.setter.signature.public'];
+	};
+	'declaration.member.accessor.setter.signature.abstract': PortableGuard<
+		PortableIds['declaration.member.accessor.setter.signature.abstract'],
+		TypescriptNode,
+		TSKindId,
+		PortableTexts['declaration.member.accessor.setter.signature.abstract']
+	> & {
+		readonly private: PortableIsAt['declaration.member.accessor.setter.signature.abstract.private'];
+		readonly protected: PortableIsAt['declaration.member.accessor.setter.signature.abstract.protected'];
+		readonly public: PortableIsAt['declaration.member.accessor.setter.signature.abstract.public'];
+	};
+	'declaration.member.accessor.setter.signature.abstract.private': PortableGuard<
+		PortableIds['declaration.member.accessor.setter.signature.abstract.private'],
+		TypescriptNode,
+		TSKindId,
+		PortableTexts['declaration.member.accessor.setter.signature.abstract.private']
+	> & {};
+	'declaration.member.accessor.setter.signature.abstract.protected': PortableGuard<
+		PortableIds['declaration.member.accessor.setter.signature.abstract.protected'],
+		TypescriptNode,
+		TSKindId,
+		PortableTexts['declaration.member.accessor.setter.signature.abstract.protected']
+	> & {};
+	'declaration.member.accessor.setter.signature.abstract.public': PortableGuard<
+		PortableIds['declaration.member.accessor.setter.signature.abstract.public'],
+		TypescriptNode,
+		TSKindId,
+		PortableTexts['declaration.member.accessor.setter.signature.abstract.public']
+	> & {};
+	'declaration.member.accessor.setter.signature.private': PortableGuard<
+		PortableIds['declaration.member.accessor.setter.signature.private'],
+		TypescriptNode,
+		TSKindId,
+		PortableTexts['declaration.member.accessor.setter.signature.private']
+	> & {};
+	'declaration.member.accessor.setter.signature.protected': PortableGuard<
+		PortableIds['declaration.member.accessor.setter.signature.protected'],
+		TypescriptNode,
+		TSKindId,
+		PortableTexts['declaration.member.accessor.setter.signature.protected']
+	> & {};
+	'declaration.member.accessor.setter.signature.public': PortableGuard<
+		PortableIds['declaration.member.accessor.setter.signature.public'],
+		TypescriptNode,
+		TSKindId,
+		PortableTexts['declaration.member.accessor.setter.signature.public']
+	> & {};
 	'declaration.member.constructor': PortableGuard<
 		PortableIds['declaration.member.constructor'],
 		TypescriptNode,
@@ -2772,41 +2930,11 @@ export interface PortableIsAt {
 		TSKindId,
 		PortableTexts['declaration.member.property']
 	> & {
-		readonly getter: PortableIsAt['declaration.member.property.getter'];
 		readonly private: PortableIsAt['declaration.member.property.private'];
 		readonly protected: PortableIsAt['declaration.member.property.protected'];
 		readonly public: PortableIsAt['declaration.member.property.public'];
-		readonly setter: PortableIsAt['declaration.member.property.setter'];
 		readonly signature: PortableIsAt['declaration.member.property.signature'];
 	};
-	'declaration.member.property.getter': PortableGuard<
-		PortableIds['declaration.member.property.getter'],
-		TypescriptNode,
-		TSKindId,
-		PortableTexts['declaration.member.property.getter']
-	> & {
-		readonly private: PortableIsAt['declaration.member.property.getter.private'];
-		readonly protected: PortableIsAt['declaration.member.property.getter.protected'];
-		readonly public: PortableIsAt['declaration.member.property.getter.public'];
-	};
-	'declaration.member.property.getter.private': PortableGuard<
-		PortableIds['declaration.member.property.getter.private'],
-		TypescriptNode,
-		TSKindId,
-		PortableTexts['declaration.member.property.getter.private']
-	> & {};
-	'declaration.member.property.getter.protected': PortableGuard<
-		PortableIds['declaration.member.property.getter.protected'],
-		TypescriptNode,
-		TSKindId,
-		PortableTexts['declaration.member.property.getter.protected']
-	> & {};
-	'declaration.member.property.getter.public': PortableGuard<
-		PortableIds['declaration.member.property.getter.public'],
-		TypescriptNode,
-		TSKindId,
-		PortableTexts['declaration.member.property.getter.public']
-	> & {};
 	'declaration.member.property.private': PortableGuard<
 		PortableIds['declaration.member.property.private'],
 		TypescriptNode,
@@ -2825,164 +2953,17 @@ export interface PortableIsAt {
 		TSKindId,
 		PortableTexts['declaration.member.property.public']
 	> & {};
-	'declaration.member.property.setter': PortableGuard<
-		PortableIds['declaration.member.property.setter'],
-		TypescriptNode,
-		TSKindId,
-		PortableTexts['declaration.member.property.setter']
-	> & {
-		readonly private: PortableIsAt['declaration.member.property.setter.private'];
-		readonly protected: PortableIsAt['declaration.member.property.setter.protected'];
-		readonly public: PortableIsAt['declaration.member.property.setter.public'];
-	};
-	'declaration.member.property.setter.private': PortableGuard<
-		PortableIds['declaration.member.property.setter.private'],
-		TypescriptNode,
-		TSKindId,
-		PortableTexts['declaration.member.property.setter.private']
-	> & {};
-	'declaration.member.property.setter.protected': PortableGuard<
-		PortableIds['declaration.member.property.setter.protected'],
-		TypescriptNode,
-		TSKindId,
-		PortableTexts['declaration.member.property.setter.protected']
-	> & {};
-	'declaration.member.property.setter.public': PortableGuard<
-		PortableIds['declaration.member.property.setter.public'],
-		TypescriptNode,
-		TSKindId,
-		PortableTexts['declaration.member.property.setter.public']
-	> & {};
 	'declaration.member.property.signature': PortableGuard<
 		PortableIds['declaration.member.property.signature'],
 		TypescriptNode,
 		TSKindId,
 		PortableTexts['declaration.member.property.signature']
-	> & {
-		readonly abstract: PortableIsAt['declaration.member.property.signature.abstract'];
-		readonly getter: PortableIsAt['declaration.member.property.signature.getter'];
-		readonly setter: PortableIsAt['declaration.member.property.signature.setter'];
-	};
+	> & { readonly abstract: PortableIsAt['declaration.member.property.signature.abstract'] };
 	'declaration.member.property.signature.abstract': PortableGuard<
 		PortableIds['declaration.member.property.signature.abstract'],
 		TypescriptNode,
 		TSKindId,
 		PortableTexts['declaration.member.property.signature.abstract']
-	> & {
-		readonly getter: PortableIsAt['declaration.member.property.signature.abstract.getter'];
-		readonly setter: PortableIsAt['declaration.member.property.signature.abstract.setter'];
-	};
-	'declaration.member.property.signature.abstract.getter': PortableGuard<
-		PortableIds['declaration.member.property.signature.abstract.getter'],
-		TypescriptNode,
-		TSKindId,
-		PortableTexts['declaration.member.property.signature.abstract.getter']
-	> & {
-		readonly private: PortableIsAt['declaration.member.property.signature.abstract.getter.private'];
-		readonly protected: PortableIsAt['declaration.member.property.signature.abstract.getter.protected'];
-		readonly public: PortableIsAt['declaration.member.property.signature.abstract.getter.public'];
-	};
-	'declaration.member.property.signature.abstract.getter.private': PortableGuard<
-		PortableIds['declaration.member.property.signature.abstract.getter.private'],
-		TypescriptNode,
-		TSKindId,
-		PortableTexts['declaration.member.property.signature.abstract.getter.private']
-	> & {};
-	'declaration.member.property.signature.abstract.getter.protected': PortableGuard<
-		PortableIds['declaration.member.property.signature.abstract.getter.protected'],
-		TypescriptNode,
-		TSKindId,
-		PortableTexts['declaration.member.property.signature.abstract.getter.protected']
-	> & {};
-	'declaration.member.property.signature.abstract.getter.public': PortableGuard<
-		PortableIds['declaration.member.property.signature.abstract.getter.public'],
-		TypescriptNode,
-		TSKindId,
-		PortableTexts['declaration.member.property.signature.abstract.getter.public']
-	> & {};
-	'declaration.member.property.signature.abstract.setter': PortableGuard<
-		PortableIds['declaration.member.property.signature.abstract.setter'],
-		TypescriptNode,
-		TSKindId,
-		PortableTexts['declaration.member.property.signature.abstract.setter']
-	> & {
-		readonly private: PortableIsAt['declaration.member.property.signature.abstract.setter.private'];
-		readonly protected: PortableIsAt['declaration.member.property.signature.abstract.setter.protected'];
-		readonly public: PortableIsAt['declaration.member.property.signature.abstract.setter.public'];
-	};
-	'declaration.member.property.signature.abstract.setter.private': PortableGuard<
-		PortableIds['declaration.member.property.signature.abstract.setter.private'],
-		TypescriptNode,
-		TSKindId,
-		PortableTexts['declaration.member.property.signature.abstract.setter.private']
-	> & {};
-	'declaration.member.property.signature.abstract.setter.protected': PortableGuard<
-		PortableIds['declaration.member.property.signature.abstract.setter.protected'],
-		TypescriptNode,
-		TSKindId,
-		PortableTexts['declaration.member.property.signature.abstract.setter.protected']
-	> & {};
-	'declaration.member.property.signature.abstract.setter.public': PortableGuard<
-		PortableIds['declaration.member.property.signature.abstract.setter.public'],
-		TypescriptNode,
-		TSKindId,
-		PortableTexts['declaration.member.property.signature.abstract.setter.public']
-	> & {};
-	'declaration.member.property.signature.getter': PortableGuard<
-		PortableIds['declaration.member.property.signature.getter'],
-		TypescriptNode,
-		TSKindId,
-		PortableTexts['declaration.member.property.signature.getter']
-	> & {
-		readonly private: PortableIsAt['declaration.member.property.signature.getter.private'];
-		readonly protected: PortableIsAt['declaration.member.property.signature.getter.protected'];
-		readonly public: PortableIsAt['declaration.member.property.signature.getter.public'];
-	};
-	'declaration.member.property.signature.getter.private': PortableGuard<
-		PortableIds['declaration.member.property.signature.getter.private'],
-		TypescriptNode,
-		TSKindId,
-		PortableTexts['declaration.member.property.signature.getter.private']
-	> & {};
-	'declaration.member.property.signature.getter.protected': PortableGuard<
-		PortableIds['declaration.member.property.signature.getter.protected'],
-		TypescriptNode,
-		TSKindId,
-		PortableTexts['declaration.member.property.signature.getter.protected']
-	> & {};
-	'declaration.member.property.signature.getter.public': PortableGuard<
-		PortableIds['declaration.member.property.signature.getter.public'],
-		TypescriptNode,
-		TSKindId,
-		PortableTexts['declaration.member.property.signature.getter.public']
-	> & {};
-	'declaration.member.property.signature.setter': PortableGuard<
-		PortableIds['declaration.member.property.signature.setter'],
-		TypescriptNode,
-		TSKindId,
-		PortableTexts['declaration.member.property.signature.setter']
-	> & {
-		readonly private: PortableIsAt['declaration.member.property.signature.setter.private'];
-		readonly protected: PortableIsAt['declaration.member.property.signature.setter.protected'];
-		readonly public: PortableIsAt['declaration.member.property.signature.setter.public'];
-	};
-	'declaration.member.property.signature.setter.private': PortableGuard<
-		PortableIds['declaration.member.property.signature.setter.private'],
-		TypescriptNode,
-		TSKindId,
-		PortableTexts['declaration.member.property.signature.setter.private']
-	> & {};
-	'declaration.member.property.signature.setter.protected': PortableGuard<
-		PortableIds['declaration.member.property.signature.setter.protected'],
-		TypescriptNode,
-		TSKindId,
-		PortableTexts['declaration.member.property.signature.setter.protected']
-	> & {};
-	'declaration.member.property.signature.setter.public': PortableGuard<
-		PortableIds['declaration.member.property.signature.setter.public'],
-		TypescriptNode,
-		TSKindId,
-		PortableTexts['declaration.member.property.signature.setter.public']
 	> & {};
 	'declaration.member.signature': PortableGuard<
 		PortableIds['declaration.member.signature'],
@@ -4785,6 +4766,113 @@ const table: PortableTable = {
 			],
 			exact: true
 		},
+		'declaration.member.accessor': {
+			ids: [
+				TSKindId.AbstractMethodSignatureGetter,
+				TSKindId.AbstractMethodSignatureSetter,
+				TSKindId.MethodDefinitionGetter,
+				TSKindId.MethodDefinitionSetter,
+				TSKindId.MethodSignatureGetter,
+				TSKindId.MethodSignatureSetter
+			],
+			exact: true
+		},
+		'declaration.member.accessor.getter': {
+			ids: [TSKindId.AbstractMethodSignatureGetter, TSKindId.MethodDefinitionGetter, TSKindId.MethodSignatureGetter],
+			exact: true
+		},
+		'declaration.member.accessor.getter.private': {
+			ids: [TSKindId.AbstractMethodSignatureGetter, TSKindId.MethodDefinitionGetter, TSKindId.MethodSignatureGetter],
+			exact: false
+		},
+		'declaration.member.accessor.getter.protected': {
+			ids: [TSKindId.AbstractMethodSignatureGetter, TSKindId.MethodDefinitionGetter, TSKindId.MethodSignatureGetter],
+			exact: false
+		},
+		'declaration.member.accessor.getter.public': {
+			ids: [TSKindId.AbstractMethodSignatureGetter, TSKindId.MethodDefinitionGetter, TSKindId.MethodSignatureGetter],
+			exact: false
+		},
+		'declaration.member.accessor.getter.signature': {
+			ids: [TSKindId.AbstractMethodSignatureGetter, TSKindId.MethodSignatureGetter],
+			exact: true
+		},
+		'declaration.member.accessor.getter.signature.abstract': {
+			ids: [TSKindId.AbstractMethodSignatureGetter],
+			exact: true
+		},
+		'declaration.member.accessor.getter.signature.abstract.private': {
+			ids: [TSKindId.AbstractMethodSignatureGetter],
+			exact: false
+		},
+		'declaration.member.accessor.getter.signature.abstract.protected': {
+			ids: [TSKindId.AbstractMethodSignatureGetter],
+			exact: false
+		},
+		'declaration.member.accessor.getter.signature.abstract.public': {
+			ids: [TSKindId.AbstractMethodSignatureGetter],
+			exact: false
+		},
+		'declaration.member.accessor.getter.signature.private': {
+			ids: [TSKindId.AbstractMethodSignatureGetter, TSKindId.MethodSignatureGetter],
+			exact: false
+		},
+		'declaration.member.accessor.getter.signature.protected': {
+			ids: [TSKindId.AbstractMethodSignatureGetter, TSKindId.MethodSignatureGetter],
+			exact: false
+		},
+		'declaration.member.accessor.getter.signature.public': {
+			ids: [TSKindId.AbstractMethodSignatureGetter, TSKindId.MethodSignatureGetter],
+			exact: false
+		},
+		'declaration.member.accessor.setter': {
+			ids: [TSKindId.AbstractMethodSignatureSetter, TSKindId.MethodDefinitionSetter, TSKindId.MethodSignatureSetter],
+			exact: true
+		},
+		'declaration.member.accessor.setter.private': {
+			ids: [TSKindId.AbstractMethodSignatureSetter, TSKindId.MethodDefinitionSetter, TSKindId.MethodSignatureSetter],
+			exact: false
+		},
+		'declaration.member.accessor.setter.protected': {
+			ids: [TSKindId.AbstractMethodSignatureSetter, TSKindId.MethodDefinitionSetter, TSKindId.MethodSignatureSetter],
+			exact: false
+		},
+		'declaration.member.accessor.setter.public': {
+			ids: [TSKindId.AbstractMethodSignatureSetter, TSKindId.MethodDefinitionSetter, TSKindId.MethodSignatureSetter],
+			exact: false
+		},
+		'declaration.member.accessor.setter.signature': {
+			ids: [TSKindId.AbstractMethodSignatureSetter, TSKindId.MethodSignatureSetter],
+			exact: true
+		},
+		'declaration.member.accessor.setter.signature.abstract': {
+			ids: [TSKindId.AbstractMethodSignatureSetter],
+			exact: true
+		},
+		'declaration.member.accessor.setter.signature.abstract.private': {
+			ids: [TSKindId.AbstractMethodSignatureSetter],
+			exact: false
+		},
+		'declaration.member.accessor.setter.signature.abstract.protected': {
+			ids: [TSKindId.AbstractMethodSignatureSetter],
+			exact: false
+		},
+		'declaration.member.accessor.setter.signature.abstract.public': {
+			ids: [TSKindId.AbstractMethodSignatureSetter],
+			exact: false
+		},
+		'declaration.member.accessor.setter.signature.private': {
+			ids: [TSKindId.AbstractMethodSignatureSetter, TSKindId.MethodSignatureSetter],
+			exact: false
+		},
+		'declaration.member.accessor.setter.signature.protected': {
+			ids: [TSKindId.AbstractMethodSignatureSetter, TSKindId.MethodSignatureSetter],
+			exact: false
+		},
+		'declaration.member.accessor.setter.signature.public': {
+			ids: [TSKindId.AbstractMethodSignatureSetter, TSKindId.MethodSignatureSetter],
+			exact: false
+		},
 		'declaration.member.constructor': { ids: [TSKindId.ConstructorDeclaration], exact: true },
 		'declaration.member.constructor.private': { ids: [TSKindId.ConstructorDeclaration], exact: false },
 		'declaration.member.constructor.protected': { ids: [TSKindId.ConstructorDeclaration], exact: false },
@@ -4854,168 +4942,12 @@ const table: PortableTable = {
 			ids: [TSKindId.AbstractMethodSignaturePlain, TSKindId.MethodSignaturePlain],
 			exact: false
 		},
-		'declaration.member.property': {
-			ids: [
-				TSKindId.AbstractMethodSignatureGetter,
-				TSKindId.AbstractMethodSignatureSetter,
-				TSKindId.MethodDefinitionGetter,
-				TSKindId.MethodDefinitionSetter,
-				TSKindId.MethodSignatureGetter,
-				TSKindId.MethodSignatureSetter,
-				TSKindId.PublicFieldDefinitionAccessor
-			],
-			exact: true
-		},
-		'declaration.member.property.getter': {
-			ids: [TSKindId.AbstractMethodSignatureGetter, TSKindId.MethodDefinitionGetter, TSKindId.MethodSignatureGetter],
-			exact: true
-		},
-		'declaration.member.property.getter.private': {
-			ids: [TSKindId.AbstractMethodSignatureGetter, TSKindId.MethodDefinitionGetter, TSKindId.MethodSignatureGetter],
-			exact: false
-		},
-		'declaration.member.property.getter.protected': {
-			ids: [TSKindId.AbstractMethodSignatureGetter, TSKindId.MethodDefinitionGetter, TSKindId.MethodSignatureGetter],
-			exact: false
-		},
-		'declaration.member.property.getter.public': {
-			ids: [TSKindId.AbstractMethodSignatureGetter, TSKindId.MethodDefinitionGetter, TSKindId.MethodSignatureGetter],
-			exact: false
-		},
-		'declaration.member.property.private': {
-			ids: [
-				TSKindId.AbstractMethodSignatureGetter,
-				TSKindId.AbstractMethodSignatureSetter,
-				TSKindId.MethodDefinitionGetter,
-				TSKindId.MethodDefinitionSetter,
-				TSKindId.MethodSignatureGetter,
-				TSKindId.MethodSignatureSetter,
-				TSKindId.PublicFieldDefinitionAccessor
-			],
-			exact: false
-		},
-		'declaration.member.property.protected': {
-			ids: [
-				TSKindId.AbstractMethodSignatureGetter,
-				TSKindId.AbstractMethodSignatureSetter,
-				TSKindId.MethodDefinitionGetter,
-				TSKindId.MethodDefinitionSetter,
-				TSKindId.MethodSignatureGetter,
-				TSKindId.MethodSignatureSetter,
-				TSKindId.PublicFieldDefinitionAccessor
-			],
-			exact: false
-		},
-		'declaration.member.property.public': {
-			ids: [
-				TSKindId.AbstractMethodSignatureGetter,
-				TSKindId.AbstractMethodSignatureSetter,
-				TSKindId.MethodDefinitionGetter,
-				TSKindId.MethodDefinitionSetter,
-				TSKindId.MethodSignatureGetter,
-				TSKindId.MethodSignatureSetter,
-				TSKindId.PublicFieldDefinitionAccessor
-			],
-			exact: false
-		},
-		'declaration.member.property.setter': {
-			ids: [TSKindId.AbstractMethodSignatureSetter, TSKindId.MethodDefinitionSetter, TSKindId.MethodSignatureSetter],
-			exact: true
-		},
-		'declaration.member.property.setter.private': {
-			ids: [TSKindId.AbstractMethodSignatureSetter, TSKindId.MethodDefinitionSetter, TSKindId.MethodSignatureSetter],
-			exact: false
-		},
-		'declaration.member.property.setter.protected': {
-			ids: [TSKindId.AbstractMethodSignatureSetter, TSKindId.MethodDefinitionSetter, TSKindId.MethodSignatureSetter],
-			exact: false
-		},
-		'declaration.member.property.setter.public': {
-			ids: [TSKindId.AbstractMethodSignatureSetter, TSKindId.MethodDefinitionSetter, TSKindId.MethodSignatureSetter],
-			exact: false
-		},
-		'declaration.member.property.signature': {
-			ids: [
-				TSKindId.AbstractMethodSignatureGetter,
-				TSKindId.AbstractMethodSignatureSetter,
-				TSKindId.MethodSignatureGetter,
-				TSKindId.MethodSignatureSetter,
-				TSKindId.PublicFieldDefinitionAccessor
-			],
-			exact: false
-		},
-		'declaration.member.property.signature.abstract': {
-			ids: [
-				TSKindId.AbstractMethodSignatureGetter,
-				TSKindId.AbstractMethodSignatureSetter,
-				TSKindId.PublicFieldDefinitionAccessor
-			],
-			exact: false
-		},
-		'declaration.member.property.signature.abstract.getter': {
-			ids: [TSKindId.AbstractMethodSignatureGetter],
-			exact: true
-		},
-		'declaration.member.property.signature.abstract.getter.private': {
-			ids: [TSKindId.AbstractMethodSignatureGetter],
-			exact: false
-		},
-		'declaration.member.property.signature.abstract.getter.protected': {
-			ids: [TSKindId.AbstractMethodSignatureGetter],
-			exact: false
-		},
-		'declaration.member.property.signature.abstract.getter.public': {
-			ids: [TSKindId.AbstractMethodSignatureGetter],
-			exact: false
-		},
-		'declaration.member.property.signature.abstract.setter': {
-			ids: [TSKindId.AbstractMethodSignatureSetter],
-			exact: true
-		},
-		'declaration.member.property.signature.abstract.setter.private': {
-			ids: [TSKindId.AbstractMethodSignatureSetter],
-			exact: false
-		},
-		'declaration.member.property.signature.abstract.setter.protected': {
-			ids: [TSKindId.AbstractMethodSignatureSetter],
-			exact: false
-		},
-		'declaration.member.property.signature.abstract.setter.public': {
-			ids: [TSKindId.AbstractMethodSignatureSetter],
-			exact: false
-		},
-		'declaration.member.property.signature.getter': {
-			ids: [TSKindId.AbstractMethodSignatureGetter, TSKindId.MethodSignatureGetter],
-			exact: true
-		},
-		'declaration.member.property.signature.getter.private': {
-			ids: [TSKindId.AbstractMethodSignatureGetter, TSKindId.MethodSignatureGetter],
-			exact: false
-		},
-		'declaration.member.property.signature.getter.protected': {
-			ids: [TSKindId.AbstractMethodSignatureGetter, TSKindId.MethodSignatureGetter],
-			exact: false
-		},
-		'declaration.member.property.signature.getter.public': {
-			ids: [TSKindId.AbstractMethodSignatureGetter, TSKindId.MethodSignatureGetter],
-			exact: false
-		},
-		'declaration.member.property.signature.setter': {
-			ids: [TSKindId.AbstractMethodSignatureSetter, TSKindId.MethodSignatureSetter],
-			exact: true
-		},
-		'declaration.member.property.signature.setter.private': {
-			ids: [TSKindId.AbstractMethodSignatureSetter, TSKindId.MethodSignatureSetter],
-			exact: false
-		},
-		'declaration.member.property.signature.setter.protected': {
-			ids: [TSKindId.AbstractMethodSignatureSetter, TSKindId.MethodSignatureSetter],
-			exact: false
-		},
-		'declaration.member.property.signature.setter.public': {
-			ids: [TSKindId.AbstractMethodSignatureSetter, TSKindId.MethodSignatureSetter],
-			exact: false
-		},
+		'declaration.member.property': { ids: [TSKindId.PublicFieldDefinitionAccessor], exact: true },
+		'declaration.member.property.private': { ids: [TSKindId.PublicFieldDefinitionAccessor], exact: false },
+		'declaration.member.property.protected': { ids: [TSKindId.PublicFieldDefinitionAccessor], exact: false },
+		'declaration.member.property.public': { ids: [TSKindId.PublicFieldDefinitionAccessor], exact: false },
+		'declaration.member.property.signature': { ids: [TSKindId.PublicFieldDefinitionAccessor], exact: false },
+		'declaration.member.property.signature.abstract': { ids: [TSKindId.PublicFieldDefinitionAccessor], exact: false },
 		'declaration.member.signature': {
 			ids: [TSKindId.CallSignature, TSKindId.ConstructSignature, TSKindId.IndexSignature],
 			exact: true
@@ -6075,7 +6007,7 @@ const table: PortableTable = {
 		[TSKindId.AbstractClassDeclaration]: [{ path: 'declaration.type.class', within: [], test: [] }],
 		[TSKindId.AbstractMethodSignatureGetter]: [
 			{
-				path: 'declaration.member.property.signature.abstract.getter.private',
+				path: 'declaration.member.accessor.getter.signature.abstract.private',
 				within: [],
 				test: [
 					{ up: 0, via: [], plan: { op: 'is', types: [323, 32, 33, 34], slots: { '476': 0 } } },
@@ -6083,7 +6015,7 @@ const table: PortableTable = {
 				]
 			},
 			{
-				path: 'declaration.member.property.signature.abstract.getter.protected',
+				path: 'declaration.member.accessor.getter.signature.abstract.protected',
 				within: [],
 				test: [
 					{ up: 0, via: [], plan: { op: 'is', types: [323, 32, 33, 34], slots: { '476': 0 } } },
@@ -6091,14 +6023,14 @@ const table: PortableTable = {
 				]
 			},
 			{
-				path: 'declaration.member.property.signature.abstract.getter.public',
+				path: 'declaration.member.accessor.getter.signature.abstract.public',
 				within: [],
 				test: [
 					{ up: 0, via: [], plan: { op: 'is', types: [323, 32, 33, 34], slots: { '476': 0 } } },
 					{ up: 0, via: [], plan: { op: 'eq', text: 'public', slots: { '476': 0 } } }
 				]
 			},
-			{ path: 'declaration.member.property.signature.abstract.getter', within: [], test: [] }
+			{ path: 'declaration.member.accessor.getter.signature.abstract', within: [], test: [] }
 		],
 		[TSKindId.AbstractMethodSignaturePlain]: [
 			{
@@ -6129,7 +6061,7 @@ const table: PortableTable = {
 		],
 		[TSKindId.AbstractMethodSignatureSetter]: [
 			{
-				path: 'declaration.member.property.signature.abstract.setter.private',
+				path: 'declaration.member.accessor.setter.signature.abstract.private',
 				within: [],
 				test: [
 					{ up: 0, via: [], plan: { op: 'is', types: [323, 32, 33, 34], slots: { '477': 0 } } },
@@ -6137,7 +6069,7 @@ const table: PortableTable = {
 				]
 			},
 			{
-				path: 'declaration.member.property.signature.abstract.setter.protected',
+				path: 'declaration.member.accessor.setter.signature.abstract.protected',
 				within: [],
 				test: [
 					{ up: 0, via: [], plan: { op: 'is', types: [323, 32, 33, 34], slots: { '477': 0 } } },
@@ -6145,14 +6077,14 @@ const table: PortableTable = {
 				]
 			},
 			{
-				path: 'declaration.member.property.signature.abstract.setter.public',
+				path: 'declaration.member.accessor.setter.signature.abstract.public',
 				within: [],
 				test: [
 					{ up: 0, via: [], plan: { op: 'is', types: [323, 32, 33, 34], slots: { '477': 0 } } },
 					{ up: 0, via: [], plan: { op: 'eq', text: 'public', slots: { '477': 0 } } }
 				]
 			},
-			{ path: 'declaration.member.property.signature.abstract.setter', within: [], test: [] }
+			{ path: 'declaration.member.accessor.setter.signature.abstract', within: [], test: [] }
 		],
 		[TSKindId.AmbientDeclarationGlobal]: [{ path: 'declaration.module.global', within: [], test: [] }],
 		[TSKindId.AmbientDeclarationModule]: [{ path: 'declaration.module_property', within: [], test: [] }],
@@ -6691,7 +6623,7 @@ const table: PortableTable = {
 		[TSKindId.MetaPropertyNewTarget]: [{ path: 'expression.meta', within: [], test: [] }],
 		[TSKindId.MethodDefinitionGetter]: [
 			{
-				path: 'declaration.member.property.getter.private',
+				path: 'declaration.member.accessor.getter.private',
 				within: [],
 				test: [
 					{ up: 0, via: [], plan: { op: 'is', types: [323, 32, 33, 34], slots: { '470': 0 } } },
@@ -6699,7 +6631,7 @@ const table: PortableTable = {
 				]
 			},
 			{
-				path: 'declaration.member.property.getter.protected',
+				path: 'declaration.member.accessor.getter.protected',
 				within: [],
 				test: [
 					{ up: 0, via: [], plan: { op: 'is', types: [323, 32, 33, 34], slots: { '470': 0 } } },
@@ -6707,14 +6639,14 @@ const table: PortableTable = {
 				]
 			},
 			{
-				path: 'declaration.member.property.getter.public',
+				path: 'declaration.member.accessor.getter.public',
 				within: [],
 				test: [
 					{ up: 0, via: [], plan: { op: 'is', types: [323, 32, 33, 34], slots: { '470': 0 } } },
 					{ up: 0, via: [], plan: { op: 'eq', text: 'public', slots: { '470': 0 } } }
 				]
 			},
-			{ path: 'declaration.member.property.getter', within: [], test: [] }
+			{ path: 'declaration.member.accessor.getter', within: [], test: [] }
 		],
 		[TSKindId.MethodDefinitionPlain]: [
 			{
@@ -6745,7 +6677,7 @@ const table: PortableTable = {
 		],
 		[TSKindId.MethodDefinitionSetter]: [
 			{
-				path: 'declaration.member.property.setter.private',
+				path: 'declaration.member.accessor.setter.private',
 				within: [],
 				test: [
 					{ up: 0, via: [], plan: { op: 'is', types: [323, 32, 33, 34], slots: { '471': 0 } } },
@@ -6753,7 +6685,7 @@ const table: PortableTable = {
 				]
 			},
 			{
-				path: 'declaration.member.property.setter.protected',
+				path: 'declaration.member.accessor.setter.protected',
 				within: [],
 				test: [
 					{ up: 0, via: [], plan: { op: 'is', types: [323, 32, 33, 34], slots: { '471': 0 } } },
@@ -6761,18 +6693,18 @@ const table: PortableTable = {
 				]
 			},
 			{
-				path: 'declaration.member.property.setter.public',
+				path: 'declaration.member.accessor.setter.public',
 				within: [],
 				test: [
 					{ up: 0, via: [], plan: { op: 'is', types: [323, 32, 33, 34], slots: { '471': 0 } } },
 					{ up: 0, via: [], plan: { op: 'eq', text: 'public', slots: { '471': 0 } } }
 				]
 			},
-			{ path: 'declaration.member.property.setter', within: [], test: [] }
+			{ path: 'declaration.member.accessor.setter', within: [], test: [] }
 		],
 		[TSKindId.MethodSignatureGetter]: [
 			{
-				path: 'declaration.member.property.signature.getter.private',
+				path: 'declaration.member.accessor.getter.signature.private',
 				within: [],
 				test: [
 					{ up: 0, via: [], plan: { op: 'is', types: [323, 32, 33, 34], slots: { '473': 0 } } },
@@ -6780,7 +6712,7 @@ const table: PortableTable = {
 				]
 			},
 			{
-				path: 'declaration.member.property.signature.getter.protected',
+				path: 'declaration.member.accessor.getter.signature.protected',
 				within: [],
 				test: [
 					{ up: 0, via: [], plan: { op: 'is', types: [323, 32, 33, 34], slots: { '473': 0 } } },
@@ -6788,14 +6720,14 @@ const table: PortableTable = {
 				]
 			},
 			{
-				path: 'declaration.member.property.signature.getter.public',
+				path: 'declaration.member.accessor.getter.signature.public',
 				within: [],
 				test: [
 					{ up: 0, via: [], plan: { op: 'is', types: [323, 32, 33, 34], slots: { '473': 0 } } },
 					{ up: 0, via: [], plan: { op: 'eq', text: 'public', slots: { '473': 0 } } }
 				]
 			},
-			{ path: 'declaration.member.property.signature.getter', within: [], test: [] }
+			{ path: 'declaration.member.accessor.getter.signature', within: [], test: [] }
 		],
 		[TSKindId.MethodSignaturePlain]: [
 			{
@@ -6826,7 +6758,7 @@ const table: PortableTable = {
 		],
 		[TSKindId.MethodSignatureSetter]: [
 			{
-				path: 'declaration.member.property.signature.setter.private',
+				path: 'declaration.member.accessor.setter.signature.private',
 				within: [],
 				test: [
 					{ up: 0, via: [], plan: { op: 'is', types: [323, 32, 33, 34], slots: { '474': 0 } } },
@@ -6834,7 +6766,7 @@ const table: PortableTable = {
 				]
 			},
 			{
-				path: 'declaration.member.property.signature.setter.protected',
+				path: 'declaration.member.accessor.setter.signature.protected',
 				within: [],
 				test: [
 					{ up: 0, via: [], plan: { op: 'is', types: [323, 32, 33, 34], slots: { '474': 0 } } },
@@ -6842,14 +6774,14 @@ const table: PortableTable = {
 				]
 			},
 			{
-				path: 'declaration.member.property.signature.setter.public',
+				path: 'declaration.member.accessor.setter.signature.public',
 				within: [],
 				test: [
 					{ up: 0, via: [], plan: { op: 'is', types: [323, 32, 33, 34], slots: { '474': 0 } } },
 					{ up: 0, via: [], plan: { op: 'eq', text: 'public', slots: { '474': 0 } } }
 				]
 			},
-			{ path: 'declaration.member.property.signature.setter', within: [], test: [] }
+			{ path: 'declaration.member.accessor.setter.signature', within: [], test: [] }
 		],
 		[TSKindId.Module]: [{ path: 'declaration.module.external', within: [], test: [] }],
 		[TSKindId.NamespaceExport]: [{ path: 'clause.export.namespace', within: [], test: [] }],
