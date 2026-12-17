@@ -209,8 +209,7 @@ Whether a patch value is a `rule()` placeholder.
 
 `reauthored(cause, body)` declares a `rules:` entry that replaces the upstream
 rule of the same name, and why: `'alias-shape'` (an alias or
-hoist restructuring the patch forms cannot express) or `'ambiguity'` (a
-precedence or ambiguity fix). It returns `body` itself, tagged; the rule-cause
+hoist restructuring the patch forms cannot express). It returns `body` itself, tagged; the rule-cause
 diagnostics judge the declaration against the enriched stage.
 
 The witnessed causes (`WITNESSED_CAUSES`) take their evidence before the body,

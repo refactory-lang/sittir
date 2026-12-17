@@ -5,6 +5,7 @@ import { upstreamConflictSets, upstreamSymbolNames } from './wire.ts';
 import { liftRenames, type LiftName } from './lift-names.ts';
 import type { ConflictResolutionRecord } from '@sittir/model/conflict-resolutions';
 import { baseRulesOf } from '../shared.ts';
+import { sourceChain } from '../conflict-resolutions.ts';
 
 export interface DerivationRecords {
 	readonly upstreamConflicts: readonly (readonly string[])[];
@@ -42,6 +43,33 @@ function dynamicPrecedenceOf(rules: Readonly<Record<string, AnyRule>>): Record<s
 		if (found.length > 0) values[name] = found;
 	}
 	return values;
+}
+
+export interface SourceDynamicPrecedence {
+	readonly upstream: readonly number[];
+	readonly landed: readonly number[];
+	readonly landedIn: readonly string[];
+}
+
+const sortedValues = (values: readonly number[]): number[] => [...values].sort((left, right) => left - right);
+
+export function dynamicPrecedenceBySource(records: DerivationRecords): ReadonlyMap<string, SourceDynamicPrecedence> {
+	const landedBySource = new Map<string, { values: number[]; rules: string[] }>();
+	for (const [name, values] of Object.entries(records.dynamicPrecedence)) {
+		const chain = sourceChain(name, records.sourceEdges);
+		const source = chain[chain.length - 1]!;
+		const landed = landedBySource.get(source) ?? { values: [], rules: [] };
+		landed.values.push(...values);
+		landed.rules.push(name);
+		landedBySource.set(source, landed);
+	}
+	const rules = [...new Set([...Object.keys(records.upstreamDynamicPrecedence), ...landedBySource.keys()])].sort();
+	return new Map(
+		rules.map((rule) => {
+			const landed = landedBySource.get(rule) ?? { values: [], rules: [] };
+			return [rule, { upstream: sortedValues(records.upstreamDynamicPrecedence[rule] ?? []), landed: sortedValues(landed.values), landedIn: [...landed.rules].sort() }];
+		})
+	);
 }
 
 export interface DerivationCtx {

@@ -36,6 +36,7 @@ function diagnose(input: {
 	inline?: readonly string[];
 	authoredRules?: Record<string, unknown>;
 	authoredWords?: Words;
+	dynamicPrecedence?: { readonly upstream: Record<string, number[]>; readonly landed: Record<string, number[]> };
 }): GrammarDiagnostic[] {
 	return diagnoseRuleCauses({
 		grammar: 'synth',
@@ -44,6 +45,19 @@ function diagnose(input: {
 			undeclaredRules: input.undeclaredRules,
 			reservedCauses: input.reservedCauses,
 			undeclaredReserved: input.undeclaredReserved,
+			...(input.dynamicPrecedence === undefined
+				? {}
+				: {
+						derivationRecords: {
+							upstreamConflicts: [],
+							sourceEdges: {},
+							resolutions: [],
+							boundResolutions: [],
+							conflictsAuthored: false,
+							upstreamDynamicPrecedence: input.dynamicPrecedence.upstream,
+							dynamicPrecedence: input.dynamicPrecedence.landed
+						}
+					}),
 			renderAs:
 				input.renderAs === undefined
 					? undefined
@@ -186,17 +200,11 @@ describe('diagnoseRuleCauses', () => {
 		it('is justified reauthored as alias-shape: the code provokes that cause', () => {
 			expect(diagnose({ ruleCauses: { identifier: { kind: 'reauthored', causes: [{ cause: 'alias-shape' }] } }, enriched: stage })).toEqual([]);
 		});
-
-		it('is a rule-cause-mismatch naming the code when reauthored as ambiguity', () => {
-			const ds = diagnose({ ruleCauses: { identifier: { kind: 'reauthored', causes: [{ cause: 'ambiguity' }] } }, enriched: stage });
-			expect(codesOf(ds)).toEqual(['rule-cause-mismatch:identifier']);
-			expect(ds[0]!.message).toContain('hidden-terminal-nonliteral');
-		});
 	});
 
 	it('a reauthored rule with no provocation is rule-reauthored-without-cause, blocking', () => {
 		const ds = diagnose({
-			ruleCauses: { a: { kind: 'reauthored', causes: [{ cause: 'ambiguity' }] } },
+			ruleCauses: { a: { kind: 'reauthored', causes: [{ cause: 'alias-shape' }] } },
 			enriched: enriched({ ruleNames: new Set(['a']), diagnostics: [fired('content-collision', 'a', false)] })
 		});
 		expect(codesOf(ds)).toEqual(['rule-reauthored-without-cause:a']);
@@ -205,20 +213,13 @@ describe('diagnoseRuleCauses', () => {
 
 	it('rule-reauthored-without-cause is accepted at the gate when the owner is floor-listed for that code', () => {
 		const ds = diagnose({
-			ruleCauses: { a: { kind: 'reauthored', causes: [{ cause: 'ambiguity' }] } },
+			ruleCauses: { a: { kind: 'reauthored', causes: [{ cause: 'alias-shape' }] } },
 			enriched: enriched({ ruleNames: new Set(['a']) })
 		});
 		expect(ds).toEqual([expect.objectContaining({ code: 'rule-reauthored-without-cause', canProceed: false })]);
 		expect(blockedRecords(ds, { 'rule-reauthored-without-cause': ['a'] })).toEqual([]);
 	});
 
-	it('a provoked rule whose declared cause does not match the provoking code is rule-cause-mismatch', () => {
-		const ds = diagnose({
-			ruleCauses: { a: { kind: 'reauthored', causes: [{ cause: 'ambiguity' }] } },
-			enriched: enriched({ ruleNames: new Set(['a']), diagnostics: [fired('unclassifiable-shape', 'a')] })
-		});
-		expect(codesOf(ds)).toEqual(['rule-cause-mismatch:a']);
-	});
 
 	it('a reauthored declaration with a cause that is not one is rule-cause-mismatch naming the valid causes', () => {
 		for (const diagnostics of [[fired('unclassifiable-shape', 'a')], []]) {
@@ -227,13 +228,13 @@ describe('diagnoseRuleCauses', () => {
 				enriched: enriched({ ruleNames: new Set(['a']), diagnostics })
 			});
 			expect(codesOf(ds)).toEqual(['rule-cause-mismatch:a']);
-			expect(ds[0]!.message).toMatch(/'alias-shape', 'ambiguity'/);
+			expect(ds[0]!.message).toMatch(/'alias-shape', 'accepts-other-kind'/);
 		}
 	});
 
 	it('a reauthored declaration on a name upstream does not declare is rule-cause-mismatch', () => {
 		const ds = diagnose({
-			ruleCauses: { brand_new: { kind: 'reauthored', causes: [{ cause: 'ambiguity' }] } },
+			ruleCauses: { brand_new: { kind: 'reauthored', causes: [{ cause: 'alias-shape' }] } },
 			enriched: enriched({ ruleNames: new Set(['a']) })
 		});
 		expect(codesOf(ds)).toEqual(['rule-cause-mismatch:brand_new']);
@@ -417,6 +418,81 @@ describe('a rule reauthored because upstream reads valid syntax as another rule'
 			expect(codesOf(ds)).toEqual(['rule-cause-mismatch:splat_type']);
 			expect(ds[0]!.message).toContain(message);
 		}
+	});
+});
+
+describe('a rejected-syntax witness whose form upstream refuses by precedence alone', () => {
+	const sym = (name: string) => ({ type: 'SYMBOL', name });
+	const seq = (...members: unknown[]) => ({ type: 'SEQ', members });
+	const field = (name: string, content: unknown) => ({ type: 'FIELD', name, content, annotations: { fieldSource: 'override' } });
+	const upstreamRules = { generic_type: seq(sym('identifier'), sym('type_parameter')) };
+	const ruleNames = new Set(Object.keys(upstreamRules));
+	const withFields = seq(field('name', sym('identifier')), field('type_parameter', sym('type_parameter')));
+	const judged = (authored: unknown, dynamicPrecedence?: { upstream: Record<string, number[]>; landed: Record<string, number[]> }) =>
+		diagnose({
+			ruleCauses: {
+				generic_type: {
+					kind: 'reauthored',
+					causes: [
+						{
+							cause: 'rejects-valid-syntax',
+							witnesses: [{ text: 'x: A[int][str]', kind: 'generic_type', form: [{ symbol: 'identifier' }, { symbol: 'type_parameter' }] } as never]
+						}
+					]
+				}
+			},
+			enriched: enriched({ ruleNames }),
+			upstreamRules,
+			authoredRules: { generic_type: authored },
+			...(dynamicPrecedence === undefined ? {} : { dynamicPrecedence })
+		});
+
+	it("admits python's generic_type: upstream's static precedence made dynamic, beneath the fields its edits add", () => {
+		expect(judged(withFields, { upstream: {}, landed: { generic_type: [1] } })).toEqual([]);
+	});
+
+	it("refuses a rule that keeps upstream's own dynamic precedence and differs by a field", () => {
+		const ds = judged(seq(field('name', sym('identifier')), sym('type_parameter')), { upstream: { generic_type: [1] }, landed: { generic_type: [1] } });
+		expect(codesOf(ds)).toEqual(['rule-cause-witness-derived:generic_type']);
+		expect(ds[0]!.message).toContain("upstream 'generic_type' already derives the witness form");
+	});
+
+	it('refuses a rule that changes its dynamic precedence and anything beside fields', () => {
+		const changed = seq(field('name', sym('identifier')), sym('type_parameter'), { type: 'OPTIONAL', content: sym('identifier') });
+		expect(codesOf(judged(changed, { upstream: {}, landed: { generic_type: [1] } }))).toEqual(['rule-cause-witness-derived:generic_type']);
+	});
+
+	it('refuses the form where the authored body is upstream unchanged', () => {
+		expect(codesOf(judged(upstreamRules.generic_type, { upstream: {}, landed: {} }))).toEqual(['rule-cause-witness-derived:generic_type']);
+	});
+
+	it('refuses the form when the grammar carries no dynamic precedences to compare, rather than read upstream as having none', () => {
+		expect(codesOf(judged(withFields))).toEqual(['rule-cause-witness-derived:generic_type']);
+	});
+
+	it.each([
+		['a reserved wrapper', { type: 'RESERVED', context_name: 'strict', content: sym('identifier') }],
+		['a reserved word set on the symbol', { ...sym('identifier'), reservedWordsets: ['strict'] }]
+	])('refuses a rule that changes its dynamic precedence and adds %s', (_, name) => {
+		const reservedName = seq(field('name', name), field('type_parameter', sym('type_parameter')));
+		expect(codesOf(judged(reservedName, { upstream: {}, landed: { generic_type: [1] } }))).toEqual(['rule-cause-witness-derived:generic_type']);
+	});
+
+	it('refuses a derivable witness of another rule, which a precedence change on the reauthored rule does not explain', () => {
+		const rules = { ...upstreamRules, type_name: sym('identifier') };
+		const ds = diagnose({
+			ruleCauses: {
+				generic_type: {
+					kind: 'reauthored',
+					causes: [{ cause: 'rejects-valid-syntax', witnesses: [{ text: 'x', kind: 'type_name', form: [{ symbol: 'identifier' }] } as never] }]
+				}
+			},
+			enriched: enriched({ ruleNames: new Set(Object.keys(rules)) }),
+			upstreamRules: rules,
+			authoredRules: { generic_type: withFields },
+			dynamicPrecedence: { upstream: {}, landed: { generic_type: [1] } }
+		});
+		expect(codesOf(ds)).toEqual(['rule-cause-witness-derived:generic_type']);
 	});
 });
 

@@ -4,9 +4,9 @@ import { reauthored, vocabulary, ruleCauseOf } from '../primitives/rule-cause.ts
 describe('rule-cause declarations', () => {
 	it('reauthored tags the function with its cause and returns the same function', () => {
 		const body = ($: unknown) => $;
-		const tagged = reauthored('ambiguity', body);
+		const tagged = reauthored('alias-shape', body);
 		expect(tagged).toBe(body);
-		expect(ruleCauseOf(tagged)).toEqual({ kind: 'reauthored', causes: [{ cause: 'ambiguity' }] });
+		expect(ruleCauseOf(tagged)).toEqual({ kind: 'reauthored', causes: [{ cause: 'alias-shape' }] });
 	});
 
 	it('reauthored records every witness it is given', () => {
@@ -48,15 +48,15 @@ describe('rule-cause declarations', () => {
 	it('reauthored records the field each upstream path moved to, after its body, in every form', () => {
 		const fields = { '3/1': 'right' };
 		const witnesses = [{ text: 'x instanceof P(int a)', form: [{ symbol: 'expression' }, 'instanceof', { symbol: 'record_pattern' }], kind: 'instanceof_expression', meaning: 'm' }] as const;
-		expect(ruleCauseOf(reauthored('ambiguity', () => 1, { fields }))).toEqual({ kind: 'reauthored', causes: [{ cause: 'ambiguity' }], fields });
+		expect(ruleCauseOf(reauthored('alias-shape', () => 1, { fields }))).toEqual({ kind: 'reauthored', causes: [{ cause: 'alias-shape' }], fields });
 		expect(ruleCauseOf(reauthored('semantic-gap', witnesses, () => 1, { fields }))).toEqual({
 			kind: 'reauthored',
 			causes: [{ cause: 'semantic-gap', witnesses }],
 			fields
 		});
-		expect(ruleCauseOf(reauthored([['ambiguity'], ['alias-shape']], () => 1, { fields }))).toEqual({
+		expect(ruleCauseOf(reauthored([['alias-shape'], ['semantic-gap', witnesses]], () => 1, { fields }))).toEqual({
 			kind: 'reauthored',
-			causes: [{ cause: 'ambiguity' }, { cause: 'alias-shape' }],
+			causes: [{ cause: 'alias-shape' }, { cause: 'semantic-gap', witnesses }],
 			fields
 		});
 	});
@@ -71,10 +71,10 @@ describe('rule-cause declarations', () => {
 
 	it('reauthored drops a hole in its cause list and keeps the real cause', () => {
 		const causes = Array(2);
-		causes[0] = ['ambiguity'];
+		causes[0] = ['alias-shape'];
 		expect(ruleCauseOf(reauthored(causes as never, () => 1))).toEqual({
 			kind: 'reauthored',
-			causes: [{ cause: 'ambiguity' }]
+			causes: [{ cause: 'alias-shape' }]
 		});
 	});
 

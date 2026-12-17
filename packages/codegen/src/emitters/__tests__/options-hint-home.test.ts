@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { displayFamilyNodeMap } from '../../__tests__/helpers/node-map-fixtures.ts';
 import type { SitePreference } from '../../compiler/model/site-preferences.ts';
 import { collectKindEntries } from '../../compiler/model/kind-discriminant.ts';
-import { deriveAddressTables, kindIdArmType } from '../options.ts';
+import { deriveAddressTables, optionArmOf } from '../options.ts';
 import { emitTypesModules } from '../types.ts';
 
 const SPACING = ['tight', 'space', 'newline'].map((k) => ({ value: k, kind: k }));
@@ -28,7 +28,7 @@ function hintHomeFixture(declared: boolean) {
 		declared
 	);
 	const kindEntries = collectKindEntries(nodeMap, generatedIdTables);
-	const addresses = deriveAddressTables(sites, kindEntries, nodeMap, kindIdArmType(kindEntries), new Map());
+	const addresses = deriveAddressTables(sites, kindEntries, nodeMap, optionArmOf(kindEntries), new Map());
 	return { nodeMap, generatedIdTables, addresses };
 }
 

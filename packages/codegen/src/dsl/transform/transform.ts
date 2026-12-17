@@ -56,7 +56,7 @@ import {
 } from '../../types/runtime-shapes.ts';
 import { type RuntimeRule } from '@sittir/model/runtime-shapes';
 import { type FieldLike } from '../../types/runtime-shapes.ts';
-import { droppedEmptyChoices, flattenedListBody, isArmChoice, isBlank, isEmptyChoice, isHiddenKind, lexesAsOneToken, mintAddsNodeLevel, matchesEmpty, optionalContentOf, peelPrecs, unwrapPrec, withOptionalContent } from '../rule-patterns.ts';
+import { droppedEmptyChoices, flattenedListBody, isArmChoice, isBlank, isEmptyChoice, isHiddenKind, lexesAsOneToken, mintAddsNodeLevel, matchesEmpty, mintedBodyPrecs, optionalContentOf, peelPrecs, unwrapPrec, withOptionalContent } from '../rule-patterns.ts';
 import { isParserHiddenName } from '@sittir/model/rule-patterns';
 import { nativeRuleFn } from '../enrich.ts';
 import { carriedLabel, relabelledArm, withAuthoredLabel, withoutAutomaticVariants } from '../automatic-variants.ts';
@@ -598,7 +598,7 @@ function hoistWithinArms(
 		const lift = enrichLiftArmOf(arms[arm]!);
 		const within = armEntries.map(([key, value]): [string, VariantPlaceholder] => [key.slice(key.indexOf('/') + 1), value]);
 		const body = lift === null ? arms[arm]! : withoutVariantOf(lift.body, lift.liftName);
-		const hoisted = tryHoistSiblingVariants(wrapInPrec(body, precStack), within, true);
+		const hoisted = tryHoistSiblingVariants(wrapMintedBody(body, precStack), within, true);
 		if (hoisted === null) continue;
 		if (lift !== null) wireSetLiftBody(lift.liftName, { type: 'BLANK' } as unknown as RuntimeRule);
 		hoistedArms.set(arm, membersOf(hoisted.rule));
@@ -1105,6 +1105,8 @@ function resolveRulePlaceholder(patch: RulePlaceholder, key: string): RuntimeRul
 const wrapInPrec = (content: RuntimeRule, precStack?: readonly RuntimeRule[]): RuntimeRule =>
 	wrapInPrecStack(content, precStack, reconstructPrec);
 
+const wrapMintedBody = (body: RuntimeRule, enclosing?: readonly RuntimeRule[]): RuntimeRule => wrapInPrec(body, mintedBodyPrecs(body, enclosing ?? []));
+
 function wrapVariantBodyInParentPrec(hoistedSeq: RuntimeRule, precStack: ReadonlyArray<RuntimeRule>): RuntimeRule {
 	return wrapInPrec(hoistedSeq, precStack);
 }
@@ -1313,7 +1315,7 @@ function resolvePatch(patch: PatchValue, originalMember: RuntimeRule, key: strin
 			const unfielded = deField(originalMember) as { annotations?: object };
 			return annotated({ ...unfielded, annotations: { ...unfielded.annotations, fieldSource: 'override' } });
 		}
-		return annotated(registerAliasedVariant(name, name, originalMember, (body) => wrapInPrec(body, enclosing)));
+		return annotated(registerAliasedVariant(name, name, originalMember, (body) => wrapMintedBody(body, enclosing)));
 	}
 	if (isAliasPlaceholder(patch)) {
 		return resolveAliasPlaceholder(patch, originalMember, enclosing);
@@ -1512,7 +1514,7 @@ function resolveAliasPlaceholder(
 	const lift = enrichLiftArmOf(originalMember);
 	if (lift !== null) return labelled(renameEnrichLift(originalMember, lift, ruleName, patch.name));
 	if (isSymbolType(originalMember.type)) return aliasInPlace(originalMember, patch.name);
-	const mint = (body: RuntimeRule): RuntimeRule => registerAliasedVariant(ruleName, patch.name, body, (b) => wrapInPrec(b, enclosing));
+	const mint = (body: RuntimeRule): RuntimeRule => registerAliasedVariant(ruleName, patch.name, body, (b) => wrapMintedBody(b, enclosing));
 	if ((originalMember as { type?: string }).type === 'ALIAS') {
 		const content = contentOf(originalMember);
 		if (!isSymbolType(content.type)) return labelled(mint(content));

@@ -10131,6 +10131,7 @@ export interface CharacterLiteralNs extends NodeNs<
 	'content',
 	TSKindId.CharacterLiteral,
 	CharacterLiteral.Parsed,
+	never,
 	never
 > {
 	readonly BuildArgs: CharacterLiteral.BuildArgs;
@@ -10173,6 +10174,7 @@ export interface EscapeSequenceTextNs extends NodeNs<
 	'content',
 	TSKindId.EscapeSequenceText,
 	EscapeSequenceText.Parsed,
+	never,
 	never
 > {
 	readonly BuildArgs: EscapeSequenceText.BuildArgs;
@@ -11769,6 +11771,7 @@ export interface LineCommentNs extends NodeNs<
 	'content',
 	TSKindId.LineComment,
 	LineComment.Parsed,
+	never,
 	never
 > {
 	readonly BuildArgs: LineComment.BuildArgs;
@@ -11783,6 +11786,7 @@ export interface BlockCommentNs extends NodeNs<
 	'content',
 	TSKindId.BlockComment,
 	BlockComment.Parsed,
+	never,
 	never
 > {
 	readonly BuildArgs: BlockComment.BuildArgs;
@@ -11811,6 +11815,7 @@ export interface DecimalFloatingPointLiteralArm2Ns extends NodeNs<
 	'content',
 	TSKindId.DecimalFloatingPointLiteralArm2,
 	DecimalFloatingPointLiteralArm2.Parsed,
+	never,
 	never
 > {
 	readonly BuildArgs: DecimalFloatingPointLiteralArm2.BuildArgs;
@@ -11867,6 +11872,7 @@ export interface EscapeSequenceArm1Ns extends NodeNs<
 	'content',
 	TSKindId.EscapeSequenceArm1,
 	EscapeSequenceArm1.Parsed,
+	never,
 	never
 > {
 	readonly BuildArgs: EscapeSequenceArm1.BuildArgs;
@@ -11881,6 +11887,7 @@ export interface EscapeSequenceArm2Ns extends NodeNs<
 	'content',
 	TSKindId.EscapeSequenceArm2,
 	EscapeSequenceArm2.Parsed,
+	never,
 	never
 > {
 	readonly BuildArgs: EscapeSequenceArm2.BuildArgs;
@@ -11895,6 +11902,7 @@ export interface EscapeSequenceArm3Ns extends NodeNs<
 	'content',
 	TSKindId.EscapeSequenceArm3,
 	EscapeSequenceArm3.Parsed,
+	never,
 	never
 > {
 	readonly BuildArgs: EscapeSequenceArm3.BuildArgs;
@@ -11909,6 +11917,7 @@ export interface EscapeSequenceArm4Ns extends NodeNs<
 	'content',
 	TSKindId.EscapeSequenceArm4,
 	EscapeSequenceArm4.Parsed,
+	never,
 	never
 > {
 	readonly BuildArgs: EscapeSequenceArm4.BuildArgs;
@@ -11923,6 +11932,7 @@ export interface EscapeSequenceArm5Ns extends NodeNs<
 	'content',
 	TSKindId.EscapeSequenceArm5,
 	EscapeSequenceArm5.Parsed,
+	never,
 	never
 > {
 	readonly BuildArgs: EscapeSequenceArm5.BuildArgs;

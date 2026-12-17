@@ -10909,6 +10909,7 @@ export interface CommentNs extends NodeNs<
 	'content',
 	TSKindId.Comment,
 	Comment.Parsed,
+	never,
 	never
 > {
 	readonly BuildArgs: Comment.BuildArgs;
@@ -11329,6 +11330,7 @@ export interface IntegerLegacyOctalLongNs extends NodeNs<
 	'content',
 	TSKindId.IntegerLegacyOctalLong,
 	IntegerLegacyOctalLong.Parsed,
+	never,
 	never
 > {
 	readonly BuildArgs: IntegerLegacyOctalLong.BuildArgs;
@@ -11343,6 +11345,7 @@ export interface IntegerLegacyOctalPlainNs extends NodeNs<
 	'content',
 	TSKindId.IntegerLegacyOctalPlain,
 	IntegerLegacyOctalPlain.Parsed,
+	never,
 	never
 > {
 	readonly BuildArgs: IntegerLegacyOctalPlain.BuildArgs;
@@ -11413,6 +11416,7 @@ export interface EscapeSequenceUnicodeFixedNs extends NodeNs<
 	'content',
 	TSKindId.EscapeSequenceUnicodeFixed,
 	EscapeSequenceUnicodeFixed.Parsed,
+	never,
 	never
 > {
 	readonly BuildArgs: EscapeSequenceUnicodeFixed.BuildArgs;
@@ -11427,6 +11431,7 @@ export interface EscapeSequenceUnicodeWideNs extends NodeNs<
 	'content',
 	TSKindId.EscapeSequenceUnicodeWide,
 	EscapeSequenceUnicodeWide.Parsed,
+	never,
 	never
 > {
 	readonly BuildArgs: EscapeSequenceUnicodeWide.BuildArgs;
@@ -11441,6 +11446,7 @@ export interface EscapeSequenceHexNs extends NodeNs<
 	'content',
 	TSKindId.EscapeSequenceHex,
 	EscapeSequenceHex.Parsed,
+	never,
 	never
 > {
 	readonly BuildArgs: EscapeSequenceHex.BuildArgs;
@@ -11455,6 +11461,7 @@ export interface EscapeSequenceOctalNs extends NodeNs<
 	'content',
 	TSKindId.EscapeSequenceOctal,
 	EscapeSequenceOctal.Parsed,
+	never,
 	never
 > {
 	readonly BuildArgs: EscapeSequenceOctal.BuildArgs;
@@ -11469,6 +11476,7 @@ export interface EscapeSequenceLineBreakNs extends NodeNs<
 	'content',
 	TSKindId.EscapeSequenceLineBreak,
 	EscapeSequenceLineBreak.Parsed,
+	never,
 	never
 > {
 	readonly BuildArgs: EscapeSequenceLineBreak.BuildArgs;
@@ -11483,6 +11491,7 @@ export interface EscapeSequenceSimpleNs extends NodeNs<
 	'content',
 	TSKindId.EscapeSequenceSimple,
 	EscapeSequenceSimple.Parsed,
+	never,
 	never
 > {
 	readonly BuildArgs: EscapeSequenceSimple.BuildArgs;
@@ -11497,6 +11506,7 @@ export interface EscapeSequenceNamedNs extends NodeNs<
 	'content',
 	TSKindId.EscapeSequenceNamed,
 	EscapeSequenceNamed.Parsed,
+	never,
 	never
 > {
 	readonly BuildArgs: EscapeSequenceNamed.BuildArgs;

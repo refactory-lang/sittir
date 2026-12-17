@@ -519,33 +519,21 @@
       "type": "CHOICE",
       "members": [
         {
-          "type": "PREC",
-          "value": 1,
-          "content": {
-            "type": "SYMBOL",
-            "name": "print_statement_chevron",
-            "annotations": {
-              "variant": "chevron",
-              "variantOf": "print_statement",
-              "definedBy": "enrich"
-            }
+          "type": "SYMBOL",
+          "name": "print_statement_chevron",
+          "annotations": {
+            "variant": "chevron",
+            "variantOf": "print_statement",
+            "definedBy": "enrich"
           }
         },
         {
-          "type": "PREC",
-          "value": -3,
-          "content": {
-            "type": "PREC_DYNAMIC",
-            "value": -1,
-            "content": {
-              "type": "SYMBOL",
-              "name": "print_statement_plain",
-              "annotations": {
-                "variant": "plain",
-                "variantOf": "print_statement",
-                "definedBy": "enrich"
-              }
-            }
+          "type": "SYMBOL",
+          "name": "print_statement_plain",
+          "annotations": {
+            "variant": "plain",
+            "variantOf": "print_statement",
+            "definedBy": "enrich"
           }
         }
       ]
@@ -3339,41 +3327,45 @@
       }
     },
     "list_splat_pattern": {
-      "type": "SEQ",
-      "members": [
-        {
-          "type": "STRING",
-          "value": "*"
-        },
-        {
-          "type": "FIELD",
-          "name": "pattern",
-          "content": {
-            "type": "CHOICE",
-            "members": [
-              {
-                "type": "SYMBOL",
-                "name": "identifier"
-              },
-              {
-                "type": "SYMBOL",
-                "name": "keyword_identifier"
-              },
-              {
-                "type": "SYMBOL",
-                "name": "subscript"
-              },
-              {
-                "type": "SYMBOL",
-                "name": "attribute"
-              }
-            ]
+      "type": "PREC_DYNAMIC",
+      "value": -1,
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "STRING",
+            "value": "*"
           },
-          "annotations": {
-            "fieldSource": "override"
+          {
+            "type": "FIELD",
+            "name": "pattern",
+            "content": {
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "SYMBOL",
+                  "name": "identifier"
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "keyword_identifier"
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "subscript"
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "attribute"
+                }
+              ]
+            },
+            "annotations": {
+              "fieldSource": "override"
+            }
           }
-        }
-      ]
+        ]
+      }
     },
     "dictionary_splat_pattern": {
       "type": "SEQ",
@@ -3779,22 +3771,18 @@
           }
         },
         {
-          "type": "PREC_DYNAMIC",
-          "value": -1,
+          "type": "ALIAS",
           "content": {
-            "type": "ALIAS",
-            "content": {
-              "type": "SYMBOL",
-              "name": "list_splat_pattern",
-              "annotations": {
-                "variant": "list_splat",
-                "variantOf": "primary_expression",
-                "definedBy": "enrich"
-              }
-            },
-            "named": true,
-            "value": "rest_pattern"
-          }
+            "type": "SYMBOL",
+            "name": "list_splat_pattern",
+            "annotations": {
+              "variant": "list_splat",
+              "variantOf": "primary_expression",
+              "definedBy": "enrich"
+            }
+          },
+          "named": true,
+          "value": "rest_pattern"
         }
       ]
     },
@@ -7986,26 +7974,66 @@
       ]
     },
     "print_statement_chevron": {
-      "type": "SEQ",
-      "members": [
-        {
-          "type": "STRING",
-          "value": "print"
-        },
-        {
-          "type": "FIELD",
-          "name": "chevron",
-          "content": {
-            "type": "SYMBOL",
-            "name": "chevron"
+      "type": "PREC",
+      "value": 1,
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "STRING",
+            "value": "print"
           },
-          "annotations": {
-            "fieldSource": "override"
+          {
+            "type": "FIELD",
+            "name": "chevron",
+            "content": {
+              "type": "SYMBOL",
+              "name": "chevron"
+            },
+            "annotations": {
+              "fieldSource": "override"
+            }
+          },
+          {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "FIELD",
+                "name": "arguments",
+                "content": {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "SYMBOL",
+                    "name": "_print_chevron_arguments"
+                  },
+                  "named": true,
+                  "value": "print_chevron_arguments"
+                },
+                "annotations": {
+                  "fieldSource": "override"
+                }
+              },
+              {
+                "type": "BLANK"
+              }
+            ]
           }
-        },
-        {
-          "type": "CHOICE",
+        ]
+      }
+    },
+    "print_statement_plain": {
+      "type": "PREC",
+      "value": -3,
+      "content": {
+        "type": "PREC_DYNAMIC",
+        "value": -1,
+        "content": {
+          "type": "SEQ",
           "members": [
+            {
+              "type": "STRING",
+              "value": "print"
+            },
             {
               "type": "FIELD",
               "name": "arguments",
@@ -8013,46 +8041,18 @@
                 "type": "ALIAS",
                 "content": {
                   "type": "SYMBOL",
-                  "name": "_print_chevron_arguments"
+                  "name": "_print_arguments"
                 },
                 "named": true,
-                "value": "print_chevron_arguments"
+                "value": "print_arguments"
               },
               "annotations": {
                 "fieldSource": "override"
               }
-            },
-            {
-              "type": "BLANK"
             }
           ]
         }
-      ]
-    },
-    "print_statement_plain": {
-      "type": "SEQ",
-      "members": [
-        {
-          "type": "STRING",
-          "value": "print"
-        },
-        {
-          "type": "FIELD",
-          "name": "arguments",
-          "content": {
-            "type": "ALIAS",
-            "content": {
-              "type": "SYMBOL",
-              "name": "_print_arguments"
-            },
-            "named": true,
-            "value": "print_arguments"
-          },
-          "annotations": {
-            "fieldSource": "override"
-          }
-        }
-      ]
+      }
     },
     "_wildcard_pattern": {
       "type": "STRING",
@@ -10618,6 +10618,10 @@
     [
       "pattern",
       "primary_expression"
+    ],
+    [
+      "primary_expression",
+      "print_statement_plain"
     ],
     [
       "tuple_pattern",

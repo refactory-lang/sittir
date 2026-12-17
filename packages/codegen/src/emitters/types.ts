@@ -50,7 +50,7 @@ import {
 	fixedTextOfKind,
 	snakeToCamel
 } from '../compiler/model/node-map.ts';
-import { DELIMITER_IMPORT, isRequired, isMultiple, slotListTypeOf, finalSeatOf, referencedKinds, fieldTypeComponents, nodeTypeText, subtypesThroughCopies, emitsBuildArgsAlias, emitsPlainBuiltAlias, isWrapChildrenKind, stringConstructibleTexts, scalarLeafKinds, canonicalSeparatedListField, enumMemberDiscriminant, pruneUnusedImports, importLocalName, needsNonEmptyHoist, quoteKey, spelledReadType, parenthesizeUnion } from './shared.ts';
+import { DELIMITER_IMPORT, isRequired, isMultiple, slotListTypeOf, finalSeatOf, referencedKinds, fieldTypeComponents, nodeTypeText, subtypesThroughCopies, emitsBuildArgsAlias, emitsPlainBuiltAlias, isWrapChildrenKind, stringConstructibleTexts, scalarLeafKinds, isAffixedLeaf, canonicalSeparatedListField, enumMemberDiscriminant, pruneUnusedImports, importLocalName, needsNonEmptyHoist, quoteKey, spelledReadType, parenthesizeUnion } from './shared.ts';
 import { fromBareInput, bareValueSlot } from '../compiler/model/shared.ts';
 import { slotLiteralValues, isSlotBearingCompound, isListStorage, classifyFromEmission } from '../compiler/model/shared.ts';
 import { wrapperChainFor, type WrapperChain } from '../compiler/model/wrapper-chain.ts';
@@ -61,7 +61,7 @@ import { BLANK_KIND_ID } from '@sittir/model/blank-arm';
 import { resolveBitflagConstName } from './consts.ts';
 import { refineFormTypeName, collectRefineKindInfos, refineDefaultOf, omittableWithDefault } from './refine-emit.ts';
 import type { RefineKindInfo } from './refine-emit.ts';
-import { layoutKindAliasesOf, hintEmitterOf, type AddressTables, type HintEmitter, type HintRoot } from './options.ts';
+import { layoutKindAliasesOf, hintEmitterOf, hintText, type AddressTables, type HintEmitter, type HintRoot } from './options.ts';
 import type { SitePreference } from '../compiler/model/site-preferences.ts';
 import { displayNameOf, displayedKinds, ownsItsDisplay } from '../compiler/model/display-name.ts';
 import { continuationTriviaKinds, emptyForms, type EmptyForm, type InnerSideCtx } from '../compiler/model/trivia.ts';
@@ -767,7 +767,7 @@ function emitOptionsHints(
 		(internal ? internalLines : lines).push(
 			`export namespace ${typeName} {`,
 			'  export interface Hints {',
-			`    readonly __optionsHint__?: ${root.hint};`,
+			`    readonly __optionsHint__?: ${hintText(root.body)};`,
 			'  }',
 			'}',
 			''
@@ -906,7 +906,7 @@ function coercerRowArgs(
 				return undefined;
 		}
 	})();
-	const heldBare = !(storageNodeOf(node) instanceof AbstractAssembledCompound && storageNodeOf(node).foldsFixedWord);
+	const heldBare = !(storageNodeOf(node) instanceof AbstractAssembledCompound && storageNodeOf(node).foldsFixedWord) && !isAffixedLeaf(node);
 	return { bare, kind: kindIdOrNever(kind, nodeMap, kindEntries), heldBare };
 }
 

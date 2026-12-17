@@ -334,6 +334,26 @@ A name the upstream grammar defines (a rule or an external) never gets an edge; 
 
 What the records are derived from beside the final rules: the upstream grammar, the lift names and the conflict config.
 
+### `packages/codegen/src/dsl/wire/derivation-records.ts::sortedValues`
+
+A rule's `prec.dynamic` values in ascending order, the form the records report and compare.
+
+### `packages/codegen/src/dsl/wire/derivation-records.ts::dynamicPrecedenceBySource`
+
+Upstream's `prec.dynamic` values and the values that landed, for every upstream rule that has values or received
+some (`SourceDynamicPrecedence`). Every final rule's values land on its upstream source (`dsl/conflict-resolutions.ts::sourceChain`
+over the reshaping edges), so a value that moved onto a variant or a split-out rule counts for the rule it came from:
+the comparison is by what the parse path carries, not by where the wrapper sits. Both sides are read before
+canonicalization, which peels the wrappers. The dynamic-precedence diagnostics
+(`compiler/diagnostics/dynamic-precedence.ts::dynamicPrecedenceRecords`) and the rule-causes judge
+(`compiler/diagnostics/rule-causes.ts::changesOnlyPrecedence`) read this one comparison.
+
+### `packages/codegen/src/dsl/wire/derivation-records.ts::SourceDynamicPrecedence`
+
+One upstream rule's dynamic precedence on both sides: `upstream`, its own `prec.dynamic` values; `landed`, the values
+of the final rules whose source it is; and `landedIn`, those rules' names. Both value lists are in ascending order
+(`sortedValues`).
+
 ### `packages/codegen/src/dsl/wire/wire.ts::symbolNamesOf`
 
 The names in a list of rule references: bare strings and `SYMBOL` objects, anything else dropped. Shared by `baseExternalNames` and `extraRuleNames`.

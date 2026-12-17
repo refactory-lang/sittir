@@ -22460,6 +22460,7 @@ export interface ShebangDirectiveNs extends NodeNs<
 	'content',
 	TSKindId.ShebangDirective,
 	ShebangDirective.Parsed,
+	never,
 	never
 > {
 	readonly BuildArgs: ShebangDirective.BuildArgs;
@@ -22530,6 +22531,7 @@ export interface CommentArm1Ns extends NodeNs<
 	'content',
 	TSKindId.CommentArm1,
 	CommentArm1.Parsed,
+	never,
 	never
 > {
 	readonly BuildArgs: CommentArm1.BuildArgs;
@@ -22544,6 +22546,7 @@ export interface CommentArm2Ns extends NodeNs<
 	'content',
 	TSKindId.CommentArm2,
 	CommentArm2.Parsed,
+	never,
 	never
 > {
 	readonly BuildArgs: CommentArm2.BuildArgs;

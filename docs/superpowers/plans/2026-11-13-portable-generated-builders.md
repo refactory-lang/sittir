@@ -259,11 +259,12 @@ Until Task 6 lands, `portable/table.ts` is still shipped and still walked at run
 - Test: `packages/tools/src/__tests__/portable-generated-project.test.ts`
 
 - [ ] **Step 1: Prototype first,** on the spec's eight paths, and bring brainstorm the generated getter case and its size beside today's read. The claim test `(#eq? @_self "self")` compiles to code.
-- [ ] **Step 2: The failing test.** For every corpus node in all three grammars, in both storages, the generated projection equals today's read, except for listed rows:
+- [ ] **Step 2: The failing test.** In both storages: every corpus file's generated projection equals today's read, and every corpus node that a file's read reaches, projected alone, equals the generated reader's in-file read of it. A node no in-file read reaches, because an ancestor is kept, has nothing to equal, and neither does one whose in-file read used context a lone node can't have (its container, held slots, set flags, text mode or a fold): the test lists those nodes by kind and claims no parity for them (go's top-level declarations, until the go/java plan's R4 claims `source_file`'s arms). `project` enters at the mode a seat read uses. Where only the interpreter's read of a lifted node differs, the interpreter's behaviour is not ported. Listed rows:
   - the python getter has no `parameters`;
   - typescript `identifier.qualified`'s honest slots, moved here from the portable-grammar-map plan.
 - [ ] **Step 3: Implement,** regenerate, and run the test, validate history and the suite. Commit.
 - [ ] **Step 4: Measure** parse against parse-with-projection over the corpus, per grammar and storage, and put the ratios in the PR body. They don't gate.
+- [ ] **Step 5: Dead bindings,** its own PR from `master` after the reader's, owner sittir-tooling. The emitter drops a binding nothing reads and prefixes an unread parameter with `_`, tracked by reference while it builds each arm, never by scanning the emitted text. The `no-unused-vars` override for `packages/*/src/portable/project.ts` in `oxlint.config.ts`, which names the unread identifiers the reader's PR leaves, goes in the same PR (the user, 2026-12-16: "Narrow override, retire it later"). Red: the generated readers lint clean with the override removed.
 
 ### Task 6: The portable engine and the removals
 

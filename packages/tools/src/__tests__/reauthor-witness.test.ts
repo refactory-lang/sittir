@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { evaluateGrammar, invoke, type RawGrammar } from '../codegen-surface.ts';
-import { languageAt, loadLanguageForGrammar, treeParser, upstreamWasmPath, type ParserLanguage, type TSNode } from '../validate/common.ts';
+import { loadLanguageForGrammar, treeParser, type ParserLanguage, type TSNode } from '../validate/common.ts';
 import type { MisreadWitness, RuleCause } from '../../../codegen/src/dsl/primitives/rule-cause.ts';
+import { ourLanguageOf, upstreamLanguageOf } from './upstream-parse.ts';
 
 interface WitnessCase {
 	readonly grammar: string;
@@ -65,14 +66,8 @@ function subtypesOf({ language }: ParserLanguage, supertype: string): ReadonlySe
 	return found;
 }
 
-async function upstreamLanguage(grammar: string): Promise<ParserLanguage> {
-	const wasm = upstreamWasmPath(grammar);
-	if (wasm === undefined) throw new Error(`no upstream parser for ${grammar}`);
-	return languageAt(wasm);
-}
-
 async function upstreamParse(grammar: string, text: string, symbols: readonly string[]): Promise<{ kinds: Set<string>; hasError: boolean; holds: (kind: string) => boolean }> {
-	const upstream = await upstreamLanguage(grammar);
+	const upstream = await upstreamLanguageOf(grammar);
 	using parser = treeParser(upstream);
 	using tree = parser.parse(text);
 	const kinds = new Set(nodesOf(tree.root).map((node) => node.type));
@@ -107,7 +102,7 @@ async function shownNamesOf(grammar: string, kind: string): Promise<ReadonlySet<
 const MISREAD_HOLDS = { hasError: false, branchHasError: false, upstream: 'read', branch: 'kind', overlap: true } as const;
 
 async function misreadFacts(grammar: string, text: string, kind: string, read: string, symbols: readonly string[]) {
-	const [upstreamParser, branchParser] = [await upstreamLanguage(grammar), await loadLanguageForGrammar(grammar)];
+	const [upstreamParser, branchParser] = [await upstreamLanguageOf(grammar), await loadLanguageForGrammar(grammar)];
 	const shown = await shownNamesOf(grammar, kind);
 	const upstreamSubtypes = subtypesOf(upstreamParser, kind);
 	const branchSubtypes = new Set([...shown].flatMap((name) => [...subtypesOf(branchParser, name)]));
@@ -177,6 +172,9 @@ describe('reauthoring grammar witnesses', () => {
 		const { kinds, hasError, holds } = await upstreamParse(grammar, text, symbols);
 		if (cause === 'rejects-valid-syntax') {
 			expect(hasError).toBe(true);
+			using parser = treeParser(await ourLanguageOf(grammar));
+			using tree = parser.parse(text);
+			expect(tree.root.hasError).toBe(false);
 			return;
 		}
 		expect(hasError).toBe(false);

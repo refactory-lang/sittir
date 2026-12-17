@@ -13,7 +13,7 @@ import {
 } from '../../dsl/primitives/rule-cause.ts';
 import type { Rule } from '@sittir/model/rule';
 import { copyBaseOf } from '../../dsl/automatic-variants.ts';
-import { nodelessNamesOf, ruleListParts } from '../../dsl/rule-patterns.ts';
+import { nodelessNamesOf, ruleChildren, ruleListParts } from '../../dsl/rule-patterns.ts';
 import {
 	ALIAS,
 	CHOICE,
@@ -35,6 +35,7 @@ import {
 } from '@sittir/model/rule-types';
 import { assertNever } from '../../polymorph-variant.ts';
 import { patternAccepts } from '../../types/runtime-shapes.ts';
+import { dynamicPrecedenceBySource, type SourceDynamicPrecedence } from '../../dsl/wire/derivation-records.ts';
 import { matchesWordShape } from '../../util/word-matcher.ts';
 import type { RawGrammar, ReservedWordsets } from '../types.ts';
 import { reservedWordset } from '../../dsl/symbol-table.ts';
@@ -53,7 +54,6 @@ export const PROVOKING_CODES: Readonly<Record<RuleCause, readonly string[]>> = {
 		'multi-slot-nested-seq',
 		'hidden-terminal-nonliteral'
 	],
-	ambiguity: [],
 	'accepts-other-kind': [],
 	'semantic-gap': [],
 	'rejects-valid-syntax': [],
@@ -105,7 +105,7 @@ const RENDER_AS_ALIAS_MESSAGES: Readonly<Record<RenderAsAliasProblemKind, (name:
 export interface RuleCausesInput {
 	readonly grammar: string;
 	readonly raw: Pick<RawGrammar, 'ruleCauses' | 'undeclaredRules' | 'renderAs' | 'externals' | 'whitespaceCollisions' | 'visibleAs' | 'externalAliases' | 'renderAsProblems'> &
-		Partial<Pick<RawGrammar, 'references' | 'stages' | 'reservedCauses' | 'undeclaredReserved'>>;
+		Partial<Pick<RawGrammar, 'references' | 'stages' | 'reservedCauses' | 'undeclaredReserved' | 'derivationRecords'>>;
 	readonly enriched?: StageDiagnosis;
 	readonly upstream?: UpstreamGrammar;
 	readonly authored?: WordGrammar;
@@ -281,6 +281,7 @@ export function diagnoseRuleCauses(input: RuleCausesInput): GrammarDiagnostic[] 
 			)
 		);
 	}
+	const precedence = raw.derivationRecords === undefined ? undefined : dynamicPrecedenceBySource(raw.derivationRecords);
 	for (const [name, declaration] of Object.entries(raw.ruleCauses ?? {})) {
 		const diagnostics =
 			declaration.kind === 'vocabulary'
@@ -294,7 +295,7 @@ export function diagnoseRuleCauses(input: RuleCausesInput): GrammarDiagnostic[] 
 								`rules: '${name}' is declared reauthored with no cause. Declare at least one: reauthored(cause, body), or reauthored([[cause, witnesses], …], body)`
 							)
 						]
-					: declaration.causes.map((declared) => judgeReauthored(grammar, enriched, name, declared, upstream, authored));
+					: declaration.causes.map((declared) => judgeReauthored(grammar, enriched, name, declared, upstream, authored, precedence));
 		for (const diagnostic of diagnostics) if (diagnostic !== undefined) out.push(diagnostic);
 	}
 	for (const name of raw.undeclaredReserved ?? []) {
@@ -450,6 +451,25 @@ function derivesForm({ rules, expands, word, wordMatcher, reserved }: Derivation
 	return result.includes(form.length);
 }
 
+const RULE_FACTS = ['value', 'name', 'named', 'context_name', 'flags', 'reservedWordsets'] as const;
+
+function sameRuleBeneath(a: Rule<'evaluate'>, b: Rule<'evaluate'>, peeled: (rule: Rule<'evaluate'>) => boolean): boolean {
+	const beneath = (rule: Rule<'evaluate'>): Rule<'evaluate'> => (peeled(rule) ? beneath((rule as { readonly content: Rule<'evaluate'> }).content) : rule);
+	const [x, y] = [beneath(a), beneath(b)];
+	const fact = (rule: Rule<'evaluate'>, key: (typeof RULE_FACTS)[number]): unknown => {
+		const value = (rule as unknown as Readonly<Record<string, unknown>>)[key];
+		return Array.isArray(value) ? value.join() : value;
+	};
+	if (x.type !== y.type || RULE_FACTS.some((key) => fact(x, key) !== fact(y, key))) return false;
+	const [xs, ys] = [ruleChildren(x), ruleChildren(y)];
+	return xs.length === ys.length && xs.every((child, at) => sameRuleBeneath(child, ys[at]!, peeled));
+}
+
+function changesOnlyPrecedence(upstream: Rule<'evaluate'> | undefined, authored: Rule<'evaluate'> | undefined, precedence: SourceDynamicPrecedence | undefined): boolean {
+	if (upstream === undefined || authored === undefined || precedence === undefined) return false;
+	return precedence.upstream.join() !== precedence.landed.join() && sameRuleBeneath(upstream, authored, (rule) => rule.type === FIELD);
+}
+
 interface WitnessVerdict {
 	readonly code: string;
 	readonly reason: string;
@@ -516,8 +536,11 @@ function judgeValidSyntaxWitnesses(
 	name: string,
 	cause: 'rejects-valid-syntax' | 'misreads-valid-syntax',
 	witnesses: Witnesses<OtherKindWitness> | undefined,
-	upstream: Derivation
+	upstream: Derivation,
+	authored: Derivation,
+	precedence: ReadonlyMap<string, SourceDynamicPrecedence> | undefined
 ): GrammarDiagnostic | undefined {
+	const precedenceOnly = cause === 'rejects-valid-syntax' && changesOnlyPrecedence(upstream.rules[name], authored.rules[name], precedence?.get(name));
 	return judgeWitnesses(
 		grammar,
 		'rules',
@@ -525,12 +548,14 @@ function judgeValidSyntaxWitnesses(
 		cause,
 		witnesses,
 		cause === 'rejects-valid-syntax'
-			? 'The witness must be a form the upstream rule does not derive'
+			? 'The witness must be a form the upstream rule does not derive, unless it is a form of the reauthored rule and the reauthored body changes only its precedence'
 			: 'The witness must name the rule it is read as by upstream, another rule upstream declares',
 		(witness) => {
 			if (upstream.rules[witness.kind] === undefined) return `upstream declares no rule '${witness.kind}'`;
 			if (cause === 'rejects-valid-syntax')
-				return derivesForm(upstream, witness.kind, witness.form) ? { code: 'rule-cause-witness-derived', reason: `upstream '${witness.kind}' already derives the witness form` } : undefined;
+				return !(precedenceOnly && witness.kind === name) && derivesForm(upstream, witness.kind, witness.form)
+					? { code: 'rule-cause-witness-derived', reason: `upstream '${witness.kind}' already derives the witness form` }
+					: undefined;
 			const { read } = witness as Partial<MisreadWitness>;
 			if (typeof read !== 'string' || read.length === 0) return 'it names no kind upstream reads it as';
 			if (read === witness.kind) return `it names '${read}', the witness kind, as what upstream reads it as`;
@@ -605,7 +630,8 @@ function judgeReauthored(
 	name: string,
 	declared: DeclaredCause,
 	upstream: Derivation,
-	authored: Derivation
+	authored: Derivation,
+	precedence: ReadonlyMap<string, SourceDynamicPrecedence> | undefined
 ): GrammarDiagnostic | undefined {
 	const { cause, witnesses } = declared;
 	if (!Object.hasOwn(PROVOKING_CODES, cause)) {
@@ -631,29 +657,20 @@ function judgeReauthored(
 		);
 	}
 	if (cause === 'rejects-valid-syntax' || cause === 'misreads-valid-syntax')
-		return judgeValidSyntaxWitnesses(grammar, name, cause, witnesses, upstream);
+		return judgeValidSyntaxWitnesses(grammar, name, cause, witnesses, upstream, authored, precedence);
 	if (isNarrowing(cause)) return judgeNarrowingWitnesses(grammar, 'rules', name, cause, witnesses, upstream, authored);
 	if (cause === 'accepts-other-kind' || cause === 'semantic-gap')
 		return judgeOtherKindWitnesses(grammar, name, witnesses, upstream, cause);
 	const provoking = [
 		...new Set(enriched.diagnostics.filter((d) => d.ownerKind === name && ANY_PROVOKING.has(d.code)).map((d) => d.code))
 	].sort();
-	if (provoking.length === 0) {
-		return blocking(
-			grammar,
-			'rule-reauthored-without-cause',
-			name,
-			`rules: '${name}' replaces the upstream rule, but no diagnostic provokes the enriched shape (declared cause '${cause}'). Delete the entry so the upstream rule compiles as is`,
-			{ cause }
-		);
-	}
-	if (provoking.some((code) => PROVOKING_CODES[cause].includes(code))) return undefined;
+	if (provoking.length > 0) return undefined;
 	return blocking(
 		grammar,
-		'rule-cause-mismatch',
+		'rule-reauthored-without-cause',
 		name,
-		`rules: '${name}' is declared reauthored('${cause}') but the enriched shape is provoked by [${provoking.join(', ')}], none of which belongs to that cause. Declare the cause those codes belong to`,
-		{ cause, provoking }
+		`rules: '${name}' replaces the upstream rule, but no diagnostic provokes the enriched shape (declared cause '${cause}'). Delete the entry so the upstream rule compiles as is`,
+		{ cause }
 	);
 }
 

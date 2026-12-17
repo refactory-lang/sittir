@@ -1,8 +1,7 @@
-import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { grammarPackageDir, sittirDirOf } from '@sittir/codegen/grammars';
 import { evaluateGrammar, type ParserLanguage } from '../codegen-surface.ts';
-import { languageAt, treeParser, upstreamWasmPath, type TSNode } from '../validate/common.ts';
+import { treeParser } from '../validate/common.ts';
+import { namedSpans, ourLanguageOf, upstreamLanguageOf } from './upstream-parse.ts';
 
 const inFunction = (statement: string): string => `fn f() { ${statement} }\n`;
 const asItem = (item: string): string => `${item}\n`;
@@ -43,21 +42,9 @@ const WITNESSES = [
 	'fn f() { match Some(1) { ref Some(a) => 0, _ => 1 }; }\n'
 ];
 
-function namedSpans(root: TSNode, except: ReadonlySet<string> = new Set()): Set<string> {
-	const spans = new Set<string>();
-	const pending = [root];
-	for (let node = pending.pop(); node !== undefined; node = pending.pop()) {
-		if (node.isNamed && !node.isError && !except.has(node.type)) spans.add(`${node.startIndex}-${node.endIndex}`);
-		for (const child of node.children) if (child !== null) pending.push(child);
-	}
-	return spans;
-}
-
 async function parsers() {
-	const wasm = upstreamWasmPath('rust');
-	if (wasm === undefined) throw new Error('no upstream parser for rust');
-	const ours = await languageAt(join(sittirDirOf({ dir: grammarPackageDir('rust') }), 'parser.wasm'));
-	return { upstream: treeParser(await languageAt(wasm)), ours: treeParser(ours), removed: await removedByReauthoring(ours) };
+	const ours = await ourLanguageOf('rust');
+	return { upstream: treeParser(await upstreamLanguageOf('rust')), ours: treeParser(ours), removed: await removedByReauthoring(ours) };
 }
 
 async function removedByReauthoring({ language }: ParserLanguage): Promise<ReadonlySet<string>> {
