@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { treeParser } from '../validate/common.ts';
-import { namedSpans, ourLanguageOf, upstreamLanguageOf } from './upstream-parse.ts';
+import { namedSpans, ourLanguageOf } from './upstream-parse.ts';
+import { upstreamLanguageOf } from '../validate/common.ts';
 
 const PRINT_AS_A_NAME = ['print(a, b=c)\n', 'print(*f, **g,)\n', 'print(a, sep="")\n', 'print(**k)\n', 'print *a\n'];
 const PRINT_AS_A_STATEMENT = ['print a\n', 'print a, b\n', 'print >> f, a\n', 'print >> f\n', 'print\n'];

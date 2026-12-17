@@ -75,6 +75,16 @@ export function treeParser({ Parser, language }: ParserLanguage, log?: TS.LogCal
 	};
 }
 
+export function errorNodesOf(root: TS.Node): readonly TS.Node[] {
+	const errors: TS.Node[] = [];
+	const pending = [root];
+	for (let node = pending.pop(); node !== undefined; node = pending.pop()) {
+		if (node.isError || node.isMissing) errors.push(node);
+		if (node.hasError) for (const child of node.children) if (child !== null) pending.push(child);
+	}
+	return errors;
+}
+
 export function treeShapeOf(language: ParserLanguage): (source: string) => string {
 	return (source) => {
 		using parser = treeParser(language);

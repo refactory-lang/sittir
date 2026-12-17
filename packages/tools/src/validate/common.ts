@@ -75,14 +75,14 @@ import {
 } from '../grammar-internals.ts';
 import { resolvedModelNodes } from '@sittir/codegen/bindings';
 import type { NodeModelRecord } from '@sittir/model/node-model';
-import { REPO_ROOT, builtUpstreamWasmOf, grammarPackage, grammarPackageDir, isGrammar, nodeModelPath, sittirDirOf } from '@sittir/codegen/grammars';
+import { REPO_ROOT, assertGrammar, grammarPackage, grammarPackageDir, isGrammar, nodeModelPath, sittirDirOf } from '@sittir/codegen/grammars';
 import { NODE_MODEL_FILE, PORTABLE_TABLE_FILE } from '@sittir/model/grammars';
 import type { CodegenSurface, ParserLanguage, FactorySlotMeta } from '../codegen-surface.ts';
 import type { PolymorphVariantMap, FactoryShape, DelimiterFacetRole } from '@sittir/model/node-model-members';
 import { slotKindsOf } from '@sittir/model/node-model-read';
 import { storageKeyOf } from '@sittir/model/node-map';
 
-const { languageAt, languageOf, treeParser }: Pick<CodegenSurface['engineLoader'], 'languageAt' | 'languageOf' | 'treeParser'> = await load('engineLoader');
+const { errorNodesOf, languageAt, languageOf, treeParser }: Pick<CodegenSurface['engineLoader'], 'errorNodesOf' | 'languageAt' | 'languageOf' | 'treeParser'> = await load('engineLoader');
 const { assertNativeBinaryFresh, hostBinaryFreshnessFor } = await load('nativeBinaryFreshness');
 const { factorySlotMetaOf } = await load('nodeModelRead');
 
@@ -106,7 +106,7 @@ export type TSNode = TS.Node;
 
 
 
-export { languageAt, languageOf, treeParser };
+export { errorNodesOf, languageAt, languageOf, treeParser };
 export type { ParsedTree, ParserLanguage, TreeParser } from '../codegen-surface.ts';
 
 export type NativeEngine = Engine<LanguageAPI>;
@@ -435,8 +435,9 @@ export function wrapForReparse(
 	return template === undefined ? null : applyHost(template, rendered, opts?.parse);
 }
 
-export function upstreamWasmPath(grammar: string): string | undefined {
-	return isGrammar(grammar) ? builtUpstreamWasmOf(grammarPackage(grammar)) : undefined;
+export async function upstreamLanguageOf(grammar: string): Promise<ParserLanguage> {
+	const { upstreamLanguageOf: ofPackage } = await load('generatedMetadata');
+	return ofPackage(grammarPackage(assertGrammar(grammar)));
 }
 
 /** The grammar's wrapped read: the root (or the node a coordinate names) read `depth` levels down (one when absent) and wrapped. */
@@ -1079,10 +1080,7 @@ export async function loadLanguageForGrammar(grammar: string): Promise<ParserLan
 	if (isGrammar(grammar)) assertGeneratedManifestsClean([grammar]);
 	const overrideWasm = join(sittirDirOf({ dir: grammarPackageDir(grammar) }), 'parser.wasm');
 	if (existsSync(overrideWasm)) return { ...(await languageAt(overrideWasm)), isOverride: true };
-	const baseWasm = upstreamWasmPath(grammar);
-	if (baseWasm === undefined)
-		throw new Error(`no parser wasm for grammar '${grammar}': neither .sittir/parser.wasm nor an upstream package`);
-	return { ...(await languageAt(baseWasm)), isOverride: false };
+	return { ...(await upstreamLanguageOf(grammar)), isOverride: false };
 }
 
 export type { FactoryEntry, Hydrate } from '../grammar-internals.ts';

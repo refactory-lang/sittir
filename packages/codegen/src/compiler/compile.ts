@@ -1,7 +1,7 @@
 import { evaluatePackage, readsGrammarBindings, type PackageEvaluationOptions } from '../dsl/evaluate-package.ts';
-import { loadPackageIdTables } from './generated-metadata.ts';
-import { builtUpstreamWasmOf, type GrammarPackage } from '../grammars.ts';
-import { languageAt, treeParser, type TreeParser } from '../engine-loader.ts';
+import { loadPackageIdTables, upstreamLanguageOf } from './generated-metadata.ts';
+import type { GrammarPackage } from '../grammars.ts';
+import { treeParser, type TreeParser } from '../engine-loader.ts';
 import { stampReservedWordsets } from './model/reserved-wordsets.ts';
 import { stampConfigFacts } from './model/node-map.ts';
 import { deriveSurface } from './model/surface.ts';
@@ -49,7 +49,7 @@ export async function compileGrammar(cfg: CompileGrammarConfig): Promise<Compila
 	const grammar = cfg.package.name;
 	const bound = readsGrammarBindings(cfg.package, cfg.evaluation);
 	const evaluated = await evaluatePackage(cfg.package, cfg.evaluation);
-	using upstreamParser = declaresRejectedSyntax(evaluated) ? treeParser(await languageAt(builtUpstreamWasmOf(cfg.package))) : undefined;
+	using upstreamParser = declaresRejectedSyntax(evaluated) ? treeParser(await upstreamLanguageOf(cfg.package)) : undefined;
 	const diagnosis = diagnoseGrammar({
 		grammar,
 		evaluated,

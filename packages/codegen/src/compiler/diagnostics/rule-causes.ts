@@ -41,7 +41,7 @@ import { reservedWordset } from '../../dsl/symbol-table.ts';
 import { GLOBAL_WORDSET } from '../model/reserved-wordsets.ts';
 import type { StageDiagnosis } from '../stage.ts';
 import type { WhitespaceCollision } from '../../dsl/whitespace.ts';
-import type { TreeParser } from '../../engine-loader.ts';
+import { errorNodesOf, type TreeParser } from '../../engine-loader.ts';
 
 export const PROVOKING_CODES: Readonly<Record<RuleCause, readonly string[]>> = {
 	'alias-shape': [
@@ -541,7 +541,7 @@ function judgeValidSyntaxWitnesses(
 function upstreamRejects(grammar: string, parser: TreeParser | undefined, text: string): boolean {
 	if (parser === undefined) throw new Error(`a rejects-valid-syntax witness of '${grammar}' is judged by its upstream parser, and none was given`);
 	using tree = parser.parse(text);
-	return tree.root.hasError;
+	return errorNodesOf(tree.root).length > 0;
 }
 
 const NARROWING_JUSTIFICATIONS = {

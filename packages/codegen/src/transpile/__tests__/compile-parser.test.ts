@@ -117,8 +117,8 @@ describe('ensureParserWasm', () => {
 		const dir = mkdtempSync(join(tmpdir(), 'sittir-upstream-record-'));
 		try {
 			expect(readUpstreamRecord(dir)).toBeUndefined();
-			writeUpstreamRecord(dir, { key: 'k', toolchain: ['tree-sitter-cli 1', 'wasi-sdk 2', 'binaryen 3'] });
-			expect(readUpstreamRecord(dir)).toEqual({ key: 'k', toolchain: ['tree-sitter-cli 1', 'wasi-sdk 2', 'binaryen 3'] });
+			writeUpstreamRecord(dir, { key: 'k', toolchain: ['tree-sitter-cli 1', 'wasi-sdk 2', 'binaryen 3'], wasm: 'w' });
+			expect(readUpstreamRecord(dir)).toEqual({ key: 'k', toolchain: ['tree-sitter-cli 1', 'wasi-sdk 2', 'binaryen 3'], wasm: 'w' });
 		} finally {
 			rmSync(dir, { recursive: true, force: true });
 		}

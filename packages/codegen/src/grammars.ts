@@ -76,12 +76,6 @@ export function upstreamWasmOf(pkg: Pick<GrammarPackage, 'dir'>): string {
 	return join(sittirDirOf(pkg), UPSTREAM_WASM);
 }
 
-export function builtUpstreamWasmOf(pkg: Pick<GrammarPackage, 'dir' | 'name'>): string {
-	const path = upstreamWasmOf(pkg);
-	if (existsSync(path)) return path;
-	throw new Error(`no upstream parser for '${pkg.name}': .sittir/${UPSTREAM_WASM} is absent; build it with \`pnpm exec tsx packages/cli/src/cli.ts gen --grammar ${pkg.name} --compile-parser\``);
-}
-
 export function nodeModelPath(grammar: GrammarName, file: NodeModelFile): string {
 	return join(sittirDirOf({ dir: grammarPackageDir(grammar) }), file);
 }

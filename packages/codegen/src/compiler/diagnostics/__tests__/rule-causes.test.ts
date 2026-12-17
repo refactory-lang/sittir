@@ -8,8 +8,9 @@ import type { StageDiagnosis } from '../../stage.ts';
 import type { GrammarDiagnostic } from '@sittir/model/diagnostics';
 import type { RuleCauseDeclaration } from '../../../dsl/primitives/rule-cause.ts';
 import { compileWordMatcher } from '../../../util/word-matcher.ts';
-import { languageAt, treeParser, type TreeParser } from '../../../engine-loader.ts';
-import { builtUpstreamWasmOf, grammarPackage } from '../../../grammars.ts';
+import { treeParser, type TreeParser } from '../../../engine-loader.ts';
+import { grammarPackage } from '../../../grammars.ts';
+import { upstreamLanguageOf } from '../../generated-metadata.ts';
 
 function enriched(partial: Partial<StageDiagnosis>): StageDiagnosis {
 	return { ruleNames: new Set(), externalNames: new Set(), diagnostics: [], ...partial };
@@ -402,7 +403,7 @@ describe("a rejected-syntax witness, judged by upstream's parser", () => {
 	const form = [{ symbol: 'expression' }, { symbol: 'optional_chain' }, { symbol: 'identifier' }];
 	let typescriptParser: TreeParser;
 	beforeAll(async () => {
-		typescriptParser = treeParser(await languageAt(builtUpstreamWasmOf(grammarPackage('typescript'))));
+		typescriptParser = treeParser(await upstreamLanguageOf(grammarPackage('typescript')));
 	});
 	afterAll(() => typescriptParser[Symbol.dispose]());
 	const judged = (text: string, parser: TreeParser | undefined) =>
