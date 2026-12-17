@@ -17,7 +17,7 @@ Built trees can reuse text subject to the layout and mutation checks below. Read
 - A render changes only the cell or record it reaches. Sharing isn't checked.
 - No node gets an output-backed TextRef until it is rendered.
 - The root carries no address of its own. Any record may carry an optional TextRef to its rendered text, so a later render can copy it whole (the text fast path).
-- Parsed and built records work the same way, and everything the render copies or checks goes through TextRefs. Ideally trivia does too.
+- Parsed and built comments use string-pool-backed TextRefs from the start. The enclosing source or output supplies the span of each occurrence.
 - Reads are repointed too, and their source frees when nothing names it.
 - Counts are per spelling.
 - Copy unchanged spans without walking their descendants. Rebase skipped descendants asynchronously after a successful render.
@@ -29,17 +29,19 @@ Built trees can reuse text subject to the layout and mutation checks below. Read
 
 **Where a record keeps its TextRef.** A parsed record already keeps one: the `at` field of its side record, a slice TextRef of its read's source. A built record keeps its TextRef in the same field. Every record header already names a side record in its second word, and side records stack, so a built record with none gets a small one. The field is written in place when only that record holds its side record, and anew otherwise, as rows are today. This keeps parsed and built records identical and leaves header bit 16 unused.
 
-**Leaves and trivia need no new representation.** A leaf cell already names a TextRef by address (`Cell::Leaf`). A trivia row already holds a TextRef cell for a leaf comment, a record cell for a comment record, and a unit cell for a layout member, which carries no text because the writer spells it. Trivia also already lives in one place for parsed and built records: rows in a side record the record's header names (`RowFields`). The store keeps only the sides of a lone root leaf. So trivia text is repointed like a leaf.
+**Comment spelling and placement.** Intern comment text directly in the string pool on read or construction. A leaf comment uses a whole string-backed TextRef. Preserve structured comment records and their typed children, interning the captured text. Equal spellings can share bytes while their sites, order and identities remain independent. Layout units carry a kind and the writer supplies their bytes.
+
+Keep the interval of each comment occurrence in the enclosing backing's coordinates. Two occurrences of the same spelling have different intervals. An enclosing span can still be copied whole, including the comment. When the span moves, translate the occurrence interval. The comment spelling itself needs no rebasing. A pending edit uses the old occurrence interval even if its spelling has already been replaced. The string pool address alone cannot identify the edit site.
 
 **The render.**
 
 1. Reserve the output's entry. `ArenaChunks::number` already hands out a chunk number before its chunk is `put`. `append_text_ref` has to accept an entry in a reserved chunk.
 2. Walk from the node being rendered. Copy a record whole only when its rendering context is compatible and its span has no pending change. Splice exact replacements into compatible spans. Walk a record with no TextRef, an incompatible layout or a change whose effect on spacing cannot be bounded exactly.
-3. Work inside out. Record each leaf and trivia span as the writer emits it, including runs held until `write_deferred`. Once the children have been emitted, stage the parent's new TextRef over its complete span. For a record copied whole, stage its own TextRef when the copy finishes and skip its descendants. Record the move for each byte-identical run (old entry, old start, length, new start in this output).
+3. Work inside out. Record each leaf and trivia span as the writer emits it, including runs held until `write_deferred`. Preserve pooled comment spellings when recording their output spans. Once the children have been emitted, stage the parent's new TextRef over its complete span. For a record copied whole, stage its own TextRef when the copy finishes and skip its descendants. Record the move for each byte-identical run (old entry, old start, length, new start in this output).
 4. Publish the output bytes and staged TextRefs together once all byte offsets are final. The caller can use the result immediately. Only the holders skipped inside copied runs still need rebasing.
 5. On failure, discard staged TextRefs and moves and return the reserved number. Leave existing holders unchanged.
 
-**Cleanup.** After publication, rebase skipped descendants asynchronously in bounded slices. A copied run has identical bytes in both entries, so a holder within it can still read its old span. Its new start is `new_run_start + (old_holder_start - old_run_start)`. Apply that shift only to spans wholly within the copied run. Replace a live holder's TextRef only if it still names the expected old TextRef. An intervening edit or newer render wins. Keep the move available for forwarding edits under rule 2 while holders still depend on it. Release the old backing when its last dependency goes away.
+**Cleanup.** After publication, rebase skipped descendants asynchronously in bounded slices. A copied run has identical bytes in both entries, so a holder within it can still read its old span. Its new start is `new_run_start + (old_holder_start - old_run_start)`. Apply that shift only to spans wholly within the copied run. Skip pooled comment text when rebasing TextRefs. Replace a live holder's TextRef only if it still names the expected old TextRef. An intervening edit or newer render wins. Keep the move available for forwarding edits under rule 2 while holders still depend on it. Release the old backing when its last dependency goes away.
 
 For example, when rendering `[f(x)]` copies `f(x)` intact, the call gets its new span before the array does. The renderer need not visit `x`. A write at that site before cleanup must affect the next render even if cleanup has yet to run.
 
@@ -60,7 +62,7 @@ The ranges live in one map per arena, keyed on the entry's address, so built and
 
 Reads keep replaced ranges the same way today (`holes`), so a read's replaced ranges become its source entry's changed ranges.
 
-**Positions.** A node's line and column come from its TextRef's offset and line starts kept per entry, not per read as today. After the root renders, that's a file position. After a node is rendered alone, it's a position within that output until the root renders again.
+**Positions.** For a pooled comment, use the occurrence span to determine position. For other output-backed nodes, line and column come from its TextRef's offset and line starts kept per entry, not per read as today. After the root renders, that's a file position. After a node is rendered alone, it's a position within that output until the root renders again.
 
 **Line endings.** They're spelled after the render today (`line_endings::spell`), so a break that becomes two bytes moves every later offset. The writer has to spell them, or report where it inserted bytes.
 
@@ -90,10 +92,11 @@ Reviewed the proposed rules against `ef805f1` on 2026-12-16 and audited the foll
 3. Ruling 5 needs amending before reads are repointed (step 4).
 4. Is a position within a subtree's output fine after a subtree render, or should a subtree render leave positions alone by rendering into a throwaway output that repoints nothing? Suggested: keep the rule that any rendered node is repointed, so positions are within the last output it was rendered into.
 5. How should an occurrence that requires structural rendering be marked when an exact splice is unavailable? The three-word replacement has no explicit invalidation field. Until a narrower mechanism is defined, bypass reuse for affected renders.
+6. Should the existing side rows or a dedicated trivia pool index comment occurrences? Compare lookup and read costs with repeated spellings, shared structured comments and large unique comments. While the original input is live, eager interning also stores the distinct comment bytes in the pool.
 
 ## Order of work
 
-1. For built roots: `at` on built records, the reserved output, render-time repointing of leaves, trivia text and records, and changed ranges with rules 1 to 4, natively and in JS's mirror. Repeat renders are served from the output.
+1. For built roots: `at` on built records, the reserved output, render-time repointing of records and non-comment leaves, tracking of comment occurrences, and changed ranges with rules 1 to 4, natively and in JS's mirror. Repeat renders are served from the output.
 2. Unchanged records copied as spans, with cleanup in slices.
 3. Line endings spelled in the writer.
 4. Reads, once ruling 5 is amended.
