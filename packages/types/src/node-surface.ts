@@ -351,9 +351,8 @@ export type RefusedWordsAt<N, Key> = Key extends keyof RefusedWordsOf<N> ? Refus
 
 /**
  * The member texts node `N` shadows at slot `Key`, read from the node's `__shadowedTexts__` table as the
- * {@link ShadowsTexts} a refusal reads; `never` when the slot shadows none. Only a coercer's declared input carries it;
- * the loose bag's values, the strict builders and the setters read {@link RefusedWordsAt} alone, which keeps a slot that
- * holds no word out of the walker's declared shapes.
+ * {@link ShadowsTexts} a refusal reads; `never` when the slot shadows none. A coercer's declared input and the loose
+ * bag's string arms carry it; the strict builders and the setters read {@link RefusedWordsAt} alone.
  *
  * @typeParam N - the node type that holds the slot.
  * @typeParam Key - the slot's key, as its config and its setter name it.
@@ -368,9 +367,11 @@ export type ShadowedTextsAt<N, Key> = Key extends keyof ShadowedTextsOf<N> ? Sha
  * @typeParam N - the node type that holds the slot.
  * @typeParam Key - the slot's key, as its config and its setter name it.
  */
-export type WithRefusedWords<V, N, Key> = [RefusedWordsAt<N, Key>] extends [never] ? V : CarriedWords<V, RefusedWordsAt<N, Key>>;
+export type WithRefusedWords<V, N, Key> = CarriedShadows<[RefusedWordsAt<N, Key>] extends [never] ? V : CarriedWords<V, RefusedWordsAt<N, Key>>, ShadowedTextsAt<N, Key>>;
 
 type CarriedWords<V, Words> = V extends undefined ? V : V extends readonly unknown[] ? { [I in keyof V]: V[I] & Words } : V & Words;
+
+type CarriedShadows<V, Shadow> = [Shadow] extends [never] ? V : V extends string ? V & Shadow : V extends readonly unknown[] ? { [I in keyof V]: CarriedShadows<V[I], Shadow> } : V;
 
 type MarkerKeys = typeof refusedWords | typeof shadowedTexts;
 
@@ -421,7 +422,7 @@ type Step<Path extends string, Key extends string> = Path extends '' ? Key : `${
 
 type ConfigShapes<V, Declared> = V extends { readonly $type: infer Id } ? Tagged<Configs<Declared>, Id> : Configs<Declared>;
 
-type Configs<D> = D extends readonly unknown[] | ((...args: never[]) => unknown) | NodeMarker
+type Configs<D> = D extends readonly unknown[] | ((...args: never[]) => unknown) | NodeMarker | string | number | bigint | boolean
 	? never
 	: D extends object
 		? Shaped<D>

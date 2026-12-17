@@ -50,7 +50,7 @@ import {
 	fixedTextOfKind,
 	snakeToCamel
 } from '../compiler/model/node-map.ts';
-import { DELIMITER_IMPORT, shadowedMemberTexts, isRequired, isMultiple, slotListTypeOf, finalSeatOf, referencedKinds, fieldTypeComponents, nodeTypeText, subtypesThroughCopies, emitsBuildArgsAlias, emitsPlainBuiltAlias, isWrapChildrenKind, stringConstructibleTexts, scalarLeafKinds, canonicalSeparatedListField, enumMemberDiscriminant, pruneUnusedImports, importLocalName, needsNonEmptyHoist, quoteKey, spelledReadType, parenthesizeUnion } from './shared.ts';
+import { DELIMITER_IMPORT, shadowedMemberTexts, isRequired, isMultiple, slotListTypeOf, finalSeatOf, referencedKinds, fieldTypeComponents, nodeTypeText, subtypesThroughCopies, emitsBuildArgsAlias, emitsPlainBuiltAlias, isWrapChildrenKind, stringConstructibleTexts, scalarLeafKinds, isAffixedLeaf, canonicalSeparatedListField, enumMemberDiscriminant, pruneUnusedImports, importLocalName, needsNonEmptyHoist, quoteKey, spelledReadType, parenthesizeUnion } from './shared.ts';
 import { fromBareInput, bareValueSlot } from '../compiler/model/shared.ts';
 import { slotLiteralValues, isSlotBearingCompound, isListStorage, classifyFromEmission } from '../compiler/model/shared.ts';
 import { wrapperChainFor, type WrapperChain } from '../compiler/model/wrapper-chain.ts';
@@ -906,7 +906,7 @@ function coercerRowArgs(
 				return undefined;
 		}
 	})();
-	const heldBare = !(storageNodeOf(node) instanceof AbstractAssembledCompound && storageNodeOf(node).foldsFixedWord);
+	const heldBare = !(storageNodeOf(node) instanceof AbstractAssembledCompound && storageNodeOf(node).foldsFixedWord) && !isAffixedLeaf(node);
 	return { bare, kind: kindIdOrNever(kind, nodeMap, kindEntries), heldBare };
 }
 

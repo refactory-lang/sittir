@@ -109,7 +109,7 @@ describe('Factory shape — branch node', () => {
 
 	it('SC-004: sourceOf gives a built node, its $with rebuild and a spread copy Factory, and none has a $source member', () => {
 		const built = rs.build.block({ statements: [] });
-		const rebuilt = built.$with.statements(rs.build.expressionStatement('a'));
+		const rebuilt = built.$with.statements(rs.build.expressionStatement(rs.build.identifier('a')));
 		for (const node of [built, rebuilt, { ...built }]) {
 			expect(sourceOf(node)).toBe(Source.Factory);
 			expect('$source' in node).toBe(false);

@@ -516,12 +516,18 @@ function emitBranchFrom(
 			: refusal !== undefined
 				? `export function ${fn}<const I extends ${inputType}>(input${opt}: ${refused(refusal, numericRefusal)}${optionsParam}): ${returnType} {`
 				: `export function ${fn}(input${opt}: ${inputType}${optionsParam}): ${returnType} {`;
+	const bareSlot = fromBareInput(node, nodeMap) === 'value' ? bareValueSlot(node, nodeMap) : undefined;
+	const spreadTarget = canDirectFactoryCall ? listSpreadTarget(node, nodeMap, kindEntries) : null;
+	const spreadShadow = spreadTarget === null ? undefined : listItemShadow(nodeMap.nodes.get(spreadTarget)!, nodeMap, kindEntries);
+	const shadowed = shadowedWordsAt(typeName, bareSlot, nodeMap, kindEntries, true) ?? spreadShadow;
+	const shadowOnly = shadowedWordsAt(typeName, bareSlot, nodeMap, kindEntries, false) ?? spreadShadow;
+	const declaredInput = shadowOnly === undefined ? inputType : `${inputType} | ${shadowOnly}`;
 	const inputParams = (input: string, options: string): string =>
-		opt === '?' ? `...input: [input?: ${input}${options}] & ${refuseUndeclared('I', inputType, loose)}` : `input: ${input} & ${refuseUndeclared('I', inputType, loose)}${options}`;
+		opt === '?' ? `...input: [input?: ${input}${options}] & ${refuseUndeclared('I', declaredInput, loose)}` : `input: ${input} & ${refuseUndeclared('I', declaredInput, loose)}${options}`;
 	const spelledInput = refused(numericRefusal);
 	const spelledOverload = (generic: string, options: string, required: boolean, type: string): string =>
 		`export function ${fn}<const I extends ${inputType}, ${generic}>(${
-			opt === '?' && required ? `...input: [input: ${spelledInput} | undefined${options}] & ${refuseUndeclared('I', inputType, loose)}` : inputParams(spelledInput, options)
+			opt === '?' && required ? `...input: [input: ${spelledInput} | undefined${options}] & ${refuseUndeclared('I', declaredInput, loose)}` : inputParams(spelledInput, options)
 		}): ${type};`;
 	const foldBuilt = spelledType === undefined ? looseFoldBuiltType(node, { shape: canDirectFactoryCall ? 'value' : 'config', storage: nodeStorage }, 'I', returnType, nodeMap, kindEntries, (slot) => stringLeafTypesOf(slot, nodeMap)) : undefined;
 	const omittedType = spelledTypeWith('undefined');
@@ -534,9 +540,6 @@ function emitBranchFrom(
 					spelledOverload(suppliedGeneric, ', options?: O', false, possiblyOmittedType)
 				]
 			: [`export function ${fn}<const I extends ${inputType}>(${inputParams(refused(refusal, numericRefusal), optionsParam)}): ${foldBuilt ?? returnType};`];
-	const spreadTarget = canDirectFactoryCall ? listSpreadTarget(node, nodeMap, kindEntries) : null;
-	const bareSlot = fromBareInput(node, nodeMap) === 'value' ? bareValueSlot(node, nodeMap) : undefined;
-	const shadowed = bareSlot !== undefined && shadowedMemberTexts(bareSlot, nodeMap, kindEntries).length > 0 ? `RefusedWordsAt<T.${typeName}, ${asciiJson(bareSlot.propertyName)}> | ShadowedTextsAt<T.${typeName}, ${asciiJson(bareSlot.propertyName)}>` : undefined;
 	const config = foldBuilt === undefined && spelledType === undefined && refusal === undefined && numericRefusal === undefined && optionsParam === '' ? refusingParam('input', inputType, { optional: opt === '?', loose, ...(shadowed === undefined ? {} : { words: shadowed }) }) : undefined;
 	const head = `export function ${fn}`;
 	let declare = (body: readonly string[]): string[] =>
@@ -552,7 +555,7 @@ function emitBranchFrom(
 			});
 		}
 		const spreadNode = nodeMap.nodes.get(spreadTarget)!;
-		const row = refusingParam('input', `T.${spreadNode.typeName}.LooseArgs`, { rest: true, loose });
+		const row = refusingParam('input', `T.${spreadNode.typeName}.LooseArgs`, { rest: true, loose, ...(spreadShadow === undefined ? {} : { words: spreadShadow }) });
 		const prelude = [
 			`  if (args.length > 1) return ${factory}(${spreadNode.fromFunctionName!}(...(args as Parameters<typeof ${spreadNode.fromFunctionName!}>)));`,
 			`  const input = args[0] as ${inputType}${inputOptional ? ' | undefined' : ''};`
@@ -732,6 +735,17 @@ function kindDiscriminantCheck(
 	return kindDiscriminantExpr(kind, nodeMap, kindEntries);
 }
 
+function shadowedWordsAt(typeName: string, slot: Parameters<typeof shadowedMemberTexts>[0] | undefined, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[], withRefused: boolean): string | undefined {
+	if (slot === undefined || shadowedMemberTexts(slot, nodeMap, kindEntries).length === 0) return undefined;
+	const key = asciiJson(slot.propertyName);
+	return `${withRefused ? `RefusedWordsAt<T.${typeName}, ${key}> | ` : ''}ShadowedTextsAt<T.${typeName}, ${key}>`;
+}
+
+function listItemShadow(node: AssembledNode, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): string | undefined {
+	const storage = storageNodeOf(node);
+	return storage instanceof AssembledList && storage.slots.length === 1 ? shadowedWordsAt(node.typeName, storage.slots[0], nodeMap, kindEntries, false) : undefined;
+}
+
 function emitRestParamFromResolver(
 	fn: string,
 	factory: string,
@@ -766,9 +780,10 @@ function emitRestParamFromResolver(
 	const returnType = factoryReturnTypeExpr(factory);
 	const inputType = `${tName}.LooseArgs`;
 	const freshVar = unwrapConfigKey === undefined ? source : '_elems';
-	const refusing = refusingParam('input', inputType, { rest: true, loose: looseRefusal(nodeMap) });
 	const node = nodeMap.nodes.get(kind);
 	const listStorage = node === undefined ? undefined : storageNodeOf(node);
+	const listShadow = node === undefined ? undefined : listItemShadow(node, nodeMap, kindEntries);
+	const refusing = refusingParam('input', inputType, { rest: true, loose: looseRefusal(nodeMap), ...(listShadow === undefined ? {} : { words: listShadow }) });
 	const canonical = listStorage instanceof AssembledList && listStorage.slots.length === 1 ? canonicalSeparatedListField(listStorage) : undefined;
 	const foldBuilt =
 		node === undefined || canonical === undefined
@@ -1556,9 +1571,9 @@ function emitResolveOneHelper(lines: string[], resolvesScalars: boolean): void {
 		'    throw new Error(`_resolveOne: cannot resolve value to any of [${[...leafKinds, ...branchKinds].join(", ")}]: ${describeValue(v)}${strays.length === 0 ? "" : ` (keys that are neither slots nor options of these kinds: ${strays.join(", ")})`}`);'
 	);
 	lines.push('  }');
-	lines.push('  if (typeof v === "string") {');
+	lines.push('  if (typeof v === "string" && leafKinds.length + branchKinds.length > 0) {');
 	lines.push('    const texts = _TEXT_KINDS_BY_RANK.filter((kind) => leafKinds.includes(kind) || branchKinds.includes(kind));');
-	lines.push('    if (texts.length > 0) throw new Error(`_resolveOne: ${JSON.stringify(v)} matches none of [${texts.join(", ")}]`);');
+	lines.push('    throw new Error(`_resolveOne: ${JSON.stringify(v)} matches none of [${(texts.length > 0 ? texts : [...leafKinds, ...branchKinds]).join(", ")}]`);');
 	lines.push('  }');
 	lines.push('  return v as Admit<T>;');
 	lines.push('}');

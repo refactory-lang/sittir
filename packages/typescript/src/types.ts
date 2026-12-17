@@ -15834,6 +15834,7 @@ export interface HashBangLineNs extends NodeNs<
 	'content',
 	TSKindId.HashBangLine,
 	HashBangLine.Parsed,
+	never,
 	never
 > {
 	readonly BuildArgs: HashBangLine.BuildArgs;
@@ -16674,6 +16675,7 @@ export interface EscapeSequenceNs extends NodeNs<
 	'content',
 	TSKindId.EscapeSequence,
 	EscapeSequence.Parsed,
+	never,
 	never
 > {
 	readonly BuildArgs: EscapeSequence.BuildArgs;
@@ -16730,6 +16732,7 @@ export interface PrivatePropertyIdentifierNs extends NodeNs<
 	'content',
 	TSKindId.PrivatePropertyIdentifier,
 	PrivatePropertyIdentifier.Parsed,
+	never,
 	never
 > {
 	readonly BuildArgs: PrivatePropertyIdentifier.BuildArgs;
@@ -18089,6 +18092,7 @@ export interface CommentLineNs extends NodeNs<
 	'content',
 	TSKindId.CommentLine,
 	CommentLine.Parsed,
+	never,
 	never
 > {
 	readonly BuildArgs: CommentLine.BuildArgs;
@@ -18103,6 +18107,7 @@ export interface CommentBlockNs extends NodeNs<
 	'content',
 	TSKindId.CommentBlock,
 	CommentBlock.Parsed,
+	never,
 	never
 > {
 	readonly BuildArgs: CommentBlock.BuildArgs;
@@ -18188,6 +18193,7 @@ export interface NumberLegacyOctalNs extends NodeNs<
 	'content',
 	TSKindId.NumberLegacyOctal,
 	NumberLegacyOctal.Parsed,
+	never,
 	never
 > {
 	readonly BuildArgs: NumberLegacyOctal.BuildArgs;
@@ -18230,6 +18236,7 @@ export interface NumberBigintHexNs extends NodeNs<
 	'content',
 	TSKindId.NumberBigintHex,
 	NumberBigintHex.Parsed,
+	never,
 	never
 > {
 	readonly BuildArgs: NumberBigintHex.BuildArgs;
@@ -18244,6 +18251,7 @@ export interface NumberBigintBinaryNs extends NodeNs<
 	'content',
 	TSKindId.NumberBigintBinary,
 	NumberBigintBinary.Parsed,
+	never,
 	never
 > {
 	readonly BuildArgs: NumberBigintBinary.BuildArgs;
@@ -18258,6 +18266,7 @@ export interface NumberBigintOctalNs extends NodeNs<
 	'content',
 	TSKindId.NumberBigintOctal,
 	NumberBigintOctal.Parsed,
+	never,
 	never
 > {
 	readonly BuildArgs: NumberBigintOctal.BuildArgs;
@@ -18272,6 +18281,7 @@ export interface NumberBigintDecimalNs extends NodeNs<
 	'content',
 	TSKindId.NumberBigintDecimal,
 	NumberBigintDecimal.Parsed,
+	never,
 	never
 > {
 	readonly BuildArgs: NumberBigintDecimal.BuildArgs;

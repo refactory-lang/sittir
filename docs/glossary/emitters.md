@@ -1805,9 +1805,11 @@ number scalar) still resolves to the kind.
 
 ```text
 An affixed leaf (`isAffixedLeaf`: a lexed kind with a required fixed member) has a content row and no pattern: its text
-differs from its content, so a bare string is never matched against it. Where the slot offers a choice, the kind must be
-supplied (`ir.charLiteral('a')`); where the slot admits exactly one leaf, a bare string is that leaf's content and goes
-through the kind's own coercer. The emitted `_AFFIXED_KINDS` set names
+differs from its content, so a bare string is never matched against it. A slot never takes a bare string as an affixed kind,
+even as its only candidate: the kind is supplied built (`ir.charLiteral('a')`). Its namespace row gives its holders no
+bare slot (`coercerRowArgs`' `heldBare`), so a slot's type admits a string only through an unaffixed candidate. Where an
+affixed kind is a slot's only candidate, the run time still hands a string to the kind's coercer; the type keeps typed
+callers off that path. The emitted `_AFFIXED_KINDS` set names
 them; `_resolveOne` throws when a choice consists only of affixed leaves. An unaffixed lexed kind (rust `integer_literal`)
 keeps its whole-text pattern row, and a visible external scanner token authors its shape in `renderAs` so every
 factory-bearing pattern leaf has one; a leaf with a factory and no pattern is an emitter error, never a last resort.
@@ -1857,6 +1859,8 @@ strings, numbers and built nodes pass through unchanged.
 ### `packages/codegen/src/emitters/from.ts::emitResolveOneHelper`
 
 A value names its own kind when it is a node or a coordinate (`isNodeValue`, the one test every coercer asks before reading a value as a config, a tag or a scalar): a coordinate is a node of its `$type` that the read left unread, so a parsed node's shallow child reaches `from()` as one, and `_resolveOne` admits it by that `$type` and returns it as stored, never hydrated (`from()` holds no tree to read it with). A coordinate whose kind the slot does not list goes through the same arm search as a node, and is returned as it is when no single arm takes it.
+
+A bare string that none of the slot's kinds builds is refused. Once every route has failed (the text kinds by rank, a sole leaf, a keyword branch, a tag, a string-capable or declared default arm), `_resolveOne` throws, naming the slot's text kinds, or every kind it admits where it has none. A string is returned as it is only where the slot admits no kind, as an affixed kind's own content does.
 
 The order of the three kind-route branches is load-bearing. A value that
 already carries a `$type` is a finished node, so it short-circuits and is
@@ -5292,6 +5296,8 @@ kept, and any other pair fails at codegen.
  *  kind's `LooseArgs` tuple for it, resolves eagerly and re-enters the row
  *  when the slot's union reaches the kind itself (TS2310 / TS4110). */
 ```
+
+`heldBare` is false, so the row's `HeldBare` is `never`, for a kind a holder takes only as itself: one whose fold carries a fixed word, and an affixed leaf (`isAffixedLeaf`). A bare string at a slot never resolves to an affixed kind, even as the slot's only candidate, so a slot's type admits a string only through an unaffixed candidate. The kind's own `Loose` still takes its content, through `Bare`.
 
 #### token interior
 

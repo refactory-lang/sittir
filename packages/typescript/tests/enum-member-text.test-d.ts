@@ -26,3 +26,36 @@ export function otherNameAdmitted(): unknown {
 export function stringVariableAdmitted(name: string): unknown {
 	return ts.build.typeAnnotation(name);
 }
+
+export function configFormRefused(): void {
+	// @ts-expect-error the config form's slot refuses the member text too
+	ts.build.typeAnnotation({ type: 'string' });
+}
+
+export function configFormKindIdAdmitted(): unknown {
+	return ts.build.typeAnnotation({ type: ts.kinds.StringKeyword });
+}
+
+export function configFormVariableAdmitted(name: string): unknown {
+	return ts.build.typeAnnotation({ type: name });
+}
+
+export function scalarWithOptionsRefused(): void {
+	// @ts-expect-error a scalar input before options refuses the member text
+	ts.build.constraint('string');
+}
+
+export function scalarWithOptionsKindIdAdmitted(): unknown {
+	return ts.build.constraint(ts.kinds.StringKeyword);
+}
+
+export function listItemsRefused(): void {
+	// @ts-expect-error a positional list item refuses the member text
+	ts.build.typeArguments('string');
+	// @ts-expect-error a positional list item refuses the member text
+	ts.build.types('string');
+}
+
+export function listItemsKindIdAdmitted(): unknown {
+	return [ts.build.typeArguments(ts.kinds.StringKeyword), ts.build.types(ts.kinds.StringKeyword)];
+}

@@ -776,9 +776,11 @@ function _resolveOne<T>(
 			`_resolveOne: cannot resolve value to any of [${[...leafKinds, ...branchKinds].join(', ')}]: ${describeValue(v)}${strays.length === 0 ? '' : ` (keys that are neither slots nor options of these kinds: ${strays.join(', ')})`}`
 		);
 	}
-	if (typeof v === 'string') {
+	if (typeof v === 'string' && leafKinds.length + branchKinds.length > 0) {
 		const texts = _TEXT_KINDS_BY_RANK.filter((kind) => leafKinds.includes(kind) || branchKinds.includes(kind));
-		if (texts.length > 0) throw new Error(`_resolveOne: ${JSON.stringify(v)} matches none of [${texts.join(', ')}]`);
+		throw new Error(
+			`_resolveOne: ${JSON.stringify(v)} matches none of [${(texts.length > 0 ? texts : [...leafKinds, ...branchKinds]).join(', ')}]`
+		);
 	}
 	return v as Admit<T>;
 }
@@ -8424,10 +8426,10 @@ export function resolveTypeArguments_types(
 }
 
 export function coerceToTypeArguments<const A extends T.Types.LooseArgs>(
-	...args: RefusingInput<A, T.Types.LooseArgs>
+	...args: RefusingInput<A, T.Types.LooseArgs | ShadowedTextsAt<T.Types, 'items'>>
 ): ReturnType<typeof F.buildTypeArguments>;
 export function coerceToTypeArguments<const I extends T.TypeArguments.Loose>(
-	input: RefusingInput<I, T.TypeArguments.Loose>
+	input: RefusingInput<I, T.TypeArguments.Loose | ShadowedTextsAt<T.Types, 'items'>>
 ): ReturnType<typeof F.buildTypeArguments>;
 export function coerceToTypeArguments(...args: unknown[]): ReturnType<typeof F.buildTypeArguments> {
 	if (args.length > 1) return F.buildTypeArguments(coerceToTypes(...(args as Parameters<typeof coerceToTypes>)));
@@ -8740,7 +8742,7 @@ export function resolveConstraint_type(value: T.Constraint.LooseConfig['type']):
 }
 
 export function coerceToConstraint<const I extends T.Constraint.Loose>(
-	input: I & RefuseUndeclared<I, T.Constraint.Loose>,
+	input: I & RefuseUndeclared<I, T.Constraint.Loose | ShadowedTextsAt<T.Constraint, 'type'>>,
 	options?: T.Constraint.Options
 ): ReturnType<typeof F.buildConstraint>;
 export function coerceToConstraint(
@@ -8898,10 +8900,10 @@ export function resolveTupleType_tupleTypeMembers(
 
 export function coerceToTupleType(): T.EmptyTupleType;
 export function coerceToTupleType<const A extends T.TupleTypeMembers.LooseArgs>(
-	...args: RefusingInput<A, T.TupleTypeMembers.LooseArgs>
+	...args: RefusingInput<A, T.TupleTypeMembers.LooseArgs | ShadowedTextsAt<T.TupleTypeMembers, 'items'>>
 ): ReturnType<typeof F.buildTupleType>;
 export function coerceToTupleType<const I extends T.TupleType.Loose | undefined>(
-	input: RefusingInput<I, T.TupleType.Loose>
+	input: RefusingInput<I, T.TupleType.Loose | ShadowedTextsAt<T.TupleTypeMembers, 'items'>>
 ): ReturnType<typeof F.buildTupleType>;
 export function coerceToTupleType(input?: undefined): ReturnType<typeof F.buildTupleType>;
 export function coerceToTupleType(...args: unknown[]): ReturnType<typeof F.buildTupleType> {
@@ -9235,7 +9237,7 @@ export function coerceToEnumBodyElements(
 }
 
 export function coerceToTypes<const A extends T.Types.LooseArgs>(
-	...args: RefusingInput<A, T.Types.LooseArgs>
+	...args: RefusingInput<A, T.Types.LooseArgs | ShadowedTextsAt<T.Types, 'items'>>
 ): ReturnType<typeof F.buildTypes>;
 export function coerceToTypes(...input: T.Types.LooseArgs): ReturnType<typeof F.buildTypes> {
 	currentHandle()?.admit?.(TSKindId.Types, input);
@@ -9325,7 +9327,7 @@ export function coerceToTypeParametersElements(
 }
 
 export function coerceToTupleTypeMembers<const A extends T.TupleTypeMembers.LooseArgs>(
-	...args: RefusingInput<A, T.TupleTypeMembers.LooseArgs>
+	...args: RefusingInput<A, T.TupleTypeMembers.LooseArgs | ShadowedTextsAt<T.TupleTypeMembers, 'items'>>
 ): ReturnType<typeof F.buildTupleTypeMembers>;
 export function coerceToTupleTypeMembers(
 	...input: T.TupleTypeMembers.LooseArgs
