@@ -4,7 +4,7 @@ import { runPortableRoundTrip } from '../portable-round-trip.ts';
 
 const CARRIED_CEILING = {
 	python: 4,
-	rust: 4,
+	rust: 3,
 	typescript: 6
 };
 
@@ -17,7 +17,6 @@ const CARRIED_PAIRS: Record<keyof typeof CARRIED_CEILING, readonly string[]> = {
 	rust: [
 		'char_literal_plain flags',
 		'float_literal scalar',
-		'impl_item_negative_clause unclaimed',
 		'method_declaration flags'
 	],
 	typescript: ['extends_clause_single unclaimed']

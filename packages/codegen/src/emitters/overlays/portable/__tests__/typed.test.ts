@@ -98,10 +98,10 @@ describe('emitPortableTyped', () => {
 		expect(typed.unemitted).toEqual([]);
 	});
 
-	it("reads rust's implements through the positive clause only: a negative clause says the type does not implement the trait", () => {
+	it("reads rust's implements through either clause: a negative impl names the trait its type does not implement", () => {
 		const body = /function ImplItemAsDeclarationExtension\d*\$implements\([^)]*\) \{([\s\S]*?)\n\}/.exec(typed.source)?.[1];
 		expect(body).toContain('TSKindId.ImplItemPositiveClause');
-		expect(body).not.toContain('TSKindId.ImplItemNegativeClause');
+		expect(body).toContain('TSKindId.ImplItemNegativeClause');
 	});
 
 	it('types a kind by the entries its node can read as: a receiver, never the parameter its own test refines', () => {
