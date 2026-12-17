@@ -955,7 +955,7 @@ One `ServingVerdict` per `vocabulary` declaration that names the rule it serves.
 
 ### `packages/codegen/src/compiler/diagnostics/rule-causes.ts::judgeValidSyntaxWitnesses`
 
-The witness judgement of `'rejects-valid-syntax'` and `'misreads-valid-syntax'`. A rejected-syntax witness's form must be one the upstream rule it names does not derive, unless the rule being reauthored changes only its dynamic precedence (`changesOnlyPrecedence`): a form that upstream's rule derives and its precedence alone refuses is then admitted, since the witness test still requires upstream's parser to report an error on the text. A misread witness names `read`, a rule upstream declares other than its `kind`, and its form is not judged.
+The witness judgement of `'rejects-valid-syntax'` and `'misreads-valid-syntax'`. A rejected-syntax witness's form must be one the upstream rule it names does not derive; a form upstream derives is refused under its own code, `rule-cause-witness-derived`, so a grammar can expect it by name. One witness is exempt: a witness of the reauthored rule itself, when that rule changes only its dynamic precedence (`changesOnlyPrecedence`). A form that upstream's rule derives and its precedence alone refuses is then admitted, since the witness test still requires upstream's parser to report an error on the text. A witness of any other rule gets no exemption, since a precedence change on this rule does not explain a form another rule derives. A misread witness names `read`, a rule upstream declares other than its `kind`, and its form is not judged.
 
 ### `packages/codegen/src/compiler/diagnostics/rule-causes.ts::changesOnlyPrecedence`
 
@@ -970,11 +970,11 @@ change, makes the rule differ. Static precedence is not compared.
 
 ### `packages/codegen/src/compiler/diagnostics/rule-causes.ts::sameRuleBeneath`
 
-Whether two evaluated rules are the same rule once every wrapper `peeled` accepts is taken off, at every depth: each pair of nodes beneath the peeled wrappers has one type and the same `RULE_FACTS`, and their children (`dsl/rule-patterns.ts::ruleChildren`) pair up the same way. A rule's metadata (its id, annotations and stamps) is not compared.
+Whether two evaluated rules are the same rule once every wrapper `peeled` accepts is taken off, at every depth: each pair of nodes beneath the peeled wrappers has one type and the same `RULE_FACTS`, and their children (`dsl/rule-patterns.ts::ruleChildren`) pair up the same way. A fact whose value is an array, a node's `reservedWordsets`, is compared by its elements, since two rules evaluated apart never share one array; a reauthoring that adds a reserved restriction is therefore a difference. A rule's metadata (its id, annotations and stamps) is not compared.
 
 ### `packages/codegen/src/compiler/diagnostics/rule-causes.ts::RULE_FACTS`
 
-The properties of an evaluated rule node that say what text it derives beside its children: a literal's or pattern's `value`, a symbol's or field's `name`, an alias's `value` and `named`, a reserved block's `context_name`, a pattern's `flags`, and a precedence's `value`.
+The properties of an evaluated rule node that say what text it derives beside its children: a literal's or pattern's `value`, a symbol's or field's `name`, an alias's `value` and `named`, a reserved block's `context_name`, a pattern's `flags`, a precedence's `value`, and `reservedWordsets`, the reserved word sets a node is restricted by. Canonicalization peels a reserved block and records its `context_name` there on the node it wrapped, so in the canonical rules the judge compares, the restriction is read on whatever node carries it.
 
 ### `packages/codegen/src/compiler/diagnostics/rule-causes.ts::restatesUpstreamSet`
 

@@ -497,19 +497,7 @@ the list would be split across two nodes.
 
 #### body
 
-```text
-// (2026-07-21 union-slot design): the innermost PREC wrapper (if any)
-// currently enclosing `rule` in the traversal — e.g. rust's
-// `or_pattern: $ => prec.left(-2, choice)` deliberately deprioritizes
-// its WHOLE choice relative to sibling pattern rules. Extracting one
-// arm into its own hidden rule (mintStructuredChoiceArm) strips that
-// precedence from the extracted piece (the outer prec still wraps the
-// CHOICE containing the alias reference, but the newly-registered
-// hidden rule's OWN definition has none) — a genuine new tree-sitter LR
-// ambiguity, not a naming collision. Threaded through every recursive
-// call so a mint under prec wrappers can re-apply the SAME wrappers to
-// its own registered body.
-```
+`ambientPrecs` are the precedence and reserved wrappers enclosing `rule` in the traversal, outermost first, threaded through every recursive call; a wrapper is appended on descent through it. Extracting a position into a hidden rule of its own (a group, a structured arm, a field-routed arm) would otherwise lose the precedence those wrappers give it. Rust's `or_pattern: $ => prec.left(-2, choice)` deprioritizes its whole choice against sibling pattern rules, and an arm minted from it without that precedence is a new LR conflict in tree-sitter's parse table. A mint wraps its registered body in `dsl/rule-patterns.ts::mintedBodyPrecs` of them: the precedence tree-sitter gives the position, not a copy of every enclosing wrapper.
 
 #### body
 
@@ -9206,6 +9194,10 @@ Reads a choice of one terminated list (`terminatedListOf`) and elements written 
 ### `packages/codegen/src/dsl/rule-patterns.ts::choicesAreListPositions`
 
 Whether a list reading's choices are positions of the list itself rather than arms to choose between: a `terminated` list (its choice spelling, and a choice of it beside elements written alone) and a list with a `final` position. Enrich mints no arm and labels no variant inside such a body (`enrich.ts::applyClauseHoist`, `automatic-variants.ts::stampRuleVariants`), and an optional one is never inline-safe (`isInlineSafe`), so it hoists as a list kind of its own. Link recognizes the body as written and lowers it to one list.
+
+### `packages/codegen/src/dsl/rule-patterns.ts::mintedBodyPrecs`
+
+The wrappers a minted body needs so that tree-sitter gives it the precedence its position had. `ambientPrecs` are the precedence and reserved wrappers enclosing the position, outermost first; `content` is the body, with its own leading wrappers. Tree-sitter merges wrappers that sit directly inside one another into one, the outer winning per parameter; `FIELD` and `ALIAS` are metadata too, so they don't separate them. Wrappers a sequence or choice separates apply inner-wins. The static wrappers (`prec`, `prec.left`, `prec.right`) of `ambientPrecs` and of the content's leading run are grouped by that adjacency, followed through `.content` by identity. The effective number is the outermost wrapper's in the innermost group; the effective associativity is that of the innermost group with an associative wrapper. One static wrapper, carrying both, is returned only when the content's own leading wrappers, grouped the same way, don't already give them. The innermost enclosing `RESERVED` comes first, outside it, so the static wrapper still merges with the content's leading wrappers. A dynamic precedence is not carried: the enclosing rule keeps its wrapper, and tree-sitter sums dynamic precedence over a production's children, so a copy on the minted body would count it twice. Empty when the position needs nothing.
 
 ### `packages/codegen/src/dsl/symbol-table.ts::CEnumEntry`
 
