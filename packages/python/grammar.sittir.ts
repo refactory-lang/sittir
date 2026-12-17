@@ -184,7 +184,7 @@ export default grammar(enrich(base), wire({
 			argument_list: '_f$r',
 			dotted_name: 'import $r',
 			list_splat: '_f($r)',
-			list_splat_pattern: '$r = (1,)',
+			list_splat_pattern: 'a, $r = (1,)',
 			attribute: '[$r]',
 			subscript: '[$r]',
 			parenthesized_expression: 'f($r)'
@@ -539,7 +539,7 @@ export default grammar(enrich(base), wire({
 		],
 		'rule-reauthored-without-cause': [
 			'_simple_pattern',
-			'primary_expression',
+			'list_splat_pattern',
 			'print_statement'
 		],
 		'portable-kind-unclaimed': ['as_pattern', 'key_value_pattern']
@@ -621,12 +621,8 @@ export default grammar(enrich(base), wire({
 			[{ text: '(a)', form: ['(', { symbol: 'expression' }, ')'], kind: 'parenthesized_expression' }],
 			($) => seq('(', optional(field('elements', alias($._tuple_elements, $.tuple_elements))), ')')
 		),
-		// See docs/python-grammar-sittir-glossary.md::primary_expression
-		primary_expression: reauthored('ambiguity', ($, original) => {
-			let base = original.members;
-
-			return choice(...base.slice(0, -1), prec.dynamic(-1, $.list_splat_pattern));
-		}),
+		// See docs/python-grammar-sittir-glossary.md::list_splat_pattern
+		list_splat_pattern: reauthored('alias-shape', ($, original) => prec.dynamic(-1, original)),
 		except_clause_exception_as: vocabulary(($) =>
 			seq(field('value', $.expression), optional($._except_clause_exception_as_optional1))
 		),
@@ -661,12 +657,11 @@ export default grammar(enrich(base), wire({
 			seq(repeat1(seq(',', field('item', $.expression))), optional(','))
 		),
 		print_statement_chevron: vocabulary(($) =>
-			seq('print', field('chevron', $.chevron), optional(alias($._print_chevron_arguments, $.print_chevron_arguments)))
+			prec(1, seq('print', field('chevron', $.chevron), optional(alias($._print_chevron_arguments, $.print_chevron_arguments))))
 		),
-		print_statement_plain: vocabulary(($) => seq('print', alias($._print_arguments, $.print_arguments))),
-		print_statement: reauthored('alias-shape', ($) =>
-			choice(prec(1, $.print_statement_chevron), prec(-3, prec.dynamic(-1, $.print_statement_plain)))
-		),
+		print_statement_plain: vocabulary(($) => prec(-3, prec.dynamic(-1, seq('print', alias($._print_arguments, $.print_arguments))))),
+		// See docs/python-grammar-sittir-glossary.md::print_statement
+		print_statement: reauthored('alias-shape', ($) => choice($.print_statement_chevron, $.print_statement_plain)),
 		// See docs/python-grammar-sittir-glossary.md::_simple_pattern
 		_simple_pattern: reauthored('alias-shape', ($) =>
 			prec(

@@ -951,10 +951,10 @@ generation; the floor only shrinks.
 - `_non_special_token` (declared `'alias-shape'`, unverified: no detector): kept: `options:` is coupled to the
   re-authored shape (`token_tree_punctuation/","/after` names no site without
   it). missing detector: 'alias-shape' ← an alias spanning part of a seq, or a restructure that changes the parse.
-- `impl_item` (declared `'ambiguity'`, unverified: no detector): kept: a patch is coupled to the re-authored
-  shape (`impl_item` path `3/0/0/1` does not exist upstream). missing detector: 'ambiguity' ← a tree-sitter generate conflict on the upstream.
-- `reference_expression` (declared `'ambiguity'`, unverified: no detector): without it tree-sitter generate
-  fails. missing detector: 'ambiguity' ← a tree-sitter generate conflict on the upstream.
+- `impl_item` (declared `'alias-shape'`, unverified: no detector): kept: a patch is coupled to the re-authored
+  shape (`impl_item` path `3/0/0/1` does not exist upstream). missing detector: 'alias-shape' ← an alias spanning part of a seq, or a restructure that changes the parse.
+- `reference_expression` (declared `'alias-shape'`, unverified: no detector): without it tree-sitter generate
+  fails. missing detector: 'alias-shape' ← an alias spanning part of a seq, or a restructure that changes the parse.
 
 Shape floors (the compiler has no model for these shapes yet; each blocks
 without its entry):

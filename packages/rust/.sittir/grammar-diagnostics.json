@@ -29,10 +29,10 @@
     "code": "rule-reauthored-without-cause",
     "severity": "error",
     "ownerKind": "reference_expression",
-    "message": "rules: 'reference_expression' replaces the upstream rule, but no diagnostic provokes the enriched shape (declared cause 'ambiguity'). Delete the entry so the upstream rule compiles as is",
+    "message": "rules: 'reference_expression' replaces the upstream rule, but no diagnostic provokes the enriched shape (declared cause 'alias-shape'). Delete the entry so the upstream rule compiles as is",
     "canProceed": false,
     "details": {
-      "cause": "ambiguity"
+      "cause": "alias-shape"
     }
   },
   {
@@ -41,10 +41,10 @@
     "code": "rule-reauthored-without-cause",
     "severity": "error",
     "ownerKind": "impl_item",
-    "message": "rules: 'impl_item' replaces the upstream rule, but no diagnostic provokes the enriched shape (declared cause 'ambiguity'). Delete the entry so the upstream rule compiles as is",
+    "message": "rules: 'impl_item' replaces the upstream rule, but no diagnostic provokes the enriched shape (declared cause 'alias-shape'). Delete the entry so the upstream rule compiles as is",
     "canProceed": false,
     "details": {
-      "cause": "ambiguity"
+      "cause": "alias-shape"
     }
   },
   {

@@ -2,7 +2,7 @@ import type { Rule } from '@sittir/model/rule';
 import { isChoiceType, isPrecWrapper, isSymbolType } from '../types/runtime-shapes.ts';
 import { type RuntimeRule } from '@sittir/model/runtime-shapes';
 import { recordMintOwner, type EnrichCtx, type EnrichRuleOrigin } from './enrich-ctx.ts';
-import { ruleKey, rulesEqual, separatedListBodyInfo, unwrapPrec, type SeparatedListBodyInfo } from './rule-patterns.ts';
+import { mintedBodyPrecs, ruleKey, rulesEqual, separatedListBodyInfo, unwrapPrec, type SeparatedListBodyInfo } from './rule-patterns.ts';
 
 type AutomaticGroupContext = Pick<
 	EnrichCtx,
@@ -90,7 +90,7 @@ export function visibleGroupSynthName(
 	parentKind: string,
 	ctx: AutomaticGroupContext,
 	counter: AutomaticGroupCounter,
-	ambientPrec?: Rule,
+	ambientPrecs: readonly Rule[] = [],
 	enclosingFieldName?: string,
 	flavor: 'group' | 'arm' = 'group'
 ): string | null {
@@ -104,7 +104,8 @@ export function visibleGroupSynthName(
 			}\n`
 		);
 	}
-	const registeredBody = ambientPrec ? withContent(ambientPrec, content) : content;
+	const underAmbientPrecs = (body: Rule): Rule => mintedBodyPrecs(body, ambientPrecs).reduceRight<Rule>((inner, wrapper) => withContent(wrapper, inner), body);
+	const registeredBody = underAmbientPrecs(content);
 	if (coveredByAuthoredGroup(registeredBody, ctx)) return null;
 	const key = ruleKey(registeredBody as RuntimeRule);
 	const existing = groupDedupeMap[key];
@@ -135,7 +136,7 @@ export function visibleGroupSynthName(
 			);
 		}
 		const flatBody = { ...content, members: listInfo.flatMembers } as Rule;
-		const registeredFlat = ambientPrec ? withContent(ambientPrec, flatBody) : flatBody;
+		const registeredFlat = underAmbientPrecs(flatBody);
 		for (const { name, ownerSlot } of candidates) {
 			if (!nameFree(name)) continue;
 			if (ownerSlot !== undefined) ctx.hoist?.ownerPrefixedListSlots.set(name, ownerSlot);

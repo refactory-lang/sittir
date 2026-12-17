@@ -19,11 +19,11 @@ fn through_templates(source: &str) -> Result<String, sittir_core::render::Render
     sittir_python::render::render_node_parts(sittir_core::SlotValue::Coord(root), &sittir_core::prepare::RenderContext::new(&options, &sources)).map(|(_, text)| String::from_utf8(text).expect("a render writes UTF-8"))
 }
 
-const SOURCES: [&str; 2] = ["print(f\"a\"'b {c}\")\n", "print(f\"Sorry, I couldn\"'t understand {command!r}\")\n"];
+const SOURCES: [&str; 2] = ["g(f\"a\"'b {c}\")\n", "g(f\"Sorry, I couldn\"'t understand {command!r}\")\n"];
 
 #[test]
 fn an_object_storage_read_renders_with_its_gaps_from_the_options() {
-    let rendered = ["print (f\"a\" ' b{c} \")\n", "print (f\"Sorry, I couldn\" ' t understand{command!r} \")\n"];
+    let rendered = ["g(f\"a\" ' b{c} \")\n", "g(f\"Sorry, I couldn\" ' t understand{command!r} \")\n"];
     for (source, rendered) in SOURCES.into_iter().zip(rendered) {
         assert_eq!(edited_rendered!(sittir_python, sittir_python::PythonGrammar, source), rendered);
     }
@@ -39,5 +39,5 @@ fn the_whole_tree_renders_from_its_templates() {
 
 #[test]
 fn a_string_whose_prefix_admits_its_interpolation_renders_as_before() {
-    assert!(through_templates("print(f\"a {c}\")\n").is_ok());
+    assert!(through_templates("g(f\"a {c}\")\n").is_ok());
 }

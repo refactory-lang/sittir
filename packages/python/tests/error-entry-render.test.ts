@@ -15,9 +15,9 @@ const holdsError = (entries: readonly unknown[]) => entries.some((entry) => type
 
 describe.each(Object.entries(storages))('a side holding an ERROR, %s storage', (_, py) => {
 	it('renders the node the ERROR trails with the ERROR', () => {
-		const root = py.parse('print(a, b=c)\n');
+		const root = py.parse('f(a, b=)\n');
 		const owners = [...root.$query().$descendants].map((node) => node as unknown as Sided).filter((node) => holdsError(node.$trivia?.trailing?.() ?? []));
 		expect(owners).toHaveLength(1);
-		expect(String(owners[0]!.$render()).replace(/\s+/g, '')).toBe('b=c');
+		expect(String(owners[0]!.$render()).replace(/\s+/g, '')).toBe('b=');
 	});
 });
