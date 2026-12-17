@@ -231,8 +231,8 @@ upstream parser rejects a form the language allows, and the body adds it. The
 witness is the same `OtherKindWitness` shape read the other way round: `text`
 is source upstream's parser reports an error for, `form` the token sequence the
 body must derive, and `kind` the upstream rule that should derive it and does
-not. The gate checks the form against that upstream rule (it must not derive it)
-and a test checks the text against upstream's own parser (it must error).
+not. The gate parses the text with upstream's own parser, which must report an
+error, and a test parses it with the grammar's own parser, which must not.
 TypeScript's `export type * from` is the case: upstream allows `type` only
 before an export clause.
 

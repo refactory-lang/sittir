@@ -1658,6 +1658,7 @@ records and every record the gate saw when it does not pass. The config names th
 caller resolves it once. The node map is then finished (`completeNodeMap`), which ends with the surface pass (`compiler/model/surface.ts::deriveSurface`).
 It does not check that a package's grammar bindings are fresh: generation compiles through `generate.ts::compileForGeneration`, which does.
 The config's `evaluation` options pass through to `evaluatePackage` unchanged.
+When the grammar declares a `'rejects-valid-syntax'` cause (`diagnostics/rule-causes.ts::declaresRejectedSyntax`), it loads upstream's parser from the committed `.sittir/upstream.wasm` (`grammars.ts::builtUpstreamWasmOf`, an error naming the gen command when the file is absent) for the gate, and disposes of it when the compile returns. It does not rebuild that file or check it against its key: the regen does both before it compiles (`transpile/compile-parser.ts::ensureUpstreamWasm`).
 The compile resolves its own id tables from what it evaluated (`evaluationIdTables`); a config's `generatedIdTables` overrides that only for a package that borrows another's parser, as the bootstrap's probe package does.
 With `unbound` it evaluates the package without its grammar bindings: the
 base grammar's compilation, whose model the grammar bindings are derived against. With `base` it evaluates the upstream grammar alone, as it does for a package with no `grammar.sittir.ts`.
@@ -1681,7 +1682,8 @@ returns the records and the blocked subset.
 ### `packages/codegen/src/compiler/compile.ts::DiagnoseGrammarConfig`
 
 What `diagnoseGrammar` needs: the grammar's name, its evaluated form, the include filter, the unstamped
-generated id tables and the allow set.
+generated id tables, the allow set, and upstream's parser, which reads each `'rejects-valid-syntax'` witness
+(`diagnostics/rule-causes.ts::RuleCausesInput`).
 
 ### `packages/codegen/src/compiler/compile.ts::GrammarDiagnosis`
 

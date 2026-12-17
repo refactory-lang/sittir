@@ -345,8 +345,7 @@ some (`SourceDynamicPrecedence`). Every final rule's values land on its upstream
 over the reshaping edges), so a value that moved onto a variant or a split-out rule counts for the rule it came from:
 the comparison is by what the parse path carries, not by where the wrapper sits. Both sides are read before
 canonicalization, which peels the wrappers. The dynamic-precedence diagnostics
-(`compiler/diagnostics/dynamic-precedence.ts::dynamicPrecedenceRecords`) and the rule-causes judge
-(`compiler/diagnostics/rule-causes.ts::changesOnlyPrecedence`) read this one comparison.
+(`compiler/diagnostics/dynamic-precedence.ts::dynamicPrecedenceRecords`) read it.
 
 ### `packages/codegen/src/dsl/wire/derivation-records.ts::SourceDynamicPrecedence`
 

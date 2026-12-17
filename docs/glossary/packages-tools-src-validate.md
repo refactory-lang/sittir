@@ -264,7 +264,7 @@ The grammar's root kind reparses as written, with no wrapper: `opts.root` names 
 
 ### `packages/tools/src/validate/common.ts::upstreamWasmPath`
 
-The upstream judge: `.sittir/upstream.wasm`, the unmodified grammar sittir builds on, built by the regen with the same CLI. The upstream package's published wasm stands in only when that file is absent; a grammar with neither is an error naming the gen command. An unknown name yields `undefined`.
+The upstream judge for a grammar name: `.sittir/upstream.wasm`, the unmodified grammar sittir builds on, built by the regen with the same CLI (`codegen/src/grammars.ts::builtUpstreamWasmOf`). An absent file is an error naming the gen command; no other build stands in for it. An unknown name yields `undefined`.
 
 
 ### `packages/tools/src/validate/common.ts::readNodeOf`

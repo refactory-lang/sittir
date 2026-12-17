@@ -781,6 +781,14 @@ The files, relative to a grammar package, that may hold the package's patched co
 
 The generated type test asserting that a grammar's portable map fits the vocabulary (`V.Assert<V.Fits<Map>>`), relative to the grammar package. It is one of the portable type tests (`PORTABLE_TYPE_TESTS`), so the package type-check leaves it out: a grammar whose map still has misfits type-checks, and the misfit ratchet counts them instead (`portableMisfits`). The conformance mirror checks it with the other portable type tests.
 
+### `packages/codegen/src/grammars.ts::upstreamWasmOf`
+
+Where a grammar package keeps its upstream parser: `.sittir/upstream.wasm`, the unmodified upstream grammar built with the same CLI as the package's own parser. `transpile/compile-parser.ts::ensureUpstreamWasm` writes it there; a reader goes through `builtUpstreamWasmOf`, which also checks that it exists.
+
+### `packages/codegen/src/grammars.ts::builtUpstreamWasmOf`
+
+`upstreamWasmOf` when that file exists, and otherwise an error naming the gen command that builds it (`gen --grammar <name> --compile-parser`). Every reader of upstream's parser goes through it: the compile's witness judge (`compiler/compile.ts::compileGrammar`) and tools' `upstreamWasmPath`. None falls back to another build, since the upstream package's published wasm can be another upstream version, whose verdicts differ.
+
 ### `packages/codegen/src/corpus.ts::CORPUS_ROOT`
 
 `packages/codegen/fixtures/`. Each grammar owns `<grammar>/upstream/` (the

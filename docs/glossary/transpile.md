@@ -575,7 +575,7 @@ Generates and builds the staged upstream grammar to the given wasm path with the
 
 ### `packages/codegen/src/transpile/compile-parser.ts::ensureUpstreamWasm`
 
-Writes `.sittir/upstream.wasm`, the upstream judge, when its key differs from the recorded one or the file is missing, after installing a missing wasm toolchain (`ensureWasmToolchain`). It then writes the `UpstreamRecord` whether or not it rebuilt, so the committed toolchain list is current even when the key was. The regen runs it beside `buildParserWasm`, so the judge follows every change to the upstream grammar and costs only the key when nothing changed.
+Writes `.sittir/upstream.wasm`, the upstream judge, when its key differs from the recorded one or the file is missing, after installing a missing wasm toolchain (`ensureWasmToolchain`). It then writes the `UpstreamRecord` whether or not it rebuilt, so the committed toolchain list is current even when the key was. The regen runs it beside `buildParserWasm`, before the compile reads the file (`compiler/compile.ts::compileGrammar`), so the judge follows every change to the upstream grammar and costs only the key when nothing changed.
 
 ### `packages/codegen/src/transpile/tree-sitter-cli.ts::NODE_FLOOR`
 
