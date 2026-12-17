@@ -12,6 +12,8 @@ Built trees can reuse text subject to the layout and reuse checks below. Reads c
 
 ## Immutable edits, 2026-12-17
 
+**Surface under review.** A callable `$with(...)` could express a deep edit alongside the existing `$with.slot(...)` methods. The name `$update` below refers to that operation while its spelling is under discussion. The native result must match the explicit chain of rebuilds. The callback and its route can stay in JavaScript.
+
 **Direction.** Replace the proposed in-place `$set` with `$update`. It performs the `$with` operations from the selected occurrence back to the receiver and returns the rebuilt value. A comment or layout change follows the same rule as a spelling change. The original tree and every other use of a shared child keep their values. This supersedes the earlier cross-tree write rule for this proposal. This changes the contract of the in-place trivia setters on the experimental base. Merely making the sequences immutable while allowing writes to published bindings would leave the same invalidation problem.
 
 **Proposed scope.** Any node can be the receiver. The receiver determines how far the rebuild goes. An update on a function returns a function and leaves the enclosing file alone. The same change selected from the file returns a file. Both results can receive another update before rendering. `$edit` is for lists. An item index can be part of the route to an occurrence. Capture the route from the receiver during selection, including slots and item indices. A bare node may occur twice. No permanent parent links are required. The selector syntax remains open.
@@ -79,6 +81,8 @@ For example, when rendering `[f(x)]` copies `f(x)` intact, the call gets its new
 
 **Counts.** Cells count TextRefs. A built TextRef chunk keeps a count per TextRef, and at zero a TextRef leaves the interning table and its words are reused. Read and output chunks keep per-chunk counts, since each frees whole. Text counts are meta words that JS and native share (`#countsOf`), so native can move them alone.
 
+**Source lifetime check.** On `ef805f1`, a parsed record can retain the read through `SideRecord.read`. The read holds its source, and the side record for spans and starts holds TextRef chunks. The `Held::Side` release path in `arena/count.rs` drops these separately from the cells. Repointing leaf cells alone therefore cannot establish release. Account for each hold during publication and cleanup, including metadata needed for navigation and positions. With the original read and old handles released, retain only the rendered result, finish cleanup and verify that unrelated bytes from the old input can be reclaimed. Repeat with one deliberately retained source-dependent handle, then release it. Test both cases with a subtree copied without visiting its descendants.
+
 **Shared records.** A render repoints a shared record's holder like any other, and the other tree sees a TextRef that names the same text. The rule in `renderRoot` that only owned records publish goes.
 
 **JS.** JS reads leaf text from its own cache, so a swap doesn't change what it reads. A leaf handle that cached its `BuiltText` keeps the old spelling alive until it reads its cell again. Memory moves only on the native side.
@@ -93,6 +97,8 @@ Use one sparse trivia table in shared arena storage. Its logical key is the live
 - **Identity and lifetime.** Carry the effective sides of retained sites under the existing placement rules. Independent holders can share immutable sequences. A superseded sequence lives as long as a version or handle needs it. Release rows before address reuse. Preserve standalone root leaves and the same edit semantics in object storage.
 - **Rendering.** Accessors, rebuilds and the writer use the same effective side. Each version has its own rendered bytes. A copied interval can move without moving a pooled comment.
 - **Storage constraints.** Keep shared JavaScript and native reads, ordered iteration, cheap absence checks and no extra pointer per leaf. Measure the cost of carrying unchanged sides into a new holder. The physical index is open.
+
+**Native representation under review.** The sparse table can be logical. On `ef805f1`, `RowFields` in `arena/side.rs` already holds the record's sides and ordered site rows. Evaluate retaining those rows, with immutable runs shared between versions and a new side on the changed holder, before adding an arena-wide index. A compact layout code that changes belongs on the new holder. Keep the assignment of trivia during the read. If every edit path builds a new version, `RowFields.written`, the read's `Replaced` list and the lookup of edited holders are no longer needed for mutation tracking. Check both storage modes before retiring those paths. Positions and temporary moves during cleanup serve separate purposes.
 
 **Why this choice.** Keeping the header for small layout-only sides retains its measured space advantage. Sharing immutable sequences permits an old and a new root to coexist without retaining every historical comment in the new root.
 
