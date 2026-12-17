@@ -92,7 +92,11 @@ Reviewed the proposed rules against `ef805f1` on 2026-12-16 and audited the foll
 3. Ruling 5 needs amending before reads are repointed (step 4).
 4. Is a position within a subtree's output fine after a subtree render, or should a subtree render leave positions alone by rendering into a throwaway output that repoints nothing? Suggested: keep the rule that any rendered node is repointed, so positions are within the last output it was rendered into.
 5. How should an occurrence that requires structural rendering be marked when an exact splice is unavailable? The three-word replacement has no explicit invalidation field. Until a narrower mechanism is defined, bypass reuse for affected renders.
-6. Should the existing side rows or a dedicated trivia pool index comment occurrences? Compare lookup and read costs with repeated spellings, shared structured comments and large unique comments. While the original input is live, eager interning also stores the distinct comment bytes in the pool.
+6. Can trivia writes leave the holder's record untouched? Eager interning makes a spelling immutable. The association between a site and its current leading, trailing or inner sequence can still change. Compare the existing arena rows with the following option.
+
+   Keep the original rows and header layout codes as defaults. On the first edit, store an override keyed by the live holder, site and side in a sparse table outside the record. Each write selects a new immutable sequence of comment references and layout kinds. Preserve structured comment identity. An explicit empty sequence clears that side, including any header codes. An absent override reads the default. This also handles the first insertion at a site with no row. The same lookup must serve reads, rendering and rebuilds. A copied holder takes its effective sides at copy time, while aliases of the same holder see subsequent writes. Drop overrides on release before an address can be reused.
+
+   Keep output intervals separate from the site key. For example, editing only the second `x` in a shared `[x, x]` changes that site in both roots, at different output offsets. Check this against `root-backing.test.ts` and `built-side-reads.test.ts`. Compare lookup cost on untouched trees and retention of superseded rows and spellings. While the original input is live, eager interning also stores the distinct comment bytes in the pool.
 
 ## Order of work
 
