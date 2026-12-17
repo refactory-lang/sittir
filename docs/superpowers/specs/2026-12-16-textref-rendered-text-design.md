@@ -1,10 +1,10 @@
 # TextRef redesign: any record can carry its rendered text
 
-**Status:** proposed for review, 2026-12-16. Not built. Written from Pradeep's decisions in the TextRef redesign task, then reviewed against `experiment/root-backing-0c21a95` at `ef805f1` by reading the code; nothing was built or run.
+**Status:** Proposed 2026-12-16. The mutation review on 2026-12-17 examined and exercised the experimental base `ef805f1`. The TextRef redesign itself remains unimplemented.
 
 ## Verdict
 
-The design holds for built trees and is buildable, with three additions the review found. Reads can use it too, but only by giving up ruling 5's fixed source coordinates (record deduplication spec), which needs a decision before step 4.
+Built trees can reuse text subject to the layout and mutation checks below. Reads can use it too, but only by giving up ruling 5's fixed source coordinates (record deduplication spec), which needs a decision before step 4.
 
 1. A change has to be noted on every output a record's text still lives in, not only the newest. Without this, shared records and subtree renders copy stale text (see *Knowing the text is still right*).
 2. A node's position becomes its offset in the last output it was rendered into, so after a subtree render it isn't a file position.
@@ -34,7 +34,7 @@ The design holds for built trees and is buildable, with three additions the revi
 **The render.**
 
 1. Reserve the output's entry. `ArenaChunks::number` already hands out a chunk number before its chunk is `put`. `append_text_ref` has to accept an entry in a reserved chunk.
-2. Walk from the node being rendered. A record with a TextRef and no changed range inside its range is copied whole. One with changed ranges inside is copied around them, and each changed range is rendered. One with no TextRef is walked.
+2. Walk from the node being rendered. Copy a record whole only when its rendering context is compatible and its span has no pending change. Splice exact replacements into compatible spans. Walk a record with no TextRef, an incompatible layout or a change whose effect on spacing cannot be bounded exactly.
 3. Work inside out. Record each leaf and trivia span as the writer emits it, including runs held until `write_deferred`. Once the children have been emitted, stage the parent's new TextRef over its complete span. For a record copied whole, stage its own TextRef when the copy finishes and skip its descendants. Record the move for each byte-identical run (old entry, old start, length, new start in this output).
 4. Publish the output bytes and staged TextRefs together once all byte offsets are final. The caller can use the result immediately. Only the holders skipped inside copied runs still need rebasing.
 5. On failure, discard staged TextRefs and moves and return the reserved number. Leave existing holders unchanged.
@@ -43,16 +43,20 @@ The design holds for built trees and is buildable, with three additions the revi
 
 For example, when rendering `[f(x)]` copies `f(x)` intact, the call gets its new span before the array does. The renderer need not visit `x`. A write at that site before cleanup must affect the next render even if cleanup has yet to run.
 
-**Knowing the text is still right.** Records don't know their parents. As far as the review found, the only writes into an existing record are trivia writes: a new side record of rows swapped into the header's second word, and layout codes rewritten in the header word, natively and in JS (`set_side_of`, `#setRow`). Everything else in a built record is written once while it's built, so a changed child means a new parent, which has no TextRef and is walked. In this design a trivia write replaces only the cell at its site, pointing it at an interned TextRef; today's code writes a new side record of rows unless only one record holds it. Changed ranges are replacement ranges, kept per entry as a read keeps them for its source. Four rules cover trivia writes:
+**Which edits affect existing spans?** For a published arena record under fixed render options and placement, the supported in-place edits found in the review are trivia writes. These include layout-only writes, leading and trailing sides, inner sides on empty nodes, placed leaves and unit sites. A write can change a header layout code, an entire row or several unit sides. The token's own TextRef can stay unchanged. Track the affected occurrence of the site even if there is no old comment TextRef.
 
-1. A write notes the cell's old TextRef's range as a replacement range on the entry that TextRef names, so the range is exact. A side that was empty has no old TextRef, so the write notes a zero-width range at the start or end of the item at that site.
+**Render context.** Check effective style, indentation depth and surrounding spacing before reusing output. Adopting a style can change the next default render of an unchanged tree. Per-call overrides can change that call alone. Neither creates a replacement range. If compatibility is unknown, render the affected region structurally.
+
+**Knowing the text is still right.** Records do not know their parents. Keep replacement ranges per backing entry and apply these rules to every affected occurrence.
+
+1. Capture the old output interval before dropping any old reference. An insertion into an empty side can use a zero-width range at the site's edge. A second write before rendering supersedes the first at the same site and keeps the original output coordinates. Use a direct splice only when the full replacement bytes, including spacing, are known. When the writer must decide breaks or indentation, rerender a sufficient enclosing region and prevent whole-span reuse there. Fall back to the entire render if necessary.
 2. Rebase pending replacements into the coordinates of each affected output before that output can be reused. A replacement already emitted is part of the new bytes and starts clean there. Keep any replacement still needed by an older live output under that entry's key. For a write through a skipped holder before cleanup, follow the copied run's move immediately. Register the replacement under the new entry at `new_run_start + (old_range_start - old_run_start)`, preserving its length and replacement spelling. Use this translation only within a byte-identical run. For a zero-width insertion at a boundary, follow the occurrence that owns the edited site. Cleanup can lag behind this bookkeeping.
-3. When a render points a record from one entry to a new one, the new entry keeps a link from the record's range back to its range in the old entry. A replacement range later noted inside that range is noted at the same place in the old entry too, and a link drops when its old entry frees. Cleanup adds none, since a move isn't a new render. A repoint alone leaves the earlier tree's text right. Without the link, a later write into a shared record rendered in another tree, or into a node rendered alone, would be noted only in the newest output, and the earlier tree would copy the record's old text.
+3. When a render points a record from one entry to a new one, the new entry keeps a link from the record's range back to its range in the old entry. Translate a later replacement by offset only across a byte-identical run. If the old occurrence was formatted differently, invalidate its affected region for structural rendering. Drop the link when the old entry frees. Cleanup adds none, since a move isn't a new render. A repoint alone leaves the earlier tree's text right. Without the link, a later write into a shared record rendered in another tree, or into a node rendered alone, would be noted only in the newest output, and the earlier tree would copy the record's old text.
 4. Changed ranges are kept sorted per entry, so the check is a binary search.
 
 For example, rendering `[a, f(x)]` as `[/* hi */ a, f(x)]` moves the unchanged call from byte 4 to byte 13. The first comment is already in the output. If a leading comment is added to `x` through its old TextRef before cleanup, the insertion at old byte 6 must be recorded at byte 15 in the new entry. Rendering again immediately must include both comments exactly once.
 
-The ranges live in one map per arena, keyed on the entry's address, so built and parsed output share it. Under each key is a run of ranges sorted by offset, each three 32-bit words: the offset, the length, and the string pool address of the interned string that now supplies the bytes. A trivia write interns a whole string, so the pool entry's own length covers the replacement and no offset into it is needed. A rule 3 link points into the middle of an old entry, so it needs the old offset too: four words (new offset, length, old entry address, old offset) in a run of its own under the new entry's key. Today's `Replaced` record is four words keyed by the node's record and site, kept in the read's side record; keying on the entry drops a word and the node lookup, and lets a built tree's output keep ranges the same way a read does. The span takes two words because offsets can pass 64K.
+The ranges live in one map per arena, keyed on the entry's address, so built and parsed output share it. Under each key is a run of ranges sorted by offset, each three 32-bit words: the offset, the length, and the string pool address of the interned string that now supplies the bytes. For an exact splice the pool holds the full replacement spelling and supplies its length. A layout unit can have no spelling of its own. The three words describe an exact splice only. A rule 3 link points into the middle of an old entry, so it needs the old offset too: four words (new offset, length, old entry address, old offset) in a run of its own under the new entry's key. Today's `Replaced` record is four words keyed by the node's record and site, kept in the read's side record; keying on the entry drops a word and the node lookup, and lets a built tree's output keep ranges the same way a read does. The span takes two words because offsets can pass 64K.
 
 Reads keep replaced ranges the same way today (`holes`), so a read's replaced ranges become its source entry's changed ranges.
 
@@ -68,13 +72,16 @@ Reads keep replaced ranges the same way today (`holes`), so a read's replaced ra
 
 ## Review findings
 
-Checked against `ef805f1` on 2026-12-16 by reading the code. Nothing was built or run.
+Reviewed the proposed rules against `ef805f1` on 2026-12-16 and audited the following mutation paths on 2026-12-17.
 
 - **What holds:** cells already name TextRefs in one word. `RecordSlot` knows its cell when it renders. Reserving works today. A leaf's bytes survive reindenting, since lines inside tokens are left alone (`line_starts_inside_tokens`). Side records already carry `at`, and already hold trivia for parsed and built records.
 - **Fixed in this version:** replacement ranges noted only on the newest entry missed shared records and subtree renders. Rule 3's link closes that, and marks the older output only when a write actually lands.
 - **What built trees gain:** render speed from the fast path. Native memory likely rises, since a built tree trades interned spellings, shared across trees, for an output entry of its own. Not measured.
 - **Reads:** buildable, since parsed and built records now render the same way. It changes ruling 5 of the record deduplication spec: source coordinates stop being fixed, and the input copy, the prefix, suffix and delta mapping and the one-eighth limit go.
-- **Not confirmed:** that trivia writes are the only in-place writes into a built record. The review read `hydrate.rs`, `built-arena.ts` and the side record writers. A test should confirm it before step 2 relies on it.
+- **Published records.** In `packages/common/src/built-arena.ts`, `writeSide`, `writeLeafSide` and `writeUnitSides` update header codes or side rows. In `rust/crates/sittir-core/src/trivia_store.rs`, the side writers use `header_split` and `RowFields::write_over`. Layout writes in `arena/hydrate.rs` initialize records during a read. The audit covers supported editing paths, excluding raw storage writes.
+- **Rebuilds.** Structural patches target a draft. In `utils.ts`, `rebuilt` builds the result before attaching source information. `Arena.#rebuilt` can rewrite that result's side word when owned solely by its handle and increments the revision. Otherwise it copies. Preserve that invalidation and never inherit valid rendered text across a changed rebuild. This path does not patch a published shared child's slots.
+- **Context and checks.** `engine.ts` tracks adopted style separately and bypasses default reuse for overrides. In both arena and object storage, probes showed a blank-line trivia write changing the existing root, an adopting parse changing the same built function from four spaces to a tab, an override leaving the next default render unchanged, and a structural reorder leaving the original root intact.
+- **Baseline limitation.** Of 80 focused Rust grammar tests, 76 passed. Four cases in `fold-in-place-trivia.test.ts` failed across shallow/deep reads and accessor/query paths. A leading line comment put the statement and closing brace on separate lines where the fixture expected a smaller change. The comment appeared in all four. This demonstrates why a comment's spelling alone cannot define the affected output interval.
 
 ## Open points
 
@@ -82,6 +89,7 @@ Checked against `ef805f1` on 2026-12-16 by reading the code. Nothing was built o
 2. Does a pool entry keep its own count? Suggested: yes, so a spelling used as two kinds isn't stored twice. It costs one word per entry and stays off the cell path.
 3. Ruling 5 needs amending before reads are repointed (step 4).
 4. Is a position within a subtree's output fine after a subtree render, or should a subtree render leave positions alone by rendering into a throwaway output that repoints nothing? Suggested: keep the rule that any rendered node is repointed, so positions are within the last output it was rendered into.
+5. How should an occurrence that requires structural rendering be marked when an exact splice is unavailable? The three-word replacement has no explicit invalidation field. Until a narrower mechanism is defined, bypass reuse for affected renders.
 
 ## Order of work
 
