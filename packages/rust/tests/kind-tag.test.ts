@@ -45,7 +45,7 @@ describe('a kind tag must name a kind the slot admits, directly or through a wra
 		const probes: { readonly bag: object; readonly node: () => unknown }[] = [
 			{
 				bag: { $type: rs.kinds.FieldDeclaration, name: 'a', type: 'i32' },
-				node: () => rs.build.fieldDeclaration({ name: 'a', type: 'i32' })
+				node: () => rs.build.fieldDeclaration({ name: 'a', type: rs.kinds.I32Keyword })
 			},
 			{ bag: { $type: rs.kinds.Identifier, text: 'a' }, node: () => rs.build.identifier('a') },
 			{ bag: { $type: rs.kinds.Block }, node: () => rs.build.block() }

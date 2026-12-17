@@ -1417,7 +1417,7 @@ const _S1: ReadonlyMap<string, string> = new Map([
 	['import', 'is a reserved word'],
 	['return', 'is a reserved word'],
 	['var', 'is a reserved word'],
-	['_', "is this slot's keyword"]
+	['_', "is this slot's keyword; pass TSKindId.BlankIdentifier"]
 ]);
 
 export function resolveSourceFile_elements(

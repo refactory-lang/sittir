@@ -16,10 +16,10 @@ const PREDEFINED = [
 
 const kindOf = (held: unknown): number => (typeof held === 'number' ? held : (held as { readonly $type: number }).$type);
 
-describe.each(['arena', 'object'] as const)('a predefined type name at a type slot, %s storage', (nodeStorage) => {
-	it.each(PREDEFINED)('builds %s as the keyword type its parse has', async (name, member) => {
+describe.each(['arena', 'object'] as const)('a predefined type at a type slot, %s storage', (nodeStorage) => {
+	it.each(PREDEFINED)('builds %s from its kind id as the keyword type its parse has', async (name, member) => {
 		using e = await createEngine(typescript, { nodeStorage });
-		const built = e.build.typeAnnotation(name as never) as unknown as { type(): unknown };
+		const built = e.build.typeAnnotation(e.kinds[member]) as unknown as { type(): unknown };
 		const [parsed] = [...e.query(e.parse(`let x: ${name};\n`)).$descendants.ofType(e.kinds.TypeAnnotation)];
 		expect(kindOf(built.type())).toBe(kindOf((parsed as unknown as { type(): unknown }).type()));
 		expect(kindOf(built.type())).toBe(e.kinds[member]);
@@ -27,9 +27,20 @@ describe.each(['arena', 'object'] as const)('a predefined type name at a type sl
 		expect(String(e.render(declaration as never))).toBe(`let x: ${name};`);
 	});
 
-	it('still builds a name that only looks like a predefined type as an identifier type', async () => {
+	it.each(PREDEFINED.filter(([name]) => name !== 'void'))('builds the text %s as an identifier type, as any other text', async (name) => {
 		using e = await createEngine(typescript, { nodeStorage });
-		for (const name of ['strings', 'constructor']) expect(kindOf((e.build.typeAnnotation(name as never) as unknown as { type(): unknown }).type())).toBe(e.kinds.Identifier);
+		const built = e.build.typeAnnotation(name as never) as unknown as { type(): unknown };
+		expect(kindOf(built.type())).toBe(e.kinds.Identifier);
+	});
+
+	it('refuses the reserved word void as text, naming the kind id that builds it', async () => {
+		using e = await createEngine(typescript, { nodeStorage });
+		expect(() => e.build.typeAnnotation('void' as never)).toThrow(/'void' is a reserved word.*TSKindId\.VoidKeyword/);
+	});
+
+	it('builds a name that only looks like a predefined type as an identifier type', async () => {
+		using e = await createEngine(typescript, { nodeStorage });
+		for (const name of ['strings', 'constructor']) expect(kindOf((e.build.typeAnnotation(name) as unknown as { type(): unknown }).type())).toBe(e.kinds.Identifier);
 	});
 });
 

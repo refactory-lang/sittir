@@ -22,7 +22,7 @@ describe('a loose builder takes every argument its strict builder takes', () => 
 
 	it('rust: a built element mixes with parsed ones', () => {
 		const [a] = rustParameters();
-		const built = rust.build.parameter({ name: 'verbose', type: 'bool' });
+		const built = rust.build.parameter({ name: 'verbose', type: rust.kinds.BoolKeyword });
 		expect(rust.render(rust.build.parameters(rust.build.parametersElements(a!, built))).toString()).toBe('(input: &str, verbose: bool)');
 	});
 
@@ -50,7 +50,7 @@ describe('a loose builder takes every argument its strict builder takes', () => 
 
 	it('rust: a kind-tagged bag mixed with parsed elements builds its element', () => {
 		const [a, b] = rustParameters();
-		const tagged = { $type: rust.kinds.Parameter, name: 'verbose', type: 'bool' } as const;
+		const tagged = { $type: rust.kinds.Parameter, name: 'verbose', type: rust.kinds.BoolKeyword } as const;
 		const built = rust.build.parameters(rust.build.parametersElements(a!, b!, tagged));
 		expect(rust.render(built).toString()).toBe('(input: &str, b: u8, verbose: bool)');
 	});

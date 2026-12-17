@@ -12,7 +12,7 @@ describe.each(['arena', 'object'] as const)('a hoisted slot admits its items, it
 		using opened = await open();
 		const { e } = opened;
 			const { build } = e;
-			const param = (name: string) => build.parameter({ name, type: 'u8' });
+			const param = (name: string) => build.parameter({ name, type: e.kinds.U8Keyword });
 			expect(String(e.render(build.statement.function({ name: 'f', parameters: [param('a')], body: {} })))).toBe('fn f(a: u8) {}');
 			expect(String(e.render(build.statement.function({ name: 'f', parameters: [param('a'), param('b')], body: {} })))).toBe(
 				'fn f(a: u8, b: u8) {}'
@@ -23,7 +23,7 @@ describe.each(['arena', 'object'] as const)('a hoisted slot admits its items, it
 		using opened = await open();
 		const { e } = opened;
 			const { build } = e;
-			const param = build.parameter({ name: 'a', type: 'u8' });
+			const param = build.parameter({ name: 'a', type: e.kinds.U8Keyword });
 			const asList = build.statement.function({ name: 'f', parameters: build.parametersElements(param), body: {} });
 			const asWrapper = build.statement.function({ name: 'f', parameters: build.parameters(param), body: {} });
 			expect(String(e.render(asList))).toBe('fn f(a: u8) {}');

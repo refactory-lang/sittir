@@ -1076,6 +1076,10 @@ A node type's words table, the generated `__refusedWords__` member: each word sl
 
 Read by the strict config bag per key (`RefusingConfig`), by positional and list builders and by every `$with` setter. No declared type names a node's `Config`. `NonNullable<T.<Kind>.Config>[key]` in a builder's declared type is instantiated with every instantiation of the builder. It pushes TypeScript's checks of unions over every node past its instantiation limit (TS2589 on csharp), at sites that depend on check order: one project passes while another that reaches the same files fails. The walker treats a declared type that holds only these words as shapeless (`Shaped`) and hands it to a list's items (`WordsOnly`).
 
+### `packages/types/src/node-surface.ts::ShadowsTexts`
+
+The texts a slot's enum arms spell where the slot also admits another arm that a bare text would build, carried by the slot's declared type under an optional key no value holds, as `RefusesWords` carries words, and read from the node's `__shadowedTexts__` table. A builder's parameter refuses a string literal equal to one of them, `'<text>' is a word this slot refuses: <path>`, and takes the member's kind id instead; a leaf node holding the text is not refused, and nor is a value typed `string`. It is a separate key from the words because a reserved word such as `this` stays buildable as text, while a member text does not build the member. `RefusedWordsAt` returns both carriers for one slot, so every consumer of the words reads the texts too.
+
 ### `packages/types/src/node-surface.ts::WithRefusedWords`
 
 Used by the loose bag (`LooseConfigBody`), keyed by each field's slot key. There, the declared type the loose builder's refusal walks is the loose input itself, and loose bags nest, so the words ride on each value rather than beside it. A strict surface hands its refusal `RefusedWordsAt` instead; `ConfigOf` carries no words.
