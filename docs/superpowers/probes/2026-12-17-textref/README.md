@@ -1,0 +1,139 @@
+# Rendered text and immutable replacements
+
+**Review record · 2026-12-17** · [Design and open decisions](../../specs/2026-12-16-textref-rendered-text-design.md#decision-register)
+
+The experimental baseline is [`ef805f1`](https://github.com/refactory-lang/sittir/commit/ef805f1d2397d0c8b0bff5f84bd557f7c7509ee3). These probes live outside the runtime. The API checks call existing explicit `$with.slot` methods. No experiment calls a new `$with(...)` overload or a native replacement-table renderer.
+
+| Question | Observed result | Consequence |
+| --- | --- | --- |
+| Can one table serve a rebuilt call and its parent? | Yes for the compatible slices tested, including independent versions and standalone renders. | Share one immutable run where the occurrence and coordinate space agree. |
+| Are byte bounds sufficient for every edit? | No. An insertion at a boundary can belong to either neighbor. | Widen to an owned interval with complete output or decline the splice. |
+| Is lookup likely to dominate? | A 6,400-row hit or miss took about 34 ns in isolation. Building that table one edit at a time took about 3.76 ms. | Focus measurements on composition, list construction and first render. |
+| Does a fresh leaf release its old file? | A rebuilt list containing only a fresh identifier held the entire extra 4 MiB. | Test the holder's provenance and the read's own counts separately. |
+| Can a splice always reproduce ordinary formatting? | Rebuilding `x  +=  1` lost a space on either side of the operator. | Define the required rendering contract before optimizing. |
+
+## What was exercised
+
+- [table.mjs](table.mjs) is an independent UTF-8 byte model. It uses strings for completed targets and object identity for the captured state of a delayed job. It has no arena, real concurrency, scheduling or layout engine.
+- [arena.mjs](arena.mjs) runs the baseline Rust grammar through JavaScript, uses both storage modes for output checks and restricts memory and timing measurements to arena storage. It imports the byte model for the shared-child comparison.
+- [lookup.rs](lookup.rs) measures a sorted flat table of three-word rows. It includes a brute-force comparison and checks sequential and batched composition. No native renderer or allocator changes are involved.
+
+Run the following from the repository root with Node 26.15.0. The arena probe requires built JavaScript packages and the matching Rust grammar addon from the experimental branch. Set `SITTIR_DIR` to the built checkout when running from a separate docs checkout. The reported run used the existing development addon on macOS arm64. The standalone Rust probe used rustc 1.100.1 with optimizations. A pinned checkout toolchain may differ.
+
+```sh
+P=docs/superpowers/probes/2026-12-17-textref
+node "$P/table.mjs"
+SITTIR_ALLOW_DEBUG_VALIDATE=1 node "$P/arena.mjs"
+D=$(mktemp -d)
+rustc --edition 2021 -O "$P/lookup.rs" -o "$D/lookup"
+for i in 1 2 3; do "$D/lookup"; done
+```
+
+## Projection and repeated edits
+
+The model enumerated 1,884 histories of one to three edits across three leaves with 12 choices per step. Each edit selects a leaf and substitutes one of four spellings, including a deletion and a comment. The test alphabet includes different UTF-8 widths. Each line ends in CRLF. It compared 9,424 projections of whole inputs, enclosed slices and previous versions to freshly constructed bytes. It also checked 5,655 translated slices in the materialized output. All passed. These checks exercise byte arithmetic. A deletion in the model need not form a valid program.
+
+| Case | Check |
+| --- | --- |
+| Same input, two edits | The same old interval produces `long` in one result and `z` in another. Both inputs remain readable. |
+| Repeated occurrence | The second `x` in `[f(x), f(x)]` lies at byte 9. The local offset 2 of a standalone `f(x)` would overwrite the wrong byte. |
+| Partial overlap | A row starting before a slice and crossing into it forces a fallback. Misaligned UTF-8 and CRLF cuts are refused. |
+| Insertions | Both `x!` followed by `y` and `x` followed by `!y` produce `x!y`. Their left slices differ. The model refuses a bare empty interval. |
+| Edit inside an insertion | Replacing `x` with `g(t)` then editing `t` rewrites the original target to `g(u)`. Complete enclosing replacements can absorb prior rows. |
+| Delayed publication | A failed job leaves both holds available. A later job using an old state is refused even when the source and bounds match a different table. A separately held child still renders. This is a state model only. |
+
+**Cross-check with the baseline.** The same child `[x]` appears twice in one list and once in a different list. Rebuilding just the second occurrence yields `[[x], [long]]` or `[[x], [/* note */ x]]`. The model and actual outputs agree in arena and object storage, with parent first and child first. The original and the other root stay unchanged. Placement can adopt a handle's count. A second live parent keeps the child available for the check that releases the first parent before rendering the child again.
+
+## Spacing and positions
+
+In both storages a rename of `x` to `long` in the following input rendered the expression as `long += 1`. An exact token splice gives `long  +=  1`. The complete rebuild also expanded the block and added an empty line. The original render remained byte-identical.
+
+```rust
+fn f() { x  +=  1; }
+fn 東京() {}
+```
+
+The UTF-8 span of `東京` in the parsed input was `[24, 30)`. Its start in the edited output was 30. Its start in the standalone second function was 3. The parsed span remained `[24, 30)` after both renders. This is a counterexample to using the last rendered offset as a stable file position.
+
+**Formatting recommendation.** For ordinary rebuilds use the writer's output as the reference and decline any splice that cannot match it. For a portable transform that promises untouched bytes, keep the enclosing source gaps and require the fallback to respect that promise too. If an exact boundary cannot be established, report that the transform cannot be applied safely. The current default writer is not an exact fallback for the example above.
+
+**Trivia regression case.** In both modes the donor leaf renders `/* note */ x`. Moving a parsed donor into the second position of `[a, x]` via `$with.elements` yields `[a, /* note */ x]`. Using a built donor with a written leading side yields `[a, x]`. The script reports this difference as baseline behavior. An immutable edit should carry the chosen effective side consistently. A caller must still be able to clear it explicitly.
+
+## Storage and lifetime
+
+The numbers are `diagnostics.arenaMemory().chunks` in bytes after releasing the read and rendering the surviving list twice. Each case uses a fresh engine. The padding is an unrelated block comment in a second function. The same values were observed immediately before rendering. All arena probe cases that check release ended at zero live entries. Chunk capacity, allocator overhead, JS heap and RSS are distinct measurements.
+
+| Surviving value | No padding | 4 MiB padding |
+| --- | ---: | ---: |
+| New list containing only a placed parsed leaf | 9,912 | 9,912 |
+| New list containing only a placed parsed call | 9,736 | 4,208,032 |
+| Rebuilt list retaining only the old leaf | 14,872 | 4,213,168 |
+| Rebuilt list containing only a fresh identifier | 14,872 | 4,213,168 |
+| Rebuilt list retaining the call | 9,736 | 4,208,032 |
+| Placed leaf plus a separately retained call | 14,872 | 4,213,168 |
+| Same leaf after releasing the call | 9,912 | 9,912 |
+
+The fresh-identifier case has no surviving original child. On this branch `rebuiltFromParsed` passes the old holder to [`#baseNaming`](https://github.com/refactory-lang/sittir/blob/ef805f1d2397d0c8b0bff5f84bd557f7c7509ee3/packages/common/src/built-arena.ts#L2269-L2277), which retains it. The [native release walk](https://github.com/refactory-lang/sittir/blob/ef805f1d2397d0c8b0bff5f84bd557f7c7509ee3/rust/crates/sittir-core/src/arena/count.rs#L742-L769) accounts separately for the read, source, TextRef chunks and `sides.tree`. The measurements establish retention. They do not isolate every individual hold. Re-run after any proposed cleanup, with and without one live owner.
+
+**Neighboring pooled spellings.** Keep `[x]`, build and release a second list with one spelling of 16 bytes or 4 MiB, then build and release 4,200 other distinct identifiers. Three fresh engines per size gave identical results.
+
+| Stage | 16 bytes | 4 MiB |
+| --- | ---: | ---: |
+| Immediately after releasing the second list | 9,912 | 4,204,228 |
+| After the additional identifiers | 65,240 | 4,259,556 |
+| After releasing `[x]` | 53,944 | 53,944 |
+
+The pool already shares equal text across grammatical kinds. A TextRef chunk can hold a string chunk on behalf of many references. To reclaim dead independent spellings, retire obsolete interning entries and their holds at the last live owner. A new counter with the same coarse retention edges would leave the problem in place. A new count for each spelling is a candidate. These numbers do not determine its exact encoding or its cost.
+
+**Span storage.** The [native span test](https://github.com/refactory-lang/sittir/blob/ef805f1d2397d0c8b0bff5f84bd557f7c7509ee3/rust/crates/sittir-core/src/arena/side.rs#L2144-L2155) covers 65,533 and 65,534 bytes at the width boundary. The following word counts assume a new layer with one mask and one lower address. They exclude table contents, counts, padding and allocator costs.
+
+| Representation | Regular slice | Extended slice |
+| --- | ---: | ---: |
+| Inline | 5 | 6 |
+| Inline plus table address | 6 | 7 |
+| Pointer and unique external TextRef | 6 | 7 |
+| Pointer, unique external TextRef and table address | 7 | 8 |
+
+An existing reusable descriptor changes this arithmetic. Retain the inline default for unique compound spans until measured sharing, write frequency and actual access costs justify a different encoding.
+
+## Lookup and composition
+
+Each timed lookup visits a sorted, disjoint table of positive-width intervals. The shuffled workload uses 65,536 queries, half single hits and half misses for nonempty tables. The zero-row workload always misses. Each process takes one warmup and eleven samples. Values below are the median of three process medians. The lookup includes the target read and accumulation. The compiler may specialize trivial cases. Results exclude the side-record lookup, allocation of real targets, layout, writing output, ownership and cleanup.
+
+| Rows | Lookup (ns/query) | Sequential flat copies (µs) | One stable batch (µs) |
+| ---: | ---: | ---: | ---: |
+| 0 | 0.36 | 0.001 | 0.001 |
+| 1 | 2.89 | 0.011 | 0.011 |
+| 8 | 9.46 | 0.213 | 0.021 |
+| 64 | 17.22 | 2.888 | 0.407 |
+| 1,024 | 26.77 | 115.292 | 7.001 |
+| 6,400 | 33.88 | 3,762.750 | 55.150 |
+
+Every run checked 417,792 lookup checksums against a linear scan, including multi-row intersections, and compared final tables for shuffled and repeated replacements. The Rust benchmark checks overlap, not whether a splice is safe. The byte model separately rejects partial coverage. The immutable sequential case allocates and copies a new vector at every step. At 6,400 rows that is 245,798,400 cumulative bytes of row writes versus a final table of 76,800 bytes. These are calculated volumes, not measured peak memory. Batching is appropriate where intermediate states need not be exposed. This comparison does not establish end-to-end speedup.
+
+## Wide lists on the baseline
+
+Median milliseconds across eleven measured runs after four warmups, alternating the two cases. The list contains `x` at every site. Change the last item to a fresh `long` or a parsed `x` with a leading block comment. The incoming array is copied before timing. The rebuild includes the JS spread and `$with.elements`. First render includes string materialization. Every trial compares prior, edited and repeated output and releases the result. Values below come from one run of the formatted script. Absolute timings are specific to the development build.
+
+| Items | Rename rebuild | Rename render | Comment rebuild | Comment render |
+| ---: | ---: | ---: | ---: | ---: |
+| 64 | 0.059 | 0.276 | 0.083 | 0.326 |
+| 1,024 | 0.396 | 3.999 | 0.456 | 4.448 |
+| 6,400 | 1.843 | 24.475 | 2.059 | 27.334 |
+
+A table can help the first render when the old layout is reusable. It cannot remove the cost of constructing the list run. Measure these stages independently. The lookup and list probes use different builds and workloads.
+
+## Baseline test record
+
+The tests below exercise the unmodified experimental runtime. Rust used the repository toolchain, rustc 1.100.0. The JS checks used Vitest 4.1.5 and the development Rust addon. Commands assume a built checkout and a shell with brace expansion.
+
+```sh
+RUSTC_WRAPPER='' cargo test --locked --offline -p sittir-core --lib --features arena
+cd packages/rust
+SITTIR_ALLOW_DEBUG_VALIDATE=1 ../../node_modules/.bin/vitest run --configLoader runner \
+  tests/{root-backing,parsed-side-rows,with-same-value-trivia,rebuilt-list-trailing,leaf-text-release,record-render-options,with-list-setter,parsed-release,leaf-render-routes,parse-dispose-retention,written-side-keeps-source,fold-in-place-trivia}.test.ts
+```
+
+- Rust passed 481 of 482 tests. The environment refused a Unix socket bind in `file_io::tests::a_path_that_is_not_a_regular_file_is_refused`. An explicit rerun skipping only that case passed 481 with one filtered out.
+- JavaScript passed 95 of 129 tests across 12 files. The 34 baseline failures were in `written-side-keeps-source` (26), `leaf-render-routes` (4) and `fold-in-place-trivia` (4). Keep the failures visible and compare against the same checkout. These tests exercise the old in-place API. The probes add no runtime fix.
+- The checks above leave native splice correctness, real asynchronous cleanup, position reporting after reclamation, whole-suite compatibility and production performance unproved. A future candidate must preserve compatible output, pass the release controls and account explicitly for any intended changes in behavior.

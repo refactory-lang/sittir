@@ -1,39 +1,65 @@
-# TextRef redesign: any record can carry its rendered text
+# TextRef redesign and immutable edits
 
-**Status:** Proposed 2026-12-16. The mutation review on 2026-12-17 examined and exercised the experimental base `ef805f1`. The TextRef redesign itself remains unimplemented.
+**Status** · Design review, 2026-12-17. The baseline is `experiment/root-backing-0c21a95` at `ef805f1`. The runtime on that branch implements the owning root cache and mutable trivia. The shared replacement table below is a proposal. [Evidence and reproducible probes](../probes/2026-12-17-textref/README.md) distinguish baseline behavior, an independent byte model and isolated costs.
 
 ## Verdict
 
-Built trees can reuse text subject to the layout and reuse checks below. Reads can use it too, but only by giving up ruling 5's fixed source coordinates (record deduplication spec), which needs a decision before step 4.
+Keep the backing and the meaning of a TextRef unchanged. Give a rebuilt record the option to retain its original slice and name a sorted, immutable replacement table. Rebuilt ancestors can share that table when the same coordinates identify the same edits. A new version can then reuse enclosing text before its first render. After publication, the resulting slice serves repeat renders without consulting the table.
 
-1. A rebuilt path gets fresh rendered spans. Unchanged children remain eligible for reuse. Editing a shared occurrence cannot change another output.
-2. A node's position becomes its offset in the last output it was rendered into, so after a subtree render it isn't a file position.
-3. Line endings have to be spelled by the writer, so the offsets it records are final.
+- A clean occurrence pays no extra pointer in its leaf cell. Its holder needs only a presence check for the optional table.
+- A replacement belongs to the rebuilt value. The original and any independent edit of it remain independently renderable.
+- Reuse must preserve the chosen rendering contract. A byte splice and a structural rebuild can disagree about whitespace, as they do in the [spacing probe](../probes/2026-12-17-textref/README.md#spacing-and-positions).
+- The principal remaining risk is lifetime. On the experimental branch even a list rebuilt entirely from a fresh identifier kept 4 MiB of unrelated input alive after the original root was released and the new list rendered twice.
 
 ## Immutable edits, 2026-12-17
 
-**Surface under review.** A callable `$with(...)` could express a deep edit alongside the existing `$with.slot(...)` methods. The name `$update` below refers to that operation while its spelling is under discussion. The native result must match the explicit chain of rebuilds. The callback and its route can stay in JavaScript.
+**Proposed surface.** Make `$with` callable for a deep edit and retain `$with.slot(value)` for direct replacements. This takes the place of the proposed in-place `$set`. Keep `$edit` for list operations. The receiver determines how far the rebuild goes. Editing within a function returns a function. Selecting it from a file returns a file. Either result accepts another edit before rendering. A callback must retain the route from its receiver, including the slot and item index. Two routes can reach the same object. A returned bare child alone loses this information. The exact callback syntax remains under review.
 
-**Direction.** Replace the proposed in-place `$set` with `$update`. It performs the `$with` operations from the selected occurrence back to the receiver and returns the rebuilt value. A comment or layout change follows the same rule as a spelling change. The original tree and every other use of a shared child keep their values. This supersedes the earlier cross-tree write rule for this proposal. This changes the contract of the in-place trivia setters on the experimental base. Merely making the sequences immutable while allowing writes to published bindings would leave the same invalidation problem.
+Apply the same rule to text, comments and layout. An immutable side change replaces the binding on a new holder. Existing aliases keep their previous values. This replaces the cross-tree write assumption of the in-place edit design for this proposal. It requires migrating all public in-place trivia writers in both storages. Until then the corresponding invalidation paths remain necessary.
 
-**Proposed scope.** Any node can be the receiver. The receiver determines how far the rebuild goes. An update on a function returns a function and leaves the enclosing file alone. The same change selected from the file returns a file. Both results can receive another update before rendering. `$edit` is for lists. An item index can be part of the route to an occurrence. Capture the route from the receiver during selection, including slots and item indices. A bare node may occur twice. No permanent parent links are required. The selector syntax remains open.
-
-**Sharing is an optimization.** `$update` must produce the same value and rendered bytes as the corresponding `$with` operations under the same render conditions. That contract holds even if no source slices are reused. The caller need not know which TextRefs are shared. The receiver determines the result independently of the reuse decision.
-
-**Proposed reuse policy.** Start conservatively. During a document update the internal rebuild can reuse a leaf's slice of that document's backing when it carries the same occurrence forward at the same kind and spelling. A leading comment can change while the token keeps its spelling. For a detached subtree, an independently placed leaf, an imported leaf or uncertain ownership, use ordinary placement and intern the spelling. A builder called inside the callback still follows ordinary placement. Existing sharing of unchanged compound children is a separate rule.
+**Sharing is an optimization.** A deep edit must have the same observable result as its explicit sequence of `$with` rebuilds under the same rendering contract. An unchanged leaf can keep a slice from the same backing where the lifetime permits it. Use the experimental branch's pooled spelling for independent placements, imported leaves and uncertain ownership. A builder called inside the callback is still an ordinary placement. The receiver can be a subtree even when no sharing is possible.
 
 | Change to `[x, f(y)]` | Spelling of the first token inside the list | First render of the new list |
 | --- | --- | --- |
 | Rename `x` to `z` | Use a pool-backed TextRef for `z` | Emit `z` and reuse `f(y)` if compatible |
 | Add a leading comment to `x` | Keep `x` by slice or pooled spelling and place the pooled comment on the new site | Emit the comment and `x`, then reuse `f(y)` if compatible |
 
-A retained TextRef must hold its backing after the call returns. Even a document root that shrinks substantially can still hold a large input. Successful rendering and cleanup can move that dependency to the output. Releasing the result drops its holds. Other live references can still keep the source alive. There is no implicit render at the end of the call.
+A held slice owns its backing beyond the call. A root that shrinks can still retain a large input. Rendering is explicit. Release after publication and cleanup depends on the remaining owners, including held handles and other versions.
 
-**Cost and formatting.** Rebuild only the selected route and keep compatible subtrees. Changing a list element can still rewrite the entire run in `patchList` and `storeList`. Compare an identifier change and a comment change in a 6,400-item list. Ordinary `$with` can regenerate a rebuilt holder's gaps. The portable transforms design separately promises preservation of untouched bytes outside its list exception. Verify a rename in `x  +=  1` before claiming that guarantee.
+## A table shared by rebuilt ancestors
 
-**Checks for review.** Use the same child `[x]` twice in one tree and once in another. Update only the second occurrence, once by renaming and once by adding a comment. Check both old trees, the untouched occurrence, and the result before and after a repeat render. Repeat during cleanup and chain two updates before rendering. Compare reuse enabled and disabled against the explicit `$with` chain. Verify identical results, trivia and renders. Compare an ordinary leaf placement, a subtree update and a document update from a file containing 4 MiB of unrelated padding. Release the original read, measure retained bytes before rendering and after cleanup, and check an independently placed result leaf. Exercise both storage modes for observable behavior.
+**Storage.** An optional address in the record's side data names a counted run of immutable rows. A mask bit marks its presence. No pointer is added to each TextRef or to clean records. Use the original TextRef as the template when the table is present. A raw copy of that span would return stale text. A rebuilt record without a safe template has no valid cached span. A backing remains just bytes and their lifetime. It gets no global edit list or derived identity.
 
-## The rules set for this design
+The table belongs to one coordinate space. Automatic cleanup must keep the template and table consistent until they are both replaced or dropped. Each row names a half-open interval in the old UTF-8 bytes and an immutable target. A compact candidate uses three words for start, old byte length and a target reference. The benchmark models these 12 bytes only. A real target must supply the final replacement including any affected layout. A mutable trivia index, the new spelling alone and a target that owns the table it is rendering are all unsafe. Hold the backing and targets while needed and prevent reference cycles. Additional context or type information may make a row larger.
+
+### Example
+
+Start with `[f(x), f(x)]`. Only the second identifier becomes `long`. The enclosing list covers `[0,12)` and the second call covers `[7,11)`. A single row replaces `[9,10)` with `long`.
+
+| Reader | Template and table | Output |
+| --- | --- | --- |
+| Original list | Original slice, no table | `[f(x), f(x)]` |
+| Rebuilt list | Original slice, table B | `[f(x), f(long)]` |
+| Rebuilt second call rendered alone | Slice starting at 7, same table B | `f(long)` |
+| First call | Its unchanged slice | `f(x)` |
+| Independent edit of the same identifier | Original slice, table C replacing it with `z` | `[f(x), f(z)]` |
+
+The offset of the second `x` is 2 in a standalone `f(x)` and 9 in the list. A cached child may name another output, even for equal bytes. Use the selected occurrence to translate only when proven valid. Otherwise use separate compatible tables, widen the target to the enclosing occurrence or rebuild structurally. Never use the child's latest offset as the location in a different backing.
+
+### Eligibility and lookup
+
+1. Match backing identity, byte coordinates, occurrence, formatting mode, indentation, line endings and both joins. If a parent and a child have equal spans but different ownership of a side, bounds alone cannot distinguish them. Share a table only across records for which projecting that table is correct.
+2. Use sorted, disjoint, positive-width old intervals. An insertion needs an owner. Widen it to an owned interval with a complete replacement including the unchanged token when safe. Otherwise ask the writer to render the enclosing region. For example, inserting `!` between `x` and `y` can produce `x!y` with either `x!` or `x` as the left child. An offset alone cannot choose. Do not cut UTF-8 code points or a CRLF pair.
+3. A single row needs only a bounds check. For many, find the first row whose **end exceeds the slice start**, then visit rows while their start precedes the slice end. This catches overlap from the left. Reject partial crossings at either boundary. For `n` rows and `k` intersections the search costs O(log n + k), in addition to copying and emitting bytes.
+4. Recheck the whole affected region for layout, including the effect of clearing a side, changing indentation or adding a line comment. Never silently switch the observable formatting contract on a cache miss.
+
+### Two edits before rendering
+
+Compose in original coordinates and publish a new immutable table. Unchanged descendants can continue to hold earlier tables. A later edit of the same interval replaces the target. A larger exact replacement can absorb fully covered rows. For `[x,y]` → `[f(a),y]` → `[f(b),z]`, update the target covering the original `x`. The inserted `a` has no address in the original source. Keep `y` at its original offset. Rebuild a safe enclosing target for ambiguous overlaps or take the structural path. If the child was materialized independently, first establish its occurrence in the parent's template.
+
+When independent edits are available together, sort and merge once. Rebuilding a flat table after each of 6,400 disjoint edits wrote 245,798,400 bytes of rows cumulatively in the model. The final table used 76,800 bytes. Avoid retaining chains of earlier tables. No batching API is required to make individual calls correct.
+
+## Storage and rendering
 
 - TextRefs are immutable and keep their arena address. A change makes a new TextRef and points the holder at it.
 - Leaf storage stays apart from nodes: a TextRef knows nothing of who holds it.
@@ -42,18 +68,12 @@ A retained TextRef must hold its backing after the call returns. Even a document
 - The root carries no address of its own. Any record may carry an optional TextRef to its rendered text, so a later render can copy it whole (the text fast path).
 - Parsed and built comments use string-pool-backed TextRefs from the start. The enclosing source or output supplies the span of each occurrence.
 - A change to trivia produces a new holder with the changed side. Published structure and side bindings stay immutable. Publishing render caches may change backing references without changing the value.
-- Reads are repointed too, and their source frees when nothing names it.
-- Counts are per spelling.
-- Copy unchanged spans without walking their descendants. Rebase skipped descendants asynchronously after a successful render.
-- JS keeps its own materialized strings, so this is about native storage.
-
-## The design
-
-**The last output supplies reusable text.** A compatible unchanged record can copy its last rendered span or its original source. Walk a rebuilt record and reuse its unchanged children where possible. Source information on the rebuild cannot certify the old full span as its new text. There are no pending trivia replacements to forward between versions.
+- A published cache may repoint to identical text. The role of the side's table address is to distinguish a template with outstanding edits from a clean span. A valid old version must never begin reading a later edit.
+- Source release requires retiring every dependency. JS retains its own materialized strings.
 
 **Where a record keeps its TextRef.** On `ef805f1`, a leaf cell holds the address of a TextRef. A compound child cell names a record. The record's second word names its optional side record. A parsed record's own span is an inline slice in `SideRecord.at`. The current format allows one layer of trivia rows above the other fields. Only the rows have `next`. Rust's `RowFields::next_after` rejects `NEXT` combined with `AT`, and JavaScript's `sideUnderRows` unwraps one layer. A built record can share its underlying side during a rebuild. Copying the record alone therefore gives no private span to modify.
 
-**Option under review.** Give a rebuilt record one optional outer side record for its text. A mask, an address for the shared side and an inline slice would take five words, six for an extended slice. This requires a format change in the native and JavaScript readers and writers. When a new side is already being written, compare placing the span directly there. A later rebuild or render replaces the outer layer for that version and skips the previous layer. It must never build a chain of earlier text versions. Keep the old version usable. Share only fields and trivia rows that still describe the new value. Give the outer layer its own hold on its backing and release it with the layer. A hidden link to the original read can still retain the input after rendering. Check both versions after repeated rebuilds and verify reclamation once the original is released and cleanup finishes.
+**Proposed layout.** Keep `SideRecord.at` inline for the first comparison. Add a table address only when a record needs it. If the rebuild already writes private side data, write those fields together. For a shared base, compare a single optional outer side with a mask, lower address, inline slice and optional table address. At most one such layer may cover the existing rows and compatible lower fields. Skip the previous outer layer on rebuild. This requires both codecs to change. Lower fields carrying obsolete children, parent links or read ownership cannot be shared blindly. An outer layer owns and releases its backing and table. A 3-word slice costs 5 words with the mask and lower address, or 6 with the table. Add one word for a slice of at least 65,534 bytes. An indirect reference to a unique descriptor costs one more word in total. The [layout comparison](../probes/2026-12-17-textref/README.md#storage-and-lifetime) separates this arithmetic from runtime performance.
 
 **Comment spelling and placement.** Give a parsed comment the same representation as the equivalent built comment during the read. Use the normal arena record and leaf paths. Intern each exact captured spelling as a whole string-backed TextRef, preserving delimiters as the grammar defines them, typed children, empty captures and captured line endings. Share bytes across equal spellings while preserving comment identity. Layout units carry a kind and the writer supplies their bytes.
 
@@ -61,37 +81,33 @@ A comment held by another tree must be usable after release of its original read
 
 **Positions during the read.** Preserve the occurrence intervals needed to locate pooled comments. A position belongs to the enclosing backing. Editing a comment through a selected route requires no reverse map from that site to every output.
 
-**The render.**
+### Rendering and publication
 
-1. Reserve the output's entry. `ArenaChunks::number` already hands out a chunk number before its chunk is `put`. `append_text_ref` has to accept an entry in a reserved chunk.
-2. Walk from the node being rendered. Copy a record whole only when its span is valid for that value and its rendering context is compatible. Walk a rebuilt record without a valid span and re-evaluate affected spacing and layout.
-3. Work inside out. Record each leaf and trivia span as the writer emits it, including runs held until `write_deferred`. Preserve pooled comment spellings when recording their output spans. Once the children have been emitted, stage the parent's new TextRef over its complete span. For a record copied whole, stage its own TextRef when the copy finishes and skip its descendants. Record the move for each byte-identical run (old entry, old start, length, new start in this output).
-4. Publish the output bytes and staged TextRefs together once all byte offsets are final. The caller can use the result immediately. Only the holders skipped inside copied runs still need rebasing.
-5. On failure, discard staged TextRefs and moves and return the reserved number. Leave existing holders unchanged.
+1. Reserve the output entry. The experimental arena can reserve a chunk number before storing its bytes. Allow references to the reserved entry while staging, visible only to this render.
+2. For a compatible clean record copy the whole span. For a compatible template splice complete targets between byte-identical runs. In all other cases use the writer with the selected formatting contract. Reuse compatible children during a structural walk.
+3. Stage emitted leaf and trivia intervals, including deferred runs. Keep comment spellings in the pool. Finalize children before enclosing records as the writer closes each span. Record the old and new bounds of copied runs. A splice can skip rebuilt descendants as well as clean ones.
+4. Publish final bytes, intervals and TextRefs together. A record with a newly valid complete output span can now drop **its own** table reference. An independently held child may still depend on that same table. Failure preserves every old reference and releases staging holds. An override render must leave the default cache valid.
+5. After publication perform bounded cleanup. Compare the expected live holder, backing, span **and table identity** before applying delayed work. A span alone cannot distinguish the two independent edits in the example. Protect queued work from recycled addresses and newer publications. Never let a failed or late render overwrite a newer cache.
 
-**Cleanup.** After publication, rebase skipped descendants asynchronously in bounded slices. A copied run has identical bytes in both entries, so a holder within it can still read its old span. Its new start is `new_run_start + (old_holder_start - old_run_start)`. Apply that shift only to spans wholly within the copied run. Skip pooled comment text when rebasing TextRefs. Replace a live holder's TextRef only if it still names the expected old TextRef. A newer publication wins. Moves serve cleanup of skipped references and positions. Retire a move once those dependents have been handled. Release the old backing when its last dependency goes away.
+**Translating skipped spans.** For an identical run, add its displacement to both endpoints of a contained span. For a skipped rebuilt ancestor enclosing complete replacement intervals, translate the two endpoints separately. Add the byte deltas of preceding rows to the start, and those of preceding and enclosed rows to the end. The second call above moves from `[7,11)` to `[7,14)`. A constant shift is insufficient. A replaced token needs its emitted interval. If coverage, ownership or layout is uncertain, keep its old template and hold until materialized separately or released. Record final UTF-8 byte deltas after line-ending conversion. Retire temporary movement information as its last dependent is resolved. A new immutable edit needs no forwarding through an old output.
 
-For example, when rendering `[f(x)]` copies `f(x)` intact, the call gets its new span before the array does. An update targeting `x` before cleanup builds a new path. Cleanup must leave the replacement alone.
+**Positions.** Separate a parsed position from a cached location. Preserve the existing original coordinates for parsed values while that contract applies. A location in rendered text belongs to one output and occurrence. A standalone render must not silently change a file location. In the baseline probe, the same name starts at byte 24 in the input, 30 in the rebuilt file and 3 when rendered with its function alone. One TextRef can provide bytes for several occurrences but cannot supply all those positions. Where navigation or line lookup needs the original input, retain it explicitly or preserve the needed position facts independently before releasing it. Document any public coordinate change before enabling it.
 
-**Render context.** Check effective style, indentation depth and surrounding spacing before reusing output. Adopting a style can change the next default render of an unchanged tree. Per-call overrides can change that call alone. If compatibility is unknown, render the affected region structurally.
+**Render context.** Check style, indentation depth, surrounding spacing and line endings before reuse. Per-call overrides and adopted styles can invalidate a previous choice of text. The current writer calls `line_endings::spell` after rendering. Spell line endings before recording final offsets, or translate staged offsets by the actual expansions.
 
-**Publish.** Keep the occurrence intervals needed for positions with the new backing. Translate positions inside byte-identical runs during cleanup. Keep comment spellings pooled, including in typed children.
-
-**Positions.** For a pooled comment, use the occurrence span to determine position. For other output-backed nodes, line and column come from its TextRef's offset and line starts kept per entry, not per read as today. After the root renders, that's a file position. After a node is rendered alone, it's a position within that output until the root renders again.
-
-**Line endings.** They're spelled after the render today (`line_endings::spell`), so a break that becomes two bytes moves every later offset. The writer has to spell them, or report where it inserted bytes.
-
-**Counts.** Cells count TextRefs. A built TextRef chunk keeps a count per TextRef, and at zero a TextRef leaves the interning table and its words are reused. Read and output chunks keep per-chunk counts, since each frees whole. Text counts are meta words that JS and native share (`#countsOf`), so native can move them alone.
+**Counts.** Count logical owners of each pooled spelling independently of its kinds. Count live typed TextRefs, table targets and any direct owners. Retire dead references and interning entries. A chunk-wide hold must not pin a dead, separately releasable string. Private input and output chunks can use whole-chunk retirement if freed as a unit. Counts for shared arena data must be visible to both JavaScript and native readers. The exact storage and cost of the counters need a runtime comparison.
 
 **Source lifetime check.** On `ef805f1`, a parsed record can retain the read through `SideRecord.read`. The read holds its source, and the side record for spans and starts holds TextRef chunks. The `Held::Side` release path in `arena/count.rs` drops these separately from the cells. Repointing leaf cells alone therefore cannot establish release. Account for each hold during publication and cleanup, including metadata needed for navigation and positions. With the original read and old handles released, retain only the rendered result, finish cleanup and verify that unrelated bytes from the old input can be reclaimed. Repeat with one deliberately retained source-dependent handle, then release it. Test both cases with a subtree copied without visiting its descendants.
 
-**Shared records.** A render repoints a shared record's holder like any other, and the other tree sees a TextRef that names the same text. The rule in `renderRoot` that only owned records publish goes.
+**Rebuild provenance.** A second path on this branch matters even when every child is new. `rebuiltFromParsed` passes the original holder and site to `#baseNaming`, which holds that holder. The Rust release walk drops the corresponding `sides.tree` hold. Preserve necessary trivia, layout and navigation without keeping the old owner solely for provenance. Repointing TextRefs or removing a table alone cannot release that hold.
+
+**Shared records.** Different parents may reuse identical bytes under matching contexts. Publishing for one occurrence must preserve valid rendering under other contexts. Re-render when needed. Neither a table nor a new backing gives a shared node a unique file position.
 
 **JS.** JS reads leaf text from its own cache, so a swap doesn't change what it reads. A leaf handle that cached its `BuiltText` keeps the old spelling alive until it reads its cell again. Memory moves only on the native side.
 
 ### Trivia storage decision, 2026-12-17
 
-Use one sparse trivia table in shared arena storage. Its logical key is the live holder, the site (the record itself or a leaf or unit at a word and item), and the side. A table entry selects the current immutable sequence for that side. Keep the existing site rules and compact entry kinds. A comment's pooled text can be shared, and a structured comment keeps its record identity. Equal text alone never merges sites. No separate comment pool is needed.
+Use one sparse trivia table in shared arena storage. Its logical key is the live holder, the site (the record itself or a leaf or unit at a word and item), and the side. A table entry selects that version's immutable sequence for the side. Keep the existing site rules and compact entry kinds. A comment's pooled text can be shared, and a structured comment keeps its record identity. Equal text alone never merges sites. No separate comment pool is needed.
 
 - **First placement.** Encode a record's initial leading or trailing layout in the existing spare header bits when the entire side fits. If there is no table entry, read the initial codes when present and otherwise return an empty side. For a side with a comment, an inner side, a leaf or unit site, or a sequence that does not fit, keep the whole nonempty sequence in the table in order. Do not keep an original comment row underneath it. This changes the earlier split of a mixed side into a header prefix and a row.
 
@@ -115,7 +131,7 @@ With 1,024 built identifier sites, the median time for 1,024 individual leading-
 | 8 × 128 | 14.61 | 16.69 |
 | 1 × 1,024 | 81.00 | 106.77 |
 
-These are measurements of the existing holder rows only. The existing JavaScript single-site write decodes and serializes the holder's rows. Repeat this comparison on the proposed table before claiming a speedup. Also check clean parse, first and repeated renders, ordered list placement, release after replacing a large comment, header-only clears, independent copies, shared aliases, failed batch writes and reuse of freed addresses.
+These are measurements of the existing holder rows with mutable writes. They do not measure immutable edits. The [new probes](../probes/2026-12-17-textref/README.md) isolate table lookup and compare real list rebuilds. Repeat the comparison on the proposed representation before choosing a different row index. Include first placement, header-only clears, independent copies, failed publication and reuse of freed addresses.
 
 ## Review findings
 
@@ -124,38 +140,41 @@ These are measurements of the existing holder rows only. The existing JavaScript
 Reviewed the proposed rules against `ef805f1` on 2026-12-16 and audited the following mutation paths on 2026-12-17.
 
 - **What holds:** cells already name TextRefs in one word. `RecordSlot` knows its cell when it renders. Reserving works today. A leaf's bytes survive reindenting, since lines inside tokens are left alone (`line_starts_inside_tokens`). Side records already carry `at`, and already hold trivia for parsed and built records.
-- **Shared placement baseline.** On the experimental base a trivia mutation reaches all uses of a shared holder. This test describes the old API. For `$update`, verify that only the selected occurrence in the returned root changes.
+- **Shared placement baseline.** On the experimental base a trivia mutation reaches all uses of a shared holder. This test describes the old API. For callable `$with`, verify that only the selected occurrence in the returned root changes.
 - **Leaf placement.** In `packages/common/src/built-arena.ts`, `Arena.leafTextRef` on `e1e0c7d` carries the same-kind read leaf's existing TextRef. The experimental base `ef805f1` deliberately interns the spelling on placement to avoid keeping the read alive. Preserve that isolation for independent placements. The narrower reuse during an update is a proposal.
 - **What built trees gain:** render speed from the fast path. Native memory likely rises, since a built tree trades interned spellings, shared across trees, for an output entry of its own. Not measured.
-- **Reads:** buildable, since parsed and built records now render the same way. It changes ruling 5 of the record deduplication spec: source coordinates stop being fixed, and the input copy, the prefix, suffix and delta mapping and the one-eighth limit go.
+- **Read coordinates.** The experimental implementation preserves the input through reversible publication for eligible roots. Replacing the root cache with per-record reuse must retain its repeat-render benefit. That mechanism depends on the existing edit list. Retire it only once its position and ownership responsibilities are covered.
 - **Published records.** In `packages/common/src/built-arena.ts`, `writeSide`, `writeLeafSide` and `writeUnitSides` update header codes or side rows. In `rust/crates/sittir-core/src/trivia_store.rs`, the side writers use `header_split` and `RowFields::write_over`. Layout writes in `arena/hydrate.rs` initialize records during a read. The audit covers supported editing paths, excluding raw storage writes.
-- **Rebuilds.** Structural patches target a draft. In `utils.ts`, `rebuilt` builds the result before attaching source information. `Arena.#rebuilt` can rewrite that result's side word when owned solely by its handle and increments the revision. Otherwise it copies. Preserve that invalidation and never inherit valid rendered text across a changed rebuild. This path does not patch a published shared child's slots.
+- **Rebuilds.** Structural patches target a draft. In `utils.ts`, `rebuilt` builds the result before attaching source information. `Arena.#rebuilt` can rewrite that result's side word when owned solely by its handle and increments the revision. Otherwise it copies. Preserve that invalidation and never treat a changed template as a complete cached output. This path does not patch a published shared child's slots.
 - **Context and checks.** `engine.ts` tracks adopted style separately and bypasses default reuse for overrides. In both arena and object storage, probes showed a blank-line trivia write changing the existing root, an adopting parse changing the same built function from four spaces to a tab, an override leaving the next default render unchanged, and a structural reorder leaving the original root intact.
 - **Baseline limitation.** Of 80 focused Rust grammar tests, 76 passed. Four cases in `fold-in-place-trivia.test.ts` failed across shallow/deep reads and accessor/query paths. A leading line comment put the statement and closing brace on separate lines where the fixture expected a smaller change. The comment appeared in all four. This demonstrates why a comment's spelling alone cannot define the affected output interval.
 
-## Open points
+## Decision register
 
-1. Should a side record's `at` hold a TextRef's address instead of the TextRef itself? Today it holds the TextRef inline, unlike a leaf cell. Suggested: the address, since it matches TextRefs keeping their address like everything else in the arena. It changes the format for reads.
-2. Does a pool entry keep its own count? Suggested: yes, so a spelling used as two kinds isn't stored twice. It costs one word per entry and stays off the cell path.
-3. Ruling 5 needs amending before reads are repointed (step 4).
-4. Is a position within a subtree's output fine after a subtree render, or should a subtree render leave positions alone by rendering into a throwaway output that repoints nothing? Suggested: keep the rule that any rendered node is repointed, so positions are within the last output it was rendered into.
-5. When does keeping the original slice cost more than interning its spelling? Measure the benefit and retained memory for updates before and after rendering. Where the backing is ambiguous, detaching is always available. No extra root address is required to make an update correct.
-6. How should portable transforms preserve untouched source gaps through a rebuilt path? Reconcile the separate transform and in-place edit proposals before relying on this behavior.
+The [validation record](../probes/2026-12-17-textref/README.md) gives the witnesses and sample sizes. These are review recommendations. No changes to public contracts have been approved by the measurements alone.
 
-## Order of work
+| Question | Recommendation | Remaining evidence or decision |
+| --- | --- | --- |
+| Inline span or address | Keep inline compound spans and addressed leaves. | Layout arithmetic favors a unique inline span. Compare a real writer and allocator before changing the codec. |
+| Count per spelling | Require independent retirement across typed references sharing a spelling. | The neighboring-spelling probe demonstrates retention. Prove reclamation under churn in the integrated pool. |
+| Fixed input coordinates | Keep the existing rule and separate rendering locations from input positions. | Verify original navigation after release, or agree to a narrower position contract. No silent change to the record deduplication decision. |
+| Standalone render | Use a local output location and leave file coordinates intact. | Position identity requires an occurrence. Check repeated uses and out-of-order publication in the runtime. |
+| Keep a slice or intern | Detach independent placements. Allow optional sharing on a compatible rebuild with explicit lifetime. | No universal byte threshold follows from a 4 MiB retention control. Measure peak and steady memory after removing provenance holds. |
+| Exact source gaps | Keep ordinary rebuild formatting and require a distinct preservation contract for portable transforms. | The two outputs differ on the same input. Specify a source-preserving fallback or refuse an unsafe transform. Confirm the user-facing contract. |
+| One replacement table | Use a sorted immutable run for compatible slices. Scope each reference to the rebuilt occurrence. | Positive-width lookup and projection pass the model. Integrate seam checks and differential tests before relying on it. |
 
-1. For built roots, validate immutable leaf and trivia updates, the sparse trivia table, `at` on built records, the reserved output and render-time repointing of records and non-comment leaves. Repeat renders are served from the output.
-2. Unchanged records copied as spans, with cleanup in slices.
-3. Line endings spelled in the writer.
-4. Reads, including initial comment interning and placement in the same table, once ruling 5 is amended.
-5. Per-spelling counts.
-6. The full suite on a new branch from `ef805f1`, compared with the 70 tests already failing there against master.
+## Validation order
 
-Stop after step 1 and review the test run before going on.
+These are proposed gates for a later implementation. Stop after the first step and review the test results before proceeding.
+
+1. For built roots, compare the native fast path with the explicit rebuild under matching layout. Exercise the shared-child and comment cases in both storages. Use equal-text leaves and changed trivia. Retain existing mutation checks while in-place APIs exist.
+2. Test reads, context changes, failed publication, delayed cleanup after a second edit, retained children and every release order. Test old source coordinates separately from output offsets. Include CRLF and non-ASCII text.
+3. Measure source reclamation and per-spelling counts with the large-input controls. Compare inline versus addressed spans, wide lists and many edits on the paired runner. Include first and repeat renders and peak live bytes.
+4. Compare the full matrix against the pinned experimental baseline. Keep this proposal and its probes separate from implementation. Review the results before altering the other approved designs.
 
 ## Earlier alternative for in-place trivia (superseded)
 
-The following notes document the cost of allowing an edit through a shared holder to change all roots. They apply only to the earlier mutable design. The immutable update above does not require the reverse index, pending ranges or forwarding of intervening writes described here.
+The following notes document the cost of allowing an edit through a shared holder to change all roots. They apply only to the earlier mutable design. The rebuilt records above name immutable targets. The mutable alternative below instead connects every live output to the latest binding. Its reverse index, write forwarding and stable mutable slots are outside the proposed design.
 
 <details>
 <summary>Earlier placement and replacement rules</summary>
