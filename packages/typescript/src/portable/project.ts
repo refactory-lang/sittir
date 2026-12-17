@@ -3298,7 +3298,7 @@ const route211 = (node: any): any => {
 					(fit6 !== undefined &&
 						fit6 !== null &&
 						(Array.isArray(fit6) || (typeof fit6 === 'number' ? true : isNode(fit6) && kinds19(fit6.$type)))) ||
-					(!(fit6 !== undefined && fit6 !== null) && (false || kinds11(fit6_at.$type))))(
+					(!(fit6 !== undefined && fit6 !== null) && kinds11(fit6_at.$type)))(
 					read_expression(statements_c0),
 					statements_c0
 				) ||
@@ -3306,7 +3306,7 @@ const route211 = (node: any): any => {
 						(fit7 !== undefined &&
 							fit7 !== null &&
 							(Array.isArray(fit7) || (typeof fit7 === 'number' ? true : isNode(fit7) && kinds0(fit7.$type)))) ||
-						(!(fit7 !== undefined && fit7 !== null) && (false || kinds20(fit7_at.$type))))(
+						(!(fit7 !== undefined && fit7 !== null) && kinds20(fit7_at.$type)))(
 						read_body(statements_c0),
 						statements_c0
 					))));
@@ -3325,7 +3325,7 @@ const route211 = (node: any): any => {
 					(fit8 !== undefined &&
 						fit8 !== null &&
 						(Array.isArray(fit8) || (typeof fit8 === 'number' ? true : isNode(fit8) && kinds19(fit8.$type)))) ||
-					(!(fit8 !== undefined && fit8 !== null) && (false || kinds11(fit8_at.$type))))(
+					(!(fit8 !== undefined && fit8 !== null) && kinds11(fit8_at.$type)))(
 					read_expression(statements_c1),
 					statements_c1
 				) ||
@@ -3333,7 +3333,7 @@ const route211 = (node: any): any => {
 						(fit9 !== undefined &&
 							fit9 !== null &&
 							(Array.isArray(fit9) || (typeof fit9 === 'number' ? true : isNode(fit9) && kinds0(fit9.$type)))) ||
-						(!(fit9 !== undefined && fit9 !== null) && (false || kinds20(fit9_at.$type))))(
+						(!(fit9 !== undefined && fit9 !== null) && kinds20(fit9_at.$type)))(
 						read_body(statements_c1),
 						statements_c1
 					))));
@@ -3413,7 +3413,7 @@ const route212 = (node: any): any => {
 					(fit10 !== undefined &&
 						fit10 !== null &&
 						(Array.isArray(fit10) || (typeof fit10 === 'number' ? true : isNode(fit10) && kinds19(fit10.$type)))) ||
-					(!(fit10 !== undefined && fit10 !== null) && (false || kinds11(fit10_at.$type))))(
+					(!(fit10 !== undefined && fit10 !== null) && kinds11(fit10_at.$type)))(
 					read_expression(alternative_c0),
 					alternative_c0
 				) ||
@@ -3421,7 +3421,7 @@ const route212 = (node: any): any => {
 						(fit11 !== undefined &&
 							fit11 !== null &&
 							(Array.isArray(fit11) || (typeof fit11 === 'number' ? true : isNode(fit11) && kinds0(fit11.$type)))) ||
-						(!(fit11 !== undefined && fit11 !== null) && (false || kinds20(fit11_at.$type))))(
+						(!(fit11 !== undefined && fit11 !== null) && kinds20(fit11_at.$type)))(
 						read_body(alternative_c0),
 						alternative_c0
 					))));
@@ -3444,7 +3444,7 @@ const route212 = (node: any): any => {
 					(fit12 !== undefined &&
 						fit12 !== null &&
 						(Array.isArray(fit12) || (typeof fit12 === 'number' ? true : isNode(fit12) && kinds19(fit12.$type)))) ||
-					(!(fit12 !== undefined && fit12 !== null) && (false || kinds11(fit12_at.$type))))(
+					(!(fit12 !== undefined && fit12 !== null) && kinds11(fit12_at.$type)))(
 					read_expression(alternative_c2),
 					alternative_c2
 				) ||
@@ -3452,7 +3452,7 @@ const route212 = (node: any): any => {
 						(fit13 !== undefined &&
 							fit13 !== null &&
 							(Array.isArray(fit13) || (typeof fit13 === 'number' ? true : isNode(fit13) && kinds0(fit13.$type)))) ||
-						(!(fit13 !== undefined && fit13 !== null) && (false || kinds20(fit13_at.$type))))(
+						(!(fit13 !== undefined && fit13 !== null) && kinds20(fit13_at.$type)))(
 						read_body(alternative_c2),
 						alternative_c2
 					))));
@@ -3602,7 +3602,7 @@ const route220 = (node: any): any => {
 					(fit14 !== undefined &&
 						fit14 !== null &&
 						(Array.isArray(fit14) || (typeof fit14 === 'number' ? true : isNode(fit14) && kinds19(fit14.$type)))) ||
-					(!(fit14 !== undefined && fit14 !== null) && (false || kinds11(fit14_at.$type))))(
+					(!(fit14 !== undefined && fit14 !== null) && kinds11(fit14_at.$type)))(
 					read_expression(statements_c0),
 					statements_c0
 				) ||
@@ -3610,7 +3610,7 @@ const route220 = (node: any): any => {
 						(fit15 !== undefined &&
 							fit15 !== null &&
 							(Array.isArray(fit15) || (typeof fit15 === 'number' ? true : isNode(fit15) && kinds0(fit15.$type)))) ||
-						(!(fit15 !== undefined && fit15 !== null) && (false || kinds20(fit15_at.$type))))(
+						(!(fit15 !== undefined && fit15 !== null) && kinds20(fit15_at.$type)))(
 						read_body(statements_c0),
 						statements_c0
 					))));
@@ -3629,7 +3629,7 @@ const route220 = (node: any): any => {
 					(fit16 !== undefined &&
 						fit16 !== null &&
 						(Array.isArray(fit16) || (typeof fit16 === 'number' ? true : isNode(fit16) && kinds19(fit16.$type)))) ||
-					(!(fit16 !== undefined && fit16 !== null) && (false || kinds11(fit16_at.$type))))(
+					(!(fit16 !== undefined && fit16 !== null) && kinds11(fit16_at.$type)))(
 					read_expression(statements_c1),
 					statements_c1
 				) ||
@@ -3637,7 +3637,7 @@ const route220 = (node: any): any => {
 						(fit17 !== undefined &&
 							fit17 !== null &&
 							(Array.isArray(fit17) || (typeof fit17 === 'number' ? true : isNode(fit17) && kinds0(fit17.$type)))) ||
-						(!(fit17 !== undefined && fit17 !== null) && (false || kinds20(fit17_at.$type))))(
+						(!(fit17 !== undefined && fit17 !== null) && kinds20(fit17_at.$type)))(
 						read_body(statements_c1),
 						statements_c1
 					))));
@@ -3713,7 +3713,7 @@ const route222 = (node: any): any => {
 					(fit18 !== undefined &&
 						fit18 !== null &&
 						(Array.isArray(fit18) || (typeof fit18 === 'number' ? true : isNode(fit18) && kinds19(fit18.$type)))) ||
-					(!(fit18 !== undefined && fit18 !== null) && (false || kinds11(fit18_at.$type))))(
+					(!(fit18 !== undefined && fit18 !== null) && kinds11(fit18_at.$type)))(
 					read_expression(statements_c0),
 					statements_c0
 				) ||
@@ -3721,7 +3721,7 @@ const route222 = (node: any): any => {
 						(fit19 !== undefined &&
 							fit19 !== null &&
 							(Array.isArray(fit19) || (typeof fit19 === 'number' ? true : isNode(fit19) && kinds0(fit19.$type)))) ||
-						(!(fit19 !== undefined && fit19 !== null) && (false || kinds20(fit19_at.$type))))(
+						(!(fit19 !== undefined && fit19 !== null) && kinds20(fit19_at.$type)))(
 						read_body(statements_c0),
 						statements_c0
 					))));
@@ -3740,7 +3740,7 @@ const route222 = (node: any): any => {
 					(fit20 !== undefined &&
 						fit20 !== null &&
 						(Array.isArray(fit20) || (typeof fit20 === 'number' ? true : isNode(fit20) && kinds19(fit20.$type)))) ||
-					(!(fit20 !== undefined && fit20 !== null) && (false || kinds11(fit20_at.$type))))(
+					(!(fit20 !== undefined && fit20 !== null) && kinds11(fit20_at.$type)))(
 					read_expression(statements_c1),
 					statements_c1
 				) ||
@@ -3748,7 +3748,7 @@ const route222 = (node: any): any => {
 						(fit21 !== undefined &&
 							fit21 !== null &&
 							(Array.isArray(fit21) || (typeof fit21 === 'number' ? true : isNode(fit21) && kinds0(fit21.$type)))) ||
-						(!(fit21 !== undefined && fit21 !== null) && (false || kinds20(fit21_at.$type))))(
+						(!(fit21 !== undefined && fit21 !== null) && kinds20(fit21_at.$type)))(
 						read_body(statements_c1),
 						statements_c1
 					))));
@@ -3833,7 +3833,7 @@ const route225 = (node: any): any => {
 					(fit22 !== undefined &&
 						fit22 !== null &&
 						(Array.isArray(fit22) || (typeof fit22 === 'number' ? true : isNode(fit22) && kinds19(fit22.$type)))) ||
-					(!(fit22 !== undefined && fit22 !== null) && (false || kinds11(fit22_at.$type))))(
+					(!(fit22 !== undefined && fit22 !== null) && kinds11(fit22_at.$type)))(
 					read_expression(statements_c0),
 					statements_c0
 				) ||
@@ -3841,7 +3841,7 @@ const route225 = (node: any): any => {
 						(fit23 !== undefined &&
 							fit23 !== null &&
 							(Array.isArray(fit23) || (typeof fit23 === 'number' ? true : isNode(fit23) && kinds0(fit23.$type)))) ||
-						(!(fit23 !== undefined && fit23 !== null) && (false || kinds20(fit23_at.$type))))(
+						(!(fit23 !== undefined && fit23 !== null) && kinds20(fit23_at.$type)))(
 						read_body(statements_c0),
 						statements_c0
 					))));
@@ -3860,7 +3860,7 @@ const route225 = (node: any): any => {
 					(fit24 !== undefined &&
 						fit24 !== null &&
 						(Array.isArray(fit24) || (typeof fit24 === 'number' ? true : isNode(fit24) && kinds19(fit24.$type)))) ||
-					(!(fit24 !== undefined && fit24 !== null) && (false || kinds11(fit24_at.$type))))(
+					(!(fit24 !== undefined && fit24 !== null) && kinds11(fit24_at.$type)))(
 					read_expression(statements_c1),
 					statements_c1
 				) ||
@@ -3868,7 +3868,7 @@ const route225 = (node: any): any => {
 						(fit25 !== undefined &&
 							fit25 !== null &&
 							(Array.isArray(fit25) || (typeof fit25 === 'number' ? true : isNode(fit25) && kinds0(fit25.$type)))) ||
-						(!(fit25 !== undefined && fit25 !== null) && (false || kinds20(fit25_at.$type))))(
+						(!(fit25 !== undefined && fit25 !== null) && kinds20(fit25_at.$type)))(
 						read_body(statements_c1),
 						statements_c1
 					))));
@@ -3944,7 +3944,7 @@ const route227 = (node: any): any => {
 					(fit30 !== undefined &&
 						fit30 !== null &&
 						(Array.isArray(fit30) || (typeof fit30 === 'number' ? true : isNode(fit30) && kinds19(fit30.$type)))) ||
-					(!(fit30 !== undefined && fit30 !== null) && (false || kinds11(fit30_at.$type))))(
+					(!(fit30 !== undefined && fit30 !== null) && kinds11(fit30_at.$type)))(
 					read_expression(statements_c0),
 					statements_c0
 				) ||
@@ -3952,7 +3952,7 @@ const route227 = (node: any): any => {
 						(fit31 !== undefined &&
 							fit31 !== null &&
 							(Array.isArray(fit31) || (typeof fit31 === 'number' ? true : isNode(fit31) && kinds0(fit31.$type)))) ||
-						(!(fit31 !== undefined && fit31 !== null) && (false || kinds20(fit31_at.$type))))(
+						(!(fit31 !== undefined && fit31 !== null) && kinds20(fit31_at.$type)))(
 						read_body(statements_c0),
 						statements_c0
 					))));
@@ -3971,7 +3971,7 @@ const route227 = (node: any): any => {
 					(fit32 !== undefined &&
 						fit32 !== null &&
 						(Array.isArray(fit32) || (typeof fit32 === 'number' ? true : isNode(fit32) && kinds19(fit32.$type)))) ||
-					(!(fit32 !== undefined && fit32 !== null) && (false || kinds11(fit32_at.$type))))(
+					(!(fit32 !== undefined && fit32 !== null) && kinds11(fit32_at.$type)))(
 					read_expression(statements_c1),
 					statements_c1
 				) ||
@@ -3979,7 +3979,7 @@ const route227 = (node: any): any => {
 						(fit33 !== undefined &&
 							fit33 !== null &&
 							(Array.isArray(fit33) || (typeof fit33 === 'number' ? true : isNode(fit33) && kinds0(fit33.$type)))) ||
-						(!(fit33 !== undefined && fit33 !== null) && (false || kinds20(fit33_at.$type))))(
+						(!(fit33 !== undefined && fit33 !== null) && kinds20(fit33_at.$type)))(
 						read_body(statements_c1),
 						statements_c1
 					))));
@@ -10758,7 +10758,7 @@ const pathOfId137 = (node: any): any => {
 const pathOf138 = (node: any): any => {
 	const held0 = [node].some((item0: any): any => {
 		const text0 = valueText(item0, fixedText);
-		return text0 !== undefined && /^\/\*\*/u.test(text0);
+		return text0 !== undefined && text0.startsWith('/**');
 	});
 	const held1 = true;
 	if (held0) return 'comment.block.doc';
@@ -10768,7 +10768,7 @@ const pathOf138 = (node: any): any => {
 const pathOfId138 = (node: any): any => {
 	const held0 = [node].some((item0: any): any => {
 		const text0 = valueText(item0, fixedText);
-		return text0 !== undefined && /^\/\*\*/u.test(text0);
+		return text0 !== undefined && text0.startsWith('/**');
 	});
 	const held1 = true;
 	if (held0) return 'comment.block.doc';
@@ -13850,9 +13850,9 @@ const clause_export_specifier$195 = (
 	const alias_seated = route13(node);
 	const erredHere = takeErred();
 	const node_typeKeyword = node.typeKeyword();
-	const flags = [
-		...(presentItems(node_typeKeyword).some((item0: any) => valueText(item0, fixedText) === 'type') ? ['typeOnly'] : [])
-	];
+	const flags = presentItems(node_typeKeyword).some((item0: any) => valueText(item0, fixedText) === 'type')
+		? ['typeOnly']
+		: [];
 	const structure0 = {
 		$path: 'clause.export.specifier',
 		...(flags.length === 0 ? {} : { $flags: flags }),
@@ -13882,9 +13882,9 @@ const clause_export_specifier_typeof$195 = (
 	const name_seated = route12(node);
 	const alias_seated = route13(node);
 	const erredHere = takeErred();
-	const flags = [
-		...(presentItems(node_typeKeyword).some((item0: any) => valueText(item0, fixedText) === 'type') ? ['typeOnly'] : [])
-	];
+	const flags = presentItems(node_typeKeyword).some((item0: any) => valueText(item0, fixedText) === 'type')
+		? ['typeOnly']
+		: [];
 	const structure0 = {
 		$path: 'clause.export.specifier.typeof',
 		...(flags.length === 0 ? {} : { $flags: flags }),
@@ -14023,14 +14023,8 @@ const clause_import_names$200 = (
 											(typeof fit1 === 'number'
 												? true
 												: isNode(fit1) && (fit1.$type === 204 || fit1.$type === 419 || fit1.$type === 420)))) ||
-									(!(fit1 !== undefined && fit1 !== null) && (true || kinds6(fit1_at.$type))))(
-									read_items(fit0),
-									fit0
-								)))) ||
-					(!(fit0 !== undefined && fit0 !== null) && (true || fit0_at.$type === 203)))(
-					read_importSpecifiers(specifiers_c0),
-					specifiers_c0
-				) ||
+									!(fit1 !== undefined && fit1 !== null))(read_items(fit0), fit0)))) ||
+					!(fit0 !== undefined && fit0 !== null))(read_importSpecifiers(specifiers_c0), specifiers_c0) ||
 					((fit2: any, fit2_at: any) =>
 						(fit2 !== undefined &&
 							fit2 !== null &&
@@ -14038,10 +14032,7 @@ const clause_import_names$200 = (
 								(typeof fit2 === 'number'
 									? true
 									: isNode(fit2) && (fit2.$type === 204 || fit2.$type === 419 || fit2.$type === 420)))) ||
-						(!(fit2 !== undefined && fit2 !== null) && (true || kinds6(fit2_at.$type))))(
-						read_items(specifiers_c0),
-						specifiers_c0
-					))));
+						!(fit2 !== undefined && fit2 !== null))(read_items(specifiers_c0), specifiers_c0))));
 	const specifiers_f1 =
 		specifiers_c1 !== undefined &&
 		(Array.isArray(specifiers_c1) ||
@@ -14061,14 +14052,8 @@ const clause_import_names$200 = (
 											(typeof fit4 === 'number'
 												? true
 												: isNode(fit4) && (fit4.$type === 204 || fit4.$type === 419 || fit4.$type === 420)))) ||
-									(!(fit4 !== undefined && fit4 !== null) && (true || kinds6(fit4_at.$type))))(
-									read_items(fit3),
-									fit3
-								)))) ||
-					(!(fit3 !== undefined && fit3 !== null) && (true || fit3_at.$type === 203)))(
-					read_importSpecifiers(specifiers_c1),
-					specifiers_c1
-				) ||
+									!(fit4 !== undefined && fit4 !== null))(read_items(fit3), fit3)))) ||
+					!(fit3 !== undefined && fit3 !== null))(read_importSpecifiers(specifiers_c1), specifiers_c1) ||
 					((fit5: any, fit5_at: any) =>
 						(fit5 !== undefined &&
 							fit5 !== null &&
@@ -14076,11 +14061,8 @@ const clause_import_names$200 = (
 								(typeof fit5 === 'number'
 									? true
 									: isNode(fit5) && (fit5.$type === 204 || fit5.$type === 419 || fit5.$type === 420)))) ||
-						(!(fit5 !== undefined && fit5 !== null) && (true || kinds6(fit5_at.$type))))(
-						read_items(specifiers_c1),
-						specifiers_c1
-					))));
-	const specifiers_has1 = (specifiers_c0 !== undefined && default_has0) || (specifiers_c1 !== undefined && true);
+						!(fit5 !== undefined && fit5 !== null))(read_items(specifiers_c1), specifiers_c1))));
+	const specifiers_has1 = (specifiers_c0 !== undefined && default_has0) || specifiers_c1 !== undefined;
 	const specifiers_value =
 		specifiers_c0 !== undefined && specifiers_f0 && default_has0
 			? specifiers_c0
@@ -14176,9 +14158,9 @@ const clause_import_specifier$419 = (
 	const name_seated = route22(node);
 	const erredHere = takeErred();
 	const node_typeKeyword = node.typeKeyword();
-	const flags = [
-		...(presentItems(node_typeKeyword).some((item0: any) => valueText(item0, fixedText) === 'type') ? ['typeOnly'] : [])
-	];
+	const flags = presentItems(node_typeKeyword).some((item0: any) => valueText(item0, fixedText) === 'type')
+		? ['typeOnly']
+		: [];
 	const structure0 = {
 		$path: 'clause.import.specifier',
 		...(flags.length === 0 ? {} : { $flags: flags }),
@@ -14204,9 +14186,9 @@ const clause_import_specifier$420 = (
 	const alias_seated = route24(node);
 	const erredHere = takeErred();
 	const node_typeKeyword = node.typeKeyword();
-	const flags = [
-		...(presentItems(node_typeKeyword).some((item0: any) => valueText(item0, fixedText) === 'type') ? ['typeOnly'] : [])
-	];
+	const flags = presentItems(node_typeKeyword).some((item0: any) => valueText(item0, fixedText) === 'type')
+		? ['typeOnly']
+		: [];
 	const structure0 = {
 		$path: 'clause.import.specifier',
 		...(flags.length === 0 ? {} : { $flags: flags }),
@@ -14235,9 +14217,9 @@ const clause_import_specifier_typeof$419 = (
 	if (own !== undefined) return spelledText(node, own, mode, false, 'clause.import.specifier.typeof', carried);
 	const name_seated = route22(node);
 	const erredHere = takeErred();
-	const flags = [
-		...(presentItems(node_typeKeyword).some((item0: any) => valueText(item0, fixedText) === 'type') ? ['typeOnly'] : [])
-	];
+	const flags = presentItems(node_typeKeyword).some((item0: any) => valueText(item0, fixedText) === 'type')
+		? ['typeOnly']
+		: [];
 	const structure0 = {
 		$path: 'clause.import.specifier.typeof',
 		...(flags.length === 0 ? {} : { $flags: flags }),
@@ -14263,9 +14245,9 @@ const clause_import_specifier_typeof$420 = (
 	const name_seated = route23(node);
 	const alias_seated = route24(node);
 	const erredHere = takeErred();
-	const flags = [
-		...(presentItems(node_typeKeyword).some((item0: any) => valueText(item0, fixedText) === 'type') ? ['typeOnly'] : [])
-	];
+	const flags = presentItems(node_typeKeyword).some((item0: any) => valueText(item0, fixedText) === 'type')
+		? ['typeOnly']
+		: [];
 	const structure0 = {
 		$path: 'clause.import.specifier.typeof',
 		...(flags.length === 0 ? {} : { $flags: flags }),
@@ -14446,7 +14428,7 @@ const declaration_function$252 = (
 			(typeof parameters_c1 === 'number'
 				? true
 				: isNode(parameters_c1) && (parameters_c1.$type === 329 || parameters_c1.$type === 330)));
-	const parameters_has1 = (parameters_c0 !== undefined && receiver_has0) || (parameters_c1 !== undefined && true);
+	const parameters_has1 = (parameters_c0 !== undefined && receiver_has0) || parameters_c1 !== undefined;
 	const name_value = name_c0 !== undefined ? name_c0 : undefined;
 	const typeParameters_value = typeParameters_c0 !== undefined ? typeParameters_c0 : undefined;
 	const returnType_value = returnType_c0 !== undefined ? returnType_c0 : undefined;
@@ -14488,7 +14470,7 @@ const declaration_function$252 = (
 		...(keywordItems(node_async, 'async', 49).some((item0: any) => valueText(item0, fixedText) !== undefined)
 			? ['async']
 			: []),
-		...(true ? ['generator'] : [])
+		'generator'
 	];
 	const structure0 = {
 		$path: 'declaration.function',
@@ -14591,7 +14573,7 @@ const declaration_function$250 = (
 			(typeof parameters_c1 === 'number'
 				? true
 				: isNode(parameters_c1) && (parameters_c1.$type === 329 || parameters_c1.$type === 330)));
-	const parameters_has1 = (parameters_c0 !== undefined && receiver_has0) || (parameters_c1 !== undefined && true);
+	const parameters_has1 = (parameters_c0 !== undefined && receiver_has0) || parameters_c1 !== undefined;
 	const name_value = name_c0 !== undefined ? name_c0 : undefined;
 	const typeParameters_value = typeParameters_c0 !== undefined ? typeParameters_c0 : undefined;
 	const returnType_value = returnType_c0 !== undefined ? returnType_c0 : undefined;
@@ -14629,11 +14611,9 @@ const declaration_function$250 = (
 	const statements_seated =
 		statements_value === undefined ? undefined : slotValue(statements_value, seat11, true, true, true);
 	const node_async = node.async();
-	const flags = [
-		...(keywordItems(node_async, 'async', 49).some((item0: any) => valueText(item0, fixedText) !== undefined)
-			? ['async']
-			: [])
-	];
+	const flags = keywordItems(node_async, 'async', 49).some((item0: any) => valueText(item0, fixedText) !== undefined)
+		? ['async']
+		: [];
 	const structure0 = {
 		$path: 'declaration.function',
 		...(flags.length === 0 ? {} : { $flags: flags }),
@@ -14730,7 +14710,7 @@ const declaration_function_signature$304 = (
 			(typeof parameters_c1 === 'number'
 				? true
 				: isNode(parameters_c1) && (parameters_c1.$type === 329 || parameters_c1.$type === 330)));
-	const parameters_has1 = (parameters_c0 !== undefined && receiver_has0) || (parameters_c1 !== undefined && true);
+	const parameters_has1 = (parameters_c0 !== undefined && receiver_has0) || parameters_c1 !== undefined;
 	const name_value = name_c0 !== undefined ? name_c0 : undefined;
 	const typeParameters_value = typeParameters_c0 !== undefined ? typeParameters_c0 : undefined;
 	const returnType_value = returnType_c0 !== undefined ? returnType_c0 : undefined;
@@ -14765,11 +14745,9 @@ const declaration_function_signature$304 = (
 	const receiver_seated =
 		receiver_value === undefined ? undefined : slotValue(receiver_value, seat39, false, false, false);
 	const node_async = node.async();
-	const flags = [
-		...(keywordItems(node_async, 'async', 49).some((item0: any) => valueText(item0, fixedText) !== undefined)
-			? ['async']
-			: [])
-	];
+	const flags = keywordItems(node_async, 'async', 49).some((item0: any) => valueText(item0, fixedText) !== undefined)
+		? ['async']
+		: [];
 	const structure0 = {
 		$path: 'declaration.function.signature',
 		...(flags.length === 0 ? {} : { $flags: flags }),
@@ -15571,7 +15549,7 @@ const declaration_member_method$466 = (
 			(typeof parameters_c1 === 'number'
 				? true
 				: isNode(parameters_c1) && (parameters_c1.$type === 329 || parameters_c1.$type === 330)));
-	const parameters_has1 = (parameters_c0 !== undefined && receiver_has0) || (parameters_c1 !== undefined && true);
+	const parameters_has1 = (parameters_c0 !== undefined && receiver_has0) || parameters_c1 !== undefined;
 	const name_value = name_c0 !== undefined ? name_c0 : undefined;
 	const typeParameters_value = typeParameters_c0 !== undefined ? typeParameters_c0 : undefined;
 	const returnType_value = returnType_c0 !== undefined ? returnType_c0 : undefined;
@@ -15757,7 +15735,7 @@ const declaration_member_method_private$466 = (
 			(typeof parameters_c1 === 'number'
 				? true
 				: isNode(parameters_c1) && (parameters_c1.$type === 329 || parameters_c1.$type === 330)));
-	const parameters_has1 = (parameters_c0 !== undefined && receiver_has0) || (parameters_c1 !== undefined && true);
+	const parameters_has1 = (parameters_c0 !== undefined && receiver_has0) || parameters_c1 !== undefined;
 	const name_value = name_c0 !== undefined ? name_c0 : undefined;
 	const typeParameters_value = typeParameters_c0 !== undefined ? typeParameters_c0 : undefined;
 	const returnType_value = returnType_c0 !== undefined ? returnType_c0 : undefined;
@@ -15941,7 +15919,7 @@ const declaration_member_method_protected$466 = (
 			(typeof parameters_c1 === 'number'
 				? true
 				: isNode(parameters_c1) && (parameters_c1.$type === 329 || parameters_c1.$type === 330)));
-	const parameters_has1 = (parameters_c0 !== undefined && receiver_has0) || (parameters_c1 !== undefined && true);
+	const parameters_has1 = (parameters_c0 !== undefined && receiver_has0) || parameters_c1 !== undefined;
 	const name_value = name_c0 !== undefined ? name_c0 : undefined;
 	const typeParameters_value = typeParameters_c0 !== undefined ? typeParameters_c0 : undefined;
 	const returnType_value = returnType_c0 !== undefined ? returnType_c0 : undefined;
@@ -16125,7 +16103,7 @@ const declaration_member_method_public$466 = (
 			(typeof parameters_c1 === 'number'
 				? true
 				: isNode(parameters_c1) && (parameters_c1.$type === 329 || parameters_c1.$type === 330)));
-	const parameters_has1 = (parameters_c0 !== undefined && receiver_has0) || (parameters_c1 !== undefined && true);
+	const parameters_has1 = (parameters_c0 !== undefined && receiver_has0) || parameters_c1 !== undefined;
 	const name_value = name_c0 !== undefined ? name_c0 : undefined;
 	const typeParameters_value = typeParameters_c0 !== undefined ? typeParameters_c0 : undefined;
 	const returnType_value = returnType_c0 !== undefined ? returnType_c0 : undefined;
@@ -16300,7 +16278,7 @@ const declaration_member_method_signature$469 = (
 			(typeof parameters_c1 === 'number'
 				? true
 				: isNode(parameters_c1) && (parameters_c1.$type === 329 || parameters_c1.$type === 330)));
-	const parameters_has1 = (parameters_c0 !== undefined && receiver_has0) || (parameters_c1 !== undefined && true);
+	const parameters_has1 = (parameters_c0 !== undefined && receiver_has0) || parameters_c1 !== undefined;
 	const name_value = name_c0 !== undefined ? name_c0 : undefined;
 	const typeParameters_value = typeParameters_c0 !== undefined ? typeParameters_c0 : undefined;
 	const returnType_value = returnType_c0 !== undefined ? returnType_c0 : undefined;
@@ -16469,7 +16447,7 @@ const declaration_member_method_signature_abstract$472 = (
 			(typeof parameters_c1 === 'number'
 				? true
 				: isNode(parameters_c1) && (parameters_c1.$type === 329 || parameters_c1.$type === 330)));
-	const parameters_has1 = (parameters_c0 !== undefined && receiver_has0) || (parameters_c1 !== undefined && true);
+	const parameters_has1 = (parameters_c0 !== undefined && receiver_has0) || parameters_c1 !== undefined;
 	const name_value = name_c0 !== undefined ? name_c0 : undefined;
 	const typeParameters_value = typeParameters_c0 !== undefined ? typeParameters_c0 : undefined;
 	const returnType_value = returnType_c0 !== undefined ? returnType_c0 : undefined;
@@ -16624,7 +16602,7 @@ const declaration_member_method_signature_abstract_private$472 = (
 			(typeof parameters_c1 === 'number'
 				? true
 				: isNode(parameters_c1) && (parameters_c1.$type === 329 || parameters_c1.$type === 330)));
-	const parameters_has1 = (parameters_c0 !== undefined && receiver_has0) || (parameters_c1 !== undefined && true);
+	const parameters_has1 = (parameters_c0 !== undefined && receiver_has0) || parameters_c1 !== undefined;
 	const name_value = name_c0 !== undefined ? name_c0 : undefined;
 	const typeParameters_value = typeParameters_c0 !== undefined ? typeParameters_c0 : undefined;
 	const returnType_value = returnType_c0 !== undefined ? returnType_c0 : undefined;
@@ -16777,7 +16755,7 @@ const declaration_member_method_signature_abstract_protected$472 = (
 			(typeof parameters_c1 === 'number'
 				? true
 				: isNode(parameters_c1) && (parameters_c1.$type === 329 || parameters_c1.$type === 330)));
-	const parameters_has1 = (parameters_c0 !== undefined && receiver_has0) || (parameters_c1 !== undefined && true);
+	const parameters_has1 = (parameters_c0 !== undefined && receiver_has0) || parameters_c1 !== undefined;
 	const name_value = name_c0 !== undefined ? name_c0 : undefined;
 	const typeParameters_value = typeParameters_c0 !== undefined ? typeParameters_c0 : undefined;
 	const returnType_value = returnType_c0 !== undefined ? returnType_c0 : undefined;
@@ -16930,7 +16908,7 @@ const declaration_member_method_signature_abstract_public$472 = (
 			(typeof parameters_c1 === 'number'
 				? true
 				: isNode(parameters_c1) && (parameters_c1.$type === 329 || parameters_c1.$type === 330)));
-	const parameters_has1 = (parameters_c0 !== undefined && receiver_has0) || (parameters_c1 !== undefined && true);
+	const parameters_has1 = (parameters_c0 !== undefined && receiver_has0) || parameters_c1 !== undefined;
 	const name_value = name_c0 !== undefined ? name_c0 : undefined;
 	const typeParameters_value = typeParameters_c0 !== undefined ? typeParameters_c0 : undefined;
 	const returnType_value = returnType_c0 !== undefined ? returnType_c0 : undefined;
@@ -17083,7 +17061,7 @@ const declaration_member_method_signature_private$469 = (
 			(typeof parameters_c1 === 'number'
 				? true
 				: isNode(parameters_c1) && (parameters_c1.$type === 329 || parameters_c1.$type === 330)));
-	const parameters_has1 = (parameters_c0 !== undefined && receiver_has0) || (parameters_c1 !== undefined && true);
+	const parameters_has1 = (parameters_c0 !== undefined && receiver_has0) || parameters_c1 !== undefined;
 	const name_value = name_c0 !== undefined ? name_c0 : undefined;
 	const typeParameters_value = typeParameters_c0 !== undefined ? typeParameters_c0 : undefined;
 	const returnType_value = returnType_c0 !== undefined ? returnType_c0 : undefined;
@@ -17254,7 +17232,7 @@ const declaration_member_method_signature_protected$469 = (
 			(typeof parameters_c1 === 'number'
 				? true
 				: isNode(parameters_c1) && (parameters_c1.$type === 329 || parameters_c1.$type === 330)));
-	const parameters_has1 = (parameters_c0 !== undefined && receiver_has0) || (parameters_c1 !== undefined && true);
+	const parameters_has1 = (parameters_c0 !== undefined && receiver_has0) || parameters_c1 !== undefined;
 	const name_value = name_c0 !== undefined ? name_c0 : undefined;
 	const typeParameters_value = typeParameters_c0 !== undefined ? typeParameters_c0 : undefined;
 	const returnType_value = returnType_c0 !== undefined ? returnType_c0 : undefined;
@@ -17425,7 +17403,7 @@ const declaration_member_method_signature_public$469 = (
 			(typeof parameters_c1 === 'number'
 				? true
 				: isNode(parameters_c1) && (parameters_c1.$type === 329 || parameters_c1.$type === 330)));
-	const parameters_has1 = (parameters_c0 !== undefined && receiver_has0) || (parameters_c1 !== undefined && true);
+	const parameters_has1 = (parameters_c0 !== undefined && receiver_has0) || parameters_c1 !== undefined;
 	const name_value = name_c0 !== undefined ? name_c0 : undefined;
 	const typeParameters_value = typeParameters_c0 !== undefined ? typeParameters_c0 : undefined;
 	const returnType_value = returnType_c0 !== undefined ? returnType_c0 : undefined;
@@ -19074,7 +19052,7 @@ const declaration_member_signature_call$371 = (
 			(typeof parameters_c1 === 'number'
 				? true
 				: isNode(parameters_c1) && (parameters_c1.$type === 329 || parameters_c1.$type === 330)));
-	const parameters_has1 = (parameters_c0 !== undefined && receiver_has0) || (parameters_c1 !== undefined && true);
+	const parameters_has1 = (parameters_c0 !== undefined && receiver_has0) || parameters_c1 !== undefined;
 	const typeParameters_value = typeParameters_c0 !== undefined ? typeParameters_c0 : undefined;
 	const returnType_value = returnType_c0 !== undefined ? returnType_c0 : undefined;
 	const parameters_value =
@@ -19145,11 +19123,11 @@ const declaration_member_signature_construct$377 = (
 	const parameters_seated = route60(node);
 	const erredHere = takeErred();
 	const node_abstract = node.abstract();
-	const flags = [
-		...(keywordItems(node_abstract, 'abstract', 133).some((item0: any) => valueText(item0, fixedText) !== undefined)
-			? ['abstract']
-			: [])
-	];
+	const flags = keywordItems(node_abstract, 'abstract', 133).some(
+		(item0: any) => valueText(item0, fixedText) !== undefined
+	)
+		? ['abstract']
+		: [];
 	const structure0 = {
 		$path: 'declaration.member.signature.construct',
 		...(flags.length === 0 ? {} : { $flags: flags }),
@@ -19178,11 +19156,11 @@ const declaration_member_signature_index$414 = (
 	const type_seated = route64(node);
 	const erredHere = takeErred();
 	const node_readonly = node.readonly();
-	const flags = [
-		...(keywordItems(node_readonly, 'readonly', 37).some((item0: any) => valueText(item0, fixedText) !== undefined)
-			? ['readonly']
-			: [])
-	];
+	const flags = keywordItems(node_readonly, 'readonly', 37).some(
+		(item0: any) => valueText(item0, fixedText) !== undefined
+	)
+		? ['readonly']
+		: [];
 	const structure0 = {
 		$path: 'declaration.member.signature.index',
 		...(flags.length === 0 ? {} : { $flags: flags }),
@@ -19212,11 +19190,11 @@ const declaration_member_signature_index_mapped$415 = (
 	const type_seated = route67(node);
 	const erredHere = takeErred();
 	const node_readonly = node.readonly();
-	const flags = [
-		...(keywordItems(node_readonly, 'readonly', 37).some((item0: any) => valueText(item0, fixedText) !== undefined)
-			? ['readonly']
-			: [])
-	];
+	const flags = keywordItems(node_readonly, 'readonly', 37).some(
+		(item0: any) => valueText(item0, fixedText) !== undefined
+	)
+		? ['readonly']
+		: [];
 	const structure0 = {
 		$path: 'declaration.member.signature.index.mapped',
 		...(flags.length === 0 ? {} : { $flags: flags }),
@@ -19341,7 +19319,7 @@ const declaration_parameter$330 = (
 		...(keywordItems(node_readonly, 'readonly', 37).some((item0: any) => valueText(item0, fixedText) !== undefined)
 			? ['readonly']
 			: []),
-		...(true ? ['optional'] : [])
+		'optional'
 	];
 	const structure0 = {
 		$path: 'declaration.parameter',
@@ -19523,7 +19501,7 @@ const declaration_parameter_private$330 = (
 		...(keywordItems(node_readonly, 'readonly', 37).some((item0: any) => valueText(item0, fixedText) !== undefined)
 			? ['readonly']
 			: []),
-		...(true ? ['optional'] : [])
+		'optional'
 	];
 	const structure0 = {
 		$path: 'declaration.parameter.private',
@@ -19709,7 +19687,7 @@ const declaration_parameter_protected$330 = (
 		...(keywordItems(node_readonly, 'readonly', 37).some((item0: any) => valueText(item0, fixedText) !== undefined)
 			? ['readonly']
 			: []),
-		...(true ? ['optional'] : [])
+		'optional'
 	];
 	const structure0 = {
 		$path: 'declaration.parameter.protected',
@@ -19895,7 +19873,7 @@ const declaration_parameter_public$330 = (
 		...(keywordItems(node_readonly, 'readonly', 37).some((item0: any) => valueText(item0, fixedText) !== undefined)
 			? ['readonly']
 			: []),
-		...(true ? ['optional'] : [])
+		'optional'
 	];
 	const structure0 = {
 		$path: 'declaration.parameter.public',
@@ -20157,7 +20135,7 @@ const declaration_type_class$315 = (
 		implements_c1 !== undefined &&
 		(Array.isArray(implements_c1) ||
 			(typeof implements_c1 === 'number' ? true : isNode(implements_c1) && kinds13(implements_c1.$type)));
-	const implements_has1 = (implements_c0 !== undefined && extends_has0) || (implements_c1 !== undefined && true);
+	const implements_has1 = (implements_c0 !== undefined && extends_has0) || implements_c1 !== undefined;
 	const decorators_value = decorators_c0 !== undefined ? decorators_c0 : undefined;
 	const name_value = name_c0 !== undefined ? name_c0 : undefined;
 	const typeParameters_value = typeParameters_c0 !== undefined ? typeParameters_c0 : undefined;
@@ -20193,7 +20171,7 @@ const declaration_type_class$315 = (
 					: implements_c1 !== undefined
 						? implements_s1
 						: undefined;
-	const flags = [...(true ? ['abstract'] : [])];
+	const flags = ['abstract'];
 	const structure0 = {
 		$path: 'declaration.type.class',
 		...(flags.length === 0 ? {} : { $flags: flags }),
@@ -20285,7 +20263,7 @@ const declaration_type_class$247 = (
 		implements_c1 !== undefined &&
 		(Array.isArray(implements_c1) ||
 			(typeof implements_c1 === 'number' ? true : isNode(implements_c1) && kinds13(implements_c1.$type)));
-	const implements_has1 = (implements_c0 !== undefined && extends_has0) || (implements_c1 !== undefined && true);
+	const implements_has1 = (implements_c0 !== undefined && extends_has0) || implements_c1 !== undefined;
 	const decorators_value = decorators_c0 !== undefined ? decorators_c0 : undefined;
 	const name_value = name_c0 !== undefined ? name_c0 : undefined;
 	const typeParameters_value = typeParameters_c0 !== undefined ? typeParameters_c0 : undefined;
@@ -20367,11 +20345,9 @@ const declaration_type_enum$323 = (
 	const members_seated = route88(node);
 	const erredHere = takeErred();
 	const node_const = node.const();
-	const flags = [
-		...(keywordItems(node_const, 'const', 68).some((item0: any) => valueText(item0, fixedText) !== undefined)
-			? ['const']
-			: [])
-	];
+	const flags = keywordItems(node_const, 'const', 68).some((item0: any) => valueText(item0, fixedText) !== undefined)
+		? ['const']
+		: [];
 	const structure0 = {
 		$path: 'declaration.type.enum',
 		...(flags.length === 0 ? {} : { $flags: flags }),
@@ -20458,11 +20434,9 @@ const declaration_type_parameter$374 = (
 	const bounds_seated = route98(node);
 	const erredHere = takeErred();
 	const node_const = node.const();
-	const flags = [
-		...(keywordItems(node_const, 'const', 68).some((item0: any) => valueText(item0, fixedText) !== undefined)
-			? ['const']
-			: [])
-	];
+	const flags = keywordItems(node_const, 'const', 68).some((item0: any) => valueText(item0, fixedText) !== undefined)
+		? ['const']
+		: [];
 	const structure0 = {
 		$path: 'declaration.type_parameter',
 		...(flags.length === 0 ? {} : { $flags: flags }),
@@ -20488,7 +20462,7 @@ const declaration_variable$444 = (
 	const name_seated = route99(node);
 	const type_seated = route100(node);
 	const erredHere = takeErred();
-	const flags = [...(true ? ['definite'] : [])];
+	const flags = ['definite'];
 	const structure0 = {
 		$path: 'declaration.variable',
 		...(flags.length === 0 ? {} : { $flags: flags }),
@@ -20515,7 +20489,7 @@ const declaration_variable$449 = (
 		...(keywordItems(node_async, 'await', 50).some((item0: any) => valueText(item0, fixedText) !== undefined)
 			? ['async']
 			: []),
-		...(true ? ['disposable'] : [])
+		'disposable'
 	];
 	const structure0 = {
 		$path: 'declaration.variable',
@@ -20550,7 +20524,7 @@ const declaration_variable$210 = (
 		...(keywordItems(node_async, 'await', 50).some((item0: any) => valueText(item0, fixedText) !== undefined)
 			? ['async']
 			: []),
-		...(true ? ['disposable'] : [])
+		'disposable'
 	];
 	const structure0 = {
 		$path: 'declaration.variable',
@@ -20585,7 +20559,7 @@ const declaration_variable$452 = (
 		...(keywordItems(node_async, 'await', 50).some((item0: any) => valueText(item0, fixedText) !== undefined)
 			? ['async']
 			: []),
-		...(true ? ['disposable'] : [])
+		'disposable'
 	];
 	const structure0 = {
 		$path: 'declaration.variable',
@@ -20908,11 +20882,9 @@ const element_pair$295 = (
 	const value_seated = route117(node);
 	const erredHere = takeErred();
 	const node_key = node.key();
-	const flags = [
-		...(presentItems(node_key).some((item0: any) => valueKinds(item0).some((kind0: any) => kind0 === 298))
-			? ['computed']
-			: [])
-	];
+	const flags = presentItems(node_key).some((item0: any) => valueKinds(item0).some((kind0: any) => kind0 === 298))
+		? ['computed']
+		: [];
 	const structure0 = {
 		$path: 'element.pair',
 		...(flags.length === 0 ? {} : { $flags: flags }),
@@ -22061,7 +22033,7 @@ const expression_call$428 = (
 	const typeArguments_seated = route136(node);
 	const arguments_seated = route137(node);
 	const erredHere = takeErred();
-	const flags = [...(true ? ['optionalChain'] : [])];
+	const flags = ['optionalChain'];
 	const structure0 = {
 		$path: 'expression.call',
 		...(flags.length === 0 ? {} : { $flags: flags }),
@@ -22339,7 +22311,7 @@ const expression_class$246 = (
 		implements_c1 !== undefined &&
 		(Array.isArray(implements_c1) ||
 			(typeof implements_c1 === 'number' ? true : isNode(implements_c1) && kinds13(implements_c1.$type)));
-	const implements_has1 = (implements_c0 !== undefined && extends_has0) || (implements_c1 !== undefined && true);
+	const implements_has1 = (implements_c0 !== undefined && extends_has0) || implements_c1 !== undefined;
 	const decorators_value = decorators_c0 !== undefined ? decorators_c0 : undefined;
 	const name_value = name_c0 !== undefined ? name_c0 : undefined;
 	const typeParameters_value = typeParameters_c0 !== undefined ? typeParameters_c0 : undefined;
@@ -22528,7 +22500,7 @@ const expression_function$251 = (
 			(typeof parameters_c1 === 'number'
 				? true
 				: isNode(parameters_c1) && (parameters_c1.$type === 329 || parameters_c1.$type === 330)));
-	const parameters_has1 = (parameters_c0 !== undefined && receiver_has0) || (parameters_c1 !== undefined && true);
+	const parameters_has1 = (parameters_c0 !== undefined && receiver_has0) || parameters_c1 !== undefined;
 	const name_value = name_c0 !== undefined ? name_c0 : undefined;
 	const typeParameters_value = typeParameters_c0 !== undefined ? typeParameters_c0 : undefined;
 	const returnType_value = returnType_c0 !== undefined ? returnType_c0 : undefined;
@@ -22570,7 +22542,7 @@ const expression_function$251 = (
 		...(keywordItems(node_async, 'async', 49).some((item0: any) => valueText(item0, fixedText) !== undefined)
 			? ['async']
 			: []),
-		...(true ? ['generator'] : [])
+		'generator'
 	];
 	const structure0 = {
 		$path: 'expression.function',
@@ -22667,7 +22639,7 @@ const expression_function$249 = (
 			(typeof parameters_c1 === 'number'
 				? true
 				: isNode(parameters_c1) && (parameters_c1.$type === 329 || parameters_c1.$type === 330)));
-	const parameters_has1 = (parameters_c0 !== undefined && receiver_has0) || (parameters_c1 !== undefined && true);
+	const parameters_has1 = (parameters_c0 !== undefined && receiver_has0) || parameters_c1 !== undefined;
 	const name_value = name_c0 !== undefined ? name_c0 : undefined;
 	const typeParameters_value = typeParameters_c0 !== undefined ? typeParameters_c0 : undefined;
 	const returnType_value = returnType_c0 !== undefined ? returnType_c0 : undefined;
@@ -22705,11 +22677,9 @@ const expression_function$249 = (
 	const statements_seated =
 		statements_value === undefined ? undefined : slotValue(statements_value, seat11, true, true, true);
 	const node_async = node.async();
-	const flags = [
-		...(keywordItems(node_async, 'async', 49).some((item0: any) => valueText(item0, fixedText) !== undefined)
-			? ['async']
-			: [])
-	];
+	const flags = keywordItems(node_async, 'async', 49).some((item0: any) => valueText(item0, fixedText) !== undefined)
+		? ['async']
+		: [];
 	const structure0 = {
 		$path: 'expression.function',
 		...(flags.length === 0 ? {} : { $flags: flags }),
@@ -22919,11 +22889,9 @@ const expression_lambda$253 = (
 				? statements_value
 				: slotValue(statements_value, seat11, true, true, true);
 	const node_async = node.async();
-	const flags = [
-		...(keywordItems(node_async, 'async', 49).some((item0: any) => valueText(item0, fixedText) !== undefined)
-			? ['async']
-			: [])
-	];
+	const flags = keywordItems(node_async, 'async', 49).some((item0: any) => valueText(item0, fixedText) !== undefined)
+		? ['async']
+		: [];
 	const structure0 = {
 		$path: 'expression.lambda',
 		...(flags.length === 0 ? {} : { $flags: flags }),
@@ -23087,13 +23055,11 @@ const expression_subscript$261 = (
 	const index_seated = route171(node);
 	const erredHere = takeErred();
 	const node_optionalChain = node.optionalChain();
-	const flags = [
-		...(keywordItems(node_optionalChain, '?.', 256).some((item0: any) =>
-			valueKinds(item0).some((kind0: any) => kind0 === 256)
-		)
-			? ['optionalChain']
-			: [])
-	];
+	const flags = keywordItems(node_optionalChain, '?.', 256).some((item0: any) =>
+		valueKinds(item0).some((kind0: any) => kind0 === 256)
+	)
+		? ['optionalChain']
+		: [];
 	const structure0 = {
 		$path: 'expression.subscript',
 		...(flags.length === 0 ? {} : { $flags: flags }),
@@ -23283,7 +23249,7 @@ const expression_update_decrement$432 = (
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.update.decrement', carried);
 	const argument_seated = route173(node);
 	const erredHere = takeErred();
-	const flags = [...(true ? ['prefix'] : [])];
+	const flags = ['prefix'];
 	const structure0 = {
 		$path: 'expression.update.decrement',
 		...(flags.length === 0 ? {} : { $flags: flags }),
@@ -23331,7 +23297,7 @@ const expression_update_increment$432 = (
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.update.increment', carried);
 	const argument_seated = route173(node);
 	const erredHere = takeErred();
-	const flags = [...(true ? ['prefix'] : [])];
+	const flags = ['prefix'];
 	const structure0 = {
 		$path: 'expression.update.increment',
 		...(flags.length === 0 ? {} : { $flags: flags }),
@@ -24380,11 +24346,9 @@ const pattern_object_pair$296 = (
 	const value_seated = route198(node);
 	const erredHere = takeErred();
 	const node_key = node.key();
-	const flags = [
-		...(presentItems(node_key).some((item0: any) => valueKinds(item0).some((kind0: any) => kind0 === 298))
-			? ['computed']
-			: [])
-	];
+	const flags = presentItems(node_key).some((item0: any) => valueKinds(item0).some((kind0: any) => kind0 === 298))
+		? ['computed']
+		: [];
 	const structure0 = {
 		$path: 'pattern.object.pair',
 		...(flags.length === 0 ? {} : { $flags: flags }),
@@ -24630,9 +24594,9 @@ const statement_export$436 = (
 			(typeof source_c1 === 'number'
 				? true
 				: isNode(source_c1) && (source_c1.$type === 274 || source_c1.$type === 429 || source_c1.$type === 430)));
-	const exportClause_has1 = (exportClause_c0 !== undefined && true) || (exportClause_c1 !== undefined && source_has0);
+	const exportClause_has1 = exportClause_c0 !== undefined || (exportClause_c1 !== undefined && source_has0);
 	const source_has1 = (source_c0 !== undefined && exportClause_has0) || (source_c1 !== undefined && exportClause_has0);
-	const exportClause_has2 = (exportClause_c0 !== undefined && true) || (exportClause_c1 !== undefined && source_has1);
+	const exportClause_has2 = exportClause_c0 !== undefined || (exportClause_c1 !== undefined && source_has1);
 	const source_has2 = (source_c0 !== undefined && exportClause_has1) || (source_c1 !== undefined && exportClause_has1);
 	const exportClause_value =
 		exportClause_c0 !== undefined && exportClause_f0
@@ -24681,11 +24645,9 @@ const statement_export$436 = (
 						? source_s1
 						: undefined;
 	const node_typeOnly = node.typeOnly();
-	const flags = [
-		...(keywordItems(node_typeOnly, 'type', 7).some((item0: any) => valueText(item0, fixedText) !== undefined)
-			? ['typeOnly']
-			: [])
-	];
+	const flags = keywordItems(node_typeOnly, 'type', 7).some((item0: any) => valueText(item0, fixedText) !== undefined)
+		? ['typeOnly']
+		: [];
 	const structure0 = {
 		$path: 'statement.export',
 		...(flags.length === 0 ? {} : { $flags: flags }),
@@ -24717,11 +24679,9 @@ const statement_export_all$436 = (
 	const source_seated = route207(node);
 	const erredHere = takeErred();
 	const node_typeOnly = node.typeOnly();
-	const flags = [
-		...(keywordItems(node_typeOnly, 'type', 7).some((item0: any) => valueText(item0, fixedText) !== undefined)
-			? ['typeOnly']
-			: [])
-	];
+	const flags = keywordItems(node_typeOnly, 'type', 7).some((item0: any) => valueText(item0, fixedText) !== undefined)
+		? ['typeOnly']
+		: [];
 	const structure0 = {
 		$path: 'statement.export.all',
 		...(flags.length === 0 ? {} : { $flags: flags }),
@@ -24838,9 +24798,9 @@ const statement_import$199 = (
 	const importClause_seated =
 		importClause_value === undefined ? undefined : slotValue(importClause_value, seat261, false, false, false);
 	const node_typeKeyword = node.typeKeyword();
-	const flags = [
-		...(presentItems(node_typeKeyword).some((item0: any) => valueText(item0, fixedText) === 'type') ? ['typeOnly'] : [])
-	];
+	const flags = presentItems(node_typeKeyword).some((item0: any) => valueText(item0, fixedText) === 'type')
+		? ['typeOnly']
+		: [];
 	const structure0 = {
 		$path: 'statement.import',
 		...(flags.length === 0 ? {} : { $flags: flags }),
@@ -24941,9 +24901,9 @@ const statement_import_typeof$199 = (
 	const source_seated = source_value === undefined ? undefined : slotValue(source_value, seat260, false, false, false);
 	const importClause_seated =
 		importClause_value === undefined ? undefined : slotValue(importClause_value, seat261, false, false, false);
-	const flags = [
-		...(presentItems(node_typeKeyword).some((item0: any) => valueText(item0, fixedText) === 'type') ? ['typeOnly'] : [])
-	];
+	const flags = presentItems(node_typeKeyword).some((item0: any) => valueText(item0, fixedText) === 'type')
+		? ['typeOnly']
+		: [];
 	const structure0 = {
 		$path: 'statement.import.typeof',
 		...(flags.length === 0 ? {} : { $flags: flags }),
@@ -25051,11 +25011,9 @@ const statement_loop_for_each$217 = (
 	const statements_seated = route225(node);
 	const erredHere = takeErred();
 	const node_async = node.async();
-	const flags = [
-		...(keywordItems(node_async, 'await', 50).some((item0: any) => valueText(item0, fixedText) !== undefined)
-			? ['async']
-			: [])
-	];
+	const flags = keywordItems(node_async, 'await', 50).some((item0: any) => valueText(item0, fixedText) !== undefined)
+		? ['async']
+		: [];
 	const structure0 = {
 		$path: 'statement.loop.for_each',
 		...(flags.length === 0 ? {} : { $flags: flags }),
@@ -25089,11 +25047,9 @@ const statement_loop_for_each_enumerate$217 = (
 	const statements_seated = route225(node);
 	const erredHere = takeErred();
 	const node_async = node.async();
-	const flags = [
-		...(keywordItems(node_async, 'await', 50).some((item0: any) => valueText(item0, fixedText) !== undefined)
-			? ['async']
-			: [])
-	];
+	const flags = keywordItems(node_async, 'await', 50).some((item0: any) => valueText(item0, fixedText) !== undefined)
+		? ['async']
+		: [];
 	const structure0 = {
 		$path: 'statement.loop.for_each.enumerate',
 		...(flags.length === 0 ? {} : { $flags: flags }),
@@ -25351,7 +25307,7 @@ const type_function$384 = (
 			(typeof parameters_c1 === 'number'
 				? true
 				: isNode(parameters_c1) && (parameters_c1.$type === 329 || parameters_c1.$type === 330)));
-	const parameters_has1 = (parameters_c0 !== undefined && receiver_has0) || (parameters_c1 !== undefined && true);
+	const parameters_has1 = (parameters_c0 !== undefined && receiver_has0) || parameters_c1 !== undefined;
 	const typeParameters_value = typeParameters_c0 !== undefined ? typeParameters_c0 : undefined;
 	const returnType_value = returnType_c0 !== undefined ? returnType_c0 : undefined;
 	const parameters_value =
@@ -25460,7 +25416,7 @@ const type_function_constructor$346 = (
 			(typeof parameters_c1 === 'number'
 				? true
 				: isNode(parameters_c1) && (parameters_c1.$type === 329 || parameters_c1.$type === 330)));
-	const parameters_has1 = (parameters_c0 !== undefined && receiver_has0) || (parameters_c1 !== undefined && true);
+	const parameters_has1 = (parameters_c0 !== undefined && receiver_has0) || parameters_c1 !== undefined;
 	const typeParameters_value = typeParameters_c0 !== undefined ? typeParameters_c0 : undefined;
 	const type_value = type_c0 !== undefined ? type_c0 : undefined;
 	const parameters_value =
@@ -25492,11 +25448,11 @@ const type_function_constructor$346 = (
 	const receiver_seated =
 		receiver_value === undefined ? undefined : slotValue(receiver_value, seat39, false, false, false);
 	const node_abstract = node.abstract();
-	const flags = [
-		...(keywordItems(node_abstract, 'abstract', 133).some((item0: any) => valueText(item0, fixedText) !== undefined)
-			? ['abstract']
-			: [])
-	];
+	const flags = keywordItems(node_abstract, 'abstract', 133).some(
+		(item0: any) => valueText(item0, fixedText) !== undefined
+	)
+		? ['abstract']
+		: [];
 	const structure0 = {
 		$path: 'type.function.constructor',
 		...(flags.length === 0 ? {} : { $flags: flags }),
@@ -25882,7 +25838,7 @@ const type_primitive$124 = (
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'type.primitive', carried);
-	const unreadable = [...(true ? ['unique'] : [])];
+	const unreadable = ['unique'];
 	if (unreadable.length > 0) return kept(node, { reason: 'flags', flags: unreadable }, carried);
 	const structure0 = { $path: 'type.primitive' };
 	return structure0;
@@ -26027,7 +25983,7 @@ const type_primitive_symbol$124 = (
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'type.primitive.symbol', carried);
-	const unreadable = [...(true ? ['unique'] : [])];
+	const unreadable = ['unique'];
 	if (unreadable.length > 0) return kept(node, { reason: 'flags', flags: unreadable }, carried);
 	const structure0 = { $path: 'type.primitive.symbol' };
 	return structure0;

@@ -61,16 +61,20 @@ export default defineConfig({
 			}
 		},
 		{
-			// The generated reader gives every arm function the same parameter
-			// list and binds every route's candidate before any test reads it, so
-			// a given arm leaves some of them unread.
+			// The generated reader gives every arm function one parameter list, binds
+			// every route's candidate and fit test before any test reads it, and emits
+			// a path function per literal kind whether or not a dispatch reads it, so
+			// each arm leaves some of them unread. The emitter does not yet drop an
+			// unread binding; until it does, these named identifiers are exempt.
 			files: ['packages/*/src/portable/project.ts'],
 			rules: {
-				'no-unused-vars': 'off',
-				'no-constant-binary-expression': 'off',
-				'no-constant-condition': 'off',
-				'unicorn/no-useless-spread': 'off',
-				'unicorn/prefer-string-starts-ends-with': 'off'
+				'no-unused-vars': [
+					'error',
+					{
+						varsIgnorePattern: '^(pathOf|pathOfId\\d+|element|meaningFacets|kinds\\d+|node_\\w+|.+_(has\\d+|value))$',
+						argsIgnorePattern: '^(node|position|element|held|placed|carried|mode|extra|fit\\d+_at)$'
+					}
+				]
 			}
 		},
 		{

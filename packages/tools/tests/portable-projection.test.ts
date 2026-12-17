@@ -172,7 +172,7 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the generated portable reader'
 			}
 		}
 		const listing = [...unreached].sort(([, a], [, b]) => b - a).map(([kind, count]) => `${kind} ${count}`);
-		console.log(`SUBTREES ${grammar}: ${projected} nodes projected alone; ${listing.length} kinds no file read reaches (no parity claimed; go's top-level declarations stay unreached until `source_file`'s arms are claimed): ${listing.slice(0, 12).join(', ')}`);
+		console.log(`SUBTREES ${grammar}: ${projected} nodes projected alone; ${listing.length} kinds no file read reaches (no parity claimed; go's top-level declarations stay unreached until the source_file arms are claimed): ${listing.slice(0, 12).join(', ')}`);
 		if (differing.size > 0) console.log(`DIFFERING ${grammar}: ${JSON.stringify([...differing])}`);
 		expect([...differing]).toEqual([]);
 	}, 900_000);

@@ -1561,18 +1561,12 @@ const route4 = (node: any): any => {
 																? true
 																: isNode(fit2) && (fit2.$type === 288 || fit2.$type === 289)) ||
 															(typeof fit2 === 'number' ? true : isNode(fit2) && kinds5(fit2.$type)))) ||
-													(!(fit2 !== undefined && fit2 !== null) && (false || kinds0(fit2_at.$type))))(
+													(!(fit2 !== undefined && fit2 !== null) && kinds0(fit2_at.$type)))(
 													read_content(fit1),
 													fit1
 												)))) ||
-									(!(fit1 !== undefined && fit1 !== null) && (true || kinds3(fit1_at.$type))))(
-									read_items(fit0),
-									fit0
-								)))) ||
-					(!(fit0 !== undefined && fit0 !== null) && (true || kinds2(fit0_at.$type))))(
-					read_statements(statements_c0),
-					statements_c0
-				) ||
+									!(fit1 !== undefined && fit1 !== null))(read_items(fit0), fit0)))) ||
+					!(fit0 !== undefined && fit0 !== null))(read_statements(statements_c0), statements_c0) ||
 					((fit3: any, fit3_at: any) =>
 						(fit3 !== undefined &&
 							fit3 !== null &&
@@ -1587,27 +1581,21 @@ const route4 = (node: any): any => {
 													? true
 													: isNode(fit4) && (fit4.$type === 288 || fit4.$type === 289)) ||
 												(typeof fit4 === 'number' ? true : isNode(fit4) && kinds5(fit4.$type)))) ||
-										(!(fit4 !== undefined && fit4 !== null) && (false || kinds0(fit4_at.$type))))(
-										read_content(fit3),
-										fit3
-									)))) ||
-						(!(fit3 !== undefined && fit3 !== null) && (true || kinds3(fit3_at.$type))))(
-						read_items(statements_c0),
-						statements_c0
-					) ||
+										(!(fit4 !== undefined && fit4 !== null) && kinds0(fit4_at.$type)))(read_content(fit3), fit3)))) ||
+						!(fit3 !== undefined && fit3 !== null))(read_items(statements_c0), statements_c0) ||
 					((fit5: any, fit5_at: any) =>
 						(fit5 !== undefined &&
 							fit5 !== null &&
 							(Array.isArray(fit5) ||
 								(typeof fit5 === 'number' ? true : isNode(fit5) && (fit5.$type === 170 || fit5.$type === 179)))) ||
-						(!(fit5 !== undefined && fit5 !== null) && (false || fit5_at.$type === 183 || fit5_at.$type === 321)))(
+						(!(fit5 !== undefined && fit5 !== null) && (fit5_at.$type === 183 || fit5_at.$type === 321)))(
 						read_definition(statements_c0),
 						statements_c0
 					))));
 	const statements_f1 =
 		statements_c1 !== undefined &&
 		(Array.isArray(statements_c1) ||
-			(typeof statements_c1 === 'number' ? false : isNode(statements_c1) && false) ||
+			(typeof statements_c1 === 'number' ? false : false) ||
 			(typeof statements_c1 === 'number' ? true : isNode(statements_c1) && kinds4(statements_c1.$type)) ||
 			(isNode(statements_c1) &&
 				(((fit6: any, fit6_at: any) =>
@@ -1622,21 +1610,15 @@ const route4 = (node: any): any => {
 										(Array.isArray(fit7) ||
 											(typeof fit7 === 'number' ? true : isNode(fit7) && (fit7.$type === 288 || fit7.$type === 289)) ||
 											(typeof fit7 === 'number' ? true : isNode(fit7) && kinds5(fit7.$type)))) ||
-									(!(fit7 !== undefined && fit7 !== null) && (false || kinds0(fit7_at.$type))))(
-									read_content(fit6),
-									fit6
-								)))) ||
-					(!(fit6 !== undefined && fit6 !== null) && (true || kinds3(fit6_at.$type))))(
-					read_items(statements_c1),
-					statements_c1
-				) ||
+									(!(fit7 !== undefined && fit7 !== null) && kinds0(fit7_at.$type)))(read_content(fit6), fit6)))) ||
+					!(fit6 !== undefined && fit6 !== null))(read_items(statements_c1), statements_c1) ||
 					((fit8: any, fit8_at: any) =>
 						(fit8 !== undefined &&
 							fit8 !== null &&
 							(Array.isArray(fit8) ||
 								(typeof fit8 === 'number' ? true : isNode(fit8) && (fit8.$type === 288 || fit8.$type === 289)) ||
 								(typeof fit8 === 'number' ? true : isNode(fit8) && kinds5(fit8.$type)))) ||
-						(!(fit8 !== undefined && fit8 !== null) && (false || kinds0(fit8_at.$type))))(
+						(!(fit8 !== undefined && fit8 !== null) && kinds0(fit8_at.$type)))(
 						read_content(statements_c1),
 						statements_c1
 					))));
@@ -1865,18 +1847,12 @@ const route23 = (node: any): any => {
 																? true
 																: isNode(fit21) && (fit21.$type === 288 || fit21.$type === 289)) ||
 															(typeof fit21 === 'number' ? true : isNode(fit21) && kinds5(fit21.$type)))) ||
-													(!(fit21 !== undefined && fit21 !== null) && (false || kinds0(fit21_at.$type))))(
+													(!(fit21 !== undefined && fit21 !== null) && kinds0(fit21_at.$type)))(
 													read_content(fit20),
 													fit20
 												)))) ||
-									(!(fit20 !== undefined && fit20 !== null) && (true || kinds3(fit20_at.$type))))(
-									read_items(fit19),
-									fit19
-								)))) ||
-					(!(fit19 !== undefined && fit19 !== null) && (true || kinds2(fit19_at.$type))))(
-					read_statements(statements_c0),
-					statements_c0
-				) ||
+									!(fit20 !== undefined && fit20 !== null))(read_items(fit19), fit19)))) ||
+					!(fit19 !== undefined && fit19 !== null))(read_statements(statements_c0), statements_c0) ||
 					((fit22: any, fit22_at: any) =>
 						(fit22 !== undefined &&
 							fit22 !== null &&
@@ -1891,27 +1867,24 @@ const route23 = (node: any): any => {
 													? true
 													: isNode(fit23) && (fit23.$type === 288 || fit23.$type === 289)) ||
 												(typeof fit23 === 'number' ? true : isNode(fit23) && kinds5(fit23.$type)))) ||
-										(!(fit23 !== undefined && fit23 !== null) && (false || kinds0(fit23_at.$type))))(
+										(!(fit23 !== undefined && fit23 !== null) && kinds0(fit23_at.$type)))(
 										read_content(fit22),
 										fit22
 									)))) ||
-						(!(fit22 !== undefined && fit22 !== null) && (true || kinds3(fit22_at.$type))))(
-						read_items(statements_c0),
-						statements_c0
-					) ||
+						!(fit22 !== undefined && fit22 !== null))(read_items(statements_c0), statements_c0) ||
 					((fit24: any, fit24_at: any) =>
 						(fit24 !== undefined &&
 							fit24 !== null &&
 							(Array.isArray(fit24) ||
 								(typeof fit24 === 'number' ? true : isNode(fit24) && (fit24.$type === 170 || fit24.$type === 179)))) ||
-						(!(fit24 !== undefined && fit24 !== null) && (false || fit24_at.$type === 183 || fit24_at.$type === 321)))(
+						(!(fit24 !== undefined && fit24 !== null) && (fit24_at.$type === 183 || fit24_at.$type === 321)))(
 						read_definition(statements_c0),
 						statements_c0
 					))));
 	const statements_f1 =
 		statements_c1 !== undefined &&
 		(Array.isArray(statements_c1) ||
-			(typeof statements_c1 === 'number' ? false : isNode(statements_c1) && false) ||
+			(typeof statements_c1 === 'number' ? false : false) ||
 			(typeof statements_c1 === 'number' ? true : isNode(statements_c1) && kinds4(statements_c1.$type)) ||
 			(isNode(statements_c1) &&
 				(((fit25: any, fit25_at: any) =>
@@ -1928,21 +1901,18 @@ const route23 = (node: any): any => {
 												? true
 												: isNode(fit26) && (fit26.$type === 288 || fit26.$type === 289)) ||
 											(typeof fit26 === 'number' ? true : isNode(fit26) && kinds5(fit26.$type)))) ||
-									(!(fit26 !== undefined && fit26 !== null) && (false || kinds0(fit26_at.$type))))(
+									(!(fit26 !== undefined && fit26 !== null) && kinds0(fit26_at.$type)))(
 									read_content(fit25),
 									fit25
 								)))) ||
-					(!(fit25 !== undefined && fit25 !== null) && (true || kinds3(fit25_at.$type))))(
-					read_items(statements_c1),
-					statements_c1
-				) ||
+					!(fit25 !== undefined && fit25 !== null))(read_items(statements_c1), statements_c1) ||
 					((fit27: any, fit27_at: any) =>
 						(fit27 !== undefined &&
 							fit27 !== null &&
 							(Array.isArray(fit27) ||
 								(typeof fit27 === 'number' ? true : isNode(fit27) && (fit27.$type === 288 || fit27.$type === 289)) ||
 								(typeof fit27 === 'number' ? true : isNode(fit27) && kinds5(fit27.$type)))) ||
-						(!(fit27 !== undefined && fit27 !== null) && (false || kinds0(fit27_at.$type))))(
+						(!(fit27 !== undefined && fit27 !== null) && kinds0(fit27_at.$type)))(
 						read_content(statements_c1),
 						statements_c1
 					))));
@@ -2220,18 +2190,12 @@ const route44 = (node: any): any => {
 																? true
 																: isNode(fit75) && (fit75.$type === 288 || fit75.$type === 289)) ||
 															(typeof fit75 === 'number' ? true : isNode(fit75) && kinds5(fit75.$type)))) ||
-													(!(fit75 !== undefined && fit75 !== null) && (false || kinds0(fit75_at.$type))))(
+													(!(fit75 !== undefined && fit75 !== null) && kinds0(fit75_at.$type)))(
 													read_content(fit74),
 													fit74
 												)))) ||
-									(!(fit74 !== undefined && fit74 !== null) && (true || kinds3(fit74_at.$type))))(
-									read_items(fit73),
-									fit73
-								)))) ||
-					(!(fit73 !== undefined && fit73 !== null) && (true || kinds2(fit73_at.$type))))(
-					read_statements(members_c0),
-					members_c0
-				) ||
+									!(fit74 !== undefined && fit74 !== null))(read_items(fit73), fit73)))) ||
+					!(fit73 !== undefined && fit73 !== null))(read_statements(members_c0), members_c0) ||
 					((fit76: any, fit76_at: any) =>
 						(fit76 !== undefined &&
 							fit76 !== null &&
@@ -2246,14 +2210,11 @@ const route44 = (node: any): any => {
 													? true
 													: isNode(fit77) && (fit77.$type === 288 || fit77.$type === 289)) ||
 												(typeof fit77 === 'number' ? true : isNode(fit77) && kinds5(fit77.$type)))) ||
-										(!(fit77 !== undefined && fit77 !== null) && (false || kinds0(fit77_at.$type))))(
+										(!(fit77 !== undefined && fit77 !== null) && kinds0(fit77_at.$type)))(
 										read_content(fit76),
 										fit76
 									)))) ||
-						(!(fit76 !== undefined && fit76 !== null) && (true || kinds3(fit76_at.$type))))(
-						read_items(members_c0),
-						members_c0
-					) ||
+						!(fit76 !== undefined && fit76 !== null))(read_items(members_c0), members_c0) ||
 					((fit78: any, fit78_at: any) =>
 						(fit78 !== undefined &&
 							fit78 !== null &&
@@ -2261,14 +2222,14 @@ const route44 = (node: any): any => {
 								(typeof fit78 === 'number'
 									? true
 									: isNode(fit78) && (fit78.$type === 179 || fit78.$type === 317 || fit78.$type === 359)))) ||
-						(!(fit78 !== undefined && fit78 !== null) && (false || fit78_at.$type === 183 || fit78_at.$type === 321)))(
+						(!(fit78 !== undefined && fit78 !== null) && (fit78_at.$type === 183 || fit78_at.$type === 321)))(
 						read_definition(members_c0),
 						members_c0
 					))));
 	const members_f1 =
 		members_c1 !== undefined &&
 		(Array.isArray(members_c1) ||
-			(typeof members_c1 === 'number' ? false : isNode(members_c1) && false) ||
+			(typeof members_c1 === 'number' ? false : false) ||
 			(typeof members_c1 === 'number' ? true : isNode(members_c1) && kinds4(members_c1.$type)) ||
 			(isNode(members_c1) &&
 				(((fit79: any, fit79_at: any) =>
@@ -2285,21 +2246,18 @@ const route44 = (node: any): any => {
 												? true
 												: isNode(fit80) && (fit80.$type === 288 || fit80.$type === 289)) ||
 											(typeof fit80 === 'number' ? true : isNode(fit80) && kinds5(fit80.$type)))) ||
-									(!(fit80 !== undefined && fit80 !== null) && (false || kinds0(fit80_at.$type))))(
+									(!(fit80 !== undefined && fit80 !== null) && kinds0(fit80_at.$type)))(
 									read_content(fit79),
 									fit79
 								)))) ||
-					(!(fit79 !== undefined && fit79 !== null) && (true || kinds3(fit79_at.$type))))(
-					read_items(members_c1),
-					members_c1
-				) ||
+					!(fit79 !== undefined && fit79 !== null))(read_items(members_c1), members_c1) ||
 					((fit81: any, fit81_at: any) =>
 						(fit81 !== undefined &&
 							fit81 !== null &&
 							(Array.isArray(fit81) ||
 								(typeof fit81 === 'number' ? true : isNode(fit81) && (fit81.$type === 288 || fit81.$type === 289)) ||
 								(typeof fit81 === 'number' ? true : isNode(fit81) && kinds5(fit81.$type)))) ||
-						(!(fit81 !== undefined && fit81 !== null) && (false || kinds0(fit81_at.$type))))(
+						(!(fit81 !== undefined && fit81 !== null) && kinds0(fit81_at.$type)))(
 						read_content(members_c1),
 						members_c1
 					))));
@@ -3368,18 +3326,12 @@ const route154 = (node: any): any => {
 																? true
 																: isNode(fit92) && (fit92.$type === 288 || fit92.$type === 289)) ||
 															(typeof fit92 === 'number' ? true : isNode(fit92) && kinds5(fit92.$type)))) ||
-													(!(fit92 !== undefined && fit92 !== null) && (false || kinds0(fit92_at.$type))))(
+													(!(fit92 !== undefined && fit92 !== null) && kinds0(fit92_at.$type)))(
 													read_content(fit91),
 													fit91
 												)))) ||
-									(!(fit91 !== undefined && fit91 !== null) && (true || kinds3(fit91_at.$type))))(
-									read_items(fit90),
-									fit90
-								)))) ||
-					(!(fit90 !== undefined && fit90 !== null) && (true || kinds2(fit90_at.$type))))(
-					read_statements(alternative_c0),
-					alternative_c0
-				) ||
+									!(fit91 !== undefined && fit91 !== null))(read_items(fit90), fit90)))) ||
+					!(fit90 !== undefined && fit90 !== null))(read_statements(alternative_c0), alternative_c0) ||
 					((fit93: any, fit93_at: any) =>
 						(fit93 !== undefined &&
 							fit93 !== null &&
@@ -3394,27 +3346,24 @@ const route154 = (node: any): any => {
 													? true
 													: isNode(fit94) && (fit94.$type === 288 || fit94.$type === 289)) ||
 												(typeof fit94 === 'number' ? true : isNode(fit94) && kinds5(fit94.$type)))) ||
-										(!(fit94 !== undefined && fit94 !== null) && (false || kinds0(fit94_at.$type))))(
+										(!(fit94 !== undefined && fit94 !== null) && kinds0(fit94_at.$type)))(
 										read_content(fit93),
 										fit93
 									)))) ||
-						(!(fit93 !== undefined && fit93 !== null) && (true || kinds3(fit93_at.$type))))(
-						read_items(alternative_c0),
-						alternative_c0
-					) ||
+						!(fit93 !== undefined && fit93 !== null))(read_items(alternative_c0), alternative_c0) ||
 					((fit95: any, fit95_at: any) =>
 						(fit95 !== undefined &&
 							fit95 !== null &&
 							(Array.isArray(fit95) ||
 								(typeof fit95 === 'number' ? true : isNode(fit95) && (fit95.$type === 170 || fit95.$type === 179)))) ||
-						(!(fit95 !== undefined && fit95 !== null) && (false || fit95_at.$type === 183 || fit95_at.$type === 321)))(
+						(!(fit95 !== undefined && fit95 !== null) && (fit95_at.$type === 183 || fit95_at.$type === 321)))(
 						read_definition(alternative_c0),
 						alternative_c0
 					))));
 	const alternative_f1 =
 		alternative_c1 !== undefined &&
 		(Array.isArray(alternative_c1) ||
-			(typeof alternative_c1 === 'number' ? false : isNode(alternative_c1) && false) ||
+			(typeof alternative_c1 === 'number' ? false : false) ||
 			(typeof alternative_c1 === 'number' ? true : isNode(alternative_c1) && kinds4(alternative_c1.$type)) ||
 			(isNode(alternative_c1) &&
 				(((fit96: any, fit96_at: any) =>
@@ -3431,21 +3380,18 @@ const route154 = (node: any): any => {
 												? true
 												: isNode(fit97) && (fit97.$type === 288 || fit97.$type === 289)) ||
 											(typeof fit97 === 'number' ? true : isNode(fit97) && kinds5(fit97.$type)))) ||
-									(!(fit97 !== undefined && fit97 !== null) && (false || kinds0(fit97_at.$type))))(
+									(!(fit97 !== undefined && fit97 !== null) && kinds0(fit97_at.$type)))(
 									read_content(fit96),
 									fit96
 								)))) ||
-					(!(fit96 !== undefined && fit96 !== null) && (true || kinds3(fit96_at.$type))))(
-					read_items(alternative_c1),
-					alternative_c1
-				) ||
+					!(fit96 !== undefined && fit96 !== null))(read_items(alternative_c1), alternative_c1) ||
 					((fit98: any, fit98_at: any) =>
 						(fit98 !== undefined &&
 							fit98 !== null &&
 							(Array.isArray(fit98) ||
 								(typeof fit98 === 'number' ? true : isNode(fit98) && (fit98.$type === 288 || fit98.$type === 289)) ||
 								(typeof fit98 === 'number' ? true : isNode(fit98) && kinds5(fit98.$type)))) ||
-						(!(fit98 !== undefined && fit98 !== null) && (false || kinds0(fit98_at.$type))))(
+						(!(fit98 !== undefined && fit98 !== null) && kinds0(fit98_at.$type)))(
 						read_content(alternative_c1),
 						alternative_c1
 					))));
@@ -3468,11 +3414,11 @@ const route154 = (node: any): any => {
 										fit100 !== null &&
 										(Array.isArray(fit100) ||
 											(typeof fit100 === 'number' ? true : isNode(fit100) && fit100.$type === 185))) ||
-									(!(fit100 !== undefined && fit100 !== null) && (false || fit100_at.$type === 310)))(
+									(!(fit100 !== undefined && fit100 !== null) && fit100_at.$type === 310))(
 									read_block(fit99),
 									fit99
 								)))) ||
-					(!(fit99 !== undefined && fit99 !== null) && (false || kinds21(fit99_at.$type))))(
+					(!(fit99 !== undefined && fit99 !== null) && kinds21(fit99_at.$type)))(
 					read_body(alternative_c2),
 					alternative_c2
 				) ||
@@ -3481,7 +3427,7 @@ const route154 = (node: any): any => {
 							fit101 !== null &&
 							(Array.isArray(fit101) ||
 								(typeof fit101 === 'number' ? true : isNode(fit101) && fit101.$type === 185))) ||
-						(!(fit101 !== undefined && fit101 !== null) && (false || fit101_at.$type === 310)))(
+						(!(fit101 !== undefined && fit101 !== null) && fit101_at.$type === 310))(
 						read_block(alternative_c2),
 						alternative_c2
 					))));
@@ -3578,18 +3524,12 @@ const route155 = (node: any): any => {
 																? true
 																: isNode(fit104) && (fit104.$type === 288 || fit104.$type === 289)) ||
 															(typeof fit104 === 'number' ? true : isNode(fit104) && kinds5(fit104.$type)))) ||
-													(!(fit104 !== undefined && fit104 !== null) && (false || kinds0(fit104_at.$type))))(
+													(!(fit104 !== undefined && fit104 !== null) && kinds0(fit104_at.$type)))(
 													read_content(fit103),
 													fit103
 												)))) ||
-									(!(fit103 !== undefined && fit103 !== null) && (true || kinds3(fit103_at.$type))))(
-									read_items(fit102),
-									fit102
-								)))) ||
-					(!(fit102 !== undefined && fit102 !== null) && (true || kinds2(fit102_at.$type))))(
-					read_statements(statements_c0),
-					statements_c0
-				) ||
+									!(fit103 !== undefined && fit103 !== null))(read_items(fit102), fit102)))) ||
+					!(fit102 !== undefined && fit102 !== null))(read_statements(statements_c0), statements_c0) ||
 					((fit105: any, fit105_at: any) =>
 						(fit105 !== undefined &&
 							fit105 !== null &&
@@ -3604,14 +3544,11 @@ const route155 = (node: any): any => {
 													? true
 													: isNode(fit106) && (fit106.$type === 288 || fit106.$type === 289)) ||
 												(typeof fit106 === 'number' ? true : isNode(fit106) && kinds5(fit106.$type)))) ||
-										(!(fit106 !== undefined && fit106 !== null) && (false || kinds0(fit106_at.$type))))(
+										(!(fit106 !== undefined && fit106 !== null) && kinds0(fit106_at.$type)))(
 										read_content(fit105),
 										fit105
 									)))) ||
-						(!(fit105 !== undefined && fit105 !== null) && (true || kinds3(fit105_at.$type))))(
-						read_items(statements_c0),
-						statements_c0
-					) ||
+						!(fit105 !== undefined && fit105 !== null))(read_items(statements_c0), statements_c0) ||
 					((fit107: any, fit107_at: any) =>
 						(fit107 !== undefined &&
 							fit107 !== null &&
@@ -3619,15 +3556,14 @@ const route155 = (node: any): any => {
 								(typeof fit107 === 'number'
 									? true
 									: isNode(fit107) && (fit107.$type === 170 || fit107.$type === 179)))) ||
-						(!(fit107 !== undefined && fit107 !== null) &&
-							(false || fit107_at.$type === 183 || fit107_at.$type === 321)))(
+						(!(fit107 !== undefined && fit107 !== null) && (fit107_at.$type === 183 || fit107_at.$type === 321)))(
 						read_definition(statements_c0),
 						statements_c0
 					))));
 	const statements_f1 =
 		statements_c1 !== undefined &&
 		(Array.isArray(statements_c1) ||
-			(typeof statements_c1 === 'number' ? false : isNode(statements_c1) && false) ||
+			(typeof statements_c1 === 'number' ? false : false) ||
 			(typeof statements_c1 === 'number' ? true : isNode(statements_c1) && kinds4(statements_c1.$type)) ||
 			(isNode(statements_c1) &&
 				(((fit108: any, fit108_at: any) =>
@@ -3644,14 +3580,11 @@ const route155 = (node: any): any => {
 												? true
 												: isNode(fit109) && (fit109.$type === 288 || fit109.$type === 289)) ||
 											(typeof fit109 === 'number' ? true : isNode(fit109) && kinds5(fit109.$type)))) ||
-									(!(fit109 !== undefined && fit109 !== null) && (false || kinds0(fit109_at.$type))))(
+									(!(fit109 !== undefined && fit109 !== null) && kinds0(fit109_at.$type)))(
 									read_content(fit108),
 									fit108
 								)))) ||
-					(!(fit108 !== undefined && fit108 !== null) && (true || kinds3(fit108_at.$type))))(
-					read_items(statements_c1),
-					statements_c1
-				) ||
+					!(fit108 !== undefined && fit108 !== null))(read_items(statements_c1), statements_c1) ||
 					((fit110: any, fit110_at: any) =>
 						(fit110 !== undefined &&
 							fit110 !== null &&
@@ -3660,7 +3593,7 @@ const route155 = (node: any): any => {
 									? true
 									: isNode(fit110) && (fit110.$type === 288 || fit110.$type === 289)) ||
 								(typeof fit110 === 'number' ? true : isNode(fit110) && kinds5(fit110.$type)))) ||
-						(!(fit110 !== undefined && fit110 !== null) && (false || kinds0(fit110_at.$type))))(
+						(!(fit110 !== undefined && fit110 !== null) && kinds0(fit110_at.$type)))(
 						read_content(statements_c1),
 						statements_c1
 					))));
@@ -3770,18 +3703,12 @@ const route157 = (node: any): any => {
 																? true
 																: isNode(fit113) && (fit113.$type === 288 || fit113.$type === 289)) ||
 															(typeof fit113 === 'number' ? true : isNode(fit113) && kinds5(fit113.$type)))) ||
-													(!(fit113 !== undefined && fit113 !== null) && (false || kinds0(fit113_at.$type))))(
+													(!(fit113 !== undefined && fit113 !== null) && kinds0(fit113_at.$type)))(
 													read_content(fit112),
 													fit112
 												)))) ||
-									(!(fit112 !== undefined && fit112 !== null) && (true || kinds3(fit112_at.$type))))(
-									read_items(fit111),
-									fit111
-								)))) ||
-					(!(fit111 !== undefined && fit111 !== null) && (true || kinds2(fit111_at.$type))))(
-					read_statements(alternative_c0),
-					alternative_c0
-				) ||
+									!(fit112 !== undefined && fit112 !== null))(read_items(fit111), fit111)))) ||
+					!(fit111 !== undefined && fit111 !== null))(read_statements(alternative_c0), alternative_c0) ||
 					((fit114: any, fit114_at: any) =>
 						(fit114 !== undefined &&
 							fit114 !== null &&
@@ -3796,14 +3723,11 @@ const route157 = (node: any): any => {
 													? true
 													: isNode(fit115) && (fit115.$type === 288 || fit115.$type === 289)) ||
 												(typeof fit115 === 'number' ? true : isNode(fit115) && kinds5(fit115.$type)))) ||
-										(!(fit115 !== undefined && fit115 !== null) && (false || kinds0(fit115_at.$type))))(
+										(!(fit115 !== undefined && fit115 !== null) && kinds0(fit115_at.$type)))(
 										read_content(fit114),
 										fit114
 									)))) ||
-						(!(fit114 !== undefined && fit114 !== null) && (true || kinds3(fit114_at.$type))))(
-						read_items(alternative_c0),
-						alternative_c0
-					) ||
+						!(fit114 !== undefined && fit114 !== null))(read_items(alternative_c0), alternative_c0) ||
 					((fit116: any, fit116_at: any) =>
 						(fit116 !== undefined &&
 							fit116 !== null &&
@@ -3811,15 +3735,14 @@ const route157 = (node: any): any => {
 								(typeof fit116 === 'number'
 									? true
 									: isNode(fit116) && (fit116.$type === 170 || fit116.$type === 179)))) ||
-						(!(fit116 !== undefined && fit116 !== null) &&
-							(false || fit116_at.$type === 183 || fit116_at.$type === 321)))(
+						(!(fit116 !== undefined && fit116 !== null) && (fit116_at.$type === 183 || fit116_at.$type === 321)))(
 						read_definition(alternative_c0),
 						alternative_c0
 					))));
 	const alternative_f1 =
 		alternative_c1 !== undefined &&
 		(Array.isArray(alternative_c1) ||
-			(typeof alternative_c1 === 'number' ? false : isNode(alternative_c1) && false) ||
+			(typeof alternative_c1 === 'number' ? false : false) ||
 			(typeof alternative_c1 === 'number' ? true : isNode(alternative_c1) && kinds4(alternative_c1.$type)) ||
 			(isNode(alternative_c1) &&
 				(((fit117: any, fit117_at: any) =>
@@ -3836,14 +3759,11 @@ const route157 = (node: any): any => {
 												? true
 												: isNode(fit118) && (fit118.$type === 288 || fit118.$type === 289)) ||
 											(typeof fit118 === 'number' ? true : isNode(fit118) && kinds5(fit118.$type)))) ||
-									(!(fit118 !== undefined && fit118 !== null) && (false || kinds0(fit118_at.$type))))(
+									(!(fit118 !== undefined && fit118 !== null) && kinds0(fit118_at.$type)))(
 									read_content(fit117),
 									fit117
 								)))) ||
-					(!(fit117 !== undefined && fit117 !== null) && (true || kinds3(fit117_at.$type))))(
-					read_items(alternative_c1),
-					alternative_c1
-				) ||
+					!(fit117 !== undefined && fit117 !== null))(read_items(alternative_c1), alternative_c1) ||
 					((fit119: any, fit119_at: any) =>
 						(fit119 !== undefined &&
 							fit119 !== null &&
@@ -3852,7 +3772,7 @@ const route157 = (node: any): any => {
 									? true
 									: isNode(fit119) && (fit119.$type === 288 || fit119.$type === 289)) ||
 								(typeof fit119 === 'number' ? true : isNode(fit119) && kinds5(fit119.$type)))) ||
-						(!(fit119 !== undefined && fit119 !== null) && (false || kinds0(fit119_at.$type))))(
+						(!(fit119 !== undefined && fit119 !== null) && kinds0(fit119_at.$type)))(
 						read_content(alternative_c1),
 						alternative_c1
 					))));
@@ -3875,11 +3795,11 @@ const route157 = (node: any): any => {
 										fit121 !== null &&
 										(Array.isArray(fit121) ||
 											(typeof fit121 === 'number' ? true : isNode(fit121) && fit121.$type === 185))) ||
-									(!(fit121 !== undefined && fit121 !== null) && (false || fit121_at.$type === 310)))(
+									(!(fit121 !== undefined && fit121 !== null) && fit121_at.$type === 310))(
 									read_block(fit120),
 									fit120
 								)))) ||
-					(!(fit120 !== undefined && fit120 !== null) && (false || kinds21(fit120_at.$type))))(
+					(!(fit120 !== undefined && fit120 !== null) && kinds21(fit120_at.$type)))(
 					read_body(alternative_c2),
 					alternative_c2
 				) ||
@@ -3888,7 +3808,7 @@ const route157 = (node: any): any => {
 							fit122 !== null &&
 							(Array.isArray(fit122) ||
 								(typeof fit122 === 'number' ? true : isNode(fit122) && fit122.$type === 185))) ||
-						(!(fit122 !== undefined && fit122 !== null) && (false || fit122_at.$type === 310)))(
+						(!(fit122 !== undefined && fit122 !== null) && fit122_at.$type === 310))(
 						read_block(alternative_c2),
 						alternative_c2
 					))));
@@ -4037,18 +3957,12 @@ const route164 = (node: any): any => {
 																? true
 																: isNode(fit143) && (fit143.$type === 288 || fit143.$type === 289)) ||
 															(typeof fit143 === 'number' ? true : isNode(fit143) && kinds5(fit143.$type)))) ||
-													(!(fit143 !== undefined && fit143 !== null) && (false || kinds0(fit143_at.$type))))(
+													(!(fit143 !== undefined && fit143 !== null) && kinds0(fit143_at.$type)))(
 													read_content(fit142),
 													fit142
 												)))) ||
-									(!(fit142 !== undefined && fit142 !== null) && (true || kinds3(fit142_at.$type))))(
-									read_items(fit141),
-									fit141
-								)))) ||
-					(!(fit141 !== undefined && fit141 !== null) && (true || kinds2(fit141_at.$type))))(
-					read_statements(alternative_c0),
-					alternative_c0
-				) ||
+									!(fit142 !== undefined && fit142 !== null))(read_items(fit141), fit141)))) ||
+					!(fit141 !== undefined && fit141 !== null))(read_statements(alternative_c0), alternative_c0) ||
 					((fit144: any, fit144_at: any) =>
 						(fit144 !== undefined &&
 							fit144 !== null &&
@@ -4063,14 +3977,11 @@ const route164 = (node: any): any => {
 													? true
 													: isNode(fit145) && (fit145.$type === 288 || fit145.$type === 289)) ||
 												(typeof fit145 === 'number' ? true : isNode(fit145) && kinds5(fit145.$type)))) ||
-										(!(fit145 !== undefined && fit145 !== null) && (false || kinds0(fit145_at.$type))))(
+										(!(fit145 !== undefined && fit145 !== null) && kinds0(fit145_at.$type)))(
 										read_content(fit144),
 										fit144
 									)))) ||
-						(!(fit144 !== undefined && fit144 !== null) && (true || kinds3(fit144_at.$type))))(
-						read_items(alternative_c0),
-						alternative_c0
-					) ||
+						!(fit144 !== undefined && fit144 !== null))(read_items(alternative_c0), alternative_c0) ||
 					((fit146: any, fit146_at: any) =>
 						(fit146 !== undefined &&
 							fit146 !== null &&
@@ -4078,15 +3989,14 @@ const route164 = (node: any): any => {
 								(typeof fit146 === 'number'
 									? true
 									: isNode(fit146) && (fit146.$type === 170 || fit146.$type === 179)))) ||
-						(!(fit146 !== undefined && fit146 !== null) &&
-							(false || fit146_at.$type === 183 || fit146_at.$type === 321)))(
+						(!(fit146 !== undefined && fit146 !== null) && (fit146_at.$type === 183 || fit146_at.$type === 321)))(
 						read_definition(alternative_c0),
 						alternative_c0
 					))));
 	const alternative_f1 =
 		alternative_c1 !== undefined &&
 		(Array.isArray(alternative_c1) ||
-			(typeof alternative_c1 === 'number' ? false : isNode(alternative_c1) && false) ||
+			(typeof alternative_c1 === 'number' ? false : false) ||
 			(typeof alternative_c1 === 'number' ? true : isNode(alternative_c1) && kinds4(alternative_c1.$type)) ||
 			(isNode(alternative_c1) &&
 				(((fit147: any, fit147_at: any) =>
@@ -4103,14 +4013,11 @@ const route164 = (node: any): any => {
 												? true
 												: isNode(fit148) && (fit148.$type === 288 || fit148.$type === 289)) ||
 											(typeof fit148 === 'number' ? true : isNode(fit148) && kinds5(fit148.$type)))) ||
-									(!(fit148 !== undefined && fit148 !== null) && (false || kinds0(fit148_at.$type))))(
+									(!(fit148 !== undefined && fit148 !== null) && kinds0(fit148_at.$type)))(
 									read_content(fit147),
 									fit147
 								)))) ||
-					(!(fit147 !== undefined && fit147 !== null) && (true || kinds3(fit147_at.$type))))(
-					read_items(alternative_c1),
-					alternative_c1
-				) ||
+					!(fit147 !== undefined && fit147 !== null))(read_items(alternative_c1), alternative_c1) ||
 					((fit149: any, fit149_at: any) =>
 						(fit149 !== undefined &&
 							fit149 !== null &&
@@ -4119,7 +4026,7 @@ const route164 = (node: any): any => {
 									? true
 									: isNode(fit149) && (fit149.$type === 288 || fit149.$type === 289)) ||
 								(typeof fit149 === 'number' ? true : isNode(fit149) && kinds5(fit149.$type)))) ||
-						(!(fit149 !== undefined && fit149 !== null) && (false || kinds0(fit149_at.$type))))(
+						(!(fit149 !== undefined && fit149 !== null) && kinds0(fit149_at.$type)))(
 						read_content(alternative_c1),
 						alternative_c1
 					))));
@@ -4217,18 +4124,12 @@ const route166 = (node: any): any => {
 																? true
 																: isNode(fit161) && (fit161.$type === 288 || fit161.$type === 289)) ||
 															(typeof fit161 === 'number' ? true : isNode(fit161) && kinds5(fit161.$type)))) ||
-													(!(fit161 !== undefined && fit161 !== null) && (false || kinds0(fit161_at.$type))))(
+													(!(fit161 !== undefined && fit161 !== null) && kinds0(fit161_at.$type)))(
 													read_content(fit160),
 													fit160
 												)))) ||
-									(!(fit160 !== undefined && fit160 !== null) && (true || kinds3(fit160_at.$type))))(
-									read_items(fit159),
-									fit159
-								)))) ||
-					(!(fit159 !== undefined && fit159 !== null) && (true || kinds2(fit159_at.$type))))(
-					read_statements(alternative_c0),
-					alternative_c0
-				) ||
+									!(fit160 !== undefined && fit160 !== null))(read_items(fit159), fit159)))) ||
+					!(fit159 !== undefined && fit159 !== null))(read_statements(alternative_c0), alternative_c0) ||
 					((fit162: any, fit162_at: any) =>
 						(fit162 !== undefined &&
 							fit162 !== null &&
@@ -4243,14 +4144,11 @@ const route166 = (node: any): any => {
 													? true
 													: isNode(fit163) && (fit163.$type === 288 || fit163.$type === 289)) ||
 												(typeof fit163 === 'number' ? true : isNode(fit163) && kinds5(fit163.$type)))) ||
-										(!(fit163 !== undefined && fit163 !== null) && (false || kinds0(fit163_at.$type))))(
+										(!(fit163 !== undefined && fit163 !== null) && kinds0(fit163_at.$type)))(
 										read_content(fit162),
 										fit162
 									)))) ||
-						(!(fit162 !== undefined && fit162 !== null) && (true || kinds3(fit162_at.$type))))(
-						read_items(alternative_c0),
-						alternative_c0
-					) ||
+						!(fit162 !== undefined && fit162 !== null))(read_items(alternative_c0), alternative_c0) ||
 					((fit164: any, fit164_at: any) =>
 						(fit164 !== undefined &&
 							fit164 !== null &&
@@ -4258,15 +4156,14 @@ const route166 = (node: any): any => {
 								(typeof fit164 === 'number'
 									? true
 									: isNode(fit164) && (fit164.$type === 170 || fit164.$type === 179)))) ||
-						(!(fit164 !== undefined && fit164 !== null) &&
-							(false || fit164_at.$type === 183 || fit164_at.$type === 321)))(
+						(!(fit164 !== undefined && fit164 !== null) && (fit164_at.$type === 183 || fit164_at.$type === 321)))(
 						read_definition(alternative_c0),
 						alternative_c0
 					))));
 	const alternative_f1 =
 		alternative_c1 !== undefined &&
 		(Array.isArray(alternative_c1) ||
-			(typeof alternative_c1 === 'number' ? false : isNode(alternative_c1) && false) ||
+			(typeof alternative_c1 === 'number' ? false : false) ||
 			(typeof alternative_c1 === 'number' ? true : isNode(alternative_c1) && kinds4(alternative_c1.$type)) ||
 			(isNode(alternative_c1) &&
 				(((fit165: any, fit165_at: any) =>
@@ -4283,14 +4180,11 @@ const route166 = (node: any): any => {
 												? true
 												: isNode(fit166) && (fit166.$type === 288 || fit166.$type === 289)) ||
 											(typeof fit166 === 'number' ? true : isNode(fit166) && kinds5(fit166.$type)))) ||
-									(!(fit166 !== undefined && fit166 !== null) && (false || kinds0(fit166_at.$type))))(
+									(!(fit166 !== undefined && fit166 !== null) && kinds0(fit166_at.$type)))(
 									read_content(fit165),
 									fit165
 								)))) ||
-					(!(fit165 !== undefined && fit165 !== null) && (true || kinds3(fit165_at.$type))))(
-					read_items(alternative_c1),
-					alternative_c1
-				) ||
+					!(fit165 !== undefined && fit165 !== null))(read_items(alternative_c1), alternative_c1) ||
 					((fit167: any, fit167_at: any) =>
 						(fit167 !== undefined &&
 							fit167 !== null &&
@@ -4299,7 +4193,7 @@ const route166 = (node: any): any => {
 									? true
 									: isNode(fit167) && (fit167.$type === 288 || fit167.$type === 289)) ||
 								(typeof fit167 === 'number' ? true : isNode(fit167) && kinds5(fit167.$type)))) ||
-						(!(fit167 !== undefined && fit167 !== null) && (false || kinds0(fit167_at.$type))))(
+						(!(fit167 !== undefined && fit167 !== null) && kinds0(fit167_at.$type)))(
 						read_content(alternative_c1),
 						alternative_c1
 					))));
@@ -4453,18 +4347,12 @@ const route174 = (node: any): any => {
 																? true
 																: isNode(fit170) && (fit170.$type === 288 || fit170.$type === 289)) ||
 															(typeof fit170 === 'number' ? true : isNode(fit170) && kinds5(fit170.$type)))) ||
-													(!(fit170 !== undefined && fit170 !== null) && (false || kinds0(fit170_at.$type))))(
+													(!(fit170 !== undefined && fit170 !== null) && kinds0(fit170_at.$type)))(
 													read_content(fit169),
 													fit169
 												)))) ||
-									(!(fit169 !== undefined && fit169 !== null) && (true || kinds3(fit169_at.$type))))(
-									read_items(fit168),
-									fit168
-								)))) ||
-					(!(fit168 !== undefined && fit168 !== null) && (true || kinds2(fit168_at.$type))))(
-					read_statements(statements_c0),
-					statements_c0
-				) ||
+									!(fit169 !== undefined && fit169 !== null))(read_items(fit168), fit168)))) ||
+					!(fit168 !== undefined && fit168 !== null))(read_statements(statements_c0), statements_c0) ||
 					((fit171: any, fit171_at: any) =>
 						(fit171 !== undefined &&
 							fit171 !== null &&
@@ -4479,14 +4367,11 @@ const route174 = (node: any): any => {
 													? true
 													: isNode(fit172) && (fit172.$type === 288 || fit172.$type === 289)) ||
 												(typeof fit172 === 'number' ? true : isNode(fit172) && kinds5(fit172.$type)))) ||
-										(!(fit172 !== undefined && fit172 !== null) && (false || kinds0(fit172_at.$type))))(
+										(!(fit172 !== undefined && fit172 !== null) && kinds0(fit172_at.$type)))(
 										read_content(fit171),
 										fit171
 									)))) ||
-						(!(fit171 !== undefined && fit171 !== null) && (true || kinds3(fit171_at.$type))))(
-						read_items(statements_c0),
-						statements_c0
-					) ||
+						!(fit171 !== undefined && fit171 !== null))(read_items(statements_c0), statements_c0) ||
 					((fit173: any, fit173_at: any) =>
 						(fit173 !== undefined &&
 							fit173 !== null &&
@@ -4494,15 +4379,14 @@ const route174 = (node: any): any => {
 								(typeof fit173 === 'number'
 									? true
 									: isNode(fit173) && (fit173.$type === 170 || fit173.$type === 179)))) ||
-						(!(fit173 !== undefined && fit173 !== null) &&
-							(false || fit173_at.$type === 183 || fit173_at.$type === 321)))(
+						(!(fit173 !== undefined && fit173 !== null) && (fit173_at.$type === 183 || fit173_at.$type === 321)))(
 						read_definition(statements_c0),
 						statements_c0
 					))));
 	const statements_f1 =
 		statements_c1 !== undefined &&
 		(Array.isArray(statements_c1) ||
-			(typeof statements_c1 === 'number' ? false : isNode(statements_c1) && false) ||
+			(typeof statements_c1 === 'number' ? false : false) ||
 			(typeof statements_c1 === 'number' ? true : isNode(statements_c1) && kinds4(statements_c1.$type)) ||
 			(isNode(statements_c1) &&
 				(((fit174: any, fit174_at: any) =>
@@ -4519,14 +4403,11 @@ const route174 = (node: any): any => {
 												? true
 												: isNode(fit175) && (fit175.$type === 288 || fit175.$type === 289)) ||
 											(typeof fit175 === 'number' ? true : isNode(fit175) && kinds5(fit175.$type)))) ||
-									(!(fit175 !== undefined && fit175 !== null) && (false || kinds0(fit175_at.$type))))(
+									(!(fit175 !== undefined && fit175 !== null) && kinds0(fit175_at.$type)))(
 									read_content(fit174),
 									fit174
 								)))) ||
-					(!(fit174 !== undefined && fit174 !== null) && (true || kinds3(fit174_at.$type))))(
-					read_items(statements_c1),
-					statements_c1
-				) ||
+					!(fit174 !== undefined && fit174 !== null))(read_items(statements_c1), statements_c1) ||
 					((fit176: any, fit176_at: any) =>
 						(fit176 !== undefined &&
 							fit176 !== null &&
@@ -4535,7 +4416,7 @@ const route174 = (node: any): any => {
 									? true
 									: isNode(fit176) && (fit176.$type === 288 || fit176.$type === 289)) ||
 								(typeof fit176 === 'number' ? true : isNode(fit176) && kinds5(fit176.$type)))) ||
-						(!(fit176 !== undefined && fit176 !== null) && (false || kinds0(fit176_at.$type))))(
+						(!(fit176 !== undefined && fit176 !== null) && kinds0(fit176_at.$type)))(
 						read_content(statements_c1),
 						statements_c1
 					))));
@@ -4654,18 +4535,12 @@ const route179 = (node: any): any => {
 																? true
 																: isNode(fit179) && (fit179.$type === 288 || fit179.$type === 289)) ||
 															(typeof fit179 === 'number' ? true : isNode(fit179) && kinds5(fit179.$type)))) ||
-													(!(fit179 !== undefined && fit179 !== null) && (false || kinds0(fit179_at.$type))))(
+													(!(fit179 !== undefined && fit179 !== null) && kinds0(fit179_at.$type)))(
 													read_content(fit178),
 													fit178
 												)))) ||
-									(!(fit178 !== undefined && fit178 !== null) && (true || kinds3(fit178_at.$type))))(
-									read_items(fit177),
-									fit177
-								)))) ||
-					(!(fit177 !== undefined && fit177 !== null) && (true || kinds2(fit177_at.$type))))(
-					read_statements(alternative_c0),
-					alternative_c0
-				) ||
+									!(fit178 !== undefined && fit178 !== null))(read_items(fit177), fit177)))) ||
+					!(fit177 !== undefined && fit177 !== null))(read_statements(alternative_c0), alternative_c0) ||
 					((fit180: any, fit180_at: any) =>
 						(fit180 !== undefined &&
 							fit180 !== null &&
@@ -4680,14 +4555,11 @@ const route179 = (node: any): any => {
 													? true
 													: isNode(fit181) && (fit181.$type === 288 || fit181.$type === 289)) ||
 												(typeof fit181 === 'number' ? true : isNode(fit181) && kinds5(fit181.$type)))) ||
-										(!(fit181 !== undefined && fit181 !== null) && (false || kinds0(fit181_at.$type))))(
+										(!(fit181 !== undefined && fit181 !== null) && kinds0(fit181_at.$type)))(
 										read_content(fit180),
 										fit180
 									)))) ||
-						(!(fit180 !== undefined && fit180 !== null) && (true || kinds3(fit180_at.$type))))(
-						read_items(alternative_c0),
-						alternative_c0
-					) ||
+						!(fit180 !== undefined && fit180 !== null))(read_items(alternative_c0), alternative_c0) ||
 					((fit182: any, fit182_at: any) =>
 						(fit182 !== undefined &&
 							fit182 !== null &&
@@ -4695,15 +4567,14 @@ const route179 = (node: any): any => {
 								(typeof fit182 === 'number'
 									? true
 									: isNode(fit182) && (fit182.$type === 170 || fit182.$type === 179)))) ||
-						(!(fit182 !== undefined && fit182 !== null) &&
-							(false || fit182_at.$type === 183 || fit182_at.$type === 321)))(
+						(!(fit182 !== undefined && fit182 !== null) && (fit182_at.$type === 183 || fit182_at.$type === 321)))(
 						read_definition(alternative_c0),
 						alternative_c0
 					))));
 	const alternative_f1 =
 		alternative_c1 !== undefined &&
 		(Array.isArray(alternative_c1) ||
-			(typeof alternative_c1 === 'number' ? false : isNode(alternative_c1) && false) ||
+			(typeof alternative_c1 === 'number' ? false : false) ||
 			(typeof alternative_c1 === 'number' ? true : isNode(alternative_c1) && kinds4(alternative_c1.$type)) ||
 			(isNode(alternative_c1) &&
 				(((fit183: any, fit183_at: any) =>
@@ -4720,14 +4591,11 @@ const route179 = (node: any): any => {
 												? true
 												: isNode(fit184) && (fit184.$type === 288 || fit184.$type === 289)) ||
 											(typeof fit184 === 'number' ? true : isNode(fit184) && kinds5(fit184.$type)))) ||
-									(!(fit184 !== undefined && fit184 !== null) && (false || kinds0(fit184_at.$type))))(
+									(!(fit184 !== undefined && fit184 !== null) && kinds0(fit184_at.$type)))(
 									read_content(fit183),
 									fit183
 								)))) ||
-					(!(fit183 !== undefined && fit183 !== null) && (true || kinds3(fit183_at.$type))))(
-					read_items(alternative_c1),
-					alternative_c1
-				) ||
+					!(fit183 !== undefined && fit183 !== null))(read_items(alternative_c1), alternative_c1) ||
 					((fit185: any, fit185_at: any) =>
 						(fit185 !== undefined &&
 							fit185 !== null &&
@@ -4736,7 +4604,7 @@ const route179 = (node: any): any => {
 									? true
 									: isNode(fit185) && (fit185.$type === 288 || fit185.$type === 289)) ||
 								(typeof fit185 === 'number' ? true : isNode(fit185) && kinds5(fit185.$type)))) ||
-						(!(fit185 !== undefined && fit185 !== null) && (false || kinds0(fit185_at.$type))))(
+						(!(fit185 !== undefined && fit185 !== null) && kinds0(fit185_at.$type)))(
 						read_content(alternative_c1),
 						alternative_c1
 					))));
@@ -4826,18 +4694,12 @@ const route180 = (node: any): any => {
 																? true
 																: isNode(fit188) && (fit188.$type === 288 || fit188.$type === 289)) ||
 															(typeof fit188 === 'number' ? true : isNode(fit188) && kinds5(fit188.$type)))) ||
-													(!(fit188 !== undefined && fit188 !== null) && (false || kinds0(fit188_at.$type))))(
+													(!(fit188 !== undefined && fit188 !== null) && kinds0(fit188_at.$type)))(
 													read_content(fit187),
 													fit187
 												)))) ||
-									(!(fit187 !== undefined && fit187 !== null) && (true || kinds3(fit187_at.$type))))(
-									read_items(fit186),
-									fit186
-								)))) ||
-					(!(fit186 !== undefined && fit186 !== null) && (true || kinds2(fit186_at.$type))))(
-					read_statements(finalizer_c0),
-					finalizer_c0
-				) ||
+									!(fit187 !== undefined && fit187 !== null))(read_items(fit186), fit186)))) ||
+					!(fit186 !== undefined && fit186 !== null))(read_statements(finalizer_c0), finalizer_c0) ||
 					((fit189: any, fit189_at: any) =>
 						(fit189 !== undefined &&
 							fit189 !== null &&
@@ -4852,14 +4714,11 @@ const route180 = (node: any): any => {
 													? true
 													: isNode(fit190) && (fit190.$type === 288 || fit190.$type === 289)) ||
 												(typeof fit190 === 'number' ? true : isNode(fit190) && kinds5(fit190.$type)))) ||
-										(!(fit190 !== undefined && fit190 !== null) && (false || kinds0(fit190_at.$type))))(
+										(!(fit190 !== undefined && fit190 !== null) && kinds0(fit190_at.$type)))(
 										read_content(fit189),
 										fit189
 									)))) ||
-						(!(fit189 !== undefined && fit189 !== null) && (true || kinds3(fit189_at.$type))))(
-						read_items(finalizer_c0),
-						finalizer_c0
-					) ||
+						!(fit189 !== undefined && fit189 !== null))(read_items(finalizer_c0), finalizer_c0) ||
 					((fit191: any, fit191_at: any) =>
 						(fit191 !== undefined &&
 							fit191 !== null &&
@@ -4867,15 +4726,14 @@ const route180 = (node: any): any => {
 								(typeof fit191 === 'number'
 									? true
 									: isNode(fit191) && (fit191.$type === 170 || fit191.$type === 179)))) ||
-						(!(fit191 !== undefined && fit191 !== null) &&
-							(false || fit191_at.$type === 183 || fit191_at.$type === 321)))(
+						(!(fit191 !== undefined && fit191 !== null) && (fit191_at.$type === 183 || fit191_at.$type === 321)))(
 						read_definition(finalizer_c0),
 						finalizer_c0
 					))));
 	const finalizer_f1 =
 		finalizer_c1 !== undefined &&
 		(Array.isArray(finalizer_c1) ||
-			(typeof finalizer_c1 === 'number' ? false : isNode(finalizer_c1) && false) ||
+			(typeof finalizer_c1 === 'number' ? false : false) ||
 			(typeof finalizer_c1 === 'number' ? true : isNode(finalizer_c1) && kinds4(finalizer_c1.$type)) ||
 			(isNode(finalizer_c1) &&
 				(((fit192: any, fit192_at: any) =>
@@ -4892,14 +4750,11 @@ const route180 = (node: any): any => {
 												? true
 												: isNode(fit193) && (fit193.$type === 288 || fit193.$type === 289)) ||
 											(typeof fit193 === 'number' ? true : isNode(fit193) && kinds5(fit193.$type)))) ||
-									(!(fit193 !== undefined && fit193 !== null) && (false || kinds0(fit193_at.$type))))(
+									(!(fit193 !== undefined && fit193 !== null) && kinds0(fit193_at.$type)))(
 									read_content(fit192),
 									fit192
 								)))) ||
-					(!(fit192 !== undefined && fit192 !== null) && (true || kinds3(fit192_at.$type))))(
-					read_items(finalizer_c1),
-					finalizer_c1
-				) ||
+					!(fit192 !== undefined && fit192 !== null))(read_items(finalizer_c1), finalizer_c1) ||
 					((fit194: any, fit194_at: any) =>
 						(fit194 !== undefined &&
 							fit194 !== null &&
@@ -4908,7 +4763,7 @@ const route180 = (node: any): any => {
 									? true
 									: isNode(fit194) && (fit194.$type === 288 || fit194.$type === 289)) ||
 								(typeof fit194 === 'number' ? true : isNode(fit194) && kinds5(fit194.$type)))) ||
-						(!(fit194 !== undefined && fit194 !== null) && (false || kinds0(fit194_at.$type))))(
+						(!(fit194 !== undefined && fit194 !== null) && kinds0(fit194_at.$type)))(
 						read_content(finalizer_c1),
 						finalizer_c1
 					))));
@@ -9848,7 +9703,7 @@ const clause_catch$165 = (
 					(fit9 !== undefined &&
 						fit9 !== null &&
 						(Array.isArray(fit9) || (typeof fit9 === 'number' ? true : isNode(fit9) && kinds8(fit9.$type)))) ||
-					(!(fit9 !== undefined && fit9 !== null) && (true || fit9_at.$type === 298)))(read_values(type_c1), type_c1)));
+					!(fit9 !== undefined && fit9 !== null))(read_values(type_c1), type_c1)));
 	const statements_f0 =
 		statements_c0 !== undefined &&
 		(Array.isArray(statements_c0) ||
@@ -9876,18 +9731,12 @@ const clause_catch$165 = (
 																? true
 																: isNode(fit12) && (fit12.$type === 288 || fit12.$type === 289)) ||
 															(typeof fit12 === 'number' ? true : isNode(fit12) && kinds5(fit12.$type)))) ||
-													(!(fit12 !== undefined && fit12 !== null) && (false || kinds0(fit12_at.$type))))(
+													(!(fit12 !== undefined && fit12 !== null) && kinds0(fit12_at.$type)))(
 													read_content(fit11),
 													fit11
 												)))) ||
-									(!(fit11 !== undefined && fit11 !== null) && (true || kinds3(fit11_at.$type))))(
-									read_items(fit10),
-									fit10
-								)))) ||
-					(!(fit10 !== undefined && fit10 !== null) && (true || kinds2(fit10_at.$type))))(
-					read_statements(statements_c0),
-					statements_c0
-				) ||
+									!(fit11 !== undefined && fit11 !== null))(read_items(fit10), fit10)))) ||
+					!(fit10 !== undefined && fit10 !== null))(read_statements(statements_c0), statements_c0) ||
 					((fit13: any, fit13_at: any) =>
 						(fit13 !== undefined &&
 							fit13 !== null &&
@@ -9902,27 +9751,24 @@ const clause_catch$165 = (
 													? true
 													: isNode(fit14) && (fit14.$type === 288 || fit14.$type === 289)) ||
 												(typeof fit14 === 'number' ? true : isNode(fit14) && kinds5(fit14.$type)))) ||
-										(!(fit14 !== undefined && fit14 !== null) && (false || kinds0(fit14_at.$type))))(
+										(!(fit14 !== undefined && fit14 !== null) && kinds0(fit14_at.$type)))(
 										read_content(fit13),
 										fit13
 									)))) ||
-						(!(fit13 !== undefined && fit13 !== null) && (true || kinds3(fit13_at.$type))))(
-						read_items(statements_c0),
-						statements_c0
-					) ||
+						!(fit13 !== undefined && fit13 !== null))(read_items(statements_c0), statements_c0) ||
 					((fit15: any, fit15_at: any) =>
 						(fit15 !== undefined &&
 							fit15 !== null &&
 							(Array.isArray(fit15) ||
 								(typeof fit15 === 'number' ? true : isNode(fit15) && (fit15.$type === 170 || fit15.$type === 179)))) ||
-						(!(fit15 !== undefined && fit15 !== null) && (false || fit15_at.$type === 183 || fit15_at.$type === 321)))(
+						(!(fit15 !== undefined && fit15 !== null) && (fit15_at.$type === 183 || fit15_at.$type === 321)))(
 						read_definition(statements_c0),
 						statements_c0
 					))));
 	const statements_f1 =
 		statements_c1 !== undefined &&
 		(Array.isArray(statements_c1) ||
-			(typeof statements_c1 === 'number' ? false : isNode(statements_c1) && false) ||
+			(typeof statements_c1 === 'number' ? false : false) ||
 			(typeof statements_c1 === 'number' ? true : isNode(statements_c1) && kinds4(statements_c1.$type)) ||
 			(isNode(statements_c1) &&
 				(((fit16: any, fit16_at: any) =>
@@ -9939,21 +9785,18 @@ const clause_catch$165 = (
 												? true
 												: isNode(fit17) && (fit17.$type === 288 || fit17.$type === 289)) ||
 											(typeof fit17 === 'number' ? true : isNode(fit17) && kinds5(fit17.$type)))) ||
-									(!(fit17 !== undefined && fit17 !== null) && (false || kinds0(fit17_at.$type))))(
+									(!(fit17 !== undefined && fit17 !== null) && kinds0(fit17_at.$type)))(
 									read_content(fit16),
 									fit16
 								)))) ||
-					(!(fit16 !== undefined && fit16 !== null) && (true || kinds3(fit16_at.$type))))(
-					read_items(statements_c1),
-					statements_c1
-				) ||
+					!(fit16 !== undefined && fit16 !== null))(read_items(statements_c1), statements_c1) ||
 					((fit18: any, fit18_at: any) =>
 						(fit18 !== undefined &&
 							fit18 !== null &&
 							(Array.isArray(fit18) ||
 								(typeof fit18 === 'number' ? true : isNode(fit18) && (fit18.$type === 288 || fit18.$type === 289)) ||
 								(typeof fit18 === 'number' ? true : isNode(fit18) && kinds5(fit18.$type)))) ||
-						(!(fit18 !== undefined && fit18 !== null) && (false || kinds0(fit18_at.$type))))(
+						(!(fit18 !== undefined && fit18 !== null) && kinds0(fit18_at.$type)))(
 						read_content(statements_c1),
 						statements_c1
 					))));
@@ -10005,11 +9848,9 @@ const clause_catch$165 = (
 						? statements_s1
 						: undefined;
 	const node_group = node.group();
-	const flags = [
-		...(keywordItems(node_group, '*', 8).some((item0: any) => valueText(item0, fixedText) !== undefined)
-			? ['group']
-			: [])
-	];
+	const flags = keywordItems(node_group, '*', 8).some((item0: any) => valueText(item0, fixedText) !== undefined)
+		? ['group']
+		: [];
 	const structure0 = {
 		$path: 'clause.catch',
 		...(flags.length === 0 ? {} : { $flags: flags }),
@@ -10254,11 +10095,9 @@ const declaration_function$170 = (
 	const doc_seated = route24(node);
 	const erredHere = takeErred();
 	const node_async = node.async();
-	const flags = [
-		...(keywordItems(node_async, 'async', 73).some((item0: any) => valueText(item0, fixedText) !== undefined)
-			? ['async']
-			: [])
-	];
+	const flags = keywordItems(node_async, 'async', 73).some((item0: any) => valueText(item0, fixedText) !== undefined)
+		? ['async']
+		: [];
 	const structure0 = {
 		$path: 'declaration.function',
 		...(flags.length === 0 ? {} : { $flags: flags }),
@@ -10301,11 +10140,9 @@ const declaration_member_constructor$317 = (
 	const statements_seated = route4(node);
 	const erredHere = takeErred();
 	const node_async = node.async();
-	const flags = [
-		...(keywordItems(node_async, 'async', 73).some((item0: any) => valueText(item0, fixedText) !== undefined)
-			? ['async']
-			: [])
-	];
+	const flags = keywordItems(node_async, 'async', 73).some((item0: any) => valueText(item0, fixedText) !== undefined)
+		? ['async']
+		: [];
 	const structure0 = {
 		$path: 'declaration.member.constructor',
 		...(flags.length === 0 ? {} : { $flags: flags }),
@@ -10401,14 +10238,12 @@ const declaration_member_method_special$359 = (
 	const doc_seated = route24(node);
 	const erredHere = takeErred();
 	const node_name = node.name();
-	const unreadable = [
-		...(presentItems(node_name).some((item0: any): any => {
-			const text0 = valueText(item0, fixedText);
-			return text0 !== undefined && /^__(?<name>.*[^_]_?)$/u.test(text0);
-		})
-			? ['privateName']
-			: [])
-	];
+	const unreadable = presentItems(node_name).some((item0: any): any => {
+		const text0 = valueText(item0, fixedText);
+		return text0 !== undefined && /^__(?<name>.*[^_]_?)$/u.test(text0);
+	})
+		? ['privateName']
+		: [];
 	if (unreadable.length > 0) return kept(node, { reason: 'flags', flags: unreadable }, carried);
 	const node_async = node.async();
 	const flags = [
@@ -11134,9 +10969,9 @@ const element_resource$169 = (
 	const value_f1 =
 		value_c1 !== undefined &&
 		(Array.isArray(value_c1) || (typeof value_c1 === 'number' ? true : isNode(value_c1) && kinds8(value_c1.$type)));
-	const value_has1 = (value_c0 !== undefined && target_has0) || (value_c1 !== undefined && true);
+	const value_has1 = (value_c0 !== undefined && target_has0) || value_c1 !== undefined;
 	const target_has1 = target_c0 !== undefined && value_has0;
-	const value_has2 = (value_c0 !== undefined && target_has1) || (value_c1 !== undefined && true);
+	const value_has2 = (value_c0 !== undefined && target_has1) || value_c1 !== undefined;
 	const target_has2 = target_c0 !== undefined && value_has1;
 	const value_value =
 		value_c0 !== undefined && value_f0 && target_has2
@@ -12422,12 +12257,11 @@ const expression_collection_tuple_bare$266 = (
 	const elements_seated = route81(node);
 	const erredHere = takeErred();
 	const node_elements = node.elements();
-	const flags = [
-		...([node].some((item0: any) => delimitersOf(item0).some((flag0: any) => (flag0 & 2) !== 0)) &&
+	const flags =
+		[node].some((item0: any) => delimitersOf(item0).some((flag0: any) => (flag0 & 2) !== 0)) &&
 		presentItems(node_elements).length >= 2
 			? ['trailingComma']
-			: [])
-	];
+			: [];
 	const structure0 = {
 		$path: 'expression.collection.tuple.bare',
 		...(flags.length === 0 ? {} : { $flags: flags }),
@@ -12449,12 +12283,11 @@ const expression_collection_tuple_bare$306 = (
 	const elements_seated = route82(node);
 	const erredHere = takeErred();
 	const node_elements = node.elements();
-	const flags = [
-		...([node].some((item0: any) => delimitersOf(item0).some((flag0: any) => (flag0 & 2) !== 0)) &&
+	const flags =
+		[node].some((item0: any) => delimitersOf(item0).some((flag0: any) => (flag0 & 2) !== 0)) &&
 		presentItems(node_elements).length >= 2
 			? ['trailingComma']
-			: [])
-	];
+			: [];
 	const structure0 = {
 		$path: 'expression.collection.tuple.bare',
 		...(flags.length === 0 ? {} : { $flags: flags }),
@@ -12476,12 +12309,11 @@ const expression_collection_tuple_bare$186 = (
 	const elements_seated = route83(node);
 	const erredHere = takeErred();
 	const node_elements = node.elements();
-	const flags = [
-		...([node].some((item0: any) => delimitersOf(item0).some((flag0: any) => (flag0 & 2) !== 0)) &&
+	const flags =
+		[node].some((item0: any) => delimitersOf(item0).some((flag0: any) => (flag0 & 2) !== 0)) &&
 		presentItems(node_elements).length >= 2
 			? ['trailingComma']
-			: [])
-	];
+			: [];
 	const structure0 = {
 		$path: 'expression.collection.tuple.bare',
 		...(flags.length === 0 ? {} : { $flags: flags }),
@@ -12503,12 +12335,11 @@ const expression_collection_tuple_bare$272 = (
 	const elements_seated = route84(node);
 	const erredHere = takeErred();
 	const node_elements = node.elements();
-	const flags = [
-		...([node].some((item0: any) => delimitersOf(item0).some((flag0: any) => (flag0 & 2) !== 0)) &&
+	const flags =
+		[node].some((item0: any) => delimitersOf(item0).some((flag0: any) => (flag0 & 2) !== 0)) &&
 		presentItems(node_elements).length >= 2
 			? ['trailingComma']
-			: [])
-	];
+			: [];
 	const structure0 = {
 		$path: 'expression.collection.tuple.bare',
 		...(flags.length === 0 ? {} : { $flags: flags }),
@@ -12639,11 +12470,9 @@ const expression_interpolation$255 = (
 	const formatSpecifier_seated = route98(node);
 	const erredHere = takeErred();
 	const node_debug = node.debug();
-	const unreadable = [
-		...(keywordItems(node_debug, '=', 40).some((item0: any) => valueText(item0, fixedText) !== undefined)
-			? ['debug']
-			: [])
-	];
+	const unreadable = keywordItems(node_debug, '=', 40).some((item0: any) => valueText(item0, fixedText) !== undefined)
+		? ['debug']
+		: [];
 	if (unreadable.length > 0) return kept(node, { reason: 'flags', flags: unreadable }, carried);
 	const structure0 = {
 		$path: 'expression.interpolation',
@@ -12671,11 +12500,9 @@ const expression_interpolation$358 = (
 	const formatSpecifier_seated = route101(node);
 	const erredHere = takeErred();
 	const node_debug = node.debug();
-	const unreadable = [
-		...(keywordItems(node_debug, '=', 40).some((item0: any) => valueText(item0, fixedText) !== undefined)
-			? ['debug']
-			: [])
-	];
+	const unreadable = keywordItems(node_debug, '=', 40).some((item0: any) => valueText(item0, fixedText) !== undefined)
+		? ['debug']
+		: [];
 	if (unreadable.length > 0) return kept(node, { reason: 'flags', flags: unreadable }, carried);
 	const structure0 = {
 		$path: 'expression.interpolation',
@@ -12738,7 +12565,7 @@ const expression_lambda$219 = (
 	const parameters_f0 =
 		parameters_c0 !== undefined &&
 		(Array.isArray(parameters_c0) ||
-			(typeof parameters_c0 === 'number' ? false : isNode(parameters_c0) && false) ||
+			(typeof parameters_c0 === 'number' ? false : false) ||
 			(isNode(parameters_c0) &&
 				(((fit82: any, fit82_at: any) =>
 					(fit82 !== undefined &&
@@ -12750,22 +12577,13 @@ const expression_lambda$219 = (
 										fit83 !== null &&
 										(Array.isArray(fit83) ||
 											(typeof fit83 === 'number' ? true : isNode(fit83) && kinds13(fit83.$type)))) ||
-									(!(fit83 !== undefined && fit83 !== null) && (true || kinds3(fit83_at.$type))))(
-									read_items(fit82),
-									fit82
-								)))) ||
-					(!(fit82 !== undefined && fit82 !== null) && (true || fit82_at.$type === 172)))(
-					read_parametersElements(parameters_c0),
-					parameters_c0
-				) ||
+									!(fit83 !== undefined && fit83 !== null))(read_items(fit82), fit82)))) ||
+					!(fit82 !== undefined && fit82 !== null))(read_parametersElements(parameters_c0), parameters_c0) ||
 					((fit84: any, fit84_at: any) =>
 						(fit84 !== undefined &&
 							fit84 !== null &&
 							(Array.isArray(fit84) || (typeof fit84 === 'number' ? true : isNode(fit84) && kinds13(fit84.$type)))) ||
-						(!(fit84 !== undefined && fit84 !== null) && (true || kinds3(fit84_at.$type))))(
-						read_items(parameters_c0),
-						parameters_c0
-					))));
+						!(fit84 !== undefined && fit84 !== null))(read_items(parameters_c0), parameters_c0))));
 	const body_f0 =
 		body_c0 !== undefined &&
 		(Array.isArray(body_c0) || (typeof body_c0 === 'number' ? true : isNode(body_c0) && kinds8(body_c0.$type)));
@@ -12785,7 +12603,7 @@ const expression_lambda$219 = (
 	const parameters_f1 =
 		parameters_c1 !== undefined &&
 		(Array.isArray(parameters_c1) ||
-			(typeof parameters_c1 === 'number' ? false : isNode(parameters_c1) && false) ||
+			(typeof parameters_c1 === 'number' ? false : false) ||
 			(isNode(parameters_c1) &&
 				(((fit85: any, fit85_at: any) =>
 					(fit85 !== undefined &&
@@ -12797,22 +12615,13 @@ const expression_lambda$219 = (
 										fit86 !== null &&
 										(Array.isArray(fit86) ||
 											(typeof fit86 === 'number' ? true : isNode(fit86) && kinds13(fit86.$type)))) ||
-									(!(fit86 !== undefined && fit86 !== null) && (true || kinds3(fit86_at.$type))))(
-									read_items(fit85),
-									fit85
-								)))) ||
-					(!(fit85 !== undefined && fit85 !== null) && (true || fit85_at.$type === 172)))(
-					read_parametersElements(parameters_c1),
-					parameters_c1
-				) ||
+									!(fit86 !== undefined && fit86 !== null))(read_items(fit85), fit85)))) ||
+					!(fit85 !== undefined && fit85 !== null))(read_parametersElements(parameters_c1), parameters_c1) ||
 					((fit87: any, fit87_at: any) =>
 						(fit87 !== undefined &&
 							fit87 !== null &&
 							(Array.isArray(fit87) || (typeof fit87 === 'number' ? true : isNode(fit87) && kinds13(fit87.$type)))) ||
-						(!(fit87 !== undefined && fit87 !== null) && (true || kinds3(fit87_at.$type))))(
-						read_items(parameters_c1),
-						parameters_c1
-					))));
+						!(fit87 !== undefined && fit87 !== null))(read_items(parameters_c1), parameters_c1))));
 	const body_f1 =
 		body_c1 !== undefined &&
 		(Array.isArray(body_c1) || (typeof body_c1 === 'number' ? true : isNode(body_c1) && kinds14(body_c1.$type)));
@@ -12909,14 +12718,12 @@ const expression_member$226 = (
 	const property_seated = route106(node);
 	const erredHere = takeErred();
 	const node_property = node.property();
-	const flags = [
-		...(presentItems(node_property).some((item0: any): any => {
-			const text0 = valueText(item0, fixedText);
-			return text0 !== undefined && /^__(?<property>.*[^_]_?)$/u.test(text0);
-		})
-			? ['privateName']
-			: [])
-	];
+	const flags = presentItems(node_property).some((item0: any): any => {
+		const text0 = valueText(item0, fixedText);
+		return text0 !== undefined && /^__(?<property>.*[^_]_?)$/u.test(text0);
+	})
+		? ['privateName']
+		: [];
 	const structure0 = {
 		$path: 'expression.member',
 		...(flags.length === 0 ? {} : { $flags: flags }),
@@ -14216,11 +14023,9 @@ const pattern_complex_add$197 = (
 	const imaginary_seated = route128(node);
 	const erredHere = takeErred();
 	const node_sign = node.sign();
-	const flags = [
-		...(keywordItems(node_sign, '-', 49).some((item0: any) => valueText(item0, fixedText) !== undefined)
-			? ['sign']
-			: [])
-	];
+	const flags = keywordItems(node_sign, '-', 49).some((item0: any) => valueText(item0, fixedText) !== undefined)
+		? ['sign']
+		: [];
 	const structure0 = {
 		$path: 'pattern.complex.add',
 		...(flags.length === 0 ? {} : { $flags: flags }),
@@ -14250,11 +14055,9 @@ const pattern_complex_subtract$197 = (
 	const imaginary_seated = route128(node);
 	const erredHere = takeErred();
 	const node_sign = node.sign();
-	const flags = [
-		...(keywordItems(node_sign, '-', 49).some((item0: any) => valueText(item0, fixedText) !== undefined)
-			? ['sign']
-			: [])
-	];
+	const flags = keywordItems(node_sign, '-', 49).some((item0: any) => valueText(item0, fixedText) !== undefined)
+		? ['sign']
+		: [];
 	const structure0 = {
 		$path: 'pattern.complex.subtract',
 		...(flags.length === 0 ? {} : { $flags: flags }),
@@ -14622,7 +14425,7 @@ const pattern_tuple_bare$223 = (
 	const elements_f1 =
 		elements_c1 !== undefined &&
 		(Array.isArray(elements_c1) ||
-			(typeof elements_c1 === 'number' ? false : isNode(elements_c1) && false) ||
+			(typeof elements_c1 === 'number' ? false : false) ||
 			(typeof elements_c1 === 'number'
 				? true
 				: isNode(elements_c1) && (elements_c1.$type === 190 || elements_c1.$type === 194)) ||
@@ -14639,11 +14442,11 @@ const pattern_tuple_bare$223 = (
 										fit89 !== null &&
 										(Array.isArray(fit89) ||
 											(typeof fit89 === 'number' ? true : isNode(fit89) && kinds20(fit89.$type)))) ||
-									(!(fit89 !== undefined && fit89 !== null) && (false || kinds0(fit89_at.$type))))(
+									(!(fit89 !== undefined && fit89 !== null) && kinds0(fit89_at.$type)))(
 									read_content(fit88),
 									fit88
 								)))) ||
-					(!(fit88 !== undefined && fit88 !== null) && (false || kinds0(fit88_at.$type))))(
+					(!(fit88 !== undefined && fit88 !== null) && kinds0(fit88_at.$type)))(
 					read_content(elements_c1),
 					elements_c1
 				)));
@@ -14669,12 +14472,11 @@ const pattern_tuple_bare$223 = (
 					: elements_c1 !== undefined
 						? elements_s1
 						: undefined;
-	const flags = [
-		...([node].some((item0: any) => delimitersOf(item0).some((flag0: any) => (flag0 & 2) !== 0)) &&
+	const flags =
+		[node].some((item0: any) => delimitersOf(item0).some((flag0: any) => (flag0 & 2) !== 0)) &&
 		presentItems(node_elements).length >= 2
 			? ['trailingComma']
-			: [])
-	];
+			: [];
 	const structure0 = {
 		$path: 'pattern.tuple.bare',
 		...(flags.length === 0 ? {} : { $flags: flags }),
@@ -14696,12 +14498,11 @@ const pattern_tuple_bare$281 = (
 	const elements_seated = route143(node);
 	const erredHere = takeErred();
 	const node_elements = node.elements();
-	const flags = [
-		...([node].some((item0: any) => delimitersOf(item0).some((flag0: any) => (flag0 & 2) !== 0)) &&
+	const flags =
+		[node].some((item0: any) => delimitersOf(item0).some((flag0: any) => (flag0 & 2) !== 0)) &&
 		presentItems(node_elements).length >= 2
 			? ['trailingComma']
-			: [])
-	];
+			: [];
 	const structure0 = {
 		$path: 'pattern.tuple.bare',
 		...(flags.length === 0 ? {} : { $flags: flags }),
@@ -15036,11 +14837,9 @@ const statement_loop_for_each$162 = (
 	const alternative_seated = route164(node);
 	const erredHere = takeErred();
 	const node_async = node.async();
-	const flags = [
-		...(keywordItems(node_async, 'async', 73).some((item0: any) => valueText(item0, fixedText) !== undefined)
-			? ['async']
-			: [])
-	];
+	const flags = keywordItems(node_async, 'async', 73).some((item0: any) => valueText(item0, fixedText) !== undefined)
+		? ['async']
+		: [];
 	const structure0 = {
 		$path: 'statement.loop.for_each',
 		...(flags.length === 0 ? {} : { $flags: flags }),
@@ -15130,13 +14929,11 @@ const statement_print$289 = (
 	const arguments_seated = route170(node);
 	const erredHere = takeErred();
 	const node_arguments = storedRead(node, nativeSlots[289]!.arguments!, 'arguments', '_arguments');
-	const flags = [
-		...(presentItems(node_arguments)
-			.filter(isNode)
-			.some((child0: any) => [child0].some((item1: any) => delimitersOf(item1).some((flag1: any) => (flag1 & 2) !== 0)))
-			? ['trailingComma']
-			: [])
-	];
+	const flags = presentItems(node_arguments)
+		.filter(isNode)
+		.some((child0: any) => [child0].some((item1: any) => delimitersOf(item1).some((flag1: any) => (flag1 & 2) !== 0)))
+		? ['trailingComma']
+		: [];
 	const structure0 = {
 		$path: 'statement.print',
 		...(flags.length === 0 ? {} : { $flags: flags }),
@@ -15159,13 +14956,11 @@ const statement_print$288 = (
 	const destination_seated = route172(node);
 	const erredHere = takeErred();
 	const node_arguments = storedRead(node, nativeSlots[288]!.arguments!, 'arguments', '_arguments');
-	const flags = [
-		...(presentItems(node_arguments)
-			.filter(isNode)
-			.some((child0: any) => [child0].some((item1: any) => delimitersOf(item1).some((flag1: any) => (flag1 & 2) !== 0)))
-			? ['trailingComma']
-			: [])
-	];
+	const flags = presentItems(node_arguments)
+		.filter(isNode)
+		.some((child0: any) => [child0].some((item1: any) => delimitersOf(item1).some((flag1: any) => (flag1 & 2) !== 0)))
+		? ['trailingComma']
+		: [];
 	const structure0 = {
 		$path: 'statement.print',
 		...(flags.length === 0 ? {} : { $flags: flags }),
@@ -15189,11 +14984,9 @@ const statement_resource$167 = (
 	const statements_seated = route174(node);
 	const erredHere = takeErred();
 	const node_async = node.async();
-	const flags = [
-		...(keywordItems(node_async, 'async', 73).some((item0: any) => valueText(item0, fixedText) !== undefined)
-			? ['async']
-			: [])
-	];
+	const flags = keywordItems(node_async, 'async', 73).some((item0: any) => valueText(item0, fixedText) !== undefined)
+		? ['async']
+		: [];
 	const structure0 = {
 		$path: 'statement.resource',
 		...(flags.length === 0 ? {} : { $flags: flags }),
@@ -19419,7 +19212,7 @@ const unwrap188_1_0 = (value: any): any => {
 	return undefined;
 };
 const unwrap188_1 = (value: any): any => {
-	if (typeof value === 'number' ? false : isNode(value) && false) return null;
+	if (typeof value === 'number' ? false : false) return null;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'content');
 	if (items0.length > 0 && !kinds0(value.$type)) return undefined;
@@ -19493,7 +19286,7 @@ const unwrap189_1_0 = (value: any): any => {
 	return undefined;
 };
 const unwrap189_1 = (value: any): any => {
-	if (typeof value === 'number' ? false : isNode(value) && false) return null;
+	if (typeof value === 'number' ? false : false) return null;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'content');
 	if (items0.length > 0 && !kinds0(value.$type)) return undefined;
@@ -19786,7 +19579,7 @@ const unwrap231_1_0 = (value: any): any => {
 	return undefined;
 };
 const unwrap231_1 = (value: any): any => {
-	if (typeof value === 'number' ? false : isNode(value) && false) return null;
+	if (typeof value === 'number' ? false : false) return null;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'content');
 	if (items0.length > 0 && !kinds0(value.$type)) return undefined;

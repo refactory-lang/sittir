@@ -18225,11 +18225,11 @@ const pathOf332 = (node: any): any => {
 	const node_rawStringLiteralStart = node.rawStringLiteralStart();
 	const held0 = presentItems(node_rawStringLiteralStart).some((item0: any): any => {
 		const text0 = valueText(item0, fixedText);
-		return text0 !== undefined && /^br/u.test(text0);
+		return text0 !== undefined && text0.startsWith('br');
 	});
 	const held1 = presentItems(node_rawStringLiteralStart).some((item0: any): any => {
 		const text0 = valueText(item0, fixedText);
-		return text0 !== undefined && /^cr/u.test(text0);
+		return text0 !== undefined && text0.startsWith('cr');
 	});
 	const held2 = true;
 	if (held0) return 'literal.string.bytes.raw';
@@ -20934,7 +20934,7 @@ const attribute$192 = (
 	const path_seated = route2(node);
 	const input_seated = route3(node);
 	const erredHere = takeErred();
-	const flags = [...(extra ?? [])];
+	const flags = extra ?? [];
 	const structure0 = {
 		$path: 'attribute',
 		...(flags.length === 0 ? {} : { $flags: flags }),
@@ -21748,11 +21748,9 @@ const declaration_extension$378 = (
 	const whereClause_seated = route30(node);
 	const erredHere = takeErred();
 	const node_unsafe = node.unsafe();
-	const flags = [
-		...(keywordItems(node_unsafe, 'unsafe', 112).some((item0: any) => valueText(item0, fixedText) !== undefined)
-			? ['unsafe']
-			: [])
-	];
+	const flags = keywordItems(node_unsafe, 'unsafe', 112).some((item0: any) => valueText(item0, fixedText) !== undefined)
+		? ['unsafe']
+		: [];
 	const structure0 = {
 		$path: 'declaration.extension',
 		...(flags.length === 0 ? {} : { $flags: flags }),
@@ -21783,11 +21781,9 @@ const declaration_extension$377 = (
 	const members_seated = route35(node);
 	const erredHere = takeErred();
 	const node_unsafe = node.unsafe();
-	const flags = [
-		...(keywordItems(node_unsafe, 'unsafe', 112).some((item0: any) => valueText(item0, fixedText) !== undefined)
-			? ['unsafe']
-			: [])
-	];
+	const flags = keywordItems(node_unsafe, 'unsafe', 112).some((item0: any) => valueText(item0, fixedText) !== undefined)
+		? ['unsafe']
+		: [];
 	const structure0 = {
 		$path: 'declaration.extension',
 		...(flags.length === 0 ? {} : { $flags: flags }),
@@ -21820,11 +21816,9 @@ const declaration_extension_conformance$377 = (
 	const implements_seated = route37(node);
 	const erredHere = takeErred();
 	const node_unsafe = node.unsafe();
-	const flags = [
-		...(keywordItems(node_unsafe, 'unsafe', 112).some((item0: any) => valueText(item0, fixedText) !== undefined)
-			? ['unsafe']
-			: [])
-	];
+	const flags = keywordItems(node_unsafe, 'unsafe', 112).some((item0: any) => valueText(item0, fixedText) !== undefined)
+		? ['unsafe']
+		: [];
 	const structure0 = {
 		$path: 'declaration.extension.conformance',
 		...(flags.length === 0 ? {} : { $flags: flags }),
@@ -21906,30 +21900,30 @@ const declaration_function$208 = (
 	const parameters_f0 =
 		parameters_c0 !== undefined &&
 		(Array.isArray(parameters_c0) ||
-			(typeof parameters_c0 === 'number' ? false : isNode(parameters_c0) && false) ||
+			(typeof parameters_c0 === 'number' ? false : false) ||
 			(isNode(parameters_c0) &&
 				((fit0: any, fit0_at: any) =>
 					(fit0 !== undefined &&
 						fit0 !== null &&
 						(Array.isArray(fit0) || (typeof fit0 === 'number' ? true : isNode(fit0) && kinds7(fit0.$type)))) ||
-					(!(fit0 !== undefined && fit0 !== null) && (false || kinds6(fit0_at.$type))))(
+					(!(fit0 !== undefined && fit0 !== null) && kinds6(fit0_at.$type)))(
 					read_content(parameters_c0),
 					parameters_c0
 				)));
 	const parameters_f1 =
 		parameters_c1 !== undefined &&
 		(Array.isArray(parameters_c1) ||
-			(typeof parameters_c1 === 'number' ? false : isNode(parameters_c1) && false) ||
+			(typeof parameters_c1 === 'number' ? false : false) ||
 			(isNode(parameters_c1) &&
 				((fit1: any, fit1_at: any) =>
 					(fit1 !== undefined &&
 						fit1 !== null &&
 						(Array.isArray(fit1) || (typeof fit1 === 'number' ? true : isNode(fit1) && kinds7(fit1.$type)))) ||
-					(!(fit1 !== undefined && fit1 !== null) && (false || kinds6(fit1_at.$type))))(
+					(!(fit1 !== undefined && fit1 !== null) && kinds6(fit1_at.$type)))(
 					read_content(parameters_c1),
 					parameters_c1
 				)));
-	const parameters_has1 = (parameters_c0 !== undefined && receiver_has0) || (parameters_c1 !== undefined && true);
+	const parameters_has1 = (parameters_c0 !== undefined && receiver_has0) || parameters_c1 !== undefined;
 	const extern_value = extern_c0 !== undefined ? extern_c0 : undefined;
 	const name_value = name_c0 !== undefined ? name_c0 : undefined;
 	const typeParameters_value = typeParameters_c0 !== undefined ? typeParameters_c0 : undefined;
@@ -22144,30 +22138,30 @@ const declaration_function_private$208 = (
 	const parameters_f0 =
 		parameters_c0 !== undefined &&
 		(Array.isArray(parameters_c0) ||
-			(typeof parameters_c0 === 'number' ? false : isNode(parameters_c0) && false) ||
+			(typeof parameters_c0 === 'number' ? false : false) ||
 			(isNode(parameters_c0) &&
 				((fit2: any, fit2_at: any) =>
 					(fit2 !== undefined &&
 						fit2 !== null &&
 						(Array.isArray(fit2) || (typeof fit2 === 'number' ? true : isNode(fit2) && kinds7(fit2.$type)))) ||
-					(!(fit2 !== undefined && fit2 !== null) && (false || kinds6(fit2_at.$type))))(
+					(!(fit2 !== undefined && fit2 !== null) && kinds6(fit2_at.$type)))(
 					read_content(parameters_c0),
 					parameters_c0
 				)));
 	const parameters_f1 =
 		parameters_c1 !== undefined &&
 		(Array.isArray(parameters_c1) ||
-			(typeof parameters_c1 === 'number' ? false : isNode(parameters_c1) && false) ||
+			(typeof parameters_c1 === 'number' ? false : false) ||
 			(isNode(parameters_c1) &&
 				((fit3: any, fit3_at: any) =>
 					(fit3 !== undefined &&
 						fit3 !== null &&
 						(Array.isArray(fit3) || (typeof fit3 === 'number' ? true : isNode(fit3) && kinds7(fit3.$type)))) ||
-					(!(fit3 !== undefined && fit3 !== null) && (false || kinds6(fit3_at.$type))))(
+					(!(fit3 !== undefined && fit3 !== null) && kinds6(fit3_at.$type)))(
 					read_content(parameters_c1),
 					parameters_c1
 				)));
-	const parameters_has1 = (parameters_c0 !== undefined && receiver_has0) || (parameters_c1 !== undefined && true);
+	const parameters_has1 = (parameters_c0 !== undefined && receiver_has0) || parameters_c1 !== undefined;
 	const extern_value = extern_c0 !== undefined ? extern_c0 : undefined;
 	const name_value = name_c0 !== undefined ? name_c0 : undefined;
 	const typeParameters_value = typeParameters_c0 !== undefined ? typeParameters_c0 : undefined;
@@ -22355,30 +22349,30 @@ const declaration_function_public$208 = (
 	const parameters_f0 =
 		parameters_c0 !== undefined &&
 		(Array.isArray(parameters_c0) ||
-			(typeof parameters_c0 === 'number' ? false : isNode(parameters_c0) && false) ||
+			(typeof parameters_c0 === 'number' ? false : false) ||
 			(isNode(parameters_c0) &&
 				((fit4: any, fit4_at: any) =>
 					(fit4 !== undefined &&
 						fit4 !== null &&
 						(Array.isArray(fit4) || (typeof fit4 === 'number' ? true : isNode(fit4) && kinds7(fit4.$type)))) ||
-					(!(fit4 !== undefined && fit4 !== null) && (false || kinds6(fit4_at.$type))))(
+					(!(fit4 !== undefined && fit4 !== null) && kinds6(fit4_at.$type)))(
 					read_content(parameters_c0),
 					parameters_c0
 				)));
 	const parameters_f1 =
 		parameters_c1 !== undefined &&
 		(Array.isArray(parameters_c1) ||
-			(typeof parameters_c1 === 'number' ? false : isNode(parameters_c1) && false) ||
+			(typeof parameters_c1 === 'number' ? false : false) ||
 			(isNode(parameters_c1) &&
 				((fit5: any, fit5_at: any) =>
 					(fit5 !== undefined &&
 						fit5 !== null &&
 						(Array.isArray(fit5) || (typeof fit5 === 'number' ? true : isNode(fit5) && kinds7(fit5.$type)))) ||
-					(!(fit5 !== undefined && fit5 !== null) && (false || kinds6(fit5_at.$type))))(
+					(!(fit5 !== undefined && fit5 !== null) && kinds6(fit5_at.$type)))(
 					read_content(parameters_c1),
 					parameters_c1
 				)));
-	const parameters_has1 = (parameters_c0 !== undefined && receiver_has0) || (parameters_c1 !== undefined && true);
+	const parameters_has1 = (parameters_c0 !== undefined && receiver_has0) || parameters_c1 !== undefined;
 	const extern_value = extern_c0 !== undefined ? extern_c0 : undefined;
 	const name_value = name_c0 !== undefined ? name_c0 : undefined;
 	const typeParameters_value = typeParameters_c0 !== undefined ? typeParameters_c0 : undefined;
@@ -22586,30 +22580,30 @@ const declaration_function_public_internal$208 = (
 	const parameters_f0 =
 		parameters_c0 !== undefined &&
 		(Array.isArray(parameters_c0) ||
-			(typeof parameters_c0 === 'number' ? false : isNode(parameters_c0) && false) ||
+			(typeof parameters_c0 === 'number' ? false : false) ||
 			(isNode(parameters_c0) &&
 				((fit6: any, fit6_at: any) =>
 					(fit6 !== undefined &&
 						fit6 !== null &&
 						(Array.isArray(fit6) || (typeof fit6 === 'number' ? true : isNode(fit6) && kinds7(fit6.$type)))) ||
-					(!(fit6 !== undefined && fit6 !== null) && (false || kinds6(fit6_at.$type))))(
+					(!(fit6 !== undefined && fit6 !== null) && kinds6(fit6_at.$type)))(
 					read_content(parameters_c0),
 					parameters_c0
 				)));
 	const parameters_f1 =
 		parameters_c1 !== undefined &&
 		(Array.isArray(parameters_c1) ||
-			(typeof parameters_c1 === 'number' ? false : isNode(parameters_c1) && false) ||
+			(typeof parameters_c1 === 'number' ? false : false) ||
 			(isNode(parameters_c1) &&
 				((fit7: any, fit7_at: any) =>
 					(fit7 !== undefined &&
 						fit7 !== null &&
 						(Array.isArray(fit7) || (typeof fit7 === 'number' ? true : isNode(fit7) && kinds7(fit7.$type)))) ||
-					(!(fit7 !== undefined && fit7 !== null) && (false || kinds6(fit7_at.$type))))(
+					(!(fit7 !== undefined && fit7 !== null) && kinds6(fit7_at.$type)))(
 					read_content(parameters_c1),
 					parameters_c1
 				)));
-	const parameters_has1 = (parameters_c0 !== undefined && receiver_has0) || (parameters_c1 !== undefined && true);
+	const parameters_has1 = (parameters_c0 !== undefined && receiver_has0) || parameters_c1 !== undefined;
 	const extern_value = extern_c0 !== undefined ? extern_c0 : undefined;
 	const name_value = name_c0 !== undefined ? name_c0 : undefined;
 	const typeParameters_value = typeParameters_c0 !== undefined ? typeParameters_c0 : undefined;
@@ -22817,30 +22811,30 @@ const declaration_function_public_parent$208 = (
 	const parameters_f0 =
 		parameters_c0 !== undefined &&
 		(Array.isArray(parameters_c0) ||
-			(typeof parameters_c0 === 'number' ? false : isNode(parameters_c0) && false) ||
+			(typeof parameters_c0 === 'number' ? false : false) ||
 			(isNode(parameters_c0) &&
 				((fit8: any, fit8_at: any) =>
 					(fit8 !== undefined &&
 						fit8 !== null &&
 						(Array.isArray(fit8) || (typeof fit8 === 'number' ? true : isNode(fit8) && kinds7(fit8.$type)))) ||
-					(!(fit8 !== undefined && fit8 !== null) && (false || kinds6(fit8_at.$type))))(
+					(!(fit8 !== undefined && fit8 !== null) && kinds6(fit8_at.$type)))(
 					read_content(parameters_c0),
 					parameters_c0
 				)));
 	const parameters_f1 =
 		parameters_c1 !== undefined &&
 		(Array.isArray(parameters_c1) ||
-			(typeof parameters_c1 === 'number' ? false : isNode(parameters_c1) && false) ||
+			(typeof parameters_c1 === 'number' ? false : false) ||
 			(isNode(parameters_c1) &&
 				((fit9: any, fit9_at: any) =>
 					(fit9 !== undefined &&
 						fit9 !== null &&
 						(Array.isArray(fit9) || (typeof fit9 === 'number' ? true : isNode(fit9) && kinds7(fit9.$type)))) ||
-					(!(fit9 !== undefined && fit9 !== null) && (false || kinds6(fit9_at.$type))))(
+					(!(fit9 !== undefined && fit9 !== null) && kinds6(fit9_at.$type)))(
 					read_content(parameters_c1),
 					parameters_c1
 				)));
-	const parameters_has1 = (parameters_c0 !== undefined && receiver_has0) || (parameters_c1 !== undefined && true);
+	const parameters_has1 = (parameters_c0 !== undefined && receiver_has0) || parameters_c1 !== undefined;
 	const extern_value = extern_c0 !== undefined ? extern_c0 : undefined;
 	const name_value = name_c0 !== undefined ? name_c0 : undefined;
 	const typeParameters_value = typeParameters_c0 !== undefined ? typeParameters_c0 : undefined;
@@ -23050,30 +23044,30 @@ const declaration_function_public_restricted$208 = (
 	const parameters_f0 =
 		parameters_c0 !== undefined &&
 		(Array.isArray(parameters_c0) ||
-			(typeof parameters_c0 === 'number' ? false : isNode(parameters_c0) && false) ||
+			(typeof parameters_c0 === 'number' ? false : false) ||
 			(isNode(parameters_c0) &&
 				((fit10: any, fit10_at: any) =>
 					(fit10 !== undefined &&
 						fit10 !== null &&
 						(Array.isArray(fit10) || (typeof fit10 === 'number' ? true : isNode(fit10) && kinds7(fit10.$type)))) ||
-					(!(fit10 !== undefined && fit10 !== null) && (false || kinds6(fit10_at.$type))))(
+					(!(fit10 !== undefined && fit10 !== null) && kinds6(fit10_at.$type)))(
 					read_content(parameters_c0),
 					parameters_c0
 				)));
 	const parameters_f1 =
 		parameters_c1 !== undefined &&
 		(Array.isArray(parameters_c1) ||
-			(typeof parameters_c1 === 'number' ? false : isNode(parameters_c1) && false) ||
+			(typeof parameters_c1 === 'number' ? false : false) ||
 			(isNode(parameters_c1) &&
 				((fit11: any, fit11_at: any) =>
 					(fit11 !== undefined &&
 						fit11 !== null &&
 						(Array.isArray(fit11) || (typeof fit11 === 'number' ? true : isNode(fit11) && kinds7(fit11.$type)))) ||
-					(!(fit11 !== undefined && fit11 !== null) && (false || kinds6(fit11_at.$type))))(
+					(!(fit11 !== undefined && fit11 !== null) && kinds6(fit11_at.$type)))(
 					read_content(parameters_c1),
 					parameters_c1
 				)));
-	const parameters_has1 = (parameters_c0 !== undefined && receiver_has0) || (parameters_c1 !== undefined && true);
+	const parameters_has1 = (parameters_c0 !== undefined && receiver_has0) || parameters_c1 !== undefined;
 	const extern_value = extern_c0 !== undefined ? extern_c0 : undefined;
 	const name_value = name_c0 !== undefined ? name_c0 : undefined;
 	const typeParameters_value = typeParameters_c0 !== undefined ? typeParameters_c0 : undefined;
@@ -23259,30 +23253,30 @@ const declaration_function_signature$209 = (
 	const parameters_f0 =
 		parameters_c0 !== undefined &&
 		(Array.isArray(parameters_c0) ||
-			(typeof parameters_c0 === 'number' ? false : isNode(parameters_c0) && false) ||
+			(typeof parameters_c0 === 'number' ? false : false) ||
 			(isNode(parameters_c0) &&
 				((fit12: any, fit12_at: any) =>
 					(fit12 !== undefined &&
 						fit12 !== null &&
 						(Array.isArray(fit12) || (typeof fit12 === 'number' ? true : isNode(fit12) && kinds7(fit12.$type)))) ||
-					(!(fit12 !== undefined && fit12 !== null) && (false || kinds6(fit12_at.$type))))(
+					(!(fit12 !== undefined && fit12 !== null) && kinds6(fit12_at.$type)))(
 					read_content(parameters_c0),
 					parameters_c0
 				)));
 	const parameters_f1 =
 		parameters_c1 !== undefined &&
 		(Array.isArray(parameters_c1) ||
-			(typeof parameters_c1 === 'number' ? false : isNode(parameters_c1) && false) ||
+			(typeof parameters_c1 === 'number' ? false : false) ||
 			(isNode(parameters_c1) &&
 				((fit13: any, fit13_at: any) =>
 					(fit13 !== undefined &&
 						fit13 !== null &&
 						(Array.isArray(fit13) || (typeof fit13 === 'number' ? true : isNode(fit13) && kinds7(fit13.$type)))) ||
-					(!(fit13 !== undefined && fit13 !== null) && (false || kinds6(fit13_at.$type))))(
+					(!(fit13 !== undefined && fit13 !== null) && kinds6(fit13_at.$type)))(
 					read_content(parameters_c1),
 					parameters_c1
 				)));
-	const parameters_has1 = (parameters_c0 !== undefined && receiver_has0) || (parameters_c1 !== undefined && true);
+	const parameters_has1 = (parameters_c0 !== undefined && receiver_has0) || parameters_c1 !== undefined;
 	const extern_value = extern_c0 !== undefined ? extern_c0 : undefined;
 	const name_value = name_c0 !== undefined ? name_c0 : undefined;
 	const typeParameters_value = typeParameters_c0 !== undefined ? typeParameters_c0 : undefined;
@@ -23473,30 +23467,30 @@ const declaration_function_signature_private$209 = (
 	const parameters_f0 =
 		parameters_c0 !== undefined &&
 		(Array.isArray(parameters_c0) ||
-			(typeof parameters_c0 === 'number' ? false : isNode(parameters_c0) && false) ||
+			(typeof parameters_c0 === 'number' ? false : false) ||
 			(isNode(parameters_c0) &&
 				((fit14: any, fit14_at: any) =>
 					(fit14 !== undefined &&
 						fit14 !== null &&
 						(Array.isArray(fit14) || (typeof fit14 === 'number' ? true : isNode(fit14) && kinds7(fit14.$type)))) ||
-					(!(fit14 !== undefined && fit14 !== null) && (false || kinds6(fit14_at.$type))))(
+					(!(fit14 !== undefined && fit14 !== null) && kinds6(fit14_at.$type)))(
 					read_content(parameters_c0),
 					parameters_c0
 				)));
 	const parameters_f1 =
 		parameters_c1 !== undefined &&
 		(Array.isArray(parameters_c1) ||
-			(typeof parameters_c1 === 'number' ? false : isNode(parameters_c1) && false) ||
+			(typeof parameters_c1 === 'number' ? false : false) ||
 			(isNode(parameters_c1) &&
 				((fit15: any, fit15_at: any) =>
 					(fit15 !== undefined &&
 						fit15 !== null &&
 						(Array.isArray(fit15) || (typeof fit15 === 'number' ? true : isNode(fit15) && kinds7(fit15.$type)))) ||
-					(!(fit15 !== undefined && fit15 !== null) && (false || kinds6(fit15_at.$type))))(
+					(!(fit15 !== undefined && fit15 !== null) && kinds6(fit15_at.$type)))(
 					read_content(parameters_c1),
 					parameters_c1
 				)));
-	const parameters_has1 = (parameters_c0 !== undefined && receiver_has0) || (parameters_c1 !== undefined && true);
+	const parameters_has1 = (parameters_c0 !== undefined && receiver_has0) || parameters_c1 !== undefined;
 	const extern_value = extern_c0 !== undefined ? extern_c0 : undefined;
 	const name_value = name_c0 !== undefined ? name_c0 : undefined;
 	const typeParameters_value = typeParameters_c0 !== undefined ? typeParameters_c0 : undefined;
@@ -23660,30 +23654,30 @@ const declaration_function_signature_public$209 = (
 	const parameters_f0 =
 		parameters_c0 !== undefined &&
 		(Array.isArray(parameters_c0) ||
-			(typeof parameters_c0 === 'number' ? false : isNode(parameters_c0) && false) ||
+			(typeof parameters_c0 === 'number' ? false : false) ||
 			(isNode(parameters_c0) &&
 				((fit16: any, fit16_at: any) =>
 					(fit16 !== undefined &&
 						fit16 !== null &&
 						(Array.isArray(fit16) || (typeof fit16 === 'number' ? true : isNode(fit16) && kinds7(fit16.$type)))) ||
-					(!(fit16 !== undefined && fit16 !== null) && (false || kinds6(fit16_at.$type))))(
+					(!(fit16 !== undefined && fit16 !== null) && kinds6(fit16_at.$type)))(
 					read_content(parameters_c0),
 					parameters_c0
 				)));
 	const parameters_f1 =
 		parameters_c1 !== undefined &&
 		(Array.isArray(parameters_c1) ||
-			(typeof parameters_c1 === 'number' ? false : isNode(parameters_c1) && false) ||
+			(typeof parameters_c1 === 'number' ? false : false) ||
 			(isNode(parameters_c1) &&
 				((fit17: any, fit17_at: any) =>
 					(fit17 !== undefined &&
 						fit17 !== null &&
 						(Array.isArray(fit17) || (typeof fit17 === 'number' ? true : isNode(fit17) && kinds7(fit17.$type)))) ||
-					(!(fit17 !== undefined && fit17 !== null) && (false || kinds6(fit17_at.$type))))(
+					(!(fit17 !== undefined && fit17 !== null) && kinds6(fit17_at.$type)))(
 					read_content(parameters_c1),
 					parameters_c1
 				)));
-	const parameters_has1 = (parameters_c0 !== undefined && receiver_has0) || (parameters_c1 !== undefined && true);
+	const parameters_has1 = (parameters_c0 !== undefined && receiver_has0) || parameters_c1 !== undefined;
 	const extern_value = extern_c0 !== undefined ? extern_c0 : undefined;
 	const name_value = name_c0 !== undefined ? name_c0 : undefined;
 	const typeParameters_value = typeParameters_c0 !== undefined ? typeParameters_c0 : undefined;
@@ -23868,30 +23862,30 @@ const declaration_function_signature_public_internal$209 = (
 	const parameters_f0 =
 		parameters_c0 !== undefined &&
 		(Array.isArray(parameters_c0) ||
-			(typeof parameters_c0 === 'number' ? false : isNode(parameters_c0) && false) ||
+			(typeof parameters_c0 === 'number' ? false : false) ||
 			(isNode(parameters_c0) &&
 				((fit18: any, fit18_at: any) =>
 					(fit18 !== undefined &&
 						fit18 !== null &&
 						(Array.isArray(fit18) || (typeof fit18 === 'number' ? true : isNode(fit18) && kinds7(fit18.$type)))) ||
-					(!(fit18 !== undefined && fit18 !== null) && (false || kinds6(fit18_at.$type))))(
+					(!(fit18 !== undefined && fit18 !== null) && kinds6(fit18_at.$type)))(
 					read_content(parameters_c0),
 					parameters_c0
 				)));
 	const parameters_f1 =
 		parameters_c1 !== undefined &&
 		(Array.isArray(parameters_c1) ||
-			(typeof parameters_c1 === 'number' ? false : isNode(parameters_c1) && false) ||
+			(typeof parameters_c1 === 'number' ? false : false) ||
 			(isNode(parameters_c1) &&
 				((fit19: any, fit19_at: any) =>
 					(fit19 !== undefined &&
 						fit19 !== null &&
 						(Array.isArray(fit19) || (typeof fit19 === 'number' ? true : isNode(fit19) && kinds7(fit19.$type)))) ||
-					(!(fit19 !== undefined && fit19 !== null) && (false || kinds6(fit19_at.$type))))(
+					(!(fit19 !== undefined && fit19 !== null) && kinds6(fit19_at.$type)))(
 					read_content(parameters_c1),
 					parameters_c1
 				)));
-	const parameters_has1 = (parameters_c0 !== undefined && receiver_has0) || (parameters_c1 !== undefined && true);
+	const parameters_has1 = (parameters_c0 !== undefined && receiver_has0) || parameters_c1 !== undefined;
 	const extern_value = extern_c0 !== undefined ? extern_c0 : undefined;
 	const name_value = name_c0 !== undefined ? name_c0 : undefined;
 	const typeParameters_value = typeParameters_c0 !== undefined ? typeParameters_c0 : undefined;
@@ -24076,30 +24070,30 @@ const declaration_function_signature_public_parent$209 = (
 	const parameters_f0 =
 		parameters_c0 !== undefined &&
 		(Array.isArray(parameters_c0) ||
-			(typeof parameters_c0 === 'number' ? false : isNode(parameters_c0) && false) ||
+			(typeof parameters_c0 === 'number' ? false : false) ||
 			(isNode(parameters_c0) &&
 				((fit20: any, fit20_at: any) =>
 					(fit20 !== undefined &&
 						fit20 !== null &&
 						(Array.isArray(fit20) || (typeof fit20 === 'number' ? true : isNode(fit20) && kinds7(fit20.$type)))) ||
-					(!(fit20 !== undefined && fit20 !== null) && (false || kinds6(fit20_at.$type))))(
+					(!(fit20 !== undefined && fit20 !== null) && kinds6(fit20_at.$type)))(
 					read_content(parameters_c0),
 					parameters_c0
 				)));
 	const parameters_f1 =
 		parameters_c1 !== undefined &&
 		(Array.isArray(parameters_c1) ||
-			(typeof parameters_c1 === 'number' ? false : isNode(parameters_c1) && false) ||
+			(typeof parameters_c1 === 'number' ? false : false) ||
 			(isNode(parameters_c1) &&
 				((fit21: any, fit21_at: any) =>
 					(fit21 !== undefined &&
 						fit21 !== null &&
 						(Array.isArray(fit21) || (typeof fit21 === 'number' ? true : isNode(fit21) && kinds7(fit21.$type)))) ||
-					(!(fit21 !== undefined && fit21 !== null) && (false || kinds6(fit21_at.$type))))(
+					(!(fit21 !== undefined && fit21 !== null) && kinds6(fit21_at.$type)))(
 					read_content(parameters_c1),
 					parameters_c1
 				)));
-	const parameters_has1 = (parameters_c0 !== undefined && receiver_has0) || (parameters_c1 !== undefined && true);
+	const parameters_has1 = (parameters_c0 !== undefined && receiver_has0) || parameters_c1 !== undefined;
 	const extern_value = extern_c0 !== undefined ? extern_c0 : undefined;
 	const name_value = name_c0 !== undefined ? name_c0 : undefined;
 	const typeParameters_value = typeParameters_c0 !== undefined ? typeParameters_c0 : undefined;
@@ -24286,30 +24280,30 @@ const declaration_function_signature_public_restricted$209 = (
 	const parameters_f0 =
 		parameters_c0 !== undefined &&
 		(Array.isArray(parameters_c0) ||
-			(typeof parameters_c0 === 'number' ? false : isNode(parameters_c0) && false) ||
+			(typeof parameters_c0 === 'number' ? false : false) ||
 			(isNode(parameters_c0) &&
 				((fit22: any, fit22_at: any) =>
 					(fit22 !== undefined &&
 						fit22 !== null &&
 						(Array.isArray(fit22) || (typeof fit22 === 'number' ? true : isNode(fit22) && kinds7(fit22.$type)))) ||
-					(!(fit22 !== undefined && fit22 !== null) && (false || kinds6(fit22_at.$type))))(
+					(!(fit22 !== undefined && fit22 !== null) && kinds6(fit22_at.$type)))(
 					read_content(parameters_c0),
 					parameters_c0
 				)));
 	const parameters_f1 =
 		parameters_c1 !== undefined &&
 		(Array.isArray(parameters_c1) ||
-			(typeof parameters_c1 === 'number' ? false : isNode(parameters_c1) && false) ||
+			(typeof parameters_c1 === 'number' ? false : false) ||
 			(isNode(parameters_c1) &&
 				((fit23: any, fit23_at: any) =>
 					(fit23 !== undefined &&
 						fit23 !== null &&
 						(Array.isArray(fit23) || (typeof fit23 === 'number' ? true : isNode(fit23) && kinds7(fit23.$type)))) ||
-					(!(fit23 !== undefined && fit23 !== null) && (false || kinds6(fit23_at.$type))))(
+					(!(fit23 !== undefined && fit23 !== null) && kinds6(fit23_at.$type)))(
 					read_content(parameters_c1),
 					parameters_c1
 				)));
-	const parameters_has1 = (parameters_c0 !== undefined && receiver_has0) || (parameters_c1 !== undefined && true);
+	const parameters_has1 = (parameters_c0 !== undefined && receiver_has0) || parameters_c1 !== undefined;
 	const extern_value = extern_c0 !== undefined ? extern_c0 : undefined;
 	const name_value = name_c0 !== undefined ? name_c0 : undefined;
 	const typeParameters_value = typeParameters_c0 !== undefined ? typeParameters_c0 : undefined;
@@ -25704,30 +25698,30 @@ const declaration_member_method$478 = (
 	const parameters_f0 =
 		parameters_c0 !== undefined &&
 		(Array.isArray(parameters_c0) ||
-			(typeof parameters_c0 === 'number' ? false : isNode(parameters_c0) && false) ||
+			(typeof parameters_c0 === 'number' ? false : false) ||
 			(isNode(parameters_c0) &&
 				((fit24: any, fit24_at: any) =>
 					(fit24 !== undefined &&
 						fit24 !== null &&
 						(Array.isArray(fit24) || (typeof fit24 === 'number' ? true : isNode(fit24) && kinds7(fit24.$type)))) ||
-					(!(fit24 !== undefined && fit24 !== null) && (false || kinds6(fit24_at.$type))))(
+					(!(fit24 !== undefined && fit24 !== null) && kinds6(fit24_at.$type)))(
 					read_content(parameters_c0),
 					parameters_c0
 				)));
 	const parameters_f1 =
 		parameters_c1 !== undefined &&
 		(Array.isArray(parameters_c1) ||
-			(typeof parameters_c1 === 'number' ? false : isNode(parameters_c1) && false) ||
+			(typeof parameters_c1 === 'number' ? false : false) ||
 			(isNode(parameters_c1) &&
 				((fit25: any, fit25_at: any) =>
 					(fit25 !== undefined &&
 						fit25 !== null &&
 						(Array.isArray(fit25) || (typeof fit25 === 'number' ? true : isNode(fit25) && kinds7(fit25.$type)))) ||
-					(!(fit25 !== undefined && fit25 !== null) && (false || kinds6(fit25_at.$type))))(
+					(!(fit25 !== undefined && fit25 !== null) && kinds6(fit25_at.$type)))(
 					read_content(parameters_c1),
 					parameters_c1
 				)));
-	const parameters_has1 = (parameters_c0 !== undefined && receiver_has0) || (parameters_c1 !== undefined && true);
+	const parameters_has1 = (parameters_c0 !== undefined && receiver_has0) || parameters_c1 !== undefined;
 	const extern_value = extern_c0 !== undefined ? extern_c0 : undefined;
 	const name_value = name_c0 !== undefined ? name_c0 : undefined;
 	const typeParameters_value = typeParameters_c0 !== undefined ? typeParameters_c0 : undefined;
@@ -25774,18 +25768,16 @@ const declaration_member_method$478 = (
 		trailingExpression_value === undefined
 			? undefined
 			: slotValue(trailingExpression_value, seat55, false, false, false);
-	const unreadable = [
-		...(presentItems(node_parameters)
-			.filter(isNode)
-			.some(
-				(child0: any) =>
-					!(child0.$type === 229 ? presentItems(child0.elements()) : []).some((item1: any) =>
-						valueKinds(item1).some((kind1: any) => kind1 === 441)
-					)
-			)
-			? ['static']
-			: [])
-	];
+	const unreadable = presentItems(node_parameters)
+		.filter(isNode)
+		.some(
+			(child0: any) =>
+				!(child0.$type === 229 ? presentItems(child0.elements()) : []).some((item1: any) =>
+					valueKinds(item1).some((kind1: any) => kind1 === 441)
+				)
+		)
+		? ['static']
+		: [];
 	if (unreadable.length > 0) return kept(node, { reason: 'flags', flags: unreadable }, carried);
 	const node_defaultness = node.defaultness();
 	const node_const = node.const();
@@ -25955,30 +25947,30 @@ const declaration_member_method_private$478 = (
 	const parameters_f0 =
 		parameters_c0 !== undefined &&
 		(Array.isArray(parameters_c0) ||
-			(typeof parameters_c0 === 'number' ? false : isNode(parameters_c0) && false) ||
+			(typeof parameters_c0 === 'number' ? false : false) ||
 			(isNode(parameters_c0) &&
 				((fit26: any, fit26_at: any) =>
 					(fit26 !== undefined &&
 						fit26 !== null &&
 						(Array.isArray(fit26) || (typeof fit26 === 'number' ? true : isNode(fit26) && kinds7(fit26.$type)))) ||
-					(!(fit26 !== undefined && fit26 !== null) && (false || kinds6(fit26_at.$type))))(
+					(!(fit26 !== undefined && fit26 !== null) && kinds6(fit26_at.$type)))(
 					read_content(parameters_c0),
 					parameters_c0
 				)));
 	const parameters_f1 =
 		parameters_c1 !== undefined &&
 		(Array.isArray(parameters_c1) ||
-			(typeof parameters_c1 === 'number' ? false : isNode(parameters_c1) && false) ||
+			(typeof parameters_c1 === 'number' ? false : false) ||
 			(isNode(parameters_c1) &&
 				((fit27: any, fit27_at: any) =>
 					(fit27 !== undefined &&
 						fit27 !== null &&
 						(Array.isArray(fit27) || (typeof fit27 === 'number' ? true : isNode(fit27) && kinds7(fit27.$type)))) ||
-					(!(fit27 !== undefined && fit27 !== null) && (false || kinds6(fit27_at.$type))))(
+					(!(fit27 !== undefined && fit27 !== null) && kinds6(fit27_at.$type)))(
 					read_content(parameters_c1),
 					parameters_c1
 				)));
-	const parameters_has1 = (parameters_c0 !== undefined && receiver_has0) || (parameters_c1 !== undefined && true);
+	const parameters_has1 = (parameters_c0 !== undefined && receiver_has0) || parameters_c1 !== undefined;
 	const extern_value = extern_c0 !== undefined ? extern_c0 : undefined;
 	const name_value = name_c0 !== undefined ? name_c0 : undefined;
 	const typeParameters_value = typeParameters_c0 !== undefined ? typeParameters_c0 : undefined;
@@ -26025,18 +26017,16 @@ const declaration_member_method_private$478 = (
 		trailingExpression_value === undefined
 			? undefined
 			: slotValue(trailingExpression_value, seat55, false, false, false);
-	const unreadable = [
-		...(presentItems(node_parameters)
-			.filter(isNode)
-			.some(
-				(child0: any) =>
-					!(child0.$type === 229 ? presentItems(child0.elements()) : []).some((item1: any) =>
-						valueKinds(item1).some((kind1: any) => kind1 === 441)
-					)
-			)
-			? ['static']
-			: [])
-	];
+	const unreadable = presentItems(node_parameters)
+		.filter(isNode)
+		.some(
+			(child0: any) =>
+				!(child0.$type === 229 ? presentItems(child0.elements()) : []).some((item1: any) =>
+					valueKinds(item1).some((kind1: any) => kind1 === 441)
+				)
+		)
+		? ['static']
+		: [];
 	if (unreadable.length > 0) return kept(node, { reason: 'flags', flags: unreadable }, carried);
 	const node_defaultness = node.defaultness();
 	const node_const = node.const();
@@ -26179,30 +26169,30 @@ const declaration_member_method_public$478 = (
 	const parameters_f0 =
 		parameters_c0 !== undefined &&
 		(Array.isArray(parameters_c0) ||
-			(typeof parameters_c0 === 'number' ? false : isNode(parameters_c0) && false) ||
+			(typeof parameters_c0 === 'number' ? false : false) ||
 			(isNode(parameters_c0) &&
 				((fit28: any, fit28_at: any) =>
 					(fit28 !== undefined &&
 						fit28 !== null &&
 						(Array.isArray(fit28) || (typeof fit28 === 'number' ? true : isNode(fit28) && kinds7(fit28.$type)))) ||
-					(!(fit28 !== undefined && fit28 !== null) && (false || kinds6(fit28_at.$type))))(
+					(!(fit28 !== undefined && fit28 !== null) && kinds6(fit28_at.$type)))(
 					read_content(parameters_c0),
 					parameters_c0
 				)));
 	const parameters_f1 =
 		parameters_c1 !== undefined &&
 		(Array.isArray(parameters_c1) ||
-			(typeof parameters_c1 === 'number' ? false : isNode(parameters_c1) && false) ||
+			(typeof parameters_c1 === 'number' ? false : false) ||
 			(isNode(parameters_c1) &&
 				((fit29: any, fit29_at: any) =>
 					(fit29 !== undefined &&
 						fit29 !== null &&
 						(Array.isArray(fit29) || (typeof fit29 === 'number' ? true : isNode(fit29) && kinds7(fit29.$type)))) ||
-					(!(fit29 !== undefined && fit29 !== null) && (false || kinds6(fit29_at.$type))))(
+					(!(fit29 !== undefined && fit29 !== null) && kinds6(fit29_at.$type)))(
 					read_content(parameters_c1),
 					parameters_c1
 				)));
-	const parameters_has1 = (parameters_c0 !== undefined && receiver_has0) || (parameters_c1 !== undefined && true);
+	const parameters_has1 = (parameters_c0 !== undefined && receiver_has0) || parameters_c1 !== undefined;
 	const extern_value = extern_c0 !== undefined ? extern_c0 : undefined;
 	const name_value = name_c0 !== undefined ? name_c0 : undefined;
 	const typeParameters_value = typeParameters_c0 !== undefined ? typeParameters_c0 : undefined;
@@ -26249,18 +26239,16 @@ const declaration_member_method_public$478 = (
 		trailingExpression_value === undefined
 			? undefined
 			: slotValue(trailingExpression_value, seat55, false, false, false);
-	const unreadable = [
-		...(presentItems(node_parameters)
-			.filter(isNode)
-			.some(
-				(child0: any) =>
-					!(child0.$type === 229 ? presentItems(child0.elements()) : []).some((item1: any) =>
-						valueKinds(item1).some((kind1: any) => kind1 === 441)
-					)
-			)
-			? ['static']
-			: [])
-	];
+	const unreadable = presentItems(node_parameters)
+		.filter(isNode)
+		.some(
+			(child0: any) =>
+				!(child0.$type === 229 ? presentItems(child0.elements()) : []).some((item1: any) =>
+					valueKinds(item1).some((kind1: any) => kind1 === 441)
+				)
+		)
+		? ['static']
+		: [];
 	if (unreadable.length > 0) return kept(node, { reason: 'flags', flags: unreadable }, carried);
 	const node_defaultness = node.defaultness();
 	const node_const = node.const();
@@ -26424,30 +26412,30 @@ const declaration_member_method_public_internal$478 = (
 	const parameters_f0 =
 		parameters_c0 !== undefined &&
 		(Array.isArray(parameters_c0) ||
-			(typeof parameters_c0 === 'number' ? false : isNode(parameters_c0) && false) ||
+			(typeof parameters_c0 === 'number' ? false : false) ||
 			(isNode(parameters_c0) &&
 				((fit30: any, fit30_at: any) =>
 					(fit30 !== undefined &&
 						fit30 !== null &&
 						(Array.isArray(fit30) || (typeof fit30 === 'number' ? true : isNode(fit30) && kinds7(fit30.$type)))) ||
-					(!(fit30 !== undefined && fit30 !== null) && (false || kinds6(fit30_at.$type))))(
+					(!(fit30 !== undefined && fit30 !== null) && kinds6(fit30_at.$type)))(
 					read_content(parameters_c0),
 					parameters_c0
 				)));
 	const parameters_f1 =
 		parameters_c1 !== undefined &&
 		(Array.isArray(parameters_c1) ||
-			(typeof parameters_c1 === 'number' ? false : isNode(parameters_c1) && false) ||
+			(typeof parameters_c1 === 'number' ? false : false) ||
 			(isNode(parameters_c1) &&
 				((fit31: any, fit31_at: any) =>
 					(fit31 !== undefined &&
 						fit31 !== null &&
 						(Array.isArray(fit31) || (typeof fit31 === 'number' ? true : isNode(fit31) && kinds7(fit31.$type)))) ||
-					(!(fit31 !== undefined && fit31 !== null) && (false || kinds6(fit31_at.$type))))(
+					(!(fit31 !== undefined && fit31 !== null) && kinds6(fit31_at.$type)))(
 					read_content(parameters_c1),
 					parameters_c1
 				)));
-	const parameters_has1 = (parameters_c0 !== undefined && receiver_has0) || (parameters_c1 !== undefined && true);
+	const parameters_has1 = (parameters_c0 !== undefined && receiver_has0) || parameters_c1 !== undefined;
 	const extern_value = extern_c0 !== undefined ? extern_c0 : undefined;
 	const name_value = name_c0 !== undefined ? name_c0 : undefined;
 	const typeParameters_value = typeParameters_c0 !== undefined ? typeParameters_c0 : undefined;
@@ -26494,18 +26482,16 @@ const declaration_member_method_public_internal$478 = (
 		trailingExpression_value === undefined
 			? undefined
 			: slotValue(trailingExpression_value, seat55, false, false, false);
-	const unreadable = [
-		...(presentItems(node_parameters)
-			.filter(isNode)
-			.some(
-				(child0: any) =>
-					!(child0.$type === 229 ? presentItems(child0.elements()) : []).some((item1: any) =>
-						valueKinds(item1).some((kind1: any) => kind1 === 441)
-					)
-			)
-			? ['static']
-			: [])
-	];
+	const unreadable = presentItems(node_parameters)
+		.filter(isNode)
+		.some(
+			(child0: any) =>
+				!(child0.$type === 229 ? presentItems(child0.elements()) : []).some((item1: any) =>
+					valueKinds(item1).some((kind1: any) => kind1 === 441)
+				)
+		)
+		? ['static']
+		: [];
 	if (unreadable.length > 0) return kept(node, { reason: 'flags', flags: unreadable }, carried);
 	const node_defaultness = node.defaultness();
 	const node_const = node.const();
@@ -26668,30 +26654,30 @@ const declaration_member_method_public_parent$478 = (
 	const parameters_f0 =
 		parameters_c0 !== undefined &&
 		(Array.isArray(parameters_c0) ||
-			(typeof parameters_c0 === 'number' ? false : isNode(parameters_c0) && false) ||
+			(typeof parameters_c0 === 'number' ? false : false) ||
 			(isNode(parameters_c0) &&
 				((fit32: any, fit32_at: any) =>
 					(fit32 !== undefined &&
 						fit32 !== null &&
 						(Array.isArray(fit32) || (typeof fit32 === 'number' ? true : isNode(fit32) && kinds7(fit32.$type)))) ||
-					(!(fit32 !== undefined && fit32 !== null) && (false || kinds6(fit32_at.$type))))(
+					(!(fit32 !== undefined && fit32 !== null) && kinds6(fit32_at.$type)))(
 					read_content(parameters_c0),
 					parameters_c0
 				)));
 	const parameters_f1 =
 		parameters_c1 !== undefined &&
 		(Array.isArray(parameters_c1) ||
-			(typeof parameters_c1 === 'number' ? false : isNode(parameters_c1) && false) ||
+			(typeof parameters_c1 === 'number' ? false : false) ||
 			(isNode(parameters_c1) &&
 				((fit33: any, fit33_at: any) =>
 					(fit33 !== undefined &&
 						fit33 !== null &&
 						(Array.isArray(fit33) || (typeof fit33 === 'number' ? true : isNode(fit33) && kinds7(fit33.$type)))) ||
-					(!(fit33 !== undefined && fit33 !== null) && (false || kinds6(fit33_at.$type))))(
+					(!(fit33 !== undefined && fit33 !== null) && kinds6(fit33_at.$type)))(
 					read_content(parameters_c1),
 					parameters_c1
 				)));
-	const parameters_has1 = (parameters_c0 !== undefined && receiver_has0) || (parameters_c1 !== undefined && true);
+	const parameters_has1 = (parameters_c0 !== undefined && receiver_has0) || parameters_c1 !== undefined;
 	const extern_value = extern_c0 !== undefined ? extern_c0 : undefined;
 	const name_value = name_c0 !== undefined ? name_c0 : undefined;
 	const typeParameters_value = typeParameters_c0 !== undefined ? typeParameters_c0 : undefined;
@@ -26738,18 +26724,16 @@ const declaration_member_method_public_parent$478 = (
 		trailingExpression_value === undefined
 			? undefined
 			: slotValue(trailingExpression_value, seat55, false, false, false);
-	const unreadable = [
-		...(presentItems(node_parameters)
-			.filter(isNode)
-			.some(
-				(child0: any) =>
-					!(child0.$type === 229 ? presentItems(child0.elements()) : []).some((item1: any) =>
-						valueKinds(item1).some((kind1: any) => kind1 === 441)
-					)
-			)
-			? ['static']
-			: [])
-	];
+	const unreadable = presentItems(node_parameters)
+		.filter(isNode)
+		.some(
+			(child0: any) =>
+				!(child0.$type === 229 ? presentItems(child0.elements()) : []).some((item1: any) =>
+					valueKinds(item1).some((kind1: any) => kind1 === 441)
+				)
+		)
+		? ['static']
+		: [];
 	if (unreadable.length > 0) return kept(node, { reason: 'flags', flags: unreadable }, carried);
 	const node_defaultness = node.defaultness();
 	const node_const = node.const();
@@ -26915,30 +26899,30 @@ const declaration_member_method_public_restricted$478 = (
 	const parameters_f0 =
 		parameters_c0 !== undefined &&
 		(Array.isArray(parameters_c0) ||
-			(typeof parameters_c0 === 'number' ? false : isNode(parameters_c0) && false) ||
+			(typeof parameters_c0 === 'number' ? false : false) ||
 			(isNode(parameters_c0) &&
 				((fit34: any, fit34_at: any) =>
 					(fit34 !== undefined &&
 						fit34 !== null &&
 						(Array.isArray(fit34) || (typeof fit34 === 'number' ? true : isNode(fit34) && kinds7(fit34.$type)))) ||
-					(!(fit34 !== undefined && fit34 !== null) && (false || kinds6(fit34_at.$type))))(
+					(!(fit34 !== undefined && fit34 !== null) && kinds6(fit34_at.$type)))(
 					read_content(parameters_c0),
 					parameters_c0
 				)));
 	const parameters_f1 =
 		parameters_c1 !== undefined &&
 		(Array.isArray(parameters_c1) ||
-			(typeof parameters_c1 === 'number' ? false : isNode(parameters_c1) && false) ||
+			(typeof parameters_c1 === 'number' ? false : false) ||
 			(isNode(parameters_c1) &&
 				((fit35: any, fit35_at: any) =>
 					(fit35 !== undefined &&
 						fit35 !== null &&
 						(Array.isArray(fit35) || (typeof fit35 === 'number' ? true : isNode(fit35) && kinds7(fit35.$type)))) ||
-					(!(fit35 !== undefined && fit35 !== null) && (false || kinds6(fit35_at.$type))))(
+					(!(fit35 !== undefined && fit35 !== null) && kinds6(fit35_at.$type)))(
 					read_content(parameters_c1),
 					parameters_c1
 				)));
-	const parameters_has1 = (parameters_c0 !== undefined && receiver_has0) || (parameters_c1 !== undefined && true);
+	const parameters_has1 = (parameters_c0 !== undefined && receiver_has0) || parameters_c1 !== undefined;
 	const extern_value = extern_c0 !== undefined ? extern_c0 : undefined;
 	const name_value = name_c0 !== undefined ? name_c0 : undefined;
 	const typeParameters_value = typeParameters_c0 !== undefined ? typeParameters_c0 : undefined;
@@ -26987,18 +26971,16 @@ const declaration_member_method_public_restricted$478 = (
 		trailingExpression_value === undefined
 			? undefined
 			: slotValue(trailingExpression_value, seat55, false, false, false);
-	const unreadable = [
-		...(presentItems(node_parameters)
-			.filter(isNode)
-			.some(
-				(child0: any) =>
-					!(child0.$type === 229 ? presentItems(child0.elements()) : []).some((item1: any) =>
-						valueKinds(item1).some((kind1: any) => kind1 === 441)
-					)
-			)
-			? ['static']
-			: [])
-	];
+	const unreadable = presentItems(node_parameters)
+		.filter(isNode)
+		.some(
+			(child0: any) =>
+				!(child0.$type === 229 ? presentItems(child0.elements()) : []).some((item1: any) =>
+					valueKinds(item1).some((kind1: any) => kind1 === 441)
+				)
+		)
+		? ['static']
+		: [];
 	if (unreadable.length > 0) return kept(node, { reason: 'flags', flags: unreadable }, carried);
 	const node_defaultness = node.defaultness();
 	const node_const = node.const();
@@ -27137,30 +27119,30 @@ const declaration_member_method_signature$480 = (
 	const parameters_f0 =
 		parameters_c0 !== undefined &&
 		(Array.isArray(parameters_c0) ||
-			(typeof parameters_c0 === 'number' ? false : isNode(parameters_c0) && false) ||
+			(typeof parameters_c0 === 'number' ? false : false) ||
 			(isNode(parameters_c0) &&
 				((fit36: any, fit36_at: any) =>
 					(fit36 !== undefined &&
 						fit36 !== null &&
 						(Array.isArray(fit36) || (typeof fit36 === 'number' ? true : isNode(fit36) && kinds7(fit36.$type)))) ||
-					(!(fit36 !== undefined && fit36 !== null) && (false || kinds6(fit36_at.$type))))(
+					(!(fit36 !== undefined && fit36 !== null) && kinds6(fit36_at.$type)))(
 					read_content(parameters_c0),
 					parameters_c0
 				)));
 	const parameters_f1 =
 		parameters_c1 !== undefined &&
 		(Array.isArray(parameters_c1) ||
-			(typeof parameters_c1 === 'number' ? false : isNode(parameters_c1) && false) ||
+			(typeof parameters_c1 === 'number' ? false : false) ||
 			(isNode(parameters_c1) &&
 				((fit37: any, fit37_at: any) =>
 					(fit37 !== undefined &&
 						fit37 !== null &&
 						(Array.isArray(fit37) || (typeof fit37 === 'number' ? true : isNode(fit37) && kinds7(fit37.$type)))) ||
-					(!(fit37 !== undefined && fit37 !== null) && (false || kinds6(fit37_at.$type))))(
+					(!(fit37 !== undefined && fit37 !== null) && kinds6(fit37_at.$type)))(
 					read_content(parameters_c1),
 					parameters_c1
 				)));
-	const parameters_has1 = (parameters_c0 !== undefined && receiver_has0) || (parameters_c1 !== undefined && true);
+	const parameters_has1 = (parameters_c0 !== undefined && receiver_has0) || parameters_c1 !== undefined;
 	const extern_value = extern_c0 !== undefined ? extern_c0 : undefined;
 	const name_value = name_c0 !== undefined ? name_c0 : undefined;
 	const typeParameters_value = typeParameters_c0 !== undefined ? typeParameters_c0 : undefined;
@@ -27199,18 +27181,16 @@ const declaration_member_method_signature$480 = (
 						: undefined;
 	const receiver_seated =
 		receiver_value === undefined ? undefined : slotValue(receiver_value, seat53, false, false, false);
-	const unreadable = [
-		...(presentItems(node_parameters)
-			.filter(isNode)
-			.some(
-				(child0: any) =>
-					!(child0.$type === 229 ? presentItems(child0.elements()) : []).some((item1: any) =>
-						valueKinds(item1).some((kind1: any) => kind1 === 441)
-					)
-			)
-			? ['static']
-			: [])
-	];
+	const unreadable = presentItems(node_parameters)
+		.filter(isNode)
+		.some(
+			(child0: any) =>
+				!(child0.$type === 229 ? presentItems(child0.elements()) : []).some((item1: any) =>
+					valueKinds(item1).some((kind1: any) => kind1 === 441)
+				)
+		)
+		? ['static']
+		: [];
 	if (unreadable.length > 0) return kept(node, { reason: 'flags', flags: unreadable }, carried);
 	const node_defaultness = node.defaultness();
 	const node_const = node.const();
@@ -27365,30 +27345,30 @@ const declaration_member_method_signature_private$480 = (
 	const parameters_f0 =
 		parameters_c0 !== undefined &&
 		(Array.isArray(parameters_c0) ||
-			(typeof parameters_c0 === 'number' ? false : isNode(parameters_c0) && false) ||
+			(typeof parameters_c0 === 'number' ? false : false) ||
 			(isNode(parameters_c0) &&
 				((fit38: any, fit38_at: any) =>
 					(fit38 !== undefined &&
 						fit38 !== null &&
 						(Array.isArray(fit38) || (typeof fit38 === 'number' ? true : isNode(fit38) && kinds7(fit38.$type)))) ||
-					(!(fit38 !== undefined && fit38 !== null) && (false || kinds6(fit38_at.$type))))(
+					(!(fit38 !== undefined && fit38 !== null) && kinds6(fit38_at.$type)))(
 					read_content(parameters_c0),
 					parameters_c0
 				)));
 	const parameters_f1 =
 		parameters_c1 !== undefined &&
 		(Array.isArray(parameters_c1) ||
-			(typeof parameters_c1 === 'number' ? false : isNode(parameters_c1) && false) ||
+			(typeof parameters_c1 === 'number' ? false : false) ||
 			(isNode(parameters_c1) &&
 				((fit39: any, fit39_at: any) =>
 					(fit39 !== undefined &&
 						fit39 !== null &&
 						(Array.isArray(fit39) || (typeof fit39 === 'number' ? true : isNode(fit39) && kinds7(fit39.$type)))) ||
-					(!(fit39 !== undefined && fit39 !== null) && (false || kinds6(fit39_at.$type))))(
+					(!(fit39 !== undefined && fit39 !== null) && kinds6(fit39_at.$type)))(
 					read_content(parameters_c1),
 					parameters_c1
 				)));
-	const parameters_has1 = (parameters_c0 !== undefined && receiver_has0) || (parameters_c1 !== undefined && true);
+	const parameters_has1 = (parameters_c0 !== undefined && receiver_has0) || parameters_c1 !== undefined;
 	const extern_value = extern_c0 !== undefined ? extern_c0 : undefined;
 	const name_value = name_c0 !== undefined ? name_c0 : undefined;
 	const typeParameters_value = typeParameters_c0 !== undefined ? typeParameters_c0 : undefined;
@@ -27427,18 +27407,16 @@ const declaration_member_method_signature_private$480 = (
 						: undefined;
 	const receiver_seated =
 		receiver_value === undefined ? undefined : slotValue(receiver_value, seat53, false, false, false);
-	const unreadable = [
-		...(presentItems(node_parameters)
-			.filter(isNode)
-			.some(
-				(child0: any) =>
-					!(child0.$type === 229 ? presentItems(child0.elements()) : []).some((item1: any) =>
-						valueKinds(item1).some((kind1: any) => kind1 === 441)
-					)
-			)
-			? ['static']
-			: [])
-	];
+	const unreadable = presentItems(node_parameters)
+		.filter(isNode)
+		.some(
+			(child0: any) =>
+				!(child0.$type === 229 ? presentItems(child0.elements()) : []).some((item1: any) =>
+					valueKinds(item1).some((kind1: any) => kind1 === 441)
+				)
+		)
+		? ['static']
+		: [];
 	if (unreadable.length > 0) return kept(node, { reason: 'flags', flags: unreadable }, carried);
 	const node_defaultness = node.defaultness();
 	const node_const = node.const();
@@ -27566,30 +27544,30 @@ const declaration_member_method_signature_public$480 = (
 	const parameters_f0 =
 		parameters_c0 !== undefined &&
 		(Array.isArray(parameters_c0) ||
-			(typeof parameters_c0 === 'number' ? false : isNode(parameters_c0) && false) ||
+			(typeof parameters_c0 === 'number' ? false : false) ||
 			(isNode(parameters_c0) &&
 				((fit40: any, fit40_at: any) =>
 					(fit40 !== undefined &&
 						fit40 !== null &&
 						(Array.isArray(fit40) || (typeof fit40 === 'number' ? true : isNode(fit40) && kinds7(fit40.$type)))) ||
-					(!(fit40 !== undefined && fit40 !== null) && (false || kinds6(fit40_at.$type))))(
+					(!(fit40 !== undefined && fit40 !== null) && kinds6(fit40_at.$type)))(
 					read_content(parameters_c0),
 					parameters_c0
 				)));
 	const parameters_f1 =
 		parameters_c1 !== undefined &&
 		(Array.isArray(parameters_c1) ||
-			(typeof parameters_c1 === 'number' ? false : isNode(parameters_c1) && false) ||
+			(typeof parameters_c1 === 'number' ? false : false) ||
 			(isNode(parameters_c1) &&
 				((fit41: any, fit41_at: any) =>
 					(fit41 !== undefined &&
 						fit41 !== null &&
 						(Array.isArray(fit41) || (typeof fit41 === 'number' ? true : isNode(fit41) && kinds7(fit41.$type)))) ||
-					(!(fit41 !== undefined && fit41 !== null) && (false || kinds6(fit41_at.$type))))(
+					(!(fit41 !== undefined && fit41 !== null) && kinds6(fit41_at.$type)))(
 					read_content(parameters_c1),
 					parameters_c1
 				)));
-	const parameters_has1 = (parameters_c0 !== undefined && receiver_has0) || (parameters_c1 !== undefined && true);
+	const parameters_has1 = (parameters_c0 !== undefined && receiver_has0) || parameters_c1 !== undefined;
 	const extern_value = extern_c0 !== undefined ? extern_c0 : undefined;
 	const name_value = name_c0 !== undefined ? name_c0 : undefined;
 	const typeParameters_value = typeParameters_c0 !== undefined ? typeParameters_c0 : undefined;
@@ -27628,18 +27606,16 @@ const declaration_member_method_signature_public$480 = (
 						: undefined;
 	const receiver_seated =
 		receiver_value === undefined ? undefined : slotValue(receiver_value, seat53, false, false, false);
-	const unreadable = [
-		...(presentItems(node_parameters)
-			.filter(isNode)
-			.some(
-				(child0: any) =>
-					!(child0.$type === 229 ? presentItems(child0.elements()) : []).some((item1: any) =>
-						valueKinds(item1).some((kind1: any) => kind1 === 441)
-					)
-			)
-			? ['static']
-			: [])
-	];
+	const unreadable = presentItems(node_parameters)
+		.filter(isNode)
+		.some(
+			(child0: any) =>
+				!(child0.$type === 229 ? presentItems(child0.elements()) : []).some((item1: any) =>
+					valueKinds(item1).some((kind1: any) => kind1 === 441)
+				)
+		)
+		? ['static']
+		: [];
 	if (unreadable.length > 0) return kept(node, { reason: 'flags', flags: unreadable }, carried);
 	const node_defaultness = node.defaultness();
 	const node_const = node.const();
@@ -27787,30 +27763,30 @@ const declaration_member_method_signature_public_internal$480 = (
 	const parameters_f0 =
 		parameters_c0 !== undefined &&
 		(Array.isArray(parameters_c0) ||
-			(typeof parameters_c0 === 'number' ? false : isNode(parameters_c0) && false) ||
+			(typeof parameters_c0 === 'number' ? false : false) ||
 			(isNode(parameters_c0) &&
 				((fit42: any, fit42_at: any) =>
 					(fit42 !== undefined &&
 						fit42 !== null &&
 						(Array.isArray(fit42) || (typeof fit42 === 'number' ? true : isNode(fit42) && kinds7(fit42.$type)))) ||
-					(!(fit42 !== undefined && fit42 !== null) && (false || kinds6(fit42_at.$type))))(
+					(!(fit42 !== undefined && fit42 !== null) && kinds6(fit42_at.$type)))(
 					read_content(parameters_c0),
 					parameters_c0
 				)));
 	const parameters_f1 =
 		parameters_c1 !== undefined &&
 		(Array.isArray(parameters_c1) ||
-			(typeof parameters_c1 === 'number' ? false : isNode(parameters_c1) && false) ||
+			(typeof parameters_c1 === 'number' ? false : false) ||
 			(isNode(parameters_c1) &&
 				((fit43: any, fit43_at: any) =>
 					(fit43 !== undefined &&
 						fit43 !== null &&
 						(Array.isArray(fit43) || (typeof fit43 === 'number' ? true : isNode(fit43) && kinds7(fit43.$type)))) ||
-					(!(fit43 !== undefined && fit43 !== null) && (false || kinds6(fit43_at.$type))))(
+					(!(fit43 !== undefined && fit43 !== null) && kinds6(fit43_at.$type)))(
 					read_content(parameters_c1),
 					parameters_c1
 				)));
-	const parameters_has1 = (parameters_c0 !== undefined && receiver_has0) || (parameters_c1 !== undefined && true);
+	const parameters_has1 = (parameters_c0 !== undefined && receiver_has0) || parameters_c1 !== undefined;
 	const extern_value = extern_c0 !== undefined ? extern_c0 : undefined;
 	const name_value = name_c0 !== undefined ? name_c0 : undefined;
 	const typeParameters_value = typeParameters_c0 !== undefined ? typeParameters_c0 : undefined;
@@ -27849,18 +27825,16 @@ const declaration_member_method_signature_public_internal$480 = (
 						: undefined;
 	const receiver_seated =
 		receiver_value === undefined ? undefined : slotValue(receiver_value, seat53, false, false, false);
-	const unreadable = [
-		...(presentItems(node_parameters)
-			.filter(isNode)
-			.some(
-				(child0: any) =>
-					!(child0.$type === 229 ? presentItems(child0.elements()) : []).some((item1: any) =>
-						valueKinds(item1).some((kind1: any) => kind1 === 441)
-					)
-			)
-			? ['static']
-			: [])
-	];
+	const unreadable = presentItems(node_parameters)
+		.filter(isNode)
+		.some(
+			(child0: any) =>
+				!(child0.$type === 229 ? presentItems(child0.elements()) : []).some((item1: any) =>
+					valueKinds(item1).some((kind1: any) => kind1 === 441)
+				)
+		)
+		? ['static']
+		: [];
 	if (unreadable.length > 0) return kept(node, { reason: 'flags', flags: unreadable }, carried);
 	const node_defaultness = node.defaultness();
 	const node_const = node.const();
@@ -28008,30 +27982,30 @@ const declaration_member_method_signature_public_parent$480 = (
 	const parameters_f0 =
 		parameters_c0 !== undefined &&
 		(Array.isArray(parameters_c0) ||
-			(typeof parameters_c0 === 'number' ? false : isNode(parameters_c0) && false) ||
+			(typeof parameters_c0 === 'number' ? false : false) ||
 			(isNode(parameters_c0) &&
 				((fit44: any, fit44_at: any) =>
 					(fit44 !== undefined &&
 						fit44 !== null &&
 						(Array.isArray(fit44) || (typeof fit44 === 'number' ? true : isNode(fit44) && kinds7(fit44.$type)))) ||
-					(!(fit44 !== undefined && fit44 !== null) && (false || kinds6(fit44_at.$type))))(
+					(!(fit44 !== undefined && fit44 !== null) && kinds6(fit44_at.$type)))(
 					read_content(parameters_c0),
 					parameters_c0
 				)));
 	const parameters_f1 =
 		parameters_c1 !== undefined &&
 		(Array.isArray(parameters_c1) ||
-			(typeof parameters_c1 === 'number' ? false : isNode(parameters_c1) && false) ||
+			(typeof parameters_c1 === 'number' ? false : false) ||
 			(isNode(parameters_c1) &&
 				((fit45: any, fit45_at: any) =>
 					(fit45 !== undefined &&
 						fit45 !== null &&
 						(Array.isArray(fit45) || (typeof fit45 === 'number' ? true : isNode(fit45) && kinds7(fit45.$type)))) ||
-					(!(fit45 !== undefined && fit45 !== null) && (false || kinds6(fit45_at.$type))))(
+					(!(fit45 !== undefined && fit45 !== null) && kinds6(fit45_at.$type)))(
 					read_content(parameters_c1),
 					parameters_c1
 				)));
-	const parameters_has1 = (parameters_c0 !== undefined && receiver_has0) || (parameters_c1 !== undefined && true);
+	const parameters_has1 = (parameters_c0 !== undefined && receiver_has0) || parameters_c1 !== undefined;
 	const extern_value = extern_c0 !== undefined ? extern_c0 : undefined;
 	const name_value = name_c0 !== undefined ? name_c0 : undefined;
 	const typeParameters_value = typeParameters_c0 !== undefined ? typeParameters_c0 : undefined;
@@ -28070,18 +28044,16 @@ const declaration_member_method_signature_public_parent$480 = (
 						: undefined;
 	const receiver_seated =
 		receiver_value === undefined ? undefined : slotValue(receiver_value, seat53, false, false, false);
-	const unreadable = [
-		...(presentItems(node_parameters)
-			.filter(isNode)
-			.some(
-				(child0: any) =>
-					!(child0.$type === 229 ? presentItems(child0.elements()) : []).some((item1: any) =>
-						valueKinds(item1).some((kind1: any) => kind1 === 441)
-					)
-			)
-			? ['static']
-			: [])
-	];
+	const unreadable = presentItems(node_parameters)
+		.filter(isNode)
+		.some(
+			(child0: any) =>
+				!(child0.$type === 229 ? presentItems(child0.elements()) : []).some((item1: any) =>
+					valueKinds(item1).some((kind1: any) => kind1 === 441)
+				)
+		)
+		? ['static']
+		: [];
 	if (unreadable.length > 0) return kept(node, { reason: 'flags', flags: unreadable }, carried);
 	const node_defaultness = node.defaultness();
 	const node_const = node.const();
@@ -28231,30 +28203,30 @@ const declaration_member_method_signature_public_restricted$480 = (
 	const parameters_f0 =
 		parameters_c0 !== undefined &&
 		(Array.isArray(parameters_c0) ||
-			(typeof parameters_c0 === 'number' ? false : isNode(parameters_c0) && false) ||
+			(typeof parameters_c0 === 'number' ? false : false) ||
 			(isNode(parameters_c0) &&
 				((fit46: any, fit46_at: any) =>
 					(fit46 !== undefined &&
 						fit46 !== null &&
 						(Array.isArray(fit46) || (typeof fit46 === 'number' ? true : isNode(fit46) && kinds7(fit46.$type)))) ||
-					(!(fit46 !== undefined && fit46 !== null) && (false || kinds6(fit46_at.$type))))(
+					(!(fit46 !== undefined && fit46 !== null) && kinds6(fit46_at.$type)))(
 					read_content(parameters_c0),
 					parameters_c0
 				)));
 	const parameters_f1 =
 		parameters_c1 !== undefined &&
 		(Array.isArray(parameters_c1) ||
-			(typeof parameters_c1 === 'number' ? false : isNode(parameters_c1) && false) ||
+			(typeof parameters_c1 === 'number' ? false : false) ||
 			(isNode(parameters_c1) &&
 				((fit47: any, fit47_at: any) =>
 					(fit47 !== undefined &&
 						fit47 !== null &&
 						(Array.isArray(fit47) || (typeof fit47 === 'number' ? true : isNode(fit47) && kinds7(fit47.$type)))) ||
-					(!(fit47 !== undefined && fit47 !== null) && (false || kinds6(fit47_at.$type))))(
+					(!(fit47 !== undefined && fit47 !== null) && kinds6(fit47_at.$type)))(
 					read_content(parameters_c1),
 					parameters_c1
 				)));
-	const parameters_has1 = (parameters_c0 !== undefined && receiver_has0) || (parameters_c1 !== undefined && true);
+	const parameters_has1 = (parameters_c0 !== undefined && receiver_has0) || parameters_c1 !== undefined;
 	const extern_value = extern_c0 !== undefined ? extern_c0 : undefined;
 	const name_value = name_c0 !== undefined ? name_c0 : undefined;
 	const typeParameters_value = typeParameters_c0 !== undefined ? typeParameters_c0 : undefined;
@@ -28295,18 +28267,16 @@ const declaration_member_method_signature_public_restricted$480 = (
 						: undefined;
 	const receiver_seated =
 		receiver_value === undefined ? undefined : slotValue(receiver_value, seat53, false, false, false);
-	const unreadable = [
-		...(presentItems(node_parameters)
-			.filter(isNode)
-			.some(
-				(child0: any) =>
-					!(child0.$type === 229 ? presentItems(child0.elements()) : []).some((item1: any) =>
-						valueKinds(item1).some((kind1: any) => kind1 === 441)
-					)
-			)
-			? ['static']
-			: [])
-	];
+	const unreadable = presentItems(node_parameters)
+		.filter(isNode)
+		.some(
+			(child0: any) =>
+				!(child0.$type === 229 ? presentItems(child0.elements()) : []).some((item1: any) =>
+					valueKinds(item1).some((kind1: any) => kind1 === 441)
+				)
+		)
+		? ['static']
+		: [];
 	if (unreadable.length > 0) return kept(node, { reason: 'flags', flags: unreadable }, carried);
 	const node_defaultness = node.defaultness();
 	const node_const = node.const();
@@ -28450,11 +28420,9 @@ const declaration_module_foreign$395 = (
 	const extern_seated = route58(node);
 	const erredHere = takeErred();
 	const node_unsafe = node.unsafe();
-	const flags = [
-		...(keywordItems(node_unsafe, 'unsafe', 112).some((item0: any) => valueText(item0, fixedText) !== undefined)
-			? ['unsafe']
-			: [])
-	];
+	const flags = keywordItems(node_unsafe, 'unsafe', 112).some((item0: any) => valueText(item0, fixedText) !== undefined)
+		? ['unsafe']
+		: [];
 	const structure0 = {
 		$path: 'declaration.module.foreign',
 		...(flags.length === 0 ? {} : { $flags: flags }),
@@ -28479,11 +28447,9 @@ const declaration_module_foreign$396 = (
 	const statements_seated = route60(node);
 	const erredHere = takeErred();
 	const node_unsafe = node.unsafe();
-	const flags = [
-		...(keywordItems(node_unsafe, 'unsafe', 112).some((item0: any) => valueText(item0, fixedText) !== undefined)
-			? ['unsafe']
-			: [])
-	];
+	const flags = keywordItems(node_unsafe, 'unsafe', 112).some((item0: any) => valueText(item0, fixedText) !== undefined)
+		? ['unsafe']
+		: [];
 	const structure0 = {
 		$path: 'declaration.module.foreign',
 		...(flags.length === 0 ? {} : { $flags: flags }),
@@ -28832,11 +28798,11 @@ const declaration_parameter$439 = (
 	const type_seated = route63(node);
 	const erredHere = takeErred();
 	const node_mutable = node.mutable();
-	const flags = [
-		...(keywordItems(node_mutable, 'mut', 58).some((item0: any) => valueKinds(item0).some((kind0: any) => kind0 === 58))
-			? ['mutable']
-			: [])
-	];
+	const flags = keywordItems(node_mutable, 'mut', 58).some((item0: any) =>
+		valueKinds(item0).some((kind0: any) => kind0 === 58)
+	)
+		? ['mutable']
+		: [];
 	const structure0 = {
 		$path: 'declaration.parameter',
 		...(flags.length === 0 ? {} : { $flags: flags }),
@@ -28883,11 +28849,11 @@ const declaration_parameter$232 = (
 	const type_seated = route66(node);
 	const erredHere = takeErred();
 	const node_mutable = node.mutable();
-	const flags = [
-		...(keywordItems(node_mutable, 'mut', 58).some((item0: any) => valueKinds(item0).some((kind0: any) => kind0 === 58))
-			? ['mutable']
-			: [])
-	];
+	const flags = keywordItems(node_mutable, 'mut', 58).some((item0: any) =>
+		valueKinds(item0).some((kind0: any) => kind0 === 58)
+	)
+		? ['mutable']
+		: [];
 	const structure0 = {
 		$path: 'declaration.parameter',
 		...(flags.length === 0 ? {} : { $flags: flags }),
@@ -28914,11 +28880,11 @@ const declaration_parameter_receiver$439 = (
 	const type_seated = route63(node);
 	const erredHere = takeErred();
 	const node_mutable = node.mutable();
-	const flags = [
-		...(keywordItems(node_mutable, 'mut', 58).some((item0: any) => valueKinds(item0).some((kind0: any) => kind0 === 58))
-			? ['mutable']
-			: [])
-	];
+	const flags = keywordItems(node_mutable, 'mut', 58).some((item0: any) =>
+		valueKinds(item0).some((kind0: any) => kind0 === 58)
+	)
+		? ['mutable']
+		: [];
 	const structure0 = {
 		$path: 'declaration.parameter.receiver',
 		...(flags.length === 0 ? {} : { $flags: flags }),
@@ -28983,11 +28949,9 @@ const declaration_parameter_variadic$231 = (
 	const pattern_seated = route68(node);
 	const erredHere = takeErred();
 	const node_mutable = node.mutable();
-	const flags = [
-		...(keywordItems(node_mutable, 'mut', 58).some((item0: any) => valueText(item0, fixedText) !== undefined)
-			? ['mutable']
-			: [])
-	];
+	const flags = keywordItems(node_mutable, 'mut', 58).some((item0: any) => valueText(item0, fixedText) !== undefined)
+		? ['mutable']
+		: [];
 	const structure0 = {
 		$path: 'declaration.parameter.variadic',
 		...(flags.length === 0 ? {} : { $flags: flags }),
@@ -29237,11 +29201,9 @@ const declaration_type_interface_trait$213 = (
 	const members_seated = route78(node);
 	const erredHere = takeErred();
 	const node_unsafe = node.unsafe();
-	const flags = [
-		...(keywordItems(node_unsafe, 'unsafe', 112).some((item0: any) => valueText(item0, fixedText) !== undefined)
-			? ['unsafe']
-			: [])
-	];
+	const flags = keywordItems(node_unsafe, 'unsafe', 112).some((item0: any) => valueText(item0, fixedText) !== undefined)
+		? ['unsafe']
+		: [];
 	const structure0 = {
 		$path: 'declaration.type.interface.trait',
 		...(flags.length === 0 ? {} : { $flags: flags }),
@@ -29304,11 +29266,9 @@ const declaration_type_interface_trait_private$213 = (
 	const members_seated = route78(node);
 	const erredHere = takeErred();
 	const node_unsafe = node.unsafe();
-	const flags = [
-		...(keywordItems(node_unsafe, 'unsafe', 112).some((item0: any) => valueText(item0, fixedText) !== undefined)
-			? ['unsafe']
-			: [])
-	];
+	const flags = keywordItems(node_unsafe, 'unsafe', 112).some((item0: any) => valueText(item0, fixedText) !== undefined)
+		? ['unsafe']
+		: [];
 	const structure0 = {
 		$path: 'declaration.type.interface.trait.private',
 		...(flags.length === 0 ? {} : { $flags: flags }),
@@ -29340,11 +29300,9 @@ const declaration_type_interface_trait_public$213 = (
 	const members_seated = route78(node);
 	const erredHere = takeErred();
 	const node_unsafe = node.unsafe();
-	const flags = [
-		...(keywordItems(node_unsafe, 'unsafe', 112).some((item0: any) => valueText(item0, fixedText) !== undefined)
-			? ['unsafe']
-			: [])
-	];
+	const flags = keywordItems(node_unsafe, 'unsafe', 112).some((item0: any) => valueText(item0, fixedText) !== undefined)
+		? ['unsafe']
+		: [];
 	const structure0 = {
 		$path: 'declaration.type.interface.trait.public',
 		...(flags.length === 0 ? {} : { $flags: flags }),
@@ -29397,11 +29355,9 @@ const declaration_type_interface_trait_public_internal$213 = (
 	const members_seated = route78(node);
 	const erredHere = takeErred();
 	const node_unsafe = node.unsafe();
-	const flags = [
-		...(keywordItems(node_unsafe, 'unsafe', 112).some((item0: any) => valueText(item0, fixedText) !== undefined)
-			? ['unsafe']
-			: [])
-	];
+	const flags = keywordItems(node_unsafe, 'unsafe', 112).some((item0: any) => valueText(item0, fixedText) !== undefined)
+		? ['unsafe']
+		: [];
 	const structure0 = {
 		$path: 'declaration.type.interface.trait.public.internal',
 		...(flags.length === 0 ? {} : { $flags: flags }),
@@ -29454,11 +29410,9 @@ const declaration_type_interface_trait_public_parent$213 = (
 	const members_seated = route78(node);
 	const erredHere = takeErred();
 	const node_unsafe = node.unsafe();
-	const flags = [
-		...(keywordItems(node_unsafe, 'unsafe', 112).some((item0: any) => valueText(item0, fixedText) !== undefined)
-			? ['unsafe']
-			: [])
-	];
+	const flags = keywordItems(node_unsafe, 'unsafe', 112).some((item0: any) => valueText(item0, fixedText) !== undefined)
+		? ['unsafe']
+		: [];
 	const structure0 = {
 		$path: 'declaration.type.interface.trait.public.parent',
 		...(flags.length === 0 ? {} : { $flags: flags }),
@@ -29492,11 +29446,9 @@ const declaration_type_interface_trait_public_restricted$213 = (
 	const scope_seated = route79(node);
 	const erredHere = takeErred();
 	const node_unsafe = node.unsafe();
-	const flags = [
-		...(keywordItems(node_unsafe, 'unsafe', 112).some((item0: any) => valueText(item0, fixedText) !== undefined)
-			? ['unsafe']
-			: [])
-	];
+	const flags = keywordItems(node_unsafe, 'unsafe', 112).some((item0: any) => valueText(item0, fixedText) !== undefined)
+		? ['unsafe']
+		: [];
 	const structure0 = {
 		$path: 'declaration.type.interface.trait.public.restricted',
 		...(flags.length === 0 ? {} : { $flags: flags }),
@@ -30806,7 +30758,7 @@ const declaration_variable$206 = (
 		...(keywordItems(node_byReference, 'ref', 115).some((item0: any) => valueText(item0, fixedText) !== undefined)
 			? ['byReference']
 			: []),
-		...(true ? ['static'] : [])
+		'static'
 	];
 	const structure0 = {
 		$path: 'declaration.variable',
@@ -30848,11 +30800,9 @@ const declaration_variable$222 = (
 	const alternative_seated = route122(node);
 	const erredHere = takeErred();
 	const node_mutable = node.mutable();
-	const flags = [
-		...(keywordItems(node_mutable, 'mut', 58).some((item0: any) => valueText(item0, fixedText) !== undefined)
-			? ['mutable']
-			: [])
-	];
+	const flags = keywordItems(node_mutable, 'mut', 58).some((item0: any) => valueText(item0, fixedText) !== undefined)
+		? ['mutable']
+		: [];
 	const structure0 = {
 		$path: 'declaration.variable',
 		...(flags.length === 0 ? {} : { $flags: flags }),
@@ -30900,7 +30850,7 @@ const declaration_variable_private$206 = (
 	const type_seated = route117(node);
 	const value_seated = route118(node);
 	const erredHere = takeErred();
-	const unreadable = [...(true ? ['static'] : [])];
+	const unreadable = ['static'];
 	if (unreadable.length > 0) return kept(node, { reason: 'flags', flags: unreadable }, carried);
 	const node_mutable = node.mutable();
 	const node_byReference = node.byReference();
@@ -30943,7 +30893,7 @@ const declaration_variable_public$206 = (
 	const type_seated = route117(node);
 	const value_seated = route118(node);
 	const erredHere = takeErred();
-	const unreadable = [...(true ? ['static'] : [])];
+	const unreadable = ['static'];
 	if (unreadable.length > 0) return kept(node, { reason: 'flags', flags: unreadable }, carried);
 	const node_mutable = node.mutable();
 	const node_byReference = node.byReference();
@@ -31006,7 +30956,7 @@ const declaration_variable_public_internal$206 = (
 	const type_seated = route117(node);
 	const value_seated = route118(node);
 	const erredHere = takeErred();
-	const unreadable = [...(true ? ['static'] : [])];
+	const unreadable = ['static'];
 	if (unreadable.length > 0) return kept(node, { reason: 'flags', flags: unreadable }, carried);
 	const node_mutable = node.mutable();
 	const node_byReference = node.byReference();
@@ -31069,7 +31019,7 @@ const declaration_variable_public_parent$206 = (
 	const type_seated = route117(node);
 	const value_seated = route118(node);
 	const erredHere = takeErred();
-	const unreadable = [...(true ? ['static'] : [])];
+	const unreadable = ['static'];
 	if (unreadable.length > 0) return kept(node, { reason: 'flags', flags: unreadable }, carried);
 	const node_mutable = node.mutable();
 	const node_byReference = node.byReference();
@@ -31113,7 +31063,7 @@ const declaration_variable_public_restricted$206 = (
 	const value_seated = route118(node);
 	const scope_seated = route123(node);
 	const erredHere = takeErred();
-	const unreadable = [...(true ? ['static'] : [])];
+	const unreadable = ['static'];
 	if (unreadable.length > 0) return kept(node, { reason: 'flags', flags: unreadable }, carried);
 	const node_mutable = node.mutable();
 	const node_byReference = node.byReference();
@@ -32670,9 +32620,9 @@ const expression_call$275 = (
 		function_c1 !== undefined &&
 		(Array.isArray(function_c1) ||
 			(typeof function_c1 === 'number' ? true : isNode(function_c1) && kinds10(function_c1.$type)));
-	const function_has1 = (function_c0 !== undefined && typeArguments_has0) || (function_c1 !== undefined && true);
+	const function_has1 = (function_c0 !== undefined && typeArguments_has0) || function_c1 !== undefined;
 	const typeArguments_has1 = typeArguments_c0 !== undefined && function_has0;
-	const function_has2 = (function_c0 !== undefined && typeArguments_has1) || (function_c1 !== undefined && true);
+	const function_has2 = (function_c0 !== undefined && typeArguments_has1) || function_c1 !== undefined;
 	const typeArguments_has2 = typeArguments_c0 !== undefined && function_has1;
 	const function_value =
 		function_c0 !== undefined && function_f0 && typeArguments_has2
@@ -32732,7 +32682,7 @@ const expression_call_macro$258 = (
 	const function_seated = route163(node);
 	const arguments_seated = route164(node);
 	const erredHere = takeErred();
-	const flags = [...(extra ?? [])];
+	const flags = extra ?? [];
 	const structure0 = {
 		$path: 'expression.call.macro',
 		...(flags.length === 0 ? {} : { $flags: flags }),
@@ -32789,9 +32739,9 @@ const expression_call_member$275 = (
 		function_c1 !== undefined &&
 		(Array.isArray(function_c1) ||
 			(typeof function_c1 === 'number' ? true : isNode(function_c1) && function_c1.$type === 307));
-	const function_has1 = (function_c0 !== undefined && typeArguments_has0) || (function_c1 !== undefined && true);
+	const function_has1 = (function_c0 !== undefined && typeArguments_has0) || function_c1 !== undefined;
 	const typeArguments_has1 = typeArguments_c0 !== undefined && function_has0;
-	const function_has2 = (function_c0 !== undefined && typeArguments_has1) || (function_c1 !== undefined && true);
+	const function_has2 = (function_c0 !== undefined && typeArguments_has1) || function_c1 !== undefined;
 	const typeArguments_has2 = typeArguments_c0 !== undefined && function_has1;
 	const function_value =
 		function_c0 !== undefined && function_f0 && typeArguments_has2
@@ -32883,9 +32833,9 @@ const expression_call_qualified$275 = (
 		function_c1 !== undefined &&
 		(Array.isArray(function_c1) ||
 			(typeof function_c1 === 'number' ? true : isNode(function_c1) && function_c1.$type === 262));
-	const function_has1 = (function_c0 !== undefined && typeArguments_has0) || (function_c1 !== undefined && true);
+	const function_has1 = (function_c0 !== undefined && typeArguments_has0) || function_c1 !== undefined;
 	const typeArguments_has1 = typeArguments_c0 !== undefined && function_has0;
-	const function_has2 = (function_c0 !== undefined && typeArguments_has1) || (function_c1 !== undefined && true);
+	const function_has2 = (function_c0 !== undefined && typeArguments_has1) || function_c1 !== undefined;
 	const typeArguments_has2 = typeArguments_c0 !== undefined && function_has1;
 	const function_value =
 		function_c0 !== undefined && function_f0 && typeArguments_has2
@@ -33404,7 +33354,7 @@ const expression_reference$373 = (
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.reference', carried);
 	const argument_seated = route191(node);
 	const erredHere = takeErred();
-	const flags = [...(true ? ['exclusive'] : [])];
+	const flags = ['exclusive'];
 	const structure0 = {
 		$path: 'expression.reference',
 		...(flags.length === 0 ? {} : { $flags: flags }),
@@ -33425,7 +33375,7 @@ const expression_reference$372 = (
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.reference', carried);
 	const argument_seated = route192(node);
 	const erredHere = takeErred();
-	const flags = [...(true ? ['raw'] : []), ...(true ? ['writable'] : [])];
+	const flags = ['raw', 'writable'];
 	const structure0 = {
 		$path: 'expression.reference',
 		...(flags.length === 0 ? {} : { $flags: flags }),
@@ -33446,7 +33396,7 @@ const expression_reference$371 = (
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.reference', carried);
 	const argument_seated = route193(node);
 	const erredHere = takeErred();
-	const flags = [...(true ? ['raw'] : [])];
+	const flags = ['raw'];
 	const structure0 = {
 		$path: 'expression.reference',
 		...(flags.length === 0 ? {} : { $flags: flags }),
@@ -33965,11 +33915,11 @@ const literal_character$145 = (
 	const content_seated = route207(node);
 	const erredHere = takeErred();
 	const node_byte = node.byte();
-	const unreadable = [
-		...(keywordItems(node_byte, 'b', undefined).some((item0: any) => valueText(item0, fixedText) !== undefined)
-			? ['byte']
-			: [])
-	];
+	const unreadable = keywordItems(node_byte, 'b', undefined).some(
+		(item0: any) => valueText(item0, fixedText) !== undefined
+	)
+		? ['byte']
+		: [];
 	if (unreadable.length > 0) return kept(node, { reason: 'flags', flags: unreadable }, carried);
 	const structure0 = {
 		$path: 'literal.character',
@@ -33993,11 +33943,11 @@ const literal_character$150 = (
 	const content_seated = route208(node);
 	const erredHere = takeErred();
 	const node_byte = node.byte();
-	const unreadable = [
-		...(keywordItems(node_byte, 'b', undefined).some((item0: any) => valueText(item0, fixedText) !== undefined)
-			? ['byte']
-			: [])
-	];
+	const unreadable = keywordItems(node_byte, 'b', undefined).some(
+		(item0: any) => valueText(item0, fixedText) !== undefined
+	)
+		? ['byte']
+		: [];
 	if (unreadable.length > 0) return kept(node, { reason: 'flags', flags: unreadable }, carried);
 	const structure0 = {
 		$path: 'literal.character',
@@ -34021,11 +33971,11 @@ const literal_character$147 = (
 	const content_seated = route209(node);
 	const erredHere = takeErred();
 	const node_byte = node.byte();
-	const unreadable = [
-		...(keywordItems(node_byte, 'b', undefined).some((item0: any) => valueText(item0, fixedText) !== undefined)
-			? ['byte']
-			: [])
-	];
+	const unreadable = keywordItems(node_byte, 'b', undefined).some(
+		(item0: any) => valueText(item0, fixedText) !== undefined
+	)
+		? ['byte']
+		: [];
 	if (unreadable.length > 0) return kept(node, { reason: 'flags', flags: unreadable }, carried);
 	const structure0 = {
 		$path: 'literal.character',
@@ -34049,11 +33999,11 @@ const literal_character$149 = (
 	const content_seated = route210(node);
 	const erredHere = takeErred();
 	const node_byte = node.byte();
-	const unreadable = [
-		...(keywordItems(node_byte, 'b', undefined).some((item0: any) => valueText(item0, fixedText) !== undefined)
-			? ['byte']
-			: [])
-	];
+	const unreadable = keywordItems(node_byte, 'b', undefined).some(
+		(item0: any) => valueText(item0, fixedText) !== undefined
+	)
+		? ['byte']
+		: [];
 	if (unreadable.length > 0) return kept(node, { reason: 'flags', flags: unreadable }, carried);
 	const structure0 = {
 		$path: 'literal.character',
@@ -34077,11 +34027,11 @@ const literal_character$148 = (
 	const content_seated = route211(node);
 	const erredHere = takeErred();
 	const node_byte = node.byte();
-	const unreadable = [
-		...(keywordItems(node_byte, 'b', undefined).some((item0: any) => valueText(item0, fixedText) !== undefined)
-			? ['byte']
-			: [])
-	];
+	const unreadable = keywordItems(node_byte, 'b', undefined).some(
+		(item0: any) => valueText(item0, fixedText) !== undefined
+	)
+		? ['byte']
+		: [];
 	if (unreadable.length > 0) return kept(node, { reason: 'flags', flags: unreadable }, carried);
 	const structure0 = {
 		$path: 'literal.character',
@@ -34979,13 +34929,11 @@ const pattern_reference_value$325 = (
 	const pattern_seated = route234(node);
 	const erredHere = takeErred();
 	const node_exclusive = node.exclusive();
-	const flags = [
-		...(keywordItems(node_exclusive, 'mut', 58).some((item0: any) =>
-			valueKinds(item0).some((kind0: any) => kind0 === 58)
-		)
-			? ['exclusive']
-			: [])
-	];
+	const flags = keywordItems(node_exclusive, 'mut', 58).some((item0: any) =>
+		valueKinds(item0).some((kind0: any) => kind0 === 58)
+	)
+		? ['exclusive']
+		: [];
 	const structure0 = {
 		$path: 'pattern.reference.value',
 		...(flags.length === 0 ? {} : { $flags: flags }),
@@ -35156,11 +35104,9 @@ const statement_block_async$309 = (
 	const trailingExpression_seated = route243(node);
 	const erredHere = takeErred();
 	const node_move = node.move();
-	const flags = [
-		...(keywordItems(node_move, 'move', 133).some((item0: any) => valueText(item0, fixedText) !== undefined)
-			? ['move']
-			: [])
-	];
+	const flags = keywordItems(node_move, 'move', 133).some((item0: any) => valueText(item0, fixedText) !== undefined)
+		? ['move']
+		: [];
 	const structure0 = {
 		$path: 'statement.block.async',
 		...(flags.length === 0 ? {} : { $flags: flags }),
@@ -35211,11 +35157,9 @@ const statement_block_generator$310 = (
 	const trailingExpression_seated = route243(node);
 	const erredHere = takeErred();
 	const node_move = node.move();
-	const flags = [
-		...(keywordItems(node_move, 'move', 133).some((item0: any) => valueText(item0, fixedText) !== undefined)
-			? ['move']
-			: [])
-	];
+	const flags = keywordItems(node_move, 'move', 133).some((item0: any) => valueText(item0, fixedText) !== undefined)
+		? ['move']
+		: [];
 	const structure0 = {
 		$path: 'statement.block.generator',
 		...(flags.length === 0 ? {} : { $flags: flags }),
@@ -36010,11 +35954,9 @@ const type_function$383 = (
 	const parameters_seated = route280(node);
 	const erredHere = takeErred();
 	const node_unsafe = node.unsafe();
-	const flags = [
-		...(keywordItems(node_unsafe, 'unsafe', 112).some((item0: any) => valueText(item0, fixedText) !== undefined)
-			? ['unsafe']
-			: [])
-	];
+	const flags = keywordItems(node_unsafe, 'unsafe', 112).some((item0: any) => valueText(item0, fixedText) !== undefined)
+		? ['unsafe']
+		: [];
 	const structure0 = {
 		$path: 'type.function',
 		...(flags.length === 0 ? {} : { $flags: flags }),
@@ -36086,7 +36028,7 @@ const type_pointer$389 = (
 	if (own !== undefined) return spelledText(node, own, mode, false, 'type.pointer', carried);
 	const type_seated = route285(node);
 	const erredHere = takeErred();
-	const flags = [...(true ? ['writable'] : [])];
+	const flags = ['writable'];
 	const structure0 = {
 		$path: 'type.pointer',
 		...(flags.length === 0 ? {} : { $flags: flags }),
@@ -36128,7 +36070,7 @@ const type_primitive$59 = (
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'type.primitive', carried);
-	const unreadable = [...(true ? ['unsigned'] : [])];
+	const unreadable = ['unsigned'];
 	if (unreadable.length > 0) return kept(node, { reason: 'flags', flags: unreadable }, carried);
 	const structure0 = { $path: 'type.primitive' };
 	return withHeld(structure0, held, placed === undefined ? undefined : placed.taken, (item: any) =>
@@ -36160,7 +36102,7 @@ const type_primitive$61 = (
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'type.primitive', carried);
-	const unreadable = [...(true ? ['unsigned'] : [])];
+	const unreadable = ['unsigned'];
 	if (unreadable.length > 0) return kept(node, { reason: 'flags', flags: unreadable }, carried);
 	const structure0 = { $path: 'type.primitive' };
 	return withHeld(structure0, held, placed === undefined ? undefined : placed.taken, (item: any) =>
@@ -36192,7 +36134,7 @@ const type_primitive$63 = (
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'type.primitive', carried);
-	const unreadable = [...(true ? ['unsigned'] : [])];
+	const unreadable = ['unsigned'];
 	if (unreadable.length > 0) return kept(node, { reason: 'flags', flags: unreadable }, carried);
 	const structure0 = { $path: 'type.primitive' };
 	return withHeld(structure0, held, placed === undefined ? undefined : placed.taken, (item: any) =>
@@ -36224,7 +36166,7 @@ const type_primitive$65 = (
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'type.primitive', carried);
-	const unreadable = [...(true ? ['unsigned'] : [])];
+	const unreadable = ['unsigned'];
 	if (unreadable.length > 0) return kept(node, { reason: 'flags', flags: unreadable }, carried);
 	const structure0 = { $path: 'type.primitive' };
 	return withHeld(structure0, held, placed === undefined ? undefined : placed.taken, (item: any) =>
@@ -36256,7 +36198,7 @@ const type_primitive$67 = (
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'type.primitive', carried);
-	const unreadable = [...(true ? ['unsigned'] : [])];
+	const unreadable = ['unsigned'];
 	if (unreadable.length > 0) return kept(node, { reason: 'flags', flags: unreadable }, carried);
 	const structure0 = { $path: 'type.primitive' };
 	return withHeld(structure0, held, placed === undefined ? undefined : placed.taken, (item: any) =>
@@ -36303,7 +36245,7 @@ const type_primitive$70 = (
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'type.primitive', carried);
-	const unreadable = [...(true ? ['unsigned'] : [])];
+	const unreadable = ['unsigned'];
 	if (unreadable.length > 0) return kept(node, { reason: 'flags', flags: unreadable }, carried);
 	const structure0 = { $path: 'type.primitive' };
 	return withHeld(structure0, held, placed === undefined ? undefined : placed.taken, (item: any) =>
@@ -36455,7 +36397,7 @@ const type_primitive_integral_int128$67 = (
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'type.primitive.integral.int128', carried);
-	const unreadable = [...(true ? ['unsigned'] : [])];
+	const unreadable = ['unsigned'];
 	if (unreadable.length > 0) return kept(node, { reason: 'flags', flags: unreadable }, carried);
 	const structure0 = { $path: 'type.primitive.integral.int128' };
 	return withHeld(structure0, held, placed === undefined ? undefined : placed.taken, (item: any) =>
@@ -36487,7 +36429,7 @@ const type_primitive_integral_int16$61 = (
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'type.primitive.integral.int16', carried);
-	const unreadable = [...(true ? ['unsigned'] : [])];
+	const unreadable = ['unsigned'];
 	if (unreadable.length > 0) return kept(node, { reason: 'flags', flags: unreadable }, carried);
 	const structure0 = { $path: 'type.primitive.integral.int16' };
 	return withHeld(structure0, held, placed === undefined ? undefined : placed.taken, (item: any) =>
@@ -36519,7 +36461,7 @@ const type_primitive_integral_int32$63 = (
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'type.primitive.integral.int32', carried);
-	const unreadable = [...(true ? ['unsigned'] : [])];
+	const unreadable = ['unsigned'];
 	if (unreadable.length > 0) return kept(node, { reason: 'flags', flags: unreadable }, carried);
 	const structure0 = { $path: 'type.primitive.integral.int32' };
 	return withHeld(structure0, held, placed === undefined ? undefined : placed.taken, (item: any) =>
@@ -36551,7 +36493,7 @@ const type_primitive_integral_int64$65 = (
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'type.primitive.integral.int64', carried);
-	const unreadable = [...(true ? ['unsigned'] : [])];
+	const unreadable = ['unsigned'];
 	if (unreadable.length > 0) return kept(node, { reason: 'flags', flags: unreadable }, carried);
 	const structure0 = { $path: 'type.primitive.integral.int64' };
 	return withHeld(structure0, held, placed === undefined ? undefined : placed.taken, (item: any) =>
@@ -36583,7 +36525,7 @@ const type_primitive_integral_int8$59 = (
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'type.primitive.integral.int8', carried);
-	const unreadable = [...(true ? ['unsigned'] : [])];
+	const unreadable = ['unsigned'];
 	if (unreadable.length > 0) return kept(node, { reason: 'flags', flags: unreadable }, carried);
 	const structure0 = { $path: 'type.primitive.integral.int8' };
 	return withHeld(structure0, held, placed === undefined ? undefined : placed.taken, (item: any) =>
@@ -36630,7 +36572,7 @@ const type_primitive_integral_size$70 = (
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'type.primitive.integral.size', carried);
-	const unreadable = [...(true ? ['unsigned'] : [])];
+	const unreadable = ['unsigned'];
 	if (unreadable.length > 0) return kept(node, { reason: 'flags', flags: unreadable }, carried);
 	const structure0 = { $path: 'type.primitive.integral.size' };
 	return withHeld(structure0, held, placed === undefined ? undefined : placed.taken, (item: any) =>
@@ -36702,13 +36644,11 @@ const type_reference$251 = (
 	const type_seated = route290(node);
 	const erredHere = takeErred();
 	const node_exclusive = node.exclusive();
-	const flags = [
-		...(keywordItems(node_exclusive, 'mut', 58).some((item0: any) =>
-			valueKinds(item0).some((kind0: any) => kind0 === 58)
-		)
-			? ['exclusive']
-			: [])
-	];
+	const flags = keywordItems(node_exclusive, 'mut', 58).some((item0: any) =>
+		valueKinds(item0).some((kind0: any) => kind0 === 58)
+	)
+		? ['exclusive']
+		: [];
 	const structure0 = {
 		$path: 'type.reference',
 		...(flags.length === 0 ? {} : { $flags: flags }),
@@ -43303,7 +43243,7 @@ const unwrap190 = (value: any): any => {
 	const found0 = unwrap190_0(items0[0]);
 	if (found0 !== undefined) return carry(found0, value, sets0);
 	const items1 = accessedValues(value, 'declarations');
-	if (items1.length > 0 && !true) return undefined;
+	if (items1.length > 0) return undefined;
 	const found1 = unwrap190_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	const items2 = accessedValues(value, 'content');
@@ -43422,7 +43362,7 @@ const unwrap191 = (value: any): any => {
 	const found0 = unwrap191_0(items0[0]);
 	if (found0 !== undefined) return carry(found0, value, sets0);
 	const items1 = accessedValues(value, 'declarations');
-	if (items1.length > 0 && !true) return undefined;
+	if (items1.length > 0) return undefined;
 	const found1 = unwrap191_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	const items2 = accessedValues(value, 'content');
@@ -45071,7 +45011,7 @@ const unwrap429_0_0 = (value: any): any => {
 const unwrap429_0 = (value: any): any => {
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'items');
-	if (items0.length > 0 && !true) return undefined;
+	if (items0.length > 0) return undefined;
 	const found0 = unwrap429_0_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	return undefined;
@@ -45107,7 +45047,7 @@ const unwrap429 = (value: any): any => {
 	const found0 = unwrap429_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'items');
-	if (items1.length > 0 && !true) return undefined;
+	if (items1.length > 0) return undefined;
 	const found1 = unwrap429_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	const items2 = accessedValues(value, 'expression');

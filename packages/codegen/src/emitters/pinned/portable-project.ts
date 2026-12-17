@@ -6,6 +6,27 @@ import type { EmitBuilt } from './index.ts';
 import type { EmitDiagnostic } from '../inputs/index.ts';
 import { codeKit, pinnedGapsOf, regexOf, type B, type Built, type Expression, type Operand, type Primary, type Statement, type TypeNode } from './code.ts';
 
+const literalOf = (pattern: string): { readonly text: string; readonly start: boolean; readonly end: boolean } | undefined => {
+	const start = pattern.startsWith('^');
+	const end = pattern.endsWith('$') && !pattern.endsWith('\\$');
+	if (start === end) return start ? literalFrom(pattern.slice(1, -1), true, true) : undefined;
+	return literalFrom(start ? pattern.slice(1) : pattern.slice(0, -1), start, end);
+};
+
+const literalFrom = (body: string, start: boolean, end: boolean): { readonly text: string; readonly start: boolean; readonly end: boolean } | undefined => {
+	let text = '';
+	for (let i = 0; i < body.length; i++) {
+		const char = body[i]!;
+		if (char === '\\') {
+			const next = body[++i];
+			if (next === undefined || /[A-Za-z0-9]/.test(next)) return undefined;
+			text += next;
+		} else if (/[.*+?()[\]{}|^$]/.test(char)) return undefined;
+		else text += char;
+	}
+	return text === '' ? undefined : { text, start, end };
+};
+
 type Seated = Pick<PortableSlotRoute, 'name' | 'seats'>;
 
 interface RouteMember {
@@ -18,7 +39,13 @@ const isDecimalParts = (numeric: readonly string[] | PortableDecimalParts): nume
 
 export function emitPortableProjection(builders: B, input: ProjectionEmitInput, pin: string): EmitBuilt {
 	const t = pinnedGapsOf(builders, pin);
-	const { id, dot, call, str, num, binary, paren, ternary, ret, block: plainBlock, when, constant, union } = codeKit(t);
+	const { id, dot, call, str, num, binary, paren: parenthesized, ternary: conditional, ret, block: plainBlock, when, constant, union } = codeKit(t);
+	const constantOf = (operand: unknown): boolean | undefined => (operand === t.true ? true : operand === t.false ? false : undefined);
+	const paren = (value: Expression) => (constantOf(value) === undefined ? parenthesized(value) : value);
+	const ternary = (condition: Operand, consequence: Expression, alternative: Expression) => {
+		const known = constantOf(condition);
+		return known === undefined ? conditional(condition, consequence, alternative) : known ? consequence : alternative;
+	};
 	const blocks = new WeakSet<object>();
 	const block = (...statements: Statement[]) => {
 		const built = plainBlock(...statements);
@@ -50,9 +77,20 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 			...((typeof body === 'object' && blocks.has(body)) || rest.includes('fold') ? { returnType: t.typeAnnotation('any') } : {}),
 			body
 		});
-	const not = (value: Operand) => t.unaryExpression({ operator: '!', argument: value });
-	const or = (parts: readonly Operand[]): Operand => (parts.length === 0 ? t.false : parts.reduce((left, right) => binary(left, '||', right)));
-	const and = (parts: readonly Operand[]): Operand => (parts.length === 0 ? t.true : parts.reduce((left, right) => binary(left, '&&', right)));
+	const not = (value: Operand): Operand => {
+		const known = constantOf(value);
+		return known === undefined ? t.unaryExpression({ operator: '!', argument: value }) : known ? t.false : t.true;
+	};
+	const or = (parts: readonly Operand[]): Operand => {
+		if (parts.some((part) => constantOf(part) === true)) return t.true;
+		const open = parts.filter((part) => constantOf(part) === undefined);
+		return open.length === 0 ? t.false : open.reduce((left, right) => binary(left, '||', right));
+	};
+	const and = (parts: readonly Operand[]): Operand => {
+		if (parts.some((part) => constantOf(part) === false)) return t.false;
+		const open = parts.filter((part) => constantOf(part) === undefined);
+		return open.length === 0 ? t.true : open.reduce((left, right) => binary(left, '&&', right));
+	};
 	const some = (list: Primary, body: Expression, name: string) => call(dot(list, 'some'), lambda(body, name));
 
 	const used = new Set<string>();
@@ -254,6 +292,13 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 		return scope!.bound.has(`${plain}_${kind}`) ? `${plain}_${kind}` : plain;
 	};
 
+	const matchTest = (pattern: string, text: Primary): Operand => {
+		const literal = literalOf(pattern);
+		if (literal === undefined) return call(dot(regexOf(t, { source: pattern, flags: 'u' }), 'test'), text);
+		if (literal.start && literal.end) return binary(text, '===', str(literal.text));
+		return call(dot(text, literal.start ? 'startsWith' : 'endsWith'), str(literal.text));
+	};
+
 	const planOf = (plan: Plan, reached: Reached): Operand => {
 		switch (plan.op) {
 			case 'eq': {
@@ -265,7 +310,7 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 				const text = fresh('text');
 				return call(
 					dot(subjectsOf(reached, plan), 'some'),
-					lambda(block(constant(text, textOf(id(item))), ret(binary(binary(id(text), '!==', id('undefined')), '&&', call(dot(regexOf(t, { source: plan.pattern, flags: 'u' }), 'test'), id(text))))), item)
+					lambda(block(constant(text, textOf(id(item))), ret(binary(binary(id(text), '!==', id('undefined')), '&&', matchTest(plan.pattern, id(text))))), item)
 				);
 			}
 			case 'present': {
@@ -938,15 +983,28 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 			const plan = arm.flags[flag];
 			return or([...(plan === undefined ? [] : [paren(planOf(plan, { node: 'node', kind: arm.kind }))]), ...(arm.facts.some((fact) => fact.flag === flag) ? [spelledFlags(flag)] : [])]);
 		};
+		const flagList = (names: readonly string[], tail: readonly Expression[] = []): Expression => {
+			const items = [
+				...names.flatMap((flag) => {
+					const test = setBy(flag);
+					const known = constantOf(test);
+					if (known === false) return [];
+					const plain = known === true ? strings([flag]) : ternary(test, strings([flag]), t.array());
+					return [{ plain, element: known === true ? str(flag) : spread(paren(plain)) }];
+				}),
+				...tail.map((plain) => ({ plain, element: spread(paren(plain)) }))
+			];
+			return items.length === 1 ? items[0]!.plain : t.array(...items.map((item) => item.element));
+		};
 		const unbuilt = flagNames.filter((flag) => !arm.readable.includes(flag));
 		if (unbuilt.length > 0) {
-			body.push(constant('unreadable', t.array(...unbuilt.map((flag) => spread(paren(ternary(setBy(flag), strings([flag]), t.array())))))));
+			body.push(constant('unreadable', flagList(unbuilt)));
 			body.push(when(binary(dot(id('unreadable'), 'length'), '>', num(0)), ret(keep(object(pair('reason', str('flags')), pair('flags', id('unreadable')))))));
 		}
 		const flagged = arm.readable.filter((flag) => flagNames.includes(flag));
 		const flagged_ = (flag: string) => flagged.includes(flag);
 		const settable = settableKinds.has(arm.kind);
-		if (flagged.length > 0 || settable) body.push(constant('flags', t.array(...flagged.map((flag) => spread(paren(ternary(setBy(flag), strings([flag]), t.array())))), ...(settable ? [spread(paren(binary(id('extra'), '??', t.array())))] : []))));
+		if (flagged.length > 0 || settable) body.push(constant('flags', flagList(flagged, settable ? [binary(id('extra'), '??', t.array())] : [])));
 		const members: Parameters<B['object']> = [pair('$path', str(arm.path))];
 		if (flagged.length > 0 || settable) members.push(spread(paren(ternary(binary(dot(id('flags'), 'length'), '===', num(0)), object(), object(pair('$flags', id('flags')))))));
 		if (arm.facts.length > 0) members.push(spread(paren(ternary(placedFlags, object(), object(pair('$at', dot(id('placed'), 'at')))))));
@@ -1012,7 +1070,7 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 							const singles = Object.entries(input.single).flatMap(([kind, keys]) => (keys.includes(key) ? [Number(kind)] : [])).sort((a, b) => a - b);
 							return [
 								constant(`items${i}`, call(value('accessedValues'), id('value'), str(key))),
-								when(and([binary(dot(id(`items${i}`), 'length'), '>', num(0)), not(singles.length === 0 ? t.true : paren(kindIn(dot(id('value'), '$type'), singles)))]), ret(id('undefined'))),
+								when(and([binary(dot(id(`items${i}`), 'length'), '>', num(0)), not(singles.length === 0 ? t.false : paren(kindIn(dot(id('value'), '$type'), singles)))]), ret(id('undefined'))),
 								constant(`found${i}`, call(id(child), t.subscriptExpression({ object: id(`items${i}`), index: num(0) }))),
 								when(binary(id(`found${i}`), '!==', id('undefined')), ret(sets.length === 0 ? id(`found${i}`) : call(value('carry'), id(`found${i}`), id('value'), setsFunctionOf(sets))))
 							];

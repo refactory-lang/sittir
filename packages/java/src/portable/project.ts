@@ -4105,7 +4105,7 @@ const pathOfId117 = (node: any): any => {
 const pathOf118 = (node: any): any => {
 	const held0 = [node].some((item0: any): any => {
 		const text0 = valueText(item0, fixedText);
-		return text0 !== undefined && /^\/\*\*/u.test(text0);
+		return text0 !== undefined && text0.startsWith('/**');
 	});
 	const held1 = true;
 	if (held0) return 'comment.block.doc';
@@ -4115,7 +4115,7 @@ const pathOf118 = (node: any): any => {
 const pathOfId118 = (node: any): any => {
 	const held0 = [node].some((item0: any): any => {
 		const text0 = valueText(item0, fixedText);
-		return text0 !== undefined && /^\/\*\*/u.test(text0);
+		return text0 !== undefined && text0.startsWith('/**');
 	});
 	const held1 = true;
 	if (held0) return 'comment.block.doc';
@@ -6211,17 +6211,15 @@ const declaration_member_method$304 = (
 	const node_modifiers = node.modifiers();
 	const node_modifiers_elements =
 		isNode(node_modifiers) && node_modifiers.$type === 259 ? node_modifiers.elements() : undefined;
-	const flags = [
-		...(presentItems(node_modifiers)
-			.filter(isNode)
-			.some((child0: any) =>
-				(child0.$type === 259 ? presentItems(node_modifiers_elements) : []).some(
-					(item1: any) => valueText(item1, fixedText) === 'static'
-				)
+	const flags = presentItems(node_modifiers)
+		.filter(isNode)
+		.some((child0: any) =>
+			(child0.$type === 259 ? presentItems(node_modifiers_elements) : []).some(
+				(item1: any) => valueText(item1, fixedText) === 'static'
 			)
-			? ['static']
-			: [])
-	];
+		)
+		? ['static']
+		: [];
 	const structure0 = {
 		$path: 'declaration.member.method',
 		...(flags.length === 0 ? {} : { $flags: flags }),
@@ -6261,17 +6259,15 @@ const declaration_member_method_private$304 = (
 	const node_modifiers = node.modifiers();
 	const node_modifiers_elements =
 		isNode(node_modifiers) && node_modifiers.$type === 259 ? node_modifiers.elements() : undefined;
-	const flags = [
-		...(presentItems(node_modifiers)
-			.filter(isNode)
-			.some((child0: any) =>
-				(child0.$type === 259 ? presentItems(node_modifiers_elements) : []).some(
-					(item1: any) => valueText(item1, fixedText) === 'static'
-				)
+	const flags = presentItems(node_modifiers)
+		.filter(isNode)
+		.some((child0: any) =>
+			(child0.$type === 259 ? presentItems(node_modifiers_elements) : []).some(
+				(item1: any) => valueText(item1, fixedText) === 'static'
 			)
-			? ['static']
-			: [])
-	];
+		)
+		? ['static']
+		: [];
 	const structure0 = {
 		$path: 'declaration.member.method.private',
 		...(flags.length === 0 ? {} : { $flags: flags }),
@@ -6309,17 +6305,15 @@ const declaration_member_method_protected$304 = (
 	const node_modifiers = node.modifiers();
 	const node_modifiers_elements =
 		isNode(node_modifiers) && node_modifiers.$type === 259 ? node_modifiers.elements() : undefined;
-	const flags = [
-		...(presentItems(node_modifiers)
-			.filter(isNode)
-			.some((child0: any) =>
-				(child0.$type === 259 ? presentItems(node_modifiers_elements) : []).some(
-					(item1: any) => valueText(item1, fixedText) === 'static'
-				)
+	const flags = presentItems(node_modifiers)
+		.filter(isNode)
+		.some((child0: any) =>
+			(child0.$type === 259 ? presentItems(node_modifiers_elements) : []).some(
+				(item1: any) => valueText(item1, fixedText) === 'static'
 			)
-			? ['static']
-			: [])
-	];
+		)
+		? ['static']
+		: [];
 	const structure0 = {
 		$path: 'declaration.member.method.protected',
 		...(flags.length === 0 ? {} : { $flags: flags }),
@@ -6357,17 +6351,15 @@ const declaration_member_method_public$304 = (
 	const node_modifiers = node.modifiers();
 	const node_modifiers_elements =
 		isNode(node_modifiers) && node_modifiers.$type === 259 ? node_modifiers.elements() : undefined;
-	const flags = [
-		...(presentItems(node_modifiers)
-			.filter(isNode)
-			.some((child0: any) =>
-				(child0.$type === 259 ? presentItems(node_modifiers_elements) : []).some(
-					(item1: any) => valueText(item1, fixedText) === 'static'
-				)
+	const flags = presentItems(node_modifiers)
+		.filter(isNode)
+		.some((child0: any) =>
+			(child0.$type === 259 ? presentItems(node_modifiers_elements) : []).some(
+				(item1: any) => valueText(item1, fixedText) === 'static'
 			)
-			? ['static']
-			: [])
-	];
+		)
+		? ['static']
+		: [];
 	const structure0 = {
 		$path: 'declaration.member.method.public',
 		...(flags.length === 0 ? {} : { $flags: flags }),
@@ -6404,17 +6396,15 @@ const declaration_member_method_signature$304 = (
 	const node_modifiers = node.modifiers();
 	const node_modifiers_elements =
 		isNode(node_modifiers) && node_modifiers.$type === 259 ? node_modifiers.elements() : undefined;
-	const flags = [
-		...(presentItems(node_modifiers)
-			.filter(isNode)
-			.some((child0: any) =>
-				(child0.$type === 259 ? presentItems(node_modifiers_elements) : []).some(
-					(item1: any) => valueText(item1, fixedText) === 'static'
-				)
+	const flags = presentItems(node_modifiers)
+		.filter(isNode)
+		.some((child0: any) =>
+			(child0.$type === 259 ? presentItems(node_modifiers_elements) : []).some(
+				(item1: any) => valueText(item1, fixedText) === 'static'
 			)
-			? ['static']
-			: [])
-	];
+		)
+		? ['static']
+		: [];
 	const structure0 = {
 		$path: 'declaration.member.method.signature',
 		...(flags.length === 0 ? {} : { $flags: flags }),
@@ -6453,17 +6443,15 @@ const declaration_member_method_signature_abstract$304 = (
 	const node_modifiers = node.modifiers();
 	const node_modifiers_elements =
 		isNode(node_modifiers) && node_modifiers.$type === 259 ? node_modifiers.elements() : undefined;
-	const flags = [
-		...(presentItems(node_modifiers)
-			.filter(isNode)
-			.some((child0: any) =>
-				(child0.$type === 259 ? presentItems(node_modifiers_elements) : []).some(
-					(item1: any) => valueText(item1, fixedText) === 'static'
-				)
+	const flags = presentItems(node_modifiers)
+		.filter(isNode)
+		.some((child0: any) =>
+			(child0.$type === 259 ? presentItems(node_modifiers_elements) : []).some(
+				(item1: any) => valueText(item1, fixedText) === 'static'
 			)
-			? ['static']
-			: [])
-	];
+		)
+		? ['static']
+		: [];
 	const structure0 = {
 		$path: 'declaration.member.method.signature.abstract',
 		...(flags.length === 0 ? {} : { $flags: flags }),
@@ -6512,11 +6500,11 @@ const declaration_module$242 = (
 	const body_seated = route47(node);
 	const erredHere = takeErred();
 	const node_reflective = node.reflective();
-	const flags = [
-		...(keywordItems(node_reflective, 'open', 113).some((item0: any) => valueText(item0, fixedText) !== undefined)
-			? ['reflective']
-			: [])
-	];
+	const flags = keywordItems(node_reflective, 'open', 113).some(
+		(item0: any) => valueText(item0, fixedText) !== undefined
+	)
+		? ['reflective']
+		: [];
 	const structure0 = {
 		$path: 'declaration.module',
 		...(flags.length === 0 ? {} : { $flags: flags }),
@@ -6625,17 +6613,15 @@ const declaration_type_class$258 = (
 	const node_modifiers = node.modifiers();
 	const node_modifiers_elements =
 		isNode(node_modifiers) && node_modifiers.$type === 259 ? node_modifiers.elements() : undefined;
-	const flags = [
-		...(presentItems(node_modifiers)
-			.filter(isNode)
-			.some((child0: any) =>
-				(child0.$type === 259 ? presentItems(node_modifiers_elements) : []).some(
-					(item1: any) => valueText(item1, fixedText) === 'abstract'
-				)
+	const flags = presentItems(node_modifiers)
+		.filter(isNode)
+		.some((child0: any) =>
+			(child0.$type === 259 ? presentItems(node_modifiers_elements) : []).some(
+				(item1: any) => valueText(item1, fixedText) === 'abstract'
 			)
-			? ['abstract']
-			: [])
-	];
+		)
+		? ['abstract']
+		: [];
 	const structure0 = {
 		$path: 'declaration.type.class',
 		...(flags.length === 0 ? {} : { $flags: flags }),
@@ -8237,7 +8223,7 @@ const expression_update_decrement$335 = (
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.update.decrement', carried);
 	const expression_seated = route136(node);
 	const erredHere = takeErred();
-	const flags = [...(true ? ['prefix'] : [])];
+	const flags = ['prefix'];
 	const structure0 = {
 		$path: 'expression.update.decrement',
 		...(flags.length === 0 ? {} : { $flags: flags }),
@@ -8285,7 +8271,7 @@ const expression_update_increment$335 = (
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.update.increment', carried);
 	const expression_seated = route136(node);
 	const erredHere = takeErred();
-	const flags = [...(true ? ['prefix'] : [])];
+	const flags = ['prefix'];
 	const structure0 = {
 		$path: 'expression.update.increment',
 		...(flags.length === 0 ? {} : { $flags: flags }),
@@ -9046,11 +9032,9 @@ const statement_import$252 = (
 	const argument_seated = route160(node);
 	const erredHere = takeErred();
 	const node_static = node.static();
-	const flags = [
-		...(keywordItems(node_static, 'static', 88).some((item0: any) => valueText(item0, fixedText) !== undefined)
-			? ['static']
-			: [])
-	];
+	const flags = keywordItems(node_static, 'static', 88).some((item0: any) => valueText(item0, fixedText) !== undefined)
+		? ['static']
+		: [];
 	const structure0 = {
 		$path: 'statement.import',
 		...(flags.length === 0 ? {} : { $flags: flags }),
@@ -12954,7 +12938,7 @@ const unwrap328 = (value: any): any => {
 	const found0 = unwrap328_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'elements');
-	if (items1.length > 0 && !true) return undefined;
+	if (items1.length > 0) return undefined;
 	const found1 = unwrap328_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	return undefined;
@@ -13029,7 +13013,7 @@ const unwrap229_0_0_0 = (value: any): any => {
 	return undefined;
 };
 const unwrap229_0_0 = (value: any): any => {
-	if (typeof value === 'number' ? false : isNode(value) && false) return null;
+	if (typeof value === 'number' ? false : false) return null;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'content');
 	if (items0.length > 0 && !kinds10(value.$type)) return undefined;
@@ -13040,7 +13024,7 @@ const unwrap229_0_0 = (value: any): any => {
 const unwrap229_0 = (value: any): any => {
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'items');
-	if (items0.length > 0 && !true) return undefined;
+	if (items0.length > 0) return undefined;
 	const found0 = unwrap229_0_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	return undefined;
@@ -13056,7 +13040,7 @@ const unwrap229_1_0 = (value: any): any => {
 	return undefined;
 };
 const unwrap229_1 = (value: any): any => {
-	if (typeof value === 'number' ? false : isNode(value) && false) return null;
+	if (typeof value === 'number' ? false : false) return null;
 	if (!isNode(value)) return undefined;
 	const items0 = accessedValues(value, 'content');
 	if (items0.length > 0 && !kinds10(value.$type)) return undefined;
@@ -13081,7 +13065,7 @@ const unwrap229 = (value: any): any => {
 	const found0 = unwrap229_0(items0[0]);
 	if (found0 !== undefined) return found0;
 	const items1 = accessedValues(value, 'items');
-	if (items1.length > 0 && !true) return undefined;
+	if (items1.length > 0) return undefined;
 	const found1 = unwrap229_1(items1[0]);
 	if (found1 !== undefined) return found1;
 	const items2 = accessedValues(value, 'content');
