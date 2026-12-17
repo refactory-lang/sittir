@@ -932,15 +932,15 @@ Whether structure is verified at compile time only, or also at run time.
 
 ### `packages/types/src/node-surface.ts::Seat`
 
-A row call's signature: generic over its arguments, refusing undeclared keys, and returning its result. A call with one argument that is an empty array is refused when the row takes items but never none: that argument is the item list, the reading the coercer gives a lone array, and an empty array inside the list or beside another argument stays one item. A seat that names the numeric slots of its config (`W`) or whether a bare value is an integer (`Bare`) also refuses the numeric literals `RefuseNumeric` refuses in the first argument, as the builder does; one that names neither, and a row called with no argument, refuse nothing more. A seat that builds a kind with an optional branch names the slots the branch requires (`Needed`) and returns the shape the config decides (`BuiltShape`): `build({ integer: 1, exponent: 3 })` is the present shape and `build({ integer: 1 })` the absent one, with no guard needed on a node just built.
+A row call's signature: generic over its arguments, refusing undeclared keys, and returning its result. A call with one argument that is an empty array is refused when the row takes items but never none: that argument is the item list, the reading the coercer gives a lone array, and an empty array inside the list or beside another argument stays one item. A seat that names the numeric slots of its config (`W`) or whether a bare value is an integer (`Bare`) also refuses the numeric literals `RefuseNumeric` refuses in the first argument, as the builder does; one that names neither, and a row called with no argument, refuse nothing more. A seat that builds a kind with an optional branch names the slots the branch requires (`Needed`) and returns the shape the config decides (`BuiltShape`): `build({ integer: 1, exponent: 3 })` is the present shape and `build({ integer: 1 })` the absent one, with no guard needed on a node just built. The trailing `Words` generic names what the declared input carries beside the signature's own input (`ShadowedTextsAt`), so a signature declared through the alias refuses the same texts as the coercer it describes.
 
 ### `packages/types/src/node-surface.ts::ConfigSeat`
 
-A config-only signature: one loose config argument, refusing undeclared keys, returning its result.
+A config-only signature: one loose config argument, refusing undeclared keys, returning its result. The trailing `Words` generic names what the declared input carries beside the signature's own input (`ShadowedTextsAt`), so a signature declared through the alias refuses the same texts as the coercer it describes.
 
 ### `packages/types/src/node-surface.ts::OptionalConfigSeat`
 
-A config-only signature whose argument may be left out.
+A config-only signature whose argument may be left out. The trailing `Words` generic names what the declared input carries beside the signature's own input (`ShadowedTextsAt`), so a signature declared through the alias refuses the same texts as the coercer it describes.
 
 ### `packages/types/src/node-surface.ts::EmptyForm`
 

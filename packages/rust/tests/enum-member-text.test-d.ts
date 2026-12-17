@@ -20,3 +20,21 @@ export function itemRefused(): void {
 export function kindIdAdmitted(): unknown {
 	return rs.build.traitBounds(rs.kinds.U8Keyword);
 }
+
+export function variantRefused(): void {
+	// @ts-expect-error a variant builder keeps its child's refusal
+	rs.build.expressionStatement.withSemi('true');
+}
+
+export function wrappedItemRefused(): void {
+	// @ts-expect-error a list item that is wrapped implicitly refuses its content's member text
+	rs.build.typeArguments('u8');
+	// @ts-expect-error in a lone array
+	rs.build.typeArguments(['u8']);
+	// @ts-expect-error in a config
+	rs.build.typeArguments({ elements: ['u8'] });
+}
+
+export function wrappedItemKindIdAdmitted(): unknown {
+	return rs.build.typeArguments(rs.kinds.U8Keyword);
+}

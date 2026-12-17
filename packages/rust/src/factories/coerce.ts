@@ -4016,10 +4016,18 @@ export function resolveOrderedFieldDeclarationList_elements(
 
 export function coerceToOrderedFieldDeclarationList(): T.EmptyOrderedFieldDeclarationList;
 export function coerceToOrderedFieldDeclarationList<const A extends T.OrderedFieldDeclarationListElements.LooseArgs>(
-	...args: RefusingInput<A, T.OrderedFieldDeclarationListElements.LooseArgs>
+	...args: RefusingInput<
+		A,
+		T.OrderedFieldDeclarationListElements.LooseArgs | ShadowedTextsAt<T.OrderedFieldDeclarationListElements, 'items'>
+	>
 ): ReturnType<typeof F.buildOrderedFieldDeclarationList>;
 export function coerceToOrderedFieldDeclarationList<const I extends T.OrderedFieldDeclarationList.Loose | undefined>(
-	input: RefusingInput<I, T.OrderedFieldDeclarationList.Loose>
+	input: RefusingInput<
+		I,
+		| T.OrderedFieldDeclarationList.Loose
+		| RefusedWordsAt<T.OrderedFieldDeclarationList, 'elements'>
+		| ShadowedTextsAt<T.OrderedFieldDeclarationList, 'elements'>
+	>
 ): ReturnType<typeof F.buildOrderedFieldDeclarationList>;
 export function coerceToOrderedFieldDeclarationList(
 	input?: undefined
@@ -5764,10 +5772,13 @@ export function resolveTypeArguments_elements(
 }
 
 export function coerceToTypeArguments<const A extends T.TypeArgumentsElements.LooseArgs>(
-	...args: RefusingInput<A, T.TypeArgumentsElements.LooseArgs>
+	...args: RefusingInput<A, T.TypeArgumentsElements.LooseArgs | ShadowedTextsAt<T.TypeArgumentsElements, 'items'>>
 ): ReturnType<typeof F.buildTypeArguments>;
 export function coerceToTypeArguments<const I extends T.TypeArguments.Loose>(
-	input: RefusingInput<I, T.TypeArguments.Loose>
+	input: RefusingInput<
+		I,
+		T.TypeArguments.Loose | RefusedWordsAt<T.TypeArguments, 'elements'> | ShadowedTextsAt<T.TypeArguments, 'elements'>
+	>
 ): ReturnType<typeof F.buildTypeArguments>;
 export function coerceToTypeArguments(...args: unknown[]): ReturnType<typeof F.buildTypeArguments> {
 	if (args.length > 1)
@@ -6418,10 +6429,13 @@ export function resolveArguments_elements(value: T.Arguments.LooseConfig['elemen
 
 export function coerceToArguments(): T.EmptyArguments;
 export function coerceToArguments<const A extends T.ArgumentsElements.LooseArgs>(
-	...args: RefusingInput<A, T.ArgumentsElements.LooseArgs>
+	...args: RefusingInput<A, T.ArgumentsElements.LooseArgs | ShadowedTextsAt<T.ArgumentsElements, 'items'>>
 ): ReturnType<typeof F.buildArguments>;
 export function coerceToArguments<const I extends T.Arguments.Loose | undefined>(
-	input: RefusingInput<I, T.Arguments.Loose>
+	input: RefusingInput<
+		I,
+		T.Arguments.Loose | RefusedWordsAt<T.Arguments, 'elements'> | ShadowedTextsAt<T.Arguments, 'elements'>
+	>
 ): ReturnType<typeof F.buildArguments>;
 export function coerceToArguments(input?: undefined): ReturnType<typeof F.buildArguments>;
 export function coerceToArguments(...args: unknown[]): ReturnType<typeof F.buildArguments> {
@@ -8052,7 +8066,10 @@ export function coerceToFieldDeclarationListElements(
 export function coerceToOrderedFieldDeclarationListElements<
 	const A extends T.OrderedFieldDeclarationListElements.LooseArgs
 >(
-	...args: RefusingInput<A, T.OrderedFieldDeclarationListElements.LooseArgs>
+	...args: RefusingInput<
+		A,
+		T.OrderedFieldDeclarationListElements.LooseArgs | ShadowedTextsAt<T.OrderedFieldDeclarationListElements, 'items'>
+	>
 ): ReturnType<typeof F.buildOrderedFieldDeclarationListElements>;
 export function coerceToOrderedFieldDeclarationListElements(
 	...input: T.OrderedFieldDeclarationListElements.LooseArgs
@@ -8274,7 +8291,7 @@ export function coerceToUseClauses(...input: T.UseClauses.LooseArgs): ReturnType
 }
 
 export function coerceToParametersElements<const A extends T.ParametersElements.LooseArgs>(
-	...args: RefusingInput<A, T.ParametersElements.LooseArgs>
+	...args: RefusingInput<A, T.ParametersElements.LooseArgs | ShadowedTextsAt<T.ParametersElements, 'items'>>
 ): ReturnType<typeof F.buildParametersElements>;
 export function coerceToParametersElements(
 	...input: T.ParametersElements.LooseArgs
@@ -8469,7 +8486,7 @@ export function coerceToUseBoundsElements(
 }
 
 export function coerceToTypeArgumentsElements<const A extends T.TypeArgumentsElements.LooseArgs>(
-	...args: RefusingInput<A, T.TypeArgumentsElements.LooseArgs>
+	...args: RefusingInput<A, T.TypeArgumentsElements.LooseArgs | ShadowedTextsAt<T.TypeArgumentsElements, 'items'>>
 ): ReturnType<typeof F.buildTypeArgumentsElements>;
 export function coerceToTypeArgumentsElements(
 	...input: T.TypeArgumentsElements.LooseArgs
@@ -8575,7 +8592,7 @@ export function coerceToTypeArgumentsElements(
 }
 
 export function coerceToArgumentsElements<const A extends T.ArgumentsElements.LooseArgs>(
-	...args: RefusingInput<A, T.ArgumentsElements.LooseArgs>
+	...args: RefusingInput<A, T.ArgumentsElements.LooseArgs | ShadowedTextsAt<T.ArgumentsElements, 'items'>>
 ): ReturnType<typeof F.buildArgumentsElements>;
 export function coerceToArgumentsElements(
 	...input: T.ArgumentsElements.LooseArgs
@@ -12465,12 +12482,17 @@ export function resolveParametersElementsReceiverGroup_elements(
 }
 
 export function coerceToParametersElementsReceiverGroup<const A extends T.ParametersElements.LooseArgs>(
-	...args: RefusingInput<A, T.ParametersElements.LooseArgs>
+	...args: RefusingInput<A, T.ParametersElements.LooseArgs | ShadowedTextsAt<T.ParametersElements, 'items'>>
 ): ReturnType<typeof F.buildParametersElementsReceiverGroup>;
 export function coerceToParametersElementsReceiverGroup<
 	const I extends T.ParametersElementsReceiverGroup.Loose | undefined
 >(
-	input: RefusingInput<I, T.ParametersElementsReceiverGroup.Loose>
+	input: RefusingInput<
+		I,
+		| T.ParametersElementsReceiverGroup.Loose
+		| RefusedWordsAt<T.ParametersElementsReceiverGroup, 'elements'>
+		| ShadowedTextsAt<T.ParametersElementsReceiverGroup, 'elements'>
+	>
 ): ReturnType<typeof F.buildParametersElementsReceiverGroup>;
 export function coerceToParametersElementsReceiverGroup(
 	input?: undefined

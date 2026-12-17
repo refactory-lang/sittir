@@ -76,3 +76,14 @@ export function hoistedConfigKindIdAdmitted(name: string): unknown {
 		ts.build.propertySignature({ name: 'a', type: name })
 	];
 }
+
+export function variantRefused(): void {
+	// @ts-expect-error a variant builder keeps its child's refusal
+	ts.build.classHeritage.implementsClause('string');
+	// @ts-expect-error and in a lone array
+	ts.build.classHeritage.implementsClause(['string']);
+}
+
+export function variantKindIdAdmitted(): unknown {
+	return ts.build.classHeritage.implementsClause(ts.kinds.StringKeyword);
+}

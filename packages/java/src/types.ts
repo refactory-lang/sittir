@@ -7260,6 +7260,9 @@ export interface FormalParametersReceiver {
 	readonly __slotNames__?: {
 		readonly _receiver_parameter: 'receiverParameter';
 	};
+	readonly __shadowedTexts__?: {
+		readonly receiverParameter: _W1;
+	};
 	readonly __slotHints__?: {
 		readonly receiverParameter: SlotHint<T.ReceiverParameter>;
 	};
@@ -7273,6 +7276,9 @@ export interface FormalParametersList {
 	readonly __slotNames__?: {
 		readonly _receiver_parameter: 'receiverParameter';
 		readonly _element: 'elements';
+	};
+	readonly __shadowedTexts__?: {
+		readonly receiverParameter: _W1;
 	};
 	readonly __slotHints__?: {
 		readonly receiverParameter: SlotHint<T.ReceiverParameter, true>;

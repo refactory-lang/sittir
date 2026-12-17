@@ -4021,6 +4021,9 @@ export interface OrderedFieldDeclarationList {
 	readonly __looseHints__?: {
 		readonly elements?: NonEmptyArray<AttributedOrderedField> | OrderedFieldDeclarationListElements;
 	};
+	readonly __shadowedTexts__?: {
+		readonly elements: _W4;
+	};
 	readonly __slotHints__?: {
 		readonly elements: SlotHint<NonNullable<T.OrderedFieldDeclarationListElements>, true>;
 		readonly $listView: ListViewHint<
@@ -6168,6 +6171,9 @@ export interface GenericFunction {
 	readonly __looseHints__?: {
 		readonly type_arguments: NonEmptyArray<TypeArgument> | TypeArgumentsElements;
 	};
+	readonly __shadowedTexts__?: {
+		readonly typeArguments: _W5;
+	};
 	readonly __slotHints__?: {
 		readonly function: SlotHint<T.Identifier | T.ScopedIdentifier | T.FieldExpression>;
 		readonly typeArguments: SlotHint<NonNullable<T.GenericFunction.Config>['typeArguments']>;
@@ -6200,6 +6206,9 @@ export interface GenericType {
 	readonly __looseHints__?: {
 		readonly type_arguments: NonEmptyArray<TypeArgument> | TypeArgumentsElements;
 	};
+	readonly __shadowedTexts__?: {
+		readonly typeArguments: _W5;
+	};
 	readonly __slotHints__?: {
 		readonly type: SlotHint<T.Identifier | T.ScopedTypeIdentifier>;
 		readonly typeArguments: SlotHint<NonNullable<T.GenericType.Config>['typeArguments']>;
@@ -6231,6 +6240,9 @@ export interface GenericTypeWithTurbofish {
 	};
 	readonly __looseHints__?: {
 		readonly type_arguments: NonEmptyArray<TypeArgument> | TypeArgumentsElements;
+	};
+	readonly __shadowedTexts__?: {
+		readonly typeArguments: _W5;
 	};
 	readonly __slotHints__?: {
 		readonly type: SlotHint<T.Identifier | T.ScopedIdentifier>;
@@ -6399,6 +6411,9 @@ export interface TypeArguments {
 	readonly __looseHints__?: {
 		readonly elements: NonEmptyArray<TypeArgument> | TypeArgumentsElements;
 	};
+	readonly __shadowedTexts__?: {
+		readonly elements: _W5;
+	};
 	readonly __slotHints__?: {
 		readonly elements: SlotHint<NonNullable<T.TypeArgumentsElements>>;
 		readonly $listView: ListViewHint<
@@ -6476,6 +6491,7 @@ export interface TypeBinding {
 		readonly type_arguments?: NonEmptyArray<TypeArgument> | TypeArgumentsElements;
 	};
 	readonly __shadowedTexts__?: {
+		readonly typeArguments: _W5;
 		readonly type: _W4;
 	};
 	readonly __slotHints__?: {
@@ -7085,10 +7101,11 @@ export interface CallExpression {
 		readonly arguments: NonEmptyArray<Argument> | ArgumentsElements;
 	};
 	readonly __refusedWords__?: {
-		readonly function: _W5;
+		readonly function: _W6;
 	};
 	readonly __shadowedTexts__?: {
 		readonly function: _W3;
+		readonly arguments: _W3;
 	};
 	readonly __slotHints__?: {
 		readonly function: SlotHint<NonNullable<T.CallExpression.Config>['function']>;
@@ -7158,6 +7175,9 @@ export interface Arguments {
 	};
 	readonly __looseHints__?: {
 		readonly elements?: NonEmptyArray<Argument> | ArgumentsElements;
+	};
+	readonly __shadowedTexts__?: {
+		readonly elements: _W3;
 	};
 	readonly __slotHints__?: {
 		readonly elements: SlotHint<NonNullable<T.ArgumentsElements>, true>;
@@ -7563,6 +7583,7 @@ export interface LastMatchArm {
 		readonly trailing_comma?: KindEnum<',', TSKindId.Comma>;
 	};
 	readonly __shadowedTexts__?: {
+		readonly match: _W3;
 		readonly body: _W3;
 	};
 	readonly __slotHints__?: {
@@ -7956,6 +7977,9 @@ export interface GenericPattern {
 	};
 	readonly __looseHints__?: {
 		readonly type_arguments: NonEmptyArray<TypeArgument> | TypeArgumentsElements;
+	};
+	readonly __shadowedTexts__?: {
+		readonly typeArguments: _W5;
 	};
 	readonly __slotHints__?: {
 		readonly name: SlotHint<T.Identifier | T.ScopedIdentifier>;
@@ -8368,6 +8392,9 @@ export interface OrderedFieldDeclarationListElements {
 	readonly __inputHints__?: {
 		readonly item: NonEmptyArray<T.AttributedOrderedField | T.Type>;
 	};
+	readonly __shadowedTexts__?: {
+		readonly items: _W4;
+	};
 	readonly __slotHints__?: {
 		readonly items: SlotHint<
 			NonEmptyArray<T.AttributedOrderedField | T.Type>,
@@ -8511,6 +8538,9 @@ export interface ParametersElements {
 			T.AttributedParameter | T.Parameter | T.VariadicParameter | TSKindId.Underscore | T.Type
 		>;
 	};
+	readonly __shadowedTexts__?: {
+		readonly items: _W4;
+	};
 	readonly __slotHints__?: {
 		readonly items: SlotHint<
 			NonEmptyArray<T.AttributedParameter | T.Parameter | T.VariadicParameter | TSKindId.Underscore | T.Type>,
@@ -8594,6 +8624,9 @@ export interface TypeArgumentsElements {
 	readonly __inputHints__?: {
 		readonly item: NonEmptyArray<T.TypeArgument | T.Type | T.TypeBinding | T.Lifetime | T.Literal | T.Block>;
 	};
+	readonly __shadowedTexts__?: {
+		readonly items: _W5;
+	};
 	readonly __slotHints__?: {
 		readonly items: SlotHint<
 			NonEmptyArray<T.TypeArgument | T.Type | T.TypeBinding | T.Lifetime | T.Literal | T.Block>,
@@ -8619,6 +8652,9 @@ export interface ArgumentsElements {
 	};
 	readonly __inputHints__?: {
 		readonly item: NonEmptyArray<T.Argument | T.Expression>;
+	};
+	readonly __shadowedTexts__?: {
+		readonly items: _W3;
 	};
 	readonly __slotHints__?: {
 		readonly items: SlotHint<NonEmptyArray<T.Argument | T.Expression>, false, true, T.Argument.Config>;
@@ -10291,6 +10327,7 @@ export interface MatchArmWithComma {
 			| Expression;
 	};
 	readonly __shadowedTexts__?: {
+		readonly match: _W3;
 		readonly body: _W3;
 	};
 	readonly __slotHints__?: {
@@ -10329,6 +10366,9 @@ export interface MatchArmBlockEnding {
 		readonly _attributes: 'attributes';
 		readonly _match: 'match';
 		readonly _body: 'body';
+	};
+	readonly __shadowedTexts__?: {
+		readonly match: _W3;
 	};
 	readonly __slotHints__?: {
 		readonly attributes: SlotHint<(T.AttributeItem | T.InnerAttributeItem)[], true, true>;
@@ -11030,6 +11070,9 @@ export interface StructItemTuple {
 		readonly body: NonEmptyArray<AttributedOrderedField> | OrderedFieldDeclarationListElements;
 		readonly where_clause?: WhereClause | 'where' | NonEmptyArray<WherePredicate>;
 	};
+	readonly __shadowedTexts__?: {
+		readonly body: _W4;
+	};
 	readonly __slotHints__?: {
 		readonly visibilityModifier: SlotHint<NonNullable<T.StructItemTuple.Config>['visibilityModifier'], true>;
 		readonly name: SlotHint<T.Identifier>;
@@ -11434,7 +11477,7 @@ export interface TypeArgument {
 		readonly trait_bounds?: NonEmptyArray<Type | Lifetime | HigherRankedTraitBound>;
 	};
 	readonly __shadowedTexts__?: {
-		readonly content: _W6;
+		readonly content: _W5;
 		readonly traitBounds: _W4;
 	};
 	readonly __slotHints__?: {
@@ -11743,6 +11786,9 @@ export interface ParametersElementsReceiverGroup {
 	};
 	readonly __looseHints__?: {
 		readonly elements?: NonEmptyArray<AttributedParameter> | ParametersElements;
+	};
+	readonly __shadowedTexts__?: {
+		readonly elements: _W4;
 	};
 	readonly __slotHints__?: {
 		readonly elements: SlotHint<NonNullable<T.ParametersElements>, true>;
@@ -12221,8 +12267,7 @@ type _W4 =
 	| 'bool'
 	| 'str'
 	| 'char';
-type _W5 = 'self';
-type _W6 =
+type _W5 =
 	| 'u8'
 	| 'i8'
 	| 'u16'
@@ -12242,6 +12287,7 @@ type _W6 =
 	| 'char'
 	| 'true'
 	| 'false';
+type _W6 = 'self';
 type _W7 = 'super';
 
 // Leaf node types

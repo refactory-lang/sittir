@@ -522,8 +522,9 @@ export type Seat<
 	Signed extends boolean = false,
 	Bare extends boolean | undefined = undefined,
 	W extends Readonly<Record<string, boolean>> = {},
-	Needed extends string = never
-> = <const A extends Args>(...args: RefusingInput<A, Args, Signed, Bare, W>) => BuiltShape<A, R, Needed>;
+	Needed extends string = never,
+	Words = never
+> = <const A extends Args>(...args: RefusingInput<A, Args | Words, Signed, Bare, W>) => BuiltShape<A, R, Needed>;
 
 type PresentOf<R, Needed extends string> = R extends unknown
 	? Needed extends keyof R
@@ -586,7 +587,7 @@ type RefuseLoneEmptyList<A extends readonly unknown[], Args extends readonly unk
  * @typeParam R - the node the builder returns.
  * @typeParam Signed - whether a negative number can build one of the grammar's numeric literals.
  */
-export type ConfigSeat<Loose, R, Signed extends boolean = false> = <const I extends Loose>(input: RefusingInput<I, Loose, Signed>) => R;
+export type ConfigSeat<Loose, R, Signed extends boolean = false, Words = never> = <const I extends Loose>(input: RefusingInput<I, Loose | Words, Signed>) => R;
 
 /**
  * A {@link ConfigSeat} whose value may be left out.
@@ -595,8 +596,8 @@ export type ConfigSeat<Loose, R, Signed extends boolean = false> = <const I exte
  * @typeParam R - the node the builder returns.
  * @typeParam Signed - whether a negative number can build one of the grammar's numeric literals.
  */
-export type OptionalConfigSeat<Loose, R, Signed extends boolean = false> = {
-	<const I extends Loose | undefined>(input: RefusingInput<I, Loose, Signed>): R;
+export type OptionalConfigSeat<Loose, R, Signed extends boolean = false, Words = never> = {
+	<const I extends Loose | undefined>(input: RefusingInput<I, Loose | Words, Signed>): R;
 	(input?: undefined): R;
 };
 

@@ -6559,6 +6559,14 @@ The member texts of the enum arms of a slot that also admits an arm of another s
 
 The shadowed member texts a holder's slot refuses, read where the slot's value is held: a slot whose input is hoisted through a wrapper chain takes the texts of the chain's last slot, because that slot's enum arms are what a bare text builds; any other slot takes its own. The `__shadowedTexts__` table and every coercer carrier read it by the holder's slot key, so the loose config's hoisted field and the wrapper's own field refuse the same texts.
 
+### `packages/codegen/src/emitters/shared.ts::shadowedWordsAt`
+
+The declared-type fragment a coercer, a variant wire or a seat names for a slot that shadows member texts: `ShadowedTextsAt<T.<Kind>, '<key>'>`, preceded by `RefusedWordsAt` where the slot's reserved words ride beside it. `undefined` when the slot shadows none.
+
+### `packages/codegen/src/emitters/shared.ts::coercerShadow`
+
+The one place that decides which slot a kind's coercer guards, and so what every surface derived from the coercer carries: a list kind's single item slot, the bare value slot, the sole child slot, or, for a kind that forwards its list, the list's own item slot. The coercer's declarations, the options overloads, a variant wire that forwards to the child (`ArgsOf` erases the child's declared input, so the wire names the child's guard itself) and the seated loose declarations all read it.
+
 ### `packages/codegen/src/emitters/shared.ts::wordConstructibleText`
 
 ```text

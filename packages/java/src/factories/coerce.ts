@@ -5107,7 +5107,7 @@ export function resolveSuperInterfaces_typeList(
 }
 
 export function coerceToSuperInterfaces<const A extends T.TypeList.LooseArgs>(
-	...args: RefusingInput<A, T.TypeList.LooseArgs>
+	...args: RefusingInput<A, T.TypeList.LooseArgs | ShadowedTextsAt<T.TypeList, 'types'>>
 ): ReturnType<typeof F.buildSuperInterfaces>;
 export function coerceToSuperInterfaces<const I extends T.SuperInterfaces.Loose>(
 	input: RefusingInput<
@@ -5161,7 +5161,7 @@ export function resolvePermits_typeList(value: T.Permits.LooseConfig['typeList']
 }
 
 export function coerceToPermits<const A extends T.TypeList.LooseArgs>(
-	...args: RefusingInput<A, T.TypeList.LooseArgs>
+	...args: RefusingInput<A, T.TypeList.LooseArgs | ShadowedTextsAt<T.TypeList, 'types'>>
 ): ReturnType<typeof F.buildPermits>;
 export function coerceToPermits<const I extends T.Permits.Loose>(
 	input: RefusingInput<
@@ -5719,7 +5719,7 @@ export function resolveExtendsInterfaces_typeList(
 }
 
 export function coerceToExtendsInterfaces<const A extends T.TypeList.LooseArgs>(
-	...args: RefusingInput<A, T.TypeList.LooseArgs>
+	...args: RefusingInput<A, T.TypeList.LooseArgs | ShadowedTextsAt<T.TypeList, 'types'>>
 ): ReturnType<typeof F.buildExtendsInterfaces>;
 export function coerceToExtendsInterfaces<const I extends T.ExtendsInterfaces.Loose>(
 	input: RefusingInput<
@@ -7681,7 +7681,12 @@ export function resolveFormalParametersReceiver_receiverParameter(
 }
 
 export function coerceToFormalParametersReceiver<const I extends T.FormalParametersReceiver.Loose>(
-	input: RefusingInput<I, T.FormalParametersReceiver.Loose>
+	input: RefusingInput<
+		I,
+		| T.FormalParametersReceiver.Loose
+		| RefusedWordsAt<T.FormalParametersReceiver, 'receiverParameter'>
+		| ShadowedTextsAt<T.FormalParametersReceiver, 'receiverParameter'>
+	>
 ): ReturnType<typeof F.buildFormalParametersReceiver>;
 export function coerceToFormalParametersReceiver(
 	input: T.FormalParametersReceiver.Loose

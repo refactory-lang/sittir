@@ -3264,7 +3264,10 @@ export function coerceToAttribute(input: T.Attribute.Loose): ReturnType<typeof F
 
 export function coerceToAttributeArgumentList(): T.EmptyAttributeArgumentList;
 export function coerceToAttributeArgumentList<const A extends T.AttributeArgumentList.LooseArgs>(
-	...args: RefusingInput<A, T.AttributeArgumentList.LooseArgs>
+	...args: RefusingInput<
+		A,
+		T.AttributeArgumentList.LooseArgs | ShadowedTextsAt<T.AttributeArgumentList, 'attributeArguments'>
+	>
 ): ReturnType<typeof F.buildAttributeArgumentList>;
 export function coerceToAttributeArgumentList(
 	...input: T.AttributeArgumentList.LooseArgs
@@ -5816,7 +5819,7 @@ export function coerceToConstructorInitializer(
 
 export function coerceToArgumentList(): T.EmptyArgumentList;
 export function coerceToArgumentList<const A extends T.ArgumentList.LooseArgs>(
-	...args: RefusingInput<A, T.ArgumentList.LooseArgs>
+	...args: RefusingInput<A, T.ArgumentList.LooseArgs | ShadowedTextsAt<T.ArgumentList, 'arguments'>>
 ): ReturnType<typeof F.buildArgumentList>;
 export function coerceToArgumentList(...input: T.ArgumentList.LooseArgs): ReturnType<typeof F.buildArgumentList> {
 	currentHandle()?.admit?.(TSKindId.ArgumentList, input);
@@ -6114,10 +6117,15 @@ export function resolveBracketedArgumentList_arguments(
 }
 
 export function coerceToBracketedArgumentList<const A extends T.Arguments.LooseArgs>(
-	...args: RefusingInput<A, T.Arguments.LooseArgs>
+	...args: RefusingInput<A, T.Arguments.LooseArgs | ShadowedTextsAt<T.Arguments, 'items'>>
 ): ReturnType<typeof F.buildBracketedArgumentList>;
 export function coerceToBracketedArgumentList<const I extends T.BracketedArgumentList.Loose>(
-	input: RefusingInput<I, T.BracketedArgumentList.Loose>
+	input: RefusingInput<
+		I,
+		| T.BracketedArgumentList.Loose
+		| RefusedWordsAt<T.BracketedArgumentList, 'arguments'>
+		| ShadowedTextsAt<T.BracketedArgumentList, 'arguments'>
+	>
 ): ReturnType<typeof F.buildBracketedArgumentList>;
 export function coerceToBracketedArgumentList(...args: unknown[]): ReturnType<typeof F.buildBracketedArgumentList> {
 	if (args.length > 1)
@@ -7075,7 +7083,7 @@ export function coerceToScopedType(input: T.ScopedType.Loose): ReturnType<typeof
 }
 
 export function coerceToTupleType<const A extends T.TupleType.LooseArgs>(
-	...args: RefusingInput<A, T.TupleType.LooseArgs>
+	...args: RefusingInput<A, T.TupleType.LooseArgs | ShadowedTextsAt<T.TupleType, 'tupleElements'>>
 ): ReturnType<typeof F.buildTupleType>;
 export function coerceToTupleType(...input: T.TupleType.LooseArgs): ReturnType<typeof F.buildTupleType> {
 	currentHandle()?.admit?.(TSKindId.TupleType, input);
@@ -9475,7 +9483,7 @@ export function coerceToLetClause(input: T.LetClause.Loose): ReturnType<typeof F
 }
 
 export function coerceToOrderByClause<const A extends T.OrderByClause.LooseArgs>(
-	...args: RefusingInput<A, T.OrderByClause.LooseArgs>
+	...args: RefusingInput<A, T.OrderByClause.LooseArgs | ShadowedTextsAt<T.OrderByClause, 'orderings'>>
 ): ReturnType<typeof F.buildOrderByClause>;
 export function coerceToOrderByClause(...input: T.OrderByClause.LooseArgs): ReturnType<typeof F.buildOrderByClause> {
 	currentHandle()?.admit?.(TSKindId.OrderByClause, input);
@@ -10892,7 +10900,7 @@ export function resolveImplicitStackallocExpression_initializerExpression(
 }
 
 export function coerceToImplicitStackallocExpression<const A extends T.InitializerExpression.LooseArgs>(
-	...args: RefusingInput<A, T.InitializerExpression.LooseArgs>
+	...args: RefusingInput<A, T.InitializerExpression.LooseArgs | ShadowedTextsAt<T.InitializerExpression, 'expressions'>>
 ): ReturnType<typeof F.buildImplicitStackallocExpression>;
 export function coerceToImplicitStackallocExpression<const I extends T.ImplicitStackallocExpression.Loose | undefined>(
 	input: RefusingInput<
@@ -11581,7 +11589,7 @@ export function coerceToRangeExpression(input?: T.RangeExpression.Loose): Return
 }
 
 export function coerceToTupleExpression<const A extends T.TupleExpression.LooseArgs>(
-	...args: RefusingInput<A, T.TupleExpression.LooseArgs>
+	...args: RefusingInput<A, T.TupleExpression.LooseArgs | ShadowedTextsAt<T.TupleExpression, 'arguments'>>
 ): ReturnType<typeof F.buildTupleExpression>;
 export function coerceToTupleExpression(
 	...input: T.TupleExpression.LooseArgs
@@ -13460,7 +13468,7 @@ export function coerceToEnumMemberDeclarationListElements(
 }
 
 export function coerceToArguments<const A extends T.Arguments.LooseArgs>(
-	...args: RefusingInput<A, T.Arguments.LooseArgs>
+	...args: RefusingInput<A, T.Arguments.LooseArgs | ShadowedTextsAt<T.Arguments, 'items'>>
 ): ReturnType<typeof F.buildArguments>;
 export function coerceToArguments(...input: T.Arguments.LooseArgs): ReturnType<typeof F.buildArguments> {
 	currentHandle()?.admit?.(TSKindId.Arguments, input);
@@ -15244,10 +15252,15 @@ export function resolveElementBindingExpression_arguments(
 }
 
 export function coerceToElementBindingExpression<const A extends T.Arguments.LooseArgs>(
-	...args: RefusingInput<A, T.Arguments.LooseArgs>
+	...args: RefusingInput<A, T.Arguments.LooseArgs | ShadowedTextsAt<T.Arguments, 'items'>>
 ): ReturnType<typeof F.buildElementBindingExpression>;
 export function coerceToElementBindingExpression<const I extends T.ElementBindingExpression.Loose>(
-	input: RefusingInput<I, T.ElementBindingExpression.Loose>
+	input: RefusingInput<
+		I,
+		| T.ElementBindingExpression.Loose
+		| RefusedWordsAt<T.ElementBindingExpression, 'arguments'>
+		| ShadowedTextsAt<T.ElementBindingExpression, 'arguments'>
+	>
 ): ReturnType<typeof F.buildElementBindingExpression>;
 export function coerceToElementBindingExpression(
 	...args: unknown[]

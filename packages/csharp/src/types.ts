@@ -3764,6 +3764,9 @@ export interface AttributeArgumentList {
 	readonly __slotNames__?: {
 		readonly _attribute_argument: 'attributeArguments';
 	};
+	readonly __shadowedTexts__?: {
+		readonly attributeArguments: _W1;
+	};
 	readonly __slotHints__?: {
 		readonly attributeArguments: SlotHint<T.AttributeArgument[], false, true>;
 	};
@@ -4683,6 +4686,9 @@ export interface PrimaryConstructorBaseType {
 	};
 	readonly __refusedWords__?: {
 		readonly type: _W0;
+	};
+	readonly __shadowedTexts__?: {
+		readonly argumentList: _W1;
 	};
 	readonly __slotHints__?: {
 		readonly type: SlotHint<T.AliasQualifiedName | T.QualifiedName | T.Identifier | T.GenericName>;
@@ -6872,6 +6878,9 @@ export interface ConstructorInitializer {
 	readonly __looseHints__?: {
 		readonly argument_list: readonly Argument[];
 	};
+	readonly __shadowedTexts__?: {
+		readonly argumentList: _W1;
+	};
 	readonly __slotHints__?: {
 		readonly operator: SlotHint<NonNullable<T.ConstructorInitializer.Config>['operator']>;
 		readonly argumentList: SlotHint<NonNullable<T.ConstructorInitializer.Config>['argumentList']>;
@@ -6885,6 +6894,9 @@ export interface ArgumentList {
 	readonly _argument: readonly Argument[];
 	readonly __slotNames__?: {
 		readonly _argument: 'arguments';
+	};
+	readonly __shadowedTexts__?: {
+		readonly arguments: _W1;
 	};
 	readonly __slotHints__?: {
 		readonly arguments: SlotHint<T.Argument[], false, true>;
@@ -7162,6 +7174,7 @@ export interface VariableDeclarator {
 		readonly expression: _W0;
 	};
 	readonly __shadowedTexts__?: {
+		readonly bracketedArgumentList: _W1;
 		readonly expression: _W1;
 	};
 	readonly __slotHints__?: {
@@ -7229,6 +7242,9 @@ export interface BracketedArgumentList {
 	};
 	readonly __looseHints__?: {
 		readonly arguments: NonEmptyArray<Argument> | Arguments;
+	};
+	readonly __shadowedTexts__?: {
+		readonly arguments: _W1;
 	};
 	readonly __slotHints__?: {
 		readonly arguments: SlotHint<NonNullable<T.Arguments>>;
@@ -8058,6 +8074,9 @@ export interface TupleType {
 	readonly _tuple_element: NonEmptyArray<TupleElement>;
 	readonly __slotNames__?: {
 		readonly _tuple_element: 'tupleElements';
+	};
+	readonly __shadowedTexts__?: {
+		readonly tupleElements: _W2;
 	};
 	readonly __slotHints__?: {
 		readonly tupleElements: SlotHint<NonEmptyArray<T.TupleElement>, false, true>;
@@ -9341,6 +9360,9 @@ export interface NameInvocationPattern {
 	readonly __refusedWords__?: {
 		readonly function: _W0;
 	};
+	readonly __shadowedTexts__?: {
+		readonly arguments: _W1;
+	};
 	readonly __slotHints__?: {
 		readonly function: SlotHint<T.AliasQualifiedName | T.QualifiedName | T.Identifier | T.GenericName>;
 		readonly arguments: SlotHint<NonNullable<T.NameInvocationPattern.Config>['arguments']>;
@@ -9371,6 +9393,9 @@ export interface ComplexInvocationExpression {
 	};
 	readonly __looseHints__?: {
 		readonly arguments: readonly Argument[];
+	};
+	readonly __shadowedTexts__?: {
+		readonly arguments: _W1;
 	};
 	readonly __slotHints__?: {
 		readonly function: SlotHint<
@@ -10493,6 +10518,9 @@ export interface OrderByClause {
 	readonly __slotNames__?: {
 		readonly _orderings: 'orderings';
 	};
+	readonly __shadowedTexts__?: {
+		readonly orderings: _W1;
+	};
 	readonly __slotHints__?: {
 		readonly orderings: SlotHint<NonEmptyArray<T.Ordering>, false, true>;
 	};
@@ -11037,6 +11065,7 @@ export interface InvocationExpression {
 	};
 	readonly __shadowedTexts__?: {
 		readonly function: _W1;
+		readonly arguments: _W1;
 	};
 	readonly __slotHints__?: {
 		readonly function: SlotHint<NonNullable<T.InvocationExpression.Config>['function']>;
@@ -11262,6 +11291,7 @@ export interface ElementAccessExpression {
 	};
 	readonly __shadowedTexts__?: {
 		readonly expression: _W1;
+		readonly subscript: _W1;
 	};
 	readonly __slotHints__?: {
 		readonly expression: SlotHint<NonNullable<T.ElementAccessExpression.Config>['expression']>;
@@ -11974,6 +12004,9 @@ export interface ImplicitObjectCreationExpression {
 	readonly __looseHints__?: {
 		readonly argument_list: readonly Argument[];
 		readonly initializer_expression?: NonEmptyArray<Expression>;
+	};
+	readonly __shadowedTexts__?: {
+		readonly argumentList: _W1;
 	};
 	readonly __slotHints__?: {
 		readonly argumentList: SlotHint<NonNullable<T.ImplicitObjectCreationExpression.Config>['argumentList']>;
@@ -12729,6 +12762,9 @@ export interface TupleExpression {
 	readonly _argument: NonEmptyArray<Argument>;
 	readonly __slotNames__?: {
 		readonly _argument: 'arguments';
+	};
+	readonly __shadowedTexts__?: {
+		readonly arguments: _W1;
 	};
 	readonly __slotHints__?: {
 		readonly arguments: SlotHint<NonEmptyArray<T.Argument>, false, true>;
@@ -14088,6 +14124,9 @@ export interface Arguments {
 	readonly __inputHints__?: {
 		readonly item: NonEmptyArray<T.Argument | T.Expression | T.DeclarationExpression>;
 	};
+	readonly __shadowedTexts__?: {
+		readonly items: _W1;
+	};
 	readonly __slotHints__?: {
 		readonly items: SlotHint<NonEmptyArray<T.Argument | T.Expression | T.DeclarationExpression>, false, true>;
 		readonly delimiter: SlotHint<Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken, true>;
@@ -14802,6 +14841,9 @@ export interface SwitchStatementTuple {
 		readonly value: NonEmptyArray<Argument>;
 		readonly body: readonly SwitchSection[];
 	};
+	readonly __shadowedTexts__?: {
+		readonly value: _W1;
+	};
 	readonly __slotHints__?: {
 		readonly value: SlotHint<NonNullable<T.SwitchStatementTuple.Config>['value']>;
 		readonly body: SlotHint<NonNullable<T.SwitchStatementTuple.Config>['body']>;
@@ -15345,6 +15387,9 @@ export interface ElementBindingExpression {
 	};
 	readonly __looseHints__?: {
 		readonly arguments: NonEmptyArray<Argument> | Arguments;
+	};
+	readonly __shadowedTexts__?: {
+		readonly arguments: _W1;
 	};
 	readonly __slotHints__?: {
 		readonly arguments: SlotHint<NonNullable<T.Arguments>>;
