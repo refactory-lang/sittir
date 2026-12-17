@@ -247,23 +247,23 @@ What the census checked, so the task needs no new probe:
 
 ### Task 5: The projection emitter
 
-**Status:** Step 1 is half done: sittir-prototype's `feat/portable-project` picks each node's path as today's classifier does on every stored record of the corpus, in typescript in both storages and in python in arena storage. Python in object storage throws, and its test is red, because of the low-level read and not the emitter: a walk that takes every step by `storedSlotRead` reaches an `import_statement` with no `READ_TREE`, and the generated native reader of `names` (`packages/codegen/src/emitters/wrap.ts`) asserts that it has one. Normal accessors and the classifier don't reach it (checked on the python, rust and typescript corpora, 2026-12-14). The reader's PR fixes it first, since the generated reader walks stored slots. The slots, the getter case and its size are left. Executor: sittir-tooling from here on, once its PR that decides a benchmark row on every pair is open and the two finished runs are re-read (the user, 2026-12-14: "Yes, after the runner PR"), so that sittir-prototype goes back to the arena. It starts from that branch. It covers every grammar with bindings, Go and Java included, where this task says three.
+**Status:** Steps 1 to 4 are done on `feat/portable-reader-emit`: `gen` writes `packages/<lang>/src/portable/project.ts` for python, typescript, rust, java and go, and the corpus test reads every file as today's interpreter does in both storages (python 256, typescript 238, rust 300, java 218, go 130, no listed rows and no refused arm). A bundle that never calls `project` drops the reader whole; one that calls it keeps every arm. Every parameter and recursing return of the generated reader is typed with built type nodes, so the five grammar packages type-check without a suppression. The ratios are in the PR body. Executor: sittir-tooling.
 
 Until Task 6 lands, `portable/table.ts` is still shipped and still walked at run time, which the spec rules out. So from here on:
 - A build fix goes into the generated build only, not into the interpreter. Where the generated build is ahead, the comparison test lists the structure, as it lists `INTERPRETER_REFUSES`.
 - A read fix goes into the read routes codegen derives, which both readers take. It touches the interpreter only where the read would otherwise be wrong until this task lands.
 
 **Files:**
-- Create: `packages/codegen/src/emitters/overlays/portable/emit-project.ts`
+- Create: `packages/codegen/src/emitters/pinned/portable-project.ts`
 - Generated: `packages/<lang>/src/portable/project.ts`
-- Test: `packages/tools/src/__tests__/portable-generated-project.test.ts`
+- Test: `packages/tools/tests/portable-projection.test.ts`
 
-- [ ] **Step 1: Prototype first,** on the spec's eight paths, and bring brainstorm the generated getter case and its size beside today's read. The claim test `(#eq? @_self "self")` compiles to code.
-- [ ] **Step 2: The failing test.** In both storages: every corpus file's generated projection equals today's read, and every corpus node that a file's read reaches, projected alone, equals the generated reader's in-file read of it. A node no in-file read reaches, because an ancestor is kept, has nothing to equal, and neither does one whose in-file read used context a lone node can't have (its container, held slots, set flags, text mode or a fold): the test lists those nodes by kind and claims no parity for them (go's top-level declarations, until the go/java plan's R4 claims `source_file`'s arms). `project` enters at the mode a seat read uses. Where only the interpreter's read of a lifted node differs, the interpreter's behaviour is not ported. Listed rows:
+- [x] **Step 1: Prototype first,** on the spec's eight paths, and bring brainstorm the generated getter case and its size beside today's read. The claim test `(#eq? @_self "self")` compiles to code.
+- [x] **Step 2: The failing test.** In both storages: every corpus file's generated projection equals today's read, and every corpus node that a file's read reaches, projected alone, equals the generated reader's in-file read of it. A node no in-file read reaches, because an ancestor is kept, has nothing to equal, and neither does one whose in-file read used context a lone node can't have (its container, held slots, set flags, text mode or a fold): the test lists those nodes by kind and claims no parity for them (go's top-level declarations, until the go/java plan's R4 claims `source_file`'s arms). `project` enters at the mode a seat read uses. Where only the interpreter's read of a lifted node differs, the interpreter's behaviour is not ported. Listed rows:
   - the python getter has no `parameters`;
   - typescript `identifier.qualified`'s honest slots, moved here from the portable-grammar-map plan.
-- [ ] **Step 3: Implement,** regenerate, and run the test, validate history and the suite. Commit.
-- [ ] **Step 4: Measure** parse against parse-with-projection over the corpus, per grammar and storage, and put the ratios in the PR body. They don't gate.
+- [x] **Step 3: Implement,** regenerate, and run the test, validate history and the suite. Commit.
+- [x] **Step 4: Measure** parse against parse-with-projection over the corpus, per grammar and storage, and put the ratios in the PR body. They don't gate.
 - [ ] **Step 5: Dead bindings,** its own PR from `master` after the reader's, owner sittir-tooling. The emitter drops a binding nothing reads and prefixes an unread parameter with `_`, tracked by reference while it builds each arm, never by scanning the emitted text. The `no-unused-vars` override for `packages/*/src/portable/project.ts` in `oxlint.config.ts`, which names the unread identifiers the reader's PR leaves, goes in the same PR (the user, 2026-12-16: "Narrow override, retire it later"). Red: the generated readers lint clean with the override removed.
 
 ### Task 6: The portable engine and the removals

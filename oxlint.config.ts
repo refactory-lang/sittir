@@ -61,6 +61,23 @@ export default defineConfig({
 			}
 		},
 		{
+			// The generated reader gives every arm function one parameter list, binds
+			// every route's candidate and fit test before any test reads it, and emits
+			// a path function per literal kind whether or not a dispatch reads it, so
+			// each arm leaves some of them unread. The emitter does not yet drop an
+			// unread binding; until it does, these named identifiers are exempt.
+			files: ['packages/*/src/portable/project.ts'],
+			rules: {
+				'no-unused-vars': [
+					'error',
+					{
+						varsIgnorePattern: '^(pathOf|pathOfId\\d+|element|meaningFacets|kinds\\d+|node_\\w+|.+_(has\\d+|value))$',
+						argsIgnorePattern: '^(node|position|element|held|placed|carried|mode|extra|fit\\d+_at)$'
+					}
+				]
+			}
+		},
+		{
 			// Every vocabulary kind interface declares the grammar map `G` and
 			// its path `K`, and declaration merging needs the same parameters
 			// on every declaration of a kind, including ones that read neither.
