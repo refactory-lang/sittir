@@ -135,7 +135,7 @@ type SlotConfig<Self, K extends keyof SlotHintsOf<Self>> =
 type WidenElements<R extends readonly unknown[], C> = [C] extends [never] ? R : { [I in keyof R]: R[I] | C };
 
 type NodeMarkerKeys = keyof HoldsSource | keyof HoldsTree;
-type NarrowedKeys<R> = [Extract<Exclude<keyof R, '$type' | NodeMarkerKeys | typeof refusedWords>, `_${string}` | `$${string}` | symbol | number>] extends [never] ? Exclude<keyof R, '$type' | NodeMarkerKeys | typeof refusedWords> : never;
+type NarrowedKeys<R> = [Extract<Exclude<keyof R, '$type' | NodeMarkerKeys | typeof refusedWords | typeof shadowedTexts>, `_${string}` | `$${string}` | symbol | number>] extends [never] ? Exclude<keyof R, '$type' | NodeMarkerKeys | typeof refusedWords | typeof shadowedTexts> : never;
 type Narrowed<S, R, K extends keyof R, ByKindId> = Omit<S, K> & { readonly [P in K]: R[P] extends () => infer X ? () => Resolve<X, ByKindId> : R[P] } & { readonly [NarrowingMember]?: Admit<R> };
 
 type Resolve<R, ByKindId> = R extends number
@@ -347,9 +347,18 @@ type ShadowedTextsOf<N> = N extends { readonly __shadowedTexts__?: infer W } ? W
  * @typeParam N - the node type that holds the slot.
  * @typeParam Key - the slot's key, as its config and its setter name it.
  */
-export type RefusedWordsAt<N, Key> =
-	| (Key extends keyof RefusedWordsOf<N> ? RefusesWords<RefusedWordsOf<N>[Key] & string> : never)
-	| (Key extends keyof ShadowedTextsOf<N> ? ShadowsTexts<ShadowedTextsOf<N>[Key] & string> : never);
+export type RefusedWordsAt<N, Key> = Key extends keyof RefusedWordsOf<N> ? RefusesWords<RefusedWordsOf<N>[Key] & string> : never;
+
+/**
+ * The member texts node `N` shadows at slot `Key`, read from the node's `__shadowedTexts__` table as the
+ * {@link ShadowsTexts} a refusal reads; `never` when the slot shadows none. Only a coercer's declared input carries it;
+ * the loose bag's values, the strict builders and the setters read {@link RefusedWordsAt} alone, which keeps a slot that
+ * holds no word out of the walker's declared shapes.
+ *
+ * @typeParam N - the node type that holds the slot.
+ * @typeParam Key - the slot's key, as its config and its setter name it.
+ */
+export type ShadowedTextsAt<N, Key> = Key extends keyof ShadowedTextsOf<N> ? ShadowsTexts<ShadowedTextsOf<N>[Key] & string> : never;
 
 /**
  * A slot's declared type `V` carrying the words node `N` refuses at slot `Key` ({@link RefusedWordsAt}): on the value,

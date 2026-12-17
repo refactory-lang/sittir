@@ -11,6 +11,7 @@ import type {
 	AnyUntypedNode,
 	Admit,
 	RefusedWordsAt,
+	ShadowedTextsAt,
 	NonEmptyArray,
 	NumericInput,
 	PlainBuilders,
@@ -2837,7 +2838,10 @@ export function resolveClassLiteral_content(
 }
 
 export function coerceToClassLiteral<const I extends T.ClassLiteral.Loose>(
-	input: RefusingInput<I, T.ClassLiteral.Loose | RefusedWordsAt<T.ClassLiteral, 'content'>>
+	input: RefusingInput<
+		I,
+		T.ClassLiteral.Loose | RefusedWordsAt<T.ClassLiteral, 'content'> | ShadowedTextsAt<T.ClassLiteral, 'content'>
+	>
 ): ReturnType<typeof F.buildClassLiteral>;
 export function coerceToClassLiteral(input: T.ClassLiteral.Loose): ReturnType<typeof F.buildClassLiteral> {
 	if (isNodeOfKind(input, TSKindId.ClassLiteral)) return input as unknown as ReturnType<typeof F.buildClassLiteral>;
@@ -3226,7 +3230,10 @@ export function resolveWildcardBounds_content(
 }
 
 export function coerceToWildcardBounds<const I extends T.WildcardBounds.Loose>(
-	input: RefusingInput<I, T.WildcardBounds.Loose | RefusedWordsAt<T.WildcardBounds, 'content'>>
+	input: RefusingInput<
+		I,
+		T.WildcardBounds.Loose | RefusedWordsAt<T.WildcardBounds, 'content'> | ShadowedTextsAt<T.WildcardBounds, 'content'>
+	>
 ): ReturnType<typeof F.buildWildcardBounds>;
 export function coerceToWildcardBounds(input: T.WildcardBounds.Loose): ReturnType<typeof F.buildWildcardBounds> {
 	if (isNodeOfKind(input, TSKindId.WildcardBounds)) return input as unknown as ReturnType<typeof F.buildWildcardBounds>;
@@ -5327,7 +5334,10 @@ export function resolveSuperclass_type(value: T.Superclass.LooseConfig['type']):
 }
 
 export function coerceToSuperclass<const I extends T.Superclass.Loose>(
-	input: RefusingInput<I, T.Superclass.Loose | RefusedWordsAt<T.Superclass, 'type'>>
+	input: RefusingInput<
+		I,
+		T.Superclass.Loose | RefusedWordsAt<T.Superclass, 'type'> | ShadowedTextsAt<T.Superclass, 'type'>
+	>
 ): ReturnType<typeof F.buildSuperclass>;
 export function coerceToSuperclass(input: T.Superclass.Loose): ReturnType<typeof F.buildSuperclass> {
 	if (isNodeOfKind(input, TSKindId.Superclass)) return input as unknown as ReturnType<typeof F.buildSuperclass>;
@@ -7639,7 +7649,12 @@ export function resolveWildcardBoundsArm_type(
 }
 
 export function coerceToWildcardBoundsArm<const I extends T.WildcardBoundsArm.Loose>(
-	input: RefusingInput<I, T.WildcardBoundsArm.Loose | RefusedWordsAt<T.WildcardBoundsArm, 'type'>>
+	input: RefusingInput<
+		I,
+		| T.WildcardBoundsArm.Loose
+		| RefusedWordsAt<T.WildcardBoundsArm, 'type'>
+		| ShadowedTextsAt<T.WildcardBoundsArm, 'type'>
+	>
 ): ReturnType<typeof F.buildWildcardBoundsArm>;
 export function coerceToWildcardBoundsArm(
 	input: T.WildcardBoundsArm.Loose

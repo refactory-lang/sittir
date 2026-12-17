@@ -11,6 +11,7 @@ import type {
 	AnyUntypedNode,
 	Admit,
 	RefusedWordsAt,
+	ShadowedTextsAt,
 	NonEmptyArray,
 	NumericInput,
 	PlainBuilders,
@@ -7178,7 +7179,12 @@ export function resolveOmittingTypeAnnotation_type(
 }
 
 export function coerceToOmittingTypeAnnotation<const I extends T.OmittingTypeAnnotation.Loose>(
-	input: RefusingInput<I, T.OmittingTypeAnnotation.Loose | RefusedWordsAt<T.OmittingTypeAnnotation, 'type'>>
+	input: RefusingInput<
+		I,
+		| T.OmittingTypeAnnotation.Loose
+		| RefusedWordsAt<T.OmittingTypeAnnotation, 'type'>
+		| ShadowedTextsAt<T.OmittingTypeAnnotation, 'type'>
+	>
 ): ReturnType<typeof F.buildOmittingTypeAnnotation>;
 export function coerceToOmittingTypeAnnotation(
 	input: T.OmittingTypeAnnotation.Loose
@@ -7219,7 +7225,12 @@ export function resolveAddingTypeAnnotation_type(
 }
 
 export function coerceToAddingTypeAnnotation<const I extends T.AddingTypeAnnotation.Loose>(
-	input: RefusingInput<I, T.AddingTypeAnnotation.Loose | RefusedWordsAt<T.AddingTypeAnnotation, 'type'>>
+	input: RefusingInput<
+		I,
+		| T.AddingTypeAnnotation.Loose
+		| RefusedWordsAt<T.AddingTypeAnnotation, 'type'>
+		| ShadowedTextsAt<T.AddingTypeAnnotation, 'type'>
+	>
 ): ReturnType<typeof F.buildAddingTypeAnnotation>;
 export function coerceToAddingTypeAnnotation(
 	input: T.AddingTypeAnnotation.Loose
@@ -7260,7 +7271,12 @@ export function resolveOptingTypeAnnotation_type(
 }
 
 export function coerceToOptingTypeAnnotation<const I extends T.OptingTypeAnnotation.Loose>(
-	input: RefusingInput<I, T.OptingTypeAnnotation.Loose | RefusedWordsAt<T.OptingTypeAnnotation, 'type'>>
+	input: RefusingInput<
+		I,
+		| T.OptingTypeAnnotation.Loose
+		| RefusedWordsAt<T.OptingTypeAnnotation, 'type'>
+		| ShadowedTextsAt<T.OptingTypeAnnotation, 'type'>
+	>
 ): ReturnType<typeof F.buildOptingTypeAnnotation>;
 export function coerceToOptingTypeAnnotation(
 	input: T.OptingTypeAnnotation.Loose
@@ -7299,7 +7315,10 @@ export function resolveTypeAnnotation_type(
 }
 
 export function coerceToTypeAnnotation<const I extends T.TypeAnnotation.Loose>(
-	input: RefusingInput<I, T.TypeAnnotation.Loose | RefusedWordsAt<T.TypeAnnotation, 'type'>>
+	input: RefusingInput<
+		I,
+		T.TypeAnnotation.Loose | RefusedWordsAt<T.TypeAnnotation, 'type'> | ShadowedTextsAt<T.TypeAnnotation, 'type'>
+	>
 ): ReturnType<typeof F.buildTypeAnnotation>;
 export function coerceToTypeAnnotation(input: T.TypeAnnotation.Loose): ReturnType<typeof F.buildTypeAnnotation> {
 	if (isNodeOfKind(input, TSKindId.TypeAnnotation)) return input as unknown as ReturnType<typeof F.buildTypeAnnotation>;
@@ -7539,7 +7558,10 @@ export function resolveOptionalType_type(value: T.OptionalType.LooseConfig['type
 }
 
 export function coerceToOptionalType<const I extends T.OptionalType.Loose>(
-	input: RefusingInput<I, T.OptionalType.Loose | RefusedWordsAt<T.OptionalType, 'type'>>
+	input: RefusingInput<
+		I,
+		T.OptionalType.Loose | RefusedWordsAt<T.OptionalType, 'type'> | ShadowedTextsAt<T.OptionalType, 'type'>
+	>
 ): ReturnType<typeof F.buildOptionalType>;
 export function coerceToOptionalType(input: T.OptionalType.Loose): ReturnType<typeof F.buildOptionalType> {
 	if (isNodeOfKind(input, TSKindId.OptionalType)) return input as unknown as ReturnType<typeof F.buildOptionalType>;
@@ -7573,7 +7595,7 @@ export function resolveRestType_type(value: T.RestType.LooseConfig['type']): Adm
 }
 
 export function coerceToRestType<const I extends T.RestType.Loose>(
-	input: RefusingInput<I, T.RestType.Loose | RefusedWordsAt<T.RestType, 'type'>>
+	input: RefusingInput<I, T.RestType.Loose | RefusedWordsAt<T.RestType, 'type'> | ShadowedTextsAt<T.RestType, 'type'>>
 ): ReturnType<typeof F.buildRestType>;
 export function coerceToRestType(input: T.RestType.Loose): ReturnType<typeof F.buildRestType> {
 	if (isNodeOfKind(input, TSKindId.RestType)) return input as unknown as ReturnType<typeof F.buildRestType>;
@@ -7667,7 +7689,10 @@ export function resolveTemplateType_type(value: T.TemplateType.LooseConfig['type
 }
 
 export function coerceToTemplateType<const I extends T.TemplateType.Loose>(
-	input: RefusingInput<I, T.TemplateType.Loose | RefusedWordsAt<T.TemplateType, 'type'>>
+	input: RefusingInput<
+		I,
+		T.TemplateType.Loose | RefusedWordsAt<T.TemplateType, 'type'> | ShadowedTextsAt<T.TemplateType, 'type'>
+	>
 ): ReturnType<typeof F.buildTemplateType>;
 export function coerceToTemplateType(input: T.TemplateType.Loose): ReturnType<typeof F.buildTemplateType> {
 	if (isNodeOfKind(input, TSKindId.TemplateType)) return input as unknown as ReturnType<typeof F.buildTemplateType>;
@@ -8237,7 +8262,10 @@ export function resolveIndexTypeQuery_type(
 }
 
 export function coerceToIndexTypeQuery<const I extends T.IndexTypeQuery.Loose>(
-	input: RefusingInput<I, T.IndexTypeQuery.Loose | RefusedWordsAt<T.IndexTypeQuery, 'type'>>
+	input: RefusingInput<
+		I,
+		T.IndexTypeQuery.Loose | RefusedWordsAt<T.IndexTypeQuery, 'type'> | ShadowedTextsAt<T.IndexTypeQuery, 'type'>
+	>
 ): ReturnType<typeof F.buildIndexTypeQuery>;
 export function coerceToIndexTypeQuery(input: T.IndexTypeQuery.Loose): ReturnType<typeof F.buildIndexTypeQuery> {
 	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'type', TSKindId.IndexTypeQuery))
@@ -8424,7 +8452,10 @@ export function resolveFlowMaybeType_type(value: T.FlowMaybeType.LooseConfig['ty
 }
 
 export function coerceToFlowMaybeType<const I extends T.FlowMaybeType.Loose>(
-	input: RefusingInput<I, T.FlowMaybeType.Loose | RefusedWordsAt<T.FlowMaybeType, 'type'>>
+	input: RefusingInput<
+		I,
+		T.FlowMaybeType.Loose | RefusedWordsAt<T.FlowMaybeType, 'type'> | ShadowedTextsAt<T.FlowMaybeType, 'type'>
+	>
 ): ReturnType<typeof F.buildFlowMaybeType>;
 export function coerceToFlowMaybeType(input: T.FlowMaybeType.Loose): ReturnType<typeof F.buildFlowMaybeType> {
 	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'type', TSKindId.FlowMaybeType))
@@ -8459,7 +8490,12 @@ export function resolveParenthesizedType_type(
 }
 
 export function coerceToParenthesizedType<const I extends T.ParenthesizedType.Loose>(
-	input: RefusingInput<I, T.ParenthesizedType.Loose | RefusedWordsAt<T.ParenthesizedType, 'type'>>
+	input: RefusingInput<
+		I,
+		| T.ParenthesizedType.Loose
+		| RefusedWordsAt<T.ParenthesizedType, 'type'>
+		| ShadowedTextsAt<T.ParenthesizedType, 'type'>
+	>
 ): ReturnType<typeof F.buildParenthesizedType>;
 export function coerceToParenthesizedType(
 	input: T.ParenthesizedType.Loose
@@ -8774,7 +8810,10 @@ export function resolveDefaultType_type(value: T.DefaultType.LooseConfig['type']
 }
 
 export function coerceToDefaultType<const I extends T.DefaultType.Loose>(
-	input: RefusingInput<I, T.DefaultType.Loose | RefusedWordsAt<T.DefaultType, 'type'>>
+	input: RefusingInput<
+		I,
+		T.DefaultType.Loose | RefusedWordsAt<T.DefaultType, 'type'> | ShadowedTextsAt<T.DefaultType, 'type'>
+	>
 ): ReturnType<typeof F.buildDefaultType>;
 export function coerceToDefaultType(input: T.DefaultType.Loose): ReturnType<typeof F.buildDefaultType> {
 	if (isNodeOfKind(input, TSKindId.DefaultType)) return input as unknown as ReturnType<typeof F.buildDefaultType>;
@@ -8923,7 +8962,10 @@ export function resolveArrayType_type(value: T.ArrayType.LooseConfig['type']): A
 }
 
 export function coerceToArrayType<const I extends T.ArrayType.Loose>(
-	input: RefusingInput<I, T.ArrayType.Loose | RefusedWordsAt<T.ArrayType, 'type'>>
+	input: RefusingInput<
+		I,
+		T.ArrayType.Loose | RefusedWordsAt<T.ArrayType, 'type'> | ShadowedTextsAt<T.ArrayType, 'type'>
+	>
 ): ReturnType<typeof F.buildArrayType>;
 export function coerceToArrayType(input: T.ArrayType.Loose): ReturnType<typeof F.buildArrayType> {
 	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'type', TSKindId.ArrayType))
@@ -8993,7 +9035,10 @@ export function resolveReadonlyType_type(value: T.ReadonlyType.LooseConfig['type
 }
 
 export function coerceToReadonlyType<const I extends T.ReadonlyType.Loose>(
-	input: RefusingInput<I, T.ReadonlyType.Loose | RefusedWordsAt<T.ReadonlyType, 'type'>>
+	input: RefusingInput<
+		I,
+		T.ReadonlyType.Loose | RefusedWordsAt<T.ReadonlyType, 'type'> | ShadowedTextsAt<T.ReadonlyType, 'type'>
+	>
 ): ReturnType<typeof F.buildReadonlyType>;
 export function coerceToReadonlyType(input: T.ReadonlyType.Loose): ReturnType<typeof F.buildReadonlyType> {
 	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'type', TSKindId.ReadonlyType))

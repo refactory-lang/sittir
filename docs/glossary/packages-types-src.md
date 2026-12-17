@@ -1078,7 +1078,11 @@ Read by the strict config bag per key (`RefusingConfig`), by positional and list
 
 ### `packages/types/src/node-surface.ts::ShadowsTexts`
 
-The texts a slot's enum arms spell where the slot also admits another arm that a bare text would build, carried by the slot's declared type under an optional key no value holds, as `RefusesWords` carries words, and read from the node's `__shadowedTexts__` table. A builder's parameter refuses a string literal equal to one of them, `'<text>' is a word this slot refuses: <path>`, and takes the member's kind id instead; a leaf node holding the text is not refused, and nor is a value typed `string`. It is a separate key from the words because a reserved word such as `this` stays buildable as text, while a member text does not build the member. `RefusedWordsAt` returns both carriers for one slot, so every consumer of the words reads the texts too.
+The texts a slot's enum arms spell where the slot also admits another arm that a bare text would build, carried by the slot's declared type under an optional key no value holds, as `RefusesWords` carries words, and read from the node's `__shadowedTexts__` table. A builder's parameter refuses a string literal equal to one of them, `'<text>' is a word this slot refuses: <path>`, and takes the member's kind id instead; a leaf node holding the text is not refused, and nor is a value typed `string`. It is a separate key from the words because a reserved word such as `this` stays buildable as text, while a member text does not build the member. `ShadowedTextsAt` reads the table by slot key; only a coercer's declared input carries it, because a carrier on the loose bag's values removes the walker's numeric-key refusal for a slot that holds no word.
+
+### `packages/types/src/node-surface.ts::ShadowedTextsAt`
+
+The member texts node `N` shadows at slot `Key`, read from the node's `__shadowedTexts__` table as the `ShadowsTexts` a refusal reads; `never` when the slot shadows none. A coercer's declared input names it beside `RefusedWordsAt`, for a kind whose bare slot has some. The strict builders, the setters and the loose bag's values read `RefusedWordsAt` alone, so a slot that holds no word keeps its place in the walker's declared shapes.
 
 ### `packages/types/src/node-surface.ts::WithRefusedWords`
 

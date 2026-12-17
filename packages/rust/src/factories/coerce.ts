@@ -11,6 +11,7 @@ import type {
 	AnyUntypedNode,
 	Admit,
 	RefusedWordsAt,
+	ShadowedTextsAt,
 	NonEmptyArray,
 	NumericInput,
 	PlainBuilders,
@@ -3225,7 +3226,12 @@ export function resolveNonSpecialToken_content(
 }
 
 export function coerceToNonSpecialToken<const I extends T.NonSpecialToken.Loose>(
-	input: RefusingInput<I, T.NonSpecialToken.Loose | RefusedWordsAt<T.NonSpecialToken, 'content'>>
+	input: RefusingInput<
+		I,
+		| T.NonSpecialToken.Loose
+		| RefusedWordsAt<T.NonSpecialToken, 'content'>
+		| ShadowedTextsAt<T.NonSpecialToken, 'content'>
+	>
 ): ReturnType<typeof F.buildNonSpecialToken>;
 export function coerceToNonSpecialToken(input: T.NonSpecialToken.Loose): ReturnType<typeof F.buildNonSpecialToken> {
 	if (isNodeOfKind(input, TSKindId.NonSpecialToken))
@@ -4816,7 +4822,12 @@ export function resolveRemovedTraitBound_type(
 }
 
 export function coerceToRemovedTraitBound<const I extends T.RemovedTraitBound.Loose>(
-	input: RefusingInput<I, T.RemovedTraitBound.Loose | RefusedWordsAt<T.RemovedTraitBound, 'type'>>
+	input: RefusingInput<
+		I,
+		| T.RemovedTraitBound.Loose
+		| RefusedWordsAt<T.RemovedTraitBound, 'type'>
+		| ShadowedTextsAt<T.RemovedTraitBound, 'type'>
+	>
 ): ReturnType<typeof F.buildRemovedTraitBound>;
 export function coerceToRemovedTraitBound(
 	input: T.RemovedTraitBound.Loose
@@ -5417,7 +5428,10 @@ export function resolveBracketedType_type(value: T.BracketedType.LooseConfig['ty
 }
 
 export function coerceToBracketedType<const I extends T.BracketedType.Loose>(
-	input: RefusingInput<I, T.BracketedType.Loose | RefusedWordsAt<T.BracketedType, 'type'>>
+	input: RefusingInput<
+		I,
+		T.BracketedType.Loose | RefusedWordsAt<T.BracketedType, 'type'> | ShadowedTextsAt<T.BracketedType, 'type'>
+	>
 ): ReturnType<typeof F.buildBracketedType>;
 export function coerceToBracketedType(input: T.BracketedType.Loose): ReturnType<typeof F.buildBracketedType> {
 	if (isNodeOfKind(input, TSKindId.BracketedType)) return input as unknown as ReturnType<typeof F.buildBracketedType>;
@@ -5978,7 +5992,10 @@ export function resolveTryExpression_argument(
 }
 
 export function coerceToTryExpression<const I extends T.TryExpression.Loose>(
-	input: RefusingInput<I, T.TryExpression.Loose | RefusedWordsAt<T.TryExpression, 'argument'>>
+	input: RefusingInput<
+		I,
+		T.TryExpression.Loose | RefusedWordsAt<T.TryExpression, 'argument'> | ShadowedTextsAt<T.TryExpression, 'argument'>
+	>
 ): ReturnType<typeof F.buildTryExpression>;
 export function coerceToTryExpression(input: T.TryExpression.Loose): ReturnType<typeof F.buildTryExpression> {
 	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'argument', TSKindId.TryExpression))
@@ -6243,7 +6260,12 @@ export function resolveReturnExpression_expression(
 }
 
 export function coerceToReturnExpression<const I extends T.ReturnExpression.Loose | undefined>(
-	input: RefusingInput<I, T.ReturnExpression.Loose | RefusedWordsAt<T.ReturnExpression, 'expression'>>
+	input: RefusingInput<
+		I,
+		| T.ReturnExpression.Loose
+		| RefusedWordsAt<T.ReturnExpression, 'expression'>
+		| ShadowedTextsAt<T.ReturnExpression, 'expression'>
+	>
 ): ReturnType<typeof F.buildReturnExpression>;
 export function coerceToReturnExpression(input?: undefined): ReturnType<typeof F.buildReturnExpression>;
 export function coerceToReturnExpression(input?: T.ReturnExpression.Loose): ReturnType<typeof F.buildReturnExpression> {
@@ -6276,7 +6298,12 @@ export function resolveYieldExpression_expression(
 }
 
 export function coerceToYieldExpression<const I extends T.YieldExpression.Loose | undefined>(
-	input: RefusingInput<I, T.YieldExpression.Loose | RefusedWordsAt<T.YieldExpression, 'expression'>>
+	input: RefusingInput<
+		I,
+		| T.YieldExpression.Loose
+		| RefusedWordsAt<T.YieldExpression, 'expression'>
+		| ShadowedTextsAt<T.YieldExpression, 'expression'>
+	>
 ): ReturnType<typeof F.buildYieldExpression>;
 export function coerceToYieldExpression(input?: undefined): ReturnType<typeof F.buildYieldExpression>;
 export function coerceToYieldExpression(input?: T.YieldExpression.Loose): ReturnType<typeof F.buildYieldExpression> {
@@ -6420,7 +6447,12 @@ export function resolveParenthesizedExpression_expression(
 }
 
 export function coerceToParenthesizedExpression<const I extends T.ParenthesizedExpression.Loose>(
-	input: RefusingInput<I, T.ParenthesizedExpression.Loose | RefusedWordsAt<T.ParenthesizedExpression, 'expression'>>
+	input: RefusingInput<
+		I,
+		| T.ParenthesizedExpression.Loose
+		| RefusedWordsAt<T.ParenthesizedExpression, 'expression'>
+		| ShadowedTextsAt<T.ParenthesizedExpression, 'expression'>
+	>
 ): ReturnType<typeof F.buildParenthesizedExpression>;
 export function coerceToParenthesizedExpression(
 	input: T.ParenthesizedExpression.Loose
@@ -6640,7 +6672,12 @@ export function resolveBaseFieldInitializer_value(
 }
 
 export function coerceToBaseFieldInitializer<const I extends T.BaseFieldInitializer.Loose>(
-	input: RefusingInput<I, T.BaseFieldInitializer.Loose | RefusedWordsAt<T.BaseFieldInitializer, 'value'>>
+	input: RefusingInput<
+		I,
+		| T.BaseFieldInitializer.Loose
+		| RefusedWordsAt<T.BaseFieldInitializer, 'value'>
+		| ShadowedTextsAt<T.BaseFieldInitializer, 'value'>
+	>
 ): ReturnType<typeof F.buildBaseFieldInitializer>;
 export function coerceToBaseFieldInitializer(
 	input: T.BaseFieldInitializer.Loose
@@ -7194,7 +7231,12 @@ export function resolveAwaitExpression_expression(
 }
 
 export function coerceToAwaitExpression<const I extends T.AwaitExpression.Loose>(
-	input: RefusingInput<I, T.AwaitExpression.Loose | RefusedWordsAt<T.AwaitExpression, 'expression'>>
+	input: RefusingInput<
+		I,
+		| T.AwaitExpression.Loose
+		| RefusedWordsAt<T.AwaitExpression, 'expression'>
+		| ShadowedTextsAt<T.AwaitExpression, 'expression'>
+	>
 ): ReturnType<typeof F.buildAwaitExpression>;
 export function coerceToAwaitExpression(input: T.AwaitExpression.Loose): ReturnType<typeof F.buildAwaitExpression> {
 	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'expression', TSKindId.AwaitExpression))
@@ -9746,7 +9788,9 @@ export function resolveReferenceExpressionRawConst_argument(
 export function coerceToReferenceExpressionRawConst<const I extends T.ReferenceExpressionRawConst.Loose>(
 	input: RefusingInput<
 		I,
-		T.ReferenceExpressionRawConst.Loose | RefusedWordsAt<T.ReferenceExpressionRawConst, 'argument'>
+		| T.ReferenceExpressionRawConst.Loose
+		| RefusedWordsAt<T.ReferenceExpressionRawConst, 'argument'>
+		| ShadowedTextsAt<T.ReferenceExpressionRawConst, 'argument'>
 	>
 ): ReturnType<typeof F.buildReferenceExpressionRawConst>;
 export function coerceToReferenceExpressionRawConst(
@@ -9781,7 +9825,12 @@ export function resolveReferenceExpressionRawMut_argument(
 }
 
 export function coerceToReferenceExpressionRawMut<const I extends T.ReferenceExpressionRawMut.Loose>(
-	input: RefusingInput<I, T.ReferenceExpressionRawMut.Loose | RefusedWordsAt<T.ReferenceExpressionRawMut, 'argument'>>
+	input: RefusingInput<
+		I,
+		| T.ReferenceExpressionRawMut.Loose
+		| RefusedWordsAt<T.ReferenceExpressionRawMut, 'argument'>
+		| ShadowedTextsAt<T.ReferenceExpressionRawMut, 'argument'>
+	>
 ): ReturnType<typeof F.buildReferenceExpressionRawMut>;
 export function coerceToReferenceExpressionRawMut(
 	input: T.ReferenceExpressionRawMut.Loose
@@ -9815,7 +9864,12 @@ export function resolveReferenceExpressionMut_argument(
 }
 
 export function coerceToReferenceExpressionMut<const I extends T.ReferenceExpressionMut.Loose>(
-	input: RefusingInput<I, T.ReferenceExpressionMut.Loose | RefusedWordsAt<T.ReferenceExpressionMut, 'argument'>>
+	input: RefusingInput<
+		I,
+		| T.ReferenceExpressionMut.Loose
+		| RefusedWordsAt<T.ReferenceExpressionMut, 'argument'>
+		| ShadowedTextsAt<T.ReferenceExpressionMut, 'argument'>
+	>
 ): ReturnType<typeof F.buildReferenceExpressionMut>;
 export function coerceToReferenceExpressionMut(
 	input: T.ReferenceExpressionMut.Loose
@@ -9849,7 +9903,12 @@ export function resolveReferenceExpressionBare_argument(
 }
 
 export function coerceToReferenceExpressionBare<const I extends T.ReferenceExpressionBare.Loose>(
-	input: RefusingInput<I, T.ReferenceExpressionBare.Loose | RefusedWordsAt<T.ReferenceExpressionBare, 'argument'>>
+	input: RefusingInput<
+		I,
+		| T.ReferenceExpressionBare.Loose
+		| RefusedWordsAt<T.ReferenceExpressionBare, 'argument'>
+		| ShadowedTextsAt<T.ReferenceExpressionBare, 'argument'>
+	>
 ): ReturnType<typeof F.buildReferenceExpressionBare>;
 export function coerceToReferenceExpressionBare(
 	input: T.ReferenceExpressionBare.Loose
@@ -10430,7 +10489,10 @@ export function resolveOrPatternPrefix_right(
 }
 
 export function coerceToOrPatternPrefix<const I extends T.OrPatternPrefix.Loose>(
-	input: RefusingInput<I, T.OrPatternPrefix.Loose | RefusedWordsAt<T.OrPatternPrefix, 'right'>>
+	input: RefusingInput<
+		I,
+		T.OrPatternPrefix.Loose | RefusedWordsAt<T.OrPatternPrefix, 'right'> | ShadowedTextsAt<T.OrPatternPrefix, 'right'>
+	>
 ): ReturnType<typeof F.buildOrPatternPrefix>;
 export function coerceToOrPatternPrefix(input: T.OrPatternPrefix.Loose): ReturnType<typeof F.buildOrPatternPrefix> {
 	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'right', TSKindId.OrPatternPrefix))
@@ -10462,7 +10524,10 @@ export function resolvePointerTypeConst_type(
 }
 
 export function coerceToPointerTypeConst<const I extends T.PointerTypeConst.Loose>(
-	input: RefusingInput<I, T.PointerTypeConst.Loose | RefusedWordsAt<T.PointerTypeConst, 'type'>>
+	input: RefusingInput<
+		I,
+		T.PointerTypeConst.Loose | RefusedWordsAt<T.PointerTypeConst, 'type'> | ShadowedTextsAt<T.PointerTypeConst, 'type'>
+	>
 ): ReturnType<typeof F.buildPointerTypeConst>;
 export function coerceToPointerTypeConst(input: T.PointerTypeConst.Loose): ReturnType<typeof F.buildPointerTypeConst> {
 	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'type', TSKindId.PointerTypeConst))
@@ -10494,7 +10559,10 @@ export function resolvePointerTypeMut_type(
 }
 
 export function coerceToPointerTypeMut<const I extends T.PointerTypeMut.Loose>(
-	input: RefusingInput<I, T.PointerTypeMut.Loose | RefusedWordsAt<T.PointerTypeMut, 'type'>>
+	input: RefusingInput<
+		I,
+		T.PointerTypeMut.Loose | RefusedWordsAt<T.PointerTypeMut, 'type'> | ShadowedTextsAt<T.PointerTypeMut, 'type'>
+	>
 ): ReturnType<typeof F.buildPointerTypeMut>;
 export function coerceToPointerTypeMut(input: T.PointerTypeMut.Loose): ReturnType<typeof F.buildPointerTypeMut> {
 	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'type', TSKindId.PointerTypeMut))
@@ -10569,7 +10637,12 @@ export function resolveRangeExpressionLowerBounded_start(
 }
 
 export function coerceToRangeExpressionLowerBounded<const I extends T.RangeExpressionLowerBounded.Loose>(
-	input: RefusingInput<I, T.RangeExpressionLowerBounded.Loose | RefusedWordsAt<T.RangeExpressionLowerBounded, 'start'>>
+	input: RefusingInput<
+		I,
+		| T.RangeExpressionLowerBounded.Loose
+		| RefusedWordsAt<T.RangeExpressionLowerBounded, 'start'>
+		| ShadowedTextsAt<T.RangeExpressionLowerBounded, 'start'>
+	>
 ): ReturnType<typeof F.buildRangeExpressionLowerBounded>;
 export function coerceToRangeExpressionLowerBounded(
 	input: T.RangeExpressionLowerBounded.Loose
@@ -10603,7 +10676,12 @@ export function resolveRangeExpressionUpperBounded_end(
 }
 
 export function coerceToRangeExpressionUpperBounded<const I extends T.RangeExpressionUpperBounded.Loose>(
-	input: RefusingInput<I, T.RangeExpressionUpperBounded.Loose | RefusedWordsAt<T.RangeExpressionUpperBounded, 'end'>>
+	input: RefusingInput<
+		I,
+		| T.RangeExpressionUpperBounded.Loose
+		| RefusedWordsAt<T.RangeExpressionUpperBounded, 'end'>
+		| ShadowedTextsAt<T.RangeExpressionUpperBounded, 'end'>
+	>
 ): ReturnType<typeof F.buildRangeExpressionUpperBounded>;
 export function coerceToRangeExpressionUpperBounded(
 	input: T.RangeExpressionUpperBounded.Loose
@@ -10651,7 +10729,9 @@ export function resolveExpressionStatementWithSemi_expression(
 export function coerceToExpressionStatementWithSemi<const I extends T.ExpressionStatementWithSemi.Loose>(
 	input: RefusingInput<
 		I,
-		T.ExpressionStatementWithSemi.Loose | RefusedWordsAt<T.ExpressionStatementWithSemi, 'expression'>
+		| T.ExpressionStatementWithSemi.Loose
+		| RefusedWordsAt<T.ExpressionStatementWithSemi, 'expression'>
+		| ShadowedTextsAt<T.ExpressionStatementWithSemi, 'expression'>
 	>
 ): ReturnType<typeof F.buildExpressionStatementWithSemi>;
 export function coerceToExpressionStatementWithSemi(
@@ -11528,7 +11608,12 @@ export function resolveRangePatternLowerBounded_start(
 }
 
 export function coerceToRangePatternLowerBounded<const I extends T.RangePatternLowerBounded.Loose>(
-	input: RefusingInput<I, T.RangePatternLowerBounded.Loose | RefusedWordsAt<T.RangePatternLowerBounded, 'start'>>
+	input: RefusingInput<
+		I,
+		| T.RangePatternLowerBounded.Loose
+		| RefusedWordsAt<T.RangePatternLowerBounded, 'start'>
+		| ShadowedTextsAt<T.RangePatternLowerBounded, 'start'>
+	>
 ): ReturnType<typeof F.buildRangePatternLowerBounded>;
 export function coerceToRangePatternLowerBounded(
 	input: T.RangePatternLowerBounded.Loose
@@ -12482,7 +12567,12 @@ export function resolveClosureParameter_content(
 }
 
 export function coerceToClosureParameter<const I extends T.ClosureParameter.Loose>(
-	input: RefusingInput<I, T.ClosureParameter.Loose | RefusedWordsAt<T.ClosureParameter, 'content'>>
+	input: RefusingInput<
+		I,
+		| T.ClosureParameter.Loose
+		| RefusedWordsAt<T.ClosureParameter, 'content'>
+		| ShadowedTextsAt<T.ClosureParameter, 'content'>
+	>
 ): ReturnType<typeof F.buildClosureParameter>;
 export function coerceToClosureParameter(input: T.ClosureParameter.Loose): ReturnType<typeof F.buildClosureParameter> {
 	if (isNodeOfKind(input, TSKindId.ClosureParameter))
