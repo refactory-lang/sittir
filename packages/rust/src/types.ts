@@ -4733,6 +4733,9 @@ export interface WherePredicate {
 	readonly __refusedWords__?: {
 		readonly left: _W4;
 	};
+	readonly __shadowedTexts__?: {
+		readonly bounds: _W4;
+	};
 	readonly __slotHints__?: {
 		readonly left: SlotHint<NonNullable<T.WherePredicate.Config>['left']>;
 		readonly bounds: SlotHint<NonNullable<T.WherePredicate.Config>['bounds']>;
@@ -4813,6 +4816,9 @@ export interface TraitItem {
 			| SignatureMethodDeclaration
 		)[];
 	};
+	readonly __shadowedTexts__?: {
+		readonly bounds: _W4;
+	};
 	readonly __slotHints__?: {
 		readonly visibilityModifier: SlotHint<NonNullable<T.TraitItem.Config>['visibilityModifier'], true>;
 		readonly unsafe: SlotHint<NonNullable<T.TraitItem.Config>['unsafe'], true>;
@@ -4870,6 +4876,9 @@ export interface AssociatedType {
 		readonly type_parameters?: NonEmptyArray<AttributedTypeParameter> | TypeParametersElements;
 		readonly bounds?: NonEmptyArray<Type | Lifetime | HigherRankedTraitBound>;
 		readonly where_clause?: WhereClause | 'where' | NonEmptyArray<WherePredicate>;
+	};
+	readonly __shadowedTexts__?: {
+		readonly bounds: _W4;
 	};
 	readonly __slotHints__?: {
 		readonly name: SlotHint<T.Identifier>;
@@ -5250,6 +5259,7 @@ export interface TypeParameter {
 		readonly bounds?: NonEmptyArray<Type | Lifetime | HigherRankedTraitBound>;
 	};
 	readonly __shadowedTexts__?: {
+		readonly bounds: _W4;
 		readonly default: _W4;
 	};
 	readonly __slotHints__?: {
@@ -5278,6 +5288,9 @@ export interface LifetimeParameter {
 	};
 	readonly __looseHints__?: {
 		readonly bounds?: NonEmptyArray<Type | Lifetime | HigherRankedTraitBound>;
+	};
+	readonly __shadowedTexts__?: {
+		readonly bounds: _W4;
 	};
 	readonly __slotHints__?: {
 		readonly name: SlotHint<T.Lifetime>;
@@ -6118,6 +6131,9 @@ export interface TupleType {
 	};
 	readonly __looseHints__?: {
 		readonly types: NonEmptyArray<Type> | Types;
+	};
+	readonly __shadowedTexts__?: {
+		readonly types: _W4;
 	};
 	readonly __slotHints__?: {
 		readonly types: SlotHint<NonNullable<T.Types>>;
@@ -7195,6 +7211,9 @@ export interface TupleExpression {
 	readonly __looseHints__?: {
 		readonly elements: NonEmptyArray<AttributedElement | Expression> | TupleExpressionElements;
 	};
+	readonly __shadowedTexts__?: {
+		readonly elements: _W3;
+	};
 	readonly __slotHints__?: {
 		readonly elements: SlotHint<NonNullable<T.TupleExpressionElements>>;
 		readonly $listView: ListViewHint<
@@ -7968,6 +7987,9 @@ export interface TuplePattern {
 	readonly __looseHints__?: {
 		readonly elements?: NonEmptyArray<Pattern | ClosureExpression> | TuplePatternElements;
 	};
+	readonly __shadowedTexts__?: {
+		readonly elements: _W3;
+	};
 	readonly __slotHints__?: {
 		readonly elements: SlotHint<NonNullable<T.TuplePatternElements>, true>;
 		readonly $listView: ListViewHint<
@@ -7998,6 +8020,9 @@ export interface SlicePattern {
 	};
 	readonly __looseHints__?: {
 		readonly elements?: NonEmptyArray<Pattern> | Patterns;
+	};
+	readonly __shadowedTexts__?: {
+		readonly elements: _W3;
 	};
 	readonly __slotHints__?: {
 		readonly elements: SlotHint<NonNullable<T.Patterns>, true>;
@@ -8031,6 +8056,9 @@ export interface TupleStructPattern {
 	};
 	readonly __looseHints__?: {
 		readonly arguments?: NonEmptyArray<Pattern> | Patterns;
+	};
+	readonly __shadowedTexts__?: {
+		readonly arguments: _W3;
 	};
 	readonly __slotHints__?: {
 		readonly type: SlotHint<T.Identifier | T.ScopedIdentifier | T.GenericTypeWithTurbofish>;
@@ -11407,6 +11435,7 @@ export interface TypeArgument {
 	};
 	readonly __shadowedTexts__?: {
 		readonly content: _W6;
+		readonly traitBounds: _W4;
 	};
 	readonly __slotHints__?: {
 		readonly content: SlotHint<NonNullable<T.TypeArgument.Config>['content']>;
@@ -11470,6 +11499,9 @@ export interface ArrayExpressionList {
 	};
 	readonly __looseHints__?: {
 		readonly elements?: NonEmptyArray<AttributedElement | Expression> | ArrayExpressionListElements;
+	};
+	readonly __shadowedTexts__?: {
+		readonly elements: _W3;
 	};
 	readonly __slotHints__?: {
 		readonly elements: SlotHint<NonNullable<T.ArrayExpressionListElements>, true>;

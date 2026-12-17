@@ -6553,7 +6553,11 @@ route those literals by kind ids the parser never issues there.
 
 ### `packages/codegen/src/emitters/shared.ts::shadowedMemberTexts`
 
-The member texts of the enum arms of a slot that also admits an arm of another storage, leaving out the texts a keyword arm of the same slot spells (`as` at rust's non-special-token slot, where the keyword route builds the member) and the texts a fixed-text leaf or keyword of the grammar builds (`this`, which has its own leaf and so stays buildable as text). A bare string equal to one of them builds the other arm, an identifier for example, which renders the same text and parses back as the member. The types emitter writes them as the node's `__shadowedTexts__` table, and the coercer's declared input carries them (`RefusedWordsAt`) only for a kind whose bare slot has some; a slot holding only an enum has none, because its text resolves to the member. Nothing here is read at run time.
+The member texts of the enum arms of a slot that also admits an arm of another storage, leaving out the texts a keyword arm of the same slot spells (`as` at rust's non-special-token slot, where the keyword route builds the member) and the texts a fixed-text leaf or keyword of the grammar builds (`this`, which has its own leaf and so stays buildable as text). A bare string equal to one of them builds the other arm, an identifier for example, which renders the same text and parses back as the member. The types emitter writes them as the node's `__shadowedTexts__` table, and the coercer's declared input, the options overloads and a list coercer's items carry them; a slot holding only an enum has none, because its text resolves to the member. Nothing here is read at run time.
+
+### `packages/codegen/src/emitters/shared.ts::shadowedSlotTexts`
+
+The shadowed member texts a holder's slot refuses, read where the slot's value is held: a slot whose input is hoisted through a wrapper chain takes the texts of the chain's last slot, because that slot's enum arms are what a bare text builds; any other slot takes its own. The `__shadowedTexts__` table and every coercer carrier read it by the holder's slot key, so the loose config's hoisted field and the wrapper's own field refuse the same texts.
 
 ### `packages/codegen/src/emitters/shared.ts::wordConstructibleText`
 

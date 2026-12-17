@@ -2900,7 +2900,7 @@ export function coerceToMethodReference(input: T.MethodReference.Loose): ReturnT
 
 export function coerceToTypeArguments(): T.EmptyTypeArguments;
 export function coerceToTypeArguments<const A extends T.TypeArguments.LooseArgs>(
-	...args: RefusingInput<A, T.TypeArguments.LooseArgs>
+	...args: RefusingInput<A, T.TypeArguments.LooseArgs | ShadowedTextsAt<T.TypeArguments, 'elements'>>
 ): ReturnType<typeof F.buildTypeArguments>;
 export function coerceToTypeArguments(...input: T.TypeArguments.LooseArgs): ReturnType<typeof F.buildTypeArguments> {
 	currentHandle()?.admit?.(TSKindId.TypeArguments, input);
@@ -3790,7 +3790,7 @@ export function coerceToCatchFormalParameter(
 }
 
 export function coerceToCatchType<const A extends T.CatchType.LooseArgs>(
-	...args: RefusingInput<A, T.CatchType.LooseArgs>
+	...args: RefusingInput<A, T.CatchType.LooseArgs | ShadowedTextsAt<T.CatchType, 'unannotatedTypes'>>
 ): ReturnType<typeof F.buildCatchType>;
 export function coerceToCatchType(...input: T.CatchType.LooseArgs): ReturnType<typeof F.buildCatchType> {
 	currentHandle()?.admit?.(TSKindId.CatchType, input);
@@ -5041,7 +5041,7 @@ export function coerceToTypeParameter(input: T.TypeParameter.Loose): ReturnType<
 }
 
 export function coerceToTypeBound<const A extends T.TypeBound.LooseArgs>(
-	...args: RefusingInput<A, T.TypeBound.LooseArgs>
+	...args: RefusingInput<A, T.TypeBound.LooseArgs | ShadowedTextsAt<T.TypeBound, 'types'>>
 ): ReturnType<typeof F.buildTypeBound>;
 export function coerceToTypeBound(...input: T.TypeBound.LooseArgs): ReturnType<typeof F.buildTypeBound> {
 	currentHandle()?.admit?.(TSKindId.TypeBound, input);
@@ -5110,7 +5110,12 @@ export function coerceToSuperInterfaces<const A extends T.TypeList.LooseArgs>(
 	...args: RefusingInput<A, T.TypeList.LooseArgs>
 ): ReturnType<typeof F.buildSuperInterfaces>;
 export function coerceToSuperInterfaces<const I extends T.SuperInterfaces.Loose>(
-	input: RefusingInput<I, T.SuperInterfaces.Loose>
+	input: RefusingInput<
+		I,
+		| T.SuperInterfaces.Loose
+		| RefusedWordsAt<T.SuperInterfaces, 'typeList'>
+		| ShadowedTextsAt<T.SuperInterfaces, 'typeList'>
+	>
 ): ReturnType<typeof F.buildSuperInterfaces>;
 export function coerceToSuperInterfaces(...args: unknown[]): ReturnType<typeof F.buildSuperInterfaces> {
 	if (args.length > 1)
@@ -5129,7 +5134,7 @@ export function coerceToSuperInterfaces(...args: unknown[]): ReturnType<typeof F
 }
 
 export function coerceToTypeList<const A extends T.TypeList.LooseArgs>(
-	...args: RefusingInput<A, T.TypeList.LooseArgs>
+	...args: RefusingInput<A, T.TypeList.LooseArgs | ShadowedTextsAt<T.TypeList, 'types'>>
 ): ReturnType<typeof F.buildTypeList>;
 export function coerceToTypeList(...input: T.TypeList.LooseArgs): ReturnType<typeof F.buildTypeList> {
 	currentHandle()?.admit?.(TSKindId.TypeList, input);
@@ -5159,7 +5164,10 @@ export function coerceToPermits<const A extends T.TypeList.LooseArgs>(
 	...args: RefusingInput<A, T.TypeList.LooseArgs>
 ): ReturnType<typeof F.buildPermits>;
 export function coerceToPermits<const I extends T.Permits.Loose>(
-	input: RefusingInput<I, T.Permits.Loose>
+	input: RefusingInput<
+		I,
+		T.Permits.Loose | RefusedWordsAt<T.Permits, 'typeList'> | ShadowedTextsAt<T.Permits, 'typeList'>
+	>
 ): ReturnType<typeof F.buildPermits>;
 export function coerceToPermits(...args: unknown[]): ReturnType<typeof F.buildPermits> {
 	if (args.length > 1) return F.buildPermits(coerceToTypeList(...(args as Parameters<typeof coerceToTypeList>)));
@@ -5714,7 +5722,12 @@ export function coerceToExtendsInterfaces<const A extends T.TypeList.LooseArgs>(
 	...args: RefusingInput<A, T.TypeList.LooseArgs>
 ): ReturnType<typeof F.buildExtendsInterfaces>;
 export function coerceToExtendsInterfaces<const I extends T.ExtendsInterfaces.Loose>(
-	input: RefusingInput<I, T.ExtendsInterfaces.Loose>
+	input: RefusingInput<
+		I,
+		| T.ExtendsInterfaces.Loose
+		| RefusedWordsAt<T.ExtendsInterfaces, 'typeList'>
+		| ShadowedTextsAt<T.ExtendsInterfaces, 'typeList'>
+	>
 ): ReturnType<typeof F.buildExtendsInterfaces>;
 export function coerceToExtendsInterfaces(...args: unknown[]): ReturnType<typeof F.buildExtendsInterfaces> {
 	if (args.length > 1)
@@ -6171,7 +6184,7 @@ export function coerceToSpreadParameter(input: T.SpreadParameter.Loose): ReturnT
 }
 
 export function coerceToThrows<const A extends T.Throws.LooseArgs>(
-	...args: RefusingInput<A, T.Throws.LooseArgs>
+	...args: RefusingInput<A, T.Throws.LooseArgs | ShadowedTextsAt<T.Throws, 'types'>>
 ): ReturnType<typeof F.buildThrows>;
 export function coerceToThrows(...input: T.Throws.LooseArgs): ReturnType<typeof F.buildThrows> {
 	currentHandle()?.admit?.(TSKindId.Throws, input);

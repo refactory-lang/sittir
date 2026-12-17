@@ -1,5 +1,6 @@
 import { asciiJson } from '../util/generated-source.ts';
 import { hasBlankArm } from '../compiler/model/site-preferences.ts';
+import { wrapperChainFor } from '../compiler/model/wrapper-chain.ts';
 import { emitShapeFailure } from '../compiler/diagnostics/emit-diagnostics.ts';
 import type { TaggedLiteral, StorageNode } from '../compiler/model/node-map.ts';
 import type { NodeMap } from '../compiler/types.ts';
@@ -310,6 +311,11 @@ export function shadowedMemberTexts(field: AssembledNonterminal, nodeMap: NodeMa
 	const branches = keywordBranchTexts(nodeMap);
 	const keywordRoutes = new Set(kindEnumSpelledEntries(field, nodeMap, kindEntries).filter((entry) => entry.keyword).map((entry) => entry.text));
 	return memberTexts.filter((text) => !branches.has(text) && !keywordTexts.includes(text) && !keywordRoutes.has(text));
+}
+
+export function shadowedSlotTexts(holder: string, field: AssembledNonterminal, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): readonly string[] {
+	const chain = wrapperChainFor(nodeMap, holder, field.name);
+	return shadowedMemberTexts(chain === undefined ? field : chain.slots[chain.slots.length - 1]!, nodeMap, kindEntries);
 }
 
 export function stringConstructibleTexts(kind: string, nodeMap: NodeMap): string[] {

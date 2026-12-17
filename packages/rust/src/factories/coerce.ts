@@ -4753,7 +4753,7 @@ export function coerceToAssociatedType(input: T.AssociatedType.Loose): ReturnTyp
 }
 
 export function coerceToTraitBounds<const A extends T.TraitBounds.LooseArgs>(
-	...args: RefusingInput<A, T.TraitBounds.LooseArgs>
+	...args: RefusingInput<A, T.TraitBounds.LooseArgs | ShadowedTextsAt<T.TraitBounds, 'bounds'>>
 ): ReturnType<typeof F.buildTraitBounds>;
 export function coerceToTraitBounds(...input: T.TraitBounds.LooseArgs): ReturnType<typeof F.buildTraitBounds> {
 	currentHandle()?.admit?.(TSKindId.TraitBounds, input);
@@ -5573,7 +5573,10 @@ export function coerceToTupleType<const A extends T.Types.LooseArgs>(
 	...args: RefusingInput<A, T.Types.LooseArgs | ShadowedTextsAt<T.Types, 'items'>>
 ): ReturnType<typeof F.buildTupleType>;
 export function coerceToTupleType<const I extends T.TupleType.Loose>(
-	input: RefusingInput<I, T.TupleType.Loose | ShadowedTextsAt<T.Types, 'items'>>
+	input: RefusingInput<
+		I,
+		T.TupleType.Loose | RefusedWordsAt<T.TupleType, 'types'> | ShadowedTextsAt<T.TupleType, 'types'>
+	>
 ): ReturnType<typeof F.buildTupleType>;
 export function coerceToTupleType(...args: unknown[]): ReturnType<typeof F.buildTupleType> {
 	if (args.length > 1) return F.buildTupleType(coerceToTypes(...(args as Parameters<typeof coerceToTypes>)));
@@ -6493,7 +6496,12 @@ export function coerceToTupleExpression<const A extends T.TupleExpressionElement
 	...args: RefusingInput<A, T.TupleExpressionElements.LooseArgs | ShadowedTextsAt<T.TupleExpressionElements, 'items'>>
 ): ReturnType<typeof F.buildTupleExpression>;
 export function coerceToTupleExpression<const I extends T.TupleExpression.Loose>(
-	input: RefusingInput<I, T.TupleExpression.Loose | ShadowedTextsAt<T.TupleExpressionElements, 'items'>>
+	input: RefusingInput<
+		I,
+		| T.TupleExpression.Loose
+		| RefusedWordsAt<T.TupleExpression, 'elements'>
+		| ShadowedTextsAt<T.TupleExpression, 'elements'>
+	>
 ): ReturnType<typeof F.buildTupleExpression>;
 export function coerceToTupleExpression(...args: unknown[]): ReturnType<typeof F.buildTupleExpression> {
 	if (args.length > 1)
@@ -7464,7 +7472,10 @@ export function coerceToTuplePattern<const A extends T.TuplePatternElements.Loos
 	...args: RefusingInput<A, T.TuplePatternElements.LooseArgs | ShadowedTextsAt<T.TuplePatternElements, 'items'>>
 ): ReturnType<typeof F.buildTuplePattern>;
 export function coerceToTuplePattern<const I extends T.TuplePattern.Loose | undefined>(
-	input: RefusingInput<I, T.TuplePattern.Loose | ShadowedTextsAt<T.TuplePatternElements, 'items'>>
+	input: RefusingInput<
+		I,
+		T.TuplePattern.Loose | RefusedWordsAt<T.TuplePattern, 'elements'> | ShadowedTextsAt<T.TuplePattern, 'elements'>
+	>
 ): ReturnType<typeof F.buildTuplePattern>;
 export function coerceToTuplePattern(input?: undefined): ReturnType<typeof F.buildTuplePattern>;
 export function coerceToTuplePattern(...args: unknown[]): ReturnType<typeof F.buildTuplePattern> {
@@ -7503,7 +7514,10 @@ export function coerceToSlicePattern<const A extends T.Patterns.LooseArgs>(
 	...args: RefusingInput<A, T.Patterns.LooseArgs | ShadowedTextsAt<T.Patterns, 'items'>>
 ): ReturnType<typeof F.buildSlicePattern>;
 export function coerceToSlicePattern<const I extends T.SlicePattern.Loose | undefined>(
-	input: RefusingInput<I, T.SlicePattern.Loose | ShadowedTextsAt<T.Patterns, 'items'>>
+	input: RefusingInput<
+		I,
+		T.SlicePattern.Loose | RefusedWordsAt<T.SlicePattern, 'elements'> | ShadowedTextsAt<T.SlicePattern, 'elements'>
+	>
 ): ReturnType<typeof F.buildSlicePattern>;
 export function coerceToSlicePattern(input?: undefined): ReturnType<typeof F.buildSlicePattern>;
 export function coerceToSlicePattern(...args: unknown[]): ReturnType<typeof F.buildSlicePattern> {
@@ -12166,7 +12180,12 @@ export function coerceToArrayExpressionList<const A extends T.ArrayExpressionLis
 	>
 ): ReturnType<typeof F.buildArrayExpressionList>;
 export function coerceToArrayExpressionList<const I extends T.ArrayExpressionList.Loose | undefined>(
-	input: RefusingInput<I, T.ArrayExpressionList.Loose | ShadowedTextsAt<T.ArrayExpressionListElements, 'items'>>
+	input: RefusingInput<
+		I,
+		| T.ArrayExpressionList.Loose
+		| RefusedWordsAt<T.ArrayExpressionList, 'elements'>
+		| ShadowedTextsAt<T.ArrayExpressionList, 'elements'>
+	>
 ): ReturnType<typeof F.buildArrayExpressionList>;
 export function coerceToArrayExpressionList(input?: undefined): ReturnType<typeof F.buildArrayExpressionList>;
 export function coerceToArrayExpressionList(...args: unknown[]): ReturnType<typeof F.buildArrayExpressionList> {

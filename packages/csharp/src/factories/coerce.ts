@@ -6344,7 +6344,7 @@ export function coerceToArrayType(input: T.ArrayType.Loose): ReturnType<typeof F
 
 export function coerceToArrayRankSpecifier(): T.EmptyArrayRankSpecifier;
 export function coerceToArrayRankSpecifier<const A extends T.ArrayRankSpecifier.LooseArgs>(
-	...args: RefusingInput<A, T.ArrayRankSpecifier.LooseArgs>
+	...args: RefusingInput<A, T.ArrayRankSpecifier.LooseArgs | ShadowedTextsAt<T.ArrayRankSpecifier, 'expressions'>>
 ): ReturnType<typeof F.buildArrayRankSpecifier>;
 export function coerceToArrayRankSpecifier(
 	...input: T.ArrayRankSpecifier.LooseArgs
@@ -10777,7 +10777,9 @@ export function coerceToAnonymousObjectCreationExpression<
 >(
 	input: RefusingInput<
 		I,
-		T.AnonymousObjectCreationExpression.Loose | ShadowedTextsAt<T.AnonymousObjectMemberDeclarators, 'items'>
+		| T.AnonymousObjectCreationExpression.Loose
+		| RefusedWordsAt<T.AnonymousObjectCreationExpression, 'anonymousObjectMemberDeclarators'>
+		| ShadowedTextsAt<T.AnonymousObjectCreationExpression, 'anonymousObjectMemberDeclarators'>
 	>
 ): ReturnType<typeof F.buildAnonymousObjectCreationExpression>;
 export function coerceToAnonymousObjectCreationExpression(
@@ -10893,7 +10895,12 @@ export function coerceToImplicitStackallocExpression<const A extends T.Initializ
 	...args: RefusingInput<A, T.InitializerExpression.LooseArgs>
 ): ReturnType<typeof F.buildImplicitStackallocExpression>;
 export function coerceToImplicitStackallocExpression<const I extends T.ImplicitStackallocExpression.Loose | undefined>(
-	input: RefusingInput<I, T.ImplicitStackallocExpression.Loose>
+	input: RefusingInput<
+		I,
+		| T.ImplicitStackallocExpression.Loose
+		| RefusedWordsAt<T.ImplicitStackallocExpression, 'initializerExpression'>
+		| ShadowedTextsAt<T.ImplicitStackallocExpression, 'initializerExpression'>
+	>
 ): ReturnType<typeof F.buildImplicitStackallocExpression>;
 export function coerceToImplicitStackallocExpression(
 	input?: undefined
@@ -11095,7 +11102,12 @@ export function coerceToInitializerExpression<const A extends T.Expressions.Loos
 	...args: RefusingInput<A, T.Expressions.LooseArgs | ShadowedTextsAt<T.Expressions, 'items'>>
 ): ReturnType<typeof F.buildInitializerExpression>;
 export function coerceToInitializerExpression<const I extends T.InitializerExpression.Loose | undefined>(
-	input: RefusingInput<I, T.InitializerExpression.Loose | ShadowedTextsAt<T.Expressions, 'items'>>
+	input: RefusingInput<
+		I,
+		| T.InitializerExpression.Loose
+		| RefusedWordsAt<T.InitializerExpression, 'expressions'>
+		| ShadowedTextsAt<T.InitializerExpression, 'expressions'>
+	>
 ): ReturnType<typeof F.buildInitializerExpression>;
 export function coerceToInitializerExpression(input?: undefined): ReturnType<typeof F.buildInitializerExpression>;
 export function coerceToInitializerExpression(...args: unknown[]): ReturnType<typeof F.buildInitializerExpression> {
@@ -13616,7 +13628,10 @@ export function coerceToArguments(...input: T.Arguments.LooseArgs): ReturnType<t
 export function coerceToForStatementConditionsInitializer<
 	const A extends T.ForStatementConditionsInitializer.LooseArgs
 >(
-	...args: RefusingInput<A, T.ForStatementConditionsInitializer.LooseArgs>
+	...args: RefusingInput<
+		A,
+		T.ForStatementConditionsInitializer.LooseArgs | ShadowedTextsAt<T.ForStatementConditionsInitializer, 'contents'>
+	>
 ): ReturnType<typeof F.buildForStatementConditionsInitializer>;
 export function coerceToForStatementConditionsInitializer(
 	...input: T.ForStatementConditionsInitializer.LooseArgs
@@ -14979,7 +14994,7 @@ export function coerceToTypeArgumentListUnbound(
 }
 
 export function coerceToTypeArgumentListBound<const A extends T.TypeArgumentListBound.LooseArgs>(
-	...args: RefusingInput<A, T.TypeArgumentListBound.LooseArgs>
+	...args: RefusingInput<A, T.TypeArgumentListBound.LooseArgs | ShadowedTextsAt<T.TypeArgumentListBound, 'types'>>
 ): ReturnType<typeof F.buildTypeArgumentListBound>;
 export function coerceToTypeArgumentListBound(
 	...input: T.TypeArgumentListBound.LooseArgs

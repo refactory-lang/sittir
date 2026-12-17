@@ -59,3 +59,20 @@ export function listItemsRefused(): void {
 export function listItemsKindIdAdmitted(): unknown {
 	return [ts.build.typeArguments(ts.kinds.StringKeyword), ts.build.types(ts.kinds.StringKeyword)];
 }
+
+export function hoistedConfigRefused(): void {
+	// @ts-expect-error a hoisted scalar field refuses the member text
+	ts.build.typeArguments({ types: 'string' });
+	// @ts-expect-error a hoisted list field refuses the member text in an item
+	ts.build.typeArguments({ types: ['string'] });
+	// @ts-expect-error the wrapper's own field refuses the member text
+	ts.build.propertySignature({ name: 'a', type: 'boolean' });
+}
+
+export function hoistedConfigKindIdAdmitted(name: string): unknown {
+	return [
+		ts.build.typeArguments({ types: [ts.kinds.StringKeyword] }),
+		ts.build.propertySignature({ name: 'a', type: ts.kinds.BooleanKeyword }),
+		ts.build.propertySignature({ name: 'a', type: name })
+	];
+}

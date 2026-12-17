@@ -6417,7 +6417,7 @@ export function coerceToExtendsClauseSingle(
 }
 
 export function coerceToImplementsClause<const A extends T.ImplementsClause.LooseArgs>(
-	...args: RefusingInput<A, T.ImplementsClause.LooseArgs>
+	...args: RefusingInput<A, T.ImplementsClause.LooseArgs | ShadowedTextsAt<T.ImplementsClause, 'types'>>
 ): ReturnType<typeof F.buildImplementsClause>;
 export function coerceToImplementsClause(
 	...input: T.ImplementsClause.LooseArgs
@@ -8429,7 +8429,10 @@ export function coerceToTypeArguments<const A extends T.Types.LooseArgs>(
 	...args: RefusingInput<A, T.Types.LooseArgs | ShadowedTextsAt<T.Types, 'items'>>
 ): ReturnType<typeof F.buildTypeArguments>;
 export function coerceToTypeArguments<const I extends T.TypeArguments.Loose>(
-	input: RefusingInput<I, T.TypeArguments.Loose | ShadowedTextsAt<T.Types, 'items'>>
+	input: RefusingInput<
+		I,
+		T.TypeArguments.Loose | RefusedWordsAt<T.TypeArguments, 'types'> | ShadowedTextsAt<T.TypeArguments, 'types'>
+	>
 ): ReturnType<typeof F.buildTypeArguments>;
 export function coerceToTypeArguments(...args: unknown[]): ReturnType<typeof F.buildTypeArguments> {
 	if (args.length > 1) return F.buildTypeArguments(coerceToTypes(...(args as Parameters<typeof coerceToTypes>)));
@@ -8903,7 +8906,12 @@ export function coerceToTupleType<const A extends T.TupleTypeMembers.LooseArgs>(
 	...args: RefusingInput<A, T.TupleTypeMembers.LooseArgs | ShadowedTextsAt<T.TupleTypeMembers, 'items'>>
 ): ReturnType<typeof F.buildTupleType>;
 export function coerceToTupleType<const I extends T.TupleType.Loose | undefined>(
-	input: RefusingInput<I, T.TupleType.Loose | ShadowedTextsAt<T.TupleTypeMembers, 'items'>>
+	input: RefusingInput<
+		I,
+		| T.TupleType.Loose
+		| RefusedWordsAt<T.TupleType, 'tupleTypeMembers'>
+		| ShadowedTextsAt<T.TupleType, 'tupleTypeMembers'>
+	>
 ): ReturnType<typeof F.buildTupleType>;
 export function coerceToTupleType(input?: undefined): ReturnType<typeof F.buildTupleType>;
 export function coerceToTupleType(...args: unknown[]): ReturnType<typeof F.buildTupleType> {

@@ -3121,6 +3121,9 @@ export interface Wildcard {
 	readonly __looseHints__?: {
 		readonly wildcard_bounds?: readonly (Type | WildcardBoundsArm)[];
 	};
+	readonly __shadowedTexts__?: {
+		readonly wildcardBounds: _W1;
+	};
 	readonly __slotHints__?: {
 		readonly annotations: SlotHint<(T.MarkerAnnotation | T.Annotation)[], true, true>;
 		readonly wildcardBounds: SlotHint<NonNullable<T.Wildcard.Config>['wildcardBounds'], true>;
@@ -3710,6 +3713,9 @@ export interface CatchFormalParameter {
 	};
 	readonly __refusedWords__?: {
 		readonly name: _W2;
+	};
+	readonly __shadowedTexts__?: {
+		readonly catchType: _W1;
 	};
 	readonly __slotHints__?: {
 		readonly modifiers: SlotHint<T.Modifiers, true>;
@@ -4468,6 +4474,9 @@ export interface EnumDeclaration {
 	readonly __refusedWords__?: {
 		readonly name: _W0;
 	};
+	readonly __shadowedTexts__?: {
+		readonly interfaces: _W1;
+	};
 	readonly __slotHints__?: {
 		readonly modifiers: SlotHint<T.Modifiers, true>;
 		readonly name: SlotHint<T.Identifier>;
@@ -4729,6 +4738,11 @@ export interface ClassDeclaration {
 	readonly __refusedWords__?: {
 		readonly name: _W0;
 	};
+	readonly __shadowedTexts__?: {
+		readonly extends: _W1;
+		readonly implements: _W1;
+		readonly permits: _W1;
+	};
 	readonly __slotHints__?: {
 		readonly modifiers: SlotHint<T.Modifiers, true>;
 		readonly name: SlotHint<T.Identifier>;
@@ -4884,6 +4898,9 @@ export interface TypeParameter {
 	readonly __refusedWords__?: {
 		readonly identifier: _W0;
 	};
+	readonly __shadowedTexts__?: {
+		readonly bounds: _W1;
+	};
 	readonly __slotHints__?: {
 		readonly annotations: SlotHint<(T.MarkerAnnotation | T.Annotation)[], true, true>;
 		readonly identifier: SlotHint<T.Identifier>;
@@ -4976,6 +4993,9 @@ export interface SuperInterfaces {
 	readonly __looseHints__?: {
 		readonly type_list: NonEmptyArray<Type>;
 	};
+	readonly __shadowedTexts__?: {
+		readonly typeList: _W1;
+	};
 	readonly __slotHints__?: {
 		readonly typeList: SlotHint<NonNullable<T.TypeList>>;
 	};
@@ -5030,6 +5050,9 @@ export interface Permits {
 	};
 	readonly __looseHints__?: {
 		readonly type_list: NonEmptyArray<Type>;
+	};
+	readonly __shadowedTexts__?: {
+		readonly typeList: _W1;
 	};
 	readonly __slotHints__?: {
 		readonly typeList: SlotHint<NonNullable<T.TypeList>>;
@@ -5177,6 +5200,9 @@ export interface ConstructorDeclaration {
 	};
 	readonly __refusedWords__?: {
 		readonly name: _W0;
+	};
+	readonly __shadowedTexts__?: {
+		readonly throws: _W1;
 	};
 	readonly __slotHints__?: {
 		readonly modifiers: SlotHint<T.Modifiers, true>;
@@ -5385,6 +5411,9 @@ export interface RecordDeclaration {
 	};
 	readonly __refusedWords__?: {
 		readonly name: _W0;
+	};
+	readonly __shadowedTexts__?: {
+		readonly implements: _W1;
 	};
 	readonly __slotHints__?: {
 		readonly modifiers: SlotHint<T.Modifiers, true>;
@@ -5648,6 +5677,10 @@ export interface InterfaceDeclaration {
 	readonly __refusedWords__?: {
 		readonly name: _W0;
 	};
+	readonly __shadowedTexts__?: {
+		readonly extendsInterfaces: _W1;
+		readonly permits: _W1;
+	};
 	readonly __slotHints__?: {
 		readonly modifiers: SlotHint<T.Modifiers, true>;
 		readonly name: SlotHint<T.Identifier>;
@@ -5678,6 +5711,9 @@ export interface ExtendsInterfaces {
 	};
 	readonly __looseHints__?: {
 		readonly type_list: NonEmptyArray<Type>;
+	};
+	readonly __shadowedTexts__?: {
+		readonly typeList: _W1;
 	};
 	readonly __slotHints__?: {
 		readonly typeList: SlotHint<NonNullable<T.TypeList>>;
@@ -5949,6 +5985,9 @@ export interface GenericType {
 	};
 	readonly __refusedWords__?: {
 		readonly content: _W0;
+	};
+	readonly __shadowedTexts__?: {
+		readonly typeArguments: _W1;
 	};
 	readonly __slotHints__?: {
 		readonly content: SlotHint<T.Identifier | T.ScopedTypeIdentifier>;
@@ -6342,6 +6381,7 @@ export interface MethodDeclaration {
 	};
 	readonly __shadowedTexts__?: {
 		readonly returnType: _W1;
+		readonly throws: _W1;
 	};
 	readonly __slotHints__?: {
 		readonly modifiers: SlotHint<T.Modifiers, true>;

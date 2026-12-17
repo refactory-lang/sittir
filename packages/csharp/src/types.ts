@@ -6404,6 +6404,7 @@ export interface IndexerDeclaration {
 	};
 	readonly __shadowedTexts__?: {
 		readonly type: _W2;
+		readonly value: _W1;
 	};
 	readonly __slotHints__?: {
 		readonly attributeLists: SlotHint<(T.AttributeList | T.PreprocIfInAttributeList)[], true, true>;
@@ -7399,6 +7400,9 @@ export interface ArrayType {
 	readonly __refusedWords__?: {
 		readonly type: _W4;
 	};
+	readonly __shadowedTexts__?: {
+		readonly rank: _W1;
+	};
 	readonly __slotHints__?: {
 		readonly type: SlotHint<NonNullable<T.ArrayType.Config>['type']>;
 		readonly rank: SlotHint<NonNullable<T.ArrayType.Config>['rank']>;
@@ -8290,6 +8294,7 @@ export interface ForStatement {
 		readonly updates: _W0;
 	};
 	readonly __shadowedTexts__?: {
+		readonly initializer: _W1;
 		readonly condition: _W1;
 		readonly updates: _W1;
 	};
@@ -11122,6 +11127,7 @@ export interface SwitchExpressionArm {
 		readonly expression: _W0;
 	};
 	readonly __shadowedTexts__?: {
+		readonly whenClause: _W1;
 		readonly expression: _W1;
 	};
 	readonly __slotHints__?: {
@@ -11399,6 +11405,7 @@ export interface Interpolation {
 	};
 	readonly __shadowedTexts__?: {
 		readonly expression: _W1;
+		readonly interpolationAlignmentClause: _W1;
 	};
 	readonly __slotHints__?: {
 		readonly interpolationOpenBrace: SlotHint<T.InterpolationOpenBrace>;
@@ -11891,6 +11898,9 @@ export interface AnonymousObjectCreationExpression {
 			| NonEmptyArray<AnonymousObjectMemberDeclaratorArm | Expression>
 			| AnonymousObjectMemberDeclarators;
 	};
+	readonly __shadowedTexts__?: {
+		readonly anonymousObjectMemberDeclarators: _W1;
+	};
 	readonly __slotHints__?: {
 		readonly anonymousObjectMemberDeclarators: SlotHint<NonNullable<T.AnonymousObjectMemberDeclarators>, true>;
 		readonly $listView: ListViewHint<
@@ -11927,6 +11937,9 @@ export interface ImplicitArrayCreationExpression {
 	};
 	readonly __looseHints__?: {
 		readonly initializer_expression: NonEmptyArray<Expression> | Expressions;
+	};
+	readonly __shadowedTexts__?: {
+		readonly initializerExpression: _W1;
 	};
 	readonly __slotHints__?: {
 		readonly commas: SlotHint<NonNullable<T.ImplicitArrayCreationExpression.Config>['commas'], true>;
@@ -11990,6 +12003,9 @@ export interface ImplicitStackallocExpression {
 	};
 	readonly __looseHints__?: {
 		readonly initializer_expression: NonEmptyArray<Expression> | Expressions;
+	};
+	readonly __shadowedTexts__?: {
+		readonly initializerExpression: _W1;
 	};
 	readonly __slotHints__?: {
 		readonly initializerExpression: SlotHint<NonNullable<T.InitializerExpression>>;
@@ -12114,6 +12130,9 @@ export interface InitializerExpression {
 	};
 	readonly __looseHints__?: {
 		readonly expressions?: NonEmptyArray<Expression> | Expressions;
+	};
+	readonly __shadowedTexts__?: {
+		readonly expressions: _W1;
 	};
 	readonly __slotHints__?: {
 		readonly expressions: SlotHint<NonNullable<T.Expressions>, true>;
@@ -14129,6 +14148,9 @@ export interface SwitchSectionArm1 {
 	};
 	readonly __looseHints__?: {
 		readonly when_clause?: readonly Expression[];
+	};
+	readonly __shadowedTexts__?: {
+		readonly whenClause: _W1;
 	};
 	readonly __slotHints__?: {
 		readonly pattern: SlotHint<NonNullable<T.SwitchSectionArm1.Config>['pattern']>;

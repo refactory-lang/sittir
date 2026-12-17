@@ -24,7 +24,7 @@ type BranchLikeForFrom = AuthoredCompound | AssembledAlias<AuthoredCompound>;
 type FormChildForFrom = AuthoredCompound;
 
 import { endsAChain, wrapperChainOfSlot } from '../compiler/model/wrapper-chain.ts';
-import { finalSeatOf, DELIMITER_IMPORT, shadowedMemberTexts, withEmptyOverload, declaredOverload, refuseUndeclared, refusingParam, seatFunction, isRequired, isMultiple, holdsOwnKind, fieldResolverName, needsNonEmptyHoist, fromEmitsChildrenCoercer, emptyDefaultOf, scalarLeafKinds, isWrapChildrenKind, canonicalSeparatedListField, stringConstructibleTexts, wordConstructibleText, isAuthoredCompound, pruneUnusedImports, resolvesLooseInput, looseElementType, forwardedOptionsTarget, leadingOptionsOf, keywordAliasContent, fixedTextEntryOf, type LeadingOptions } from './shared.ts';
+import { finalSeatOf, DELIMITER_IMPORT, shadowedSlotTexts, withEmptyOverload, declaredOverload, refuseUndeclared, refusingParam, seatFunction, isRequired, isMultiple, holdsOwnKind, fieldResolverName, needsNonEmptyHoist, fromEmitsChildrenCoercer, emptyDefaultOf, scalarLeafKinds, isWrapChildrenKind, canonicalSeparatedListField, stringConstructibleTexts, wordConstructibleText, isAuthoredCompound, pruneUnusedImports, resolvesLooseInput, looseElementType, forwardedOptionsTarget, leadingOptionsOf, keywordAliasContent, fixedTextEntryOf, type LeadingOptions } from './shared.ts';
 import { soleSlotFacts, type SoleSlotFacts } from '../compiler/model/shared.ts';
 import { bareValueSlot, fromBareInput, transparentWrapperContentSlot } from '../compiler/model/shared.ts';
 import { registeredSlots } from '../compiler/model/shared.ts';
@@ -519,8 +519,8 @@ function emitBranchFrom(
 	const bareSlot = fromBareInput(node, nodeMap) === 'value' ? bareValueSlot(node, nodeMap) : undefined;
 	const spreadTarget = canDirectFactoryCall ? listSpreadTarget(node, nodeMap, kindEntries) : null;
 	const spreadShadow = spreadTarget === null ? undefined : listItemShadow(nodeMap.nodes.get(spreadTarget)!, nodeMap, kindEntries);
-	const shadowed = shadowedWordsAt(typeName, bareSlot, nodeMap, kindEntries, true) ?? spreadShadow;
-	const shadowOnly = shadowedWordsAt(typeName, bareSlot, nodeMap, kindEntries, false) ?? spreadShadow;
+	const shadowed = shadowedWordsAt(node, bareSlot, nodeMap, kindEntries, true) ?? spreadShadow;
+	const shadowOnly = shadowedWordsAt(node, bareSlot, nodeMap, kindEntries, false) ?? spreadShadow;
 	const declaredInput = shadowOnly === undefined ? inputType : `${inputType} | ${shadowOnly}`;
 	const inputParams = (input: string, options: string): string =>
 		opt === '?' ? `...input: [input?: ${input}${options}] & ${refuseUndeclared('I', declaredInput, loose)}` : `input: ${input} & ${refuseUndeclared('I', declaredInput, loose)}${options}`;
@@ -735,15 +735,15 @@ function kindDiscriminantCheck(
 	return kindDiscriminantExpr(kind, nodeMap, kindEntries);
 }
 
-function shadowedWordsAt(typeName: string, slot: Parameters<typeof shadowedMemberTexts>[0] | undefined, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[], withRefused: boolean): string | undefined {
-	if (slot === undefined || shadowedMemberTexts(slot, nodeMap, kindEntries).length === 0) return undefined;
+function shadowedWordsAt(holder: { readonly kind: string; readonly typeName: string }, slot: AssembledNonterminal | undefined, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[], withRefused: boolean): string | undefined {
+	if (slot === undefined || shadowedSlotTexts(holder.kind, slot, nodeMap, kindEntries).length === 0) return undefined;
 	const key = asciiJson(slot.propertyName);
-	return `${withRefused ? `RefusedWordsAt<T.${typeName}, ${key}> | ` : ''}ShadowedTextsAt<T.${typeName}, ${key}>`;
+	return `${withRefused ? `RefusedWordsAt<T.${holder.typeName}, ${key}> | ` : ''}ShadowedTextsAt<T.${holder.typeName}, ${key}>`;
 }
 
 function listItemShadow(node: AssembledNode, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): string | undefined {
 	const storage = storageNodeOf(node);
-	return storage instanceof AssembledList && storage.slots.length === 1 ? shadowedWordsAt(node.typeName, storage.slots[0], nodeMap, kindEntries, false) : undefined;
+	return storage instanceof AssembledList && storage.slots.length === 1 ? shadowedWordsAt(node, storage.slots[0], nodeMap, kindEntries, false) : undefined;
 }
 
 function emitRestParamFromResolver(
@@ -755,6 +755,7 @@ function emitRestParamFromResolver(
 	kindEntries: readonly KindEnumEntry[],
 	ctx: InnerSideCtx,
 	unwrapConfigKey: string | undefined,
+	itemSlot: AssembledNonterminal | undefined,
 	buildCallExpr: (varExpr: string) => string,
 	leadingOptions?: LeadingOptions
 ): string {
@@ -782,7 +783,7 @@ function emitRestParamFromResolver(
 	const freshVar = unwrapConfigKey === undefined ? source : '_elems';
 	const node = nodeMap.nodes.get(kind);
 	const listStorage = node === undefined ? undefined : storageNodeOf(node);
-	const listShadow = node === undefined ? undefined : listItemShadow(node, nodeMap, kindEntries);
+	const listShadow = node === undefined ? undefined : shadowedWordsAt(node, itemSlot, nodeMap, kindEntries, false);
 	const refusing = refusingParam('input', inputType, { rest: true, loose: looseRefusal(nodeMap), ...(listShadow === undefined ? {} : { words: listShadow }) });
 	const canonical = listStorage instanceof AssembledList && listStorage.slots.length === 1 ? canonicalSeparatedListField(listStorage) : undefined;
 	const foldBuilt =
@@ -838,6 +839,7 @@ function emitRepeatedChildrenFrom(
 		kindEntries,
 		ctx,
 		slot.propertyName,
+		slot,
 		(varExpr) => call(resolvable ? resolveFieldCall(varExpr, slot, true, nodeMap, intern, false, elementType, kindEntries, nodeMap.nodes.get(kind)!.typeName) : varExpr),
 		leadingOptions
 	);
@@ -986,6 +988,7 @@ function emitSeparatedListFrom(
 		kindEntries,
 		ctx,
 		undefined,
+		nodeStorage instanceof AssembledList && nodeStorage.slots.length === 1 ? nodeStorage.slots[0] : undefined,
 		(varExpr) =>
 			leadingOptions === undefined
 				? `${factory}(${spreadElements(listElements(varExpr))})`
