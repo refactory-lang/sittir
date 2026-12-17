@@ -14,7 +14,7 @@ export default grammar(
 	enrich(base),
 	wire({
 		rules: {
-			a: reauthored('ambiguity', ($) => seq($.b, $._helper)),
+			a: reauthored('alias-shape', ($) => seq($.b, $._helper)),
 			_helper: vocabulary(($) => $.c),
 			c: (_$) => 'z'
 		}

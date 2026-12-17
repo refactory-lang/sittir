@@ -560,6 +560,15 @@ beneath it.
 				// derivation already produces for this row.
 ```
 
+### `print_statement` (`packages/python/grammar.sittir.ts:664`)
+
+The two arms carry upstream's precedences on their own bodies: `prec(1, …)` on
+`print_statement_chevron`, `prec(-3, prec.dynamic(-1, …))` on
+`print_statement_plain`. A precedence on a reference to a rule settles only
+that one-symbol reduction, not the conflicts inside the rule, so the `-3` has
+to sit on the body for `print` to read as a name where upstream reads it so
+(`print(a, sep="")`, `print(**k)`, `print *a`).
+
 ### `_parenthesized_import_list` (`packages/python/grammar.sittir.ts:454`)
 
 ```text
@@ -643,22 +652,23 @@ beneath it.
 				// being dropped by emitChoice's union-slot routing.
 ```
 
-### `primary_expression` (`packages/python/grammar.sittir.ts:273`)
+### `list_splat_pattern` (`packages/python/grammar.sittir.ts:625`)
 
-```text
-				// Base grammar aliases this arm (`alias($.list_splat_pattern,
-				// $.list_splat)`), making primary_expression and list_splat_pattern
-				// parse-kind-non-injective; stripping the alias below (needed so
-				// both fork this OR/AND choice arm produce a real, distinct kind)
-				// exposes the declared `[primary_expression, list_splat_pattern]`
-				// GLR conflict as two visibly different kinds instead of one
-				// display name, with the winning fork now decided by structural
-				// tie-break noise instead of upstream's alias. `prec.dynamic(-1)`
-				// restores upstream's outcome deterministically: the expression
-				// fork (list_splat) wins every genuine ambiguity — true pattern
-				// contexts (`a, *rest = xs`) are unaffected since the expression
-				// fork dies at `=` there, leaving no tie to break.
-```
+Upstream reaches `list_splat_pattern` two ways: as a pattern, and through
+`primary_expression`'s last arm, which aliases it to `list_splat`. Enrich drops
+that alias, so a text upstream shows as `list_splat` either way has two kinds
+here (`rest_pattern` and `list_splat`), and the parser has to choose between
+them. `prec.dynamic(-1)` on the rule's own body makes `rest_pattern` the last
+resort on either route:
+
+- a `list_splat` wins wherever it applies, so `f(*a)`, `(*a, *b)` and
+  `[*a, *b]` read `list_splat`, and a built `list_splat` reads back as itself;
+- an expression list and a pattern list holding the same starred items cost
+  the same, so `x = *a, *b` reads `expression_list`, as upstream does.
+
+A penalty on `primary_expression`'s arm alone would make every pattern reading
+outrank its expression twin; a bonus on `list_splat` adds up across a tuple and
+outranks the call a `print(...)` line is.
 
 ### `string_content` (`packages/python/grammar.sittir.ts:282`)
 
@@ -714,8 +724,9 @@ provokes. Each stays because
 deleting it makes the output worse or breaks generation; the floor only
 shrinks.
 
-- `primary_expression` (declared `'ambiguity'`, unverified: no detector): without it `from` and
-  read-render-parse each lose a case. missing detector: 'ambiguity' ← a tree-sitter generate conflict on the upstream.
+- `list_splat_pattern` (declared `'alias-shape'`, unverified: no detector): without it a built `list_splat`
+  in a tuple reads back as `rest_pattern`, and read-render-parse and built-render-parse each lose a case.
+  missing detector: 'alias-shape' ← an upstream alias enrich drops, leaving two kinds where upstream shows one.
 - `string_content` (declared `'alias-shape'`, unverified: no detector): upstream's arms `_string_content` and
   `_not_escape_sequence` are hidden, so the repeated `elements` slot never sees a node and the reader throws;
   the rule aliases them to the visible `string_fragment` / `not_escape_sequence`. Without it read-render-parse,

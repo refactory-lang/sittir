@@ -902,8 +902,8 @@ upstream rule whose shape no current diagnostic provokes. Each stays because
 deleting it (so the upstream body stands) makes the output worse; the floor
 only shrinks, and an entry leaves when its detector lands.
 
-- `object_type` (declared `'ambiguity'`, unverified: no detector): without it, generate blocks on
-  `storagename-collision` / `content-collision` on `object_type`. missing detector: 'ambiguity' ← a tree-sitter generate conflict on the upstream.
+- `object_type` (declared `'alias-shape'`, unverified: no detector): without it, generate blocks on
+  `storagename-collision` / `content-collision` on `object_type`. missing detector: 'alias-shape' ← an alias spanning part of a seq, or a restructure that changes the parse.
 
 Shape floors (the compiler has no model for these shapes yet; each blocks
 without its entry):

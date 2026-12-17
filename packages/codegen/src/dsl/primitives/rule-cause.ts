@@ -2,7 +2,7 @@ export const WITNESSED_CAUSES = ['accepts-other-kind', 'semantic-gap', 'rejects-
 
 export type WitnessedCause = (typeof WITNESSED_CAUSES)[number];
 
-export type RuleCause = 'alias-shape' | 'ambiguity' | WitnessedCause;
+export type RuleCause = 'alias-shape' | WitnessedCause;
 
 export type WitnessFormItem = string | { readonly symbol: string };
 

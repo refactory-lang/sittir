@@ -80,7 +80,7 @@ export function isNonterminalRuleType<Phase extends PhaseName>(rule: Rule<Phase>
 	return classifyByType(rule.type, anyChildNonterminal) === 'nonterminal';
 }
 
-function ruleChildren<Phase extends PhaseName>(rule: Rule<Phase>): readonly Rule<Phase>[] {
+export function ruleChildren<Phase extends PhaseName>(rule: Rule<Phase>): readonly Rule<Phase>[] {
 	const anyRule = rule as AnyRule;
 	switch (anyRule.type) {
 		case TOKEN:
@@ -344,6 +344,35 @@ export function peelPrecs(rule: unknown): { precs: PrecWrapperLike[]; core: unkn
 		core = core.content;
 	}
 	return { precs, core };
+}
+
+export function mintedBodyPrecs<R extends { readonly type: string }>(content: R, ambientPrecs: readonly R[]): readonly R[] {
+	const merging: ReadonlySet<string> = new Set(['PREC', 'PREC_LEFT', 'PREC_RIGHT', 'PREC_DYNAMIC', 'FIELD', 'ALIAS']);
+	const associative: ReadonlySet<string> = new Set(['PREC_LEFT', 'PREC_RIGHT']);
+	const isStatic = (wrapper: R): boolean => wrapper.type === 'PREC' || associative.has(wrapper.type);
+	const isAssociative = (wrapper: R): boolean => associative.has(wrapper.type);
+	const contentOf = (rule: R): R | undefined => (rule as { readonly content?: R }).content;
+	const mergesInto = (outer: R, inner: R): boolean => {
+		let node = contentOf(outer);
+		while (node !== undefined && node !== inner && merging.has(node.type)) node = contentOf(node);
+		return node === inner;
+	};
+	const effective = (wrappers: readonly R[]): { readonly numbered?: R; readonly associated?: R } => {
+		const groups: R[][] = [];
+		for (const [at, wrapper] of wrappers.entries()) {
+			if (at > 0 && mergesInto(wrappers[at - 1]!, wrapper)) groups[groups.length - 1]!.push(wrapper);
+			else groups.push([wrapper]);
+		}
+		return { numbered: groups.at(-1)?.[0], associated: groups.findLast((group) => group.some(isAssociative))?.find(isAssociative) };
+	};
+	const leading: R[] = [];
+	for (let node: R | undefined = content; node !== undefined && merging.has(node.type); node = contentOf(node)) if (isStatic(node)) leading.push(node);
+	const { numbered, associated } = effective([...ambientPrecs.filter(isStatic), ...leading]);
+	const own = effective(leading);
+	const valueOf = (wrapper: R | undefined): unknown => (wrapper as { readonly value?: unknown } | undefined)?.value;
+	const reserved = ambientPrecs.findLast((wrapper) => wrapper.type === 'RESERVED');
+	const wrapped = numbered !== undefined && (valueOf(own.numbered) !== valueOf(numbered) || own.associated?.type !== associated?.type);
+	return [...(reserved === undefined ? [] : [reserved]), ...(wrapped ? [{ ...numbered, type: (associated ?? numbered).type } as R] : [])];
 }
 
 export function unwrapPrec<R>(rule: R): Peeled<R>;
