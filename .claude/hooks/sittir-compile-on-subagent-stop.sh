@@ -17,37 +17,33 @@ cd "$repo" || exit 0
 gitdir="$(git rev-parse --absolute-git-dir 2>/dev/null || true)"
 [ -n "$gitdir" ] || exit 0
 
-grammars="$(pnpm exec tsx packages/tools/src/scripts/list-grammars.ts all 2>/dev/null || true)"
-[ -n "$grammars" ] || exit 0
-
-# Staleness check (mtime): any codegen source .ts newer than any grammar's last regen?
-stale=""
-for g in $grammars; do
-  manifest="node_modules/.cache/sittir/generated-manifest/$g.json"
-  [ -f "$manifest" ] || continue
-  stale="$(find packages/codegen/src -name '*.ts' -newer "$manifest" 2>/dev/null | head -1 || true)"
-  [ -n "$stale" ] && break
+# Staleness check (mtime), reading the regen manifests alone so that no process
+# starts: is any codegen source .ts newer than the oldest grammar's last regen?
+# A tree with no manifest was never generated, so there is nothing to compare.
+manifests=(node_modules/.cache/sittir/generated-manifest/*.json)
+[ -e "${manifests[0]}" ] || exit 0
+oldest="${manifests[0]}"
+for manifest in "${manifests[@]}"; do
+  if [ "$manifest" -ot "$oldest" ]; then oldest="$manifest"; fi
 done
-[ -n "$stale" ] || exit 0   # codegen unchanged since last regen → nothing to compile
+stale="$(find packages/codegen/src -name '*.ts' -newer "$oldest" -print -quit 2>/dev/null || true)"
+[ -n "$stale" ] || exit 0   # codegen unchanged since the oldest regen → nothing to compile
 
 # Don't stack runs.
 lock="$gitdir/sittir-gate.lock"
 [ -f "$lock" ] && { echo "sittir: compile gate already running — skipping" >&2; exit 0; }
 
-# Fire-and-forget the regen + native covPass gate. Captures per-grammar covPass
-# into sittir-gate.result in the git dir for the controller to gate against the baseline.
-GITDIR="$gitdir" GRAMMARS="$grammars" nohup bash -c '
+# Fire-and-forget the native covPass gate. Captures per-grammar covPass into
+# sittir-gate.result in the git dir for the controller to gate against the baseline.
+GITDIR="$gitdir" nohup bash -c '
   set +e
   log="$GITDIR/sittir-gate.log"; result="$GITDIR/sittir-gate.result"
   touch "$GITDIR/sittir-gate.lock"
   : > "$log"
   : > "$result"
-  # Regen every grammar so the artifacts (incl. test-fixtures.json) match the codegen.
-  for g in $GRAMMARS; do
-    echo "=== regen $g ===" >> "$log"
-    pnpm exec tsx packages/cli/src/cli.ts gen --grammar "$g" --all --output "packages/$g/src" >> "$log" 2>&1
-  done
-  # Full native gate via the canonical script. Capture covPass + RT pass + AST match
+  # Full native gate via the canonical script, which regenerates first and only
+  # the grammars its own regen records call stale, so the artifacts (incl.
+  # test-fixtures.json) match the codegen. Capture covPass + RT pass + AST match
   # (AST match is the real fidelity metric — covPass alone can hold while AST regresses).
   echo "=== pnpm run validate:native ===" >> "$log"
   pnpm run validate:native 2>&1 \
