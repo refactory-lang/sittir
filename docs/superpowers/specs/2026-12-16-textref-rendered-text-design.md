@@ -20,7 +20,7 @@ The design holds for built trees and is buildable, with three additions the revi
 - Parsed and built records work the same way, and everything the render copies or checks goes through TextRefs. Ideally trivia does too.
 - Reads are repointed too, and their source frees when nothing names it.
 - Counts are per spelling.
-- Unchanged nodes are copied as spans, and their TextRefs are moved later by a cleanup that runs in slices.
+- Copy unchanged spans without walking their descendants. Rebase skipped descendants asynchronously after a successful render.
 - JS keeps its own materialized strings, so this is about native storage.
 
 ## The design
@@ -35,11 +35,13 @@ The design holds for built trees and is buildable, with three additions the revi
 
 1. Reserve the output's entry. `ArenaChunks::number` already hands out a chunk number before its chunk is `put`. `append_text_ref` has to accept an entry in a reserved chunk.
 2. Walk from the node being rendered. A record with a TextRef and no changed range inside its range is copied whole. One with changed ranges inside is copied around them, and each changed range is rendered. One with no TextRef is walked.
-3. Note where each written leaf, trivia text and record lands, including runs the spacing writer holds and writes later (`write_deferred`).
-4. Once the output is final, put its bytes in the reserved entry, append a slice TextRef for each walked leaf, trivia text and record, and point each holder at it. Copied records keep their TextRefs, and the render records the move: old entry, old start, length, new start.
-5. A failed render gives the number back and drops the TextRefs it wrote.
+3. Work inside out. Record each leaf and trivia span as the writer emits it, including runs held until `write_deferred`. Once the children have been emitted, stage the parent's new TextRef over its complete span. For a record copied whole, stage its own TextRef when the copy finishes and skip its descendants. Record the move for each byte-identical run (old entry, old start, length, new start in this output).
+4. Publish the output bytes and staged TextRefs together once all byte offsets are final. The caller can use the result immediately. Only the holders skipped inside copied runs still need rebasing.
+5. On failure, discard staged TextRefs and moves and return the reserved number. Leave existing holders unchanged.
 
-**Cleanup.** A deferred pass, run in slices, gives each moved leaf, trivia text and record a TextRef in the new output at its old offset plus the shift. It changes a holder only if the holder still names the TextRef the pass expected, so an edit or a render in between wins. Readers see the right text throughout, since TextRefs never change. An old output frees when nothing names it, so until cleanup catches up, more than one output can be alive.
+**Cleanup.** After publication, rebase skipped descendants asynchronously in bounded slices. A copied run has identical bytes in both entries, so a holder within it can still read its old span. Its new start is `new_run_start + (old_holder_start - old_run_start)`. Apply that shift only to spans wholly within the copied run. Replace a live holder's TextRef only if it still names the expected old TextRef. An intervening edit or newer render wins. Keep the move available for forwarding edits under rule 2 while holders still depend on it. Release the old backing when its last dependency goes away.
+
+For example, when rendering `[f(x)]` copies `f(x)` intact, the call gets its new span before the array does. The renderer need not visit `x`. A write at that site before cleanup must affect the next render even if cleanup has yet to run.
 
 **Knowing the text is still right.** Records don't know their parents. As far as the review found, the only writes into an existing record are trivia writes: a new side record of rows swapped into the header's second word, and layout codes rewritten in the header word, natively and in JS (`set_side_of`, `#setRow`). Everything else in a built record is written once while it's built, so a changed child means a new parent, which has no TextRef and is walked. In this design a trivia write replaces only the cell at its site, pointing it at an interned TextRef; today's code writes a new side record of rows unless only one record holds it. Changed ranges are replacement ranges, kept per entry as a read keeps them for its source. Four rules cover trivia writes:
 
