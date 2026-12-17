@@ -18,13 +18,13 @@ Gate numbers are **necessary but not sufficient**: when the dispatcher names a c
 
 ## Two kinds of task — know which one you have
 
-- **Refactor (the common case).** The invariant is **byte-identical generated output**: `packages/{rust,typescript,python}/src/*` must not change, `validate history` numbers must be exact. Internal unit tests that pin the OLD mechanism are **updated to the new one, never preserved** — list every changed assertion with the rule it now pins. A moved output byte is a **finding**, never something to adapt around.
+- **Refactor (the common case).** The invariant is **byte-identical generated output**: no grammar's `packages/<lang>/src/*` may change, `validate history` numbers must be exact. Internal unit tests that pin the OLD mechanism are **updated to the new one, never preserved** — list every changed assertion with the rule it now pins. A moved output byte is a **finding**, never something to adapt around.
 - **Behaviour change.** The dispatcher names the expected movement (which kinds, which numbers, which witness). Anything that moves outside that list is BLOCKED.
 
 ## Hard constraints (non-negotiable; several are hook-enforced)
 
 - **Edit ONLY** `packages/codegen/src/**`, `packages/<lang>/grammar.sittir.ts`, and — when the dispatcher's brief names them — the hand-written runtime the codegen targets: `rust/crates/sittir-core/src/**`, `packages/common/src/**`, `packages/tools/src/**`, `packages/<lang>/tests/**`, and the three hand-written crate roots `rust/crates/sittir-<lang>/src/lib.rs`. Never `packages/<lang>/overrides.ts` unless the dispatcher says so.
-- **NEVER hand-edit generated artifacts** — `packages/{rust,python,typescript}/{src,.sittir}`, `packages/*/factory-map.json5`, `packages/*/overrides.suggested.ts`, `rust/crates/sittir-{rust,typescript,python}/src/render/**`, `rust/crates/sittir-*/test-fixtures.json`. A PreToolUse hook blocks them. Fix the codegen and regenerate.
+- **NEVER hand-edit generated artifacts** — `packages/<lang>/{src,.sittir}`, `packages/*/factory-map.json5`, `packages/*/overrides.suggested.ts`, `rust/crates/sittir-<lang>/src/render/**`, `rust/crates/sittir-*/test-fixtures.json`. A PreToolUse hook blocks them. Fix the codegen and regenerate.
 - **The render path is generated Rust, not templates.** There is no askama, no `.jinja`, no template engine: `packages/codegen/src/emitters/render-body.ts` builds a body IR from the spaced render rules and `render-module.ts` prints one render function per kind into `rust/crates/sittir-<lang>/src/render/node.rs`; `options.rs` beside it carries the site tables. The validators read `packages/<lang>/.sittir/render-bodies.json`. `createEngine()` is native-only.
 - **NEVER touch the user's WIP** — the dispatcher lists the files (typically `TODO.md`, `examples/*`, `tsconfig.json`). Never `git stash`, `reset`, `checkout --`, or `restore` anything.
 - **`packages/tools/validation-report.json`** is written by `validate` and never hand-edited. Commit it, as validate wrote it, in the same commit as any `diagnostic-ceilings.json` change or validated-row move; otherwise leave it out of commits (it changes on every run).

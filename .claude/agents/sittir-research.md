@@ -14,7 +14,7 @@ You diagnose sittir codegen/render bugs to a precise root cause + fix location. 
 - **`probe-kind`** — one native `parse → read → render` cycle for ONE kind. **THE RECIPE** (the default is now native + a focused native-pipeline view):
   ```sh
   pnpm exec tsx packages/cli/src/cli.ts tool probe-kind \
-      --grammar <rust|python|typescript> --source '<minimal code exercising the kind>' \
+      --grammar <lang> --source '<minimal code exercising the kind>' \
       --kind <k> --pretty > /tmp/pk.json 2>/dev/null
   ```
   The output is a flat object showing the slot at EVERY native stage — read them in order to localize WHICH stage drops it:
