@@ -1967,13 +1967,13 @@ function applyClauseHoist(
 	rule: Rule,
 	ctx: EnrichCtx,
 	counter: ClauseHoistCounter,
-	ambientPrec?: Rule,
+	ambientPrecs: readonly Rule[] = [],
 	enclosingFieldName?: string
 ): Rule {
 	const { rulesBag } = ctx;
 	const seqBody = optionalSeqBodyOf(rule);
 	if (seqBody !== undefined) {
-		const recursedSeqBody = applyClauseHoist(parentKind, seqBody, ctx, counter, ambientPrec, enclosingFieldName);
+		const recursedSeqBody = applyClauseHoist(parentKind, seqBody, ctx, counter, ambientPrecs, enclosingFieldName);
 
 		if (matchesEmpty(recursedSeqBody)) {
 			counter.opt += 1;
@@ -1989,7 +1989,7 @@ function applyClauseHoist(
 			return rule;
 		} else {
 			counter.opt += 1;
-			const name = visibleGroupSynthName(recursedSeqBody, parentKind, ctx, counter, ambientPrec, enclosingFieldName);
+			const name = visibleGroupSynthName(recursedSeqBody, parentKind, ctx, counter, ambientPrecs, enclosingFieldName);
 			if (name !== null) {
 				ctx.shapes.record(isLoneOptionalToken(recursedSeqBody) ? 'lone-optional-token' : 'optional-sequence-visible', parentKind);
 				const groupRef = makeGroupLiftSymbol(rule, name);
@@ -2003,14 +2003,14 @@ function applyClauseHoist(
 	{
 		const inner = optionalContentOf(rule);
 		if (inner !== undefined) {
-			const recursed = applyClauseHoist(parentKind, inner, ctx, counter, ambientPrec, enclosingFieldName);
+			const recursed = applyClauseHoist(parentKind, inner, ctx, counter, ambientPrecs, enclosingFieldName);
 			const promoted = isLabelledSlotChoice(recursed) ? null : mintStructuredChoiceArm(
 				recursed,
 				parentKind,
 				ctx,
 				counter,
 				new Set(),
-				ambientPrec,
+				ambientPrecs,
 				enclosingFieldName
 			);
 			if (promoted !== null) ctx.shapes.record('structured-choice-arm', parentKind);
@@ -2030,7 +2030,7 @@ function applyClauseHoist(
 		let changed = absorbed !== null;
 		if (absorbed !== null) ctx.shapes.record('trailing-list-separator', parentKind);
 		const newMembers = members.map((m) => {
-			let out = applyClauseHoist(parentKind, m, ctx, counter, ambientPrec);
+			let out = applyClauseHoist(parentKind, m, ctx, counter, ambientPrecs);
 			out = notedHiddenListRef(out, ctx, parentKind);
 			if (out !== m) changed = true;
 			return out;
@@ -2050,7 +2050,7 @@ function applyClauseHoist(
 							optionalFn(run.info.separatorRule)
 						)
 					: seqFn(...run.info.flatMembers);
-				const name = visibleGroupSynthName(body, parentKind, ctx, counter, ambientPrec);
+				const name = visibleGroupSynthName(body, parentKind, ctx, counter, ambientPrecs);
 				if (name === null) continue;
 				ctx.shapes.record('inline-list-run', parentKind);
 				const groupRef = makeGroupLiftSymbol(body, name);
@@ -2088,15 +2088,15 @@ function applyClauseHoist(
 		const fieldRoutedArms = elementSlot === undefined ? [] : partitionChoiceArms<Rule>({ members }, dslArmStage).degenerateNamedArms;
 		let lifted = false;
 		const newMembers = members.map((m) => {
-			const out = applyClauseHoist(parentKind, m, ctx, counter, ambientPrec);
+			const out = applyClauseHoist(parentKind, m, ctx, counter, ambientPrecs);
 			const literalOnlySplit = members.some((sib) => sib !== m && armsDifferOnlyByLiteralChoice(out, sib, ctx.sourceSymbols, ctx.kwRules));
 			const structured =
 				permutationChoice || literalOnlySplit || selfFold || counter.oneFieldArms?.has(ruleKey(m as RuntimeRule)) === true
 					? null
-					: mintStructuredChoiceArm(out, armParent, ctx, armCounter, collidingLeadingNames, ambientPrec);
+					: mintStructuredChoiceArm(out, armParent, ctx, armCounter, collidingLeadingNames, ambientPrecs);
 			const routed = structured !== null || permutationChoice || literalOnlySplit || selfFold || !fieldRoutedArms.includes(m)
 				? null
-				: mintFieldRoutedArm(out, armParent, ctx, armCounter, ambientPrec);
+				: mintFieldRoutedArm(out, armParent, ctx, armCounter, ambientPrecs);
 			if (structured !== null) ctx.shapes.record('structured-choice-arm', parentKind);
 			if (routed !== null) ctx.shapes.record('field-routed-choice-arm', parentKind);
 			const promoted = structured ?? routed;
@@ -2114,10 +2114,10 @@ function applyClauseHoist(
 	if (isRepeatType(rule.type) || isPrecWrapper(rule as { type: string })) {
 		const content = (rule as unknown as { content?: Rule }).content;
 		if (!content) return rule;
-		const innerAmbientPrec = isPrecWrapper(rule as { type: string }) ? rule : ambientPrec;
-		const newContent = applyClauseHoist(parentKind, content, ctx, counter, innerAmbientPrec, enclosingFieldName);
+		const innerAmbientPrecs = isPrecWrapper(rule as { type: string }) ? [...ambientPrecs, rule] : ambientPrecs;
+		const newContent = applyClauseHoist(parentKind, content, ctx, counter, innerAmbientPrecs, enclosingFieldName);
 		if (isRepeatType(rule.type) && isMultiSlotRepeatElement(newContent, ctx.sourceSymbols)) {
-			const name = visibleGroupSynthName(newContent, parentKind, ctx, counter, ambientPrec, enclosingFieldName);
+			const name = visibleGroupSynthName(newContent, parentKind, ctx, counter, ambientPrecs, enclosingFieldName);
 			if (name !== null) {
 				ctx.shapes.record('multi-slot-repeat-element', parentKind);
 				return withContent(rule, makeGroupLiftSymbol(newContent, name));
@@ -2135,7 +2135,7 @@ function applyClauseHoist(
 			content,
 			ctx,
 			counter,
-			ambientPrec,
+			ambientPrecs,
 			(rule as unknown as { name: string }).name
 		);
 		if (newContent === content) return rule;
@@ -2246,7 +2246,7 @@ function mintStructuredChoiceArm(
 	ctx: EnrichCtx,
 	counter: ClauseHoistCounter,
 	collidingLeadingNames: ReadonlySet<string>,
-	ambientPrec?: Rule,
+	ambientPrecs: readonly Rule[] = [],
 	enclosingFieldName?: string
 ): Rule | null {
 	const { rulesBag, clauseGroupRules, ruleOrigins } = ctx;
@@ -2263,7 +2263,7 @@ function mintStructuredChoiceArm(
 			ctx,
 			counter,
 			collidingLeadingNames,
-			arm,
+			[...ambientPrecs, arm],
 			enclosingFieldName
 		);
 		if (!minted) return null;
@@ -2288,7 +2288,7 @@ function mintStructuredChoiceArm(
 		if (matchesEmpty(arm) || isInlineSafe(arm, ctx.sourceSymbols)) return null;
 		if (isSupertypeLike(arm)) return null;
 		if (isPermutationChoice(arm, rulesBag, ctx.kwRules, ctx.wordMatcher)) return null;
-		const minted = visibleGroupSynthName(arm, parentKind, ctx, counter, ambientPrec, enclosingFieldName, 'arm');
+		const minted = visibleGroupSynthName(arm, parentKind, ctx, counter, ambientPrecs, enclosingFieldName, 'arm');
 		if (minted === null) return null;
 		return makeGroupLiftSymbol(arm, minted);
 	}
@@ -2473,17 +2473,17 @@ function mintFieldRoutedArm(
 	parentKind: string,
 	ctx: EnrichCtx,
 	counter: ClauseHoistCounter,
-	ambientPrec?: Rule
+	ambientPrecs: readonly Rule[] = []
 ): Rule | null {
 	if (isPrecWrapper(arm as { type: string })) {
 		const content = (arm as { content?: Rule }).content;
 		if (!content) return null;
-		const minted = mintFieldRoutedArm(content, parentKind, ctx, counter, arm);
+		const minted = mintFieldRoutedArm(content, parentKind, ctx, counter, [...ambientPrecs, arm]);
 		return minted && withContent(arm, minted);
 	}
 	const fieldName = dslArmStage.fieldName(arm as AnyRule);
 	if (fieldName === undefined || matchesEmpty(arm)) return null;
-	const minted = visibleGroupSynthName(arm, parentKind, ctx, counter, ambientPrec, fieldName, 'arm');
+	const minted = visibleGroupSynthName(arm, parentKind, ctx, counter, ambientPrecs, fieldName, 'arm');
 	return minted === null ? null : makeGroupLiftSymbol(arm, minted);
 }
 

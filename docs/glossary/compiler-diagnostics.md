@@ -528,15 +528,14 @@ The table lists only codes the enriched stages are observed to report:
 alias codes, the four collect-slots shape codes and
 `hidden-terminal-nonliteral`, a visible rule over a hidden terminal the model
 can't read, which an alias restructure clears (C#'s `identifier` over its
-hidden word, python's `string_content` over its external); `'ambiguity'` has none,
-because no detector for an upstream generate conflict exists yet. A rule whose
-cause has no detector lands on its grammar's
-`rule-reauthored-without-cause` floor, named per rule, and leaves it when the
-detector lands. `kindid-unstamped-anon-literal` is deliberately absent: the
+hidden word, python's `string_content` over its external). An `'alias-shape'`
+rule no code provokes lands on its grammar's
+`rule-reauthored-without-cause` floor, named per rule, and leaves it when a
+detector for its shape lands. `kindid-unstamped-anon-literal` is deliberately absent: the
 enriched stage has no generated parser, so it fires on every anonymous literal.
 `content-collision` and `storagename-collision` are absent too: a `field()`
 patch resolves them, so they are patch-site provocations, not rule causes.
-The witnessed causes (`WITNESSED_CAUSES`) have none either, for a different
+The witnessed causes (`WITNESSED_CAUSES`) have none, for a different
 reason: no diagnostic provokes them, their witnesses are their justification
 (`judgeWitnesses`).
 
@@ -724,7 +723,8 @@ belong to the declared cause. A witnessed cause is judged by its witnesses
 instead: `judgeOtherKindWitnesses`, `judgeValidSyntaxWitnesses` or
 `judgeNarrowingWitnesses`. `judgeValidSyntaxWitnesses` judges the two causes
 about valid syntax: a `'rejects-valid-syntax'` witness's form must be one the
-upstream rule does not derive, and a `'misreads-valid-syntax'` witness must name
+upstream rule does not derive, unless the reauthored rule changes only its
+precedence (`changesOnlyPrecedence`), and a `'misreads-valid-syntax'` witness must name
 `read`, a rule upstream declares other than `kind`. A misread's form may be one
 upstream derives, as it is when precedence alone picks the other tree, so the
 gate does not judge it. The witness test checks the text against both parsers:
@@ -832,17 +832,13 @@ The blocking `conflict-unresolvable` for a derivation that stopped: its reason a
 
 The blocking `conflict-resolutions-stale` for saved resolutions that carry the current grammar hash but failed to generate, with the conflict report or the build error: the file was edited by hand or the hash misses an input of the derivation. The conflict driver writes it as the package's grammar diagnostics and stops the regen.
 
-### `packages/codegen/src/compiler/diagnostics/dynamic-precedence.ts::sortedValues`
-
-A rule's `prec.dynamic` values in ascending order, the form the records report and compare.
-
 ### `packages/codegen/src/compiler/diagnostics/dynamic-precedence.ts::contains`
 
 Whether every upstream value is among the landed values, counting repeats: a multiset inclusion, so extra landed values pass.
 
 ### `packages/codegen/src/compiler/diagnostics/dynamic-precedence.ts::dynamicPrecedenceRecords`
 
-Checks that upstream's `prec.dynamic`, its own tie-breaker between the parses its conflicts allow, survives reshaping. Every wired rule's values land on its upstream source (`dsl/conflict-resolutions.ts::sourceChain` over the reshaping edges), so a value that moved onto a variant or a split-out rule counts for the rule it came from: the comparison is by what the parse path carries, not by where the wrapper sits. Then, for every upstream rule that has values or received some:
+Checks that upstream's `prec.dynamic`, its own tie-breaker between the parses its conflicts allow, survives reshaping. It reads, for every upstream rule that has values or received some, upstream's values and the values that landed on it (`dsl/wire/derivation-records.ts::dynamicPrecedenceBySource`):
 
 - when the rule, or a rule its values landed on, is authored in `rules:` (`rule-causes.ts::authoredRuleNames`), any difference is an informational `conflict-dynamic-precedence-authored`: the author stated the rule, so the change is theirs, recorded with both values;
 - otherwise an upstream value missing from what landed is the blocking `conflict-dynamic-precedence-lost`, which cannot be expected away. Added values are never an error.
@@ -943,7 +939,7 @@ The cause code for a rule with a gap in its semantics.
 
 ### `packages/codegen/src/compiler/diagnostics/rule-causes.ts::RuleCausesInput`
 
-The input the rule-causes diagnostics read. `raw` carries, when the caller has them, the references and stages the serving verdicts read (`servingVerdicts`), so the gate and the ratchet judge from one derivation, and the reserved sets' causes. `upstream` and `authored` are the two grammars the witnesses derive in (`WordGrammar`).
+The input the rule-causes diagnostics read. `raw` carries, when the caller has them, the references and stages the serving verdicts read (`servingVerdicts`), so the gate and the ratchet judge from one derivation, the reserved sets' causes, and the derivation records whose dynamic precedences tell a precedence-only reauthoring (`changesOnlyPrecedence`). `upstream` and `authored` are the two grammars the witnesses derive in (`WordGrammar`).
 
 ### `packages/codegen/src/compiler/diagnostics/rule-causes.ts::ServingVerdict`
 
@@ -956,6 +952,29 @@ What `servingVerdicts` reads from the evaluated grammar: the rule causes, plus t
 ### `packages/codegen/src/compiler/diagnostics/rule-causes.ts::servingVerdicts`
 
 One `ServingVerdict` per `vocabulary` declaration that names the rule it serves. The link is followed from the helper only, down the grammar's references: a minted rule or a copy is walked through by its own references, until an authored or upstream rule is reached. A copy does not stand for its source, since its body may no longer reach what its source reaches. A helper is linked when that set holds the served rule, or holds another helper already linked to the same rule (a fixed point, so a chain of serving helpers links in any order). A served rule that references the helper does not link it; the reverse edge would let any helper a witnessed rule mentions claim its witness. Empty when no helper serves.
+
+### `packages/codegen/src/compiler/diagnostics/rule-causes.ts::judgeValidSyntaxWitnesses`
+
+The witness judgement of `'rejects-valid-syntax'` and `'misreads-valid-syntax'`. A rejected-syntax witness's form must be one the upstream rule it names does not derive; a form upstream derives is refused under its own code, `rule-cause-witness-derived`, so a grammar can expect it by name. One witness is exempt: a witness of the reauthored rule itself, when that rule changes only its dynamic precedence (`changesOnlyPrecedence`). A form that upstream's rule derives and its precedence alone refuses is then admitted, since the witness test still requires upstream's parser to report an error on the text. A witness of any other rule gets no exemption, since a precedence change on this rule does not explain a form another rule derives. A misread witness names `read`, a rule upstream declares other than its `kind`, and its form is not judged.
+
+### `packages/codegen/src/compiler/diagnostics/rule-causes.ts::changesOnlyPrecedence`
+
+Whether an authored rule differs from upstream's by its dynamic precedence alone: the rule's dynamic precedence
+differs from upstream's (`dsl/wire/derivation-records.ts::dynamicPrecedenceBySource`), and the two bodies are the same
+rule with field wrappers peeled at every depth (`sameRuleBeneath`). The judge receives canonical rules, which carry no
+precedence wrapper, so the values come from the derivation records, read before canonicalization. A grammar without
+records gives no answer and the rule does not qualify: upstream's value is read, never assumed to be none. A field
+names a member and changes no text the rule derives, and the fields a final authored rule carries come from the
+grammar's edits and from enrich, not from the reauthoring, so they are ignored on both sides. An alias, or any other
+change, makes the rule differ. Static precedence is not compared.
+
+### `packages/codegen/src/compiler/diagnostics/rule-causes.ts::sameRuleBeneath`
+
+Whether two evaluated rules are the same rule once every wrapper `peeled` accepts is taken off, at every depth: each pair of nodes beneath the peeled wrappers has one type and the same `RULE_FACTS`, and their children (`dsl/rule-patterns.ts::ruleChildren`) pair up the same way. A fact whose value is an array, a node's `reservedWordsets`, is compared by its elements, since two rules evaluated apart never share one array; a reauthoring that adds a reserved restriction is therefore a difference. A rule's metadata (its id, annotations and stamps) is not compared.
+
+### `packages/codegen/src/compiler/diagnostics/rule-causes.ts::RULE_FACTS`
+
+The properties of an evaluated rule node that say what text it derives beside its children: a literal's or pattern's `value`, a symbol's or field's `name`, an alias's `value` and `named`, a reserved block's `context_name`, a pattern's `flags`, a precedence's `value`, and `reservedWordsets`, the reserved word sets a node is restricted by. Canonicalization peels a reserved block and records its `context_name` there on the node it wrapped, so in the canonical rules the judge compares, the restriction is read on whatever node carries it.
 
 ### `packages/codegen/src/compiler/diagnostics/rule-causes.ts::restatesUpstreamSet`
 

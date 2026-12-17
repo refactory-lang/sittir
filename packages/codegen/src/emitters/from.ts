@@ -1554,9 +1554,9 @@ function emitResolveOneHelper(lines: string[], resolvesScalars: boolean): void {
 		'    throw new Error(`_resolveOne: cannot resolve value to any of [${[...leafKinds, ...branchKinds].join(", ")}]: ${describeValue(v)}${strays.length === 0 ? "" : ` (keys that are neither slots nor options of these kinds: ${strays.join(", ")})`}`);'
 	);
 	lines.push('  }');
-	lines.push('  if (typeof v === "string") {');
+	lines.push('  if (typeof v === "string" && leafKinds.length + branchKinds.length > 0) {');
 	lines.push('    const texts = _TEXT_KINDS_BY_RANK.filter((kind) => leafKinds.includes(kind) || branchKinds.includes(kind));');
-	lines.push('    if (texts.length > 0) throw new Error(`_resolveOne: ${JSON.stringify(v)} matches none of [${texts.join(", ")}]`);');
+	lines.push('    throw new Error(`_resolveOne: ${JSON.stringify(v)} matches none of [${(texts.length > 0 ? texts : [...leafKinds, ...branchKinds]).join(", ")}]`);');
 	lines.push('  }');
 	lines.push('  return v as Admit<T>;');
 	lines.push('}');

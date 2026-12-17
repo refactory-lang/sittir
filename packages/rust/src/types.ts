@@ -17385,6 +17385,7 @@ export interface ShebangNs extends NodeNs<
 	'content',
 	TSKindId.Shebang,
 	Shebang.Parsed,
+	never,
 	never
 > {
 	readonly BuildArgs: Shebang.BuildArgs;
@@ -17399,6 +17400,7 @@ export interface MetavariableNs extends NodeNs<
 	'name',
 	TSKindId.Metavariable,
 	Metavariable.Parsed,
+	never,
 	never
 > {
 	readonly BuildArgs: Metavariable.BuildArgs;
@@ -17763,6 +17765,7 @@ export interface CharLiteralPlainNs extends NodeNs<
 	'content',
 	TSKindId.CharLiteralPlain,
 	CharLiteralPlain.Parsed,
+	never,
 	never
 > {
 	readonly BuildArgs: CharLiteralPlain.BuildArgs;
@@ -17777,6 +17780,7 @@ export interface CharLiteralEscapedSimpleNs extends NodeNs<
 	'content',
 	TSKindId.CharLiteralEscapedSimple,
 	CharLiteralEscapedSimple.Parsed,
+	never,
 	never
 > {
 	readonly BuildArgs: CharLiteralEscapedSimple.BuildArgs;
@@ -17791,6 +17795,7 @@ export interface CharLiteralEscapedUnicodeFixedNs extends NodeNs<
 	'content',
 	TSKindId.CharLiteralEscapedUnicodeFixed,
 	CharLiteralEscapedUnicodeFixed.Parsed,
+	never,
 	never
 > {
 	readonly BuildArgs: CharLiteralEscapedUnicodeFixed.BuildArgs;
@@ -17805,6 +17810,7 @@ export interface CharLiteralEscapedUnicodeBracedNs extends NodeNs<
 	'content',
 	TSKindId.CharLiteralEscapedUnicodeBraced,
 	CharLiteralEscapedUnicodeBraced.Parsed,
+	never,
 	never
 > {
 	readonly BuildArgs: CharLiteralEscapedUnicodeBraced.BuildArgs;
@@ -17819,6 +17825,7 @@ export interface CharLiteralEscapedHexNs extends NodeNs<
 	'content',
 	TSKindId.CharLiteralEscapedHex,
 	CharLiteralEscapedHex.Parsed,
+	never,
 	never
 > {
 	readonly BuildArgs: CharLiteralEscapedHex.BuildArgs;
@@ -17833,6 +17840,7 @@ export interface EscapeSequenceSimpleNs extends NodeNs<
 	'content',
 	TSKindId.EscapeSequenceSimple,
 	EscapeSequenceSimple.Parsed,
+	never,
 	never
 > {
 	readonly BuildArgs: EscapeSequenceSimple.BuildArgs;
@@ -17847,6 +17855,7 @@ export interface EscapeSequenceUnicodeFixedNs extends NodeNs<
 	'content',
 	TSKindId.EscapeSequenceUnicodeFixed,
 	EscapeSequenceUnicodeFixed.Parsed,
+	never,
 	never
 > {
 	readonly BuildArgs: EscapeSequenceUnicodeFixed.BuildArgs;
@@ -17861,6 +17870,7 @@ export interface EscapeSequenceUnicodeBracedNs extends NodeNs<
 	'content',
 	TSKindId.EscapeSequenceUnicodeBraced,
 	EscapeSequenceUnicodeBraced.Parsed,
+	never,
 	never
 > {
 	readonly BuildArgs: EscapeSequenceUnicodeBraced.BuildArgs;
@@ -17875,6 +17885,7 @@ export interface EscapeSequenceHexNs extends NodeNs<
 	'content',
 	TSKindId.EscapeSequenceHex,
 	EscapeSequenceHex.Parsed,
+	never,
 	never
 > {
 	readonly BuildArgs: EscapeSequenceHex.BuildArgs;

@@ -481,7 +481,7 @@ describe('a path whose arms no test tells apart', () => {
 	it('python: *x has no root build, since more than one seat takes each of its forms', async () => {
 		using engine = await createEngine(await languageByName('python'), { api: 'strict' });
 		const runtime = await portableRuntime(engine);
-		const rest = [...structuresIn(runtime.read(engine.parse('print(*x)\n')))].find((candidate) => candidate.$path === 'pattern.rest')!;
+		const rest = [...structuresIn(runtime.read(engine.parse('a, *x = z\n')))].find((candidate) => candidate.$path === 'pattern.rest')!;
 		expect(() => runtime.build(rest)).toThrow('portable build: pattern.rest has no root build in python');
 		expect(functionAt(scopeBuilders(engine, (await generatedBuild('python')) as object), 'pattern.rest')).toBeUndefined();
 	});
