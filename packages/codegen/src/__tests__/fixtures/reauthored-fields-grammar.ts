@@ -15,7 +15,7 @@ export default grammar(
 	enrich(base),
 	wire({
 		rules: {
-			host: reauthored('ambiguity', ($) => seq(field('first', $.a), field('second', choice($.b, $.a))), { fields: { '1/1': 'second' } })
+			host: reauthored('alias-shape', ($) => seq(field('first', $.a), field('second', choice($.b, $.a))), { fields: { '1/1': 'second' } })
 		}
 	})
 );

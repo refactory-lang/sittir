@@ -71,10 +71,10 @@ describe('python dynamic precedence', () => {
 		python = await evaluatePackage(grammarPackage('python'));
 	}, FULL_PIPELINE_TIMEOUT);
 
-	it('loses nothing upstream declared, and records the authored primary_expression addition', () => {
+	it('loses nothing upstream declared, and records the authored list_splat_pattern addition', () => {
 		expect(python.derivationRecords?.upstreamDynamicPrecedence).toEqual({ print_statement: [-1], type_alias_statement: [1], with_item: [1] });
 		expect(dynamicPrecedenceRecords(python)).toMatchObject([
-			{ code: 'conflict-dynamic-precedence-authored', details: { rule: 'primary_expression', upstream: [], landed: [-1] } }
+			{ code: 'conflict-dynamic-precedence-authored', details: { rule: 'list_splat_pattern', upstream: [], landed: [-1] } }
 		]);
 	});
 

@@ -898,7 +898,7 @@ export default grammar(enrich(base), wire({
 			seq('(', field('elements', alias($._tuple_expression_elements, $.tuple_expression_elements)), ')')
 		),
 
-		reference_expression: reauthored('ambiguity', ($) =>
+		reference_expression: reauthored('alias-shape', ($) =>
 			prec(
 				12,
 				seq(
@@ -910,7 +910,7 @@ export default grammar(enrich(base), wire({
 		),
 
 		_impl_item_unsafe_marker: vocabulary(($) => 'unsafe'),
-		impl_item: reauthored('ambiguity', ($) =>
+		impl_item: reauthored('alias-shape', ($) =>
 			seq(
 				optional(field('unsafe', $._impl_item_unsafe_marker)),
 				'impl',

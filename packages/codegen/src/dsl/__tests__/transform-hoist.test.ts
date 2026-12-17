@@ -328,6 +328,37 @@ describe('tryHoistSiblingVariants (via transform)', () => {
 		expect([...ctx.deposits.keys()].sort()).toEqual(['mixed_left_a', 'mixed_right_c']);
 	});
 
+	describe("variants of a choice the owner's precedence wraps", () => {
+		const sym = (name: string): any => ({ type: 'SYMBOL', name });
+		const str = (value: string): any => ({ type: 'STRING', value });
+		const channelArms = (g: any): any[] => [
+			g.seq(str('chan'), g.field('value', sym('T'))),
+			g.seq(str('chan'), str('<-'), g.field('value', sym('T'))),
+			g.prec(6, g.seq(str('<-'), str('chan'), g.field('value', sym('T'))))
+		];
+		const variants = { '0': variant('bidirectional'), '1': variant('send_only'), '2': variant('receive_only') };
+		const dynamicWithin = (rule: any): boolean =>
+			rule?.type === 'PREC_DYNAMIC' || (rule?.members ?? []).some(dynamicWithin) || (rule?.content !== undefined && dynamicWithin(rule.content));
+
+		it("gives a variant the precedence its steps had in place: the arm's own number under the owner's associativity", () => {
+			const { ctx } = withWireContext('channel_type', () => {
+				const g = globalThis as any;
+				return transform(g.prec.left(0, g.choice(...channelArms(g))), variants) as any;
+			});
+			expect(ctx.deposits.get('channel_type_receive_only')).toMatchObject({ type: 'PREC_LEFT', value: 6 });
+			expect(ctx.deposits.get('channel_type_bidirectional')).toMatchObject({ type: 'PREC_LEFT', value: 0 });
+		});
+
+		it("leaves the owner's dynamic precedence on the owner, which keeps it around the references", () => {
+			const { ctx, result } = withWireContext('channel_type', () => {
+				const g = globalThis as any;
+				return transform(g.prec.left(0, g.prec.dynamic(2, g.choice(...channelArms(g)))), variants) as any;
+			});
+			expect(dynamicWithin(result)).toBe(true);
+			expect(['bidirectional', 'send_only', 'receive_only'].map((name) => dynamicWithin(ctx.deposits.get(`channel_type_${name}`)))).toEqual([false, false, false]);
+		});
+	});
+
 	describe('sibling variants at a choice under a prec inside the sequence', () => {
 		const sym = (name: string): any => ({ type: 'SYMBOL', name });
 		const str = (value: string): any => ({ type: 'STRING', value });
