@@ -30,7 +30,7 @@ describe('the portable build table', () => {
 		const named = new Set<string>();
 		for (const { arms } of Object.values(table.paths))
 			for (const arm of arms) {
-				const presets = [...arm.presets, ...Object.values(arm.flags).flatMap((flag) => [...flag.presets, ...(flag.unset ?? [])])];
+				const presets = [...arm.presets, ...Object.values(arm.modifiers).flatMap((flag) => [...flag.presets, ...(flag.unset ?? [])])];
 				const seats = arm.slots.flatMap((slot) => slot.seats);
 				const builders = [
 					arm.builder,
@@ -99,16 +99,16 @@ describe('the portable build table', () => {
 		for (const arm of arms) expect(arm.holders?.length ?? 0).toBeGreaterThan(0);
 	});
 
-	it('sets a presence flag by its token once, though the slot holding it also bears the flag name', () => {
-		expect(armsOf('rust', 'declaration.function')[0]!.flags.async).toEqual({
+	it('sets a presence modifier by its token once, though the slot holding it also bears the modifier name', () => {
+		expect(armsOf('rust', 'declaration.function')[0]!.modifiers.async).toEqual({
 			presets: [{ steps: [{ key: 'async', optional: true }], kind: rust.kinds.AsyncKeyword, presence: true }]
 		});
 	});
 
-	it('sets a flag by its token through the intermediate kind that holds it', async () => {
+	it('sets a modifier by its token through the intermediate kind that holds it', async () => {
 		const table = await (await java.load()).portableBuild!();
 		const method = table.paths['declaration.member.method']!.arms.find((arm) => arm.kind === java.kinds.MethodDeclaration)!;
-		expect(method.flags.static).toEqual({
+		expect(method.modifiers.static).toEqual({
 			presets: [{ steps: [{ key: 'modifiers', builder: 'modifiers', optional: true }, { key: 'elements' }], kind: java.kinds.StaticKeyword }]
 		});
 	});
@@ -119,8 +119,8 @@ describe('the portable build table', () => {
 		expect(u8.when).toEqual([{ text: 'u8' }]);
 	});
 
-	it('picks a form that implies a flag by the flag', () => {
-		expect(armOf('rust', 'expression.reference', rust.kinds.ReferenceExpressionMut).when).toEqual([{ flag: 'exclusive', set: true }, { absent: [], required: ['argument'] }]);
+	it('picks a form that implies a modifier by the modifier', () => {
+		expect(armOf('rust', 'expression.reference', rust.kinds.ReferenceExpressionMut).when).toEqual([{ modifier: 'exclusive', set: true }, { absent: [], required: ['argument'] }]);
 	});
 
 	it('gives the empty-list pick only to a seated envelope that holds nothing but layout: python\'s empty suite', () => {
@@ -145,9 +145,9 @@ describe('the portable build table', () => {
 		expect(armsOf('rust', 'element.macro.token_tree.bracket').map((arm) => arm.kind)).toEqual([rust.kinds.TokenTreeBracket]);
 	});
 
-	it('tells a static item from a let by the static flag', () => {
-		expect(armOf('rust', 'declaration.variable', rust.kinds.StaticItem).when).toContainEqual({ flag: 'static', set: true });
-		expect(armOf('rust', 'declaration.variable', rust.kinds.LetDeclaration).when).toContainEqual({ flag: 'static', set: false });
+	it('tells a static item from a let by the static modifier', () => {
+		expect(armOf('rust', 'declaration.variable', rust.kinds.StaticItem).when).toContainEqual({ modifier: 'static', set: true });
+		expect(armOf('rust', 'declaration.variable', rust.kinds.LetDeclaration).when).toContainEqual({ modifier: 'static', set: false });
 	});
 
 	it("takes a tie the derived steps leave from the grammar's default arm", () => {
@@ -274,7 +274,7 @@ describe('the portable build table', () => {
 		expect(fnForm!.when).toEqual([{ absent: ['trait'], required: [] }]);
 	});
 
-	it('drops an arm with a required grammar slot no slot, flag or preset fills, so a bare path builds only the forms with nothing to preset', () => {
+	it('drops an arm with a required grammar slot no slot, modifier or preset fills, so a bare path builds only the forms with nothing to preset', () => {
 		expect(armsOf('rust', 'pattern.range').map((arm) => arm.kind)).toEqual([rust.kinds.RangePatternLowerBounded]);
 		expect(armsOf('rust', 'expression.binary')).toEqual([]);
 		expect(armsOf('rust', 'pattern.range.inclusive').length).toBeGreaterThan(0);
@@ -285,10 +285,10 @@ describe('the portable build table', () => {
 		expect(names.map((route) => route.requires)).toEqual([[['type']]]);
 	});
 
-	it.each(Object.keys(languages) as (keyof typeof languages)[])('%s: a route requires only slots and flags of its own arm', (grammar) => {
+	it.each(Object.keys(languages) as (keyof typeof languages)[])('%s: a route requires only slots and modifiers of its own arm', (grammar) => {
 		for (const { arms } of Object.values(tables[grammar].table.paths))
 			for (const arm of arms) {
-				const names = new Set([...arm.slots.map((slot) => slot.name), ...Object.keys(arm.flags)]);
+				const names = new Set([...arm.slots.map((slot) => slot.name), ...Object.keys(arm.modifiers)]);
 				for (const slot of arm.slots)
 					for (const group of slot.requires ?? []) for (const name of group) expect(names.has(name), `${slot.name} requires ${name}`).toBe(true);
 			}
@@ -332,11 +332,11 @@ describe('the portable build table', () => {
 	});
 
 	it('spells a templated slot from its holes', () => {
-		expect(armOf('python', 'expression.member', python.kinds.Attribute).flags.privateName?.template).toEqual({ slot: 'property', pattern: '__${string}', holes: ['property'], match: '^__(?<property>.*[^_]_?)$' });
+		expect(armOf('python', 'expression.member', python.kinds.Attribute).modifiers.privateName?.template).toEqual({ slot: 'property', pattern: '__${string}', holes: ['property'], match: '^__(?<property>.*[^_]_?)$' });
 	});
 
-	it("writes the other token where a flag's slot must hold one of two, when the flag is unset", () => {
-		expect(armOf('typescript', 'expression.member', typescript.kinds.MemberExpression).flags.optionalChain).toEqual({
+	it("writes the other token where a modifier's slot must hold one of two, when the modifier is unset", () => {
+		expect(armOf('typescript', 'expression.member', typescript.kinds.MemberExpression).modifiers.optionalChain).toEqual({
 			presets: [{ steps: [{ key: 'operator' }], kind: typescript.kinds.OptionalChain }],
 			unset: [{ steps: [{ key: 'operator' }], kind: typescript.kinds.Dot }]
 		});
@@ -377,9 +377,9 @@ describe('the portable build table', () => {
 		expect(() => builderWith(unsigned)({ $path: 'literal.number.float', $value: 1e-7 })).toThrow(/literal\.number\.float builds a kind \d+ in python, which cannot spell 1e-7/);
 	});
 
-	it('reaches a kind a flag presets only through the flag', () => {
+	it('reaches a kind a modifier presets only through the modifier', () => {
 		expect(armsOf('typescript', 'identifier').map((arm) => arm.kind)).not.toContain(typescript.kinds.PrivatePropertyIdentifier);
-		expect(armOf('typescript', 'expression.member', typescript.kinds.MemberExpression).flags.privateName).toEqual({
+		expect(armOf('typescript', 'expression.member', typescript.kinds.MemberExpression).modifiers.privateName).toEqual({
 			presets: [{ steps: [{ key: 'property' }], builder: 'privatePropertyIdentifier' }]
 		});
 	});
@@ -431,7 +431,7 @@ describe('the portable build of a registered option', () => {
 	const table = (options?: PortableBuildTable['options']): PortableBuildTable => ({
 		builders: { holder: 'direct' },
 		...(options === undefined ? {} : { options }),
-		paths: { 'statement.held': { root: true, arms: [{ kind: 1, builder: 'holder', slots: [textSeat('value'), textSeat('spelling')], presets: [], flags: {}, when: [] }] } }
+		paths: { 'statement.held': { root: true, arms: [{ kind: 1, builder: 'holder', slots: [textSeat('value'), textSeat('spelling')], presets: [], modifiers: {}, when: [] }] } }
 	});
 	const build = (options: PortableBuildTable['options'], structure: Readonly<Record<string, string>>) => {
 		const calls: unknown[][] = [];
@@ -464,7 +464,7 @@ describe('the portable build of a registered option', () => {
 				paths: {
 					'literal.number.big': {
 						root: true,
-						arms: [{ kind: 2, builder: 'long', scalar: 'bigint', numeric: ['content'], slots: [textSeat('content'), textSeat('marker')], presets: [], flags: {}, when: [] }],
+						arms: [{ kind: 2, builder: 'long', scalar: 'bigint', numeric: ['content'], slots: [textSeat('content'), textSeat('marker')], presets: [], modifiers: {}, when: [] }],
 						builds: { bigint: 2 }
 					}
 				}
@@ -485,7 +485,7 @@ describe('the portable build of a number arm', () => {
 			language: 'test',
 			table: {
 				builders: { literal: 'config' },
-				paths: { 'literal.number.integer': { root: true, builds: { integer: 2 }, arms: [{ kind: 2, builder: 'literal', scalar: 'integer', slots: [], presets: [], flags: {}, when: [], ...arm }] } }
+				paths: { 'literal.number.integer': { root: true, builds: { integer: 2 }, arms: [{ kind: 2, builder: 'literal', scalar: 'integer', slots: [], presets: [], modifiers: {}, when: [], ...arm }] } }
 			},
 			builders: { literal: (...args: unknown[]) => (calls.push(args), { $type: 2 }) },
 			kindName: () => 'literal',
@@ -504,13 +504,13 @@ describe('the portable build of a number arm', () => {
 	});
 });
 
-describe("the portable build of a flag that is a slot's list's trailing separator", () => {
+describe("the portable build of a modifier that is a slot's list's trailing separator", () => {
 	const tableOf = (slot: PortableBuildTable['paths'][string]['arms'][number]['slots'][number], list: readonly { readonly key: string; readonly builder?: string }[]): PortableBuildTable => ({
 		builders: { holder: 'config', items: 'elements' },
 		paths: {
 			'statement.held': {
 				root: true,
-				arms: [{ kind: 1, builder: 'holder', slots: [slot], presets: [], flags: { trailingComma: { presets: [], delimiter: Delimiter.Trailing, list } }, when: [] }]
+				arms: [{ kind: 1, builder: 'holder', slots: [slot], presets: [], modifiers: { trailingComma: { presets: [], delimiter: Delimiter.Trailing, list } }, when: [] }]
 			}
 		}
 	});
@@ -542,29 +542,29 @@ describe("the portable build of a flag that is a slot's list's trailing separato
 		return calls;
 	};
 
-	it("sets the delimiter on the list the flag's steps reach, not on the arm's own builder", () => {
-		expect(build({ arguments: ['a', 'b'], $flags: ['trailingComma'] })).toEqual([
+	it("sets the delimiter on the list the modifier's steps reach, not on the arm's own builder", () => {
+		expect(build({ arguments: ['a', 'b'], $modifiers: ['trailingComma'] })).toEqual([
 			['items', [{ delimiter: Delimiter.Trailing }, 'a', 'b']],
 			['holder', [{ arguments: { $type: 2 } }]]
 		]);
 		expect(build({ arguments: ['a'] })[0]).toEqual(['items', ['a']]);
 	});
 
-	it('refuses the flag where the list it is the separator of holds nothing', () => {
-		expect(() => build({ arguments: [], $flags: ['trailingComma'] })).toThrow('statement.held: trailingComma is the trailing separator of the list at arguments, which holds nothing');
+	it('refuses the modifier where the list it is the separator of holds nothing', () => {
+		expect(() => build({ arguments: [], $modifiers: ['trailingComma'] })).toThrow('statement.held: trailingComma is the trailing separator of the list at arguments, which holds nothing');
 	});
 
 	it("sets the delimiter on the list a slot's seat builds as its container", () => {
-		expect(build({ arguments: ['a', 'b'], $flags: ['trailingComma'] }, contained)).toEqual([
+		expect(build({ arguments: ['a', 'b'], $modifiers: ['trailingComma'] }, contained)).toEqual([
 			['items', [{ delimiter: Delimiter.Trailing }, 'a', 'b']],
 			['holder', [{ arguments: { $type: 2 } }]]
 		]);
 		expect(build({ arguments: ['a'] }, contained)[0]).toEqual(['items', ['a']]);
-		expect(() => build({ arguments: [], $flags: ['trailingComma'] }, contained)).toThrow('statement.held: trailingComma is the trailing separator of the list at arguments, which holds nothing');
+		expect(() => build({ arguments: [], $modifiers: ['trailingComma'] }, contained)).toThrow('statement.held: trailingComma is the trailing separator of the list at arguments, which holds nothing');
 	});
 
-	it('refuses the flag where the list it reaches sits in a container its holder builds, by the path to it', () => {
-		expect(() => build({ arguments: ['a', 'b'], $flags: ['trailingComma'] }, keyed)).toThrow('statement.held: trailingComma reaches arguments, which builds no list');
+	it('refuses the modifier where the list it reaches sits in a container its holder builds, by the path to it', () => {
+		expect(() => build({ arguments: ['a', 'b'], $modifiers: ['trailingComma'] }, keyed)).toThrow('statement.held: trailingComma reaches arguments, which builds no list');
 	});
 });
 
@@ -580,7 +580,7 @@ describe('the portable build of an arm whose routes run through two forms of one
 		paths: {
 			'statement.held': {
 				root: true,
-				arms: [{ kind: 1, builder: 'outer', slots: [route('left', 'formA'), route('left', 'formB'), route('right', 'formA', /^z$/), route('right', 'formB')], owners: [[0, 2], [1, 3]], presets: [], flags: {}, when: [] }]
+				arms: [{ kind: 1, builder: 'outer', slots: [route('left', 'formA'), route('left', 'formB'), route('right', 'formA', /^z$/), route('right', 'formB')], owners: [[0, 2], [1, 3]], presets: [], modifiers: {}, when: [] }]
 			}
 		}
 	};
@@ -613,7 +613,7 @@ describe('the portable build of an arm whose routes run through two forms of one
 
 describe('the portable build of a list whose last element takes a form of its own', () => {
 	const pattern = (holder: number) => ({ name: 'pattern', steps: [{ key: 'pattern' }], multiple: false, seats: [{ at: [holder, 'pattern'] as const, kinds: [], text: true as const }] });
-	const arm = (kind: number, builder: string) => ({ kind, builder, holders: [[1, 'arms']] as const, slots: [pattern(kind)], presets: [], flags: {}, when: [] });
+	const arm = (kind: number, builder: string) => ({ kind, builder, holders: [[1, 'arms']] as const, slots: [pattern(kind)], presets: [], modifiers: {}, when: [] });
 	const table: PortableBuildTable = {
 		builders: { holder: 'config', arm: 'config', last: 'config' },
 		paths: {
@@ -636,7 +636,7 @@ describe('the portable build of a list whose last element takes a form of its ow
 							}
 						],
 						presets: [],
-						flags: {},
+						modifiers: {},
 						when: []
 					}
 				]
@@ -683,7 +683,7 @@ describe('the portable build of a list whose last element takes a form of its ow
 	});
 });
 
-describe('the portable build of an element whose container sets a flag by its own token', () => {
+describe('the portable build of an element whose container sets a modifier by its own token', () => {
 	const name = { name: 'name', steps: [{ key: 'name' }], multiple: false, seats: [{ at: [4, 'name'] as const, kinds: [], text: true as const }] };
 	const table: PortableBuildTable = {
 		builders: { holder: 'config', plainBox: 'config', markedBox: 'config', thing: 'config' },
@@ -703,17 +703,17 @@ describe('the portable build of an element whose container sets a flag by its ow
 								seats: [
 									{ at: [1, 'items'], kinds: [], many: true },
 									{ at: [2, 'element'], kinds: [4], within: [{ builder: 'plainBox', key: 'element' }] },
-									{ at: [3, 'element'], kinds: [4], within: [{ builder: 'markedBox', key: 'element', sets: { kind: 3, flags: ['marked'] } }] }
+									{ at: [3, 'element'], kinds: [4], within: [{ builder: 'markedBox', key: 'element', sets: { kind: 3, modifiers: ['marked'] } }] }
 								]
 							}
 						],
 						presets: [],
-						flags: {},
+						modifiers: {},
 						when: []
 					}
 				]
 			},
-			'element.thing': { root: true, arms: [{ kind: 4, builder: 'thing', slots: [name], presets: [], flags: {}, when: [] }] }
+			'element.thing': { root: true, arms: [{ kind: 4, builder: 'thing', slots: [name], presets: [], modifiers: {}, when: [] }] }
 		}
 	};
 	const build = (items: readonly unknown[]): readonly string[] => {
@@ -734,11 +734,11 @@ describe('the portable build of an element whose container sets a flag by its ow
 		return calls;
 	};
 
-	it('puts an element with the flag in the container that sets it, and one without it in the container that sets none', () => {
-		expect(build([{ $path: 'element.thing', name: 'a' }, { $path: 'element.thing', $flags: ['marked'], name: 'b' }])).toEqual(['plainBox a', 'markedBox b', 'holder']);
+	it('puts an element with the modifier in the container that sets it, and one without it in the container that sets none', () => {
+		expect(build([{ $path: 'element.thing', name: 'a' }, { $path: 'element.thing', $modifiers: ['marked'], name: 'b' }])).toEqual(['plainBox a', 'markedBox b', 'holder']);
 	});
 
-	it('builds an element given on its own with the flag its container sets by wrapping it in that container, and one without the flag bare', () => {
+	it('builds an element given on its own with the modifier its container sets by wrapping it in that container, and one without the modifier bare', () => {
 		const calls: string[] = [];
 		const builder = portableBuilder({
 			language: 'test',
@@ -750,12 +750,12 @@ describe('the portable build of an element whose container sets a flag by its ow
 			kindName: () => undefined,
 			readsAs: () => true
 		});
-		expect(builder({ $path: 'element.thing', $flags: ['marked'], name: 'c' } as never)).toEqual({ $type: 3 });
+		expect(builder({ $path: 'element.thing', $modifiers: ['marked'], name: 'c' } as never)).toEqual({ $type: 3 });
 		expect(builder({ $path: 'element.thing', name: 'd' } as never)).toEqual({ $type: 4, name: 'd' });
 		expect(calls).toEqual(['markedBox c']);
 	});
 
-	it('refuses a flag on an element given on its own whose container builds only inside its holder', () => {
+	it('refuses a modifier on an element given on its own whose container builds only inside its holder', () => {
 		const seat = table.paths['statement.held']!.arms[0]!.slots[0]!.seats[2]!;
 		const keyed: PortableBuildTable = {
 			...table,
@@ -763,19 +763,19 @@ describe('the portable build of an element whose container sets a flag by its ow
 				...table.paths,
 				'statement.held': {
 					root: true,
-					arms: [{ ...table.paths['statement.held']!.arms[0]!, slots: [{ ...table.paths['statement.held']!.arms[0]!.slots[0]!, seats: [{ ...seat, within: [{ key: 'element', sets: { kind: 3, flags: ['marked'] } }] }] }] }]
+					arms: [{ ...table.paths['statement.held']!.arms[0]!, slots: [{ ...table.paths['statement.held']!.arms[0]!.slots[0]!, seats: [{ ...seat, within: [{ key: 'element', sets: { kind: 3, modifiers: ['marked'] } }] }] }] }]
 				}
 			}
 		};
-		expect(() => portableBuilder({ language: 'test', table: keyed, builders: { thing: () => ({ $type: 4 }) }, kindName: () => undefined, readsAs: () => true })({ $path: 'element.thing', $flags: ['marked'], name: 'c' } as never)).toThrow('marked is not a flag of');
+		expect(() => portableBuilder({ language: 'test', table: keyed, builders: { thing: () => ({ $type: 4 }) }, kindName: () => undefined, readsAs: () => true })({ $path: 'element.thing', $modifiers: ['marked'], name: 'c' } as never)).toThrow('marked is not a modifier of');
 	});
 
-	it('refuses a flag on an element given on its own that no container of it sets', () => {
-		expect(() => portableBuilder({ language: 'test', table, builders: { thing: () => ({ $type: 4 }) }, kindName: () => undefined, readsAs: () => true })({ $path: 'element.thing', $flags: ['boxed'], name: 'c' } as never)).toThrow('boxed is not a flag of');
+	it('refuses a modifier on an element given on its own that no container of it sets', () => {
+		expect(() => portableBuilder({ language: 'test', table, builders: { thing: () => ({ $type: 4 }) }, kindName: () => undefined, readsAs: () => true })({ $path: 'element.thing', $modifiers: ['boxed'], name: 'c' } as never)).toThrow('boxed is not a modifier of');
 	});
 });
 
-describe('the portable build of a slot two forms hold, one of them placed by a flag', () => {
+describe('the portable build of a slot two forms hold, one of them placed by a modifier', () => {
 	const throughForm = (form: 'positive' | 'negative', kind: number): PortableSlotRoute => ({
 		name: 'implements',
 		steps: [{ key: 'trait', builder: `body.${form}`, optional: true, mounted: { call: 'keyed', key: 'trait', seats: 'direct' }, kinds: [kind] }, { key: 'trait' }],
@@ -788,7 +788,7 @@ describe('the portable build of a slot two forms hold, one of them placed by a f
 		paths: {
 			'declaration.extension': {
 				root: true,
-				flags: ['negative'],
+				modifiers: ['negative'],
 				arms: [
 					{
 						kind: 1,
@@ -799,7 +799,7 @@ describe('the portable build of a slot two forms hold, one of them placed by a f
 							[0, 2]
 						],
 						presets: [],
-						flags: { negative: { presets: [{ steps: [{ key: 'trait', optional: true, builder: 'body.negative', mounted: { call: 'keyed', key: 'trait', seats: 'direct' } }] }] } },
+						modifiers: { negative: { presets: [{ steps: [{ key: 'trait', optional: true, builder: 'body.negative', mounted: { call: 'keyed', key: 'trait', seats: 'direct' } }] }] } },
 						when: []
 					}
 				]
@@ -818,8 +818,8 @@ describe('the portable build of a slot two forms hold, one of them placed by a f
 		return builder({ $path: 'declaration.extension', ...structure } as never);
 	};
 
-	it('builds the slot through the form the flag places when the flag is set, and through the other form when it is not', () => {
-		expect(build({ type: 'X', implements: 'Send', $flags: ['negative'] })).toEqual({ form: 'negative', type: 'X', trait: 'Send' });
+	it('builds the slot through the form the modifier places when the modifier is set, and through the other form when it is not', () => {
+		expect(build({ type: 'X', implements: 'Send', $modifiers: ['negative'] })).toEqual({ form: 'negative', type: 'X', trait: 'Send' });
 		expect(build({ type: 'X', implements: 'Send' })).toEqual({ form: 'positive', type: 'X', trait: 'Send' });
 		expect(build({ type: 'X' })).toEqual({ form: 'body', type: 'X' });
 	});

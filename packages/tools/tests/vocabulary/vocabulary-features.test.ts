@@ -332,7 +332,7 @@ export namespace Expression {
 		expect(await issues({ ...CLEAN, 'declaration.ts': refined })).toEqual(['declaration.public is refined by Declaration.Function.Any, which is not a kind']);
 	});
 
-	it('reports a path segment that is also a flag of the path before it', async () => {
+	it('reports a path segment that is also a modifier of the path before it', async () => {
 		const statics = feature('methods/statics', 'export interface Statics extends Methods {\n\treadonly statics: true;\n}', {
 			'declaration.ts': `export namespace Declaration {
 	export namespace Method {
@@ -343,7 +343,7 @@ export namespace Expression {
 }
 `
 		});
-		expect(await issues({ ...CLEAN, ...statics })).toEqual(['declaration.method.static: static is a flag of declaration.method']);
+		expect(await issues({ ...CLEAN, ...statics })).toEqual(['declaration.method.static: static is a modifier of declaration.method']);
 	});
 
 	it('reports a kind in a namespace no base file declares', async () => {
@@ -559,24 +559,24 @@ describe('the synonym collision rule', () => {
 		]);
 	});
 
-	it("reports a segment's synonym that is a flag of its parent or a kind above it, or that flag's synonym", async () => {
-		expect(await synonyms("\treadonly getter: 'static';\n")).toEqual(['declaration.method.getter: the synonym static is the flag static, which declaration.method has']);
+	it("reports a segment's synonym that is a modifier of its parent or a kind above it, or that modifier's synonym", async () => {
+		expect(await synonyms("\treadonly getter: 'static';\n")).toEqual(['declaration.method.getter: the synonym static is the modifier static, which declaration.method has']);
 		expect(await synonyms("\treadonly getter: 'shared';\n", "\treadonly static: 'shared';\n")).toEqual([
-			'declaration.method.getter: the synonym shared is a synonym of the flag static, which declaration.method has',
-			'#static: the synonym shared spells declaration.method.getter, beneath kinds that have the flag'
+			'declaration.method.getter: the synonym shared is a synonym of the modifier static, which declaration.method has',
+			'#static: the synonym shared spells declaration.method.getter, beneath kinds that have the modifier'
 		]);
 	});
 
-	it("reports a flag's synonym that is a flag or another flag's synonym", async () => {
-		expect(await synonyms('', "\treadonly static: 'async';\n")).toEqual(['#static: the synonym async is the flag async']);
-		expect(await synonyms('', "\treadonly async: 'shared';\n\treadonly static: 'shared';\n")).toEqual(['#async: the synonym shared is also a synonym of the flag static']);
+	it("reports a modifier's synonym that is a modifier or another modifier's synonym", async () => {
+		expect(await synonyms('', "\treadonly static: 'async';\n")).toEqual(['#static: the synonym async is the modifier async']);
+		expect(await synonyms('', "\treadonly async: 'shared';\n\treadonly static: 'shared';\n")).toEqual(['#async: the synonym shared is also a synonym of the modifier static']);
 	});
 
-	it("reports a flag's synonym that is a slot of a kind with the flag, or a segment or synonym beneath one", async () => {
+	it("reports a modifier's synonym that is a slot of a kind with the modifier, or a segment or synonym beneath one", async () => {
 		expect(await synonyms('', "\treadonly static: 'accessor';\n")).toEqual([
-			'#static: the synonym accessor is a slot of declaration.method, declaration.method.getter, which have the flag'
+			'#static: the synonym accessor is a slot of declaration.method, declaration.method.getter, which have the modifier'
 		]);
-		expect(await synonyms('', "\treadonly static: 'getter';\n")).toEqual(['#static: the synonym getter spells declaration.method.getter, beneath kinds that have the flag']);
+		expect(await synonyms('', "\treadonly static: 'getter';\n")).toEqual(['#static: the synonym getter spells declaration.method.getter, beneath kinds that have the modifier']);
 	});
 
 	it('reports a synonym not spelled as a segment', async () => {
@@ -609,7 +609,7 @@ export interface DeclarationSynonyms {
 		expect(await issues({ ...CLEAN, 'declaration.ts': prefixes })).toEqual(['declaration.port: the synonym slot is the sibling segment declaration.slot']);
 	});
 
-	it('counts a flag a refinement inherits through RefinedBy as a flag the refinement has', async () => {
+	it('counts a modifier a refinement inherits through RefinedBy as a modifier the refinement has', async () => {
 		const refined = DECLARATION.replace(
 			'\t}\n}\n',
 			`\t}
@@ -634,12 +634,12 @@ export interface DeclarationSynonyms {
 `
 		);
 		expect(await issues({ ...CLEAN, 'declaration.ts': refined, 'utils.ts': "export interface FlagSynonyms {\n\treadonly sealed: 'inner';\n}\n" })).toEqual([
-			'declaration.function.marked.inner: the synonym sealed is the flag sealed, which declaration.function.marked has',
-			'#sealed: the synonym inner spells declaration.function.marked.inner, beneath kinds that have the flag'
+			'declaration.function.marked.inner: the synonym sealed is the modifier sealed, which declaration.function.marked has',
+			'#sealed: the synonym inner spells declaration.function.marked.inner, beneath kinds that have the modifier'
 		]);
 	});
 
-	it("checks a flag's synonym against segments beneath every position the flag applies at, a prefix-only one included", async () => {
+	it("checks a modifier's synonym against segments beneath every position the modifier applies at, a prefix-only one included", async () => {
 		const prefixed = DECLARATION.replace('\t\treadonly parameters: readonly unknown[];\n', '\t\treadonly parameters: readonly unknown[];\n\t\treadonly pure?: Flag;\n').replace(
 			'\t}\n}\n',
 			`\t}
@@ -654,14 +654,14 @@ export interface DeclarationSynonyms {
 `
 		);
 		expect(await issues({ ...CLEAN, 'declaration.ts': prefixed, 'utils.ts': "export interface FlagSynonyms {\n\treadonly pure: 'inner';\n}\n" })).toEqual([
-			'#pure: the synonym inner spells declaration.function.port.inner, beneath kinds that have the flag'
+			'#pure: the synonym inner spells declaration.function.port.inner, beneath kinds that have the modifier'
 		]);
 	});
 
-	it('reports a table entry with no position: a segment the level does not have, or a flag no kind has', async () => {
+	it('reports a table entry with no position: a segment the level does not have, or a modifier no kind has', async () => {
 		expect(await synonyms("\treadonly closure: 'lambda';\n", "\treadonly shared: 'common';\n")).toEqual([
 			'declaration: the synonyms of closure have no position, since closure is no segment of the level',
-			"#shared: the flags' synonyms name it, and no kind has it as a flag"
+			"#shared: the modifiers' synonyms name it, and no kind has it as a modifier"
 		]);
 	});
 });

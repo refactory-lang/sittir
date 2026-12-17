@@ -7,10 +7,10 @@ export type SubKindOf<T extends { readonly $path: string }, Restated extends key
 };
 
 /**
- * A kind that is a token, typed as its text, declaring the flags its texts carry: `T` itself. The flags name the kind's flag segments,
+ * A kind that is a token, typed as its text, declaring the modifiers its texts carry: `T` itself. The modifiers name the kind's modifier segments,
  * which claims and portable guards use, without adding a member to the text.
  */
-export type Flagged<T, F extends string> = [F] extends [never] ? T : T;
+export type Modified<T, F extends string> = [F] extends [never] ? T : T;
 
 /**
  * An owner refined by one value of an axis many owners share: the owner's members, with a `$path` beneath the owner's,
@@ -45,11 +45,11 @@ export interface FlagFeatures {}
 
 type Has<C, F, N> = C extends F ? N : never;
 
-type FeatureFlagsAt<G extends GrammarMap, P> = P extends keyof FlagFeatures
+type FeatureModifiersAt<G extends GrammarMap, P> = P extends keyof FlagFeatures
 	? { readonly [N in keyof FlagFeatures[P]]-?: Has<G['features'], FlagFeatures[P][N], N> }[keyof FlagFeatures[P]] & string
 	: never;
 
-type FlagsAt<G extends GrammarMap, P> = P extends keyof G['flags'] ? G['flags'][P] & string : FeatureFlagsAt<G, P>;
+type ModifiersAt<G extends GrammarMap, P> = P extends keyof G['modifiers'] ? G['modifiers'][P] & string : FeatureModifiersAt<G, P>;
 
 type Dropped<T, N> = { readonly [M in keyof T as M extends N ? never : M]: T[M] };
 
@@ -57,10 +57,10 @@ type FactsAt<G extends GrammarMap, P> = P extends keyof G['facts'] ? G['facts'][
 
 type Named<T, D extends string, N extends string, F> = [D | N | keyof F] extends [never]
 	? T
-	: Dropped<T & { readonly $flags?: readonly N[]; readonly $at?: { readonly [M in keyof F]?: { readonly index: number; readonly spelling?: F[M] } } }, D | N>;
+	: Dropped<T & { readonly $modifiers?: readonly N[]; readonly $at?: { readonly [M in keyof F]?: { readonly index: number; readonly spelling?: F[M] } } }, D | N>;
 
-export type NamedFlags<G extends GrammarMap, T> = T extends readonly unknown[]
-	? { readonly [I in keyof T]: NamedFlags<G, T[I]> }
+export type NamedModifiers<G extends GrammarMap, T> = T extends readonly unknown[]
+	? { readonly [I in keyof T]: NamedModifiers<G, T[I]> }
 	: T extends { readonly $path: infer P }
-		? Named<T, FeatureFlagsAt<G, P>, FlagsAt<G, P>, FactsAt<G, P>>
+		? Named<T, FeatureModifiersAt<G, P>, ModifiersAt<G, P>, FactsAt<G, P>>
 		: T;

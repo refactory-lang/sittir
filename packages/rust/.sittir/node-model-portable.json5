@@ -456,7 +456,7 @@
               "slot": "move"
             }
           ],
-          "flag": true
+          "modifier": true
         },
         {
           "name": "statements",
@@ -2571,7 +2571,7 @@
               "slot": "byte"
             }
           ],
-          "flag": true
+          "modifier": true
         },
         {
           "name": "content",
@@ -2608,7 +2608,7 @@
               "slot": "byte"
             }
           ],
-          "flag": true
+          "modifier": true
         },
         {
           "name": "content",
@@ -2645,7 +2645,7 @@
               "slot": "byte"
             }
           ],
-          "flag": true
+          "modifier": true
         },
         {
           "name": "content",
@@ -2682,7 +2682,7 @@
               "slot": "byte"
             }
           ],
-          "flag": true
+          "modifier": true
         },
         {
           "name": "content",
@@ -2719,7 +2719,7 @@
               "slot": "byte"
             }
           ],
-          "flag": true
+          "modifier": true
         },
         {
           "name": "content",
@@ -2756,7 +2756,7 @@
               "slot": "static"
             }
           ],
-          "flag": true
+          "modifier": true
         },
         {
           "name": "async",
@@ -2768,7 +2768,7 @@
               "slot": "async"
             }
           ],
-          "flag": true
+          "modifier": true
         },
         {
           "name": "move",
@@ -2780,7 +2780,7 @@
               "slot": "move"
             }
           ],
-          "flag": true
+          "modifier": true
         },
         {
           "name": "parameters",
@@ -2878,7 +2878,7 @@
               "slot": "static"
             }
           ],
-          "flag": true
+          "modifier": true
         },
         {
           "name": "async",
@@ -2890,7 +2890,7 @@
               "slot": "async"
             }
           ],
-          "flag": true
+          "modifier": true
         },
         {
           "name": "move",
@@ -2902,7 +2902,7 @@
               "slot": "move"
             }
           ],
-          "flag": true
+          "modifier": true
         },
         {
           "name": "parameters",
@@ -6774,10 +6774,10 @@
         ],
         "terminals": [],
         "list": false,
-        "flags": [
+        "modifiers": [
           "terminated"
         ],
-        "flagged": [
+        "modified": [
           "macro_invocation"
         ]
       }
@@ -8118,7 +8118,7 @@
               "slot": "mutable"
             }
           ],
-          "flag": true
+          "modifier": true
         },
         {
           "name": "member",
@@ -8153,7 +8153,7 @@
               "slot": "by_reference"
             }
           ],
-          "flag": true
+          "modifier": true
         }
       ]
     },
@@ -8179,7 +8179,7 @@
               "slot": "mutable"
             }
           ],
-          "flag": true
+          "modifier": true
         },
         {
           "name": "member",
@@ -8203,7 +8203,7 @@
               "slot": "by_reference"
             }
           ],
-          "flag": true
+          "modifier": true
         }
       ]
     },
@@ -8340,7 +8340,7 @@
               "slot": "unsafe"
             }
           ],
-          "flag": true
+          "modifier": true
         },
         {
           "name": "extern",
@@ -8389,7 +8389,7 @@
               "slot": "unsafe"
             }
           ],
-          "flag": true
+          "modifier": true
         },
         {
           "name": "extern",
@@ -8879,7 +8879,7 @@
               "slot": "defaultness"
             }
           ],
-          "flag": true
+          "modifier": true
         },
         {
           "name": "const",
@@ -8892,7 +8892,7 @@
               "slot": "const"
             }
           ],
-          "flag": true
+          "modifier": true
         },
         {
           "name": "async",
@@ -8905,7 +8905,7 @@
               "slot": "async"
             }
           ],
-          "flag": true
+          "modifier": true
         },
         {
           "name": "unsafe",
@@ -8918,7 +8918,7 @@
               "slot": "unsafe"
             }
           ],
-          "flag": true
+          "modifier": true
         },
         {
           "name": "extern",
@@ -9706,7 +9706,7 @@
               "slot": "defaultness"
             }
           ],
-          "flag": true
+          "modifier": true
         },
         {
           "name": "const",
@@ -9719,7 +9719,7 @@
               "slot": "const"
             }
           ],
-          "flag": true
+          "modifier": true
         },
         {
           "name": "async",
@@ -9732,7 +9732,7 @@
               "slot": "async"
             }
           ],
-          "flag": true
+          "modifier": true
         },
         {
           "name": "unsafe",
@@ -9745,7 +9745,7 @@
               "slot": "unsafe"
             }
           ],
-          "flag": true
+          "modifier": true
         },
         {
           "name": "extern",
@@ -10042,7 +10042,7 @@
               "slot": "unsafe"
             }
           ],
-          "flag": true
+          "modifier": true
         },
         {
           "name": "extern",
@@ -10306,7 +10306,7 @@
               "slot": "move"
             }
           ],
-          "flag": true
+          "modifier": true
         },
         {
           "name": "statements",
@@ -10788,7 +10788,7 @@
               "slot": "unsafe"
             }
           ],
-          "flag": true
+          "modifier": true
         },
         {
           "name": "typeParameters",
@@ -10833,7 +10833,7 @@
               "slot": "trait"
             }
           ],
-          "flag": true
+          "modifier": true
         },
         {
           "name": "implements",
@@ -10966,7 +10966,7 @@
         ],
         "terminals": [],
         "list": false,
-        "flags": [
+        "modifiers": [
           "inner"
         ]
       }
@@ -11281,7 +11281,7 @@
               "slot": "mutable"
             }
           ],
-          "flag": true
+          "modifier": true
         },
         {
           "name": "name",
@@ -12723,7 +12723,7 @@
               "slot": "defaultness"
             }
           ],
-          "flag": true
+          "modifier": true
         },
         {
           "name": "const",
@@ -12736,7 +12736,7 @@
               "slot": "const"
             }
           ],
-          "flag": true
+          "modifier": true
         },
         {
           "name": "async",
@@ -12749,7 +12749,7 @@
               "slot": "async"
             }
           ],
-          "flag": true
+          "modifier": true
         },
         {
           "name": "unsafe",
@@ -12762,7 +12762,7 @@
               "slot": "unsafe"
             }
           ],
-          "flag": true
+          "modifier": true
         },
         {
           "name": "extern",
@@ -14375,7 +14375,7 @@
               "slot": "mutable"
             }
           ],
-          "flag": true
+          "modifier": true
         }
       ]
     },
@@ -14633,7 +14633,7 @@
           "route": "kind",
           "kind": "mutable_specifier",
           "path": null,
-          "flag": true,
+          "modifier": true,
           "spelled": true
         }
       ],
@@ -15211,7 +15211,7 @@
               "slot": "mutable"
             }
           ],
-          "flag": true
+          "modifier": true
         },
         {
           "name": "name",
@@ -15308,7 +15308,7 @@
           "route": "kind",
           "kind": "mutable_specifier",
           "path": null,
-          "flag": true,
+          "modifier": true,
           "spelled": true
         }
       ],
@@ -15350,7 +15350,7 @@
           "via": [],
           "token": "raw",
           "path": null,
-          "flag": true,
+          "modifier": true,
           "spelled": true
         }
       ],
@@ -15391,7 +15391,7 @@
           "route": "kind",
           "kind": "mutable_specifier",
           "path": null,
-          "flag": true,
+          "modifier": true,
           "spelled": true
         },
         {
@@ -15400,7 +15400,7 @@
           "via": [],
           "token": "raw",
           "path": null,
-          "flag": true,
+          "modifier": true,
           "spelled": true
         }
       ],
@@ -15446,7 +15446,7 @@
               "slot": "exclusive"
             }
           ],
-          "flag": true
+          "modifier": true
         }
       ]
     },
@@ -15494,7 +15494,7 @@
               "slot": "exclusive"
             }
           ],
-          "flag": true
+          "modifier": true
         }
       ]
     },
@@ -15781,7 +15781,7 @@
               "slot": "reference"
             }
           ],
-          "flag": true
+          "modifier": true
         },
         {
           "name": "mutable",
@@ -15793,7 +15793,7 @@
               "slot": "mutable"
             }
           ],
-          "flag": true
+          "modifier": true
         }
       ]
     },
@@ -16338,7 +16338,7 @@
               "slot": "defaultness"
             }
           ],
-          "flag": true
+          "modifier": true
         },
         {
           "name": "const",
@@ -16351,7 +16351,7 @@
               "slot": "const"
             }
           ],
-          "flag": true
+          "modifier": true
         },
         {
           "name": "async",
@@ -16364,7 +16364,7 @@
               "slot": "async"
             }
           ],
-          "flag": true
+          "modifier": true
         },
         {
           "name": "unsafe",
@@ -16377,7 +16377,7 @@
               "slot": "unsafe"
             }
           ],
-          "flag": true
+          "modifier": true
         },
         {
           "name": "extern",
@@ -17187,7 +17187,7 @@
               "slot": "mutable"
             }
           ],
-          "flag": true
+          "modifier": true
         },
         {
           "name": "name",
@@ -17233,7 +17233,7 @@
               "slot": "by_reference"
             }
           ],
-          "flag": true
+          "modifier": true
         },
         {
           "name": "static",
@@ -17241,7 +17241,7 @@
           "via": [],
           "token": "static",
           "path": null,
-          "flag": true,
+          "modifier": true,
           "spelled": true
         },
         {
@@ -20148,7 +20148,7 @@
               "slot": "unsafe"
             }
           ],
-          "flag": true
+          "modifier": true
         },
         {
           "name": "name",
@@ -23125,7 +23125,7 @@
               "slot": "mutable"
             }
           ],
-          "flag": true
+          "modifier": true
         },
         {
           "name": "pattern",

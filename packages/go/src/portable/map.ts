@@ -5655,7 +5655,7 @@ export interface GoMap extends V.GrammarMap {
 		T.BoundByKindId,
 		T.ParsedByKindId
 	>;
-	readonly flags: {
+	readonly modifiers: {
 		readonly 'clause.bounds': never;
 		readonly 'clause.case.switch': never;
 		readonly 'clause.import': never;

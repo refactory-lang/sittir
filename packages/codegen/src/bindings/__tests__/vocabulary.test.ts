@@ -2,7 +2,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { type BindingFacts, type ClaimFact, type SlotFact, type ModelNode, type Vocabulary, canonicalFacts, canonicalPaths, flagSegment, readVocabulary, resolveFlags } from '../index.ts';
+import { type BindingFacts, type ClaimFact, type SlotFact, type ModelNode, type Vocabulary, canonicalFacts, canonicalPaths, modifierSegment, readVocabulary, resolveModifiers } from '../index.ts';
 
 const vocabularyIn = async (...lines: readonly string[]) => {
 	const dir = mkdtempSync(join(tmpdir(), 'vocabulary-'));
@@ -165,11 +165,11 @@ describe('readVocabulary', () => {
 		]);
 	});
 
-	it('reads a token alias as a kind: its path from its Text path, its parent from its namespace, its flags from Flagged', async () => {
+	it('reads a token alias as a kind: its path from its Text path, its parent from its namespace, its modifiers from Modified', async () => {
 		const vocabulary = await vocabularyIn(
 			"export interface Type<G, K = 'type'> { readonly $path: K; }",
 			'export namespace Type {',
-			"\texport type Primitive<G extends GrammarMap> = Flagged<Text<G, 'type.primitive'>, 'unsigned' | 'wide'>;",
+			"\texport type Primitive<G extends GrammarMap> = Modified<Text<G, 'type.primitive'>, 'unsigned' | 'wide'>;",
 			'\texport namespace Primitive {',
 			"\t\texport type Unchecked<G extends GrammarMap> = Text<G, 'type.primitive.unchecked'>;",
 			'\t}',
@@ -181,11 +181,11 @@ describe('readVocabulary', () => {
 			['type.primitive', 'Type.Primitive', 'type'],
 			['type.primitive.unchecked', 'Type.Primitive.Unchecked', 'type.primitive']
 		]);
-		expect([...vocabulary.slots('type.primitive')].map(([name, facts]) => [name, facts.flag])).toEqual([
+		expect([...vocabulary.slots('type.primitive')].map(([name, facts]) => [name, facts.modifier])).toEqual([
 			['unsigned', true],
 			['wide', true]
 		]);
-		expect(flagSegment(vocabulary, 'type.primitive.unchecked.unsigned')).toEqual({ parent: 'type.primitive.unchecked', flag: 'unsigned' });
+		expect(modifierSegment(vocabulary, 'type.primitive.unchecked.unsigned')).toEqual({ parent: 'type.primitive.unchecked', modifier: 'unsigned' });
 	});
 
 	it('refuses a name spelled with an escape, which a syntactic reader would read as a different name', async () => {
@@ -230,8 +230,8 @@ describe('readVocabulary', () => {
 	it('reads a slot named by a keyword like any other', async () => {
 		const vocabulary = await vocabularyIn('export interface Declaration<G, K = "declaration"> {', "\treadonly $path: K;", '\treadonly static?: Flag;', '\treadonly type: string;', '}');
 		expect([...vocabulary.slots('declaration')]).toEqual([
-			['static', { optional: true, flag: true }],
-			['type', { optional: false, flag: false }]
+			['static', { optional: true, modifier: true }],
+			['type', { optional: false, modifier: false }]
 		]);
 	});
 
@@ -262,7 +262,7 @@ describe('readVocabulary', () => {
 			'export interface Numbered { readonly $path: -1; readonly bbb?: Flag; }'
 		);
 		expect([...vocabulary.kinds.keys()]).toEqual(['declaration']);
-		expect([...vocabulary.flags]).toEqual(['static']);
+		expect([...vocabulary.modifiers]).toEqual(['static']);
 	});
 
 	it('refuses a $path spelled as its path, or naming a type parameter with no path default', async () => {
@@ -312,19 +312,19 @@ const claim = (vocab: string): ClaimFact => ({
 	children: []
 });
 
-describe('flagSegment', () => {
-	it('reads a claim path whose last segment is a Flag of its parent path as the parent and the flag', async () => {
+describe('modifierSegment', () => {
+	it('reads a claim path whose last segment is a Flag of its parent path as the parent and the modifier', async () => {
 		const vocabulary = await vocabularyOf();
-		expect(flagSegment(vocabulary, 'declaration.method.static')).toEqual({ parent: 'declaration.method', flag: 'static' });
-		expect(flagSegment(vocabulary, 'declaration.method.private_name')).toEqual({ parent: 'declaration.method', flag: 'privateName' });
+		expect(modifierSegment(vocabulary, 'declaration.method.static')).toEqual({ parent: 'declaration.method', modifier: 'static' });
+		expect(modifierSegment(vocabulary, 'declaration.method.private_name')).toEqual({ parent: 'declaration.method', modifier: 'privateName' });
 	});
 
-	it('reads no flag where the last segment is a kind, a slot that is data, or names nothing', async () => {
+	it('reads no modifier where the last segment is a kind, a slot that is data, or names nothing', async () => {
 		const vocabulary = await vocabularyOf();
-		expect(flagSegment(vocabulary, 'declaration.method')).toBeUndefined();
-		expect(flagSegment(vocabulary, 'declaration.method.body')).toBeUndefined();
-		expect(flagSegment(vocabulary, 'declaration.method.getter')).toBeUndefined();
-		expect(flagSegment(vocabulary, 'declaration')).toBeUndefined();
+		expect(modifierSegment(vocabulary, 'declaration.method')).toBeUndefined();
+		expect(modifierSegment(vocabulary, 'declaration.method.body')).toBeUndefined();
+		expect(modifierSegment(vocabulary, 'declaration.method.getter')).toBeUndefined();
+		expect(modifierSegment(vocabulary, 'declaration')).toBeUndefined();
 	});
 
 	it('refuses a path that is both a vocabulary kind and a Flag of its parent: one name names one thing', async () => {
@@ -335,15 +335,15 @@ describe('flagSegment', () => {
 			'\t\t}',
 			'\t}'
 		);
-		expect(() => flagSegment(vocabulary, 'declaration.method.static')).toThrow(/declaration\.method\.static.*kind.*declaration\.method.*static/);
+		expect(() => modifierSegment(vocabulary, 'declaration.method.static')).toThrow(/declaration\.method\.static.*kind.*declaration\.method.*static/);
 	});
 });
 
-describe('resolveFlags', () => {
-	it('claims a flag segment\'s parent path with the flag, and leaves every other claim as it is', async () => {
+describe('resolveModifiers', () => {
+	it('claims a modifier segment\'s parent path with the modifier, and leaves every other claim as it is', async () => {
 		const facts: BindingFacts = { claims: [claim('declaration.method.static'), claim('declaration.method')], slots: [], containers: [], templates: [], unclaimed: [] };
-		const resolved = resolveFlags(facts, await vocabularyOf(), new Map());
-		expect(resolved.claims.map((c) => [c.vocab, c.flag])).toEqual([
+		const resolved = resolveModifiers(facts, await vocabularyOf(), new Map());
+		expect(resolved.claims.map((c) => [c.vocab, c.modifier])).toEqual([
 			['declaration.method', 'static'],
 			['declaration.method', undefined]
 		]);
@@ -391,7 +391,7 @@ const synonymVocabulary = (table: readonly string[] = ["\treadonly receiver: 'se
 	});
 
 describe('synonym tables', () => {
-	it("reads each level's table beside its level kind, and the flags' table beside Flag", async () => {
+	it("reads each level's table beside its level kind, and the modifiers' table beside Flag", async () => {
 		const vocabulary = await vocabularyFiles({
 			'declaration.ts': [
 				...SYNONYM_KINDS,
@@ -412,7 +412,7 @@ describe('synonym tables', () => {
 				]
 			]
 		]);
-		expect([...vocabulary.synonyms.flags]).toEqual([['mutable', ['mut']]]);
+		expect([...vocabulary.synonyms.modifiers]).toEqual([['mutable', ['mut']]]);
 		expect(vocabulary.kinds.has('declaration_synonyms')).toBe(false);
 	});
 
@@ -429,7 +429,7 @@ describe('synonym tables', () => {
 		).rejects.toThrow(/DeclarationSynonyms is declared more than once/);
 	});
 
-	it("refuses a second flags' table", async () => {
+	it("refuses a second modifiers' table", async () => {
 		await expect(
 			vocabularyFiles({ 'declaration.ts': [...SYNONYM_KINDS, 'export interface FlagSynonyms {}'], 'utils.ts': ['export interface FlagSynonyms {}'] })
 		).rejects.toThrow(/FlagSynonyms is declared 2 times/);
@@ -452,7 +452,7 @@ describe('canonicalPaths', () => {
 		expect(canonical('expression.this')).toBe('expression.this');
 	});
 
-	it("reads a flag's synonym in a path's last segment as the flag, and nowhere else", async () => {
+	it("reads a modifier's synonym in a path's last segment as the modifier, and nowhere else", async () => {
 		const canonical = canonicalPaths(await synonymVocabulary());
 		expect(canonical('declaration.parameter.mut')).toBe('declaration.parameter.mutable');
 		expect(canonical('declaration.parameter.mut.receiver')).toBe('declaration.parameter.mut.receiver');
@@ -506,7 +506,7 @@ describe('canonicalFacts', () => {
 		]);
 	});
 
-	it("hands on canonical claim paths, template paths and flag captures, so resolveFlags reads canonical names", async () => {
+	it("hands on canonical claim paths, template paths and modifier captures, so resolveModifiers reads canonical names", async () => {
 		const vocabulary = await synonymVocabulary();
 		const facts: BindingFacts = {
 			claims: [{ ...claim('declaration.parameter.self'), kind: 'parameter' }, { ...claim('declaration.parameter.mut'), kind: 'parameter' }],
@@ -521,12 +521,12 @@ describe('canonicalFacts', () => {
 		expect(canonical.claims.map((c) => c.vocab)).toEqual(['declaration.parameter.receiver', 'declaration.parameter.mutable']);
 		expect(canonical.templates.map((t) => t.vocabs)).toEqual([['declaration.parameter.receiver']]);
 		expect(canonical.slots.map((m) => (m.route === 'dropped' ? null : m.name))).toEqual(['mutable', 'name', 'other']);
-		const resolved = resolveFlags(canonical, vocabulary, model);
-		expect(resolved.claims.map((c) => [c.vocab, c.flag])).toEqual([
+		const resolved = resolveModifiers(canonical, vocabulary, model);
+		expect(resolved.claims.map((c) => [c.vocab, c.modifier])).toEqual([
 			['declaration.parameter.receiver', undefined],
 			['declaration.parameter', 'mutable']
 		]);
-		expect(resolved.slots.map((m) => [m.route === 'dropped' ? null : m.name, m.flag])).toEqual([
+		expect(resolved.slots.map((m) => [m.route === 'dropped' ? null : m.name, m.modifier])).toEqual([
 			['mutable', true],
 			['name', undefined],
 			['other', undefined]

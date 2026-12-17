@@ -7,7 +7,7 @@ const ts = await createEngine(typescript);
 
 type Node = { readonly $_layout: { readonly at: { readonly $span: { readonly start: number; readonly end: number } } } };
 
-describe('c.<slot>.is(flag) on a slot whose kinds carry the flag always or by their own slots', () => {
+describe('c.<slot>.is(modifier) on a slot whose kinds carry the modifier always or by their own slots', () => {
 	const SOURCE = 'a?.b;\na.b;\na?.[0];\na[0];\nf?.();\nf();\n';
 	const textOf = (node: unknown): string => {
 		const { start, end } = (node as Node).$_layout.at.$span;
@@ -31,7 +31,7 @@ describe('c.<slot>.is(flag) on a slot whose kinds carry the flag always or by th
 	});
 });
 
-describe('c.<slot>.is(flag) on a slot whose kind spells the flag by its form', () => {
+describe('c.<slot>.is(modifier) on a slot whose kind spells the modifier by its form', () => {
 	const SOURCE = 'x++;\n++x;\nx--;\n--x;\n';
 	const textOf = (node: unknown): string => {
 		const { start, end } = (node as Node).$_layout.at.$span;

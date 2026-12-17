@@ -82,7 +82,7 @@ describe.each(Object.entries(engines))('typescript reads nest as tsc nests them,
 	])('a using declaration is a disposable variable declaration, and await using an async one too: %s', async (source, flags) => {
 		const declaration = usingDeclarationOf(await statementOf(source));
 		expect(declaration).toMatchObject({ $path: 'declaration.variable' });
-		expect([...((declaration.$flags as readonly string[] | undefined) ?? [])].sort()).toEqual(flags);
+		expect([...((declaration.$modifiers as readonly string[] | undefined) ?? [])].sort()).toEqual(flags);
 		expect(declaration).not.toHaveProperty('kind');
 		await buildsBack(source);
 	});
@@ -94,8 +94,8 @@ describe.each(Object.entries(engines))('typescript reads nest as tsc nests them,
 	])('a using declaration built with async set renders await using: %s', async (source, rendered) => {
 		const { read, build } = await runtime;
 		const file = read(engine.parse(source) as never) as { statements: Read[] };
-		const declaration = usingDeclarationOf(file.statements[0]!) as { $flags?: readonly string[] };
-		(declaration as { $flags: readonly string[] }).$flags = [...(declaration.$flags ?? []), 'async'];
+		const declaration = usingDeclarationOf(file.statements[0]!) as { $modifiers?: readonly string[] };
+		(declaration as { $modifiers: readonly string[] }).$modifiers = [...(declaration.$modifiers ?? []), 'async'];
 		expect(withoutSpace(String(engine.render(build(file as never) as never)))).toBe(withoutSpace(rendered));
 	});
 

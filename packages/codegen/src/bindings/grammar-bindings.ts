@@ -299,7 +299,7 @@ function sameShapeAs(
 	const supplied = (kind: string): string =>
 		[
 			...new Set([
-				...(routed.get(kind) ?? []).map((m) => (m.route === 'kind' && m.spelled === true && m.flag !== true ? `${m.name}=${m.kind}` : m.name)),
+				...(routed.get(kind) ?? []).map((m) => (m.route === 'kind' && m.spelled === true && m.modifier !== true ? `${m.name}=${m.kind}` : m.name)),
 				...(model.get(kind)?.slots ?? []).flatMap((slot) => (slot.registered === true ? [slot.propertyName] : [])),
 				...slots.flatMap((m) => {
 					const dropped = m.route === 'dropped' && m.owner === kind && m.token === undefined ? slotFor(model, model.get(kind)?.slots ?? [], m) : undefined;
@@ -641,11 +641,11 @@ export function deriveGrammarBindings(input: GrammarBindingsInput): {
 				else for (const request of renames) candidates.push({ row, request, group: row });
 				continue;
 			}
-			if (to === m.field || (m.flag === true && m.token !== undefined && !fieldHoldsOnly(checks, m.owner, m.field, { token: m.token })) || !namesEvery(m, facts.claims.flatMap((claim, index) => (claim.kind === m.owner ? [{ vocab: claim.vocab, index }] : [])), (path, name) => vocabSlots.get(path)?.has(name) === true)) {
+			if (to === m.field || (m.modifier === true && m.token !== undefined && !fieldHoldsOnly(checks, m.owner, m.field, { token: m.token })) || !namesEvery(m, facts.claims.flatMap((claim, index) => (claim.kind === m.owner ? [{ vocab: claim.vocab, index }] : [])), (path, name) => vocabSlots.get(path)?.has(name) === true)) {
 				realizedSlots.push(row);
 				continue;
 			}
-			candidates.push({ row, request: { owner: m.owner, from: m.field, to }, ...(m.flag === true ? { flag: true as const } : {}) });
+			candidates.push({ row, request: { owner: m.owner, from: m.field, to }, ...(m.modifier === true ? { flag: true as const } : {}) });
 			continue;
 		}
 		const target = m.route === 'presence' ? { token: m.token } : m.kind !== null ? { symbol: m.kind } : null;
@@ -673,7 +673,7 @@ export function deriveGrammarBindings(input: GrammarBindingsInput): {
 		}
 		if (where.fields.length === 1) {
 			const field = where.fields[0]!;
-			if (field === to || (m.flag === true && target !== null && !fieldHoldsOnly(checks, m.owner, field, target))) {
+			if (field === to || (m.modifier === true && target !== null && !fieldHoldsOnly(checks, m.owner, field, target))) {
 				realizedSlots.push(row);
 				continue;
 			}
@@ -681,14 +681,14 @@ export function deriveGrammarBindings(input: GrammarBindingsInput): {
 				left('field shared by several slots', row);
 				continue;
 			}
-			candidates.push({ row, request: { owner: m.owner, from: field, to }, ...(m.flag === true ? { flag: true as const } : {}) });
+			candidates.push({ row, request: { owner: m.owner, from: field, to }, ...(m.modifier === true ? { flag: true as const } : {}) });
 			continue;
 		}
 		if (target === null) {
 			left('wildcard child with no field', row);
 			continue;
 		}
-		candidates.push({ row, request: { owner: m.owner, field: to, target }, ...(m.flag === true ? { flag: true as const } : {}) });
+		candidates.push({ row, request: { owner: m.owner, field: to, target }, ...(m.modifier === true ? { flag: true as const } : {}) });
 	}
 	const implicitSlots: string[] = [];
 	const implicitRows = new Set<string>();

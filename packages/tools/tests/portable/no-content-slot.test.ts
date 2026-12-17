@@ -57,10 +57,10 @@ describe('a wrapper around one slot reads as that slot', () => {
 		const { rust: runtime } = runtimes;
 		const source = '#![a]\n#[b]\nfn f() {}\n';
 		const [inner, outer] = readOf(runtime, source).statements as readonly Read[];
-		expect(inner).toEqual({ $path: 'attribute', $flags: ['inner'], path: 'a' });
+		expect(inner).toEqual({ $path: 'attribute', $modifiers: ['inner'], path: 'a' });
 		expect(outer).toEqual({ $path: 'attribute', path: 'b' });
 		expect(rendered(runtime, readOf(runtime, source))).toBe(source);
-		expect(rendered(runtime, { $path: 'file', statements: [{ $path: 'attribute', $flags: ['inner'], path: 'c' }] }).trimEnd()).toBe('#![c]');
+		expect(rendered(runtime, { $path: 'file', statements: [{ $path: 'attribute', $modifiers: ['inner'], path: 'c' }] }).trimEnd()).toBe('#![c]');
 	});
 });
 

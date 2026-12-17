@@ -28,14 +28,14 @@ function vocabularyIn(dir: string): void {
 	);
 }
 
-describe('the vocabulary flags', () => {
+describe('the vocabulary modifiers', () => {
 	it('are the slots declared with the marker type Flag, and a boolean slot is data', async () => {
 		const dir = mkdtempSync(join(tmpdir(), 'vocabulary-'));
 		vocabularyIn(dir);
 		const vocabulary = await readVocabulary(dir);
 		rmSync(dir, { recursive: true, force: true });
-		expect([...vocabulary.flags].sort()).toEqual(['exclusive', 'writable']);
-		expect(vocabulary.slots('expression.complex').get('sign')).toEqual({ optional: true, flag: false });
-		expect(vocabulary.slots('expression.complex').get('writable')).toEqual({ optional: true, flag: true });
+		expect([...vocabulary.modifiers].sort()).toEqual(['exclusive', 'writable']);
+		expect(vocabulary.slots('expression.complex').get('sign')).toEqual({ optional: true, modifier: false });
+		expect(vocabulary.slots('expression.complex').get('writable')).toEqual({ optional: true, modifier: true });
 	});
 });

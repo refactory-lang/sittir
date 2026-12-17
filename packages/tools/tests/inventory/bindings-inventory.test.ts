@@ -321,8 +321,8 @@ describe('readVocabulary', () => {
 
 	it('gives a kind its inherited slots, each marked optional or required', () => {
 		expect(Object.fromEntries(vocabulary.slots('declaration.function'))).toEqual({
-			body: { optional: true, flag: false },
-			name: { optional: false, flag: false }
+			body: { optional: true, modifier: false },
+			name: { optional: false, modifier: false }
 		});
 	});
 
@@ -376,9 +376,9 @@ describe('readVocabulary over feature folders', () => {
 
 	it('gives a kind the slots a feature adds to it, optional when any declaration of one is', () => {
 		expect(Object.fromEntries(vocabulary.slots('declaration.function.lambda'))).toEqual({
-			arrow: { optional: true, flag: true, features: ['Lambdas'] },
-			body: { optional: true, flag: false },
-			name: { optional: false, flag: false }
+			arrow: { optional: true, modifier: true, features: ['Lambdas'] },
+			body: { optional: true, modifier: false },
+			name: { optional: false, modifier: false }
 		});
 	});
 
@@ -453,8 +453,8 @@ describe('readVocabulary over an owner refined by a value', () => {
 
 	it("gives an owner's refinement the slots its value adds, beside the owner's", () => {
 		expect(Object.fromEntries(vocabulary.slots('declaration.public.restricted'))).toEqual({
-			name: { optional: false, flag: false },
-			scope: { optional: false, flag: false, features: ['Scoped'] }
+			name: { optional: false, modifier: false },
+			scope: { optional: false, modifier: false, features: ['Scoped'] }
 		});
 		expect(vocabularySlots(vocabulary.composedAs('ScopedFeatures')).get('declaration.public')).toEqual(new Set(['name']));
 	});

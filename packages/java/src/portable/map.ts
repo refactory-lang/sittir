@@ -7000,7 +7000,7 @@ export interface JavaMap extends V.GrammarMap {
 		T.BoundByKindId,
 		T.ParsedByKindId
 	>;
-	readonly flags: {
+	readonly modifiers: {
 		readonly 'argument.named': never;
 		readonly attribute: never;
 		readonly 'clause.bounds': never;

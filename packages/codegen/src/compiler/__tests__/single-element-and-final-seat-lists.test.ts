@@ -15,10 +15,10 @@ import type { NodeMap } from '../types.ts';
 import type { RawGrammar } from '../types.ts';
 import type { ProjectedGrammar } from '../../dsl/verbs/effects.ts';
 import { buildNodeModel } from '../../emitters/node-model.ts';
-import { readBindings, resolveFlags, resolveRoutes } from '../../bindings/index.ts';
+import { readBindings, resolveModifiers, resolveRoutes } from '../../bindings/index.ts';
 import { slotModelOf } from '../../bindings/input.ts';
-import { flagPlansOf } from '../../emitters/overlays/portable/flags.ts';
-import { EMPTY_VOCABULARY, flagVocabulary } from '../../__tests__/helpers/vocabulary.ts';
+import { modifierPlansOf } from '../../emitters/overlays/portable/modifiers.ts';
+import { EMPTY_VOCABULARY, modifierVocabulary } from '../../__tests__/helpers/vocabulary.ts';
 
 const MAPPING = {
 	extras: '/\\s/',
@@ -146,16 +146,16 @@ describe('a terminated list beside a lone element written without its separator'
 		);
 	});
 
-	it('binds the trailing-comma flag as a separator written after one lone element or after two elements', async () => {
+	it('binds the trailing-comma modifier as a separator written after one lone element or after two elements', async () => {
 		const model = slotModelOf(buildNodeModel(nodeMap, generatedIdTables), raw);
 		expect(model.get('tuple_elements')?.list).toMatchObject({ singleElementNeedsTrailing: true, singleElementNoTrailingKinds: ['rest'] });
-		const bindings = resolveFlags(await readBindings('(tuple_elements "," @trailingComma .) @pattern.tuple'), flagVocabulary('trailingComma'), model);
+		const bindings = resolveModifiers(await readBindings('(tuple_elements "," @trailingComma .) @pattern.tuple'), modifierVocabulary('trailingComma'), model);
 		const route = resolveRoutes({ grammar: 'g', bindings, model, textTokens: new Set(), layoutSlots: [], vocabulary: EMPTY_VOCABULARY })
 			.slots.get('tuple_elements')
 			?.find((r) => r.name === 'trailingComma');
 		const ITEMS = { slots: { 1: 0 } };
 		const id = (kind: string): number => nodeMap.nodes.get(kind)!.kindId!;
-		const plans = flagPlansOf({ kind: 'tuple_elements', slots: [route!], claimFlags: [], subjectOf: () => ITEMS, presenceOf: () => undefined, typesOf: (kind) => [id(kind)] });
+		const plans = modifierPlansOf({ kind: 'tuple_elements', slots: [route!], claimModifiers: [], subjectOf: () => ITEMS, presenceOf: () => undefined, typesOf: (kind) => [id(kind)] });
 		expect(plans.get('trailingComma')).toEqual({
 			op: 'and',
 			of: [

@@ -179,7 +179,7 @@ const addsSlots = (vocabulary: Vocabulary, path: string): boolean => {
 	const kind = vocabulary.kinds.get(path);
 	if (kind === undefined) return false;
 	const inherited = kind.parent === undefined ? new Map<string, unknown>() : vocabulary.slots(kind.parent);
-	return [...kind.own].some(([name, slot]) => !slot.flag && !inherited.has(name));
+	return [...kind.own].some(([name, slot]) => !slot.modifier && !inherited.has(name));
 };
 
 export function derive(inputs: readonly GrammarInput[]): Derivation {
@@ -437,7 +437,7 @@ export function derive(inputs: readonly GrammarInput[]): Derivation {
 				untargeted.push(`${input.grammar}: ${container.kind} (${container.captures.map((c) => c.name).join(', ')})`);
 				continue;
 			}
-			for (const { capture, name, slot, flag } of resolved.slots) {
+			for (const { capture, name, slot, modifier: flag } of resolved.slots) {
 				let kinds: string[];
 				let multiple = false;
 				if (flag) kinds = ['boolean'];

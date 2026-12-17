@@ -82,7 +82,7 @@ export type SlotRoute = (
 			readonly path: readonly SlotStep[] | undefined;
 	  }
 	| { readonly route: 'delimiter'; readonly name: string; readonly delimiter: Delimiter; readonly items?: SlotStep; readonly singleElementNoTrailingKinds?: readonly string[]; readonly path: readonly SlotStep[] | undefined }
-) & { readonly flag?: true; readonly spelled?: true; readonly list?: boolean; readonly readOnly?: true };
+) & { readonly modifier?: true; readonly spelled?: true; readonly list?: boolean; readonly readOnly?: true };
 
 export const readsList = (route: SlotRoute, slotHoldsList: boolean): boolean => route.list ?? slotHoldsList;
 
@@ -169,7 +169,7 @@ export function spelledFieldOf(model: SlotModel, capture: SlotCapture, form: str
 }
 
 export function spelledMemberText(model: SlotModel, route: SlotRoute): string | undefined {
-	return route.route === 'kind' && route.spelled === true && route.flag !== true ? (modelNode(model, route.kind)?.text ?? undefined) : undefined;
+	return route.route === 'kind' && route.spelled === true && route.modifier !== true ? (modelNode(model, route.kind)?.text ?? undefined) : undefined;
 }
 
 export const holdsCapture = (model: SlotModel, capture: SlotCapture): boolean =>
@@ -386,7 +386,7 @@ function containerDataSlots(input: GrammarInput, node: ModelNode, vocabOf: Reado
 	for (const container of declaredContainersOf(input, node)) {
 		const resolved = containerSlots(input, container, vocabOf);
 		if (resolved.targets.length === 0) continue;
-		for (const { name, slot, flag } of resolved.slots) {
+		for (const { name, slot, modifier: flag } of resolved.slots) {
 			const own = slot === undefined || flag ? undefined : node.slots.find((candidate) => candidate.name === slot.name);
 			if (own === undefined || slots.has(name)) continue;
 			const list = declaredListAt(input.vocabulary, container.kind, resolved.targets, name);
@@ -410,20 +410,20 @@ function containerFlags(input: GrammarInput, node: ModelNode, vocabOf: ReadonlyM
 		const resolved = containerSlots(input, container, vocabOf);
 		if (resolved.targets.length === 0) continue;
 		const set = resolved.slots.filter(
-			({ capture, slot, flag }) => flag && (slot === undefined || (slot.required && slot.kinds.length === 0 && slot.terminals.every((terminal) => terminal === capture.token)))
+			({ capture, slot, modifier: flag }) => flag && (slot === undefined || (slot.required && slot.kinds.length === 0 && slot.terminals.every((terminal) => terminal === capture.token)))
 		);
 		if (set.length > 0) lines.push({ flags: set.map(({ name }) => name), scope: narrowedTo(input.model, node, container.element) });
 	}
 	const scopes = lines.map(({ scope }) => scope);
 	if (scopes.includes(null) && scopes.some((scope) => scope !== null))
-		throw new Error(`bindings: ${node.kind}'s container lines set flags both on every element and on ${scopes.filter((scope) => scope !== null).join(', ')} alone; one container's flags land on one set of elements`);
+		throw new Error(`bindings: ${node.kind}'s container lines set modifiers both on every element and on ${scopes.filter((scope) => scope !== null).join(', ')} alone; one container's modifiers land on one set of elements`);
 	const flags = [...new Set(lines.flatMap((line) => line.flags))];
 	const flagged = [...new Set(scopes.filter((scope): scope is string => scope !== null))];
 	for (const flag of flags) {
 		const on = new Set(lines.filter((line) => line.flags.includes(flag)).map(({ scope }) => scope));
 		const missing = flagged.filter((scope) => !on.has(scope));
 		if (missing.length > 0)
-			throw new Error(`bindings: ${node.kind}'s container lines set ${flag} on ${[...on].join(', ')} but not on ${missing.join(', ')}; one container's flags land on one set of elements`);
+			throw new Error(`bindings: ${node.kind}'s container lines set ${flag} on ${[...on].join(', ')} but not on ${missing.join(', ')}; one container's modifiers land on one set of elements`);
 	}
 	return { flags, ...(flagged.length === 0 ? {} : { flagged }) };
 }
@@ -759,7 +759,7 @@ function deepRouteAt(model: SlotModel, fact: DeepSlot, chain: Chain | undefined)
 	if (fact.route === 'presence' && fact.anchor !== undefined) return delimiterRouteOf(fact, chain);
 	if (fact.route === 'presence') {
 		const held = chain === undefined ? undefined : heldBy(model, chain.at.kind, (slots) => slots.find((s) => s.terminals.includes(fact.token)));
-		const spelled = fact.flag === true && fact.via.length === 0 && chain !== undefined && held === undefined;
+		const spelled = fact.modifier === true && fact.via.length === 0 && chain !== undefined && held === undefined;
 		return {
 			route: 'presence',
 			name: camel(fact.name),
@@ -1015,7 +1015,7 @@ function slotsOf(
 	);
 	const declares = declaredBy(input.vocabulary);
 	const named = input.bindings.slots.flatMap((m) =>
-		m.route === 'rename' && m.flag !== true && names(m, entry, inherited, declares) && (captureReaches(input.model, m, kind) || (claims !== kind && captureReaches(input.model, m, claims))) ? [m] : []
+		m.route === 'rename' && m.modifier !== true && names(m, entry, inherited, declares) && (captureReaches(input.model, m, kind) || (claims !== kind && captureReaches(input.model, m, claims))) ? [m] : []
 	);
 	const precedence = (m: SlotFact): number => (!attaches(m, inherited) ? 0 : m.claims === undefined ? 1 : m.claims.includes(entry.index) ? 3 : 2);
 	const byPrecedence = [...named].sort((a, b) => precedence(a) - precedence(b));
@@ -1023,7 +1023,7 @@ function slotsOf(
 		const slot = slotFor(input.model, slots, m);
 		return slot === undefined ? [] : [[slot.name, m.name] as const];
 	})]);
-	const flags = captures.filter((m) => m.flag === true);
+	const flags = captures.filter((m) => m.modifier === true);
 	const spelledFlags: SlotRoute[] = [];
 	const flagSlots = new Map(flags.flatMap((m) => {
 		const slot = slotFor(input.model, slots, m);
@@ -1033,7 +1033,7 @@ function slotsOf(
 				spelledFlags.push(spelled);
 				return [];
 			}
-			throw new Error(`bindings: ${m.owner}'s flag @${m.name} captures ${selectorText(m)}, which no form of ${m.owner} holds`);
+			throw new Error(`bindings: ${m.owner}'s modifier @${m.name} captures ${selectorText(m)}, which no form of ${m.owner} holds`);
 		}
 		return slot === undefined ? [] : [[m, slot] as const];
 	}));
@@ -1064,7 +1064,7 @@ function slotsOf(
 		const kept = keptKinds(input.model, slot, capturesOf(slot));
 		const own = slotNameOf(slotNames, slot.name, slot.propertyName);
 		const dropped = new Set(input.bindings.slots.flatMap((m) => (m.route === 'dropped' && owns(m) && slotFor(input.model, slots, m) === slot ? droppedForms(input.model, m, slot) : [])));
-		const whole = new Set(capturesOf(slot).flatMap((m) => (m.flag !== true && m.kind !== null ? [m.kind] : [])));
+		const whole = new Set(capturesOf(slot).flatMap((m) => (m.modifier !== true && m.kind !== null ? [m.kind] : [])));
 		const taken = (k: string): boolean => dropped.has(k) || (!whole.has(k) && (via.has(k) || entered.has(`${slot.name} ${k}`)));
 		const form = (k: string): boolean => dropped.has(k) || entered.get(`${slot.name} ${k}`)?.has(own) === true;
 		const below = concreteKinds(input.model, slot.kinds).some((k) => form(k) && !slot.kinds.includes(k));
@@ -1097,8 +1097,8 @@ function slotsOf(
 					: undefined;
 		const named = slotNameOf(slotNames, slot.name, slot.propertyName);
 		const name = textual && (!captured || !input.vocabulary.slots(entry.vocab).has(named)) ? VALUE : named;
-		const flag = entries.some((entry) => input.bindings.flagsByPath?.get(entry.vocab)?.has(name) === true) ? { flag: true as const } : {};
-		if (captured && flag.flag !== true && !slot.multiple && (pin ?? onlyTextOf(input.model, guaranteed.present(pathTo(slot)) ?? [])) !== undefined) {
+		const flag = entries.some((entry) => input.bindings.modifiersByPath?.get(entry.vocab)?.has(name) === true) ? { modifier: true as const } : {};
+		if (captured && flag.modifier !== true && !slot.multiple && (pin ?? onlyTextOf(input.model, guaranteed.present(pathTo(slot)) ?? [])) !== undefined) {
 			unrouted(slot, 'is pinned to one fixed text by the same claim', capturesOf(slot).filter((m) => m.claims?.includes(entry.index) === true));
 			continue;
 		}
@@ -1123,13 +1123,13 @@ function slotsOf(
 		const route: SlotRoute = except.length === 0 ? { route: 'slot', name, slot, path, ...flag } : { route: 'slot', name, slot: read, except, path, ...flag };
 		routes.push(route);
 		const landed = concreteKinds(input.model, read.kinds);
-		const kinds = concreteKinds(input.model, capturesOf(slot).flatMap((m) => (m.flag === true || m.kind === null || m.kind === WILDCARD ? [] : [m.kind]))).filter((k) => landed.includes(k));
+		const kinds = concreteKinds(input.model, capturesOf(slot).flatMap((m) => (m.modifier === true || m.kind === null || m.kind === WILDCARD ? [] : [m.kind]))).filter((k) => landed.includes(k));
 		if (kinds.length > 0) namedKinds.set(route, kinds);
 	}
 	for (const [fact, slot] of flagSlots) routes.push(flagRouteOf(kind, fact, slot, pathTo(slot)));
 	routes.push(...spelledFlags);
 	for (const m of captures) {
-		const spelled = m.flag === true || !declares(entry.vocab, m.name) ? undefined : spelledFieldOf(input.model, m, kind);
+		const spelled = m.modifier === true || !declares(entry.vocab, m.name) ? undefined : spelledFieldOf(input.model, m, kind);
 		if (spelled === undefined) continue;
 		if (!isFixedText(modelNode(input.model, spelled))) throw new Error(`bindings: ${kind}'s @${m.name} captures its ${m.field} field, which its form spells as ${spelled}, a kind with no one text`);
 		routes.push({ route: 'kind', name: camel(m.name), kind: spelled, path: undefined, spelled: true });
@@ -1170,7 +1170,7 @@ function slotsOf(
 
 function inStatedOrder(kind: string, routes: readonly SlotRoute[], facts: readonly SlotFact[]): SlotRoute[] {
 	const fills = (route: SlotRoute): boolean =>
-		(route.route === 'nested' || route.route === 'slot') && route.path !== undefined && route.path.length > 0 && route.flag !== true && route.readOnly !== true &&
+		(route.route === 'nested' || route.route === 'slot') && route.path !== undefined && route.path.length > 0 && route.modifier !== true && route.readOnly !== true &&
 		(route.route === 'nested' ? route.multiple || holdsMany(route.slot) : holdsMany(route.slot));
 	const lists = new Map<string, SlotRoute[]>();
 	for (const route of routes) if (fills(route)) (lists.get(JSON.stringify(route.path)) ?? lists.set(JSON.stringify(route.path), []).get(JSON.stringify(route.path))!).push(route);
@@ -1205,7 +1205,7 @@ const holdsMany = (slot: ModelSlot | undefined): boolean => slot !== undefined &
 function oneBuildPerSlot(model: SlotModel, routes: readonly SlotRoute[], listed: (route: SlotRoute) => boolean, named: (route: SlotRoute) => readonly string[]): SlotRoute[] {
 	const groups = new Map<string, SlotRoute[]>();
 	for (const route of routes)
-		if ((route.route === 'slot' || route.route === 'nested') && route.path !== undefined && route.path.length > 0 && route.flag !== true)
+		if ((route.route === 'slot' || route.route === 'nested') && route.path !== undefined && route.path.length > 0 && route.modifier !== true)
 			(groups.get(route.name) ?? groups.set(route.name, []).get(route.name)!).push(route);
 	const readOnly = new Set<SlotRoute>();
 	const split = new Map<SlotRoute, readonly SlotRoute[]>();
@@ -1285,7 +1285,7 @@ function excludingSiblings(model: SlotModel, routes: readonly SlotRoute[]): Slot
 
 function oneRoutePerPath(routes: readonly SlotRoute[]): SlotRoute[] {
 	const kinded = (route: SlotRoute): route is NestedRoute => route.route === 'nested' && route.path !== undefined && route.selector.kind !== null && route.selector.kind !== WILDCARD;
-	const claims = new Map(routes.flatMap((route) => (route.flag === true && route.route !== 'slot' && route.path !== undefined ? [[JSON.stringify(route.path), route] as const] : [])));
+	const claims = new Map(routes.flatMap((route) => (route.modifier === true && route.route !== 'slot' && route.path !== undefined ? [[JSON.stringify(route.path), route] as const] : [])));
 	const claimOf = (route: SlotRoute): SlotRoute | undefined => (route.route === 'slot' && route.slot.storage === 'boolean' ? claims.get(JSON.stringify(route.path)) : undefined);
 	const moved = new Set(routes.flatMap((route) => claimOf(route) ?? []));
 	const joined: SlotRoute[] = [];
@@ -1332,24 +1332,24 @@ const pathText = (path: readonly SlotStep[] | undefined): string => (path ?? [])
 
 function flagRouteOf(kind: string, fact: Extract<SlotFact, { readonly route: 'rename' }>, slot: ModelSlot, path: readonly SlotStep[]): SlotRoute {
 	const name = camel(fact.name);
-	if (fact.kind !== null && fact.kind !== WILDCARD) return { route: 'kind', name, kind: fact.kind, path, flag: true };
+	if (fact.kind !== null && fact.kind !== WILDCARD) return { route: 'kind', name, kind: fact.kind, path, modifier: true };
 	const [only, ...more] = slot.terminals;
 	const token = fact.token ?? (more.length === 0 ? only : undefined);
 	if (token === undefined)
-		throw new Error(`bindings: ${kind}'s flag ${name} captures its ${slot.name} slot, which holds ${slot.terminals.join(', ')}; capture the one token the flag tests`);
-	return { route: 'presence', name, via: [], token, path, flag: true };
+		throw new Error(`bindings: ${kind}'s modifier ${name} captures its ${slot.name} slot, which holds ${slot.terminals.join(', ')}; capture the one token the modifier tests`);
+	return { route: 'presence', name, via: [], token, path, modifier: true };
 }
 
 function spelledFlagRouteOf(fact: Extract<SlotFact, { readonly route: 'rename' }>): SlotRoute | undefined {
 	const name = camel(fact.name);
-	if (fact.kind !== null && fact.kind !== WILDCARD) return { route: 'kind', name, kind: fact.kind, path: undefined, flag: true, spelled: true };
-	return fact.token === undefined ? undefined : { route: 'presence', name, via: [], token: fact.token, path: undefined, flag: true, spelled: true };
+	if (fact.kind !== null && fact.kind !== WILDCARD) return { route: 'kind', name, kind: fact.kind, path: undefined, modifier: true, spelled: true };
+	return fact.token === undefined ? undefined : { route: 'presence', name, via: [], token: fact.token, path: undefined, modifier: true, spelled: true };
 }
 
-const flagOf = (slot: SlotFact): { readonly flag?: true } => (slot.flag === true ? { flag: true } : {});
+const flagOf = (slot: SlotFact): { readonly modifier?: true } => (slot.modifier === true ? { modifier: true } : {});
 
 const flaggedDelimiter = (kind: string, route: SlotRoute): SlotRoute => {
-	if (route.route === 'delimiter' && route.flag !== true) throw new Error(`bindings: ${kind}'s ${route.name} reads a list's trailing separator, which is a flag`);
+	if (route.route === 'delimiter' && route.modifier !== true) throw new Error(`bindings: ${kind}'s ${route.name} reads a list's trailing separator, which is a modifier`);
 	return route;
 };
 
@@ -1397,7 +1397,7 @@ export function concreteKinds(model: SlotModel, kinds: readonly string[]): strin
 }
 
 function keptKinds(model: SlotModel, slot: ModelSlot, captures: readonly Extract<SlotFact, { readonly route: 'rename' }>[]): ReadonlySet<string> {
-	const dataCaptures = captures.filter((m) => m.flag !== true);
+	const dataCaptures = captures.filter((m) => m.modifier !== true);
 	const named = dataCaptures.flatMap((m) => (m.field === null && m.kind !== null && m.kind !== WILDCARD ? [m.kind] : []));
 	if (slot.kinds.length < 2 || dataCaptures.length === 0 || named.length < dataCaptures.length) return new Set(slot.kinds);
 	const concrete = new Set(concreteKinds(model, named));
@@ -1680,7 +1680,7 @@ export interface ContainerSlot {
 	readonly capture: ContainerCapture;
 	readonly name: string;
 	readonly slot: ModelSlot | undefined;
-	readonly flag: boolean;
+	readonly modifier: boolean;
 }
 
 export function containerCaptureSlot(model: SlotModel, slots: readonly ModelSlot[], capture: ContainerCapture): ModelSlot | undefined {
@@ -1697,10 +1697,10 @@ export function containerSlots(
 	const targets = envelopeTargets(input.model, container, vocabOf);
 	const slots = container.captures.map((capture) => {
 		const name = camel(capture.name);
-		const flagged = targets.filter((target) => input.bindings.flagsByPath?.get(target)?.has(name) === true);
+		const flagged = targets.filter((target) => input.bindings.modifiersByPath?.get(target)?.has(name) === true);
 		if (flagged.length > 0 && flagged.length < targets.length)
-			throw new Error(`bindings: ${container.kind}'s capture @${capture.name} is a flag at ${flagged.join(', ')} and data at ${targets.filter((target) => !flagged.includes(target)).join(', ')}; one name names one thing`);
-		return { capture, name, slot: containerCaptureSlot(input.model, modelSlots, capture), flag: capture.token !== null || flagged.length > 0 };
+			throw new Error(`bindings: ${container.kind}'s capture @${capture.name} is a modifier at ${flagged.join(', ')} and data at ${targets.filter((target) => !flagged.includes(target)).join(', ')}; one name names one thing`);
+		return { capture, name, slot: containerCaptureSlot(input.model, modelSlots, capture), modifier: capture.token !== null || flagged.length > 0 };
 	});
 	return { targets, slots };
 }
@@ -1774,7 +1774,7 @@ export function resolveRoutes(given: GrammarInput): GrammarRoutes {
 
 	const slotNames = new Map<string, Map<string, string | null>>();
 	for (const fact of input.bindings.slots) {
-		if ((fact.route !== 'rename' && fact.route !== 'dropped') || (fact.route === 'rename' && fact.flag === true)) continue;
+		if ((fact.route !== 'rename' && fact.route !== 'dropped') || (fact.route === 'rename' && fact.modifier === true)) continue;
 		for (const form of formsOf(input.model, fact.owner)) {
 			const slot = capturedSlot(input.model, fact, form);
 			if (slot !== undefined && droppedForms(input.model, fact, slot).length === 0 && (fact.route === 'dropped' || namesEvery(fact, reads.get(form) ?? [], declaredBy(input.vocabulary)))) (slotNames.get(form) ?? slotNames.set(form, new Map<string, string | null>()).get(form))?.set(slot.name, fact.route === 'rename' ? fact.name : null);
@@ -1897,7 +1897,7 @@ export function resolveRoutes(given: GrammarInput): GrammarRoutes {
 		const separated = (readEntries.get(node.kind) ?? []).some((entry) => entry.separated === true);
 		if (isRefined && unwrap.list && !separated)
 			throw new Error(`bindings: ${node.kind} is claimed and also unwraps to its elements, a list; only a list claimed by its own separator holds one element when the claim fails`);
-		containers.set(node.kind, { ...unwrap, ...(isRefined && separated ? { list: false } : {}), ...(slots.length === 0 ? {} : { slots }), ...(flags.length === 0 ? {} : { flags }), ...(flagged === undefined ? {} : { flagged }), ...(isRefined ? { refined: true as const } : {}) });
+		containers.set(node.kind, { ...unwrap, ...(isRefined && separated ? { list: false } : {}), ...(slots.length === 0 ? {} : { slots }), ...(flags.length === 0 ? {} : { modifiers: flags }), ...(flagged === undefined ? {} : { modified: flagged }), ...(isRefined ? { refined: true as const } : {}) });
 	}
 
 	const placed = new Set([...readEntries.values()].flatMap((entries) => entries.map((entry) => entry.claim)));

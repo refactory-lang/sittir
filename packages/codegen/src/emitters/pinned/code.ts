@@ -113,7 +113,7 @@ export function codeKit(t: B) {
 			body
 		});
 	const listOf = (value: Operand) => paren(binary(value, '??', t.array()));
-	const flagged = (value: Primary, flag: string) => call(dot(listOf(dot(value, '$flags')), 'includes'), str(flag));
+	const flagged = (value: Primary, flag: string) => call(dot(listOf(dot(value, '$modifiers')), 'includes'), str(flag));
 	const shaped = (property: string, type: TypeNode, optional = false) =>
 		t.objectType({ opening: '{', members: [t.propertySignature({ readonly: true, name: property, ...(optional ? { optional } : {}), type: t.typeAnnotation(type) })], closing: '}' });
 	const raise = (message: Expression) => t.throwStatement(t.newExpression({ function: 'Error', arguments: t.arguments(message) }));

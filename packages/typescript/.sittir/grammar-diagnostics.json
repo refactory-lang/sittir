@@ -4510,7 +4510,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.field: a seat at name with flag-built contents"
+    "message": "declaration.member.field: a seat at name with modifier-built contents"
   },
   {
     "scope": "grammar",
@@ -4518,7 +4518,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.field.definite: a seat at name with flag-built contents"
+    "message": "declaration.member.field.definite: a seat at name with modifier-built contents"
   },
   {
     "scope": "grammar",
@@ -4526,7 +4526,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.field.optional: a seat at name with flag-built contents"
+    "message": "declaration.member.field.optional: a seat at name with modifier-built contents"
   },
   {
     "scope": "grammar",
@@ -4534,7 +4534,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.field.private: a seat at name with flag-built contents"
+    "message": "declaration.member.field.private: a seat at name with modifier-built contents"
   },
   {
     "scope": "grammar",
@@ -4542,7 +4542,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.field.protected: a seat at name with flag-built contents"
+    "message": "declaration.member.field.protected: a seat at name with modifier-built contents"
   },
   {
     "scope": "grammar",
@@ -4550,7 +4550,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.field.public: a seat at name with flag-built contents"
+    "message": "declaration.member.field.public: a seat at name with modifier-built contents"
   },
   {
     "scope": "grammar",
@@ -4558,7 +4558,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.field.signature: a seat at name with flag-built contents"
+    "message": "declaration.member.field.signature: a seat at name with modifier-built contents"
   },
   {
     "scope": "grammar",
@@ -4566,7 +4566,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.field.signature.private: a seat at name with flag-built contents"
+    "message": "declaration.member.field.signature.private: a seat at name with modifier-built contents"
   },
   {
     "scope": "grammar",
@@ -4574,7 +4574,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.field.signature.protected: a seat at name with flag-built contents"
+    "message": "declaration.member.field.signature.protected: a seat at name with modifier-built contents"
   },
   {
     "scope": "grammar",
@@ -4582,7 +4582,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.field.signature.public: a seat at name with flag-built contents"
+    "message": "declaration.member.field.signature.public: a seat at name with modifier-built contents"
   },
   {
     "scope": "grammar",
@@ -4590,7 +4590,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method: a seat at name with flag-built contents"
+    "message": "declaration.member.method: a seat at name with modifier-built contents"
   },
   {
     "scope": "grammar",
@@ -4598,7 +4598,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.private: a seat at name with flag-built contents"
+    "message": "declaration.member.method.private: a seat at name with modifier-built contents"
   },
   {
     "scope": "grammar",
@@ -4606,7 +4606,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.protected: a seat at name with flag-built contents"
+    "message": "declaration.member.method.protected: a seat at name with modifier-built contents"
   },
   {
     "scope": "grammar",
@@ -4614,7 +4614,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.public: a seat at name with flag-built contents"
+    "message": "declaration.member.method.public: a seat at name with modifier-built contents"
   },
   {
     "scope": "grammar",
@@ -4622,7 +4622,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.signature: a seat at name with flag-built contents"
+    "message": "declaration.member.method.signature: a seat at name with modifier-built contents"
   },
   {
     "scope": "grammar",
@@ -4630,7 +4630,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.signature.abstract: a seat at name with flag-built contents"
+    "message": "declaration.member.method.signature.abstract: a seat at name with modifier-built contents"
   },
   {
     "scope": "grammar",
@@ -4638,7 +4638,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.signature.abstract.private: a seat at name with flag-built contents"
+    "message": "declaration.member.method.signature.abstract.private: a seat at name with modifier-built contents"
   },
   {
     "scope": "grammar",
@@ -4646,7 +4646,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.signature.abstract.protected: a seat at name with flag-built contents"
+    "message": "declaration.member.method.signature.abstract.protected: a seat at name with modifier-built contents"
   },
   {
     "scope": "grammar",
@@ -4654,7 +4654,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.signature.abstract.public: a seat at name with flag-built contents"
+    "message": "declaration.member.method.signature.abstract.public: a seat at name with modifier-built contents"
   },
   {
     "scope": "grammar",
@@ -4662,7 +4662,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.signature.private: a seat at name with flag-built contents"
+    "message": "declaration.member.method.signature.private: a seat at name with modifier-built contents"
   },
   {
     "scope": "grammar",
@@ -4670,7 +4670,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.signature.protected: a seat at name with flag-built contents"
+    "message": "declaration.member.method.signature.protected: a seat at name with modifier-built contents"
   },
   {
     "scope": "grammar",
@@ -4678,7 +4678,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.signature.public: a seat at name with flag-built contents"
+    "message": "declaration.member.method.signature.public: a seat at name with modifier-built contents"
   },
   {
     "scope": "grammar",
@@ -4686,7 +4686,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.property: a seat at name with flag-built contents"
+    "message": "declaration.member.property: a seat at name with modifier-built contents"
   },
   {
     "scope": "grammar",
@@ -4694,7 +4694,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.property.getter: a seat at name with flag-built contents"
+    "message": "declaration.member.property.getter: a seat at name with modifier-built contents"
   },
   {
     "scope": "grammar",
@@ -4702,7 +4702,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.property.getter.private: a seat at name with flag-built contents"
+    "message": "declaration.member.property.getter.private: a seat at name with modifier-built contents"
   },
   {
     "scope": "grammar",
@@ -4710,7 +4710,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.property.getter.protected: a seat at name with flag-built contents"
+    "message": "declaration.member.property.getter.protected: a seat at name with modifier-built contents"
   },
   {
     "scope": "grammar",
@@ -4718,7 +4718,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.property.getter.public: a seat at name with flag-built contents"
+    "message": "declaration.member.property.getter.public: a seat at name with modifier-built contents"
   },
   {
     "scope": "grammar",
@@ -4726,7 +4726,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.property.private: a seat at name with flag-built contents"
+    "message": "declaration.member.property.private: a seat at name with modifier-built contents"
   },
   {
     "scope": "grammar",
@@ -4734,7 +4734,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.property.protected: a seat at name with flag-built contents"
+    "message": "declaration.member.property.protected: a seat at name with modifier-built contents"
   },
   {
     "scope": "grammar",
@@ -4742,7 +4742,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.property.public: a seat at name with flag-built contents"
+    "message": "declaration.member.property.public: a seat at name with modifier-built contents"
   },
   {
     "scope": "grammar",
@@ -4750,7 +4750,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.property.setter: a seat at name with flag-built contents"
+    "message": "declaration.member.property.setter: a seat at name with modifier-built contents"
   },
   {
     "scope": "grammar",
@@ -4758,7 +4758,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.property.setter.private: a seat at name with flag-built contents"
+    "message": "declaration.member.property.setter.private: a seat at name with modifier-built contents"
   },
   {
     "scope": "grammar",
@@ -4766,7 +4766,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.property.setter.protected: a seat at name with flag-built contents"
+    "message": "declaration.member.property.setter.protected: a seat at name with modifier-built contents"
   },
   {
     "scope": "grammar",
@@ -4774,7 +4774,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.property.setter.public: a seat at name with flag-built contents"
+    "message": "declaration.member.property.setter.public: a seat at name with modifier-built contents"
   },
   {
     "scope": "grammar",
@@ -4782,7 +4782,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.property.signature.abstract: a seat at name with flag-built contents"
+    "message": "declaration.member.property.signature.abstract: a seat at name with modifier-built contents"
   },
   {
     "scope": "grammar",
@@ -4790,7 +4790,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.property.signature.abstract.getter: a seat at name with flag-built contents"
+    "message": "declaration.member.property.signature.abstract.getter: a seat at name with modifier-built contents"
   },
   {
     "scope": "grammar",
@@ -4798,7 +4798,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.property.signature.abstract.getter.private: a seat at name with flag-built contents"
+    "message": "declaration.member.property.signature.abstract.getter.private: a seat at name with modifier-built contents"
   },
   {
     "scope": "grammar",
@@ -4806,7 +4806,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.property.signature.abstract.getter.protected: a seat at name with flag-built contents"
+    "message": "declaration.member.property.signature.abstract.getter.protected: a seat at name with modifier-built contents"
   },
   {
     "scope": "grammar",
@@ -4814,7 +4814,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.property.signature.abstract.getter.public: a seat at name with flag-built contents"
+    "message": "declaration.member.property.signature.abstract.getter.public: a seat at name with modifier-built contents"
   },
   {
     "scope": "grammar",
@@ -4822,7 +4822,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.property.signature.abstract.setter: a seat at name with flag-built contents"
+    "message": "declaration.member.property.signature.abstract.setter: a seat at name with modifier-built contents"
   },
   {
     "scope": "grammar",
@@ -4830,7 +4830,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.property.signature.abstract.setter.private: a seat at name with flag-built contents"
+    "message": "declaration.member.property.signature.abstract.setter.private: a seat at name with modifier-built contents"
   },
   {
     "scope": "grammar",
@@ -4838,7 +4838,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.property.signature.abstract.setter.protected: a seat at name with flag-built contents"
+    "message": "declaration.member.property.signature.abstract.setter.protected: a seat at name with modifier-built contents"
   },
   {
     "scope": "grammar",
@@ -4846,7 +4846,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.property.signature.abstract.setter.public: a seat at name with flag-built contents"
+    "message": "declaration.member.property.signature.abstract.setter.public: a seat at name with modifier-built contents"
   },
   {
     "scope": "grammar",
@@ -4854,7 +4854,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.property.signature.getter: a seat at name with flag-built contents"
+    "message": "declaration.member.property.signature.getter: a seat at name with modifier-built contents"
   },
   {
     "scope": "grammar",
@@ -4862,7 +4862,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.property.signature.getter.private: a seat at name with flag-built contents"
+    "message": "declaration.member.property.signature.getter.private: a seat at name with modifier-built contents"
   },
   {
     "scope": "grammar",
@@ -4870,7 +4870,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.property.signature.getter.protected: a seat at name with flag-built contents"
+    "message": "declaration.member.property.signature.getter.protected: a seat at name with modifier-built contents"
   },
   {
     "scope": "grammar",
@@ -4878,7 +4878,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.property.signature.getter.public: a seat at name with flag-built contents"
+    "message": "declaration.member.property.signature.getter.public: a seat at name with modifier-built contents"
   },
   {
     "scope": "grammar",
@@ -4886,7 +4886,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.property.signature.setter: a seat at name with flag-built contents"
+    "message": "declaration.member.property.signature.setter: a seat at name with modifier-built contents"
   },
   {
     "scope": "grammar",
@@ -4894,7 +4894,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.property.signature.setter.private: a seat at name with flag-built contents"
+    "message": "declaration.member.property.signature.setter.private: a seat at name with modifier-built contents"
   },
   {
     "scope": "grammar",
@@ -4902,7 +4902,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.property.signature.setter.protected: a seat at name with flag-built contents"
+    "message": "declaration.member.property.signature.setter.protected: a seat at name with modifier-built contents"
   },
   {
     "scope": "grammar",
@@ -4910,7 +4910,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.property.signature.setter.public: a seat at name with flag-built contents"
+    "message": "declaration.member.property.signature.setter.public: a seat at name with modifier-built contents"
   },
   {
     "scope": "grammar",
@@ -4950,7 +4950,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "element.pair: flag computed's preset is not one keyword"
+    "message": "element.pair: modifier computed's preset is not one keyword"
   },
   {
     "scope": "grammar",
@@ -4990,7 +4990,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.member: a seat at property with flag-built contents"
+    "message": "expression.member: a seat at property with modifier-built contents"
   },
   {
     "scope": "grammar",
@@ -5014,7 +5014,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "pattern.object.pair: flag computed's preset is not one keyword"
+    "message": "pattern.object.pair: modifier computed's preset is not one keyword"
   },
   {
     "scope": "grammar",

@@ -1,5 +1,5 @@
 import type { GrammarMap, Slot, Text } from '../../../map.ts';
-import type { Flagged, SubKindOf, Under } from '../../../utils.ts';
+import type { Modified, SubKindOf, Under } from '../../../utils.ts';
 import type * as V from '../../../index.ts';
 export namespace Type {
 	export interface Abstract<G extends GrammarMap, K extends Under<'type.abstract'> = 'type.abstract'> extends SubKindOf<V.Type<G, K>> {
@@ -30,7 +30,7 @@ export namespace Type {
 			// claimed by r
 			export type Float32<G extends GrammarMap> = Text<G, 'type.primitive.floating.float32'>;
 		}
-		export type Integral<G extends GrammarMap> = Flagged<Text<G, 'type.primitive.integral'>, 'unsigned'>;
+		export type Integral<G extends GrammarMap> = Modified<Text<G, 'type.primitive.integral'>, 'unsigned'>;
 		export namespace Integral {
 			// claimed by r
 			export type Int128<G extends GrammarMap> = Text<G, 'type.primitive.integral.int128'>;

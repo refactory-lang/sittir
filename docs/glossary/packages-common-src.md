@@ -254,7 +254,7 @@ Every accessor of the grammar, for the check a `where` runs before its view's ki
 
 A recorder's `is`: for a known kind, the plan its row of `queryFlags` gives the flag; a flag the kind does not declare is refused naming the kind, and a flag whose row is `null`, one that depends on the node's context, is refused naming both. Before the view's kinds are known it checks only that some kind of the grammar declares the flag (`everyFlag`), recording no plan (`ALWAYS`), and each kind's compilation decides when the view runs, as the slot members' shape check does.
 
-### `packages/common/src/query.ts::everyFlag`
+### `packages/common/src/query.ts::everyModifier`
 
 Every flag some kind of the grammar declares, for the check a `where` runs before its view's kinds are known.
 
@@ -274,7 +274,7 @@ The condition, run on a node a slot holds, that the node is of `kind` (an `is` l
 
 A slot's `is` in the check a `where` runs before its view's kinds are known: some kind's slot of that accessor must list the flag (`everySlotFlag`), and the check records no plan (`ALWAYS`); each kind's compilation decides when the view runs.
 
-### `packages/common/src/query.ts::everySlotFlag`
+### `packages/common/src/query.ts::everySlotModifier`
 
 Every flag some kind's slot of one accessor lists in `querySlotFlags`, for the check a `where` runs before its view's kinds are known.
 
@@ -1687,7 +1687,7 @@ Whether `seat` takes `item` as it is: a number on a count seat. The interpreter 
 
 The refusal of a structure that no form of a path builds, in the one wording both builds raise: `portable build: no <language> form of <path> builds this structure (<what it states>)`, then `; it needs <slots>`. What it states is its `$value`, its slot keys (`no slots` when it states neither) and its `$flags`. A text, which a generated build's text path takes at its root, states it as the value. The needed slots come from the presence tests passed in: for each test whose absent slots the structure leaves out, the required slots it leaves out too, so rust's construction pattern given neither list needs `fields, or arguments`. The interpreter passes the presence tests of the arms whose other tests the structure passes. The generated root raise passes every arm's, each arm with other tests only when they hold. Both leave out the slots that read empty when absent (`readsEmptyWhenAbsent`).
 
-### `packages/common/src/portable/classify.ts::RowsReader::flagHolds`
+### `packages/common/src/portable/classify.ts::RowsReader::modifierHolds`
 
 Whether a value holds the given flag.
 
@@ -1731,11 +1731,11 @@ Creates the portable runtime for a language.
 
 The text of a portable value, or undefined when the value has none.
 
-### `packages/common/src/portable/classify.ts::FlagHolder`
+### `packages/common/src/portable/classify.ts::ModifierHolder`
 
 A holder a set flag's plan steps into, as `flagHolders` reports it. `slot` is the accessor of the node's slot that holds it, `holder` is the held node, and `unclaimed` lists each of the holder's slots with the items in it whose text no set flag's `eq` test claims. For a Java class read with `abstract` set, the holder is the class's `modifiers` node, and its unclaimed items keep `public` beside the claimed `abstract`.
 
-### `packages/common/src/portable/classify.ts::RowsReader::flagHolders`
+### `packages/common/src/portable/classify.ts::RowsReader::modifierHolders`
 
 The holders a node's set flags step into, each with the items no set flag's text claims (`FlagHolder`). A kind's flags whose plan is a `child` step are found once per kind and kept; a kind with none, or whose set flags take none of them, gets the shared empty list without its node being read. Every node held in a slot those steps enter is a holder, and one of its items is claimed when a set flag stepping into that slot tests `eq` on that item's text at the holder's slot: Java's `abstract` claims the `abstract` modifier and leaves `public`. The portable reader checks the unclaimed items before it reads the node apart (`portableReader`).
 
@@ -1743,7 +1743,7 @@ The holders a node's set flags step into, each with the items no set flag's text
 
 Whether a read lands at or under a path's row: at or under the path itself (`portablePathHasFacts`), or at or under one of the row's `targets`, what the aliases the language holds at or beneath the path reach. `readsAs` asks it of a row its kinds do not decide, and `emitPortableSurface` asks it when stamping `exact`, so the guard and the stamp read an alias one way.
 
-### `packages/common/src/portable/facts.ts::readableFlags`
+### `packages/common/src/portable/facts.ts::readableModifiers`
 
 The flags a read can state on an arm's structure: those the arm builds (`builtFlags`), minus any whose step `carriesNode`. A node where one of those holds is kept whole, because its source text is part of its value. The read and the exact read types both take the set from here, so a kept node is always admitted at its seat.
 
@@ -1779,7 +1779,7 @@ What a read carries past the structure: unclaimed, a scalar or text, or a set of
 
 Why the read carries the node.
 
-### `packages/common/src/portable/read.ts::PortableCarry::flags`
+### `packages/common/src/portable/read.ts::PortableCarry::modifiers`
 
 The flags a flag carry names.
 
@@ -1807,11 +1807,11 @@ A kind id's name, or undefined, which a defect in the interior read names (`port
 
 The classifier.
 
-### `packages/common/src/portable/read.ts::PortableReadContext::flagHolds`
+### `packages/common/src/portable/read.ts::PortableReadContext::modifierHolds`
 
 Whether a value holds a flag.
 
-### `packages/common/src/portable/read.ts::PortableReadContext::flagsOf`
+### `packages/common/src/portable/read.ts::PortableReadContext::modifiersOf`
 
 The flags a kind carries.
 

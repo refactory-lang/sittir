@@ -28,7 +28,7 @@ const receiverIn = (value: unknown): Read | undefined => {
 	return undefined;
 };
 
-describe.each(STORAGES)("a receiver's & is a flag, in %s", (_storage, storage) => {
+describe.each(STORAGES)("a receiver's & is a modifier, in %s", (_storage, storage) => {
 	const engineOf = () => createEngine(rust, { api: 'strict', ...storage });
 	const reference = (is: unknown): Guard =>
 		(is as { declaration: { parameter: { receiver: { reference: Guard } } } }).declaration.parameter.receiver.reference;
@@ -47,15 +47,15 @@ describe.each(STORAGES)("a receiver's & is a flag, in %s", (_storage, storage) =
 		expect(receivers(implOf('mut self')).map(reference(runtime.is))).toEqual([false]);
 	});
 
-	it('reads the & as a flag of the receiver', async () => {
+	it('reads the & as a modifier of the receiver', async () => {
 		using engine = await engineOf();
 		const runtime = await portableRuntime(engine);
 		const read = (receiver: string): Read | undefined =>
 			receiverIn(runtime.read(runtime.engine.parse(implOf(receiver))));
-		expect(read('&self')).toMatchObject({ $flags: ['reference'] });
-		expect(read('&mut self')?.$flags).toEqual(expect.arrayContaining(['reference', 'mutable']));
-		expect(read('self')).not.toHaveProperty('$flags');
-		expect(read('mut self')).toMatchObject({ $flags: ['mutable'] });
+		expect(read('&self')).toMatchObject({ $modifiers: ['reference'] });
+		expect(read('&mut self')?.$modifiers).toEqual(expect.arrayContaining(['reference', 'mutable']));
+		expect(read('self')).not.toHaveProperty('$modifiers');
+		expect(read('mut self')).toMatchObject({ $modifiers: ['mutable'] });
 	});
 
 	it('reads and builds a receiver back with its &, and one without it without', async () => {

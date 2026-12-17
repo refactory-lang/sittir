@@ -4,7 +4,7 @@ import { nodeAddressOf, treeOf } from '@sittir/common/utils';
 import type { QueryPlan } from '@sittir/types';
 import python from '../src/index.ts';
 import { hooks } from '../src/api.ts';
-import { queryFlags } from '../src/portable/index.ts';
+import { queryModifiers } from '../src/portable/index.ts';
 import { TSKindId } from '../src/types.ts';
 import { querySlots } from '../src/utils.ts';
 
@@ -54,7 +54,7 @@ describe('c.is(\'trailingComma\') on a bare tuple in a where condition', () => {
 		selects(source, [...lists()], [...lists().where((c) => c.is('trailingComma'))], [...lists().where((c) => c.is('trailingComma').not())], trailing);
 	});
 
-	it('pushes the flag\'s plan down with the kind', () => {
+	it('pushes the modifier\'s plan down with the kind', () => {
 		const { root: data, tree: native } = py.diagnostics.parseAndRead('x = 1, 2,\ny = 3, 4\n');
 		const steps: { kinds?: readonly number[]; plan?: unknown }[] = [];
 		const query = (native as { query?: { descendants(step: { kinds?: readonly number[]; plan?: unknown }): unknown } }).query!;
@@ -64,7 +64,7 @@ describe('c.is(\'trailingComma\') on a bare tuple in a where condition', () => {
 			return walk(step);
 		};
 		expect([...hooks.wrap(data, native).$query().$descendants.ofType(py.kinds.ExpressionList).where((c) => c.is('trailingComma'))]).toHaveLength(1);
-		expect(steps).toContainEqual(expect.objectContaining({ kinds: [TSKindId.ExpressionList], plan: queryFlags[TSKindId.ExpressionList]!['trailingComma'] }));
+		expect(steps).toContainEqual(expect.objectContaining({ kinds: [TSKindId.ExpressionList], plan: queryModifiers[TSKindId.ExpressionList]!['trailingComma'] }));
 	});
 });
 

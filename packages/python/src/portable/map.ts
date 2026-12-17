@@ -19101,7 +19101,7 @@ export interface PythonMap extends V.GrammarMap {
 		T.BoundByKindId,
 		T.ParsedByKindId
 	>;
-	readonly flags: {
+	readonly modifiers: {
 		readonly 'argument.named': never;
 		readonly 'clause.case.match': never;
 		readonly 'clause.catch': 'group';

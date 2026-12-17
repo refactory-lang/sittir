@@ -653,7 +653,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method: flag privateName spells text, a delimiter of a list in a slot or an unset preset"
+    "message": "declaration.member.method: modifier privateName spells text, a delimiter of a list in a slot or an unset preset"
   },
   {
     "scope": "grammar",
@@ -861,7 +861,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.member: flag privateName spells text, a delimiter of a list in a slot or an unset preset"
+    "message": "expression.member: modifier privateName spells text, a delimiter of a list in a slot or an unset preset"
   },
   {
     "scope": "grammar",
@@ -989,7 +989,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "statement.print: flag suppressNewline spells text, a delimiter of a list in a slot or an unset preset"
+    "message": "statement.print: modifier suppressNewline spells text, a delimiter of a list in a slot or an unset preset"
   },
   {
     "scope": "grammar",

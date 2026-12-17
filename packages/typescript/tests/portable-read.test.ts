@@ -52,9 +52,9 @@ describe('the portable read', () => {
 		expect(roundTrip('try {} catch (e: unknown) {}')).toBe('try {} catch (e: unknown) {}\n');
 	});
 
-	it('reads a static readonly field as a value with both flags, each set through the slot that holds its token, and builds it back', () => {
+	it('reads a static readonly field as a value with both modifiers, each set through the slot that holds its token, and builds it back', () => {
 		const field = (firstOf('class C { static readonly x = 1; }') as { readonly members: readonly unknown[] }).members[0];
-		expect(field).toEqual({ $path: 'declaration.member.field', $flags: ['static', 'readonly'], attributes: [], name: 'x', value: { $path: 'literal.number.integer', $value: 1 } });
+		expect(field).toEqual({ $path: 'declaration.member.field', $modifiers: ['static', 'readonly'], attributes: [], name: 'x', value: { $path: 'literal.number.integer', $value: 1 } });
 		expect(roundTrip('class C { static readonly x = 1; }')).toBe('class C {\n  static readonly x = 1;\n}\n');
 	});
 
@@ -221,14 +221,14 @@ describe('the portable read', () => {
 		}
 	});
 
-	it('keeps a private name whole where no flag of its holder writes its #, and reads it as the flag where one does', () => {
+	it('keeps a private name whole where no modifier of its holder writes its #, and reads it as the modifier where one does', () => {
 		for (const source of ['class C {\n  #x = 1;\n  f(o) {\n    return #x in o;\n  }\n}\n', 'class C {\n  #x = 1;\n  f() {\n    let y: typeof this.#x;\n  }\n}\n']) {
 			const carried: unknown[] = [];
 			runtime.read(runtime.engine.parse(source), (_, carry) => carried.push(carry));
 			expect(carried, source).toEqual([{ reason: 'unclaimed' }]);
 			expect(roundTrip(source)).toBe(source);
 		}
-		expect(firstOf('let y = this.#x;')).toMatchObject({ declarators: [{ value: { $path: 'expression.member', $flags: ['privateName'], object: 'this', property: 'x' } }] });
+		expect(firstOf('let y = this.#x;')).toMatchObject({ declarators: [{ value: { $path: 'expression.member', $modifiers: ['privateName'], object: 'this', property: 'x' } }] });
 		expect(roundTrip('let y = this.#x;')).toBe('let y = this.#x;\n');
 	});
 

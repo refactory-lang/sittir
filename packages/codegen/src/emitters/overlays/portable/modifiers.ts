@@ -1,4 +1,4 @@
-import type { PortableCondition, QueryPlan, QuerySubject, SlotFlagRefusal, SlotFlagTest, SlotSubject } from '@sittir/types';
+import type { PortableCondition, QueryPlan, QuerySubject, SlotModifierRefusal, SlotModifierTest, SlotSubject } from '@sittir/types';
 import { emitShapeFailure } from '../../../compiler/diagnostics/emit-diagnostics.ts';
 import { WILDCARD } from '../../../bindings/facts.ts';
 import { capturedKinds, type SlotRoute } from '../../../bindings/routes.ts';
@@ -6,16 +6,16 @@ import { type SlotStep } from '@sittir/model/node-model-portable';
 import { storageNodeOf, type AssembledNode, type AssembledNonterminal } from '../../../compiler/model/node-map.ts';
 import { keywordTestOf, loweredPlan, type PresenceKeywordOf, type SlotSubjectOf } from './read-tests.ts';
 
-export interface ClaimFlag {
-	readonly flag: string;
+export interface ClaimModifier {
+	readonly modifier: string;
 	readonly test: readonly PortableCondition[];
 	readonly placed: boolean;
 }
 
-export interface FlagPlansInput {
+export interface ModifierPlansInput {
 	readonly kind: string;
 	readonly slots: readonly SlotRoute[];
-	readonly claimFlags: readonly ClaimFlag[];
+	readonly claimModifiers: readonly ClaimModifier[];
 	readonly subjectOf: SlotSubjectOf;
 	readonly presenceOf: PresenceKeywordOf;
 	readonly typesOf: (kind: string) => readonly number[];
@@ -42,10 +42,10 @@ const isNative = (plan: QueryPlan<QuerySubject>): plan is QueryPlan => {
 	}
 };
 
-export function flagPlansOf(input: FlagPlansInput): Map<string, QueryPlan | null> {
+export function modifierPlansOf(input: ModifierPlansInput): Map<string, QueryPlan | null> {
 	const { kind, subjectOf, presenceOf, typesOf } = input;
 	const refuse = (flag: string, why: string): never => {
-		throw emitShapeFailure({ code: 'portable-flag-untestable', ownerKind: kind, message: `cannot test ${kind}'s flag ${flag}: ${why}`, details: { flag, why } });
+		throw emitShapeFailure({ code: 'portable-modifier-untestable', ownerKind: kind, message: `cannot test ${kind}'s modifier ${flag}: ${why}`, details: { modifier: flag, why } });
 	};
 	const subjectAt = (flag: string, step: SlotStep): SlotSubject => subjectOf(step.owner, step.slot) ?? refuse(flag, `no number for ${step.owner}'s slot ${step.slot}`);
 	const leafOf = (route: SlotRoute, last: SlotStep): QueryPlan => {
@@ -88,9 +88,9 @@ export function flagPlansOf(input: FlagPlansInput): Map<string, QueryPlan | null
 		const known = alternatives.get(flag) ?? alternatives.set(flag, []).get(flag)!;
 		if (!known.some((other) => JSON.stringify(other) === JSON.stringify(plan))) known.push(plan);
 	};
-	for (const route of input.slots) if (route.flag === true) add(route.name, planOf(route));
+	for (const route of input.slots) if (route.modifier === true) add(route.name, planOf(route));
 	const contextual = new Set<string>();
-	for (const { flag, test, placed } of input.claimFlags) {
+	for (const { modifier: flag, test, placed } of input.claimModifiers) {
 		const lowered = test.map(conditionPlan);
 		if (placed || test.some((condition) => condition.up > 0)) contextual.add(flag);
 		else if (!lowered.every(isNative)) refuse(flag, 'its claim compares the node\'s own text, which only a kind with fixed text decides');
@@ -105,9 +105,9 @@ export function flagPlansOf(input: FlagPlansInput): Map<string, QueryPlan | null
 	return plans;
 }
 
-export type SlotFlag = SlotFlagTest | SlotFlagRefusal;
+export type SlotModifier = SlotModifierTest | SlotModifierRefusal;
 
-export interface SlotFlagsInput {
+export interface SlotModifiersInput {
 	readonly nodes: Iterable<AssembledNode>;
 	readonly kindsOf: (slot: AssembledNonterminal) => readonly string[];
 	readonly plans: ReadonlyMap<string, ReadonlyMap<string, QueryPlan | null>>;
@@ -117,19 +117,19 @@ export interface SlotFlagsInput {
 
 const isAlways = (plan: QueryPlan): boolean => plan.op === 'and' && plan.of.length === 0;
 
-export interface SlotFlagsRow {
+export interface SlotModifiersRow {
 	readonly node: AssembledNode;
-	readonly slots: ReadonlyMap<string, ReadonlyMap<string, SlotFlag>>;
+	readonly slots: ReadonlyMap<string, ReadonlyMap<string, SlotModifier>>;
 }
 
-export function slotFlagsOf({ nodes, kindsOf, plans, typeOf, typesOf }: SlotFlagsInput): Map<number, SlotFlagsRow> {
-	const rows = new Map<number, SlotFlagsRow>();
+export function slotModifiersOf({ nodes, kindsOf, plans, typeOf, typesOf }: SlotModifiersInput): Map<number, SlotModifiersRow> {
+	const rows = new Map<number, SlotModifiersRow>();
 	for (const node of nodes) {
 		const storage = storageNodeOf(node);
 		if (node.kindId === undefined || storage.slots.length === 0) continue;
-		const slots = new Map<string, Map<string, SlotFlag>>();
+		const slots = new Map<string, Map<string, SlotModifier>>();
 		for (const slot of storage.slots) {
-			const flags = new Map<string, SlotFlagRefusal | { readonly types: Set<number>; readonly kinds: Set<number> }>();
+			const flags = new Map<string, SlotModifierRefusal | { readonly types: Set<number>; readonly kinds: Set<number> }>();
 			for (const kind of kindsOf(slot)) {
 				for (const [flag, plan] of plans.get(kind) ?? []) {
 					const held = flags.get(flag) ?? { types: new Set<number>(), kinds: new Set<number>() };
@@ -145,13 +145,13 @@ export function slotFlagsOf({ nodes, kindsOf, plans, typeOf, typesOf }: SlotFlag
 				}
 			}
 			const sorted = (ids: Set<number>): readonly number[] => [...ids].sort((a, b) => a - b);
-			const tests = [...flags].map(([flag, held]): [string, SlotFlag] => [flag, 'kind' in held ? held : { types: sorted(held.types), kinds: sorted(held.kinds) }]);
+			const tests = [...flags].map(([flag, held]): [string, SlotModifier] => [flag, 'kind' in held ? held : { types: sorted(held.types), kinds: sorted(held.kinds) }]);
 			if (tests.length > 0) slots.set(slot.propertyName, new Map(tests.sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))));
 		}
 		if (slots.size === 0) continue;
 		const claimed = rows.get(node.kindId);
 		if (claimed !== undefined && JSON.stringify([...claimed.slots].map(([k, v]) => [k, [...v]])) !== JSON.stringify([...slots].map(([k, v]) => [k, [...v]])))
-			throw new Error(`portable: kind id ${node.kindId} ('${node.kind}') has two slot flag tables`);
+			throw new Error(`portable: kind id ${node.kindId} ('${node.kind}') has two slot modifier tables`);
 		rows.set(node.kindId, { node, slots });
 	}
 	return new Map([...rows].sort(([a], [b]) => a - b));

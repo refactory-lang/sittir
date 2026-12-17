@@ -34053,7 +34053,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 		T.BoundByKindId,
 		T.ParsedByKindId
 	>;
-	readonly flags: {
+	readonly modifiers: {
 		readonly attribute: never;
 		readonly 'clause.case.label.default': never;
 		readonly 'clause.case.switch': never;

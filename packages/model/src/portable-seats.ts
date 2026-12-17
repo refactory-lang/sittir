@@ -1,12 +1,12 @@
-export const setsOn = (container: { readonly sets?: { readonly elements?: readonly number[]; readonly flags: readonly string[] } }, kind: number): readonly string[] =>
-	container.sets === undefined || (container.sets.elements !== undefined && !container.sets.elements.includes(kind)) ? [] : container.sets.flags;
+export const setsOn = (container: { readonly sets?: { readonly elements?: readonly number[]; readonly modifiers: readonly string[] } }, kind: number): readonly string[] =>
+	container.sets === undefined || (container.sets.elements !== undefined && !container.sets.elements.includes(kind)) ? [] : container.sets.modifiers;
 
 export const readsWhole = (seat: { readonly within?: readonly { readonly kind?: number; readonly through?: readonly string[] }[] }, reads: readonly number[]): boolean => {
 	const outer = seat.within?.[0];
 	return outer !== undefined && (outer.kind === undefined || outer.through !== undefined || reads.includes(outer.kind));
 };
 
-export const flagContainersOf = <C extends Parameters<typeof setsOn>[0] & { readonly builder?: string; readonly mounted?: unknown; readonly flatten?: boolean }>(
+export const modifierContainersOf = <C extends Parameters<typeof setsOn>[0] & { readonly builder?: string; readonly mounted?: unknown; readonly flatten?: boolean }>(
 	seats: Iterable<{ readonly kinds: readonly number[]; readonly within?: readonly C[] }>,
 	kind: number
 ): readonly (readonly C[])[] => {

@@ -1,4 +1,4 @@
-import type { QueryFlags, QueryPlan, QuerySlots, QuerySubject, SlotSubject } from './query.ts';
+import type { QueryModifiers, QueryPlan, QuerySlots, QuerySubject, SlotSubject } from './query.ts';
 import type { StepAnchor } from './portable-build.ts';
 
 export type * from './portable-build.ts';
@@ -54,13 +54,13 @@ export interface PortableTable {
  * A fact a node's container spells beside it, with one item of its `items` slot (a decorator beside the definition it decorates). It holds
  * on the first item `test` holds on where, when `same` is set, the item's text at `same.item` equals the node's text at `same.node`, and,
  * when `own` is set, `own` holds on the node itself (python's getter takes a lone `self`). A holding fact reads the node as `path`, or
- * sets `flag`; the read leaves its item out of the container's `slot` and records where it sat under `name` in `$at`, with the text of
+ * sets `modifier`; the read leaves its item out of the container's `slot` and records where it sat under `name` in `$at`, with the text of
  * the item's `spelled` slot as its spelling.
  */
 export interface PortableFact {
 	readonly name: string;
 	readonly path?: string;
-	readonly flag?: string;
+	readonly modifier?: string;
 	readonly container: number;
 	readonly slot: string;
 	readonly items: SlotSubject;
@@ -70,11 +70,11 @@ export interface PortableFact {
 	readonly same?: { readonly item: readonly PortableStep[]; readonly node: readonly PortableStep[] };
 }
 
-/** What a bound grammar's engine reads portable classifications from: its {@link PortableTable}, the slots its conditions name, and each kind's flag plans. */
+/** What a bound grammar's engine reads portable classifications from: its {@link PortableTable}, the slots its conditions name, and each kind's modifier plans. */
 export interface PortableRows {
 	readonly table: PortableTable;
 	readonly querySlots: QuerySlots;
-	readonly flags: QueryFlags;
+	readonly modifiers: QueryModifiers;
 }
 
 /**

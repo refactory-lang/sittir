@@ -88911,9 +88911,9 @@ const clause_comprehension_for$248 = (
 				'clause.comprehension.for.iterables',
 				(input.iterables ?? []).map(clause_comprehension_for$248_iterables)
 			),
-			async: (input.$flags ?? []).includes('async')
+			async: (input.$modifiers ?? []).includes('async')
 		},
-		{ trailingComma: (input.$flags ?? []).includes('trailingComma') ? 6 : undefined }
+		{ trailingComma: (input.$modifiers ?? []).includes('trailingComma') ? 6 : undefined }
 	);
 };
 const clause_comprehension_if$249 = (
@@ -89013,7 +89013,7 @@ const declaration_function$170 = (
 							...(input.statements ?? []).map(declaration_function$170_statements$item)
 						)
 					),
-		async: (input.$flags ?? []).includes('async')
+		async: (input.$modifiers ?? []).includes('async')
 	});
 };
 const declaration_member_constructor$319 = (
@@ -89074,7 +89074,7 @@ const declaration_member_constructor$319 = (
 							...(input.statements ?? []).map(declaration_member_constructor$319_statements$item)
 						)
 					),
-		async: (input.$flags ?? []).includes('async')
+		async: (input.$modifiers ?? []).includes('async')
 	});
 };
 const declaration_member_property_getter$363 = (
@@ -89082,7 +89082,7 @@ const declaration_member_property_getter$363 = (
 ): ReturnType<typeof b.methodDeclaration> => {
 	const unroutedSlot = unroutedIn(input, ['decorators', 'doc', 'name', 'statements', 'type', 'typeParameters']);
 	if (unroutedSlot !== undefined) return unrouted('declaration.member.property.getter', unroutedSlot);
-	if (input.$at?.override !== undefined && !(input.$flags ?? []).includes('override'))
+	if (input.$at?.override !== undefined && !(input.$modifiers ?? []).includes('override'))
 		return unset('declaration.member.property.getter', 'override');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
@@ -89117,7 +89117,7 @@ const declaration_member_property_getter$363 = (
 						)
 					),
 		parameters: b.parameters(b.parametersElements(b.identifier('self'))),
-		async: (input.$flags ?? []).includes('async')
+		async: (input.$modifiers ?? []).includes('async')
 	});
 };
 const declaration_member_property_setter$363 = (
@@ -89133,7 +89133,7 @@ const declaration_member_property_setter$363 = (
 		'typeParameters'
 	]);
 	if (unroutedSlot !== undefined) return unrouted('declaration.member.property.setter', unroutedSlot);
-	if (input.$at?.override !== undefined && !(input.$flags ?? []).includes('override'))
+	if (input.$at?.override !== undefined && !(input.$modifiers ?? []).includes('override'))
 		return unset('declaration.member.property.setter', 'override');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
@@ -89179,7 +89179,7 @@ const declaration_member_property_setter$363 = (
 							...(input.statements ?? []).map(declaration_member_property_setter$363_statements$item)
 						)
 					),
-		async: (input.$flags ?? []).includes('async')
+		async: (input.$modifiers ?? []).includes('async')
 	});
 };
 const declaration_parameter$203 = (
@@ -89911,7 +89911,7 @@ const expression_collection_tuple_bare$186 = (
 ): ReturnType<typeof b.expressionList> => {
 	const unroutedSlot = unroutedIn(input, ['elements']);
 	if (unroutedSlot !== undefined) return unrouted('expression.collection.tuple.bare', unroutedSlot);
-	return ((input.$flags ?? []).includes('trailingComma') ? 2 : 0) === 0
+	return ((input.$modifiers ?? []).includes('trailingComma') ? 2 : 0) === 0
 		? b.expressionList(
 				...nonEmpty(
 					'expression.collection.tuple.bare.elements',
@@ -89919,7 +89919,7 @@ const expression_collection_tuple_bare$186 = (
 				)
 			)
 		: b.expressionList(
-				{ delimiter: (input.$flags ?? []).includes('trailingComma') ? 2 : 0 },
+				{ delimiter: (input.$modifiers ?? []).includes('trailingComma') ? 2 : 0 },
 				...nonEmpty(
 					'expression.collection.tuple.bare.elements',
 					(input.elements ?? []).map(expression_collection_tuple_bare$186_elements)
@@ -90009,7 +90009,7 @@ const expression_interpolation$254 = (
 				: expression_interpolation$254_expression(input.expression),
 		conversion: input.conversion === undefined ? undefined : expression_interpolation$254_conversion(input.conversion),
 		formatSpec: input.formatSpec === undefined ? undefined : expression_interpolation$254_formatSpec(input.formatSpec),
-		debug: (input.$flags ?? []).includes('debug')
+		debug: (input.$modifiers ?? []).includes('debug')
 	});
 };
 const expression_interpolation$362 = (
@@ -90024,7 +90024,7 @@ const expression_interpolation$362 = (
 				: expression_interpolation$362_expression(input.expression),
 		conversion: input.conversion === undefined ? undefined : expression_interpolation$362_conversion(input.conversion),
 		formatSpec: input.formatSpec === undefined ? undefined : expression_interpolation$362_formatSpec(input.formatSpec),
-		debug: (input.$flags ?? []).includes('debug')
+		debug: (input.$modifiers ?? []).includes('debug')
 	});
 };
 const expression_interpolation_conversion$66 = (
@@ -90488,7 +90488,7 @@ const pattern_complex_add$196 = (
 		real: pattern_complex_add$196_real(input.real),
 		imaginary: pattern_complex_add$196_imaginary(input.imaginary),
 		operator: 48,
-		negative: (input.$flags ?? []).includes('negative')
+		negative: (input.$modifiers ?? []).includes('negative')
 	});
 };
 const pattern_complex_subtract$196 = (
@@ -90500,7 +90500,7 @@ const pattern_complex_subtract$196 = (
 		real: pattern_complex_subtract$196_real(input.real),
 		imaginary: pattern_complex_subtract$196_imaginary(input.imaginary),
 		operator: 49,
-		negative: (input.$flags ?? []).includes('negative')
+		negative: (input.$modifiers ?? []).includes('negative')
 	});
 };
 const pattern_list$202 = (input: PathInput<PythonMap, 'pattern.list', 'list'>): ReturnType<typeof b.listPattern> => {
@@ -90637,12 +90637,12 @@ const pattern_tuple_bare$222 = (
 ): SupertypeSurface<PatternList, BoundByKindId> => {
 	const unroutedSlot = unroutedIn(input, ['elements']);
 	if (unroutedSlot !== undefined) return unrouted('pattern.tuple.bare', unroutedSlot);
-	return ((input.$flags ?? []).includes('trailingComma') ? 2 : 0) === 0
+	return ((input.$modifiers ?? []).includes('trailingComma') ? 2 : 0) === 0
 		? b.bareTuplePattern(
 				...nonEmpty('pattern.tuple.bare.elements', (input.elements ?? []).map(pattern_tuple_bare$222_elements))
 			)
 		: b.bareTuplePattern(
-				{ delimiter: (input.$flags ?? []).includes('trailingComma') ? 2 : 0 },
+				{ delimiter: (input.$modifiers ?? []).includes('trailingComma') ? 2 : 0 },
 				...nonEmpty('pattern.tuple.bare.elements', (input.elements ?? []).map(pattern_tuple_bare$222_elements))
 			);
 };
@@ -90651,12 +90651,12 @@ const pattern_tuple_bare$281 = (
 ): SupertypeSurface<CasePatternList, BoundByKindId> => {
 	const unroutedSlot = unroutedIn(input, ['elements']);
 	if (unroutedSlot !== undefined) return unrouted('pattern.tuple.bare', unroutedSlot);
-	return ((input.$flags ?? []).includes('trailingComma') ? 2 : 0) === 0
+	return ((input.$modifiers ?? []).includes('trailingComma') ? 2 : 0) === 0
 		? b.bareTuplePattern(
 				...nonEmpty('pattern.tuple.bare.elements', (input.elements ?? []).map(pattern_tuple_bare$281_elements))
 			)
 		: b.bareTuplePattern(
-				{ delimiter: (input.$flags ?? []).includes('trailingComma') ? 2 : 0 },
+				{ delimiter: (input.$modifiers ?? []).includes('trailingComma') ? 2 : 0 },
 				...nonEmpty('pattern.tuple.bare.elements', (input.elements ?? []).map(pattern_tuple_bare$281_elements))
 			);
 };
@@ -90873,7 +90873,7 @@ const statement_loop_for_each$162 = (
 							)
 						)
 					),
-		async: (input.$flags ?? []).includes('async')
+		async: (input.$modifiers ?? []).includes('async')
 	});
 };
 const statement_loop_while$163 = (
@@ -90954,7 +90954,7 @@ const statement_resource$167 = (
 							...statements$rest.map(statement_resource$167_statements$item)
 						)
 					),
-		async: (input.$flags ?? []).includes('async')
+		async: (input.$modifiers ?? []).includes('async')
 	});
 };
 const statement_return$150 = (
@@ -91102,7 +91102,7 @@ const declaration_member_property_getter = (input: PathInput<PythonMap, 'declara
 									: noSpelling('declaration.member.property.getter.getter', input.$at?.getter?.spelling)
 						)
 					},
-					...((input.$flags ?? []).includes('override')
+					...((input.$modifiers ?? []).includes('override')
 						? [
 								{
 									index: input.$at?.override?.index,
@@ -91151,7 +91151,7 @@ const declaration_member_property_setter = (input: PathInput<PythonMap, 'declara
 									: noSpelling('declaration.member.property.setter.setter', input.$at?.setter?.spelling)
 						)
 					},
-					...((input.$flags ?? []).includes('override')
+					...((input.$modifiers ?? []).includes('override')
 						? [
 								{
 									index: input.$at?.override?.index,

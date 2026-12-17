@@ -130,7 +130,7 @@ function flagNames(type: AliasType | undefined, source: Source): string[] {
 	const { K } = source;
 	if (isNode(type) && type.$type === K.UnionType) return [...flagNames(type.left(), source), ...flagNames(type.right(), source)];
 	const name = stringIndex(type, source);
-	if (name === undefined) throw new Error(`vocabulary: ${FLAGGED} names its flags as a union of string literals`);
+	if (name === undefined) throw new Error(`vocabulary: ${FLAGGED} names its modifiers as a union of string literals`);
 	return [name];
 }
 
@@ -167,7 +167,7 @@ function declareText(declaration: TypeAliasDeclaration.Parsed, scope: readonly s
 		refines: undefined,
 		heritage: [],
 		restated: [],
-		slots: flags.map((name) => ({ name, optional: true, type: FLAG, flag: true, references: [], literals: [] })),
+		slots: flags.map((name) => ({ name, optional: true, type: FLAG, modifier: true, references: [], literals: [] })),
 		text: true
 	});
 }
@@ -190,7 +190,7 @@ function declare(declaration: InterfaceDeclaration.Parsed, scope: readonly strin
 			optional: member.optional(),
 			type: annotation === undefined ? 'any' : text(annotation),
 			...arityOf(annotation, source),
-			flag: isNode(annotation) && annotation.$type === K.Identifier && text(annotation) === FLAG,
+			modifier: isNode(annotation) && annotation.$type === K.Identifier && text(annotation) === FLAG,
 			references: typed === undefined ? [] : references(typed, source),
 			...(typed !== undefined && slotted(typed, source) ? { slotted: true as const } : {}),
 			literals: annotation === undefined ? [] : (stringLiterals(annotation, source) ?? []),

@@ -7,8 +7,8 @@ import { TSKindId as PyKindId } from '../src/kinds.ts';
 type Expect<X extends true> = X;
 type Getter = V.BuildInput<PythonMap, 'declaration.member.property.getter'>;
 
-export type GetterFlagsAdmitAsync = Expect<'async' extends NonNullable<Getter['$flags']>[number] ? true : false>;
-export type GetterFlagsAdmitOverride = Expect<'override' extends NonNullable<Getter['$flags']>[number] ? true : false>;
+export type GetterFlagsAdmitAsync = Expect<'async' extends NonNullable<Getter['$modifiers']>[number] ? true : false>;
+export type GetterFlagsAdmitOverride = Expect<'override' extends NonNullable<Getter['$modifiers']>[number] ? true : false>;
 export type GetterTakesNoParameters = Expect<'parameters' extends keyof Getter ? false : true>;
 
 declare const statement: T.ImportStatement.Bound;

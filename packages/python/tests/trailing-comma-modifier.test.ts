@@ -11,7 +11,7 @@ const STORAGES: readonly (readonly [string, NodeStorageOptions])[] = [
 	['object storage', { nodeStorage: 'object' }]
 ];
 
-describe.each(STORAGES)("a for clause's trailing comma is a flag, in %s", (_storage, storage) => {
+describe.each(STORAGES)("a for clause's trailing comma is a modifier, in %s", (_storage, storage) => {
 	const runtimeOf = async () => portableRuntime(await createEngine(python, { api: 'strict', ...storage }));
 	const trailingComma = (is: unknown): Guard => (is as { clause: { comprehension: { for: { trailing_comma: Guard } } } }).clause.comprehension.for.trailing_comma;
 
@@ -32,20 +32,20 @@ describe.each(STORAGES)("a for clause's trailing comma is a flag, in %s", (_stor
 		expect(trailingComma(runtime.is)(clause())).toBe(false);
 	});
 
-	it('builds a clause from a portable value, the comma written by its flag and left to the blank default without it', async () => {
+	it('builds a clause from a portable value, the comma written by its modifier and left to the blank default without it', async () => {
 		const runtime = await runtimeOf();
 		const list = (clause: object): string =>
 			String(runtime.engine.render(runtime.build({ $path: 'expression.comprehension.list', body: 'x', clauses: [clause] } as never) as never));
 		const clause = { $path: 'clause.comprehension.for', target: 'x', iterables: ['a', 'b'] };
-		expect(list({ ...clause, $flags: ['trailingComma'] })).toBe('[x for x in a, b,]');
-		expect(list({ ...clause, $flags: [] })).toBe('[x for x in a, b]');
+		expect(list({ ...clause, $modifiers: ['trailingComma'] })).toBe('[x for x in a, b,]');
+		expect(list({ ...clause, $modifiers: [] })).toBe('[x for x in a, b]');
 		expect(list(clause)).toBe('[x for x in a, b]');
 	});
 
-	it('reads the comma as a flag of a plain portable value, not a node carried whole', async () => {
+	it('reads the comma as a modifier of a plain portable value, not a node carried whole', async () => {
 		const runtime = await runtimeOf();
 		const read = runtime.read(runtime.engine.parse('[x for x in a, b,]\n')) as { statements: [{ clauses: unknown[] }] };
-		expect(read.statements[0].clauses).toEqual([{ $path: 'clause.comprehension.for', $flags: ['trailingComma'], target: 'x', iterables: ['a', 'b'] }]);
+		expect(read.statements[0].clauses).toEqual([{ $path: 'clause.comprehension.for', $modifiers: ['trailingComma'], target: 'x', iterables: ['a', 'b'] }]);
 	});
 
 	it('reads and builds a clause back with its comma, and one without it without', async () => {

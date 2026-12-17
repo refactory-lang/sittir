@@ -11,8 +11,8 @@ import type {
 	PortableSpelledFact
 } from '../../../../types/src/portable-build.ts';
 import { PinnedGap, Unfit, codeKit, pinnedGapsOf, regexOf, type B, type Built, type Expression, type Primary, type Argument, type Operand, type Statement, type Consequence, type TypeNode } from './code.ts';
-import { flagFormOf } from '@sittir/model/portable-forms';
-import { buildsOnlyItem, flagContainersOf, readsWhole, setsOn } from '@sittir/model/portable-seats';
+import { modifierFormOf } from '@sittir/model/portable-forms';
+import { buildsOnlyItem, modifierContainersOf, readsWhole, setsOn } from '@sittir/model/portable-seats';
 import type { PortableEmitDiagnostic, PortableEmitInput, PortableEmitSlot, PortableOwnTextClaim } from '../inputs/portable-build.ts';
 import type { EmitBuilt } from './index.ts';
 
@@ -125,7 +125,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 	const missingHelper = constant('missing', arrow('owner', 'string', block(raise(binary(id('owner'), '+', str(' is required')))), 'never'));
 	const unlistedHelper = constant('unlisted', arrow('owner', 'string', block(raise(binary(id('owner'), '+', str(' holds one value, not a list')))), 'never'));
 	const unroutedHelper = constant('unrouted', arrow('owner', 'string', block(raise(binary(binary(id('owner'), '+', str(' has no slot ')), '+', id('slot')))), 'never', [['slot', 'string']]));
-	const unflaggedHelper = constant('unflagged', arrow('owner', 'string', block(raise(binary(binary(id('owner'), '+', str(' builds no flag ')), '+', id('flag')))), 'never', [['flag', 'string']]));
+	const unflaggedHelper = constant('unflagged', arrow('owner', 'string', block(raise(binary(binary(id('owner'), '+', str(' builds no modifier ')), '+', id('flag')))), 'never', [['flag', 'string']]));
 	const unbranchedHelper = constant(
 		'unbranched',
 		arrow('owner', 'string', block(raise(binary(binary(binary(binary(id('owner'), '+', str(': ')), '+', id('slot')), '+', str(' needs ')), '+', id('needed')))), 'never', [
@@ -154,15 +154,15 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 	const withoutFlagsHelper = constant(
 		'withoutFlags',
 		t.arrowFunction.callSignature({
-			typeParameters: t.typeParameters(t.typeParametersElements(t.typeParameter({ name: 'T', constraint: t.constraint(shaped('$flags', t.readonlyType(t.arrayType('string')), true)) }))),
+			typeParameters: t.typeParameters(t.typeParametersElements(t.typeParameter({ name: 'T', constraint: t.constraint(shaped('$modifiers', t.readonlyType(t.arrayType('string')), true)) }))),
 			parameters: t.formalParameters(t.formalParametersElements(t.requiredParameter({ name: 'value', type: t.typeAnnotation('T') }), t.requiredParameter({ name: 'flags', type: t.typeAnnotation(typeRef('ReadonlyArray', 'string')) }))),
 			returnType: t.typeAnnotation('T'),
 			body: paren(
 				t.object(
 					t.spreadElement(id('value')),
 					t.pair({
-						key: '$flags',
-						value: call(dot(listOf(dot(id('value'), '$flags')), 'filter'), lambda(t.unaryExpression({ operator: '!', argument: call(dot(id('flags'), 'includes'), id('flag')) }), 'flag'))
+						key: '$modifiers',
+						value: call(dot(listOf(dot(id('value'), '$modifiers')), 'filter'), lambda(t.unaryExpression({ operator: '!', argument: call(dot(id('flags'), 'includes'), id('flag')) }), 'flag'))
 					})
 				)
 			)
@@ -276,7 +276,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		if (container.flatten === true) fail(`a flattened container at ${container.key}`);
 	};
 	const checkSeat = (seat: PortableSeat): void => {
-		if (seat.contents !== undefined) fail(`a seat at ${seat.at[1]} with flag-built contents`);
+		if (seat.contents !== undefined) fail(`a seat at ${seat.at[1]} with modifier-built contents`);
 		if (seat.final === true) fail(`a seat at ${seat.at[1]} holding a list's last element`);
 		for (const container of seat.within ?? []) checkContainer(container);
 	};
@@ -387,7 +387,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		if ('absent' in test)
 			return and([...stated(neededOf(path, test)).map((name) => binary(statedValue(path, value, name, structure), '!==', id('undefined'))), ...stated(test.absent).map((name) => binary(statedValue(path, value, name, structure), '===', id('undefined')))]);
 		if ('empty' in test) return and(stated(test.empty).map((name) => binary(dot(listOf(dot(value, name)), 'length'), '===', num(0))));
-		if ('flag' in test) return test.set ? flagged(value, test.flag) : t.unaryExpression({ operator: '!', argument: flagged(value, test.flag) });
+		if ('modifier' in test) return test.set ? flagged(value, test.modifier) : t.unaryExpression({ operator: '!', argument: flagged(value, test.modifier) });
 		if ('text' in test) return statesText(path, structure) ? binary(statedValue(path, value, '$value', structure), '===', str(test.text)) : fail(`${path} picks its arms by a text its input does not state`);
 		if ('literal' in test) return call(id(uses('literalValueIs')), dot(value, '$value'), typeof test.literal === 'number' ? num(test.literal) : test.literal ? t.true : t.false);
 		if ('spelled' in test) return call(id(uses('spelledValueIs')), statedValue(path, value, test.spelled, structure), str(test.value), test.list === true ? t.true : t.false);
@@ -454,7 +454,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		return [...chains.values()];
 	};
 	const rootChainsOf = (arm: PortableBuildArm): readonly (readonly PortableContainer[])[] =>
-		[...new Map([...factChainOf(arm), ...flagContainersOf(tableSeats, arm.kind)].map((chain) => [JSON.stringify(chain), chain])).values()];
+		[...new Map([...factChainOf(arm), ...modifierContainersOf(tableSeats, arm.kind)].map((chain) => [JSON.stringify(chain), chain])).values()];
 
 	const spelledLiteral = (value: unknown, holes: ReadonlyMap<string, Expression>, keys: readonly string[]): Expression => {
 		const hole = holes.get(keys.join('.'));
@@ -501,7 +501,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 			['index', placeOf(value, fact.name, 'index')],
 			['item', call(id(built), spelledItemOf(owner, fact, value))]
 		]);
-		return fact.flag === undefined ? entry : t.spreadElement(paren(ternary(flagged(value, fact.flag), t.array(entry), t.array())));
+		return fact.modifier === undefined ? entry : t.spreadElement(paren(ternary(flagged(value, fact.modifier), t.array(entry), t.array())));
 	};
 	const nonEmptyOf = (owner: string, route: PortableSlotRoute, items: Expression): Expression => call(id(uses('nonEmpty')), str(`${owner}.${route.name}`), items);
 	const ownedEntries = (container: PortableContainer, { owner, arm, value }: Held): (readonly [string, Expression])[] =>
@@ -519,17 +519,17 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 	const fillsWithout = (seat: PortableSeat, skip: number): boolean => !(seat.within ?? []).slice(skip).some((container) => (container.slots ?? []).some((route) => route.nonEmpty === true));
 	const or = (parts: readonly Operand[]): Operand | undefined => (parts.length === 0 ? undefined : parts.reduce((left, right) => binary(left, '||', right)));
 	const not = (operand: Operand): Operand => t.unaryExpression({ operator: '!', argument: operand });
-	const flagsOf = (facts: readonly PortableSpelledFact[]): readonly string[] => facts.flatMap((fact) => (fact.flag === undefined ? [] : [fact.flag]));
+	const flagsOf = (facts: readonly PortableSpelledFact[]): readonly string[] => facts.flatMap((fact) => (fact.modifier === undefined ? [] : [fact.modifier]));
 	const unstatedOf = (path: string, arm: PortableBuildArm, name: string, value: Primary): Operand | false | undefined => {
 		const facts = factsIn(arm, name);
-		if (facts.some((fact) => fact.flag === undefined)) return false;
+		if (facts.some((fact) => fact.modifier === undefined)) return false;
 		const route = owning.get(arm.kind)!.get(name)!;
 		const empty = isListed(route) ? binary(dot(listOf(dot(value, name)), 'length'), '===', num(0)) : binary(dot(value, name), '===', id('undefined'));
 		return and([...(input.slots[path]?.[name] === undefined ? [] : [empty]), ...flagsOf(facts).map((flag) => not(flagged(value, flag)))]);
 	};
 	const statedOf = (path: string, arm: PortableBuildArm, name: string, value: Primary): Operand | true | undefined => {
 		const facts = factsIn(arm, name);
-		if (facts.some((fact) => fact.flag === undefined)) return true;
+		if (facts.some((fact) => fact.modifier === undefined)) return true;
 		return or([...(input.slots[path]?.[name] === undefined ? [] : [binary(dot(value, name), '!==', id('undefined'))]), ...flagsOf(facts).map((flag) => flagged(value, flag))]);
 	};
 	const setFlagsOf = (within: readonly PortableContainer[], kind: number): readonly string[] =>
@@ -542,7 +542,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		const built = (i: number): Expression => build(sets[i]!.length === 0 ? value : call(id(uses('withoutFlags')), value, t.array(...sets[i]!.map(str))));
 		if (names.length === 0) {
 			if (setting.length === 0) return [ret(wrapOne(groups[0], built(0)))];
-			return [...groups.map((within, i) => when(and(flagsFit(i))!, ret(wrapOne(within, built(i))))), raise(str(`${path}: no seat of ${where} sets the flags it states`))];
+			return [...groups.map((within, i) => when(and(flagsFit(i))!, ret(wrapOne(within, built(i))))), raise(str(`${path}: no seat of ${where} sets the modifiers it states`))];
 		}
 		const owns = groups.map((within) => new Set(within.flatMap((container) => (container.slots ?? []).map((route) => route.name))));
 		const held: Held = { owner: path, arm, value };
@@ -1153,8 +1153,8 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 	};
 
 	const mergedBody = (path: string, arm: PortableBuildArm, { whole, through, path: inner, arm: mounted }: Merging, input: () => Built<B['identifier']>): Statement[] => {
-		if (arm.owners !== undefined || arm.presets.length > 0 || Object.keys(arm.flags).length > 0) return fail(`arm ${arm.kind} merges into ${mounted.builder} beside other forms, presets or flags`);
-		if (mounted.presets.length > 0 || Object.keys(mounted.flags).length > 0 || mounted.content !== undefined || mounted.scalar !== undefined || mounted.template !== undefined)
+		if (arm.owners !== undefined || arm.presets.length > 0 || Object.keys(arm.modifiers).length > 0) return fail(`arm ${arm.kind} merges into ${mounted.builder} beside other forms, presets or modifiers`);
+		if (mounted.presets.length > 0 || Object.keys(mounted.modifiers).length > 0 || mounted.content !== undefined || mounted.scalar !== undefined || mounted.template !== undefined)
 			return fail(`${inner}'s arm ${mounted.kind} takes more than its slots`);
 		const own = arm.slots.filter((route) => route !== whole && !through.includes(route));
 		const name = `${whole.name}$given`;
@@ -1191,7 +1191,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 
 	const presentOf = (path: string, arm: PortableBuildArm, name: string, value: Primary): Operand => {
 		const routes = arm.slots.filter((route) => route.name === name);
-		const flag = (rowOf(path)?.flags ?? []).includes(name) ? [flagged(value, name)] : [];
+		const flag = (rowOf(path)?.modifiers ?? []).includes(name) ? [flagged(value, name)] : [];
 		const given = dot(value, name);
 		const stated = binary(given, '!==', id('undefined'));
 		const filled = routes.every((route) => route.nonEmpty === true) ? and([stated, not(paren(and([call(dot(id('Array'), 'isArray'), given), binary(dot(given, 'length'), '===', num(0))])!))])! : stated;
@@ -1232,7 +1232,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		])!;
 	};
 	const formChoiceOf = (path: string, arm: PortableBuildArm): { readonly undecided?: string; readonly tested: ReadonlySet<PortableSlotRoute> } => {
-		const flags = new Set(rowOf(path)?.flags ?? []);
+		const flags = new Set(rowOf(path)?.modifiers ?? []);
 		const tested = new Set<PortableSlotRoute>();
 		const routeIn = (owner: readonly number[], name: string): PortableSlotRoute | undefined => owner.map((i) => arm.slots[i]!).find((route) => route.name === name && !buildsOnlyItem(route));
 		const owners = arm.owners ?? [];
@@ -1242,8 +1242,8 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 				for (const name of names) {
 					const [left, right] = [routeIn(a, name), routeIn(b, name)];
 					if (left === undefined || right === undefined || left === right) continue;
-					const [l, r] = [flagFormOf(left.steps, arm.flags), flagFormOf(right.steps, arm.flags)];
-					if (l !== undefined && r !== undefined && l.flag === r.flag && l.set !== r.set) names.delete(name);
+					const [l, r] = [modifierFormOf(left.steps, arm.modifiers), modifierFormOf(right.steps, arm.modifiers)];
+					if (l !== undefined && r !== undefined && l.modifier === r.modifier && l.set !== r.set) names.delete(name);
 					else if (seatedApart(left, right)) {
 						names.delete(name);
 						tested.add(left).add(right);
@@ -1266,10 +1266,10 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		return { tested };
 	};
 	const formTests = (path: string, arm: PortableBuildArm, route: PortableSlotRoute, value: Primary, tested: ReadonlySet<PortableSlotRoute>): Operand[] => {
-		const flag = flagFormOf(route.steps, arm.flags);
+		const flag = modifierFormOf(route.steps, arm.modifiers);
 		const tests = [
 			...(route.requires === undefined ? [] : [paren(requiresMet(path, arm, route, value))]),
-			...(flag === undefined ? [] : [flag.set ? flagged(value, flag.flag) : not(flagged(value, flag.flag))]),
+			...(flag === undefined ? [] : [flag.set ? flagged(value, flag.modifier) : not(flagged(value, flag.modifier))]),
 			...(tested.has(route) ? [paren(seated(path, route, dot(value, route.name)))] : [])
 		];
 		return tests.length === 0 ? [] : [paren(or([paren(absent(route, value)), paren(and(tests)!)])!)];
@@ -1277,7 +1277,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 
 	const armBody = (path: string, arm: PortableBuildArm, input: () => Built<B['identifier']>): Statement[] => {
 		if (arm.builder === undefined && arm.seated === undefined) {
-			if (arm.slots.length > 0 || arm.presets.length > 0 || Object.keys(arm.flags).length > 0 || arm.content !== undefined) return fail(`fixed-text arm ${arm.kind} takes slots`);
+			if (arm.slots.length > 0 || arm.presets.length > 0 || Object.keys(arm.modifiers).length > 0 || arm.content !== undefined) return fail(`fixed-text arm ${arm.kind} takes slots`);
 			return [ret(num(arm.kind))];
 		}
 		if (arm.builder === undefined) return fail(`arm ${arm.kind} builds through its holder`);
@@ -1306,7 +1306,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 			return [constant('text', givenText(path, input())), ...(ownText === undefined ? [] : [readsOwnText(ownText)]), ret(formBuilt(path, arm, arm.builder, arm.slots, input, [entry]))];
 		}
 		const shape = shapeOf(arm.builder);
-		if (shape === 'text' && textValues.has(path) && arm.slots.length === 0 && arm.presets.length === 0 && Object.keys(arm.flags).length === 0) return [ret(call(builderRef(arm.builder), givenText(path, input())))];
+		if (shape === 'text' && textValues.has(path) && arm.slots.length === 0 && arm.presets.length === 0 && Object.keys(arm.modifiers).length === 0) return [ret(call(builderRef(arm.builder), givenText(path, input())))];
 		if (shape === 'text') return fail(`arm ${arm.kind}'s builder takes its text`);
 		const merging = mergingOf(arm);
 		if (merging !== undefined) return mergedBody(path, arm, merging, input);
@@ -1432,14 +1432,14 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 			entries.push([steps[0]!.key, listed ? wrapOne(within.slice(0, -1), call(builderRef(inner.builder!), value)) : wrapOne(within, value)]);
 		}
 		const delimiters: (readonly [flag: string, bits: number])[] = [];
-		for (const [flag, step] of Object.entries(arm.flags)) {
-			if (step.template !== undefined || step.list !== undefined || (step.unset ?? []).length > 0) return fail(`flag ${flag} spells text, a delimiter of a list in a slot or an unset preset`);
+		for (const [flag, step] of Object.entries(arm.modifiers)) {
+			if (step.template !== undefined || step.list !== undefined || (step.unset ?? []).length > 0) return fail(`modifier ${flag} spells text, a delimiter of a list in a slot or an unset preset`);
 			if (step.delimiter !== undefined) delimiters.push([flag, step.delimiter]);
 			const keys = new Map<string, { readonly kind: number; readonly presence: boolean }>();
 			for (const { steps, kind, presence } of step.presets) {
-				if (steps.length !== 1 || kind === undefined) return fail(`flag ${flag}'s preset is not one keyword`);
+				if (steps.length !== 1 || kind === undefined) return fail(`modifier ${flag}'s preset is not one keyword`);
 				const held = keys.get(steps[0]!.key);
-				if (held !== undefined && (held.kind !== kind || held.presence !== (presence === true))) return fail(`flag ${flag} sets ${steps[0]!.key} to two keywords`);
+				if (held !== undefined && (held.kind !== kind || held.presence !== (presence === true))) return fail(`modifier ${flag} sets ${steps[0]!.key} to two keywords`);
 				keys.set(steps[0]!.key, { kind, presence: presence === true });
 			}
 			for (const [slot, { kind, presence }] of keys) entries.push([slot, presence ? flagged(input(), flag) : ternary(flagged(input(), flag), num(kind), id('undefined'))]);
@@ -1493,19 +1493,19 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 
 	const unroutedGuards = (path: string, arm: PortableBuildArm, value: Primary = id(uses('input'))): Statement[] => {
 		const routed = new Set([...arm.slots.map((slot) => slot.name), ...arm.when.flatMap((test) => ('empty' in test ? test.empty : 'spelled' in test ? [test.spelled] : [])), ...ownedNames(path, arm)]);
-		const placed = new Set([...Object.keys(arm.flags), ...arm.when.flatMap((test) => ('flag' in test && test.set ? [test.flag] : [])), ...(arm.facts ?? []).flatMap((fact) => fact.flag ?? [])]);
+		const placed = new Set([...Object.keys(arm.modifiers), ...arm.when.flatMap((test) => ('modifier' in test && test.set ? [test.modifier] : [])), ...(arm.facts ?? []).flatMap((fact) => fact.modifier ?? [])]);
 		return [
 			constant('unroutedSlot', call(id(uses('unroutedIn')), value, t.array(...[...routed].sort().map(str)))),
 			when(binary(id('unroutedSlot'), '!==', id('undefined')), ret(call(id(uses('unrouted')), str(path), id('unroutedSlot')))),
-			...[...(input.flags[path] ?? [])]
+			...[...(input.modifiers[path] ?? [])]
 				.filter((flag) => !placed.has(flag))
 				.sort()
 				.map((flag) => when(flagged(value, flag), ret(call(id(uses('unflagged')), str(path), str(flag))))),
 			...[...(input.facts[path] ?? [])].sort().flatMap((name) => {
 				const fact = (arm.facts ?? []).find((candidate) => candidate.name === name);
-				if (fact !== undefined && fact.flag === undefined) return [];
+				if (fact !== undefined && fact.modifier === undefined) return [];
 				const stated = binary(atOf(value, name), '!==', id('undefined'));
-				return [when(fact === undefined ? stated : and([stated, not(flagged(value, fact.flag!))])!, ret(call(id(uses('unset')), str(path), str(name))))];
+				return [when(fact === undefined ? stated : and([stated, not(flagged(value, fact.modifier!))])!, ret(call(id(uses('unset')), str(path), str(name))))];
 			})
 		];
 	};

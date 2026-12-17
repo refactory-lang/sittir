@@ -1,5 +1,5 @@
 import type * as V from '../src/vocabulary/index.ts';
-import type { NamedFlags } from '../src/vocabulary/utils.ts';
+import type { NamedModifiers } from '../src/vocabulary/utils.ts';
 
 type Equal<A, B> = (<T>() => T extends A ? 1 : 2) extends <T>() => T extends B ? 1 : 2 ? true : false;
 type Expect<T extends true> = T;
@@ -21,7 +21,7 @@ export type OverrideIsTheMember = Expect<
 export type UnoverriddenSlotIsItsDefault = Expect<
 	Equal<
 		V.Expression.Member<Fixture>['object'],
-		NamedFlags<Fixture, V.Expression.Any<Fixture>> | V.Unmapped
+		NamedModifiers<Fixture, V.Expression.Any<Fixture>> | V.Unmapped
 	>
 >;
 

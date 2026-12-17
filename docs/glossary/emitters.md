@@ -14006,7 +14006,7 @@ The node map.
 
 The kind-enum entries.
 
-### `packages/codegen/src/emitters/overlays/portable/build.ts::PortableBuildInput::flagPlans`
+### `packages/codegen/src/emitters/overlays/portable/build.ts::PortableBuildInput::modifierPlans`
 
 The query plans for each flag path, by holder kind.
 

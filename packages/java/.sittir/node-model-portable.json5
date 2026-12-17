@@ -1654,7 +1654,7 @@
               "slot": "elements"
             }
           ],
-          "flag": true
+          "modifier": true
         }
       ]
     },
@@ -2987,7 +2987,7 @@
               "slot": "elements"
             }
           ],
-          "flag": true
+          "modifier": true
         },
         {
           "name": "readonly",
@@ -3011,7 +3011,7 @@
               "slot": "elements"
             }
           ],
-          "flag": true
+          "modifier": true
         }
       ]
     },
@@ -3360,7 +3360,7 @@
               "slot": "static"
             }
           ],
-          "flag": true
+          "modifier": true
         }
       ]
     },
@@ -4064,7 +4064,7 @@
               "slot": "elements"
             }
           ],
-          "flag": true
+          "modifier": true
         }
       ]
     },
@@ -4348,7 +4348,7 @@
               "slot": "reflective"
             }
           ],
-          "flag": true
+          "modifier": true
         }
       ]
     },

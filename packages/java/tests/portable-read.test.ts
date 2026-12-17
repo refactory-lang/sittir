@@ -227,11 +227,11 @@ describe.each(Object.entries(engines))('a final field reads with the readonly fl
 		const runtime = await portableRuntime(engine);
 		const parsed = engine.parse(`class C { ${member} }`);
 		const node = [...parsed.$query().$descendants.ofType((engine.kinds as unknown as Record<string, number>).FieldDeclaration as never)][0];
-		const read = runtime.read(node as never) as { $path: string; $flags?: readonly string[] };
-		expect(read).toMatchObject({ $path: 'declaration.member.field', $flags: flags });
+		const read = runtime.read(node as never) as { $path: string; $modifiers?: readonly string[] };
+		expect(read).toMatchObject({ $path: 'declaration.member.field', $modifiers: flags });
 		const built = (value: object) => withoutSpace(String(engine.render(runtime.build(value as never) as never)));
 		expect(built(read)).toBe(withoutSpace(member));
-		expect(built({ ...read, $flags: read.$flags?.filter((flag) => flag !== 'readonly') })).toBe(withoutSpace(without));
+		expect(built({ ...read, $modifiers: read.$modifiers?.filter((flag) => flag !== 'readonly') })).toBe(withoutSpace(without));
 	});
 });
 
@@ -244,26 +244,26 @@ describe.each(Object.entries(engines))('a static import reads with the static fl
 		const parsed = engine.parse(source);
 		expect(parsed.$errors).toHaveLength(0);
 		const node = [...parsed.$query().$descendants.ofType((engine.kinds as unknown as Record<string, number>).ImportDeclaration as never)][0];
-		const read = runtime.read(node as never) as { $path: string; $flags?: readonly string[] };
-		expect(read).toMatchObject({ $path: 'statement.import', $flags: ['static'] });
+		const read = runtime.read(node as never) as { $path: string; $modifiers?: readonly string[] };
+		expect(read).toMatchObject({ $path: 'statement.import', $modifiers: ['static'] });
 		const built = (value: object) => withoutSpace(String(engine.render(runtime.build(value as never) as never)));
 		expect(built(read)).toBe(withoutSpace(source));
-		expect(built({ ...read, $flags: read.$flags?.filter((flag) => flag !== 'static') })).toBe(withoutSpace(without));
+		expect(built({ ...read, $modifiers: read.$modifiers?.filter((flag) => flag !== 'static') })).toBe(withoutSpace(without));
 	});
 });
 
 describe.each(Object.entries(engines))('an open module reads with the reflective flag, in %s storage', (_, engine) => {
-	it('open module a.b {} reads its flag and builds with and without reflective', async () => {
+	it('open module a.b {} reads its modifier and builds with and without reflective', async () => {
 		const runtime = await portableRuntime(engine);
 		const parsed = engine.parse('open module a.b {}');
 		expect(parsed.$errors).toHaveLength(0);
 		const node = [...parsed.$query().$descendants.ofType((engine.kinds as unknown as Record<string, number>).ModuleDeclaration as never)][0];
-		const read = runtime.read(node as never) as { $path: string; $flags?: readonly string[] };
-		expect(read).toMatchObject({ $path: 'declaration.module', $flags: ['reflective'] });
+		const read = runtime.read(node as never) as { $path: string; $modifiers?: readonly string[] };
+		expect(read).toMatchObject({ $path: 'declaration.module', $modifiers: ['reflective'] });
 		expect(read).not.toHaveProperty('open');
 		const built = (value: object) => withoutSpace(String(engine.render(runtime.build(value as never) as never)));
 		expect(built(read)).toBe(withoutSpace('open module a.b {}'));
-		expect(built({ ...read, $flags: read.$flags?.filter((flag) => flag !== 'reflective') })).toBe(withoutSpace('module a.b {}'));
+		expect(built({ ...read, $modifiers: read.$modifiers?.filter((flag) => flag !== 'reflective') })).toBe(withoutSpace('module a.b {}'));
 	});
 });
 
@@ -367,7 +367,7 @@ describe.each(Object.entries(engines))('a modifier beside a flag the read sets i
 		const runtime = await portableRuntime(engine);
 		const parsed = engine.parse(source);
 		const node = [...parsed.$query().$descendants.ofType(kinds[kind] as never)][0];
-		expect(runtime.read(node as never)).toMatchObject({ $flags: [flag] });
+		expect(runtime.read(node as never)).toMatchObject({ $modifiers: [flag] });
 		expect(await rebuilt(parsed)).toBe(withoutSpace(source));
 	});
 });

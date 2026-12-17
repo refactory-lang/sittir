@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { PortableCondition, SlotSubject } from '@sittir/types';
 import type { SlotRoute } from '../../../../bindings/index.ts';
-import { flagPlansOf } from '../flags.ts';
+import { modifierPlansOf } from '../modifiers.ts';
 
 const SLOTS = {
 	'fn.mods': { slots: { 100: 0 } },
@@ -17,47 +17,47 @@ const KEYWORDS: Readonly<Record<string, string>> = { 'method.static': 'static', 
 const TYPES: Readonly<Record<string, readonly number[]>> = { computed_name: [41], extern_modifier: [52], _name: [41, 42], rest: [61] };
 
 const plans = (slots: readonly SlotRoute[], tests: readonly (readonly [string, readonly PortableCondition[], boolean])[] = []) =>
-	flagPlansOf({
+	modifierPlansOf({
 		kind: 'k',
 		slots,
-		claimFlags: tests.map(([flag, test, placed]) => ({ flag, test, placed })),
+		claimModifiers: tests.map(([flag, test, placed]) => ({ modifier: flag, test, placed })),
 		subjectOf: (owner, slot) => BY_KEY[`${owner}.${slot}`],
 		presenceOf: (owner, slot) => KEYWORDS[`${owner}.${slot}`],
 		typesOf: (kind) => TYPES[kind] ?? []
 	});
 
-describe('flagPlansOf', () => {
-	it('steps into the wrapper a flag keyword sits in, and compares the keyword among the slot\'s others', () => {
-		const async: SlotRoute = { route: 'presence', name: 'async', via: [], token: 'async', flag: true, path: [{ owner: 'fn', slot: 'mods' }, { owner: 'mods', slot: 'modifier' }] };
+describe('modifierPlansOf', () => {
+	it('steps into the wrapper a modifier keyword sits in, and compares the keyword among the slot\'s others', () => {
+		const async: SlotRoute = { route: 'presence', name: 'async', via: [], token: 'async', modifier: true, path: [{ owner: 'fn', slot: 'mods' }, { owner: 'mods', slot: 'modifier' }] };
 		expect(plans([async])).toEqual(
 			new Map([['async', { op: 'child', ...SLOTS['fn.mods'], of: { op: 'eq', text: 'async', ...SLOTS['mods.modifier'] } }]])
 		);
 	});
 
-	it('tests presence when the flag\'s slot holds only its keyword', () => {
-		const flagSlot: SlotRoute = { route: 'presence', name: 'static', via: [], token: 'static', flag: true, path: [{ owner: 'method', slot: 'static' }] };
+	it('tests presence when the modifier\'s slot holds only its keyword', () => {
+		const flagSlot: SlotRoute = { route: 'presence', name: 'static', via: [], token: 'static', modifier: true, path: [{ owner: 'method', slot: 'static' }] };
 		expect(plans([flagSlot]).get('static')).toEqual({ op: 'present', ...SLOTS['method.static'] });
 	});
 
 	it('tests a captured node by its kind, expanded by membership', () => {
-		const computed: SlotRoute = { route: 'kind', name: 'computed', kind: '_name', flag: true, path: [{ owner: 'method', slot: 'name' }] };
+		const computed: SlotRoute = { route: 'kind', name: 'computed', kind: '_name', modifier: true, path: [{ owner: 'method', slot: 'name' }] };
 		expect(plans([computed]).get('computed')).toEqual({ op: 'is', types: [41, 42], ...SLOTS['method.name'] });
 	});
 
 	it('keeps a step\'s anchor on the child step', () => {
-		const marked: SlotRoute = { route: 'presence', name: 'marked', via: [], token: 'marker', flag: true, path: [{ owner: 'list', slot: 'items', anchor: 'first' }, { owner: 'item', slot: 'marker' }] };
+		const marked: SlotRoute = { route: 'presence', name: 'marked', via: [], token: 'marker', modifier: true, path: [{ owner: 'list', slot: 'items', anchor: 'first' }, { owner: 'item', slot: 'marker' }] };
 		expect(plans([marked]).get('marked')).toEqual({ op: 'child', ...SLOTS['list.items'], anchor: 'first', of: { op: 'present', ...SLOTS['item.marker'] } });
 	});
 
 	it('tests a list\'s trailing separator by its delimiter stamp, and by two items when one item always writes it', () => {
-		const trailing: SlotRoute = { route: 'delimiter', name: 'trailingComma', delimiter: 2, flag: true, path: undefined };
+		const trailing: SlotRoute = { route: 'delimiter', name: 'trailingComma', delimiter: 2, modifier: true, path: undefined };
 		expect(plans([trailing]).get('trailingComma')).toEqual({ op: 'delimiter', delimiter: 2 });
 		const counted: SlotRoute = { ...trailing, items: { owner: 'list', slot: 'items' } };
 		expect(plans([counted]).get('trailingComma')).toEqual({ op: 'and', of: [{ op: 'delimiter', delimiter: 2 }, { op: 'count', min: 2, ...SLOTS['list.items'] }] });
 	});
 
 	it('tests one item of a kind the list writes alone without its separator as a trailing separator, beside two items or more', () => {
-		const lone: SlotRoute = { route: 'delimiter', name: 'trailingComma', delimiter: 2, flag: true, path: undefined, items: { owner: 'list', slot: 'items' }, singleElementNoTrailingKinds: ['rest'] };
+		const lone: SlotRoute = { route: 'delimiter', name: 'trailingComma', delimiter: 2, modifier: true, path: undefined, items: { owner: 'list', slot: 'items' }, singleElementNoTrailingKinds: ['rest'] };
 		expect(plans([lone]).get('trailingComma')).toEqual({
 			op: 'and',
 			of: [
@@ -67,8 +67,8 @@ describe('flagPlansOf', () => {
 		});
 	});
 
-	it("tests a child list's trailing separator by its delimiter stamp at the path to it, so the flag is unset where the list is absent", () => {
-		const trailing: SlotRoute = { route: 'delimiter', name: 'trailingComma', delimiter: 2, flag: true, path: [{ owner: 'fn', slot: 'mods' }] };
+	it("tests a child list's trailing separator by its delimiter stamp at the path to it, so the modifier is unset where the list is absent", () => {
+		const trailing: SlotRoute = { route: 'delimiter', name: 'trailingComma', delimiter: 2, modifier: true, path: [{ owner: 'fn', slot: 'mods' }] };
 		expect(plans([trailing]).get('trailingComma')).toEqual({ op: 'child', ...SLOTS['fn.mods'], of: { op: 'delimiter', delimiter: 2 } });
 		const counted: SlotRoute = { ...trailing, items: { owner: 'list', slot: 'items' } };
 		expect(plans([counted]).get('trailingComma')).toEqual({
@@ -78,23 +78,23 @@ describe('flagPlansOf', () => {
 		});
 	});
 
-	it('holds always for a flag the kind\'s own form spells', () => {
-		const generator: SlotRoute = { route: 'presence', name: 'generator', via: [], token: '*', flag: true, spelled: true, path: undefined };
+	it('holds always for a modifier the kind\'s own form spells', () => {
+		const generator: SlotRoute = { route: 'presence', name: 'generator', via: [], token: '*', modifier: true, spelled: true, path: undefined };
 		expect(plans([generator]).get('generator')).toEqual({ op: 'and', of: [] });
-		const exclusive: SlotRoute = { route: 'kind', name: 'exclusive', kind: 'mutable_specifier', flag: true, spelled: true, path: undefined };
+		const exclusive: SlotRoute = { route: 'kind', name: 'exclusive', kind: 'mutable_specifier', modifier: true, spelled: true, path: undefined };
 		expect(plans([exclusive]).get('exclusive')).toEqual({ op: 'and', of: [] });
 	});
 
-	it('refuses a flag whose route reaches no slot and that its kind does not spell', () => {
-		const lost: SlotRoute = { route: 'presence', name: 'lost', via: [], token: '*', flag: true, path: undefined };
-		expect(() => plans([lost])).toThrow(/k's flag lost: its route reaches no slot/);
+	it('refuses a modifier whose route reaches no slot and that its kind does not spell', () => {
+		const lost: SlotRoute = { route: 'presence', name: 'lost', via: [], token: '*', modifier: true, path: undefined };
+		expect(() => plans([lost])).toThrow(/k's modifier lost: its route reaches no slot/);
 	});
 
-	it('lists a flag declared twice once when both routes lower alike, and or-s them otherwise', () => {
-		const a: SlotRoute = { route: 'slot', name: 'static', slot: { name: 'static' } as never, flag: true, path: [{ owner: 'method', slot: 'static' }] };
-		const b: SlotRoute = { route: 'presence', name: 'static', via: [], token: 'static', flag: true, path: [{ owner: 'method', slot: 'static' }] };
+	it('lists a modifier declared twice once when both routes lower alike, and or-s them otherwise', () => {
+		const a: SlotRoute = { route: 'slot', name: 'static', slot: { name: 'static' } as never, modifier: true, path: [{ owner: 'method', slot: 'static' }] };
+		const b: SlotRoute = { route: 'presence', name: 'static', via: [], token: 'static', modifier: true, path: [{ owner: 'method', slot: 'static' }] };
 		expect(plans([a, b]).get('static')).toEqual({ op: 'present', ...SLOTS['method.static'] });
-		const c: SlotRoute = { route: 'kind', name: 'static', kind: 'computed_name', flag: true, path: [{ owner: 'method', slot: 'name' }] };
+		const c: SlotRoute = { route: 'kind', name: 'static', kind: 'computed_name', modifier: true, path: [{ owner: 'method', slot: 'name' }] };
 		expect(plans([a, c]).get('static')).toEqual({ op: 'or', of: [{ op: 'present', ...SLOTS['method.static'] }, { op: 'is', types: [41], ...SLOTS['method.name'] }] });
 	});
 
@@ -103,11 +103,11 @@ describe('flagPlansOf', () => {
 		expect(plans([name]).size).toBe(0);
 	});
 
-	it('marks a claim flag that depends on the node\'s context, lowers a node-local one, and refuses one comparing its own text undecided', () => {
+	it('marks a claim modifier that depends on the node\'s context, lowers a node-local one, and refuses one comparing its own text undecided', () => {
 		const local: PortableCondition = { up: 0, via: [SLOTS['fn.mods']], plan: { op: 'present', ...SLOTS['mods.async'] } };
 		expect(plans([], [['static', [local], false]]).get('static')).toEqual({ op: 'child', ...SLOTS['fn.mods'], of: { op: 'present', ...SLOTS['mods.async'] } });
 		expect(plans([], [['static', [local], true]]).get('static')).toBeNull();
 		expect(plans([], [['static', [{ ...local, up: 1 }], false]]).get('static')).toBeNull();
-		expect(() => plans([], [['static', [{ up: 0, via: [], plan: { op: 'eq', text: 'x', self: true } }], false]])).toThrow(/k's flag static: .*own text/);
+		expect(() => plans([], [['static', [{ up: 0, via: [], plan: { op: 'eq', text: 'x', self: true } }], false]])).toThrow(/k's modifier static: .*own text/);
 	});
 });

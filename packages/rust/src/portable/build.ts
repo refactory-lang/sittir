@@ -34,16 +34,16 @@ const unroutedIn = (input: unknown, routed: ReadonlyArray<string>): string | und
 			)?.[0]
 		: undefined;
 const unflagged = (owner: string, flag: string): never => {
-	throw new Error(owner + ' builds no flag ' + flag);
+	throw new Error(owner + ' builds no modifier ' + flag);
 };
 const withoutFlags = <
 	T extends {
-		readonly $flags?: readonly string[];
+		readonly $modifiers?: readonly string[];
 	}
 >(
 	value: T,
 	flags: ReadonlyArray<string>
-): T => ({ ...value, $flags: (value.$flags ?? []).filter((flag) => !flags.includes(flag)) });
+): T => ({ ...value, $modifiers: (value.$modifiers ?? []).filter((flag) => !flags.includes(flag)) });
 const seated = <
 	V extends
 		| number
@@ -261,7 +261,7 @@ const clause_bounds_removed$217_type = (value: clause_bounds_removed$217_type$It
 			return type_parenthesized$361(value);
 		case 'pointer':
 		case 'type.pointer':
-			if ((value.$flags ?? []).includes('writable') && value.type !== undefined) return type_pointer$391(value);
+			if ((value.$modifiers ?? []).includes('writable') && value.type !== undefined) return type_pointer$391(value);
 			return type_pointer$390(value);
 		case 'reference':
 		case 'type.reference':
@@ -1249,19 +1249,19 @@ const clause_let$285_value = (value: clause_let$285_value$Item) => {
 			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
-			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('exclusive') && value.argument !== undefined)
 				return expression_reference$377(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$376(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				!(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				!(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$375(value);
@@ -1881,19 +1881,19 @@ const clause_let_chain$286_left = (value: clause_let_chain$286_left$Item) => {
 			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
-			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('exclusive') && value.argument !== undefined)
 				return expression_reference$377(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$376(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				!(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				!(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$375(value);
@@ -2507,19 +2507,19 @@ const clause_let_chain$286_rights = (value: clause_let_chain$286_rights$Item) =>
 			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
-			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('exclusive') && value.argument !== undefined)
 				return expression_reference$377(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$376(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				!(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				!(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$375(value);
@@ -2921,7 +2921,7 @@ const declaration_constant$205_type = (value: declaration_constant$205_type$Item
 			return type_parenthesized$361(value);
 		case 'pointer':
 		case 'type.pointer':
-			if ((value.$flags ?? []).includes('writable') && value.type !== undefined) return type_pointer$391(value);
+			if ((value.$modifiers ?? []).includes('writable') && value.type !== undefined) return type_pointer$391(value);
 			return type_pointer$390(value);
 		case 'reference':
 		case 'type.reference':
@@ -3398,19 +3398,19 @@ const declaration_constant$205_value = (value: declaration_constant$205_value$It
 			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
-			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('exclusive') && value.argument !== undefined)
 				return expression_reference$377(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$376(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				!(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				!(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$375(value);
@@ -4328,19 +4328,19 @@ const declaration_member_enum_member$200_value = (value: declaration_member_enum
 			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
-			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('exclusive') && value.argument !== undefined)
 				return expression_reference$377(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$376(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				!(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				!(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$375(value);
@@ -5075,7 +5075,7 @@ const declaration_module$389_statements$item = (value: declaration_module$389_st
 		case 'variable':
 		case 'declaration.variable':
 			if (
-				(value.$flags ?? []).includes('static') &&
+				(value.$modifiers ?? []).includes('static') &&
 				value.name !== undefined &&
 				value.type !== undefined &&
 				value.alternative === undefined
@@ -5700,7 +5700,7 @@ const declaration_module_foreign$398_statements$item = (value: declaration_modul
 		case 'variable':
 		case 'declaration.variable':
 			if (
-				(value.$flags ?? []).includes('static') &&
+				(value.$modifiers ?? []).includes('static') &&
 				value.name !== undefined &&
 				value.type !== undefined &&
 				value.alternative === undefined
@@ -5929,7 +5929,7 @@ const declaration_parameter_receiver$447_type = (value: declaration_parameter_re
 			return type_parenthesized$361(value);
 		case 'pointer':
 		case 'type.pointer':
-			if ((value.$flags ?? []).includes('writable') && value.type !== undefined) return type_pointer$391(value);
+			if ((value.$modifiers ?? []).includes('writable') && value.type !== undefined) return type_pointer$391(value);
 			return type_pointer$390(value);
 		case 'reference':
 		case 'type.reference':
@@ -6394,7 +6394,7 @@ const declaration_type_parameter$220_bounds$item = (value: declaration_type_para
 			return type_parenthesized$361(value);
 		case 'pointer':
 		case 'type.pointer':
-			if ((value.$flags ?? []).includes('writable') && value.type !== undefined) return type_pointer$391(value);
+			if ((value.$modifiers ?? []).includes('writable') && value.type !== undefined) return type_pointer$391(value);
 			return type_pointer$390(value);
 		case 'reference':
 		case 'type.reference':
@@ -6572,7 +6572,7 @@ const declaration_type_parameter$220_default = (value: declaration_type_paramete
 			return type_parenthesized$361(value);
 		case 'pointer':
 		case 'type.pointer':
-			if ((value.$flags ?? []).includes('writable') && value.type !== undefined) return type_pointer$391(value);
+			if ((value.$modifiers ?? []).includes('writable') && value.type !== undefined) return type_pointer$391(value);
 			return type_pointer$390(value);
 		case 'reference':
 		case 'type.reference':
@@ -6787,7 +6787,7 @@ const declaration_type_parameter_lifetime$221_bounds$item = (
 			return type_parenthesized$361(value);
 		case 'pointer':
 		case 'type.pointer':
-			if ((value.$flags ?? []).includes('writable') && value.type !== undefined) return type_pointer$391(value);
+			if ((value.$modifiers ?? []).includes('writable') && value.type !== undefined) return type_pointer$391(value);
 			return type_pointer$390(value);
 		case 'reference':
 		case 'type.reference':
@@ -7177,7 +7177,7 @@ const declaration_type_parameter_value$219_type = (value: declaration_type_param
 			return type_parenthesized$361(value);
 		case 'pointer':
 		case 'type.pointer':
-			if ((value.$flags ?? []).includes('writable') && value.type !== undefined) return type_pointer$391(value);
+			if ((value.$modifiers ?? []).includes('writable') && value.type !== undefined) return type_pointer$391(value);
 			return type_pointer$390(value);
 		case 'reference':
 		case 'type.reference':
@@ -7578,7 +7578,7 @@ const declaration_variable$206_type = (value: declaration_variable$206_type$Item
 			return type_parenthesized$361(value);
 		case 'pointer':
 		case 'type.pointer':
-			if ((value.$flags ?? []).includes('writable') && value.type !== undefined) return type_pointer$391(value);
+			if ((value.$modifiers ?? []).includes('writable') && value.type !== undefined) return type_pointer$391(value);
 			return type_pointer$390(value);
 		case 'reference':
 		case 'type.reference':
@@ -8055,19 +8055,19 @@ const declaration_variable$206_value = (value: declaration_variable$206_value$It
 			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
-			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('exclusive') && value.argument !== undefined)
 				return expression_reference$377(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$376(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				!(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				!(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$375(value);
@@ -8676,7 +8676,7 @@ const declaration_variable$222_type = (value: declaration_variable$222_type$Item
 			return type_parenthesized$361(value);
 		case 'pointer':
 		case 'type.pointer':
-			if ((value.$flags ?? []).includes('writable') && value.type !== undefined) return type_pointer$391(value);
+			if ((value.$modifiers ?? []).includes('writable') && value.type !== undefined) return type_pointer$391(value);
 			return type_pointer$390(value);
 		case 'reference':
 		case 'type.reference':
@@ -9153,19 +9153,19 @@ const declaration_variable$222_value = (value: declaration_variable$222_value$It
 			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
-			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('exclusive') && value.argument !== undefined)
 				return expression_reference$377(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$376(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				!(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				!(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$375(value);
@@ -9787,19 +9787,19 @@ const element_attributed$367_value = (value: element_attributed$367_value$Item) 
 			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
-			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('exclusive') && value.argument !== undefined)
 				return expression_reference$377(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$376(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				!(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				!(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$375(value);
@@ -20168,7 +20168,7 @@ const element_predicate_lifetime$386_bounds$item = (value: element_predicate_lif
 			return type_parenthesized$361(value);
 		case 'pointer':
 		case 'type.pointer':
-			if ((value.$flags ?? []).includes('writable') && value.type !== undefined) return type_pointer$391(value);
+			if ((value.$modifiers ?? []).includes('writable') && value.type !== undefined) return type_pointer$391(value);
 			return type_pointer$390(value);
 		case 'reference':
 		case 'type.reference':
@@ -20645,19 +20645,19 @@ const element_struct_base$283_value = (value: element_struct_base$283_value$Item
 			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
-			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('exclusive') && value.argument !== undefined)
 				return expression_reference$377(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$376(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				!(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				!(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$375(value);
@@ -21392,19 +21392,19 @@ const element_struct_field$282_value = (value: element_struct_field$282_value$It
 			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
-			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('exclusive') && value.argument !== undefined)
 				return expression_reference$377(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$376(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				!(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				!(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$375(value);
@@ -21736,7 +21736,7 @@ const element_type_binding$248_type = (value: element_type_binding$248_type$Item
 			return type_parenthesized$361(value);
 		case 'pointer':
 		case 'type.pointer':
-			if ((value.$flags ?? []).includes('writable') && value.type !== undefined) return type_pointer$391(value);
+			if ((value.$modifiers ?? []).includes('writable') && value.type !== undefined) return type_pointer$391(value);
 			return type_pointer$390(value);
 		case 'reference':
 		case 'type.reference':
@@ -22229,19 +22229,19 @@ const expression_assignment$268_left = (value: expression_assignment$268_left$It
 			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
-			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('exclusive') && value.argument !== undefined)
 				return expression_reference$377(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$376(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				!(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				!(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$375(value);
@@ -22849,19 +22849,19 @@ const expression_assignment$268_right = (value: expression_assignment$268_right$
 			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
-			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('exclusive') && value.argument !== undefined)
 				return expression_reference$377(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$376(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				!(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				!(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$375(value);
@@ -23469,19 +23469,19 @@ const expression_assignment_compound_add$269_left = (value: expression_assignmen
 			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
-			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('exclusive') && value.argument !== undefined)
 				return expression_reference$377(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$376(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				!(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				!(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$375(value);
@@ -24089,19 +24089,19 @@ const expression_assignment_compound_add$269_right = (value: expression_assignme
 			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
-			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('exclusive') && value.argument !== undefined)
 				return expression_reference$377(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$376(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				!(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				!(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$375(value);
@@ -24711,19 +24711,19 @@ const expression_assignment_compound_bitwise_and$269_left = (
 			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
-			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('exclusive') && value.argument !== undefined)
 				return expression_reference$377(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$376(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				!(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				!(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$375(value);
@@ -25333,19 +25333,19 @@ const expression_assignment_compound_bitwise_and$269_right = (
 			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
-			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('exclusive') && value.argument !== undefined)
 				return expression_reference$377(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$376(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				!(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				!(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$375(value);
@@ -25955,19 +25955,19 @@ const expression_assignment_compound_bitwise_or$269_left = (
 			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
-			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('exclusive') && value.argument !== undefined)
 				return expression_reference$377(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$376(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				!(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				!(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$375(value);
@@ -26577,19 +26577,19 @@ const expression_assignment_compound_bitwise_or$269_right = (
 			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
-			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('exclusive') && value.argument !== undefined)
 				return expression_reference$377(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$376(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				!(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				!(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$375(value);
@@ -27199,19 +27199,19 @@ const expression_assignment_compound_bitwise_xor$269_left = (
 			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
-			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('exclusive') && value.argument !== undefined)
 				return expression_reference$377(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$376(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				!(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				!(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$375(value);
@@ -27821,19 +27821,19 @@ const expression_assignment_compound_bitwise_xor$269_right = (
 			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
-			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('exclusive') && value.argument !== undefined)
 				return expression_reference$377(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$376(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				!(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				!(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$375(value);
@@ -28441,19 +28441,19 @@ const expression_assignment_compound_divide$269_left = (value: expression_assign
 			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
-			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('exclusive') && value.argument !== undefined)
 				return expression_reference$377(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$376(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				!(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				!(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$375(value);
@@ -29063,19 +29063,19 @@ const expression_assignment_compound_divide$269_right = (
 			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
-			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('exclusive') && value.argument !== undefined)
 				return expression_reference$377(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$376(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				!(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				!(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$375(value);
@@ -29683,19 +29683,19 @@ const expression_assignment_compound_modulo$269_left = (value: expression_assign
 			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
-			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('exclusive') && value.argument !== undefined)
 				return expression_reference$377(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$376(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				!(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				!(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$375(value);
@@ -30305,19 +30305,19 @@ const expression_assignment_compound_modulo$269_right = (
 			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
-			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('exclusive') && value.argument !== undefined)
 				return expression_reference$377(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$376(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				!(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				!(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$375(value);
@@ -30927,19 +30927,19 @@ const expression_assignment_compound_multiply$269_left = (
 			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
-			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('exclusive') && value.argument !== undefined)
 				return expression_reference$377(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$376(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				!(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				!(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$375(value);
@@ -31549,19 +31549,19 @@ const expression_assignment_compound_multiply$269_right = (
 			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
-			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('exclusive') && value.argument !== undefined)
 				return expression_reference$377(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$376(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				!(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				!(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$375(value);
@@ -32171,19 +32171,19 @@ const expression_assignment_compound_shift_left$269_left = (
 			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
-			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('exclusive') && value.argument !== undefined)
 				return expression_reference$377(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$376(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				!(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				!(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$375(value);
@@ -32793,19 +32793,19 @@ const expression_assignment_compound_shift_left$269_right = (
 			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
-			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('exclusive') && value.argument !== undefined)
 				return expression_reference$377(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$376(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				!(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				!(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$375(value);
@@ -33415,19 +33415,19 @@ const expression_assignment_compound_shift_right$269_left = (
 			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
-			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('exclusive') && value.argument !== undefined)
 				return expression_reference$377(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$376(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				!(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				!(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$375(value);
@@ -34037,19 +34037,19 @@ const expression_assignment_compound_shift_right$269_right = (
 			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
-			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('exclusive') && value.argument !== undefined)
 				return expression_reference$377(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$376(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				!(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				!(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$375(value);
@@ -34659,19 +34659,19 @@ const expression_assignment_compound_subtract$269_left = (
 			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
-			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('exclusive') && value.argument !== undefined)
 				return expression_reference$377(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$376(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				!(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				!(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$375(value);
@@ -35281,19 +35281,19 @@ const expression_assignment_compound_subtract$269_right = (
 			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
-			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('exclusive') && value.argument !== undefined)
 				return expression_reference$377(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$376(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				!(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				!(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$375(value);
@@ -35901,19 +35901,19 @@ const expression_await$304_expression = (value: expression_await$304_expression$
 			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
-			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('exclusive') && value.argument !== undefined)
 				return expression_reference$377(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$376(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				!(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				!(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$375(value);
@@ -36521,19 +36521,19 @@ const expression_binary_arithmetic_add$267_left = (value: expression_binary_arit
 			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
-			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('exclusive') && value.argument !== undefined)
 				return expression_reference$377(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$376(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				!(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				!(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$375(value);
@@ -37141,19 +37141,19 @@ const expression_binary_arithmetic_add$267_right = (value: expression_binary_ari
 			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
-			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('exclusive') && value.argument !== undefined)
 				return expression_reference$377(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$376(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				!(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				!(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$375(value);
@@ -37761,19 +37761,19 @@ const expression_binary_arithmetic_divide$267_left = (value: expression_binary_a
 			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
-			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('exclusive') && value.argument !== undefined)
 				return expression_reference$377(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$376(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				!(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				!(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$375(value);
@@ -38381,19 +38381,19 @@ const expression_binary_arithmetic_divide$267_right = (value: expression_binary_
 			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
-			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('exclusive') && value.argument !== undefined)
 				return expression_reference$377(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$376(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				!(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				!(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$375(value);
@@ -39001,19 +39001,19 @@ const expression_binary_arithmetic_modulo$267_left = (value: expression_binary_a
 			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
-			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('exclusive') && value.argument !== undefined)
 				return expression_reference$377(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$376(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				!(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				!(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$375(value);
@@ -39621,19 +39621,19 @@ const expression_binary_arithmetic_modulo$267_right = (value: expression_binary_
 			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
-			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('exclusive') && value.argument !== undefined)
 				return expression_reference$377(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$376(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				!(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				!(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$375(value);
@@ -40241,19 +40241,19 @@ const expression_binary_arithmetic_multiply$267_left = (value: expression_binary
 			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
-			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('exclusive') && value.argument !== undefined)
 				return expression_reference$377(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$376(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				!(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				!(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$375(value);
@@ -40863,19 +40863,19 @@ const expression_binary_arithmetic_multiply$267_right = (
 			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
-			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('exclusive') && value.argument !== undefined)
 				return expression_reference$377(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$376(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				!(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				!(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$375(value);
@@ -41483,19 +41483,19 @@ const expression_binary_arithmetic_subtract$267_left = (value: expression_binary
 			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
-			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('exclusive') && value.argument !== undefined)
 				return expression_reference$377(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$376(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				!(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				!(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$375(value);
@@ -42105,19 +42105,19 @@ const expression_binary_arithmetic_subtract$267_right = (
 			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
-			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('exclusive') && value.argument !== undefined)
 				return expression_reference$377(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$376(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				!(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				!(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$375(value);
@@ -42725,19 +42725,19 @@ const expression_binary_bitwise_and$267_left = (value: expression_binary_bitwise
 			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
-			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('exclusive') && value.argument !== undefined)
 				return expression_reference$377(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$376(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				!(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				!(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$375(value);
@@ -43345,19 +43345,19 @@ const expression_binary_bitwise_and$267_right = (value: expression_binary_bitwis
 			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
-			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('exclusive') && value.argument !== undefined)
 				return expression_reference$377(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$376(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				!(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				!(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$375(value);
@@ -43965,19 +43965,19 @@ const expression_binary_bitwise_or$267_left = (value: expression_binary_bitwise_
 			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
-			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('exclusive') && value.argument !== undefined)
 				return expression_reference$377(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$376(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				!(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				!(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$375(value);
@@ -44585,19 +44585,19 @@ const expression_binary_bitwise_or$267_right = (value: expression_binary_bitwise
 			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
-			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('exclusive') && value.argument !== undefined)
 				return expression_reference$377(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$376(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				!(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				!(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$375(value);
@@ -45205,19 +45205,19 @@ const expression_binary_bitwise_xor$267_left = (value: expression_binary_bitwise
 			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
-			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('exclusive') && value.argument !== undefined)
 				return expression_reference$377(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$376(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				!(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				!(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$375(value);
@@ -45825,19 +45825,19 @@ const expression_binary_bitwise_xor$267_right = (value: expression_binary_bitwis
 			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
-			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('exclusive') && value.argument !== undefined)
 				return expression_reference$377(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$376(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				!(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				!(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$375(value);
@@ -46445,19 +46445,19 @@ const expression_binary_comparison_equal$267_left = (value: expression_binary_co
 			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
-			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('exclusive') && value.argument !== undefined)
 				return expression_reference$377(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$376(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				!(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				!(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$375(value);
@@ -47065,19 +47065,19 @@ const expression_binary_comparison_equal$267_right = (value: expression_binary_c
 			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
-			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('exclusive') && value.argument !== undefined)
 				return expression_reference$377(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$376(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				!(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				!(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$375(value);
@@ -47685,19 +47685,19 @@ const expression_binary_comparison_greater$267_left = (value: expression_binary_
 			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
-			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('exclusive') && value.argument !== undefined)
 				return expression_reference$377(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$376(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				!(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				!(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$375(value);
@@ -48305,19 +48305,19 @@ const expression_binary_comparison_greater$267_right = (value: expression_binary
 			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
-			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('exclusive') && value.argument !== undefined)
 				return expression_reference$377(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$376(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				!(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				!(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$375(value);
@@ -48927,19 +48927,19 @@ const expression_binary_comparison_greater_equal$267_left = (
 			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
-			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('exclusive') && value.argument !== undefined)
 				return expression_reference$377(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$376(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				!(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				!(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$375(value);
@@ -49549,19 +49549,19 @@ const expression_binary_comparison_greater_equal$267_right = (
 			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
-			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('exclusive') && value.argument !== undefined)
 				return expression_reference$377(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$376(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				!(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				!(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$375(value);
@@ -50169,19 +50169,19 @@ const expression_binary_comparison_less$267_left = (value: expression_binary_com
 			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
-			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('exclusive') && value.argument !== undefined)
 				return expression_reference$377(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$376(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				!(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				!(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$375(value);
@@ -50789,19 +50789,19 @@ const expression_binary_comparison_less$267_right = (value: expression_binary_co
 			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
-			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('exclusive') && value.argument !== undefined)
 				return expression_reference$377(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$376(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				!(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				!(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$375(value);
@@ -51411,19 +51411,19 @@ const expression_binary_comparison_less_equal$267_left = (
 			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
-			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('exclusive') && value.argument !== undefined)
 				return expression_reference$377(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$376(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				!(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				!(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$375(value);
@@ -52033,19 +52033,19 @@ const expression_binary_comparison_less_equal$267_right = (
 			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
-			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('exclusive') && value.argument !== undefined)
 				return expression_reference$377(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$376(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				!(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				!(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$375(value);
@@ -52655,19 +52655,19 @@ const expression_binary_comparison_not_equal$267_left = (
 			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
-			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('exclusive') && value.argument !== undefined)
 				return expression_reference$377(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$376(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				!(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				!(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$375(value);
@@ -53277,19 +53277,19 @@ const expression_binary_comparison_not_equal$267_right = (
 			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
-			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('exclusive') && value.argument !== undefined)
 				return expression_reference$377(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$376(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				!(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				!(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$375(value);
@@ -53897,19 +53897,19 @@ const expression_binary_logical_and$267_left = (value: expression_binary_logical
 			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
-			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('exclusive') && value.argument !== undefined)
 				return expression_reference$377(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$376(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				!(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				!(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$375(value);
@@ -54517,19 +54517,19 @@ const expression_binary_logical_and$267_right = (value: expression_binary_logica
 			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
-			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('exclusive') && value.argument !== undefined)
 				return expression_reference$377(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$376(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				!(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				!(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$375(value);
@@ -55137,19 +55137,19 @@ const expression_binary_logical_or$267_left = (value: expression_binary_logical_
 			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
-			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('exclusive') && value.argument !== undefined)
 				return expression_reference$377(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$376(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				!(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				!(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$375(value);
@@ -55757,19 +55757,19 @@ const expression_binary_logical_or$267_right = (value: expression_binary_logical
 			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
-			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('exclusive') && value.argument !== undefined)
 				return expression_reference$377(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$376(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				!(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				!(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$375(value);
@@ -56377,19 +56377,19 @@ const expression_binary_shift_left$267_count = (value: expression_binary_shift_l
 			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
-			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('exclusive') && value.argument !== undefined)
 				return expression_reference$377(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$376(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				!(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				!(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$375(value);
@@ -56997,19 +56997,19 @@ const expression_binary_shift_left$267_operand = (value: expression_binary_shift
 			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
-			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('exclusive') && value.argument !== undefined)
 				return expression_reference$377(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$376(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				!(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				!(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$375(value);
@@ -57617,19 +57617,19 @@ const expression_binary_shift_right$267_count = (value: expression_binary_shift_
 			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
-			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('exclusive') && value.argument !== undefined)
 				return expression_reference$377(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$376(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				!(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				!(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$375(value);
@@ -58237,19 +58237,19 @@ const expression_binary_shift_right$267_operand = (value: expression_binary_shif
 			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
-			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('exclusive') && value.argument !== undefined)
 				return expression_reference$377(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$376(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				!(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				!(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$375(value);
@@ -58922,19 +58922,19 @@ const expression_cast_conversion$270_expression = (value: expression_cast_conver
 			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
-			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('exclusive') && value.argument !== undefined)
 				return expression_reference$377(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$376(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				!(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				!(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$375(value);
@@ -59243,7 +59243,7 @@ const expression_cast_conversion$270_type = (value: expression_cast_conversion$2
 			return type_parenthesized$361(value);
 		case 'pointer':
 		case 'type.pointer':
-			if ((value.$flags ?? []).includes('writable') && value.type !== undefined) return type_pointer$391(value);
+			if ((value.$modifiers ?? []).includes('writable') && value.type !== undefined) return type_pointer$391(value);
 			return type_pointer$390(value);
 		case 'reference':
 		case 'type.reference':
@@ -59726,19 +59726,19 @@ const expression_collection_list$443_elements$item = (value: expression_collecti
 			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
-			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('exclusive') && value.argument !== undefined)
 				return expression_reference$377(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$376(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				!(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				!(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$375(value);
@@ -60346,19 +60346,19 @@ const expression_collection_list_repeat$442_element = (value: expression_collect
 			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
-			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('exclusive') && value.argument !== undefined)
 				return expression_reference$377(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$376(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				!(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				!(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$375(value);
@@ -60966,19 +60966,19 @@ const expression_collection_list_repeat$442_length = (value: expression_collecti
 			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
-			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('exclusive') && value.argument !== undefined)
 				return expression_reference$377(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$376(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				!(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				!(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$375(value);
@@ -61657,19 +61657,19 @@ const expression_collection_tuple$277_elements$item = (value: expression_collect
 			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
-			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('exclusive') && value.argument !== undefined)
 				return expression_reference$377(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$376(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				!(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				!(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$375(value);
@@ -62102,7 +62102,7 @@ const expression_lambda$373_returnType = (value: expression_lambda$373_returnTyp
 			return type_parenthesized$361(value);
 		case 'pointer':
 		case 'type.pointer':
-			if ((value.$flags ?? []).includes('writable') && value.type !== undefined) return type_pointer$391(value);
+			if ((value.$modifiers ?? []).includes('writable') && value.type !== undefined) return type_pointer$391(value);
 			return type_pointer$390(value);
 		case 'reference':
 		case 'type.reference':
@@ -62946,7 +62946,7 @@ const expression_lambda$373_statements = (value: expression_lambda$373_statement
 		case 'variable':
 		case 'declaration.variable':
 			if (
-				(value.$flags ?? []).includes('static') &&
+				(value.$modifiers ?? []).includes('static') &&
 				value.name !== undefined &&
 				value.type !== undefined &&
 				value.alternative === undefined
@@ -63063,10 +63063,10 @@ const expression_lambda$373_statements = (value: expression_lambda$373_statement
 			return unbuilt('expression.lambda.statements', value);
 		case 'macro':
 		case 'expression.call.macro': {
-			if (!(value.$flags ?? []).includes('terminated')) return expression_call_macro$256(value);
-			if ((value.$flags ?? []).includes('terminated'))
+			if (!(value.$modifiers ?? []).includes('terminated')) return expression_call_macro$256(value);
+			if ((value.$modifiers ?? []).includes('terminated'))
 				return b.expressionStatement.withSemi(expression_call_macro$256(withoutFlags(value, ['terminated'])));
-			throw new Error("expression.call.macro: no seat of statements's seats sets the flags it states");
+			throw new Error("expression.call.macro: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'call.member':
 		case 'expression.call.member':
@@ -63143,19 +63143,19 @@ const expression_lambda$373_statements = (value: expression_lambda$373_statement
 			return b.expressionStatement.withSemi(expression_range_inclusive_legacy$392(value));
 		case 'reference':
 		case 'expression.reference':
-			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('exclusive') && value.argument !== undefined)
 				return b.expressionStatement.withSemi(expression_reference$377(value));
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return b.expressionStatement.withSemi(expression_reference$376(value));
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				!(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				!(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return b.expressionStatement.withSemi(expression_reference$375(value));
@@ -63781,19 +63781,19 @@ const expression_lambda$373_trailingExpression = (value: expression_lambda$373_t
 			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
-			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('exclusive') && value.argument !== undefined)
 				return expression_reference$377(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$376(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				!(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				!(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$375(value);
@@ -64400,19 +64400,19 @@ const expression_lambda$374_body = (value: expression_lambda$374_body$Item) => {
 			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
-			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('exclusive') && value.argument !== undefined)
 				return expression_reference$377(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$376(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				!(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				!(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$375(value);
@@ -65455,7 +65455,7 @@ const expression_lambda$374_statements = (value: expression_lambda$374_statement
 		case 'variable':
 		case 'declaration.variable':
 			if (
-				(value.$flags ?? []).includes('static') &&
+				(value.$modifiers ?? []).includes('static') &&
 				value.name !== undefined &&
 				value.type !== undefined &&
 				value.alternative === undefined
@@ -65572,10 +65572,10 @@ const expression_lambda$374_statements = (value: expression_lambda$374_statement
 			return unbuilt('expression.lambda.statements', value);
 		case 'macro':
 		case 'expression.call.macro': {
-			if (!(value.$flags ?? []).includes('terminated')) return expression_call_macro$256(value);
-			if ((value.$flags ?? []).includes('terminated'))
+			if (!(value.$modifiers ?? []).includes('terminated')) return expression_call_macro$256(value);
+			if ((value.$modifiers ?? []).includes('terminated'))
 				return b.expressionStatement.withSemi(expression_call_macro$256(withoutFlags(value, ['terminated'])));
-			throw new Error("expression.call.macro: no seat of statements's seats sets the flags it states");
+			throw new Error("expression.call.macro: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'call.member':
 		case 'expression.call.member':
@@ -65652,19 +65652,19 @@ const expression_lambda$374_statements = (value: expression_lambda$374_statement
 			return b.expressionStatement.withSemi(expression_range_inclusive_legacy$392(value));
 		case 'reference':
 		case 'expression.reference':
-			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('exclusive') && value.argument !== undefined)
 				return b.expressionStatement.withSemi(expression_reference$377(value));
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return b.expressionStatement.withSemi(expression_reference$376(value));
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				!(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				!(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return b.expressionStatement.withSemi(expression_reference$375(value));
@@ -66290,19 +66290,19 @@ const expression_lambda$374_trailingExpression = (value: expression_lambda$374_t
 			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
-			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('exclusive') && value.argument !== undefined)
 				return expression_reference$377(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$376(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				!(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				!(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$375(value);
@@ -66910,19 +66910,19 @@ const expression_member$305_object = (value: expression_member$305_object$Item) 
 			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
-			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('exclusive') && value.argument !== undefined)
 				return expression_reference$377(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$376(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				!(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				!(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$375(value);
@@ -67581,19 +67581,19 @@ const expression_parenthesized$276_expression = (value: expression_parenthesized
 			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
-			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('exclusive') && value.argument !== undefined)
 				return expression_reference$377(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$376(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				!(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				!(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$375(value);
@@ -68201,19 +68201,19 @@ const expression_propagate$265_argument = (value: expression_propagate$265_argum
 			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
-			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('exclusive') && value.argument !== undefined)
 				return expression_reference$377(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$376(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				!(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				!(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$375(value);
@@ -68821,19 +68821,19 @@ const expression_range$393_start = (value: expression_range$393_start$Item) => {
 			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
-			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('exclusive') && value.argument !== undefined)
 				return expression_reference$377(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$376(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				!(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				!(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$375(value);
@@ -69441,19 +69441,19 @@ const expression_range$394_end = (value: expression_range$394_end$Item) => {
 			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
-			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('exclusive') && value.argument !== undefined)
 				return expression_reference$377(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$376(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				!(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				!(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$375(value);
@@ -70061,19 +70061,19 @@ const expression_range_exclusive$392_end = (value: expression_range_exclusive$39
 			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
-			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('exclusive') && value.argument !== undefined)
 				return expression_reference$377(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$376(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				!(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				!(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$375(value);
@@ -70681,19 +70681,19 @@ const expression_range_exclusive$392_start = (value: expression_range_exclusive$
 			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
-			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('exclusive') && value.argument !== undefined)
 				return expression_reference$377(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$376(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				!(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				!(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$375(value);
@@ -71301,19 +71301,19 @@ const expression_range_exclusive$393_start = (value: expression_range_exclusive$
 			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
-			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('exclusive') && value.argument !== undefined)
 				return expression_reference$377(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$376(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				!(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				!(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$375(value);
@@ -71921,19 +71921,19 @@ const expression_range_exclusive$394_end = (value: expression_range_exclusive$39
 			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
-			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('exclusive') && value.argument !== undefined)
 				return expression_reference$377(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$376(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				!(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				!(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$375(value);
@@ -72541,19 +72541,19 @@ const expression_range_inclusive$392_end = (value: expression_range_inclusive$39
 			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
-			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('exclusive') && value.argument !== undefined)
 				return expression_reference$377(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$376(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				!(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				!(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$375(value);
@@ -73161,19 +73161,19 @@ const expression_range_inclusive$392_start = (value: expression_range_inclusive$
 			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
-			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('exclusive') && value.argument !== undefined)
 				return expression_reference$377(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$376(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				!(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				!(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$375(value);
@@ -73781,19 +73781,19 @@ const expression_range_inclusive_legacy$392_end = (value: expression_range_inclu
 			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
-			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('exclusive') && value.argument !== undefined)
 				return expression_reference$377(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$376(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				!(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				!(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$375(value);
@@ -74401,19 +74401,19 @@ const expression_range_inclusive_legacy$392_start = (value: expression_range_inc
 			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
-			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('exclusive') && value.argument !== undefined)
 				return expression_reference$377(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$376(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				!(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				!(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$375(value);
@@ -75021,19 +75021,19 @@ const expression_reference$375_argument = (value: expression_reference$375_argum
 			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
-			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('exclusive') && value.argument !== undefined)
 				return expression_reference$377(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$376(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				!(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				!(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$375(value);
@@ -75641,19 +75641,19 @@ const expression_reference$376_argument = (value: expression_reference$376_argum
 			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
-			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('exclusive') && value.argument !== undefined)
 				return expression_reference$377(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$376(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				!(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				!(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$375(value);
@@ -76261,19 +76261,19 @@ const expression_reference$377_argument = (value: expression_reference$377_argum
 			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
-			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('exclusive') && value.argument !== undefined)
 				return expression_reference$377(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$376(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				!(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				!(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$375(value);
@@ -76881,19 +76881,19 @@ const expression_reference$378_argument = (value: expression_reference$378_argum
 			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
-			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('exclusive') && value.argument !== undefined)
 				return expression_reference$377(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$376(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				!(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				!(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$375(value);
@@ -77501,19 +77501,19 @@ const expression_subscript$303_index = (value: expression_subscript$303_index$It
 			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
-			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('exclusive') && value.argument !== undefined)
 				return expression_reference$377(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$376(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				!(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				!(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$375(value);
@@ -78121,19 +78121,19 @@ const expression_subscript$303_object = (value: expression_subscript$303_object$
 			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
-			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('exclusive') && value.argument !== undefined)
 				return expression_reference$377(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$376(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				!(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				!(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$375(value);
@@ -78741,19 +78741,19 @@ const expression_unary_deref$264_argument = (value: expression_unary_deref$264_a
 			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
-			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('exclusive') && value.argument !== undefined)
 				return expression_reference$377(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$376(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				!(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				!(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$375(value);
@@ -79361,19 +79361,19 @@ const expression_unary_negation$264_argument = (value: expression_unary_negation
 			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
-			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('exclusive') && value.argument !== undefined)
 				return expression_reference$377(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$376(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				!(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				!(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$375(value);
@@ -79981,19 +79981,19 @@ const expression_unary_not$264_argument = (value: expression_unary_not$264_argum
 			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
-			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('exclusive') && value.argument !== undefined)
 				return expression_reference$377(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$376(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				!(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				!(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$375(value);
@@ -80601,19 +80601,19 @@ const expression_yield$272_expression = (value: expression_yield$272_expression$
 			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
-			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('exclusive') && value.argument !== undefined)
 				return expression_reference$377(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$376(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				!(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				!(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$375(value);
@@ -82608,7 +82608,7 @@ const pattern_const$485_statements = (value: pattern_const$485_statements$Item) 
 		case 'variable':
 		case 'declaration.variable':
 			if (
-				(value.$flags ?? []).includes('static') &&
+				(value.$modifiers ?? []).includes('static') &&
 				value.name !== undefined &&
 				value.type !== undefined &&
 				value.alternative === undefined
@@ -82725,10 +82725,10 @@ const pattern_const$485_statements = (value: pattern_const$485_statements$Item) 
 			return unbuilt('pattern.const.statements', value);
 		case 'macro':
 		case 'expression.call.macro': {
-			if (!(value.$flags ?? []).includes('terminated')) return expression_call_macro$256(value);
-			if ((value.$flags ?? []).includes('terminated'))
+			if (!(value.$modifiers ?? []).includes('terminated')) return expression_call_macro$256(value);
+			if ((value.$modifiers ?? []).includes('terminated'))
 				return b.expressionStatement.withSemi(expression_call_macro$256(withoutFlags(value, ['terminated'])));
-			throw new Error("expression.call.macro: no seat of statements's seats sets the flags it states");
+			throw new Error("expression.call.macro: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'call.member':
 		case 'expression.call.member':
@@ -82805,19 +82805,19 @@ const pattern_const$485_statements = (value: pattern_const$485_statements$Item) 
 			return b.expressionStatement.withSemi(expression_range_inclusive_legacy$392(value));
 		case 'reference':
 		case 'expression.reference':
-			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('exclusive') && value.argument !== undefined)
 				return b.expressionStatement.withSemi(expression_reference$377(value));
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return b.expressionStatement.withSemi(expression_reference$376(value));
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				!(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				!(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return b.expressionStatement.withSemi(expression_reference$375(value));
@@ -83443,19 +83443,19 @@ const pattern_const$485_trailingExpression = (value: pattern_const$485_trailingE
 			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
-			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('exclusive') && value.argument !== undefined)
 				return expression_reference$377(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$376(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				!(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				!(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$375(value);
@@ -88600,7 +88600,7 @@ const statement_block$310_statements = (value: statement_block$310_statements$It
 		case 'variable':
 		case 'declaration.variable':
 			if (
-				(value.$flags ?? []).includes('static') &&
+				(value.$modifiers ?? []).includes('static') &&
 				value.name !== undefined &&
 				value.type !== undefined &&
 				value.alternative === undefined
@@ -88717,10 +88717,10 @@ const statement_block$310_statements = (value: statement_block$310_statements$It
 			return unbuilt('statement.block.statements', value);
 		case 'macro':
 		case 'expression.call.macro': {
-			if (!(value.$flags ?? []).includes('terminated')) return expression_call_macro$256(value);
-			if ((value.$flags ?? []).includes('terminated'))
+			if (!(value.$modifiers ?? []).includes('terminated')) return expression_call_macro$256(value);
+			if ((value.$modifiers ?? []).includes('terminated'))
 				return b.expressionStatement.withSemi(expression_call_macro$256(withoutFlags(value, ['terminated'])));
-			throw new Error("expression.call.macro: no seat of statements's seats sets the flags it states");
+			throw new Error("expression.call.macro: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'call.member':
 		case 'expression.call.member':
@@ -88797,19 +88797,19 @@ const statement_block$310_statements = (value: statement_block$310_statements$It
 			return b.expressionStatement.withSemi(expression_range_inclusive_legacy$392(value));
 		case 'reference':
 		case 'expression.reference':
-			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('exclusive') && value.argument !== undefined)
 				return b.expressionStatement.withSemi(expression_reference$377(value));
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return b.expressionStatement.withSemi(expression_reference$376(value));
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				!(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				!(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return b.expressionStatement.withSemi(expression_reference$375(value));
@@ -89435,19 +89435,19 @@ const statement_block$310_trailingExpression = (value: statement_block$310_trail
 			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
-			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('exclusive') && value.argument !== undefined)
 				return expression_reference$377(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$376(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				!(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				!(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$375(value);
@@ -90422,7 +90422,7 @@ const statement_block_async$307_statements = (value: statement_block_async$307_s
 		case 'variable':
 		case 'declaration.variable':
 			if (
-				(value.$flags ?? []).includes('static') &&
+				(value.$modifiers ?? []).includes('static') &&
 				value.name !== undefined &&
 				value.type !== undefined &&
 				value.alternative === undefined
@@ -90539,10 +90539,10 @@ const statement_block_async$307_statements = (value: statement_block_async$307_s
 			return unbuilt('statement.block.async.statements', value);
 		case 'macro':
 		case 'expression.call.macro': {
-			if (!(value.$flags ?? []).includes('terminated')) return expression_call_macro$256(value);
-			if ((value.$flags ?? []).includes('terminated'))
+			if (!(value.$modifiers ?? []).includes('terminated')) return expression_call_macro$256(value);
+			if ((value.$modifiers ?? []).includes('terminated'))
 				return b.expressionStatement.withSemi(expression_call_macro$256(withoutFlags(value, ['terminated'])));
-			throw new Error("expression.call.macro: no seat of statements's seats sets the flags it states");
+			throw new Error("expression.call.macro: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'call.member':
 		case 'expression.call.member':
@@ -90619,19 +90619,19 @@ const statement_block_async$307_statements = (value: statement_block_async$307_s
 			return b.expressionStatement.withSemi(expression_range_inclusive_legacy$392(value));
 		case 'reference':
 		case 'expression.reference':
-			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('exclusive') && value.argument !== undefined)
 				return b.expressionStatement.withSemi(expression_reference$377(value));
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return b.expressionStatement.withSemi(expression_reference$376(value));
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				!(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				!(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return b.expressionStatement.withSemi(expression_reference$375(value));
@@ -91257,19 +91257,19 @@ const statement_block_async$307_trailingExpression = (value: statement_block_asy
 			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
-			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('exclusive') && value.argument !== undefined)
 				return expression_reference$377(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$376(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				!(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				!(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$375(value);
@@ -92244,7 +92244,7 @@ const statement_block_const$297_statements = (value: statement_block_const$297_s
 		case 'variable':
 		case 'declaration.variable':
 			if (
-				(value.$flags ?? []).includes('static') &&
+				(value.$modifiers ?? []).includes('static') &&
 				value.name !== undefined &&
 				value.type !== undefined &&
 				value.alternative === undefined
@@ -92361,10 +92361,10 @@ const statement_block_const$297_statements = (value: statement_block_const$297_s
 			return unbuilt('statement.block.const.statements', value);
 		case 'macro':
 		case 'expression.call.macro': {
-			if (!(value.$flags ?? []).includes('terminated')) return expression_call_macro$256(value);
-			if ((value.$flags ?? []).includes('terminated'))
+			if (!(value.$modifiers ?? []).includes('terminated')) return expression_call_macro$256(value);
+			if ((value.$modifiers ?? []).includes('terminated'))
 				return b.expressionStatement.withSemi(expression_call_macro$256(withoutFlags(value, ['terminated'])));
-			throw new Error("expression.call.macro: no seat of statements's seats sets the flags it states");
+			throw new Error("expression.call.macro: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'call.member':
 		case 'expression.call.member':
@@ -92441,19 +92441,19 @@ const statement_block_const$297_statements = (value: statement_block_const$297_s
 			return b.expressionStatement.withSemi(expression_range_inclusive_legacy$392(value));
 		case 'reference':
 		case 'expression.reference':
-			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('exclusive') && value.argument !== undefined)
 				return b.expressionStatement.withSemi(expression_reference$377(value));
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return b.expressionStatement.withSemi(expression_reference$376(value));
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				!(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				!(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return b.expressionStatement.withSemi(expression_reference$375(value));
@@ -93079,19 +93079,19 @@ const statement_block_const$297_trailingExpression = (value: statement_block_con
 			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
-			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('exclusive') && value.argument !== undefined)
 				return expression_reference$377(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$376(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				!(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				!(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$375(value);
@@ -94066,7 +94066,7 @@ const statement_block_generator$308_statements = (value: statement_block_generat
 		case 'variable':
 		case 'declaration.variable':
 			if (
-				(value.$flags ?? []).includes('static') &&
+				(value.$modifiers ?? []).includes('static') &&
 				value.name !== undefined &&
 				value.type !== undefined &&
 				value.alternative === undefined
@@ -94183,10 +94183,10 @@ const statement_block_generator$308_statements = (value: statement_block_generat
 			return unbuilt('statement.block.generator.statements', value);
 		case 'macro':
 		case 'expression.call.macro': {
-			if (!(value.$flags ?? []).includes('terminated')) return expression_call_macro$256(value);
-			if ((value.$flags ?? []).includes('terminated'))
+			if (!(value.$modifiers ?? []).includes('terminated')) return expression_call_macro$256(value);
+			if ((value.$modifiers ?? []).includes('terminated'))
 				return b.expressionStatement.withSemi(expression_call_macro$256(withoutFlags(value, ['terminated'])));
-			throw new Error("expression.call.macro: no seat of statements's seats sets the flags it states");
+			throw new Error("expression.call.macro: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'call.member':
 		case 'expression.call.member':
@@ -94263,19 +94263,19 @@ const statement_block_generator$308_statements = (value: statement_block_generat
 			return b.expressionStatement.withSemi(expression_range_inclusive_legacy$392(value));
 		case 'reference':
 		case 'expression.reference':
-			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('exclusive') && value.argument !== undefined)
 				return b.expressionStatement.withSemi(expression_reference$377(value));
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return b.expressionStatement.withSemi(expression_reference$376(value));
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				!(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				!(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return b.expressionStatement.withSemi(expression_reference$375(value));
@@ -94903,19 +94903,19 @@ const statement_block_generator$308_trailingExpression = (
 			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
-			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('exclusive') && value.argument !== undefined)
 				return expression_reference$377(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$376(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				!(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				!(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$375(value);
@@ -95890,7 +95890,7 @@ const statement_block_try$309_statements = (value: statement_block_try$309_state
 		case 'variable':
 		case 'declaration.variable':
 			if (
-				(value.$flags ?? []).includes('static') &&
+				(value.$modifiers ?? []).includes('static') &&
 				value.name !== undefined &&
 				value.type !== undefined &&
 				value.alternative === undefined
@@ -96007,10 +96007,10 @@ const statement_block_try$309_statements = (value: statement_block_try$309_state
 			return unbuilt('statement.block.try.statements', value);
 		case 'macro':
 		case 'expression.call.macro': {
-			if (!(value.$flags ?? []).includes('terminated')) return expression_call_macro$256(value);
-			if ((value.$flags ?? []).includes('terminated'))
+			if (!(value.$modifiers ?? []).includes('terminated')) return expression_call_macro$256(value);
+			if ((value.$modifiers ?? []).includes('terminated'))
 				return b.expressionStatement.withSemi(expression_call_macro$256(withoutFlags(value, ['terminated'])));
-			throw new Error("expression.call.macro: no seat of statements's seats sets the flags it states");
+			throw new Error("expression.call.macro: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'call.member':
 		case 'expression.call.member':
@@ -96087,19 +96087,19 @@ const statement_block_try$309_statements = (value: statement_block_try$309_state
 			return b.expressionStatement.withSemi(expression_range_inclusive_legacy$392(value));
 		case 'reference':
 		case 'expression.reference':
-			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('exclusive') && value.argument !== undefined)
 				return b.expressionStatement.withSemi(expression_reference$377(value));
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return b.expressionStatement.withSemi(expression_reference$376(value));
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				!(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				!(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return b.expressionStatement.withSemi(expression_reference$375(value));
@@ -96725,19 +96725,19 @@ const statement_block_try$309_trailingExpression = (value: statement_block_try$3
 			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
-			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('exclusive') && value.argument !== undefined)
 				return expression_reference$377(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$376(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				!(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				!(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$375(value);
@@ -97712,7 +97712,7 @@ const statement_block_unsafe$306_statements = (value: statement_block_unsafe$306
 		case 'variable':
 		case 'declaration.variable':
 			if (
-				(value.$flags ?? []).includes('static') &&
+				(value.$modifiers ?? []).includes('static') &&
 				value.name !== undefined &&
 				value.type !== undefined &&
 				value.alternative === undefined
@@ -97829,10 +97829,10 @@ const statement_block_unsafe$306_statements = (value: statement_block_unsafe$306
 			return unbuilt('statement.block.unsafe.statements', value);
 		case 'macro':
 		case 'expression.call.macro': {
-			if (!(value.$flags ?? []).includes('terminated')) return expression_call_macro$256(value);
-			if ((value.$flags ?? []).includes('terminated'))
+			if (!(value.$modifiers ?? []).includes('terminated')) return expression_call_macro$256(value);
+			if ((value.$modifiers ?? []).includes('terminated'))
 				return b.expressionStatement.withSemi(expression_call_macro$256(withoutFlags(value, ['terminated'])));
-			throw new Error("expression.call.macro: no seat of statements's seats sets the flags it states");
+			throw new Error("expression.call.macro: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'call.member':
 		case 'expression.call.member':
@@ -97909,19 +97909,19 @@ const statement_block_unsafe$306_statements = (value: statement_block_unsafe$306
 			return b.expressionStatement.withSemi(expression_range_inclusive_legacy$392(value));
 		case 'reference':
 		case 'expression.reference':
-			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('exclusive') && value.argument !== undefined)
 				return b.expressionStatement.withSemi(expression_reference$377(value));
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return b.expressionStatement.withSemi(expression_reference$376(value));
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				!(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				!(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return b.expressionStatement.withSemi(expression_reference$375(value));
@@ -98547,19 +98547,19 @@ const statement_block_unsafe$306_trailingExpression = (value: statement_block_un
 			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
-			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('exclusive') && value.argument !== undefined)
 				return expression_reference$377(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$376(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				!(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				!(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$375(value);
@@ -99167,19 +99167,19 @@ const statement_break$301_expression = (value: statement_break$301_expression$It
 			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
-			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('exclusive') && value.argument !== undefined)
 				return expression_reference$377(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$376(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				!(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				!(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$375(value);
@@ -99862,19 +99862,19 @@ const statement_if$284_condition = (value: statement_if$284_condition$Item) => {
 			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
-			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('exclusive') && value.argument !== undefined)
 				return expression_reference$377(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$376(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				!(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				!(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$375(value);
@@ -100849,7 +100849,7 @@ const statement_if$284_statements = (value: statement_if$284_statements$Item) =>
 		case 'variable':
 		case 'declaration.variable':
 			if (
-				(value.$flags ?? []).includes('static') &&
+				(value.$modifiers ?? []).includes('static') &&
 				value.name !== undefined &&
 				value.type !== undefined &&
 				value.alternative === undefined
@@ -100966,10 +100966,10 @@ const statement_if$284_statements = (value: statement_if$284_statements$Item) =>
 			return unbuilt('statement.if.statements', value);
 		case 'macro':
 		case 'expression.call.macro': {
-			if (!(value.$flags ?? []).includes('terminated')) return expression_call_macro$256(value);
-			if ((value.$flags ?? []).includes('terminated'))
+			if (!(value.$modifiers ?? []).includes('terminated')) return expression_call_macro$256(value);
+			if ((value.$modifiers ?? []).includes('terminated'))
 				return b.expressionStatement.withSemi(expression_call_macro$256(withoutFlags(value, ['terminated'])));
-			throw new Error("expression.call.macro: no seat of statements's seats sets the flags it states");
+			throw new Error("expression.call.macro: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'call.member':
 		case 'expression.call.member':
@@ -101046,19 +101046,19 @@ const statement_if$284_statements = (value: statement_if$284_statements$Item) =>
 			return b.expressionStatement.withSemi(expression_range_inclusive_legacy$392(value));
 		case 'reference':
 		case 'expression.reference':
-			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('exclusive') && value.argument !== undefined)
 				return b.expressionStatement.withSemi(expression_reference$377(value));
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return b.expressionStatement.withSemi(expression_reference$376(value));
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				!(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				!(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return b.expressionStatement.withSemi(expression_reference$375(value));
@@ -101684,19 +101684,19 @@ const statement_if$284_trailingExpression = (value: statement_if$284_trailingExp
 			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
-			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('exclusive') && value.argument !== undefined)
 				return expression_reference$377(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$376(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				!(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				!(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$375(value);
@@ -102753,7 +102753,7 @@ const statement_loop$295_statements = (value: statement_loop$295_statements$Item
 		case 'variable':
 		case 'declaration.variable':
 			if (
-				(value.$flags ?? []).includes('static') &&
+				(value.$modifiers ?? []).includes('static') &&
 				value.name !== undefined &&
 				value.type !== undefined &&
 				value.alternative === undefined
@@ -102870,10 +102870,10 @@ const statement_loop$295_statements = (value: statement_loop$295_statements$Item
 			return unbuilt('statement.loop.statements', value);
 		case 'macro':
 		case 'expression.call.macro': {
-			if (!(value.$flags ?? []).includes('terminated')) return expression_call_macro$256(value);
-			if ((value.$flags ?? []).includes('terminated'))
+			if (!(value.$modifiers ?? []).includes('terminated')) return expression_call_macro$256(value);
+			if ((value.$modifiers ?? []).includes('terminated'))
 				return b.expressionStatement.withSemi(expression_call_macro$256(withoutFlags(value, ['terminated'])));
-			throw new Error("expression.call.macro: no seat of statements's seats sets the flags it states");
+			throw new Error("expression.call.macro: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'call.member':
 		case 'expression.call.member':
@@ -102950,19 +102950,19 @@ const statement_loop$295_statements = (value: statement_loop$295_statements$Item
 			return b.expressionStatement.withSemi(expression_range_inclusive_legacy$392(value));
 		case 'reference':
 		case 'expression.reference':
-			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('exclusive') && value.argument !== undefined)
 				return b.expressionStatement.withSemi(expression_reference$377(value));
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return b.expressionStatement.withSemi(expression_reference$376(value));
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				!(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				!(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return b.expressionStatement.withSemi(expression_reference$375(value));
@@ -103588,19 +103588,19 @@ const statement_loop$295_trailingExpression = (value: statement_loop$295_trailin
 			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
-			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('exclusive') && value.argument !== undefined)
 				return expression_reference$377(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$376(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				!(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				!(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$375(value);
@@ -104208,19 +104208,19 @@ const statement_loop_for_each$296_iterable = (value: statement_loop_for_each$296
 			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
-			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('exclusive') && value.argument !== undefined)
 				return expression_reference$377(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$376(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				!(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				!(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$375(value);
@@ -105211,7 +105211,7 @@ const statement_loop_for_each$296_statements = (value: statement_loop_for_each$2
 		case 'variable':
 		case 'declaration.variable':
 			if (
-				(value.$flags ?? []).includes('static') &&
+				(value.$modifiers ?? []).includes('static') &&
 				value.name !== undefined &&
 				value.type !== undefined &&
 				value.alternative === undefined
@@ -105328,10 +105328,10 @@ const statement_loop_for_each$296_statements = (value: statement_loop_for_each$2
 			return unbuilt('statement.loop.for_each.statements', value);
 		case 'macro':
 		case 'expression.call.macro': {
-			if (!(value.$flags ?? []).includes('terminated')) return expression_call_macro$256(value);
-			if ((value.$flags ?? []).includes('terminated'))
+			if (!(value.$modifiers ?? []).includes('terminated')) return expression_call_macro$256(value);
+			if ((value.$modifiers ?? []).includes('terminated'))
 				return b.expressionStatement.withSemi(expression_call_macro$256(withoutFlags(value, ['terminated'])));
-			throw new Error("expression.call.macro: no seat of statements's seats sets the flags it states");
+			throw new Error("expression.call.macro: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'call.member':
 		case 'expression.call.member':
@@ -105408,19 +105408,19 @@ const statement_loop_for_each$296_statements = (value: statement_loop_for_each$2
 			return b.expressionStatement.withSemi(expression_range_inclusive_legacy$392(value));
 		case 'reference':
 		case 'expression.reference':
-			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('exclusive') && value.argument !== undefined)
 				return b.expressionStatement.withSemi(expression_reference$377(value));
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return b.expressionStatement.withSemi(expression_reference$376(value));
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				!(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				!(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return b.expressionStatement.withSemi(expression_reference$375(value));
@@ -106330,19 +106330,19 @@ const statement_loop_for_each$296_trailingExpression = (value: statement_loop_fo
 			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
-			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('exclusive') && value.argument !== undefined)
 				return expression_reference$377(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$376(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				!(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				!(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$375(value);
@@ -106962,19 +106962,19 @@ const statement_loop_while$294_condition = (value: statement_loop_while$294_cond
 			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
-			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('exclusive') && value.argument !== undefined)
 				return expression_reference$377(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$376(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				!(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				!(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$375(value);
@@ -107965,7 +107965,7 @@ const statement_loop_while$294_statements = (value: statement_loop_while$294_sta
 		case 'variable':
 		case 'declaration.variable':
 			if (
-				(value.$flags ?? []).includes('static') &&
+				(value.$modifiers ?? []).includes('static') &&
 				value.name !== undefined &&
 				value.type !== undefined &&
 				value.alternative === undefined
@@ -108082,10 +108082,10 @@ const statement_loop_while$294_statements = (value: statement_loop_while$294_sta
 			return unbuilt('statement.loop.while.statements', value);
 		case 'macro':
 		case 'expression.call.macro': {
-			if (!(value.$flags ?? []).includes('terminated')) return expression_call_macro$256(value);
-			if ((value.$flags ?? []).includes('terminated'))
+			if (!(value.$modifiers ?? []).includes('terminated')) return expression_call_macro$256(value);
+			if ((value.$modifiers ?? []).includes('terminated'))
 				return b.expressionStatement.withSemi(expression_call_macro$256(withoutFlags(value, ['terminated'])));
-			throw new Error("expression.call.macro: no seat of statements's seats sets the flags it states");
+			throw new Error("expression.call.macro: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'call.member':
 		case 'expression.call.member':
@@ -108162,19 +108162,19 @@ const statement_loop_while$294_statements = (value: statement_loop_while$294_sta
 			return b.expressionStatement.withSemi(expression_range_inclusive_legacy$392(value));
 		case 'reference':
 		case 'expression.reference':
-			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('exclusive') && value.argument !== undefined)
 				return b.expressionStatement.withSemi(expression_reference$377(value));
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return b.expressionStatement.withSemi(expression_reference$376(value));
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				!(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				!(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return b.expressionStatement.withSemi(expression_reference$375(value));
@@ -108800,19 +108800,19 @@ const statement_loop_while$294_trailingExpression = (value: statement_loop_while
 			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
-			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('exclusive') && value.argument !== undefined)
 				return expression_reference$377(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$376(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				!(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				!(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$375(value);
@@ -109420,19 +109420,19 @@ const statement_return$271_expression = (value: statement_return$271_expression$
 			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
-			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('exclusive') && value.argument !== undefined)
 				return expression_reference$377(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$376(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				!(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				!(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$375(value);
@@ -109812,7 +109812,7 @@ const type_array$238_element = (value: type_array$238_element$Item) => {
 			return type_parenthesized$361(value);
 		case 'pointer':
 		case 'type.pointer':
-			if ((value.$flags ?? []).includes('writable') && value.type !== undefined) return type_pointer$391(value);
+			if ((value.$modifiers ?? []).includes('writable') && value.type !== undefined) return type_pointer$391(value);
 			return type_pointer$390(value);
 		case 'reference':
 		case 'type.reference':
@@ -110289,19 +110289,19 @@ const type_array$238_length = (value: type_array$238_length$Item) => {
 			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
-			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('exclusive') && value.argument !== undefined)
 				return expression_reference$377(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$376(value);
 			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				!(value.$flags ?? []).includes('writable') &&
+				!(value.$modifiers ?? []).includes('exclusive') &&
+				(value.$modifiers ?? []).includes('raw') &&
+				!(value.$modifiers ?? []).includes('writable') &&
 				value.argument !== undefined
 			)
 				return expression_reference$375(value);
@@ -110909,7 +110909,7 @@ const type_parenthesized$361_type = (value: type_parenthesized$361_type$Item) =>
 			return type_parenthesized$361(value);
 		case 'pointer':
 		case 'type.pointer':
-			if ((value.$flags ?? []).includes('writable') && value.type !== undefined) return type_pointer$391(value);
+			if ((value.$modifiers ?? []).includes('writable') && value.type !== undefined) return type_pointer$391(value);
 			return type_pointer$390(value);
 		case 'reference':
 		case 'type.reference':
@@ -111214,7 +111214,7 @@ const type_pointer$390_type = (value: type_pointer$390_type$Item) => {
 			return type_parenthesized$361(value);
 		case 'pointer':
 		case 'type.pointer':
-			if ((value.$flags ?? []).includes('writable') && value.type !== undefined) return type_pointer$391(value);
+			if ((value.$modifiers ?? []).includes('writable') && value.type !== undefined) return type_pointer$391(value);
 			return type_pointer$390(value);
 		case 'reference':
 		case 'type.reference':
@@ -111392,7 +111392,7 @@ const type_pointer$391_type = (value: type_pointer$391_type$Item) => {
 			return type_parenthesized$361(value);
 		case 'pointer':
 		case 'type.pointer':
-			if ((value.$flags ?? []).includes('writable') && value.type !== undefined) return type_pointer$391(value);
+			if ((value.$modifiers ?? []).includes('writable') && value.type !== undefined) return type_pointer$391(value);
 			return type_pointer$390(value);
 		case 'reference':
 		case 'type.reference':
@@ -111564,7 +111564,7 @@ const type_qualified$236_trait = (value: type_qualified$236_trait$Item) => {
 			return type_parenthesized$361(value);
 		case 'pointer':
 		case 'type.pointer':
-			if ((value.$flags ?? []).includes('writable') && value.type !== undefined) return type_pointer$391(value);
+			if ((value.$modifiers ?? []).includes('writable') && value.type !== undefined) return type_pointer$391(value);
 			return type_pointer$390(value);
 		case 'reference':
 		case 'type.reference':
@@ -111742,7 +111742,7 @@ const type_qualified$236_type = (value: type_qualified$236_type$Item) => {
 			return type_parenthesized$361(value);
 		case 'pointer':
 		case 'type.pointer':
-			if ((value.$flags ?? []).includes('writable') && value.type !== undefined) return type_pointer$391(value);
+			if ((value.$modifiers ?? []).includes('writable') && value.type !== undefined) return type_pointer$391(value);
 			return type_pointer$390(value);
 		case 'reference':
 		case 'type.reference':
@@ -111936,7 +111936,7 @@ const type_reference$249_type = (value: type_reference$249_type$Item) => {
 			return type_parenthesized$361(value);
 		case 'pointer':
 		case 'type.pointer':
-			if ((value.$flags ?? []).includes('writable') && value.type !== undefined) return type_pointer$391(value);
+			if ((value.$modifiers ?? []).includes('writable') && value.type !== undefined) return type_pointer$391(value);
 			return type_pointer$390(value);
 		case 'reference':
 		case 'type.reference':
@@ -112114,7 +112114,7 @@ const type_tuple$240_elements$item = (value: type_tuple$240_elements$item$Item) 
 			return type_parenthesized$361(value);
 		case 'pointer':
 		case 'type.pointer':
-			if ((value.$flags ?? []).includes('writable') && value.type !== undefined) return type_pointer$391(value);
+			if ((value.$modifiers ?? []).includes('writable') && value.type !== undefined) return type_pointer$391(value);
 			return type_pointer$390(value);
 		case 'reference':
 		case 'type.reference':
@@ -112387,7 +112387,7 @@ const declaration_module_foreign$397 = (
 	if (unroutedSlot !== undefined) return unrouted('declaration.module.foreign', unroutedSlot);
 	return b.foreignModItemSemi({
 		externModifier: declaration_module_foreign$397_extern(input.extern),
-		unsafe: (input.$flags ?? []).includes('unsafe')
+		unsafe: (input.$modifiers ?? []).includes('unsafe')
 	});
 };
 const declaration_module_foreign$398 = (
@@ -112406,7 +112406,7 @@ const declaration_module_foreign$398 = (
 						declaration_module_foreign$398_statements$item(statements$first),
 						...statements$rest.map(declaration_module_foreign$398_statements$item)
 					),
-		unsafe: (input.$flags ?? []).includes('unsafe')
+		unsafe: (input.$modifiers ?? []).includes('unsafe')
 	});
 };
 const declaration_parameter_receiver$230 = (
@@ -112416,8 +112416,8 @@ const declaration_parameter_receiver$230 = (
 	if (unroutedSlot !== undefined) return unrouted('declaration.parameter.receiver', unroutedSlot);
 	return b.selfParameter({
 		lifetime: input.lifetime === undefined ? undefined : declaration_parameter_receiver$230_lifetime(input.lifetime),
-		reference: (input.$flags ?? []).includes('reference'),
-		mutable: (input.$flags ?? []).includes('mutable')
+		reference: (input.$modifiers ?? []).includes('reference'),
+		mutable: (input.$modifiers ?? []).includes('mutable')
 	});
 };
 const declaration_parameter_receiver$447 = (
@@ -112425,13 +112425,13 @@ const declaration_parameter_receiver$447 = (
 ): ReturnType<typeof b.receiverParameterDeclaration> => {
 	const unroutedSlot = unroutedIn(input, ['attributes', 'type']);
 	if (unroutedSlot !== undefined) return unrouted('declaration.parameter.receiver', unroutedSlot);
-	if ((input.$flags ?? []).includes('reference')) return unflagged('declaration.parameter.receiver', 'reference');
+	if ((input.$modifiers ?? []).includes('reference')) return unflagged('declaration.parameter.receiver', 'reference');
 	return b.receiverParameterDeclaration({
 		type:
 			input.type === undefined
 				? missing('declaration.parameter.receiver.type')
 				: declaration_parameter_receiver$447_type(input.type),
-		mutable: (input.$flags ?? []).includes('mutable')
+		mutable: (input.$modifiers ?? []).includes('mutable')
 	});
 };
 const declaration_parameter_variadic$231 = (
@@ -112441,7 +112441,7 @@ const declaration_parameter_variadic$231 = (
 	if (unroutedSlot !== undefined) return unrouted('declaration.parameter.variadic', unroutedSlot);
 	return b.variadicParameter({
 		pattern: input.pattern === undefined ? undefined : declaration_parameter_variadic$231_pattern(input.pattern),
-		mutable: (input.$flags ?? []).includes('mutable')
+		mutable: (input.$modifiers ?? []).includes('mutable')
 	});
 };
 const declaration_type_parameter$220 = (
@@ -112504,8 +112504,8 @@ const declaration_variable$206 = (
 		name: input.name === undefined ? missing('declaration.variable.name') : declaration_variable$206_name(input.name),
 		type: input.type === undefined ? missing('declaration.variable.type') : declaration_variable$206_type(input.type),
 		value: input.value === undefined ? undefined : declaration_variable$206_value(input.value),
-		mutable: (input.$flags ?? []).includes('mutable'),
-		byReference: (input.$flags ?? []).includes('byReference')
+		mutable: (input.$modifiers ?? []).includes('mutable'),
+		byReference: (input.$modifiers ?? []).includes('byReference')
 	});
 };
 const declaration_variable$222 = (
@@ -112513,14 +112513,14 @@ const declaration_variable$222 = (
 ): ReturnType<typeof b.letDeclaration> => {
 	const unroutedSlot = unroutedIn(input, ['alternative', 'name', 'type', 'value']);
 	if (unroutedSlot !== undefined) return unrouted('declaration.variable', unroutedSlot);
-	if ((input.$flags ?? []).includes('byReference')) return unflagged('declaration.variable', 'byReference');
-	if ((input.$flags ?? []).includes('static')) return unflagged('declaration.variable', 'static');
+	if ((input.$modifiers ?? []).includes('byReference')) return unflagged('declaration.variable', 'byReference');
+	if ((input.$modifiers ?? []).includes('static')) return unflagged('declaration.variable', 'static');
 	return b.letDeclaration({
 		name: input.name === undefined ? missing('declaration.variable.name') : declaration_variable$222_name(input.name),
 		type: input.type === undefined ? undefined : declaration_variable$222_type(input.type),
 		value: input.value === undefined ? undefined : declaration_variable$222_value(input.value),
 		alternative: input.alternative === undefined ? undefined : declaration_variable$222_alternative(input.alternative),
-		mutable: (input.$flags ?? []).includes('mutable')
+		mutable: (input.$modifiers ?? []).includes('mutable')
 	});
 };
 const element_attributed$367 = (
@@ -113274,7 +113274,7 @@ const expression_call_macro$256 = (
 ): ReturnType<typeof b.macroInvocation> => {
 	const unroutedSlot = unroutedIn(input, ['arguments', 'callee']);
 	if (unroutedSlot !== undefined) return unrouted('expression.call.macro', unroutedSlot);
-	if ((input.$flags ?? []).includes('terminated')) return unflagged('expression.call.macro', 'terminated');
+	if ((input.$modifiers ?? []).includes('terminated')) return unflagged('expression.call.macro', 'terminated');
 	return b.macroInvocation({
 		callee: expression_call_macro$256_callee(input.callee),
 		arguments: expression_call_macro$256_arguments(input.arguments)
@@ -113393,9 +113393,9 @@ const expression_lambda$373 = (
 					? undefined
 					: expression_lambda$373_trailingExpression(input.trailingExpression)
 		}),
-		static: (input.$flags ?? []).includes('static'),
-		async: (input.$flags ?? []).includes('async'),
-		move: (input.$flags ?? []).includes('move')
+		static: (input.$modifiers ?? []).includes('static'),
+		async: (input.$modifiers ?? []).includes('async'),
+		move: (input.$modifiers ?? []).includes('move')
 	});
 };
 const expression_lambda$374 = (
@@ -113418,9 +113418,9 @@ const expression_lambda$374 = (
 					? missing('expression.lambda.parameters')
 					: expression_lambda$374_parameters(input.parameters),
 			body: input.body === undefined ? missing('expression.lambda.body') : expression_lambda$374_body(input.body),
-			static: (input.$flags ?? []).includes('static'),
-			async: (input.$flags ?? []).includes('async'),
-			move: (input.$flags ?? []).includes('move')
+			static: (input.$modifiers ?? []).includes('static'),
+			async: (input.$modifiers ?? []).includes('async'),
+			move: (input.$modifiers ?? []).includes('move')
 		});
 	if (input.body === undefined)
 		return b.closureExpressionExpr({
@@ -113441,9 +113441,9 @@ const expression_lambda$374 = (
 						? undefined
 						: expression_lambda$374_trailingExpression(input.trailingExpression)
 			}),
-			static: (input.$flags ?? []).includes('static'),
-			async: (input.$flags ?? []).includes('async'),
-			move: (input.$flags ?? []).includes('move')
+			static: (input.$modifiers ?? []).includes('static'),
+			async: (input.$modifiers ?? []).includes('async'),
+			move: (input.$modifiers ?? []).includes('move')
 		});
 	throw new Error('expression.lambda: no form of arm 374 takes the slots it states together');
 };
@@ -113579,8 +113579,8 @@ const expression_reference$375 = (
 ): ReturnType<typeof b.referenceExpressionRawConst> => {
 	const unroutedSlot = unroutedIn(input, ['argument']);
 	if (unroutedSlot !== undefined) return unrouted('expression.reference', unroutedSlot);
-	if ((input.$flags ?? []).includes('exclusive')) return unflagged('expression.reference', 'exclusive');
-	if ((input.$flags ?? []).includes('writable')) return unflagged('expression.reference', 'writable');
+	if ((input.$modifiers ?? []).includes('exclusive')) return unflagged('expression.reference', 'exclusive');
+	if ((input.$modifiers ?? []).includes('writable')) return unflagged('expression.reference', 'writable');
 	return b.referenceExpressionRawConst(expression_reference$375_argument(input.argument));
 };
 const expression_reference$376 = (
@@ -113588,7 +113588,7 @@ const expression_reference$376 = (
 ): ReturnType<typeof b.referenceExpressionRawMut> => {
 	const unroutedSlot = unroutedIn(input, ['argument']);
 	if (unroutedSlot !== undefined) return unrouted('expression.reference', unroutedSlot);
-	if ((input.$flags ?? []).includes('exclusive')) return unflagged('expression.reference', 'exclusive');
+	if ((input.$modifiers ?? []).includes('exclusive')) return unflagged('expression.reference', 'exclusive');
 	return b.referenceExpressionRawMut(expression_reference$376_argument(input.argument));
 };
 const expression_reference$377 = (
@@ -113596,8 +113596,8 @@ const expression_reference$377 = (
 ): ReturnType<typeof b.referenceExpressionMut> => {
 	const unroutedSlot = unroutedIn(input, ['argument']);
 	if (unroutedSlot !== undefined) return unrouted('expression.reference', unroutedSlot);
-	if ((input.$flags ?? []).includes('raw')) return unflagged('expression.reference', 'raw');
-	if ((input.$flags ?? []).includes('writable')) return unflagged('expression.reference', 'writable');
+	if ((input.$modifiers ?? []).includes('raw')) return unflagged('expression.reference', 'raw');
+	if ((input.$modifiers ?? []).includes('writable')) return unflagged('expression.reference', 'writable');
 	return b.referenceExpressionMut(expression_reference$377_argument(input.argument));
 };
 const expression_reference$378 = (
@@ -113605,9 +113605,9 @@ const expression_reference$378 = (
 ): ReturnType<typeof b.referenceExpressionBare> => {
 	const unroutedSlot = unroutedIn(input, ['argument']);
 	if (unroutedSlot !== undefined) return unrouted('expression.reference', unroutedSlot);
-	if ((input.$flags ?? []).includes('exclusive')) return unflagged('expression.reference', 'exclusive');
-	if ((input.$flags ?? []).includes('raw')) return unflagged('expression.reference', 'raw');
-	if ((input.$flags ?? []).includes('writable')) return unflagged('expression.reference', 'writable');
+	if ((input.$modifiers ?? []).includes('exclusive')) return unflagged('expression.reference', 'exclusive');
+	if ((input.$modifiers ?? []).includes('raw')) return unflagged('expression.reference', 'raw');
+	if ((input.$modifiers ?? []).includes('writable')) return unflagged('expression.reference', 'writable');
 	return b.referenceExpressionBare(expression_reference$378_argument(input.argument));
 };
 const expression_subscript$303 = (
@@ -114177,7 +114177,7 @@ const pattern_reference_value$323 = (
 	if (unroutedSlot !== undefined) return unrouted('pattern.reference.value', unroutedSlot);
 	return b.referencePattern({
 		pattern: pattern_reference_value$323_pattern(input.pattern),
-		exclusive: (input.$flags ?? []).includes('exclusive')
+		exclusive: (input.$modifiers ?? []).includes('exclusive')
 	});
 };
 const pattern_struct_field$416 = (
@@ -114187,8 +114187,8 @@ const pattern_struct_field$416 = (
 	if (unroutedSlot !== undefined) return unrouted('pattern.struct.field', unroutedSlot);
 	return b.fieldPatternShorthand({
 		member: pattern_struct_field$416_member(input.member),
-		mutable: (input.$flags ?? []).includes('mutable'),
-		byReference: (input.$flags ?? []).includes('byReference')
+		mutable: (input.$modifiers ?? []).includes('mutable'),
+		byReference: (input.$modifiers ?? []).includes('byReference')
 	});
 };
 const pattern_struct_field$417 = (
@@ -114202,8 +114202,8 @@ const pattern_struct_field$417 = (
 			input.pattern === undefined
 				? missing('pattern.struct.field.pattern')
 				: pattern_struct_field$417_pattern(input.pattern),
-		mutable: (input.$flags ?? []).includes('mutable'),
-		byReference: (input.$flags ?? []).includes('byReference')
+		mutable: (input.$modifiers ?? []).includes('mutable'),
+		byReference: (input.$modifiers ?? []).includes('byReference')
 	});
 };
 const pattern_struct_rest$318 = (input: PathInput<RustMap, 'pattern.struct.rest', 'rest'>) => {
@@ -114255,7 +114255,7 @@ const statement_block_async$307 = (
 					? undefined
 					: statement_block_async$307_trailingExpression(input.trailingExpression)
 		}),
-		move: (input.$flags ?? []).includes('move')
+		move: (input.$modifiers ?? []).includes('move')
 	});
 };
 const statement_block_const$297 = (
@@ -114286,7 +114286,7 @@ const statement_block_generator$308 = (
 					? undefined
 					: statement_block_generator$308_trailingExpression(input.trailingExpression)
 		}),
-		move: (input.$flags ?? []).includes('move')
+		move: (input.$modifiers ?? []).includes('move')
 	});
 };
 const statement_block_try$309 = (
@@ -114528,7 +114528,7 @@ const type_pointer$390 = (
 ): ReturnType<typeof b.pointerTypeConst> => {
 	const unroutedSlot = unroutedIn(input, ['type']);
 	if (unroutedSlot !== undefined) return unrouted('type.pointer', unroutedSlot);
-	if ((input.$flags ?? []).includes('writable')) return unflagged('type.pointer', 'writable');
+	if ((input.$modifiers ?? []).includes('writable')) return unflagged('type.pointer', 'writable');
 	return b.pointerTypeConst(type_pointer$390_type(input.type));
 };
 const type_pointer$391 = (
@@ -114737,7 +114737,7 @@ const type_reference$249 = (
 	return b.referenceType({
 		lifetime: input.lifetime === undefined ? undefined : type_reference$249_lifetime(input.lifetime),
 		type: type_reference$249_type(input.type),
-		exclusive: (input.$flags ?? []).includes('exclusive')
+		exclusive: (input.$modifiers ?? []).includes('exclusive')
 	});
 };
 const type_tuple$240 = (input: PathInput<RustMap, 'type.tuple', 'tuple'>): ReturnType<typeof b.tupleType> => {
@@ -114847,7 +114847,7 @@ const declaration_type_parameter_value = (input: PathInput<RustMap, 'declaration
 };
 const declaration_variable = (input: PathInput<RustMap, 'declaration.variable'>) => {
 	if (
-		(input.$flags ?? []).includes('static') &&
+		(input.$modifiers ?? []).includes('static') &&
 		input.name !== undefined &&
 		input.type !== undefined &&
 		input.alternative === undefined
@@ -115685,10 +115685,10 @@ const expression_binary_shift_right = (input: PathInput<RustMap, 'expression.bin
 	return expression_binary_shift_right$267(input);
 };
 const expression_call_macro = (input: PathInput<RustMap, 'expression.call.macro'>) => {
-	if (!(input.$flags ?? []).includes('terminated')) return expression_call_macro$256(input);
-	if ((input.$flags ?? []).includes('terminated'))
+	if (!(input.$modifiers ?? []).includes('terminated')) return expression_call_macro$256(input);
+	if ((input.$modifiers ?? []).includes('terminated'))
 		return b.expressionStatement.withSemi(expression_call_macro$256(withoutFlags(input, ['terminated'])));
-	throw new Error('expression.call.macro: no seat of the root sets the flags it states');
+	throw new Error('expression.call.macro: no seat of the root sets the modifiers it states');
 };
 const expression_cast_conversion = (input: PathInput<RustMap, 'expression.cast.conversion'>) => {
 	return expression_cast_conversion$270(input);
@@ -115761,19 +115761,19 @@ const expression_range_inclusive_legacy = (input: PathInput<RustMap, 'expression
 	return expression_range_inclusive_legacy$392(input);
 };
 const expression_reference = (input: PathInput<RustMap, 'expression.reference'>) => {
-	if ((input.$flags ?? []).includes('exclusive') && input.argument !== undefined)
+	if ((input.$modifiers ?? []).includes('exclusive') && input.argument !== undefined)
 		return expression_reference$377(input);
 	if (
-		!(input.$flags ?? []).includes('exclusive') &&
-		(input.$flags ?? []).includes('raw') &&
-		(input.$flags ?? []).includes('writable') &&
+		!(input.$modifiers ?? []).includes('exclusive') &&
+		(input.$modifiers ?? []).includes('raw') &&
+		(input.$modifiers ?? []).includes('writable') &&
 		input.argument !== undefined
 	)
 		return expression_reference$376(input);
 	if (
-		!(input.$flags ?? []).includes('exclusive') &&
-		(input.$flags ?? []).includes('raw') &&
-		!(input.$flags ?? []).includes('writable') &&
+		!(input.$modifiers ?? []).includes('exclusive') &&
+		(input.$modifiers ?? []).includes('raw') &&
+		!(input.$modifiers ?? []).includes('writable') &&
 		input.argument !== undefined
 	)
 		return expression_reference$375(input);
@@ -116015,7 +116015,7 @@ const type_macro = (input: PathInput<RustMap, 'type.macro'>) => {
 	return type_macro$489(input);
 };
 const type_pointer = (input: PathInput<RustMap, 'type.pointer'>) => {
-	if ((input.$flags ?? []).includes('writable') && input.type !== undefined) return type_pointer$391(input);
+	if ((input.$modifiers ?? []).includes('writable') && input.type !== undefined) return type_pointer$391(input);
 	return type_pointer$390(input);
 };
 const type_primitive = (input: PathInput<RustMap, 'type.primitive'>) => {

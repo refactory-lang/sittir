@@ -1280,7 +1280,7 @@ export const vocabularyPathFeatures: Readonly<Record<string, string>> = Object.f
 	'type.unit': 'SystemsTypes'
 });
 
-export const vocabularyFlags = Object.freeze([
+export const vocabularyModifiers = Object.freeze([
 	['attribute', 'inner', 'inner'],
 	['clause.catch', 'group', 'group'],
 	['clause.comprehension.for', 'async', 'async'],

@@ -16,7 +16,7 @@ import { type ModelMount } from '@sittir/model/node-model-portable';
 import { readBindings } from './read.ts';
 import { expandHeldSlots, projectLeadFacts } from './lead-facts.ts';
 import type { GrammarInput, LayoutSlot } from './routes.ts';
-import { canonicalFacts, compositionOf, type Vocabulary, readVocabulary, resolveFlags } from './vocabulary.ts';
+import { canonicalFacts, compositionOf, type Vocabulary, readVocabulary, resolveModifiers } from './vocabulary.ts';
 
 export type ResolvedModelNode = NodeModelNode & { readonly storageNode?: string };
 
@@ -229,7 +229,7 @@ export async function grammarInput(
 	);
 	return {
 		grammar,
-		bindings: resolveFlags(
+		bindings: resolveModifiers(
 			canonicalFacts(
 				projectLeadFacts(expandHeldSlots(facts, model), leadEffectsOf(effects), model, known.shortened),
 				known,

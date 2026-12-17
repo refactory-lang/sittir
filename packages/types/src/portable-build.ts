@@ -67,9 +67,9 @@ export interface PortableSlotStep {
  * `flatten` container's holder takes the container's element key in its own input, in place of the slot that holds the container. `through`
  * lists the element keys of the containers a mounted container stands in for, outermost first: a parsed tree passes through them, while the
  * build reaches the container through its mount. `slots` are the element's slots whose grammar slots are the container's own: the build fills them
- * when it wraps the element, and the read takes them when it unwraps the container to the element. A container that `sets` flags spells them
- * by its own tokens: a node of its `kind` holds the element with those flags set, so the read sets them on the element, and the build puts an
- * element in the seat whose containers set exactly the container flags the element has. With `elements`, the flags are set only on an element
+ * when it wraps the element, and the read takes them when it unwraps the container to the element. A container that `sets` modifiers spells them
+ * by its own tokens: a node of its `kind` holds the element with those modifiers set, so the read sets them on the element, and the build puts an
+ * element in the seat whose containers set exactly the container modifiers the element has. With `elements`, the modifiers are set only on an element
  * of one of those kinds, and an element of any other kind sits there with none.
  */
 export interface PortableContainer {
@@ -81,7 +81,7 @@ export interface PortableContainer {
 	readonly flatten?: true;
 	readonly through?: readonly string[];
 	readonly slots?: readonly PortableSlotRoute[];
-	readonly sets?: { readonly kind: number; readonly flags: readonly string[]; readonly elements?: readonly number[] };
+	readonly sets?: { readonly kind: number; readonly modifiers: readonly string[]; readonly elements?: readonly number[] };
 }
 
 /**
@@ -90,8 +90,8 @@ export interface PortableContainer {
  * builder text given for the seat builds through (`leaf`) and the kinds whose text that builder builds back (`texts`), whether the holder
  * spells free text given there itself (`text`), the kind each
  * fixed-text token the seat admits has, keyed by its text (`tokens`), and the containers the build puts around it, outermost first. A seat that holds many (`many`) takes a list; of a list's seats, the `final` ones
- * hold its last element and only it. `contents` keys, by kind, the content slot of each lexed kind only a flag builds: such a value reads
- * there as the text of that slot, and the flag writes its affix.
+ * hold its last element and only it. `contents` keys, by kind, the content slot of each lexed kind only a modifier builds: such a value reads
+ * there as the text of that slot, and the modifier writes its affix.
  */
 export interface PortableSeat {
 	readonly at: readonly [holder: number, key: string];
@@ -143,7 +143,7 @@ export interface PortableSlotRoute {
 	readonly split?: string;
 }
 
-/** A value an arm or a flag sets at the end of its steps: a fixed literal's kind id (with `presence`, a keyword alone in a presence slot, which a builder takes as `true`), a token's text (with `builder`, the leaf builder that builds that text where the slot holds a leaf node; with `among`, the canonical texts a read may hold there without contradicting it, of which `text` is the one built), or the builder that builds the value there; a preset whose last step is mounted sets only that mount. A preset builder takes the slot routed to those steps, or the slots routed beneath them, as its input, and no input when no slot reaches them. */
+/** A value an arm or a modifier sets at the end of its steps: a fixed literal's kind id (with `presence`, a keyword alone in a presence slot, which a builder takes as `true`), a token's text (with `builder`, the leaf builder that builds that text where the slot holds a leaf node; with `among`, the canonical texts a read may hold there without contradicting it, of which `text` is the one built), or the builder that builds the value there; a preset whose last step is mounted sets only that mount. A preset builder takes the slot routed to those steps, or the slots routed beneath them, as its input, and no input when no slot reaches them. */
 export interface PortablePreset {
 	readonly steps: readonly PortableSlotStep[];
 	readonly kind?: number;
@@ -165,14 +165,14 @@ export interface PortableTemplate {
 }
 
 /**
- * A fact a container spells beside the node the build builds: the name `$at` records it under, the flag it sets (a fact with none is its
+ * A fact a container spells beside the node the build builds: the name `$at` records it under, the modifier it sets (a fact with none is its
  * arm's path), the container's slot its item goes in, and the item each of its spellings builds, in the order the grammar's bindings declare
  * them, the first being the one a structure that names no spelling builds. A spelling's `holes` name the structure's slots it spells from,
  * each by the keys that reach its place in the item.
  */
 export interface PortableSpelledFact {
 	readonly name: string;
-	readonly flag?: string;
+	readonly modifier?: string;
 	readonly slot: string;
 	readonly spellings: readonly PortableSpelling[];
 }
@@ -189,19 +189,19 @@ export interface PortableSpelling {
 }
 
 /**
- * What setting a flag adds to a build, and what leaving it unset writes: where the flag's slot must hold one of two tokens, the other one.
- * A flag that reads a list's delimiter sets those delimiter flags (`delimiter`) on the arm's list builder, or, where the list sits at the
- * steps `list` from the arm's kind, on that list's builder; a build whose list there holds nothing refuses the flag. A flag spelled inside a
- * slot's text (`template`) spells that slot from its holes when set, and reads them from it where it holds; a build that leaves the flag
- * unset refuses a slot text the flag's regex matches.
+ * What setting a modifier adds to a build, and what leaving it unset writes: where the modifier's slot must hold one of two tokens, the other one.
+ * A modifier that reads a list's delimiter sets those delimiter flags (`delimiter`) on the arm's list builder, or, where the list sits at the
+ * steps `list` from the arm's kind, on that list's builder; a build whose list there holds nothing refuses the modifier. A modifier spelled inside a
+ * slot's text (`template`) spells that slot from its holes when set, and reads them from it where it holds; a build that leaves the modifier
+ * unset refuses a slot text the modifier's regex matches.
  */
-export interface PortableFlagStep {
+export interface PortableModifierStep {
 	readonly presets: readonly PortablePreset[];
 	readonly unset?: readonly PortablePreset[];
 	readonly delimiter?: number;
 	readonly list?: readonly PortableSlotStep[];
 	readonly template?: PortableTemplate;
-	/** Where the flag holds, the node's source text is part of its value, so a read keeps the parsed node. A build still sets the flag. */
+	/** Where the modifier holds, the node's source text is part of its value, so a read keeps the parsed node. A build still sets the modifier. */
 	readonly carriesNode?: true;
 }
 
@@ -209,7 +209,7 @@ export interface PortableFlagStep {
 export type PortablePickTest =
 	| { readonly absent: readonly string[]; readonly required: readonly string[] }
 	| { readonly empty: readonly string[] }
-	| { readonly flag: string; readonly set: boolean }
+	| { readonly modifier: string; readonly set: boolean }
 	| { readonly slot: string; readonly kinds: readonly number[] }
 	| { readonly text: string }
 	| { readonly literal: boolean | number }
@@ -239,12 +239,12 @@ export interface PortableDecimalParts {
  * `mounted.holder`, with the arm's kind seated at `mounted.key`. A text its claim fixes is a preset; its claim's other tests (a pattern its text matches, a kind it
  * holds) are the path's read tests, which a built node must pass. Where the arm's routes run through different forms of one slot, `owners`
  * lists each set of routes (by index into `slots`) that build together; a structure builds through the one owner whose routes take every
- * slot it states, by the slot's kinds and whether it is a list, and by its flags: a route through the form a flag's preset places is taken
- * only with that flag set, and a route through another form at that step only with it unset. A `literal` arm's kind is a token whose meaning is a value: it reads as its
+ * slot it states, by the slot's kinds and whether it is a list, and by its modifiers: a route through the form a modifier's preset places is taken
+ * only with that modifier set, and a route through another form at that step only with it unset. A `literal` arm's kind is a token whose meaning is a value: it reads as its
  * path, with the `$value` its claim declares, never as its text. A `sole` arm builds a list its claim reads by its own separator: where the
  * `slot` holds one item, the list is built with `delimiter`, the separator that makes one item that list. A `content` arm builds a lexed
  * identifier: it reads as its path with the text of its `content` slot as the `$value`, and builds by passing that text to its builder, which
- * writes the affix its path stands for. The `facts` an arm's container spells, in the order the bindings declare them, are its path or flags it reads only through that container; a build puts each one's item in it.
+ * writes the affix its path stands for. The `facts` an arm's container spells, in the order the bindings declare them, are its path or modifiers it reads only through that container; a build puts each one's item in it.
  * `options` names the options of the arm's kind, the slots a preference binds: a structure never states one, since the build writes each from its
  * preference default and the built node's `$with` changes it.
  */
@@ -266,7 +266,7 @@ export interface PortableBuildArm {
 	readonly readOnly?: readonly PortableSlotRoute[];
 	readonly owners?: readonly (readonly number[])[];
 	readonly presets: readonly PortablePreset[];
-	readonly flags: Readonly<Record<string, PortableFlagStep>>;
+	readonly modifiers: Readonly<Record<string, PortableModifierStep>>;
 	readonly template?: PortableTemplate;
 	readonly facts?: readonly PortableSpelledFact[];
 	readonly sole?: { readonly slot: string; readonly delimiter: number };
@@ -277,25 +277,25 @@ export interface PortableBuildArm {
 /**
  * A vocabulary path's build arms, tried in order; a path with `root` false builds only inside a holder slot its arms name. Every number arm
  * reads its own `scalar`; `builds` names, for each scalar type, the kind of the one arm that builds a `$value` of that type. `scalar` marks a path
- * some arm of which reads a number: a node there that reads none is kept raw, carried as `scalar`. `flags` names every
- * flag the path declares, whether or not an arm builds it; a structure states a flag in its `$flags`, never as a key.
+ * some arm of which reads a number: a node there that reads none is kept raw, carried as `scalar`. `modifiers` names every
+ * modifier the path declares, whether or not an arm builds it; a structure states a modifier in its `$modifiers`, never as a key.
  */
 export interface PortableBuildPath {
 	readonly root: boolean;
 	readonly arms: readonly PortableBuildArm[];
 	readonly builds?: Readonly<Partial<Record<NonNullable<PortableBuildArm['scalar']>, number>>>;
 	readonly scalar?: true;
-	readonly flags?: readonly string[];
+	readonly modifiers?: readonly string[];
 }
 
 /**
- * A structure the portable build builds: its vocabulary path, the flags it sets, where the facts its container spells sat (`$at`, by fact
+ * A structure the portable build builds: its vocabulary path, the modifiers it sets, where the facts its container spells sat (`$at`, by fact
  * name), the value of a scalar or a fixed literal, and its slots by name. A slot holds a structure, a list of them, text (built through its grammar slot's default leaf), a scalar, or a node, which is placed as it
  * is.
  */
 export interface PortableStructure {
 	readonly $path: string;
-	readonly $flags?: readonly string[];
+	readonly $modifiers?: readonly string[];
 	readonly $at?: Readonly<Record<string, PortablePlace>>;
 	readonly $value?: string | number | bigint | boolean;
 	readonly [slot: string]: unknown;

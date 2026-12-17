@@ -17,7 +17,7 @@ describe("a parameter's attributes are a list, read and built through its attrib
 
 	it("reads a receiver's attribute as a one-element list", () => {
 		expect(JSON.stringify(readOf('impl S { fn f(#[a] &self) {} }\n'))).toBe(
-			'{"$path":"file","statements":[{"$path":"declaration.extension","type":"S","members":[{"$path":"declaration.member.method","name":"f","receiver":{"$path":"declaration.parameter.receiver","$flags":["reference"],"attributes":[{"$path":"attribute","path":"a"}]},"parameters":[],"statements":[],"bounds":[]}],"typeParameters":[],"bounds":[]}]}'
+			'{"$path":"file","statements":[{"$path":"declaration.extension","type":"S","members":[{"$path":"declaration.member.method","name":"f","receiver":{"$path":"declaration.parameter.receiver","$modifiers":["reference"],"attributes":[{"$path":"attribute","path":"a"}]},"parameters":[],"statements":[],"bounds":[]}],"typeParameters":[],"bounds":[]}]}'
 		);
 	});
 

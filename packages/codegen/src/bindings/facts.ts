@@ -56,7 +56,7 @@ export interface ClaimFact {
 	readonly absent: readonly string[];
 	readonly tokens: readonly string[];
 	readonly children: readonly ChildFact[];
-	readonly flag?: string;
+	readonly modifier?: string;
 	readonly template?: TemplateFact;
 	readonly match?: LeadMatch;
 	readonly value?: boolean | number;
@@ -69,7 +69,7 @@ export interface UnclaimedFact {
 	readonly reason: string | null;
 }
 
-export type SlotFact = SlotRouteFact & { readonly claims?: readonly number[]; readonly leadMatch?: LeadLeadMatch; readonly flag?: boolean; readonly tested?: true };
+export type SlotFact = SlotRouteFact & { readonly claims?: readonly number[]; readonly leadMatch?: LeadLeadMatch; readonly modifier?: boolean; readonly tested?: true };
 
 type SlotRouteFact =
 	| ({ readonly route: 'rename'; readonly owner: string; readonly name: string; readonly token?: string } & SlotSelector)
@@ -153,7 +153,7 @@ export interface BindingFacts {
 	readonly containers: readonly ContainerFact[];
 	readonly templates: readonly TemplateFact[];
 	readonly unclaimed: readonly UnclaimedFact[];
-	readonly flagsByPath?: ReadonlyMap<string, ReadonlySet<string>>;
+	readonly modifiersByPath?: ReadonlyMap<string, ReadonlySet<string>>;
 }
 export interface ModelNode {
 	readonly kind: string;

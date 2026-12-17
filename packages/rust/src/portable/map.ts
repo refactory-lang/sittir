@@ -34013,7 +34013,7 @@ export interface RustMap extends V.GrammarMap {
 		T.BoundByKindId,
 		T.ParsedByKindId
 	>;
-	readonly flags: {
+	readonly modifiers: {
 		readonly argument: never;
 		readonly attribute: 'inner';
 		readonly 'clause.bounds.higher_ranked': never;

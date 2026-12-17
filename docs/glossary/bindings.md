@@ -312,11 +312,11 @@ Whether a path relative to the vocabulary directory is a source the reader reads
 
 Every vocabulary source (`isVocabularySource`), as posix paths relative to the directory, in codepoint order. The reader, the bindings hash and the generated-output manifest all take the vocabulary from this one list, so the staleness stamp covers exactly what the reader reads.
 
-### `packages/codegen/src/bindings/vocabulary.ts::flagSegment`
+### `packages/codegen/src/bindings/vocabulary.ts::modifierSegment`
 
 Reads a claim path whose last segment is a flag of the path before it as that parent path and the flag: `declaration.member.method.static` claims `declaration.member.method` with its flag `static`. The segment is matched in snake case against the camel-case member name. A path whose last segment is a kind, a member that is data, or nothing the parent declares is no flag. A path that names a vocabulary kind and is also a flag of its parent is refused: one name names one thing.
 
-### `packages/codegen/src/bindings/vocabulary.ts::resolveFlags`
+### `packages/codegen/src/bindings/vocabulary.ts::resolveModifiers`
 
 The facts with their flags resolved against the vocabulary. Each flag claim (`flagSegment`) claims the parent path with its flag (`ClaimFact.flag`). Each named member whose name is a flag at a path its owner's claims carry, a claim on the owner or on a kind whose forms include it (`routes.ts::formsOf`), is marked a flag (`SlotFact.flag`): a rename capture is then routed as a fact rather than as the slot it captures (`routes.ts::flagRouteOf`), and every flag's route carries the mark (`SlotRoute.flag`), which the query flag table reads. A capture that is a flag at one of those paths and data at another is refused: one name names one thing. It also stamps `BindingFacts.flagsByPath`: a slot read under its own member name, with no capture, is a flag too when that name is a flag at a path the kind is read under, and its slot route carries the mark (`routes.ts::slotsOf`).
 
@@ -1920,7 +1920,7 @@ The synonyms the vocabulary source declares.
 
 Whether a vocabulary path carries a text-valued `$value`: the path is a kind that is not itself a text kind, and its `$value` member is marked text. Callers share this one test for text-valued paths.
 
-### `packages/codegen/src/bindings/vocabulary.ts::declaredFlags`
+### `packages/codegen/src/bindings/vocabulary.ts::declaredModifiers`
 
 The flags a path declares in the vocabulary: its slots typed as a flag, or none when the vocabulary has no such kind. It is the one derivation of a path's declared flags: the flag paths, the portable emitter's input, the build table's `PortableBuildPath.flags` and the feature guard all read it. The build table carries it whether or not an arm builds the flag, so a refused key can say it is a flag of the path.
 
@@ -1972,7 +1972,7 @@ One capture of a container: the capture, its camel-cased name, the slot it reads
 
 The container capture the member was made from.
 
-### `packages/codegen/src/bindings/routes.ts::ContainerSlot::flag`
+### `packages/codegen/src/bindings/routes.ts::ContainerSlot::modifier`
 
 Whether the member is a flag: the capture has a token, or its name is a flag at every target that carries it.
 
@@ -2060,7 +2060,7 @@ The routes a read entry offers: its member routes, followed by its value route w
 
 The field name `$value` under which a read entry keeps its own value, beside its members. `entryRoutes` appends the value route under this name after the member routes.
 
-### `packages/codegen/src/bindings/vocabulary-paths.ts::vocabularyFlagPaths`
+### `packages/codegen/src/bindings/vocabulary-paths.ts::vocabularyModifierPaths`
 
 The flag paths of a vocabulary: each path with its segment and flag.
 

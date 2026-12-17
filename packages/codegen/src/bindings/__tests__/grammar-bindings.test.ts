@@ -484,7 +484,7 @@ describe('deriveGrammarBindings', () => {
 			});
 		});
 
-		it('keeps the further kind apart when a flag reads it', () => {
+		it('keeps the further kind apart when a modifier reads it', () => {
 			const facts = sharing([{ route: 'kind', owner: 'call', name: 'private', slot: 'callee', kind: 'let_item' }]);
 			const { bindings, report } = derive(facts, routed([], []));
 			expect(report.aliases).toEqual({});
@@ -495,7 +495,7 @@ describe('deriveGrammarBindings', () => {
 			});
 		});
 
-		it('realizes a flag without a field edit', () => {
+		it('realizes a modifier without a field edit', () => {
 			const facts = sharing([{ route: 'kind', owner: 'call', name: 'private', slot: 'callee', kind: 'let_item' }]);
 			const { bindings, report } = derive(facts, routed([], []));
 			expect(bindings.patches.size).toBe(0);
@@ -851,7 +851,7 @@ const EDITS: GrammarBindings['patches'] = new Map([
 	['call', [[{ path: '0/0', edit: { field: 'callee' } }]]]
 ]);
 
-describe('a flag claimed by its token on a field that holds only the token', () => {
+describe('a modifier claimed by its token on a field that holds only the token', () => {
 	let flagBase: RawGrammar;
 	beforeAll(async () => {
 		const module = join(dir, 'flagged.mjs');
@@ -879,27 +879,27 @@ describe('a flag claimed by its token on a field that holds only the token', () 
 	const patchesOf = (owner: string, model: SlotModel) =>
 		bind({
 			file: FILE,
-			facts: { claims: [claim('declaration.function', owner)], slots: [{ route: 'presence', owner, name: 'default', token: 'default', via: [], flag: true }], containers: [], templates: [], unclaimed: [] },
+			facts: { claims: [claim('declaration.function', owner)], slots: [{ route: 'presence', owner, name: 'default', token: 'default', via: [], modifier: true }], containers: [], templates: [], unclaimed: [] },
 			base: flagBase,
 			vocabSlots: new Map([['declaration.function', new Set(['default'])]]),
 			routes: { slots: NO_MEMBERS, vocabOf: new Map([[owner, 'declaration.function']]) },
 			model
 		}).bindings.patches;
 
-	it("names the field by the flag when no slot holds the flag's name", () => {
+	it("names the field by the modifier when no slot holds the modifier's name", () => {
 		expect(patchesOf('fn_item', new Map([['fn_item', fnItem]])).get('fn_item')).toEqual([[{ path: '0/0', edit: { field: 'default' } }]]);
 	});
 
-	it("keeps the layer's name for the field when a slot of another value class holds the flag's name", () => {
+	it("keeps the layer's name for the field when a slot of another value class holds the modifier's name", () => {
 		expect(patchesOf('fn_item', new Map([['fn_item', fnItem], ['param', param]])).get('fn_item')).toBeUndefined();
 	});
 
-	it("keeps the layer's name for a field holding the token through a hidden keyword rule, when a slot of another value class holds the flag's name", () => {
+	it("keeps the layer's name for a field holding the token through a hidden keyword rule, when a slot of another value class holds the modifier's name", () => {
 		expect(patchesOf('fn_kw', new Map([['fn_kw', fnKw]])).get('_kw_defaultness')).toEqual([[{ path: '.', edit: { field: 'default' } }]]);
 		expect(patchesOf('fn_kw', new Map([['fn_kw', fnKw], ['param', param]])).get('_kw_defaultness')).toBeUndefined();
 	});
 
-	it("keeps the committed flag renames that make no clash, and leaves rust's defaultness the layer's name beside the parameters' default", () => {
+	it("keeps the committed modifier renames that make no clash, and leaves rust's defaultness the layer's name beside the parameters' default", () => {
 		const bindingsOf = (grammar: string): string => readFileSync(join(grammarPackageDir(grammar), BINDINGS_MODULE), 'utf-8');
 		expect(bindingsOf('typescript')).toContain('method_definition_plain: { "5/0": field("generator") }');
 		expect(bindingsOf('rust')).not.toContain('_kw_defaultness');

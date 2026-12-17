@@ -58,7 +58,7 @@ export interface HoldingFact {
 
 type ChildStep = Extract<QueryPlan, { readonly op: 'child' }>;
 
-export interface FlagHolder {
+export interface ModifierHolder {
 	readonly slot: string;
 	readonly holder: Node;
 	readonly unclaimed: readonly (readonly [accessor: string, items: readonly unknown[]])[];
@@ -70,8 +70,8 @@ interface RowsReader {
 	readonly slotsOf: (node: Node) => readonly (readonly [accessor: string, items: readonly unknown[]])[];
 	readonly readSlots: (node: Node, path: string, flags: readonly string[]) => ReadonlySet<string>;
 	readonly otherTested: (node: Node, path: string) => ReadonlySet<string>;
-	readonly flagHolders: (node: Node, flags: readonly string[]) => readonly FlagHolder[];
-	readonly flagHolds: (value: Node | number, flag: string) => boolean;
+	readonly modifierHolders: (node: Node, flags: readonly string[]) => readonly ModifierHolder[];
+	readonly modifierHolds: (value: Node | number, flag: string) => boolean;
 	readonly builtReadsAs: (path: string, node: Node) => boolean;
 	readonly textOf: (value: unknown) => string | undefined;
 }
@@ -112,8 +112,8 @@ export function classifierOf(rows: PortableRows): PortableClassifier {
  * Whether a node, or a bare kind id, of a bound grammar sets `flag`: its kind's flag plan in `rows` holds over it. A kind with
  * no plan for the flag, or a plan that depends on where the value sits, answers false.
  */
-export function flagHolds(rows: PortableRows, value: Node | number, flag: string): boolean {
-	return readerOf(rows).flagHolds(value, flag);
+export function modifierHolds(rows: PortableRows, value: Node | number, flag: string): boolean {
+	return readerOf(rows).modifierHolds(value, flag);
 }
 
 /**
@@ -136,8 +136,8 @@ export function otherTested(rows: PortableRows, node: Node, path: string): Reado
 	return readerOf(rows).otherTested(node, path);
 }
 
-export function flagHolders(rows: PortableRows, node: Node, flags: readonly string[]): readonly FlagHolder[] {
-	return readerOf(rows).flagHolders(node, flags);
+export function modifierHolders(rows: PortableRows, node: Node, flags: readonly string[]): readonly ModifierHolder[] {
+	return readerOf(rows).modifierHolders(node, flags);
 }
 
 export function builtReadsAs(rows: PortableRows, path: string, node: Node): boolean {
@@ -154,7 +154,7 @@ const itemsOf = (node: object, [accessor, , keyword, storage, , blank, spellings
 	return Array.isArray(value) ? value : value === undefined ? [] : [value];
 };
 
-function rowsReader({ table, querySlots, flags }: PortableRows): RowsReader {
+function rowsReader({ table, querySlots, modifiers: flags }: PortableRows): RowsReader {
 	const itemsIn = (node: Node, subject: SlotSubject): readonly unknown[] => {
 		const number = subject.slots[node.$type];
 		const slot = number === undefined ? undefined : querySlots[node.$type]?.find(([, n]) => n === number);
@@ -244,7 +244,7 @@ function rowsReader({ table, querySlots, flags }: PortableRows): RowsReader {
 		return new Set((querySlots[kind] ?? []).flatMap(([accessor, number]) => (numbers.has(number) ? [accessor] : [])));
 	};
 	const NONE: ReadonlySet<string> = new Set();
-	const NO_HOLDERS: readonly FlagHolder[] = [];
+	const NO_HOLDERS: readonly ModifierHolder[] = [];
 	const tested = new Map<number, ReadonlyMap<string, ReadonlySet<string>>>();
 	const testedBy = (kind: number): ReadonlyMap<string, ReadonlySet<string>> => {
 		const known = tested.get(kind);
@@ -274,7 +274,7 @@ function rowsReader({ table, querySlots, flags }: PortableRows): RowsReader {
 		childSteps.set(kind, found);
 		return found;
 	};
-	const flagHolders = (node: Node, flagNames: readonly string[]): readonly FlagHolder[] => {
+	const flagHolders = (node: Node, flagNames: readonly string[]): readonly ModifierHolder[] => {
 		const steps = childStepsOf(node.$type);
 		if (steps.length === 0) return NO_HOLDERS;
 		const set = steps.flatMap(([flag, step]) => (flagNames.includes(flag) ? [step] : []));
@@ -299,5 +299,5 @@ function rowsReader({ table, querySlots, flags }: PortableRows): RowsReader {
 		if (entries.length === 0 || !entries.every(unplaced)) return true;
 		return entries.some((entry) => entry.test.every((condition) => conditionHolds(condition, node, items)));
 	};
-	return { classify, factsOf, slotsOf, readSlots, otherTested, flagHolders, flagHolds, builtReadsAs, textOf };
+	return { classify, factsOf, slotsOf, readSlots, otherTested, modifierHolders: flagHolders, modifierHolds: flagHolds, builtReadsAs, textOf };
 }

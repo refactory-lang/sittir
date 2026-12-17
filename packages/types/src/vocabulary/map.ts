@@ -1,12 +1,12 @@
 import type { NonEmptyArray } from '../index.ts';
-import type { NamedFlags } from './utils.ts';
+import type { NamedModifiers } from './utils.ts';
 
 export interface GrammarMap {
 	readonly features: object;
 	readonly overrides: { readonly [path: string]: { readonly [member: string]: unknown } };
 	readonly inputs: object;
 	readonly nodes: object;
-	readonly flags: object;
+	readonly modifiers: object;
 	readonly facts: object;
 	readonly decided: object;
 	readonly narrowings: object;
@@ -18,7 +18,7 @@ export interface Contract<F extends object> extends GrammarMap {
 	readonly overrides: {};
 	readonly inputs: { readonly [P in keyof TextPaths['texts'] | TextValued<Contract<F>>]: string };
 	readonly nodes: {};
-	readonly flags: {};
+	readonly modifiers: {};
 	readonly facts: {};
 	readonly decided: {};
 	readonly narrowings: {};
@@ -85,7 +85,7 @@ export type Slot<G extends GrammarMap, P extends string, M extends string, D> = 
 	G,
 	P,
 	M,
-	NamedFlags<G, D> | NodeArm<G, P, M, D> | Valued<G, D>
+	NamedModifiers<G, D> | NodeArm<G, P, M, D> | Valued<G, D>
 >;
 
 export type Text<G extends GrammarMap, P extends string> = Override<G, P, '$text', string>;
@@ -122,7 +122,7 @@ export type Formed<G extends GrammarMap, R> = R extends { readonly $path: infer 
 		: R
 	: R;
 
-export type Read<G extends GrammarMap, P extends keyof Paths<G>> = NamedFlags<G, Formed<G, Paths<G>[P]>> | Valued<G, Paths<G>[P]>;
+export type Read<G extends GrammarMap, P extends keyof Paths<G>> = NamedModifiers<G, Formed<G, Paths<G>[P]>> | Valued<G, Paths<G>[P]>;
 
 type Defaults<G extends GrammarMap> = Paths<Contract<G['features']>>;
 

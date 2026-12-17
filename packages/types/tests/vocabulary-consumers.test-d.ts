@@ -183,7 +183,7 @@ export function restatedNegative(): Literal.Number.Negative<Core> {
 export function trait(name: Declaration.Type.Interface.Trait<Composed>['name'], bounds: Declaration.Type.Interface.Trait<Composed>['bounds']): Declaration.Type.Interface.Trait<Composed> {
 	return { $path: 'declaration.type.interface.trait', name, members: [], bounds };
 }
-// A flag is no slot: a structure states its flags in `$flags`.
+// A flag is no slot: a structure states its flags in `$modifiers`.
 export function unsafeTrait(name: Declaration.Type.Interface.Trait<Composed>['name'], bounds: Declaration.Type.Interface.Trait<Composed>['bounds']): Declaration.Type.Interface.Trait<Composed> {
 	return {
 		...trait(name, bounds),

@@ -42,34 +42,34 @@ export const bounded: In<'declaration.type_parameter.lifetime'> = { $path: 'decl
 // @ts-expect-error a lifetime parameter takes no default
 export const defaulted: In<'declaration.type_parameter.lifetime'> = { $path: 'declaration.type_parameter.lifetime', name: lifetime, default: type };
 // @ts-expect-error a lifetime parameter is never const
-export const constLifetime: In<'declaration.type_parameter.lifetime'> = { $path: 'declaration.type_parameter.lifetime', name: lifetime, $flags: ['const'] };
+export const constLifetime: In<'declaration.type_parameter.lifetime'> = { $path: 'declaration.type_parameter.lifetime', name: lifetime, $modifiers: ['const'] };
 declare const fallback: NonNullable<At<'declaration.type_parameter.value'>['default']>;
 export const constant: In<'declaration.type_parameter.value'> = { $path: 'declaration.type_parameter.value', name, type, default: fallback };
 // @ts-expect-error a const generic takes no bounds
 export const boundedConstant: In<'declaration.type_parameter.value'> = { $path: 'declaration.type_parameter.value', name, type, bounds: [type] };
 // @ts-expect-error a const generic's const is its refinement, not a flag
-export const flaggedConstant: In<'declaration.type_parameter.value'> = { $path: 'declaration.type_parameter.value', name, type, $flags: ['const'] };
+export const flaggedConstant: In<'declaration.type_parameter.value'> = { $path: 'declaration.type_parameter.value', name, type, $modifiers: ['const'] };
 
 declare const flag: Flag;
 declare const fnName: At<'declaration.function'>['name'];
-export const asyncFunction: In<'declaration.function'> = { $path: 'declaration.function', name: fnName, parameters: [], statements: [], $flags: ['async', 'unsafe'] };
-export const asyncPublic: In<'declaration.function.public'> = { $path: 'declaration.function.public', name: fnName, parameters: [], statements: [], $flags: ['async'] };
+export const asyncFunction: In<'declaration.function'> = { $path: 'declaration.function', name: fnName, parameters: [], statements: [], $modifiers: ['async', 'unsafe'] };
+export const asyncPublic: In<'declaration.function.public'> = { $path: 'declaration.function.public', name: fnName, parameters: [], statements: [], $modifiers: ['async'] };
 // @ts-expect-error a function declares no static; a method does
-export const staticFunction: In<'declaration.function'> = { $path: 'declaration.function', name: fnName, parameters: [], statements: [], $flags: ['static'] };
+export const staticFunction: In<'declaration.function'> = { $path: 'declaration.function', name: fnName, parameters: [], statements: [], $modifiers: ['static'] };
 // @ts-expect-error generator functions are a feature rust lacks
-export const generatorFunction: In<'declaration.function'> = { $path: 'declaration.function', name: fnName, parameters: [], statements: [], $flags: ['generator'] };
-// @ts-expect-error a flag is named in $flags, never written as a slot
+export const generatorFunction: In<'declaration.function'> = { $path: 'declaration.function', name: fnName, parameters: [], statements: [], $modifiers: ['generator'] };
+// @ts-expect-error a flag is named in $modifiers, never written as a slot
 export const slotFlag: In<'declaration.function'> = { $path: 'declaration.function', name: fnName, parameters: [], statements: [], async: flag };
 
-export const readAsync: At<'declaration.function'>['$flags'] = ['async'];
+export const readAsync: At<'declaration.function'>['$modifiers'] = ['async'];
 // @ts-expect-error a read function carries no static
-export const readStatic: At<'declaration.function'>['$flags'] = ['static'];
-export const readReference: At<'declaration.parameter.receiver'>['$flags'] = ['reference', 'mutable'];
+export const readStatic: At<'declaration.function'>['$modifiers'] = ['static'];
+export const readReference: At<'declaration.parameter.receiver'>['$modifiers'] = ['reference', 'mutable'];
 
 type Defaults = V.Contract<RustMap['features']>;
 type NestedReceiver = Extract<NonNullable<V.Read<Defaults, 'declaration.function'>['receiver']>, { readonly $path: 'declaration.parameter.receiver' }>;
-export const nestedReference: NestedReceiver = { $path: 'declaration.parameter.receiver', $flags: ['reference'] };
-// @ts-expect-error a nested default carries its flags in $flags, never as a slot
+export const nestedReference: NestedReceiver = { $path: 'declaration.parameter.receiver', $modifiers: ['reference'] };
+// @ts-expect-error a nested default carries its flags in $modifiers, never as a slot
 export const nestedSlot: NestedReceiver = { $path: 'declaration.parameter.receiver', reference: flag };
 
 declare const tupleMember: At<'type.tuple'>['elements'][number];

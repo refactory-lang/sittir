@@ -27,9 +27,9 @@ const typeAt = (map: string, path: string, slot: string): string => {
 const armsAt = (map: string, path: string, slot: string): readonly string[] => typeAt(map, path, slot).split(' | ');
 
 const flagsAt = (map: string, path: string): string => {
-	const block = map.slice(map.indexOf('\treadonly flags: {\n'));
+	const block = map.slice(map.indexOf('\treadonly modifiers: {\n'));
 	const line = block.split('\n').find((candidate) => candidate.startsWith(`\t\treadonly "${path}": `));
-	if (line === undefined) throw new Error(`no flags at ${path}`);
+	if (line === undefined) throw new Error(`no modifiers at ${path}`);
 	return line.slice(`\t\treadonly "${path}": `.length, -1);
 };
 
@@ -41,11 +41,11 @@ describe('emitGrammarMap, rust', () => {
 		({ map, fits } = await typedOf('rust'));
 	}, 120_000);
 
-	it("types a flag a container's own token sets on what it holds: an inner attribute item sets inner on its attribute", () => {
+	it("types a modifier a container's own token sets on what it holds: an inner attribute item sets inner on its attribute", () => {
 		expect(flagsAt(map, 'attribute')).toBe('"inner"');
 	});
 
-	it('types a flag a container sets only on the element kind its line names: an expression statement terminates a macro call, not a call', () => {
+	it('types a modifier a container sets only on the element kind its line names: an expression statement terminates a macro call, not a call', () => {
 		expect(flagsAt(map, 'expression.call.macro')).toBe('"terminated"');
 		expect(flagsAt(map, 'expression.call')).toBe('never');
 	});
@@ -148,11 +148,11 @@ describe('emitGrammarMap, python', () => {
 		expect(entryOf(map, 'statement.block') ?? '').not.toContain('$forms');
 	});
 
-	it("names each path's nodes by the kinds that read as that path, never a subpath's, and its flags from what its build arms set", () => {
+	it("names each path's nodes by the kinds that read as that path, never a subpath's, and its modifiers from what its build arms set", () => {
 		const nodes = map.slice(map.indexOf('\treadonly nodes: V.NodesOf<{\n'), map.indexOf('\n\t}, T.BoundByKindId, T.ParsedByKindId>;\n'));
 		expect(nodes).toContain('\t\treadonly "identifier": TSKindId.Identifier;');
 		expect(nodes).toContain('\t\treadonly "identifier.qualified": TSKindId.DottedName | TSKindId.MemberType;');
-		const flags = map.slice(map.indexOf('\treadonly flags: {\n'), map.indexOf('\n\t};\n}', map.indexOf('\treadonly flags: {\n')));
+		const flags = map.slice(map.indexOf('\treadonly modifiers: {\n'), map.indexOf('\n\t};\n}', map.indexOf('\treadonly modifiers: {\n')));
 		expect(flags).toContain('\t\treadonly "declaration.member.property.getter": "async" | "override";');
 		expect(flags).toContain('\t\treadonly "declaration.constant": never;');
 	});

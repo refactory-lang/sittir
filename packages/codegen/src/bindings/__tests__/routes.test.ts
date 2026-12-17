@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import type { ModelSlot } from '@sittir/model/node-model-portable';
-import { type GrammarInput, type ModelNode, type Vocabulary, type VocabularySlot, canonicalFacts, derive, envelopeTargets, formsOf, readBindings, resolveFlags, resolveRoutes, unenteredForms, vocabularyDiagnostics } from '../index.ts';
+import { type GrammarInput, type ModelNode, type Vocabulary, type VocabularySlot, canonicalFacts, derive, envelopeTargets, formsOf, readBindings, resolveModifiers, resolveRoutes, unenteredForms, vocabularyDiagnostics } from '../index.ts';
 import { guaranteedBy, writesText } from '../routes.ts';
 import { isNamedSlot } from '../facts.ts';
-import { EMPTY_VOCABULARY, flagVocabulary } from '../../__tests__/helpers/vocabulary.ts';
+import { EMPTY_VOCABULARY, modifierVocabulary } from '../../__tests__/helpers/vocabulary.ts';
 
 const slot = (name: string, kinds: readonly string[], extra: Partial<ModelSlot> = {}): ModelSlot => ({
 	name,
@@ -214,10 +214,10 @@ const MODEL = [
 	node('inl_items_x', [slot('item', ['expr_x'], { multiple: true })], { modelType: 'list', elementKinds: ['expr_x'] })
 ];
 
-const vocabularySlot = (flag: boolean): VocabularySlot => ({ optional: true, flag });
+const vocabularySlot = (flag: boolean): VocabularySlot => ({ optional: true, modifier: flag });
 const vocabulary = (own: Readonly<Record<string, Readonly<Record<string, boolean>>>>): Vocabulary => {
 	const kinds = new Map(Object.entries(own).map(([path, slots]) => [path, { name: path, own: new Map(Object.entries(slots).map(([n, flag]) => [n, vocabularySlot(flag)])), parent: undefined, refines: undefined }]));
-	const built: Vocabulary = { kinds, namespaces: new Set(), aliases: [], shortened: new Set(), flags: new Set(Object.values(own).flatMap((m) => Object.entries(m).flatMap(([n, flag]) => (flag ? [n] : [])))), synonyms: { levels: new Map(), flags: new Map() }, slots: (path) => kinds.get(path)?.own ?? new Map(), featuresOf: () => new Set(), composedAs: () => built };
+	const built: Vocabulary = { kinds, namespaces: new Set(), aliases: [], shortened: new Set(), modifiers: new Set(Object.values(own).flatMap((m) => Object.entries(m).flatMap(([n, flag]) => (flag ? [n] : [])))), synonyms: { levels: new Map(), modifiers: new Map() }, slots: (path) => kinds.get(path)?.own ?? new Map(), featuresOf: () => new Set(), composedAs: () => built };
 	return built;
 };
 
@@ -718,7 +718,7 @@ describe('guaranteedBy', () => {
 	});
 });
 
-describe("keptKinds over a flag capture", () => {
+describe("keptKinds over a modifier capture", () => {
 	const KEPT_MODEL = new Map(
 		[
 			node("holder", [slot("part", ["a_kind", "b_kind"])]),
@@ -729,28 +729,28 @@ describe("keptKinds over a flag capture", () => {
 	);
 	const KEPT_VOCABULARY: Vocabulary = {
 		namespaces: new Set(), aliases: [], shortened: new Set(),
-		kinds: new Map([["declaration.function", { name: "declaration.function", own: new Map([["marked", { optional: true, flag: true }]]), parent: undefined, refines: undefined }]]),
-		flags: new Set(["marked"]),
-		synonyms: { levels: new Map(), flags: new Map() },
-		slots: (path) => (path === "declaration.function" ? new Map([["marked", { optional: true, flag: true }]]) : new Map()),
+		kinds: new Map([["declaration.function", { name: "declaration.function", own: new Map([["marked", { optional: true, modifier: true }]]), parent: undefined, refines: undefined }]]),
+		modifiers: new Set(["marked"]),
+		synonyms: { levels: new Map(), modifiers: new Map() },
+		slots: (path) => (path === "declaration.function" ? new Map([["marked", { optional: true, modifier: true }]]) : new Map()),
 		featuresOf: () => new Set(),
 		composedAs: () => KEPT_VOCABULARY
 	};
 	const kept = async (bindings: string): Promise<GrammarInput> => ({
 		grammar: "g",
-		bindings: resolveFlags(await readBindings(bindings), KEPT_VOCABULARY, KEPT_MODEL),
+		bindings: resolveModifiers(await readBindings(bindings), KEPT_VOCABULARY, KEPT_MODEL),
 		model: KEPT_MODEL,
 		textTokens: new Set(),
 		layoutSlots: [], vocabulary: EMPTY_VOCABULARY
 	});
-	it("ignores a flag capture, so the kind capture alone decides what the slot keeps", async () => {
+	it("ignores a modifier capture, so the kind capture alone decides what the slot keeps", async () => {
 		const slots = resolveRoutes(await kept("(holder (a_kind) @x @marked) @declaration.function")).slots.get("holder") ?? [];
 		expect(slots[0]).toEqual({ route: "slot", name: "x", slot: slot("part", ["a_kind"]), except: ["b_kind"], path: [{ owner: "holder", slot: "part" }] });
-		expect(slots[1]).toMatchObject({ name: "marked", flag: true, kind: "a_kind" });
+		expect(slots[1]).toMatchObject({ name: "marked", modifier: true, kind: "a_kind" });
 	});
 });
 
-describe("a flag claim on a presence slot's own path", () => {
+describe("a modifier claim on a presence slot's own path", () => {
 	const FLAG_MODEL = new Map(
 		[
 			node('fn_q', [slot('async', [], { required: false, storage: 'boolean', terminals: ['async'] }), slot('name', ['identifier'])]),
@@ -762,7 +762,7 @@ describe("a flag claim on a presence slot's own path", () => {
 	const FLAG_VOCABULARY = vocabulary({ 'declaration.function': { async: true, default: true } });
 	const flagged = async (bindings: string): Promise<GrammarInput> => ({
 		grammar: 'g',
-		bindings: resolveFlags(await readBindings(bindings), FLAG_VOCABULARY, FLAG_MODEL),
+		bindings: resolveModifiers(await readBindings(bindings), FLAG_VOCABULARY, FLAG_MODEL),
 		model: FLAG_MODEL,
 		textTokens: new Set(),
 		layoutSlots: [],
@@ -771,11 +771,11 @@ describe("a flag claim on a presence slot's own path", () => {
 	const routed = async (kind: string, claim: string): Promise<readonly string[]> =>
 		(resolveRoutes(await flagged(`(${kind}) @declaration.function\n(${kind} ${claim})`)).slots.get(kind) ?? []).map((route) => `${route.route} ${route.name}`);
 
-	it("routes the flag once, by the claim, in its slot's place, where the slot bears the flag's name", async () => {
+	it("routes the modifier once, by the claim, in its slot's place, where the slot bears the modifier's name", async () => {
 		expect(await routed('fn_q', '"async" @async')).toEqual(['presence async', 'slot name']);
 	});
 
-	it("routes the flag once, by the claim, in its slot's place, whatever the slot is named", async () => {
+	it("routes the modifier once, by the claim, in its slot's place, whatever the slot is named", async () => {
 		expect(await routed('fn_r', '"default" @default')).toEqual(['presence default', 'slot name']);
 	});
 
@@ -808,7 +808,7 @@ describe("keptKinds over a supertype the slot holds", () => {
 	});
 });
 
-	it("routes a flag through the slot its first capture names, testing that slot's kind", async () => {
+	it("routes a modifier through the slot its first capture names, testing that slot's kind", async () => {
 		const routes = resolveRoutes(
 			await grammar(
 				'(function_definition) @declaration.function\n(function_definition name: (identifier) @name @private)'
@@ -844,7 +844,7 @@ describe("keptKinds over a supertype the slot holds", () => {
 		expect(envelopeTargets(model, wildcard!, vocabOf)).toEqual(['declaration.method', 'declaration.class']);
 	});
 
-	it("sets a container's flags on the element kind its line names where that narrows the element slot, and on every element otherwise", async () => {
+	it("sets a container's modifiers on the element kind its line names where that narrows the element slot, and on every element otherwise", async () => {
 		const model = new Map(MODEL.map((n) => [n.kind, n]));
 		model.set('fn_x', node('fn_x'));
 		model.set('cls_x', node('cls_x'));
@@ -852,20 +852,20 @@ describe("keptKinds over a supertype the slot holds", () => {
 		model.set('holder_fn', node('holder_fn', [slot('mark', [], { terminals: ['@'] }), slot('definition', ['fn_x'])]));
 		const holder = async (kind: string, element: string) =>
 			resolveRoutes({ ...(await grammar(`(fn_x) @declaration.method\n(cls_x) @declaration.class\n(${kind} "@" @static definition: (${element}) @element)`)), model }).containers.get(kind);
-		expect(await holder('holder_x', 'fn_x')).toMatchObject({ flags: ['static'], flagged: ['fn_x'] });
+		expect(await holder('holder_x', 'fn_x')).toMatchObject({ modifiers: ['static'], modified: ['fn_x'] });
 		for (const [kind, element] of [['holder_x', '_'], ['holder_fn', 'fn_x']] as const) {
 			const unscoped = await holder(kind, element);
-			expect(unscoped, `${kind} ${element}`).toMatchObject({ flags: ['static'] });
-			expect(unscoped, `${kind} ${element}`).not.toHaveProperty('flagged');
+			expect(unscoped, `${kind} ${element}`).toMatchObject({ modifiers: ['static'] });
+			expect(unscoped, `${kind} ${element}`).not.toHaveProperty('modified');
 		}
 		const both = '(fn_x) @declaration.method\n(holder_x "@" @static definition: (fn_x) @element)\n(holder_x "@" @static definition: (_) @element)';
 		await expect(grammar(both).then((input) => resolveRoutes({ ...input, model }))).rejects.toThrow(
-			"bindings: holder_x's container lines set flags both on every element and on fn_x alone; one container's flags land on one set of elements"
+			"bindings: holder_x's container lines set modifiers both on every element and on fn_x alone; one container's modifiers land on one set of elements"
 		);
 		model.set('holder_two', node('holder_two', [slot('definition', ['fn_x', 'cls_x'])], { spells: ['@', '#'] }));
 		const split = '(fn_x) @declaration.method\n(cls_x) @declaration.class\n(holder_two "@" @static definition: (fn_x) @element)\n(holder_two "#" @readonly definition: (cls_x) @element)';
 		await expect(grammar(split).then((input) => resolveRoutes({ ...input, model }))).rejects.toThrow(
-			"bindings: holder_two's container lines set static on fn_x but not on cls_x; one container's flags land on one set of elements"
+			"bindings: holder_two's container lines set static on fn_x but not on cls_x; one container's modifiers land on one set of elements"
 		);
 	});
 
@@ -874,7 +874,7 @@ describe("keptKinds over a supertype the slot holds", () => {
 		model.set('fn_x', node('fn_x'));
 		const line = '(fn_x) @declaration.method\n(holder_y definition: (fn_x) @element ";" @terminated)';
 		model.set('holder_y', node('holder_y', [slot('definition', ['fn_x'])], { spells: [';'] }));
-		expect(resolveRoutes({ ...(await grammar(line)), model }).containers.get('holder_y')).toMatchObject({ flags: ['terminated'] });
+		expect(resolveRoutes({ ...(await grammar(line)), model }).containers.get('holder_y')).toMatchObject({ modifiers: ['terminated'] });
 		model.set('holder_y', node('holder_y', [slot('definition', ['fn_x'])]));
 		await expect(grammar(line).then((input) => resolveRoutes({ ...input, model }))).rejects.toThrow(`bindings: holder_y's container selects the token ";", which no form of holder_y holds`);
 	});
@@ -892,8 +892,8 @@ describe("keptKinds over a supertype the slot holds", () => {
 			model,
 			vocabulary: declaring(arities)
 		});
-		const list: VocabularySlot = { optional: true, flag: false, arity: 'list' };
-		const one: VocabularySlot = { optional: true, flag: false };
+		const list: VocabularySlot = { optional: true, modifier: false, arity: 'list' };
+		const one: VocabularySlot = { optional: true, modifier: false };
 		expect(resolveRoutes(await input({ 'declaration.method': list, 'declaration.class': list })).containers.get('holder_x')?.slots).toEqual([
 			{ name: 'tags', slot: expect.objectContaining({ name: 'tag', multiple: false }), list: true }
 		]);
@@ -906,7 +906,7 @@ describe("keptKinds over a supertype the slot holds", () => {
 		const declaring: Vocabulary = {
 			...EMPTY_VOCABULARY,
 			kinds: new Map([['declaration.constant', {} as never]]),
-			slots: (path) => new Map(path === 'declaration.constant' ? [['value', { optional: false, flag: false }]] : [])
+			slots: (path) => new Map(path === 'declaration.constant' ? [['value', { optional: false, modifier: false }]] : [])
 		};
 		const bindings = [
 			'(binary right: (_) @value) @declaration.variable',
@@ -927,7 +927,7 @@ describe("keptKinds over a supertype the slot holds", () => {
 			...EMPTY_VOCABULARY,
 			kinds: new Map([['declaration.constant', {} as never]]),
 			slots: (path) =>
-				new Map(path === 'declaration.constant' ? [['value', { optional: false, flag: false }], ['result', { optional: false, flag: false }]] : [])
+				new Map(path === 'declaration.constant' ? [['value', { optional: false, modifier: false }], ['result', { optional: false, modifier: false }]] : [])
 		};
 		const lines = ['(binary right: (_) @value) @declaration.variable', '((binary left: (_) @_left right: (_) @result) @declaration.constant (#eq? @_left "K"))'];
 		for (const bindings of [lines, [...lines].reverse()]) {
@@ -1150,7 +1150,7 @@ describe("keptKinds over a supertype the slot holds", () => {
 	});
 
 	it('stamps no form read only for a slot the vocabulary takes as one value, though another form holds many: each form places the one node it holds', async () => {
-		const declaring: Vocabulary = { ...EMPTY_VOCABULARY, slots: (path) => new Map(path === 'expression.tuple' ? [['clause', { optional: true, flag: false }]] : []) };
+		const declaring: Vocabulary = { ...EMPTY_VOCABULARY, slots: (path) => new Map(path === 'expression.tuple' ? [['clause', { optional: true, modifier: false }]] : []) };
 		const routes = resolveRoutes({ ...(await grammar('(loop_x) @expression.tuple\n(loop_x body: (block_x statements: (_) @clause))\n(loop_x body: (_) @clause)')), vocabulary: declaring });
 		const clause = routes.slots.get('loop_x')?.filter((m) => m.name === 'clause');
 		expect(clause?.map((m) => m.route)).toEqual(['slot', 'nested']);
@@ -1336,7 +1336,7 @@ describe("keptKinds over a supertype the slot holds", () => {
 		const declaring: Vocabulary = {
 			...EMPTY_VOCABULARY,
 			kinds: new Map([['declaration.struct', {} as never]]),
-			slots: (path) => new Map(path === 'declaration.struct' ? [['title', { optional: false, flag: false }]] : [])
+			slots: (path) => new Map(path === 'declaration.struct' ? [['title', { optional: false, modifier: false }]] : [])
 		};
 		const slotsAt = async (bindings: string, kind: string, vocab: string): Promise<readonly string[] | undefined> =>
 			resolveRoutes({ ...(await grammar(bindings)), vocabulary: declaring })
@@ -1787,7 +1787,7 @@ describe("keptKinds over a supertype the slot holds", () => {
 	});
 });
 
-describe('flag captures', () => {
+describe('modifier captures', () => {
 	const FLAGGED = [
 		node('method', [slot('accessor_kind', [], { required: false, terminals: ['get', 'set', '*'] }), slot('name', ['identifier'])]),
 		node('param', [slot('pattern', ['identifier']), slot('mutable_specifier', ['mutable_specifier'], { required: false })]),
@@ -1813,43 +1813,43 @@ describe('flag captures', () => {
 	const FLAGGED_MODEL = new Map([...MODEL, ...FLAGGED].map((n) => [n.kind, n]));
 	const flagged = async (bindings: string): Promise<GrammarInput> => ({
 		grammar: 'g',
-		bindings: resolveFlags(await readBindings(bindings), VOCABULARY, FLAGGED_MODEL),
+		bindings: resolveModifiers(await readBindings(bindings), VOCABULARY, FLAGGED_MODEL),
 		model: FLAGGED_MODEL,
 		textTokens: new Set(),
 		layoutSlots: [], vocabulary: EMPTY_VOCABULARY
 	});
 	const slotsOf = async (bindings: string, kind: string) => resolveRoutes(await flagged(bindings)).slots.get(kind);
 
-	it("keeps a flag claim's template on the flag claim's own entry, never on the plain claim of its path", async () => {
+	it("keeps a modifier claim's template on the modifier claim's own entry, never on the plain claim of its path", async () => {
 		const routes = resolveRoutes(
 			await flagged(['(method) @declaration.method', '((method name: (identifier) @name) @declaration.method.privateName (#match? @name "^__(?<name>.*[^_]_?)$"))'].join('\n'))
 		);
 		const entries = routes.readEntries.get('method') ?? [];
-		expect(entries.find((entry) => entry.claim.flag === 'privateName')?.template).toMatchObject({ target: 'name', template: '__${string}', holes: ['name'], match: '^__(?<name>.*[^_]_?)$' });
-		expect(entries.find((entry) => entry.claim.flag === undefined)?.template).toBeUndefined();
+		expect(entries.find((entry) => entry.claim.modifier === 'privateName')?.template).toMatchObject({ target: 'name', template: '__${string}', holes: ['name'], match: '^__(?<name>.*[^_]_?)$' });
+		expect(entries.find((entry) => entry.claim.modifier === undefined)?.template).toBeUndefined();
 	});
 
-	it('routes a flag captured on a token in a slot to that token\'s presence, not to the slot', async () => {
+	it('routes a modifier captured on a token in a slot to that token\'s presence, not to the slot', async () => {
 		expect(await slotsOf(['(method) @declaration.method', '(method accessor_kind: "*" @generator)'].join('\n'), 'method')).toEqual([
 			{ route: 'slot', name: 'name', slot: expect.objectContaining({ name: 'name' }), path: [{ owner: 'method', slot: 'name' }] },
-			{ route: 'presence', name: 'generator', via: [], token: '*', path: [{ owner: 'method', slot: 'accessor_kind' }], flag: true }
+			{ route: 'presence', name: 'generator', via: [], token: '*', path: [{ owner: 'method', slot: 'accessor_kind' }], modifier: true }
 		]);
 	});
 
-	it('routes a flag captured on a node to the presence of its kind, and the grammar slot is no slot', async () => {
+	it('routes a modifier captured on a node to the presence of its kind, and the grammar slot is no slot', async () => {
 		expect(await slotsOf(['(param) @declaration.parameter', '(param (mutable_specifier) @mutable)'].join('\n'), 'param')).toEqual([
 			{ route: 'slot', name: 'pattern', slot: expect.objectContaining({ name: 'pattern' }), path: [{ owner: 'param', slot: 'pattern' }] },
-			{ route: 'kind', name: 'mutable', kind: 'mutable_specifier', path: [{ owner: 'param', slot: 'mutable_specifier' }], flag: true }
+			{ route: 'kind', name: 'mutable', kind: 'mutable_specifier', path: [{ owner: 'param', slot: 'mutable_specifier' }], modifier: true }
 		]);
 	});
 
-	it('routes a flag captured on a keyword slot to the presence of the one token the slot holds', async () => {
+	it('routes a modifier captured on a keyword slot to the presence of the one token the slot holds', async () => {
 		expect((await slotsOf(['(for_in) @statement.loop.for_each', '(for_in await: _ @async)'].join('\n'), 'for_in'))?.filter((r) => r.name === 'async')).toEqual([
-			{ route: 'presence', name: 'async', via: [], token: 'await', path: [{ owner: 'for_in', slot: 'await' }], flag: true }
+			{ route: 'presence', name: 'async', via: [], token: 'await', path: [{ owner: 'for_in', slot: 'await' }], modifier: true }
 		]);
 	});
 
-	it('marks a flag reached through a wrapper child, and leaves a data slot unmarked', async () => {
+	it('marks a modifier reached through a wrapper child, and leaves a data slot unmarked', async () => {
 		const slots = await slotsOf(['(fn_item) @declaration.function', '(fn_item (mods "async" @async))'].join('\n'), 'fn_item');
 		expect(slots?.find((r) => r.name === 'async')).toEqual({
 			route: 'presence',
@@ -1857,17 +1857,17 @@ describe('flag captures', () => {
 			via: [{ field: null, kind: 'mods', after: null, anchor: null }],
 			token: 'async',
 			path: [{ owner: 'fn_item', slot: 'mods' }, { owner: 'mods', slot: 'modifier' }],
-			flag: true
+			modifier: true
 		});
-		expect(slots?.find((r) => r.name === 'name')).not.toHaveProperty('flag');
+		expect(slots?.find((r) => r.name === 'name')).not.toHaveProperty('modifier');
 	});
 
-	it('marks a flag captured on a form of a claimed supertype as the supertype\'s flag', async () => {
+	it('marks a modifier captured on a form of a claimed supertype as the supertype\'s modifier', async () => {
 		const slots = await slotsOf(['(ref_expr) @expression.reference', '(ref_expr_raw "raw" @raw)'].join('\n'), 'ref_expr_raw');
-		expect(slots?.find((r) => r.name === 'raw')).toEqual({ route: 'presence', name: 'raw', via: [], token: 'raw', path: undefined, flag: true, spelled: true });
+		expect(slots?.find((r) => r.name === 'raw')).toEqual({ route: 'presence', name: 'raw', via: [], token: 'raw', path: undefined, modifier: true, spelled: true });
 	});
 
-	it('routes a flag spelled by its synonym as the canonical flag, on whichever side of a supertype the capture and the claim sit', async () => {
+	it('routes a modifier spelled by its synonym as the canonical modifier, on whichever side of a supertype the capture and the claim sit', async () => {
 		const model = new Map(
 			[
 				...FLAGGED_MODEL.values(),
@@ -1875,11 +1875,11 @@ describe('flag captures', () => {
 				node('binding_plain', [slot('pattern', ['identifier']), slot('mutable_specifier', ['mutable_specifier'], { required: false })], { variantOf: 'binding' })
 			].map((n) => [n.kind, n])
 		);
-		const synonymous: Vocabulary = { ...VOCABULARY, synonyms: { levels: new Map(), flags: new Map([['mutable', ['mut']]]) } };
+		const synonymous: Vocabulary = { ...VOCABULARY, synonyms: { levels: new Map(), modifiers: new Map([['mutable', ['mut']]]) } };
 		const routed = async (bindings: string) =>
 			resolveRoutes({
 				grammar: 'g',
-				bindings: resolveFlags(canonicalFacts(await readBindings(bindings), synonymous, model), synonymous, model),
+				bindings: resolveModifiers(canonicalFacts(await readBindings(bindings), synonymous, model), synonymous, model),
 				model,
 				textTokens: new Set(),
 				layoutSlots: [], vocabulary: EMPTY_VOCABULARY
@@ -1890,7 +1890,7 @@ describe('flag captures', () => {
 		] as const) {
 			const of = (name: string) => routed([`${claim} @declaration.parameter`, capture.replace('NAME', name)].join('\n'));
 			const canonical = await of('mutable');
-			expect(canonical?.find((r) => r.name === 'mutable'), claim).toMatchObject({ name: 'mutable', flag: true });
+			expect(canonical?.find((r) => r.name === 'mutable'), claim).toMatchObject({ name: 'mutable', modifier: true });
 			expect(await of('mut'), claim).toEqual(canonical);
 		}
 	});
@@ -1906,25 +1906,25 @@ describe('flag captures', () => {
 		);
 		const both = vocabulary({ 'declaration.parameter': { mutable: true }, 'declaration.variable': { mutable: false } });
 		const bindings = await readBindings(['(binding_flag) @declaration.parameter', '(binding_data) @declaration.variable', '(binding value: (_) @mutable)'].join('\n'));
-		const routes = resolveRoutes({ grammar: 'g', bindings: resolveFlags(canonicalFacts(bindings, both, model), both, model), model, textTokens: new Set(), layoutSlots: [], vocabulary: EMPTY_VOCABULARY });
+		const routes = resolveRoutes({ grammar: 'g', bindings: resolveModifiers(canonicalFacts(bindings, both, model), both, model), model, textTokens: new Set(), layoutSlots: [], vocabulary: EMPTY_VOCABULARY });
 		const data = routes.slots.get('binding_data')?.find((r) => r.name === 'mutable');
 		expect(data).toMatchObject({ route: 'slot', name: 'mutable' });
-		expect(data).not.toHaveProperty('flag');
+		expect(data).not.toHaveProperty('modifier');
 	});
 
-	it('routes a flag spelled by its synonym as the canonical flag through a wildcard claim', async () => {
+	it('routes a modifier spelled by its synonym as the canonical modifier through a wildcard claim', async () => {
 		const model = new Map([...FLAGGED_MODEL.values(), node('holder', [slot('item', ['param'])])].map((n) => [n.kind, n]));
-		const synonymous: Vocabulary = { ...VOCABULARY, synonyms: { levels: new Map(), flags: new Map([['mutable', ['mut']]]) } };
+		const synonymous: Vocabulary = { ...VOCABULARY, synonyms: { levels: new Map(), modifiers: new Map([['mutable', ['mut']]]) } };
 		const of = async (name: string) =>
 			resolveRoutes({
 				grammar: 'g',
-				bindings: resolveFlags(canonicalFacts(await readBindings(['(holder item: (_) @declaration.parameter)', `(param (mutable_specifier) @${name})`].join('\n')), synonymous, model), synonymous, model),
+				bindings: resolveModifiers(canonicalFacts(await readBindings(['(holder item: (_) @declaration.parameter)', `(param (mutable_specifier) @${name})`].join('\n')), synonymous, model), synonymous, model),
 				model,
 				textTokens: new Set(),
 				layoutSlots: [], vocabulary: EMPTY_VOCABULARY
 			}).slots.get('param');
 		const canonical = await of('mutable');
-		expect(canonical?.find((r) => r.name === 'mutable')).toMatchObject({ name: 'mutable', flag: true });
+		expect(canonical?.find((r) => r.name === 'mutable')).toMatchObject({ name: 'mutable', modifier: true });
 		expect(await of('mut')).toEqual(canonical);
 	});
 
@@ -1938,12 +1938,12 @@ describe('flag captures', () => {
 		);
 		const refined: Vocabulary = {
 			...vocabulary({ 'declaration.parameter': {}, 'declaration.parameter.special': { mutable: true } }),
-			synonyms: { levels: new Map(), flags: new Map([['mutable', ['mut']]]) }
+			synonyms: { levels: new Map(), modifiers: new Map([['mutable', ['mut']]]) }
 		};
 		const of = async (name: string) =>
 			resolveRoutes({
 				grammar: 'g',
-				bindings: resolveFlags(
+				bindings: resolveModifiers(
 					canonicalFacts(await readBindings([`(binding (mutable_specifier) @${name}) @declaration.parameter`, '(binding_plain) @declaration.parameter.special'].join('\n')), refined, model),
 					refined,
 					model
@@ -1953,7 +1953,7 @@ describe('flag captures', () => {
 				layoutSlots: [], vocabulary: EMPTY_VOCABULARY
 			}).slots.get('binding_plain');
 		const canonical = await of('mutable');
-		expect(canonical?.find((r) => r.name === 'mutable')).toMatchObject({ name: 'mutable', flag: true });
+		expect(canonical?.find((r) => r.name === 'mutable')).toMatchObject({ name: 'mutable', modifier: true });
 		expect(await of('mut')).toEqual(canonical);
 	});
 
@@ -1967,12 +1967,12 @@ describe('flag captures', () => {
 		);
 		const anchored: Vocabulary = {
 			...vocabulary({ 'expression.container': { shared: false }, 'declaration.function': { shared: true } }),
-			synonyms: { levels: new Map(), flags: new Map([['shared', ['static']]]) }
+			synonyms: { levels: new Map(), modifiers: new Map([['shared', ['static']]]) }
 		};
 		const of = async (name: string) =>
 			resolveRoutes({
 				grammar: 'g',
-				bindings: resolveFlags(
+				bindings: resolveModifiers(
 					canonicalFacts(
 						await readBindings(['(outer) @expression.container', '(outer . parts: (part) .) @declaration.function', `(outer . parts: (part "static" @${name}) .)`].join('\n')),
 						anchored,
@@ -1987,7 +1987,7 @@ describe('flag captures', () => {
 			}).readEntries.get('outer');
 		const canonical = await of('shared');
 		const routesAt = (path: string) => canonical?.find((entry) => entry.vocab === path)?.slots.filter((r) => r.name === 'shared');
-		expect(routesAt('declaration.function')).toMatchObject([{ route: 'presence', name: 'shared', flag: true }]);
+		expect(routesAt('declaration.function')).toMatchObject([{ route: 'presence', name: 'shared', modifier: true }]);
 		expect(routesAt('expression.container')).toEqual([]);
 		expect(await of('static')).toEqual(canonical);
 	});
@@ -2003,12 +2003,12 @@ describe('flag captures', () => {
 		);
 		const disjoint: Vocabulary = {
 			...vocabulary({ 'declaration.parameter': { mutable: true }, 'declaration.variable': { mut: false } }),
-			synonyms: { levels: new Map(), flags: new Map([['mutable', ['mut']]]) }
+			synonyms: { levels: new Map(), modifiers: new Map([['mutable', ['mut']]]) }
 		};
 		const of = async (name: string) =>
 			resolveRoutes({
 				grammar: 'g',
-				bindings: resolveFlags(
+				bindings: resolveModifiers(
 					canonicalFacts(await readBindings(['(binding_flag) @declaration.parameter', '(binding_data) @declaration.variable', `(binding (mutable_specifier) @${name})`].join('\n')), disjoint, model),
 					disjoint,
 					model
@@ -2018,7 +2018,7 @@ describe('flag captures', () => {
 				layoutSlots: [], vocabulary: EMPTY_VOCABULARY
 			}).slots;
 		const canonical = await of('mutable');
-		expect(canonical.get('binding_flag')?.find((r) => r.name === 'mutable')).toMatchObject({ name: 'mutable', flag: true });
+		expect(canonical.get('binding_flag')?.find((r) => r.name === 'mutable')).toMatchObject({ name: 'mutable', modifier: true });
 		expect(await of('mut')).toEqual(canonical);
 	});
 
@@ -2033,12 +2033,12 @@ describe('flag captures', () => {
 		);
 		const scoped: Vocabulary = {
 			...vocabulary({ 'declaration.function': { shared: true }, 'declaration.parameter': { static: false } }),
-			synonyms: { levels: new Map(), flags: new Map([['shared', ['static']]]) }
+			synonyms: { levels: new Map(), modifiers: new Map([['shared', ['static']]]) }
 		};
 		const of = async (name: string) =>
 			resolveRoutes({
 				grammar: 'g',
-				bindings: resolveFlags(
+				bindings: resolveModifiers(
 					canonicalFacts(await readBindings([`(outer parts: (part "static" @${name})) @declaration.function`, '(holder item: (outer) @declaration.parameter)'].join('\n')), scoped, model),
 					scoped,
 					model
@@ -2048,11 +2048,11 @@ describe('flag captures', () => {
 				layoutSlots: [], vocabulary: EMPTY_VOCABULARY
 			}).readEntries.get('outer');
 		const canonical = await of('shared');
-		expect(canonical?.find((entry) => entry.vocab === 'declaration.function')?.slots.filter((r) => r.name === 'shared')).toMatchObject([{ route: 'presence', flag: true }]);
+		expect(canonical?.find((entry) => entry.vocab === 'declaration.function')?.slots.filter((r) => r.name === 'shared')).toMatchObject([{ route: 'presence', modifier: true }]);
 		expect(await of('static')).toEqual(canonical);
 	});
 
-	it('reads a rename that spells a flag where it attaches only there, since a flag capture renames no slot', async () => {
+	it('reads a rename that spells a modifier where it attaches only there, since a modifier capture renames no slot', async () => {
 		const model = new Map(
 			[
 				...FLAGGED_MODEL.values(),
@@ -2063,12 +2063,12 @@ describe('flag captures', () => {
 		);
 		const scoped: Vocabulary = {
 			...vocabulary({ 'declaration.method': { static: true }, 'declaration.parameter': { shared: false } }),
-			synonyms: { levels: new Map(), flags: new Map([['static', ['shared']]]) }
+			synonyms: { levels: new Map(), modifiers: new Map([['static', ['shared']]]) }
 		};
 		const of = async (name: string) =>
 			resolveRoutes({
 				grammar: 'g',
-				bindings: resolveFlags(
+				bindings: resolveModifiers(
 					canonicalFacts(await readBindings([`(entry (storage_class) @${name}) @declaration.method`, '(holder item: (entry) @declaration.parameter)'].join('\n')), scoped, model),
 					scoped,
 					model
@@ -2078,7 +2078,7 @@ describe('flag captures', () => {
 				layoutSlots: [], vocabulary: EMPTY_VOCABULARY
 			}).readEntries.get('entry');
 		const canonical = await of('static');
-		expect(canonical?.find((entry) => entry.vocab === 'declaration.method')?.slots.filter((r) => r.name === 'static')).toMatchObject([{ flag: true }]);
+		expect(canonical?.find((entry) => entry.vocab === 'declaration.method')?.slots.filter((r) => r.name === 'static')).toMatchObject([{ modifier: true }]);
 		expect(await of('shared')).toEqual(canonical);
 	});
 
@@ -2088,12 +2088,12 @@ describe('flag captures', () => {
 		);
 		const dual: Vocabulary = {
 			...vocabulary({ 'declaration.parameter': { default: false, optional: true }, 'declaration.method': { default: true } }),
-			synonyms: { levels: new Map(), flags: new Map([['default', ['provided']]]) }
+			synonyms: { levels: new Map(), modifiers: new Map([['default', ['provided']]]) }
 		};
 		const of = async (name: string) =>
 			resolveRoutes({
 				grammar: 'g',
-				bindings: resolveFlags(
+				bindings: resolveModifiers(
 					canonicalFacts(await readBindings([`(entry value: (identifier) @${name} @optional) @declaration.parameter`, '(holder item: (entry) @declaration.method)'].join('\n')), dual, model),
 					dual,
 					model
@@ -2108,39 +2108,39 @@ describe('flag captures', () => {
 		expect(await of('provided')).toEqual(canonical);
 	});
 
-	it('refuses a capture whose word is a slot at one path its owner is claimed under and a flag synonym at another', async () => {
+	it('refuses a capture whose word is a slot at one path its owner is claimed under and a modifier synonym at another', async () => {
 		const synonymous: Vocabulary = {
 			...vocabulary({ 'declaration.parameter': { mutable: true }, 'declaration.variable': { mut: false } }),
-			synonyms: { levels: new Map(), flags: new Map([['mutable', ['mut']]]) }
+			synonyms: { levels: new Map(), modifiers: new Map([['mutable', ['mut']]]) }
 		};
 		const bindings = await readBindings(['(param) @declaration.parameter', '((param) @declaration.variable (#eq? @declaration.variable "x"))', '(param (mutable_specifier) @mut)'].join('\n'));
-		expect(() => canonicalFacts(bindings, synonymous, FLAGGED_MODEL)).toThrow(/param's capture @mut is a slot at declaration\.variable and spells the flag mutable at declaration\.parameter/);
+		expect(() => canonicalFacts(bindings, synonymous, FLAGGED_MODEL)).toThrow(/param's capture @mut is a slot at declaration\.variable and spells the modifier mutable at declaration\.parameter/);
 	});
 
-	it('marks a flag a variant form spells, captured as a node no slot of the form holds', async () => {
+	it('marks a modifier a variant form spells, captured as a node no slot of the form holds', async () => {
 		const slots = await slotsOf(['(ref_expr) @expression.reference', '(ref_expr_mut (mutable_specifier) @exclusive)'].join('\n'), 'ref_expr_mut');
-		expect(slots?.find((r) => r.name === 'exclusive')).toEqual({ route: 'kind', name: 'exclusive', kind: 'mutable_specifier', path: undefined, flag: true, spelled: true });
+		expect(slots?.find((r) => r.name === 'exclusive')).toEqual({ route: 'kind', name: 'exclusive', kind: 'mutable_specifier', path: undefined, modifier: true, spelled: true });
 	});
 
-	it('marks a slot whose name is a flag of the claimed path, though no capture names it', async () => {
+	it('marks a slot whose name is a modifier of the claimed path, though no capture names it', async () => {
 		const slots = await slotsOf('(def) @declaration.function', 'def');
-		expect(slots?.find((r) => r.name === 'async')).toMatchObject({ route: 'slot', name: 'async', flag: true });
-		expect(slots?.find((r) => r.name === 'name')).not.toHaveProperty('flag');
+		expect(slots?.find((r) => r.name === 'async')).toMatchObject({ route: 'slot', name: 'async', modifier: true });
+		expect(slots?.find((r) => r.name === 'name')).not.toHaveProperty('modifier');
 	});
 
-	it('refuses a node flag no slot holds on an owner that is no variant form', async () => {
-		await expect(slotsOf(['(fn_item) @declaration.function', '(fn_item (mutable_specifier) @async)'].join('\n'), 'fn_item')).rejects.toThrow(/fn_item's flag @async.*mutable_specifier/);
+	it('refuses a node modifier no slot holds on an owner that is no variant form', async () => {
+		await expect(slotsOf(['(fn_item) @declaration.function', '(fn_item (mutable_specifier) @async)'].join('\n'), 'fn_item')).rejects.toThrow(/fn_item's modifier @async.*mutable_specifier/);
 	});
 
-	it('refuses a flag captured on a slot that holds more than one token', async () => {
+	it('refuses a modifier captured on a slot that holds more than one token', async () => {
 		await expect(slotsOf(['(static_item) @declaration.variable', '(static_item ref: _ @byReference)'].join('\n'), 'static_item')).rejects.toThrow(/static_item.*byReference.*ref.*ref, mut/);
 	});
 
-	it('refuses a flag captured on a field the model does not have, naming the kind, the flag and the field', async () => {
-		await expect(slotsOf(['(method) @declaration.method', '(method typo: _ @generator)'].join('\n'), 'method')).rejects.toThrow(/method's flag @generator.*typo/);
+	it('refuses a modifier captured on a field the model does not have, naming the kind, the modifier and the field', async () => {
+		await expect(slotsOf(['(method) @declaration.method', '(method typo: _ @generator)'].join('\n'), 'method')).rejects.toThrow(/method's modifier @generator.*typo/);
 	});
 
-	it('names a pin by the slot holding its grammar slot, never by a flag captured in that grammar slot', async () => {
+	it('names a pin by the slot holding its grammar slot, never by a modifier captured in that grammar slot', async () => {
 		const routes = resolveRoutes(
 			await flagged(['(method) @declaration.method', '(method accessor_kind: "*" @generator)', '(method accessor_kind: "get") @declaration.method.getter'].join('\n'))
 		);
@@ -2151,9 +2151,9 @@ describe('flag captures', () => {
 		expect((await slotsOf(['(method) @declaration.method', '(method name: (_) @label)'].join('\n'), 'method'))?.find((r) => r.name === 'label')).toMatchObject({ route: 'slot', name: 'label' });
 	});
 
-	it('refuses a name that is a flag on one claimed path and data on another', async () => {
-		const input = async () => resolveFlags(await readBindings(['(param) @declaration.parameter', '(param) @statement.loop.for_each', '(param (mutable_specifier) @async)'].join('\n')), vocabulary({ 'declaration.parameter': { async: false }, 'statement.loop.for_each': { async: true } }), FLAGGED_MODEL);
-		await expect(input()).rejects.toThrow(/async.*flag.*data|one name/);
+	it('refuses a name that is a modifier on one claimed path and data on another', async () => {
+		const input = async () => resolveModifiers(await readBindings(['(param) @declaration.parameter', '(param) @statement.loop.for_each', '(param (mutable_specifier) @async)'].join('\n')), vocabulary({ 'declaration.parameter': { async: false }, 'statement.loop.for_each': { async: true } }), FLAGGED_MODEL);
+		await expect(input()).rejects.toThrow(/async.*modifier.*data|one name/);
 	});
 });
 
@@ -2208,7 +2208,7 @@ describe('derive', () => {
 		expect([...(d.slots.get('expression.binary.chain')?.keys() ?? [])].sort()).toEqual(['left', 'ops']);
 	});
 
-	it('types a flag as an optional boolean slot of the claimed kind', async () => {
+	it('types a modifier as an optional boolean slot of the claimed kind', async () => {
 		const d = derive([await grammar('(function_definition) @declaration.function\n(function_definition name: (identifier) @name @private)')]);
 		const flag = d.slots.get('declaration.function')?.get('private');
 		expect([...(flag?.kinds ?? [])]).toEqual(['boolean']);
@@ -2263,10 +2263,10 @@ describe('a claim on an anonymous token', () => {
 });
 
 describe('a list\'s trailing separator', () => {
-	const FLAGGED = flagVocabulary('trailingComma');
+	const FLAGGED = modifierVocabulary('trailingComma');
 	const slotsOf = async (bindings: string, kind: string) => {
 		const input = await grammar(bindings);
-		return resolveRoutes({ ...input, bindings: resolveFlags(input.bindings, FLAGGED, input.model) }).slots.get(kind) ?? [];
+		return resolveRoutes({ ...input, bindings: resolveModifiers(input.bindings, FLAGGED, input.model) }).slots.get(kind) ?? [];
 	};
 
 	it('reads as the list\'s Trailing bit, and by two items or more where one item always spells it', async () => {
@@ -2275,7 +2275,7 @@ describe('a list\'s trailing separator', () => {
 			name: 'trailingComma',
 			delimiter: 2,
 			path: undefined,
-			flag: true
+			modifier: true
 		});
 		expect((await slotsOf('(tuple_items "," @trailingComma .) @expression.tuple', 'tuple_items')).find((m) => m.name === 'trailingComma')).toEqual({
 			route: 'delimiter',
@@ -2283,11 +2283,11 @@ describe('a list\'s trailing separator', () => {
 			delimiter: 2,
 			items: { owner: 'tuple_items', slot: 'item' },
 			path: undefined,
-			flag: true
+			modifier: true
 		});
 	});
 
-	it('reads one item of a kind the list writes alone without its separator as the flag, beside two items or more', async () => {
+	it('reads one item of a kind the list writes alone without its separator as the modifier, beside two items or more', async () => {
 		expect((await slotsOf('(lone_items "," @trailingComma .) @pattern.tuple', 'lone_items')).find((m) => m.name === 'trailingComma')).toEqual({
 			route: 'delimiter',
 			name: 'trailingComma',
@@ -2295,7 +2295,7 @@ describe('a list\'s trailing separator', () => {
 			items: { owner: 'lone_items', slot: 'item' },
 			singleElementNoTrailingKinds: ['rest'],
 			path: undefined,
-			flag: true
+			modifier: true
 		});
 	});
 
@@ -2303,24 +2303,24 @@ describe('a list\'s trailing separator', () => {
 		await expect(slotsOf('(call_items ";" @trailingComma .) @expression.call.arguments', 'call_items')).rejects.toThrow(/an anchored token names a list's own optional separator/);
 		await expect(slotsOf('(fixed_items ";" @trailingComma .) @expression.block', 'fixed_items')).rejects.toThrow(/an anchored token names a list's own optional separator/);
 		await expect(slotsOf('(function_definition "," @trailingComma .) @declaration.function', 'function_definition')).rejects.toThrow(/an anchored token names a list's own optional separator/);
-		await expect(grammar('(call_items "," @trailingComma .) @expression.call.arguments').then(resolveRoutes)).rejects.toThrow("bindings: call_items's trailingComma reads a list's trailing separator, which is a flag");
+		await expect(grammar('(call_items "," @trailingComma .) @expression.call.arguments').then(resolveRoutes)).rejects.toThrow("bindings: call_items's trailingComma reads a list's trailing separator, which is a modifier");
 	});
 
 	it("reads through a child list as that list's Trailing bit at the path to it, by two items where one item always spells it, and refuses as on the list itself", async () => {
 		const held = async (bindings: string) => {
 			const input = await grammar(bindings);
 			const model = new Map([...input.model, ['call_stmt', node('call_stmt', [slot('args', ['call_items', 'tuple_items', 'fixed_items'], { required: false })])]]);
-			return (resolveRoutes({ ...input, model, bindings: resolveFlags(input.bindings, FLAGGED, model) }).slots.get('call_stmt') ?? []).find((m) => m.name === 'trailingComma');
+			return (resolveRoutes({ ...input, model, bindings: resolveModifiers(input.bindings, FLAGGED, model) }).slots.get('call_stmt') ?? []).find((m) => m.name === 'trailingComma');
 		};
 		const args = [{ owner: 'call_stmt', slot: 'args' }];
-		expect(await held('(call_stmt) @statement.call\n(call_stmt (call_items "," @trailingComma .))')).toEqual({ route: 'delimiter', name: 'trailingComma', delimiter: 2, path: args, flag: true });
+		expect(await held('(call_stmt) @statement.call\n(call_stmt (call_items "," @trailingComma .))')).toEqual({ route: 'delimiter', name: 'trailingComma', delimiter: 2, path: args, modifier: true });
 		expect(await held('(call_stmt) @statement.call\n(call_stmt (tuple_items "," @trailingComma .))')).toEqual({
 			route: 'delimiter',
 			name: 'trailingComma',
 			delimiter: 2,
 			path: args,
 			items: { owner: 'tuple_items', slot: 'item' },
-			flag: true
+			modifier: true
 		});
 		await expect(held('(call_stmt) @statement.call\n(call_stmt (call_items ";" @trailingComma .))')).rejects.toThrow(/an anchored token names a list's own optional separator/);
 		await expect(held('(call_stmt) @statement.call\n(call_stmt (fixed_items ";" @trailingComma .))')).rejects.toThrow(/an anchored token names a list's own optional separator/);
@@ -2335,7 +2335,7 @@ describe('a list\'s trailing separator', () => {
 		expect(entries.map((entry) => [entry.vocab, entry.separated])).toEqual(expect.arrayContaining([['expression.tuple', true], ['expression.call.arguments', undefined]]));
 	});
 
-	it('reads the flag by two items or more on a list claimed by its own separator, though one item does not spell it', async () => {
+	it('reads the modifier by two items or more on a list claimed by its own separator, though one item does not spell it', async () => {
 		expect((await slotsOf('(call_items ",") @expression.tuple\n(call_items "," @trailingComma .)', 'call_items')).find((m) => m.name === 'trailingComma')).toMatchObject({
 			route: 'delimiter',
 			items: { owner: 'call_items', slot: 'item' }
@@ -2505,18 +2505,18 @@ describe('a slot keeps an arm a capture on it names whole, while a deeper route 
 describe('vocabularyDiagnostics', () => {
 	const model = new Map([node('call', [slot('function', ['identifier'])]), node('identifier')].map((n) => [n.kind, n]));
 	const declared = (path: string, ...slots: readonly string[]) =>
-		[path, { name: path, own: new Map(slots.map((name) => [name, { optional: false, flag: false }])), parent: undefined, refines: undefined }] as const;
+		[path, { name: path, own: new Map(slots.map((name) => [name, { optional: false, modifier: false }])), parent: undefined, refines: undefined }] as const;
 	const vocabulary: Vocabulary = {
 		...EMPTY_VOCABULARY,
 		kinds: new Map([declared('expression'), declared('expression.call', 'callee')]),
-		synonyms: { levels: new Map([['expression', new Map([['call', ['invocation']]])]]), flags: new Map() },
+		synonyms: { levels: new Map([['expression', new Map([['call', ['invocation']]])]]), modifiers: new Map() },
 		slots: (path) => vocabulary.kinds.get(path)?.own ?? new Map(),
 		composedAs: () => vocabulary
 	};
 	const diagnosticsOf = async (bindings: string) =>
 		vocabularyDiagnostics({
 			grammar: 'g',
-			bindings: resolveFlags(canonicalFacts(await readBindings(bindings), vocabulary, model), vocabulary, model),
+			bindings: resolveModifiers(canonicalFacts(await readBindings(bindings), vocabulary, model), vocabulary, model),
 			model,
 			textTokens: new Set(),
 			layoutSlots: [],

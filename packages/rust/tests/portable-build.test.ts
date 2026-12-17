@@ -46,8 +46,8 @@ describe('the portable build through the strict table', () => {
 		expect(render(runtime.build(fn))).toBe('fn f() {}');
 	});
 
-	it('sets a flag through the intermediate kind that holds its token', () => {
-		expect(render(runtime.build({ ...fn, $flags: ['async'] }))).toBe('async fn f() {}');
+	it('sets a modifier through the intermediate kind that holds its token', () => {
+		expect(render(runtime.build({ ...fn, $modifiers: ['async'] }))).toBe('async fn f() {}');
 	});
 
 	it('writes the literals a refinement pins', () => {
@@ -106,7 +106,7 @@ describe('the portable build through the strict table', () => {
 
 	it("builds a function type with no trait through the fn form, which its sibling arm presets", () => {
 		expect(render(runtime.build({ $path: 'type.function', parameters: [], returnType: 'u8' }))).toBe('fn() -> u8');
-		expect(render(runtime.build({ $path: 'type.function', $flags: ['unsafe'], parameters: [] }))).toBe('unsafe fn()');
+		expect(render(runtime.build({ $path: 'type.function', $modifiers: ['unsafe'], parameters: [] }))).toBe('unsafe fn()');
 		expect(() => runtime.build({ $path: 'type.function', trait: 'Fn', extern: 'x', parameters: [] })).toThrow(/no rust form of type\.function/);
 	});
 
@@ -163,12 +163,12 @@ describe('the portable build through the strict table', () => {
 		expect(() => runtime.build({ $path: 'declaration.type.class', name: 'C' })).toThrow(/declaration\.type\.class.*rust/);
 	});
 
-	it('refuses a flag the picked kind has no step for, naming the flag and the kind', () => {
-		expect(() => runtime.build({ ...fn, $flags: ['static'] })).toThrow(/static.*function_item/);
+	it('refuses a modifier the picked kind has no step for, naming the modifier and the kind', () => {
+		expect(() => runtime.build({ ...fn, $modifiers: ['static'] })).toThrow(/static.*function_item/);
 	});
 
 	it("places a receiver at the key its holder takes flattened, and the parameters after it in the group the holder takes as arguments", () => {
-		const receiver = { $path: 'declaration.parameter.receiver', $flags: ['reference'] };
+		const receiver = { $path: 'declaration.parameter.receiver', $modifiers: ['reference'] };
 		expect(render(runtime.build({ $path: 'declaration.member.method', name: 'f', receiver, parameters: [parameter('u8')], statements: fn.statements }))).toBe('fn f(&self, x: u8) {}');
 	});
 

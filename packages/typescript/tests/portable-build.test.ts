@@ -85,11 +85,11 @@ describe('the portable build through the strict table', () => {
 		}
 	});
 
-	it("writes a member access's dot when the optional chain flag is unset, and gives a flag's preset builder the member's text", () => {
+	it("writes a member access's dot when the optional chain modifier is unset, and gives a modifier's preset builder the member's text", () => {
 		const member = { $path: 'expression.member', object: 'a', property: 'b' };
 		expect(render(runtime.build(member))).toBe('a.b');
-		expect(render(runtime.build({ ...member, $flags: ['optionalChain'] }))).toBe('a?.b');
-		expect(render(runtime.build({ ...member, $flags: ['privateName'] }))).toBe('a.#b');
+		expect(render(runtime.build({ ...member, $modifiers: ['optionalChain'] }))).toBe('a?.b');
+		expect(render(runtime.build({ ...member, $modifiers: ['privateName'] }))).toBe('a.#b');
 	});
 
 	it('builds a number $value by its type at literal.number, a hex integer through its numeric slot, and a boolean by its declared value', () => {

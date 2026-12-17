@@ -72,13 +72,13 @@ export const takesTextValue = (table: PortableBuildTable, arm: PortableBuildArm)
 export const nullaryBuilt = (table: PortableBuildTable, arm: PortableBuildArm): boolean =>
 	arm.slots.length === 0 && arm.builder !== undefined && table.builders[arm.builder] === 'nullary';
 
-export const builtFlags = (arm: PortableBuildArm): readonly string[] => [
-	...Object.keys(arm.flags),
-	...arm.when.flatMap((test) => ('flag' in test ? [test.flag] : [])),
-	...(arm.facts ?? []).flatMap((fact) => fact.flag ?? [])
+export const builtModifiers = (arm: PortableBuildArm): readonly string[] => [
+	...Object.keys(arm.modifiers),
+	...arm.when.flatMap((test) => ('modifier' in test ? [test.modifier] : [])),
+	...(arm.facts ?? []).flatMap((fact) => fact.modifier ?? [])
 ];
 
-export const readableFlags = (arm: PortableBuildArm): readonly string[] => builtFlags(arm).filter((flag) => arm.flags[flag]?.carriesNode !== true);
+export const readableModifiers = (arm: PortableBuildArm): readonly string[] => builtModifiers(arm).filter((flag) => arm.modifiers[flag]?.carriesNode !== true);
 
 export const seatSets = (seat: PortableSeat, kind: number): readonly string[] => (seat.within ?? []).flatMap((container) => setsOn(container, kind));
 
@@ -94,7 +94,7 @@ export const tableSlots = (table: PortableBuildTable): readonly PortableSlotRout
 
 export const tableSeats = (table: PortableBuildTable): readonly PortableSeat[] => tableSlots(table).flatMap((slot) => slot.seats);
 
-export const containerSetFlags = (table: PortableBuildTable): ReadonlyMap<number, ReadonlySet<string>> => {
+export const containerSetModifiers = (table: PortableBuildTable): ReadonlyMap<number, ReadonlySet<string>> => {
 	const out = new Map<number, Set<string>>();
 	for (const seat of tableSeats(table)) for (const kind of seat.kinds) for (const flag of seatSets(seat, kind)) (out.get(kind) ?? out.set(kind, new Set()).get(kind)!).add(flag);
 	return out;

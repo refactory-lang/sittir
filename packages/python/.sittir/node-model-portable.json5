@@ -1715,7 +1715,7 @@
             "slot": "elements"
           },
           "path": null,
-          "flag": true
+          "modifier": true
         }
       ],
       "container": {
@@ -2885,7 +2885,7 @@
               "slot": "negative"
             }
           ],
-          "flag": true
+          "modifier": true
         }
       ]
     },
@@ -3038,7 +3038,7 @@
               "slot": "async"
             }
           ],
-          "flag": true
+          "modifier": true
         },
         {
           "name": "typeParameters",
@@ -3916,7 +3916,7 @@
               "slot": "group"
             }
           ],
-          "flag": true
+          "modifier": true
         },
         {
           "name": "type",
@@ -4175,7 +4175,7 @@
             "slot": "elements"
           },
           "path": null,
-          "flag": true
+          "modifier": true
         }
       ],
       "container": {
@@ -4254,7 +4254,7 @@
             "slot": "elements"
           },
           "path": null,
-          "flag": true
+          "modifier": true
         }
       ],
       "container": {
@@ -4386,7 +4386,7 @@
               "slot": "async"
             }
           ],
-          "flag": true
+          "modifier": true
         },
         {
           "name": "target",
@@ -4420,7 +4420,7 @@
               "slot": "trailing_comma"
             }
           ],
-          "flag": true
+          "modifier": true
         }
       ]
     },
@@ -4446,7 +4446,7 @@
               "slot": "async"
             }
           ],
-          "flag": true
+          "modifier": true
         },
         {
           "name": "target",
@@ -4645,7 +4645,7 @@
               "slot": "debug"
             }
           ],
-          "flag": true
+          "modifier": true
         },
         {
           "name": "conversion",
@@ -4727,7 +4727,7 @@
               "slot": "async"
             }
           ],
-          "flag": true
+          "modifier": true
         },
         {
           "name": "name",
@@ -5619,7 +5619,7 @@
               "slot": "debug"
             }
           ],
-          "flag": true
+          "modifier": true
         },
         {
           "name": "conversion",
@@ -6414,7 +6414,7 @@
               "slot": "async"
             }
           ],
-          "flag": true
+          "modifier": true
         },
         {
           "name": "async",
@@ -6426,7 +6426,7 @@
               "slot": "async"
             }
           ],
-          "flag": true
+          "modifier": true
         },
         {
           "name": "name",
@@ -6943,7 +6943,7 @@
             "slot": "elements"
           },
           "path": null,
-          "flag": true
+          "modifier": true
         }
       ],
       "container": {
@@ -7054,7 +7054,7 @@
               "slot": "arguments"
             }
           ],
-          "flag": true
+          "modifier": true
         }
       ]
     },
@@ -7091,7 +7091,7 @@
               "slot": "arguments"
             }
           ],
-          "flag": true
+          "modifier": true
         }
       ],
       "container": {
@@ -8015,7 +8015,7 @@
             "slot": "elements"
           },
           "path": null,
-          "flag": true
+          "modifier": true
         }
       ],
       "container": {
@@ -8116,7 +8116,7 @@
             "slot": "elements"
           },
           "path": null,
-          "flag": true
+          "modifier": true
         }
       ],
       "container": {
@@ -9355,7 +9355,7 @@
               "slot": "async"
             }
           ],
-          "flag": true
+          "modifier": true
         },
         {
           "name": "resources",

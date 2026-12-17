@@ -26,7 +26,7 @@ export interface PortableEmitInput<Table> {
 	readonly textInputs: readonly string[];
 	readonly textValues: readonly string[];
 	readonly textKinds: readonly string[];
-	readonly flags: Readonly<Record<string, readonly string[]>>;
+	readonly modifiers: Readonly<Record<string, readonly string[]>>;
 	readonly facts: Readonly<Record<string, readonly string[]>>;
 	readonly holes: readonly (readonly [holder: number, key: string])[];
 	readonly readsEmptyWhenAbsent?: Readonly<Record<string, readonly string[]>>;

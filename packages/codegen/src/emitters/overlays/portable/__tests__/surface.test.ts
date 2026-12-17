@@ -38,10 +38,10 @@ const emit = async (scm: string, namespaces: ReadonlySet<string> = new Set()) =>
 		kindIdOf: (kind) => `TSKindId.${kind[0]!.toUpperCase()}${kind.slice(1)}`,
 		fixedText: [['TSKindId.Plus', '+']],
 		literals: [],
-		flags: [],
-		flagTypes: [],
-		slotFlags: [],
-		slotFlagTypes: []
+		modifiers: [],
+		modifierTypes: [],
+		slotModifiers: [],
+		slotModifierTypes: []
 	});
 
 const SCM = [
@@ -97,7 +97,7 @@ describe('emitPortableSurface', () => {
 			textTokens: new Set(),
 			layoutSlots: [], vocabulary: EMPTY_VOCABULARY
 		});
-		const text = emitPortableSurface({ nodeType: 'TestNode', namespaces: new Set(), aliases: [], routes, readTest: () => [], factOf: () => undefined, kindIdOf: () => 'TSKindId.Call', fixedText: [], literals: [], flags: [], flagTypes: [], slotFlags: [], slotFlagTypes: [] });
+		const text = emitPortableSurface({ nodeType: 'TestNode', namespaces: new Set(), aliases: [], routes, readTest: () => [], factOf: () => undefined, kindIdOf: () => 'TSKindId.Call', fixedText: [], literals: [], modifiers: [], modifierTypes: [], slotModifiers: [], slotModifierTypes: [] });
 		expect(text).toContain('\t"expression.call": TSKindId.Call;');
 		expect(text).toContain('\t\t"expression.call": { ids: [TSKindId.Call], exact: true },');
 		expect(text.match(/\[TSKindId\.Call\]: \[/g)).toHaveLength(1);
@@ -142,10 +142,10 @@ describe('emitPortableSurface', () => {
 			kindIdOf: (kind) => `TSKindId.${kind[0]!.toUpperCase()}${kind.slice(1)}`,
 			fixedText: [['TSKindId.Call', 'go']],
 			literals: [],
-			flags: [],
-			flagTypes: [],
-			slotFlags: [],
-			slotFlagTypes: []
+			modifiers: [],
+			modifierTypes: [],
+			slotModifiers: [],
+			slotModifierTypes: []
 		});
 		expect(text).toContain('\t"expression.call": "go";');
 		expect(text).toContain('\t"expression": "go";');
@@ -166,7 +166,7 @@ describe('emitPortableSurface', () => {
 			'\t\t[TSKindId.Call]: [{ path: "expression.call.nested", within: [TSKindId.Block], test: [] }, { path: "expression.call", within: [], test: [] }],'
 		);
 		expect(text).toContain('\tfixedText: { [TSKindId.Plus]: "+" },');
-		expect(text).toContain('export const rows: PortableRows = Object.freeze({ table, querySlots, flags: queryFlags });');
+		expect(text).toContain('export const rows: PortableRows = Object.freeze({ table, querySlots, modifiers: queryModifiers });');
 		expect(text).not.toContain('portableSurface');
 	});
 
@@ -188,16 +188,16 @@ describe('emitPortableSurface', () => {
 			kindIdOf: (kind) => `TSKindId.${kind[0]!.toUpperCase()}${kind.slice(1)}`,
 			fixedText: [],
 			literals: [],
-			flags: [],
-			flagTypes: [],
-			slotFlags: [],
-			slotFlagTypes: []
+			modifiers: [],
+			modifierTypes: [],
+			slotModifiers: [],
+			slotModifierTypes: []
 		});
 		expect(text).toContain('\t\t[TSKindId.Assign]: [{ path: "expression.assignment", within: [], test: [] }],');
 		expect(text).toContain('\tfacts: {\n\t\t[TSKindId.Assign]: [{"container":TSKindId.Block,"name":"add","path":"expression.assignment.add"');
 	});
 
-	it('declares each kind\'s flags on its node interface, so a where condition\'s is takes only them', async () => {
+	it('declares each kind\'s modifiers on its node interface, so a where condition\'s is takes only them', async () => {
 		const text = emitPortableSurface({
 			nodeType: 'TestNode', namespaces: new Set(), aliases: [],
 			routes: resolveRoutes(await input(SCM)),
@@ -206,14 +206,14 @@ describe('emitPortableSurface', () => {
 			kindIdOf: () => 'TSKindId.Call',
 			fixedText: [],
 			literals: [],
-			flags: [],
-			flagTypes: [['Call', ['async', 'static']]],
-			slotFlags: [],
-			slotFlagTypes: []
+			modifiers: [],
+			modifierTypes: [['Call', ['async', 'static']]],
+			slotModifiers: [],
+			slotModifierTypes: []
 		});
-		expect(text).toContain(["declare module '../types.js' {", '\tinterface PortableReads extends PortableIds {}', '\tinterface Call {', '\t\treadonly __flags__?: "async" | "static";', '\t}', '}'].join('\n'));
-		const none = emitPortableSurface({ nodeType: 'TestNode', namespaces: new Set(), aliases: [], routes: resolveRoutes(await input(SCM)), readTest: () => [], factOf: () => undefined, kindIdOf: () => 'TSKindId.Call', fixedText: [], literals: [], flags: [], flagTypes: [], slotFlags: [], slotFlagTypes: [] });
-		expect(none).not.toContain('__flags__');
+		expect(text).toContain(["declare module '../types.js' {", '\tinterface PortableReads extends PortableIds {}', '\tinterface Call {', '\t\treadonly __modifiers__?: "async" | "static";', '\t}', '}'].join('\n'));
+		const none = emitPortableSurface({ nodeType: 'TestNode', namespaces: new Set(), aliases: [], routes: resolveRoutes(await input(SCM)), readTest: () => [], factOf: () => undefined, kindIdOf: () => 'TSKindId.Call', fixedText: [], literals: [], modifiers: [], modifierTypes: [], slotModifiers: [], slotModifierTypes: [] });
+		expect(none).not.toContain('__modifiers__');
 	});
 
 	it('fills the grammar\'s portable reads in its types, so a query narrows a portable kind by the paths it reads', async () => {

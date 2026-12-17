@@ -109,10 +109,10 @@ export type NarrowTo<T, D extends number> = T extends number
 export type Remap<T, K extends PropertyKey> = { [P in keyof T as P extends K ? never : P]: T[P] };
 
 type HintsOf<Self> = Self extends { readonly __slotHints__?: infer H } ? NonNullable<H> : never;
-/** The vocabulary flags a node type's kind declares (its `__flags__`), or `never` for a kind with none. */
-export type FlagsHintOf<Self> = Self extends { readonly __flags__?: infer F } ? NonNullable<F> : never;
-/** The vocabulary flags a slot test can read on each of a node type's slots (its `__slotFlags__`), by slot accessor. */
-export type SlotFlagsHintOf<Self> = Self extends { readonly __slotFlags__?: infer F } ? NonNullable<F> : never;
+/** The vocabulary modifiers a node type's kind declares (its `__modifiers__`), or `never` for a kind with none. */
+export type ModifiersHintOf<Self> = Self extends { readonly __modifiers__?: infer F } ? NonNullable<F> : never;
+/** The vocabulary modifiers a slot test can read on each of a node type's slots (its `__slotModifiers__`), by slot accessor. */
+export type SlotModifiersHintOf<Self> = Self extends { readonly __slotModifiers__?: infer F } ? NonNullable<F> : never;
 export type SlotHintsOf<Self> = Remap<HintsOf<Self>, '$listView' | '$listSlots' | '$flat' | '$branch' | '$clears'>;
 type ClearsOf<Self> = HintsOf<Self> extends { readonly $clears: infer C } ? C : {};
 type ClearedBy<Self, K> = K extends keyof ClearsOf<Self> ? ClearsOf<Self>[K] & PropertyKey : never;
@@ -809,8 +809,8 @@ type SurfaceOf<N, ByChild, S = Storage<N>> = S &
 	ListPart<N, ByChild> &
 	Pick<N, Extract<keyof N, '__refusedWords__'>> & {
 		readonly __slotHints__?: HintsOf<N>;
-		readonly __flags__?: FlagsHintOf<N>;
-		readonly __slotFlags__?: SlotFlagsHintOf<N>;
+		readonly __modifiers__?: ModifiersHintOf<N>;
+		readonly __slotModifiers__?: SlotModifiersHintOf<N>;
 	};
 export type BoundOf<N, ByBound> = SurfaceOf<N, ByBound>;
 export type ParsedOf<N, ByParsed> = SurfaceOf<N, ByParsed, PublicStorage<N>>;

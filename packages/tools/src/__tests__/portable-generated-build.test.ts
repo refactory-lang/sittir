@@ -570,13 +570,13 @@ describe('a path the generated build leaves out names the cause it meets', () =>
 	it.each([
 		['rust', 'modifier.visibility.public.internal', 'a preset at visibilityModifierPubScope.content passes the step at visibilityModifierPubScope, which is mounted, not a plain slot'],
 		['rust', 'modifier.visibility.public.restricted', "path's step at visibilityModifierPubScope is mounted, not a plain slot"],
-		['java', 'declaration.member.field.private', "flag static's preset is not one keyword"],
+		['java', 'declaration.member.field.private', "modifier static's preset is not one keyword"],
 		['typescript', 'declaration.type.interface', 'arm 317 fills one slot twice'],
 		['python', 'clause.catch', 'arm 165 builds type through more than one form'],
 		['typescript', 'expression.lambda', 'arm 250 builds parameters through more than one form'],
 		['python', 'element.resource', 'a container at content with no builder of its own'],
 		['rust', 'declaration.function', 'a container at content with no builder of its own'],
-		['typescript', 'declaration.member.method.signature.public', 'a seat at name with flag-built contents'],
+		['typescript', 'declaration.member.method.signature.public', 'a seat at name with modifier-built contents'],
 		['typescript', 'type.function', "parameters's step at formalParametersElementsReceiverGroup is seated, not a plain slot"],
 		['typescript', 'statement.export', "exportClause's step at content is mounted, not a plain slot"]
 	] as const)('%s: %s', (grammar, path, cause) => {
@@ -617,7 +617,7 @@ describe('rust value blocks hold statements and a tail value', () => {
 		['fn f() { unsafe { a; } }\n', 'statement.block.unsafe', { statements: ['a'] }, 'unsafe {\n    a;\n}'],
 		['fn f() { unsafe { b } }\n', 'statement.block.unsafe', { statements: [], trailingExpression: 'b' }, 'unsafe {\n    b\n}'],
 		['fn f() { unsafe {} }\n', 'statement.block.unsafe', { statements: [] }, 'unsafe {}'],
-		['fn f() { async move { a; b } }\n', 'statement.block.async', { $flags: ['move'], statements: ['a'], trailingExpression: 'b' }, 'async move {\n    a;\n    b\n}'],
+		['fn f() { async move { a; b } }\n', 'statement.block.async', { $modifiers: ['move'], statements: ['a'], trailingExpression: 'b' }, 'async move {\n    a;\n    b\n}'],
 		['fn f() { const { 1 } }\n', 'statement.block.const', { statements: [], trailingExpression: { $path: 'literal.number.integer', $value: 1 } }, 'const {\n    1\n}']
 	] as const)('%j reads its block into the value block and builds back through one block in both builds', async (source, path, slots, rendered) => {
 		const structure = await readAt('rust', source, path);
@@ -674,7 +674,7 @@ describe('the generated portable build, through a builder that takes options', (
 		['typescript', 'let x = 1;\n', 'declaration.variable.reassignable', 'let x = 1;'],
 		['python', '"x"\n', 'literal.string', '"x"'],
 		['python', '[x for x in a, b,]\n', 'clause.comprehension.for', 'for x in a, b,']
-	] as const)('%s: %j builds as the interpreter does, its options from their preference or its flags', async (grammar, source, path, rendered) => {
+	] as const)('%s: %j builds as the interpreter does, its options from their preference or its modifiers', async (grammar, source, path, rendered) => {
 		expect(await bothBuilds(grammar, await readAt(grammar, source, path))).toEqual([rendered, rendered]);
 	});
 });
@@ -1082,7 +1082,7 @@ describe('the generated portable build, by the engine that scopes it', () => {
 		expect(render(getter(at({ getter: { index: 1 }, override: { index: 0 } })))).toBe('@override\n@property\ndef x(self) -> int:\n    pass\n');
 		expect(() => getter(at({ override: { index: 1, spelling: 'overrides' } }))).toThrow('declaration.member.property.getter.override has no spelling "overrides"');
 		expect(() => getter(at({ getter: { index: 0, spelling: 'cached_property' } }))).toThrow('declaration.member.property.getter.getter has no spelling "cached_property"');
-		expect(() => getter({ ...read, $flags: [] })).toThrow('declaration.member.property.getter: $at names override, which it does not set');
+		expect(() => getter({ ...read, $modifiers: [] })).toThrow('declaration.member.property.getter: $at names override, which it does not set');
 	});
 
 	it('refuses a node another grammar built, naming both languages', async () => {

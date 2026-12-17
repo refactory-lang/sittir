@@ -1,5 +1,5 @@
 import { resolveRoutes, valueTokensOf, type GrammarInput, type ReadEntry } from '../../../bindings/routes.ts';
-import { byCodepoint, compositionOf, declaredFlags, textKind } from '../../../bindings/vocabulary.ts';
+import { byCodepoint, compositionOf, declaredModifiers, textKind } from '../../../bindings/vocabulary.ts';
 import type { NodeMap } from '../../../compiler/types.ts';
 import { fixedTextKinds, kindDiscriminantExpr } from '../../kind-discriminant.ts';
 import { findKindEntry, type KindEnumEntry } from '../../../compiler/model/kind-discriminant.ts';
@@ -10,7 +10,7 @@ import { surfaceNodeOf, valueParseKindsOf } from '../../../compiler/model/node-m
 import { isSlotBearingCompound } from '../../../compiler/model/shared.ts';
 import { membershipKindsOf } from '../../membership.ts';
 import { emitPortableBuild, type PickDiagnostic } from './build.ts';
-import { flagPlansOf, slotFlagsOf } from './flags.ts';
+import { modifierPlansOf, slotModifiersOf } from './modifiers.ts';
 import { emitPortableNodeModel } from './node-model.ts';
 import { familyCoverageOf } from './covered.ts';
 import type { Body } from '@sittir/model/render-body';
@@ -46,11 +46,11 @@ export function emitPortable(input: GrammarInput, nodeMap: NodeMap, kindEntries:
 	const flagTypes: (readonly [string, readonly string[]])[] = [];
 	for (const kind of [...new Set([...routes.slots.keys(), ...routes.readEntries.keys()])].sort()) {
 		if (typeOf(kind) === undefined) continue;
-		const plans = flagPlansOf({
+		const plans = modifierPlansOf({
 			kind,
 			slots: routes.slots.get(kind) ?? [],
-			claimFlags: (routes.readEntries.get(kind) ?? []).flatMap((entry) =>
-				entry.claim.flag === undefined ? [] : [{ flag: entry.claim.flag, test: readTest(entry), placed: entry.claim.within.length > 0 }]
+			claimModifiers: (routes.readEntries.get(kind) ?? []).flatMap((entry) =>
+				entry.claim.modifier === undefined ? [] : [{ modifier: entry.claim.modifier, test: readTest(entry), placed: entry.claim.within.length > 0 }]
 			),
 			subjectOf: slotSubjectOf(nodeMap),
 			presenceOf: presenceKeywordOf(nodeMap),
@@ -59,14 +59,14 @@ export function emitPortable(input: GrammarInput, nodeMap: NodeMap, kindEntries:
 		if (plans.size === 0) continue;
 		const id = kindIdOf(kind);
 		const claimed = flags.get(id);
-		if (claimed !== undefined && JSON.stringify([...claimed]) !== JSON.stringify([...plans])) throw new Error(`portable: kind id ${id} ('${kind}') has two flag tables`);
+		if (claimed !== undefined && JSON.stringify([...claimed]) !== JSON.stringify([...plans])) throw new Error(`portable: kind id ${id} ('${kind}') has two modifier tables`);
 		flags.set(id, plans);
 		plansByKind.set(kind, plans);
 		const node = surfaceNodeOf(nodeMap.nodes.get(kind));
 		const declared = [...plans].flatMap(([flag, plan]) => (plan === null ? [] : [flag]));
 		if (node !== undefined && isSlotBearingCompound(node) && declared.length > 0) flagTypes.push([node.typeName, declared]);
 	}
-	const slotFlags = slotFlagsOf({
+	const slotFlags = slotModifiersOf({
 		nodes: nodeMap.nodes.values(),
 		kindsOf: (slot) => membershipKindsOf(valueParseKindsOf(slot), nodeMap),
 		plans: plansByKind,
@@ -80,9 +80,9 @@ export function emitPortable(input: GrammarInput, nodeMap: NodeMap, kindEntries:
 		});
 		return isSlotBearingCompound(node) && readable.length > 0 ? [[surfaceNodeOf(node).typeName, readable] as const] : [];
 	});
-	const build = emitPortableBuild({ routes, model: input.model, nodeMap, kindEntries, flagPlans: plansByKind, features: [...input.vocabulary.featuresOf(compositionOf(input.grammar))].sort(byCodepoint), factOf, readTest, flagsOf: (path) => declaredFlags(input.vocabulary, path), valueScalarOf: (path) => (input.vocabulary.kinds.has(path) ? input.vocabulary.slots(path).get('$value')?.scalar : undefined), declares: (path, slot) => input.vocabulary.kinds.has(path) && input.vocabulary.slots(path).has(slot), bodies });
+	const build = emitPortableBuild({ routes, model: input.model, nodeMap, kindEntries, modifierPlans: plansByKind, features: [...input.vocabulary.featuresOf(compositionOf(input.grammar))].sort(byCodepoint), factOf, readTest, modifiersOf: (path) => declaredModifiers(input.vocabulary, path), valueScalarOf: (path) => (input.vocabulary.kinds.has(path) ? input.vocabulary.slots(path).get('$value')?.scalar : undefined), declares: (path, slot) => input.vocabulary.kinds.has(path) && input.vocabulary.slots(path).has(slot), bodies });
 	const coverage = familyCoverageOf({ routes, nodeMap, table: build.table, readTest, kindEntries });
-	const typed = emitPortableTyped({ routes, input, nodeMap, kindEntries, readTest, table: build.table, presetCarried: build.presetCarried, covered: new Set(coverage.map(({ entry }) => entry)), totalIntegerReads: build.totalIntegerReads, freeTextClosedBy: build.freeTextClosedBy, flags: new Map([...plansByKind].map(([kind, plans]) => [kind, [...plans.keys()]])) });
+	const typed = emitPortableTyped({ routes, input, nodeMap, kindEntries, readTest, table: build.table, presetCarried: build.presetCarried, covered: new Set(coverage.map(({ entry }) => entry)), totalIntegerReads: build.totalIntegerReads, freeTextClosedBy: build.freeTextClosedBy, modifiers: new Map([...plansByKind].map(([kind, plans]) => [kind, [...plans.keys()]])) });
 	return {
 		build: build.source,
 		emit: {
@@ -97,7 +97,7 @@ export function emitPortable(input: GrammarInput, nodeMap: NodeMap, kindEntries:
 			textInputs: typed.textInputs,
 			textValues: typed.textValues,
 			textKinds: [...input.vocabulary.kinds.keys()].filter((path) => textKind(input.vocabulary, path)).sort(byCodepoint),
-			flags: Object.fromEntries(typed.flags),
+			modifiers: Object.fromEntries(typed.modifiers),
 			facts: Object.fromEntries(typed.facts),
 			holes: build.holes,
 			readsEmptyWhenAbsent: Object.fromEntries(
@@ -137,10 +137,10 @@ export function emitPortable(input: GrammarInput, nodeMap: NodeMap, kindEntries:
 			kindIdOf,
 			fixedText: fixedTextKinds(nodeMap, kindEntries).map(([kind, text]) => [kindIdOf(kind), text] as const),
 			literals: [...valueTokensOf(routes, new Map(fixedTextKinds(nodeMap, kindEntries)))].sort().map(kindIdOf),
-			flags: [...flags],
-			flagTypes,
-			slotFlags: [...slotFlags].map(([id, { slots }]) => [id, slots] as const),
-			slotFlagTypes
+			modifiers: [...flags],
+			modifierTypes: flagTypes,
+			slotModifiers: [...slotFlags].map(([id, { slots }]) => [id, slots] as const),
+			slotModifierTypes: slotFlagTypes
 		})
 	};
 }

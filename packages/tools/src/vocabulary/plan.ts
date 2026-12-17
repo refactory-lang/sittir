@@ -22,7 +22,7 @@ export interface Plan {
 	readonly aliases: readonly VocabularyAlias[];
 	readonly shared: ReadonlyMap<string, Feature>;
 	readonly owned: ReadonlyMap<string, ReadonlyMap<string, Owned>>;
-	readonly flags: ReadonlyMap<string, ReadonlyMap<string, Feature | undefined>>;
+	readonly modifiers: ReadonlyMap<string, ReadonlyMap<string, Feature | undefined>>;
 	readonly levels: ReadonlyMap<string, readonly string[]>;
 	readonly crossings: readonly string[];
 	readonly issues: readonly string[];
@@ -162,7 +162,7 @@ export function plan(source: VocabularySource): Plan {
 		}
 	}
 
-	return { features, kinds, aliases, shared, owned, flags, levels: levelArms, crossings, issues, notes };
+	return { features, kinds, aliases, shared, owned, modifiers: flags, levels: levelArms, crossings, issues, notes };
 }
 
 const topSegment = (path: string): string => path.replace(/\..*$/, '');
@@ -309,7 +309,7 @@ function flagsOf(
 		for (const [name, list] of declarations.get(line) ?? []) {
 			if (seen.has(name)) continue;
 			seen.add(name);
-			if (list.some((d) => d.slot.flag)) flags.set(name, owned.get(line)?.get(name)?.feature);
+			if (list.some((d) => d.slot.modifier)) flags.set(name, owned.get(line)?.get(name)?.feature);
 		}
 	}
 	return flags;
@@ -337,7 +337,7 @@ function flagOwners(
 	const holders = new Map<string, Map<string, Feature | undefined>>();
 	for (const [path, byName] of declarations)
 		for (const [name, list] of byName) {
-			if (!list.some((d) => d.slot.flag)) continue;
+			if (!list.some((d) => d.slot.modifier)) continue;
 			const at = holders.get(name) ?? new Map<string, Feature | undefined>();
 			holders.set(name, at.set(path, owned.get(path)?.get(name)?.feature ?? list.find((d) => !d.gated)?.by));
 		}
@@ -357,7 +357,7 @@ function flagSegments(kinds: ReadonlyMap<string, Kind>, flagsAt: (prefix: string
 		const segments = path.split('.');
 		for (const [i, segment] of segments.entries()) {
 			const prefix = segments.slice(0, i).join('.');
-			if (i > 0 && flagsAt(prefix).has(segment)) out.add(`${prefix}.${segment}: ${segment} is a flag of ${prefix}`);
+			if (i > 0 && flagsAt(prefix).has(segment)) out.add(`${prefix}.${segment}: ${segment} is a modifier of ${prefix}`);
 		}
 	}
 	return [...out];
@@ -370,7 +370,7 @@ function synonymCollisions(
 	kinds: ReadonlyMap<string, Kind>,
 	declarations: ReadonlyMap<string, ReadonlyMap<string, readonly Declaration[]>>,
 	lines: ReadonlyMap<string, readonly string[]>,
-	flagsAt: (prefix: string) => ReadonlySet<string>
+	modifiersAt: (prefix: string) => ReadonlySet<string>
 ): string[] {
 	const out: string[] = [];
 	const children = pathChildren(kinds.keys());
@@ -379,7 +379,7 @@ function synonymCollisions(
 	const spelling = (owner: string, word: string): void => {
 		if (!SEGMENT.test(word)) out.push(`${owner}: the synonym ${word} is not spelled as a segment, in lower case with its words joined by _`);
 	};
-	const flagSynonyms = (flag: string): readonly string[] => synonyms.flags.get(flag) ?? [];
+	const flagSynonyms = (flag: string): readonly string[] => synonyms.modifiers.get(flag) ?? [];
 	for (const [level, table] of synonyms.levels) {
 		for (const [canonical, words] of table) {
 			for (const word of words) spelling(`${level}.${canonical}`, word);
@@ -388,37 +388,37 @@ function synonymCollisions(
 			for (const position of positions) {
 				const parent = position.slice(0, position.lastIndexOf('.'));
 				const siblings = [...(children.get(parent) ?? [])].filter((sibling) => sibling !== canonical);
-				const flags = [...flagsAt(parent)];
+				const flags = [...modifiersAt(parent)];
 				for (const word of words) {
 					if (siblings.includes(word)) out.push(`${position}: the synonym ${word} is the sibling segment ${parent}.${word}`);
 					for (const sibling of siblings.filter((other) => byCodepoint(canonical, other) < 0 && table.get(other)?.includes(word) === true))
 						out.push(`${position}: the synonym ${word} is also a synonym of the sibling ${parent}.${sibling}`);
-					for (const flag of flags.filter((name) => camel(word) === name)) out.push(`${position}: the synonym ${word} is the flag ${flag}, which ${parent} has`);
+					for (const flag of flags.filter((name) => camel(word) === name)) out.push(`${position}: the synonym ${word} is the modifier ${flag}, which ${parent} has`);
 					for (const flag of flags.filter((name) => flagSynonyms(name).includes(word)))
-						out.push(`${position}: the synonym ${word} is a synonym of the flag ${flag}, which ${parent} has`);
+						out.push(`${position}: the synonym ${word} is a synonym of the modifier ${flag}, which ${parent} has`);
 				}
 			}
 		}
 	}
-	const allFlags = new Set([...kinds.keys()].flatMap((path) => [...flagsAt(path)]));
-	for (const [flag, words] of synonyms.flags) {
-		if (!allFlags.has(flag)) out.push(`#${flag}: the flags' synonyms name it, and no kind has it as a flag`);
-		const holders = [...kinds.keys()].filter((path) => flagsAt(path).has(flag));
+	const allFlags = new Set([...kinds.keys()].flatMap((path) => [...modifiersAt(path)]));
+	for (const [flag, words] of synonyms.modifiers) {
+		if (!allFlags.has(flag)) out.push(`#${flag}: the modifiers' synonyms name it, and no kind has it as a modifier`);
+		const holders = [...kinds.keys()].filter((path) => modifiersAt(path).has(flag));
 		for (const word of words) {
 			spelling(`#${flag}`, word);
-			if (allFlags.has(camel(word))) out.push(`#${flag}: the synonym ${word} is the flag ${camel(word)}`);
-			for (const [other, theirs] of synonyms.flags)
-				if (byCodepoint(flag, other) < 0 && theirs.includes(word)) out.push(`#${flag}: the synonym ${word} is also a synonym of the flag ${other}`);
+			if (allFlags.has(camel(word))) out.push(`#${flag}: the synonym ${word} is the modifier ${camel(word)}`);
+			for (const [other, theirs] of synonyms.modifiers)
+				if (byCodepoint(flag, other) < 0 && theirs.includes(word)) out.push(`#${flag}: the synonym ${word} is also a synonym of the modifier ${other}`);
 			const slotHolders = holders.filter(
 				(holder) => camel(word) !== flag && (lines.get(holder) ?? []).some((at) => declarations.get(at)?.has(camel(word)) === true)
 			);
-			if (slotHolders.length > 0) out.push(`#${flag}: the synonym ${word} is a slot of ${slotHolders.join(', ')}, which have the flag`);
+			if (slotHolders.length > 0) out.push(`#${flag}: the synonym ${word} is a slot of ${slotHolders.join(', ')}, which have the modifier`);
 			const beneath = [...children].flatMap(([parent, segments]) =>
-				!flagsAt(parent).has(flag)
+				!modifiersAt(parent).has(flag)
 					? []
 					: [...segments].filter((child) => child === word || synonyms.levels.get(topSegment(parent))?.get(child)?.includes(word) === true).map((child) => `${parent}.${child}`)
 			);
-			if (beneath.length > 0) out.push(`#${flag}: the synonym ${word} spells ${beneath.join(', ')}, beneath kinds that have the flag`);
+			if (beneath.length > 0) out.push(`#${flag}: the synonym ${word} spells ${beneath.join(', ')}, beneath kinds that have the modifier`);
 		}
 	}
 	return out;

@@ -24,7 +24,7 @@ describe('querySlotRows', () => {
 		expect(rows).toEqual([[['target', 0, undefined, '_target']]]);
 	});
 
-	it('refuses a slot read as `is`, the name a where condition tests a flag by', () => {
-		expect(() => querySlotRows(withSlot('is'))).toThrow(/probe's slot is is read as `is`, which a where condition reserves for flags/);
+	it('refuses a slot read as `is`, the name a where condition tests a modifier by', () => {
+		expect(() => querySlotRows(withSlot('is'))).toThrow(/probe's slot is is read as `is`, which a where condition reserves for modifiers/);
 	});
 });

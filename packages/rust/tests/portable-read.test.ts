@@ -31,7 +31,7 @@ describe('the portable read', () => {
 	] as const)('reads the macro call of %j with the flags %j, and builds it back as written, in a file and on its own', (source, flags) => {
 		const call = readFirst(`${source}\n`);
 		expect(call).toMatchObject({ $path: 'expression.call.macro' });
-		expect(call.$flags).toEqual(flags);
+		expect(call.$modifiers).toEqual(flags);
 		expect(roundTrip(`${source}\n`)).toBe(`${source}\n`);
 		expect(String(runtime.engine.render(runtime.build({ $path: 'file', statements: [call] } as never) as never))).toBe(`${source}\n`);
 		expect(String(runtime.engine.render(runtime.build(call as never) as never))).toBe(source);
@@ -71,9 +71,9 @@ describe('the portable read', () => {
 		}
 	);
 
-	it('reads a function as its most specific path, the flags that hold, its name and one parameter structure', () => {
+	it('reads a function as its most specific path, the modifiers that hold, its name and one parameter structure', () => {
 		const fn = readFirst('pub async fn f(a: u8) {}');
-		expect(fn).toMatchObject({ $path: 'declaration.function.public', $flags: ['async'], name: 'f' });
+		expect(fn).toMatchObject({ $path: 'declaration.function.public', $modifiers: ['async'], name: 'f' });
 		expect(fn.parameters).toEqual([{ $path: 'declaration.parameter', name: 'a', type: 'u8' }]);
 	});
 
@@ -174,7 +174,7 @@ describe('the portable read', () => {
 		for (const operator of ['...', '..=']) expect(roundTrip(`match x { 1${operator}2 => {} }`)).toBe(`match x {\n    1${operator}2 => {}\n}\n`);
 	});
 
-	it('carries a node whose flags its path cannot build: a byte literal stays a byte', () => {
+	it('carries a node whose modifiers its path cannot build: a byte literal stays a byte', () => {
 		expect(readFirst("let c = b'a';").value).toMatchObject({ $type: rust.kinds.CharLiteralPlain });
 		expect(roundTrip("let c = b'a';")).toBe("let c = b'a';\n");
 	});
@@ -315,7 +315,7 @@ describe.each(['arena', 'object'] as const)('a receiver seat builds a parameter 
 	});
 });
 
-describe.each(['object', 'arena'] as const)('a function modifier is read by a flag or a route beside the others, in %s storage', (nodeStorage) => {
+describe.each(['object', 'arena'] as const)('a function modifier is read as a modifier or a route beside the others, in %s storage', (nodeStorage) => {
 	const engine = sharedEngine(() => createEngine(rust, { api: 'strict', nodeStorage }));
 	const withoutSpace = (text: string): string => text.replace(/\s+/g, '');
 
@@ -326,8 +326,8 @@ describe.each(['object', 'arena'] as const)('a function modifier is read by a fl
 	] as const)('%j reads its flags and builds back', async (source, flags) => {
 		const runtime = await portableRuntime(await engine);
 		const parsed = runtime.engine.parse(source);
-		const read = runtime.read(parsed.statements()[0]!) as Read & { readonly $flags?: readonly string[] };
-		expect([...(read.$flags ?? [])].sort()).toEqual([...flags].sort());
+		const read = runtime.read(parsed.statements()[0]!) as Read & { readonly $modifiers?: readonly string[] };
+		expect([...(read.$modifiers ?? [])].sort()).toEqual([...flags].sort());
 		expect(withoutSpace(String(runtime.engine.render(runtime.build(runtime.read(parsed) as Read) as never)))).toBe(withoutSpace(source));
 	});
 });

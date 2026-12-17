@@ -285,7 +285,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -642,7 +642,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -1075,7 +1075,7 @@ export const build: PortableBuildTable = {
 						[2, 3]
 					],
 					presets: [],
-					flags: {
+					modifiers: {
 						group: {
 							presets: [
 								{
@@ -1094,7 +1094,7 @@ export const build: PortableBuildTable = {
 					when: []
 				}
 			],
-			flags: ['group']
+			modifiers: ['group']
 		},
 		'clause.comprehension.for': {
 			root: true,
@@ -1162,7 +1162,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {
+					modifiers: {
 						async: {
 							presets: [
 								{
@@ -1200,7 +1200,7 @@ export const build: PortableBuildTable = {
 					options: ['trailingComma']
 				}
 			],
-			flags: ['trailingComma', 'async']
+			modifiers: ['trailingComma', 'async']
 		},
 		'clause.comprehension.if': {
 			root: true,
@@ -1244,7 +1244,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -1301,7 +1301,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -1358,7 +1358,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -1375,7 +1375,7 @@ export const build: PortableBuildTable = {
 					kind: 143,
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: []
 				}
 			]
@@ -1388,7 +1388,7 @@ export const build: PortableBuildTable = {
 					builder: 'comment',
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					content: {
 						name: '$value',
 						steps: [
@@ -1491,7 +1491,7 @@ export const build: PortableBuildTable = {
 							builder: 'identifier'
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: ['type'],
@@ -1580,7 +1580,7 @@ export const build: PortableBuildTable = {
 							builder: 'identifier'
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: ['value'],
@@ -1702,7 +1702,7 @@ export const build: PortableBuildTable = {
 							builder: 'identifier'
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -2174,7 +2174,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {
+					modifiers: {
 						async: {
 							presets: [
 								{
@@ -2198,7 +2198,7 @@ export const build: PortableBuildTable = {
 					]
 				}
 			],
-			flags: ['async']
+			modifiers: ['async']
 		},
 		'declaration.member.constructor': {
 			root: true,
@@ -2640,7 +2640,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {
+					modifiers: {
 						async: {
 							presets: [
 								{
@@ -2664,7 +2664,7 @@ export const build: PortableBuildTable = {
 					]
 				}
 			],
-			flags: ['async']
+			modifiers: ['async']
 		},
 		'declaration.member.method': {
 			root: true,
@@ -3128,7 +3128,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {
+					modifiers: {
 						async: {
 							presets: [
 								{
@@ -3156,7 +3156,7 @@ export const build: PortableBuildTable = {
 					facts: [
 						{
 							name: 'static',
-							flag: 'static',
+							modifier: 'static',
 							slot: 'decorators',
 							spellings: [
 								{
@@ -3170,7 +3170,7 @@ export const build: PortableBuildTable = {
 						},
 						{
 							name: 'override',
-							flag: 'override',
+							modifier: 'override',
 							slot: 'decorators',
 							spellings: [
 								{
@@ -3199,7 +3199,7 @@ export const build: PortableBuildTable = {
 					]
 				}
 			],
-			flags: ['default', 'static', 'async', 'privateName', 'override']
+			modifiers: ['default', 'static', 'async', 'privateName', 'override']
 		},
 		'declaration.member.method.special': {
 			root: true,
@@ -3663,7 +3663,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {
+					modifiers: {
 						async: {
 							presets: [
 								{
@@ -3682,7 +3682,7 @@ export const build: PortableBuildTable = {
 					facts: [
 						{
 							name: 'static',
-							flag: 'static',
+							modifier: 'static',
 							slot: 'decorators',
 							spellings: [
 								{
@@ -3696,7 +3696,7 @@ export const build: PortableBuildTable = {
 						},
 						{
 							name: 'override',
-							flag: 'override',
+							modifier: 'override',
 							slot: 'decorators',
 							spellings: [
 								{
@@ -3725,7 +3725,7 @@ export const build: PortableBuildTable = {
 					]
 				}
 			],
-			flags: ['default', 'static', 'async', 'privateName', 'override']
+			modifiers: ['default', 'static', 'async', 'privateName', 'override']
 		},
 		'declaration.member.property.getter': {
 			root: true,
@@ -4168,7 +4168,7 @@ export const build: PortableBuildTable = {
 							builder: 'identifier'
 						}
 					],
-					flags: {
+					modifiers: {
 						async: {
 							presets: [
 								{
@@ -4200,7 +4200,7 @@ export const build: PortableBuildTable = {
 						},
 						{
 							name: 'override',
-							flag: 'override',
+							modifier: 'override',
 							slot: 'decorators',
 							spellings: [
 								{
@@ -4229,7 +4229,7 @@ export const build: PortableBuildTable = {
 					]
 				}
 			],
-			flags: ['override']
+			modifiers: ['override']
 		},
 		'declaration.member.property.setter': {
 			root: true,
@@ -4694,7 +4694,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {
+					modifiers: {
 						async: {
 							presets: [
 								{
@@ -4729,7 +4729,7 @@ export const build: PortableBuildTable = {
 						},
 						{
 							name: 'override',
-							flag: 'override',
+							modifier: 'override',
 							slot: 'decorators',
 							spellings: [
 								{
@@ -4758,7 +4758,7 @@ export const build: PortableBuildTable = {
 					]
 				}
 			],
-			flags: ['override']
+			modifiers: ['override']
 		},
 		'declaration.parameter': {
 			root: true,
@@ -4835,7 +4835,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: ['default'],
@@ -4904,7 +4904,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: ['type'],
@@ -5017,7 +5017,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -5451,7 +5451,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -5569,7 +5569,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -5655,7 +5655,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -5664,7 +5664,7 @@ export const build: PortableBuildTable = {
 					]
 				}
 			],
-			flags: ['const']
+			modifiers: ['const']
 		},
 		'declaration.type_parameter.parameters': {
 			root: true,
@@ -5697,7 +5697,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -5738,7 +5738,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -5812,7 +5812,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: ['type'],
@@ -5892,7 +5892,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: ['value'],
@@ -6005,7 +6005,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -6070,7 +6070,7 @@ export const build: PortableBuildTable = {
 							kind: 115
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -6131,7 +6131,7 @@ export const build: PortableBuildTable = {
 							kind: 118
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -6192,7 +6192,7 @@ export const build: PortableBuildTable = {
 							kind: 117
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -6253,7 +6253,7 @@ export const build: PortableBuildTable = {
 							kind: 113
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -6314,7 +6314,7 @@ export const build: PortableBuildTable = {
 							kind: 114
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -6375,7 +6375,7 @@ export const build: PortableBuildTable = {
 							kind: 116
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -6436,7 +6436,7 @@ export const build: PortableBuildTable = {
 							kind: 119
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -6497,7 +6497,7 @@ export const build: PortableBuildTable = {
 							kind: 60
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -6558,7 +6558,7 @@ export const build: PortableBuildTable = {
 							kind: 216
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -6619,7 +6619,7 @@ export const build: PortableBuildTable = {
 							kind: 25
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -6680,7 +6680,7 @@ export const build: PortableBuildTable = {
 							kind: 215
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -6765,7 +6765,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -6909,7 +6909,7 @@ export const build: PortableBuildTable = {
 					],
 					owners: [[0], [1, 2]],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -6961,7 +6961,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -7013,7 +7013,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -7048,7 +7048,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -7122,7 +7122,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -7209,7 +7209,7 @@ export const build: PortableBuildTable = {
 							kind: 76
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -7292,7 +7292,7 @@ export const build: PortableBuildTable = {
 							kind: 86
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -7375,7 +7375,7 @@ export const build: PortableBuildTable = {
 							kind: 88
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -7458,7 +7458,7 @@ export const build: PortableBuildTable = {
 							kind: 87
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -7541,7 +7541,7 @@ export const build: PortableBuildTable = {
 							kind: 79
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -7624,7 +7624,7 @@ export const build: PortableBuildTable = {
 							kind: 83
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -7707,7 +7707,7 @@ export const build: PortableBuildTable = {
 							kind: 81
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -7790,7 +7790,7 @@ export const build: PortableBuildTable = {
 							kind: 80
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -7873,7 +7873,7 @@ export const build: PortableBuildTable = {
 							kind: 82
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -7956,7 +7956,7 @@ export const build: PortableBuildTable = {
 							kind: 78
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -8039,7 +8039,7 @@ export const build: PortableBuildTable = {
 							kind: 85
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -8122,7 +8122,7 @@ export const build: PortableBuildTable = {
 							kind: 84
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -8205,7 +8205,7 @@ export const build: PortableBuildTable = {
 							kind: 77
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -8257,7 +8257,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -8355,7 +8355,7 @@ export const build: PortableBuildTable = {
 							kind: 48
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -8449,7 +8449,7 @@ export const build: PortableBuildTable = {
 							kind: 53
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -8543,7 +8543,7 @@ export const build: PortableBuildTable = {
 							kind: 35
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -8637,7 +8637,7 @@ export const build: PortableBuildTable = {
 							kind: 55
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -8731,7 +8731,7 @@ export const build: PortableBuildTable = {
 							kind: 54
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -8825,7 +8825,7 @@ export const build: PortableBuildTable = {
 							kind: 8
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -8919,7 +8919,7 @@ export const build: PortableBuildTable = {
 							kind: 49
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -9013,7 +9013,7 @@ export const build: PortableBuildTable = {
 							kind: 56
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -9107,7 +9107,7 @@ export const build: PortableBuildTable = {
 							kind: 45
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -9201,7 +9201,7 @@ export const build: PortableBuildTable = {
 							kind: 57
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -9271,7 +9271,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -9374,7 +9374,7 @@ export const build: PortableBuildTable = {
 							kind: 115
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -9477,7 +9477,7 @@ export const build: PortableBuildTable = {
 							kind: 118
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -9580,7 +9580,7 @@ export const build: PortableBuildTable = {
 							kind: 117
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -9683,7 +9683,7 @@ export const build: PortableBuildTable = {
 							kind: 113
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -9786,7 +9786,7 @@ export const build: PortableBuildTable = {
 							kind: 114
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -9889,7 +9889,7 @@ export const build: PortableBuildTable = {
 							kind: 116
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -9992,7 +9992,7 @@ export const build: PortableBuildTable = {
 							kind: 119
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -10095,7 +10095,7 @@ export const build: PortableBuildTable = {
 							kind: 60
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -10198,7 +10198,7 @@ export const build: PortableBuildTable = {
 							kind: 216
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -10296,7 +10296,7 @@ export const build: PortableBuildTable = {
 							kind: 51
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -10390,7 +10390,7 @@ export const build: PortableBuildTable = {
 							kind: 52
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -10484,7 +10484,7 @@ export const build: PortableBuildTable = {
 							kind: 44
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -10587,7 +10587,7 @@ export const build: PortableBuildTable = {
 							kind: 25
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -10690,7 +10690,7 @@ export const build: PortableBuildTable = {
 							kind: 215
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -10784,7 +10784,7 @@ export const build: PortableBuildTable = {
 							kind: 58
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -10878,7 +10878,7 @@ export const build: PortableBuildTable = {
 							kind: 9
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -10977,7 +10977,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -11069,7 +11069,7 @@ export const build: PortableBuildTable = {
 							builder: 'attribute'
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -11134,7 +11134,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: []
 				}
 			]
@@ -11177,7 +11177,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: []
 				}
 			]
@@ -11237,7 +11237,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -11302,7 +11302,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: []
 				}
 			]
@@ -11351,7 +11351,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {
+					modifiers: {
 						trailingComma: {
 							presets: [],
 							delimiter: 2
@@ -11423,7 +11423,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {
+					modifiers: {
 						trailingComma: {
 							presets: [],
 							delimiter: 2
@@ -11490,7 +11490,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {
+					modifiers: {
 						trailingComma: {
 							presets: [],
 							delimiter: 2
@@ -11552,7 +11552,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {
+					modifiers: {
 						trailingComma: {
 							presets: [],
 							delimiter: 2
@@ -11579,7 +11579,7 @@ export const build: PortableBuildTable = {
 					holders: [[226, 'index']]
 				}
 			],
-			flags: ['trailingComma']
+			modifiers: ['trailingComma']
 		},
 		'expression.comprehension.generator': {
 			root: true,
@@ -11652,7 +11652,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -11733,7 +11733,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -11797,7 +11797,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -11878,7 +11878,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -11996,7 +11996,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -12088,7 +12088,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {
+					modifiers: {
 						debug: {
 							presets: [
 								{
@@ -12192,7 +12192,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {
+					modifiers: {
 						debug: {
 							presets: [
 								{
@@ -12218,7 +12218,7 @@ export const build: PortableBuildTable = {
 					holders: [[258, 'elements']]
 				}
 			],
-			flags: ['debug']
+			modifiers: ['debug']
 		},
 		'expression.interpolation.conversion': {
 			root: true,
@@ -12228,7 +12228,7 @@ export const build: PortableBuildTable = {
 					builder: 'typeConversion',
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -12237,7 +12237,7 @@ export const build: PortableBuildTable = {
 					]
 				}
 			],
-			flags: ['debug']
+			modifiers: ['debug']
 		},
 		'expression.interpolation.format': {
 			root: true,
@@ -12272,11 +12272,11 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: []
 				}
 			],
-			flags: ['debug']
+			modifiers: ['debug']
 		},
 		'expression.lambda': {
 			root: true,
@@ -12361,7 +12361,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							slot: 'body',
@@ -12457,7 +12457,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							slot: 'body',
@@ -12543,7 +12543,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {
+					modifiers: {
 						privateName: {
 							presets: [],
 							template: {
@@ -12562,7 +12562,7 @@ export const build: PortableBuildTable = {
 					]
 				}
 			],
-			flags: ['privateName']
+			modifiers: ['privateName']
 		},
 		'expression.parenthesized': {
 			root: true,
@@ -12606,7 +12606,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -12738,7 +12738,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: []
 				}
 			]
@@ -12830,7 +12830,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -12895,7 +12895,7 @@ export const build: PortableBuildTable = {
 							kind: 59
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -12956,7 +12956,7 @@ export const build: PortableBuildTable = {
 							kind: 49
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -13008,7 +13008,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -13069,7 +13069,7 @@ export const build: PortableBuildTable = {
 							kind: 48
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -13122,7 +13122,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: []
 				}
 			]
@@ -13192,7 +13192,7 @@ export const build: PortableBuildTable = {
 							]
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -13359,7 +13359,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: []
 				}
 			]
@@ -13372,7 +13372,7 @@ export const build: PortableBuildTable = {
 					builder: 'identifier',
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -13430,7 +13430,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							slot: 'qualifier',
@@ -13527,7 +13527,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							slot: 'qualifier',
@@ -13556,7 +13556,7 @@ export const build: PortableBuildTable = {
 					},
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: []
 				}
 			]
@@ -13571,7 +13571,7 @@ export const build: PortableBuildTable = {
 					},
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: []
 				}
 			]
@@ -13584,7 +13584,7 @@ export const build: PortableBuildTable = {
 					literal: {},
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: []
 				}
 			]
@@ -13597,7 +13597,7 @@ export const build: PortableBuildTable = {
 					literal: {},
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: []
 				}
 			]
@@ -13639,7 +13639,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					scalar: 'float',
 					when: [
 						{
@@ -13692,7 +13692,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					scalar: 'float',
 					when: [
 						{
@@ -13745,7 +13745,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					scalar: 'float',
 					when: [
 						{
@@ -13773,7 +13773,7 @@ export const build: PortableBuildTable = {
 					},
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					scalar: 'integer',
 					when: [
 						{
@@ -13801,7 +13801,7 @@ export const build: PortableBuildTable = {
 					},
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					scalar: 'bigint',
 					when: [
 						{
@@ -13830,7 +13830,7 @@ export const build: PortableBuildTable = {
 					},
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					scalar: 'bigint',
 					when: [
 						{
@@ -13859,7 +13859,7 @@ export const build: PortableBuildTable = {
 					},
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					scalar: 'bigint',
 					when: [
 						{
@@ -13888,7 +13888,7 @@ export const build: PortableBuildTable = {
 					},
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					scalar: 'bigint',
 					when: [
 						{
@@ -13908,7 +13908,7 @@ export const build: PortableBuildTable = {
 					},
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					scalar: 'bigint',
 					when: [
 						{
@@ -13937,7 +13937,7 @@ export const build: PortableBuildTable = {
 					},
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					scalar: 'integer',
 					when: [
 						{
@@ -13966,7 +13966,7 @@ export const build: PortableBuildTable = {
 					},
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					scalar: 'integer',
 					when: [
 						{
@@ -13990,7 +13990,7 @@ export const build: PortableBuildTable = {
 					builder: 'integerDecimal.imaginary',
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -14013,7 +14013,7 @@ export const build: PortableBuildTable = {
 					},
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					scalar: 'integer',
 					when: [
 						{
@@ -14033,7 +14033,7 @@ export const build: PortableBuildTable = {
 					},
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					scalar: 'integer',
 					when: [
 						{
@@ -14083,7 +14083,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -14128,7 +14128,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -14170,7 +14170,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -14222,7 +14222,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: []
 				}
 			]
@@ -14282,7 +14282,7 @@ export const build: PortableBuildTable = {
 							text: 'b'
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: []
 				}
 			]
@@ -14355,7 +14355,7 @@ export const build: PortableBuildTable = {
 							among: ['"""', "'''"]
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: []
 				}
 			]
@@ -14382,7 +14382,7 @@ export const build: PortableBuildTable = {
 							text: 'rb'
 						}
 					],
-					flags: {},
+					modifiers: {},
 					content: {
 						name: '$value',
 						steps: [
@@ -14459,7 +14459,7 @@ export const build: PortableBuildTable = {
 							among: ['"""', "'''"]
 						}
 					],
-					flags: {},
+					modifiers: {},
 					content: {
 						name: '$value',
 						steps: [
@@ -14528,7 +14528,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -14546,7 +14546,7 @@ export const build: PortableBuildTable = {
 					builder: 'escapeSequenceSimple',
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					content: {
 						name: '$value',
 						steps: [
@@ -14584,7 +14584,7 @@ export const build: PortableBuildTable = {
 					builder: 'escapeSequenceHex',
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					content: {
 						name: '$value',
 						steps: [
@@ -14621,7 +14621,7 @@ export const build: PortableBuildTable = {
 					builder: 'escapeSequenceLineBreak',
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					content: {
 						name: '$value',
 						steps: [
@@ -14658,7 +14658,7 @@ export const build: PortableBuildTable = {
 					builder: 'escapeSequenceNamed',
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					content: {
 						name: '$value',
 						steps: [
@@ -14695,7 +14695,7 @@ export const build: PortableBuildTable = {
 					builder: 'escapeSequenceOctal',
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					content: {
 						name: '$value',
 						steps: [
@@ -14732,7 +14732,7 @@ export const build: PortableBuildTable = {
 					builder: 'escapeSequenceUnicodeFixed',
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					content: {
 						name: '$value',
 						steps: [
@@ -14769,7 +14769,7 @@ export const build: PortableBuildTable = {
 					builder: 'escapeSequenceUnicodeWide',
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					content: {
 						name: '$value',
 						steps: [
@@ -14806,7 +14806,7 @@ export const build: PortableBuildTable = {
 					builder: 'escapeInterpolation',
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -14871,7 +14871,7 @@ export const build: PortableBuildTable = {
 							text: 'f'
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: []
 				}
 			]
@@ -14931,7 +14931,7 @@ export const build: PortableBuildTable = {
 							text: 't'
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: []
 				}
 			]
@@ -15004,7 +15004,7 @@ export const build: PortableBuildTable = {
 							among: ['"""', "'''"]
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: []
 				}
 			]
@@ -15064,7 +15064,7 @@ export const build: PortableBuildTable = {
 							text: 'rt'
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: []
 				}
 			]
@@ -15137,7 +15137,7 @@ export const build: PortableBuildTable = {
 							among: ['"""', "'''"]
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: []
 				}
 			]
@@ -15210,7 +15210,7 @@ export const build: PortableBuildTable = {
 							among: ['"""', "'''"]
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: []
 				}
 			]
@@ -15270,7 +15270,7 @@ export const build: PortableBuildTable = {
 							text: 'rf'
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: []
 				}
 			]
@@ -15343,7 +15343,7 @@ export const build: PortableBuildTable = {
 							among: ['"""', "'''"]
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: []
 				}
 			]
@@ -15403,7 +15403,7 @@ export const build: PortableBuildTable = {
 							among: ['"""', "'''"]
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: []
 				}
 			]
@@ -15430,7 +15430,7 @@ export const build: PortableBuildTable = {
 							text: 'r'
 						}
 					],
-					flags: {},
+					modifiers: {},
 					content: {
 						name: '$value',
 						steps: [
@@ -15507,7 +15507,7 @@ export const build: PortableBuildTable = {
 							among: ['"""', "'''"]
 						}
 					],
-					flags: {},
+					modifiers: {},
 					content: {
 						name: '$value',
 						steps: [
@@ -15557,7 +15557,7 @@ export const build: PortableBuildTable = {
 					builder: 'stringFragment',
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -15622,7 +15622,7 @@ export const build: PortableBuildTable = {
 							text: 'u'
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: []
 				}
 			]
@@ -15712,7 +15712,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -15725,7 +15725,7 @@ export const build: PortableBuildTable = {
 		'pattern.complex': {
 			root: false,
 			arms: [],
-			flags: ['negative']
+			modifiers: ['negative']
 		},
 		'pattern.complex.add': {
 			root: true,
@@ -15787,7 +15787,7 @@ export const build: PortableBuildTable = {
 							kind: 48
 						}
 					],
-					flags: {
+					modifiers: {
 						negative: {
 							presets: [
 								{
@@ -15811,7 +15811,7 @@ export const build: PortableBuildTable = {
 					]
 				}
 			],
-			flags: ['negative']
+			modifiers: ['negative']
 		},
 		'pattern.complex.subtract': {
 			root: true,
@@ -15873,7 +15873,7 @@ export const build: PortableBuildTable = {
 							kind: 49
 						}
 					],
-					flags: {
+					modifiers: {
 						negative: {
 							presets: [
 								{
@@ -15897,7 +15897,7 @@ export const build: PortableBuildTable = {
 					]
 				}
 			],
-			flags: ['negative']
+			modifiers: ['negative']
 		},
 		'pattern.expression.call.construct': {
 			root: true,
@@ -16025,7 +16025,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -16079,7 +16079,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							slot: 'elements',
@@ -16178,7 +16178,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							slot: 'elements',
@@ -16235,7 +16235,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: []
 				}
 			]
@@ -16332,7 +16332,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -16382,7 +16382,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -16423,7 +16423,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -16547,7 +16547,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -16592,7 +16592,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -16628,7 +16628,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -16699,7 +16699,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -16708,7 +16708,7 @@ export const build: PortableBuildTable = {
 					]
 				}
 			],
-			flags: ['byReference', 'mutable']
+			modifiers: ['byReference', 'mutable']
 		},
 		'pattern.tuple': {
 			root: false,
@@ -16754,7 +16754,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							slot: 'elements',
@@ -16855,7 +16855,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							slot: 'elements',
@@ -16907,7 +16907,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {
+					modifiers: {
 						trailingComma: {
 							presets: [],
 							delimiter: 2
@@ -16998,7 +16998,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {
+					modifiers: {
 						trailingComma: {
 							presets: [],
 							delimiter: 2
@@ -17020,7 +17020,7 @@ export const build: PortableBuildTable = {
 					holders: [[161, 'pattern']]
 				}
 			],
-			flags: ['trailingComma']
+			modifiers: ['trailingComma']
 		},
 		'pattern.wildcard': {
 			root: true,
@@ -17029,7 +17029,7 @@ export const build: PortableBuildTable = {
 					kind: 290,
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: []
 				}
 			]
@@ -17110,7 +17110,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -17128,7 +17128,7 @@ export const build: PortableBuildTable = {
 					builder: 'suiteEmpty',
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							variant: '_suite',
@@ -17309,7 +17309,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							variant: '_suite',
@@ -17473,7 +17473,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							variant: '_suite',
@@ -17567,7 +17567,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							variant: '_suite',
@@ -17604,7 +17604,7 @@ export const build: PortableBuildTable = {
 					kind: 154,
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: []
 				}
 			]
@@ -17616,7 +17616,7 @@ export const build: PortableBuildTable = {
 					kind: 155,
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: []
 				}
 			]
@@ -17663,7 +17663,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -17680,7 +17680,7 @@ export const build: PortableBuildTable = {
 					kind: 153,
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: []
 				}
 			]
@@ -17784,7 +17784,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -17827,7 +17827,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -18428,7 +18428,7 @@ export const build: PortableBuildTable = {
 						[0, 2, 3]
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -19024,7 +19024,7 @@ export const build: PortableBuildTable = {
 						[0, 2, 3]
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -19076,7 +19076,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -19162,7 +19162,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -19228,7 +19228,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -19803,7 +19803,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {
+					modifiers: {
 						async: {
 							presets: [
 								{
@@ -19827,7 +19827,7 @@ export const build: PortableBuildTable = {
 					]
 				}
 			],
-			flags: ['async']
+			modifiers: ['async']
 		},
 		'statement.loop.while': {
 			root: true,
@@ -20372,7 +20372,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -20465,7 +20465,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -20508,7 +20508,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -20573,7 +20573,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {
+					modifiers: {
 						suppressNewline: {
 							presets: [],
 							delimiter: 2,
@@ -20682,7 +20682,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {
+					modifiers: {
 						suppressNewline: {
 							presets: [],
 							delimiter: 2,
@@ -20703,7 +20703,7 @@ export const build: PortableBuildTable = {
 					]
 				}
 			],
-			flags: ['suppressNewline']
+			modifiers: ['suppressNewline']
 		},
 		'statement.resource': {
 			root: true,
@@ -21003,7 +21003,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {
+					modifiers: {
 						async: {
 							presets: [
 								{
@@ -21027,7 +21027,7 @@ export const build: PortableBuildTable = {
 					]
 				}
 			],
-			flags: ['async']
+			modifiers: ['async']
 		},
 		'statement.return': {
 			root: true,
@@ -21072,7 +21072,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: []
 				}
 			]
@@ -21154,7 +21154,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: []
 				}
 			]
@@ -21942,7 +21942,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: []
 				}
 			]
@@ -22044,7 +22044,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -22150,7 +22150,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -22250,7 +22250,7 @@ export const build: PortableBuildTable = {
 							builder: 'identifier'
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -22291,7 +22291,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -22355,7 +22355,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],

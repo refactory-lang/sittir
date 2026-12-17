@@ -250,7 +250,7 @@ What a supertype guard narrows its input to, given the supertype's member kind i
 
 Key-remapping removal of the keys `K` from `T`. It is the only form used to drop members: `Omit` does not distribute over a union and collapses it to its common keys, and a declared type built on it lost its keys and cascaded into thousands of errors. Remapping keeps each member's keys.
 
-### `packages/types/src/node-surface.ts::FlagsHintOf`
+### `packages/types/src/node-surface.ts::ModifiersHintOf`
 
 The vocabulary flags a node type's kind declares, read from its `__flags__`, which a bound grammar's `portable.ts` declares on the kind's node interface and the parsed surface carries (`SurfaceOf`); `never` for a kind with none.
 
@@ -370,7 +370,7 @@ Whether a type carries the `CountedKeyword` brand. It distributes over a union, 
 
 The plan language one condition compiles to, which the native walk and `holds` both evaluate. Leaves read the values a slot holds, the slot named by its number in each kind (`SlotSubject`): `eq` and `match` their text, `present` that one exists, and `is` their kind ids: the id the read stores for a value it stores as a unit (an enum kind's member, however its node spells it), and the stamped kind id of any other. An `is` leaf may instead test the node itself (`SelfText`), by its stamped kind: under a `child` step that guards a kind's own plan to the nodes of that kind. The ids are expanded by membership when the plan is compiled, as `ofType` expands them, so the evaluators compare ids and never names. `child` moves the condition to a node the slot holds, narrowed by an anchor, so a flag spelled inside a wrapper (rust `function_item (function_modifiers "async")`) is still one plan. `not`, `and` and `or` combine. A constant is `and` or `or` over no plans, never an op of its own: a plan that always holds (a flag the kind's own form spells) is `{ op: 'and', of: [] }`, and one that never holds is `{ op: 'or', of: [] }`.
 
-### `packages/types/src/node-surface.ts::SlotFlagsHintOf`
+### `packages/types/src/node-surface.ts::SlotModifiersHintOf`
 
 The vocabulary flags a slot test can read on each of a node type's slots, by slot accessor, read from its `__slotFlags__`, which a bound grammar's `portable.ts` declares on the node interface beside `__flags__` and the parsed surface carries (`SurfaceOf`); `never` for a type with none. It is what types a flag carried by a kind read as a kind-id leaf, which has no node interface of its own.
 
@@ -474,19 +474,19 @@ Checked as a config, each such value has its array keys refused as unknown.
 
 A key as a refusal spells it: a string key as it is, a numeric key as its numeral, and a symbol key as `[symbol]`, which a template literal cannot spell. A key intersected with `string` instead would be `never` for a numeric or symbol key, and a template literal over `never` is `never`, so the refusal would vanish and the key pass unchecked.
 
-### `packages/types/src/query.ts::SlotFlagOf`
+### `packages/types/src/query.ts::SlotModifierNameOf`
 
 The flags a slot's `is` takes: the slot's entry in its node type's `SlotFlagsHintOf`, or `never` when the slot has none. `SlotRefOf` passes it to `SlotRef`, per member of a union view, so the flags a union's slot takes are those every member's slot lists.
 
-### `packages/types/src/query.ts::FlagOf`
+### `packages/types/src/query.ts::ModifierNameOf`
 
 The flags a recorder's `is` takes for a view's element type: each member's `FlagsHintOf`, intersected over a union (`SharedFlags`, by contravariant inference), so only the flags every member declares; `never` for no element type, or a member with no flags. A flag that depends on the node's context is never declared, so it is a type error as well as a refusal.
 
-### `packages/types/src/query.ts::QueryFlags`
+### `packages/types/src/query.ts::QueryModifiers`
 
 Each kind's vocabulary flags by stamped kind id, each the plan that tests the flag on a node of the kind, or `null` when the flag depends on the node's context (its placement, or a test on its parent), which a node-local plan cannot express. Generated from the bindings (`flagPlansOf`); a grammar without bindings has none.
 
-### `packages/types/src/query.ts::QuerySlotFlags`
+### `packages/types/src/query.ts::QuerySlotModifiers`
 
 Each kind's slot flags by stamped kind id and slot accessor (`slotFlagsOf`): for each flag a kind the slot can hold declares, a `SlotFlagTest`, the types of the kinds that always carry it, which a slot's `is` tests by membership, and the ids of the kinds that carry it by their own slots, whose plans it runs on the node the slot holds; or a `SlotFlagRefusal` naming the kind that declares it through its context, which no plan of the slot's owner can read. A slot that holds a kind-id leaf, an enum member whose fixed text spells the flag, is how the flag is reached at all: the leaf is no node a view returns.
 
@@ -1104,7 +1104,7 @@ A root that saves itself. `$save(path)` returns the pending write of the root th
 
 The arms of a kind's one required choice of arms, emitted from the arm stamps that also type the builder's `ArmRows` (`armRowsOf`). `checkArms` reads it on each built node in `'runtime'` mode, so the refusal and the types agree on which slots go together.
 
-### `packages/types/src/portable.ts::PortableRows::flags`
+### `packages/types/src/portable.ts::PortableRows::modifiers`
 
 The flag query for a portable row.
 
@@ -1270,15 +1270,15 @@ The text the preset builds, when it has one.
 
 The builder the preset uses.
 
-### `packages/types/src/portable-build.ts::PortableFlagStep`
+### `packages/types/src/portable-build.ts::PortableModifierStep`
 
 A flag step: the presets it sets, and the presets it unsets.
 
-### `packages/types/src/portable-build.ts::PortableFlagStep::presets`
+### `packages/types/src/portable-build.ts::PortableModifierStep::presets`
 
 The presets the step sets.
 
-### `packages/types/src/portable-build.ts::PortableFlagStep::unset`
+### `packages/types/src/portable-build.ts::PortableModifierStep::unset`
 
 The presets the step unsets, when it unsets any.
 
@@ -1294,7 +1294,7 @@ The arm applies when the slot is absent.
 
 The arm applies when the slot is required.
 
-### `packages/types/src/portable-build.ts::PortablePickTest::flag`
+### `packages/types/src/portable-build.ts::PortablePickTest::modifier`
 
 The arm applies when the flag is set.
 
@@ -1398,7 +1398,7 @@ The member steps the arm takes.
 
 The presets the arm takes.
 
-### `packages/types/src/portable-build.ts::PortableBuildArm::flags`
+### `packages/types/src/portable-build.ts::PortableBuildArm::modifiers`
 
 The flag query the arm reads.
 
@@ -1430,7 +1430,7 @@ A portable structure: the path, flag and value entries a builder reads.
 
 The path entry of the structure.
 
-### `packages/types/src/portable-build.ts::PortableStructure::$flags`
+### `packages/types/src/portable-build.ts::PortableStructure::$modifiers`
 
 The flags entry of the structure.
 
@@ -1578,11 +1578,11 @@ By spelled facet, the canonical members that are read and never built.
 
 By spelled facet, each spelling that is not its own canonical member, mapped to that member.
 
-### `packages/types/src/portable-build.ts::PortableFlagStep::delimiter`
+### `packages/types/src/portable-build.ts::PortableModifierStep::delimiter`
 
 The delimiter token kind a flag step reads through, when the flag sits on a delimiter.
 
-### `packages/types/src/portable-build.ts::PortableFlagStep::list`
+### `packages/types/src/portable-build.ts::PortableModifierStep::list`
 
 The slot steps that reach the list a flag step tests, when the flag sits on a list.
 
@@ -1630,7 +1630,7 @@ The builder of the form of a step's grammar slot that holds nothing (it reads no
 
 Stamped on an arm whose slot admits a value an earlier arm of the path also takes, spelled with different fixed text. A read of that arm keeps the parsed node, because a read may normalize a value's spelling but never the value.
 
-### `packages/types/src/portable-build.ts::PortableFlagStep::carriesNode`
+### `packages/types/src/portable-build.ts::PortableModifierStep::carriesNode`
 
 Marks a flag whose presence makes the node's source text part of its value. Python's `f"{a+b=}"` prints `a+b=` followed by the result, so respacing the expression changes the string. A read keeps such a node instead of a structure, and a build from a structure still sets the flag, since a new node has no source text to preserve.
 

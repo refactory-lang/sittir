@@ -4,7 +4,7 @@ import { posix } from 'node:path';
 import { PORTABLE_FITS_TEST, PORTABLE_SURFACE_FILE, grammarDisplayName, moduleSpecifier } from '../../../grammars.ts';
 import { PORTABLE_MAP_FILE, type GrammarName } from '@sittir/model/grammars';
 import { stringLiteral as q } from '../../../util/string-literal.ts';
-import { builtFlags, containerSetFlags, textBuilt } from '@sittir/common/engine';
+import { builtModifiers, containerSetModifiers, textBuilt } from '@sittir/common/engine';
 import type { PortableBuildArm, PortableBuildTable, PortablePickTest } from '@sittir/types';
 import type { NodeMap } from '../../../compiler/types.ts';
 import type { AssembledNode } from '../../../compiler/model/node-map.ts';
@@ -218,7 +218,7 @@ export function mapFormsOf(
 	const formsOf = (path: string): readonly string[] | undefined => {
 		const arms = (table.paths[path]?.arms ?? []).filter((arm) => !arm.when.some((test) => 'text' in test));
 		if (arms.length === 0 || textKind(vocabulary, path)) return undefined;
-		const held = new Set([...vocabulary.slots(path)].flatMap(([slot, facts]) => (facts.optional || facts.flag ? [] : [slot])));
+		const held = new Set([...vocabulary.slots(path)].flatMap(([slot, facts]) => (facts.optional || facts.modifier ? [] : [slot])));
 		const forms = arms.map((arm) => formOf(path, arm, held));
 		if (forms.some((form) => form === undefined)) return undefined;
 		return [...new Set(forms.filter((form): form is string => typeof form === 'string'))];
@@ -240,11 +240,11 @@ export const textBuiltPaths = ({ table }: PortableTypedInput): readonly string[]
 		.map(([path]) => path)
 		.sort(byCodepoint);
 
-export const mapFlagsOf = ({ table }: PortableTypedInput): readonly (readonly [path: string, flags: readonly string[]])[] => {
-	const set = containerSetFlags(table);
+export const mapModifiersOf = ({ table }: PortableTypedInput): readonly (readonly [path: string, flags: readonly string[]])[] => {
+	const set = containerSetModifiers(table);
 	return Object.keys(table.paths)
 		.sort(byCodepoint)
-		.map((path) => [path, [...new Set(table.paths[path]!.arms.flatMap((arm) => [...builtFlags(arm), ...(set.get(arm.kind) ?? [])]))].sort(byCodepoint)]);
+		.map((path) => [path, [...new Set(table.paths[path]!.arms.flatMap((arm) => [...builtModifiers(arm), ...(set.get(arm.kind) ?? [])]))].sort(byCodepoint)]);
 };
 
 export type MapFacts = readonly (readonly [path: string, facts: readonly (readonly [fact: string, texts: readonly (readonly string[])[]])[]])[];
@@ -376,7 +376,7 @@ export interface GrammarMapOutput {
 	readonly slots: ReadonlyMap<string, ReadonlyMap<string, ExactSet>>;
 	readonly textInputs: readonly string[];
 	readonly textValues: readonly string[];
-	readonly flags: readonly (readonly [path: string, flags: readonly string[]])[];
+	readonly modifiers: readonly (readonly [path: string, flags: readonly string[]])[];
 	readonly facts: readonly (readonly [path: string, facts: readonly string[]])[];
 	readonly decided: MapDecided;
 	readonly tails: MapTails;
@@ -389,7 +389,7 @@ export function emitGrammarMap(typedInput: PortableTypedInput, exact: ExactSlots
 	const { armsOf } = mapArmsOf(typedInput, reads, map);
 	const slots = mapSlots(typedInput, exact);
 	const { forms, unformed } = mapFormsOf(typedInput, reads, slots, armsOf);
-	const flags = mapFlagsOf(typedInput);
+	const flags = mapModifiersOf(typedInput);
 	const facts = mapFactsOf(typedInput);
 	const lines = [
 		GENERATED_HEADER,
@@ -440,7 +440,7 @@ export function emitGrammarMap(typedInput: PortableTypedInput, exact: ExactSlots
 		'\treadonly nodes: V.NodesOf<{',
 		...mapNodesOf(typedInput, reads).map(([path, ids]) => `\t\treadonly ${q(path)}: ${ids.join(' | ')};`),
 		'\t}, T.BoundByKindId, T.ParsedByKindId>;',
-		'\treadonly flags: {',
+		'\treadonly modifiers: {',
 		...flags.map(([path, named]) => `\t\treadonly ${q(path)}: ${unionOf(named.map(q))};`),
 		'\t};',
 		'\treadonly facts: {',
@@ -489,7 +489,7 @@ export function emitGrammarMap(typedInput: PortableTypedInput, exact: ExactSlots
 		slots,
 		textInputs,
 		textValues: textInputs.filter((path) => textValued(typedInput.input.vocabulary, path)),
-		flags,
+		modifiers: flags,
 		facts: facts.map(([path, named]) => [path, named.map(([fact]) => fact)] as const),
 		decided,
 		tails

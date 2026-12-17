@@ -241,7 +241,7 @@ function projectedSlots(facts: BindingFacts, variants: BindingFacts, effect: Lea
 		}
 		if (fact.owner in effect.variants) {
 			const copy = variants.slots[index]!;
-			const held = !((copy.route === 'rename' && copy.flag !== true) || copy.route === 'dropped') || holdsCapture(model, copy);
+			const held = !((copy.route === 'rename' && copy.modifier !== true) || copy.route === 'dropped') || holdsCapture(model, copy);
 			return [slotWithClaims(fact, indices, 'plain'), held ? slotWithClaims(copy, indices, 'head') : undefined].filter((slot) => slot !== undefined);
 		}
 		const unchanged = slotWithClaims(fact, indices, 'both');

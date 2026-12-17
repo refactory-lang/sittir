@@ -44,10 +44,10 @@ describe('exactSlotsOf', () => {
 		expect(setAt('attribute', 'path').kinds).toEqual(['identifier', 'identifier.qualified']);
 	});
 
-	it('makes a kind with a flag no arm builds a raw arm with reason flags, in the per-kind group', () => {
+	it('makes a kind with a modifier no arm builds a raw arm with reason modifiers, in the per-kind group', () => {
 		const arm = setAt('type.array', 'length').raw.find((candidate) => candidate.kind === 'char_literal_plain');
-		expect(arm?.reasons).toContain('flags');
-		expect(rawGroupOf(['flags'])).toBe('kind');
+		expect(arm?.reasons).toContain('modifiers');
+		expect(rawGroupOf(['modifiers'])).toBe('kind');
 	});
 
 	it('gives no preset reason to a preset its read entry pins: a visibility, an operator', () => {

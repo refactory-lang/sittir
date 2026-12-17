@@ -22,7 +22,7 @@ const PASS_STATEMENT: EmitInputs['src/portable/build.ts'] = {
 	imports: { vocabulary: '@sittir/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: '@sittir/common/utils', types: '../types.js', internal: '../types-internal.js', surface: '@sittir/types' },
 	table: {
 		builders: { passStatement: 'nullary' },
-		paths: { 'statement.pass': { root: true, arms: [{ kind: 1, builder: 'passStatement', when: [], slots: [], presets: [], flags: {} }] } }
+		paths: { 'statement.pass': { root: true, arms: [{ kind: 1, builder: 'passStatement', when: [], slots: [], presets: [], modifiers: {} }] } }
 	},
 	slots: {},
 	viewed: [],
@@ -30,7 +30,7 @@ const PASS_STATEMENT: EmitInputs['src/portable/build.ts'] = {
 	textInputs: [],
 	textValues: [],
 	textKinds: [],
-	flags: {},
+	modifiers: {},
 	facts: {},
 	holes: [],
 	decided: {},

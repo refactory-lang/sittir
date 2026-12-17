@@ -29181,7 +29181,7 @@ const statement_import$252 = (
 			input.argument === undefined
 				? missing('statement.import.argument')
 				: statement_import$252_argument(input.argument),
-		static: (input.$flags ?? []).includes('static')
+		static: (input.$modifiers ?? []).includes('static')
 	});
 };
 const statement_return$218 = (

@@ -27,16 +27,16 @@ const unroutedIn = (input: unknown, routed: ReadonlyArray<string>): string | und
 			)?.[0]
 		: undefined;
 const unflagged = (owner: string, flag: string): never => {
-	throw new Error(owner + ' builds no flag ' + flag);
+	throw new Error(owner + ' builds no modifier ' + flag);
 };
 const withoutFlags = <
 	T extends {
-		readonly $flags?: readonly string[];
+		readonly $modifiers?: readonly string[];
 	}
 >(
 	value: T,
 	flags: ReadonlyArray<string>
-): T => ({ ...value, $flags: (value.$flags ?? []).filter((flag) => !flags.includes(flag)) });
+): T => ({ ...value, $modifiers: (value.$modifiers ?? []).filter((flag) => !flags.includes(flag)) });
 const seated = <
 	V extends
 		| number
@@ -570,7 +570,11 @@ const attribute$283_arguments$item = (value: attribute$283_arguments$item$Item) 
 			return expression_binary_shift_right_unsigned$407(value);
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return expression_call$425(value);
 			return expression_call$423(value);
 		case 'construct':
@@ -656,12 +660,12 @@ const attribute$283_arguments$item = (value: attribute$283_arguments$item$Item) 
 			return expression_unary_void$268(value);
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_decrement$429(value);
 			return expression_update_decrement$428(value);
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_increment$429(value);
 			return expression_update_increment$428(value);
 		case 'yield':
@@ -1218,7 +1222,11 @@ const attribute$283_expression = (value: attribute$283_expression$Item) => {
 			return b.decoratorParenthesizedExpression(expression_binary_shift_right_unsigned$407(value));
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return b.decoratorParenthesizedExpression(expression_call$425(value));
 			return b.decoratorParenthesizedExpression(expression_call$423(value));
 		case 'construct':
@@ -1307,12 +1315,12 @@ const attribute$283_expression = (value: attribute$283_expression$Item) => {
 			return b.decoratorParenthesizedExpression(expression_unary_void$268(value));
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return b.decoratorParenthesizedExpression(expression_update_decrement$429(value));
 			return b.decoratorParenthesizedExpression(expression_update_decrement$428(value));
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return b.decoratorParenthesizedExpression(expression_update_increment$429(value));
 			return b.decoratorParenthesizedExpression(expression_update_increment$428(value));
 		case 'yield':
@@ -2207,7 +2215,11 @@ const clause_case_switch$228_labels = (value: clause_case_switch$228_labels$Item
 			return expression_binary_shift_right_unsigned$407(value);
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return expression_call$425(value);
 			return expression_call$423(value);
 		case 'construct':
@@ -2296,12 +2308,12 @@ const clause_case_switch$228_labels = (value: clause_case_switch$228_labels$Item
 			return expression_unary_void$268(value);
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_decrement$429(value);
 			return expression_update_decrement$428(value);
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_increment$429(value);
 			return expression_update_increment$428(value);
 		case 'yield':
@@ -2841,80 +2853,80 @@ const clause_case_switch$228_statements = (value: clause_case_switch$228_stateme
 			return unbuilt('clause.case.switch.statements', value);
 		case 'alias':
 		case 'declaration.import.alias': {
-			if ((value.$flags ?? []).includes('ambient'))
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_import_alias$315(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.import.alias: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'module':
 		case 'declaration.module': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_module$313(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_module$313(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_module$313(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.module: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.module: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'external':
 		case 'declaration.module.external': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_module_external$312(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_module_external$312(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_module_external$312(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.module.external: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.module.external: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'global':
 		case 'declaration.module.global': {
-			if ((value.$flags ?? []).includes('ambient'))
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_module_global$399(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.module.global: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.module.global: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'module_property':
 		case 'declaration.module_property': {
-			if ((value.$flags ?? []).includes('ambient'))
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_module_property$400(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.module_property: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.module_property: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'type.class':
 		case 'declaration.type.class':
 			return unbuilt('clause.case.switch.statements', value);
 		case 'enum':
 		case 'declaration.type.enum': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_type_enum$319(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_enum$319(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_type_enum$319(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.type.enum: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.type.enum: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'interface':
 		case 'declaration.type.interface':
 			return unbuilt('clause.case.switch.statements', value);
 		case 'type_alias':
 		case 'declaration.type.type_alias': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_type_type_alias$322(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_type_alias$322(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_type_type_alias$322(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.type.type_alias: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.type.type_alias: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'constant':
 		case 'declaration.variable.constant': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_variable_constant$206(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_variable_constant$206(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_variable_constant$206(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.variable.constant: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.variable.constant: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'reassignable':
 		case 'declaration.variable.reassignable': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_variable_reassignable$206(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_variable_reassignable$206(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_variable_reassignable$206(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.variable.reassignable: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.variable.reassignable: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'function_scoped':
 		case 'declaration.variable.reassignable.function_scoped': {
-			if (!(value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient'))
 				return declaration_variable_reassignable_function_scoped$205(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(
 					declaration_variable_reassignable_function_scoped$205(withoutFlags(value, ['ambient']))
 				);
 			throw new Error(
-				"declaration.variable.reassignable.function_scoped: no seat of statements's seats sets the flags it states"
+				"declaration.variable.reassignable.function_scoped: no seat of statements's seats sets the modifiers it states"
 			);
 		}
 		case 'assignment':
@@ -3045,7 +3057,11 @@ const clause_case_switch$228_statements = (value: clause_case_switch$228_stateme
 			return b.expressionStatement(expression_binary_shift_right_unsigned$407(value));
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return b.expressionStatement(expression_call$425(value));
 			return b.expressionStatement(expression_call$423(value));
 		case 'construct':
@@ -3132,12 +3148,12 @@ const clause_case_switch$228_statements = (value: clause_case_switch$228_stateme
 			return b.expressionStatement(expression_unary_void$268(value));
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return b.expressionStatement(expression_update_decrement$429(value));
 			return b.expressionStatement(expression_update_decrement$428(value));
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return b.expressionStatement(expression_update_increment$429(value));
 			return b.expressionStatement(expression_update_increment$428(value));
 		case 'yield':
@@ -3764,80 +3780,80 @@ const clause_case_switch$229_statements = (value: clause_case_switch$229_stateme
 			return unbuilt('clause.case.switch.statements', value);
 		case 'alias':
 		case 'declaration.import.alias': {
-			if ((value.$flags ?? []).includes('ambient'))
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_import_alias$315(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.import.alias: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'module':
 		case 'declaration.module': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_module$313(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_module$313(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_module$313(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.module: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.module: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'external':
 		case 'declaration.module.external': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_module_external$312(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_module_external$312(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_module_external$312(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.module.external: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.module.external: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'global':
 		case 'declaration.module.global': {
-			if ((value.$flags ?? []).includes('ambient'))
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_module_global$399(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.module.global: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.module.global: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'module_property':
 		case 'declaration.module_property': {
-			if ((value.$flags ?? []).includes('ambient'))
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_module_property$400(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.module_property: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.module_property: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'type.class':
 		case 'declaration.type.class':
 			return unbuilt('clause.case.switch.statements', value);
 		case 'enum':
 		case 'declaration.type.enum': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_type_enum$319(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_enum$319(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_type_enum$319(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.type.enum: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.type.enum: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'interface':
 		case 'declaration.type.interface':
 			return unbuilt('clause.case.switch.statements', value);
 		case 'type_alias':
 		case 'declaration.type.type_alias': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_type_type_alias$322(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_type_alias$322(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_type_type_alias$322(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.type.type_alias: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.type.type_alias: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'constant':
 		case 'declaration.variable.constant': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_variable_constant$206(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_variable_constant$206(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_variable_constant$206(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.variable.constant: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.variable.constant: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'reassignable':
 		case 'declaration.variable.reassignable': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_variable_reassignable$206(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_variable_reassignable$206(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_variable_reassignable$206(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.variable.reassignable: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.variable.reassignable: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'function_scoped':
 		case 'declaration.variable.reassignable.function_scoped': {
-			if (!(value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient'))
 				return declaration_variable_reassignable_function_scoped$205(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(
 					declaration_variable_reassignable_function_scoped$205(withoutFlags(value, ['ambient']))
 				);
 			throw new Error(
-				"declaration.variable.reassignable.function_scoped: no seat of statements's seats sets the flags it states"
+				"declaration.variable.reassignable.function_scoped: no seat of statements's seats sets the modifiers it states"
 			);
 		}
 		case 'assignment':
@@ -3968,7 +3984,11 @@ const clause_case_switch$229_statements = (value: clause_case_switch$229_stateme
 			return b.expressionStatement(expression_binary_shift_right_unsigned$407(value));
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return b.expressionStatement(expression_call$425(value));
 			return b.expressionStatement(expression_call$423(value));
 		case 'construct':
@@ -4055,12 +4075,12 @@ const clause_case_switch$229_statements = (value: clause_case_switch$229_stateme
 			return b.expressionStatement(expression_unary_void$268(value));
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return b.expressionStatement(expression_update_decrement$429(value));
 			return b.expressionStatement(expression_update_decrement$428(value));
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return b.expressionStatement(expression_update_increment$429(value));
 			return b.expressionStatement(expression_update_increment$428(value));
 		case 'yield':
@@ -5007,7 +5027,7 @@ const declaration_member_constructor$484_parameters$item = (
 				throw new Error(
 					'portable build: declaration.parameter\'s name "this" builds only in its holder\'s receiver slot'
 				);
-			if ((value.$flags ?? []).includes('optional') && value.name !== undefined)
+			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
 				return declaration_parameter$326(value);
 			return declaration_parameter$325(value);
 		case 'private':
@@ -5016,7 +5036,7 @@ const declaration_member_constructor$484_parameters$item = (
 				throw new Error(
 					'portable build: declaration.parameter.private\'s name "this" builds only in its holder\'s receiver slot'
 				);
-			if ((value.$flags ?? []).includes('optional') && value.name !== undefined)
+			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
 				return declaration_parameter_private$326(value);
 			return declaration_parameter_private$325(value);
 		case 'protected':
@@ -5025,7 +5045,7 @@ const declaration_member_constructor$484_parameters$item = (
 				throw new Error(
 					'portable build: declaration.parameter.protected\'s name "this" builds only in its holder\'s receiver slot'
 				);
-			if ((value.$flags ?? []).includes('optional') && value.name !== undefined)
+			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
 				return declaration_parameter_protected$326(value);
 			return declaration_parameter_protected$325(value);
 		case 'public':
@@ -5034,7 +5054,7 @@ const declaration_member_constructor$484_parameters$item = (
 				throw new Error(
 					'portable build: declaration.parameter.public\'s name "this" builds only in its holder\'s receiver slot'
 				);
-			if ((value.$flags ?? []).includes('optional') && value.name !== undefined)
+			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
 				return declaration_parameter_public$326(value);
 			return declaration_parameter_public$325(value);
 		case 'receiver':
@@ -5513,84 +5533,84 @@ const declaration_member_constructor$484_statements$item = (
 		case 'declaration.function.signature':
 			return unbuilt('declaration.member.constructor.statements', value);
 		case 'declaration.import.alias': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_import_alias$315(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$315(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_import_alias$315(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.import.alias: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'module':
 		case 'declaration.module': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_module$313(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_module$313(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_module$313(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.module: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.module: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'external':
 		case 'declaration.module.external': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_module_external$312(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_module_external$312(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_module_external$312(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.module.external: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.module.external: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'global':
 		case 'declaration.module.global': {
-			if ((value.$flags ?? []).includes('ambient'))
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_module_global$399(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.module.global: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.module.global: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'module_property':
 		case 'declaration.module_property': {
-			if ((value.$flags ?? []).includes('ambient'))
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_module_property$400(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.module_property: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.module_property: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'type.class':
 		case 'declaration.type.class':
 			return unbuilt('declaration.member.constructor.statements', value);
 		case 'enum':
 		case 'declaration.type.enum': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_type_enum$319(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_enum$319(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_type_enum$319(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.type.enum: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.type.enum: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'interface':
 		case 'declaration.type.interface':
 			return unbuilt('declaration.member.constructor.statements', value);
 		case 'type_alias':
 		case 'declaration.type.type_alias': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_type_type_alias$322(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_type_alias$322(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_type_type_alias$322(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.type.type_alias: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.type.type_alias: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'variable':
 		case 'declaration.variable':
 			return declaration_variable$207(value);
 		case 'constant':
 		case 'declaration.variable.constant': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_variable_constant$206(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_variable_constant$206(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_variable_constant$206(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.variable.constant: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.variable.constant: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'reassignable':
 		case 'declaration.variable.reassignable': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_variable_reassignable$206(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_variable_reassignable$206(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_variable_reassignable$206(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.variable.reassignable: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.variable.reassignable: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'function_scoped':
 		case 'declaration.variable.reassignable.function_scoped': {
-			if (!(value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient'))
 				return declaration_variable_reassignable_function_scoped$205(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(
 					declaration_variable_reassignable_function_scoped$205(withoutFlags(value, ['ambient']))
 				);
 			throw new Error(
-				"declaration.variable.reassignable.function_scoped: no seat of statements's seats sets the flags it states"
+				"declaration.variable.reassignable.function_scoped: no seat of statements's seats sets the modifiers it states"
 			);
 		}
 		case 'assignment':
@@ -5721,7 +5741,11 @@ const declaration_member_constructor$484_statements$item = (
 			return b.expressionStatement(expression_binary_shift_right_unsigned$407(value));
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return b.expressionStatement(expression_call$425(value));
 			return b.expressionStatement(expression_call$423(value));
 		case 'construct':
@@ -5808,12 +5832,12 @@ const declaration_member_constructor$484_statements$item = (
 			return b.expressionStatement(expression_unary_void$268(value));
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return b.expressionStatement(expression_update_decrement$429(value));
 			return b.expressionStatement(expression_update_decrement$428(value));
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return b.expressionStatement(expression_update_increment$429(value));
 			return b.expressionStatement(expression_update_increment$428(value));
 		case 'yield':
@@ -6067,7 +6091,7 @@ const declaration_member_constructor_private$484_parameters$item = (
 				throw new Error(
 					'portable build: declaration.parameter\'s name "this" builds only in its holder\'s receiver slot'
 				);
-			if ((value.$flags ?? []).includes('optional') && value.name !== undefined)
+			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
 				return declaration_parameter$326(value);
 			return declaration_parameter$325(value);
 		case 'private':
@@ -6076,7 +6100,7 @@ const declaration_member_constructor_private$484_parameters$item = (
 				throw new Error(
 					'portable build: declaration.parameter.private\'s name "this" builds only in its holder\'s receiver slot'
 				);
-			if ((value.$flags ?? []).includes('optional') && value.name !== undefined)
+			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
 				return declaration_parameter_private$326(value);
 			return declaration_parameter_private$325(value);
 		case 'protected':
@@ -6085,7 +6109,7 @@ const declaration_member_constructor_private$484_parameters$item = (
 				throw new Error(
 					'portable build: declaration.parameter.protected\'s name "this" builds only in its holder\'s receiver slot'
 				);
-			if ((value.$flags ?? []).includes('optional') && value.name !== undefined)
+			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
 				return declaration_parameter_protected$326(value);
 			return declaration_parameter_protected$325(value);
 		case 'public':
@@ -6094,7 +6118,7 @@ const declaration_member_constructor_private$484_parameters$item = (
 				throw new Error(
 					'portable build: declaration.parameter.public\'s name "this" builds only in its holder\'s receiver slot'
 				);
-			if ((value.$flags ?? []).includes('optional') && value.name !== undefined)
+			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
 				return declaration_parameter_public$326(value);
 			return declaration_parameter_public$325(value);
 		case 'receiver':
@@ -6573,84 +6597,84 @@ const declaration_member_constructor_private$484_statements$item = (
 		case 'declaration.function.signature':
 			return unbuilt('declaration.member.constructor.private.statements', value);
 		case 'declaration.import.alias': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_import_alias$315(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$315(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_import_alias$315(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.import.alias: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'module':
 		case 'declaration.module': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_module$313(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_module$313(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_module$313(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.module: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.module: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'external':
 		case 'declaration.module.external': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_module_external$312(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_module_external$312(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_module_external$312(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.module.external: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.module.external: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'global':
 		case 'declaration.module.global': {
-			if ((value.$flags ?? []).includes('ambient'))
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_module_global$399(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.module.global: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.module.global: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'module_property':
 		case 'declaration.module_property': {
-			if ((value.$flags ?? []).includes('ambient'))
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_module_property$400(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.module_property: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.module_property: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'type.class':
 		case 'declaration.type.class':
 			return unbuilt('declaration.member.constructor.private.statements', value);
 		case 'enum':
 		case 'declaration.type.enum': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_type_enum$319(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_enum$319(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_type_enum$319(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.type.enum: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.type.enum: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'interface':
 		case 'declaration.type.interface':
 			return unbuilt('declaration.member.constructor.private.statements', value);
 		case 'type_alias':
 		case 'declaration.type.type_alias': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_type_type_alias$322(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_type_alias$322(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_type_type_alias$322(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.type.type_alias: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.type.type_alias: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'variable':
 		case 'declaration.variable':
 			return declaration_variable$207(value);
 		case 'constant':
 		case 'declaration.variable.constant': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_variable_constant$206(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_variable_constant$206(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_variable_constant$206(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.variable.constant: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.variable.constant: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'reassignable':
 		case 'declaration.variable.reassignable': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_variable_reassignable$206(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_variable_reassignable$206(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_variable_reassignable$206(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.variable.reassignable: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.variable.reassignable: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'function_scoped':
 		case 'declaration.variable.reassignable.function_scoped': {
-			if (!(value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient'))
 				return declaration_variable_reassignable_function_scoped$205(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(
 					declaration_variable_reassignable_function_scoped$205(withoutFlags(value, ['ambient']))
 				);
 			throw new Error(
-				"declaration.variable.reassignable.function_scoped: no seat of statements's seats sets the flags it states"
+				"declaration.variable.reassignable.function_scoped: no seat of statements's seats sets the modifiers it states"
 			);
 		}
 		case 'assignment':
@@ -6781,7 +6805,11 @@ const declaration_member_constructor_private$484_statements$item = (
 			return b.expressionStatement(expression_binary_shift_right_unsigned$407(value));
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return b.expressionStatement(expression_call$425(value));
 			return b.expressionStatement(expression_call$423(value));
 		case 'construct':
@@ -6868,12 +6896,12 @@ const declaration_member_constructor_private$484_statements$item = (
 			return b.expressionStatement(expression_unary_void$268(value));
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return b.expressionStatement(expression_update_decrement$429(value));
 			return b.expressionStatement(expression_update_decrement$428(value));
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return b.expressionStatement(expression_update_increment$429(value));
 			return b.expressionStatement(expression_update_increment$428(value));
 		case 'yield':
@@ -7127,7 +7155,7 @@ const declaration_member_constructor_protected$484_parameters$item = (
 				throw new Error(
 					'portable build: declaration.parameter\'s name "this" builds only in its holder\'s receiver slot'
 				);
-			if ((value.$flags ?? []).includes('optional') && value.name !== undefined)
+			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
 				return declaration_parameter$326(value);
 			return declaration_parameter$325(value);
 		case 'private':
@@ -7136,7 +7164,7 @@ const declaration_member_constructor_protected$484_parameters$item = (
 				throw new Error(
 					'portable build: declaration.parameter.private\'s name "this" builds only in its holder\'s receiver slot'
 				);
-			if ((value.$flags ?? []).includes('optional') && value.name !== undefined)
+			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
 				return declaration_parameter_private$326(value);
 			return declaration_parameter_private$325(value);
 		case 'protected':
@@ -7145,7 +7173,7 @@ const declaration_member_constructor_protected$484_parameters$item = (
 				throw new Error(
 					'portable build: declaration.parameter.protected\'s name "this" builds only in its holder\'s receiver slot'
 				);
-			if ((value.$flags ?? []).includes('optional') && value.name !== undefined)
+			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
 				return declaration_parameter_protected$326(value);
 			return declaration_parameter_protected$325(value);
 		case 'public':
@@ -7154,7 +7182,7 @@ const declaration_member_constructor_protected$484_parameters$item = (
 				throw new Error(
 					'portable build: declaration.parameter.public\'s name "this" builds only in its holder\'s receiver slot'
 				);
-			if ((value.$flags ?? []).includes('optional') && value.name !== undefined)
+			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
 				return declaration_parameter_public$326(value);
 			return declaration_parameter_public$325(value);
 		case 'receiver':
@@ -7633,84 +7661,84 @@ const declaration_member_constructor_protected$484_statements$item = (
 		case 'declaration.function.signature':
 			return unbuilt('declaration.member.constructor.protected.statements', value);
 		case 'declaration.import.alias': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_import_alias$315(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$315(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_import_alias$315(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.import.alias: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'module':
 		case 'declaration.module': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_module$313(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_module$313(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_module$313(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.module: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.module: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'external':
 		case 'declaration.module.external': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_module_external$312(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_module_external$312(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_module_external$312(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.module.external: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.module.external: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'global':
 		case 'declaration.module.global': {
-			if ((value.$flags ?? []).includes('ambient'))
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_module_global$399(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.module.global: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.module.global: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'module_property':
 		case 'declaration.module_property': {
-			if ((value.$flags ?? []).includes('ambient'))
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_module_property$400(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.module_property: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.module_property: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'type.class':
 		case 'declaration.type.class':
 			return unbuilt('declaration.member.constructor.protected.statements', value);
 		case 'enum':
 		case 'declaration.type.enum': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_type_enum$319(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_enum$319(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_type_enum$319(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.type.enum: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.type.enum: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'interface':
 		case 'declaration.type.interface':
 			return unbuilt('declaration.member.constructor.protected.statements', value);
 		case 'type_alias':
 		case 'declaration.type.type_alias': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_type_type_alias$322(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_type_alias$322(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_type_type_alias$322(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.type.type_alias: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.type.type_alias: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'variable':
 		case 'declaration.variable':
 			return declaration_variable$207(value);
 		case 'constant':
 		case 'declaration.variable.constant': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_variable_constant$206(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_variable_constant$206(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_variable_constant$206(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.variable.constant: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.variable.constant: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'reassignable':
 		case 'declaration.variable.reassignable': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_variable_reassignable$206(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_variable_reassignable$206(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_variable_reassignable$206(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.variable.reassignable: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.variable.reassignable: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'function_scoped':
 		case 'declaration.variable.reassignable.function_scoped': {
-			if (!(value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient'))
 				return declaration_variable_reassignable_function_scoped$205(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(
 					declaration_variable_reassignable_function_scoped$205(withoutFlags(value, ['ambient']))
 				);
 			throw new Error(
-				"declaration.variable.reassignable.function_scoped: no seat of statements's seats sets the flags it states"
+				"declaration.variable.reassignable.function_scoped: no seat of statements's seats sets the modifiers it states"
 			);
 		}
 		case 'assignment':
@@ -7841,7 +7869,11 @@ const declaration_member_constructor_protected$484_statements$item = (
 			return b.expressionStatement(expression_binary_shift_right_unsigned$407(value));
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return b.expressionStatement(expression_call$425(value));
 			return b.expressionStatement(expression_call$423(value));
 		case 'construct':
@@ -7928,12 +7960,12 @@ const declaration_member_constructor_protected$484_statements$item = (
 			return b.expressionStatement(expression_unary_void$268(value));
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return b.expressionStatement(expression_update_decrement$429(value));
 			return b.expressionStatement(expression_update_decrement$428(value));
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return b.expressionStatement(expression_update_increment$429(value));
 			return b.expressionStatement(expression_update_increment$428(value));
 		case 'yield':
@@ -8187,7 +8219,7 @@ const declaration_member_constructor_public$484_parameters$item = (
 				throw new Error(
 					'portable build: declaration.parameter\'s name "this" builds only in its holder\'s receiver slot'
 				);
-			if ((value.$flags ?? []).includes('optional') && value.name !== undefined)
+			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
 				return declaration_parameter$326(value);
 			return declaration_parameter$325(value);
 		case 'private':
@@ -8196,7 +8228,7 @@ const declaration_member_constructor_public$484_parameters$item = (
 				throw new Error(
 					'portable build: declaration.parameter.private\'s name "this" builds only in its holder\'s receiver slot'
 				);
-			if ((value.$flags ?? []).includes('optional') && value.name !== undefined)
+			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
 				return declaration_parameter_private$326(value);
 			return declaration_parameter_private$325(value);
 		case 'protected':
@@ -8205,7 +8237,7 @@ const declaration_member_constructor_public$484_parameters$item = (
 				throw new Error(
 					'portable build: declaration.parameter.protected\'s name "this" builds only in its holder\'s receiver slot'
 				);
-			if ((value.$flags ?? []).includes('optional') && value.name !== undefined)
+			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
 				return declaration_parameter_protected$326(value);
 			return declaration_parameter_protected$325(value);
 		case 'public':
@@ -8214,7 +8246,7 @@ const declaration_member_constructor_public$484_parameters$item = (
 				throw new Error(
 					'portable build: declaration.parameter.public\'s name "this" builds only in its holder\'s receiver slot'
 				);
-			if ((value.$flags ?? []).includes('optional') && value.name !== undefined)
+			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
 				return declaration_parameter_public$326(value);
 			return declaration_parameter_public$325(value);
 		case 'receiver':
@@ -8693,84 +8725,84 @@ const declaration_member_constructor_public$484_statements$item = (
 		case 'declaration.function.signature':
 			return unbuilt('declaration.member.constructor.public.statements', value);
 		case 'declaration.import.alias': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_import_alias$315(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$315(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_import_alias$315(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.import.alias: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'module':
 		case 'declaration.module': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_module$313(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_module$313(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_module$313(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.module: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.module: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'external':
 		case 'declaration.module.external': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_module_external$312(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_module_external$312(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_module_external$312(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.module.external: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.module.external: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'global':
 		case 'declaration.module.global': {
-			if ((value.$flags ?? []).includes('ambient'))
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_module_global$399(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.module.global: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.module.global: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'module_property':
 		case 'declaration.module_property': {
-			if ((value.$flags ?? []).includes('ambient'))
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_module_property$400(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.module_property: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.module_property: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'type.class':
 		case 'declaration.type.class':
 			return unbuilt('declaration.member.constructor.public.statements', value);
 		case 'enum':
 		case 'declaration.type.enum': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_type_enum$319(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_enum$319(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_type_enum$319(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.type.enum: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.type.enum: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'interface':
 		case 'declaration.type.interface':
 			return unbuilt('declaration.member.constructor.public.statements', value);
 		case 'type_alias':
 		case 'declaration.type.type_alias': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_type_type_alias$322(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_type_alias$322(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_type_type_alias$322(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.type.type_alias: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.type.type_alias: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'variable':
 		case 'declaration.variable':
 			return declaration_variable$207(value);
 		case 'constant':
 		case 'declaration.variable.constant': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_variable_constant$206(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_variable_constant$206(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_variable_constant$206(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.variable.constant: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.variable.constant: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'reassignable':
 		case 'declaration.variable.reassignable': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_variable_reassignable$206(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_variable_reassignable$206(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_variable_reassignable$206(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.variable.reassignable: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.variable.reassignable: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'function_scoped':
 		case 'declaration.variable.reassignable.function_scoped': {
-			if (!(value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient'))
 				return declaration_variable_reassignable_function_scoped$205(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(
 					declaration_variable_reassignable_function_scoped$205(withoutFlags(value, ['ambient']))
 				);
 			throw new Error(
-				"declaration.variable.reassignable.function_scoped: no seat of statements's seats sets the flags it states"
+				"declaration.variable.reassignable.function_scoped: no seat of statements's seats sets the modifiers it states"
 			);
 		}
 		case 'assignment':
@@ -8901,7 +8933,11 @@ const declaration_member_constructor_public$484_statements$item = (
 			return b.expressionStatement(expression_binary_shift_right_unsigned$407(value));
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return b.expressionStatement(expression_call$425(value));
 			return b.expressionStatement(expression_call$423(value));
 		case 'construct':
@@ -8988,12 +9024,12 @@ const declaration_member_constructor_public$484_statements$item = (
 			return b.expressionStatement(expression_unary_void$268(value));
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return b.expressionStatement(expression_update_decrement$429(value));
 			return b.expressionStatement(expression_update_decrement$428(value));
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return b.expressionStatement(expression_update_increment$429(value));
 			return b.expressionStatement(expression_update_increment$428(value));
 		case 'yield':
@@ -9684,7 +9720,11 @@ const declaration_member_enum_member$321_name = (value: declaration_member_enum_
 			return b.computedPropertyName(expression_binary_shift_right_unsigned$407(value));
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return b.computedPropertyName(expression_call$425(value));
 			return b.computedPropertyName(expression_call$423(value));
 		case 'construct':
@@ -9770,12 +9810,12 @@ const declaration_member_enum_member$321_name = (value: declaration_member_enum_
 			return b.computedPropertyName(expression_unary_void$268(value));
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return b.computedPropertyName(expression_update_decrement$429(value));
 			return b.computedPropertyName(expression_update_decrement$428(value));
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return b.computedPropertyName(expression_update_increment$429(value));
 			return b.computedPropertyName(expression_update_increment$428(value));
 		case 'yield':
@@ -10323,7 +10363,11 @@ const declaration_member_enum_member$321_value = (value: declaration_member_enum
 			return expression_binary_shift_right_unsigned$407(value);
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return expression_call$425(value);
 			return expression_call$423(value);
 		case 'construct':
@@ -10409,12 +10453,12 @@ const declaration_member_enum_member$321_value = (value: declaration_member_enum
 			return expression_unary_void$268(value);
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_decrement$429(value);
 			return expression_update_decrement$428(value);
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_increment$429(value);
 			return expression_update_increment$428(value);
 		case 'yield':
@@ -10972,7 +11016,11 @@ const declaration_member_enum_member$376_name = (value: declaration_member_enum_
 			return b.computedPropertyName(expression_binary_shift_right_unsigned$407(value));
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return b.computedPropertyName(expression_call$425(value));
 			return b.computedPropertyName(expression_call$423(value));
 		case 'construct':
@@ -11058,12 +11106,12 @@ const declaration_member_enum_member$376_name = (value: declaration_member_enum_
 			return b.computedPropertyName(expression_unary_void$268(value));
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return b.computedPropertyName(expression_update_decrement$429(value));
 			return b.computedPropertyName(expression_update_decrement$428(value));
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return b.computedPropertyName(expression_update_increment$429(value));
 			return b.computedPropertyName(expression_update_increment$428(value));
 		case 'yield':
@@ -11184,7 +11232,7 @@ const declaration_member_signature_construct$364_parameters$item = (
 				throw new Error(
 					'portable build: declaration.parameter\'s name "this" builds only in its holder\'s receiver slot'
 				);
-			if ((value.$flags ?? []).includes('optional') && value.name !== undefined)
+			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
 				return declaration_parameter$326(value);
 			return declaration_parameter$325(value);
 		case 'private':
@@ -11193,7 +11241,7 @@ const declaration_member_signature_construct$364_parameters$item = (
 				throw new Error(
 					'portable build: declaration.parameter.private\'s name "this" builds only in its holder\'s receiver slot'
 				);
-			if ((value.$flags ?? []).includes('optional') && value.name !== undefined)
+			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
 				return declaration_parameter_private$326(value);
 			return declaration_parameter_private$325(value);
 		case 'protected':
@@ -11202,7 +11250,7 @@ const declaration_member_signature_construct$364_parameters$item = (
 				throw new Error(
 					'portable build: declaration.parameter.protected\'s name "this" builds only in its holder\'s receiver slot'
 				);
-			if ((value.$flags ?? []).includes('optional') && value.name !== undefined)
+			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
 				return declaration_parameter_protected$326(value);
 			return declaration_parameter_protected$325(value);
 		case 'public':
@@ -11211,7 +11259,7 @@ const declaration_member_signature_construct$364_parameters$item = (
 				throw new Error(
 					'portable build: declaration.parameter.public\'s name "this" builds only in its holder\'s receiver slot'
 				);
-			if ((value.$flags ?? []).includes('optional') && value.name !== undefined)
+			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
 				return declaration_parameter_public$326(value);
 			return declaration_parameter_public$325(value);
 		case 'receiver':
@@ -12014,84 +12062,84 @@ const declaration_member_static_block$287_statements$item = (
 		case 'declaration.function.signature':
 			return unbuilt('declaration.member.static_block.statements', value);
 		case 'declaration.import.alias': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_import_alias$315(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$315(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_import_alias$315(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.import.alias: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'module':
 		case 'declaration.module': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_module$313(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_module$313(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_module$313(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.module: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.module: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'external':
 		case 'declaration.module.external': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_module_external$312(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_module_external$312(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_module_external$312(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.module.external: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.module.external: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'global':
 		case 'declaration.module.global': {
-			if ((value.$flags ?? []).includes('ambient'))
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_module_global$399(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.module.global: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.module.global: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'module_property':
 		case 'declaration.module_property': {
-			if ((value.$flags ?? []).includes('ambient'))
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_module_property$400(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.module_property: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.module_property: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'type.class':
 		case 'declaration.type.class':
 			return unbuilt('declaration.member.static_block.statements', value);
 		case 'enum':
 		case 'declaration.type.enum': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_type_enum$319(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_enum$319(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_type_enum$319(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.type.enum: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.type.enum: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'interface':
 		case 'declaration.type.interface':
 			return unbuilt('declaration.member.static_block.statements', value);
 		case 'type_alias':
 		case 'declaration.type.type_alias': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_type_type_alias$322(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_type_alias$322(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_type_type_alias$322(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.type.type_alias: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.type.type_alias: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'variable':
 		case 'declaration.variable':
 			return declaration_variable$207(value);
 		case 'constant':
 		case 'declaration.variable.constant': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_variable_constant$206(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_variable_constant$206(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_variable_constant$206(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.variable.constant: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.variable.constant: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'reassignable':
 		case 'declaration.variable.reassignable': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_variable_reassignable$206(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_variable_reassignable$206(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_variable_reassignable$206(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.variable.reassignable: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.variable.reassignable: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'function_scoped':
 		case 'declaration.variable.reassignable.function_scoped': {
-			if (!(value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient'))
 				return declaration_variable_reassignable_function_scoped$205(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(
 					declaration_variable_reassignable_function_scoped$205(withoutFlags(value, ['ambient']))
 				);
 			throw new Error(
-				"declaration.variable.reassignable.function_scoped: no seat of statements's seats sets the flags it states"
+				"declaration.variable.reassignable.function_scoped: no seat of statements's seats sets the modifiers it states"
 			);
 		}
 		case 'assignment':
@@ -12222,7 +12270,11 @@ const declaration_member_static_block$287_statements$item = (
 			return b.expressionStatement(expression_binary_shift_right_unsigned$407(value));
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return b.expressionStatement(expression_call$425(value));
 			return b.expressionStatement(expression_call$423(value));
 		case 'construct':
@@ -12309,12 +12361,12 @@ const declaration_member_static_block$287_statements$item = (
 			return b.expressionStatement(expression_unary_void$268(value));
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return b.expressionStatement(expression_update_decrement$429(value));
 			return b.expressionStatement(expression_update_decrement$428(value));
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return b.expressionStatement(expression_update_increment$429(value));
 			return b.expressionStatement(expression_update_increment$428(value));
 		case 'yield':
@@ -13038,84 +13090,84 @@ const declaration_module$313_statements$item = (value: declaration_module$313_st
 		case 'declaration.function.signature':
 			return unbuilt('declaration.module.statements', value);
 		case 'declaration.import.alias': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_import_alias$315(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$315(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_import_alias$315(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.import.alias: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'module':
 		case 'declaration.module': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_module$313(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_module$313(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_module$313(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.module: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.module: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'external':
 		case 'declaration.module.external': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_module_external$312(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_module_external$312(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_module_external$312(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.module.external: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.module.external: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'global':
 		case 'declaration.module.global': {
-			if ((value.$flags ?? []).includes('ambient'))
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_module_global$399(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.module.global: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.module.global: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'module_property':
 		case 'declaration.module_property': {
-			if ((value.$flags ?? []).includes('ambient'))
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_module_property$400(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.module_property: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.module_property: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'type.class':
 		case 'declaration.type.class':
 			return unbuilt('declaration.module.statements', value);
 		case 'enum':
 		case 'declaration.type.enum': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_type_enum$319(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_enum$319(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_type_enum$319(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.type.enum: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.type.enum: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'interface':
 		case 'declaration.type.interface':
 			return unbuilt('declaration.module.statements', value);
 		case 'type_alias':
 		case 'declaration.type.type_alias': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_type_type_alias$322(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_type_alias$322(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_type_type_alias$322(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.type.type_alias: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.type.type_alias: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'variable':
 		case 'declaration.variable':
 			return declaration_variable$207(value);
 		case 'constant':
 		case 'declaration.variable.constant': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_variable_constant$206(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_variable_constant$206(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_variable_constant$206(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.variable.constant: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.variable.constant: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'reassignable':
 		case 'declaration.variable.reassignable': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_variable_reassignable$206(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_variable_reassignable$206(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_variable_reassignable$206(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.variable.reassignable: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.variable.reassignable: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'function_scoped':
 		case 'declaration.variable.reassignable.function_scoped': {
-			if (!(value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient'))
 				return declaration_variable_reassignable_function_scoped$205(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(
 					declaration_variable_reassignable_function_scoped$205(withoutFlags(value, ['ambient']))
 				);
 			throw new Error(
-				"declaration.variable.reassignable.function_scoped: no seat of statements's seats sets the flags it states"
+				"declaration.variable.reassignable.function_scoped: no seat of statements's seats sets the modifiers it states"
 			);
 		}
 		case 'assignment':
@@ -13246,7 +13298,11 @@ const declaration_module$313_statements$item = (value: declaration_module$313_st
 			return b.expressionStatement(expression_binary_shift_right_unsigned$407(value));
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return b.expressionStatement(expression_call$425(value));
 			return b.expressionStatement(expression_call$423(value));
 		case 'construct':
@@ -13333,12 +13389,12 @@ const declaration_module$313_statements$item = (value: declaration_module$313_st
 			return b.expressionStatement(expression_unary_void$268(value));
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return b.expressionStatement(expression_update_decrement$429(value));
 			return b.expressionStatement(expression_update_decrement$428(value));
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return b.expressionStatement(expression_update_increment$429(value));
 			return b.expressionStatement(expression_update_increment$428(value));
 		case 'yield':
@@ -14064,84 +14120,84 @@ const declaration_module_external$312_statements$item = (
 		case 'declaration.function.signature':
 			return unbuilt('declaration.module.external.statements', value);
 		case 'declaration.import.alias': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_import_alias$315(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$315(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_import_alias$315(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.import.alias: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'module':
 		case 'declaration.module': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_module$313(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_module$313(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_module$313(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.module: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.module: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'external':
 		case 'declaration.module.external': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_module_external$312(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_module_external$312(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_module_external$312(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.module.external: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.module.external: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'global':
 		case 'declaration.module.global': {
-			if ((value.$flags ?? []).includes('ambient'))
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_module_global$399(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.module.global: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.module.global: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'module_property':
 		case 'declaration.module_property': {
-			if ((value.$flags ?? []).includes('ambient'))
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_module_property$400(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.module_property: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.module_property: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'type.class':
 		case 'declaration.type.class':
 			return unbuilt('declaration.module.external.statements', value);
 		case 'enum':
 		case 'declaration.type.enum': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_type_enum$319(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_enum$319(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_type_enum$319(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.type.enum: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.type.enum: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'interface':
 		case 'declaration.type.interface':
 			return unbuilt('declaration.module.external.statements', value);
 		case 'type_alias':
 		case 'declaration.type.type_alias': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_type_type_alias$322(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_type_alias$322(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_type_type_alias$322(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.type.type_alias: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.type.type_alias: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'variable':
 		case 'declaration.variable':
 			return declaration_variable$207(value);
 		case 'constant':
 		case 'declaration.variable.constant': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_variable_constant$206(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_variable_constant$206(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_variable_constant$206(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.variable.constant: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.variable.constant: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'reassignable':
 		case 'declaration.variable.reassignable': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_variable_reassignable$206(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_variable_reassignable$206(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_variable_reassignable$206(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.variable.reassignable: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.variable.reassignable: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'function_scoped':
 		case 'declaration.variable.reassignable.function_scoped': {
-			if (!(value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient'))
 				return declaration_variable_reassignable_function_scoped$205(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(
 					declaration_variable_reassignable_function_scoped$205(withoutFlags(value, ['ambient']))
 				);
 			throw new Error(
-				"declaration.variable.reassignable.function_scoped: no seat of statements's seats sets the flags it states"
+				"declaration.variable.reassignable.function_scoped: no seat of statements's seats sets the modifiers it states"
 			);
 		}
 		case 'assignment':
@@ -14272,7 +14328,11 @@ const declaration_module_external$312_statements$item = (
 			return b.expressionStatement(expression_binary_shift_right_unsigned$407(value));
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return b.expressionStatement(expression_call$425(value));
 			return b.expressionStatement(expression_call$423(value));
 		case 'construct':
@@ -14359,12 +14419,12 @@ const declaration_module_external$312_statements$item = (
 			return b.expressionStatement(expression_unary_void$268(value));
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return b.expressionStatement(expression_update_decrement$429(value));
 			return b.expressionStatement(expression_update_decrement$428(value));
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return b.expressionStatement(expression_update_increment$429(value));
 			return b.expressionStatement(expression_update_increment$428(value));
 		case 'yield':
@@ -15046,84 +15106,84 @@ const declaration_module_global$399_statements$item = (value: declaration_module
 		case 'declaration.function.signature':
 			return unbuilt('declaration.module.global.statements', value);
 		case 'declaration.import.alias': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_import_alias$315(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$315(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_import_alias$315(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.import.alias: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'module':
 		case 'declaration.module': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_module$313(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_module$313(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_module$313(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.module: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.module: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'external':
 		case 'declaration.module.external': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_module_external$312(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_module_external$312(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_module_external$312(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.module.external: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.module.external: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'global':
 		case 'declaration.module.global': {
-			if ((value.$flags ?? []).includes('ambient'))
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_module_global$399(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.module.global: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.module.global: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'module_property':
 		case 'declaration.module_property': {
-			if ((value.$flags ?? []).includes('ambient'))
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_module_property$400(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.module_property: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.module_property: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'type.class':
 		case 'declaration.type.class':
 			return unbuilt('declaration.module.global.statements', value);
 		case 'enum':
 		case 'declaration.type.enum': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_type_enum$319(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_enum$319(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_type_enum$319(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.type.enum: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.type.enum: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'interface':
 		case 'declaration.type.interface':
 			return unbuilt('declaration.module.global.statements', value);
 		case 'type_alias':
 		case 'declaration.type.type_alias': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_type_type_alias$322(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_type_alias$322(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_type_type_alias$322(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.type.type_alias: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.type.type_alias: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'variable':
 		case 'declaration.variable':
 			return declaration_variable$207(value);
 		case 'constant':
 		case 'declaration.variable.constant': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_variable_constant$206(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_variable_constant$206(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_variable_constant$206(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.variable.constant: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.variable.constant: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'reassignable':
 		case 'declaration.variable.reassignable': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_variable_reassignable$206(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_variable_reassignable$206(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_variable_reassignable$206(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.variable.reassignable: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.variable.reassignable: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'function_scoped':
 		case 'declaration.variable.reassignable.function_scoped': {
-			if (!(value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient'))
 				return declaration_variable_reassignable_function_scoped$205(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(
 					declaration_variable_reassignable_function_scoped$205(withoutFlags(value, ['ambient']))
 				);
 			throw new Error(
-				"declaration.variable.reassignable.function_scoped: no seat of statements's seats sets the flags it states"
+				"declaration.variable.reassignable.function_scoped: no seat of statements's seats sets the modifiers it states"
 			);
 		}
 		case 'assignment':
@@ -15254,7 +15314,11 @@ const declaration_module_global$399_statements$item = (value: declaration_module
 			return b.expressionStatement(expression_binary_shift_right_unsigned$407(value));
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return b.expressionStatement(expression_call$425(value));
 			return b.expressionStatement(expression_call$423(value));
 		case 'construct':
@@ -15341,12 +15405,12 @@ const declaration_module_global$399_statements$item = (value: declaration_module
 			return b.expressionStatement(expression_unary_void$268(value));
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return b.expressionStatement(expression_update_decrement$429(value));
 			return b.expressionStatement(expression_update_decrement$428(value));
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return b.expressionStatement(expression_update_increment$429(value));
 			return b.expressionStatement(expression_update_increment$428(value));
 		case 'yield':
@@ -16372,7 +16436,11 @@ const declaration_parameter$325_default = (value: declaration_parameter$325_defa
 			return expression_binary_shift_right_unsigned$407(value);
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return expression_call$425(value);
 			return expression_call$423(value);
 		case 'construct':
@@ -16458,12 +16526,12 @@ const declaration_parameter$325_default = (value: declaration_parameter$325_defa
 			return expression_unary_void$268(value);
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_decrement$429(value);
 			return expression_update_decrement$428(value);
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_increment$429(value);
 			return expression_update_increment$428(value);
 		case 'yield':
@@ -17401,7 +17469,11 @@ const declaration_parameter$326_default = (value: declaration_parameter$326_defa
 			return expression_binary_shift_right_unsigned$407(value);
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return expression_call$425(value);
 			return expression_call$423(value);
 		case 'construct':
@@ -17487,12 +17559,12 @@ const declaration_parameter$326_default = (value: declaration_parameter$326_defa
 			return expression_unary_void$268(value);
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_decrement$429(value);
 			return expression_update_decrement$428(value);
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_increment$429(value);
 			return expression_update_increment$428(value);
 		case 'yield':
@@ -18435,7 +18507,11 @@ const declaration_parameter_private$325_default = (value: declaration_parameter_
 			return expression_binary_shift_right_unsigned$407(value);
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return expression_call$425(value);
 			return expression_call$423(value);
 		case 'construct':
@@ -18521,12 +18597,12 @@ const declaration_parameter_private$325_default = (value: declaration_parameter_
 			return expression_unary_void$268(value);
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_decrement$429(value);
 			return expression_update_decrement$428(value);
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_increment$429(value);
 			return expression_update_increment$428(value);
 		case 'yield':
@@ -19464,7 +19540,11 @@ const declaration_parameter_private$326_default = (value: declaration_parameter_
 			return expression_binary_shift_right_unsigned$407(value);
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return expression_call$425(value);
 			return expression_call$423(value);
 		case 'construct':
@@ -19550,12 +19630,12 @@ const declaration_parameter_private$326_default = (value: declaration_parameter_
 			return expression_unary_void$268(value);
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_decrement$429(value);
 			return expression_update_decrement$428(value);
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_increment$429(value);
 			return expression_update_increment$428(value);
 		case 'yield':
@@ -20498,7 +20578,11 @@ const declaration_parameter_protected$325_default = (value: declaration_paramete
 			return expression_binary_shift_right_unsigned$407(value);
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return expression_call$425(value);
 			return expression_call$423(value);
 		case 'construct':
@@ -20584,12 +20668,12 @@ const declaration_parameter_protected$325_default = (value: declaration_paramete
 			return expression_unary_void$268(value);
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_decrement$429(value);
 			return expression_update_decrement$428(value);
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_increment$429(value);
 			return expression_update_increment$428(value);
 		case 'yield':
@@ -21527,7 +21611,11 @@ const declaration_parameter_protected$326_default = (value: declaration_paramete
 			return expression_binary_shift_right_unsigned$407(value);
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return expression_call$425(value);
 			return expression_call$423(value);
 		case 'construct':
@@ -21613,12 +21701,12 @@ const declaration_parameter_protected$326_default = (value: declaration_paramete
 			return expression_unary_void$268(value);
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_decrement$429(value);
 			return expression_update_decrement$428(value);
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_increment$429(value);
 			return expression_update_increment$428(value);
 		case 'yield':
@@ -22561,7 +22649,11 @@ const declaration_parameter_public$325_default = (value: declaration_parameter_p
 			return expression_binary_shift_right_unsigned$407(value);
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return expression_call$425(value);
 			return expression_call$423(value);
 		case 'construct':
@@ -22647,12 +22739,12 @@ const declaration_parameter_public$325_default = (value: declaration_parameter_p
 			return expression_unary_void$268(value);
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_decrement$429(value);
 			return expression_update_decrement$428(value);
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_increment$429(value);
 			return expression_update_increment$428(value);
 		case 'yield':
@@ -23590,7 +23682,11 @@ const declaration_parameter_public$326_default = (value: declaration_parameter_p
 			return expression_binary_shift_right_unsigned$407(value);
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return expression_call$425(value);
 			return expression_call$423(value);
 		case 'construct':
@@ -23676,12 +23772,12 @@ const declaration_parameter_public$326_default = (value: declaration_parameter_p
 			return expression_unary_void$268(value);
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_decrement$429(value);
 			return expression_update_decrement$428(value);
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_increment$429(value);
 			return expression_update_increment$428(value);
 		case 'yield':
@@ -24624,7 +24720,11 @@ const declaration_parameter_receiver$488_default = (value: declaration_parameter
 			return expression_binary_shift_right_unsigned$407(value);
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return expression_call$425(value);
 			return expression_call$423(value);
 		case 'construct':
@@ -24710,12 +24810,12 @@ const declaration_parameter_receiver$488_default = (value: declaration_parameter
 			return expression_unary_void$268(value);
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_decrement$429(value);
 			return expression_update_decrement$428(value);
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_increment$429(value);
 			return expression_update_increment$428(value);
 		case 'yield':
@@ -26150,7 +26250,7 @@ const declaration_variable$207_declarators = (value: declaration_variable$207_de
 		case 'variable':
 		case 'declaration.variable':
 			if (
-				(value.$flags ?? []).includes('definite') &&
+				(value.$modifiers ?? []).includes('definite') &&
 				value.name !== undefined &&
 				value.type !== undefined &&
 				value.declarators === undefined &&
@@ -26988,7 +27088,11 @@ const declaration_variable$440_value = (value: declaration_variable$440_value$It
 			return expression_binary_shift_right_unsigned$407(value);
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return expression_call$425(value);
 			return expression_call$423(value);
 		case 'construct':
@@ -27074,12 +27178,12 @@ const declaration_variable$440_value = (value: declaration_variable$440_value$It
 			return expression_unary_void$268(value);
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_decrement$429(value);
 			return expression_update_decrement$428(value);
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_increment$429(value);
 			return expression_update_increment$428(value);
 		case 'yield':
@@ -27549,7 +27653,7 @@ const declaration_variable$449_declarators = (value: declaration_variable$449_de
 		case 'variable':
 		case 'declaration.variable':
 			if (
-				(value.$flags ?? []).includes('definite') &&
+				(value.$modifiers ?? []).includes('definite') &&
 				value.name !== undefined &&
 				value.type !== undefined &&
 				value.declarators === undefined &&
@@ -27586,7 +27690,7 @@ const declaration_variable_constant$206_declarators = (value: declaration_variab
 		case 'variable':
 		case 'declaration.variable':
 			if (
-				(value.$flags ?? []).includes('definite') &&
+				(value.$modifiers ?? []).includes('definite') &&
 				value.name !== undefined &&
 				value.type !== undefined &&
 				value.declarators === undefined &&
@@ -27660,7 +27764,7 @@ const declaration_variable_constant$447_declarators = (value: declaration_variab
 		case 'variable':
 		case 'declaration.variable':
 			if (
-				(value.$flags ?? []).includes('definite') &&
+				(value.$modifiers ?? []).includes('definite') &&
 				value.name !== undefined &&
 				value.type !== undefined &&
 				value.declarators === undefined &&
@@ -28500,7 +28604,11 @@ const declaration_variable_pattern$440_value = (value: declaration_variable_patt
 			return expression_binary_shift_right_unsigned$407(value);
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return expression_call$425(value);
 			return expression_call$423(value);
 		case 'construct':
@@ -28586,12 +28694,12 @@ const declaration_variable_pattern$440_value = (value: declaration_variable_patt
 			return expression_unary_void$268(value);
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_decrement$429(value);
 			return expression_update_decrement$428(value);
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_increment$429(value);
 			return expression_update_increment$428(value);
 		case 'yield':
@@ -28700,7 +28808,7 @@ const declaration_variable_reassignable$206_declarators = (
 		case 'variable':
 		case 'declaration.variable':
 			if (
-				(value.$flags ?? []).includes('definite') &&
+				(value.$modifiers ?? []).includes('definite') &&
 				value.name !== undefined &&
 				value.type !== undefined &&
 				value.declarators === undefined &&
@@ -28784,7 +28892,7 @@ const declaration_variable_reassignable$447_declarators = (
 		case 'variable':
 		case 'declaration.variable':
 			if (
-				(value.$flags ?? []).includes('definite') &&
+				(value.$modifiers ?? []).includes('definite') &&
 				value.name !== undefined &&
 				value.type !== undefined &&
 				value.declarators === undefined &&
@@ -28826,7 +28934,7 @@ const declaration_variable_reassignable_function_scoped$205_declarators = (
 		case 'variable':
 		case 'declaration.variable':
 			if (
-				(value.$flags ?? []).includes('definite') &&
+				(value.$modifiers ?? []).includes('definite') &&
 				value.name !== undefined &&
 				value.type !== undefined &&
 				value.declarators === undefined &&
@@ -28910,7 +29018,7 @@ const declaration_variable_reassignable_function_scoped$448_declarators = (
 		case 'variable':
 		case 'declaration.variable':
 			if (
-				(value.$flags ?? []).includes('definite') &&
+				(value.$modifiers ?? []).includes('definite') &&
 				value.name !== undefined &&
 				value.type !== undefined &&
 				value.declarators === undefined &&
@@ -29391,7 +29499,11 @@ const element_spread$265_expression = (value: element_spread$265_expression$Item
 			return expression_binary_shift_right_unsigned$407(value);
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return expression_call$425(value);
 			return expression_call$423(value);
 		case 'construct':
@@ -29477,12 +29589,12 @@ const element_spread$265_expression = (value: element_spread$265_expression$Item
 			return expression_unary_void$268(value);
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_decrement$429(value);
 			return expression_update_decrement$428(value);
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_increment$429(value);
 			return expression_update_increment$428(value);
 		case 'yield':
@@ -31056,7 +31168,11 @@ const expression_assignment$260_right = (value: expression_assignment$260_right$
 			return expression_binary_shift_right_unsigned$407(value);
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return expression_call$425(value);
 			return expression_call$423(value);
 		case 'construct':
@@ -31142,12 +31258,12 @@ const expression_assignment$260_right = (value: expression_assignment$260_right$
 			return expression_unary_void$268(value);
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_decrement$429(value);
 			return expression_update_decrement$428(value);
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_increment$429(value);
 			return expression_update_increment$428(value);
 		case 'yield':
@@ -31754,7 +31870,11 @@ const expression_assignment_compound_add$262_right = (value: expression_assignme
 			return expression_binary_shift_right_unsigned$407(value);
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return expression_call$425(value);
 			return expression_call$423(value);
 		case 'construct':
@@ -31840,12 +31960,12 @@ const expression_assignment_compound_add$262_right = (value: expression_assignme
 			return expression_unary_void$268(value);
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_decrement$429(value);
 			return expression_update_decrement$428(value);
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_increment$429(value);
 			return expression_update_increment$428(value);
 		case 'yield':
@@ -32452,7 +32572,11 @@ const expression_assignment_compound_and$262_right = (value: expression_assignme
 			return expression_binary_shift_right_unsigned$407(value);
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return expression_call$425(value);
 			return expression_call$423(value);
 		case 'construct':
@@ -32538,12 +32662,12 @@ const expression_assignment_compound_and$262_right = (value: expression_assignme
 			return expression_unary_void$268(value);
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_decrement$429(value);
 			return expression_update_decrement$428(value);
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_increment$429(value);
 			return expression_update_increment$428(value);
 		case 'yield':
@@ -33157,7 +33281,11 @@ const expression_assignment_compound_bitwise_and$262_right = (
 			return expression_binary_shift_right_unsigned$407(value);
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return expression_call$425(value);
 			return expression_call$423(value);
 		case 'construct':
@@ -33243,12 +33371,12 @@ const expression_assignment_compound_bitwise_and$262_right = (
 			return expression_unary_void$268(value);
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_decrement$429(value);
 			return expression_update_decrement$428(value);
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_increment$429(value);
 			return expression_update_increment$428(value);
 		case 'yield':
@@ -33862,7 +33990,11 @@ const expression_assignment_compound_bitwise_or$262_right = (
 			return expression_binary_shift_right_unsigned$407(value);
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return expression_call$425(value);
 			return expression_call$423(value);
 		case 'construct':
@@ -33948,12 +34080,12 @@ const expression_assignment_compound_bitwise_or$262_right = (
 			return expression_unary_void$268(value);
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_decrement$429(value);
 			return expression_update_decrement$428(value);
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_increment$429(value);
 			return expression_update_increment$428(value);
 		case 'yield':
@@ -34567,7 +34699,11 @@ const expression_assignment_compound_bitwise_xor$262_right = (
 			return expression_binary_shift_right_unsigned$407(value);
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return expression_call$425(value);
 			return expression_call$423(value);
 		case 'construct':
@@ -34653,12 +34789,12 @@ const expression_assignment_compound_bitwise_xor$262_right = (
 			return expression_unary_void$268(value);
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_decrement$429(value);
 			return expression_update_decrement$428(value);
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_increment$429(value);
 			return expression_update_increment$428(value);
 		case 'yield':
@@ -35272,7 +35408,11 @@ const expression_assignment_compound_coalesce$262_right = (
 			return expression_binary_shift_right_unsigned$407(value);
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return expression_call$425(value);
 			return expression_call$423(value);
 		case 'construct':
@@ -35358,12 +35498,12 @@ const expression_assignment_compound_coalesce$262_right = (
 			return expression_unary_void$268(value);
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_decrement$429(value);
 			return expression_update_decrement$428(value);
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_increment$429(value);
 			return expression_update_increment$428(value);
 		case 'yield':
@@ -35972,7 +36112,11 @@ const expression_assignment_compound_divide$262_right = (
 			return expression_binary_shift_right_unsigned$407(value);
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return expression_call$425(value);
 			return expression_call$423(value);
 		case 'construct':
@@ -36058,12 +36202,12 @@ const expression_assignment_compound_divide$262_right = (
 			return expression_unary_void$268(value);
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_decrement$429(value);
 			return expression_update_decrement$428(value);
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_increment$429(value);
 			return expression_update_increment$428(value);
 		case 'yield':
@@ -36677,7 +36821,11 @@ const expression_assignment_compound_exponent$262_right = (
 			return expression_binary_shift_right_unsigned$407(value);
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return expression_call$425(value);
 			return expression_call$423(value);
 		case 'construct':
@@ -36763,12 +36911,12 @@ const expression_assignment_compound_exponent$262_right = (
 			return expression_unary_void$268(value);
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_decrement$429(value);
 			return expression_update_decrement$428(value);
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_increment$429(value);
 			return expression_update_increment$428(value);
 		case 'yield':
@@ -37377,7 +37525,11 @@ const expression_assignment_compound_modulo$262_right = (
 			return expression_binary_shift_right_unsigned$407(value);
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return expression_call$425(value);
 			return expression_call$423(value);
 		case 'construct':
@@ -37463,12 +37615,12 @@ const expression_assignment_compound_modulo$262_right = (
 			return expression_unary_void$268(value);
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_decrement$429(value);
 			return expression_update_decrement$428(value);
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_increment$429(value);
 			return expression_update_increment$428(value);
 		case 'yield':
@@ -38082,7 +38234,11 @@ const expression_assignment_compound_multiply$262_right = (
 			return expression_binary_shift_right_unsigned$407(value);
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return expression_call$425(value);
 			return expression_call$423(value);
 		case 'construct':
@@ -38168,12 +38324,12 @@ const expression_assignment_compound_multiply$262_right = (
 			return expression_unary_void$268(value);
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_decrement$429(value);
 			return expression_update_decrement$428(value);
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_increment$429(value);
 			return expression_update_increment$428(value);
 		case 'yield':
@@ -38780,7 +38936,11 @@ const expression_assignment_compound_or$262_right = (value: expression_assignmen
 			return expression_binary_shift_right_unsigned$407(value);
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return expression_call$425(value);
 			return expression_call$423(value);
 		case 'construct':
@@ -38866,12 +39026,12 @@ const expression_assignment_compound_or$262_right = (value: expression_assignmen
 			return expression_unary_void$268(value);
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_decrement$429(value);
 			return expression_update_decrement$428(value);
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_increment$429(value);
 			return expression_update_increment$428(value);
 		case 'yield':
@@ -39485,7 +39645,11 @@ const expression_assignment_compound_shift_left$262_right = (
 			return expression_binary_shift_right_unsigned$407(value);
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return expression_call$425(value);
 			return expression_call$423(value);
 		case 'construct':
@@ -39571,12 +39735,12 @@ const expression_assignment_compound_shift_left$262_right = (
 			return expression_unary_void$268(value);
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_decrement$429(value);
 			return expression_update_decrement$428(value);
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_increment$429(value);
 			return expression_update_increment$428(value);
 		case 'yield':
@@ -40190,7 +40354,11 @@ const expression_assignment_compound_shift_right$262_right = (
 			return expression_binary_shift_right_unsigned$407(value);
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return expression_call$425(value);
 			return expression_call$423(value);
 		case 'construct':
@@ -40276,12 +40444,12 @@ const expression_assignment_compound_shift_right$262_right = (
 			return expression_unary_void$268(value);
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_decrement$429(value);
 			return expression_update_decrement$428(value);
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_increment$429(value);
 			return expression_update_increment$428(value);
 		case 'yield':
@@ -40895,7 +41063,11 @@ const expression_assignment_compound_shift_right_unsigned$262_right = (
 			return expression_binary_shift_right_unsigned$407(value);
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return expression_call$425(value);
 			return expression_call$423(value);
 		case 'construct':
@@ -40981,12 +41153,12 @@ const expression_assignment_compound_shift_right_unsigned$262_right = (
 			return expression_unary_void$268(value);
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_decrement$429(value);
 			return expression_update_decrement$428(value);
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_increment$429(value);
 			return expression_update_increment$428(value);
 		case 'yield':
@@ -41600,7 +41772,11 @@ const expression_assignment_compound_subtract$262_right = (
 			return expression_binary_shift_right_unsigned$407(value);
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return expression_call$425(value);
 			return expression_call$423(value);
 		case 'construct':
@@ -41686,12 +41862,12 @@ const expression_assignment_compound_subtract$262_right = (
 			return expression_unary_void$268(value);
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_decrement$429(value);
 			return expression_update_decrement$428(value);
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_increment$429(value);
 			return expression_update_increment$428(value);
 		case 'yield':
@@ -42239,7 +42415,11 @@ const expression_await$256_expression = (value: expression_await$256_expression$
 			return expression_binary_shift_right_unsigned$407(value);
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return expression_call$425(value);
 			return expression_call$423(value);
 		case 'construct':
@@ -42325,12 +42505,12 @@ const expression_await$256_expression = (value: expression_await$256_expression$
 			return expression_unary_void$268(value);
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_decrement$429(value);
 			return expression_update_decrement$428(value);
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_increment$429(value);
 			return expression_update_increment$428(value);
 		case 'yield':
@@ -42878,7 +43058,11 @@ const expression_binary_arithmetic_add$407_left = (value: expression_binary_arit
 			return expression_binary_shift_right_unsigned$407(value);
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return expression_call$425(value);
 			return expression_call$423(value);
 		case 'construct':
@@ -42964,12 +43148,12 @@ const expression_binary_arithmetic_add$407_left = (value: expression_binary_arit
 			return expression_unary_void$268(value);
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_decrement$429(value);
 			return expression_update_decrement$428(value);
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_increment$429(value);
 			return expression_update_increment$428(value);
 		case 'yield':
@@ -43517,7 +43701,11 @@ const expression_binary_arithmetic_add$407_right = (value: expression_binary_ari
 			return expression_binary_shift_right_unsigned$407(value);
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return expression_call$425(value);
 			return expression_call$423(value);
 		case 'construct':
@@ -43603,12 +43791,12 @@ const expression_binary_arithmetic_add$407_right = (value: expression_binary_ari
 			return expression_unary_void$268(value);
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_decrement$429(value);
 			return expression_update_decrement$428(value);
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_increment$429(value);
 			return expression_update_increment$428(value);
 		case 'yield':
@@ -44156,7 +44344,11 @@ const expression_binary_arithmetic_divide$407_left = (value: expression_binary_a
 			return expression_binary_shift_right_unsigned$407(value);
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return expression_call$425(value);
 			return expression_call$423(value);
 		case 'construct':
@@ -44242,12 +44434,12 @@ const expression_binary_arithmetic_divide$407_left = (value: expression_binary_a
 			return expression_unary_void$268(value);
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_decrement$429(value);
 			return expression_update_decrement$428(value);
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_increment$429(value);
 			return expression_update_increment$428(value);
 		case 'yield':
@@ -44795,7 +44987,11 @@ const expression_binary_arithmetic_divide$407_right = (value: expression_binary_
 			return expression_binary_shift_right_unsigned$407(value);
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return expression_call$425(value);
 			return expression_call$423(value);
 		case 'construct':
@@ -44881,12 +45077,12 @@ const expression_binary_arithmetic_divide$407_right = (value: expression_binary_
 			return expression_unary_void$268(value);
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_decrement$429(value);
 			return expression_update_decrement$428(value);
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_increment$429(value);
 			return expression_update_increment$428(value);
 		case 'yield':
@@ -45434,7 +45630,11 @@ const expression_binary_arithmetic_exponent$407_left = (value: expression_binary
 			return expression_binary_shift_right_unsigned$407(value);
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return expression_call$425(value);
 			return expression_call$423(value);
 		case 'construct':
@@ -45520,12 +45720,12 @@ const expression_binary_arithmetic_exponent$407_left = (value: expression_binary
 			return expression_unary_void$268(value);
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_decrement$429(value);
 			return expression_update_decrement$428(value);
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_increment$429(value);
 			return expression_update_increment$428(value);
 		case 'yield':
@@ -46075,7 +46275,11 @@ const expression_binary_arithmetic_exponent$407_right = (
 			return expression_binary_shift_right_unsigned$407(value);
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return expression_call$425(value);
 			return expression_call$423(value);
 		case 'construct':
@@ -46161,12 +46365,12 @@ const expression_binary_arithmetic_exponent$407_right = (
 			return expression_unary_void$268(value);
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_decrement$429(value);
 			return expression_update_decrement$428(value);
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_increment$429(value);
 			return expression_update_increment$428(value);
 		case 'yield':
@@ -46714,7 +46918,11 @@ const expression_binary_arithmetic_modulo$407_left = (value: expression_binary_a
 			return expression_binary_shift_right_unsigned$407(value);
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return expression_call$425(value);
 			return expression_call$423(value);
 		case 'construct':
@@ -46800,12 +47008,12 @@ const expression_binary_arithmetic_modulo$407_left = (value: expression_binary_a
 			return expression_unary_void$268(value);
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_decrement$429(value);
 			return expression_update_decrement$428(value);
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_increment$429(value);
 			return expression_update_increment$428(value);
 		case 'yield':
@@ -47353,7 +47561,11 @@ const expression_binary_arithmetic_modulo$407_right = (value: expression_binary_
 			return expression_binary_shift_right_unsigned$407(value);
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return expression_call$425(value);
 			return expression_call$423(value);
 		case 'construct':
@@ -47439,12 +47651,12 @@ const expression_binary_arithmetic_modulo$407_right = (value: expression_binary_
 			return expression_unary_void$268(value);
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_decrement$429(value);
 			return expression_update_decrement$428(value);
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_increment$429(value);
 			return expression_update_increment$428(value);
 		case 'yield':
@@ -47992,7 +48204,11 @@ const expression_binary_arithmetic_multiply$407_left = (value: expression_binary
 			return expression_binary_shift_right_unsigned$407(value);
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return expression_call$425(value);
 			return expression_call$423(value);
 		case 'construct':
@@ -48078,12 +48294,12 @@ const expression_binary_arithmetic_multiply$407_left = (value: expression_binary
 			return expression_unary_void$268(value);
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_decrement$429(value);
 			return expression_update_decrement$428(value);
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_increment$429(value);
 			return expression_update_increment$428(value);
 		case 'yield':
@@ -48633,7 +48849,11 @@ const expression_binary_arithmetic_multiply$407_right = (
 			return expression_binary_shift_right_unsigned$407(value);
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return expression_call$425(value);
 			return expression_call$423(value);
 		case 'construct':
@@ -48719,12 +48939,12 @@ const expression_binary_arithmetic_multiply$407_right = (
 			return expression_unary_void$268(value);
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_decrement$429(value);
 			return expression_update_decrement$428(value);
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_increment$429(value);
 			return expression_update_increment$428(value);
 		case 'yield':
@@ -49272,7 +49492,11 @@ const expression_binary_arithmetic_subtract$407_left = (value: expression_binary
 			return expression_binary_shift_right_unsigned$407(value);
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return expression_call$425(value);
 			return expression_call$423(value);
 		case 'construct':
@@ -49358,12 +49582,12 @@ const expression_binary_arithmetic_subtract$407_left = (value: expression_binary
 			return expression_unary_void$268(value);
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_decrement$429(value);
 			return expression_update_decrement$428(value);
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_increment$429(value);
 			return expression_update_increment$428(value);
 		case 'yield':
@@ -49913,7 +50137,11 @@ const expression_binary_arithmetic_subtract$407_right = (
 			return expression_binary_shift_right_unsigned$407(value);
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return expression_call$425(value);
 			return expression_call$423(value);
 		case 'construct':
@@ -49999,12 +50227,12 @@ const expression_binary_arithmetic_subtract$407_right = (
 			return expression_unary_void$268(value);
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_decrement$429(value);
 			return expression_update_decrement$428(value);
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_increment$429(value);
 			return expression_update_increment$428(value);
 		case 'yield':
@@ -50552,7 +50780,11 @@ const expression_binary_bitwise_and$407_left = (value: expression_binary_bitwise
 			return expression_binary_shift_right_unsigned$407(value);
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return expression_call$425(value);
 			return expression_call$423(value);
 		case 'construct':
@@ -50638,12 +50870,12 @@ const expression_binary_bitwise_and$407_left = (value: expression_binary_bitwise
 			return expression_unary_void$268(value);
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_decrement$429(value);
 			return expression_update_decrement$428(value);
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_increment$429(value);
 			return expression_update_increment$428(value);
 		case 'yield':
@@ -51191,7 +51423,11 @@ const expression_binary_bitwise_and$407_right = (value: expression_binary_bitwis
 			return expression_binary_shift_right_unsigned$407(value);
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return expression_call$425(value);
 			return expression_call$423(value);
 		case 'construct':
@@ -51277,12 +51513,12 @@ const expression_binary_bitwise_and$407_right = (value: expression_binary_bitwis
 			return expression_unary_void$268(value);
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_decrement$429(value);
 			return expression_update_decrement$428(value);
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_increment$429(value);
 			return expression_update_increment$428(value);
 		case 'yield':
@@ -51830,7 +52066,11 @@ const expression_binary_bitwise_or$407_left = (value: expression_binary_bitwise_
 			return expression_binary_shift_right_unsigned$407(value);
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return expression_call$425(value);
 			return expression_call$423(value);
 		case 'construct':
@@ -51916,12 +52156,12 @@ const expression_binary_bitwise_or$407_left = (value: expression_binary_bitwise_
 			return expression_unary_void$268(value);
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_decrement$429(value);
 			return expression_update_decrement$428(value);
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_increment$429(value);
 			return expression_update_increment$428(value);
 		case 'yield':
@@ -52469,7 +52709,11 @@ const expression_binary_bitwise_or$407_right = (value: expression_binary_bitwise
 			return expression_binary_shift_right_unsigned$407(value);
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return expression_call$425(value);
 			return expression_call$423(value);
 		case 'construct':
@@ -52555,12 +52799,12 @@ const expression_binary_bitwise_or$407_right = (value: expression_binary_bitwise
 			return expression_unary_void$268(value);
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_decrement$429(value);
 			return expression_update_decrement$428(value);
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_increment$429(value);
 			return expression_update_increment$428(value);
 		case 'yield':
@@ -53108,7 +53352,11 @@ const expression_binary_bitwise_xor$407_left = (value: expression_binary_bitwise
 			return expression_binary_shift_right_unsigned$407(value);
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return expression_call$425(value);
 			return expression_call$423(value);
 		case 'construct':
@@ -53194,12 +53442,12 @@ const expression_binary_bitwise_xor$407_left = (value: expression_binary_bitwise
 			return expression_unary_void$268(value);
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_decrement$429(value);
 			return expression_update_decrement$428(value);
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_increment$429(value);
 			return expression_update_increment$428(value);
 		case 'yield':
@@ -53747,7 +53995,11 @@ const expression_binary_bitwise_xor$407_right = (value: expression_binary_bitwis
 			return expression_binary_shift_right_unsigned$407(value);
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return expression_call$425(value);
 			return expression_call$423(value);
 		case 'construct':
@@ -53833,12 +54085,12 @@ const expression_binary_bitwise_xor$407_right = (value: expression_binary_bitwis
 			return expression_unary_void$268(value);
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_decrement$429(value);
 			return expression_update_decrement$428(value);
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_increment$429(value);
 			return expression_update_increment$428(value);
 		case 'yield':
@@ -54386,7 +54638,11 @@ const expression_binary_coalesce$407_left = (value: expression_binary_coalesce$4
 			return expression_binary_shift_right_unsigned$407(value);
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return expression_call$425(value);
 			return expression_call$423(value);
 		case 'construct':
@@ -54472,12 +54728,12 @@ const expression_binary_coalesce$407_left = (value: expression_binary_coalesce$4
 			return expression_unary_void$268(value);
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_decrement$429(value);
 			return expression_update_decrement$428(value);
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_increment$429(value);
 			return expression_update_increment$428(value);
 		case 'yield':
@@ -55025,7 +55281,11 @@ const expression_binary_coalesce$407_right = (value: expression_binary_coalesce$
 			return expression_binary_shift_right_unsigned$407(value);
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return expression_call$425(value);
 			return expression_call$423(value);
 		case 'construct':
@@ -55111,12 +55371,12 @@ const expression_binary_coalesce$407_right = (value: expression_binary_coalesce$
 			return expression_unary_void$268(value);
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_decrement$429(value);
 			return expression_update_decrement$428(value);
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_increment$429(value);
 			return expression_update_increment$428(value);
 		case 'yield':
@@ -55664,7 +55924,11 @@ const expression_binary_comparison_equal$407_left = (value: expression_binary_co
 			return expression_binary_shift_right_unsigned$407(value);
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return expression_call$425(value);
 			return expression_call$423(value);
 		case 'construct':
@@ -55750,12 +56014,12 @@ const expression_binary_comparison_equal$407_left = (value: expression_binary_co
 			return expression_unary_void$268(value);
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_decrement$429(value);
 			return expression_update_decrement$428(value);
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_increment$429(value);
 			return expression_update_increment$428(value);
 		case 'yield':
@@ -56303,7 +56567,11 @@ const expression_binary_comparison_equal$407_right = (value: expression_binary_c
 			return expression_binary_shift_right_unsigned$407(value);
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return expression_call$425(value);
 			return expression_call$423(value);
 		case 'construct':
@@ -56389,12 +56657,12 @@ const expression_binary_comparison_equal$407_right = (value: expression_binary_c
 			return expression_unary_void$268(value);
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_decrement$429(value);
 			return expression_update_decrement$428(value);
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_increment$429(value);
 			return expression_update_increment$428(value);
 		case 'yield':
@@ -56942,7 +57210,11 @@ const expression_binary_comparison_greater$407_left = (value: expression_binary_
 			return expression_binary_shift_right_unsigned$407(value);
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return expression_call$425(value);
 			return expression_call$423(value);
 		case 'construct':
@@ -57028,12 +57300,12 @@ const expression_binary_comparison_greater$407_left = (value: expression_binary_
 			return expression_unary_void$268(value);
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_decrement$429(value);
 			return expression_update_decrement$428(value);
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_increment$429(value);
 			return expression_update_increment$428(value);
 		case 'yield':
@@ -57581,7 +57853,11 @@ const expression_binary_comparison_greater$407_right = (value: expression_binary
 			return expression_binary_shift_right_unsigned$407(value);
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return expression_call$425(value);
 			return expression_call$423(value);
 		case 'construct':
@@ -57667,12 +57943,12 @@ const expression_binary_comparison_greater$407_right = (value: expression_binary
 			return expression_unary_void$268(value);
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_decrement$429(value);
 			return expression_update_decrement$428(value);
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_increment$429(value);
 			return expression_update_increment$428(value);
 		case 'yield':
@@ -58222,7 +58498,11 @@ const expression_binary_comparison_greater_equal$407_left = (
 			return expression_binary_shift_right_unsigned$407(value);
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return expression_call$425(value);
 			return expression_call$423(value);
 		case 'construct':
@@ -58308,12 +58588,12 @@ const expression_binary_comparison_greater_equal$407_left = (
 			return expression_unary_void$268(value);
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_decrement$429(value);
 			return expression_update_decrement$428(value);
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_increment$429(value);
 			return expression_update_increment$428(value);
 		case 'yield':
@@ -58863,7 +59143,11 @@ const expression_binary_comparison_greater_equal$407_right = (
 			return expression_binary_shift_right_unsigned$407(value);
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return expression_call$425(value);
 			return expression_call$423(value);
 		case 'construct':
@@ -58949,12 +59233,12 @@ const expression_binary_comparison_greater_equal$407_right = (
 			return expression_unary_void$268(value);
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_decrement$429(value);
 			return expression_update_decrement$428(value);
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_increment$429(value);
 			return expression_update_increment$428(value);
 		case 'yield':
@@ -59502,7 +59786,11 @@ const expression_binary_comparison_less$407_left = (value: expression_binary_com
 			return expression_binary_shift_right_unsigned$407(value);
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return expression_call$425(value);
 			return expression_call$423(value);
 		case 'construct':
@@ -59588,12 +59876,12 @@ const expression_binary_comparison_less$407_left = (value: expression_binary_com
 			return expression_unary_void$268(value);
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_decrement$429(value);
 			return expression_update_decrement$428(value);
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_increment$429(value);
 			return expression_update_increment$428(value);
 		case 'yield':
@@ -60141,7 +60429,11 @@ const expression_binary_comparison_less$407_right = (value: expression_binary_co
 			return expression_binary_shift_right_unsigned$407(value);
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return expression_call$425(value);
 			return expression_call$423(value);
 		case 'construct':
@@ -60227,12 +60519,12 @@ const expression_binary_comparison_less$407_right = (value: expression_binary_co
 			return expression_unary_void$268(value);
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_decrement$429(value);
 			return expression_update_decrement$428(value);
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_increment$429(value);
 			return expression_update_increment$428(value);
 		case 'yield':
@@ -60782,7 +61074,11 @@ const expression_binary_comparison_less_equal$407_left = (
 			return expression_binary_shift_right_unsigned$407(value);
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return expression_call$425(value);
 			return expression_call$423(value);
 		case 'construct':
@@ -60868,12 +61164,12 @@ const expression_binary_comparison_less_equal$407_left = (
 			return expression_unary_void$268(value);
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_decrement$429(value);
 			return expression_update_decrement$428(value);
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_increment$429(value);
 			return expression_update_increment$428(value);
 		case 'yield':
@@ -61423,7 +61719,11 @@ const expression_binary_comparison_less_equal$407_right = (
 			return expression_binary_shift_right_unsigned$407(value);
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return expression_call$425(value);
 			return expression_call$423(value);
 		case 'construct':
@@ -61509,12 +61809,12 @@ const expression_binary_comparison_less_equal$407_right = (
 			return expression_unary_void$268(value);
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_decrement$429(value);
 			return expression_update_decrement$428(value);
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_increment$429(value);
 			return expression_update_increment$428(value);
 		case 'yield':
@@ -62064,7 +62364,11 @@ const expression_binary_comparison_loose_equal$407_left = (
 			return expression_binary_shift_right_unsigned$407(value);
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return expression_call$425(value);
 			return expression_call$423(value);
 		case 'construct':
@@ -62150,12 +62454,12 @@ const expression_binary_comparison_loose_equal$407_left = (
 			return expression_unary_void$268(value);
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_decrement$429(value);
 			return expression_update_decrement$428(value);
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_increment$429(value);
 			return expression_update_increment$428(value);
 		case 'yield':
@@ -62705,7 +63009,11 @@ const expression_binary_comparison_loose_equal$407_right = (
 			return expression_binary_shift_right_unsigned$407(value);
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return expression_call$425(value);
 			return expression_call$423(value);
 		case 'construct':
@@ -62791,12 +63099,12 @@ const expression_binary_comparison_loose_equal$407_right = (
 			return expression_unary_void$268(value);
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_decrement$429(value);
 			return expression_update_decrement$428(value);
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_increment$429(value);
 			return expression_update_increment$428(value);
 		case 'yield':
@@ -63346,7 +63654,11 @@ const expression_binary_comparison_loose_not_equal$407_left = (
 			return expression_binary_shift_right_unsigned$407(value);
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return expression_call$425(value);
 			return expression_call$423(value);
 		case 'construct':
@@ -63432,12 +63744,12 @@ const expression_binary_comparison_loose_not_equal$407_left = (
 			return expression_unary_void$268(value);
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_decrement$429(value);
 			return expression_update_decrement$428(value);
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_increment$429(value);
 			return expression_update_increment$428(value);
 		case 'yield':
@@ -63987,7 +64299,11 @@ const expression_binary_comparison_loose_not_equal$407_right = (
 			return expression_binary_shift_right_unsigned$407(value);
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return expression_call$425(value);
 			return expression_call$423(value);
 		case 'construct':
@@ -64073,12 +64389,12 @@ const expression_binary_comparison_loose_not_equal$407_right = (
 			return expression_unary_void$268(value);
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_decrement$429(value);
 			return expression_update_decrement$428(value);
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_increment$429(value);
 			return expression_update_increment$428(value);
 		case 'yield':
@@ -64628,7 +64944,11 @@ const expression_binary_comparison_not_equal$407_left = (
 			return expression_binary_shift_right_unsigned$407(value);
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return expression_call$425(value);
 			return expression_call$423(value);
 		case 'construct':
@@ -64714,12 +65034,12 @@ const expression_binary_comparison_not_equal$407_left = (
 			return expression_unary_void$268(value);
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_decrement$429(value);
 			return expression_update_decrement$428(value);
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_increment$429(value);
 			return expression_update_increment$428(value);
 		case 'yield':
@@ -65269,7 +65589,11 @@ const expression_binary_comparison_not_equal$407_right = (
 			return expression_binary_shift_right_unsigned$407(value);
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return expression_call$425(value);
 			return expression_call$423(value);
 		case 'construct':
@@ -65355,12 +65679,12 @@ const expression_binary_comparison_not_equal$407_right = (
 			return expression_unary_void$268(value);
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_decrement$429(value);
 			return expression_update_decrement$428(value);
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_increment$429(value);
 			return expression_update_increment$428(value);
 		case 'yield':
@@ -65908,7 +66232,11 @@ const expression_binary_logical_and$407_left = (value: expression_binary_logical
 			return expression_binary_shift_right_unsigned$407(value);
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return expression_call$425(value);
 			return expression_call$423(value);
 		case 'construct':
@@ -65994,12 +66322,12 @@ const expression_binary_logical_and$407_left = (value: expression_binary_logical
 			return expression_unary_void$268(value);
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_decrement$429(value);
 			return expression_update_decrement$428(value);
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_increment$429(value);
 			return expression_update_increment$428(value);
 		case 'yield':
@@ -66547,7 +66875,11 @@ const expression_binary_logical_and$407_right = (value: expression_binary_logica
 			return expression_binary_shift_right_unsigned$407(value);
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return expression_call$425(value);
 			return expression_call$423(value);
 		case 'construct':
@@ -66633,12 +66965,12 @@ const expression_binary_logical_and$407_right = (value: expression_binary_logica
 			return expression_unary_void$268(value);
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_decrement$429(value);
 			return expression_update_decrement$428(value);
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_increment$429(value);
 			return expression_update_increment$428(value);
 		case 'yield':
@@ -67186,7 +67518,11 @@ const expression_binary_logical_or$407_left = (value: expression_binary_logical_
 			return expression_binary_shift_right_unsigned$407(value);
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return expression_call$425(value);
 			return expression_call$423(value);
 		case 'construct':
@@ -67272,12 +67608,12 @@ const expression_binary_logical_or$407_left = (value: expression_binary_logical_
 			return expression_unary_void$268(value);
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_decrement$429(value);
 			return expression_update_decrement$428(value);
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_increment$429(value);
 			return expression_update_increment$428(value);
 		case 'yield':
@@ -67825,7 +68161,11 @@ const expression_binary_logical_or$407_right = (value: expression_binary_logical
 			return expression_binary_shift_right_unsigned$407(value);
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return expression_call$425(value);
 			return expression_call$423(value);
 		case 'construct':
@@ -67911,12 +68251,12 @@ const expression_binary_logical_or$407_right = (value: expression_binary_logical
 			return expression_unary_void$268(value);
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_decrement$429(value);
 			return expression_update_decrement$428(value);
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_increment$429(value);
 			return expression_update_increment$428(value);
 		case 'yield':
@@ -68464,7 +68804,11 @@ const expression_binary_membership_in$406_left = (value: expression_binary_membe
 			return expression_binary_shift_right_unsigned$407(value);
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return expression_call$425(value);
 			return expression_call$423(value);
 		case 'construct':
@@ -68550,12 +68894,12 @@ const expression_binary_membership_in$406_left = (value: expression_binary_membe
 			return expression_unary_void$268(value);
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_decrement$429(value);
 			return expression_update_decrement$428(value);
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_increment$429(value);
 			return expression_update_increment$428(value);
 		case 'yield':
@@ -69103,7 +69447,11 @@ const expression_binary_membership_in$406_right = (value: expression_binary_memb
 			return expression_binary_shift_right_unsigned$407(value);
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return expression_call$425(value);
 			return expression_call$423(value);
 		case 'construct':
@@ -69189,12 +69537,12 @@ const expression_binary_membership_in$406_right = (value: expression_binary_memb
 			return expression_unary_void$268(value);
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_decrement$429(value);
 			return expression_update_decrement$428(value);
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_increment$429(value);
 			return expression_update_increment$428(value);
 		case 'yield':
@@ -69744,7 +70092,11 @@ const expression_binary_membership_instanceof$407_left = (
 			return expression_binary_shift_right_unsigned$407(value);
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return expression_call$425(value);
 			return expression_call$423(value);
 		case 'construct':
@@ -69830,12 +70182,12 @@ const expression_binary_membership_instanceof$407_left = (
 			return expression_unary_void$268(value);
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_decrement$429(value);
 			return expression_update_decrement$428(value);
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_increment$429(value);
 			return expression_update_increment$428(value);
 		case 'yield':
@@ -70385,7 +70737,11 @@ const expression_binary_membership_instanceof$407_right = (
 			return expression_binary_shift_right_unsigned$407(value);
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return expression_call$425(value);
 			return expression_call$423(value);
 		case 'construct':
@@ -70471,12 +70827,12 @@ const expression_binary_membership_instanceof$407_right = (
 			return expression_unary_void$268(value);
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_decrement$429(value);
 			return expression_update_decrement$428(value);
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_increment$429(value);
 			return expression_update_increment$428(value);
 		case 'yield':
@@ -71024,7 +71380,11 @@ const expression_binary_shift_left$407_count = (value: expression_binary_shift_l
 			return expression_binary_shift_right_unsigned$407(value);
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return expression_call$425(value);
 			return expression_call$423(value);
 		case 'construct':
@@ -71110,12 +71470,12 @@ const expression_binary_shift_left$407_count = (value: expression_binary_shift_l
 			return expression_unary_void$268(value);
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_decrement$429(value);
 			return expression_update_decrement$428(value);
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_increment$429(value);
 			return expression_update_increment$428(value);
 		case 'yield':
@@ -71663,7 +72023,11 @@ const expression_binary_shift_left$407_operand = (value: expression_binary_shift
 			return expression_binary_shift_right_unsigned$407(value);
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return expression_call$425(value);
 			return expression_call$423(value);
 		case 'construct':
@@ -71749,12 +72113,12 @@ const expression_binary_shift_left$407_operand = (value: expression_binary_shift
 			return expression_unary_void$268(value);
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_decrement$429(value);
 			return expression_update_decrement$428(value);
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_increment$429(value);
 			return expression_update_increment$428(value);
 		case 'yield':
@@ -72302,7 +72666,11 @@ const expression_binary_shift_right$407_count = (value: expression_binary_shift_
 			return expression_binary_shift_right_unsigned$407(value);
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return expression_call$425(value);
 			return expression_call$423(value);
 		case 'construct':
@@ -72388,12 +72756,12 @@ const expression_binary_shift_right$407_count = (value: expression_binary_shift_
 			return expression_unary_void$268(value);
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_decrement$429(value);
 			return expression_update_decrement$428(value);
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_increment$429(value);
 			return expression_update_increment$428(value);
 		case 'yield':
@@ -72941,7 +73309,11 @@ const expression_binary_shift_right$407_operand = (value: expression_binary_shif
 			return expression_binary_shift_right_unsigned$407(value);
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return expression_call$425(value);
 			return expression_call$423(value);
 		case 'construct':
@@ -73027,12 +73399,12 @@ const expression_binary_shift_right$407_operand = (value: expression_binary_shif
 			return expression_unary_void$268(value);
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_decrement$429(value);
 			return expression_update_decrement$428(value);
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_increment$429(value);
 			return expression_update_increment$428(value);
 		case 'yield':
@@ -73582,7 +73954,11 @@ const expression_binary_shift_right_unsigned$407_count = (
 			return expression_binary_shift_right_unsigned$407(value);
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return expression_call$425(value);
 			return expression_call$423(value);
 		case 'construct':
@@ -73668,12 +74044,12 @@ const expression_binary_shift_right_unsigned$407_count = (
 			return expression_unary_void$268(value);
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_decrement$429(value);
 			return expression_update_decrement$428(value);
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_increment$429(value);
 			return expression_update_increment$428(value);
 		case 'yield':
@@ -74223,7 +74599,11 @@ const expression_binary_shift_right_unsigned$407_operand = (
 			return expression_binary_shift_right_unsigned$407(value);
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return expression_call$425(value);
 			return expression_call$423(value);
 		case 'construct':
@@ -74309,12 +74689,12 @@ const expression_binary_shift_right_unsigned$407_operand = (
 			return expression_unary_void$268(value);
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_decrement$429(value);
 			return expression_update_decrement$428(value);
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_increment$429(value);
 			return expression_update_increment$428(value);
 		case 'yield':
@@ -74869,7 +75249,11 @@ const expression_call$423_arguments = (value: expression_call$423_arguments$Item
 			return b.arguments(expression_binary_shift_right_unsigned$407(value));
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return b.arguments(expression_call$425(value));
 			return b.arguments(expression_call$423(value));
 		case 'construct':
@@ -74955,12 +75339,12 @@ const expression_call$423_arguments = (value: expression_call$423_arguments$Item
 			return b.arguments(expression_unary_void$268(value));
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return b.arguments(expression_update_decrement$429(value));
 			return b.arguments(expression_update_decrement$428(value));
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return b.arguments(expression_update_increment$429(value));
 			return b.arguments(expression_update_increment$428(value));
 		case 'yield':
@@ -75515,7 +75899,11 @@ const expression_call$423_arguments$item = (value: expression_call$423_arguments
 			return expression_binary_shift_right_unsigned$407(value);
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return expression_call$425(value);
 			return expression_call$423(value);
 		case 'construct':
@@ -75601,12 +75989,12 @@ const expression_call$423_arguments$item = (value: expression_call$423_arguments
 			return expression_unary_void$268(value);
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_decrement$429(value);
 			return expression_update_decrement$428(value);
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_increment$429(value);
 			return expression_update_increment$428(value);
 		case 'yield':
@@ -76158,7 +76546,11 @@ const expression_call$423_callee = (value: expression_call$423_callee$Item) => {
 			return expression_binary_shift_right_unsigned$407(value);
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return expression_call$425(value);
 			return expression_call$423(value);
 		case 'construct':
@@ -76244,12 +76636,12 @@ const expression_call$423_callee = (value: expression_call$423_callee$Item) => {
 			return expression_unary_void$268(value);
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_decrement$429(value);
 			return expression_update_decrement$428(value);
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_increment$429(value);
 			return expression_update_increment$428(value);
 		case 'yield':
@@ -77105,7 +77497,11 @@ const expression_call$425_arguments = (value: expression_call$425_arguments$Item
 			return b.arguments(expression_binary_shift_right_unsigned$407(value));
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return b.arguments(expression_call$425(value));
 			return b.arguments(expression_call$423(value));
 		case 'construct':
@@ -77191,12 +77587,12 @@ const expression_call$425_arguments = (value: expression_call$425_arguments$Item
 			return b.arguments(expression_unary_void$268(value));
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return b.arguments(expression_update_decrement$429(value));
 			return b.arguments(expression_update_decrement$428(value));
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return b.arguments(expression_update_increment$429(value));
 			return b.arguments(expression_update_increment$428(value));
 		case 'yield':
@@ -77751,7 +78147,11 @@ const expression_call$425_arguments$item = (value: expression_call$425_arguments
 			return expression_binary_shift_right_unsigned$407(value);
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return expression_call$425(value);
 			return expression_call$423(value);
 		case 'construct':
@@ -77837,12 +78237,12 @@ const expression_call$425_arguments$item = (value: expression_call$425_arguments
 			return expression_unary_void$268(value);
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_decrement$429(value);
 			return expression_update_decrement$428(value);
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_increment$429(value);
 			return expression_update_increment$428(value);
 		case 'yield':
@@ -78392,7 +78792,11 @@ const expression_call$425_callee = (value: expression_call$425_callee$Item) => {
 			return unbuilt('expression.call.callee', value);
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return expression_call$425(value);
 			return expression_call$423(value);
 		case 'construct':
@@ -79335,7 +79739,11 @@ const expression_call_construct$255_arguments$item = (value: expression_call_con
 			return expression_binary_shift_right_unsigned$407(value);
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return expression_call$425(value);
 			return expression_call$423(value);
 		case 'construct':
@@ -79421,12 +79829,12 @@ const expression_call_construct$255_arguments$item = (value: expression_call_con
 			return expression_unary_void$268(value);
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_decrement$429(value);
 			return expression_update_decrement$428(value);
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_increment$429(value);
 			return expression_update_increment$428(value);
 		case 'yield':
@@ -79668,7 +80076,11 @@ const expression_call_construct$255_callee = (value: expression_call_construct$2
 	switch (value.$path) {
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return expression_call$425(value);
 			return expression_call$423(value);
 		case 'call.member':
@@ -80246,7 +80658,11 @@ const expression_call_construct_bare$255_callee = (value: expression_call_constr
 	switch (value.$path) {
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return expression_call$425(value);
 			return expression_call$423(value);
 		case 'call.member':
@@ -80849,7 +81265,11 @@ const expression_call_template$424_callee = (value: expression_call_template$424
 	switch (value.$path) {
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return expression_call$425(value);
 			return expression_call$423(value);
 		case 'construct':
@@ -81436,7 +81856,11 @@ const expression_cast_assertion$303_expression = (value: expression_cast_asserti
 			return expression_binary_shift_right_unsigned$407(value);
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return expression_call$425(value);
 			return expression_call$423(value);
 		case 'construct':
@@ -81522,12 +81946,12 @@ const expression_cast_assertion$303_expression = (value: expression_cast_asserti
 			return expression_unary_void$268(value);
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_decrement$429(value);
 			return expression_update_decrement$428(value);
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_increment$429(value);
 			return expression_update_increment$428(value);
 		case 'yield':
@@ -82378,7 +82802,11 @@ const expression_cast_assertion_angle_bracket$302_expression = (
 			return expression_binary_shift_right_unsigned$407(value);
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return expression_call$425(value);
 			return expression_call$423(value);
 		case 'construct':
@@ -82464,12 +82892,12 @@ const expression_cast_assertion_angle_bracket$302_expression = (
 			return expression_unary_void$268(value);
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_decrement$429(value);
 			return expression_update_decrement$428(value);
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_increment$429(value);
 			return expression_update_increment$428(value);
 		case 'yield':
@@ -83323,7 +83751,11 @@ const expression_cast_non_null$297_expression = (value: expression_cast_non_null
 			return expression_binary_shift_right_unsigned$407(value);
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return expression_call$425(value);
 			return expression_call$423(value);
 		case 'construct':
@@ -83409,12 +83841,12 @@ const expression_cast_non_null$297_expression = (value: expression_cast_non_null
 			return expression_unary_void$268(value);
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_decrement$429(value);
 			return expression_update_decrement$428(value);
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_increment$429(value);
 			return expression_update_increment$428(value);
 		case 'yield':
@@ -83962,7 +84394,11 @@ const expression_cast_satisfies$304_expression = (value: expression_cast_satisfi
 			return expression_binary_shift_right_unsigned$407(value);
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return expression_call$425(value);
 			return expression_call$423(value);
 		case 'construct':
@@ -84048,12 +84484,12 @@ const expression_cast_satisfies$304_expression = (value: expression_cast_satisfi
 			return expression_unary_void$268(value);
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_decrement$429(value);
 			return expression_update_decrement$428(value);
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_increment$429(value);
 			return expression_update_increment$428(value);
 		case 'yield':
@@ -84909,7 +85345,11 @@ const expression_collection_list$240_elements = (value: expression_collection_li
 			return expression_binary_shift_right_unsigned$407(value);
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return expression_call$425(value);
 			return expression_call$423(value);
 		case 'construct':
@@ -84995,12 +85435,12 @@ const expression_collection_list$240_elements = (value: expression_collection_li
 			return expression_unary_void$268(value);
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_decrement$429(value);
 			return expression_update_decrement$428(value);
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_increment$429(value);
 			return expression_update_increment$428(value);
 		case 'yield':
@@ -85661,7 +86101,11 @@ const expression_conditional$266_alternative = (value: expression_conditional$26
 			return expression_binary_shift_right_unsigned$407(value);
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return expression_call$425(value);
 			return expression_call$423(value);
 		case 'construct':
@@ -85747,12 +86191,12 @@ const expression_conditional$266_alternative = (value: expression_conditional$26
 			return expression_unary_void$268(value);
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_decrement$429(value);
 			return expression_update_decrement$428(value);
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_increment$429(value);
 			return expression_update_increment$428(value);
 		case 'yield':
@@ -86300,7 +86744,11 @@ const expression_conditional$266_condition = (value: expression_conditional$266_
 			return expression_binary_shift_right_unsigned$407(value);
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return expression_call$425(value);
 			return expression_call$423(value);
 		case 'construct':
@@ -86386,12 +86834,12 @@ const expression_conditional$266_condition = (value: expression_conditional$266_
 			return expression_unary_void$268(value);
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_decrement$429(value);
 			return expression_update_decrement$428(value);
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_increment$429(value);
 			return expression_update_increment$428(value);
 		case 'yield':
@@ -86939,7 +87387,11 @@ const expression_conditional$266_consequence = (value: expression_conditional$26
 			return expression_binary_shift_right_unsigned$407(value);
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return expression_call$425(value);
 			return expression_call$423(value);
 		case 'construct':
@@ -87025,12 +87477,12 @@ const expression_conditional$266_consequence = (value: expression_conditional$26
 			return expression_unary_void$268(value);
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_decrement$429(value);
 			return expression_update_decrement$428(value);
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_increment$429(value);
 			return expression_update_increment$428(value);
 		case 'yield':
@@ -87582,7 +88034,11 @@ const expression_instantiation$305_function = (value: expression_instantiation$3
 			return expression_binary_shift_right_unsigned$407(value);
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return expression_call$425(value);
 			return expression_call$423(value);
 		case 'construct':
@@ -87668,12 +88124,12 @@ const expression_instantiation$305_function = (value: expression_instantiation$3
 			return expression_unary_void$268(value);
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_decrement$429(value);
 			return expression_update_decrement$428(value);
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_increment$429(value);
 			return expression_update_increment$428(value);
 		case 'yield':
@@ -89428,7 +89884,11 @@ const expression_interpolation$273_expression = (value: expression_interpolation
 			return expression_binary_shift_right_unsigned$407(value);
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return expression_call$425(value);
 			return expression_call$423(value);
 		case 'construct':
@@ -89517,12 +89977,12 @@ const expression_interpolation$273_expression = (value: expression_interpolation
 			return expression_unary_void$268(value);
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_decrement$429(value);
 			return expression_update_decrement$428(value);
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_increment$429(value);
 			return expression_update_increment$428(value);
 		case 'yield':
@@ -90073,7 +90533,11 @@ const expression_parenthesized$418_expression = (value: expression_parenthesized
 			return expression_binary_shift_right_unsigned$407(value);
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return expression_call$425(value);
 			return expression_call$423(value);
 		case 'construct':
@@ -90162,12 +90626,12 @@ const expression_parenthesized$418_expression = (value: expression_parenthesized
 			return expression_unary_void$268(value);
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_decrement$429(value);
 			return expression_update_decrement$428(value);
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_increment$429(value);
 			return expression_update_increment$428(value);
 		case 'yield':
@@ -91920,7 +92384,11 @@ const expression_sequence$270_expressions = (value: expression_sequence$270_expr
 			return expression_binary_shift_right_unsigned$407(value);
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return expression_call$425(value);
 			return expression_call$423(value);
 		case 'construct':
@@ -92006,12 +92474,12 @@ const expression_sequence$270_expressions = (value: expression_sequence$270_expr
 			return expression_unary_void$268(value);
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_decrement$429(value);
 			return expression_update_decrement$428(value);
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_increment$429(value);
 			return expression_update_increment$428(value);
 		case 'yield':
@@ -92562,7 +93030,11 @@ const expression_subscript$258_index = (value: expression_subscript$258_index$It
 			return expression_binary_shift_right_unsigned$407(value);
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return expression_call$425(value);
 			return expression_call$423(value);
 		case 'construct':
@@ -92651,12 +93123,12 @@ const expression_subscript$258_index = (value: expression_subscript$258_index$It
 			return expression_unary_void$268(value);
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_decrement$429(value);
 			return expression_update_decrement$428(value);
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_increment$429(value);
 			return expression_update_increment$428(value);
 		case 'yield':
@@ -93204,7 +93676,11 @@ const expression_subscript$258_object = (value: expression_subscript$258_object$
 			return expression_binary_shift_right_unsigned$407(value);
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return expression_call$425(value);
 			return expression_call$423(value);
 		case 'construct':
@@ -93290,12 +93766,12 @@ const expression_subscript$258_object = (value: expression_subscript$258_object$
 			return expression_unary_void$268(value);
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_decrement$429(value);
 			return expression_update_decrement$428(value);
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_increment$429(value);
 			return expression_update_increment$428(value);
 		case 'yield':
@@ -93843,7 +94319,11 @@ const expression_unary_bitwise_not$268_argument = (value: expression_unary_bitwi
 			return expression_binary_shift_right_unsigned$407(value);
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return expression_call$425(value);
 			return expression_call$423(value);
 		case 'construct':
@@ -93929,12 +94409,12 @@ const expression_unary_bitwise_not$268_argument = (value: expression_unary_bitwi
 			return expression_unary_void$268(value);
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_decrement$429(value);
 			return expression_update_decrement$428(value);
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_increment$429(value);
 			return expression_update_increment$428(value);
 		case 'yield':
@@ -94482,7 +94962,11 @@ const expression_unary_delete$268_argument = (value: expression_unary_delete$268
 			return expression_binary_shift_right_unsigned$407(value);
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return expression_call$425(value);
 			return expression_call$423(value);
 		case 'construct':
@@ -94568,12 +95052,12 @@ const expression_unary_delete$268_argument = (value: expression_unary_delete$268
 			return expression_unary_void$268(value);
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_decrement$429(value);
 			return expression_update_decrement$428(value);
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_increment$429(value);
 			return expression_update_increment$428(value);
 		case 'yield':
@@ -95121,7 +95605,11 @@ const expression_unary_negation$268_argument = (value: expression_unary_negation
 			return expression_binary_shift_right_unsigned$407(value);
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return expression_call$425(value);
 			return expression_call$423(value);
 		case 'construct':
@@ -95207,12 +95695,12 @@ const expression_unary_negation$268_argument = (value: expression_unary_negation
 			return expression_unary_void$268(value);
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_decrement$429(value);
 			return expression_update_decrement$428(value);
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_increment$429(value);
 			return expression_update_increment$428(value);
 		case 'yield':
@@ -95760,7 +96248,11 @@ const expression_unary_not$268_argument = (value: expression_unary_not$268_argum
 			return expression_binary_shift_right_unsigned$407(value);
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return expression_call$425(value);
 			return expression_call$423(value);
 		case 'construct':
@@ -95846,12 +96338,12 @@ const expression_unary_not$268_argument = (value: expression_unary_not$268_argum
 			return expression_unary_void$268(value);
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_decrement$429(value);
 			return expression_update_decrement$428(value);
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_increment$429(value);
 			return expression_update_increment$428(value);
 		case 'yield':
@@ -96399,7 +96891,11 @@ const expression_unary_plus$268_argument = (value: expression_unary_plus$268_arg
 			return expression_binary_shift_right_unsigned$407(value);
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return expression_call$425(value);
 			return expression_call$423(value);
 		case 'construct':
@@ -96485,12 +96981,12 @@ const expression_unary_plus$268_argument = (value: expression_unary_plus$268_arg
 			return expression_unary_void$268(value);
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_decrement$429(value);
 			return expression_update_decrement$428(value);
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_increment$429(value);
 			return expression_update_increment$428(value);
 		case 'yield':
@@ -97038,7 +97534,11 @@ const expression_unary_typeof$268_argument = (value: expression_unary_typeof$268
 			return expression_binary_shift_right_unsigned$407(value);
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return expression_call$425(value);
 			return expression_call$423(value);
 		case 'construct':
@@ -97124,12 +97624,12 @@ const expression_unary_typeof$268_argument = (value: expression_unary_typeof$268
 			return expression_unary_void$268(value);
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_decrement$429(value);
 			return expression_update_decrement$428(value);
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_increment$429(value);
 			return expression_update_increment$428(value);
 		case 'yield':
@@ -97677,7 +98177,11 @@ const expression_unary_void$268_argument = (value: expression_unary_void$268_arg
 			return expression_binary_shift_right_unsigned$407(value);
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return expression_call$425(value);
 			return expression_call$423(value);
 		case 'construct':
@@ -97763,12 +98267,12 @@ const expression_unary_void$268_argument = (value: expression_unary_void$268_arg
 			return expression_unary_void$268(value);
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_decrement$429(value);
 			return expression_update_decrement$428(value);
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_increment$429(value);
 			return expression_update_increment$428(value);
 		case 'yield':
@@ -98316,7 +98820,11 @@ const expression_update_decrement$428_argument = (value: expression_update_decre
 			return expression_binary_shift_right_unsigned$407(value);
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return expression_call$425(value);
 			return expression_call$423(value);
 		case 'construct':
@@ -98402,12 +98910,12 @@ const expression_update_decrement$428_argument = (value: expression_update_decre
 			return expression_unary_void$268(value);
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_decrement$429(value);
 			return expression_update_decrement$428(value);
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_increment$429(value);
 			return expression_update_increment$428(value);
 		case 'yield':
@@ -98955,7 +99463,11 @@ const expression_update_decrement$429_argument = (value: expression_update_decre
 			return expression_binary_shift_right_unsigned$407(value);
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return expression_call$425(value);
 			return expression_call$423(value);
 		case 'construct':
@@ -99041,12 +99553,12 @@ const expression_update_decrement$429_argument = (value: expression_update_decre
 			return expression_unary_void$268(value);
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_decrement$429(value);
 			return expression_update_decrement$428(value);
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_increment$429(value);
 			return expression_update_increment$428(value);
 		case 'yield':
@@ -99594,7 +100106,11 @@ const expression_update_increment$428_argument = (value: expression_update_incre
 			return expression_binary_shift_right_unsigned$407(value);
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return expression_call$425(value);
 			return expression_call$423(value);
 		case 'construct':
@@ -99680,12 +100196,12 @@ const expression_update_increment$428_argument = (value: expression_update_incre
 			return expression_unary_void$268(value);
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_decrement$429(value);
 			return expression_update_decrement$428(value);
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_increment$429(value);
 			return expression_update_increment$428(value);
 		case 'yield':
@@ -100233,7 +100749,11 @@ const expression_update_increment$429_argument = (value: expression_update_incre
 			return expression_binary_shift_right_unsigned$407(value);
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return expression_call$425(value);
 			return expression_call$423(value);
 		case 'construct':
@@ -100319,12 +100839,12 @@ const expression_update_increment$429_argument = (value: expression_update_incre
 			return expression_unary_void$268(value);
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_decrement$429(value);
 			return expression_update_decrement$428(value);
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_increment$429(value);
 			return expression_update_increment$428(value);
 		case 'yield':
@@ -100872,7 +101392,11 @@ const expression_yield$235_expression = (value: expression_yield$235_expression$
 			return expression_binary_shift_right_unsigned$407(value);
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return expression_call$425(value);
 			return expression_call$423(value);
 		case 'construct':
@@ -100958,12 +101482,12 @@ const expression_yield$235_expression = (value: expression_yield$235_expression$
 			return expression_unary_void$268(value);
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_decrement$429(value);
 			return expression_update_decrement$428(value);
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_increment$429(value);
 			return expression_update_increment$428(value);
 		case 'yield':
@@ -101968,7 +102492,11 @@ const pattern_assignment$238_default = (value: pattern_assignment$238_default$It
 			return expression_binary_shift_right_unsigned$407(value);
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return expression_call$425(value);
 			return expression_call$423(value);
 		case 'construct':
@@ -102054,12 +102582,12 @@ const pattern_assignment$238_default = (value: pattern_assignment$238_default$It
 			return expression_unary_void$268(value);
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_decrement$429(value);
 			return expression_update_decrement$428(value);
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_increment$429(value);
 			return expression_update_increment$428(value);
 		case 'yield':
@@ -102803,7 +103331,11 @@ const pattern_object_assignment$239_default = (value: pattern_object_assignment$
 			return expression_binary_shift_right_unsigned$407(value);
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return expression_call$425(value);
 			return expression_call$423(value);
 		case 'construct':
@@ -102889,12 +103421,12 @@ const pattern_object_assignment$239_default = (value: pattern_object_assignment$
 			return expression_unary_void$268(value);
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_decrement$429(value);
 			return expression_update_decrement$428(value);
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_increment$429(value);
 			return expression_update_increment$428(value);
 		case 'yield':
@@ -103575,84 +104107,84 @@ const statement_block$209_statements = (value: statement_block$209_statements$It
 		case 'declaration.function.signature':
 			return unbuilt('statement.block.statements', value);
 		case 'declaration.import.alias': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_import_alias$315(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$315(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_import_alias$315(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.import.alias: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'module':
 		case 'declaration.module': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_module$313(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_module$313(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_module$313(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.module: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.module: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'external':
 		case 'declaration.module.external': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_module_external$312(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_module_external$312(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_module_external$312(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.module.external: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.module.external: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'global':
 		case 'declaration.module.global': {
-			if ((value.$flags ?? []).includes('ambient'))
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_module_global$399(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.module.global: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.module.global: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'module_property':
 		case 'declaration.module_property': {
-			if ((value.$flags ?? []).includes('ambient'))
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_module_property$400(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.module_property: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.module_property: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'type.class':
 		case 'declaration.type.class':
 			return unbuilt('statement.block.statements', value);
 		case 'enum':
 		case 'declaration.type.enum': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_type_enum$319(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_enum$319(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_type_enum$319(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.type.enum: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.type.enum: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'interface':
 		case 'declaration.type.interface':
 			return unbuilt('statement.block.statements', value);
 		case 'type_alias':
 		case 'declaration.type.type_alias': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_type_type_alias$322(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_type_alias$322(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_type_type_alias$322(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.type.type_alias: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.type.type_alias: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'variable':
 		case 'declaration.variable':
 			return declaration_variable$207(value);
 		case 'constant':
 		case 'declaration.variable.constant': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_variable_constant$206(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_variable_constant$206(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_variable_constant$206(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.variable.constant: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.variable.constant: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'reassignable':
 		case 'declaration.variable.reassignable': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_variable_reassignable$206(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_variable_reassignable$206(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_variable_reassignable$206(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.variable.reassignable: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.variable.reassignable: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'function_scoped':
 		case 'declaration.variable.reassignable.function_scoped': {
-			if (!(value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient'))
 				return declaration_variable_reassignable_function_scoped$205(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(
 					declaration_variable_reassignable_function_scoped$205(withoutFlags(value, ['ambient']))
 				);
 			throw new Error(
-				"declaration.variable.reassignable.function_scoped: no seat of statements's seats sets the flags it states"
+				"declaration.variable.reassignable.function_scoped: no seat of statements's seats sets the modifiers it states"
 			);
 		}
 		case 'assignment':
@@ -103783,7 +104315,11 @@ const statement_block$209_statements = (value: statement_block$209_statements$It
 			return b.expressionStatement(expression_binary_shift_right_unsigned$407(value));
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return b.expressionStatement(expression_call$425(value));
 			return b.expressionStatement(expression_call$423(value));
 		case 'construct':
@@ -103870,12 +104406,12 @@ const statement_block$209_statements = (value: statement_block$209_statements$It
 			return b.expressionStatement(expression_unary_void$268(value));
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return b.expressionStatement(expression_update_decrement$429(value));
 			return b.expressionStatement(expression_update_decrement$428(value));
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return b.expressionStatement(expression_update_increment$429(value));
 			return b.expressionStatement(expression_update_increment$428(value));
 		case 'yield':
@@ -104612,7 +105148,11 @@ const statement_export$421_value = (value: statement_export$421_value$Item) => {
 			return expression_binary_shift_right_unsigned$407(value);
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return expression_call$425(value);
 			return expression_call$423(value);
 		case 'construct':
@@ -104698,12 +105238,12 @@ const statement_export$421_value = (value: statement_export$421_value$Item) => {
 			return expression_unary_void$268(value);
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_decrement$429(value);
 			return expression_update_decrement$428(value);
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_increment$429(value);
 			return expression_update_increment$428(value);
 		case 'yield':
@@ -104891,81 +105431,81 @@ const statement_export$434_declaration = (value: statement_export$434_declaratio
 			return unbuilt('statement.export.declaration', value);
 		case 'alias':
 		case 'declaration.import.alias': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_import_alias$315(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$315(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_import_alias$315(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.import.alias: no seat of declaration's seats sets the flags it states");
+			throw new Error("declaration.import.alias: no seat of declaration's seats sets the modifiers it states");
 		}
 		case 'module':
 		case 'declaration.module': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_module$313(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_module$313(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_module$313(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.module: no seat of declaration's seats sets the flags it states");
+			throw new Error("declaration.module: no seat of declaration's seats sets the modifiers it states");
 		}
 		case 'external':
 		case 'declaration.module.external': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_module_external$312(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_module_external$312(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_module_external$312(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.module.external: no seat of declaration's seats sets the flags it states");
+			throw new Error("declaration.module.external: no seat of declaration's seats sets the modifiers it states");
 		}
 		case 'global':
 		case 'declaration.module.global': {
-			if ((value.$flags ?? []).includes('ambient'))
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_module_global$399(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.module.global: no seat of declaration's seats sets the flags it states");
+			throw new Error("declaration.module.global: no seat of declaration's seats sets the modifiers it states");
 		}
 		case 'module_property':
 		case 'declaration.module_property': {
-			if ((value.$flags ?? []).includes('ambient'))
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_module_property$400(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.module_property: no seat of declaration's seats sets the flags it states");
+			throw new Error("declaration.module_property: no seat of declaration's seats sets the modifiers it states");
 		}
 		case 'class':
 		case 'declaration.type.class':
 			return unbuilt('statement.export.declaration', value);
 		case 'enum':
 		case 'declaration.type.enum': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_type_enum$319(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_enum$319(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_type_enum$319(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.type.enum: no seat of declaration's seats sets the flags it states");
+			throw new Error("declaration.type.enum: no seat of declaration's seats sets the modifiers it states");
 		}
 		case 'interface':
 		case 'declaration.type.interface':
 			return unbuilt('statement.export.declaration', value);
 		case 'type_alias':
 		case 'declaration.type.type_alias': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_type_type_alias$322(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_type_alias$322(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_type_type_alias$322(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.type.type_alias: no seat of declaration's seats sets the flags it states");
+			throw new Error("declaration.type.type_alias: no seat of declaration's seats sets the modifiers it states");
 		}
 		case 'constant':
 		case 'declaration.variable.constant': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_variable_constant$206(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_variable_constant$206(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_variable_constant$206(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.variable.constant: no seat of declaration's seats sets the flags it states");
+			throw new Error("declaration.variable.constant: no seat of declaration's seats sets the modifiers it states");
 		}
 		case 'reassignable':
 		case 'declaration.variable.reassignable': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_variable_reassignable$206(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_variable_reassignable$206(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_variable_reassignable$206(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.variable.reassignable: no seat of declaration's seats sets the flags it states");
+			throw new Error("declaration.variable.reassignable: no seat of declaration's seats sets the modifiers it states");
 		}
 		case 'function_scoped':
 		case 'declaration.variable.reassignable.function_scoped': {
-			if (!(value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient'))
 				return declaration_variable_reassignable_function_scoped$205(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(
 					declaration_variable_reassignable_function_scoped$205(withoutFlags(value, ['ambient']))
 				);
 			throw new Error(
-				"declaration.variable.reassignable.function_scoped: no seat of declaration's seats sets the flags it states"
+				"declaration.variable.reassignable.function_scoped: no seat of declaration's seats sets the modifiers it states"
 			);
 		}
 		default:
@@ -105439,84 +105979,84 @@ const statement_if$211_alternative$item = (value: statement_if$211_alternative$i
 		case 'declaration.function.signature':
 			return unbuilt('statement.if.alternative', value);
 		case 'declaration.import.alias': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_import_alias$315(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$315(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_import_alias$315(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.import.alias: no seat of alternative's seats sets the flags it states");
+			throw new Error("declaration.import.alias: no seat of alternative's seats sets the modifiers it states");
 		}
 		case 'module':
 		case 'declaration.module': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_module$313(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_module$313(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_module$313(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.module: no seat of alternative's seats sets the flags it states");
+			throw new Error("declaration.module: no seat of alternative's seats sets the modifiers it states");
 		}
 		case 'external':
 		case 'declaration.module.external': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_module_external$312(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_module_external$312(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_module_external$312(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.module.external: no seat of alternative's seats sets the flags it states");
+			throw new Error("declaration.module.external: no seat of alternative's seats sets the modifiers it states");
 		}
 		case 'global':
 		case 'declaration.module.global': {
-			if ((value.$flags ?? []).includes('ambient'))
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_module_global$399(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.module.global: no seat of alternative's seats sets the flags it states");
+			throw new Error("declaration.module.global: no seat of alternative's seats sets the modifiers it states");
 		}
 		case 'module_property':
 		case 'declaration.module_property': {
-			if ((value.$flags ?? []).includes('ambient'))
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_module_property$400(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.module_property: no seat of alternative's seats sets the flags it states");
+			throw new Error("declaration.module_property: no seat of alternative's seats sets the modifiers it states");
 		}
 		case 'type.class':
 		case 'declaration.type.class':
 			return unbuilt('statement.if.alternative', value);
 		case 'enum':
 		case 'declaration.type.enum': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_type_enum$319(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_enum$319(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_type_enum$319(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.type.enum: no seat of alternative's seats sets the flags it states");
+			throw new Error("declaration.type.enum: no seat of alternative's seats sets the modifiers it states");
 		}
 		case 'interface':
 		case 'declaration.type.interface':
 			return unbuilt('statement.if.alternative', value);
 		case 'type_alias':
 		case 'declaration.type.type_alias': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_type_type_alias$322(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_type_alias$322(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_type_type_alias$322(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.type.type_alias: no seat of alternative's seats sets the flags it states");
+			throw new Error("declaration.type.type_alias: no seat of alternative's seats sets the modifiers it states");
 		}
 		case 'variable':
 		case 'declaration.variable':
 			return declaration_variable$207(value);
 		case 'constant':
 		case 'declaration.variable.constant': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_variable_constant$206(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_variable_constant$206(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_variable_constant$206(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.variable.constant: no seat of alternative's seats sets the flags it states");
+			throw new Error("declaration.variable.constant: no seat of alternative's seats sets the modifiers it states");
 		}
 		case 'reassignable':
 		case 'declaration.variable.reassignable': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_variable_reassignable$206(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_variable_reassignable$206(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_variable_reassignable$206(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.variable.reassignable: no seat of alternative's seats sets the flags it states");
+			throw new Error("declaration.variable.reassignable: no seat of alternative's seats sets the modifiers it states");
 		}
 		case 'function_scoped':
 		case 'declaration.variable.reassignable.function_scoped': {
-			if (!(value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient'))
 				return declaration_variable_reassignable_function_scoped$205(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(
 					declaration_variable_reassignable_function_scoped$205(withoutFlags(value, ['ambient']))
 				);
 			throw new Error(
-				"declaration.variable.reassignable.function_scoped: no seat of alternative's seats sets the flags it states"
+				"declaration.variable.reassignable.function_scoped: no seat of alternative's seats sets the modifiers it states"
 			);
 		}
 		case 'assignment':
@@ -105647,7 +106187,11 @@ const statement_if$211_alternative$item = (value: statement_if$211_alternative$i
 			return b.expressionStatement(expression_binary_shift_right_unsigned$407(value));
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return b.expressionStatement(expression_call$425(value));
 			return b.expressionStatement(expression_call$423(value));
 		case 'construct':
@@ -105734,12 +106278,12 @@ const statement_if$211_alternative$item = (value: statement_if$211_alternative$i
 			return b.expressionStatement(expression_unary_void$268(value));
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return b.expressionStatement(expression_update_decrement$429(value));
 			return b.expressionStatement(expression_update_decrement$428(value));
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return b.expressionStatement(expression_update_increment$429(value));
 			return b.expressionStatement(expression_update_increment$428(value));
 		case 'yield':
@@ -106460,84 +107004,84 @@ const statement_if$211_statements$item = (value: statement_if$211_statements$ite
 		case 'declaration.function.signature':
 			return unbuilt('statement.if.statements', value);
 		case 'declaration.import.alias': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_import_alias$315(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$315(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_import_alias$315(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.import.alias: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'module':
 		case 'declaration.module': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_module$313(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_module$313(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_module$313(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.module: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.module: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'external':
 		case 'declaration.module.external': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_module_external$312(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_module_external$312(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_module_external$312(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.module.external: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.module.external: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'global':
 		case 'declaration.module.global': {
-			if ((value.$flags ?? []).includes('ambient'))
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_module_global$399(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.module.global: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.module.global: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'module_property':
 		case 'declaration.module_property': {
-			if ((value.$flags ?? []).includes('ambient'))
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_module_property$400(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.module_property: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.module_property: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'type.class':
 		case 'declaration.type.class':
 			return unbuilt('statement.if.statements', value);
 		case 'enum':
 		case 'declaration.type.enum': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_type_enum$319(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_enum$319(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_type_enum$319(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.type.enum: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.type.enum: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'interface':
 		case 'declaration.type.interface':
 			return unbuilt('statement.if.statements', value);
 		case 'type_alias':
 		case 'declaration.type.type_alias': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_type_type_alias$322(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_type_alias$322(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_type_type_alias$322(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.type.type_alias: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.type.type_alias: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'variable':
 		case 'declaration.variable':
 			return declaration_variable$207(value);
 		case 'constant':
 		case 'declaration.variable.constant': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_variable_constant$206(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_variable_constant$206(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_variable_constant$206(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.variable.constant: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.variable.constant: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'reassignable':
 		case 'declaration.variable.reassignable': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_variable_reassignable$206(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_variable_reassignable$206(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_variable_reassignable$206(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.variable.reassignable: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.variable.reassignable: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'function_scoped':
 		case 'declaration.variable.reassignable.function_scoped': {
-			if (!(value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient'))
 				return declaration_variable_reassignable_function_scoped$205(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(
 					declaration_variable_reassignable_function_scoped$205(withoutFlags(value, ['ambient']))
 				);
 			throw new Error(
-				"declaration.variable.reassignable.function_scoped: no seat of statements's seats sets the flags it states"
+				"declaration.variable.reassignable.function_scoped: no seat of statements's seats sets the modifiers it states"
 			);
 		}
 		case 'assignment':
@@ -106668,7 +107212,11 @@ const statement_if$211_statements$item = (value: statement_if$211_statements$ite
 			return b.expressionStatement(expression_binary_shift_right_unsigned$407(value));
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return b.expressionStatement(expression_call$425(value));
 			return b.expressionStatement(expression_call$423(value));
 		case 'construct':
@@ -106755,12 +107303,12 @@ const statement_if$211_statements$item = (value: statement_if$211_statements$ite
 			return b.expressionStatement(expression_unary_void$268(value));
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return b.expressionStatement(expression_update_decrement$429(value));
 			return b.expressionStatement(expression_update_decrement$428(value));
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return b.expressionStatement(expression_update_increment$429(value));
 			return b.expressionStatement(expression_update_increment$428(value));
 		case 'yield':
@@ -107499,7 +108047,11 @@ const statement_labeled$226_body = (value: statement_labeled$226_body$Item) => {
 			return b.expressionStatement(expression_binary_shift_right_unsigned$407(value));
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return b.expressionStatement(expression_call$425(value));
 			return b.expressionStatement(expression_call$423(value));
 		case 'construct':
@@ -107588,12 +108140,12 @@ const statement_labeled$226_body = (value: statement_labeled$226_body$Item) => {
 			return b.expressionStatement(expression_unary_void$268(value));
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return b.expressionStatement(expression_update_decrement$429(value));
 			return b.expressionStatement(expression_update_decrement$428(value));
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return b.expressionStatement(expression_update_increment$429(value));
 			return b.expressionStatement(expression_update_increment$428(value));
 		case 'yield':
@@ -108269,7 +108821,11 @@ const statement_loop_counted$213_condition = (value: statement_loop_counted$213_
 			return expression_binary_shift_right_unsigned$407(value);
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return expression_call$425(value);
 			return expression_call$423(value);
 		case 'construct':
@@ -108358,12 +108914,12 @@ const statement_loop_counted$213_condition = (value: statement_loop_counted$213_
 			return expression_unary_void$268(value);
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_decrement$429(value);
 			return expression_update_decrement$428(value);
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_increment$429(value);
 			return expression_update_increment$428(value);
 		case 'yield':
@@ -108914,7 +109470,11 @@ const statement_loop_counted$213_increment = (value: statement_loop_counted$213_
 			return expression_binary_shift_right_unsigned$407(value);
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return expression_call$425(value);
 			return expression_call$423(value);
 		case 'construct':
@@ -109003,12 +109563,12 @@ const statement_loop_counted$213_increment = (value: statement_loop_counted$213_
 			return expression_unary_void$268(value);
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_decrement$429(value);
 			return expression_update_decrement$428(value);
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_increment$429(value);
 			return expression_update_increment$428(value);
 		case 'yield':
@@ -109588,7 +110148,11 @@ const statement_loop_counted$213_initializer = (value: statement_loop_counted$21
 			return expression_binary_shift_right_unsigned$407(value);
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return expression_call$425(value);
 			return expression_call$423(value);
 		case 'construct':
@@ -109677,12 +110241,12 @@ const statement_loop_counted$213_initializer = (value: statement_loop_counted$21
 			return expression_unary_void$268(value);
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_decrement$429(value);
 			return expression_update_decrement$428(value);
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_increment$429(value);
 			return expression_update_increment$428(value);
 		case 'yield':
@@ -110259,84 +110823,84 @@ const statement_loop_counted$213_statements$item = (value: statement_loop_counte
 		case 'declaration.function.signature':
 			return unbuilt('statement.loop.counted.statements', value);
 		case 'declaration.import.alias': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_import_alias$315(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$315(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_import_alias$315(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.import.alias: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'module':
 		case 'declaration.module': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_module$313(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_module$313(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_module$313(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.module: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.module: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'external':
 		case 'declaration.module.external': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_module_external$312(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_module_external$312(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_module_external$312(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.module.external: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.module.external: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'global':
 		case 'declaration.module.global': {
-			if ((value.$flags ?? []).includes('ambient'))
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_module_global$399(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.module.global: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.module.global: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'module_property':
 		case 'declaration.module_property': {
-			if ((value.$flags ?? []).includes('ambient'))
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_module_property$400(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.module_property: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.module_property: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'type.class':
 		case 'declaration.type.class':
 			return unbuilt('statement.loop.counted.statements', value);
 		case 'enum':
 		case 'declaration.type.enum': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_type_enum$319(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_enum$319(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_type_enum$319(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.type.enum: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.type.enum: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'interface':
 		case 'declaration.type.interface':
 			return unbuilt('statement.loop.counted.statements', value);
 		case 'type_alias':
 		case 'declaration.type.type_alias': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_type_type_alias$322(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_type_alias$322(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_type_type_alias$322(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.type.type_alias: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.type.type_alias: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'variable':
 		case 'declaration.variable':
 			return declaration_variable$207(value);
 		case 'constant':
 		case 'declaration.variable.constant': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_variable_constant$206(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_variable_constant$206(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_variable_constant$206(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.variable.constant: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.variable.constant: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'reassignable':
 		case 'declaration.variable.reassignable': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_variable_reassignable$206(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_variable_reassignable$206(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_variable_reassignable$206(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.variable.reassignable: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.variable.reassignable: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'function_scoped':
 		case 'declaration.variable.reassignable.function_scoped': {
-			if (!(value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient'))
 				return declaration_variable_reassignable_function_scoped$205(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(
 					declaration_variable_reassignable_function_scoped$205(withoutFlags(value, ['ambient']))
 				);
 			throw new Error(
-				"declaration.variable.reassignable.function_scoped: no seat of statements's seats sets the flags it states"
+				"declaration.variable.reassignable.function_scoped: no seat of statements's seats sets the modifiers it states"
 			);
 		}
 		case 'assignment':
@@ -110467,7 +111031,11 @@ const statement_loop_counted$213_statements$item = (value: statement_loop_counte
 			return b.expressionStatement(expression_binary_shift_right_unsigned$407(value));
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return b.expressionStatement(expression_call$425(value));
 			return b.expressionStatement(expression_call$423(value));
 		case 'construct':
@@ -110554,12 +111122,12 @@ const statement_loop_counted$213_statements$item = (value: statement_loop_counte
 			return b.expressionStatement(expression_unary_void$268(value));
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return b.expressionStatement(expression_update_decrement$429(value));
 			return b.expressionStatement(expression_update_decrement$428(value));
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return b.expressionStatement(expression_update_increment$429(value));
 			return b.expressionStatement(expression_update_increment$428(value));
 		case 'yield':
@@ -111292,84 +111860,84 @@ const statement_loop_do_while$217_statements$item = (value: statement_loop_do_wh
 		case 'declaration.function.signature':
 			return unbuilt('statement.loop.do_while.statements', value);
 		case 'declaration.import.alias': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_import_alias$315(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$315(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_import_alias$315(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.import.alias: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'module':
 		case 'declaration.module': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_module$313(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_module$313(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_module$313(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.module: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.module: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'external':
 		case 'declaration.module.external': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_module_external$312(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_module_external$312(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_module_external$312(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.module.external: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.module.external: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'global':
 		case 'declaration.module.global': {
-			if ((value.$flags ?? []).includes('ambient'))
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_module_global$399(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.module.global: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.module.global: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'module_property':
 		case 'declaration.module_property': {
-			if ((value.$flags ?? []).includes('ambient'))
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_module_property$400(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.module_property: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.module_property: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'type.class':
 		case 'declaration.type.class':
 			return unbuilt('statement.loop.do_while.statements', value);
 		case 'enum':
 		case 'declaration.type.enum': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_type_enum$319(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_enum$319(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_type_enum$319(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.type.enum: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.type.enum: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'interface':
 		case 'declaration.type.interface':
 			return unbuilt('statement.loop.do_while.statements', value);
 		case 'type_alias':
 		case 'declaration.type.type_alias': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_type_type_alias$322(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_type_alias$322(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_type_type_alias$322(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.type.type_alias: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.type.type_alias: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'variable':
 		case 'declaration.variable':
 			return declaration_variable$207(value);
 		case 'constant':
 		case 'declaration.variable.constant': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_variable_constant$206(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_variable_constant$206(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_variable_constant$206(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.variable.constant: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.variable.constant: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'reassignable':
 		case 'declaration.variable.reassignable': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_variable_reassignable$206(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_variable_reassignable$206(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_variable_reassignable$206(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.variable.reassignable: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.variable.reassignable: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'function_scoped':
 		case 'declaration.variable.reassignable.function_scoped': {
-			if (!(value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient'))
 				return declaration_variable_reassignable_function_scoped$205(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(
 					declaration_variable_reassignable_function_scoped$205(withoutFlags(value, ['ambient']))
 				);
 			throw new Error(
-				"declaration.variable.reassignable.function_scoped: no seat of statements's seats sets the flags it states"
+				"declaration.variable.reassignable.function_scoped: no seat of statements's seats sets the modifiers it states"
 			);
 		}
 		case 'assignment':
@@ -111500,7 +112068,11 @@ const statement_loop_do_while$217_statements$item = (value: statement_loop_do_wh
 			return b.expressionStatement(expression_binary_shift_right_unsigned$407(value));
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return b.expressionStatement(expression_call$425(value));
 			return b.expressionStatement(expression_call$423(value));
 		case 'construct':
@@ -111587,12 +112159,12 @@ const statement_loop_do_while$217_statements$item = (value: statement_loop_do_wh
 			return b.expressionStatement(expression_unary_void$268(value));
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return b.expressionStatement(expression_update_decrement$429(value));
 			return b.expressionStatement(expression_update_decrement$428(value));
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return b.expressionStatement(expression_update_increment$429(value));
 			return b.expressionStatement(expression_update_increment$428(value));
 		case 'yield':
@@ -112276,7 +112848,11 @@ const statement_loop_for_each$214_iterable = (value: statement_loop_for_each$214
 			return expression_binary_shift_right_unsigned$407(value);
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return expression_call$425(value);
 			return expression_call$423(value);
 		case 'construct':
@@ -112365,12 +112941,12 @@ const statement_loop_for_each$214_iterable = (value: statement_loop_for_each$214
 			return expression_unary_void$268(value);
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_decrement$429(value);
 			return expression_update_decrement$428(value);
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_increment$429(value);
 			return expression_update_increment$428(value);
 		case 'yield':
@@ -112947,84 +113523,84 @@ const statement_loop_for_each$214_statements$item = (value: statement_loop_for_e
 		case 'declaration.function.signature':
 			return unbuilt('statement.loop.for_each.statements', value);
 		case 'declaration.import.alias': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_import_alias$315(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$315(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_import_alias$315(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.import.alias: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'module':
 		case 'declaration.module': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_module$313(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_module$313(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_module$313(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.module: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.module: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'external':
 		case 'declaration.module.external': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_module_external$312(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_module_external$312(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_module_external$312(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.module.external: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.module.external: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'global':
 		case 'declaration.module.global': {
-			if ((value.$flags ?? []).includes('ambient'))
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_module_global$399(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.module.global: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.module.global: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'module_property':
 		case 'declaration.module_property': {
-			if ((value.$flags ?? []).includes('ambient'))
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_module_property$400(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.module_property: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.module_property: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'type.class':
 		case 'declaration.type.class':
 			return unbuilt('statement.loop.for_each.statements', value);
 		case 'enum':
 		case 'declaration.type.enum': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_type_enum$319(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_enum$319(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_type_enum$319(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.type.enum: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.type.enum: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'interface':
 		case 'declaration.type.interface':
 			return unbuilt('statement.loop.for_each.statements', value);
 		case 'type_alias':
 		case 'declaration.type.type_alias': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_type_type_alias$322(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_type_alias$322(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_type_type_alias$322(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.type.type_alias: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.type.type_alias: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'variable':
 		case 'declaration.variable':
 			return declaration_variable$207(value);
 		case 'constant':
 		case 'declaration.variable.constant': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_variable_constant$206(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_variable_constant$206(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_variable_constant$206(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.variable.constant: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.variable.constant: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'reassignable':
 		case 'declaration.variable.reassignable': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_variable_reassignable$206(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_variable_reassignable$206(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_variable_reassignable$206(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.variable.reassignable: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.variable.reassignable: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'function_scoped':
 		case 'declaration.variable.reassignable.function_scoped': {
-			if (!(value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient'))
 				return declaration_variable_reassignable_function_scoped$205(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(
 					declaration_variable_reassignable_function_scoped$205(withoutFlags(value, ['ambient']))
 				);
 			throw new Error(
-				"declaration.variable.reassignable.function_scoped: no seat of statements's seats sets the flags it states"
+				"declaration.variable.reassignable.function_scoped: no seat of statements's seats sets the modifiers it states"
 			);
 		}
 		case 'assignment':
@@ -113155,7 +113731,11 @@ const statement_loop_for_each$214_statements$item = (value: statement_loop_for_e
 			return b.expressionStatement(expression_binary_shift_right_unsigned$407(value));
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return b.expressionStatement(expression_call$425(value));
 			return b.expressionStatement(expression_call$423(value));
 		case 'construct':
@@ -113242,12 +113822,12 @@ const statement_loop_for_each$214_statements$item = (value: statement_loop_for_e
 			return b.expressionStatement(expression_unary_void$268(value));
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return b.expressionStatement(expression_update_decrement$429(value));
 			return b.expressionStatement(expression_update_decrement$428(value));
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return b.expressionStatement(expression_update_increment$429(value));
 			return b.expressionStatement(expression_update_increment$428(value));
 		case 'yield':
@@ -114033,7 +114613,11 @@ const statement_loop_for_each_enumerate$214_iterable = (value: statement_loop_fo
 			return expression_binary_shift_right_unsigned$407(value);
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return expression_call$425(value);
 			return expression_call$423(value);
 		case 'construct':
@@ -114122,12 +114706,12 @@ const statement_loop_for_each_enumerate$214_iterable = (value: statement_loop_fo
 			return expression_unary_void$268(value);
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_decrement$429(value);
 			return expression_update_decrement$428(value);
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_increment$429(value);
 			return expression_update_increment$428(value);
 		case 'yield':
@@ -114706,84 +115290,84 @@ const statement_loop_for_each_enumerate$214_statements$item = (
 		case 'declaration.function.signature':
 			return unbuilt('statement.loop.for_each.enumerate.statements', value);
 		case 'declaration.import.alias': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_import_alias$315(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$315(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_import_alias$315(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.import.alias: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'module':
 		case 'declaration.module': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_module$313(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_module$313(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_module$313(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.module: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.module: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'external':
 		case 'declaration.module.external': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_module_external$312(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_module_external$312(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_module_external$312(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.module.external: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.module.external: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'global':
 		case 'declaration.module.global': {
-			if ((value.$flags ?? []).includes('ambient'))
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_module_global$399(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.module.global: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.module.global: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'module_property':
 		case 'declaration.module_property': {
-			if ((value.$flags ?? []).includes('ambient'))
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_module_property$400(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.module_property: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.module_property: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'type.class':
 		case 'declaration.type.class':
 			return unbuilt('statement.loop.for_each.enumerate.statements', value);
 		case 'enum':
 		case 'declaration.type.enum': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_type_enum$319(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_enum$319(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_type_enum$319(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.type.enum: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.type.enum: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'interface':
 		case 'declaration.type.interface':
 			return unbuilt('statement.loop.for_each.enumerate.statements', value);
 		case 'type_alias':
 		case 'declaration.type.type_alias': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_type_type_alias$322(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_type_alias$322(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_type_type_alias$322(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.type.type_alias: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.type.type_alias: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'variable':
 		case 'declaration.variable':
 			return declaration_variable$207(value);
 		case 'constant':
 		case 'declaration.variable.constant': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_variable_constant$206(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_variable_constant$206(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_variable_constant$206(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.variable.constant: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.variable.constant: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'reassignable':
 		case 'declaration.variable.reassignable': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_variable_reassignable$206(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_variable_reassignable$206(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_variable_reassignable$206(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.variable.reassignable: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.variable.reassignable: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'function_scoped':
 		case 'declaration.variable.reassignable.function_scoped': {
-			if (!(value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient'))
 				return declaration_variable_reassignable_function_scoped$205(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(
 					declaration_variable_reassignable_function_scoped$205(withoutFlags(value, ['ambient']))
 				);
 			throw new Error(
-				"declaration.variable.reassignable.function_scoped: no seat of statements's seats sets the flags it states"
+				"declaration.variable.reassignable.function_scoped: no seat of statements's seats sets the modifiers it states"
 			);
 		}
 		case 'assignment':
@@ -114914,7 +115498,11 @@ const statement_loop_for_each_enumerate$214_statements$item = (
 			return b.expressionStatement(expression_binary_shift_right_unsigned$407(value));
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return b.expressionStatement(expression_call$425(value));
 			return b.expressionStatement(expression_call$423(value));
 		case 'construct':
@@ -115001,12 +115589,12 @@ const statement_loop_for_each_enumerate$214_statements$item = (
 			return b.expressionStatement(expression_unary_void$268(value));
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return b.expressionStatement(expression_update_decrement$429(value));
 			return b.expressionStatement(expression_update_decrement$428(value));
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return b.expressionStatement(expression_update_increment$429(value));
 			return b.expressionStatement(expression_update_increment$428(value));
 		case 'yield':
@@ -115841,84 +116429,84 @@ const statement_loop_while$216_statements$item = (value: statement_loop_while$21
 		case 'declaration.function.signature':
 			return unbuilt('statement.loop.while.statements', value);
 		case 'declaration.import.alias': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_import_alias$315(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$315(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_import_alias$315(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.import.alias: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'module':
 		case 'declaration.module': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_module$313(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_module$313(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_module$313(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.module: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.module: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'external':
 		case 'declaration.module.external': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_module_external$312(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_module_external$312(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_module_external$312(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.module.external: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.module.external: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'global':
 		case 'declaration.module.global': {
-			if ((value.$flags ?? []).includes('ambient'))
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_module_global$399(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.module.global: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.module.global: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'module_property':
 		case 'declaration.module_property': {
-			if ((value.$flags ?? []).includes('ambient'))
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_module_property$400(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.module_property: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.module_property: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'type.class':
 		case 'declaration.type.class':
 			return unbuilt('statement.loop.while.statements', value);
 		case 'enum':
 		case 'declaration.type.enum': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_type_enum$319(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_enum$319(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_type_enum$319(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.type.enum: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.type.enum: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'interface':
 		case 'declaration.type.interface':
 			return unbuilt('statement.loop.while.statements', value);
 		case 'type_alias':
 		case 'declaration.type.type_alias': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_type_type_alias$322(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_type_alias$322(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_type_type_alias$322(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.type.type_alias: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.type.type_alias: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'variable':
 		case 'declaration.variable':
 			return declaration_variable$207(value);
 		case 'constant':
 		case 'declaration.variable.constant': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_variable_constant$206(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_variable_constant$206(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_variable_constant$206(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.variable.constant: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.variable.constant: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'reassignable':
 		case 'declaration.variable.reassignable': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_variable_reassignable$206(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_variable_reassignable$206(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_variable_reassignable$206(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.variable.reassignable: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.variable.reassignable: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'function_scoped':
 		case 'declaration.variable.reassignable.function_scoped': {
-			if (!(value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient'))
 				return declaration_variable_reassignable_function_scoped$205(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(
 					declaration_variable_reassignable_function_scoped$205(withoutFlags(value, ['ambient']))
 				);
 			throw new Error(
-				"declaration.variable.reassignable.function_scoped: no seat of statements's seats sets the flags it states"
+				"declaration.variable.reassignable.function_scoped: no seat of statements's seats sets the modifiers it states"
 			);
 		}
 		case 'assignment':
@@ -116049,7 +116637,11 @@ const statement_loop_while$216_statements$item = (value: statement_loop_while$21
 			return b.expressionStatement(expression_binary_shift_right_unsigned$407(value));
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return b.expressionStatement(expression_call$425(value));
 			return b.expressionStatement(expression_call$423(value));
 		case 'construct':
@@ -116136,12 +116728,12 @@ const statement_loop_while$216_statements$item = (value: statement_loop_while$21
 			return b.expressionStatement(expression_unary_void$268(value));
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return b.expressionStatement(expression_update_decrement$429(value));
 			return b.expressionStatement(expression_update_decrement$428(value));
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return b.expressionStatement(expression_update_increment$429(value));
 			return b.expressionStatement(expression_update_increment$428(value));
 		case 'yield':
@@ -116825,7 +117417,11 @@ const statement_return$223_expression = (value: statement_return$223_expression$
 			return expression_binary_shift_right_unsigned$407(value);
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return expression_call$425(value);
 			return expression_call$423(value);
 		case 'construct':
@@ -116914,12 +117510,12 @@ const statement_return$223_expression = (value: statement_return$223_expression$
 			return expression_unary_void$268(value);
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_decrement$429(value);
 			return expression_update_decrement$428(value);
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_increment$429(value);
 			return expression_update_increment$428(value);
 		case 'yield':
@@ -117560,7 +118156,11 @@ const statement_scope$219_body = (value: statement_scope$219_body$Item) => {
 			return b.expressionStatement(expression_binary_shift_right_unsigned$407(value));
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return b.expressionStatement(expression_call$425(value));
 			return b.expressionStatement(expression_call$423(value));
 		case 'construct':
@@ -117647,12 +118247,12 @@ const statement_scope$219_body = (value: statement_scope$219_body$Item) => {
 			return b.expressionStatement(expression_unary_void$268(value));
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return b.expressionStatement(expression_update_decrement$429(value));
 			return b.expressionStatement(expression_update_decrement$428(value));
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return b.expressionStatement(expression_update_increment$429(value));
 			return b.expressionStatement(expression_update_increment$428(value));
 		case 'yield':
@@ -118359,7 +118959,11 @@ const statement_throw$224_expression = (value: statement_throw$224_expression$It
 			return expression_binary_shift_right_unsigned$407(value);
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return expression_call$425(value);
 			return expression_call$423(value);
 		case 'construct':
@@ -118448,12 +119052,12 @@ const statement_throw$224_expression = (value: statement_throw$224_expression$It
 			return expression_unary_void$268(value);
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_decrement$429(value);
 			return expression_update_decrement$428(value);
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return expression_update_increment$429(value);
 			return expression_update_increment$428(value);
 		case 'yield':
@@ -119002,84 +119606,84 @@ const statement_try$218_finalizer$item = (value: statement_try$218_finalizer$ite
 		case 'declaration.function.signature':
 			return unbuilt('statement.try.finalizer', value);
 		case 'declaration.import.alias': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_import_alias$315(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$315(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_import_alias$315(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.import.alias: no seat of finalizer's seats sets the flags it states");
+			throw new Error("declaration.import.alias: no seat of finalizer's seats sets the modifiers it states");
 		}
 		case 'module':
 		case 'declaration.module': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_module$313(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_module$313(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_module$313(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.module: no seat of finalizer's seats sets the flags it states");
+			throw new Error("declaration.module: no seat of finalizer's seats sets the modifiers it states");
 		}
 		case 'external':
 		case 'declaration.module.external': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_module_external$312(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_module_external$312(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_module_external$312(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.module.external: no seat of finalizer's seats sets the flags it states");
+			throw new Error("declaration.module.external: no seat of finalizer's seats sets the modifiers it states");
 		}
 		case 'global':
 		case 'declaration.module.global': {
-			if ((value.$flags ?? []).includes('ambient'))
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_module_global$399(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.module.global: no seat of finalizer's seats sets the flags it states");
+			throw new Error("declaration.module.global: no seat of finalizer's seats sets the modifiers it states");
 		}
 		case 'module_property':
 		case 'declaration.module_property': {
-			if ((value.$flags ?? []).includes('ambient'))
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_module_property$400(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.module_property: no seat of finalizer's seats sets the flags it states");
+			throw new Error("declaration.module_property: no seat of finalizer's seats sets the modifiers it states");
 		}
 		case 'type.class':
 		case 'declaration.type.class':
 			return unbuilt('statement.try.finalizer', value);
 		case 'enum':
 		case 'declaration.type.enum': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_type_enum$319(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_enum$319(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_type_enum$319(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.type.enum: no seat of finalizer's seats sets the flags it states");
+			throw new Error("declaration.type.enum: no seat of finalizer's seats sets the modifiers it states");
 		}
 		case 'interface':
 		case 'declaration.type.interface':
 			return unbuilt('statement.try.finalizer', value);
 		case 'type_alias':
 		case 'declaration.type.type_alias': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_type_type_alias$322(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_type_alias$322(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_type_type_alias$322(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.type.type_alias: no seat of finalizer's seats sets the flags it states");
+			throw new Error("declaration.type.type_alias: no seat of finalizer's seats sets the modifiers it states");
 		}
 		case 'variable':
 		case 'declaration.variable':
 			return declaration_variable$207(value);
 		case 'constant':
 		case 'declaration.variable.constant': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_variable_constant$206(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_variable_constant$206(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_variable_constant$206(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.variable.constant: no seat of finalizer's seats sets the flags it states");
+			throw new Error("declaration.variable.constant: no seat of finalizer's seats sets the modifiers it states");
 		}
 		case 'reassignable':
 		case 'declaration.variable.reassignable': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_variable_reassignable$206(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_variable_reassignable$206(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_variable_reassignable$206(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.variable.reassignable: no seat of finalizer's seats sets the flags it states");
+			throw new Error("declaration.variable.reassignable: no seat of finalizer's seats sets the modifiers it states");
 		}
 		case 'function_scoped':
 		case 'declaration.variable.reassignable.function_scoped': {
-			if (!(value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient'))
 				return declaration_variable_reassignable_function_scoped$205(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(
 					declaration_variable_reassignable_function_scoped$205(withoutFlags(value, ['ambient']))
 				);
 			throw new Error(
-				"declaration.variable.reassignable.function_scoped: no seat of finalizer's seats sets the flags it states"
+				"declaration.variable.reassignable.function_scoped: no seat of finalizer's seats sets the modifiers it states"
 			);
 		}
 		case 'assignment':
@@ -119210,7 +119814,11 @@ const statement_try$218_finalizer$item = (value: statement_try$218_finalizer$ite
 			return b.expressionStatement(expression_binary_shift_right_unsigned$407(value));
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return b.expressionStatement(expression_call$425(value));
 			return b.expressionStatement(expression_call$423(value));
 		case 'construct':
@@ -119297,12 +119905,12 @@ const statement_try$218_finalizer$item = (value: statement_try$218_finalizer$ite
 			return b.expressionStatement(expression_unary_void$268(value));
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return b.expressionStatement(expression_update_decrement$429(value));
 			return b.expressionStatement(expression_update_decrement$428(value));
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return b.expressionStatement(expression_update_increment$429(value));
 			return b.expressionStatement(expression_update_increment$428(value));
 		case 'yield':
@@ -120006,84 +120614,84 @@ const statement_try$218_statements$item = (value: statement_try$218_statements$i
 		case 'declaration.function.signature':
 			return unbuilt('statement.try.statements', value);
 		case 'declaration.import.alias': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_import_alias$315(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$315(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_import_alias$315(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.import.alias: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'module':
 		case 'declaration.module': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_module$313(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_module$313(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_module$313(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.module: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.module: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'external':
 		case 'declaration.module.external': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_module_external$312(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_module_external$312(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_module_external$312(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.module.external: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.module.external: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'global':
 		case 'declaration.module.global': {
-			if ((value.$flags ?? []).includes('ambient'))
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_module_global$399(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.module.global: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.module.global: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'module_property':
 		case 'declaration.module_property': {
-			if ((value.$flags ?? []).includes('ambient'))
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_module_property$400(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.module_property: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.module_property: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'type.class':
 		case 'declaration.type.class':
 			return unbuilt('statement.try.statements', value);
 		case 'enum':
 		case 'declaration.type.enum': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_type_enum$319(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_enum$319(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_type_enum$319(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.type.enum: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.type.enum: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'interface':
 		case 'declaration.type.interface':
 			return unbuilt('statement.try.statements', value);
 		case 'type_alias':
 		case 'declaration.type.type_alias': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_type_type_alias$322(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_type_alias$322(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_type_type_alias$322(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.type.type_alias: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.type.type_alias: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'variable':
 		case 'declaration.variable':
 			return declaration_variable$207(value);
 		case 'constant':
 		case 'declaration.variable.constant': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_variable_constant$206(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_variable_constant$206(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_variable_constant$206(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.variable.constant: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.variable.constant: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'reassignable':
 		case 'declaration.variable.reassignable': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_variable_reassignable$206(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_variable_reassignable$206(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_variable_reassignable$206(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.variable.reassignable: no seat of statements's seats sets the flags it states");
+			throw new Error("declaration.variable.reassignable: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'function_scoped':
 		case 'declaration.variable.reassignable.function_scoped': {
-			if (!(value.$flags ?? []).includes('ambient'))
+			if (!(value.$modifiers ?? []).includes('ambient'))
 				return declaration_variable_reassignable_function_scoped$205(value);
-			if ((value.$flags ?? []).includes('ambient'))
+			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(
 					declaration_variable_reassignable_function_scoped$205(withoutFlags(value, ['ambient']))
 				);
 			throw new Error(
-				"declaration.variable.reassignable.function_scoped: no seat of statements's seats sets the flags it states"
+				"declaration.variable.reassignable.function_scoped: no seat of statements's seats sets the modifiers it states"
 			);
 		}
 		case 'assignment':
@@ -120214,7 +120822,11 @@ const statement_try$218_statements$item = (value: statement_try$218_statements$i
 			return b.expressionStatement(expression_binary_shift_right_unsigned$407(value));
 		case 'call':
 		case 'expression.call':
-			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
 				return b.expressionStatement(expression_call$425(value));
 			return b.expressionStatement(expression_call$423(value));
 		case 'construct':
@@ -120301,12 +120913,12 @@ const statement_try$218_statements$item = (value: statement_try$218_statements$i
 			return b.expressionStatement(expression_unary_void$268(value));
 		case 'decrement':
 		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return b.expressionStatement(expression_update_decrement$429(value));
 			return b.expressionStatement(expression_update_decrement$428(value));
 		case 'increment':
 		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
 				return b.expressionStatement(expression_update_increment$429(value));
 			return b.expressionStatement(expression_update_increment$428(value));
 		case 'yield':
@@ -129995,7 +130607,7 @@ const clause_export_specifier$192 = (
 	return b.exportSpecifier({
 		name: clause_export_specifier$192_name(input.name),
 		alias: input.alias === undefined ? undefined : clause_export_specifier$192_alias(input.alias),
-		typeOnly: (input.$flags ?? []).includes('typeOnly')
+		typeOnly: (input.$modifiers ?? []).includes('typeOnly')
 	});
 };
 const clause_extends$307 = (input: PathInput<TypeScriptMap, 'clause.extends'>): ReturnType<typeof b.extendsClause> => {
@@ -130069,7 +130681,7 @@ const clause_import_specifier$416 = (
 	if (unroutedSlot !== undefined) return unrouted('clause.import.specifier', unroutedSlot);
 	return b.importSpecifierName({
 		name: clause_import_specifier$416_name(input.name),
-		typeOnly: (input.$flags ?? []).includes('typeOnly')
+		typeOnly: (input.$modifiers ?? []).includes('typeOnly')
 	});
 };
 const clause_import_specifier$417 = (
@@ -130083,7 +130695,7 @@ const clause_import_specifier$417 = (
 			input.alias === undefined
 				? missing('clause.import.specifier.alias')
 				: clause_import_specifier$417_alias(input.alias),
-		typeOnly: (input.$flags ?? []).includes('typeOnly')
+		typeOnly: (input.$modifiers ?? []).includes('typeOnly')
 	});
 };
 const comment_block$131 = (input: PathInput<TypeScriptMap, 'comment.block'>): ReturnType<typeof b.commentBlock> => {
@@ -130118,7 +130730,7 @@ const declaration_import_alias$315 = (
 ): ReturnType<typeof b.importAlias> => {
 	const unroutedSlot = unroutedIn(input, ['name', 'path']);
 	if (unroutedSlot !== undefined) return unrouted('declaration.import.alias', unroutedSlot);
-	if ((input.$flags ?? []).includes('ambient')) return unflagged('declaration.import.alias', 'ambient');
+	if ((input.$modifiers ?? []).includes('ambient')) return unflagged('declaration.import.alias', 'ambient');
 	return b.importAlias({
 		name: declaration_import_alias$315_name(input.name),
 		path:
@@ -130291,7 +130903,7 @@ const declaration_member_signature_construct$364 = (
 							...parameters$rest.map(declaration_member_signature_construct$364_parameters$item)
 						)
 					),
-		abstract: (input.$flags ?? []).includes('abstract')
+		abstract: (input.$modifiers ?? []).includes('abstract')
 	});
 };
 const declaration_member_static_block$287 = (
@@ -130315,7 +130927,7 @@ const declaration_module$313 = (
 ): ReturnType<typeof b.internalModule> => {
 	const unroutedSlot = unroutedIn(input, ['name', 'statements']);
 	if (unroutedSlot !== undefined) return unrouted('declaration.module', unroutedSlot);
-	if ((input.$flags ?? []).includes('ambient')) return unflagged('declaration.module', 'ambient');
+	if ((input.$modifiers ?? []).includes('ambient')) return unflagged('declaration.module', 'ambient');
 	return b.internalModule({
 		name: input.name === undefined ? missing('declaration.module.name') : declaration_module$313_name(input.name),
 		body:
@@ -130329,7 +130941,7 @@ const declaration_module_external$312 = (
 ): ReturnType<typeof b.module> => {
 	const unroutedSlot = unroutedIn(input, ['name', 'statements']);
 	if (unroutedSlot !== undefined) return unrouted('declaration.module.external', unroutedSlot);
-	if ((input.$flags ?? []).includes('ambient')) return unflagged('declaration.module.external', 'ambient');
+	if ((input.$modifiers ?? []).includes('ambient')) return unflagged('declaration.module.external', 'ambient');
 	return b.module({
 		name: declaration_module_external$312_name(input.name),
 		body:
@@ -130343,7 +130955,7 @@ const declaration_module_global$399 = (
 ): ReturnType<typeof b.ambientDeclarationGlobal> => {
 	const unroutedSlot = unroutedIn(input, ['statements']);
 	if (unroutedSlot !== undefined) return unrouted('declaration.module.global', unroutedSlot);
-	if ((input.$flags ?? []).includes('ambient')) return unflagged('declaration.module.global', 'ambient');
+	if ((input.$modifiers ?? []).includes('ambient')) return unflagged('declaration.module.global', 'ambient');
 	const statements$first = (input.statements ?? [])[0];
 	const statements$rest = (input.statements ?? []).slice(1);
 	return b.ambientDeclarationGlobal(
@@ -130360,7 +130972,7 @@ const declaration_module_property$400 = (
 ): ReturnType<typeof b.ambientDeclarationModule> => {
 	const unroutedSlot = unroutedIn(input, ['name', 'type']);
 	if (unroutedSlot !== undefined) return unrouted('declaration.module_property', unroutedSlot);
-	if ((input.$flags ?? []).includes('ambient')) return unflagged('declaration.module_property', 'ambient');
+	if ((input.$modifiers ?? []).includes('ambient')) return unflagged('declaration.module_property', 'ambient');
 	return b.ambientDeclarationModule({
 		name: declaration_module_property$400_name(input.name),
 		type: declaration_module_property$400_type(input.type)
@@ -130371,14 +130983,14 @@ const declaration_parameter$325 = (
 ): ReturnType<typeof b.requiredParameter> => {
 	const unroutedSlot = unroutedIn(input, ['attributes', 'default', 'name', 'type']);
 	if (unroutedSlot !== undefined) return unrouted('declaration.parameter', unroutedSlot);
-	if ((input.$flags ?? []).includes('optional')) return unflagged('declaration.parameter', 'optional');
+	if ((input.$modifiers ?? []).includes('optional')) return unflagged('declaration.parameter', 'optional');
 	return b.requiredParameter({
 		attributes: (input.attributes ?? []).map(declaration_parameter$325_attributes),
 		name: input.name === undefined ? missing('declaration.parameter.name') : declaration_parameter$325_name(input.name),
 		type: input.type === undefined ? undefined : declaration_parameter$325_type(input.type),
 		value: input.default === undefined ? undefined : declaration_parameter$325_default(input.default),
-		override: (input.$flags ?? []).includes('override'),
-		readonly: (input.$flags ?? []).includes('readonly')
+		override: (input.$modifiers ?? []).includes('override'),
+		readonly: (input.$modifiers ?? []).includes('readonly')
 	});
 };
 const declaration_parameter$326 = (
@@ -130391,8 +131003,8 @@ const declaration_parameter$326 = (
 		name: input.name === undefined ? missing('declaration.parameter.name') : declaration_parameter$326_name(input.name),
 		type: input.type === undefined ? undefined : declaration_parameter$326_type(input.type),
 		value: input.default === undefined ? undefined : declaration_parameter$326_default(input.default),
-		override: (input.$flags ?? []).includes('override'),
-		readonly: (input.$flags ?? []).includes('readonly')
+		override: (input.$modifiers ?? []).includes('override'),
+		readonly: (input.$modifiers ?? []).includes('readonly')
 	});
 };
 const declaration_parameter_private$325 = (
@@ -130400,7 +131012,7 @@ const declaration_parameter_private$325 = (
 ): ReturnType<typeof b.requiredParameter> => {
 	const unroutedSlot = unroutedIn(input, ['attributes', 'default', 'name', 'type']);
 	if (unroutedSlot !== undefined) return unrouted('declaration.parameter.private', unroutedSlot);
-	if ((input.$flags ?? []).includes('optional')) return unflagged('declaration.parameter.private', 'optional');
+	if ((input.$modifiers ?? []).includes('optional')) return unflagged('declaration.parameter.private', 'optional');
 	return b.requiredParameter({
 		attributes: (input.attributes ?? []).map(declaration_parameter_private$325_attributes),
 		name:
@@ -130410,8 +131022,8 @@ const declaration_parameter_private$325 = (
 		type: input.type === undefined ? undefined : declaration_parameter_private$325_type(input.type),
 		value: input.default === undefined ? undefined : declaration_parameter_private$325_default(input.default),
 		accessibilityModifier: 33,
-		override: (input.$flags ?? []).includes('override'),
-		readonly: (input.$flags ?? []).includes('readonly')
+		override: (input.$modifiers ?? []).includes('override'),
+		readonly: (input.$modifiers ?? []).includes('readonly')
 	});
 };
 const declaration_parameter_private$326 = (
@@ -130428,8 +131040,8 @@ const declaration_parameter_private$326 = (
 		type: input.type === undefined ? undefined : declaration_parameter_private$326_type(input.type),
 		value: input.default === undefined ? undefined : declaration_parameter_private$326_default(input.default),
 		accessibilityModifier: 33,
-		override: (input.$flags ?? []).includes('override'),
-		readonly: (input.$flags ?? []).includes('readonly')
+		override: (input.$modifiers ?? []).includes('override'),
+		readonly: (input.$modifiers ?? []).includes('readonly')
 	});
 };
 const declaration_parameter_protected$325 = (
@@ -130437,7 +131049,7 @@ const declaration_parameter_protected$325 = (
 ): ReturnType<typeof b.requiredParameter> => {
 	const unroutedSlot = unroutedIn(input, ['attributes', 'default', 'name', 'type']);
 	if (unroutedSlot !== undefined) return unrouted('declaration.parameter.protected', unroutedSlot);
-	if ((input.$flags ?? []).includes('optional')) return unflagged('declaration.parameter.protected', 'optional');
+	if ((input.$modifiers ?? []).includes('optional')) return unflagged('declaration.parameter.protected', 'optional');
 	return b.requiredParameter({
 		attributes: (input.attributes ?? []).map(declaration_parameter_protected$325_attributes),
 		name:
@@ -130447,8 +131059,8 @@ const declaration_parameter_protected$325 = (
 		type: input.type === undefined ? undefined : declaration_parameter_protected$325_type(input.type),
 		value: input.default === undefined ? undefined : declaration_parameter_protected$325_default(input.default),
 		accessibilityModifier: 34,
-		override: (input.$flags ?? []).includes('override'),
-		readonly: (input.$flags ?? []).includes('readonly')
+		override: (input.$modifiers ?? []).includes('override'),
+		readonly: (input.$modifiers ?? []).includes('readonly')
 	});
 };
 const declaration_parameter_protected$326 = (
@@ -130465,8 +131077,8 @@ const declaration_parameter_protected$326 = (
 		type: input.type === undefined ? undefined : declaration_parameter_protected$326_type(input.type),
 		value: input.default === undefined ? undefined : declaration_parameter_protected$326_default(input.default),
 		accessibilityModifier: 34,
-		override: (input.$flags ?? []).includes('override'),
-		readonly: (input.$flags ?? []).includes('readonly')
+		override: (input.$modifiers ?? []).includes('override'),
+		readonly: (input.$modifiers ?? []).includes('readonly')
 	});
 };
 const declaration_parameter_public$325 = (
@@ -130474,7 +131086,7 @@ const declaration_parameter_public$325 = (
 ): ReturnType<typeof b.requiredParameter> => {
 	const unroutedSlot = unroutedIn(input, ['attributes', 'default', 'name', 'type']);
 	if (unroutedSlot !== undefined) return unrouted('declaration.parameter.public', unroutedSlot);
-	if ((input.$flags ?? []).includes('optional')) return unflagged('declaration.parameter.public', 'optional');
+	if ((input.$modifiers ?? []).includes('optional')) return unflagged('declaration.parameter.public', 'optional');
 	return b.requiredParameter({
 		attributes: (input.attributes ?? []).map(declaration_parameter_public$325_attributes),
 		name:
@@ -130484,8 +131096,8 @@ const declaration_parameter_public$325 = (
 		type: input.type === undefined ? undefined : declaration_parameter_public$325_type(input.type),
 		value: input.default === undefined ? undefined : declaration_parameter_public$325_default(input.default),
 		accessibilityModifier: 32,
-		override: (input.$flags ?? []).includes('override'),
-		readonly: (input.$flags ?? []).includes('readonly')
+		override: (input.$modifiers ?? []).includes('override'),
+		readonly: (input.$modifiers ?? []).includes('readonly')
 	});
 };
 const declaration_parameter_public$326 = (
@@ -130502,8 +131114,8 @@ const declaration_parameter_public$326 = (
 		type: input.type === undefined ? undefined : declaration_parameter_public$326_type(input.type),
 		value: input.default === undefined ? undefined : declaration_parameter_public$326_default(input.default),
 		accessibilityModifier: 32,
-		override: (input.$flags ?? []).includes('override'),
-		readonly: (input.$flags ?? []).includes('readonly')
+		override: (input.$modifiers ?? []).includes('override'),
+		readonly: (input.$modifiers ?? []).includes('readonly')
 	});
 };
 const declaration_parameter_receiver$488 = (
@@ -130515,8 +131127,8 @@ const declaration_parameter_receiver$488 = (
 		attributes: (input.attributes ?? []).map(declaration_parameter_receiver$488_attributes),
 		type: input.type === undefined ? undefined : declaration_parameter_receiver$488_type(input.type),
 		value: input.default === undefined ? undefined : declaration_parameter_receiver$488_default(input.default),
-		override: (input.$flags ?? []).includes('override'),
-		readonly: (input.$flags ?? []).includes('readonly')
+		override: (input.$modifiers ?? []).includes('override'),
+		readonly: (input.$modifiers ?? []).includes('readonly')
 	});
 };
 const declaration_type_enum$319 = (
@@ -130524,7 +131136,7 @@ const declaration_type_enum$319 = (
 ): ReturnType<typeof b.enumDeclaration> => {
 	const unroutedSlot = unroutedIn(input, ['members', 'name']);
 	if (unroutedSlot !== undefined) return unrouted('declaration.type.enum', unroutedSlot);
-	if ((input.$flags ?? []).includes('ambient')) return unflagged('declaration.type.enum', 'ambient');
+	if ((input.$modifiers ?? []).includes('ambient')) return unflagged('declaration.type.enum', 'ambient');
 	const members$first = (input.members ?? [])[0];
 	const members$rest = (input.members ?? []).slice(1);
 	return b.enumDeclaration({
@@ -130538,7 +131150,7 @@ const declaration_type_enum$319 = (
 							...members$rest.map(declaration_type_enum$319_members$item)
 						)
 					),
-		const: (input.$flags ?? []).includes('const')
+		const: (input.$modifiers ?? []).includes('const')
 	});
 };
 const declaration_type_parameter$361 = (
@@ -130555,7 +131167,7 @@ const declaration_type_parameter$361 = (
 					: declaration_type_parameter$361_name(input.name),
 			value: input.default === undefined ? undefined : declaration_type_parameter$361_default(input.default),
 			constraint: bounds$only,
-			const: (input.$flags ?? []).includes('const')
+			const: (input.$modifiers ?? []).includes('const')
 		});
 	throw new Error('declaration.type_parameter: no form of arm 361 takes the slots it states together');
 };
@@ -130564,7 +131176,7 @@ const declaration_type_type_alias$322 = (
 ): ReturnType<typeof b.typeAliasDeclaration> => {
 	const unroutedSlot = unroutedIn(input, ['name', 'typeParameters', 'value']);
 	if (unroutedSlot !== undefined) return unrouted('declaration.type.type_alias', unroutedSlot);
-	if ((input.$flags ?? []).includes('ambient')) return unflagged('declaration.type.type_alias', 'ambient');
+	if ((input.$modifiers ?? []).includes('ambient')) return unflagged('declaration.type.type_alias', 'ambient');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	return b.typeAliasDeclaration({
@@ -130592,13 +131204,13 @@ const declaration_variable$207 = (
 ): ReturnType<typeof b.usingDeclaration> => {
 	const unroutedSlot = unroutedIn(input, ['declarators']);
 	if (unroutedSlot !== undefined) return unrouted('declaration.variable', unroutedSlot);
-	if ((input.$flags ?? []).includes('definite')) return unflagged('declaration.variable', 'definite');
+	if ((input.$modifiers ?? []).includes('definite')) return unflagged('declaration.variable', 'definite');
 	return b.usingDeclaration({
 		declarators: nonEmpty(
 			'declaration.variable.declarators',
 			(input.declarators ?? []).map(declaration_variable$207_declarators)
 		),
-		async: (input.$flags ?? []).includes('async')
+		async: (input.$modifiers ?? []).includes('async')
 	});
 };
 const declaration_variable$402 = (
@@ -130606,9 +131218,9 @@ const declaration_variable$402 = (
 ): ReturnType<typeof b.forBinding> => {
 	const unroutedSlot = unroutedIn(input, ['name']);
 	if (unroutedSlot !== undefined) return unrouted('declaration.variable', unroutedSlot);
-	if ((input.$flags ?? []).includes('async')) return unflagged('declaration.variable', 'async');
-	if ((input.$flags ?? []).includes('definite')) return unflagged('declaration.variable', 'definite');
-	if ((input.$flags ?? []).includes('disposable')) return unflagged('declaration.variable', 'disposable');
+	if ((input.$modifiers ?? []).includes('async')) return unflagged('declaration.variable', 'async');
+	if ((input.$modifiers ?? []).includes('definite')) return unflagged('declaration.variable', 'definite');
+	if ((input.$modifiers ?? []).includes('disposable')) return unflagged('declaration.variable', 'disposable');
 	return b.forBinding(
 		input.name === undefined ? missing('declaration.variable.name') : declaration_variable$402_name(input.name)
 	);
@@ -130618,9 +131230,9 @@ const declaration_variable$440 = (
 ): ReturnType<typeof b.variableDeclaratorPlain> => {
 	const unroutedSlot = unroutedIn(input, ['name', 'type', 'value']);
 	if (unroutedSlot !== undefined) return unrouted('declaration.variable', unroutedSlot);
-	if ((input.$flags ?? []).includes('async')) return unflagged('declaration.variable', 'async');
-	if ((input.$flags ?? []).includes('definite')) return unflagged('declaration.variable', 'definite');
-	if ((input.$flags ?? []).includes('disposable')) return unflagged('declaration.variable', 'disposable');
+	if ((input.$modifiers ?? []).includes('async')) return unflagged('declaration.variable', 'async');
+	if ((input.$modifiers ?? []).includes('definite')) return unflagged('declaration.variable', 'definite');
+	if ((input.$modifiers ?? []).includes('disposable')) return unflagged('declaration.variable', 'disposable');
 	return b.variableDeclaratorPlain({
 		name: input.name === undefined ? missing('declaration.variable.name') : declaration_variable$440_name(input.name),
 		type: input.type === undefined ? undefined : declaration_variable$440_type(input.type),
@@ -130632,8 +131244,8 @@ const declaration_variable$441 = (
 ): ReturnType<typeof b.variableDeclaratorDefinite> => {
 	const unroutedSlot = unroutedIn(input, ['name', 'type']);
 	if (unroutedSlot !== undefined) return unrouted('declaration.variable', unroutedSlot);
-	if ((input.$flags ?? []).includes('async')) return unflagged('declaration.variable', 'async');
-	if ((input.$flags ?? []).includes('disposable')) return unflagged('declaration.variable', 'disposable');
+	if ((input.$modifiers ?? []).includes('async')) return unflagged('declaration.variable', 'async');
+	if ((input.$modifiers ?? []).includes('disposable')) return unflagged('declaration.variable', 'disposable');
 	return b.variableDeclaratorDefinite({
 		name: input.name === undefined ? missing('declaration.variable.name') : declaration_variable$441_name(input.name),
 		type: input.type === undefined ? missing('declaration.variable.type') : declaration_variable$441_type(input.type)
@@ -130644,10 +131256,13 @@ const declaration_variable$446 = (
 ): ReturnType<typeof b.forDeclarationUsingKind> => {
 	const unroutedSlot = unroutedIn(input, ['declarators']);
 	if (unroutedSlot !== undefined) return unrouted('declaration.variable', unroutedSlot);
-	if ((input.$flags ?? []).includes('definite')) return unflagged('declaration.variable', 'definite');
+	if ((input.$modifiers ?? []).includes('definite')) return unflagged('declaration.variable', 'definite');
 	const declarators$only = declaration_variable$446_declarators$only(input.declarators);
 	if (declarators$only !== undefined)
-		return b.forDeclarationUsingKind({ declarators: declarators$only, async: (input.$flags ?? []).includes('async') });
+		return b.forDeclarationUsingKind({
+			declarators: declarators$only,
+			async: (input.$modifiers ?? []).includes('async')
+		});
 	throw new Error('declaration.variable: no form of arm 446 takes the slots it states together');
 };
 const declaration_variable$449 = (
@@ -130655,13 +131270,13 @@ const declaration_variable$449 = (
 ): ReturnType<typeof b.forInitializerUsingKind> => {
 	const unroutedSlot = unroutedIn(input, ['declarators']);
 	if (unroutedSlot !== undefined) return unrouted('declaration.variable', unroutedSlot);
-	if ((input.$flags ?? []).includes('definite')) return unflagged('declaration.variable', 'definite');
+	if ((input.$modifiers ?? []).includes('definite')) return unflagged('declaration.variable', 'definite');
 	return b.forInitializerUsingKind({
 		declarators: nonEmpty(
 			'declaration.variable.declarators',
 			(input.declarators ?? []).map(declaration_variable$449_declarators)
 		),
-		async: (input.$flags ?? []).includes('async')
+		async: (input.$modifiers ?? []).includes('async')
 	});
 };
 const declaration_variable_constant$206 = (
@@ -130669,7 +131284,7 @@ const declaration_variable_constant$206 = (
 ): ReturnType<typeof b.lexicalDeclaration> => {
 	const unroutedSlot = unroutedIn(input, ['declarators']);
 	if (unroutedSlot !== undefined) return unrouted('declaration.variable.constant', unroutedSlot);
-	if ((input.$flags ?? []).includes('ambient')) return unflagged('declaration.variable.constant', 'ambient');
+	if ((input.$modifiers ?? []).includes('ambient')) return unflagged('declaration.variable.constant', 'ambient');
 	return b.lexicalDeclaration({
 		declarators: nonEmpty(
 			'declaration.variable.constant.declarators',
@@ -130683,7 +131298,7 @@ const declaration_variable_constant$445 = (
 ): ReturnType<typeof b.forDeclarationLetConstKind> => {
 	const unroutedSlot = unroutedIn(input, ['declarators']);
 	if (unroutedSlot !== undefined) return unrouted('declaration.variable.constant', unroutedSlot);
-	if ((input.$flags ?? []).includes('ambient')) return unflagged('declaration.variable.constant', 'ambient');
+	if ((input.$modifiers ?? []).includes('ambient')) return unflagged('declaration.variable.constant', 'ambient');
 	const declarators$only = declaration_variable_constant$445_declarators$only(input.declarators);
 	if (declarators$only !== undefined) return b.forDeclarationLetConstKind({ declarators: declarators$only, kind: 109 });
 	throw new Error('declaration.variable.constant: no form of arm 445 takes the slots it states together');
@@ -130693,7 +131308,7 @@ const declaration_variable_constant$447 = (
 ): ReturnType<typeof b.forInitializerLetConstKind> => {
 	const unroutedSlot = unroutedIn(input, ['declarators']);
 	if (unroutedSlot !== undefined) return unrouted('declaration.variable.constant', unroutedSlot);
-	if ((input.$flags ?? []).includes('ambient')) return unflagged('declaration.variable.constant', 'ambient');
+	if ((input.$modifiers ?? []).includes('ambient')) return unflagged('declaration.variable.constant', 'ambient');
 	return b.forInitializerLetConstKind({
 		declarators: nonEmpty(
 			'declaration.variable.constant.declarators',
@@ -130725,7 +131340,7 @@ const declaration_variable_reassignable$206 = (
 ): ReturnType<typeof b.lexicalDeclaration> => {
 	const unroutedSlot = unroutedIn(input, ['declarators']);
 	if (unroutedSlot !== undefined) return unrouted('declaration.variable.reassignable', unroutedSlot);
-	if ((input.$flags ?? []).includes('ambient')) return unflagged('declaration.variable.reassignable', 'ambient');
+	if ((input.$modifiers ?? []).includes('ambient')) return unflagged('declaration.variable.reassignable', 'ambient');
 	return b.lexicalDeclaration({
 		declarators: nonEmpty(
 			'declaration.variable.reassignable.declarators',
@@ -130739,7 +131354,7 @@ const declaration_variable_reassignable$445 = (
 ): ReturnType<typeof b.forDeclarationLetConstKind> => {
 	const unroutedSlot = unroutedIn(input, ['declarators']);
 	if (unroutedSlot !== undefined) return unrouted('declaration.variable.reassignable', unroutedSlot);
-	if ((input.$flags ?? []).includes('ambient')) return unflagged('declaration.variable.reassignable', 'ambient');
+	if ((input.$modifiers ?? []).includes('ambient')) return unflagged('declaration.variable.reassignable', 'ambient');
 	const declarators$only = declaration_variable_reassignable$445_declarators$only(input.declarators);
 	if (declarators$only !== undefined) return b.forDeclarationLetConstKind({ declarators: declarators$only, kind: 51 });
 	throw new Error('declaration.variable.reassignable: no form of arm 445 takes the slots it states together');
@@ -130749,7 +131364,7 @@ const declaration_variable_reassignable$447 = (
 ): ReturnType<typeof b.forInitializerLetConstKind> => {
 	const unroutedSlot = unroutedIn(input, ['declarators']);
 	if (unroutedSlot !== undefined) return unrouted('declaration.variable.reassignable', unroutedSlot);
-	if ((input.$flags ?? []).includes('ambient')) return unflagged('declaration.variable.reassignable', 'ambient');
+	if ((input.$modifiers ?? []).includes('ambient')) return unflagged('declaration.variable.reassignable', 'ambient');
 	return b.forInitializerLetConstKind({
 		declarators: nonEmpty(
 			'declaration.variable.reassignable.declarators',
@@ -130763,7 +131378,7 @@ const declaration_variable_reassignable_function_scoped$205 = (
 ): ReturnType<typeof b.variableDeclaration> => {
 	const unroutedSlot = unroutedIn(input, ['declarators']);
 	if (unroutedSlot !== undefined) return unrouted('declaration.variable.reassignable.function_scoped', unroutedSlot);
-	if ((input.$flags ?? []).includes('ambient'))
+	if ((input.$modifiers ?? []).includes('ambient'))
 		return unflagged('declaration.variable.reassignable.function_scoped', 'ambient');
 	return b.variableDeclaration(
 		...nonEmpty(
@@ -130777,7 +131392,7 @@ const declaration_variable_reassignable_function_scoped$444 = (
 ): ReturnType<typeof b.forDeclarationVarKind> => {
 	const unroutedSlot = unroutedIn(input, ['declarators']);
 	if (unroutedSlot !== undefined) return unrouted('declaration.variable.reassignable.function_scoped', unroutedSlot);
-	if ((input.$flags ?? []).includes('ambient'))
+	if ((input.$modifiers ?? []).includes('ambient'))
 		return unflagged('declaration.variable.reassignable.function_scoped', 'ambient');
 	const declarators$only = declaration_variable_reassignable_function_scoped$444_declarators$only(input.declarators);
 	if (declarators$only !== undefined) return b.forDeclarationVarKind(declarators$only);
@@ -130790,7 +131405,7 @@ const declaration_variable_reassignable_function_scoped$448 = (
 ): ReturnType<typeof b.forInitializerVarKind> => {
 	const unroutedSlot = unroutedIn(input, ['declarators']);
 	if (unroutedSlot !== undefined) return unrouted('declaration.variable.reassignable.function_scoped', unroutedSlot);
-	if ((input.$flags ?? []).includes('ambient'))
+	if ((input.$modifiers ?? []).includes('ambient'))
 		return unflagged('declaration.variable.reassignable.function_scoped', 'ambient');
 	return b.forInitializerVarKind(
 		...nonEmpty(
@@ -131448,7 +132063,7 @@ const expression_call$423 = (
 ): ReturnType<typeof b.callExpressionCall> => {
 	const unroutedSlot = unroutedIn(input, ['arguments', 'callee', 'typeArguments']);
 	if (unroutedSlot !== undefined) return unrouted('expression.call', unroutedSlot);
-	if ((input.$flags ?? []).includes('optionalChain')) return unflagged('expression.call', 'optionalChain');
+	if ((input.$modifiers ?? []).includes('optionalChain')) return unflagged('expression.call', 'optionalChain');
 	const typeArguments$first = (input.typeArguments ?? [])[0];
 	const typeArguments$rest = (input.typeArguments ?? []).slice(1);
 	const arguments$first = (listed(input.arguments) ? input.arguments : [])[0];
@@ -131719,7 +132334,7 @@ const expression_subscript$258 = (
 		object: expression_subscript$258_object(input.object),
 		index:
 			input.index === undefined ? missing('expression.subscript.index') : expression_subscript$258_index(input.index),
-		optionalChain: (input.$flags ?? []).includes('optionalChain')
+		optionalChain: (input.$modifiers ?? []).includes('optionalChain')
 	});
 };
 const expression_unary_bitwise_not$268 = (
@@ -131776,7 +132391,7 @@ const expression_update_decrement$428 = (
 ): ReturnType<typeof b.updateExpressionPostfix> => {
 	const unroutedSlot = unroutedIn(input, ['argument']);
 	if (unroutedSlot !== undefined) return unrouted('expression.update.decrement', unroutedSlot);
-	if ((input.$flags ?? []).includes('prefix')) return unflagged('expression.update.decrement', 'prefix');
+	if ((input.$modifiers ?? []).includes('prefix')) return unflagged('expression.update.decrement', 'prefix');
 	return b.updateExpressionPostfix({
 		argument: expression_update_decrement$428_argument(input.argument),
 		operator: 166
@@ -131797,7 +132412,7 @@ const expression_update_increment$428 = (
 ): ReturnType<typeof b.updateExpressionPostfix> => {
 	const unroutedSlot = unroutedIn(input, ['argument']);
 	if (unroutedSlot !== undefined) return unrouted('expression.update.increment', unroutedSlot);
-	if ((input.$flags ?? []).includes('prefix')) return unflagged('expression.update.increment', 'prefix');
+	if ((input.$modifiers ?? []).includes('prefix')) return unflagged('expression.update.increment', 'prefix');
 	return b.updateExpressionPostfix({
 		argument: expression_update_increment$428_argument(input.argument),
 		operator: 165
@@ -132253,7 +132868,7 @@ const statement_export$421 = (
 ): ReturnType<typeof b.exportStatementEqualsExport> => {
 	const unroutedSlot = unroutedIn(input, ['value']);
 	if (unroutedSlot !== undefined) return unrouted('statement.export', unroutedSlot);
-	if ((input.$flags ?? []).includes('typeOnly')) return unflagged('statement.export', 'typeOnly');
+	if ((input.$modifiers ?? []).includes('typeOnly')) return unflagged('statement.export', 'typeOnly');
 	return b.exportStatementEqualsExport(
 		input.value === undefined ? missing('statement.export.value') : statement_export$421_value(input.value)
 	);
@@ -132263,7 +132878,7 @@ const statement_export$422 = (
 ): ReturnType<typeof b.exportStatementNamespaceExport> => {
 	const unroutedSlot = unroutedIn(input, ['name']);
 	if (unroutedSlot !== undefined) return unrouted('statement.export', unroutedSlot);
-	if ((input.$flags ?? []).includes('typeOnly')) return unflagged('statement.export', 'typeOnly');
+	if ((input.$modifiers ?? []).includes('typeOnly')) return unflagged('statement.export', 'typeOnly');
 	return b.exportStatementNamespaceExport(
 		input.name === undefined ? missing('statement.export.name') : statement_export$422_name(input.name)
 	);
@@ -132273,7 +132888,7 @@ const statement_export$434 = (
 ): ReturnType<typeof b.exportStatementDefaultDeclaration> => {
 	const unroutedSlot = unroutedIn(input, ['attributes', 'declaration']);
 	if (unroutedSlot !== undefined) return unrouted('statement.export', unroutedSlot);
-	if ((input.$flags ?? []).includes('typeOnly')) return unflagged('statement.export', 'typeOnly');
+	if ((input.$modifiers ?? []).includes('typeOnly')) return unflagged('statement.export', 'typeOnly');
 	return b.exportStatementDefaultDeclaration({
 		attributes: (input.attributes ?? []).map(statement_export$434_attributes),
 		content:
@@ -132389,7 +133004,7 @@ const statement_loop_for_each$214 = (
 						...statements$rest.map(statement_loop_for_each$214_statements$item)
 					),
 		operator: 127,
-		async: (input.$flags ?? []).includes('async')
+		async: (input.$modifiers ?? []).includes('async')
 	});
 };
 const statement_loop_for_each_enumerate$214 = (
@@ -132416,7 +133031,7 @@ const statement_loop_for_each_enumerate$214 = (
 						...statements$rest.map(statement_loop_for_each_enumerate$214_statements$item)
 					),
 		operator: 126,
-		async: (input.$flags ?? []).includes('async')
+		async: (input.$modifiers ?? []).includes('async')
 	});
 };
 const statement_loop_while$216 = (
@@ -132908,12 +133523,12 @@ const comment_line = (input: PathInput<TypeScriptMap, 'comment.line'>) => {
 	return comment_line$130(input);
 };
 const declaration_import_alias = (input: PathInput<TypeScriptMap, 'declaration.import.alias'>) => {
-	if (!(input.$flags ?? []).includes('ambient')) return declaration_import_alias$315(input);
-	if ((input.$flags ?? []).includes('ambient'))
+	if (!(input.$modifiers ?? []).includes('ambient')) return declaration_import_alias$315(input);
+	if ((input.$modifiers ?? []).includes('ambient'))
 		return b.ambientDeclaration(declaration_import_alias$315(withoutFlags(input, ['ambient'])));
-	if ((input.$flags ?? []).includes('ambient'))
+	if ((input.$modifiers ?? []).includes('ambient'))
 		return b.ambientDeclaration(declaration_import_alias$315(withoutFlags(input, ['ambient'])));
-	throw new Error('declaration.import.alias: no seat of the root sets the flags it states');
+	throw new Error('declaration.import.alias: no seat of the root sets the modifiers it states');
 };
 const declaration_member_constructor = (input: PathInput<TypeScriptMap, 'declaration.member.constructor'>) => {
 	if (input.attributes !== undefined) return unrouted('declaration.member.constructor', 'attributes');
@@ -132950,91 +133565,94 @@ const declaration_member_static_block = (input: PathInput<TypeScriptMap, 'declar
 	return declaration_member_static_block$287(input);
 };
 const declaration_module = (input: PathInput<TypeScriptMap, 'declaration.module'>) => {
-	if (!(input.$flags ?? []).includes('ambient')) return declaration_module$313(input);
-	if ((input.$flags ?? []).includes('ambient'))
+	if (!(input.$modifiers ?? []).includes('ambient')) return declaration_module$313(input);
+	if ((input.$modifiers ?? []).includes('ambient'))
 		return b.ambientDeclaration(declaration_module$313(withoutFlags(input, ['ambient'])));
-	if ((input.$flags ?? []).includes('ambient'))
+	if ((input.$modifiers ?? []).includes('ambient'))
 		return b.ambientDeclaration(declaration_module$313(withoutFlags(input, ['ambient'])));
-	throw new Error('declaration.module: no seat of the root sets the flags it states');
+	throw new Error('declaration.module: no seat of the root sets the modifiers it states');
 };
 const declaration_module_external = (input: PathInput<TypeScriptMap, 'declaration.module.external'>) => {
-	if (!(input.$flags ?? []).includes('ambient')) return declaration_module_external$312(input);
-	if ((input.$flags ?? []).includes('ambient'))
+	if (!(input.$modifiers ?? []).includes('ambient')) return declaration_module_external$312(input);
+	if ((input.$modifiers ?? []).includes('ambient'))
 		return b.ambientDeclaration(declaration_module_external$312(withoutFlags(input, ['ambient'])));
-	if ((input.$flags ?? []).includes('ambient'))
+	if ((input.$modifiers ?? []).includes('ambient'))
 		return b.ambientDeclaration(declaration_module_external$312(withoutFlags(input, ['ambient'])));
-	throw new Error('declaration.module.external: no seat of the root sets the flags it states');
+	throw new Error('declaration.module.external: no seat of the root sets the modifiers it states');
 };
 const declaration_module_global = (input: PathInput<TypeScriptMap, 'declaration.module.global'>) => {
-	if (!(input.$flags ?? []).includes('ambient')) return declaration_module_global$399(input);
-	if ((input.$flags ?? []).includes('ambient'))
+	if (!(input.$modifiers ?? []).includes('ambient')) return declaration_module_global$399(input);
+	if ((input.$modifiers ?? []).includes('ambient'))
 		return b.ambientDeclaration(declaration_module_global$399(withoutFlags(input, ['ambient'])));
-	if ((input.$flags ?? []).includes('ambient'))
+	if ((input.$modifiers ?? []).includes('ambient'))
 		return b.ambientDeclaration(declaration_module_global$399(withoutFlags(input, ['ambient'])));
-	throw new Error('declaration.module.global: no seat of the root sets the flags it states');
+	throw new Error('declaration.module.global: no seat of the root sets the modifiers it states');
 };
 const declaration_module_property = (input: PathInput<TypeScriptMap, 'declaration.module_property'>) => {
-	if (!(input.$flags ?? []).includes('ambient')) return declaration_module_property$400(input);
-	if ((input.$flags ?? []).includes('ambient'))
+	if (!(input.$modifiers ?? []).includes('ambient')) return declaration_module_property$400(input);
+	if ((input.$modifiers ?? []).includes('ambient'))
 		return b.ambientDeclaration(declaration_module_property$400(withoutFlags(input, ['ambient'])));
-	if ((input.$flags ?? []).includes('ambient'))
+	if ((input.$modifiers ?? []).includes('ambient'))
 		return b.ambientDeclaration(declaration_module_property$400(withoutFlags(input, ['ambient'])));
-	throw new Error('declaration.module_property: no seat of the root sets the flags it states');
+	throw new Error('declaration.module_property: no seat of the root sets the modifiers it states');
 };
 const declaration_parameter_receiver = (input: PathInput<TypeScriptMap, 'declaration.parameter.receiver'>) => {
 	return declaration_parameter_receiver$488(input);
 };
 const declaration_type_enum = (input: PathInput<TypeScriptMap, 'declaration.type.enum'>) => {
-	if (!(input.$flags ?? []).includes('ambient')) return declaration_type_enum$319(input);
-	if ((input.$flags ?? []).includes('ambient'))
+	if (!(input.$modifiers ?? []).includes('ambient')) return declaration_type_enum$319(input);
+	if ((input.$modifiers ?? []).includes('ambient'))
 		return b.ambientDeclaration(declaration_type_enum$319(withoutFlags(input, ['ambient'])));
-	if ((input.$flags ?? []).includes('ambient'))
+	if ((input.$modifiers ?? []).includes('ambient'))
 		return b.ambientDeclaration(declaration_type_enum$319(withoutFlags(input, ['ambient'])));
-	throw new Error('declaration.type.enum: no seat of the root sets the flags it states');
+	throw new Error('declaration.type.enum: no seat of the root sets the modifiers it states');
 };
 const declaration_type_type_alias = (input: PathInput<TypeScriptMap, 'declaration.type.type_alias'>) => {
-	if (!(input.$flags ?? []).includes('ambient')) return declaration_type_type_alias$322(input);
-	if ((input.$flags ?? []).includes('ambient'))
+	if (!(input.$modifiers ?? []).includes('ambient')) return declaration_type_type_alias$322(input);
+	if ((input.$modifiers ?? []).includes('ambient'))
 		return b.ambientDeclaration(declaration_type_type_alias$322(withoutFlags(input, ['ambient'])));
-	if ((input.$flags ?? []).includes('ambient'))
+	if ((input.$modifiers ?? []).includes('ambient'))
 		return b.ambientDeclaration(declaration_type_type_alias$322(withoutFlags(input, ['ambient'])));
-	throw new Error('declaration.type.type_alias: no seat of the root sets the flags it states');
+	throw new Error('declaration.type.type_alias: no seat of the root sets the modifiers it states');
 };
 const declaration_type_parameter = (input: PathInput<TypeScriptMap, 'declaration.type_parameter'>) => {
 	return declaration_type_parameter$361(input);
 };
 const declaration_variable_constant = (input: PathInput<TypeScriptMap, 'declaration.variable.constant'>) => {
-	if (!(input.$flags ?? []).includes('ambient')) return declaration_variable_constant$206(input);
-	if ((input.$flags ?? []).includes('ambient'))
+	if (!(input.$modifiers ?? []).includes('ambient')) return declaration_variable_constant$206(input);
+	if ((input.$modifiers ?? []).includes('ambient'))
 		return b.ambientDeclaration(declaration_variable_constant$206(withoutFlags(input, ['ambient'])));
-	if ((input.$flags ?? []).includes('ambient'))
+	if ((input.$modifiers ?? []).includes('ambient'))
 		return b.ambientDeclaration(declaration_variable_constant$206(withoutFlags(input, ['ambient'])));
-	throw new Error('declaration.variable.constant: no seat of the root sets the flags it states');
+	throw new Error('declaration.variable.constant: no seat of the root sets the modifiers it states');
 };
 const declaration_variable_pattern = (input: PathInput<TypeScriptMap, 'declaration.variable.pattern'>) => {
 	return declaration_variable_pattern$440(input);
 };
 const declaration_variable_reassignable = (input: PathInput<TypeScriptMap, 'declaration.variable.reassignable'>) => {
-	if (!(input.$flags ?? []).includes('ambient')) return declaration_variable_reassignable$206(input);
-	if ((input.$flags ?? []).includes('ambient'))
+	if (!(input.$modifiers ?? []).includes('ambient')) return declaration_variable_reassignable$206(input);
+	if ((input.$modifiers ?? []).includes('ambient'))
 		return b.ambientDeclaration(declaration_variable_reassignable$206(withoutFlags(input, ['ambient'])));
-	if ((input.$flags ?? []).includes('ambient'))
+	if ((input.$modifiers ?? []).includes('ambient'))
 		return b.ambientDeclaration(declaration_variable_reassignable$206(withoutFlags(input, ['ambient'])));
-	throw new Error('declaration.variable.reassignable: no seat of the root sets the flags it states');
+	throw new Error('declaration.variable.reassignable: no seat of the root sets the modifiers it states');
 };
 const declaration_variable_reassignable_function_scoped = (
 	input: PathInput<TypeScriptMap, 'declaration.variable.reassignable.function_scoped'>
 ) => {
-	if (!(input.$flags ?? []).includes('ambient')) return declaration_variable_reassignable_function_scoped$205(input);
-	if ((input.$flags ?? []).includes('ambient'))
+	if (!(input.$modifiers ?? []).includes('ambient'))
+		return declaration_variable_reassignable_function_scoped$205(input);
+	if ((input.$modifiers ?? []).includes('ambient'))
 		return b.ambientDeclaration(
 			declaration_variable_reassignable_function_scoped$205(withoutFlags(input, ['ambient']))
 		);
-	if ((input.$flags ?? []).includes('ambient'))
+	if ((input.$modifiers ?? []).includes('ambient'))
 		return b.ambientDeclaration(
 			declaration_variable_reassignable_function_scoped$205(withoutFlags(input, ['ambient']))
 		);
-	throw new Error('declaration.variable.reassignable.function_scoped: no seat of the root sets the flags it states');
+	throw new Error(
+		'declaration.variable.reassignable.function_scoped: no seat of the root sets the modifiers it states'
+	);
 };
 const element_spread = (input: PathInput<TypeScriptMap, 'element.spread'>) => {
 	return element_spread$265(input);
@@ -133225,7 +133843,7 @@ const expression_binary_shift_right_unsigned = (
 	return expression_binary_shift_right_unsigned$407(input);
 };
 const expression_call = (input: PathInput<TypeScriptMap, 'expression.call'>) => {
-	if ((input.$flags ?? []).includes('optionalChain') && input.arguments !== undefined && input.callee !== undefined)
+	if ((input.$modifiers ?? []).includes('optionalChain') && input.arguments !== undefined && input.callee !== undefined)
 		return expression_call$425(input);
 	return expression_call$423(input);
 };
@@ -133313,12 +133931,12 @@ const expression_unary_void = (input: PathInput<TypeScriptMap, 'expression.unary
 	return expression_unary_void$268(input);
 };
 const expression_update_decrement = (input: PathInput<TypeScriptMap, 'expression.update.decrement'>) => {
-	if ((input.$flags ?? []).includes('prefix') && input.argument !== undefined)
+	if ((input.$modifiers ?? []).includes('prefix') && input.argument !== undefined)
 		return expression_update_decrement$429(input);
 	return expression_update_decrement$428(input);
 };
 const expression_update_increment = (input: PathInput<TypeScriptMap, 'expression.update.increment'>) => {
-	if ((input.$flags ?? []).includes('prefix') && input.argument !== undefined)
+	if ((input.$modifiers ?? []).includes('prefix') && input.argument !== undefined)
 		return expression_update_increment$429(input);
 	return expression_update_increment$428(input);
 };

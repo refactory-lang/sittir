@@ -1,4 +1,4 @@
-import { byCodepoint, camel, compositionOf, declaredFlags, derive, envelopeTargets, lineageOf, readVocabulary, readVocabularySource, resolveRoutes, VOCABULARY_DIR } from '@sittir/codegen/bindings';
+import { byCodepoint, camel, compositionOf, declaredModifiers, derive, envelopeTargets, lineageOf, readVocabulary, readVocabularySource, resolveRoutes, VOCABULARY_DIR } from '@sittir/codegen/bindings';
 import type { GrammarName } from '@sittir/model/grammars';
 import { loadInputs } from '../inventory/index.ts';
 import { plan, under, type Plan } from '../vocabulary/plan.ts';
@@ -70,8 +70,8 @@ export async function heldBy(grammar: GrammarName): Promise<Held> {
 		...[...d.slots].flatMap(([path, at]) => [...at.keys()].map((slot) => slotKey(path, slot))),
 		...entries.flatMap((entry) => entry.slots.map((route) => slotKey(entry.vocab, route.name))),
 		...[...readEntries.values()].flatMap((onKind) =>
-			onKind.flatMap(({ claim: { flag } }) =>
-				flag === undefined ? [] : onKind.filter((other) => other.claim.flag === flag || declaredFlags(input!.vocabulary, other.vocab).includes(flag)).map((other) => slotKey(other.vocab, flag))
+			onKind.flatMap(({ claim: { modifier: flag } }) =>
+				flag === undefined ? [] : onKind.filter((other) => other.claim.modifier === flag || declaredModifiers(input!.vocabulary, other.vocab).includes(flag)).map((other) => slotKey(other.vocab, flag))
 			)
 		),
 		...input!.bindings.containers.flatMap((container) =>

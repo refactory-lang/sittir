@@ -59,8 +59,8 @@ export interface ContainerUnwrap {
 	readonly terminals: readonly string[];
 	readonly list: boolean;
 	readonly slots?: readonly ContainerDataSlot[];
-	readonly flags?: readonly string[];
-	readonly flagged?: readonly string[];
+	readonly modifiers?: readonly string[];
+	readonly modified?: readonly string[];
 	readonly refined?: true;
 	readonly named?: true;
 }
@@ -101,7 +101,7 @@ export type PortableSlotRoute = (
 			readonly path: readonly SlotStep[] | null;
 	  }
 	| { readonly name: string; readonly route: 'delimiter'; readonly delimiter: Delimiter; readonly items?: SlotStep; readonly singleElementNoTrailingKinds?: readonly string[]; readonly path: readonly SlotStep[] | null }
-) & { readonly flag?: true; readonly spelled?: true };
+) & { readonly modifier?: true; readonly spelled?: true };
 
 export interface PortableKind {
 	readonly vocab?: string;

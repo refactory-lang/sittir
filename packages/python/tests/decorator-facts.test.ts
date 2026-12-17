@@ -28,9 +28,9 @@ describe.each(STORAGES)('a decorator that states a fact is that fact, in %s', (n
 	it.each([
 		[classOf('@property', 'def x(self) -> int:', '    return 1'), 'declaration.member.property.getter', {}, { getter: { index: 0, spelling: 'property' } }],
 		[classOf('@x.setter', 'def x(self, v):', '    pass'), 'declaration.member.property.setter', {}, { setter: { index: 0 } }],
-		[classOf('@staticmethod', 'def f():', '    pass'), 'declaration.member.method', { $flags: ['static'] }, { static: { index: 0, spelling: 'staticmethod' } }],
-		[classOf('@override', 'def f(self):', '    pass'), 'declaration.member.method', { $flags: ['override'] }, { override: { index: 0, spelling: 'override' } }],
-		[classOf('@typing.override', 'def f(self):', '    pass'), 'declaration.member.method', { $flags: ['override'] }, { override: { index: 0, spelling: 'typing.override' } }]
+		[classOf('@staticmethod', 'def f():', '    pass'), 'declaration.member.method', { $modifiers: ['static'] }, { static: { index: 0, spelling: 'staticmethod' } }],
+		[classOf('@override', 'def f(self):', '    pass'), 'declaration.member.method', { $modifiers: ['override'] }, { override: { index: 0, spelling: 'override' } }],
+		[classOf('@typing.override', 'def f(self):', '    pass'), 'declaration.member.method', { $modifiers: ['override'] }, { override: { index: 0, spelling: 'typing.override' } }]
 	])('reads %j with its decorator consumed, where it sat and how it was spelled recorded, and builds it back', (source, path, flags, at) => {
 		expect(memberOf(source)).toMatchObject({ $path: path, ...flags, $at: at, decorators: [] });
 		expect(String(runtime.engine.render(runtime.build(runtime.read(runtime.engine.parse(source)) as never) as never))).toBe(source);
@@ -92,15 +92,15 @@ describe.each(STORAGES)('a decorator that states a fact is that fact, in %s', (n
 	});
 
 	it('builds fresh facts outermost, descriptor decorators above @override as PEP 698 orders them', () => {
-		const getter = { $path: 'declaration.member.property.getter', $flags: ['override'], name: 'x', statements: ['pass'] };
+		const getter = { $path: 'declaration.member.property.getter', $modifiers: ['override'], name: 'x', statements: ['pass'] };
 		expect(inClass(getter)).toBe(classOf('@property', '@override', 'def x(self):', '    pass'));
 		expect(inClass({ ...getter, decorators: [cache] })).toBe(classOf('@property', '@override', '@functools.cache', 'def x(self):', '    pass'));
-		expect(inClass({ $path: 'declaration.member.method', $flags: ['static'], name: 'f', parameters: [], statements: ['pass'] })).toBe(classOf('@staticmethod', 'def f():', '    pass'));
+		expect(inClass({ $path: 'declaration.member.method', $modifiers: ['static'], name: 'f', parameters: [], statements: ['pass'] })).toBe(classOf('@staticmethod', 'def f():', '    pass'));
 		expect(inClass({ $path: 'declaration.member.property.setter', name: 'x', parameters: ['self', 'v'], statements: ['pass'] })).toBe(classOf('@x.setter', 'def x(self, v):', '    pass'));
 	});
 
 	it('spells a fact as the spelling its $at names, the first spelling when it names none, and refuses a spelling the grammar has none of', () => {
-		const method = { $path: 'declaration.member.method', $flags: ['override'], name: 'f', parameters: ['self'], statements: ['pass'] };
+		const method = { $path: 'declaration.member.method', $modifiers: ['override'], name: 'f', parameters: ['self'], statements: ['pass'] };
 		expect(inClass({ ...method, $at: { override: { index: 0, spelling: 'typing.override' } } })).toBe(classOf('@typing.override', 'def f(self):', '    pass'));
 		expect(inClass({ ...method, $at: { override: { index: 0 } } })).toBe(classOf('@override', 'def f(self):', '    pass'));
 		expect(() => inClass({ ...method, $at: { override: { index: 0, spelling: 'typing_extensions.override' } } })).toThrow(
@@ -121,7 +121,7 @@ describe.each(STORAGES)('a decorator that states a fact is that fact, in %s', (n
 		expect(memberOf(classOf('@y.setter', 'def x(self, v):', '    pass'))).toMatchObject({ $path: 'declaration.member.method', decorators: [{ object: 'y', property: 'setter' }] });
 		const split = memberOf(classOf('@typing.foo', '@bar.override', 'def f(self):', '    pass'));
 		expect(split).toMatchObject({ $path: 'declaration.member.method' });
-		expect(split.$flags).toBeUndefined();
+		expect(split.$modifiers).toBeUndefined();
 		expect(split.decorators).toHaveLength(2);
 	});
 });

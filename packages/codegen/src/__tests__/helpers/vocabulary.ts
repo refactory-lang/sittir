@@ -4,18 +4,18 @@ export const EMPTY_VOCABULARY: Vocabulary = {
 	kinds: new Map(),
 	namespaces: new Set(), aliases: [],
 	shortened: new Set(),
-	flags: new Set(),
-	synonyms: { levels: new Map(), flags: new Map() },
+	modifiers: new Set(),
+	synonyms: { levels: new Map(), modifiers: new Map() },
 	slots: () => new Map(),
 	featuresOf: () => new Set(),
 	composedAs: () => EMPTY_VOCABULARY
 };
 
-export const flagVocabulary = (...flags: readonly string[]): Vocabulary => {
+export const modifierVocabulary = (...flags: readonly string[]): Vocabulary => {
 	const built: Vocabulary = {
 		...EMPTY_VOCABULARY,
-		flags: new Set(flags),
-		slots: () => new Map(flags.map((flag) => [flag, { optional: true, flag: true }])),
+		modifiers: new Set(flags),
+		slots: () => new Map(flags.map((flag) => [flag, { optional: true, modifier: true }])),
 		composedAs: () => built
 	};
 	return built;

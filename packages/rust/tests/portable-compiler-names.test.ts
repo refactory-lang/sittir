@@ -71,7 +71,7 @@ const rows: ReadonlyArray<readonly [row: string, source: string, path: string, r
 	['Y23', 'fn f(x: &u8) {\n    match x {\n        &(1 | 2) => {}\n        _ => {}\n    }\n}\n', 'pattern.reference.value', { pattern: { $path: 'pattern.parenthesized', pattern: { $path: 'pattern.or' } } }, []],
 	['Y19', 'impl Send for X {}\n', 'declaration.extension', { implements: 'Send', type: 'X', members: [] }, ['trait']],
 	['Y7', '#[derive(Debug)]\nstruct S;\n', 'attribute', { path: 'derive', tokens: { tokens: ['Debug'] } }, ['input', 'value']],
-	['Y7', '#![inner]\n', 'attribute', { $flags: ['inner'], path: 'inner' }, ['input', 'tokens', 'value']],
+	['Y7', '#![inner]\n', 'attribute', { $modifiers: ['inner'], path: 'inner' }, ['input', 'tokens', 'value']],
 	['D1', 'fn f() {\n    f(x);\n}\n', 'expression.call', { callee: 'f', arguments: ['x'] }, ['function']],
 	['D1', 'fn f() {\n    a::b(x);\n}\n', 'expression.call.qualified', { callee: { $path: 'identifier.qualified', qualifier: 'a', name: 'b' } }, ['function']],
 	['D3', 'fn f() {\n    println!("a");\n}\n', 'expression.call.macro', { callee: 'println' }, ['function', 'macro']],

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { ModelSlot } from '@sittir/model/node-model-portable';
-import { type GrammarInput, type ModelNode, type Vocabulary, canonicalFacts, derive, readBindings, resolveFlags } from '@sittir/codegen/bindings';
+import { type GrammarInput, type ModelNode, type Vocabulary, canonicalFacts, derive, readBindings, resolveModifiers } from '@sittir/codegen/bindings';
 import { EMPTY_VOCABULARY } from '../../../codegen/src/__tests__/helpers/vocabulary.ts';
 
 const slot = (name: string, kinds: readonly string[], multiple = false): ModelSlot => ({
@@ -78,8 +78,8 @@ describe('container captures', () => {
 		expect(d.untargeted).toEqual([]);
 	});
 
-	const flagged = new Map([['async', { optional: true, flag: true }]]);
-	const vocabularyOf = (extra: readonly (readonly [string, ReadonlyMap<string, { optional: boolean; flag: boolean }>])[] = []): Vocabulary => {
+	const flagged = new Map([['async', { optional: true, modifier: true }]]);
+	const vocabularyOf = (extra: readonly (readonly [string, ReadonlyMap<string, { optional: boolean; modifier: boolean }>])[] = []): Vocabulary => {
 		const kinds = new Map(
 			[['declaration.b', flagged] as const, ...extra].map(([name, own]) => [name, { name, own, parent: undefined, refines: undefined }])
 		);
@@ -87,8 +87,8 @@ describe('container captures', () => {
 			kinds,
 			namespaces: new Set(), aliases: [],
 			shortened: new Set(),
-			flags: new Set(['async']),
-			synonyms: { levels: new Map(), flags: new Map([['async', ['concurrent']]]) },
+			modifiers: new Set(['async']),
+			synonyms: { levels: new Map(), modifiers: new Map([['async', ['concurrent']]]) },
 			slots: (path) => kinds.get(path)?.own ?? new Map(),
 			featuresOf: () => new Set(),
 			composedAs: () => built
@@ -97,11 +97,11 @@ describe('container captures', () => {
 	};
 	const envelopeSlots = async (vocabulary: Vocabulary, claims: readonly string[], name: string) => {
 		const input = await grammar([...CLAIMS, ...claims, `(marked (mark)* @marks "async" @${name} body: (_) @element)`].join('\n'));
-		const bindings = resolveFlags(canonicalFacts(input.bindings, vocabulary, input.model), vocabulary, input.model);
+		const bindings = resolveModifiers(canonicalFacts(input.bindings, vocabulary, input.model), vocabulary, input.model);
 		return derive([{ ...input, bindings }]).slots.get('declaration.b');
 	};
 
-	it('derive a flag captured on the envelope by its synonym as they derive the canonical flag', async () => {
+	it('derive a modifier captured on the envelope by its synonym as they derive the canonical modifier', async () => {
 		const vocabulary = vocabularyOf();
 		const canonical = await envelopeSlots(vocabulary, [], 'async');
 		expect([...(canonical?.keys() ?? [])]).toContain('async');
@@ -109,7 +109,7 @@ describe('container captures', () => {
 	});
 
 	it("resolve an envelope's synonym against the path its element derives to, not another claim's data slot", async () => {
-		const vocabulary = vocabularyOf([['declaration.alternate', new Map([['concurrent', { optional: true, flag: false }]])]]);
+		const vocabulary = vocabularyOf([['declaration.alternate', new Map([['concurrent', { optional: true, modifier: false }]])]]);
 		const placed = ['(marked body: (leaf_b) @declaration.alternate)'];
 		const canonical = await envelopeSlots(vocabulary, placed, 'async');
 		expect([...(canonical?.keys() ?? [])]).toContain('async');

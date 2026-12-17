@@ -251,8 +251,8 @@ export function portableFactOf(
 		return { item: item.steps.slice(1), node: node.steps };
 	})[0];
 	return {
-		name: entry.claim.flag ?? entry.vocab.slice(entry.vocab.lastIndexOf('.') + 1),
-		...(entry.claim.flag === undefined ? { path: entry.vocab } : { flag: entry.claim.flag }),
+		name: entry.claim.modifier ?? entry.vocab.slice(entry.vocab.lastIndexOf('.') + 1),
+		...(entry.claim.modifier === undefined ? { path: entry.vocab } : { modifier: entry.claim.modifier }),
 		container,
 		slot,
 		items: { slots: placed[0]!.via[0]!.slots },
