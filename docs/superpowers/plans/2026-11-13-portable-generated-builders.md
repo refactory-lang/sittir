@@ -264,6 +264,7 @@ Until Task 6 lands, `portable/table.ts` is still shipped and still walked at run
   - typescript `identifier.qualified`'s honest slots, moved here from the portable-grammar-map plan.
 - [x] **Step 3: Implement,** regenerate, and run the test, validate history and the suite. Commit.
 - [x] **Step 4: Measure** parse against parse-with-projection over the corpus, per grammar and storage, and put the ratios in the PR body. They don't gate.
+- [ ] **Step 5: Dead bindings,** its own PR from `master` after the reader's, owner sittir-tooling. The emitter drops a binding nothing reads and prefixes an unread parameter with `_`, tracked by reference while it builds each arm, never by scanning the emitted text. The `no-unused-vars` override for `packages/*/src/portable/project.ts` in `oxlint.config.ts`, which names the unread identifiers the reader's PR leaves, goes in the same PR (the user, 2026-12-16: "Narrow override, retire it later"). Red: the generated readers lint clean with the override removed.
 
 ### Task 6: The portable engine and the removals
 
