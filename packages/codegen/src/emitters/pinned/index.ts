@@ -8,6 +8,7 @@ import { emitConsts } from './consts.ts';
 import { emitOptions } from './options.ts';
 import { emitPortableBuild } from './portable-build.ts';
 import { emitConfig, emitDescriptor, emitIndex, emitReparseHosts } from './small-modules.ts';
+import { emitPortableProjection } from './portable-project.ts';
 
 export interface EmitBuilt {
 	readonly root: object;
@@ -18,6 +19,7 @@ export type PinnedEmitter<M extends EmitModule> = (build: M extends `${string}.r
 
 export const EMITTERS: { readonly [M in EmitModule]: PinnedEmitter<M> } = {
 	'src/portable/build.ts': emitPortableBuild,
+	'src/portable/project.ts': emitPortableProjection,
 	'vitest.config.ts': emitConfig,
 	'src/index.ts': emitIndex,
 	'src/descriptor.ts': emitDescriptor,

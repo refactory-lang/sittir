@@ -1,0 +1,151 @@
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { isDeepStrictEqual } from 'node:util';
+import { afterAll, describe, expect, it } from 'vitest';
+import { createEngine } from '@sittir/common';
+import { REPO_ROOT } from '@sittir/codegen/grammars';
+import type { PortableBuildTable, PortableRows, PortableSlotRoute } from '@sittir/types';
+import { bootstrapDir, isBootstrapped } from '../../codegen/src/bootstrap/bootstrap.ts';
+import { emitThroughPin } from '../../codegen/src/emitters/pinned/__tests__/support.ts';
+import { projectionInputOf } from '../../codegen/src/emitters/projection-input.ts';
+import { classifierOf, factsOf, flagHolders, flagHolds, otherTested, portableTextOf, readSlots, slotsOf } from '../../common/src/portable/classify.ts';
+import { portableReader } from '../../common/src/portable/read.ts';
+import { languageByName } from '../src/languages.ts';
+
+mkdirSync(join(REPO_ROOT, 'packages/tools/node_modules/.cache'), { recursive: true });
+const dir = mkdtempSync(join(REPO_ROOT, 'packages/tools/node_modules/.cache/portable-projection-gaps-'));
+afterAll(() => rmSync(dir, { recursive: true, force: true }));
+
+const rowsOf = async (grammar: string): Promise<PortableRows> => ((await import(join(REPO_ROOT, 'packages', grammar, 'src/portable/index.ts'))) as { rows: PortableRows }).rows;
+const tableOf = async (grammar: string): Promise<PortableBuildTable> => ((await import(join(REPO_ROOT, 'packages', grammar, 'src/portable/table.ts'))) as { build: PortableBuildTable }).build;
+const inputFor = (grammar: string, change: (table: PortableBuildTable) => PortableBuildTable) =>
+	projectionInputOf(grammar, join(REPO_ROOT, 'packages', grammar, 'src'), join(REPO_ROOT, 'packages', grammar, '.sittir'), join(REPO_ROOT, 'packages', grammar, 'src/wrap.ts'), change);
+
+type Project = (value: unknown, carried?: (node: { $type: number }, carry: unknown) => void) => unknown;
+
+const generated = async (grammar: string, name: string, change: (table: PortableBuildTable) => PortableBuildTable): Promise<Project> => {
+	const { text, diagnostics } = emitThroughPin('src/portable/project.ts', await inputFor(grammar, change));
+	expect(diagnostics).toEqual([]);
+	const file = join(dir, `${name}.ts`);
+	writeFileSync(file, text!);
+	return ((await import(file)) as { project: Project }).project;
+};
+
+const interpreted = async (grammar: string, table: PortableBuildTable) => {
+	const rows = await rowsOf(grammar);
+	using engine = await createEngine(await languageByName(grammar), { api: 'strict' });
+	const kindName = (kind: number) => engine.trivia.kindName(kind);
+	return portableReader({
+		language: grammar,
+		kindName,
+		table,
+		classify: classifierOf(rows),
+		factsOf: (node, container) => factsOf(rows, node, container),
+		flagHolds: (value, flag) => flagHolds(rows, value, flag),
+		flagsOf: (kind) => Object.keys(rows.flags[kind] ?? {}),
+		textOf: (value) => portableTextOf(rows, value),
+		slotsOf: (node) => slotsOf(rows, node),
+		readSlots: (node, path, flags) => readSlots(rows, node, path, flags),
+		otherTested: (node, path) => otherTested(rows, node, path),
+		flagHolders: (node, flags) => flagHolders(rows, node, flags)
+	});
+};
+
+const FOLD_PATH = 'expression.lambda';
+
+const ownArmMissing = (table: PortableBuildTable): PortableBuildTable => {
+	const row = table.paths[FOLD_PATH]!;
+	const display = Number(Object.keys(table.folds!).find((kind) => row.arms.some((arm) => arm.kind === Number(kind)))!);
+	return {
+		...table,
+		paths: {
+			...table.paths,
+			[FOLD_PATH]: {
+				...row,
+				arms: row.arms.map((arm) =>
+					arm.kind === display ? { ...arm, slots: arm.slots.map((slot) => (slot.name === 'parameters' ? { ...slot, seats: slot.seats.filter((seat) => seat.within === undefined) } : slot)) } : arm
+				)
+			}
+		}
+	};
+};
+
+const BOUNDS_PATH = 'declaration.type.type_alias.associated';
+
+const withPredicatesInBounds = (table: PortableBuildTable): PortableBuildTable => {
+	const [predicates] = table.paths['clause.where']!.arms[0]!.slots;
+	const seat = predicates!.seats.find((candidate) => candidate.many === true)!;
+	const bounds: PortableSlotRoute = {
+		name: 'bounds',
+		steps: [{ key: 'whereClause', builder: 'whereClause', optional: true }, { ...predicates!.steps[0]!, builder: 'wherePredicates' }, { key: 'items' }],
+		multiple: false,
+		list: true,
+		seats: [{ at: seat.at, kinds: seat.kinds, many: true }]
+	};
+	const row = table.paths[BOUNDS_PATH]!;
+	return { ...table, paths: { ...table.paths, [BOUNDS_PATH]: { ...row, arms: row.arms.map((arm) => ({ ...arm, slots: arm.slots.map((route) => (route.name === 'whereClause' ? bounds : route)) })) } } };
+};
+
+const SPLIT_PATH = 'declaration.type.type_alias';
+
+const withSplitBounds = (table: PortableBuildTable): PortableBuildTable => {
+	const [predicates] = table.paths['clause.where']!.arms[0]!.slots;
+	const seat = predicates!.seats.find((candidate) => candidate.many === true)!;
+	const bounds = (key: string, split?: string): PortableSlotRoute => ({
+		name: 'bounds',
+		steps: [{ key, builder: 'whereClause', optional: true }, { ...predicates!.steps[0]!, builder: 'wherePredicates' }, { key: 'items' }],
+		multiple: false,
+		list: true,
+		seats: [{ at: seat.at, kinds: seat.kinds, many: true }],
+		...(split === undefined ? {} : { split })
+	});
+	const row = table.paths[SPLIT_PATH]!;
+	const arms = row.arms.map((arm) => ({
+		...arm,
+		slots: arm.slots.map((route) => (route.name === 'whereClause' ? bounds('whereClause') : route.name === 'trailingWhereClause' ? bounds('trailingWhereClause', 'split') : route))
+	}));
+	return { ...table, paths: { ...table.paths, [SPLIT_PATH]: { ...row, arms } } };
+};
+
+const codes = async (grammar: string, change: (table: PortableBuildTable) => PortableBuildTable): Promise<readonly string[]> =>
+	emitThroughPin('src/portable/project.ts', await inputFor(grammar, change)).diagnostics.map((found) => found.code);
+
+describe.skipIf(!isBootstrapped(bootstrapDir()))('a generated reader against the interpreter, on tables the corpora do not exercise', () => {
+	it("reads a node its own arm's seats miss through its fold's other arm, as the interpreter does", async () => {
+		const table = ownArmMissing(await tableOf('python'));
+		const project = await generated('python', 'fold', ownArmMissing);
+		const read = await interpreted('python', table);
+		using engine = await createEngine(await languageByName('python'), { api: 'strict' });
+		const root = engine.parse('f = lambda a: a\n');
+		const want = read(root);
+		const lambdaOf = (file: unknown): unknown => (file as { statements: readonly { value: unknown }[] }).statements[0]!.value;
+		expect(lambdaOf(project(root))).toEqual(lambdaOf(want));
+		expect(isDeepStrictEqual(lambdaOf(want), lambdaOf(await (await interpreted('python', await tableOf('python')))(root)))).toBe(true);
+	});
+
+	it('throws, as the interpreter does, for a verbatim node of a kind that lists no scanned slot', async () => {
+		const table = await tableOf('python');
+		const input = await inputFor('python', (held) => held);
+		const kind = input.arms.find((arm) => input.tokens[arm.kind] === undefined)!.kind;
+		const node = { $type: kind, $verbatim: 'text' };
+		const read = await interpreted('python', table);
+		const project = await generated('python', 'opaque', (held) => held);
+		let want = '';
+		try {
+			read(node);
+		} catch (error) {
+			want = (error as Error).message;
+		}
+		expect(want).toContain('reads verbatim');
+		expect(() => project(node)).toThrow(want);
+	});
+
+	it('refuses an arm that joins two list routes of one name that can both hold items', async () => {
+		expect(await codes('rust', (table) => table)).toEqual([]);
+		expect(await codes('rust', withPredicatesInBounds)).toEqual(['portable-emit-joined-routes']);
+	});
+
+	it('refuses a route that counts a split', async () => {
+		expect(await codes('rust', withSplitBounds)).toContain('portable-emit-split-route');
+	});
+});

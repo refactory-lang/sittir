@@ -801,6 +801,14 @@ Whether an absent slot of a path builds as the empty list: every arm of the path
 
 The classifier of a bound grammar's `PortableRows`, built once per rows object (`classifiers`), so every guard reading nodes of a language shares one. It reads a node as the path of its kind's first read entry, in table order, whose conditions all hold. It reads a bare kind id the same way, the id selecting the entries and a text condition on the id itself reading its `fixedText`, but only through entries whose every condition reads the value itself (`decidesKindId`: no `via` step, and only `self` subjects, `readsItself`). An id shows no slot, so an entry that reads one is skipped for it, as a placed entry is; otherwise an empty slot would make a negated slot test hold (python's `comparison_operator` id would read as a comparison chain). Such an id reads by the first entry it can decide, `expression.binary` for that one: less specific, never wrong. Both filters run once, when the classifier is built (`entriesWhere`): per kind, it keeps the unplaced entries a node reads through (`nodeEntries`) and those a kind id can also decide (`kindIdEntries`), so a call scans only those. An entry that depends on where the node sits, a `within` placement or a condition on an enclosing node (`up > 0`), is skipped (`unplaced`): a node alone carries no context, so it reads as its next entry: the placed reading answers false and the next one true (an impl or class-body method reads as a function) until placed readings become kinds of their own. A condition runs `holds`, the one evaluator of a `QueryPlan`, once over every node its `via` steps reach from the node, an anchored step reading only the first, the last or the only node of its slot (`anchored`); a negated plan therefore holds only when no reached node matches. Texts come from a slot's items through `query-holds.ts::slotItems`, the slot found by the number its subject gives the node's kind in the slot table; a kind the subject does not number holds no item. A slot the table stamps with a keyword holds a boolean: `true` reads as that keyword and `false` as no item. A value's text is a kind-id item's `fixedText` entry, a leaf's `$text`, and otherwise, for a parsed structured node, the slice of its tree's source its span covers (`span.ts::spanSlicer`, one slicer per tree); a value's type is its `$type`, or a kind-id item's own number.
 
+### `packages/common/src/portable/classify.ts::projectionFactsOf`
+
+The two facts of a grammar's rows that the generated reader's emitter takes from the classifier, as one object (`PortableProjectionFacts`): `tested(path, kind)` gives the slots a path's reading of a kind tests, as `base`, those a flag adds (`byFlag`) and those only other facts test (`others`), each from `readSlots` and `otherTested` over a bare node of the kind; and `decidesKindId(entry)` says whether a read entry can read a bare kind id (`decidesKindId`). The emitter reads the facts here rather than re-deriving them, so the reader tests the same slots as the interpreter.
+
+### `packages/common/src/portable/classify.ts::PortableProjectionFacts`
+
+The shape of the object `projectionFactsOf` returns: `tested` and `decidesKindId`.
+
 ### `packages/common/src/portable/classify.ts::hasKind`
 
 Whether a value is an object with a numeric `$type`: the shape a classifier reads as a node, and the first test of a shared portable guard, which therefore refuses a bare kind id. A language's guards (`languageGuardOf`) test for a number first and read it through the language's rows.
@@ -1767,23 +1775,51 @@ Whether a structure states a member as an arm's `spelled` test spells it: the wo
 
 Whether a seat holds a node of kind id `kind`: the seat lists the kind, or the kind is a fold whose members (the build table's `folds`) include one the seat lists. The portable build places a value by `seatTakes` first and falls back to the first seat that holds its kind, so a fold's node finds the seat of the kind it builds as.
 
-### `packages/common/src/portable/facts.ts::partIs`
+### `packages/common/src/portable/project-values.ts::PresentKeyword`
 
-Whether a value is one part of the given path: a structure of that `$path` with a string `$value`. The interpreter's seat test and the generated builders' arm tests and slot converters share it.
+A keyword slot's value as the generated reader sees it: the keyword's text and kind, standing for a slot that reads `true`.
 
-### `packages/common/src/portable/read.ts::PortableCarry`
+### `packages/common/src/portable/project-values.ts::PresentKeyword::constructor`
+
+Takes the keyword's text and its kind, `undefined` when the keyword has no kind of its own.
+
+### `packages/common/src/portable/project-values.ts::accessedValues`
+
+A slot's values read through its public accessor, without nulls. The generated reader reads keyword, blank and spelled slots this way.
+
+### `packages/common/src/portable/project-values.ts::storedValues`
+
+A slot's values read from its storage key the way a stored-slot read hydrates them, without nulls. The generated reader reads every other slot this way, so it sees a list slot's wrapper records that the public accessor reads past.
+
+### `packages/common/src/portable/project-values.ts::valueText`
+
+A value's text: a keyword's text, a string, a kind's fixed text, or a node's source text, else its rendered text when the node was built and its engine is live.
+
+### `packages/common/src/portable/project-values.ts::valueKinds`
+
+The kinds a value is: a keyword's kind, a kind id, or a node's `$type`.
+
+### `packages/common/src/portable/project-values.ts::delimitersOf`
+
+The delimiter a list item is stamped with, as a one-item list, else none.
+
+### `packages/common/src/portable/project-values.ts::anchoredValues`
+
+The values a step's anchor admits: the first, the last, the only one (none when there are several), or all of them.
+
+### `packages/common/src/portable/project-values.ts::PortableCarry`
 
 What a read carries past the structure: unclaimed, a scalar or text, or a set of flags.
 
-### `packages/common/src/portable/read.ts::PortableCarry::reason`
+### `packages/common/src/portable/project-values.ts::PortableCarry::reason`
 
 Why the read carries the node.
 
-### `packages/common/src/portable/read.ts::PortableCarry::flags`
+### `packages/common/src/portable/project-values.ts::PortableCarry::flags`
 
 The flags a flag carry names.
 
-### `packages/common/src/portable/read.ts::PortableCarried`
+### `packages/common/src/portable/project-values.ts::PortableCarried`
 
 The callback that receives each carried node and what it carries.
 
@@ -2149,3 +2185,162 @@ The words a TextRef takes, from its head: 2 for a whole string, 4 for an extende
 
 The TextRef at word `at` of `words`, by the head split and reserved lengths the addon exports (`TextRefFormat`). It reads what the Rust codec (`arena::text_ref::TextRef::write`) writes; the two read the same shared fixture, `text-ref-forms.json`.
 
+### `packages/common/src/portable/project-values.ts::asList`
+
+A slot value as a list: the list itself, one item, or nothing.
+
+### `packages/common/src/portable/project-values.ts::oneOf`
+
+The one value of a slot that holds one: a list's first item, else the value.
+
+### `packages/common/src/portable/project-values.ts::presentValue`
+
+A slot value, or `undefined` for a null or an empty list, which a read leaves out.
+
+### `packages/common/src/portable/project-values.ts::spelledToken`
+
+A token of the given kind, as a kind id or a node, as its text; anything else unchanged.
+
+### `packages/common/src/portable/project-values.ts::textsOf`
+
+The texts of the values that have one.
+
+### `packages/common/src/portable/project-values.ts::sameText`
+
+Whether two text lists each hold one text and it is the same.
+
+### `packages/common/src/portable/project-values.ts::storedRead`
+
+A hoisted slot as the tree stores it, through the read the grammar generated for it, which the caller names by kind and accessor. That read takes a parsed node's or a built arena's tree for granted, so a node with no tree is read as a stored-slot read reads it.
+
+### `packages/common/src/portable/project-values.ts::presentItems`
+
+A slot value as its items, without nulls.
+
+### `packages/common/src/portable/project-values.ts::keywordItems`
+
+A keyword slot's values: one `PresentKeyword` for each item that reads `true`.
+
+### `packages/common/src/portable/project-values.ts::opened`
+
+The values a container holds, given what its first accessor read: each further accessor is applied to what was reached, item by item over a list, keeping an item that does not have it. A container that read nothing is returned as it is.
+
+### `packages/common/src/portable/project-values.ts::leafText`
+
+A node of one of the leaf kinds as its text; anything else unchanged.
+
+### `packages/common/src/portable/project-values.ts::factAt`
+
+A held fact as the structure records it: the index of the container item that spells it, with its spelling when exactly one text spells it. `undefined` when no item does.
+
+### `packages/common/src/record-view.ts::treeOfNode`
+
+The tree a node was read from or built into, `undefined` for a node with neither.
+
+### `packages/common/src/stored-slot.ts::WrapNode`
+
+How a hydrate turns a native node into its kind's node: the grammar's `wrapNode`.
+
+### `packages/common/src/stored-slot.ts::isTypedNode`
+
+Whether a node is typed: it carries the methods `withMethods` attaches, so a wrap or a builder produced it.
+
+### `packages/common/src/stored-slot.ts::hydrateWith`
+
+One stored value as an accessor returns it: a coordinate read `depth` levels down (one when absent) and hydrated as the node it reads as, a native node wrapped, and anything else (a wrapped node, a kind id such as a unit variant's, a boolean, text) as it is.
+
+### `packages/common/src/portable/project-values.ts::erred`
+
+Whether a parsed node is an error or holds one: its own kind is the error kind, a side of its trivia holds an error node, or the parse recorded a missing node at its span.
+
+### `packages/common/src/portable/project-values.ts::erredIn`
+
+Whether any of the nodes a read touched, lists flattened, is erred. A read that touched one keeps the node it was reading as an error, as the interpreting read does for the nodes it accessed.
+
+### `packages/common/src/portable/project-values.ts::kept`
+
+A node a read leaves as the node, with the reason it did, told to the carried callback when the caller gave one.
+
+### `packages/common/src/portable/project-values.ts::unclaimed`
+
+The read of a node no arm claims: its text when the position spells text and the node has some, else the node itself, kept as unclaimed.
+
+### `packages/common/src/portable/project-values.ts::spelledText`
+
+A node whose text spells its value: the text where the position takes text, the path with that value where the arm builds from text, else the node kept as text.
+
+### `packages/common/src/portable/project-values.ts::floatFrom`
+
+The number a float's text reads as, or `undefined` when the text is not one.
+
+### `packages/common/src/portable/project-values.ts::integerFrom`
+
+The integer a digit string reads as in `base` after `affix`, a bigint when `big`, or `undefined` when the text is not one.
+
+### `packages/common/src/portable/project-values.ts::decimalFrom`
+
+The number a decimal's integer, fraction and exponent parts read as; a missing integer or fraction reads as zero.
+
+### `packages/common/src/portable/project-values.ts::joinedText`
+
+The texts joined, or `undefined` when any is missing.
+
+### `packages/common/src/portable/project-values.ts::slotValue`
+
+A route's value as the slot holds it: each item seated by the route's seat function, the results flattened, then one value or a list by whether the slot lists, whether the seats flatten and whether a seat holds many.
+
+### `packages/common/src/portable/project-values.ts::mapped`
+
+A seated value spelled item by item. An erred node is left as it is, so the read of it keeps it as an error rather than spelling it.
+
+### `packages/common/src/portable/project-values.ts::templated`
+
+A structure with the holes of a flag's template filled from the text a slot holds, matched against the template's pattern; text that spells no such flag throws.
+
+### `packages/common/src/portable/project-values.ts::withHeld`
+
+A structure with the slots a container holds for its element added: each held list read item by item, the positions a placed fact took left out.
+
+### `packages/common/src/portable/project-values.ts::ReadOnlyToken`
+
+One facet of a delimiter token a build cannot write: the facet, the canonical spellings it cannot, and the spellings table that canonicalises its text.
+
+### `packages/common/src/portable/project-values.ts::blockedBy`
+
+Why a node cannot be read at all: it, or a token it holds, carries verbatim text that was never parsed (`opaque`), or a held token spells a facet the build cannot write (`readOnly`).
+
+### `packages/common/src/portable/project-values.ts::closerTexts`
+
+The texts of the content tokens among a node's items, in order, as spelled by each token kind's content facet; empty text is left out and a token with no readable facet gives `undefined`.
+
+### `packages/common/src/portable/project-values.ts::markErred`
+
+Records that a read touched an erred node, and returns the value it was given. The flag lives until `takeErred` reads it, which an arm does right after its route reads and before it reads any child.
+
+### `packages/common/src/portable/project-values.ts::takeErred`
+
+Whether a node was marked erred since the last take; the flag is cleared.
+
+### `packages/common/src/portable/project-values.ts::lostIn`
+
+Whether the items of a slot an arm did not read hold meaning the read would drop: a node whose meaningful text (the text of its kind's meaning facets, else its own text) is not empty, or a kind id where the path's other claims test the slot.
+
+### `packages/common/src/portable/project-values.ts::Carrying`
+
+An element that a container sets flags on, with those flags. A read of it reads the element and adds the flags.
+
+### `packages/common/src/portable/project-values.ts::carry`
+
+The nodes among `found` wrapped as `Carrying` with the flags `setsOf` gives for the container `item` and the element; anything else is left as it is.
+
+### `packages/common/src/portable/project-values.ts::contentText`
+
+A node of a lexed kind that only a flag builds, read as the text of its content slot; any other value is left as it is.
+
+### `packages/common/src/portable/project-values.ts::ReadNode`
+
+A node as a generated reader sees it: its kind id and any accessor, each typed `any` because the accessors are the kind's own and the reader reaches them by a name its table fixed.
+
+### `packages/common/src/portable/project-values.ts::isNode`
+
+Whether a value is a node, narrowing it to `ReadNode`, so that a generated reader calls a node's accessors after it. It is `hasKind` itself, at run time one function.
