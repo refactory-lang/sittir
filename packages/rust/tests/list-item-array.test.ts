@@ -16,6 +16,6 @@ describe.each(['object', 'arena'] as const)('a bare array as an item of a loose 
 
 	it('is refused where the list holds no list kind', async () => {
 		using rs = await createEngine(rust, { nodeStorage });
-		expect(() => rs.build.typeParameters('T', ['U'] as never)).toThrow('cannot resolve value');
+		expect(() => rs.build.typeParameters(rs.build.typeParameter({ name: 'T' }), ['U'] as never)).toThrow('cannot resolve value');
 	});
 });

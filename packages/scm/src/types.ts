@@ -1291,6 +1291,7 @@ export interface EscapeSequenceNs extends NodeNs<
 	'content',
 	TSKindId.EscapeSequence,
 	EscapeSequence.Parsed,
+	never,
 	never
 > {
 	readonly BuildArgs: EscapeSequence.BuildArgs;
@@ -1375,6 +1376,7 @@ export interface CommentNs extends NodeNs<
 	'content',
 	TSKindId.Comment,
 	Comment.Parsed,
+	never,
 	never
 > {
 	readonly BuildArgs: Comment.BuildArgs;

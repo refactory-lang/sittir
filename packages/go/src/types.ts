@@ -8174,6 +8174,7 @@ export interface EscapeSequenceArm1Ns extends NodeNs<
 	'content',
 	TSKindId.EscapeSequenceArm1,
 	EscapeSequenceArm1.Parsed,
+	never,
 	never
 > {
 	readonly BuildArgs: EscapeSequenceArm1.BuildArgs;
@@ -8188,6 +8189,7 @@ export interface EscapeSequenceArm2Ns extends NodeNs<
 	'content',
 	TSKindId.EscapeSequenceArm2,
 	EscapeSequenceArm2.Parsed,
+	never,
 	never
 > {
 	readonly BuildArgs: EscapeSequenceArm2.BuildArgs;
@@ -8202,6 +8204,7 @@ export interface EscapeSequenceArm3Ns extends NodeNs<
 	'content',
 	TSKindId.EscapeSequenceArm3,
 	EscapeSequenceArm3.Parsed,
+	never,
 	never
 > {
 	readonly BuildArgs: EscapeSequenceArm3.BuildArgs;
@@ -8216,6 +8219,7 @@ export interface EscapeSequenceArm4Ns extends NodeNs<
 	'content',
 	TSKindId.EscapeSequenceArm4,
 	EscapeSequenceArm4.Parsed,
+	never,
 	never
 > {
 	readonly BuildArgs: EscapeSequenceArm4.BuildArgs;
@@ -8230,6 +8234,7 @@ export interface EscapeSequenceArm5Ns extends NodeNs<
 	'content',
 	TSKindId.EscapeSequenceArm5,
 	EscapeSequenceArm5.Parsed,
+	never,
 	never
 > {
 	readonly BuildArgs: EscapeSequenceArm5.BuildArgs;
@@ -8258,6 +8263,7 @@ export interface FloatLiteralArm3Ns extends NodeNs<
 	'content',
 	TSKindId.FloatLiteralArm3,
 	FloatLiteralArm3.Parsed,
+	never,
 	never
 > {
 	readonly BuildArgs: FloatLiteralArm3.BuildArgs;
@@ -8272,6 +8278,7 @@ export interface FloatLiteralArm4Arm1Ns extends NodeNs<
 	'content',
 	TSKindId.FloatLiteralArm4Arm1,
 	FloatLiteralArm4Arm1.Parsed,
+	never,
 	never
 > {
 	readonly BuildArgs: FloatLiteralArm4Arm1.BuildArgs;
@@ -8286,6 +8293,7 @@ export interface FloatLiteralArm4Arm2Ns extends NodeNs<
 	'content',
 	TSKindId.FloatLiteralArm4Arm2,
 	FloatLiteralArm4Arm2.Parsed,
+	never,
 	never
 > {
 	readonly BuildArgs: FloatLiteralArm4Arm2.BuildArgs;
@@ -8300,6 +8308,7 @@ export interface FloatLiteralArm4Arm3Ns extends NodeNs<
 	'content',
 	TSKindId.FloatLiteralArm4Arm3,
 	FloatLiteralArm4Arm3.Parsed,
+	never,
 	never
 > {
 	readonly BuildArgs: FloatLiteralArm4Arm3.BuildArgs;
@@ -8314,6 +8323,7 @@ export interface ImaginaryLiteralArm1Ns extends NodeNs<
 	'content',
 	TSKindId.ImaginaryLiteralArm1,
 	ImaginaryLiteralArm1.Parsed,
+	never,
 	never
 > {
 	readonly BuildArgs: ImaginaryLiteralArm1.BuildArgs;
@@ -8328,6 +8338,7 @@ export interface ImaginaryLiteralArm2Ns extends NodeNs<
 	'content',
 	TSKindId.ImaginaryLiteralArm2,
 	ImaginaryLiteralArm2.Parsed,
+	never,
 	never
 > {
 	readonly BuildArgs: ImaginaryLiteralArm2.BuildArgs;
@@ -8342,6 +8353,7 @@ export interface ImaginaryLiteralArm3Ns extends NodeNs<
 	'content',
 	TSKindId.ImaginaryLiteralArm3,
 	ImaginaryLiteralArm3.Parsed,
+	never,
 	never
 > {
 	readonly BuildArgs: ImaginaryLiteralArm3.BuildArgs;
@@ -8356,6 +8368,7 @@ export interface ImaginaryLiteralArm4Ns extends NodeNs<
 	'content',
 	TSKindId.ImaginaryLiteralArm4,
 	ImaginaryLiteralArm4.Parsed,
+	never,
 	never
 > {
 	readonly BuildArgs: ImaginaryLiteralArm4.BuildArgs;
@@ -8370,6 +8383,7 @@ export interface ImaginaryLiteralArm5Ns extends NodeNs<
 	'content',
 	TSKindId.ImaginaryLiteralArm5,
 	ImaginaryLiteralArm5.Parsed,
+	never,
 	never
 > {
 	readonly BuildArgs: ImaginaryLiteralArm5.BuildArgs;
@@ -8384,6 +8398,7 @@ export interface ImaginaryLiteralArm6Ns extends NodeNs<
 	'content',
 	TSKindId.ImaginaryLiteralArm6,
 	ImaginaryLiteralArm6.Parsed,
+	never,
 	never
 > {
 	readonly BuildArgs: ImaginaryLiteralArm6.BuildArgs;
@@ -8398,6 +8413,7 @@ export interface ImaginaryLiteralArm7Ns extends NodeNs<
 	'content',
 	TSKindId.ImaginaryLiteralArm7,
 	ImaginaryLiteralArm7.Parsed,
+	never,
 	never
 > {
 	readonly BuildArgs: ImaginaryLiteralArm7.BuildArgs;
@@ -8412,6 +8428,7 @@ export interface ImaginaryLiteralArm8Ns extends NodeNs<
 	'content',
 	TSKindId.ImaginaryLiteralArm8,
 	ImaginaryLiteralArm8.Parsed,
+	never,
 	never
 > {
 	readonly BuildArgs: ImaginaryLiteralArm8.BuildArgs;
@@ -8426,6 +8443,7 @@ export interface ImaginaryLiteralArm9Arm1Ns extends NodeNs<
 	'content',
 	TSKindId.ImaginaryLiteralArm9Arm1,
 	ImaginaryLiteralArm9Arm1.Parsed,
+	never,
 	never
 > {
 	readonly BuildArgs: ImaginaryLiteralArm9Arm1.BuildArgs;
@@ -8440,6 +8458,7 @@ export interface ImaginaryLiteralArm9Arm2Ns extends NodeNs<
 	'content',
 	TSKindId.ImaginaryLiteralArm9Arm2,
 	ImaginaryLiteralArm9Arm2.Parsed,
+	never,
 	never
 > {
 	readonly BuildArgs: ImaginaryLiteralArm9Arm2.BuildArgs;
@@ -8454,6 +8473,7 @@ export interface ImaginaryLiteralArm9Arm3Ns extends NodeNs<
 	'content',
 	TSKindId.ImaginaryLiteralArm9Arm3,
 	ImaginaryLiteralArm9Arm3.Parsed,
+	never,
 	never
 > {
 	readonly BuildArgs: ImaginaryLiteralArm9Arm3.BuildArgs;
@@ -8468,6 +8488,7 @@ export interface CommentArm1Ns extends NodeNs<
 	'content',
 	TSKindId.CommentArm1,
 	CommentArm1.Parsed,
+	never,
 	never
 > {
 	readonly BuildArgs: CommentArm1.BuildArgs;
@@ -8482,6 +8503,7 @@ export interface CommentArm2Ns extends NodeNs<
 	'content',
 	TSKindId.CommentArm2,
 	CommentArm2.Parsed,
+	never,
 	never
 > {
 	readonly BuildArgs: CommentArm2.BuildArgs;
@@ -8930,6 +8952,7 @@ export interface RuneLiteralPlainNs extends NodeNs<
 	'content',
 	TSKindId.RuneLiteralPlain,
 	RuneLiteralPlain.Parsed,
+	never,
 	never
 > {
 	readonly BuildArgs: RuneLiteralPlain.BuildArgs;
@@ -8944,6 +8967,7 @@ export interface RuneLiteralEscapedHexByteNs extends NodeNs<
 	'content',
 	TSKindId.RuneLiteralEscapedHexByte,
 	RuneLiteralEscapedHexByte.Parsed,
+	never,
 	never
 > {
 	readonly BuildArgs: RuneLiteralEscapedHexByte.BuildArgs;
@@ -8958,6 +8982,7 @@ export interface RuneLiteralEscapedOctalByteNs extends NodeNs<
 	'content',
 	TSKindId.RuneLiteralEscapedOctalByte,
 	RuneLiteralEscapedOctalByte.Parsed,
+	never,
 	never
 > {
 	readonly BuildArgs: RuneLiteralEscapedOctalByte.BuildArgs;
@@ -8972,6 +8997,7 @@ export interface RuneLiteralEscapedLittleUNs extends NodeNs<
 	'content',
 	TSKindId.RuneLiteralEscapedLittleU,
 	RuneLiteralEscapedLittleU.Parsed,
+	never,
 	never
 > {
 	readonly BuildArgs: RuneLiteralEscapedLittleU.BuildArgs;
@@ -8986,6 +9012,7 @@ export interface RuneLiteralEscapedBigUNs extends NodeNs<
 	'content',
 	TSKindId.RuneLiteralEscapedBigU,
 	RuneLiteralEscapedBigU.Parsed,
+	never,
 	never
 > {
 	readonly BuildArgs: RuneLiteralEscapedBigU.BuildArgs;
