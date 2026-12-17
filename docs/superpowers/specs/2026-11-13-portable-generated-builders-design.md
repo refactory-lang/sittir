@@ -77,7 +77,7 @@ The same calls against typescript give `get x() {\n  return 1;\n}`. A portable g
 Python's getter, from the prototype (decisions applied, names shortened):
 
 ```ts
-const declaration_property_getter$361 = (input: BuildInput<PythonMap, 'declaration.member.property.getter'>): T.MethodDeclaration.Bound =>
+const declaration_accessor_getter$361 = (input: BuildInput<PythonMap, 'declaration.member.accessor.getter'>): T.MethodDeclaration.Bound =>
 	b.methodDeclaration({
 		name: getter_name(input.name),
 		parameters: b.parameters(b.parametersElements(b.identifier('self'))),
@@ -85,8 +85,8 @@ const declaration_property_getter$361 = (input: BuildInput<PythonMap, 'declarati
 		body: getter_body(input.body),
 		async: (input.$modifiers ?? []).includes('async')
 	});
-const declaration_property_getter = (input: BuildInput<PythonMap, 'declaration.member.property.getter'>) => {
-	const node = declaration_property_getter$361(input);
+const declaration_accessor_getter = (input: BuildInput<PythonMap, 'declaration.member.accessor.getter'>) => {
+	const node = declaration_accessor_getter$361(input);
 	const decorators = [
 		attribute_decorator({ $path: 'attribute.decorator', content: 'property' }),
 		...((input.$modifiers ?? []).includes('override') ? [attribute_decorator({ $path: 'attribute.decorator', content: 'override' })] : [])
@@ -136,7 +136,7 @@ Each row shows the case, then the answer. Decision 7 changes the call the user w
 | slot | type admits | table admits | effect |
 |---|---|---|---|
 | typescript `expression.collection.list` → `elements` | `literal.number.integer`, `.float`, `.integer.big` | `literal.number` too (a root that picks its arm by the `$value`'s type) | `case 'literal.number'` is TS2678, not comparable to the `$path` union |
-| python `declaration.member.property.getter` → `type` | `string` (`-> int` reads as `'int'`) | no leaf seat | no string branch, so `value.$path` on `string \| …` is TS2339 |
+| python `declaration.member.accessor.getter` → `type` | `string` (`-> int` reads as `'int'`) | no leaf seat | no string branch, so `value.$path` on `string \| …` is TS2339 |
 | python `statement.return` → `expression` | 89 paths | 85 paths | `identifier` has no build row: it builds from text |
 
 **Answer (approved 2026-11-14).** The slot's read type is the source, because a portable input is what a read returns (`InputOf`).
@@ -181,15 +181,15 @@ if (isNode(value)) return value.$type === TSKindId.Block ? b.suiteBlock(value) :
 
 ### 3. Modifiers
 
-**The case.** Python reads `@property async def x(self)` as `{ $path: 'declaration.member.property.getter', $modifiers: ['async'], name: 'x' }`. The getter's `$modifiers` type is `'override'` only, so the read isn't assignable to its own input. The generated `async: …includes('async')` is TS2345: `'"async"' is not assignable to parameter of type '"override"'`.
+**The case.** Python reads `@property async def x(self)` as `{ $path: 'declaration.member.accessor.getter', $modifiers: ['async'], name: 'x' }`. The getter's `$modifiers` type is `'override'` only, so the read isn't assignable to its own input. The generated `async: …includes('async')` is TS2345: `'"async"' is not assignable to parameter of type '"override"'`.
 
-**Answer (approved 2026-11-14).** A path's modifier names are the union of the modifiers its arms set and its facts carry. Read and build use the same arms. `map.ts` writes the set per path, and `FlagsAt<G, P>` reads it.
+**Answer (approved 2026-11-14).** A path's modifier names are the union of the modifiers its arms set and its facts carry. Read and build use the same arms. `map.ts` writes the set per path, and `ModifiersAt<G, P>` reads it.
 
 | path | its `$modifiers` type before | from its arms and facts |
 |---|---|---|
-| python `declaration.member.property.getter` | `'override'` | `'async' \| 'override'` |
+| python `declaration.member.accessor.getter` | `'override'` | `'async' \| 'override'` |
 | python `declaration.member.method` | per the vocabulary | `'async' \| 'override' \| 'privateName'` |
-| typescript `declaration.member.property.getter` | per the vocabulary | `'static' \| 'override' \| 'privateName' \| 'computed'` |
+| typescript `declaration.member.accessor.getter` | per the vocabulary | `'static' \| 'override' \| 'privateName' \| 'computed'` |
 
 A keyword flag is a boolean on the strict builders (`static: …includes('static')`), not a token id.
 
@@ -283,7 +283,7 @@ Today's pinned vocabulary reader isn't affected. Codegen already runs it in a ch
 
 | call | today | after |
 |---|---|---|
-| a getter | `getter({ $path: 'declaration.member.property.getter', name: 'x', body: { $path: 'statement.block', statements: [{ $path: 'statement.return', expression: { $path: 'literal.number.integer', $value: 1 } }] } })` | `getter({ name: 'x', body: { statements: [{ $path: 'statement.return', expression: 1 }] } })` |
+| a getter | `getter({ $path: 'declaration.member.accessor.getter', name: 'x', body: { $path: 'statement.block', statements: [{ $path: 'statement.return', expression: { $path: 'literal.number.integer', $value: 1 } }] } })` | `getter({ name: 'x', body: { statements: [{ $path: 'statement.return', expression: 1 }] } })` |
 | a float element | `list({ $path: 'expression.collection.list', elements: [{ $path: 'literal.number.float', $value: 1.5 }] })` | `list({ elements: [1.5] })` |
 | an identifier element | `list({ $path: 'expression.collection.list', elements: ['y'] })` | `list({ elements: ['y'] })` |
 
