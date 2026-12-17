@@ -18,6 +18,7 @@ Built trees can reuse text subject to the layout and mutation checks below. Read
 - No node gets an output-backed TextRef until it is rendered.
 - The root carries no address of its own. Any record may carry an optional TextRef to its rendered text, so a later render can copy it whole (the text fast path).
 - Parsed and built comments use string-pool-backed TextRefs from the start. The enclosing source or output supplies the span of each occurrence.
+- A trivia write changes the binding for a site and side. It leaves the published holder’s structural cells, header and side pointer untouched. Publication of rendered TextRefs is a separate operation.
 - Reads are repointed too, and their source frees when nothing names it.
 - Counts are per spelling.
 - Copy unchanged spans without walking their descendants. Rebase skipped descendants asynchronously after a successful render.
@@ -45,7 +46,7 @@ Keep the interval of each comment occurrence in the enclosing backing's coordina
 
 For example, when rendering `[f(x)]` copies `f(x)` intact, the call gets its new span before the array does. The renderer need not visit `x`. A write at that site before cleanup must affect the next render even if cleanup has yet to run.
 
-**Which edits affect existing spans?** For a published arena record under fixed render options and placement, the supported in-place edits found in the review are trivia writes. These include layout-only writes, leading and trailing sides, inner sides on empty nodes, placed leaves and unit sites. A write can change a header layout code, an entire row or several unit sides. The token's own TextRef can stay unchanged. Track the affected occurrence of the site even if there is no old comment TextRef.
+**Which edits affect existing spans?** The supported edits to existing nodes found on the experimental base, under fixed render options and placement, are trivia writes. These include layout-only writes, leading and trailing sides, inner sides on empty nodes, placed leaves and unit sites. On the base a write can change header layout codes or holder rows. Under the following decision it replaces a side binding. In both cases the token's own TextRef can stay unchanged. Track each affected occurrence even when there was no old comment TextRef.
 
 **Render context.** Check effective style, indentation depth and surrounding spacing before reusing output. Adopting a style can change the next default render of an unchanged tree. Per-call overrides can change that call alone. Neither creates a replacement range. If compatibility is unknown, render the affected region structurally.
 
@@ -72,6 +73,31 @@ Reads keep replaced ranges the same way today (`holes`), so a read's replaced ra
 
 **JS.** JS reads leaf text from its own cache, so a swap doesn't change what it reads. A leaf handle that cached its `BuiltText` keeps the old spelling alive until it reads its cell again. Memory moves only on the native side.
 
+### Trivia storage decision, 2026-12-17
+
+Use one sparse trivia table in shared arena storage. Its logical key is the live holder, the site (the record itself or a leaf or unit at a word and item), and the side. A table entry selects the current immutable sequence for that side. Keep the existing site rules and compact entry kinds. A comment's pooled text can be shared, and a structured comment keeps its record identity. Equal text alone never merges sites. No separate comment pool is needed.
+
+- **First placement.** Encode a record's initial leading or trailing layout in the existing spare header bits when the entire side fits. If there is no table entry, read the initial codes when present and otherwise return an empty side. For a side with a comment, an inner side, a leaf or unit site, or a sequence that does not fit, keep the whole nonempty sequence in the table in order. Do not keep an original comment row underneath it. This changes the earlier split of a mixed side into a header prefix and a row.
+- **Edit.** Replace the whole binding for that side, including any layout. A present sequence overrides the header in full. An explicit empty side suppresses any initial codes and must survive rendering and copying. Preserve any distinction between explicitly cleared and absent sides required by the writer. Never fall back to a superseded comment. Validate and retain a batch before publishing any part of it. Release the previous sequence's hold on success. A failed write leaves bindings and counts unchanged.
+- **Identity and lifetime.** All aliases of a holder read its current bindings. A copy takes the effective sides of retained sites at copy time, with independent bindings that may share immutable sequences. A copy must not keep the original holder alive. Preserve the existing placement rules when slot or item positions change. Release bindings on holder death before its address can be reused. Preserve the standalone root leaf path and the object storage API.
+- **Rendering.** Look up the same effective side in accessors, rebuilds and the writer. Keep site bindings independent of output intervals. Editing the second `x` of a shared `[x, x]` changes one binding and can affect several output intervals. Rebase the intervals of copied text, leaving the binding alone. Publishing output can consume pending replacements without deleting the effective side.
+- **Storage constraints.** Share one representation between JavaScript and native readers. Preserve built-side reads and writes without an extra native call per access. Skip absent holders cheaply. Allow lookup and update of a single site without decoding or copying all the holder's other sites on every write. Preserve ordered iteration for bulk placement. The index layout is an implementation choice to benchmark. Do not add a pointer per leaf or require a row for each empty side.
+
+**Why this choice.** Keeping original comment rows plus overrides would keep superseded comments reachable even after the last effective binding changed. A table row for every initial layout code would give up a measured advantage of the header. Replacing immutable sequences at the side level avoids making the entire holder the unit of an edit.
+
+**Baseline evidence.** On `ef805f1` with the Rust grammar, arena storage, macOS arm64 and Node 26.15.0, querying the root and descendants of all 62 Rust files in `rust/crates/sittir-core/src` returned 846,636 leading and trailing sides through available accessors. Of those, 839,413 were empty, 4,101 contained only layout and 3,122 contained a non-layout entry. The count excludes internal sites without accessors. Giving 4,096 fresh empty blocks a leading blank line added no measured chunk bytes or live entries.
+
+With 1,024 built identifier sites, the median time for 1,024 individual leading-comment writes depended on how many sites shared a list holder. Each trial created a fresh engine and pre-acquired all leaf handles. Two block comments were held alive separately. The first pass attached the same comment to every site, the second replaced it with the other one after rendering. The timings exclude construction, render checks and release. One warmup per shape preceded seven interleaved trials. Every output matched and live counts returned to zero.
+
+| Lists × items | First pass (ms) | Replace (ms) |
+| --- | ---: | ---: |
+| 1,024 × 1 | 1.60 | 3.83 |
+| 64 × 16 | 6.49 | 5.13 |
+| 8 × 128 | 14.61 | 16.69 |
+| 1 × 1,024 | 81.00 | 106.77 |
+
+These are measurements of the existing holder rows only. The existing JavaScript single-site write decodes and serializes the holder's rows. Repeat this comparison on the proposed table before claiming a speedup. Also check clean parse, first and repeated renders, ordered list placement, release after replacing a large comment, header-only clears, independent copies, shared aliases, failed batch writes and reuse of freed addresses.
+
 ## Review findings
 
 Reviewed the proposed rules against `ef805f1` on 2026-12-16 and audited the following mutation paths on 2026-12-17.
@@ -92,18 +118,13 @@ Reviewed the proposed rules against `ef805f1` on 2026-12-16 and audited the foll
 3. Ruling 5 needs amending before reads are repointed (step 4).
 4. Is a position within a subtree's output fine after a subtree render, or should a subtree render leave positions alone by rendering into a throwaway output that repoints nothing? Suggested: keep the rule that any rendered node is repointed, so positions are within the last output it was rendered into.
 5. How should an occurrence that requires structural rendering be marked when an exact splice is unavailable? The three-word replacement has no explicit invalidation field. Until a narrower mechanism is defined, bypass reuse for affected renders.
-6. Can trivia writes leave the holder's record untouched? Eager interning makes a spelling immutable. The association between a site and its current leading, trailing or inner sequence can still change. Compare the existing arena rows with the following option.
-
-   Keep the original rows and header layout codes as defaults. On the first edit, store an override keyed by the live holder, site and side in a sparse table outside the record. Each write selects a new immutable sequence of comment references and layout kinds. Preserve structured comment identity. An explicit empty sequence clears that side, including any header codes. An absent override reads the default. This also handles the first insertion at a site with no row. The same lookup must serve reads, rendering and rebuilds. A copied holder takes its effective sides at copy time, while aliases of the same holder see subsequent writes. Drop overrides on release before an address can be reused.
-
-   Keep output intervals separate from the site key. For example, editing only the second `x` in a shared `[x, x]` changes that site in both roots, at different output offsets. Check this against `root-backing.test.ts` and `built-side-reads.test.ts`. Compare lookup cost on untouched trees and retention of superseded rows and spellings. While the original input is live, eager interning also stores the distinct comment bytes in the pool.
 
 ## Order of work
 
-1. For built roots: `at` on built records, the reserved output, render-time repointing of records and non-comment leaves, tracking of comment occurrences, and changed ranges with rules 1 to 4, natively and in JS's mirror. Repeat renders are served from the output.
+1. For built roots: the shared trivia table and immutable sequences, `at` on built records, the reserved output, render-time repointing of records and non-comment leaves, tracking of comment occurrences, and changed ranges with rules 1 to 4, natively and in JS's mirror. Repeat renders are served from the output.
 2. Unchanged records copied as spans, with cleanup in slices.
 3. Line endings spelled in the writer.
-4. Reads, once ruling 5 is amended.
+4. Reads, including initial comment interning and placement in the same table, once ruling 5 is amended.
 5. Per-spelling counts.
 6. The full suite on a new branch from `ef805f1`, compared with the 70 tests already failing there against master.
 
