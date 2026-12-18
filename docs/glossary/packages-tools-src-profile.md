@@ -368,7 +368,7 @@ The other side over the base, or none when either value is zero or below.
 
 ### `packages/tools/src/profile/paired-rows.ts::floorOf`
 
-The floor of one row from the history: its own grammar's, else the same row's on the grammar the kind's A/A pairs measured, marked borrowed. Each is taken over the ratios measured under the kind's minimum batch count for that grammar.
+The floor of one row from the history: its own grammar's, else the same row's on the grammar the kind's A/A pairs measured, marked borrowed. Each is taken over the ratios measured under the minimum batch count `minimumOf` gives for that grammar: the policy's in a live run, the receipts' in a run decided again.
 
 ### `packages/tools/src/profile/paired-rows.ts::PairTally`
 

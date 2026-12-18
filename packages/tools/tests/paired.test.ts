@@ -820,6 +820,18 @@ describe('a finished run decided again', () => {
 		expect(again.summary.values).toEqual(h.summary().values);
 	});
 
+	it('reads the history under the minimum its receipts recorded, one written before the minimum counting as 1', async () => {
+		const h = await borrowedSlower();
+		const history = readFileSync(h.seams.history!, 'utf8').trim().split('\n').map((line) => ({ ...JSON.parse(line), minimum: 18 }));
+		writeFileSync(join(h.out, 'noise-history.jsonl'), history.map((entry) => JSON.stringify(entry)).join('\n') + '\n');
+		writeFileSync(join(h.out, 'receipts.json'), JSON.stringify(h.receipts().map((r) => ({ ...r, minimum: 18 }))));
+		expect(redecidedInto(h.out).summary.rows).toEqual(h.summary().rows);
+		const legacy = h.receipts().map(({ minimum: _, ...r }) => r);
+		writeFileSync(join(h.out, 'receipts.json'), JSON.stringify(legacy));
+		writeFileSync(join(h.out, 'noise-history.jsonl'), history.map(({ minimum: _, ...entry }) => JSON.stringify(entry)).join('\n') + '\n');
+		expect(redecidedInto(h.out).summary.rows).toEqual(h.summary().rows);
+	});
+
 	it('takes no noise from a later run that appended to the same history', async () => {
 		const h = harness({ time: (request) => (isFeature(request) ? 105 : 100) });
 		expect(await run(options(h.out), h.seams)).toBe(0);

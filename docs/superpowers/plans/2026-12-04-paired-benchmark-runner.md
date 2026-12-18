@@ -362,6 +362,7 @@ Expected: exit 0. `summary.md` has an A/A table for `corpus` and `built` on rege
 - Linux `--cpus <list>` pins workers with `taskset`, and uses isolated cores when `/sys/devices/system/cpu/isolated` lists any.
 - Diagnostic runs: `--diagnose`. On Linux it runs each worker once under `perf stat -e instructions,context-switches`. On macOS it records context switches from `process.resourceUsage()` and reports instructions as unsupported. It is never mixed into a timed summary.
 - The noise-floor history feeds `effectiveDelta` per row, from the A/A pairs of earlier runs on the machine.
+  - It pools only ratios measured under the same minimum batch count; a ratio or receipt without one counts as one, so the history of a grammar with a raised minimum starts again until its own A/A pairs fill it.
 
 Done as `sittir tool paired-reference [--commit] [--profile]`, its own command rather than a `paired-refs` mode. A run's `name=reference` resolves to the tree. The forced-GC kinds are selected by `--gc` or by naming them in `--kinds`. Construction, list and memory measure rust alone. The noise history is kept per machine, keyed by grammar and row, last 20 pairs. In CI it lives in the run's output directory.
 

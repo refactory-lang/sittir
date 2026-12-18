@@ -1,7 +1,7 @@
 import { existsSync, mkdirSync, readFileSync, realpathSync, writeFileSync } from 'node:fs';
 import { basename, dirname, join, resolve } from 'node:path';
-import { minimumBatches } from './paired-kinds.ts';
 import { noiseHistoryPath, readNoiseHistory, type NoiseEntry } from './paired-history.ts';
+import type { WorkerKind } from './paired-kinds.ts';
 import { PairTally, floorOf, ratioOf, rechecked, rowSummaries, valueTable, valuesOf } from './paired-rows.ts';
 import { summaryMarkdown, type PairedSummary, type Receipt, type RowDecision, type RowSummary } from './paired.ts';
 import type { WorkerResult } from './paired-worker.ts';
@@ -48,6 +48,7 @@ export function redecide(from: string, into: string, seed = 1): RowChange[] {
 	const result = (receipt: Receipt): WorkerResult => json<WorkerResult>(join(from, 'results', basename(dirname(receipt.result)), basename(receipt.result)));
 	const controlled = new Map<string, string>();
 	for (const receipt of receipts) if (receipt.aa && !controlled.has(receipt.kind)) controlled.set(receipt.kind, receipt.grammar);
+	const minimumIn = (kind: WorkerKind, grammar: string): number => receipts.find((receipt) => receipt.kind === kind && receipt.grammar === grammar)?.minimum ?? 1;
 	const comparisons = [...new Set(receipts.flatMap((receipt) => (receipt.versus === null ? [] : [receipt.versus])))];
 	const pairsOf = (held: readonly Receipt[], [first, second]: readonly [string, string]) =>
 		[...new Set(held.map((receipt) => receipt.pair))]
@@ -62,14 +63,14 @@ export function redecide(from: string, into: string, seed = 1): RowChange[] {
 			});
 	const series = (held: readonly Receipt[]) => distinct(held, (receipt) => `${receipt.versus} ${receipt.kind} ${receipt.grammar}`).map(({ versus, kind, grammar }) => ({ kind, grammar, versus: versus!, held: held.filter((receipt) => receipt.versus === versus && receipt.kind === kind && receipt.grammar === grammar) }));
 	const noiseOf = (controls: readonly Receipt[]): NoiseEntry[] =>
-		series(controls).flatMap(({ kind, grammar, versus, held }) => {
+		series(controls).flatMap(({ grammar, versus, held }) => {
 			const base = versus.split('/')[1]!;
 			return pairsOf(held, [`${base}-a`, `${base}-b`]).flatMap((pair) =>
 				pair.reasons.length
 					? []
 					: [...valuesOf(result(pair.base), result(pair.other), () => true)].flatMap(([row, values]) => {
 							const ratio = ratioOf(values);
-							return ratio === null ? [] : [{ at: pair.other.end, cpu: summary.cpu, grammar, row, ratio, minimum: minimumBatches(kind, grammar) }];
+							return ratio === null ? [] : [{ at: pair.other.end, cpu: summary.cpu, grammar, row, ratio, minimum: held[0]!.minimum ?? 1 }];
 						})
 			);
 		});
@@ -88,7 +89,7 @@ export function redecide(from: string, into: string, seed = 1): RowChange[] {
 				tally.add({ values: valuesOf(result(pair.base), result(pair.other), (row) => recorded.has(row)), reasons: pair.reasons });
 				if (tally.contaminated) break;
 			}
-			const floorsFrom = (entries: readonly NoiseEntry[]) => (row: string) => floorOf(entries, kind, controlled.get(kind)!, grammar, row);
+			const floorsFrom = (entries: readonly NoiseEntry[]) => (row: string) => floorOf(entries, controlled.get(kind)!, grammar, row, (named) => minimumIn(kind, named));
 			values.add(kind, grammar, { base: { name: baseName }, other: { name: otherName } }, tally);
 			rows.push(...rowSummaries(tally, { kind, grammar, versus }, floorsFrom(opening), seed).map((row) => rechecked(row, floorsFrom(closing)(row.row), seed)));
 		}
