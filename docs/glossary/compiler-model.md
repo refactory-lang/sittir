@@ -6246,6 +6246,8 @@ One arm of an enum: its kind and its name. The name is absent for a layout kind,
 
 The arms of an enum.
 
+The enum member texts among its `texts` are its `memberTexts`, kept apart from the texts of keyword arms.
+
 ### `packages/codegen/src/compiler/model/field-storage.ts::keywordPresenceStorage`
 
 The storage of a keyword-presence field, when it has one.

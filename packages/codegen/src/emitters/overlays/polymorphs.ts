@@ -5,7 +5,8 @@ import { emitShapeFailure } from '../../compiler/diagnostics/emit-diagnostics.ts
 import type { NodeMap } from '../../compiler/types.ts';
 import type { InnerSideCtx } from '../../compiler/model/trivia.ts';
 import { AbstractAssembledCompound, AssembledEnum, AssembledList, AssembledSupertype, delimiterPreferenceOf, isKindIdStored, isNodeRef, isRequired, separatorRequired, storageKindOfRef, storageNodeOf, type AssembledNode } from '../../compiler/model/node-map.ts';
-import { leadingOptionsOf, functionTypeOf, plainParams, refusingParam, seatDeclaration, withTrailingParam, type LeadingOptions, type LooseRefusal, type RefusingParams } from '../shared.ts';
+import type { KindEnumEntry } from '../../compiler/model/kind-discriminant.ts';
+import { coercerShadow, leadingOptionsOf, functionTypeOf, plainParams, refusingParam, seatDeclaration, withTrailingParam, type LeadingOptions, type LooseRefusal, type RefusingParams } from '../shared.ts';
 import { classifyFactoryShape, ownTextLeaf, resolveDirectFactorySlot } from '../../compiler/model/shared.ts';
 import { looseRefusal, numericSeatRefusal } from '../interior.ts';
 import { leadingOptionsSplit, listHasOptions, rowTuple, valueStorageExpr, type BuiltTypeSurface } from '../factories.ts';
@@ -287,7 +288,7 @@ function composeSeats(
 		});
 	}
 	const name = seatedKeyOf(wireSet.parentKey);
-	const seated = seatedDeclarationOf(wireSet.node, name, ctx);
+	const seated = seatedDeclarationOf(wireSet.node, name, ctx, wires.kindEntries);
 	out.seated.strict.push(seated('strict', `T.${wireSet.node.typeName}.BuildArgs`, `ReturnType<${p.strict.type}>`, strictExpr));
 	out.seated.loose.push(seated('loose', `T.${wireSet.node.typeName}.LooseArgs`, `ReturnType<${p.coerce.type}>`, coerceExpr));
 	const ref = keyedRef(name);
@@ -297,17 +298,20 @@ function composeSeats(
 function seatedDeclarationOf(
 	node: AssembledNode,
 	name: string,
-	ctx: InnerSideCtx
+	ctx: InnerSideCtx,
+	kindEntries: readonly KindEnumEntry[]
 ): (surface: 'strict' | 'loose', argsType: string, returnType: string, expr: string) => string {
 	const { nodeMap } = ctx;
 	const branch = coOptionalBranchOfNode(node);
+	const shadow = coercerShadow(node, nodeMap, kindEntries, false);
+	const seatWords = (surface: 'strict' | 'loose'): { readonly words?: string } => (surface === 'loose' && shadow !== undefined ? { words: shadow } : {});
 	return (surface, argsType, returnType, expr) =>
 		seatDeclaration(
 			ctx,
 			node.kind,
 			name,
 			functionTypeOf(
-				refusingParam('args', argsType, { rest: true, loose: looseRefusal(nodeMap), numeric: numericSeatRefusal(node, nodeMap, surface) }),
+				refusingParam('args', argsType, { rest: true, loose: looseRefusal(nodeMap), numeric: numericSeatRefusal(node, nodeMap, surface), ...seatWords(surface) }),
 				returnType,
 				branch === undefined ? undefined : branch.needed.map((name) => asciiJson(name)).join(' | ')
 			),
@@ -330,7 +334,7 @@ function composeBranch(wireSet: PolymorphWireSet, wires: PolymorphWires, ctx: In
 		`export const ${m} = <PF extends (...args: never[]) => unknown, R = ReturnType<PF>>(parent: PF) =>`,
 		'	(...args: readonly unknown[]): R => _s<R>(parent)(...args);'
 	);
-	const branched = seatedDeclarationOf(wireSet.node, name, ctx);
+	const branched = seatedDeclarationOf(wireSet.node, name, ctx, wires.kindEntries);
 	out.seated.strict.push(branched('strict', `T.${wireSet.node.typeName}.BuildArgs`, `ReturnType<${p.strict.type}>`, `K.${m}(${p.strict.value})`));
 	out.seated.loose.push(branched('loose', `T.${wireSet.node.typeName}.LooseArgs`, `ReturnType<${p.coerce.type}>`, `K.${m}(${p.coerce.value})`));
 	const ref = keyedRef(name);
@@ -476,6 +480,10 @@ function spreadValueShape(m: string, k: string, leading: LeadingOptions, loose: 
 	};
 }
 
+function childShadow(sub: SubFactory, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): string | undefined {
+	return sub.arm.via === 'node' ? coercerShadow(sub.arm.child, nodeMap, kindEntries, false) : undefined;
+}
+
 function shape(
 	sub: SubFactory,
 	k: string,
@@ -484,7 +492,8 @@ function shape(
 	mergeKeys: readonly string[] | undefined,
 	m: string,
 	call: PortableMountCall,
-	loose: LooseRefusal
+	loose: LooseRefusal,
+	words: string | undefined
 ): WireShape {
 	const registered = sub.slot.registeredOption !== undefined;
 	if (sub.arm.via === 'value') {
@@ -538,7 +547,7 @@ function shape(
 						`export const ${m} = <${PF}, ${CF}>(parent: PF, child: CF) =>`,
 						`	(...args: ArgsOf<CF>): ReturnType<PF> => ${CALL_P}({ ${k}: ${CALL_C}(...args) });`
 					],
-			paramFor: (_p, c) => refusingParam('args', `ArgsOf<${c}>`, { rest: true, loose })
+			paramFor: (_p, c) => refusingParam('args', `ArgsOf<${c}>`, { rest: true, loose, ...(words === undefined ? {} : { words }) })
 		};
 	}
 	if (call === 'merge' && mergeKeys !== undefined) {
@@ -869,7 +878,7 @@ function emitSub(
 
 	if (sub.arm.via === 'value') {
 		const val = valueStorageExpr(sub.arm.storage, resolveFieldStorageInfo(sub.slot, nodeMap), wires.kindEntries);
-		const s = shape(sub, k, positional, leading, undefined, m, mountCallOf(sub, nodeMap), looseRefusal(nodeMap));
+		const s = shape(sub, k, positional, leading, undefined, m, mountCallOf(sub, nodeMap), looseRefusal(nodeMap), childShadow(sub, nodeMap, wires.kindEntries));
 		const parent = p.coerce ?? p.strict;
 		const type = functionTypeOf(s.paramFor(parent.type, undefined), `ReturnType<${parent.type}>`);
 		return { name: m, method: s.method, apply: `K.${m}(${parent.value}, ${val})`, type, coercible: p.coerce !== undefined };
@@ -881,7 +890,7 @@ function emitSub(
 		sub.arm.path.length === 0 && sub.residual.length > 0 && sub.merges
 			? armConfigKeys(sub, nodeMap, { isEmitted: wires.isEmitted })
 			: undefined;
-	const s = shape(sub, k, positional, leading, mergeKeys, m, mountCallOf(sub, nodeMap), looseRefusal(nodeMap));
+	const s = shape(sub, k, positional, leading, mergeKeys, m, mountCallOf(sub, nodeMap), looseRefusal(nodeMap), childShadow(sub, nodeMap, wires.kindEntries));
 	const wrap: FlavorRefs = positional ? { strict: p.strict, coerce: p.coerce && p.strict } : p;
 	const coercible = wrap.coerce !== undefined && c.coerce !== undefined;
 	const parentRef = coercible ? wrap.coerce! : wrap.strict;
@@ -923,7 +932,7 @@ function referencedDecls(decls: readonly Decl[], roots: readonly string[]): Decl
 	return decls.filter((decl) => kept.has(decl.name));
 }
 
-const SITTIR_TYPES = ['ArgsOf', 'ArmRows', 'CoOptionalRows', 'ConfigObject', 'ConfigSeat', 'ElementsOf', 'EmptyForm', 'NoneOf', 'OmitEach', 'OmitLeadingOption', 'OptionalConfigSeat', 'OptionsArg', 'RefuseUndeclared', 'RenameKeys', 'Seat', 'WithoutGroup'];
+const SITTIR_TYPES = ['ArgsOf', 'ArmRows', 'CoOptionalRows', 'ConfigObject', 'ConfigSeat', 'ElementsOf', 'EmptyForm', 'NoneOf', 'OmitEach', 'OmitLeadingOption', 'OptionalConfigSeat', 'OptionsArg', 'RefuseUndeclared', 'RenameKeys', 'Seat', 'ShadowedTextsAt', 'WithoutGroup'];
 
 export function sittirTypesImport(body: readonly string[]): string[] {
 	const text = body.join('\n');

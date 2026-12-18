@@ -135,7 +135,7 @@ type SlotConfig<Self, K extends keyof SlotHintsOf<Self>> =
 type WidenElements<R extends readonly unknown[], C> = [C] extends [never] ? R : { [I in keyof R]: R[I] | C };
 
 type NodeMarkerKeys = keyof HoldsSource | keyof HoldsTree;
-type NarrowedKeys<R> = [Extract<Exclude<keyof R, '$type' | NodeMarkerKeys | typeof refusedWords>, `_${string}` | `$${string}` | symbol | number>] extends [never] ? Exclude<keyof R, '$type' | NodeMarkerKeys | typeof refusedWords> : never;
+type NarrowedKeys<R> = [Extract<Exclude<keyof R, '$type' | NodeMarkerKeys | typeof refusedWords | typeof shadowedTexts>, `_${string}` | `$${string}` | symbol | number>] extends [never] ? Exclude<keyof R, '$type' | NodeMarkerKeys | typeof refusedWords | typeof shadowedTexts> : never;
 type Narrowed<S, R, K extends keyof R, ByKindId> = Omit<S, K> & { readonly [P in K]: R[P] extends () => infer X ? () => Resolve<X, ByKindId> : R[P] } & { readonly [NarrowingMember]?: Admit<R> };
 
 type Resolve<R, ByKindId> = R extends number
@@ -276,7 +276,7 @@ type MemberRefusals<V, Declared, Signed extends boolean, Depth extends readonly 
 			? WordRefusals<V, Declared, Path>
 			: OpenedRefusals<V, Declared, Signed, Depth, Path>
 	: V extends string | number | bigint | boolean
-		? NegativeRefusals<V, Declared, Signed, Path>
+		? NegativeRefusals<V, Declared, Signed, Path> | TextRefusals<V, Declared, Path>
 		: V extends object
 			? [keyof V] extends [never]
 				? never
@@ -284,6 +284,7 @@ type MemberRefusals<V, Declared, Signed extends boolean, Depth extends readonly 
 			: NegativeRefusals<V, Declared, Signed, Path>;
 
 declare const refusedWords: unique symbol;
+declare const shadowedTexts: unique symbol;
 
 /**
  * The words a slot refuses as a word's text, carried by the slot's declared type under an optional key no value holds,
@@ -295,6 +296,21 @@ declare const refusedWords: unique symbol;
 export interface RefusesWords<Words extends string> {
 	readonly [refusedWords]?: Words;
 }
+
+/**
+ * The texts a slot's enum arms spell, carried by the slot's declared type under an optional key no value holds, as
+ * {@link RefusesWords} carries words. A text that is also the text of another arm of the slot, a word leaf such as an
+ * identifier, builds that arm, which parses back as the enum's member; a builder's parameter refuses such a string
+ * literal ({@link RefuseUndeclared}) and takes the member's kind id instead. A leaf node is not refused, and nor is a
+ * value typed `string`.
+ *
+ * @typeParam Texts - the member texts the slot's enum arms spell.
+ */
+export interface ShadowsTexts<Texts extends string> {
+	readonly [shadowedTexts]?: Texts;
+}
+
+type ShadowedAt<Declared> = Declared extends unknown ? (typeof shadowedTexts extends keyof Declared ? NonNullable<Declared[typeof shadowedTexts]> : never) : never;
 
 type WordsAt<Declared> = Declared extends unknown ? (typeof refusedWords extends keyof Declared ? NonNullable<Declared[typeof refusedWords]> : never) : never;
 
@@ -308,7 +324,19 @@ type WordRefusals<V, Declared, Path extends string> = V extends LeafLiteral<numb
 			: never
 	: never;
 
+type TextRefusals<V, Declared, Path extends string> = V extends string
+	? string extends V
+		? never
+		: V extends ShadowedAt<Declared>
+			? Path extends ''
+				? `'${V}' is a word this slot refuses`
+				: `'${V}' is a word this slot refuses: ${Path}`
+			: never
+	: never;
+
 type RefusedWordsOf<N> = N extends { readonly __refusedWords__?: infer W } ? W : {};
+
+type ShadowedTextsOf<N> = N extends { readonly __shadowedTexts__?: infer W } ? W : {};
 
 /**
  * The words node `N` refuses at slot `Key`, read from the node's words table by the slot's key, as the
@@ -322,6 +350,16 @@ type RefusedWordsOf<N> = N extends { readonly __refusedWords__?: infer W } ? W :
 export type RefusedWordsAt<N, Key> = Key extends keyof RefusedWordsOf<N> ? RefusesWords<RefusedWordsOf<N>[Key] & string> : never;
 
 /**
+ * The member texts node `N` shadows at slot `Key`, read from the node's `__shadowedTexts__` table as the
+ * {@link ShadowsTexts} a refusal reads; `never` when the slot shadows none. A coercer's declared input and the loose
+ * bag's string arms carry it; the strict builders and the setters read {@link RefusedWordsAt} alone.
+ *
+ * @typeParam N - the node type that holds the slot.
+ * @typeParam Key - the slot's key, as its config and its setter name it.
+ */
+export type ShadowedTextsAt<N, Key> = Key extends keyof ShadowedTextsOf<N> ? ShadowsTexts<ShadowedTextsOf<N>[Key] & string> : never;
+
+/**
  * A slot's declared type `V` carrying the words node `N` refuses at slot `Key` ({@link RefusedWordsAt}): on the value,
  * or on each item of a list. A slot that refuses no word gives `V` unchanged.
  *
@@ -329,19 +367,25 @@ export type RefusedWordsAt<N, Key> = Key extends keyof RefusedWordsOf<N> ? Refus
  * @typeParam N - the node type that holds the slot.
  * @typeParam Key - the slot's key, as its config and its setter name it.
  */
-export type WithRefusedWords<V, N, Key> = [RefusedWordsAt<N, Key>] extends [never] ? V : CarriedWords<V, RefusedWordsAt<N, Key>>;
+export type WithRefusedWords<V, N, Key> = CarriedShadows<[RefusedWordsAt<N, Key>] extends [never] ? V : CarriedWords<V, RefusedWordsAt<N, Key>>, ShadowedTextsAt<N, Key>>;
 
 type CarriedWords<V, Words> = V extends undefined ? V : V extends readonly unknown[] ? { [I in keyof V]: V[I] & Words } : V & Words;
 
+type CarriedShadows<V, Shadow> = [Shadow] extends [never] ? V : V extends string ? V & Shadow : V extends readonly unknown[] ? { [I in keyof V]: CarriedShadows<V[I], Shadow> } : V;
+
+type MarkerKeys = typeof refusedWords | typeof shadowedTexts;
+
 type Shaped<Declared> = Declared extends unknown
-	? typeof refusedWords extends keyof Declared
-		? [Exclude<keyof Declared, typeof refusedWords>] extends [never]
+	? [Extract<keyof Declared, MarkerKeys>] extends [never]
+		? Declared
+		: [Exclude<keyof Declared, MarkerKeys>] extends [never]
 			? never
 			: Declared
-		: Declared
 	: never;
 
-type WordsOnly<Declared> = [WordsAt<Declared>] extends [never] ? never : RefusesWords<WordsAt<Declared> & string>;
+type WordsOnly<Declared> =
+	| ([WordsAt<Declared>] extends [never] ? never : RefusesWords<WordsAt<Declared> & string>)
+	| ([ShadowedAt<Declared>] extends [never] ? never : ShadowsTexts<ShadowedAt<Declared> & string>);
 
 type NegativeRefusals<V, Declared, Signed extends boolean, Path extends string> = [Shaped<Declared>] extends [never]
 	? never
@@ -378,7 +422,7 @@ type Step<Path extends string, Key extends string> = Path extends '' ? Key : `${
 
 type ConfigShapes<V, Declared> = V extends { readonly $type: infer Id } ? Tagged<Configs<Declared>, Id> : Configs<Declared>;
 
-type Configs<D> = D extends readonly unknown[] | ((...args: never[]) => unknown) | NodeMarker
+type Configs<D> = D extends readonly unknown[] | ((...args: never[]) => unknown) | NodeMarker | string | number | bigint | boolean
 	? never
 	: D extends object
 		? Shaped<D>
@@ -478,8 +522,9 @@ export type Seat<
 	Signed extends boolean = false,
 	Bare extends boolean | undefined = undefined,
 	W extends Readonly<Record<string, boolean>> = {},
-	Needed extends string = never
-> = <const A extends Args>(...args: RefusingInput<A, Args, Signed, Bare, W>) => BuiltShape<A, R, Needed>;
+	Needed extends string = never,
+	Words = never
+> = <const A extends Args>(...args: RefusingInput<A, Args | Words, Signed, Bare, W>) => BuiltShape<A, R, Needed>;
 
 type PresentOf<R, Needed extends string> = R extends unknown
 	? Needed extends keyof R
@@ -542,7 +587,7 @@ type RefuseLoneEmptyList<A extends readonly unknown[], Args extends readonly unk
  * @typeParam R - the node the builder returns.
  * @typeParam Signed - whether a negative number can build one of the grammar's numeric literals.
  */
-export type ConfigSeat<Loose, R, Signed extends boolean = false> = <const I extends Loose>(input: RefusingInput<I, Loose, Signed>) => R;
+export type ConfigSeat<Loose, R, Signed extends boolean = false, Words = never> = <const I extends Loose>(input: RefusingInput<I, Loose | Words, Signed>) => R;
 
 /**
  * A {@link ConfigSeat} whose value may be left out.
@@ -551,8 +596,8 @@ export type ConfigSeat<Loose, R, Signed extends boolean = false> = <const I exte
  * @typeParam R - the node the builder returns.
  * @typeParam Signed - whether a negative number can build one of the grammar's numeric literals.
  */
-export type OptionalConfigSeat<Loose, R, Signed extends boolean = false> = {
-	<const I extends Loose | undefined>(input: RefusingInput<I, Loose, Signed>): R;
+export type OptionalConfigSeat<Loose, R, Signed extends boolean = false, Words = never> = {
+	<const I extends Loose | undefined>(input: RefusingInput<I, Loose | Words, Signed>): R;
 	(input?: undefined): R;
 };
 

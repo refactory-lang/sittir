@@ -6,7 +6,7 @@
  * Compile-time only: `pnpm --filter @sittir/csharp type-check`.
  */
 
-import type { ConfigSeat, Seat } from '@sittir/types';
+import type { ConfigSeat, RefusingInput, ShadowedTextsAt } from '@sittir/types';
 import type { Expect, Identical } from '../../types/tests/support/coercer-is-its-seat.ts';
 import type { coerceToForStatementConditionsInitializer, coerceToGlobalStatement } from '../src/factories/coerce.ts';
 import type * as T from '../src/types.ts';
@@ -15,11 +15,15 @@ type GlobalStatementSeat = ConfigSeat<T.GlobalStatement.Loose, ReturnType<typeof
 
 export type GlobalStatementIsItsSeat = Expect<Identical<typeof coerceToGlobalStatement, GlobalStatementSeat>>;
 
-export type ForStatementConditionsInitializerIsItsSeat = Expect<
-	Identical<
-		typeof coerceToForStatementConditionsInitializer,
-		Seat<T.ForStatementConditionsInitializer.LooseArgs, ReturnType<typeof coerceToForStatementConditionsInitializer>>
+type ForStatementConditionsInitializerSeat = <const A extends T.ForStatementConditionsInitializer.LooseArgs>(
+	...args: RefusingInput<
+		A,
+		T.ForStatementConditionsInitializer.LooseArgs | ShadowedTextsAt<T.ForStatementConditionsInitializer, 'contents'>
 	>
+) => ReturnType<typeof coerceToForStatementConditionsInitializer>;
+
+export type ForStatementConditionsInitializerIsItsSeat = Expect<
+	Identical<typeof coerceToForStatementConditionsInitializer, ForStatementConditionsInitializerSeat>
 >;
 
 export function acceptsAndRefusesAsItsSeat(

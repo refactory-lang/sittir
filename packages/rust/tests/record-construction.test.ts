@@ -20,7 +20,7 @@ function build(engine: typeof objects) {
 	const b = engine.build;
 	return b.functionItem({
 		name: b.identifier('process'),
-		parameters: b.parameters(b.parameter({ name: b.identifier('input'), type: 'u32' })),
+		parameters: b.parameters(b.parameter({ name: b.identifier('input'), type: engine.kinds.U32Keyword })),
 		body: b.block({
 			statements: [b.expressionStatement(b.callExpression({ function: b.identifier('run'), arguments: b.arguments(b.identifier('input')) }))]
 		})
