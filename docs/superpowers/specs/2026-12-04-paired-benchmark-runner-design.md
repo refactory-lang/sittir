@@ -132,6 +132,7 @@ After the last sample, `capture()` runs again. A tree whose fingerprint moved du
   - A worker warms up for a fixed time, then runs a fixed number of batches.
   - The count is calibrated once per row on each comparison's base, at the start of the run, so the window lasts about W seconds. Both versions of a comparison then run that same count, so both do the same work and the identity hashes cover the same batches.
   - The calibrated count goes in the receipt.
+  - Typescript's built workers run at least 18 batches, whatever W gives (the user, 2026-12-18: "Typescript built rows only"). In arena storage a collector pass that finalizes dead arena handles lands in every 6th batch of those rows, so a window of 5–7 batches puts its median on whether the pass fell inside; three collector cycles per window keep the pass in every sample. The first run with it confirms the A/A floor on `built.parsedTextAgainMs` and `built.nonAsciiParsedTextAgainMs` drops, before any other grammar takes the minimum.
 - **A pair's ratio** is the other version's median batch time over the base's.
 - **The sampling policy, fixed before any run:**
   - Start with three pairs per row.
