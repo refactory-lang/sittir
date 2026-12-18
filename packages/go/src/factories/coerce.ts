@@ -30,6 +30,7 @@ import {
 	isWrapperConfig,
 	listStorage,
 	numberRefusal,
+	restItems,
 	withOptions
 } from '@sittir/common/utils';
 
@@ -1682,9 +1683,10 @@ export function coerceToVarSpecList(...input: T.VarSpecList.LooseArgs): ReturnTy
 	const _rest = (_optsFirst ? input.slice(1) : input) as unknown as readonly unknown[];
 	if (_rest.length === 1 && isNodeOfKind(_rest[0], TSKindId.VarSpecList))
 		return withOptions(_rest[0], options) as unknown as ReturnType<typeof F.buildVarSpecList>;
+	const _elems = restItems(_rest);
 	return (F.buildVarSpecList as (...args: unknown[]) => ReturnType<typeof F.buildVarSpecList>)(
 		options,
-		...(_listElements(_rest, undefined, (els) => _resolveManyBranch<T.VarSpec>(els, 'var_spec'), [
+		...(_listElements(_elems, undefined, (els) => _resolveManyBranch<T.VarSpec>(els, 'var_spec'), [
 			'var_spec'
 		]) as unknown as Admit<T.VarSpec>[])
 	);
@@ -1869,10 +1871,12 @@ export function resolveTypeParameterDeclaration_names(
 export function resolveTypeParameterDeclaration_bounds(
 	value: T.TypeParameterDeclaration.LooseConfig['bounds']
 ): T.TypeParameterDeclaration.Config['bounds'] {
-	return _resolveOneBranch<T.TypeConstraint>(
-		value,
-		'type_constraint'
-	) as unknown as T.TypeParameterDeclaration.Config['bounds'];
+	return (Array.isArray(value) && value.length > 0
+		? coerceToTypeConstraint(...(value as unknown as Parameters<typeof coerceToTypeConstraint>))
+		: _resolveOneBranch<T.TypeConstraint>(
+				value,
+				'type_constraint'
+			)) as unknown as T.TypeParameterDeclaration.Config['bounds'];
 }
 
 export function coerceToTypeParameterDeclaration<const I extends T.TypeParameterDeclaration.Loose>(
@@ -2087,14 +2091,7 @@ export function coerceToExpressionList(...input: T.ExpressionList.LooseArgs): Re
 	currentHandle()?.admit?.(TSKindId.ExpressionList, input);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.ExpressionList))
 		return input[0] as unknown as ReturnType<typeof F.buildExpressionList>;
-	const _elems: readonly unknown[] = (() => {
-		if (input.length !== 1) return input;
-		const head: unknown = input[0];
-		if (Array.isArray(head)) return head;
-		if (typeof head !== 'object' || head === null || isNodeValue(head) || !('expressions' in head)) return input;
-		const v = (head as Record<string, unknown>)['expressions'];
-		return Array.isArray(v) ? v : [v];
-	})();
+	const _elems = restItems(input, 'expressions');
 	return F.buildExpressionList(
 		...(listStorage(
 			_resolveKindEnumItems(_elems, [], (_v) =>
@@ -2485,14 +2482,7 @@ export function coerceToTypeElem(...input: T.TypeElem.LooseArgs): ReturnType<typ
 	currentHandle()?.admit?.(TSKindId.TypeElem, input);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.TypeElem))
 		return input[0] as unknown as ReturnType<typeof F.buildTypeElem>;
-	const _elems: readonly unknown[] = (() => {
-		if (input.length !== 1) return input;
-		const head: unknown = input[0];
-		if (Array.isArray(head)) return head;
-		if (typeof head !== 'object' || head === null || isNodeValue(head) || !('types' in head)) return input;
-		const v = (head as Record<string, unknown>)['types'];
-		return Array.isArray(v) ? v : [v];
-	})();
+	const _elems = restItems(input, 'types');
 	return F.buildTypeElem(
 		...(_resolveMany<T.Type>(_elems, _K9, _K11, undefined, _S0, 'TypeElem.types') as unknown as Parameters<
 			typeof F.buildTypeElem
@@ -2792,10 +2782,9 @@ export function coerceToDecStatement(input: T.DecStatement.Loose): ReturnType<ty
 export function resolveAssignmentStatement_left(
 	value: T.AssignmentStatement.LooseConfig['left']
 ): T.AssignmentStatement.Config['left'] {
-	return _resolveOneBranch<T.ExpressionList>(
-		value,
-		'expression_list'
-	) as unknown as T.AssignmentStatement.Config['left'];
+	return (Array.isArray(value) && value.length > 0
+		? coerceToExpressionList(...(value as unknown as Parameters<typeof coerceToExpressionList>))
+		: _resolveOneBranch<T.ExpressionList>(value, 'expression_list')) as unknown as T.AssignmentStatement.Config['left'];
 }
 
 export function resolveAssignmentStatement_operator(
@@ -2838,10 +2827,12 @@ export function resolveAssignmentStatement_operator(
 export function resolveAssignmentStatement_right(
 	value: T.AssignmentStatement.LooseConfig['right']
 ): T.AssignmentStatement.Config['right'] {
-	return _resolveOneBranch<T.ExpressionList>(
-		value,
-		'expression_list'
-	) as unknown as T.AssignmentStatement.Config['right'];
+	return (Array.isArray(value) && value.length > 0
+		? coerceToExpressionList(...(value as unknown as Parameters<typeof coerceToExpressionList>))
+		: _resolveOneBranch<T.ExpressionList>(
+				value,
+				'expression_list'
+			)) as unknown as T.AssignmentStatement.Config['right'];
 }
 
 export function coerceToAssignmentStatement<const I extends T.AssignmentStatement.Loose>(
@@ -2863,19 +2854,20 @@ export function coerceToAssignmentStatement(
 export function resolveShortVarDeclaration_left(
 	value: T.ShortVarDeclaration.LooseConfig['left']
 ): T.ShortVarDeclaration.Config['left'] {
-	return _resolveOneBranch<T.ExpressionList>(
-		value,
-		'expression_list'
-	) as unknown as T.ShortVarDeclaration.Config['left'];
+	return (Array.isArray(value) && value.length > 0
+		? coerceToExpressionList(...(value as unknown as Parameters<typeof coerceToExpressionList>))
+		: _resolveOneBranch<T.ExpressionList>(value, 'expression_list')) as unknown as T.ShortVarDeclaration.Config['left'];
 }
 
 export function resolveShortVarDeclaration_right(
 	value: T.ShortVarDeclaration.LooseConfig['right']
 ): T.ShortVarDeclaration.Config['right'] {
-	return _resolveOneBranch<T.ExpressionList>(
-		value,
-		'expression_list'
-	) as unknown as T.ShortVarDeclaration.Config['right'];
+	return (Array.isArray(value) && value.length > 0
+		? coerceToExpressionList(...(value as unknown as Parameters<typeof coerceToExpressionList>))
+		: _resolveOneBranch<T.ExpressionList>(
+				value,
+				'expression_list'
+			)) as unknown as T.ShortVarDeclaration.Config['right'];
 }
 
 export function coerceToShortVarDeclaration<const I extends T.ShortVarDeclaration.Loose>(
@@ -3036,12 +3028,14 @@ export function coerceToGotoStatement(input: T.GotoStatement.Loose): ReturnType<
 export function resolveReturnStatement_expressionList(
 	value: T.ReturnStatement.LooseConfig['expressionList']
 ): T.ReturnStatement.Config['expressionList'] {
-	return _resolveOneBranch<T.ExpressionList>(
-		value,
-		'expression_list',
-		undefined,
-		true
-	) as unknown as T.ReturnStatement.Config['expressionList'];
+	return (Array.isArray(value) && value.length > 0
+		? coerceToExpressionList(...(value as unknown as Parameters<typeof coerceToExpressionList>))
+		: _resolveOneBranch<T.ExpressionList>(
+				value,
+				'expression_list',
+				undefined,
+				true
+			)) as unknown as T.ReturnStatement.Config['expressionList'];
 }
 
 export function coerceToReturnStatement<const A extends T.ExpressionList.LooseArgs>(
@@ -3331,7 +3325,9 @@ export function coerceToExpressionSwitchStatement(
 export function resolveExpressionCase_value(
 	value: T.ExpressionCase.LooseConfig['value']
 ): T.ExpressionCase.Config['value'] {
-	return _resolveOneBranch<T.ExpressionList>(value, 'expression_list') as unknown as T.ExpressionCase.Config['value'];
+	return (Array.isArray(value) && value.length > 0
+		? coerceToExpressionList(...(value as unknown as Parameters<typeof coerceToExpressionList>))
+		: _resolveOneBranch<T.ExpressionList>(value, 'expression_list')) as unknown as T.ExpressionCase.Config['value'];
 }
 
 export function resolveExpressionCase_statementList(
@@ -3397,12 +3393,14 @@ export function resolveTypeSwitchStatement_initializer(
 export function resolveTypeSwitchStatement_alias(
 	value: T.TypeSwitchStatement.LooseConfig['alias']
 ): T.TypeSwitchStatement.Config['alias'] {
-	return _resolveOneBranch<T.ExpressionList>(
-		value,
-		'expression_list',
-		undefined,
-		true
-	) as unknown as T.TypeSwitchStatement.Config['alias'];
+	return (Array.isArray(value) && value.length > 0
+		? coerceToExpressionList(...(value as unknown as Parameters<typeof coerceToExpressionList>))
+		: _resolveOneBranch<T.ExpressionList>(
+				value,
+				'expression_list',
+				undefined,
+				true
+			)) as unknown as T.TypeSwitchStatement.Config['alias'];
 }
 
 export function resolveTypeSwitchStatement_value(
@@ -3476,14 +3474,7 @@ export function coerceToSelectStatement(
 	currentHandle()?.admit?.(TSKindId.SelectStatement, input);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.SelectStatement))
 		return input[0] as unknown as ReturnType<typeof F.buildSelectStatement>;
-	const _elems: readonly unknown[] = (() => {
-		if (input.length !== 1) return input;
-		const head: unknown = input[0];
-		if (Array.isArray(head)) return head;
-		if (typeof head !== 'object' || head === null || isNodeValue(head) || !('elements' in head)) return input;
-		const v = (head as Record<string, unknown>)['elements'];
-		return Array.isArray(v) ? v : [v];
-	})();
+	const _elems = restItems(input, 'elements');
 	return F.buildSelectStatement(
 		...(_resolveMany<T.CommunicationCase | T.DefaultCase>(_elems, _K0, _K23) as unknown as Parameters<
 			typeof F.buildSelectStatement
@@ -4337,14 +4328,7 @@ export function coerceToInterpretedStringLiteral(
 	currentHandle()?.admit?.(TSKindId.InterpretedStringLiteral, input);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.InterpretedStringLiteral))
 		return input[0] as unknown as ReturnType<typeof F.buildInterpretedStringLiteral>;
-	const _elems: readonly unknown[] = (() => {
-		if (input.length !== 1) return input;
-		const head: unknown = input[0];
-		if (Array.isArray(head)) return head;
-		if (typeof head !== 'object' || head === null || isNodeValue(head) || !('elements' in head)) return input;
-		const v = (head as Record<string, unknown>)['elements'];
-		return Array.isArray(v) ? v : [v];
-	})();
+	const _elems = restItems(input, 'elements');
 	return F.buildInterpretedStringLiteral(
 		...(_resolveMany<T.InterpretedStringLiteralContent | T.EscapeSequence>(
 			_elems,
@@ -5195,10 +5179,11 @@ export function coerceToImportSpecs(...input: T.ImportSpecs.LooseArgs): ReturnTy
 	const _rest = (_optsFirst ? input.slice(1) : input) as unknown as readonly unknown[];
 	if (_rest.length === 1 && isNodeOfKind(_rest[0], TSKindId.ImportSpecs))
 		return withOptions(_rest[0], options) as unknown as ReturnType<typeof F.buildImportSpecs>;
+	const _elems = restItems(_rest);
 	return (F.buildImportSpecs as (...args: unknown[]) => ReturnType<typeof F.buildImportSpecs>)(
 		options,
 		...(_listElements(
-			_rest,
+			_elems,
 			'import_spec',
 			(els) => _resolveMany<T.ImportSpec | T.RawStringLiteral | T.InterpretedStringLiteral>(els, _K0, _K5),
 			['import_spec', 'raw_string_literal', 'interpreted_string_literal'],
@@ -5226,12 +5211,13 @@ export function coerceToTypeParameterDeclarations(
 	const _rest = (_optsFirst ? input.slice(1) : input) as unknown as readonly unknown[];
 	if (_rest.length === 1 && isNodeOfKind(_rest[0], TSKindId.TypeParameterDeclarations))
 		return withOptions(_rest[0], options) as unknown as ReturnType<typeof F.buildTypeParameterDeclarations>;
+	const _elems = restItems(_rest);
 	return (
 		F.buildTypeParameterDeclarations as (...args: unknown[]) => ReturnType<typeof F.buildTypeParameterDeclarations>
 	)(
 		options,
 		...(_listElements(
-			_rest,
+			_elems,
 			undefined,
 			(els) => _resolveManyBranch<T.TypeParameterDeclaration>(els, 'type_parameter_declaration'),
 			['type_parameter_declaration']
@@ -5258,10 +5244,11 @@ export function coerceToParameterListElements(
 	const _rest = (_optsFirst ? input.slice(1) : input) as unknown as readonly unknown[];
 	if (_rest.length === 1 && isNodeOfKind(_rest[0], TSKindId.ParameterListElements))
 		return withOptions(_rest[0], options) as unknown as ReturnType<typeof F.buildParameterListElements>;
+	const _elems = restItems(_rest);
 	return (F.buildParameterListElements as (...args: unknown[]) => ReturnType<typeof F.buildParameterListElements>)(
 		options,
 		...(_listElements(
-			_rest,
+			_elems,
 			undefined,
 			(els) => _resolveMany<T.ParameterDeclaration | T.VariadicParameterDeclaration>(els, _K0, _K30),
 			['parameter_declaration', 'variadic_parameter_declaration']
@@ -5288,9 +5275,10 @@ export function coerceToTypeDeclarationElements(
 	const _rest = (_optsFirst ? input.slice(1) : input) as unknown as readonly unknown[];
 	if (_rest.length === 1 && isNodeOfKind(_rest[0], TSKindId.TypeDeclarationElements))
 		return withOptions(_rest[0], options) as unknown as ReturnType<typeof F.buildTypeDeclarationElements>;
+	const _elems = restItems(_rest);
 	return (F.buildTypeDeclarationElements as (...args: unknown[]) => ReturnType<typeof F.buildTypeDeclarationElements>)(
 		options,
-		...(_listElements(_rest, undefined, (els) => _resolveMany<T.TypeSpec | T.TypeAlias>(els, _K0, _K31), [
+		...(_listElements(_elems, undefined, (els) => _resolveMany<T.TypeSpec | T.TypeAlias>(els, _K0, _K31), [
 			'type_spec',
 			'type_alias'
 		]) as unknown as NonEmptyArray<Admit<T.TypeSpec | T.TypeAlias>>)
@@ -5314,9 +5302,10 @@ export function coerceToTypeElems(...input: T.TypeElems.LooseArgs): ReturnType<t
 	const _rest = (_optsFirst ? input.slice(1) : input) as unknown as readonly unknown[];
 	if (_rest.length === 1 && isNodeOfKind(_rest[0], TSKindId.TypeElems))
 		return withOptions(_rest[0], options) as unknown as ReturnType<typeof F.buildTypeElems>;
+	const _elems = restItems(_rest);
 	return (F.buildTypeElems as (...args: unknown[]) => ReturnType<typeof F.buildTypeElems>)(
 		options,
-		...(_listElements(_rest, undefined, (els) => _resolveManyBranch<T.TypeElem>(els, 'type_elem'), [
+		...(_listElements(_elems, undefined, (els) => _resolveManyBranch<T.TypeElem>(els, 'type_elem'), [
 			'type_elem'
 		]) as unknown as NonEmptyArray<Admit<T.TypeElem>>)
 	);
@@ -5341,9 +5330,10 @@ export function coerceToFieldDeclarations(
 	const _rest = (_optsFirst ? input.slice(1) : input) as unknown as readonly unknown[];
 	if (_rest.length === 1 && isNodeOfKind(_rest[0], TSKindId.FieldDeclarations))
 		return withOptions(_rest[0], options) as unknown as ReturnType<typeof F.buildFieldDeclarations>;
+	const _elems = restItems(_rest);
 	return (F.buildFieldDeclarations as (...args: unknown[]) => ReturnType<typeof F.buildFieldDeclarations>)(
 		options,
-		...(_listElements(_rest, undefined, (els) => _resolveManyBranch<T.FieldDeclaration>(els, 'field_declaration'), [
+		...(_listElements(_elems, undefined, (els) => _resolveManyBranch<T.FieldDeclaration>(els, 'field_declaration'), [
 			'field_declaration'
 		]) as unknown as NonEmptyArray<Admit<T.FieldDeclaration>>)
 	);
@@ -5366,9 +5356,10 @@ export function coerceToInterfaceElems(...input: T.InterfaceElems.LooseArgs): Re
 	const _rest = (_optsFirst ? input.slice(1) : input) as unknown as readonly unknown[];
 	if (_rest.length === 1 && isNodeOfKind(_rest[0], TSKindId.InterfaceElems))
 		return withOptions(_rest[0], options) as unknown as ReturnType<typeof F.buildInterfaceElems>;
+	const _elems = restItems(_rest);
 	return (F.buildInterfaceElems as (...args: unknown[]) => ReturnType<typeof F.buildInterfaceElems>)(
 		options,
-		...(_listElements(_rest, undefined, (els) => _resolveMany<T.MethodElem | T.TypeElem>(els, _K0, _K32), [
+		...(_listElements(_elems, undefined, (els) => _resolveMany<T.MethodElem | T.TypeElem>(els, _K0, _K32), [
 			'method_elem',
 			'type_elem'
 		]) as unknown as NonEmptyArray<Admit<T.MethodElem | T.TypeElem>>)
@@ -5392,10 +5383,11 @@ export function coerceToStatements(...input: T.Statements.LooseArgs): ReturnType
 	const _rest = (_optsFirst ? input.slice(1) : input) as unknown as readonly unknown[];
 	if (_rest.length === 1 && isNodeOfKind(_rest[0], TSKindId.Statements))
 		return withOptions(_rest[0], options) as unknown as ReturnType<typeof F.buildStatements>;
+	const _elems = restItems(_rest);
 	return (F.buildStatements as (...args: unknown[]) => ReturnType<typeof F.buildStatements>)(
 		options,
 		...(_listElements(
-			_rest,
+			_elems,
 			undefined,
 			(els) =>
 				listStorage(
@@ -5531,10 +5523,11 @@ export function coerceToArgumentListElements(
 	const _rest = (_optsFirst ? input.slice(1) : input) as unknown as readonly unknown[];
 	if (_rest.length === 1 && isNodeOfKind(_rest[0], TSKindId.ArgumentListElements))
 		return withOptions(_rest[0], options) as unknown as ReturnType<typeof F.buildArgumentListElements>;
+	const _elems = restItems(_rest);
 	return (F.buildArgumentListElements as (...args: unknown[]) => ReturnType<typeof F.buildArgumentListElements>)(
 		options,
 		...(_listElements(
-			_rest,
+			_elems,
 			undefined,
 			(els) =>
 				listStorage(
@@ -5621,9 +5614,10 @@ export function coerceToTypes(...input: T.Types.LooseArgs): ReturnType<typeof F.
 	const _rest = (_optsFirst ? input.slice(1) : input) as unknown as readonly unknown[];
 	if (_rest.length === 1 && isNodeOfKind(_rest[0], TSKindId.Types))
 		return withOptions(_rest[0], options) as unknown as ReturnType<typeof F.buildTypes>;
+	const _elems = restItems(_rest);
 	return (F.buildTypes as (...args: unknown[]) => ReturnType<typeof F.buildTypes>)(
 		options,
-		...(_listElements(_rest, undefined, (els) => _resolveMany<T.Type>(els, _K9, _K11, undefined, _S0, 'Types.items'), [
+		...(_listElements(_elems, undefined, (els) => _resolveMany<T.Type>(els, _K9, _K11, undefined, _S0, 'Types.items'), [
 			'identifier',
 			'generic_type',
 			'qualified_type',
@@ -5662,9 +5656,10 @@ export function coerceToLiteralValueElements(
 	const _rest = (_optsFirst ? input.slice(1) : input) as unknown as readonly unknown[];
 	if (_rest.length === 1 && isNodeOfKind(_rest[0], TSKindId.LiteralValueElements))
 		return withOptions(_rest[0], options) as unknown as ReturnType<typeof F.buildLiteralValueElements>;
+	const _elems = restItems(_rest);
 	return (F.buildLiteralValueElements as (...args: unknown[]) => ReturnType<typeof F.buildLiteralValueElements>)(
 		options,
-		...(_listElements(_rest, undefined, (els) => _resolveMany<T.LiteralElement | T.KeyedElement>(els, _K0, _K34), [
+		...(_listElements(_elems, undefined, (els) => _resolveMany<T.LiteralElement | T.KeyedElement>(els, _K0, _K34), [
 			'literal_element',
 			'keyed_element'
 		]) as unknown as NonEmptyArray<Admit<T.LiteralElement | T.KeyedElement>>)
@@ -5733,9 +5728,10 @@ export function coerceToConstDeclarationArm(
 	const _rest = (_optsFirst ? input.slice(1) : input) as unknown as readonly unknown[];
 	if (_rest.length === 1 && isNodeOfKind(_rest[0], TSKindId.ConstDeclarationArm))
 		return withOptions(_rest[0], options) as unknown as ReturnType<typeof F.buildConstDeclarationArm>;
+	const _elems = restItems(_rest);
 	return (F.buildConstDeclarationArm as (...args: unknown[]) => ReturnType<typeof F.buildConstDeclarationArm>)(
 		options,
-		...(_listElements(_rest, undefined, (els) => _resolveManyBranch<T.ConstSpec>(els, 'const_spec'), [
+		...(_listElements(_elems, undefined, (els) => _resolveManyBranch<T.ConstSpec>(els, 'const_spec'), [
 			'const_spec'
 		]) as unknown as Admit<T.ConstSpec>[])
 	);
@@ -5750,7 +5746,9 @@ export function resolveConstSpecGroup_type(
 export function resolveConstSpecGroup_value(
 	value: T.ConstSpecGroup.LooseConfig['value']
 ): T.ConstSpecGroup.Config['value'] {
-	return _resolveOneBranch<T.ExpressionList>(value, 'expression_list') as unknown as T.ConstSpecGroup.Config['value'];
+	return (Array.isArray(value) && value.length > 0
+		? coerceToExpressionList(...(value as unknown as Parameters<typeof coerceToExpressionList>))
+		: _resolveOneBranch<T.ExpressionList>(value, 'expression_list')) as unknown as T.ConstSpecGroup.Config['value'];
 }
 
 export function coerceToConstSpecGroup<const I extends T.ConstSpecGroup.Loose>(
@@ -5771,12 +5769,14 @@ export function resolveVarSpecArm_type(value: T.VarSpecArm.LooseConfig['type']):
 }
 
 export function resolveVarSpecArm_value(value: T.VarSpecArm.LooseConfig['value']): T.VarSpecArm.Config['value'] {
-	return _resolveOneBranch<T.ExpressionList>(
-		value,
-		'expression_list',
-		undefined,
-		true
-	) as unknown as T.VarSpecArm.Config['value'];
+	return (Array.isArray(value) && value.length > 0
+		? coerceToExpressionList(...(value as unknown as Parameters<typeof coerceToExpressionList>))
+		: _resolveOneBranch<T.ExpressionList>(
+				value,
+				'expression_list',
+				undefined,
+				true
+			)) as unknown as T.VarSpecArm.Config['value'];
 }
 
 export function coerceToVarSpecArm<const I extends T.VarSpecArm.Loose>(
@@ -6018,10 +6018,12 @@ export function coerceToStatementListArm(input: T.StatementListArm.Loose): Retur
 export function resolveReceiveStatementGroup_left(
 	value: T.ReceiveStatementGroup.LooseConfig['left']
 ): T.ReceiveStatementGroup.Config['left'] {
-	return _resolveOneBranch<T.ExpressionList>(
-		value,
-		'expression_list'
-	) as unknown as T.ReceiveStatementGroup.Config['left'];
+	return (Array.isArray(value) && value.length > 0
+		? coerceToExpressionList(...(value as unknown as Parameters<typeof coerceToExpressionList>))
+		: _resolveOneBranch<T.ExpressionList>(
+				value,
+				'expression_list'
+			)) as unknown as T.ReceiveStatementGroup.Config['left'];
 }
 
 export function resolveReceiveStatementGroup_operator(
@@ -6400,14 +6402,7 @@ export function coerceToTypeConstraint(...input: T.TypeConstraint.LooseArgs): Re
 	currentHandle()?.admit?.(TSKindId.TypeConstraint, input);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.TypeConstraint))
 		return input[0] as unknown as ReturnType<typeof F.buildTypeConstraint>;
-	const _elems: readonly unknown[] = (() => {
-		if (input.length !== 1) return input;
-		const head: unknown = input[0];
-		if (Array.isArray(head)) return head;
-		if (typeof head !== 'object' || head === null || isNodeValue(head) || !('types' in head)) return input;
-		const v = (head as Record<string, unknown>)['types'];
-		return Array.isArray(v) ? v : [v];
-	})();
+	const _elems = restItems(input, 'types');
 	return F.buildTypeConstraint(
 		...(_resolveMany<T.Type>(_elems, _K9, _K11, undefined, _S0, 'TypeConstraint.types') as unknown as Parameters<
 			typeof F.buildTypeConstraint

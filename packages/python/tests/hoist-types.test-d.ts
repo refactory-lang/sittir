@@ -7,13 +7,14 @@
  */
 
 import type * as T from '../src/types.ts';
+import type { NonEmptyArray } from '@sittir/types';
 
 type Equals<A, B> = (<X>() => X extends A ? 1 : 2) extends <X>() => X extends B ? 1 : 2 ? true : false;
 function expectTrue<_T extends true>(): void {}
 
 export function chainOfTwoReadsAsItsElements(): void {
 	expectTrue<Equals<ReturnType<T.FunctionDefinition['parameters']>, readonly T.Parameter[]>>();
-	expectTrue<Equals<ReturnType<T.Parameters['elements']>, readonly T.Parameter[] | undefined>>();
+	expectTrue<Equals<ReturnType<T.Parameters['elements']>, NonEmptyArray<T.Parameter> | undefined>>();
 }
 
 export function singleWrapperReadsAsWhatItHolds(): void {

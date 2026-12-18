@@ -416,6 +416,14 @@ export function finalSeatOf(slot: AssembledNonterminal): { readonly rest: Assemb
 	return { rest: slot.with({ values: slot.values.filter((v) => v.final !== true) }), last: slot.with({ values: last }) };
 }
 
+export function itemsTypeOf(nonEmpty: boolean, element: string): string {
+	return nonEmpty ? `NonEmptyArgs<${element}>` : `${parenthesizeUnion(element)}[]`;
+}
+
+export function slotItemsTypeOf(slot: AssembledNonterminal, element: (slot: AssembledNonterminal) => string): string {
+	return finalSeatOf(slot) === undefined ? itemsTypeOf(isNonEmpty(slot), element(slot)) : slotListTypeOf(slot, element, 'mutable');
+}
+
 export function slotListTypeOf(slot: AssembledNonterminal, element: (slot: AssembledNonterminal) => string, form: 'readonly' | 'mutable', armRequired: boolean = false): string {
 	const seat = finalSeatOf(slot);
 	if (seat === undefined) return arrayTypeOf(isNonEmpty(slot) || armRequired, element(slot), form);
@@ -426,12 +434,19 @@ export function listRestParamType(
 	nonEmpty: boolean,
 	element: string,
 	options: string | undefined,
-	optionsRequired = false
+	optionsRequired = false,
+	arrayElement = element
 ): string {
-	const elements = nonEmpty ? `element: ${element}, ...elements: ${element}[]` : `...elements: ${element}[]`;
-	if (options === undefined) return `[${elements}]`;
-	const withOptions = `[options: ${listOptionsParam(options)}, ${elements}]`;
-	return optionsRequired ? withOptions : `[${elements}] | ${withOptions}`;
+	return listRows([`...elements: ${itemsTypeOf(nonEmpty, element)}`, `elements: ListItems<${itemsTypeOf(nonEmpty, arrayElement)}>`], options, optionsRequired);
+}
+
+function listRows(forms: readonly string[], options: string | undefined, optionsRequired: boolean): string {
+	return forms
+		.flatMap((items) => {
+			const withOptions = options === undefined ? [] : [`[options: ${listOptionsParam(options)}, ${items}]`];
+			return options !== undefined && optionsRequired ? withOptions : [`[${items}]`, ...withOptions];
+		})
+		.join(' | ');
 }
 
 export function forwardedOptionsTarget(node: AssembledNode, nodeMap: NodeMap): AssembledNode | undefined {

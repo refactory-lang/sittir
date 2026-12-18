@@ -15,7 +15,7 @@ describe.each(['arena', 'object'] as const)('the python hoist sets through its w
 		const other = e.parse('def g(c):\n    pass\n').statements()[0]!;
 		if (!e.is.functionDefinition(other)) throw new Error('expected a function');
 		const c = other.parameters();
-		const edited = item.$with.parameters(...item.parameters(), ...c);
+		const edited = item.$with.parameters([...item.parameters(), ...c]);
 		expect(String(e.render(edited))).toBe('def f(a, b, c,):\n    pass');
 		e[Symbol.dispose]();
 	});
@@ -24,7 +24,7 @@ describe.each(['arena', 'object'] as const)('the python hoist sets through its w
 		const { e, item } = await first('def f():\n    pass\n');
 		const other = e.parse('def g(c):\n    pass\n').statements()[0]!;
 		if (!e.is.functionDefinition(other)) throw new Error('expected a function');
-		expect(String(e.render(item.$with.parameters(...other.parameters())))).toBe('def f(c):\n    pass');
+		expect(String(e.render(item.$with.parameters([...other.parameters()])))).toBe('def f(c):\n    pass');
 		e[Symbol.dispose]();
 	});
 
@@ -48,6 +48,6 @@ describe.each(['arena', 'object'] as const)('the python hoist sets through its w
 		const { e, item } = await first('def f(a):\n    pass\n');
 		const other = e.parse('def g(b, c):\n    pass\n').statements()[0]!;
 		if (!e.is.functionDefinition(other)) throw new Error('expected a function');
-		expect(String(e.render(item.$with.parameters(...other.parameters())))).toBe('def f(b, c):\n    pass');
+		expect(String(e.render(item.$with.parameters([...other.parameters()])))).toBe('def f(b, c):\n    pass');
 		e[Symbol.dispose]();
 	});});

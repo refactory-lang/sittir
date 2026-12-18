@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 
 const rustTypes = () => readFileSync('packages/rust/src/types.ts', 'utf8');
+const typesOf = (grammar: string): string => readFileSync(`packages/${grammar}/src/types.ts`, 'utf8');
 
 function interfaceBlock(src: string, name: string): string {
 	const start = src.indexOf(`export interface ${name} {`);
@@ -43,11 +44,21 @@ describe('__slotHints__', () => {
 		const ps = interfaceBlock(rustTypes(), 'Parameters').replace(/\s+/g, ' ');
 		expect(ps).toContain('readonly elements: () => ParametersElements | ParametersElementsReceiver | undefined;');
 	});
-	it('a hoisted list slot stamps the items its setter takes beside the wrapper its slot holds', () => {
+	it('a hoisted list slot stamps the build arguments of the list its setter builds, beside the wrapper its slot holds', () => {
 		const fn = interfaceBlock(rustTypes(), 'FunctionItem').replace(/\s+/g, ' ');
 		expect(fn).toContain("readonly parameters: SlotHint<NonNullable<T.FunctionItem.Config>['parameters']>;");
-		expect(fn).toContain('readonly parameters: ListSlotHint< T.AttributedParameter');
-		expect(fn).toContain('readonly whereClause: ListSlotHint< T.WherePredicate, { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken } >;');
+		expect(fn).toContain('readonly parameters: ListSlotHint<T.ParametersElements.BuildArgs | []>;');
+		expect(fn).toContain('readonly whereClause: ListSlotHint<T.WhereClause.BuildArgs>;');
+	});
+	it('a slot holding two kinds that each build from items stamps no list slot, as neither is the one its items build', () => {
+		for (const [grammar, kind, slot] of [
+			['typescript', 'ForDeclarationVarKind', 'declarators'],
+			['regex', 'NonCapturingGroup', 'pattern']
+		] as const) {
+			const block = interfaceBlock(typesOf(grammar), kind).replace(/\s+/g, ' ');
+			expect(block).toContain(`readonly ${slot}: () =>`);
+			expect(block).not.toContain(`readonly ${slot}: ListSlotHint<`);
+		}
 	});
 	it('a kind that is not a list stamps no $listView', () => {
 		expect(interfaceBlock(rustTypes(), 'FunctionItem')).not.toContain('$listView');

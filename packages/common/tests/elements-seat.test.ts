@@ -17,10 +17,17 @@ describe('elementsWith as a node setter', () => {
 		expect(seated).toEqual([[built, { $type: 9, config: { operators: '<' } }]]);
 	});
 
-	it('rejects an array, naming the slot and the rest form it takes', () => {
+	it('takes one array of its elements in place of them', () => {
 		const { node, seated } = seat();
-		expect(() => node.$with.comparators([{ $type: 9 }])).toThrow(
-			'$with.comparators takes its elements as rest arguments, $with.comparators(a, b), not an array; spread it: $with.comparators(...items)'
+		const built = { $type: 9 };
+		expect(node.$with.comparators([built, { operators: '<' }])).toBe('rebuilt');
+		expect(seated).toEqual([[built, { $type: 9, config: { operators: '<' } }]]);
+	});
+
+	it('refuses an array among its elements, naming both forms it takes', () => {
+		const { node, seated } = seat();
+		expect(() => node.$with.comparators({ $type: 9 }, [{ $type: 9 }])).toThrow(
+			'$with.comparators takes its elements, $with.comparators(a, b), or one array of them, $with.comparators([a, b]); an element is never an array'
 		);
 		expect(seated).toEqual([]);
 	});
