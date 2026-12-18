@@ -10,7 +10,7 @@ for (const [language, source] of [
 	[typescript, 'function foo(x: number) { return x; }']
 ]) {
 	test(language.name + ' uses generated slots and preserves the untouched body', async (t) => {
-		const engine = await language.createEngine({ storage: 'arena' });
+		const engine = await language.createEngine({ nodeStorage: 'arena' });
 		t.after(() => engine.dispose());
 		const input = await engine.parse(source);
 		const draft = editable(input);
