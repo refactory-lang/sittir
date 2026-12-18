@@ -6,13 +6,14 @@ import { findKindEntry, type KindEnumEntry } from '../../../compiler/model/kind-
 import type { QueryPlan } from '@sittir/types';
 import { grammarNodeTypeName, moduleSpecifier } from '../../../grammars.ts';
 import { PORTABLE_BUILD_FILE, PORTABLE_MAP_FILE } from '@sittir/model/grammars';
-import { surfaceNodeOf, valueParseKindsOf } from '../../../compiler/model/node-map.ts';
+import { storageNodeOf, surfaceNodeOf, valueParseKindsOf } from '../../../compiler/model/node-map.ts';
 import { isSlotBearingCompound } from '../../../compiler/model/shared.ts';
 import { membershipKindsOf } from '../../membership.ts';
 import { emitPortableBuild, type PickDiagnostic } from './build.ts';
 import { flagPlansOf, slotFlagsOf } from './flags.ts';
 import { emitPortableNodeModel } from './node-model.ts';
 import { familyCoverageOf } from './covered.ts';
+import { uncoveredListPresets } from './list-presets.ts';
 import type { Body } from '@sittir/model/render-body';
 import { ownTextClaimsOf, portableFactOf, presenceKeywordOf, readTestOf, slotSubjectOf } from './read-tests.ts';
 import { emitPortableSurface } from './surface.ts';
@@ -81,6 +82,23 @@ export function emitPortable(input: GrammarInput, nodeMap: NodeMap, kindEntries:
 		return isSlotBearingCompound(node) && readable.length > 0 ? [[surfaceNodeOf(node).typeName, readable] as const] : [];
 	});
 	const build = emitPortableBuild({ routes, model: input.model, nodeMap, kindEntries, flagPlans: plansByKind, features: [...input.vocabulary.featuresOf(compositionOf(input.grammar))].sort(byCodepoint), factOf, readTest, flagsOf: (path) => declaredFlags(input.vocabulary, path), valueScalarOf: (path) => (input.vocabulary.kinds.has(path) ? input.vocabulary.slots(path).get('$value')?.scalar : undefined), declares: (path, slot) => input.vocabulary.kinds.has(path) && input.vocabulary.slots(path).has(slot), bodies });
+	const namedKinds = [...routes.readEntries.keys(), ...nodeMap.nodes.keys()];
+	const kindNames = new Map(namedKinds.toReversed().flatMap((kind) => { const id = typeOf(kind); return id === undefined ? [] : [[id, kind] as const]; }));
+	const fixedTexts = new Map(fixedTextKinds(nodeMap, kindEntries).flatMap(([kind, text]) => { const id = typeOf(kind); return id === undefined ? [] : [[id, text] as const]; }));
+	const uncovered = uncoveredListPresets({
+		table: build.table,
+		kindOf: (id) => kindNames.get(id),
+		slotAt: (kind, key) => {
+			const node = nodeMap.nodes.get(kind);
+			const slot = node === undefined ? undefined : storageNodeOf(node).slots.find((candidate) => candidate.propertyName === key);
+			return slot === undefined ? undefined : { list: slot.multiple, kinds: membershipKindsOf(valueParseKindsOf(slot), nodeMap) };
+		},
+		textOfKind: (id) => fixedTexts.get(id),
+		claimsAt: (path, kind) => (routes.readEntries.get(kind) ?? []).filter((entry) => entry.vocab === path).map(readTest),
+		flagPlanned: (kind, flag) => (plansByKind.get(kind)?.get(flag) ?? null) !== null
+	});
+	if (uncovered.length > 0)
+		throw new Error(`portable: a preset whose route crosses a list is never one value to a read, so a claim or fact has to test what it writes; none does for ${uncovered.join('; ')}`);
 	const coverage = familyCoverageOf({ routes, nodeMap, table: build.table, readTest, kindEntries });
 	const typed = emitPortableTyped({ routes, input, nodeMap, kindEntries, readTest, table: build.table, presetCarried: build.presetCarried, covered: new Set(coverage.map(({ entry }) => entry)), totalIntegerReads: build.totalIntegerReads, freeTextClosedBy: build.freeTextClosedBy, flags: new Map([...plansByKind].map(([kind, plans]) => [kind, [...plans.keys()]])) });
 	return {

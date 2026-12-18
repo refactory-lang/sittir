@@ -3,7 +3,7 @@ import { setsOn } from '@sittir/model/portable-seats';
 import { conditionHolds, type PlanItems } from '../query-holds.ts';
 import { vocabularyNamespaces } from './vocabulary-paths.ts';
 
-const namespaces: ReadonlySet<string> = new Set(vocabularyNamespaces);
+const namespaces: ReadonlySet<string> = /* @__PURE__ */ new Set(vocabularyNamespaces);
 
 export const literalValueIs = (value: unknown, literal: boolean | number): boolean =>
 	value === literal || (typeof value === 'bigint' && typeof literal === 'number' && Number.isInteger(literal) && value === BigInt(literal));

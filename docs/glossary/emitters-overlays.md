@@ -491,6 +491,18 @@ A `Statement` an `if` takes as its consequence: any but a declaration.
 
 The types the emitters write: a type name, a generic, a literal, a union, a lookup, a `typeof` query, an object type or a readonly type.
 
+### `packages/codegen/src/emitters/inputs/portable-project.ts::ProjectionEntry`
+
+One readable entry of a kind, as the generated reader tests it: the path it names, the tests that hold it (each a plan over the slots its steps reach), and the indices of the kind's other entries that refine it. An entry is named only when it holds and no held entry refines it, which is the order the table's classifier decides by.
+
+### `packages/codegen/src/emitters/inputs/portable-project.ts::ProjectionEmitInput`
+
+What the generated reader is emitted from, all of it computed from a grammar's portable rows: the grammar, the module the emitted code imports its value helpers from, the query slots per kind, the fixed text per kind, and the readable entries per kind.
+
+### `packages/codegen/src/emitters/pinned/portable-project.ts::emitPortableProjection`
+
+Writes a grammar's reader module through the pinned builders: one `pathOf<Kind>` function per kind with readable entries, each test compiled from its query plan into plain expressions over the value helpers, kind sets of more than three kinds as shared `switch` functions, fixed text as a `switch` function, and an exported `pathOf` that switches on the node's `$type`. The module holds no table: everything the classifier reads at run time is decided here.
+
 ### `packages/codegen/src/emitters/overlays/portable/covered.ts::FamilyCoverage`
 
 A kind that reads as a family path that builds none of the kind, with that path covered: every case its slots allow reads as one of the path's refinements, so no read of the kind returns the family path itself. It names the kind's test-less read entry of the path, the refinement paths among the kind's readable entries, how many cases were read, and each case that two entries neither of which refines the other both take.
@@ -515,3 +527,118 @@ The kinds a read entry's refinements take at a path: the entries of the same kin
 
 The exact set of each declared, non-flag slot of every vocabulary path the grammar reads or claims: the paths, texts, scalars and unmapped kinds the slot holds, and the raw arms with the reasons their kinds don't build back. A slot's kinds are those its read entries' routes reach at that path, narrowed by each entry's own tests (`guaranteedBy`). A base path's slot leaves out the kinds its entry's refinements take there (`refinedBy`), since the base never reads them. So typescript's `declaration.variable.name` holds only `identifier`, and `pattern.list` and `pattern.object` are `declaration.variable.pattern`'s. The grammar map types each slot from these sets. A raw arm's reasons follow what the portable reader keeps raw (`portableReader`). A kind the build table lists under `tokens` reads `opaque`. A kind gets `scalar` when one of its arms reads a number that can fail, and when its path reads a number (`PortableBuildPath::scalar`) but none of its own arms there has a number shape (`portable-value-unshaped`): java's `0` keeps its `decimal_integer_literal_arm1` raw. A slot only a flag's route steps into counts as unread, since the reader tests it only when that flag is set: java's `public class A {}` keeps its `class_declaration` raw, as `unread` at `modifiers`, where only `abstract` is claimed. Where a slot's arms narrow a fold differently, the set's `narrowings` lists the combinations every arm admits; two narrowings of a list slot never combine. An empty list means no node of the fold fits every arm, so the fold goes in there as a structure only, whose kind its holder's arm picks. Generation stops only where such a slot has nothing left to take: no text, scalar or unmapped kind, and no path whose arms build a structure.
 
+### `packages/codegen/src/emitters/inputs/portable-project.ts::ProjectionArm`
+
+One build arm the reader reads back: what a node of the arm's kind, inside one container kind, projects to.
+
+### `packages/codegen/src/emitters/inputs/portable-project.ts::ProjectionArm::path`
+
+The vocabulary path the arm reads as.
+
+### `packages/codegen/src/emitters/inputs/portable-project.ts::ProjectionArm::kind`
+
+The kind of the node read.
+
+### `packages/codegen/src/emitters/inputs/portable-project.ts::ProjectionArm::arm`
+
+The build table's arm: its slot routes, presets and flags.
+
+### `packages/codegen/src/emitters/inputs/portable-project.ts::ProjectionArm::readable`
+
+The flags the arm can build. A node setting any other flag is not read as this arm.
+
+### `packages/codegen/src/emitters/inputs/portable-project.ts::ProjectionArm::flags`
+
+The kind's flag plans, by flag.
+
+### `packages/codegen/src/emitters/inputs/portable-project.ts::ProjectionArm::facts`
+
+The facts the container spells for the node, in the order the bindings declare them.
+
+### `packages/codegen/src/emitters/inputs/portable-project.ts::ProjectionContainer::held`
+
+The container's own slots beside the node it wraps, read into the node's structure.
+
+### `packages/codegen/src/emitters/inputs/portable-project.ts::ProjectionContainer`
+
+A kind whose node wraps the element it stands for: the container's kind, the slot that holds the element, the kinds the element may have, and the slots the container holds beside it.
+
+### `packages/codegen/src/emitters/inputs/portable-project.ts::ProjectionContainer::kind`
+
+The container's kind id.
+
+### `packages/codegen/src/emitters/inputs/portable-project.ts::ProjectionContainer::key`
+
+The slot that holds the wrapped element.
+
+### `packages/codegen/src/emitters/inputs/portable-project.ts::ProjectionContainer::kinds`
+
+The kinds the wrapped element may have.
+
+### `packages/codegen/src/emitters/inputs/portable-project.ts::ProjectionEmitInput::arms`
+
+The arms to write a read function for.
+
+### `packages/codegen/src/emitters/inputs/portable-project.ts::ProjectionArm::tested`
+
+The slots the path's entry tests and the kind's flag tests read, as accessors: those tested whatever the flags (`base`), those a flag's test adds (`byFlag`), and those only other paths of the kind test (`others`). A slot an arm neither reads nor tests is unread when it holds meaning.
+
+### `packages/codegen/src/emitters/inputs/portable-project.ts::ProjectionEmitInput::meaning`
+
+By delimiter token kind id, the facets whose text is the token's meaning; a token with none means its own text.
+
+### `packages/codegen/src/emitters/inputs/portable-project.ts::ProjectionEmitInput::folds`
+
+By a fold's kind id, the ids of the kinds it folds. A node of the fold's kind reads through the arm of the member its holder's seat admits.
+
+### `packages/codegen/src/emitters/inputs/portable-project.ts::ProjectionEmitInput::tokens`
+
+By kind id, the slots that hold delimiter tokens; a node holding a verbatim or unwritable token is kept before it is read.
+
+### `packages/codegen/src/emitters/inputs/portable-project.ts::ProjectionEmitInput::readOnly`
+
+By delimiter token kind id, the facets whose spellings a build cannot write.
+
+### `packages/codegen/src/emitters/inputs/portable-project.ts::ProjectionEmitInput::contentTokens`
+
+By delimiter token kind id, the facet that spells the token's content and the kind that content reads as. The closers of a content arm are the tokens of these kinds a node holds.
+
+### `packages/codegen/src/emitters/inputs/portable-project.ts::ProjectionEmitInput::hoisted`
+
+By kind id, the accessors whose slot is hoisted, so that its stored read is the generated one and not the accessor.
+
+### `packages/codegen/src/emitters/inputs/portable-project.ts::ProjectionEmitInput::single`
+
+By kind id, the accessors whose slot holds one value.
+
+### `packages/codegen/src/emitters/overlays/portable/list-presets.ts::uncoveredListPresets`
+
+The presets whose route crosses a list and that no read test covers, one line each. A read cannot compare such a preset with what a node holds, since a list is never one value, so the node is only refused when the path's claim or fact tests the same kind or token text, or, for a flag's preset, when the flag has a read plan. An uncovered preset means the read accepts a node the build would never write, and generation stops. Coverage is by kind or text, not by position.
+
+### `packages/codegen/src/emitters/overlays/portable/list-presets.ts::ListPresetInput`
+
+What the rule reads: the build table, the slots of the node map, and the claims and flag plans of the read.
+
+### `packages/codegen/src/emitters/overlays/portable/list-presets.ts::ListPresetInput::table`
+
+The build table.
+
+### `packages/codegen/src/emitters/overlays/portable/list-presets.ts::ListPresetInput::kindOf`
+
+The kind a kind id names.
+
+### `packages/codegen/src/emitters/overlays/portable/list-presets.ts::ListPresetInput::slotAt`
+
+A kind's slot under a config key: whether it holds a list, and the kinds its values are.
+
+### `packages/codegen/src/emitters/overlays/portable/list-presets.ts::ListPresetInput::textOfKind`
+
+The text of a kind that has one.
+
+### `packages/codegen/src/emitters/overlays/portable/list-presets.ts::ListPresetInput::claimsAt`
+
+The read tests of a path's claims on a kind.
+
+### `packages/codegen/src/emitters/overlays/portable/list-presets.ts::ListPresetInput::flagPlanned`
+
+Whether a kind's flag has a read plan.
