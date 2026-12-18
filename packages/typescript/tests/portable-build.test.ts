@@ -22,11 +22,8 @@ describe('the portable build through the strict table', () => {
 			['declaration.member.accessor.setter', 1, false]
 		]);
 	});
-	it.each([
-		['arena', {}],
-		['object', { nodeStorage: 'object' }]
-	] as const)("reads a setter's one parameter as its parameter, its trailing comma or none alike, and builds the preference's form, in %s storage", async (_storage, options) => {
-		using engine = await createEngine(typescript, { api: 'strict', ...options });
+	it.each(['arena', 'object'] as const)("reads a setter's one parameter as its parameter, its trailing comma or none alike, and builds the preference's form, in %s storage", async (nodeStorage) => {
+		using engine = await createEngine(typescript, { api: 'strict', nodeStorage });
 		const portable = await portableRuntime(engine);
 		const readOf = (source: string): Readonly<Record<string, unknown>> => (portable.read(engine.parse(source)) as { readonly statements: readonly Readonly<Record<string, unknown>>[] }).statements[0]!;
 		const read = readOf('class C {\n  set p(v,) {}\n}');
@@ -34,7 +31,7 @@ describe('the portable build through the strict table', () => {
 		expect(setter).toMatchObject({ $path: 'declaration.member.accessor.setter', parameter: { $path: 'declaration.parameter', name: 'v' } });
 		expect(setter).not.toHaveProperty('parameters');
 		expect(read).toEqual(readOf('class C {\n  set p(v) {}\n}'));
-		expect(String(engine.render(portable.build(read as never)))).toBe('class C {\n  set p(v) {}\n}');
+		expect(String(engine.render(portable.build(read as never) as never))).toBe('class C {\n  set p(v) {}\n}');
 	});
 	it("reads an if's and an else's bare statement and block alike as their statements, the else's in the if's alternative, an else's bare if included, and builds them in blocks, but for an else holding one if", () => {
 		const ifOf = (source: string): unknown => (runtime.read(runtime.engine.parse(source)) as { readonly statements: readonly unknown[] }).statements[0];
