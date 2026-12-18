@@ -1012,7 +1012,7 @@ A seat's parameter, and the one place its refusals are composed: the value inter
 
 ### `packages/types/src/node-surface.ts::RowRefusals`
 
-The refusals a row adds to `RefusingInput`: `RefuseLoneEmptyList` and `RefuseNumericFirst` when the value and the declared input are both argument lists, and `unknown` otherwise. A config seat's declared input is one argument, a config or a kind's loose input; it reads as a row only when every form it admits is a list.
+The refusals a row adds to `RefusingInput`: `RefuseLoneList` and `RefuseNumericFirst` when the value and the declared input are both argument lists, and `unknown` otherwise. A config seat's declared input is one argument, a config or a kind's loose input; it reads as a row only when every form it admits is a list. The words and texts a slot refuses ride in the declared input as forms of their own that hold only their marker (`RefusesWords`, `ShadowsTexts`); they are left out first (`Shaped`), so a list coercer whose items shadow an enum's member texts keeps its row's refusals.
 
 ### `packages/types/src/node-surface.ts::LeafLiteral`
 

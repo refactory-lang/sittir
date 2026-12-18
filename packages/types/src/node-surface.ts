@@ -507,11 +507,13 @@ export type RefusingInput<
 	W extends Readonly<Record<string, boolean>> = {}
 > = V & RefuseUndeclared<Exclude<V, undefined>, Declared, Signed> & RowRefusals<V, Declared, Bare, W>;
 
-type RowRefusals<V, Declared, Bare extends boolean | undefined, W extends Readonly<Record<string, boolean>>> = [V, Declared] extends [
+type RowRefusals<V, Declared, Bare extends boolean | undefined, W extends Readonly<Record<string, boolean>>> = [V, Shaped<Declared>] extends [
 	infer A extends readonly unknown[],
 	infer Args extends readonly unknown[]
 ]
-	? RefuseLoneList<A, Args> & RefuseNumericFirst<A, Bare, W>
+	? [Args] extends [never]
+		? unknown
+		: RefuseLoneList<A, Args> & RefuseNumericFirst<A, Bare, W>
 	: unknown;
 
 /**
