@@ -1,8 +1,20 @@
 # Lazy JS drafts
 
-This is a standalone experiment with the existing arena runtime. The opt-in `editable(receiver)` facade makes the callback callable without modifying any node, package, generated code or native binding. The experiment allows multiple writes in one synchronous callback. The [single-edit design](../../../specs/2026-12-16-textref-rendered-text-design.md) remains the reference for the existing handoff.
+The [design](../../../specs/2026-12-16-textref-rendered-text-design.md#immutable-edits) proposes a callable `$with` on every editable receiver. A callback can make multiple changes. The ordinary setter remains available for one direct change.
+
+```ts
+const renamed = fn.$with.name(engine.build.identifier('renamed'))
+
+const edited = fn.$with(draft => {
+  draft.name = 'renamed'
+  const b = engine.build.scope(draft)
+  draft.parameters.splice(0, 0, b.parameter({ name: 'count', type: b.identifier('Count') }))
+})
+```
 
 ## Try it
+
+Only the direct setter above ships on the experimental baseline. The standalone adapter below supplies the proposed callback and builder scope as `edit.$with` and `edit.build.scope`. The adapter `editable` belongs only to this experiment. It leaves the engine, generated nodes and native binding untouched.
 
 With the Rust grammar built, run this example from this directory as an ES module.
 
@@ -10,26 +22,34 @@ With the Rust grammar built, run this example from this directory as an ES modul
 import rust from '../../../../../packages/rust/dist/index.js'
 import { editable } from './draft.mjs'
 
-const engine = await rust.createEngine({ storage: 'arena' })
+const engine = await rust.createEngine({ nodeStorage: 'arena' })
 try {
-  const input = await engine.parse('fn foo(a: i32, b: i32) {}')
-  const edit = editable(input)
-  const output = edit.$with(draft => {
-    const fn = draft.statements[0]
-    const second = fn.parameters[1]
-    fn.parameters.splice(0, 1)
-    second.name = engine.build.identifier('value')
-    fn.name = engine.build.identifier('renamed')
+  const file = await engine.parse('fn foo(a: i32, b: i32) {}')
+  const fn = file.statements()[0]
+  const edit = editable(fn)
+  const result = edit.$with(draft => {
+    const b = edit.build.scope(draft)
+    const second = draft.parameters[1]
+    draft.parameters.splice(0, 1, b.parameter({ name: 'count', type: b.identifier('Count') }))
+    second.name = 'value'
+    draft.name = 'renamed'
   })
-  console.log(input.$render())   // fn foo(a: i32, b: i32) {}
-  console.log(output.$render())  // fn renamed(value: i32) {}
+  console.log(fn.$render())      // fn foo(a: i32, b: i32) {}
+  console.log(result.$render())  // fn renamed(count: Count, value: i32) {}
   console.log(edit.stats)
 } finally {
   engine.dispose()
 }
 ```
 
-The callback returns nothing. A read-only call returns the receiver itself. A changed call returns a regular handle of the receiver's kind. A view follows its occurrence across index changes. Replacing or removing that occurrence invalidates the view and its descendants. All views expire on exit, including when the callback throws. Use a same-engine factory leaf for replacement. Read a leaf with `.text`. The list surface supports length, indexed reads, indexed replacement and `splice(start, count, ...items)` with integer bounds. Splice returns nothing so deleting a range never has to hydrate the removed items.
+The callback returns nothing. A read-only call returns the receiver itself. A changed call returns a regular handle of the receiver's kind. Getters expose properties inside the callback. A view follows its occurrence across index changes. Replacing or removing that occurrence invalidates the view and its descendants. All views expire on exit, including when the callback throws. Lists expose length, indexed reads, indexed replacement and `splice(start, count, ...items)` with integer bounds. Splice returns nothing so deleting a range never has to hydrate the removed items.
+
+## When nodes are created
+
+- Assigning a string to an eligible `name` validates it and stores the spelling. Reading `draft.name.text` then creates a temporary leaf view. A write alone needs no leaf. The destination check matters. TypeScript's identifier builder accepts `class`, while the function name setter rejects it.
+- A scoped builder returns a symbol backed by invocation-local data. A symbol can be placed more than once. Each occurrence has its own changes. Unplaced or discarded values never reach the arena. The scoped builder, extracted methods and tokens expire on exit.
+- `engine.build.identifier('x')` still creates a real, engine-bound JS leaf. The baseline allocates its text in the arena on placement. A regular object-mode parameter has node methods and cannot be inserted directly into an arena-engine list.
+- The probe uses the generated slot layout and reads the tracked grammar model once per language in [rules.mjs](rules.mjs). It covers identifiers in Rust, TypeScript and Python plus Rust parameter and let-declaration construction. It snapshots those flat configs and checks required fields on construction and child placement on insertion. Production should share the existing generated validation and normalization code, bind the optional target once and stage the normalized inputs before allocating. The experiment does not change codegen or add an engine storage mode.
 
 ## What gets copied
 
@@ -45,8 +65,7 @@ From the repo root, use a built checkout with the JS packages and arena-enabled 
 ```sh
 D=docs/superpowers/probes/2026-12-17-textref/draft
 export SITTIR_ALLOW_DEBUG_VALIDATE=1
-node --test "$D/order.test.mjs" "$D/draft.test.mjs"
-node --test "$D/languages.test.mjs"
+node --test "$D"/*.test.mjs
 node "$D/compare.mjs"
 ```
 
@@ -54,7 +73,7 @@ The 6,400-item test reads one element and replaces eight. It observes two draft 
 
 ### Rebuild timing
 
-On macOS arm64 with Node 26.15.0 and a development binding, each cell below is the median of three process medians in milliseconds. Each process alternated the two paths for six warmups and twenty measured calls per row. Both paths publish **one** result. The setter copies the exposed items, applies all substitutions, then calls `$with.elements(...items)`. The draft replaces the same positions by index. The timer includes result construction. Output checks, rendering, release and waiting for cleanup happen afterward.
+The following measurements predate scoped construction and use ordinary built inputs. On macOS arm64 with Node 26.15.0 and a development binding, each cell below is the median of three process medians in milliseconds. Each process alternated the two paths for six warmups and twenty measured calls per row. Both paths publish **one** result. The setter copies the exposed items, applies all substitutions, then calls `$with.elements(...items)`. The draft replaces the same positions by index. The timer includes result construction. Output checks, rendering, release and waiting for cleanup happen afterward.
 
 | Items | Replacements | Setter | Draft |
 |---:|---:|---:|---:|

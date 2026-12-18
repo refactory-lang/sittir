@@ -4,7 +4,7 @@ import { setImmediate as tick } from 'node:timers/promises';
 import rust from '../../../../../packages/rust/dist/index.js';
 import { editable } from './draft.mjs';
 
-const engine = await rust.createEngine({ storage: 'arena' });
+const engine = await rust.createEngine({ nodeStorage: 'arena' });
 const { build: b } = engine;
 const x = b.identifier('x');
 const y = b.identifier('y');

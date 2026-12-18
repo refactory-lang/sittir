@@ -1,8 +1,8 @@
 # Rendered text and immutable replacements
 
-**Review record · 2026-12-17** · [Design and decision register](../../specs/2026-12-16-textref-rendered-text-design.md#decision-register)
+**Review record · 2026-12-18** · [Design and decision register](../../specs/2026-12-16-textref-rendered-text-design.md#decision-register)
 
-The experimental baseline is [`ef805f1`](https://github.com/refactory-lang/sittir/commit/ef805f1d2397d0c8b0bff5f84bd557f7c7509ee3). These probes live outside the runtime. The API checks call existing explicit `$with.slot` methods. No experiment calls a new `$with(...)` overload or a native replacement-table renderer.
+The experimental baseline is [`ef805f1`](https://github.com/refactory-lang/sittir/commit/ef805f1d2397d0c8b0bff5f84bd557f7c7509ee3). These probes live outside the runtime. The baseline checks call existing explicit `$with.slot` methods. The draft experiment adds an adapter for the proposed callback and scoped builder. The native replacement-table renderer remains design work.
 
 | Question | Observed result | Consequence |
 | --- | --- | --- |
@@ -12,7 +12,7 @@ The experimental baseline is [`ef805f1`](https://github.com/refactory-lang/sitti
 | Does a fresh leaf release its old file? | The list and its elements wrapper each retained the parsed holder. Either one held the extra 4 MiB. | Detach both and replace every lookup through the old read. |
 | Can copied and generated formatting coexist? | The existing writer respaced `x  +=  1` and changed the block. A token splice preserves the gaps. | Copy compatible runs and format only the generated region. |
 
-The [JS draft experiment](draft/README.md) separately tests a callback with multiple edits through an opt-in facade. It uses the same built runtime and leaves the public API unchanged.
+The [JS draft experiment](draft/README.md) tests multiple edits, string coercion, scoped construction and publication through the existing JS arena writer. The [ownership replay](ownership-replay/README.md) compares per-record and list-root counting across 1,411 accepted Rust, TypeScript and Python inputs. Its results support keeping per-record counts and batching list changes.
 
 ## What was exercised
 

@@ -12,6 +12,7 @@ import {
 import { HANDLE, LEAF_TEXT, isLeafLiteral } from '../../../../../packages/common/dist/handle.js';
 import { handleOf } from '../../../../../packages/common/dist/utils.js';
 import { Order } from './order.mjs';
+import { rules } from './rules.mjs';
 
 const schemas = new WeakMap();
 const states = new WeakMap();
@@ -149,7 +150,15 @@ function read(state, field) {
 			throw new TypeError('Unsupported count slot ' + field.name);
 		}
 	}
-	const entry = slots.get(field);
+	let entry = slots.get(field);
+	if (typeof entry === 'string') {
+		// A write alone stores only the primitive. A read asks for a revocable view.
+		entry = {
+			changed: true,
+			node: { session, parent: state, kind: rules(session).identifier.kind, literal: entry, schema: { proto: leaf } }
+		};
+		slots.set(field, entry);
+	}
 	if (entry.node?.run !== undefined) return entry.value;
 	const fields = entry.node?.schema.fields;
 	// Project a separated list through its generated envelope and item run.
@@ -171,8 +180,62 @@ function pin(session, node) {
 	return at;
 }
 
+// A symbol identifies an immutable construction in one invocation. A saved
+// token cannot keep the engine live or be resolved by another invocation.
+function builders(session) {
+	function create(name, input) {
+		check(session.handle && session.handle.current === session.engine, 'Expired draft builder');
+		const grammar = rules(session);
+		const rule = grammar[name];
+		const token = Symbol();
+		session.pending ??= new Map();
+		if (name === 'identifier') {
+			session.pending.set(token, { rule, text: grammar.validate(input) });
+		} else {
+			check(input && typeof input === 'object', 'Expected a config for ' + name);
+			const config = Object.freeze({ ...input });
+			const { fields } = schema(session, rule.kind);
+			for (const key of Object.keys(config)) check(fields.has(key), 'Unknown field ' + key);
+			for (const field of fields.values()) {
+				if (field.required) check(config[field.name] !== undefined, 'Missing ' + field.name);
+			}
+			session.pending.set(token, { rule, config });
+		}
+		return token;
+	}
+	const build = { identifier: (text) => create('identifier', text) };
+	if (session.engine.language.name === 'rust') {
+		build.parameter = (config) => create('parameter', config);
+		build.letDeclaration = (config) => create('letDeclaration', config);
+	}
+	return Object.freeze(build);
+}
+
+function placePending(parent, field, token) {
+	const { session } = parent;
+	const pending = session.pending?.get(token);
+	check(pending, 'Foreign or expired draft value');
+	const { rule, text, config } = pending;
+	check(rule.accepts(field), 'Unsupported value for ' + field.name);
+	if (text !== undefined) {
+		if (field.name === 'name') rules(session).validate(text, parent.kind);
+		return { changed: true, node: { session, parent, kind: rule.kind, literal: text, schema: { proto: leaf } } };
+	}
+	// Initialize privately. A failed placement must not dirty the receiver.
+	const node = record(session, null, 0, rule.kind);
+	for (const [key, value] of Object.entries(config)) assign(node, node.schema.fields.get(key), value);
+	node.parent = parent;
+	node.dirty = true;
+	const envelope =
+		field.mode === true
+			? field.kinds.find((k) => session.handle.structure[k]?.kind === 'attributed_parameter')
+			: undefined;
+	return { changed: true, node, envelope };
+}
+
 function replacement(parent, field, value) {
 	const { session } = parent;
+	if (typeof value === 'symbol') return placePending(parent, field, value);
 	if (value === undefined) {
 		check(!field.required && field.mode !== true, 'Cannot clear ' + field.name);
 		return { changed: true };
@@ -191,6 +254,9 @@ function replacement(parent, field, value) {
 		}),
 		'Unsupported value for ' + field.name
 	);
+	if (literal && field.name === 'name' && value.$type === rules(session).identifier.kind) {
+		rules(session).validate(value[LEAF_TEXT], parent.kind);
+	}
 	const node = literal
 		? { session, parent, literal: value[LEAF_TEXT], kind: value.$type, schema: { proto: leaf } }
 		: record(session, parent, pin(session, value));
@@ -218,7 +284,13 @@ function replace(state, key, entry) {
 }
 
 function assign(state, field, value) {
-	if (typeof field.mode === 'number') {
+	if (typeof value === 'string') {
+		check(
+			field.name === 'name' && field.mode === false && rules(state.session).identifier.accepts(field),
+			'This slot does not accept identifier strings'
+		);
+		replace(state, field, rules(state.session).validate(value, state.kind));
+	} else if (typeof field.mode === 'number') {
 		check(typeof value === 'boolean', 'Expected a boolean');
 		replace(state, field, { changed: true, value });
 	} else {
@@ -353,6 +425,11 @@ function writeEntry(session, entry, original) {
 
 function writeValue(session, entry, original) {
 	const { arena } = session;
+	if (typeof entry === 'string') {
+		const ref = arena.textRef(rules(session).identifier.kind, entry);
+		arena.holdText(ref.at);
+		return builtCell(ref.at);
+	}
 	if (entry?.node?.empty) return 0;
 	if (entry?.node?.dirty) {
 		const nested = entry.node;
@@ -461,6 +538,14 @@ function update(receiver, callback, stats) {
 export function editable(receiver) {
 	let last;
 	return Object.freeze({
+		// Stand-in for the scoped member of the engine's builder namespace.
+		build: Object.freeze({
+			scope(draft) {
+				const { session } = active(states.get(draft));
+				check(session.handle === handleOf(receiver), 'Foreign draft engine');
+				return (session.builders ??= builders(session));
+			}
+		}),
 		get stats() {
 			return last;
 		},

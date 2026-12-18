@@ -5,7 +5,7 @@ import rust from '../../../../../packages/rust/dist/index.js';
 import { editable } from './draft.mjs';
 
 async function setup(t) {
-	const engine = await rust.createEngine({ storage: 'arena' });
+	const engine = await rust.createEngine({ nodeStorage: 'arena' });
 	t.after(() => engine.dispose());
 	return { engine, b: engine.build };
 }
