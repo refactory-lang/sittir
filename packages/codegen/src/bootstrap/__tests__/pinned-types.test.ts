@@ -119,6 +119,14 @@ describe('the pinned build\'s type boundary', () => {
 		expect(model?.reason).toMatch(/from file .*pinned/);
 	});
 
+	it('treats an admitted input declaration a pinned file imports as an escape', () => {
+		const { checkout, pinned } = project(undefined, "import type { Table } from '../../../checkout/packages/types/src/portable-build.ts';\nexport declare const pinned: Table;\n");
+		const cwd = process.cwd();
+		const escapes = pinnedTypeEscapes(explainFiles(join(checkout, 'tsconfig.json'), cwd), { cwd, checkout, pinned });
+		const input = escapes.find(({ file }) => file === join(checkout, 'packages', 'types', 'src', 'portable-build.ts'));
+		expect(input?.reason).toMatch(/from file .*pinned/);
+	});
+
 	it('admits the workspace build table declarations the emitter reads, by a relative import', () => {
 		const { checkout, pinned } = project();
 		const cwd = process.cwd();

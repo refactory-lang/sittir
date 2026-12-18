@@ -68,7 +68,7 @@ export function pinnedTypeEscapes(explained: string, { cwd, checkout, pinned }: 
 	};
 	const matches = (patterns: readonly RegExp[], reason: string): boolean => patterns.some((pattern) => pattern.test(reason));
 	const local = (file: string, reason: string): boolean => {
-		if (inputs.has(file) && standsAlone(file)) return true;
+		if (inputs.has(file) && standsAlone(file) && !importedByPin(reason)) return true;
 		const owner = ownerOf(file);
 		return (owner?.dir === emitter && matches(LOCAL_REASONS, reason)) || (owner?.name === MODEL_PACKAGE && matches(MODEL_REASONS, reason) && !importedByPin(reason));
 	};

@@ -45,10 +45,6 @@
 			"./vocabulary": {
 				"types": "./dist/vocabulary/index.d.ts",
 				"import": "./dist/vocabulary/index.js"
-			},
-			"./portable-build": {
-				"types": "./dist/portable-build.d.ts",
-				"import": "./dist/portable-build.js"
 			}
 		}
 	},
@@ -56,7 +52,7 @@
 		"node": ">=24.12.0"
 	},
 	"scripts": {
-		"build": "tsrs --build tsconfig.build.json && tsdown && node -e \"fs.cpSync('build/vocabulary', 'dist/vocabulary', { recursive: true }); for (const ext of ['js', 'd.ts']) fs.cpSync('build/portable-build.' + ext, 'dist/portable-build.' + ext)\"",
+		"build": "tsrs --build tsconfig.build.json && tsdown && node -e \"fs.cpSync('build/vocabulary', 'dist/vocabulary', { recursive: true })\"",
 		"clean": "rm -rf build dist tsconfig.build.tsbuildinfo tsconfig.tsbuildinfo",
 		"dev": "tsrs --build tsconfig.build.json --watch",
 		"type-check": "tsrs --noEmit"
