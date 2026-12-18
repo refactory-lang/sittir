@@ -460,24 +460,27 @@ function typeChecks(lines: readonly string[]): void {
 }
 
 describe('a list takes its rest parameter by cardinality and options', () => {
-	it('requires an element from a non-empty list and puts the options object first', () => {
-		expect(listRestParamType(true, 'E', undefined)).toBe('[element: E, ...elements: E[]]');
-		expect(listRestParamType(true, 'E', 'O')).toBe('[element: E, ...elements: E[]] | [options: ListOptions<O>, element: E, ...elements: E[]]');
+	it('requires an element from a non-empty list, as its items or one array of them, and puts the options object first', () => {
+		expect(listRestParamType(true, 'E', undefined)).toBe('[...elements: NonEmptyArgs<E>] | [elements: ListItems<NonEmptyArgs<E>>]');
+		expect(listRestParamType(true, 'E', 'O')).toBe(
+			'[...elements: NonEmptyArgs<E>] | [options: ListOptions<O>, ...elements: NonEmptyArgs<E>] | [elements: ListItems<NonEmptyArgs<E>>] | [options: ListOptions<O>, elements: ListItems<NonEmptyArgs<E>>]'
+		);
 	});
 
 	it('lets an empty-capable list take nothing, or only its options', () => {
-		expect(listRestParamType(false, 'E', undefined)).toBe('[...elements: E[]]');
-		expect(listRestParamType(false, 'E', 'O')).toBe('[...elements: E[]] | [options: ListOptions<O>, ...elements: E[]]');
+		expect(listRestParamType(false, 'E', undefined)).toBe('[...elements: E[]] | [elements: ListItems<E[]>]');
+		expect(listRestParamType(false, 'E', 'O')).toBe('[...elements: E[]] | [options: ListOptions<O>, ...elements: E[]] | [elements: ListItems<E[]>] | [options: ListOptions<O>, elements: ListItems<E[]>]');
 	});
 
 	it('puts required options first with no elements-only form', () => {
-		expect(listRestParamType(true, 'E', 'O', true)).toBe('[options: ListOptions<O>, element: E, ...elements: E[]]');
-		expect(listRestParamType(false, 'E', 'O', true)).toBe('[options: ListOptions<O>, ...elements: E[]]');
+		expect(listRestParamType(true, 'E', 'O', true)).toBe('[options: ListOptions<O>, ...elements: NonEmptyArgs<E>] | [options: ListOptions<O>, elements: ListItems<NonEmptyArgs<E>>]');
+		expect(listRestParamType(false, 'E', 'O', true)).toBe('[options: ListOptions<O>, ...elements: E[]] | [options: ListOptions<O>, elements: ListItems<E[]>]');
 	});
 
 	it('rejects an elements-only call at the type level when the options are required', () => {
 		const lines = [
-			`import type { ListOptions } from ${JSON.stringify(fileURLToPath(new URL('../../../../types/src/node-surface.ts', import.meta.url)))};`,
+			`import type { ListItems, ListOptions } from ${JSON.stringify(fileURLToPath(new URL('../../../../types/src/node-surface.ts', import.meta.url)))};`,
+			`import type { NonEmptyArgs } from ${JSON.stringify(fileURLToPath(new URL('../../../../types/src/index.ts', import.meta.url)))};`,
 			'type E = { readonly element: true };',
 			'type O = { readonly separator: 1 | 2 };',
 			'const element: E = { element: true };'
@@ -487,7 +490,10 @@ describe('a list takes its rest parameter by cardinality and options', () => {
 			lines.push(`declare function ${fn}(...input: ${listRestParamType(nonEmpty, 'E', 'O', true)}): void;`);
 			lines.push('// @ts-expect-error a required-separator list has no elements-only call');
 			lines.push(`${fn}(element);`);
+			lines.push('// @ts-expect-error a required-separator list has no elements-only call');
+			lines.push(`${fn}([element]);`);
 			lines.push(`${fn}({ separator: 1 }, element);`);
+			lines.push(`${fn}({ separator: 1 }, [element]);`);
 		}
 		expect(() => typeChecks(lines)).not.toThrow();
 	});

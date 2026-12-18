@@ -24,7 +24,7 @@ type BranchLikeForFrom = AuthoredCompound | AssembledAlias<AuthoredCompound>;
 type FormChildForFrom = AuthoredCompound;
 
 import { endsAChain, wrapperChainOfSlot } from '../compiler/model/wrapper-chain.ts';
-import { finalSeatOf, DELIMITER_IMPORT, withEmptyOverload, declaredOverload, refuseUndeclared, refusingParam, seatFunction, isRequired, isMultiple, holdsOwnKind, fieldResolverName, needsNonEmptyHoist, fromEmitsChildrenCoercer, emptyDefaultOf, scalarLeafKinds, isWrapChildrenKind, canonicalSeparatedListField, stringConstructibleTexts, wordConstructibleText, isAuthoredCompound, pruneUnusedImports, resolvesLooseInput, looseElementType, forwardedOptionsTarget, leadingOptionsOf, keywordAliasContent, fixedTextEntryOf, type LeadingOptions } from './shared.ts';
+import { finalSeatOf, DELIMITER_IMPORT, withEmptyOverload, declaredOverload, refuseUndeclared, refusingParam, seatFunction, isRequired, isMultiple, holdsOwnKind, fieldResolverName, needsNonEmptyHoist, fromEmitsChildrenCoercer, emptyDefaultOf, scalarLeafKinds, isWrapChildrenKind, canonicalSeparatedListField, stringConstructibleTexts, wordConstructibleText, isAuthoredCompound, pruneUnusedImports, resolvesLooseInput, looseElementType, forwardedOptionsTarget, leadingOptionsOf, keywordAliasContent, fixedTextEntryOf, type LeadingOptions, coercerShadow, shadowedWordsAt } from './shared.ts';
 import { soleSlotFacts, type SoleSlotFacts } from '../compiler/model/shared.ts';
 import { fromBareInput, transparentWrapperContentSlot } from '../compiler/model/shared.ts';
 import { registeredSlots } from '../compiler/model/shared.ts';
@@ -142,7 +142,7 @@ function emitNamespaceImports(lines: string[]): void {
 	lines.push(`import { KIND_NAMES } from '../types.js';`);
 	lines.push(DELIMITER_IMPORT);
 	lines.push(`import type { ${[TYPES_IMPORT_ALWAYS, ...TYPES_IMPORT_OPTIONAL].join(', ')} } from '@sittir/types';`);
-	lines.push("import { coerceKindEnumStorage, coerceMixedEnumStorage, configFieldOr, currentHandle, describeValue, isNodeOfKind, isNodeValue, isWrapperConfig, listStorage, numberRefusal, withOptions } from '@sittir/common/utils';");
+	lines.push("import { coerceKindEnumStorage, coerceMixedEnumStorage, configFieldOr, currentHandle, describeValue, isNodeOfKind, isNodeValue, isWrapperConfig, listStorage, numberRefusal, restItems, withOptions } from '@sittir/common/utils';");
 	lines.push('');
 	lines.push('const F = RawBuilders as PlainBuilders<typeof RawBuilders>;');
 	lines.push('');
@@ -159,7 +159,7 @@ const ARGS_HELPER = [
 ].join('\n');
 
 const TYPES_IMPORT_ALWAYS = 'AnyUntypedNode';
-const TYPES_IMPORT_OPTIONAL = ['Admit', 'LooseValue', 'NonEmptyArray', 'NumericInput', 'PlainBuilders', 'RefuseUndeclared', 'RefusingInput', 'WidenSlots', 'SiblingLeadRefusal', 'CoercedSpelling', 'WithSpelling', 'SupertypeSurface', 'FoldRead', 'FoldItems', 'FoldGiven', 'FoldBuilt'] as const;
+const TYPES_IMPORT_OPTIONAL = ['Admit', 'LooseValue', 'RefusedWordsAt', 'ShadowedTextsAt', 'NonEmptyArray', 'NumericInput', 'PlainBuilders', 'RefuseUndeclared', 'RefusingInput', 'WidenSlots', 'SiblingLeadRefusal', 'CoercedSpelling', 'WithSpelling', 'SupertypeSurface', 'FoldRead', 'FoldHoistedRead', 'FoldItems', 'FoldGiven', 'FoldBuilt'] as const;
 
 function emitFromFieldInputType(lines: string[]): void {
 	lines.push('/** Runtime-narrowed field input bag for generated from() helpers. */');
@@ -516,12 +516,17 @@ function emitBranchFrom(
 			: refusal !== undefined
 				? `export function ${fn}<const I extends ${inputType}>(input${opt}: ${refused(refusal, numericRefusal)}${optionsParam}): ${returnType} {`
 				: `export function ${fn}(input${opt}: ${inputType}${optionsParam}): ${returnType} {`;
+	const spreadTarget = canDirectFactoryCall ? listSpreadTarget(node, nodeMap, kindEntries) : null;
+	const spreadShadow = spreadTarget === null ? undefined : coercerShadow(nodeMap.nodes.get(spreadTarget)!, nodeMap, kindEntries, false);
+	const shadowed = coercerShadow(node, nodeMap, kindEntries, true);
+	const shadowOnly = coercerShadow(node, nodeMap, kindEntries, false);
+	const declaredInput = shadowOnly === undefined ? inputType : `${inputType} | ${shadowOnly}`;
 	const inputParams = (input: string, options: string): string =>
-		opt === '?' ? `...input: [input?: ${input}${options}] & ${refuseUndeclared('I', inputType, loose)}` : `input: ${input} & ${refuseUndeclared('I', inputType, loose)}${options}`;
+		opt === '?' ? `...input: [input?: ${input}${options}] & ${refuseUndeclared('I', declaredInput, loose)}` : `input: ${input} & ${refuseUndeclared('I', declaredInput, loose)}${options}`;
 	const spelledInput = refused(numericRefusal);
 	const spelledOverload = (generic: string, options: string, required: boolean, type: string): string =>
 		`export function ${fn}<const I extends ${inputType}, ${generic}>(${
-			opt === '?' && required ? `...input: [input: ${spelledInput} | undefined${options}] & ${refuseUndeclared('I', inputType, loose)}` : inputParams(spelledInput, options)
+			opt === '?' && required ? `...input: [input: ${spelledInput} | undefined${options}] & ${refuseUndeclared('I', declaredInput, loose)}` : inputParams(spelledInput, options)
 		}): ${type};`;
 	const foldBuilt = spelledType === undefined ? looseFoldBuiltType(node, { shape: canDirectFactoryCall ? 'value' : 'config', storage: nodeStorage }, 'I', returnType, nodeMap, kindEntries, (slot) => stringLeafTypesOf(slot, nodeMap)) : undefined;
 	const omittedType = spelledTypeWith('undefined');
@@ -534,8 +539,7 @@ function emitBranchFrom(
 					spelledOverload(suppliedGeneric, ', options?: O', false, possiblyOmittedType)
 				]
 			: [`export function ${fn}<const I extends ${inputType}>(${inputParams(refused(refusal, numericRefusal), optionsParam)}): ${foldBuilt ?? returnType};`];
-	const spreadTarget = canDirectFactoryCall ? listSpreadTarget(node, nodeMap, kindEntries) : null;
-	const config = foldBuilt === undefined && spelledType === undefined && refusal === undefined && numericRefusal === undefined && optionsParam === '' ? refusingParam('input', inputType, { optional: opt === '?', loose }) : undefined;
+	const config = foldBuilt === undefined && spelledType === undefined && refusal === undefined && numericRefusal === undefined && optionsParam === '' ? refusingParam('input', inputType, { optional: opt === '?', loose, ...(shadowed === undefined ? {} : { words: shadowed }) }) : undefined;
 	const head = `export function ${fn}`;
 	let declare = (body: readonly string[]): string[] =>
 		config === undefined
@@ -550,7 +554,7 @@ function emitBranchFrom(
 			});
 		}
 		const spreadNode = nodeMap.nodes.get(spreadTarget)!;
-		const row = refusingParam('input', `T.${spreadNode.typeName}.LooseArgs`, { rest: true, loose });
+		const row = refusingParam('input', `T.${spreadNode.typeName}.LooseArgs`, { rest: true, loose, ...(spreadShadow === undefined ? {} : { words: spreadShadow }) });
 		const prelude = [
 			`  if (args.length > 1) return ${factory}(${spreadNode.fromFunctionName!}(...(args as Parameters<typeof ${spreadNode.fromFunctionName!}>)));`,
 			`  const input = args[0] as ${inputType}${inputOptional ? ' | undefined' : ''};`
@@ -739,6 +743,7 @@ function emitRestParamFromResolver(
 	kindEntries: readonly KindEnumEntry[],
 	ctx: InnerSideCtx,
 	unwrapConfigKey: string | undefined,
+	itemSlot: AssembledNonterminal | undefined,
 	buildCallExpr: (varExpr: string) => string,
 	leadingOptions?: LeadingOptions
 ): string {
@@ -747,26 +752,14 @@ function emitRestParamFromResolver(
 	const source = leadingOptions === undefined ? 'input' : '_rest';
 	const split = leadingOptions === undefined ? [] : leadingOptionsSplit(leadingOptions, source, 'readonly unknown[]', 'input', unwrapConfigKey === undefined ? undefined : { kind, listKey: unwrapConfigKey });
 	const hasNumericDiscriminant = findOwnKindEntry(kindEntries, kind) !== undefined;
-	const unwrap =
-		unwrapConfigKey === undefined
-			? []
-			: [
-					`  const _elems: readonly unknown[] = (() => {`,
-					`    if (${source}.length !== 1) return ${source};`,
-					`    const head: unknown = ${source}[0];`,
-					`    if (Array.isArray(head)) return head;`,
-					`    if (typeof head !== 'object' || head === null || isNodeValue(head) || !(${asciiJson(unwrapConfigKey)} in head)) return ${source};`,
-					`    const v = (head as Record<string, unknown>)[${asciiJson(unwrapConfigKey)}];`,
-					`    return Array.isArray(v) ? v : [v];`,
-					`  })();`
-				];
+	const items = `  const _elems = restItems(${source}${unwrapConfigKey === undefined ? '' : `, ${asciiJson(unwrapConfigKey)}`});`;
 	const admit = admitStatement(kind, nodeMap, kindEntries, 'input');
 	const returnType = factoryReturnTypeExpr(factory);
 	const inputType = `${tName}.LooseArgs`;
-	const freshVar = unwrapConfigKey === undefined ? source : '_elems';
-	const refusing = refusingParam('input', inputType, { rest: true, loose: looseRefusal(nodeMap) });
 	const node = nodeMap.nodes.get(kind);
 	const listStorage = node === undefined ? undefined : storageNodeOf(node);
+	const listShadow = node === undefined ? undefined : shadowedWordsAt(node, itemSlot, nodeMap, kindEntries, false);
+	const refusing = refusingParam('input', inputType, { rest: true, loose: looseRefusal(nodeMap), ...(listShadow === undefined ? {} : { words: listShadow }) });
 	const canonical = listStorage instanceof AssembledList && listStorage.slots.length === 1 ? canonicalSeparatedListField(listStorage) : undefined;
 	const foldBuilt =
 		node === undefined || canonical === undefined
@@ -782,15 +775,15 @@ function emitRestParamFromResolver(
 					'}'
 				]).join('\n');
 	if (!hasNumericDiscriminant || holdsOwnKind(nodeMap.nodes.get(kind), nodeMap)) {
-		return seat([...admit, ...split, ...unwrap, `  return ${buildCallExpr(freshVar)};`]);
+		return seat([...admit, ...split, items, `  return ${buildCallExpr('_elems')};`]);
 	}
 	const sameKind = leadingOptions === undefined ? `${source}[0]` : `withOptions(${source}[0], options)`;
 	return seat([
 		...admit,
 		...split,
 		`  if (${source}.length === 1 && isNodeOfKind(${source}[0], ${typeCheck})) return ${sameKind} as unknown as ${returnType};`,
-		...unwrap,
-		`  return ${buildCallExpr(freshVar)};`
+		items,
+		`  return ${buildCallExpr('_elems')};`
 	]);
 }
 
@@ -821,6 +814,7 @@ function emitRepeatedChildrenFrom(
 		kindEntries,
 		ctx,
 		slot.propertyName,
+		slot,
 		(varExpr) => call(resolvable ? resolveFieldCall(varExpr, slot, true, nodeMap, intern, false, elementType, kindEntries, nodeMap.nodes.get(kind)!.typeName) : varExpr),
 		leadingOptions
 	);
@@ -844,7 +838,7 @@ function emitSingularChildrenFrom(
 	if (!hasNumericDiscriminant) {
 		return optionalConfigCoercer(ctx, kind, fn, `${elementType} | ${tName}`, factoryReturnTypeExpr(factory), [
 			`  return ${factory}(input as Parameters<typeof ${factory}>[0]);`
-		]);
+		], { slot, kindEntries });
 	}
 	const inputType = `${resolvesLooseInput(slot, nodeMap) ? looseElementType(elementType, slot, nodeMap) : elementType}${inputWiden !== undefined ? ` | ${inputWiden}` : ''} | ${tName}`;
 	return optionalConfigCoercer(ctx, kind, fn, inputType, factoryReturnTypeExpr(factory), [
@@ -858,12 +852,14 @@ function emitSingularChildrenFrom(
 				? resolveFieldCall('input', slot, false, nodeMap, intern, false, elementType, kindEntries, nodeMap.nodes.get(kind)!.typeName)
 				: `input as Parameters<typeof ${factory}>[0]`
 		});`
-	]);
+	], { slot, kindEntries });
 }
 
-function optionalConfigCoercer(ctx: InnerSideCtx, kind: string, fn: string, input: string, returnType: string, body: readonly string[]): string {
+function optionalConfigCoercer(ctx: InnerSideCtx, kind: string, fn: string, input: string, returnType: string, body: readonly string[], slot?: { readonly slot: AssembledNonterminal; readonly kindEntries: readonly KindEnumEntry[] }): string {
 	const { nodeMap } = ctx;
-	return seatFunction(ctx, kind, fn, [refusingParam('input', input, { optional: true, loose: looseRefusal(nodeMap) })], {
+	const node = nodeMap.nodes.get(kind);
+	const words = node === undefined ? undefined : shadowedWordsAt(node, slot?.slot, nodeMap, slot?.kindEntries ?? [], false);
+	return seatFunction(ctx, kind, fn, [refusingParam('input', input, { optional: true, loose: looseRefusal(nodeMap), ...(words === undefined ? {} : { words }) })], {
 		params: `input?: ${input}`,
 		returnType,
 		body
@@ -969,6 +965,7 @@ function emitSeparatedListFrom(
 		kindEntries,
 		ctx,
 		undefined,
+		nodeStorage instanceof AssembledList && nodeStorage.slots.length === 1 ? nodeStorage.slots[0] : undefined,
 		(varExpr) =>
 			leadingOptions === undefined
 				? `${factory}(${spreadElements(listElements(varExpr))})`

@@ -55,7 +55,7 @@ describe.each(Object.entries(storages))('a comment after an item`s separator, re
 		it('renders the list rebuilt with its own members as the source', () => {
 			const root = ts.parse(source);
 			const { declaration, body, members } = interfaceMembers(root);
-			rendersAs(root.$with.statements(declaration.$with.body(body.$with.members(...members))), source);
+			rendersAs(root.$with.statements(declaration.$with.body(body.$with.members(members))), source);
 		});
 	});
 

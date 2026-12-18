@@ -91,6 +91,16 @@ describe('an expression list', () => {
 	});
 });
 
+describe.each(['object', 'arena'] as const)('a pattern list built from one array in %s storage', (nodeStorage) => {
+	it('reads the items of the array, never the array as one item', async () => {
+		using local = await createEngine(python, { nodeStorage });
+		const tuple = local.build.bareTuplePattern([local.build.identifier('x'), local.build.identifier('y')]);
+		expect(tuple.elements().map((element) => String(local.render(element)))).toEqual(['x', 'y']);
+		expect(tuple.$render()).toBe('x, y');
+		expect(local.build.bareTuplePattern({ delimiter: Delimiter.Trailing }, [local.build.identifier('x')]).$render()).toBe('x,');
+	});
+});
+
 describe('a pattern list', () => {
 	it('renders the separator that makes one element a list', () => {
 		const list = build.bareTuplePattern(x());

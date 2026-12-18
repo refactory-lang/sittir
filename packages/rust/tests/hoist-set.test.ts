@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
 import rust from '../src/index.ts';
 
-const items = (read: unknown): never[] => [...(read as Iterable<never>)];
+const items = (read: unknown): readonly [never, ...never[]] => [...(read as Iterable<never>)] as unknown as readonly [never, ...never[]];
 
 describe.each(['arena', 'object'] as const)('the rust hoist sets through its wrappers, %s storage', (nodeStorage) => {
 	const open = async (code: string) => {

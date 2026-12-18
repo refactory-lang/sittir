@@ -147,6 +147,8 @@ export interface EnumArm {
 export interface EnumArms {
 	readonly arms: readonly EnumArm[];
 	readonly texts: readonly string[];
+	readonly memberTexts: readonly string[];
+	readonly keywordTexts: readonly string[];
 	readonly sawNodeArm: boolean;
 	readonly verbatim: boolean;
 	readonly ownSymbolIds: readonly number[];
@@ -171,18 +173,22 @@ export function isLayoutArm(nodeMap: NodeMap, kind: string | undefined, id: numb
 export function enumArmsOf(field: AssembledNonterminal, nodeMap: NodeMap): EnumArms {
 	const arms: EnumArm[] = [];
 	const texts: string[] = [];
+	const memberTexts: string[] = [];
+	const keywordTexts: string[] = [];
 	const seenKinds = new Set<string>();
 	const seenTexts = new Set<string>();
 	const visitedSupertypes = new Set<string>();
 	const ownSymbolIds: number[] = [];
 	let sawNodeArm = false;
 	let verbatim = false;
-	const push = (kind: string, id: number | undefined, text: string): void => {
+	const push = (kind: string, id: number | undefined, text: string, member = false): void => {
 		const spelled = isLayoutArm(nodeMap, kind, id) ? undefined : text;
 		if (!seenKinds.has(kind)) {
 			seenKinds.add(kind);
 			arms.push({ kind, id, text: spelled });
 		}
+		if (member && spelled !== undefined && !memberTexts.includes(text)) memberTexts.push(text);
+		if (!member && spelled !== undefined && !keywordTexts.includes(text)) keywordTexts.push(text);
 		if (spelled !== undefined && !seenTexts.has(text)) {
 			seenTexts.add(text);
 			texts.push(text);
@@ -191,7 +197,7 @@ export function enumArmsOf(field: AssembledNonterminal, nodeMap: NodeMap): EnumA
 	const seatMembers = (value: NodeBackedRef, enumNode: AssembledEnum): boolean => {
 		const storage = valueStorageOf(value, nodeMap);
 		if (storage?.via !== 'kindId' || isTextStorage(storage) || storage.members.length === 0) return false;
-		for (const member of storage.members) push(member.kind, member.kindId, member.text);
+		for (const member of storage.members) push(member.kind, member.kindId, member.text, true);
 		const own = value.storageKindId;
 		if (!enumNode.hidden && own !== undefined && !ownSymbolIds.includes(own)) ownSymbolIds.push(own);
 		return true;
@@ -268,7 +274,7 @@ export function enumArmsOf(field: AssembledNonterminal, nodeMap: NodeMap): EnumA
 			texts.push(value.value);
 		}
 	}
-	return { arms, texts, sawNodeArm, verbatim, ownSymbolIds };
+	return { arms, texts, memberTexts, keywordTexts, sawNodeArm, verbatim, ownSymbolIds };
 }
 
 function classifyFieldStorageInfo(

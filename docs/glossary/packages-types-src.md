@@ -218,7 +218,7 @@ The render options every language shares, under the `layout` group (`indent` and
 
 ### `packages/types/src/index.ts::ArgsOf`
 
-The union of a function's argument tuples over every declared overload, up to four, a rest signature as much as a fixed one; a bare rest array reads as its element type's mutable array. Each `infer` is bounded by `readonly unknown[]`, because an unbounded rest `infer` carries a mutable `unknown[]` bound that a generated coercer's `readonly` rest parameter fails, and one failed signature fails the whole match. A forwarding wrapper declares its own surface first and its target's overloads after, and `infer P` against a plain call signature would keep only the last of them, so a seat typed through the wrapper would refuse the prebuilt node and the optional own-surface the wrapper accepts at runtime. The overlay wire types and any future consumer use this, never bare `Parameters`, for factory references. For a generic numeric call (`<const N extends …>(value: N & NumericLiteral<N, …>)`) the row is the widened call: each type parameter resolves at its constraint, where the refusal is the identity, so the row keeps the plain `string | number | bigint` and the comparison with the entry holds.
+The union of a function's argument tuples over every declared overload, up to eight (a list builder declares its items and its one array, each with and without the options, and a forwarding wrapper adds its own), a rest signature as much as a fixed one; a bare rest array reads as its element type's mutable array. Each `infer` is bounded by `readonly unknown[]`, because an unbounded rest `infer` carries a mutable `unknown[]` bound that a generated coercer's `readonly` rest parameter fails, and one failed signature fails the whole match. A forwarding wrapper declares its own surface first and its target's overloads after, and `infer P` against a plain call signature would keep only the last of them, so a seat typed through the wrapper would refuse the prebuilt node and the optional own-surface the wrapper accepts at runtime. The overlay wire types and any future consumer use this, never bare `Parameters`, for factory references. For a generic numeric call (`<const N extends …>(value: N & NumericLiteral<N, …>)`) the row is the widened call: each type parameter resolves at its constraint, where the refusal is the identity, so the row keeps the plain `string | number | bigint` and the comparison with the entry holds.
 
 ### `packages/types/src/node-surface.ts::SlotHint`
 
@@ -230,7 +230,7 @@ Marks a kind that reads as a list, a separated list or a list owner: the item ty
 
 ### `packages/types/src/node-surface.ts::ListSlotHint`
 
-Marks one slot that holds a list: the item type and the options of the list kind it holds. Stamped per slot under the reserved `$listSlots` key of `__slotHints__`, with the config object of the list's element group when it has one (`Config`). The slot's setter takes that kind's builder arguments, each item admitted as an element or that config object, `(...items)` or `(options, ...items)`, beside the whole node and, on an optional slot, no argument. The item rest has no minimum length, so a list read back can be spread into it; the list's own factory rejects an empty list that the grammar does not allow.
+Marks a slot that holds a list, carrying the arguments of the kind its setter builds (`Args`, that kind's `BuildArgs`). Stamped per slot under the reserved `$listSlots` key of `__slotHints__`. The slot's setter (`ItemsSetter`) takes the same arguments as that kind's strict builder, so `$with.<slot>` is that builder. The kind is either the slot's own list kind or the list a chain of wrappers holds (`hoistedListKind`); a builder whose sole slot repeats counts as a list (`buildsFromItems`). When a wrapper above the list is optional, `Args` adds `[]`, so the empty call drops the optional wrapper. The whole node and, on an optional slot, no argument stay separate setter forms.
 
 ### `packages/types/src/node-surface.ts::FlatShapesOf`
 
@@ -304,11 +304,11 @@ What an input admits where it names a node: each member with a numeric `$type` b
 
 ### `packages/types/src/node-surface.ts::ValueSetter`
 
-A slot setter: one value admitted through `Admit` (rest arguments for a repeated slot, each admitted the same way), and no argument to clear an optional slot. It is generic over the value (`AdmitsOne`, `AdmitsEach`), so it refuses an untyped node, and a word whose literal text the slot refuses (`RefuseUndeclared` against `RefusedWordsAt<Of, K>`). Otherwise `$with.<slot>` takes what the builder's matching input takes, and the generated builders refuse an untyped node the same way.
+A slot setter: one value admitted through `Admit` (for a repeated slot, its items as rest arguments or one array of them, each admitted the same way, a never-empty slot's items being `NonEmptyArgs` through `RestItems`), and no argument to clear an optional slot. It is generic over the value (`AdmitsOne`, `AdmitsEach`), so it refuses an untyped node, and a word whose literal text the slot refuses (`RefuseUndeclared` against `RefusedWordsAt<Of, K>`). Otherwise `$with.<slot>` takes what the builder's matching input takes, and the generated builders refuse an untyped node the same way.
 
-### `packages/types/src/node-surface.ts::ListItems`
+### `packages/types/src/node-surface.ts::ItemsSetter`
 
-A list slot's items form, with and without its options, each item admitted through `Admit`; the options come first as `ListOptions`. Both are generic over the items, and refuse the call when any item is untyped or is a word the slot refuses (`RefuseUndeclared` against `RefusedWordsAt`).
+A list slot's setter, generic over its arguments (`const A extends Args`), where `Args` is the `BuildArgs` of the kind the slot's setter builds, carried by `ListSlotHint`. The setter therefore takes exactly what that kind's strict builder takes: its items, or one array of them, each with or without the options first. `RefusingInput` refuses an untyped item, and `RefuseLoneList` a lone array that is not the item list. The slot's whole node and, on an optional slot, no argument are the other signatures of `SlotSetterOf`.
 
 ### `packages/types/src/node-surface.ts::ListOptions`
 
@@ -316,7 +316,7 @@ A list's options bag where a caller passes it: a list slot's setter and a genera
 
 ### `packages/types/src/node-surface.ts::SlotSetterOf`
 
-A slot's setter: `ValueSetter`, and for a list slot also `ListItems`.
+A slot's setter: `ValueSetter`, and for a list slot also `ItemsSetter`.
 
 ### `packages/types/src/node-surface.ts::WithNode`
 
@@ -932,15 +932,15 @@ Whether structure is verified at compile time only, or also at run time.
 
 ### `packages/types/src/node-surface.ts::Seat`
 
-A row call's signature: generic over its arguments, refusing undeclared keys, and returning its result. A call with one argument that is an empty array is refused when the row takes items but never none: that argument is the item list, the reading the coercer gives a lone array, and an empty array inside the list or beside another argument stays one item. A seat that names the numeric slots of its config (`W`) or whether a bare value is an integer (`Bare`) also refuses the numeric literals `RefuseNumeric` refuses in the first argument, as the builder does; one that names neither, and a row called with no argument, refuse nothing more. A seat that builds a kind with an optional branch names the slots the branch requires (`Needed`) and returns the shape the config decides (`BuiltShape`): `build({ integer: 1, exponent: 3 })` is the present shape and `build({ integer: 1 })` the absent one, with no guard needed on a node just built.
+A row call's signature: generic over its arguments, refusing undeclared keys, and returning its result. A call with one argument that is an empty array is refused when the row takes items but never none: that argument is the item list, the reading the coercer gives a lone array, and an empty array inside the list or beside another argument stays one item. A seat that names the numeric slots of its config (`W`) or whether a bare value is an integer (`Bare`) also refuses the numeric literals `RefuseNumeric` refuses in the first argument, as the builder does; one that names neither, and a row called with no argument, refuse nothing more. A seat that builds a kind with an optional branch names the slots the branch requires (`Needed`) and returns the shape the config decides (`BuiltShape`): `build({ integer: 1, exponent: 3 })` is the present shape and `build({ integer: 1 })` the absent one, with no guard needed on a node just built. The trailing `Words` generic names what the declared input carries beside the signature's own input (`ShadowedTextsAt`), so a signature declared through the alias refuses the same texts as the coercer it describes.
 
 ### `packages/types/src/node-surface.ts::ConfigSeat`
 
-A config-only signature: one loose config argument, refusing undeclared keys, returning its result.
+A config-only signature: one loose config argument, refusing undeclared keys, returning its result. The trailing `Words` generic names what the declared input carries beside the signature's own input (`ShadowedTextsAt`), so a signature declared through the alias refuses the same texts as the coercer it describes.
 
 ### `packages/types/src/node-surface.ts::OptionalConfigSeat`
 
-A config-only signature whose argument may be left out.
+A config-only signature whose argument may be left out. The trailing `Words` generic names what the declared input carries beside the signature's own input (`ShadowedTextsAt`), so a signature declared through the alias refuses the same texts as the coercer it describes.
 
 ### `packages/types/src/node-surface.ts::EmptyForm`
 
@@ -1012,7 +1012,7 @@ A seat's parameter, and the one place its refusals are composed: the value inter
 
 ### `packages/types/src/node-surface.ts::RowRefusals`
 
-The refusals a row adds to `RefusingInput`: `RefuseLoneEmptyList` and `RefuseNumericFirst` when the value and the declared input are both argument lists, and `unknown` otherwise. A config seat's declared input is one argument, a config or a kind's loose input; it reads as a row only when every form it admits is a list.
+The refusals a row adds to `RefusingInput`: `RefuseLoneList` and `RefuseNumericFirst` when the value and the declared input are both argument lists, and `unknown` otherwise. A config seat's declared input is one argument, a config or a kind's loose input; it reads as a row only when every form it admits is a list. The words and texts a slot refuses ride in the declared input as forms of their own that hold only their marker (`RefusesWords`, `ShadowsTexts`); they are left out first (`Shaped`), so a list coercer whose items shadow an enum's member texts keeps its row's refusals.
 
 ### `packages/types/src/node-surface.ts::LeafLiteral`
 
@@ -1036,7 +1036,7 @@ The items of a loose list builder's arguments when they come as one config holdi
 
 ### `packages/types/src/node-surface.ts::FoldItems`
 
-A loose fold list builder's read of its list: the items it was given, past a leading options object (`AfterOptions`) and out of a lone config head (`InConfigHead`) as the generated builder finds them at run time, each read as `FoldRead` reads a value. The loose builder of a list fold (python's `bare_tuple_pattern`) returns its elements through it, so a tuple rebuilt from a parsed case tuple's case patterns is still a case tuple where a `case_clause` takes one, and a tuple of plain patterns is refused there.
+A loose fold list builder's read of its list: the items it was given, past a leading options object (`AfterOptions`), then out of one array of them or a lone config holding them under the builder's key (`InConfigHead`) as the generated builder finds them at run time, each read as `FoldRead` reads a value. A node given alone is never read as its items. The loose builder of a list fold (python's `bare_tuple_pattern`) returns its elements through it, so a tuple rebuilt from a parsed case tuple's case patterns is still a case tuple where a `case_clause` takes one, and a tuple of plain patterns is refused there.
 
 ### `packages/types/src/node-surface.ts::FoldBuilt`
 
@@ -1076,6 +1076,14 @@ A node type's words table, the generated `__refusedWords__` member: each word sl
 
 Read by the strict config bag per key (`RefusingConfig`), by positional and list builders and by every `$with` setter. No declared type names a node's `Config`. `NonNullable<T.<Kind>.Config>[key]` in a builder's declared type is instantiated with every instantiation of the builder. It pushes TypeScript's checks of unions over every node past its instantiation limit (TS2589 on csharp), at sites that depend on check order: one project passes while another that reaches the same files fails. The walker treats a declared type that holds only these words as shapeless (`Shaped`) and hands it to a list's items (`WordsOnly`).
 
+### `packages/types/src/node-surface.ts::ShadowsTexts`
+
+The texts a slot's enum arms spell where the slot also admits another arm that a bare text would build, carried by the slot's declared type under an optional key no value holds, as `RefusesWords` carries words, and read from the node's `__shadowedTexts__` table. A builder's parameter refuses a string literal equal to one of them, `'<text>' is a word this slot refuses: <path>`, and takes the member's kind id instead; a leaf node holding the text is not refused, and nor is a value typed `string`. It is a separate key from the words because a reserved word such as `this` stays buildable as text, while a member text does not build the member. `ShadowedTextsAt` reads the table by slot key; a coercer's declared input and the loose bag's string arms carry it. An object arm carries nothing, and `Configs` reads no primitive arm as a config shape, because `keyof string` holds `number` and would admit every numeric key.
+
+### `packages/types/src/node-surface.ts::ShadowedTextsAt`
+
+The member texts node `N` shadows at slot `Key`, read from the node's `__shadowedTexts__` table as the `ShadowsTexts` a refusal reads; `never` when the slot shadows none. A coercer's declared input names it beside `RefusedWordsAt`, for a kind whose bare slot has some, and the options overloads and a list coercer's items name it alone. The loose bag carries it on a value's string arms only. The strict builders and the setters read `RefusedWordsAt` alone.
+
 ### `packages/types/src/node-surface.ts::WithRefusedWords`
 
 Used by the loose bag (`LooseConfigBody`), keyed by each field's slot key. There, the declared type the loose builder's refusal walks is the loose input itself, and loose bags nest, so the words ride on each value rather than beside it. A strict surface hands its refusal `RefusedWordsAt` instead; `ConfigOf` carries no words.
@@ -1095,6 +1103,22 @@ What `ItemOf` gives a list's items when the list's declared type is not a list: 
 ### `packages/types/src/node-surface.ts::NarrowedKeys`
 
 The keys `Admit` keeps from a narrowed node, its accessors that a narrowing retyped. It gives `never`, meaning a full node (kept as its `$type` and node marker), when the node has any `_`- or `$`-prefixed, symbol or number key besides its `$type`, its node marker and `RefusesWords`' key. That last key is skipped because a value carrying a slot's words is still the narrowed node it was: counted, it would read as a full node and lose its narrowed accessors.
+
+### `packages/types/src/node-surface.ts::ListItems`
+
+The one-array form of a list's items. `Readonly<A>` admits a list read back, which is readonly, as well as a fresh array. The absent `$type` closes it to nodes, so a list node passed alone stays that node, as `restItems` reads it at run time. Every list builder, strict and loose, and every list setter has this form beside its rest form, each with and without the leading options. The array is typed by the same items type as the rest (`NonEmptyArgs<E>` or `E[]`), so a never-empty list refuses `[]` and an array of unknown length.
+
+### `packages/types/src/node-surface.ts::RestItems`
+
+The items type of a repeated slot's own setter: a `NonEmptyArray` rest becomes `NonEmptyArgs`, so the setter takes an item appended or prepended to a spread read, and any other rest stays as it is. `ValueSetter` takes these items spread (`AdmitsEach`) or as one array (`AdmitsOne` over `ListItems`).
+
+### `packages/types/src/node-surface.ts::RefuseLoneList`
+
+Refuses a lone array argument that is not the item list. A lone node passes as itself, a list node included. A lone array passes only when the slot's arguments have an unbounded rest (`number extends Args['length']`) and the array is itself one of the argument lists (`Only extends Readonly<Args>`); that check is what keeps a never-empty read's tuple shape. Any other lone array would be read as the item list at run time, so typing it as one item would build something other than what the type says.
+
+### `packages/types/src/node-surface.ts::FoldHoistedRead`
+
+`FoldRead` for a slot that reads through its wrapper (a hoisted slot), where what the caller passed is not what the slot reads back. A wrapper or list node passed whole reads as the slot's own read `Read`, which `foldBuiltType` references from the kind's accessor (`ReturnType<T.Kind['slot']>`) rather than spelling it again. An array of unknown length also reads as `Read`, since an empty array leaves the slot absent and a non-empty one is what `Read` already says. A non-empty tuple keeps its items' reads, and anything else (text, `undefined`) reads as `FoldRead` reads it. Without it, a list node passed whole would read as its interface mapped item by item, which a never-empty read (`NonEmptyArray<E> | undefined`) does not take.
 
 ### `packages/types/src/engine-api.ts::StructureRow::single`
 
@@ -2569,6 +2593,10 @@ The argument tuples of a builder whose rule is a required choice of arms that ho
 ### `packages/types/src/index.ts::ConfigObject`
 
 The config objects among `C`, the members that are objects and not built nodes. It types the config a merging mount takes: the mount partitions its config's own keys between parent and child, so it builds only from a config object. Bare text spreads as character keys (`'0'`), and a built node's own properties become config keys, so the parent receives keys it does not declare. Dropping those members also keeps the checker from comparing the cross product of the parent's config union and the child's whole argument union, which on a choice of arms (`ArmRows`, where every arm's tuple keeps the non-object members) exceeds its comparison budget (TS2859).
+
+### `packages/types/src/index.ts::NonEmptyArgs`
+
+The arguments of a never-empty list, as a builder's or setter's rest parameter takes them: one or more items, known to be there from either end (`[T, ...T[]] | [...T[], T]`). The second arm is what lets `(...read, item)` type when `read` is an array of unknown length, and the first types `(item, ...read)`. A bare `(...read)` matches neither and is refused, like the empty call. Unlike the readonly `NonEmptyArray`, it is mutable: a rest parameter constrained by a union of tuples keeps that union as written, so a readonly union would never equal the mutable tuples of a `BuildArgs` row, and `ArgsOf` compares a builder's overloads against that row. Stored lists and reads keep `NonEmptyArray`.
 
 ### `packages/types/src/vocabulary/features/modules/static-imports/index.ts::StaticImports`
 

@@ -5,7 +5,8 @@ import { TSKindId } from '../kinds.js';
 import type {
 	Admit,
 	LeafLiteral,
-	NonEmptyArray,
+	ListItems,
+	NonEmptyArgs,
 	NumericLiteral,
 	RefuseUndeclared,
 	RefusingConfig
@@ -115,10 +116,14 @@ export function objectPattern$with$content(this: WithMembers, ...args: unknown[]
 	return callSetter(this, 'content', args);
 }
 
-export function buildAlternation<A extends NonEmptyArray<Admit<T.Term> | null>>(
+export function buildAlternation<A extends NonEmptyArgs<Admit<T.Term> | null>>(
 	...children: A & RefuseUndeclared<A>
 ): T.Alternation.Bound;
-export function buildAlternation(...children: NonEmptyArray<Admit<T.Term> | null>): T.Alternation.Bound {
+export function buildAlternation<V extends ListItems<NonEmptyArgs<Admit<T.Term> | null>>>(
+	children: V & RefuseUndeclared<V>
+): T.Alternation.Bound;
+export function buildAlternation(...args: unknown[]): T.Alternation.Bound {
+	const children = restItems(args) as unknown as NonEmptyArgs<Admit<T.Term> | null>;
 	currentHandle()?.admit?.(TSKindId.Alternation, children);
 	const _terms = admitHoles(rejectBareText(children, 'Alternation.terms', 'a built Term'), 'Alternation.terms');
 	const handle = currentHandle();
@@ -149,8 +154,8 @@ function buildAlternation$with(node: Held, setter: string, args: readonly unknow
 	const handle = node[HANDLE];
 	switch (setter) {
 		case 'terms':
-			return applySetter(args, (...vs: NonEmptyArray<Admit<T.Term>>) =>
-				rebuilt(node, handle, () => buildAlternation(...restItems('terms', vs)))
+			return applySetter(args, (...vs: NonEmptyArgs<Admit<T.Term>>) =>
+				rebuilt(node, handle, () => buildAlternation(...restItems(vs)))
 			);
 	}
 	throw new Error(`alternation has no $with.${setter}`);
@@ -162,10 +167,14 @@ export function objectAlternation$with$terms(this: WithMembers, ...args: unknown
 	return callSetter(this, 'terms', args);
 }
 
-export function buildTerm<A extends NonEmptyArray<Admit<T.TermGroup>>>(
+export function buildTerm<A extends NonEmptyArgs<Admit<T.TermGroup>>>(
 	...children: A & RefuseUndeclared<A>
 ): T.Term.Bound;
-export function buildTerm(...children: NonEmptyArray<Admit<T.TermGroup>>): T.Term.Bound {
+export function buildTerm<V extends ListItems<NonEmptyArgs<Admit<T.TermGroup>>>>(
+	children: V & RefuseUndeclared<V>
+): T.Term.Bound;
+export function buildTerm(...args: unknown[]): T.Term.Bound {
+	const children = restItems(args) as unknown as NonEmptyArgs<Admit<T.TermGroup>>;
 	currentHandle()?.admit?.(TSKindId.Term, children);
 	const _term_group = rejectBareText(children, 'Term.termGroups', 'a built TermGroup');
 	const handle = currentHandle();
@@ -201,7 +210,7 @@ function buildTerm$with(node: Held, setter: string, args: readonly unknown[]): u
 					elementsWith(
 						args,
 						{ slot: 'termGroups', keys: ['content', 'quantifier'], make: buildTermGroup },
-						(...vs: NonEmptyArray<Admit<T.TermGroup>>) => buildTerm(...restItems('termGroups', vs))
+						(...vs: NonEmptyArgs<Admit<T.TermGroup>>) => buildTerm(...restItems(vs))
 					)
 				)
 			);
@@ -546,8 +555,7 @@ function buildCharacterClass$with(node: Held, setter: string, args: readonly unk
 							| T.ClassRange
 						)[]
 					>
-				) =>
-					rebuilt(node, handle, () => buildCharacterClass({ ...config, classAtoms: restItems('classAtoms', values) }))
+				) => rebuilt(node, handle, () => buildCharacterClass({ ...config, classAtoms: restItems(values) }))
 			);
 		case 'trailing':
 			return applySetter(args, (value?: Admit<NonNullable<T.CharacterClass.Config>['trailing']>) =>

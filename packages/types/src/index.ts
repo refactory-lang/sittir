@@ -126,6 +126,13 @@ export type Simplify<T> = { [K in keyof T]: T[K] } & {};
  * an empty `repeat1` list.
  */
 export type NonEmptyArray<T> = readonly [T, ...(readonly T[])];
+/**
+ * The arguments a builder or setter takes for a list that is never empty:
+ * one or more items, known to be non-empty from either end, so
+ * `(...read, item)` and `(item, ...read)` type when `read` is an array of
+ * unknown length. A bare `(...read)` does not.
+ */
+export type NonEmptyArgs<T> = [T, ...T[]] | [...T[], T];
 
 /** @internal — `true` when the empty list is no value of `V`. */
 type RefusesEmpty<V> = [] extends V ? false : true;
@@ -221,7 +228,7 @@ export interface Terminal<ID extends number = number, V extends string = string>
  * `ArgsOf<CF>[0]` are both load-bearing call shapes across the generated
  * sub-factory overlay, the former spreading a whole argument list into the
  * child, the latter reading its first (and possibly only) positional
- * argument out. Up to four declared overloads (the codegen sub-factory
+ * argument out. Up to eight declared overloads (the codegen sub-factory
  * ceiling) contribute their argument tuples to the union, a rest signature
  * as much as a fixed one; a rest parameter's array is its element type as a
  * mutable array. Each `infer` is constrained to `readonly unknown[]`: an
@@ -240,12 +247,20 @@ export type ArgsOf<F> = F extends {
 	(...b: infer B extends readonly unknown[]): unknown;
 	(...c: infer C extends readonly unknown[]): unknown;
 	(...d: infer D extends readonly unknown[]): unknown;
+	(...e: infer E extends readonly unknown[]): unknown;
+	(...f: infer G extends readonly unknown[]): unknown;
+	(...g: infer H extends readonly unknown[]): unknown;
+	(...h: infer I extends readonly unknown[]): unknown;
 }
 	? Uncovered<
-			| UnlessRestated<MutableRest<A>, MutableRest<B> | MutableRest<C> | MutableRest<D>>
-			| UnlessRestated<MutableRest<B>, MutableRest<C> | MutableRest<D>>
-			| UnlessRestated<MutableRest<C>, MutableRest<D>>
-			| MutableRest<D>
+			| UnlessRestated<MutableRest<A>, MutableRest<B> | MutableRest<C> | MutableRest<D> | MutableRest<E> | MutableRest<G> | MutableRest<H> | MutableRest<I>>
+			| UnlessRestated<MutableRest<B>, MutableRest<C> | MutableRest<D> | MutableRest<E> | MutableRest<G> | MutableRest<H> | MutableRest<I>>
+			| UnlessRestated<MutableRest<C>, MutableRest<D> | MutableRest<E> | MutableRest<G> | MutableRest<H> | MutableRest<I>>
+			| UnlessRestated<MutableRest<D>, MutableRest<E> | MutableRest<G> | MutableRest<H> | MutableRest<I>>
+			| UnlessRestated<MutableRest<E>, MutableRest<G> | MutableRest<H> | MutableRest<I>>
+			| UnlessRestated<MutableRest<G>, MutableRest<H> | MutableRest<I>>
+			| UnlessRestated<MutableRest<H>, MutableRest<I>>
+			| MutableRest<I>
 		>
 	: never;
 

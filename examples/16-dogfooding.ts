@@ -18,7 +18,7 @@ export function emitIsModule(grammar: GrammarModel): string {
 	const [first, ...rest] = grammar.kinds.map((kind) =>
 		ts.build.propertySignature({
 			name: `is${pascalCase(kind)}`,
-			type: { type: 'boolean' },
+			type: { type: ts.kinds.BooleanKeyword },
 		}),
 	);
 	return ts.build.program({
