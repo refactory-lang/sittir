@@ -368,7 +368,7 @@ The other side over the base, or none when either value is zero or below.
 
 ### `packages/tools/src/profile/paired-rows.ts::floorOf`
 
-The floor of one row from the history: its own grammar's, else the same row's on the grammar the kind's A/A pairs measured, marked borrowed.
+The floor of one row from the history: its own grammar's, else the same row's on the grammar the kind's A/A pairs measured, marked borrowed. Each is taken over the ratios measured under the kind's minimum batch count for that grammar.
 
 ### `packages/tools/src/profile/paired-rows.ts::PairTally`
 
@@ -672,7 +672,7 @@ The tool's state directory on macOS, `~/Library/Caches/sittir`: the peer hold's 
 
 ### `packages/tools/src/profile/paired-history.ts::NoiseEntry`
 
-One clean A/A ratio of a row: when it was measured, on which CPU, for which grammar and row.
+One clean A/A ratio of a row: when it was measured, on which CPU, for which grammar and row, and the minimum batch count of its kind and grammar (absent on a ratio written before the minimum existed, which counts as one).
 
 ### `packages/tools/src/profile/paired-history.ts::HISTORY_PAIRS`
 
@@ -692,7 +692,7 @@ Appends entries to a history file, creating its directory.
 
 ### `packages/tools/src/profile/paired-history.ts::rowFloor`
 
-A row's noise floor over its last `HISTORY_PAIRS` ratios for a grammar, or `null` when the history holds none.
+A row's noise floor over its last `HISTORY_PAIRS` ratios for a grammar, or `null` when the history holds none. Only ratios measured under the same minimum batch count pool, since a ratio over fewer batches is noisier than one over more.
 
 ### `packages/tools/src/profile/reference-summary.ts::ReferenceSummary`
 

@@ -363,11 +363,11 @@ export async function run(options: PairedOptions, seams: PairedSeams = {}): Prom
 			const key = `${version.name} ${kind} ${grammar} ${row}`;
 			const entry = controlRatios.get(key) ?? { version: version.name, kind, grammar, row, ratios: [], contaminatedRatios: [] };
 			(dirty ? entry.contaminatedRatios : entry.ratios).push(ratio);
-			if (!dirty) measuredNoise.push({ at: new Date().toISOString(), cpu: machine?.cpuModel ?? 'unknown', grammar, row, ratio });
+			if (!dirty) measuredNoise.push({ at: new Date().toISOString(), cpu: machine?.cpuModel ?? 'unknown', grammar, row, ratio, minimum: minimumBatches(kind, grammar) });
 			controlRatios.set(key, entry);
 		}
 	};
-	const floorFor = (kind: WorkerKind, grammar: string) => (row: string) => floorOf([...earlier, ...measuredNoise], controls.find((entry) => entry.kind === kind)!.grammar, grammar, row);
+	const floorFor = (kind: WorkerKind, grammar: string) => (row: string) => floorOf([...earlier, ...measuredNoise], kind, controls.find((entry) => entry.kind === kind)!.grammar, grammar, row);
 	const series = async (kind: WorkerKind, grammar: string, comparison: Comparison, count: number): Promise<RowSummary[]> => {
 		const tally = new PairTally();
 		const floors = floorFor(kind, grammar);
