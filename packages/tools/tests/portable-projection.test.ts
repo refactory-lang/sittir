@@ -1,4 +1,6 @@
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import { copyFileSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { inspect, isDeepStrictEqual } from 'node:util';
 import { afterAll, describe, expect, it } from 'vitest';
@@ -86,7 +88,7 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the generated portable reader'
 	for (const grammar of GRAMMARS)
 		it(`names the path the table's classifier names for every record of the ${grammar} corpus, walked through each slot's stored values`, async () => {
 			const rows = await rowsOf(grammar);
-			const { pathOf } = (await import(emitted(grammar, await inputFor(grammar), '\nexport { pathOf };\n'))) as { pathOf: (node: unknown) => string | undefined };
+			const { pathOf } = (await import(emitted(grammar, { ...(await inputFor(grammar)), retain: ['pathOf'] }, '\nexport { pathOf };\n'))) as { pathOf: (node: unknown) => string | undefined };
 			const classify = classifierOf(rows);
 			for (const nodeStorage of ['object', 'arena'] as const) {
 				using engine = await createEngine(await languageByName(grammar), { api: 'strict', nodeStorage });
@@ -106,6 +108,16 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the generated portable reader'
 				expect(differ.slice(0, 8)).toEqual([]);
 			}
 		}, 300_000);
+
+	it('emits a reader with no binding, parameter or import that nothing reads', async () => {
+		const linted = mkdtempSync(join(tmpdir(), 'portable-projection-lint-'));
+		const file = join(linted, 'project.ts');
+		copyFileSync(emitted('python', await inputFor('python')), file);
+		const { stdout, stderr, status } = spawnSync(join(REPO_ROOT, 'node_modules', '.bin', 'oxlint'), ['-c', join(REPO_ROOT, 'oxlint.config.ts'), '--deny-warnings', 'project.ts'], { cwd: linted, encoding: 'utf8' });
+		expect(stdout.split('\n').filter((line) => line.includes('no-unused-vars')).slice(0, 5)).toEqual([]);
+		rmSync(linted, { recursive: true, force: true });
+		expect(status, stdout + stderr).toBe(0);
+	}, 300_000);
 
 	it.each(READ_GRAMMARS)('keeps the erred flag within one reader: no %s route runs a kind reader, and the entry point clears it first', async (grammar) => {
 		const { text } = emitThroughPin('src/portable/project.ts', await inputFor(grammar));
