@@ -932,15 +932,15 @@ Whether structure is verified at compile time only, or also at run time.
 
 ### `packages/types/src/node-surface.ts::Seat`
 
-A row call's signature: generic over its arguments, refusing undeclared keys, and returning its result. A call with one argument that is an empty array is refused when the row takes items but never none: that argument is the item list, the reading the coercer gives a lone array, and an empty array inside the list or beside another argument stays one item. A seat that names the numeric slots of its config (`W`) or whether a bare value is an integer (`Bare`) also refuses the numeric literals `RefuseNumeric` refuses in the first argument, as the builder does; one that names neither, and a row called with no argument, refuse nothing more. A seat that builds a kind with an optional branch names the slots the branch requires (`Needed`) and returns the shape the config decides (`BuiltShape`): `build({ integer: 1, exponent: 3 })` is the present shape and `build({ integer: 1 })` the absent one, with no guard needed on a node just built.
+A row call's signature: generic over its arguments, refusing undeclared keys, and returning its result. A call with one argument that is an empty array is refused when the row takes items but never none: that argument is the item list, the reading the coercer gives a lone array, and an empty array inside the list or beside another argument stays one item. A seat that names the numeric slots of its config (`W`) or whether a bare value is an integer (`Bare`) also refuses the numeric literals `RefuseNumeric` refuses in the first argument, as the builder does; one that names neither, and a row called with no argument, refuse nothing more. A seat that builds a kind with an optional branch names the slots the branch requires (`Needed`) and returns the shape the config decides (`BuiltShape`): `build({ integer: 1, exponent: 3 })` is the present shape and `build({ integer: 1 })` the absent one, with no guard needed on a node just built. The trailing `Words` generic names what the declared input carries beside the signature's own input (`ShadowedTextsAt`), so a signature declared through the alias refuses the same texts as the coercer it describes.
 
 ### `packages/types/src/node-surface.ts::ConfigSeat`
 
-A config-only signature: one loose config argument, refusing undeclared keys, returning its result.
+A config-only signature: one loose config argument, refusing undeclared keys, returning its result. The trailing `Words` generic names what the declared input carries beside the signature's own input (`ShadowedTextsAt`), so a signature declared through the alias refuses the same texts as the coercer it describes.
 
 ### `packages/types/src/node-surface.ts::OptionalConfigSeat`
 
-A config-only signature whose argument may be left out.
+A config-only signature whose argument may be left out. The trailing `Words` generic names what the declared input carries beside the signature's own input (`ShadowedTextsAt`), so a signature declared through the alias refuses the same texts as the coercer it describes.
 
 ### `packages/types/src/node-surface.ts::EmptyForm`
 
@@ -1075,6 +1075,14 @@ A node type's words table, the generated `__refusedWords__` member: each word sl
 ### `packages/types/src/node-surface.ts::RefusedWordsAt`
 
 Read by the strict config bag per key (`RefusingConfig`), by positional and list builders and by every `$with` setter. No declared type names a node's `Config`. `NonNullable<T.<Kind>.Config>[key]` in a builder's declared type is instantiated with every instantiation of the builder. It pushes TypeScript's checks of unions over every node past its instantiation limit (TS2589 on csharp), at sites that depend on check order: one project passes while another that reaches the same files fails. The walker treats a declared type that holds only these words as shapeless (`Shaped`) and hands it to a list's items (`WordsOnly`).
+
+### `packages/types/src/node-surface.ts::ShadowsTexts`
+
+The texts a slot's enum arms spell where the slot also admits another arm that a bare text would build, carried by the slot's declared type under an optional key no value holds, as `RefusesWords` carries words, and read from the node's `__shadowedTexts__` table. A builder's parameter refuses a string literal equal to one of them, `'<text>' is a word this slot refuses: <path>`, and takes the member's kind id instead; a leaf node holding the text is not refused, and nor is a value typed `string`. It is a separate key from the words because a reserved word such as `this` stays buildable as text, while a member text does not build the member. `ShadowedTextsAt` reads the table by slot key; a coercer's declared input and the loose bag's string arms carry it. An object arm carries nothing, and `Configs` reads no primitive arm as a config shape, because `keyof string` holds `number` and would admit every numeric key.
+
+### `packages/types/src/node-surface.ts::ShadowedTextsAt`
+
+The member texts node `N` shadows at slot `Key`, read from the node's `__shadowedTexts__` table as the `ShadowsTexts` a refusal reads; `never` when the slot shadows none. A coercer's declared input names it beside `RefusedWordsAt`, for a kind whose bare slot has some, and the options overloads and a list coercer's items name it alone. The loose bag carries it on a value's string arms only. The strict builders and the setters read `RefusedWordsAt` alone.
 
 ### `packages/types/src/node-surface.ts::WithRefusedWords`
 

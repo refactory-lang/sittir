@@ -59,7 +59,7 @@ describe('a list owner', () => {
 	});
 	it('the list slot setter on a parsed owner takes the list factory arguments', () => {
 		const ps = parametersOf(fnOf('fn f(a: u8) {}\n'));
-		const q = rs.build.parameter({ name: 'q', type: 'u8' });
+		const q = rs.build.parameter({ name: 'q', type: rs.kinds.U8Keyword });
 		expect(ps.$with.elements(rs.build.parametersElements({ delimiter: Delimiter.Trailing }, q)).$render()).toBe(
 			'(q: u8,)'
 		);

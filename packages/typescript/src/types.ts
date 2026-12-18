@@ -4782,6 +4782,9 @@ export interface NewExpression {
 	readonly __refusedWords__?: {
 		readonly function: _W1;
 	};
+	readonly __shadowedTexts__?: {
+		readonly typeArguments: _W2;
+	};
 	readonly __slotHints__?: {
 		readonly function: SlotHint<NonNullable<T.NewExpression.Config>['function']>;
 		readonly typeArguments: SlotHint<
@@ -4942,7 +4945,7 @@ export interface LhsExpression {
 			| NonNullExpression;
 	};
 	readonly __refusedWords__?: {
-		readonly content: _W2;
+		readonly content: _W3;
 	};
 	readonly __slotHints__?: {
 		readonly content: SlotHint<
@@ -5448,6 +5451,9 @@ export interface DecoratorCallExpression {
 	readonly __refusedWords__?: {
 		readonly function: _W0;
 	};
+	readonly __shadowedTexts__?: {
+		readonly typeArguments: _W2;
+	};
 	readonly __slotHints__?: {
 		readonly function: SlotHint<T.Identifier | T.DecoratorMemberExpression>;
 		readonly typeArguments: SlotHint<
@@ -5542,7 +5548,7 @@ export interface RestPattern {
 			| NonNullExpression;
 	};
 	readonly __refusedWords__?: {
-		readonly lhsExpression: _W2;
+		readonly lhsExpression: _W3;
 	};
 	readonly __slotHints__?: {
 		readonly lhsExpression: SlotHint<
@@ -5780,6 +5786,9 @@ export interface TypeAssertion {
 	readonly __refusedWords__?: {
 		readonly expression: _W1;
 	};
+	readonly __shadowedTexts__?: {
+		readonly typeArguments: _W2;
+	};
 	readonly __slotHints__?: {
 		readonly typeArguments: SlotHint<NonNullable<T.TypeAssertion.Config>['typeArguments']>;
 		readonly expression: SlotHint<NonNullable<T.TypeAssertion.Config>['expression']>;
@@ -5846,6 +5855,9 @@ export interface AsExpression {
 		readonly expression: _W1;
 		readonly type: _W0;
 	};
+	readonly __shadowedTexts__?: {
+		readonly type: _W2;
+	};
 	readonly __slotHints__?: {
 		readonly expression: SlotHint<NonNullable<T.AsExpression.Config>['expression']>;
 		readonly type: SlotHint<NonNullable<T.AsExpression.Config>['type']>;
@@ -5909,6 +5921,9 @@ export interface SatisfiesExpression {
 		readonly expression: _W1;
 		readonly type: _W0;
 	};
+	readonly __shadowedTexts__?: {
+		readonly type: _W2;
+	};
 	readonly __slotHints__?: {
 		readonly expression: SlotHint<NonNullable<T.SatisfiesExpression.Config>['expression']>;
 		readonly type: SlotHint<NonNullable<T.SatisfiesExpression.Config>['type']>;
@@ -5947,6 +5962,9 @@ export interface InstantiationExpression {
 	};
 	readonly __refusedWords__?: {
 		readonly function: _W1;
+	};
+	readonly __shadowedTexts__?: {
+		readonly typeArguments: _W2;
 	};
 	readonly __slotHints__?: {
 		readonly function: SlotHint<NonNullable<T.InstantiationExpression.Config>['function']>;
@@ -6021,6 +6039,9 @@ export interface ExtendsClauseSingle {
 	readonly __refusedWords__?: {
 		readonly value: _W1;
 	};
+	readonly __shadowedTexts__?: {
+		readonly typeArguments: _W2;
+	};
 	readonly __slotHints__?: {
 		readonly value: SlotHint<NonNullable<T.ExtendsClauseSingle.Config>['value']>;
 		readonly typeArguments: SlotHint<
@@ -6077,6 +6098,9 @@ export interface ImplementsClause {
 	};
 	readonly __refusedWords__?: {
 		readonly types: _W0;
+	};
+	readonly __shadowedTexts__?: {
+		readonly types: _W2;
 	};
 	readonly __slotHints__?: {
 		readonly types: SlotHint<NonEmptyArray<T.Type>, false, true>;
@@ -6465,6 +6489,9 @@ export interface TypeAliasDeclaration {
 		readonly name: _W0;
 		readonly value: _W0;
 	};
+	readonly __shadowedTexts__?: {
+		readonly value: _W2;
+	};
 	readonly __slotHints__?: {
 		readonly name: SlotHint<T.Identifier>;
 		readonly typeParameters: SlotHint<
@@ -6538,6 +6565,9 @@ export interface RequiredParameter {
 	};
 	readonly __refusedWords__?: {
 		readonly value: _W1;
+	};
+	readonly __shadowedTexts__?: {
+		readonly type: _W2;
 	};
 	readonly __slotHints__?: {
 		readonly decorators: SlotHint<
@@ -6626,6 +6656,9 @@ export interface OptionalParameter {
 	readonly __refusedWords__?: {
 		readonly value: _W1;
 	};
+	readonly __shadowedTexts__?: {
+		readonly type: _W2;
+	};
 	readonly __slotHints__?: {
 		readonly decorators: SlotHint<
 			Extract<NonNullable<NonNullable<T.OptionalParameter.Config>['decorators']>, readonly unknown[]>[number][],
@@ -6698,6 +6731,9 @@ export interface OmittingTypeAnnotation {
 	readonly __refusedWords__?: {
 		readonly type: _W0;
 	};
+	readonly __shadowedTexts__?: {
+		readonly type: _W2;
+	};
 	readonly __slotHints__?: {
 		readonly type: SlotHint<NonNullable<T.Type>>;
 	};
@@ -6744,6 +6780,9 @@ export interface AddingTypeAnnotation {
 	};
 	readonly __refusedWords__?: {
 		readonly type: _W0;
+	};
+	readonly __shadowedTexts__?: {
+		readonly type: _W2;
 	};
 	readonly __slotHints__?: {
 		readonly type: SlotHint<NonNullable<T.Type>>;
@@ -6792,6 +6831,9 @@ export interface OptingTypeAnnotation {
 	readonly __refusedWords__?: {
 		readonly type: _W0;
 	};
+	readonly __shadowedTexts__?: {
+		readonly type: _W2;
+	};
 	readonly __slotHints__?: {
 		readonly type: SlotHint<NonNullable<T.Type>>;
 	};
@@ -6838,6 +6880,9 @@ export interface TypeAnnotation {
 	};
 	readonly __refusedWords__?: {
 		readonly type: _W0;
+	};
+	readonly __shadowedTexts__?: {
+		readonly type: _W2;
 	};
 	readonly __slotHints__?: {
 		readonly type: SlotHint<NonNullable<T.Type>>;
@@ -6966,6 +7011,9 @@ export interface TupleParameter {
 	readonly __refusedWords__?: {
 		readonly name: _W0;
 	};
+	readonly __shadowedTexts__?: {
+		readonly type: _W2;
+	};
 	readonly __slotHints__?: {
 		readonly name: SlotHint<T.Identifier | T.RestPattern>;
 		readonly type: SlotHint<NonNullable<T.TupleParameter.Config>['type']>;
@@ -6993,6 +7041,9 @@ export interface OptionalTupleParameter {
 	};
 	readonly __refusedWords__?: {
 		readonly name: _W0;
+	};
+	readonly __shadowedTexts__?: {
+		readonly type: _W2;
 	};
 	readonly __slotHints__?: {
 		readonly name: SlotHint<T.Identifier>;
@@ -7043,6 +7094,9 @@ export interface OptionalType {
 	readonly __refusedWords__?: {
 		readonly type: _W0;
 	};
+	readonly __shadowedTexts__?: {
+		readonly type: _W2;
+	};
 	readonly __slotHints__?: {
 		readonly type: SlotHint<NonNullable<T.Type>>;
 	};
@@ -7089,6 +7143,9 @@ export interface RestType {
 	};
 	readonly __refusedWords__?: {
 		readonly type: _W0;
+	};
+	readonly __shadowedTexts__?: {
+		readonly type: _W2;
 	};
 	readonly __slotHints__?: {
 		readonly type: SlotHint<NonNullable<T.Type>>;
@@ -7154,6 +7211,9 @@ export interface ConstructorType {
 	readonly __refusedWords__?: {
 		readonly type: _W0;
 	};
+	readonly __shadowedTexts__?: {
+		readonly type: _W2;
+	};
 	readonly __slotHints__?: {
 		readonly abstract: SlotHint<NonNullable<T.ConstructorType.Config>['abstract'], true>;
 		readonly typeParameters: SlotHint<
@@ -7216,6 +7276,9 @@ export interface TemplateType {
 	readonly __refusedWords__?: {
 		readonly type: _W0;
 	};
+	readonly __shadowedTexts__?: {
+		readonly type: _W2;
+	};
 	readonly __slotHints__?: {
 		readonly type: SlotHint<NonNullable<T.PrimaryType | T.InferType>>;
 	};
@@ -7277,6 +7340,9 @@ export interface InferType {
 	readonly __refusedWords__?: {
 		readonly name: _W0;
 		readonly type: _W0;
+	};
+	readonly __shadowedTexts__?: {
+		readonly type: _W2;
 	};
 	readonly __slotHints__?: {
 		readonly name: SlotHint<T.Identifier>;
@@ -7426,6 +7492,12 @@ export interface ConditionalType {
 		readonly consequence: _W0;
 		readonly alternative: _W0;
 	};
+	readonly __shadowedTexts__?: {
+		readonly left: _W2;
+		readonly right: _W2;
+		readonly consequence: _W2;
+		readonly alternative: _W2;
+	};
 	readonly __slotHints__?: {
 		readonly left: SlotHint<NonNullable<T.ConditionalType.Config>['left']>;
 		readonly right: SlotHint<NonNullable<T.ConditionalType.Config>['right']>;
@@ -7457,6 +7529,9 @@ export interface GenericType {
 	};
 	readonly __refusedWords__?: {
 		readonly name: _W0;
+	};
+	readonly __shadowedTexts__?: {
+		readonly typeArguments: _W2;
 	};
 	readonly __slotHints__?: {
 		readonly name: SlotHint<T.Identifier | T.QualifiedIdentifier>;
@@ -7549,8 +7624,12 @@ export interface TypePredicate {
 			| Type;
 	};
 	readonly __refusedWords__?: {
-		readonly name: _W3;
+		readonly name: _W4;
 		readonly type: _W0;
+	};
+	readonly __shadowedTexts__?: {
+		readonly name: _W5;
+		readonly type: _W2;
 	};
 	readonly __slotHints__?: {
 		readonly name: SlotHint<NonNullable<T.TypePredicate.Config>['name']>;
@@ -7691,6 +7770,9 @@ export interface TypeQuerySubscriptExpression {
 	readonly __refusedWords__?: {
 		readonly object: _W0;
 	};
+	readonly __shadowedTexts__?: {
+		readonly index: _W5;
+	};
 	readonly __slotHints__?: {
 		readonly object: SlotHint<NonNullable<T.TypeQuerySubscriptExpression.Config>['object']>;
 		readonly optionalChain: SlotHint<NonNullable<T.TypeQuerySubscriptExpression.Config>['optionalChain'], true>;
@@ -7766,6 +7848,9 @@ export interface TypeQueryInstantiationExpression {
 	};
 	readonly __refusedWords__?: {
 		readonly function: _W0;
+	};
+	readonly __shadowedTexts__?: {
+		readonly typeArguments: _W2;
 	};
 	readonly __slotHints__?: {
 		readonly function: SlotHint<NonNullable<T.TypeQueryInstantiationExpression.Config>['function']>;
@@ -7864,6 +7949,9 @@ export interface IndexTypeQuery {
 	readonly __refusedWords__?: {
 		readonly type: _W0;
 	};
+	readonly __shadowedTexts__?: {
+		readonly type: _W2;
+	};
 	readonly __slotHints__?: {
 		readonly type: SlotHint<NonNullable<T.PrimaryType>>;
 	};
@@ -7943,6 +8031,10 @@ export interface LookupType {
 	readonly __refusedWords__?: {
 		readonly type: _W0;
 		readonly indexType: _W0;
+	};
+	readonly __shadowedTexts__?: {
+		readonly type: _W2;
+		readonly indexType: _W2;
 	};
 	readonly __slotHints__?: {
 		readonly type: SlotHint<NonNullable<T.LookupType.Config>['type']>;
@@ -8028,6 +8120,10 @@ export interface MappedTypeClause {
 		readonly name: _W0;
 		readonly type: _W0;
 		readonly alias: _W0;
+	};
+	readonly __shadowedTexts__?: {
+		readonly type: _W2;
+		readonly alias: _W2;
 	};
 	readonly __slotHints__?: {
 		readonly name: SlotHint<T.Identifier>;
@@ -8132,6 +8228,9 @@ export interface FlowMaybeType {
 	readonly __refusedWords__?: {
 		readonly type: _W0;
 	};
+	readonly __shadowedTexts__?: {
+		readonly type: _W2;
+	};
 	readonly __slotHints__?: {
 		readonly type: SlotHint<NonNullable<T.PrimaryType>>;
 	};
@@ -8179,6 +8278,9 @@ export interface ParenthesizedType {
 	readonly __refusedWords__?: {
 		readonly type: _W0;
 	};
+	readonly __shadowedTexts__?: {
+		readonly type: _W2;
+	};
 	readonly __slotHints__?: {
 		readonly type: SlotHint<NonNullable<T.Type>>;
 	};
@@ -8199,6 +8301,9 @@ export interface TypeArguments {
 	};
 	readonly __looseHints__?: {
 		readonly types: NonEmptyArray<Type> | Types;
+	};
+	readonly __shadowedTexts__?: {
+		readonly types: _W2;
 	};
 	readonly __slotHints__?: {
 		readonly types: SlotHint<NonNullable<T.Types>>;
@@ -8341,6 +8446,9 @@ export interface PropertySignature {
 		readonly override?: 'override' | 'override';
 		readonly type?: readonly Type[];
 	};
+	readonly __shadowedTexts__?: {
+		readonly type: _W2;
+	};
 	readonly __slotHints__?: {
 		readonly accessibilityModifier: SlotHint<NonNullable<T.PropertySignature.Config>['accessibilityModifier'], true>;
 		readonly static: SlotHint<NonNullable<T.PropertySignature.Config>['static'], true>;
@@ -8417,6 +8525,9 @@ export interface TypeParameter {
 	readonly __refusedWords__?: {
 		readonly name: _W0;
 	};
+	readonly __shadowedTexts__?: {
+		readonly default: _W2;
+	};
 	readonly __slotHints__?: {
 		readonly const: SlotHint<NonNullable<T.TypeParameter.Config>['const'], true>;
 		readonly name: SlotHint<T.Identifier>;
@@ -8470,6 +8581,9 @@ export interface DefaultType {
 	readonly __refusedWords__?: {
 		readonly type: _W0;
 	};
+	readonly __shadowedTexts__?: {
+		readonly type: _W2;
+	};
 	readonly __slotHints__?: {
 		readonly type: SlotHint<NonNullable<T.Type>>;
 	};
@@ -8520,6 +8634,9 @@ export interface Constraint {
 	readonly __refusedWords__?: {
 		readonly type: _W0;
 	};
+	readonly __shadowedTexts__?: {
+		readonly type: _W2;
+	};
 	readonly __slotHints__?: {
 		readonly type: SlotHint<NonNullable<T.Type>>;
 		readonly operator: SlotHint<NonNullable<T.Constraint.Options>['operator']>;
@@ -8555,6 +8672,9 @@ export interface ConstructSignature {
 		readonly type_parameters?: NonEmptyArray<TypeParameter> | TypeParametersElements;
 		readonly parameters: readonly (FormalParametersElements | FormalParametersElementsReceiver)[];
 		readonly type?: readonly Type[];
+	};
+	readonly __shadowedTexts__?: {
+		readonly type: _W2;
 	};
 	readonly __slotHints__?: {
 		readonly abstract: SlotHint<NonNullable<T.ConstructSignature.Config>['abstract'], true>;
@@ -8617,6 +8737,9 @@ export interface ArrayType {
 	readonly __refusedWords__?: {
 		readonly type: _W0;
 	};
+	readonly __shadowedTexts__?: {
+		readonly type: _W2;
+	};
 	readonly __slotHints__?: {
 		readonly type: SlotHint<NonNullable<T.PrimaryType>>;
 	};
@@ -8641,6 +8764,9 @@ export interface TupleType {
 		readonly tuple_type_members?:
 			| NonEmptyArray<TupleParameter | OptionalTupleParameter | OptionalType | RestType | Type>
 			| TupleTypeMembers;
+	};
+	readonly __shadowedTexts__?: {
+		readonly tupleTypeMembers: _W2;
 	};
 	readonly __slotHints__?: {
 		readonly tupleTypeMembers: SlotHint<
@@ -8700,6 +8826,9 @@ export interface ReadonlyType {
 	};
 	readonly __refusedWords__?: {
 		readonly type: _W0;
+	};
+	readonly __shadowedTexts__?: {
+		readonly type: _W2;
 	};
 	readonly __slotHints__?: {
 		readonly type: SlotHint<NonNullable<T.Type>>;
@@ -8780,6 +8909,10 @@ export interface UnionType {
 	readonly __refusedWords__?: {
 		readonly left: _W0;
 		readonly right: _W0;
+	};
+	readonly __shadowedTexts__?: {
+		readonly left: _W2;
+		readonly right: _W2;
 	};
 	readonly __slotHints__?: {
 		readonly left: SlotHint<NonNullable<T.UnionType.Config>['left'], true>;
@@ -8863,6 +8996,10 @@ export interface IntersectionType {
 		readonly left: _W0;
 		readonly right: _W0;
 	};
+	readonly __shadowedTexts__?: {
+		readonly left: _W2;
+		readonly right: _W2;
+	};
 	readonly __slotHints__?: {
 		readonly left: SlotHint<NonNullable<T.IntersectionType.Config>['left'], true>;
 		readonly right: SlotHint<NonNullable<T.IntersectionType.Config>['right']>;
@@ -8927,6 +9064,9 @@ export interface FunctionType {
 	};
 	readonly __refusedWords__?: {
 		readonly returnType: _W0;
+	};
+	readonly __shadowedTexts__?: {
+		readonly returnType: _W2;
 	};
 	readonly __slotHints__?: {
 		readonly typeParameters: SlotHint<
@@ -9047,6 +9187,9 @@ export interface Types {
 	readonly __refusedWords__?: {
 		readonly items: _W0;
 	};
+	readonly __shadowedTexts__?: {
+		readonly items: _W2;
+	};
 	readonly __slotHints__?: {
 		readonly items: SlotHint<NonEmptyArray<T.Type>, false, true>;
 		readonly delimiter: SlotHint<Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken, true>;
@@ -9088,6 +9231,9 @@ export interface TupleTypeMembers {
 	};
 	readonly __refusedWords__?: {
 		readonly items: _W0;
+	};
+	readonly __shadowedTexts__?: {
+		readonly items: _W2;
 	};
 	readonly __slotHints__?: {
 		readonly items: SlotHint<
@@ -9135,6 +9281,9 @@ export interface CatchClauseGroup {
 	};
 	readonly __refusedWords__?: {
 		readonly parameter: _W0;
+	};
+	readonly __shadowedTexts__?: {
+		readonly type: _W2;
 	};
 	readonly __slotHints__?: {
 		readonly parameter: SlotHint<T.Identifier | T.ObjectPattern | T.ArrayPattern>;
@@ -9220,6 +9369,9 @@ export interface AmbientDeclarationModule {
 	readonly __refusedWords__?: {
 		readonly name: _W0;
 		readonly type: _W0;
+	};
+	readonly __shadowedTexts__?: {
+		readonly type: _W2;
 	};
 	readonly __slotHints__?: {
 		readonly name: SlotHint<T.Identifier>;
@@ -9843,6 +9995,9 @@ export interface IndexSignatureColon {
 		readonly name: _W1;
 		readonly indexType: _W0;
 	};
+	readonly __shadowedTexts__?: {
+		readonly indexType: _W2;
+	};
 	readonly __slotHints__?: {
 		readonly sign: SlotHint<NonNullable<T.IndexSignatureColon.Config>['sign'], true>;
 		readonly readonly: SlotHint<NonNullable<T.IndexSignatureColon.Config>['readonly'], true>;
@@ -10026,6 +10181,9 @@ export interface ParenthesizedExpressionTyped {
 	readonly __refusedWords__?: {
 		readonly expression: _W1;
 	};
+	readonly __shadowedTexts__?: {
+		readonly type: _W2;
+	};
 	readonly __slotHints__?: {
 		readonly expression: SlotHint<NonNullable<T.ParenthesizedExpressionTyped.Config>['expression']>;
 		readonly type: SlotHint<NonNullable<T.ParenthesizedExpressionTyped.Config>['type'], true>;
@@ -10151,6 +10309,9 @@ export interface CallExpressionCall {
 	readonly __refusedWords__?: {
 		readonly function: _W1;
 	};
+	readonly __shadowedTexts__?: {
+		readonly typeArguments: _W2;
+	};
 	readonly __slotHints__?: {
 		readonly function: SlotHint<NonNullable<T.CallExpressionCall.Config>['function']>;
 		readonly typeArguments: SlotHint<
@@ -10247,6 +10408,9 @@ export interface CallExpressionMember {
 	};
 	readonly __refusedWords__?: {
 		readonly function: _W1;
+	};
+	readonly __shadowedTexts__?: {
+		readonly typeArguments: _W2;
 	};
 	readonly __slotHints__?: {
 		readonly function: SlotHint<NonNullable<T.CallExpressionMember.Config>['function']>;
@@ -10390,6 +10554,9 @@ export interface ClassHeritageExtendsClause {
 	readonly __looseHints__?: {
 		readonly extends_clause: NonEmptyArray<ExtendsClauseSingle>;
 		readonly implements_clause?: NonEmptyArray<Type>;
+	};
+	readonly __shadowedTexts__?: {
+		readonly implementsClause: _W2;
 	};
 	readonly __slotHints__?: {
 		readonly extendsClause: SlotHint<NonNullable<T.ClassHeritageExtendsClause.Config>['extendsClause']>;
@@ -10653,6 +10820,9 @@ export interface VariableDeclaratorPlain {
 		readonly name: _W0;
 		readonly value: _W1;
 	};
+	readonly __shadowedTexts__?: {
+		readonly type: _W2;
+	};
 	readonly __slotHints__?: {
 		readonly name: SlotHint<T.Identifier | T.ObjectPattern | T.ArrayPattern>;
 		readonly type: SlotHint<NonNullable<T.VariableDeclaratorPlain.Config>['type'], true>;
@@ -10682,6 +10852,9 @@ export interface VariableDeclaratorDefinite {
 	};
 	readonly __refusedWords__?: {
 		readonly name: _W0;
+	};
+	readonly __shadowedTexts__?: {
+		readonly type: _W2;
 	};
 	readonly __slotHints__?: {
 		readonly name: SlotHint<T.Identifier>;
@@ -10882,6 +11055,9 @@ export interface SetterParameter {
 	readonly __looseHints__?: {
 		readonly override?: 'override' | 'override';
 		readonly type?: readonly Type[];
+	};
+	readonly __shadowedTexts__?: {
+		readonly type: _W2;
 	};
 	readonly __slotHints__?: {
 		readonly decorators: SlotHint<
@@ -11534,6 +11710,9 @@ export interface PublicFieldDefinitionPlain {
 	readonly __refusedWords__?: {
 		readonly value: _W1;
 	};
+	readonly __shadowedTexts__?: {
+		readonly type: _W2;
+	};
 	readonly __slotHints__?: {
 		readonly decorators: SlotHint<
 			Extract<
@@ -11636,6 +11815,9 @@ export interface PublicFieldDefinitionAccessor {
 	};
 	readonly __refusedWords__?: {
 		readonly value: _W1;
+	};
+	readonly __shadowedTexts__?: {
+		readonly type: _W2;
 	};
 	readonly __slotHints__?: {
 		readonly decorators: SlotHint<
@@ -11773,6 +11955,9 @@ export interface ReceiverParameterDeclaration {
 	};
 	readonly __refusedWords__?: {
 		readonly value: _W1;
+	};
+	readonly __shadowedTexts__?: {
+		readonly type: _W2;
 	};
 	readonly __slotHints__?: {
 		readonly decorators: SlotHint<
@@ -12007,6 +12192,17 @@ type _W1 =
 	| 'while'
 	| 'with';
 type _W2 =
+	| 'any'
+	| 'number'
+	| 'boolean'
+	| 'string'
+	| 'symbol'
+	| 'unique symbol'
+	| 'void'
+	| 'unknown'
+	| 'never'
+	| 'object';
+type _W3 =
 	| 'break'
 	| 'case'
 	| 'catch'
@@ -12041,7 +12237,7 @@ type _W2 =
 	| 'while'
 	| 'with'
 	| 'undefined';
-type _W3 =
+type _W4 =
 	| 'break'
 	| 'case'
 	| 'catch'
@@ -12085,6 +12281,7 @@ type _W3 =
 	| 'unknown'
 	| 'never'
 	| 'object';
+type _W5 = 'unique symbol';
 
 // Leaf node types
 export type Import = TSKindId.Import;
