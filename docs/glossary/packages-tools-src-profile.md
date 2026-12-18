@@ -737,3 +737,23 @@ One version's figure for one class, against its expectation and ceiling.
 ### `packages/tools/src/profile/paired-memory.ts::ArenaMeasurement`
 
 One worker's rows with the source bytes it parsed.
+
+### `packages/tools/src/profile/paired-memory.ts::REBUILT_CEILINGS`
+
+The absolute ceiling, in bytes, on the arena chunk bytes each rebuilt row adds: 1,048,576 for `rebuilt-flat` and 1,572,864 for `rebuilt-nested`. A rebuilt row has no corpus, so unlike a held row's multiple of the source bytes the figure is one amount. Each is the first measurement on a master build with the long-run rule (1,031,132 and 1,568,182 bytes, identical in every worker), rounded up to a whole `CHUNK_ALLOWANCE_BYTES`, and may only come down.
+
+### `packages/tools/src/profile/paired-memory.ts::RebuiltReading`
+
+One version's reading of a rebuilt row on a grammar: the largest arena chunk bytes any of its workers read, the row's ceiling, and whether the reading is over it. An arena worker that read no finite figure leaves `bytes` null and the reading `unread`, which fails the run as an over-ceiling reading does.
+
+### `packages/tools/src/profile/paired-memory.ts::RebuiltMeasurement`
+
+What a rebuilt worker reports for a reading: its kind, grammar, version, the storage it ran in, and its rows.
+
+### `packages/tools/src/profile/paired-memory.ts::rebuiltReadings`
+
+The readings of the rebuilt rows: each version's largest `arenaChunkBytes` per kind and grammar, against `REBUILT_CEILINGS`. A kind with no ceiling, or a worker in object storage (which has no arena), yields none; an arena worker that reported no figure, an empty one or one that is not a finite number yields an `unread` reading, so a missing counter cannot pass as a clean run.
+
+### `packages/tools/src/profile/paired-memory.ts::rebuiltSection`
+
+The summary's table of the rebuilt rows' arena chunk bytes against their ceilings. A reading over its ceiling is named, and fails the run as a held row does.
