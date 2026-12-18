@@ -2655,7 +2655,12 @@ export function resolveExpressionStatement_content(
 }
 
 export function coerceToExpressionStatement<const I extends T.ExpressionStatement.Loose>(
-	input: RefusingInput<I, T.ExpressionStatement.Loose>
+	input: RefusingInput<
+		I,
+		| T.ExpressionStatement.Loose
+		| RefusedWordsAt<T.ExpressionStatement, 'content'>
+		| ShadowedTextsAt<T.ExpressionStatement, 'content'>
+	>
 ): ReturnType<typeof F.buildExpressionStatement>;
 export function coerceToExpressionStatement(
 	input: T.ExpressionStatement.Loose
@@ -6592,10 +6597,18 @@ export function resolveFieldInitializerList_initializers(
 
 export function coerceToFieldInitializerList(): T.EmptyFieldInitializerList;
 export function coerceToFieldInitializerList<const A extends T.FieldInitializerListElements.LooseArgs>(
-	...args: RefusingInput<A, T.FieldInitializerListElements.LooseArgs>
+	...args: RefusingInput<
+		A,
+		T.FieldInitializerListElements.LooseArgs | ShadowedTextsAt<T.FieldInitializerListElements, 'items'>
+	>
 ): ReturnType<typeof F.buildFieldInitializerList>;
 export function coerceToFieldInitializerList<const I extends T.FieldInitializerList.Loose | undefined>(
-	input: RefusingInput<I, T.FieldInitializerList.Loose>
+	input: RefusingInput<
+		I,
+		| T.FieldInitializerList.Loose
+		| RefusedWordsAt<T.FieldInitializerList, 'initializers'>
+		| ShadowedTextsAt<T.FieldInitializerList, 'initializers'>
+	>
 ): ReturnType<typeof F.buildFieldInitializerList>;
 export function coerceToFieldInitializerList(input?: undefined): ReturnType<typeof F.buildFieldInitializerList>;
 export function coerceToFieldInitializerList(...args: unknown[]): ReturnType<typeof F.buildFieldInitializerList> {
@@ -7111,7 +7124,7 @@ export function coerceToConstBlock(input?: T.ConstBlock.Loose): ReturnType<typeo
 
 export function coerceToClosureParameters(): T.EmptyClosureParameters;
 export function coerceToClosureParameters<const A extends T.ClosureParameters.LooseArgs>(
-	...args: RefusingInput<A, T.ClosureParameters.LooseArgs>
+	...args: RefusingInput<A, T.ClosureParameters.LooseArgs | ShadowedTextsAt<T.ClosureParameters, 'parameters'>>
 ): ReturnType<typeof F.buildClosureParameters>;
 export function coerceToClosureParameters(
 	...input: T.ClosureParameters.LooseArgs
@@ -8747,7 +8760,10 @@ export function coerceToArgumentsElements(
 }
 
 export function coerceToFieldInitializerListElements<const A extends T.FieldInitializerListElements.LooseArgs>(
-	...args: RefusingInput<A, T.FieldInitializerListElements.LooseArgs>
+	...args: RefusingInput<
+		A,
+		T.FieldInitializerListElements.LooseArgs | ShadowedTextsAt<T.FieldInitializerListElements, 'items'>
+	>
 ): ReturnType<typeof F.buildFieldInitializerListElements>;
 export function coerceToFieldInitializerListElements(
 	...input: T.FieldInitializerListElements.LooseArgs
@@ -11102,7 +11118,10 @@ export function coerceToBlockCommentRegular(
 
 export function coerceToTokenTreePatternParen(): T.EmptyTokenTreePatternParen;
 export function coerceToTokenTreePatternParen<const A extends T.TokenTreePatternParen.LooseArgs>(
-	...args: RefusingInput<A, T.TokenTreePatternParen.LooseArgs>
+	...args: RefusingInput<
+		A,
+		T.TokenTreePatternParen.LooseArgs | ShadowedTextsAt<T.TokenTreePatternParen, 'tokenPatterns'>
+	>
 ): ReturnType<typeof F.buildTokenTreePatternParen>;
 export function coerceToTokenTreePatternParen(
 	...input: T.TokenTreePatternParen.LooseArgs
@@ -11125,7 +11144,10 @@ export function coerceToTokenTreePatternParen(
 
 export function coerceToTokenTreePatternBracket(): T.EmptyTokenTreePatternBracket;
 export function coerceToTokenTreePatternBracket<const A extends T.TokenTreePatternBracket.LooseArgs>(
-	...args: RefusingInput<A, T.TokenTreePatternBracket.LooseArgs>
+	...args: RefusingInput<
+		A,
+		T.TokenTreePatternBracket.LooseArgs | ShadowedTextsAt<T.TokenTreePatternBracket, 'tokenPatterns'>
+	>
 ): ReturnType<typeof F.buildTokenTreePatternBracket>;
 export function coerceToTokenTreePatternBracket(
 	...input: T.TokenTreePatternBracket.LooseArgs
@@ -11148,7 +11170,10 @@ export function coerceToTokenTreePatternBracket(
 
 export function coerceToTokenTreePatternBrace(): T.EmptyTokenTreePatternBrace;
 export function coerceToTokenTreePatternBrace<const A extends T.TokenTreePatternBrace.LooseArgs>(
-	...args: RefusingInput<A, T.TokenTreePatternBrace.LooseArgs>
+	...args: RefusingInput<
+		A,
+		T.TokenTreePatternBrace.LooseArgs | ShadowedTextsAt<T.TokenTreePatternBrace, 'tokenPatterns'>
+	>
 ): ReturnType<typeof F.buildTokenTreePatternBrace>;
 export function coerceToTokenTreePatternBrace(
 	...input: T.TokenTreePatternBrace.LooseArgs
@@ -11171,7 +11196,7 @@ export function coerceToTokenTreePatternBrace(
 
 export function coerceToTokenTreeParen(): T.EmptyTokenTreeParen;
 export function coerceToTokenTreeParen<const A extends T.TokenTreeParen.LooseArgs>(
-	...args: RefusingInput<A, T.TokenTreeParen.LooseArgs>
+	...args: RefusingInput<A, T.TokenTreeParen.LooseArgs | ShadowedTextsAt<T.TokenTreeParen, 'tokens'>>
 ): ReturnType<typeof F.buildTokenTreeParen>;
 export function coerceToTokenTreeParen(...input: T.TokenTreeParen.LooseArgs): ReturnType<typeof F.buildTokenTreeParen> {
 	currentHandle()?.admit?.(TSKindId.TokenTreeParen, input);
@@ -11194,7 +11219,7 @@ export function coerceToTokenTreeParen(...input: T.TokenTreeParen.LooseArgs): Re
 
 export function coerceToTokenTreeBracket(): T.EmptyTokenTreeBracket;
 export function coerceToTokenTreeBracket<const A extends T.TokenTreeBracket.LooseArgs>(
-	...args: RefusingInput<A, T.TokenTreeBracket.LooseArgs>
+	...args: RefusingInput<A, T.TokenTreeBracket.LooseArgs | ShadowedTextsAt<T.TokenTreeBracket, 'tokens'>>
 ): ReturnType<typeof F.buildTokenTreeBracket>;
 export function coerceToTokenTreeBracket(
 	...input: T.TokenTreeBracket.LooseArgs
@@ -11219,7 +11244,7 @@ export function coerceToTokenTreeBracket(
 
 export function coerceToTokenTreeBrace(): T.EmptyTokenTreeBrace;
 export function coerceToTokenTreeBrace<const A extends T.TokenTreeBrace.LooseArgs>(
-	...args: RefusingInput<A, T.TokenTreeBrace.LooseArgs>
+	...args: RefusingInput<A, T.TokenTreeBrace.LooseArgs | ShadowedTextsAt<T.TokenTreeBrace, 'tokens'>>
 ): ReturnType<typeof F.buildTokenTreeBrace>;
 export function coerceToTokenTreeBrace(...input: T.TokenTreeBrace.LooseArgs): ReturnType<typeof F.buildTokenTreeBrace> {
 	currentHandle()?.admit?.(TSKindId.TokenTreeBrace, input);
@@ -11242,7 +11267,7 @@ export function coerceToTokenTreeBrace(...input: T.TokenTreeBrace.LooseArgs): Re
 
 export function coerceToDelimTokenTreeParen(): T.EmptyDelimTokenTreeParen;
 export function coerceToDelimTokenTreeParen<const A extends T.DelimTokenTreeParen.LooseArgs>(
-	...args: RefusingInput<A, T.DelimTokenTreeParen.LooseArgs>
+	...args: RefusingInput<A, T.DelimTokenTreeParen.LooseArgs | ShadowedTextsAt<T.DelimTokenTreeParen, 'delimTokens'>>
 ): ReturnType<typeof F.buildDelimTokenTreeParen>;
 export function coerceToDelimTokenTreeParen(
 	...input: T.DelimTokenTreeParen.LooseArgs
@@ -11268,7 +11293,7 @@ export function coerceToDelimTokenTreeParen(
 
 export function coerceToDelimTokenTreeBracket(): T.EmptyDelimTokenTreeBracket;
 export function coerceToDelimTokenTreeBracket<const A extends T.DelimTokenTreeBracket.LooseArgs>(
-	...args: RefusingInput<A, T.DelimTokenTreeBracket.LooseArgs>
+	...args: RefusingInput<A, T.DelimTokenTreeBracket.LooseArgs | ShadowedTextsAt<T.DelimTokenTreeBracket, 'delimTokens'>>
 ): ReturnType<typeof F.buildDelimTokenTreeBracket>;
 export function coerceToDelimTokenTreeBracket(
 	...input: T.DelimTokenTreeBracket.LooseArgs
@@ -11294,7 +11319,7 @@ export function coerceToDelimTokenTreeBracket(
 
 export function coerceToDelimTokenTreeBrace(): T.EmptyDelimTokenTreeBrace;
 export function coerceToDelimTokenTreeBrace<const A extends T.DelimTokenTreeBrace.LooseArgs>(
-	...args: RefusingInput<A, T.DelimTokenTreeBrace.LooseArgs>
+	...args: RefusingInput<A, T.DelimTokenTreeBrace.LooseArgs | ShadowedTextsAt<T.DelimTokenTreeBrace, 'delimTokens'>>
 ): ReturnType<typeof F.buildDelimTokenTreeBrace>;
 export function coerceToDelimTokenTreeBrace(
 	...input: T.DelimTokenTreeBrace.LooseArgs

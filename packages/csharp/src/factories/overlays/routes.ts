@@ -1016,7 +1016,12 @@ export interface Routes<Builders extends AnyBuilders> {
 	) => ReturnType<Builders['buildGlobalStatement']>;
 	readonly globalStatement$expression: Seat<
 		ArgsOf<Builders['buildExpressionStatement']>,
-		ReturnType<typeof F.buildGlobalStatement>
+		ReturnType<typeof F.buildGlobalStatement>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.ExpressionStatement, 'expressionStatementExpression'>
 	>;
 	readonly globalStatement$fixed: Seat<
 		ArgsOf<Builders['buildFixedStatement']>,
