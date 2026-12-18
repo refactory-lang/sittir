@@ -1,4 +1,4 @@
-import type { PortableBuildTable } from '@sittir/types';
+import type { PortableBuildTable } from '@sittir/types/portable-build';
 import type { ConstsEmitInput, OptionsEmitInput } from './consts-options.ts';
 import type { ApiEmitInput, BackendEmitInput, RenderEngineEmitInput } from './engine-modules.ts';
 import type { PortableEmitCode, PortableEmitInput } from './portable-build.ts';
