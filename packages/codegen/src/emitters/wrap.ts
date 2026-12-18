@@ -646,7 +646,7 @@ function inlineSetters(node: AuthoredCompound | AssembledList | AssembledAlias<A
 			return {
 				name: method,
 				params: `...v: ${restType}`,
-				body: `${wrapFn}({ ...$edited(data), ${clearedKeys}${f.storageKey}: ${admittedSlot(kindId, method, splicedEnvelopeAdmission(f, `restItems(${asciiJson(method)}, v)`, nodeMap, kindEntries, node.typeName))} }, tree)`
+				body: `${wrapFn}({ ...$edited(data), ${clearedKeys}${f.storageKey}: ${admittedSlot(kindId, method, splicedEnvelopeAdmission(f, 'restItems(v)', nodeMap, kindEntries, node.typeName))} }, tree)`
 			};
 		}
 		const setterValueType = `${storedSlotType(f, node.typeName)}${admitted}${hasBlankArm(f) ? ' | null' : ''}`;

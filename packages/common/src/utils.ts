@@ -34,18 +34,20 @@ type Scoped = <R>(fn: () => R) => R;
 const NO_SAVE_ENGINE = 'node has no engine; write it with engine.write(path, node)';
 
 /**
- * The items a list setter was called with.
+ * The items a list setter or list builder was called with: its arguments, the one array it was called with in their
+ * place, or, given its items key, the items of the one config it was called with.
  *
- * @param slot - The setter's name, for the message.
- * @param items - The setter's rest arguments.
- * @returns `items`, unchanged.
- * @throws When the setter was called with one array in place of its items.
+ * @param items - The call's rest arguments, after any leading options.
+ * @param key - The items key of the list kind's config, for a builder that takes its config.
+ * @returns The item list.
  */
-export function restItems<A extends readonly unknown[]>(slot: string, items: A): A {
-	if (items.length === 1 && Array.isArray(items[0])) {
-		throw new TypeError(`${slot} takes its items as arguments, not one array: call ${slot}(...items)`);
-	}
-	return items;
+export function restItems<A extends readonly unknown[]>(items: A, key?: string): A {
+	if (items.length !== 1) return items;
+	const head: unknown = items[0];
+	if (Array.isArray(head)) return head as unknown as A;
+	if (key === undefined || typeof head !== 'object' || head === null || isNodeValue(head) || !(key in head)) return items;
+	const value = (head as Record<string, unknown>)[key];
+	return (Array.isArray(value) ? value : [value]) as unknown as A;
 }
 
 export function queryOf(handle: EngineHandle, node: object): object {
@@ -712,8 +714,7 @@ export function toElement(item: unknown, element: ElementConfig): unknown {
 
 const convertElements = (args: readonly unknown[], element: ElementConfig | undefined): readonly unknown[] => {
 	if (element === undefined) return args;
-	const convert = (item: unknown): unknown => toElement(item, element);
-	return args.length === 1 && Array.isArray(args[0]) ? [args[0].map(convert)] : args.map(convert);
+	return args.map((item) => toElement(item, element));
 };
 
 /**
@@ -734,25 +735,24 @@ function listSlotValue(args: readonly unknown[], spec: Omit<ListSlotSpec, 'slot'
 	const make = spec.make as (...args: unknown[]) => unknown;
 	if (args.length === 0) return make();
 	const whole = args.length === 1 && (args[0] === undefined || (args[0] as { $type?: unknown } | null)?.$type === spec.kind || spec.forms?.includes((args[0] as { $type?: number } | null)?.$type as number) === true);
-	return whole ? args[0] : make(...convertElements(args, spec.element));
+	return whole ? args[0] : make(...convertElements(restItems(args), spec.element));
 }
 
 interface ElementsSeatSpec extends ElementConfig {
 	readonly slot: string;
 }
 
-/** An elements slot's `$with` setter: its elements as rest arguments, each element group built into its element. */
+/** An elements slot's `$with` setter: its elements, or one array of them, each element group built into its element. */
 export function elementsWith(
 	args: readonly unknown[],
 	spec: ElementsSeatSpec,
 	set: (...args: never[]) => unknown
 ): unknown {
-	if (args.some(Array.isArray)) {
-		throw new TypeError(
-			`$with.${spec.slot} takes its elements as rest arguments, $with.${spec.slot}(a, b), not an array; spread it: $with.${spec.slot}(...items)`
-		);
+	const items = restItems(args);
+	if (items.some(Array.isArray)) {
+		throw new TypeError(`$with.${spec.slot} takes its elements, $with.${spec.slot}(a, b), or one array of them, $with.${spec.slot}([a, b]); an element is never an array`);
 	}
-	return (set as (...args: unknown[]) => unknown)(...convertElements(args, spec));
+	return (set as (...args: unknown[]) => unknown)(...convertElements(items, spec));
 }
 
 interface GroupSeatKey {

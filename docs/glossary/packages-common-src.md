@@ -585,7 +585,7 @@ The byte offset of the string index `index`, the inverse of `indexAt`, by the sa
 
 ### `packages/common/src/utils.ts::restItems`
 
-The guard every generated list setter passes its rest arguments through. A list setter takes its items as arguments; one array in their place is the call shape of an older surface and of most other APIs, so it is the mistake worth a message of its own. The check is `length === 1` and the single argument being an array, which no list element is: elements are nodes, kind ids or text.
+The items a list builder, coercer or setter was called with. Its arguments are the items, unless there is exactly one and it is an array, in which case that array is the item list. Given the list's items key, exactly one config object holding that key gives its items (the value itself when it is not an array). A node is never read as the array: nodes, list nodes included, are not arrays in either storage. Every call costs a `length === 1` check; only a single argument also pays `Array.isArray`, plus an object check when there is a key. A setter runs it and the builder it calls runs it again on the items, which are then no longer a lone array unless the list's one item is itself an array, which no list item is.
 
 ### `packages/common/src/engine-scope.ts::renderText`
 
@@ -666,7 +666,7 @@ A list slot's `$with` setter. With no arguments it clears an optional slot or bu
 
 ### `packages/common/src/utils.ts::elementsWith`
 
-An elements slot's `$with` setter. Its elements are rest arguments, so one array is refused and told to spread; each element is built as `toElement` builds it (a config group into its element, and bare content into the wrapper a list's items are) before the slot is set.
+An elements slot's `$with` setter. Its elements are its arguments, or the one array in their place (`restItems`). An array among the elements is refused with a message naming both forms, since no element is an array. Each element is built as `toElement` builds it (a config group into its element, and bare content into the wrapper a list's items are) before the slot is set.
 
 ### `packages/common/src/utils.ts::seatWith`
 

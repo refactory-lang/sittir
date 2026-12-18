@@ -6,7 +6,9 @@ import { TSKindId } from '../kinds.js';
 import type {
 	Admit,
 	LeafLiteral,
+	ListItems,
 	ListOptions,
+	NonEmptyArgs,
 	NonEmptyArray,
 	NumericConfig,
 	NumericLiteral,
@@ -240,7 +242,7 @@ function buildSourceFile$with(node: Held, setter: string, args: readonly unknown
 								args,
 								{ slot: 'elements', keys: ['topLevelDeclaration', 'terminator'], make: buildSourceFileArm2 },
 								(...values: Admit<(T.SourceFileArm1 | T.SourceFileArm2)[]>) =>
-									buildSourceFile({ ...config, elements: restItems('elements', values) })
+									buildSourceFile({ ...config, elements: restItems(values) })
 							)
 					)
 				)
@@ -665,7 +667,7 @@ function buildConstSpec$with(node: Held, setter: string, args: readonly unknown[
 	switch (setter) {
 		case 'names':
 			return applySetter(args, (...values: Admit<NonEmptyArray<T.Identifier>>) =>
-				rebuilt(node, handle, () => buildConstSpec({ ...config, names: restItems('names', values) }))
+				rebuilt(node, handle, () => buildConstSpec({ ...config, names: restItems(values) }))
 			);
 		case 'constSpecGroup':
 			return applySetter(args, (value?: Admit<T.ConstSpecGroup>) =>
@@ -826,7 +828,7 @@ function buildVarSpec$with(node: Held, setter: string, args: readonly unknown[])
 	switch (setter) {
 		case 'names':
 			return applySetter(args, (...values: Admit<NonEmptyArray<T.Identifier>>) =>
-				rebuilt(node, handle, () => buildVarSpec({ ...config, names: restItems('names', values) }))
+				rebuilt(node, handle, () => buildVarSpec({ ...config, names: restItems(values) }))
 			);
 		case 'content':
 			return applySetter(args, (value: Admit<T.VarSpecArm | T.ExpressionList>) =>
@@ -851,13 +853,18 @@ export function objectVarSpec$with$content(this: WithMembers, ...args: unknown[]
 export function buildVarSpecList<A extends Admit<T.VarSpec>[]>(
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildVarSpecList>;
+export function buildVarSpecList<V extends ListItems<Admit<T.VarSpec>[]>>(
+	elements: V & RefuseUndeclared<V>
+): ReturnType<typeof _buildVarSpecList>;
 export function buildVarSpecList<A extends Admit<T.VarSpec>[]>(
 	options: ListOptions<{ separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null }>,
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildVarSpecList>;
-export function buildVarSpecList(
-	...args: ({ separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null } | Admit<T.VarSpec>)[]
-) {
+export function buildVarSpecList<V extends ListItems<Admit<T.VarSpec>[]>>(
+	options: ListOptions<{ separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null }>,
+	elements: V & RefuseUndeclared<V>
+): ReturnType<typeof _buildVarSpecList>;
+export function buildVarSpecList(...args: unknown[]) {
 	const _optsFirst =
 		typeof args[0] === 'object' &&
 		args[0] !== null &&
@@ -867,7 +874,8 @@ export function buildVarSpecList(
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null;
 	};
-	const elements = (_optsFirst ? args.slice(1) : args) as unknown as Admit<T.VarSpec>[];
+	const given = (_optsFirst ? args.slice(1) : args) as unknown as readonly unknown[];
+	const elements = restItems(given) as unknown as Admit<T.VarSpec>[];
 	return _buildVarSpecList(elements, options);
 }
 function _buildVarSpecList(
@@ -949,7 +957,7 @@ function buildVarSpecList$with(node: Held, setter: string, args: readonly unknow
 	switch (setter) {
 		case 'varSpecs':
 			return applySetter(args, (...vs: Admit<T.VarSpec>[]) =>
-				rebuilt(node, handle, () => buildVarSpecList(options, ...vs))
+				rebuilt(node, handle, () => buildVarSpecList(options, ...restItems(vs)))
 			);
 		case 'separator':
 			return applySetter(args, (v: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null) =>
@@ -1393,12 +1401,19 @@ export function objectMethodDeclaration$with$body(this: WithMembers, ...args: un
 export function buildTypeParameterList<V extends Admit<T.TypeParameterDeclarations>>(
 	value: V & RefuseUndeclared<V>
 ): ReturnType<typeof _buildTypeParameterList>;
-export function buildTypeParameterList<A extends NonEmptyArray<Admit<T.TypeParameterDeclaration>>>(
+export function buildTypeParameterList<A extends NonEmptyArgs<Admit<T.TypeParameterDeclaration>>>(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildTypeParameterList>;
-export function buildTypeParameterList<A extends NonEmptyArray<Admit<T.TypeParameterDeclaration>>>(
+export function buildTypeParameterList<A extends NonEmptyArgs<Admit<T.TypeParameterDeclaration>>>(
 	...elements: A & RefuseUndeclared<A>
+): ReturnType<typeof _buildTypeParameterList>;
+export function buildTypeParameterList<V extends ListItems<NonEmptyArgs<Admit<T.TypeParameterDeclaration>>>>(
+	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
+	elements: V & RefuseUndeclared<V>
+): ReturnType<typeof _buildTypeParameterList>;
+export function buildTypeParameterList<V extends ListItems<NonEmptyArgs<Admit<T.TypeParameterDeclaration>>>>(
+	elements: V & RefuseUndeclared<V>
 ): ReturnType<typeof _buildTypeParameterList>;
 export function buildTypeParameterList(...args: unknown[]) {
 	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
@@ -1600,7 +1615,7 @@ function buildTypeParameterDeclaration$with(node: Held, setter: string, args: re
 	switch (setter) {
 		case 'names':
 			return applySetter(args, (...values: Admit<NonEmptyArray<T.Identifier>>) =>
-				rebuilt(node, handle, () => buildTypeParameterDeclaration({ ...config, names: restItems('names', values) }))
+				rebuilt(node, handle, () => buildTypeParameterDeclaration({ ...config, names: restItems(values) }))
 			);
 		case 'bounds':
 			return hoistedWith(
@@ -1613,8 +1628,15 @@ function buildTypeParameterDeclaration$with(node: Held, setter: string, args: re
 				handle,
 				args,
 				(args) =>
-					applySetter(args, (value: Admit<NonNullable<T.TypeParameterDeclaration.Config>['bounds']>) =>
-						rebuilt(node, handle, () => buildTypeParameterDeclaration({ ...config, bounds: value }))
+					applySetter(args, (...args: unknown[]) =>
+						rebuilt(node, handle, () =>
+							listSlotWith(
+								args,
+								{ kind: TSKindId.TypeConstraint as const, optional: false, make: buildTypeConstraint },
+								(value: Admit<NonNullable<T.TypeParameterDeclaration.Config>['bounds']>) =>
+									buildTypeParameterDeclaration({ ...config, bounds: value })
+							)
+						)
 					),
 				undefined,
 				(args: readonly never[]) => [
@@ -1645,14 +1667,23 @@ export function buildParameterList<V extends Admit<T.ParameterListElements>>(
 	...value: [value?: V] & RefuseUndeclared<V>
 ): ReturnType<typeof _buildParameterList>;
 export function buildParameterList<
-	A extends NonEmptyArray<Admit<T.ParameterDeclaration | T.VariadicParameterDeclaration>>
+	A extends NonEmptyArgs<Admit<T.ParameterDeclaration | T.VariadicParameterDeclaration>>
 >(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildParameterList>;
 export function buildParameterList<
-	A extends NonEmptyArray<Admit<T.ParameterDeclaration | T.VariadicParameterDeclaration>>
+	A extends NonEmptyArgs<Admit<T.ParameterDeclaration | T.VariadicParameterDeclaration>>
 >(...elements: A & RefuseUndeclared<A>): ReturnType<typeof _buildParameterList>;
+export function buildParameterList<
+	V extends ListItems<NonEmptyArgs<Admit<T.ParameterDeclaration | T.VariadicParameterDeclaration>>>
+>(
+	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
+	elements: V & RefuseUndeclared<V>
+): ReturnType<typeof _buildParameterList>;
+export function buildParameterList<
+	V extends ListItems<NonEmptyArgs<Admit<T.ParameterDeclaration | T.VariadicParameterDeclaration>>>
+>(elements: V & RefuseUndeclared<V>): ReturnType<typeof _buildParameterList>;
 export function buildParameterList(...args: unknown[]) {
 	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
 		return _buildParameterList(args[0] as Parameters<typeof _buildParameterList>[0]);
@@ -1832,7 +1863,7 @@ function buildParameterDeclaration$with(node: Held, setter: string, args: readon
 	switch (setter) {
 		case 'names':
 			return applySetter(args, (...values: Admit<T.Identifier[]>) =>
-				rebuilt(node, handle, () => buildParameterDeclaration({ ...config, names: restItems('names', values) }))
+				rebuilt(node, handle, () => buildParameterDeclaration({ ...config, names: restItems(values) }))
 			);
 		case 'type':
 			return applySetter(args, (value: Admit<T.Type>) =>
@@ -2233,10 +2264,14 @@ export function objectTypeSpec$with$type(this: WithMembers, ...args: unknown[]):
 	return callSetter(this, 'type', args);
 }
 
-export function buildExpressionList<A extends NonEmptyArray<Admit<T.Expression>>>(
+export function buildExpressionList<A extends NonEmptyArgs<Admit<T.Expression>>>(
 	...children: A & RefuseUndeclared<A, RefusedWordsAt<T.ExpressionList, 'expressions'>>
 ): T.ExpressionList.Bound;
-export function buildExpressionList(...children: NonEmptyArray<Admit<T.Expression>>): T.ExpressionList.Bound {
+export function buildExpressionList<V extends ListItems<NonEmptyArgs<Admit<T.Expression>>>>(
+	children: V & RefuseUndeclared<V, RefusedWordsAt<T.ExpressionList, 'expressions'>>
+): T.ExpressionList.Bound;
+export function buildExpressionList(...args: unknown[]): T.ExpressionList.Bound {
+	const children = restItems(args) as unknown as NonEmptyArgs<Admit<T.Expression>>;
 	currentHandle()?.admit?.(TSKindId.ExpressionList, children);
 	const _expression = rejectBareText(children, 'ExpressionList.expressions', 'a built Expression');
 	const handle = currentHandle();
@@ -2267,8 +2302,8 @@ function buildExpressionList$with(node: Held, setter: string, args: readonly unk
 	const handle = node[HANDLE];
 	switch (setter) {
 		case 'expressions':
-			return applySetter(args, (...vs: NonEmptyArray<Admit<T.Expression>>) =>
-				rebuilt(node, handle, () => buildExpressionList(...restItems('expressions', vs)))
+			return applySetter(args, (...vs: NonEmptyArgs<Admit<T.Expression>>) =>
+				rebuilt(node, handle, () => buildExpressionList(...restItems(vs)))
 			);
 	}
 	throw new Error(`expression_list has no $with.${setter}`);
@@ -2426,12 +2461,19 @@ export function objectGenericType$with$typeArguments(this: WithMembers, ...args:
 export function buildTypeArguments<V extends Admit<T.TypeElems>>(
 	value: V & RefuseUndeclared<V>
 ): ReturnType<typeof _buildTypeArguments>;
-export function buildTypeArguments<A extends NonEmptyArray<Admit<T.TypeElem>>>(
+export function buildTypeArguments<A extends NonEmptyArgs<Admit<T.TypeElem>>>(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildTypeArguments>;
-export function buildTypeArguments<A extends NonEmptyArray<Admit<T.TypeElem>>>(
+export function buildTypeArguments<A extends NonEmptyArgs<Admit<T.TypeElem>>>(
 	...elements: A & RefuseUndeclared<A>
+): ReturnType<typeof _buildTypeArguments>;
+export function buildTypeArguments<V extends ListItems<NonEmptyArgs<Admit<T.TypeElem>>>>(
+	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
+	elements: V & RefuseUndeclared<V>
+): ReturnType<typeof _buildTypeArguments>;
+export function buildTypeArguments<V extends ListItems<NonEmptyArgs<Admit<T.TypeElem>>>>(
+	elements: V & RefuseUndeclared<V>
 ): ReturnType<typeof _buildTypeArguments>;
 export function buildTypeArguments(...args: unknown[]) {
 	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
@@ -3104,9 +3146,9 @@ function buildFieldDeclaration$with(node: Held, setter: string, args: readonly u
 		case 'names':
 			return applySetter(args, (...values: Admit<NonEmptyArray<T.Identifier>>) =>
 				rebuilt(node, handle, () =>
-					restItems('names', values) === undefined
-						? buildFieldDeclaration({ ...config, names: restItems('names', values) })
-						: buildFieldDeclaration({ ...config, fieldDeclarationArm: undefined, names: restItems('names', values) })
+					restItems(values) === undefined
+						? buildFieldDeclaration({ ...config, names: restItems(values) })
+						: buildFieldDeclaration({ ...config, fieldDeclarationArm: undefined, names: restItems(values) })
 				)
 			);
 		case 'type':
@@ -3412,10 +3454,14 @@ export function objectMethodElem$with$returnType(this: WithMembers, ...args: unk
 	return callSetter(this, 'returnType', args);
 }
 
-export function buildTypeElem<A extends NonEmptyArray<Admit<T.Type>>>(
+export function buildTypeElem<A extends NonEmptyArgs<Admit<T.Type>>>(
 	...children: A & RefuseUndeclared<A, RefusedWordsAt<T.TypeElem, 'types'>>
 ): T.TypeElem.Bound;
-export function buildTypeElem(...children: NonEmptyArray<Admit<T.Type>>): T.TypeElem.Bound {
+export function buildTypeElem<V extends ListItems<NonEmptyArgs<Admit<T.Type>>>>(
+	children: V & RefuseUndeclared<V, RefusedWordsAt<T.TypeElem, 'types'>>
+): T.TypeElem.Bound;
+export function buildTypeElem(...args: unknown[]): T.TypeElem.Bound {
+	const children = restItems(args) as unknown as NonEmptyArgs<Admit<T.Type>>;
 	currentHandle()?.admit?.(TSKindId.TypeElem, children);
 	const _type = rejectBareText(children, 'TypeElem.types', 'a built Type');
 	const handle = currentHandle();
@@ -3446,8 +3492,8 @@ function buildTypeElem$with(node: Held, setter: string, args: readonly unknown[]
 	const handle = node[HANDLE];
 	switch (setter) {
 		case 'types':
-			return applySetter(args, (...vs: NonEmptyArray<Admit<T.Type>>) =>
-				rebuilt(node, handle, () => buildTypeElem(...restItems('types', vs)))
+			return applySetter(args, (...vs: NonEmptyArgs<Admit<T.Type>>) =>
+				rebuilt(node, handle, () => buildTypeElem(...restItems(vs)))
 			);
 	}
 	throw new Error(`type_elem has no $with.${setter}`);
@@ -4119,8 +4165,15 @@ function buildAssignmentStatement$with(node: Held, setter: string, args: readonl
 				handle,
 				args,
 				(args) =>
-					applySetter(args, (value: Admit<NonNullable<T.AssignmentStatement.Config>['left']>) =>
-						rebuilt(node, handle, () => buildAssignmentStatement({ ...config, left: value }))
+					applySetter(args, (...args: unknown[]) =>
+						rebuilt(node, handle, () =>
+							listSlotWith(
+								args,
+								{ kind: TSKindId.ExpressionList as const, optional: false, make: buildExpressionList },
+								(value: Admit<NonNullable<T.AssignmentStatement.Config>['left']>) =>
+									buildAssignmentStatement({ ...config, left: value })
+							)
+						)
 					),
 				undefined,
 				(args: readonly never[]) => [
@@ -4144,8 +4197,15 @@ function buildAssignmentStatement$with(node: Held, setter: string, args: readonl
 				handle,
 				args,
 				(args) =>
-					applySetter(args, (value: Admit<NonNullable<T.AssignmentStatement.Config>['right']>) =>
-						rebuilt(node, handle, () => buildAssignmentStatement({ ...config, right: value }))
+					applySetter(args, (...args: unknown[]) =>
+						rebuilt(node, handle, () =>
+							listSlotWith(
+								args,
+								{ kind: TSKindId.ExpressionList as const, optional: false, make: buildExpressionList },
+								(value: Admit<NonNullable<T.AssignmentStatement.Config>['right']>) =>
+									buildAssignmentStatement({ ...config, right: value })
+							)
+						)
 					),
 				undefined,
 				(args: readonly never[]) => [
@@ -4242,8 +4302,15 @@ function buildShortVarDeclaration$with(node: Held, setter: string, args: readonl
 				handle,
 				args,
 				(args) =>
-					applySetter(args, (value: Admit<NonNullable<T.ShortVarDeclaration.Config>['left']>) =>
-						rebuilt(node, handle, () => buildShortVarDeclaration({ ...config, left: value }))
+					applySetter(args, (...args: unknown[]) =>
+						rebuilt(node, handle, () =>
+							listSlotWith(
+								args,
+								{ kind: TSKindId.ExpressionList as const, optional: false, make: buildExpressionList },
+								(value: Admit<NonNullable<T.ShortVarDeclaration.Config>['left']>) =>
+									buildShortVarDeclaration({ ...config, left: value })
+							)
+						)
 					),
 				undefined,
 				(args: readonly never[]) => [
@@ -4263,8 +4330,15 @@ function buildShortVarDeclaration$with(node: Held, setter: string, args: readonl
 				handle,
 				args,
 				(args) =>
-					applySetter(args, (value: Admit<NonNullable<T.ShortVarDeclaration.Config>['right']>) =>
-						rebuilt(node, handle, () => buildShortVarDeclaration({ ...config, right: value }))
+					applySetter(args, (...args: unknown[]) =>
+						rebuilt(node, handle, () =>
+							listSlotWith(
+								args,
+								{ kind: TSKindId.ExpressionList as const, optional: false, make: buildExpressionList },
+								(value: Admit<NonNullable<T.ShortVarDeclaration.Config>['right']>) =>
+									buildShortVarDeclaration({ ...config, right: value })
+							)
+						)
 					),
 				undefined,
 				(args: readonly never[]) => [
@@ -4547,8 +4621,11 @@ export function objectGotoStatement$with$identifier(this: WithMembers, ...args: 
 export function buildReturnStatement<V extends Admit<T.ExpressionList>>(
 	...value: [value?: V] & RefuseUndeclared<V>
 ): ReturnType<typeof _buildReturnStatement>;
-export function buildReturnStatement<A extends NonEmptyArray<Admit<T.Expression>>>(
+export function buildReturnStatement<A extends NonEmptyArgs<Admit<T.Expression>>>(
 	...children: A & RefuseUndeclared<A, RefusedWordsAt<T.ExpressionList, 'expressions'>>
+): ReturnType<typeof _buildReturnStatement>;
+export function buildReturnStatement<V extends ListItems<NonEmptyArgs<Admit<T.Expression>>>>(
+	children: V & RefuseUndeclared<V, RefusedWordsAt<T.ExpressionList, 'expressions'>>
 ): ReturnType<typeof _buildReturnStatement>;
 export function buildReturnStatement(...args: unknown[]) {
 	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
@@ -4616,8 +4693,14 @@ function buildReturnStatement$with(node: Held, setter: string, args: readonly un
 				handle,
 				args,
 				(args) =>
-					applySetter(args, (value?: Admit<NonNullable<T.ExpressionList>>) =>
-						rebuilt(node, handle, () => _buildReturnStatement(value))
+					applySetter(args, (...args: unknown[]) =>
+						rebuilt(node, handle, () =>
+							listSlotWith(
+								args,
+								{ kind: TSKindId.ExpressionList as const, optional: true, make: buildExpressionList },
+								(value?: Admit<NonNullable<T.ExpressionList>>) => _buildReturnStatement(value)
+							)
+						)
 					),
 				undefined,
 				(args: readonly never[]) => [
@@ -5190,9 +5273,7 @@ function buildExpressionSwitchStatement$with(node: Held, setter: string, args: r
 			);
 		case 'elements':
 			return applySetter(args, (...values: Admit<(T.ExpressionCase | T.DefaultCase)[]>) =>
-				rebuilt(node, handle, () =>
-					buildExpressionSwitchStatement({ ...config, elements: restItems('elements', values) })
-				)
+				rebuilt(node, handle, () => buildExpressionSwitchStatement({ ...config, elements: restItems(values) }))
 			);
 	}
 	throw new Error(`expression_switch_statement has no $with.${setter}`);
@@ -5280,8 +5361,15 @@ function buildExpressionCase$with(node: Held, setter: string, args: readonly unk
 				handle,
 				args,
 				(args) =>
-					applySetter(args, (value: Admit<NonNullable<T.ExpressionCase.Config>['value']>) =>
-						rebuilt(node, handle, () => buildExpressionCase({ ...config, value: value }))
+					applySetter(args, (...args: unknown[]) =>
+						rebuilt(node, handle, () =>
+							listSlotWith(
+								args,
+								{ kind: TSKindId.ExpressionList as const, optional: false, make: buildExpressionList },
+								(value: Admit<NonNullable<T.ExpressionCase.Config>['value']>) =>
+									buildExpressionCase({ ...config, value: value })
+							)
+						)
 					),
 				undefined,
 				(args: readonly never[]) => [
@@ -5503,8 +5591,15 @@ function buildTypeSwitchStatement$with(node: Held, setter: string, args: readonl
 				handle,
 				args,
 				(args) =>
-					applySetter(args, (value?: Admit<NonNullable<T.TypeSwitchStatement.Config>['alias']>) =>
-						rebuilt(node, handle, () => buildTypeSwitchStatement({ ...config, alias: value }))
+					applySetter(args, (...args: unknown[]) =>
+						rebuilt(node, handle, () =>
+							listSlotWith(
+								args,
+								{ kind: TSKindId.ExpressionList as const, optional: true, make: buildExpressionList },
+								(value?: Admit<NonNullable<T.TypeSwitchStatement.Config>['alias']>) =>
+									buildTypeSwitchStatement({ ...config, alias: value })
+							)
+						)
 					),
 				undefined,
 				(args: readonly never[]) => [
@@ -5521,7 +5616,7 @@ function buildTypeSwitchStatement$with(node: Held, setter: string, args: readonl
 			);
 		case 'elements':
 			return applySetter(args, (...values: Admit<(T.TypeCase | T.DefaultCase)[]>) =>
-				rebuilt(node, handle, () => buildTypeSwitchStatement({ ...config, elements: restItems('elements', values) }))
+				rebuilt(node, handle, () => buildTypeSwitchStatement({ ...config, elements: restItems(values) }))
 			);
 	}
 	throw new Error(`type_switch_statement has no $with.${setter}`);
@@ -5599,7 +5694,7 @@ function buildTypeCase$with(node: Held, setter: string, args: readonly unknown[]
 	switch (setter) {
 		case 'types':
 			return applySetter(args, (...values: Admit<NonEmptyArray<T.Type>>) =>
-				rebuilt(node, handle, () => buildTypeCase({ ...config, types: restItems('types', values) }))
+				rebuilt(node, handle, () => buildTypeCase({ ...config, types: restItems(values) }))
 			);
 		case 'statementList':
 			return hoistedWith(
@@ -5641,9 +5736,11 @@ export function buildSelectStatement(): T.EmptySelectStatement;
 export function buildSelectStatement<A extends Admit<(T.CommunicationCase | T.DefaultCase)[]>>(
 	...children: A & RefuseUndeclared<A>
 ): T.SelectStatement.Bound;
-export function buildSelectStatement(
-	...children: Admit<(T.CommunicationCase | T.DefaultCase)[]>
-): T.SelectStatement.Bound {
+export function buildSelectStatement<V extends ListItems<Admit<(T.CommunicationCase | T.DefaultCase)[]>>>(
+	children: V & RefuseUndeclared<V>
+): T.SelectStatement.Bound;
+export function buildSelectStatement(...args: unknown[]): T.SelectStatement.Bound {
+	const children = restItems(args) as unknown as Admit<(T.CommunicationCase | T.DefaultCase)[]>;
 	currentHandle()?.admit?.(TSKindId.SelectStatement, children);
 	const _elements = rejectBareText(children, 'SelectStatement.elements', 'a built CommunicationCase / DefaultCase');
 	const handle = currentHandle();
@@ -5675,7 +5772,7 @@ function buildSelectStatement$with(node: Held, setter: string, args: readonly un
 	switch (setter) {
 		case 'elements':
 			return applySetter(args, (...vs: Admit<T.CommunicationCase | T.DefaultCase>[]) =>
-				rebuilt(node, handle, () => buildSelectStatement(...restItems('elements', vs)))
+				rebuilt(node, handle, () => buildSelectStatement(...restItems(vs)))
 			);
 	}
 	throw new Error(`select_statement has no $with.${setter}`);
@@ -6068,12 +6165,19 @@ export function buildArgumentList(): T.EmptyArgumentList;
 export function buildArgumentList<V extends Admit<T.ArgumentListElements>>(
 	...value: [value?: V] & RefuseUndeclared<V>
 ): ReturnType<typeof _buildArgumentList>;
-export function buildArgumentList<A extends NonEmptyArray<Admit<T.Expression | T.VariadicArgument>>>(
+export function buildArgumentList<A extends NonEmptyArgs<Admit<T.Expression | T.VariadicArgument>>>(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	...elements: A & RefuseUndeclared<A, RefusedWordsAt<T.ArgumentListElements, 'items'>>
 ): ReturnType<typeof _buildArgumentList>;
-export function buildArgumentList<A extends NonEmptyArray<Admit<T.Expression | T.VariadicArgument>>>(
+export function buildArgumentList<A extends NonEmptyArgs<Admit<T.Expression | T.VariadicArgument>>>(
 	...elements: A & RefuseUndeclared<A, RefusedWordsAt<T.ArgumentListElements, 'items'>>
+): ReturnType<typeof _buildArgumentList>;
+export function buildArgumentList<V extends ListItems<NonEmptyArgs<Admit<T.Expression | T.VariadicArgument>>>>(
+	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
+	elements: V & RefuseUndeclared<V, RefusedWordsAt<T.ArgumentListElements, 'items'>>
+): ReturnType<typeof _buildArgumentList>;
+export function buildArgumentList<V extends ListItems<NonEmptyArgs<Admit<T.Expression | T.VariadicArgument>>>>(
+	elements: V & RefuseUndeclared<V, RefusedWordsAt<T.ArgumentListElements, 'items'>>
 ): ReturnType<typeof _buildArgumentList>;
 export function buildArgumentList(...args: unknown[]) {
 	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
@@ -6848,12 +6952,19 @@ export function buildLiteralValue(): T.EmptyLiteralValue;
 export function buildLiteralValue<V extends Admit<T.LiteralValueElements>>(
 	...value: [value?: V] & RefuseUndeclared<V>
 ): ReturnType<typeof _buildLiteralValue>;
-export function buildLiteralValue<A extends NonEmptyArray<Admit<T.LiteralElement | T.KeyedElement>>>(
+export function buildLiteralValue<A extends NonEmptyArgs<Admit<T.LiteralElement | T.KeyedElement>>>(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildLiteralValue>;
-export function buildLiteralValue<A extends NonEmptyArray<Admit<T.LiteralElement | T.KeyedElement>>>(
+export function buildLiteralValue<A extends NonEmptyArgs<Admit<T.LiteralElement | T.KeyedElement>>>(
 	...elements: A & RefuseUndeclared<A>
+): ReturnType<typeof _buildLiteralValue>;
+export function buildLiteralValue<V extends ListItems<NonEmptyArgs<Admit<T.LiteralElement | T.KeyedElement>>>>(
+	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
+	elements: V & RefuseUndeclared<V>
+): ReturnType<typeof _buildLiteralValue>;
+export function buildLiteralValue<V extends ListItems<NonEmptyArgs<Admit<T.LiteralElement | T.KeyedElement>>>>(
+	elements: V & RefuseUndeclared<V>
 ): ReturnType<typeof _buildLiteralValue>;
 export function buildLiteralValue(...args: unknown[]) {
 	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
@@ -7623,9 +7734,11 @@ export function objectRawStringLiteral$with$rawStringLiteralContent(this: WithMe
 export function buildInterpretedStringLiteral<
 	A extends Admit<(T.InterpretedStringLiteralContent | T.EscapeSequence)[]>
 >(...children: A & RefuseUndeclared<A>): T.InterpretedStringLiteral.Bound;
-export function buildInterpretedStringLiteral(
-	...children: Admit<(T.InterpretedStringLiteralContent | T.EscapeSequence)[]>
-): T.InterpretedStringLiteral.Bound {
+export function buildInterpretedStringLiteral<
+	V extends ListItems<Admit<(T.InterpretedStringLiteralContent | T.EscapeSequence)[]>>
+>(children: V & RefuseUndeclared<V>): T.InterpretedStringLiteral.Bound;
+export function buildInterpretedStringLiteral(...args: unknown[]): T.InterpretedStringLiteral.Bound {
+	const children = restItems(args) as unknown as Admit<(T.InterpretedStringLiteralContent | T.EscapeSequence)[]>;
 	currentHandle()?.admit?.(TSKindId.InterpretedStringLiteral, children);
 	const _elements = rejectBareText(
 		children,
@@ -7661,7 +7774,7 @@ function buildInterpretedStringLiteral$with(node: Held, setter: string, args: re
 	switch (setter) {
 		case 'elements':
 			return applySetter(args, (...vs: Admit<T.InterpretedStringLiteralContent | T.EscapeSequence>[]) =>
-				rebuilt(node, handle, () => buildInterpretedStringLiteral(...restItems('elements', vs)))
+				rebuilt(node, handle, () => buildInterpretedStringLiteral(...restItems(vs)))
 			);
 	}
 	throw new Error(`interpreted_string_literal has no $with.${setter}`);
@@ -9486,20 +9599,24 @@ const buildImportSpecs$wrapper = {
 	decorations: [{ accessor: 'name', storage: '_name', many: false }]
 };
 export function buildImportSpecs<
-	A extends NonEmptyArray<Admit<T.ImportSpec | T.RawStringLiteral | T.InterpretedStringLiteral>>
+	A extends NonEmptyArgs<Admit<T.ImportSpec | T.RawStringLiteral | T.InterpretedStringLiteral>>
 >(...elements: A & RefuseUndeclared<A>): ReturnType<typeof _buildImportSpecs>;
 export function buildImportSpecs<
-	A extends NonEmptyArray<Admit<T.ImportSpec | T.RawStringLiteral | T.InterpretedStringLiteral>>
+	V extends ListItems<NonEmptyArgs<Admit<T.ImportSpec | T.RawStringLiteral | T.InterpretedStringLiteral>>>
+>(elements: V & RefuseUndeclared<V>): ReturnType<typeof _buildImportSpecs>;
+export function buildImportSpecs<
+	A extends NonEmptyArgs<Admit<T.ImportSpec | T.RawStringLiteral | T.InterpretedStringLiteral>>
 >(
 	options: ListOptions<{ separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null }>,
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildImportSpecs>;
-export function buildImportSpecs(
-	...args: (
-		| { separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null }
-		| Admit<T.ImportSpec | T.RawStringLiteral | T.InterpretedStringLiteral>
-	)[]
-) {
+export function buildImportSpecs<
+	V extends ListItems<NonEmptyArgs<Admit<T.ImportSpec | T.RawStringLiteral | T.InterpretedStringLiteral>>>
+>(
+	options: ListOptions<{ separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null }>,
+	elements: V & RefuseUndeclared<V>
+): ReturnType<typeof _buildImportSpecs>;
+export function buildImportSpecs(...args: unknown[]) {
 	const _optsFirst =
 		typeof args[0] === 'object' &&
 		args[0] !== null &&
@@ -9509,7 +9626,8 @@ export function buildImportSpecs(
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null;
 	};
-	const elements = (_optsFirst ? args.slice(1) : args) as unknown as NonEmptyArray<
+	const given = (_optsFirst ? args.slice(1) : args) as unknown as readonly unknown[];
+	const elements = restItems(given) as unknown as NonEmptyArray<
 		Admit<T.ImportSpec | T.RawStringLiteral | T.InterpretedStringLiteral>
 	>;
 	return _buildImportSpecs(elements, options);
@@ -9598,7 +9716,7 @@ function buildImportSpecs$with(node: Held, setter: string, args: readonly unknow
 						args,
 						{ slot: 'items', make: buildImportSpec, wrapper: { kind: TSKindId.ImportSpec, content: 'path' } },
 						(...vs: NonEmptyArray<Admit<T.ImportSpec | T.RawStringLiteral | T.InterpretedStringLiteral>>) =>
-							buildImportSpecs(options, ...vs)
+							buildImportSpecs(options, ...restItems(vs))
 					)
 				)
 			);
@@ -9622,19 +9740,21 @@ export function objectImportSpecs$with$separator(this: WithMembers, ...args: unk
 	return callSetter(this, 'separator', args);
 }
 
-export function buildTypeParameterDeclarations<A extends NonEmptyArray<Admit<T.TypeParameterDeclaration>>>(
+export function buildTypeParameterDeclarations<A extends NonEmptyArgs<Admit<T.TypeParameterDeclaration>>>(
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildTypeParameterDeclarations>;
-export function buildTypeParameterDeclarations<A extends NonEmptyArray<Admit<T.TypeParameterDeclaration>>>(
+export function buildTypeParameterDeclarations<V extends ListItems<NonEmptyArgs<Admit<T.TypeParameterDeclaration>>>>(
+	elements: V & RefuseUndeclared<V>
+): ReturnType<typeof _buildTypeParameterDeclarations>;
+export function buildTypeParameterDeclarations<A extends NonEmptyArgs<Admit<T.TypeParameterDeclaration>>>(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildTypeParameterDeclarations>;
-export function buildTypeParameterDeclarations(
-	...args: (
-		| { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
-		| Admit<T.TypeParameterDeclaration>
-	)[]
-) {
+export function buildTypeParameterDeclarations<V extends ListItems<NonEmptyArgs<Admit<T.TypeParameterDeclaration>>>>(
+	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
+	elements: V & RefuseUndeclared<V>
+): ReturnType<typeof _buildTypeParameterDeclarations>;
+export function buildTypeParameterDeclarations(...args: unknown[]) {
 	const _optsFirst =
 		typeof args[0] === 'object' &&
 		args[0] !== null &&
@@ -9644,7 +9764,8 @@ export function buildTypeParameterDeclarations(
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
-	const elements = (_optsFirst ? args.slice(1) : args) as unknown as NonEmptyArray<Admit<T.TypeParameterDeclaration>>;
+	const given = (_optsFirst ? args.slice(1) : args) as unknown as readonly unknown[];
+	const elements = restItems(given) as unknown as NonEmptyArray<Admit<T.TypeParameterDeclaration>>;
 	return _buildTypeParameterDeclarations(elements, options);
 }
 function _buildTypeParameterDeclarations(
@@ -9726,7 +9847,7 @@ function buildTypeParameterDeclarations$with(node: Held, setter: string, args: r
 	switch (setter) {
 		case 'items':
 			return applySetter(args, (...vs: NonEmptyArray<Admit<T.TypeParameterDeclaration>>) =>
-				rebuilt(node, handle, () => buildTypeParameterDeclarations(options, ...vs))
+				rebuilt(node, handle, () => buildTypeParameterDeclarations(options, ...restItems(vs)))
 			);
 		case 'delimiter':
 			return applySetter(args, (v?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken) =>
@@ -9746,20 +9867,24 @@ export function objectTypeParameterDeclarations$with$delimiter(this: WithMembers
 }
 
 export function buildParameterListElements<
-	A extends NonEmptyArray<Admit<T.ParameterDeclaration | T.VariadicParameterDeclaration>>
+	A extends NonEmptyArgs<Admit<T.ParameterDeclaration | T.VariadicParameterDeclaration>>
 >(...elements: A & RefuseUndeclared<A>): ReturnType<typeof _buildParameterListElements>;
 export function buildParameterListElements<
-	A extends NonEmptyArray<Admit<T.ParameterDeclaration | T.VariadicParameterDeclaration>>
+	V extends ListItems<NonEmptyArgs<Admit<T.ParameterDeclaration | T.VariadicParameterDeclaration>>>
+>(elements: V & RefuseUndeclared<V>): ReturnType<typeof _buildParameterListElements>;
+export function buildParameterListElements<
+	A extends NonEmptyArgs<Admit<T.ParameterDeclaration | T.VariadicParameterDeclaration>>
 >(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildParameterListElements>;
-export function buildParameterListElements(
-	...args: (
-		| { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
-		| Admit<T.ParameterDeclaration | T.VariadicParameterDeclaration>
-	)[]
-) {
+export function buildParameterListElements<
+	V extends ListItems<NonEmptyArgs<Admit<T.ParameterDeclaration | T.VariadicParameterDeclaration>>>
+>(
+	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
+	elements: V & RefuseUndeclared<V>
+): ReturnType<typeof _buildParameterListElements>;
+export function buildParameterListElements(...args: unknown[]) {
 	const _optsFirst =
 		typeof args[0] === 'object' &&
 		args[0] !== null &&
@@ -9769,7 +9894,8 @@ export function buildParameterListElements(
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
-	const elements = (_optsFirst ? args.slice(1) : args) as unknown as NonEmptyArray<
+	const given = (_optsFirst ? args.slice(1) : args) as unknown as readonly unknown[];
+	const elements = restItems(given) as unknown as NonEmptyArray<
 		Admit<T.ParameterDeclaration | T.VariadicParameterDeclaration>
 	>;
 	return _buildParameterListElements(elements, options);
@@ -9857,7 +9983,7 @@ function buildParameterListElements$with(node: Held, setter: string, args: reado
 	switch (setter) {
 		case 'items':
 			return applySetter(args, (...vs: NonEmptyArray<Admit<T.ParameterDeclaration | T.VariadicParameterDeclaration>>) =>
-				rebuilt(node, handle, () => buildParameterListElements(options, ...vs))
+				rebuilt(node, handle, () => buildParameterListElements(options, ...restItems(vs)))
 			);
 		case 'delimiter':
 			return applySetter(args, (v?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken) =>
@@ -9876,16 +10002,21 @@ export function objectParameterListElements$with$delimiter(this: WithMembers, ..
 	return callSetter(this, 'delimiter', args);
 }
 
-export function buildTypeDeclarationElements<A extends NonEmptyArray<Admit<T.TypeSpec | T.TypeAlias>>>(
+export function buildTypeDeclarationElements<A extends NonEmptyArgs<Admit<T.TypeSpec | T.TypeAlias>>>(
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildTypeDeclarationElements>;
-export function buildTypeDeclarationElements<A extends NonEmptyArray<Admit<T.TypeSpec | T.TypeAlias>>>(
+export function buildTypeDeclarationElements<V extends ListItems<NonEmptyArgs<Admit<T.TypeSpec | T.TypeAlias>>>>(
+	elements: V & RefuseUndeclared<V>
+): ReturnType<typeof _buildTypeDeclarationElements>;
+export function buildTypeDeclarationElements<A extends NonEmptyArgs<Admit<T.TypeSpec | T.TypeAlias>>>(
 	options: ListOptions<{ separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null }>,
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildTypeDeclarationElements>;
-export function buildTypeDeclarationElements(
-	...args: ({ separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null } | Admit<T.TypeSpec | T.TypeAlias>)[]
-) {
+export function buildTypeDeclarationElements<V extends ListItems<NonEmptyArgs<Admit<T.TypeSpec | T.TypeAlias>>>>(
+	options: ListOptions<{ separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null }>,
+	elements: V & RefuseUndeclared<V>
+): ReturnType<typeof _buildTypeDeclarationElements>;
+export function buildTypeDeclarationElements(...args: unknown[]) {
 	const _optsFirst =
 		typeof args[0] === 'object' &&
 		args[0] !== null &&
@@ -9895,7 +10026,8 @@ export function buildTypeDeclarationElements(
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null;
 	};
-	const elements = (_optsFirst ? args.slice(1) : args) as unknown as NonEmptyArray<Admit<T.TypeSpec | T.TypeAlias>>;
+	const given = (_optsFirst ? args.slice(1) : args) as unknown as readonly unknown[];
+	const elements = restItems(given) as unknown as NonEmptyArray<Admit<T.TypeSpec | T.TypeAlias>>;
 	return _buildTypeDeclarationElements(elements, options);
 }
 function _buildTypeDeclarationElements(
@@ -9977,7 +10109,7 @@ function buildTypeDeclarationElements$with(node: Held, setter: string, args: rea
 	switch (setter) {
 		case 'items':
 			return applySetter(args, (...vs: NonEmptyArray<Admit<T.TypeSpec | T.TypeAlias>>) =>
-				rebuilt(node, handle, () => buildTypeDeclarationElements(options, ...vs))
+				rebuilt(node, handle, () => buildTypeDeclarationElements(options, ...restItems(vs)))
 			);
 		case 'separator':
 			return applySetter(args, (v: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null) =>
@@ -9999,16 +10131,21 @@ export function objectTypeDeclarationElements$with$separator(this: WithMembers, 
 	return callSetter(this, 'separator', args);
 }
 
-export function buildTypeElems<A extends NonEmptyArray<Admit<T.TypeElem>>>(
+export function buildTypeElems<A extends NonEmptyArgs<Admit<T.TypeElem>>>(
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildTypeElems>;
-export function buildTypeElems<A extends NonEmptyArray<Admit<T.TypeElem>>>(
+export function buildTypeElems<V extends ListItems<NonEmptyArgs<Admit<T.TypeElem>>>>(
+	elements: V & RefuseUndeclared<V>
+): ReturnType<typeof _buildTypeElems>;
+export function buildTypeElems<A extends NonEmptyArgs<Admit<T.TypeElem>>>(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildTypeElems>;
-export function buildTypeElems(
-	...args: ({ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken } | Admit<T.TypeElem>)[]
-) {
+export function buildTypeElems<V extends ListItems<NonEmptyArgs<Admit<T.TypeElem>>>>(
+	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
+	elements: V & RefuseUndeclared<V>
+): ReturnType<typeof _buildTypeElems>;
+export function buildTypeElems(...args: unknown[]) {
 	const _optsFirst =
 		typeof args[0] === 'object' &&
 		args[0] !== null &&
@@ -10018,7 +10155,8 @@ export function buildTypeElems(
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
-	const elements = (_optsFirst ? args.slice(1) : args) as unknown as NonEmptyArray<Admit<T.TypeElem>>;
+	const given = (_optsFirst ? args.slice(1) : args) as unknown as readonly unknown[];
+	const elements = restItems(given) as unknown as NonEmptyArray<Admit<T.TypeElem>>;
 	return _buildTypeElems(elements, options);
 }
 function _buildTypeElems(
@@ -10096,7 +10234,7 @@ function buildTypeElems$with(node: Held, setter: string, args: readonly unknown[
 	switch (setter) {
 		case 'items':
 			return applySetter(args, (...vs: NonEmptyArray<Admit<T.TypeElem>>) =>
-				rebuilt(node, handle, () => buildTypeElems(options, ...vs))
+				rebuilt(node, handle, () => buildTypeElems(options, ...restItems(vs)))
 			);
 		case 'delimiter':
 			return applySetter(args, (v?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken) =>
@@ -10115,16 +10253,21 @@ export function objectTypeElems$with$delimiter(this: WithMembers, ...args: unkno
 	return callSetter(this, 'delimiter', args);
 }
 
-export function buildFieldDeclarations<A extends NonEmptyArray<Admit<T.FieldDeclaration>>>(
+export function buildFieldDeclarations<A extends NonEmptyArgs<Admit<T.FieldDeclaration>>>(
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildFieldDeclarations>;
-export function buildFieldDeclarations<A extends NonEmptyArray<Admit<T.FieldDeclaration>>>(
+export function buildFieldDeclarations<V extends ListItems<NonEmptyArgs<Admit<T.FieldDeclaration>>>>(
+	elements: V & RefuseUndeclared<V>
+): ReturnType<typeof _buildFieldDeclarations>;
+export function buildFieldDeclarations<A extends NonEmptyArgs<Admit<T.FieldDeclaration>>>(
 	options: ListOptions<{ separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null }>,
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildFieldDeclarations>;
-export function buildFieldDeclarations(
-	...args: ({ separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null } | Admit<T.FieldDeclaration>)[]
-) {
+export function buildFieldDeclarations<V extends ListItems<NonEmptyArgs<Admit<T.FieldDeclaration>>>>(
+	options: ListOptions<{ separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null }>,
+	elements: V & RefuseUndeclared<V>
+): ReturnType<typeof _buildFieldDeclarations>;
+export function buildFieldDeclarations(...args: unknown[]) {
 	const _optsFirst =
 		typeof args[0] === 'object' &&
 		args[0] !== null &&
@@ -10134,7 +10277,8 @@ export function buildFieldDeclarations(
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null;
 	};
-	const elements = (_optsFirst ? args.slice(1) : args) as unknown as NonEmptyArray<Admit<T.FieldDeclaration>>;
+	const given = (_optsFirst ? args.slice(1) : args) as unknown as readonly unknown[];
+	const elements = restItems(given) as unknown as NonEmptyArray<Admit<T.FieldDeclaration>>;
 	return _buildFieldDeclarations(elements, options);
 }
 function _buildFieldDeclarations(
@@ -10216,7 +10360,7 @@ function buildFieldDeclarations$with(node: Held, setter: string, args: readonly 
 	switch (setter) {
 		case 'items':
 			return applySetter(args, (...vs: NonEmptyArray<Admit<T.FieldDeclaration>>) =>
-				rebuilt(node, handle, () => buildFieldDeclarations(options, ...vs))
+				rebuilt(node, handle, () => buildFieldDeclarations(options, ...restItems(vs)))
 			);
 		case 'separator':
 			return applySetter(args, (v: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null) =>
@@ -10238,19 +10382,21 @@ export function objectFieldDeclarations$with$separator(this: WithMembers, ...arg
 	return callSetter(this, 'separator', args);
 }
 
-export function buildInterfaceElems<A extends NonEmptyArray<Admit<T.MethodElem | T.TypeElem>>>(
+export function buildInterfaceElems<A extends NonEmptyArgs<Admit<T.MethodElem | T.TypeElem>>>(
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildInterfaceElems>;
-export function buildInterfaceElems<A extends NonEmptyArray<Admit<T.MethodElem | T.TypeElem>>>(
+export function buildInterfaceElems<V extends ListItems<NonEmptyArgs<Admit<T.MethodElem | T.TypeElem>>>>(
+	elements: V & RefuseUndeclared<V>
+): ReturnType<typeof _buildInterfaceElems>;
+export function buildInterfaceElems<A extends NonEmptyArgs<Admit<T.MethodElem | T.TypeElem>>>(
 	options: ListOptions<{ separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null }>,
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildInterfaceElems>;
-export function buildInterfaceElems(
-	...args: (
-		| { separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null }
-		| Admit<T.MethodElem | T.TypeElem>
-	)[]
-) {
+export function buildInterfaceElems<V extends ListItems<NonEmptyArgs<Admit<T.MethodElem | T.TypeElem>>>>(
+	options: ListOptions<{ separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null }>,
+	elements: V & RefuseUndeclared<V>
+): ReturnType<typeof _buildInterfaceElems>;
+export function buildInterfaceElems(...args: unknown[]) {
 	const _optsFirst =
 		typeof args[0] === 'object' &&
 		args[0] !== null &&
@@ -10260,7 +10406,8 @@ export function buildInterfaceElems(
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null;
 	};
-	const elements = (_optsFirst ? args.slice(1) : args) as unknown as NonEmptyArray<Admit<T.MethodElem | T.TypeElem>>;
+	const given = (_optsFirst ? args.slice(1) : args) as unknown as readonly unknown[];
+	const elements = restItems(given) as unknown as NonEmptyArray<Admit<T.MethodElem | T.TypeElem>>;
 	return _buildInterfaceElems(elements, options);
 }
 function _buildInterfaceElems(
@@ -10342,7 +10489,7 @@ function buildInterfaceElems$with(node: Held, setter: string, args: readonly unk
 	switch (setter) {
 		case 'items':
 			return applySetter(args, (...vs: NonEmptyArray<Admit<T.MethodElem | T.TypeElem>>) =>
-				rebuilt(node, handle, () => buildInterfaceElems(options, ...vs))
+				rebuilt(node, handle, () => buildInterfaceElems(options, ...restItems(vs)))
 			);
 		case 'separator':
 			return applySetter(args, (v: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null) =>
@@ -10364,16 +10511,21 @@ export function objectInterfaceElems$with$separator(this: WithMembers, ...args: 
 	return callSetter(this, 'separator', args);
 }
 
-export function buildStatements<A extends NonEmptyArray<Admit<T.Statement>>>(
+export function buildStatements<A extends NonEmptyArgs<Admit<T.Statement>>>(
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildStatements>;
-export function buildStatements<A extends NonEmptyArray<Admit<T.Statement>>>(
+export function buildStatements<V extends ListItems<NonEmptyArgs<Admit<T.Statement>>>>(
+	elements: V & RefuseUndeclared<V>
+): ReturnType<typeof _buildStatements>;
+export function buildStatements<A extends NonEmptyArgs<Admit<T.Statement>>>(
 	options: ListOptions<{ separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null }>,
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildStatements>;
-export function buildStatements(
-	...args: ({ separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null } | Admit<T.Statement>)[]
-) {
+export function buildStatements<V extends ListItems<NonEmptyArgs<Admit<T.Statement>>>>(
+	options: ListOptions<{ separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null }>,
+	elements: V & RefuseUndeclared<V>
+): ReturnType<typeof _buildStatements>;
+export function buildStatements(...args: unknown[]) {
 	const _optsFirst =
 		typeof args[0] === 'object' &&
 		args[0] !== null &&
@@ -10383,7 +10535,8 @@ export function buildStatements(
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null;
 	};
-	const elements = (_optsFirst ? args.slice(1) : args) as unknown as NonEmptyArray<Admit<T.Statement>>;
+	const given = (_optsFirst ? args.slice(1) : args) as unknown as readonly unknown[];
+	const elements = restItems(given) as unknown as NonEmptyArray<Admit<T.Statement>>;
 	return _buildStatements(elements, options);
 }
 function _buildStatements(
@@ -10461,7 +10614,7 @@ function buildStatements$with(node: Held, setter: string, args: readonly unknown
 	switch (setter) {
 		case 'items':
 			return applySetter(args, (...vs: NonEmptyArray<Admit<T.Statement>>) =>
-				rebuilt(node, handle, () => buildStatements(options, ...vs))
+				rebuilt(node, handle, () => buildStatements(options, ...restItems(vs)))
 			);
 		case 'separator':
 			return applySetter(args, (v: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null) =>
@@ -10748,19 +10901,21 @@ export function objectCallExpressionArm2$with$arguments(this: WithMembers, ...ar
 	return callSetter(this, 'arguments', args);
 }
 
-export function buildArgumentListElements<A extends NonEmptyArray<Admit<T.Expression | T.VariadicArgument>>>(
+export function buildArgumentListElements<A extends NonEmptyArgs<Admit<T.Expression | T.VariadicArgument>>>(
 	...elements: A & RefuseUndeclared<A, RefusedWordsAt<T.ArgumentListElements, 'items'>>
 ): ReturnType<typeof _buildArgumentListElements>;
-export function buildArgumentListElements<A extends NonEmptyArray<Admit<T.Expression | T.VariadicArgument>>>(
+export function buildArgumentListElements<V extends ListItems<NonEmptyArgs<Admit<T.Expression | T.VariadicArgument>>>>(
+	elements: V & RefuseUndeclared<V, RefusedWordsAt<T.ArgumentListElements, 'items'>>
+): ReturnType<typeof _buildArgumentListElements>;
+export function buildArgumentListElements<A extends NonEmptyArgs<Admit<T.Expression | T.VariadicArgument>>>(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	...elements: A & RefuseUndeclared<A, RefusedWordsAt<T.ArgumentListElements, 'items'>>
 ): ReturnType<typeof _buildArgumentListElements>;
-export function buildArgumentListElements(
-	...args: (
-		| { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
-		| Admit<T.Expression | T.VariadicArgument>
-	)[]
-) {
+export function buildArgumentListElements<V extends ListItems<NonEmptyArgs<Admit<T.Expression | T.VariadicArgument>>>>(
+	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
+	elements: V & RefuseUndeclared<V, RefusedWordsAt<T.ArgumentListElements, 'items'>>
+): ReturnType<typeof _buildArgumentListElements>;
+export function buildArgumentListElements(...args: unknown[]) {
 	const _optsFirst =
 		typeof args[0] === 'object' &&
 		args[0] !== null &&
@@ -10770,9 +10925,8 @@ export function buildArgumentListElements(
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
-	const elements = (_optsFirst ? args.slice(1) : args) as unknown as NonEmptyArray<
-		Admit<T.Expression | T.VariadicArgument>
-	>;
+	const given = (_optsFirst ? args.slice(1) : args) as unknown as readonly unknown[];
+	const elements = restItems(given) as unknown as NonEmptyArray<Admit<T.Expression | T.VariadicArgument>>;
 	return _buildArgumentListElements(elements, options);
 }
 function _buildArgumentListElements(
@@ -10854,7 +11008,7 @@ function buildArgumentListElements$with(node: Held, setter: string, args: readon
 	switch (setter) {
 		case 'items':
 			return applySetter(args, (...vs: NonEmptyArray<Admit<T.Expression | T.VariadicArgument>>) =>
-				rebuilt(node, handle, () => buildArgumentListElements(options, ...vs))
+				rebuilt(node, handle, () => buildArgumentListElements(options, ...restItems(vs)))
 			);
 		case 'delimiter':
 			return applySetter(args, (v?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken) =>
@@ -10873,16 +11027,21 @@ export function objectArgumentListElements$with$delimiter(this: WithMembers, ...
 	return callSetter(this, 'delimiter', args);
 }
 
-export function buildTypes<A extends NonEmptyArray<Admit<T.Type>>>(
+export function buildTypes<A extends NonEmptyArgs<Admit<T.Type>>>(
 	...elements: A & RefuseUndeclared<A, RefusedWordsAt<T.Types, 'items'>>
 ): ReturnType<typeof _buildTypes>;
-export function buildTypes<A extends NonEmptyArray<Admit<T.Type>>>(
+export function buildTypes<V extends ListItems<NonEmptyArgs<Admit<T.Type>>>>(
+	elements: V & RefuseUndeclared<V, RefusedWordsAt<T.Types, 'items'>>
+): ReturnType<typeof _buildTypes>;
+export function buildTypes<A extends NonEmptyArgs<Admit<T.Type>>>(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	...elements: A & RefuseUndeclared<A, RefusedWordsAt<T.Types, 'items'>>
 ): ReturnType<typeof _buildTypes>;
-export function buildTypes(
-	...args: ({ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken } | Admit<T.Type>)[]
-) {
+export function buildTypes<V extends ListItems<NonEmptyArgs<Admit<T.Type>>>>(
+	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
+	elements: V & RefuseUndeclared<V, RefusedWordsAt<T.Types, 'items'>>
+): ReturnType<typeof _buildTypes>;
+export function buildTypes(...args: unknown[]) {
 	const _optsFirst =
 		typeof args[0] === 'object' &&
 		args[0] !== null &&
@@ -10892,7 +11051,8 @@ export function buildTypes(
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
-	const elements = (_optsFirst ? args.slice(1) : args) as unknown as NonEmptyArray<Admit<T.Type>>;
+	const given = (_optsFirst ? args.slice(1) : args) as unknown as readonly unknown[];
+	const elements = restItems(given) as unknown as NonEmptyArray<Admit<T.Type>>;
 	return _buildTypes(elements, options);
 }
 function _buildTypes(
@@ -10970,7 +11130,7 @@ function buildTypes$with(node: Held, setter: string, args: readonly unknown[]): 
 	switch (setter) {
 		case 'items':
 			return applySetter(args, (...vs: NonEmptyArray<Admit<T.Type>>) =>
-				rebuilt(node, handle, () => buildTypes(options, ...vs))
+				rebuilt(node, handle, () => buildTypes(options, ...restItems(vs)))
 			);
 		case 'delimiter':
 			return applySetter(args, (v?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken) =>
@@ -10989,19 +11149,21 @@ export function objectTypes$with$delimiter(this: WithMembers, ...args: unknown[]
 	return callSetter(this, 'delimiter', args);
 }
 
-export function buildLiteralValueElements<A extends NonEmptyArray<Admit<T.LiteralElement | T.KeyedElement>>>(
+export function buildLiteralValueElements<A extends NonEmptyArgs<Admit<T.LiteralElement | T.KeyedElement>>>(
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildLiteralValueElements>;
-export function buildLiteralValueElements<A extends NonEmptyArray<Admit<T.LiteralElement | T.KeyedElement>>>(
+export function buildLiteralValueElements<V extends ListItems<NonEmptyArgs<Admit<T.LiteralElement | T.KeyedElement>>>>(
+	elements: V & RefuseUndeclared<V>
+): ReturnType<typeof _buildLiteralValueElements>;
+export function buildLiteralValueElements<A extends NonEmptyArgs<Admit<T.LiteralElement | T.KeyedElement>>>(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildLiteralValueElements>;
-export function buildLiteralValueElements(
-	...args: (
-		| { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
-		| Admit<T.LiteralElement | T.KeyedElement>
-	)[]
-) {
+export function buildLiteralValueElements<V extends ListItems<NonEmptyArgs<Admit<T.LiteralElement | T.KeyedElement>>>>(
+	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
+	elements: V & RefuseUndeclared<V>
+): ReturnType<typeof _buildLiteralValueElements>;
+export function buildLiteralValueElements(...args: unknown[]) {
 	const _optsFirst =
 		typeof args[0] === 'object' &&
 		args[0] !== null &&
@@ -11011,9 +11173,8 @@ export function buildLiteralValueElements(
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
-	const elements = (_optsFirst ? args.slice(1) : args) as unknown as NonEmptyArray<
-		Admit<T.LiteralElement | T.KeyedElement>
-	>;
+	const given = (_optsFirst ? args.slice(1) : args) as unknown as readonly unknown[];
+	const elements = restItems(given) as unknown as NonEmptyArray<Admit<T.LiteralElement | T.KeyedElement>>;
 	return _buildLiteralValueElements(elements, options);
 }
 function _buildLiteralValueElements(
@@ -11095,7 +11256,7 @@ function buildLiteralValueElements$with(node: Held, setter: string, args: readon
 	switch (setter) {
 		case 'items':
 			return applySetter(args, (...vs: NonEmptyArray<Admit<T.LiteralElement | T.KeyedElement>>) =>
-				rebuilt(node, handle, () => buildLiteralValueElements(options, ...vs))
+				rebuilt(node, handle, () => buildLiteralValueElements(options, ...restItems(vs)))
 			);
 		case 'delimiter':
 			return applySetter(args, (v?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken) =>
@@ -11260,13 +11421,18 @@ export function objectImportSpecListGroup$with$importSpecListArm(this: WithMembe
 export function buildConstDeclarationArm<A extends Admit<T.ConstSpec>[]>(
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildConstDeclarationArm>;
+export function buildConstDeclarationArm<V extends ListItems<Admit<T.ConstSpec>[]>>(
+	elements: V & RefuseUndeclared<V>
+): ReturnType<typeof _buildConstDeclarationArm>;
 export function buildConstDeclarationArm<A extends Admit<T.ConstSpec>[]>(
 	options: ListOptions<{ separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null }>,
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildConstDeclarationArm>;
-export function buildConstDeclarationArm(
-	...args: ({ separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null } | Admit<T.ConstSpec>)[]
-) {
+export function buildConstDeclarationArm<V extends ListItems<Admit<T.ConstSpec>[]>>(
+	options: ListOptions<{ separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null }>,
+	elements: V & RefuseUndeclared<V>
+): ReturnType<typeof _buildConstDeclarationArm>;
+export function buildConstDeclarationArm(...args: unknown[]) {
 	const _optsFirst =
 		typeof args[0] === 'object' &&
 		args[0] !== null &&
@@ -11276,7 +11442,8 @@ export function buildConstDeclarationArm(
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null;
 	};
-	const elements = (_optsFirst ? args.slice(1) : args) as unknown as Admit<T.ConstSpec>[];
+	const given = (_optsFirst ? args.slice(1) : args) as unknown as readonly unknown[];
+	const elements = restItems(given) as unknown as Admit<T.ConstSpec>[];
 	return _buildConstDeclarationArm(elements, options);
 }
 function _buildConstDeclarationArm(
@@ -11358,7 +11525,7 @@ function buildConstDeclarationArm$with(node: Held, setter: string, args: readonl
 	switch (setter) {
 		case 'constSpecs':
 			return applySetter(args, (...vs: Admit<T.ConstSpec>[]) =>
-				rebuilt(node, handle, () => buildConstDeclarationArm(options, ...vs))
+				rebuilt(node, handle, () => buildConstDeclarationArm(options, ...restItems(vs)))
 			);
 		case 'separator':
 			return applySetter(args, (v: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null) =>
@@ -11440,8 +11607,15 @@ function buildConstSpecGroup$with(node: Held, setter: string, args: readonly unk
 				handle,
 				args,
 				(args) =>
-					applySetter(args, (value: Admit<NonNullable<T.ConstSpecGroup.Config>['value']>) =>
-						rebuilt(node, handle, () => buildConstSpecGroup({ ...config, value: value }))
+					applySetter(args, (...args: unknown[]) =>
+						rebuilt(node, handle, () =>
+							listSlotWith(
+								args,
+								{ kind: TSKindId.ExpressionList as const, optional: false, make: buildExpressionList },
+								(value: Admit<NonNullable<T.ConstSpecGroup.Config>['value']>) =>
+									buildConstSpecGroup({ ...config, value: value })
+							)
+						)
 					),
 				undefined,
 				(args: readonly never[]) => [
@@ -11526,8 +11700,15 @@ function buildVarSpecArm$with(node: Held, setter: string, args: readonly unknown
 				handle,
 				args,
 				(args) =>
-					applySetter(args, (value?: Admit<NonNullable<T.VarSpecArm.Config>['value']>) =>
-						rebuilt(node, handle, () => buildVarSpecArm({ ...config, value: value }))
+					applySetter(args, (...args: unknown[]) =>
+						rebuilt(node, handle, () =>
+							listSlotWith(
+								args,
+								{ kind: TSKindId.ExpressionList as const, optional: true, make: buildExpressionList },
+								(value?: Admit<NonNullable<T.VarSpecArm.Config>['value']>) =>
+									buildVarSpecArm({ ...config, value: value })
+							)
+						)
 					),
 				undefined,
 				(args: readonly never[]) => [
@@ -12303,8 +12484,15 @@ function buildReceiveStatementGroup$with(node: Held, setter: string, args: reado
 				handle,
 				args,
 				(args) =>
-					applySetter(args, (value: Admit<NonNullable<T.ReceiveStatementGroup.Config>['left']>) =>
-						rebuilt(node, handle, () => buildReceiveStatementGroup({ ...config, left: value }))
+					applySetter(args, (...args: unknown[]) =>
+						rebuilt(node, handle, () =>
+							listSlotWith(
+								args,
+								{ kind: TSKindId.ExpressionList as const, optional: false, make: buildExpressionList },
+								(value: Admit<NonNullable<T.ReceiveStatementGroup.Config>['left']>) =>
+									buildReceiveStatementGroup({ ...config, left: value })
+							)
+						)
 					),
 				undefined,
 				(args: readonly never[]) => [
@@ -12420,7 +12608,7 @@ function buildSpecialArgumentListGroup$with(node: Held, setter: string, args: re
 					>
 				) =>
 					rebuilt(node, handle, () =>
-						buildSpecialArgumentListGroup({ ...config, expressions: restItems('expressions', values) }, options)
+						buildSpecialArgumentListGroup({ ...config, expressions: restItems(values) }, options)
 					)
 			);
 		case 'trailingComma':
@@ -12941,10 +13129,14 @@ export const buildIndent: TSKindId.Indent = TSKindId.Indent;
 
 export const buildDedent: TSKindId.Dedent = TSKindId.Dedent;
 
-export function buildTypeConstraint<A extends NonEmptyArray<Admit<T.Type>>>(
+export function buildTypeConstraint<A extends NonEmptyArgs<Admit<T.Type>>>(
 	...children: A & RefuseUndeclared<A, RefusedWordsAt<T.TypeConstraint, 'types'>>
 ): T.TypeConstraint.Bound;
-export function buildTypeConstraint(...children: NonEmptyArray<Admit<T.Type>>): T.TypeConstraint.Bound {
+export function buildTypeConstraint<V extends ListItems<NonEmptyArgs<Admit<T.Type>>>>(
+	children: V & RefuseUndeclared<V, RefusedWordsAt<T.TypeConstraint, 'types'>>
+): T.TypeConstraint.Bound;
+export function buildTypeConstraint(...args: unknown[]): T.TypeConstraint.Bound {
+	const children = restItems(args) as unknown as NonEmptyArgs<Admit<T.Type>>;
 	currentHandle()?.admit?.(TSKindId.TypeConstraint, children);
 	const _type = rejectBareText(children, 'TypeConstraint.types', 'a built Type');
 	const handle = currentHandle();
@@ -12975,8 +13167,8 @@ function buildTypeConstraint$with(node: Held, setter: string, args: readonly unk
 	const handle = node[HANDLE];
 	switch (setter) {
 		case 'types':
-			return applySetter(args, (...vs: NonEmptyArray<Admit<T.Type>>) =>
-				rebuilt(node, handle, () => buildTypeConstraint(...restItems('types', vs)))
+			return applySetter(args, (...vs: NonEmptyArgs<Admit<T.Type>>) =>
+				rebuilt(node, handle, () => buildTypeConstraint(...restItems(vs)))
 			);
 	}
 	throw new Error(`type_constraint has no $with.${setter}`);

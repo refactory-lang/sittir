@@ -11,10 +11,9 @@ describe('a list-valued $with setter', () => {
 		expect(String(engine.render(root.$with.statements(...root.statements())))).toBe(source);
 	});
 
-	it('rejects one array in place of its items, naming the slot', async () => {
+	it('takes one array in place of its items and keeps every one', async () => {
 		const engine = await createEngine(python);
 		const root = engine.parse(source);
-		// @ts-expect-error a list setter takes its items as arguments
-		expect(() => root.$with.statements([...root.statements()])).toThrow(/statements\(\.\.\.items\)/);
+		expect(String(engine.render(root.$with.statements([...root.statements()])))).toBe(source);
 	});
 });

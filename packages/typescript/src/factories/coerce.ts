@@ -32,6 +32,7 @@ import {
 	isWrapperConfig,
 	listStorage,
 	numberRefusal,
+	restItems,
 	withOptions
 } from '@sittir/common/utils';
 
@@ -3017,7 +3018,9 @@ export function resolveImportAttribute_attributeKind(
 export function resolveImportAttribute_object(
 	value: T.ImportAttribute.LooseConfig['object']
 ): T.ImportAttribute.Config['object'] {
-	return _resolveOneBranch<T.Object>(value, 'object') as unknown as T.ImportAttribute.Config['object'];
+	return (Array.isArray(value) && value.length > 0
+		? coerceToObject(...(value as unknown as Parameters<typeof coerceToObject>))
+		: _resolveOneBranch<T.Object>(value, 'object')) as unknown as T.ImportAttribute.Config['object'];
 }
 
 export function coerceToImportAttribute<const I extends T.ImportAttribute.Loose>(
@@ -3132,14 +3135,7 @@ export function coerceToVariableDeclaration(
 	const _rest = _tail as unknown as readonly unknown[];
 	if (_rest.length === 1 && isNodeOfKind(_rest[0], TSKindId.VariableDeclaration))
 		return withOptions(_rest[0], options) as unknown as ReturnType<typeof F.buildVariableDeclaration>;
-	const _elems: readonly unknown[] = (() => {
-		if (_rest.length !== 1) return _rest;
-		const head: unknown = _rest[0];
-		if (Array.isArray(head)) return head;
-		if (typeof head !== 'object' || head === null || isNodeValue(head) || !('declarators' in head)) return _rest;
-		const v = (head as Record<string, unknown>)['declarators'];
-		return Array.isArray(v) ? v : [v];
-	})();
+	const _elems = restItems(_rest, 'declarators');
 	return (F.buildVariableDeclaration as (...args: unknown[]) => ReturnType<typeof F.buildVariableDeclaration>)(
 		options,
 		...(_resolveMany<T.VariableDeclarator | TSKindId.AutomaticSemicolon | TSKindId.Semi>(
@@ -3275,14 +3271,7 @@ export function coerceToStatementBlock(...input: T.StatementBlock.LooseArgs): Re
 	else if (_held0 !== undefined) _merged['terminator'] = _held0;
 	const options = (_keyed === undefined ? (_optsFirst ? input[0] : {}) : _merged) as T.StatementBlock.Options;
 	const _rest = _tail as unknown as readonly unknown[];
-	const _elems: readonly unknown[] = (() => {
-		if (_rest.length !== 1) return _rest;
-		const head: unknown = _rest[0];
-		if (Array.isArray(head)) return head;
-		if (typeof head !== 'object' || head === null || isNodeValue(head) || !('statements' in head)) return _rest;
-		const v = (head as Record<string, unknown>)['statements'];
-		return Array.isArray(v) ? v : [v];
-	})();
+	const _elems = restItems(_rest, 'statements');
 	return (F.buildStatementBlock as (...args: unknown[]) => ReturnType<typeof F.buildStatementBlock>)(
 		options,
 		...(listStorage(
@@ -3414,7 +3403,9 @@ export function resolveSwitchStatement_value(
 export function resolveSwitchStatement_body(
 	value: T.SwitchStatement.LooseConfig['body']
 ): T.SwitchStatement.Config['body'] {
-	return _resolveOneBranch<T.SwitchBody>(value, 'switch_body') as unknown as T.SwitchStatement.Config['body'];
+	return (Array.isArray(value) && value.length > 0
+		? coerceToSwitchBody(...(value as unknown as Parameters<typeof coerceToSwitchBody>))
+		: _resolveOneBranch<T.SwitchBody>(value, 'switch_body')) as unknown as T.SwitchStatement.Config['body'];
 }
 
 export function coerceToSwitchStatement<const I extends T.SwitchStatement.Loose>(
@@ -3707,12 +3698,14 @@ export function resolveTryStatement_handlers(
 export function resolveTryStatement_finalizer(
 	value: T.TryStatement.LooseConfig['finalizer']
 ): T.TryStatement.Config['finalizer'] {
-	return _resolveOneBranch<T.FinallyClause>(
-		value,
-		'finally_clause',
-		undefined,
-		true
-	) as unknown as T.TryStatement.Config['finalizer'];
+	return (Array.isArray(value) && value.length > 0
+		? F.buildFinallyClause(coerceToStatementBlock(...(value as unknown as Parameters<typeof coerceToStatementBlock>)))
+		: _resolveOneBranch<T.FinallyClause>(
+				value,
+				'finally_clause',
+				undefined,
+				true
+			)) as unknown as T.TryStatement.Config['finalizer'];
 }
 
 export function coerceToTryStatement<const I extends T.TryStatement.Loose | undefined>(
@@ -4031,14 +4024,7 @@ export function coerceToSwitchBody(...input: T.SwitchBody.LooseArgs): ReturnType
 	currentHandle()?.admit?.(TSKindId.SwitchBody, input);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.SwitchBody))
 		return input[0] as unknown as ReturnType<typeof F.buildSwitchBody>;
-	const _elems: readonly unknown[] = (() => {
-		if (input.length !== 1) return input;
-		const head: unknown = input[0];
-		if (Array.isArray(head)) return head;
-		if (typeof head !== 'object' || head === null || isNodeValue(head) || !('cases' in head)) return input;
-		const v = (head as Record<string, unknown>)['cases'];
-		return Array.isArray(v) ? v : [v];
-	})();
+	const _elems = restItems(input, 'cases');
 	return F.buildSwitchBody(
 		...(_resolveMany<T.SwitchCase | T.SwitchDefault>(_elems, _K2, _K14) as unknown as Parameters<
 			typeof F.buildSwitchBody
@@ -4089,14 +4075,7 @@ export function coerceToSwitchDefault(...input: T.SwitchDefault.LooseArgs): Retu
 	currentHandle()?.admit?.(TSKindId.SwitchDefault, input);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.SwitchDefault))
 		return input[0] as unknown as ReturnType<typeof F.buildSwitchDefault>;
-	const _elems: readonly unknown[] = (() => {
-		if (input.length !== 1) return input;
-		const head: unknown = input[0];
-		if (Array.isArray(head)) return head;
-		if (typeof head !== 'object' || head === null || isNodeValue(head) || !('statements' in head)) return input;
-		const v = (head as Record<string, unknown>)['statements'];
-		return Array.isArray(v) ? v : [v];
-	})();
+	const _elems = restItems(input, 'statements');
 	return F.buildSwitchDefault(
 		...(listStorage(
 			_resolveKindEnumItems(_elems, [], (_v) =>
@@ -4219,14 +4198,7 @@ export function coerceToObject(...input: T.Object.LooseArgs): ReturnType<typeof 
 	currentHandle()?.admit?.(TSKindId.Object, input);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.Object))
 		return input[0] as unknown as ReturnType<typeof F.buildObject>;
-	const _elems: readonly unknown[] = (() => {
-		if (input.length !== 1) return input;
-		const head: unknown = input[0];
-		if (Array.isArray(head)) return head;
-		if (typeof head !== 'object' || head === null || isNodeValue(head) || !('properties' in head)) return input;
-		const v = (head as Record<string, unknown>)['properties'];
-		return Array.isArray(v) ? v : [v];
-	})();
+	const _elems = restItems(input, 'properties');
 	return F.buildObject(
 		...(_resolveMany<T.Pair | T.SpreadElement | T.MethodDefinition | T.Identifier>(
 			_elems,
@@ -4247,14 +4219,7 @@ export function coerceToObjectPattern(...input: T.ObjectPattern.LooseArgs): Retu
 	currentHandle()?.admit?.(TSKindId.ObjectPattern, input);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.ObjectPattern))
 		return input[0] as unknown as ReturnType<typeof F.buildObjectPattern>;
-	const _elems: readonly unknown[] = (() => {
-		if (input.length !== 1) return input;
-		const head: unknown = input[0];
-		if (Array.isArray(head)) return head;
-		if (typeof head !== 'object' || head === null || isNodeValue(head) || !('properties' in head)) return input;
-		const v = (head as Record<string, unknown>)['properties'];
-		return Array.isArray(v) ? v : [v];
-	})();
+	const _elems = restItems(input, 'properties');
 	return F.buildObjectPattern(
 		...(_resolveMany<T.PairPattern | T.RestPattern | T.ObjectAssignmentPattern | T.Identifier>(
 			_elems,
@@ -4344,14 +4309,7 @@ export function coerceToArray<const A extends T.Array.LooseArgs>(
 ): ReturnType<typeof F.buildArray>;
 export function coerceToArray(...input: T.Array.LooseArgs): ReturnType<typeof F.buildArray> {
 	currentHandle()?.admit?.(TSKindId.Array, input);
-	const _elems: readonly unknown[] = (() => {
-		if (input.length !== 1) return input;
-		const head: unknown = input[0];
-		if (Array.isArray(head)) return head;
-		if (typeof head !== 'object' || head === null || isNodeValue(head) || !('elements' in head)) return input;
-		const v = (head as Record<string, unknown>)['elements'];
-		return Array.isArray(v) ? v : [v];
-	})();
+	const _elems = restItems(input, 'elements');
 	return F.buildArray(
 		...(listStorage(
 			_resolveKindEnumItems(_elems, [], (_v) =>
@@ -4371,14 +4329,7 @@ export function coerceToArrayPattern(...input: T.ArrayPattern.LooseArgs): Return
 	currentHandle()?.admit?.(TSKindId.ArrayPattern, input);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.ArrayPattern))
 		return input[0] as unknown as ReturnType<typeof F.buildArrayPattern>;
-	const _elems: readonly unknown[] = (() => {
-		if (input.length !== 1) return input;
-		const head: unknown = input[0];
-		if (Array.isArray(head)) return head;
-		if (typeof head !== 'object' || head === null || isNodeValue(head) || !('elements' in head)) return input;
-		const v = (head as Record<string, unknown>)['elements'];
-		return Array.isArray(v) ? v : [v];
-	})();
+	const _elems = restItems(input, 'elements');
 	return F.buildArrayPattern(
 		...(_resolveMany<T.Pattern | T.AssignmentPattern>(_elems, _K2, _K21) as unknown as Parameters<
 			typeof F.buildArrayPattern
@@ -4410,16 +4361,22 @@ export function resolveClass_typeParameters(
 }
 
 export function resolveClass_heritage(value: T.Class.LooseConfig['heritage']): T.Class.Config['heritage'] {
-	return _resolveOneBranch<T.ClassHeritage>(
-		value,
-		'class_heritage',
-		undefined,
-		true
-	) as unknown as T.Class.Config['heritage'];
+	return (Array.isArray(value) && value.length > 0
+		? F.buildClassHeritage(
+				coerceToImplementsClause(...(value as unknown as Parameters<typeof coerceToImplementsClause>))
+			)
+		: _resolveOneBranch<T.ClassHeritage>(
+				value,
+				'class_heritage',
+				undefined,
+				true
+			)) as unknown as T.Class.Config['heritage'];
 }
 
 export function resolveClass_body(value: T.Class.LooseConfig['body'] | undefined): T.Class.Config['body'] {
-	return _resolveOneBranch<T.ClassBody>(value, 'class_body') as unknown as T.Class.Config['body'];
+	return (Array.isArray(value) && value.length > 0
+		? coerceToClassBody(...(value as unknown as Parameters<typeof coerceToClassBody>))
+		: _resolveOneBranch<T.ClassBody>(value, 'class_body')) as unknown as T.Class.Config['body'];
 }
 
 export function coerceToClass<const I extends T.Class.Loose | undefined>(
@@ -4469,18 +4426,24 @@ export function resolveClassDeclaration_typeParameters(
 export function resolveClassDeclaration_heritage(
 	value: T.ClassDeclaration.LooseConfig['heritage']
 ): T.ClassDeclaration.Config['heritage'] {
-	return _resolveOneBranch<T.ClassHeritage>(
-		value,
-		'class_heritage',
-		undefined,
-		true
-	) as unknown as T.ClassDeclaration.Config['heritage'];
+	return (Array.isArray(value) && value.length > 0
+		? F.buildClassHeritage(
+				coerceToImplementsClause(...(value as unknown as Parameters<typeof coerceToImplementsClause>))
+			)
+		: _resolveOneBranch<T.ClassHeritage>(
+				value,
+				'class_heritage',
+				undefined,
+				true
+			)) as unknown as T.ClassDeclaration.Config['heritage'];
 }
 
 export function resolveClassDeclaration_body(
 	value: T.ClassDeclaration.LooseConfig['body']
 ): T.ClassDeclaration.Config['body'] {
-	return _resolveOneBranch<T.ClassBody>(value, 'class_body') as unknown as T.ClassDeclaration.Config['body'];
+	return (Array.isArray(value) && value.length > 0
+		? coerceToClassBody(...(value as unknown as Parameters<typeof coerceToClassBody>))
+		: _resolveOneBranch<T.ClassBody>(value, 'class_body')) as unknown as T.ClassDeclaration.Config['body'];
 }
 
 export function coerceToClassDeclaration<const I extends T.ClassDeclaration.Loose>(
@@ -5394,14 +5357,7 @@ export function coerceToSequenceExpression(
 	currentHandle()?.admit?.(TSKindId.SequenceExpression, input);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.SequenceExpression))
 		return input[0] as unknown as ReturnType<typeof F.buildSequenceExpression>;
-	const _elems: readonly unknown[] = (() => {
-		if (input.length !== 1) return input;
-		const head: unknown = input[0];
-		if (Array.isArray(head)) return head;
-		if (typeof head !== 'object' || head === null || isNodeValue(head) || !('expressions' in head)) return input;
-		const v = (head as Record<string, unknown>)['expressions'];
-		return Array.isArray(v) ? v : [v];
-	})();
+	const _elems = restItems(input, 'expressions');
 	return F.buildSequenceExpression(
 		...(listStorage(
 			_resolveKindEnumItems(_elems, [], (_v) =>
@@ -5465,14 +5421,7 @@ export function coerceToTemplateString(...input: T.TemplateString.LooseArgs): Re
 	currentHandle()?.admit?.(TSKindId.TemplateString, input);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.TemplateString))
 		return input[0] as unknown as ReturnType<typeof F.buildTemplateString>;
-	const _elems: readonly unknown[] = (() => {
-		if (input.length !== 1) return input;
-		const head: unknown = input[0];
-		if (Array.isArray(head)) return head;
-		if (typeof head !== 'object' || head === null || isNodeValue(head) || !('elements' in head)) return input;
-		const v = (head as Record<string, unknown>)['elements'];
-		return Array.isArray(v) ? v : [v];
-	})();
+	const _elems = restItems(input, 'elements');
 	return F.buildTemplateString(
 		...(_resolveMany<T.TemplateChars | T.EscapeSequence | T.TemplateSubstitution>(
 			_elems,
@@ -5638,14 +5587,7 @@ export function coerceToArguments(...input: T.Arguments.LooseArgs): ReturnType<t
 	currentHandle()?.admit?.(TSKindId.Arguments, input);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.Arguments))
 		return input[0] as unknown as ReturnType<typeof F.buildArguments>;
-	const _elems: readonly unknown[] = (() => {
-		if (input.length !== 1) return input;
-		const head: unknown = input[0];
-		if (Array.isArray(head)) return head;
-		if (typeof head !== 'object' || head === null || isNodeValue(head) || !('elements' in head)) return input;
-		const v = (head as Record<string, unknown>)['elements'];
-		return Array.isArray(v) ? v : [v];
-	})();
+	const _elems = restItems(input, 'elements');
 	return F.buildArguments(
 		...(listStorage(
 			_resolveKindEnumItems(_elems, [], (_v) =>
@@ -5756,7 +5698,9 @@ export function resolveDecoratorCallExpression_typeArguments(
 export function resolveDecoratorCallExpression_arguments(
 	value: T.DecoratorCallExpression.LooseConfig['arguments']
 ): T.DecoratorCallExpression.Config['arguments'] {
-	return _resolveOneBranch<T.Arguments>(value, 'arguments') as unknown as T.DecoratorCallExpression.Config['arguments'];
+	return (Array.isArray(value) && value.length > 0
+		? coerceToArguments(...(value as unknown as Parameters<typeof coerceToArguments>))
+		: _resolveOneBranch<T.Arguments>(value, 'arguments')) as unknown as T.DecoratorCallExpression.Config['arguments'];
 }
 
 export function coerceToDecoratorCallExpression<const I extends T.DecoratorCallExpression.Loose>(
@@ -5783,14 +5727,7 @@ export function coerceToClassBody(...input: T.ClassBody.LooseArgs): ReturnType<t
 	currentHandle()?.admit?.(TSKindId.ClassBody, input);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.ClassBody))
 		return input[0] as unknown as ReturnType<typeof F.buildClassBody>;
-	const _elems: readonly unknown[] = (() => {
-		if (input.length !== 1) return input;
-		const head: unknown = input[0];
-		if (Array.isArray(head)) return head;
-		if (typeof head !== 'object' || head === null || isNodeValue(head) || !('members' in head)) return input;
-		const v = (head as Record<string, unknown>)['members'];
-		return Array.isArray(v) ? v : [v];
-	})();
+	const _elems = restItems(input, 'members');
 	return F.buildClassBody(
 		...(listStorage(
 			_resolveKindEnumItems(_elems, [], (_v) => _resolveMany<T.ClassBodyMember>(_v, _K38, _K39)),
@@ -6360,14 +6297,7 @@ export function coerceToExtendsClause(...input: T.ExtendsClause.LooseArgs): Retu
 	currentHandle()?.admit?.(TSKindId.ExtendsClause, input);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.ExtendsClause))
 		return input[0] as unknown as ReturnType<typeof F.buildExtendsClause>;
-	const _elems: readonly unknown[] = (() => {
-		if (input.length !== 1) return input;
-		const head: unknown = input[0];
-		if (Array.isArray(head)) return head;
-		if (typeof head !== 'object' || head === null || isNodeValue(head) || !('types' in head)) return input;
-		const v = (head as Record<string, unknown>)['types'];
-		return Array.isArray(v) ? v : [v];
-	})();
+	const _elems = restItems(input, 'types');
 	return F.buildExtendsClause(
 		...(_resolveManyBranch<T.ExtendsClauseSingle>(_elems, 'extends_clause_single') as unknown as Parameters<
 			typeof F.buildExtendsClause
@@ -6423,14 +6353,7 @@ export function coerceToImplementsClause(
 	currentHandle()?.admit?.(TSKindId.ImplementsClause, input);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.ImplementsClause))
 		return input[0] as unknown as ReturnType<typeof F.buildImplementsClause>;
-	const _elems: readonly unknown[] = (() => {
-		if (input.length !== 1) return input;
-		const head: unknown = input[0];
-		if (Array.isArray(head)) return head;
-		if (typeof head !== 'object' || head === null || isNodeValue(head) || !('types' in head)) return input;
-		const v = (head as Record<string, unknown>)['types'];
-		return Array.isArray(v) ? v : [v];
-	})();
+	const _elems = restItems(input, 'types');
 	return F.buildImplementsClause(
 		...(listStorage(
 			_resolveKindEnumItems(_elems, [], (_v) =>
@@ -6497,18 +6420,24 @@ export function resolveAbstractClassDeclaration_typeParameters(
 export function resolveAbstractClassDeclaration_heritage(
 	value: T.AbstractClassDeclaration.LooseConfig['heritage']
 ): T.AbstractClassDeclaration.Config['heritage'] {
-	return _resolveOneBranch<T.ClassHeritage>(
-		value,
-		'class_heritage',
-		undefined,
-		true
-	) as unknown as T.AbstractClassDeclaration.Config['heritage'];
+	return (Array.isArray(value) && value.length > 0
+		? F.buildClassHeritage(
+				coerceToImplementsClause(...(value as unknown as Parameters<typeof coerceToImplementsClause>))
+			)
+		: _resolveOneBranch<T.ClassHeritage>(
+				value,
+				'class_heritage',
+				undefined,
+				true
+			)) as unknown as T.AbstractClassDeclaration.Config['heritage'];
 }
 
 export function resolveAbstractClassDeclaration_body(
 	value: T.AbstractClassDeclaration.LooseConfig['body']
 ): T.AbstractClassDeclaration.Config['body'] {
-	return _resolveOneBranch<T.ClassBody>(value, 'class_body') as unknown as T.AbstractClassDeclaration.Config['body'];
+	return (Array.isArray(value) && value.length > 0
+		? coerceToClassBody(...(value as unknown as Parameters<typeof coerceToClassBody>))
+		: _resolveOneBranch<T.ClassBody>(value, 'class_body')) as unknown as T.AbstractClassDeclaration.Config['body'];
 }
 
 export function coerceToAbstractClassDeclaration<const I extends T.AbstractClassDeclaration.Loose>(
@@ -6651,12 +6580,14 @@ export function resolveInterfaceDeclaration_typeParameters(
 export function resolveInterfaceDeclaration_extendsTypeClause(
 	value: T.InterfaceDeclaration.LooseConfig['extendsTypeClause']
 ): T.InterfaceDeclaration.Config['extendsTypeClause'] {
-	return _resolveOneBranch<T.ExtendsTypeClause>(
-		value,
-		'extends_type_clause',
-		undefined,
-		true
-	) as unknown as T.InterfaceDeclaration.Config['extendsTypeClause'];
+	return (Array.isArray(value) && value.length > 0
+		? coerceToExtendsTypeClause(...(value as unknown as Parameters<typeof coerceToExtendsTypeClause>))
+		: _resolveOneBranch<T.ExtendsTypeClause>(
+				value,
+				'extends_type_clause',
+				undefined,
+				true
+			)) as unknown as T.InterfaceDeclaration.Config['extendsTypeClause'];
 }
 
 export function resolveInterfaceDeclaration_body(
@@ -6691,14 +6622,7 @@ export function coerceToExtendsTypeClause(
 	currentHandle()?.admit?.(TSKindId.ExtendsTypeClause, input);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.ExtendsTypeClause))
 		return input[0] as unknown as ReturnType<typeof F.buildExtendsTypeClause>;
-	const _elems: readonly unknown[] = (() => {
-		if (input.length !== 1) return input;
-		const head: unknown = input[0];
-		if (Array.isArray(head)) return head;
-		if (typeof head !== 'object' || head === null || isNodeValue(head) || !('types' in head)) return input;
-		const v = (head as Record<string, unknown>)['types'];
-		return Array.isArray(v) ? v : [v];
-	})();
+	const _elems = restItems(input, 'types');
 	return F.buildExtendsTypeClause(
 		...(_resolveMany<T.Identifier | T.QualifiedIdentifier | T.GenericType>(
 			_elems,
@@ -7280,10 +7204,12 @@ export function resolveTypeQueryCallExpressionInTypeAnnotation_function(
 export function resolveTypeQueryCallExpressionInTypeAnnotation_arguments(
 	value: T.TypeQueryCallExpressionInTypeAnnotation.LooseConfig['arguments']
 ): T.TypeQueryCallExpressionInTypeAnnotation.Config['arguments'] {
-	return _resolveOneBranch<T.Arguments>(
-		value,
-		'arguments'
-	) as unknown as T.TypeQueryCallExpressionInTypeAnnotation.Config['arguments'];
+	return (Array.isArray(value) && value.length > 0
+		? coerceToArguments(...(value as unknown as Parameters<typeof coerceToArguments>))
+		: _resolveOneBranch<T.Arguments>(
+				value,
+				'arguments'
+			)) as unknown as T.TypeQueryCallExpressionInTypeAnnotation.Config['arguments'];
 }
 
 export function coerceToTypeQueryCallExpressionInTypeAnnotation<
@@ -7596,14 +7522,7 @@ export function coerceToTemplateLiteralType(
 	currentHandle()?.admit?.(TSKindId.TemplateLiteralType, input);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.TemplateLiteralType))
 		return input[0] as unknown as ReturnType<typeof F.buildTemplateLiteralType>;
-	const _elems: readonly unknown[] = (() => {
-		if (input.length !== 1) return input;
-		const head: unknown = input[0];
-		if (Array.isArray(head)) return head;
-		if (typeof head !== 'object' || head === null || isNodeValue(head) || !('elements' in head)) return input;
-		const v = (head as Record<string, unknown>)['elements'];
-		return Array.isArray(v) ? v : [v];
-	})();
+	const _elems = restItems(input, 'elements');
 	return F.buildTemplateLiteralType(
 		...(_resolveMany<T.TemplateChars | T.EscapeSequence | T.TemplateType>(_elems, _K33, _K58) as unknown as Parameters<
 			typeof F.buildTemplateLiteralType
@@ -7988,7 +7907,9 @@ export function coerceToTypeQuerySubscriptExpression(
 export function resolveTypeQueryCallExpression_arguments(
 	value: T.TypeQueryCallExpression.LooseConfig['arguments'] | undefined
 ): T.TypeQueryCallExpression.Config['arguments'] {
-	return _resolveOneBranch<T.Arguments>(value, 'arguments') as unknown as T.TypeQueryCallExpression.Config['arguments'];
+	return (Array.isArray(value) && value.length > 0
+		? coerceToArguments(...(value as unknown as Parameters<typeof coerceToArguments>))
+		: _resolveOneBranch<T.Arguments>(value, 'arguments')) as unknown as T.TypeQueryCallExpression.Config['arguments'];
 }
 
 export function coerceToTypeQueryCallExpression<const A extends T.Arguments.LooseArgs>(
@@ -9041,10 +8962,11 @@ export function coerceToExportSpecifiers(
 	const _rest = (_optsFirst ? input.slice(1) : input) as unknown as readonly unknown[];
 	if (_rest.length === 1 && isNodeOfKind(_rest[0], TSKindId.ExportSpecifiers))
 		return withOptions(_rest[0], options) as unknown as ReturnType<typeof F.buildExportSpecifiers>;
+	const _elems = restItems(_rest);
 	return (F.buildExportSpecifiers as (...args: unknown[]) => ReturnType<typeof F.buildExportSpecifiers>)(
 		options,
 		...(_listElements(
-			_rest,
+			_elems,
 			'export_specifier',
 			(els) =>
 				listStorage(
@@ -9090,9 +9012,10 @@ export function coerceToImportSpecifiers(
 	const _rest = (_optsFirst ? input.slice(1) : input) as unknown as readonly unknown[];
 	if (_rest.length === 1 && isNodeOfKind(_rest[0], TSKindId.ImportSpecifiers))
 		return withOptions(_rest[0], options) as unknown as ReturnType<typeof F.buildImportSpecifiers>;
+	const _elems = restItems(_rest);
 	return (F.buildImportSpecifiers as (...args: unknown[]) => ReturnType<typeof F.buildImportSpecifiers>)(
 		options,
-		...(_listElements(_rest, undefined, (els) => _resolveMany<T.ImportSpecifier>(els, _K2, _super_import_specifier), [
+		...(_listElements(_elems, undefined, (els) => _resolveMany<T.ImportSpecifier>(els, _K2, _super_import_specifier), [
 			'import_specifier_name',
 			'import_specifier_as'
 		]) as unknown as NonEmptyArray<Admit<T.ImportSpecifier>>)
@@ -9118,12 +9041,13 @@ export function coerceToFormalParametersElements(
 	const _rest = (_optsFirst ? input.slice(1) : input) as unknown as readonly unknown[];
 	if (_rest.length === 1 && isNodeOfKind(_rest[0], TSKindId.FormalParametersElements))
 		return withOptions(_rest[0], options) as unknown as ReturnType<typeof F.buildFormalParametersElements>;
+	const _elems = restItems(_rest);
 	return (
 		F.buildFormalParametersElements as (...args: unknown[]) => ReturnType<typeof F.buildFormalParametersElements>
 	)(
 		options,
 		...(_listElements(
-			_rest,
+			_elems,
 			undefined,
 			(els) => _resolveMany<T.RequiredParameter | T.OptionalParameter>(els, _K2, _super_formal_parameter),
 			['required_parameter', 'optional_parameter']
@@ -9181,9 +9105,10 @@ export function coerceToEnumBodyElements(
 	const _rest = (_optsFirst ? input.slice(1) : input) as unknown as readonly unknown[];
 	if (_rest.length === 1 && isNodeOfKind(_rest[0], TSKindId.EnumBodyElements))
 		return withOptions(_rest[0], options) as unknown as ReturnType<typeof F.buildEnumBodyElements>;
+	const _elems = restItems(_rest);
 	return (F.buildEnumBodyElements as (...args: unknown[]) => ReturnType<typeof F.buildEnumBodyElements>)(
 		options,
-		...(_listElements(_rest, undefined, (els) => _resolveMany<T.EnumBodyElement>(els, _K2, _super_enum_body_element), [
+		...(_listElements(_elems, undefined, (els) => _resolveMany<T.EnumBodyElement>(els, _K2, _super_enum_body_element), [
 			'enum_body_element_name',
 			'enum_assignment'
 		]) as unknown as NonEmptyArray<Admit<T.EnumBodyElement>>)
@@ -9207,10 +9132,11 @@ export function coerceToTypes(...input: T.Types.LooseArgs): ReturnType<typeof F.
 	const _rest = (_optsFirst ? input.slice(1) : input) as unknown as readonly unknown[];
 	if (_rest.length === 1 && isNodeOfKind(_rest[0], TSKindId.Types))
 		return withOptions(_rest[0], options) as unknown as ReturnType<typeof F.buildTypes>;
+	const _elems = restItems(_rest);
 	return (F.buildTypes as (...args: unknown[]) => ReturnType<typeof F.buildTypes>)(
 		options,
 		...(_listElements(
-			_rest,
+			_elems,
 			undefined,
 			(els) =>
 				listStorage(
@@ -9268,10 +9194,11 @@ export function coerceToTypeParametersElements(
 	const _rest = (_optsFirst ? input.slice(1) : input) as unknown as readonly unknown[];
 	if (_rest.length === 1 && isNodeOfKind(_rest[0], TSKindId.TypeParametersElements))
 		return withOptions(_rest[0], options) as unknown as ReturnType<typeof F.buildTypeParametersElements>;
+	const _elems = restItems(_rest);
 	return (F.buildTypeParametersElements as (...args: unknown[]) => ReturnType<typeof F.buildTypeParametersElements>)(
 		options,
 		...(_listElements(
-			_rest,
+			_elems,
 			'type_parameter',
 			(els) => _resolveManyLeaf<T.TypeParameter | T.Identifier>(els, 'identifier', _S1, 'TypeParametersElements.name'),
 			['type_parameter', 'identifier'],
@@ -9299,10 +9226,11 @@ export function coerceToTupleTypeMembers(
 	const _rest = (_optsFirst ? input.slice(1) : input) as unknown as readonly unknown[];
 	if (_rest.length === 1 && isNodeOfKind(_rest[0], TSKindId.TupleTypeMembers))
 		return withOptions(_rest[0], options) as unknown as ReturnType<typeof F.buildTupleTypeMembers>;
+	const _elems = restItems(_rest);
 	return (F.buildTupleTypeMembers as (...args: unknown[]) => ReturnType<typeof F.buildTupleTypeMembers>)(
 		options,
 		...(_listElements(
-			_rest,
+			_elems,
 			undefined,
 			(els) =>
 				listStorage(
@@ -9550,10 +9478,11 @@ export function coerceToObjectTypeContent(
 	const _rest = (_optsFirst ? input.slice(1) : input) as unknown as readonly unknown[];
 	if (_rest.length === 1 && isNodeOfKind(_rest[0], TSKindId.ObjectTypeContent))
 		return withOptions(_rest[0], options) as unknown as ReturnType<typeof F.buildObjectTypeContent>;
+	const _elems = restItems(_rest);
 	return (F.buildObjectTypeContent as (...args: unknown[]) => ReturnType<typeof F.buildObjectTypeContent>)(
 		options,
 		...(_listElements(
-			_rest,
+			_elems,
 			undefined,
 			(els) =>
 				_resolveMany<
@@ -10913,10 +10842,12 @@ export function coerceToParenthesizedExpressionTyped(
 export function resolveParenthesizedExpressionSequence_sequenceExpression(
 	value: T.ParenthesizedExpressionSequence.LooseConfig['sequenceExpression']
 ): T.ParenthesizedExpressionSequence.Config['sequenceExpression'] {
-	return _resolveOneBranch<T.SequenceExpression>(
-		value,
-		'sequence_expression'
-	) as unknown as T.ParenthesizedExpressionSequence.Config['sequenceExpression'];
+	return (Array.isArray(value) && value.length > 0
+		? coerceToSequenceExpression(...(value as unknown as Parameters<typeof coerceToSequenceExpression>))
+		: _resolveOneBranch<T.SequenceExpression>(
+				value,
+				'sequence_expression'
+			)) as unknown as T.ParenthesizedExpressionSequence.Config['sequenceExpression'];
 }
 
 export function coerceToParenthesizedExpressionSequence<const A extends T.SequenceExpression.LooseArgs>(
@@ -11086,7 +11017,9 @@ export function resolveCallExpressionCall_typeArguments(
 export function resolveCallExpressionCall_arguments(
 	value: T.CallExpressionCall.LooseConfig['arguments']
 ): T.CallExpressionCall.Config['arguments'] {
-	return _resolveOneBranch<T.Arguments>(value, 'arguments') as unknown as T.CallExpressionCall.Config['arguments'];
+	return (Array.isArray(value) && value.length > 0
+		? coerceToArguments(...(value as unknown as Parameters<typeof coerceToArguments>))
+		: _resolveOneBranch<T.Arguments>(value, 'arguments')) as unknown as T.CallExpressionCall.Config['arguments'];
 }
 
 export function coerceToCallExpressionCall<const I extends T.CallExpressionCall.Loose>(
@@ -11126,10 +11059,12 @@ export function resolveCallExpressionTemplateCall_function(
 export function resolveCallExpressionTemplateCall_arguments(
 	value: T.CallExpressionTemplateCall.LooseConfig['arguments']
 ): T.CallExpressionTemplateCall.Config['arguments'] {
-	return _resolveOneBranch<T.TemplateString>(
-		value,
-		'template_string'
-	) as unknown as T.CallExpressionTemplateCall.Config['arguments'];
+	return (Array.isArray(value) && value.length > 0
+		? coerceToTemplateString(...(value as unknown as Parameters<typeof coerceToTemplateString>))
+		: _resolveOneBranch<T.TemplateString>(
+				value,
+				'template_string'
+			)) as unknown as T.CallExpressionTemplateCall.Config['arguments'];
 }
 
 export function coerceToCallExpressionTemplateCall<const I extends T.CallExpressionTemplateCall.Loose>(
@@ -11174,7 +11109,9 @@ export function resolveCallExpressionMember_typeArguments(
 export function resolveCallExpressionMember_arguments(
 	value: T.CallExpressionMember.LooseConfig['arguments']
 ): T.CallExpressionMember.Config['arguments'] {
-	return _resolveOneBranch<T.Arguments>(value, 'arguments') as unknown as T.CallExpressionMember.Config['arguments'];
+	return (Array.isArray(value) && value.length > 0
+		? coerceToArguments(...(value as unknown as Parameters<typeof coerceToArguments>))
+		: _resolveOneBranch<T.Arguments>(value, 'arguments')) as unknown as T.CallExpressionMember.Config['arguments'];
 }
 
 export function coerceToCallExpressionMember<const I extends T.CallExpressionMember.Loose>(
@@ -11200,14 +11137,7 @@ export function coerceToStringDouble(...input: T.StringDouble.LooseArgs): Return
 	currentHandle()?.admit?.(TSKindId.StringDouble, input);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.StringDouble))
 		return input[0] as unknown as ReturnType<typeof F.buildStringDouble>;
-	const _elems: readonly unknown[] = (() => {
-		if (input.length !== 1) return input;
-		const head: unknown = input[0];
-		if (Array.isArray(head)) return head;
-		if (typeof head !== 'object' || head === null || isNodeValue(head) || !('elements' in head)) return input;
-		const v = (head as Record<string, unknown>)['elements'];
-		return Array.isArray(v) ? v : [v];
-	})();
+	const _elems = restItems(input, 'elements');
 	return F.buildStringDouble(
 		...(_resolveMany<T.UnescapedDoubleStringFragment | T.EscapeSequence>(_elems, _K82, _K83) as unknown as Parameters<
 			typeof F.buildStringDouble
@@ -11222,14 +11152,7 @@ export function coerceToStringSingle(...input: T.StringSingle.LooseArgs): Return
 	currentHandle()?.admit?.(TSKindId.StringSingle, input);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.StringSingle))
 		return input[0] as unknown as ReturnType<typeof F.buildStringSingle>;
-	const _elems: readonly unknown[] = (() => {
-		if (input.length !== 1) return input;
-		const head: unknown = input[0];
-		if (Array.isArray(head)) return head;
-		if (typeof head !== 'object' || head === null || isNodeValue(head) || !('elements' in head)) return input;
-		const v = (head as Record<string, unknown>)['elements'];
-		return Array.isArray(v) ? v : [v];
-	})();
+	const _elems = restItems(input, 'elements');
 	return F.buildStringSingle(
 		...(_resolveMany<T.UnescapedSingleStringFragment | T.EscapeSequence>(_elems, _K84, _K83) as unknown as Parameters<
 			typeof F.buildStringSingle
@@ -11336,21 +11259,25 @@ export function coerceToArrowFunctionParameter(
 export function resolveClassHeritageExtendsClause_extendsClause(
 	value: T.ClassHeritageExtendsClause.LooseConfig['extendsClause']
 ): T.ClassHeritageExtendsClause.Config['extendsClause'] {
-	return _resolveOneBranch<T.ExtendsClause>(
-		value,
-		'extends_clause'
-	) as unknown as T.ClassHeritageExtendsClause.Config['extendsClause'];
+	return (Array.isArray(value) && value.length > 0
+		? coerceToExtendsClause(...(value as unknown as Parameters<typeof coerceToExtendsClause>))
+		: _resolveOneBranch<T.ExtendsClause>(
+				value,
+				'extends_clause'
+			)) as unknown as T.ClassHeritageExtendsClause.Config['extendsClause'];
 }
 
 export function resolveClassHeritageExtendsClause_implementsClause(
 	value: T.ClassHeritageExtendsClause.LooseConfig['implementsClause']
 ): T.ClassHeritageExtendsClause.Config['implementsClause'] {
-	return _resolveOneBranch<T.ImplementsClause>(
-		value,
-		'implements_clause',
-		undefined,
-		true
-	) as unknown as T.ClassHeritageExtendsClause.Config['implementsClause'];
+	return (Array.isArray(value) && value.length > 0
+		? coerceToImplementsClause(...(value as unknown as Parameters<typeof coerceToImplementsClause>))
+		: _resolveOneBranch<T.ImplementsClause>(
+				value,
+				'implements_clause',
+				undefined,
+				true
+			)) as unknown as T.ClassHeritageExtendsClause.Config['implementsClause'];
 }
 
 export function coerceToClassHeritageExtendsClause<const I extends T.ClassHeritageExtendsClause.Loose>(
@@ -11942,14 +11869,7 @@ export function coerceToForInitializerVarKind(
 	currentHandle()?.admit?.(TSKindId.ForInitializerVarKind, input);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.ForInitializerVarKind))
 		return input[0] as unknown as ReturnType<typeof F.buildForInitializerVarKind>;
-	const _elems: readonly unknown[] = (() => {
-		if (input.length !== 1) return input;
-		const head: unknown = input[0];
-		if (Array.isArray(head)) return head;
-		if (typeof head !== 'object' || head === null || isNodeValue(head) || !('declarators' in head)) return input;
-		const v = (head as Record<string, unknown>)['declarators'];
-		return Array.isArray(v) ? v : [v];
-	})();
+	const _elems = restItems(input, 'declarators');
 	return F.buildForInitializerVarKind(
 		...(_resolveMany<T.VariableDeclarator>(_elems, _K2, _super_variable_declarator) as unknown as Parameters<
 			typeof F.buildForInitializerVarKind

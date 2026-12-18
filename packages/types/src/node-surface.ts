@@ -1,5 +1,5 @@
 import type { TriviaSetter } from './core-types.ts';
-import type { RefuseNumeric } from './index.ts';
+import type { NonEmptyArray, NonEmptyArgs, RefuseNumeric } from './index.ts';
 import type { KeysOfUnion } from 'type-fest';
 import type { IsExactly } from './type-utils.ts';
 
@@ -73,10 +73,8 @@ export interface ListViewHint<Element, Options extends object> {
 	readonly element: Element;
 	readonly options: Options;
 }
-export interface ListSlotHint<Element, Options extends object, Config = never> {
-	readonly element: Element;
-	readonly options: Options;
-	readonly config: Config;
+export interface ListSlotHint<Args extends readonly unknown[]> {
+	readonly args: Args;
 }
 export interface FlatHint<
 	Slot extends string,
@@ -163,6 +161,14 @@ export type SupertypeSurface<S, ByKindId> = Resolve<S, ByKindId>;
 /** A fold builder's read of one slot value it was given: a keyword's text as the kind id `Texts` maps it to, other text as the leaf `Leaf` it builds, a node as itself, and a list as its items' reads. */
 export type FoldRead<V, Texts, Leaf> = V extends keyof Texts ? Texts[V] : V extends string ? Leaf : V extends readonly unknown[] ? FoldReadEach<V, Texts, Leaf> : V;
 type FoldReadEach<A, Texts, Leaf> = { readonly [K in keyof A]: FoldRead<A[K], Texts, Leaf> };
+/** A fold builder's read of a slot that reads through its wrapper: a node passed whole reads as the slot's own read `Read` holds it, an array of unknown length as `Read`, since an empty one leaves the slot absent, and anything else as `FoldRead` reads it. */
+export type FoldHoistedRead<V, Texts, Leaf, Read> = V extends { readonly $type: unknown }
+	? NonNullable<Read>
+	: V extends readonly [unknown, ...unknown[]]
+		? FoldRead<V, Texts, Leaf>
+		: V extends readonly unknown[]
+			? Read
+			: FoldRead<V, Texts, Leaf>;
 type AfterOptions<A, Options extends boolean> = Options extends false
 	? A
 	: A extends readonly [infer Head, ...infer Rest]
@@ -196,8 +202,12 @@ type SetterParameters<Setter> = Setter extends {
 	(...args: infer A2 extends readonly unknown[]): unknown;
 	(...args: infer A3 extends readonly unknown[]): unknown;
 	(...args: infer A4 extends readonly unknown[]): unknown;
+	(...args: infer A5 extends readonly unknown[]): unknown;
+	(...args: infer A6 extends readonly unknown[]): unknown;
+	(...args: infer A7 extends readonly unknown[]): unknown;
+	(...args: infer A8 extends readonly unknown[]): unknown;
 }
-	? A1 | A2 | A3 | A4
+	? A1 | A2 | A3 | A4 | A5 | A6 | A7 | A8
 	: never;
 
 type TakesFirst<Lists, Value> = Lists extends unknown ? ([Value] extends Lists ? true : never) : never;
@@ -457,14 +467,14 @@ type RowRefusals<V, Declared, Bare extends boolean | undefined, W extends Readon
 	infer A extends readonly unknown[],
 	infer Args extends readonly unknown[]
 ]
-	? RefuseLoneEmptyList<A, Args> & RefuseNumericFirst<A, Bare, W>
+	? RefuseLoneList<A, Args> & RefuseNumericFirst<A, Bare, W>
 	: unknown;
 
 /**
  * A builder's row call: it takes its kind's row, an argument list that may hold a seated group's config in place of
- * the group, and refuses what {@link RefuseUndeclared} refuses against the row. A single argument that is an empty
- * array is the item list of a list builder, as the coercer reads it, so a row that takes items but never none refuses
- * it; an empty array inside that list (`[[]]`) or beside another argument stays one item.
+ * the group, and refuses what {@link RefuseUndeclared} refuses against the row. A single argument that is an array
+ * is the item list of a row that takes items, as the coercer reads it, so it types only where its items, passed one
+ * by one, would; an item whose own value is a list goes inside that array, or beside another argument.
  *
  * @typeParam Args - the kind's row: `BuildArgs` in the strict builder namespace, `LooseArgs` in the default engine's.
  * @typeParam R - the node the builder returns.
@@ -522,14 +532,16 @@ type RefuseNumericFirst<A extends readonly unknown[], Bare extends boolean | und
 		? RefuseNumeric<First, Bare, W>
 		: unknown;
 
-type RefuseLoneEmptyList<A extends readonly unknown[], Args extends readonly unknown[]> = A extends readonly [infer Only]
+type RefuseLoneList<A extends readonly unknown[], Args extends readonly unknown[]> = A extends readonly [infer Only]
 	? [Only] extends [never]
 		? unknown
-		: [Only] extends [readonly []]
-			? [] extends Args
+		: [Only] extends [readonly unknown[]]
+			? [Only] extends [{ readonly $type: unknown }]
 				? unknown
 				: number extends Args['length']
-					? { readonly refused: 'an empty array alone is the item list, and the list holds at least one item' }
+					? Only extends Readonly<Args>
+						? unknown
+						: { readonly refused: 'a lone array is the item list, never one item whose own value is a list' }
 					: unknown
 			: unknown
 	: unknown;
@@ -587,11 +599,14 @@ type SetResult<Self, K extends PropertyKey, V, ByBound, Reflect extends boolean>
 	? Self
 	: WithSlot<Self, K, V, ByBound>;
 
+type RestItems<A extends readonly unknown[]> = A extends NonEmptyArray<infer E> ? NonEmptyArgs<E> : A;
+
 type ValueSetter<Self, Of, K extends keyof SlotHintsOf<Of>, ByBound, Reflect extends boolean> =
 	SlotRest<Of, K> extends true
 		? SlotInput<Of, K> extends infer Rest extends readonly unknown[]
 			? Admit<WidenElements<Rest, SlotConfig<Of, K>>> extends infer Admitted extends readonly unknown[]
-				? AdmitsEach<Admitted, SetResult<Self, K, Rest, ByBound, Reflect>, RefusedWordsAt<Of, K>>
+				? AdmitsEach<RestItems<Admitted>, SetResult<Self, K, Rest, ByBound, Reflect>, RefusedWordsAt<Of, K>> &
+						AdmitsOne<ListItems<RestItems<Admitted>>, SetResult<Self, K, Rest, ByBound, Reflect>, RefusedWordsAt<Of, K>>
 				: never
 			: never
 		: SlotOptional<Of, K> extends true
@@ -600,19 +615,22 @@ type ValueSetter<Self, Of, K extends keyof SlotHintsOf<Of>, ByBound, Reflect ext
 			: AdmitsOne<Admit<SlotInput<Of, K>>, SetResult<Self, K, SlotInput<Of, K>, ByBound, Reflect>, RefusedWordsAt<Of, K>>;
 
 export type ListOptions<O> = O & { readonly $type?: never };
+/**
+ * One array passed in place of a list's items: a list builder or list setter
+ * called with it builds the same list as when called with its items spread.
+ * A node is never one: a list node passed alone is taken as that node, never
+ * as the items it holds.
+ */
+export type ListItems<A extends readonly unknown[]> = Readonly<A> & { readonly $type?: never };
 
-type ListItems<Self, Of, K extends keyof SlotHintsOf<Of>, E, O, ByBound, Reflect extends boolean> = {
-	<A extends readonly Admit<E>[]>(
-		options: ListOptions<O>,
-		...items: A & RefuseUndeclared<A, RefusedWordsAt<Of, K>>
-	): SetResult<Self, K, SlotInput<Of, K>, ByBound, Reflect>;
-	<A extends readonly Admit<E>[]>(...items: A & RefuseUndeclared<A, RefusedWordsAt<Of, K>>): SetResult<Self, K, SlotInput<Of, K>, ByBound, Reflect>;
-};
+type ItemsSetter<Self, Of, K extends keyof SlotHintsOf<Of>, Args extends readonly unknown[], ByBound, Reflect extends boolean> = <const A extends Args>(
+	...args: RefusingInput<A, Args>
+) => SetResult<Self, K, SlotInput<Of, K>, ByBound, Reflect>;
 
 type SlotSetterOf<Self, Of, K extends keyof SlotHintsOf<Of>, ByBound, Reflect extends boolean> =
 	K extends keyof ListSlotsOf<Of>
-		? ListSlotsOf<Of>[K] extends ListSlotHint<infer E, infer O, infer C>
-			? ValueSetter<Self, Of, K, ByBound, Reflect> & ListItems<Self, Of, K, E | C, O, ByBound, Reflect>
+		? ListSlotsOf<Of>[K] extends ListSlotHint<infer Args>
+			? ValueSetter<Self, Of, K, ByBound, Reflect> & ItemsSetter<Self, Of, K, Args, ByBound, Reflect>
 			: ValueSetter<Self, Of, K, ByBound, Reflect>
 		: ValueSetter<Self, Of, K, ByBound, Reflect>;
 

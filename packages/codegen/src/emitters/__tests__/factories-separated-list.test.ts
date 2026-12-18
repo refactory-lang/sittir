@@ -119,8 +119,8 @@ describe('factories emitter — separatedList', () => {
 		};
 		const emitted = emit(withIdTables((kindEntries) => makeMemberNodeMap(rule, { separatorRule: sepChoice }, kindEntries), ID_TABLES).nodeMap, { separator: 'semi' });
 
-		expect(emitted).toContain('export function buildMemberList<A extends NonEmptyArray<Admit<T.Member>>>(...elements: A & RefuseUndeclared<A>): ');
-		expect(emitted).toContain('export function buildMemberList<A extends NonEmptyArray<Admit<T.Member>>>(options: ');
+		expect(emitted).toContain('export function buildMemberList<A extends NonEmptyArgs<Admit<T.Member>>>(...elements: A & RefuseUndeclared<A>): ');
+		expect(emitted).toContain('export function buildMemberList<A extends NonEmptyArgs<Admit<T.Member>>>(options: ');
 		expect(emitted).toContain('separator?: TSKindId.Comma | TSKindId.Semi');
 		expect(emitted).toContain('delimiter?: Delimiter.None | Delimiter.Leading | Delimiter.Trailing | Delimiter.Both');
 		expect(emitted).toContain('_member');
@@ -148,8 +148,8 @@ describe('factories emitter — separatedList', () => {
 			separator: { value: sepChoice, trailing: 'optional' }
 		};
 		const emitted = emit(withIdTables((kindEntries) => makeMemberNodeMap(rule, { separatorRule: sepChoice }, kindEntries), ID_TABLES).nodeMap);
-		expect(emitted).not.toContain('export function buildMemberList<A extends NonEmptyArray<Admit<T.Member>>>(...elements: A & RefuseUndeclared<A>): ');
-		expect(emitted).toContain('export function buildMemberList<A extends NonEmptyArray<Admit<T.Member>>>(options: ');
+		expect(emitted).not.toContain('export function buildMemberList<A extends NonEmptyArgs<Admit<T.Member>>>(...elements: A & RefuseUndeclared<A>): ');
+		expect(emitted).toContain('export function buildMemberList<A extends NonEmptyArgs<Admit<T.Member>>>(options: ');
 		expect(emitted).toContain('separator: TSKindId.Comma | TSKindId.Semi');
 		expect(emitted).not.toContain('separator?:');
 		expect(emitted).toContain("if (options.separator === undefined) throw new Error('member_list: its separator has no declared default; pass options.separator');");
@@ -165,8 +165,8 @@ describe('factories emitter — separatedList', () => {
 		};
 		const emitted = emit(withIdTables((kindEntries) => makeMemberNodeMap(rule, { separatorRule: undefined }, kindEntries), ID_TABLES).nodeMap);
 
-		expect(emitted).toContain('export function buildMemberList<A extends NonEmptyArray<Admit<T.Member>>>(...elements: A & RefuseUndeclared<A>): ');
-		expect(emitted).toContain('export function buildMemberList<A extends NonEmptyArray<Admit<T.Member>>>(options: ');
+		expect(emitted).toContain('export function buildMemberList<A extends NonEmptyArgs<Admit<T.Member>>>(...elements: A & RefuseUndeclared<A>): ');
+		expect(emitted).toContain('export function buildMemberList<A extends NonEmptyArgs<Admit<T.Member>>>(options: ');
 		expect(emitted).not.toContain('separator?:');
 		expect(emitted).toContain('delimiter?: Delimiter.None | Delimiter.Trailing');
 		expect(emitted).not.toContain('_separator');
@@ -199,9 +199,9 @@ describe('factories emitter — separatedList', () => {
 		};
 		const emitted = emit(withIdTables((kindEntries) => makeMemberNodeMap(rule, { separatorRule: undefined }, kindEntries), ID_TABLES).nodeMap);
 
-		expect(emitted).toContain(
-			'export function buildMemberList(...elements: NonEmptyArray<Admit<T.Member>>): T.MemberList.Bound {'
-		);
+		expect(emitted).toContain('export function buildMemberList<A extends NonEmptyArgs<Admit<T.Member>>>(...elements: A & RefuseUndeclared<A>): T.MemberList.Bound;');
+		expect(emitted).toContain('export function buildMemberList<V extends ListItems<NonEmptyArgs<Admit<T.Member>>>>(elements: V & RefuseUndeclared<V>): T.MemberList.Bound;');
+		expect(emitted).toContain('export function buildMemberList(...given: unknown[]): T.MemberList.Bound {');
 		expect(emitted).not.toContain('options');
 		expect(emitted).not.toContain('_separator');
 		expect(emitted).not.toContain('_delimiter');
@@ -212,6 +212,7 @@ describe('factories emitter — separatedList', () => {
 
 		// Correct: the union is parenthesized before the array suffix.
 		expect(emitted).toContain('export function buildMemberList<A extends Admit<T.MemberA | T.MemberB>[]>(...elements: A & RefuseUndeclared<A>): ');
+		expect(emitted).toContain('export function buildMemberList<V extends ListItems<Admit<T.MemberA | T.MemberB>[]>>(elements: V & RefuseUndeclared<V>): ');
 		// The precedence bug this guards against: `[]` binding to the LAST
 		// union member alone instead of the whole union.
 		expect(emitted).not.toContain('T.MemberA | T.MemberB[]');
@@ -221,7 +222,7 @@ describe('factories emitter — separatedList', () => {
 		expect(emitted).toMatch(/case "contents":\s+return applySetter\(args, \(\.\.\.vs: Admit<T\.MemberA \| T\.MemberB>\[\]\) =>/);
 	});
 
-	it('an envelope forwarding to a repeat1 separated list gets the options-first overload, then the NonEmptyArray elements-only overload declared last', () => {
+	it('an envelope forwarding to a repeat1 separated list gets the options-first overload before the elements-only one, for its items and for one array of them, the array form last', () => {
 		const rule: SeparatedListElementRule = {
 			type: SYMBOL,
 			name: 'member',
@@ -251,13 +252,18 @@ describe('factories emitter — separatedList', () => {
 		const wrapperOverloads = [...emitted.matchAll(/^export function buildWrapper(<[^\n]*>)?\(([^\n]*)\): ReturnType<typeof _buildWrapper>;$/gm)].map(
 			(m) => ({ typeParams: m[1], params: m[2]! })
 		);
-		const refusingElements = (p: { typeParams?: string; params: string }): boolean =>
-			p.typeParams === '<A extends NonEmptyArray<Admit<T.Member>>>' && p.params.endsWith('...elements: A & RefuseUndeclared<A>');
-		const optionsFirstIndex = wrapperOverloads.findIndex((p) => p.params.startsWith('options: ') && refusingElements(p));
-		const elementsOnlyIndex = wrapperOverloads.findIndex((p) => p.params === '...elements: A & RefuseUndeclared<A>' && refusingElements(p));
-		expect(optionsFirstIndex).toBeGreaterThanOrEqual(0);
-		expect(elementsOnlyIndex).toBeGreaterThanOrEqual(0);
-		expect(elementsOnlyIndex).toBe(wrapperOverloads.length - 1);
-		expect(elementsOnlyIndex).toBeGreaterThan(optionsFirstIndex);
+		const forms = [
+			{ typeParams: '<A extends NonEmptyArgs<Admit<T.Member>>>', elements: '...elements: A & RefuseUndeclared<A>' },
+			{ typeParams: '<V extends ListItems<NonEmptyArgs<Admit<T.Member>>>>', elements: 'elements: V & RefuseUndeclared<V>' }
+		];
+		const indices = forms.map((form) => ({
+			optionsFirst: wrapperOverloads.findIndex((p) => p.typeParams === form.typeParams && p.params.startsWith('options: ') && p.params.endsWith(form.elements)),
+			elementsOnly: wrapperOverloads.findIndex((p) => p.typeParams === form.typeParams && p.params === form.elements)
+		}));
+		for (const { optionsFirst, elementsOnly } of indices) {
+			expect(optionsFirst).toBeGreaterThanOrEqual(0);
+			expect(elementsOnly).toBeGreaterThan(optionsFirst);
+		}
+		expect(indices[1]!.elementsOnly).toBe(wrapperOverloads.length - 1);
 	});
 });

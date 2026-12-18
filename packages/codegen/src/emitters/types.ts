@@ -474,6 +474,8 @@ const VOCABULARY_IMPORTS = [
 	'ParsedOf',
 	'Admit',
 	'ListOptions',
+	'ListItems',
+	'NonEmptyArgs',
 	'SupertypeSurface',
 	'WithNode',
 	'BoundWithNode',
@@ -996,12 +998,13 @@ function hoistedReadType(
 	chain: WrapperChain,
 	slot: AssembledNonterminal,
 	nodeMap: NodeMap,
-	storageElementOf: (slot: AssembledNonterminal) => string
+	storageElementOf: (slot: AssembledNonterminal) => string,
+	input: boolean
 ): string {
 	const last = chain.slots[chain.slots.length - 1]!;
 	if (isListStorage(last, nodeMap)) {
 		if (isMultiple(slot)) return slotListTypeOf(slot, () => storageElementOf(last), 'readonly');
-		const items = hoistedListType(last, storageElementOf, isRequired(slot) && chain.slots.every(isRequired));
+		const items = hoistedListType(last, storageElementOf, (!input || isRequired(slot)) && chain.slots.every(isRequired));
 		return isRequired(slot) ? items : `${items} | undefined`;
 	}
 	const element = spelledReadType(last) ?? storageElementOf(last);
@@ -1073,7 +1076,7 @@ function readTypeOf(
 	const storageElementOf = (s: AssembledNonterminal): string => withHoles(s, storageFieldTypeExpr(s, nodeMap, fieldTypeExpr(s, nodeMap, lookupUnion, narrowing, kindEntries, prefix), kindEntries, narrowing, prefix));
 	const storageInfo = resolveFieldStorageInfo(f, nodeMap);
 	const chain = wrapperChainFor(nodeMap, node.kind, f.name);
-	if (chain !== undefined) return hoistedReadItemsType(chain, f, nodeMap, lookupUnion, kindEntries, narrowing, prefix) ?? hoistedReadType(chain, f, nodeMap, storageElementOf);
+	if (chain !== undefined) return hoistedReadItemsType(chain, f, nodeMap, lookupUnion, kindEntries, narrowing, prefix) ?? hoistedReadType(chain, f, nodeMap, storageElementOf, false);
 	if (isListStorage(f, nodeMap)) return slotListTypeOf(f, storageElementOf, 'readonly');
 	if (hasBlankArm(f)) return `${slotSetter(f, `T.${surfaceNodeOf(node).typeName}.Options`, nodeMap, kindEntries, undefined, narrowing).input} | undefined`;
 	const opt = isRequired(f) || storageInfo.kind === 'boolean' || storageInfo.kind === 'count' ? '' : ' | undefined';
@@ -1170,7 +1173,7 @@ function emitSlotHints(
 ): void {
 	const setters = builtTypeSurfaceOf(node, nodeMap, kindEntries)?.setters ?? [];
 	const view = listViewHint(node, nodeMap, kindEntries);
-	const listSlots = listSlotHints(node, nodeMap, kindEntries);
+	const listSlots = listSlotHints(node, nodeMap);
 	const groupSeats = groupSeatHints(node, nodeMap, kindEntries);
 	if (setters.length === 0 && view === undefined) return;
 	lines.push('  readonly __slotHints__?: {');
@@ -1208,7 +1211,7 @@ function emitSlotHints(
 	}
 	if (listSlots.length > 0) {
 		lines.push('    readonly $listSlots: {');
-		for (const hint of listSlots) lines.push(`      readonly ${hint.slot}: ListSlotHint<${hint.element}, ${hint.options}${hint.config === 'never' ? '' : `, ${hint.config}`}>;`);
+		for (const hint of listSlots) lines.push(`      readonly ${hint.slot}: ListSlotHint<T.${hint.kind.typeName}.BuildArgs${hint.empty ? ' | []' : ''}>;`);
 		lines.push('    };');
 	}
 	lines.push('  };');
@@ -1480,7 +1483,7 @@ function hoistedItemsType(
 	if (itemSlot === undefined) return undefined;
 	const element = (slot: AssembledNonterminal): string =>
 		(input ? fieldInputHintTypeExpr(slot, list!.kind, nodeMap, kindEntries, narrowing) : undefined) ?? fieldTypeExpr(slot, nodeMap, lookupUnion, narrowing, kindEntries, prefix);
-	return hoistedListType(itemSlot, element, isRequired(field) && chain.slots.every(isRequired));
+	return hoistedListType(itemSlot, element, (!input || isRequired(field)) && chain.slots.every(isRequired));
 }
 
 function fieldLooseHintTypeExpr(
@@ -1514,7 +1517,7 @@ function emitFieldInputHints(
 	const hintLines = slots
 		.map((field) => {
 			const chain = wrapperChainFor(nodeMap, kind, field.name);
-			if (chain !== undefined) return `    readonly ${quoteKey(field.name)}${isRequired(field) ? '' : '?'}: ${hoistedReadType(chain, field, nodeMap, storageElementOf)};`;
+			if (chain !== undefined) return `    readonly ${quoteKey(field.name)}${isRequired(field) ? '' : '?'}: ${hoistedReadType(chain, field, nodeMap, storageElementOf, true)};`;
 			const hintType = fieldInputHintTypeExpr(field, kind, nodeMap, kindEntries, narrowing);
 			if (!hintType) return undefined;
 			const opt = isRequired(field) ? '' : '?';

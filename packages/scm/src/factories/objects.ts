@@ -2,7 +2,15 @@
 
 import type * as T from '../types-internal.js';
 import { TSKindId } from '../kinds.js';
-import type { Admit, LeafLiteral, NonEmptyArray, RefuseUndeclared, RefusingConfig } from '@sittir/types';
+import type {
+	Admit,
+	LeafLiteral,
+	ListItems,
+	NonEmptyArgs,
+	NonEmptyArray,
+	RefuseUndeclared,
+	RefusingConfig
+} from '@sittir/types';
 import type { Held, HoistHop, WithMembers } from '@sittir/common/utils';
 import {
 	currentHandle,
@@ -10,6 +18,7 @@ import {
 	hoistedWith,
 	hoistRead,
 	wrapHoisted,
+	listSlotWith,
 	elementsWith,
 	rebuilt,
 	refuseJSON,
@@ -54,7 +63,11 @@ export const _slotRe_buildComment_content = /^(?:(?:[^\x0A]*))$/u;
 
 export function buildProgram(): T.EmptyProgram;
 export function buildProgram<A extends Admit<T.Definition[]>>(...children: A & RefuseUndeclared<A>): T.Program.Bound;
-export function buildProgram(...children: Admit<T.Definition[]>): T.Program.Bound {
+export function buildProgram<V extends ListItems<Admit<T.Definition[]>>>(
+	children: V & RefuseUndeclared<V>
+): T.Program.Bound;
+export function buildProgram(...args: unknown[]): T.Program.Bound {
+	const children = restItems(args) as unknown as Admit<T.Definition[]>;
 	currentHandle()?.admit?.(TSKindId.Program, children);
 	const _definitions = rejectBareText(children, 'Program.definitions', 'a built Definition');
 	const handle = currentHandle();
@@ -87,7 +100,7 @@ function buildProgram$with(node: Held, setter: string, args: readonly unknown[])
 	switch (setter) {
 		case 'definitions':
 			return applySetter(args, (...vs: Admit<T.Definition>[]) =>
-				rebuilt(node, handle, () => buildProgram(...restItems('definitions', vs)))
+				rebuilt(node, handle, () => buildProgram(...restItems(vs)))
 			);
 	}
 	throw new Error(`program has no $with.${setter}`);
@@ -265,8 +278,11 @@ export function objectCapture$with$name(this: WithMembers, ...args: unknown[]): 
 export function buildString<V extends Admit<T.StringContent>>(
 	...value: [value?: V] & RefuseUndeclared<V>
 ): ReturnType<typeof _buildString>;
-export function buildString<A extends NonEmptyArray<Admit<T.StringContentText | T.EscapeSequence>>>(
+export function buildString<A extends NonEmptyArgs<Admit<T.StringContentText | T.EscapeSequence>>>(
 	...children: A & RefuseUndeclared<A>
+): ReturnType<typeof _buildString>;
+export function buildString<V extends ListItems<NonEmptyArgs<Admit<T.StringContentText | T.EscapeSequence>>>>(
+	children: V & RefuseUndeclared<V>
 ): ReturnType<typeof _buildString>;
 export function buildString(...args: unknown[]) {
 	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
@@ -332,8 +348,14 @@ function buildString$with(node: Held, setter: string, args: readonly unknown[]):
 				handle,
 				args,
 				(args) =>
-					applySetter(args, (value?: Admit<NonNullable<T.StringContent>>) =>
-						rebuilt(node, handle, () => _buildString(value))
+					applySetter(args, (...args: unknown[]) =>
+						rebuilt(node, handle, () =>
+							listSlotWith(
+								args,
+								{ kind: TSKindId.StringContent as const, optional: true, make: buildStringContent },
+								(value?: Admit<NonNullable<T.StringContent>>) => _buildString(value)
+							)
+						)
 					),
 				undefined,
 				(args: readonly never[]) => [
@@ -358,8 +380,11 @@ export function objectString$with$stringContent(this: WithMembers, ...args: unkn
 export function buildImmediateString<V extends Admit<T.StringContent>>(
 	...value: [value?: V] & RefuseUndeclared<V>
 ): ReturnType<typeof _buildImmediateString>;
-export function buildImmediateString<A extends NonEmptyArray<Admit<T.StringContentText | T.EscapeSequence>>>(
+export function buildImmediateString<A extends NonEmptyArgs<Admit<T.StringContentText | T.EscapeSequence>>>(
 	...children: A & RefuseUndeclared<A>
+): ReturnType<typeof _buildImmediateString>;
+export function buildImmediateString<V extends ListItems<NonEmptyArgs<Admit<T.StringContentText | T.EscapeSequence>>>>(
+	children: V & RefuseUndeclared<V>
 ): ReturnType<typeof _buildImmediateString>;
 export function buildImmediateString(...args: unknown[]) {
 	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
@@ -427,8 +452,14 @@ function buildImmediateString$with(node: Held, setter: string, args: readonly un
 				handle,
 				args,
 				(args) =>
-					applySetter(args, (value?: Admit<NonNullable<T.StringContent>>) =>
-						rebuilt(node, handle, () => _buildImmediateString(value))
+					applySetter(args, (...args: unknown[]) =>
+						rebuilt(node, handle, () =>
+							listSlotWith(
+								args,
+								{ kind: TSKindId.StringContent as const, optional: true, make: buildStringContent },
+								(value?: Admit<NonNullable<T.StringContent>>) => _buildImmediateString(value)
+							)
+						)
 					),
 				undefined,
 				(args: readonly never[]) => [
@@ -450,12 +481,14 @@ export function objectImmediateString$with$stringContent(this: WithMembers, ...a
 	return callSetter(this, 'stringContent', args);
 }
 
-export function buildStringContent<A extends NonEmptyArray<Admit<T.StringContentText | T.EscapeSequence>>>(
+export function buildStringContent<A extends NonEmptyArgs<Admit<T.StringContentText | T.EscapeSequence>>>(
 	...children: A & RefuseUndeclared<A>
 ): T.StringContent.Bound;
-export function buildStringContent(
-	...children: NonEmptyArray<Admit<T.StringContentText | T.EscapeSequence>>
-): T.StringContent.Bound {
+export function buildStringContent<V extends ListItems<NonEmptyArgs<Admit<T.StringContentText | T.EscapeSequence>>>>(
+	children: V & RefuseUndeclared<V>
+): T.StringContent.Bound;
+export function buildStringContent(...args: unknown[]): T.StringContent.Bound {
+	const children = restItems(args) as unknown as NonEmptyArgs<Admit<T.StringContentText | T.EscapeSequence>>;
 	currentHandle()?.admit?.(TSKindId.StringContent, children);
 	const _content = rejectBareText(children, 'StringContent.contents', 'buildStringContentText(\u2026)');
 	const handle = currentHandle();
@@ -486,8 +519,8 @@ function buildStringContent$with(node: Held, setter: string, args: readonly unkn
 	const handle = node[HANDLE];
 	switch (setter) {
 		case 'contents':
-			return applySetter(args, (...vs: NonEmptyArray<Admit<T.StringContentText | T.EscapeSequence>>) =>
-				rebuilt(node, handle, () => buildStringContent(...restItems('contents', vs)))
+			return applySetter(args, (...vs: NonEmptyArgs<Admit<T.StringContentText | T.EscapeSequence>>) =>
+				rebuilt(node, handle, () => buildStringContent(...restItems(vs)))
 			);
 	}
 	throw new Error(`string_content has no $with.${setter}`);
@@ -531,12 +564,14 @@ export function objectStringContentText$view(literal: Held, holder: Held): T.Str
 	return node as unknown as T.StringContentText.Bound;
 }
 
-export function buildParameters<A extends NonEmptyArray<Admit<T.Capture | T.String | T.Identifier>>>(
+export function buildParameters<A extends NonEmptyArgs<Admit<T.Capture | T.String | T.Identifier>>>(
 	...children: A & RefuseUndeclared<A>
 ): T.Parameters.Bound;
-export function buildParameters(
-	...children: NonEmptyArray<Admit<T.Capture | T.String | T.Identifier>>
-): T.Parameters.Bound {
+export function buildParameters<V extends ListItems<NonEmptyArgs<Admit<T.Capture | T.String | T.Identifier>>>>(
+	children: V & RefuseUndeclared<V>
+): T.Parameters.Bound;
+export function buildParameters(...args: unknown[]): T.Parameters.Bound {
+	const children = restItems(args) as unknown as NonEmptyArgs<Admit<T.Capture | T.String | T.Identifier>>;
 	currentHandle()?.admit?.(TSKindId.Parameters, children);
 	const _elements = rejectBareText(children, 'Parameters.elements', 'buildIdentifier(\u2026)');
 	const handle = currentHandle();
@@ -567,8 +602,8 @@ function buildParameters$with(node: Held, setter: string, args: readonly unknown
 	const handle = node[HANDLE];
 	switch (setter) {
 		case 'elements':
-			return applySetter(args, (...vs: NonEmptyArray<Admit<T.Capture | T.String | T.Identifier>>) =>
-				rebuilt(node, handle, () => buildParameters(...restItems('elements', vs)))
+			return applySetter(args, (...vs: NonEmptyArgs<Admit<T.Capture | T.String | T.Identifier>>) =>
+				rebuilt(node, handle, () => buildParameters(...restItems(vs)))
 			);
 	}
 	throw new Error(`parameters has no $with.${setter}`);
@@ -671,11 +706,11 @@ function buildList$with(node: Held, setter: string, args: readonly unknown[]): u
 	switch (setter) {
 		case 'definitions':
 			return applySetter(args, (...values: Admit<NonEmptyArray<T.Definition>>) =>
-				rebuilt(node, handle, () => buildList({ ...config, definitions: restItems('definitions', values) }))
+				rebuilt(node, handle, () => buildList({ ...config, definitions: restItems(values) }))
 			);
 		case 'elements':
 			return applySetter(args, (...values: Admit<T.ListElement[]>) =>
-				rebuilt(node, handle, () => buildList({ ...config, elements: restItems('elements', values) }))
+				rebuilt(node, handle, () => buildList({ ...config, elements: restItems(values) }))
 			);
 	}
 	throw new Error(`list has no $with.${setter}`);
@@ -745,13 +780,13 @@ function buildGrouping$with(node: Held, setter: string, args: readonly unknown[]
 						args,
 						{ slot: 'groupingGroups', keys: ['groupExpression', 'anchor'], make: buildGroupingGroup },
 						(...values: Admit<NonEmptyArray<T.GroupingGroup>>) =>
-							buildGrouping({ ...config, groupingGroups: restItems('groupingGroups', values) })
+							buildGrouping({ ...config, groupingGroups: restItems(values) })
 					)
 				)
 			);
 		case 'elements':
 			return applySetter(args, (...values: Admit<T.ListElement[]>) =>
-				rebuilt(node, handle, () => buildGrouping({ ...config, elements: restItems('elements', values) }))
+				rebuilt(node, handle, () => buildGrouping({ ...config, elements: restItems(values) }))
 			);
 	}
 	throw new Error(`grouping has no $with.${setter}`);
@@ -817,7 +852,7 @@ function buildMissingNode$with(node: Held, setter: string, args: readonly unknow
 			);
 		case 'elements':
 			return applySetter(args, (...values: Admit<T.ListElement[]>) =>
-				rebuilt(node, handle, () => buildMissingNode({ ...config, elements: restItems('elements', values) }))
+				rebuilt(node, handle, () => buildMissingNode({ ...config, elements: restItems(values) }))
 			);
 	}
 	throw new Error(`missing_node has no $with.${setter}`);
@@ -880,7 +915,7 @@ function buildAnonymousNode$with(node: Held, setter: string, args: readonly unkn
 			);
 		case 'elements':
 			return applySetter(args, (...values: Admit<T.ListElement[]>) =>
-				rebuilt(node, handle, () => buildAnonymousNode({ ...config, elements: restItems('elements', values) }))
+				rebuilt(node, handle, () => buildAnonymousNode({ ...config, elements: restItems(values) }))
 			);
 	}
 	throw new Error(`anonymous_node has no $with.${setter}`);
@@ -1089,8 +1124,15 @@ function buildPredicate$with(node: Held, setter: string, args: readonly unknown[
 				handle,
 				args,
 				(args) =>
-					applySetter(args, (value?: Admit<NonNullable<T.Predicate.Config>['parameters']>) =>
-						rebuilt(node, handle, () => buildPredicate({ ...config, parameters: value }))
+					applySetter(args, (...args: unknown[]) =>
+						rebuilt(node, handle, () =>
+							listSlotWith(
+								args,
+								{ kind: TSKindId.Parameters as const, optional: true, make: buildParameters },
+								(value?: Admit<NonNullable<T.Predicate.Config>['parameters']>) =>
+									buildPredicate({ ...config, parameters: value })
+							)
+						)
 					),
 				undefined,
 				(args: readonly never[]) => [
@@ -1449,7 +1491,7 @@ function buildNamedNodePlain$with(node: Held, setter: string, args: readonly unk
 			);
 		case 'elements':
 			return applySetter(args, (...values: Admit<T.ListElement[]>) =>
-				rebuilt(node, handle, () => buildNamedNodePlain({ ...config, elements: restItems('elements', values) }))
+				rebuilt(node, handle, () => buildNamedNodePlain({ ...config, elements: restItems(values) }))
 			);
 	}
 	throw new Error(`named_node_plain has no $with.${setter}`);
@@ -1551,7 +1593,7 @@ function buildNamedNodeSupertyped$with(node: Held, setter: string, args: readonl
 			);
 		case 'elements':
 			return applySetter(args, (...values: Admit<T.ListElement[]>) =>
-				rebuilt(node, handle, () => buildNamedNodeSupertyped({ ...config, elements: restItems('elements', values) }))
+				rebuilt(node, handle, () => buildNamedNodeSupertyped({ ...config, elements: restItems(values) }))
 			);
 	}
 	throw new Error(`named_node_supertyped has no $with.${setter}`);
@@ -1642,10 +1684,7 @@ function buildNamedNodeGroupChildren$with(node: Held, setter: string, args: read
 						args,
 						{ slot: 'namedNodeExpressions', keys: ['left', 'right'], make: buildNamedNodeExpressionArm },
 						(...values: Admit<NonEmptyArray<T.Definition | T.NegatedField | T.NamedNodeExpressionArm>>) =>
-							buildNamedNodeGroupChildren({
-								...config,
-								namedNodeExpressions: restItems('namedNodeExpressions', values)
-							})
+							buildNamedNodeGroupChildren({ ...config, namedNodeExpressions: restItems(values) })
 					)
 				)
 			);
@@ -1739,10 +1778,7 @@ function buildNamedNodeGroupAnchoredLast$with(node: Held, setter: string, args: 
 						args,
 						{ slot: 'namedNodeExpressions', keys: ['left', 'right'], make: buildNamedNodeExpressionArm },
 						(...values: Admit<(T.Definition | T.NegatedField | T.NamedNodeExpressionArm)[]>) =>
-							buildNamedNodeGroupAnchoredLast({
-								...config,
-								namedNodeExpressions: restItems('namedNodeExpressions', values)
-							})
+							buildNamedNodeGroupAnchoredLast({ ...config, namedNodeExpressions: restItems(values) })
 					)
 				)
 			);
