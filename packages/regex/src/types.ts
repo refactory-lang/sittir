@@ -24,6 +24,8 @@ import type {
 	BoundOf,
 	ParsedOf,
 	Admit,
+	ListItems,
+	NonEmptyArgs,
 	SupertypeSurface,
 	WithNode,
 	BoundWithNode,
@@ -2125,14 +2127,16 @@ export namespace Alternation {
 	}
 	export type Loose = LooseFor<TSKindId.Alternation>;
 	export type LooseConfig = LooseConfigFor<TSKindId.Alternation>;
-	export type BuildArgs = [...children: NonEmptyArray<Admit<T.Term> | null>];
+	export type BuildArgs =
+		| [...children: NonEmptyArgs<Admit<T.Term> | null>]
+		| [children: ListItems<NonEmptyArgs<Admit<T.Term> | null>>];
 	export type LooseArgs =
 		| [
-				...children: NonEmptyArray<
+				...children: NonEmptyArgs<
 					T.Alternation.Loose | LooseValue<T.Term, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
 				>
 		  ]
-		| [children: Readonly<NonEmptyArray<LooseValue<T.Term, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>>>];
+		| [children: ListItems<NonEmptyArgs<LooseValue<T.Term, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>>>];
 	export type Kind = TSKindId.Alternation;
 	type NonEmptySlots = Proven<
 		[KeyRefusesEmpty<Config, 'terms'>, KeyRefusesEmpty<LooseConfig, 'terms'>, SetterRefusesEmpty<Bound, 'terms'>]
@@ -2158,14 +2162,16 @@ export namespace Term {
 	}
 	export type Loose = LooseFor<TSKindId.Term>;
 	export type LooseConfig = LooseConfigFor<TSKindId.Term>;
-	export type BuildArgs = [...children: NonEmptyArray<Admit<T.TermGroup>>];
+	export type BuildArgs =
+		| [...children: NonEmptyArgs<Admit<T.TermGroup>>]
+		| [children: ListItems<NonEmptyArgs<Admit<T.TermGroup>>>];
 	export type LooseArgs =
 		| [
-				...children: NonEmptyArray<
+				...children: NonEmptyArgs<
 					T.Term.Loose | LooseValue<T.TermGroup, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
 				>
 		  ]
-		| [children: Readonly<NonEmptyArray<LooseValue<T.TermGroup, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>>>];
+		| [children: ListItems<NonEmptyArgs<LooseValue<T.TermGroup, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>>>];
 	export type Kind = TSKindId.Term;
 	type NonEmptySlots = Proven<
 		[

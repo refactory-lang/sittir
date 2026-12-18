@@ -14,7 +14,8 @@ import {
 	describeValue,
 	isNodeOfKind,
 	isNodeValue,
-	isWrapperConfig
+	isWrapperConfig,
+	restItems
 } from '@sittir/common/utils';
 
 const F = RawBuilders as PlainBuilders<typeof RawBuilders>;
@@ -579,14 +580,7 @@ export function coerceToProgram(...input: T.Program.LooseArgs): ReturnType<typeo
 	currentHandle()?.admit?.(TSKindId.Program, input);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.Program))
 		return input[0] as unknown as ReturnType<typeof F.buildProgram>;
-	const _elems: readonly unknown[] = (() => {
-		if (input.length !== 1) return input;
-		const head: unknown = input[0];
-		if (Array.isArray(head)) return head;
-		if (typeof head !== 'object' || head === null || isNodeValue(head) || !('definitions' in head)) return input;
-		const v = (head as Record<string, unknown>)['definitions'];
-		return Array.isArray(v) ? v : [v];
-	})();
+	const _elems = restItems(input, 'definitions');
 	return F.buildProgram(
 		...(_resolveMany<T.Definition>(_elems, _K0, _K1) as unknown as Parameters<typeof F.buildProgram>)
 	);
@@ -665,12 +659,14 @@ export function coerceToCapture(input: T.Capture.Loose): ReturnType<typeof F.bui
 export function resolveString_stringContent(
 	value: T.String.LooseConfig['stringContent']
 ): T.String.Config['stringContent'] {
-	return _resolveOneBranch<T.StringContent>(
-		value,
-		'string_content',
-		undefined,
-		true
-	) as unknown as T.String.Config['stringContent'];
+	return (Array.isArray(value) && value.length > 0
+		? coerceToStringContent(...(value as unknown as Parameters<typeof coerceToStringContent>))
+		: _resolveOneBranch<T.StringContent>(
+				value,
+				'string_content',
+				undefined,
+				true
+			)) as unknown as T.String.Config['stringContent'];
 }
 
 export function coerceToString<const A extends T.StringContent.LooseArgs>(
@@ -701,12 +697,14 @@ export function coerceToString(...args: unknown[]): ReturnType<typeof F.buildStr
 export function resolveImmediateString_stringContent(
 	value: T.ImmediateString.LooseConfig['stringContent']
 ): T.ImmediateString.Config['stringContent'] {
-	return _resolveOneBranch<T.StringContent>(
-		value,
-		'string_content',
-		undefined,
-		true
-	) as unknown as T.ImmediateString.Config['stringContent'];
+	return (Array.isArray(value) && value.length > 0
+		? coerceToStringContent(...(value as unknown as Parameters<typeof coerceToStringContent>))
+		: _resolveOneBranch<T.StringContent>(
+				value,
+				'string_content',
+				undefined,
+				true
+			)) as unknown as T.ImmediateString.Config['stringContent'];
 }
 
 export function coerceToImmediateString<const A extends T.StringContent.LooseArgs>(
@@ -741,14 +739,7 @@ export function coerceToStringContent(...input: T.StringContent.LooseArgs): Retu
 	currentHandle()?.admit?.(TSKindId.StringContent, input);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.StringContent))
 		return input[0] as unknown as ReturnType<typeof F.buildStringContent>;
-	const _elems: readonly unknown[] = (() => {
-		if (input.length !== 1) return input;
-		const head: unknown = input[0];
-		if (Array.isArray(head)) return head;
-		if (typeof head !== 'object' || head === null || isNodeValue(head) || !('contents' in head)) return input;
-		const v = (head as Record<string, unknown>)['contents'];
-		return Array.isArray(v) ? v : [v];
-	})();
+	const _elems = restItems(input, 'contents');
 	return F.buildStringContent(
 		...(_resolveMany<T.StringContentText | T.EscapeSequence>(_elems, _K2, _K3) as unknown as Parameters<
 			typeof F.buildStringContent
@@ -773,14 +764,7 @@ export function coerceToParameters(...input: T.Parameters.LooseArgs): ReturnType
 	currentHandle()?.admit?.(TSKindId.Parameters, input);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.Parameters))
 		return input[0] as unknown as ReturnType<typeof F.buildParameters>;
-	const _elems: readonly unknown[] = (() => {
-		if (input.length !== 1) return input;
-		const head: unknown = input[0];
-		if (Array.isArray(head)) return head;
-		if (typeof head !== 'object' || head === null || isNodeValue(head) || !('elements' in head)) return input;
-		const v = (head as Record<string, unknown>)['elements'];
-		return Array.isArray(v) ? v : [v];
-	})();
+	const _elems = restItems(input, 'elements');
 	return F.buildParameters(
 		...(_resolveMany<T.Capture | T.String | T.Identifier>(_elems, _K4, _K5) as unknown as Parameters<
 			typeof F.buildParameters
@@ -982,12 +966,14 @@ export function resolvePredicate_type(value: T.Predicate.LooseConfig['type']): A
 export function resolvePredicate_parameters(
 	value: T.Predicate.LooseConfig['parameters']
 ): T.Predicate.Config['parameters'] {
-	return _resolveOneBranch<T.Parameters>(
-		value,
-		'parameters',
-		undefined,
-		true
-	) as unknown as T.Predicate.Config['parameters'];
+	return (Array.isArray(value) && value.length > 0
+		? coerceToParameters(...(value as unknown as Parameters<typeof coerceToParameters>))
+		: _resolveOneBranch<T.Parameters>(
+				value,
+				'parameters',
+				undefined,
+				true
+			)) as unknown as T.Predicate.Config['parameters'];
 }
 
 export function coerceToPredicate<const I extends T.Predicate.Loose>(

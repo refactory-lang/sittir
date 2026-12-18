@@ -5,7 +5,8 @@ import { TSKindId } from '../kinds.js';
 import type {
 	Admit,
 	LeafLiteral,
-	NonEmptyArray,
+	ListItems,
+	NonEmptyArgs,
 	NumericLiteral,
 	RefuseUndeclared,
 	RefusingConfig
@@ -112,10 +113,14 @@ function withPattern(node: object, setter: string, args: readonly unknown[]): un
 	throw new Error(`pattern has no $with.${setter}`);
 }
 
-export function buildAlternation<A extends NonEmptyArray<Admit<T.Term> | null>>(
+export function buildAlternation<A extends NonEmptyArgs<Admit<T.Term> | null>>(
 	...children: A & RefuseUndeclared<A>
 ): T.Alternation.Bound;
-export function buildAlternation(...children: NonEmptyArray<Admit<T.Term> | null>): T.Alternation.Bound {
+export function buildAlternation<V extends ListItems<NonEmptyArgs<Admit<T.Term> | null>>>(
+	children: V & RefuseUndeclared<V>
+): T.Alternation.Bound;
+export function buildAlternation(...args: unknown[]): T.Alternation.Bound {
+	const children = restItems(args) as unknown as NonEmptyArgs<Admit<T.Term> | null>;
 	currentHandle()?.admit?.(TSKindId.Alternation, children);
 	const _terms = admitHoles(rejectBareText(children, 'Alternation.terms', 'a built Term'), 'Alternation.terms');
 	const handle = currentHandle();
@@ -130,7 +135,8 @@ export function buildAlternation(...children: NonEmptyArray<Admit<T.Term> | null
 	});
 }
 
-function buildAlternation$patch(source: object, ...children: NonEmptyArray<Admit<T.Term> | null>): T.Alternation.Bound {
+function buildAlternation$patch(source: object, ...args: unknown[]): T.Alternation.Bound {
+	const children = restItems(args) as unknown as NonEmptyArgs<Admit<T.Term> | null>;
 	currentHandle()?.admit?.(TSKindId.Alternation, children);
 	const _terms = admitHoles(rejectBareText(children, 'Alternation.terms', 'a built Term'), 'Alternation.terms');
 	const handle = currentHandle();
@@ -148,17 +154,21 @@ function withAlternation(node: object, setter: string, args: readonly unknown[])
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'terms':
-			return applySetter(args, (...vs: NonEmptyArray<Admit<T.Term>>) =>
-				rebuilt(node, handle, () => buildAlternation$patch(node, ...restItems('terms', vs)))
+			return applySetter(args, (...vs: NonEmptyArgs<Admit<T.Term>>) =>
+				rebuilt(node, handle, () => buildAlternation$patch(node, ...restItems(vs)))
 			);
 	}
 	throw new Error(`alternation has no $with.${setter}`);
 }
 
-export function buildTerm<A extends NonEmptyArray<Admit<T.TermGroup>>>(
+export function buildTerm<A extends NonEmptyArgs<Admit<T.TermGroup>>>(
 	...children: A & RefuseUndeclared<A>
 ): T.Term.Bound;
-export function buildTerm(...children: NonEmptyArray<Admit<T.TermGroup>>): T.Term.Bound {
+export function buildTerm<V extends ListItems<NonEmptyArgs<Admit<T.TermGroup>>>>(
+	children: V & RefuseUndeclared<V>
+): T.Term.Bound;
+export function buildTerm(...args: unknown[]): T.Term.Bound {
+	const children = restItems(args) as unknown as NonEmptyArgs<Admit<T.TermGroup>>;
 	currentHandle()?.admit?.(TSKindId.Term, children);
 	const _term_group = rejectBareText(children, 'Term.termGroups', 'a built TermGroup');
 	const handle = currentHandle();
@@ -173,7 +183,8 @@ export function buildTerm(...children: NonEmptyArray<Admit<T.TermGroup>>): T.Ter
 	});
 }
 
-function buildTerm$patch(source: object, ...children: NonEmptyArray<Admit<T.TermGroup>>): T.Term.Bound {
+function buildTerm$patch(source: object, ...args: unknown[]): T.Term.Bound {
+	const children = restItems(args) as unknown as NonEmptyArgs<Admit<T.TermGroup>>;
 	currentHandle()?.admit?.(TSKindId.Term, children);
 	const _term_group = rejectBareText(children, 'Term.termGroups', 'a built TermGroup');
 	const handle = currentHandle();
@@ -196,7 +207,7 @@ function withTerm(node: object, setter: string, args: readonly unknown[]): unkno
 					elementsWith(
 						args,
 						{ slot: 'termGroups', keys: ['content', 'quantifier'], make: buildTermGroup },
-						(...vs: NonEmptyArray<Admit<T.TermGroup>>) => buildTerm$patch(node, ...restItems('termGroups', vs))
+						(...vs: NonEmptyArgs<Admit<T.TermGroup>>) => buildTerm$patch(node, ...restItems(vs))
 					)
 				)
 			);
@@ -670,10 +681,7 @@ function withCharacterClass(node: object, setter: string, args: readonly unknown
 							| T.ClassRange
 						)[]
 					>
-				) =>
-					rebuilt(node, handle, () =>
-						buildCharacterClass$set(node, 'classAtoms', { classAtoms: restItems('classAtoms', values) })
-					)
+				) => rebuilt(node, handle, () => buildCharacterClass$set(node, 'classAtoms', { classAtoms: restItems(values) }))
 			);
 		case 'trailing':
 			return applySetter(args, (value?: Admit<NonNullable<T.CharacterClass.Config>['trailing']>) =>

@@ -66,7 +66,7 @@ describe('from emitter — separatedList', () => {
 		);
 		expect(emitted).not.toContain('children[0] as Parameters<typeof F.buildMemberList>[0]');
 		expect(emitted).toMatch(
-			/\(options, \.\.\.\(_listElements\(_rest, undefined, \(els\) => .*\) as unknown as NonEmptyArray<Admit<T\.Member>>\)\)/
+			/\(options, \.\.\.\(_listElements\(_elems, undefined, \(els\) => .*\) as unknown as NonEmptyArray<Admit<T\.Member>>\)\)/
 		);
 	});
 
@@ -120,7 +120,8 @@ describe('from emitter — separatedList', () => {
 		const row = looseRow(nodeMap);
 
 		expect(emit(nodeMap)).toContain(TAKES_ITS_ROW);
-		expect(row).toMatch(/^\[element: [^]*?\.\.\.elements: [^]*?\] \| \[options: ListOptions<\{ delimiter\?: [^}]*\}>, element: /);
+		expect(row).toMatch(/^\[\.\.\.elements: NonEmptyArgs<[^]*?>\] \| \[options: ListOptions<\{ delimiter\?: [^}]*\}>, \.\.\.elements: NonEmptyArgs</);
+		expect(row).toMatch(/\| \[elements: ListItems<NonEmptyArgs<[^]*?>>\] \| \[options: ListOptions<\{ delimiter\?: [^}]*\}>, elements: ListItems<NonEmptyArgs</);
 		expect(row).not.toContain('element?:');
 	});
 
@@ -155,8 +156,8 @@ describe('from emitter — separatedList', () => {
 		const row = looseRow(nodeMap);
 
 		expect(emit(nodeMap)).toContain(TAKES_ITS_ROW);
-		expect(row.startsWith('[options: ListOptions<{ separator: TSKindId.Comma | TSKindId.Semi; delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>, element: ')).toBe(true);
-		expect(row).not.toMatch(/(^|\| )\[element: /);
+		expect(row.startsWith('[options: ListOptions<{ separator: TSKindId.Comma | TSKindId.Semi; delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>, ...elements: NonEmptyArgs<')).toBe(true);
+		expect(row).not.toMatch(/(^|\| )\[(\.\.\.)?elements: /);
 	});
 
 	it('types a non-empty list with no options as at least one element, and an empty-capable one as any number', () => {
@@ -166,7 +167,7 @@ describe('from emitter — separatedList', () => {
 			multiplicity,
 			separator: { value: { type: STRING, value: ',' } }
 		});
-		expect(looseRow(withIdTables((kindEntries) => makeMemberNodeMap(rule('nonEmptyArray'), { separatorRule: undefined }, kindEntries), ID_TABLES).nodeMap)).toMatch(/^\[element: /);
-		expect(looseRow(withIdTables((kindEntries) => makeMemberNodeMap(rule('array'), { separatorRule: undefined }, kindEntries), ID_TABLES).nodeMap)).toMatch(/^\[\.\.\.elements: /);
+		expect(looseRow(withIdTables((kindEntries) => makeMemberNodeMap(rule('nonEmptyArray'), { separatorRule: undefined }, kindEntries), ID_TABLES).nodeMap)).toMatch(/^\[\.\.\.elements: NonEmptyArgs</);
+		expect(looseRow(withIdTables((kindEntries) => makeMemberNodeMap(rule('array'), { separatorRule: undefined }, kindEntries), ID_TABLES).nodeMap)).toMatch(/^\[\.\.\.elements: \([^]*?\)\[\]\]/);
 	});
 });

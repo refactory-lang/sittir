@@ -62,11 +62,11 @@ const cases: readonly Case[] = [
 				parameters: python.build.parameters(),
 				body: python.build.block(python.build.passStatement)
 			});
-			let items: Parameters<typeof root.$with.statements>;
+			let items: Parameters<typeof root.$with.statements>[0];
 			if (order === 'reversed') items = [fn!, imp!];
 			else if (order === 'parsed-built') items = [imp!, built];
 			else items = [built, imp!];
-			return root.$with.statements(...items).$render();
+			return root.$with.statements(items).$render();
 		},
 		expected: {
 			reversed: 'def f():\n    pass\n\n\nimport x\n',
@@ -186,7 +186,7 @@ describe('a rebuilt list takes the options\' layout, keeping its trailing delimi
 		const args = firstWhere(rust.parse(broken), (value): value is ReturnType<typeof rust.build.arguments> => rust.is.arguments(value as never));
 		const items = args.elements();
 		if (items === undefined) throw new Error('expected arguments');
-		expect(args.$with.elements(...items).$render()).toBe('(1i32, 2i32,)');
+		expect(args.$with.elements(items).$render()).toBe('(1i32, 2i32,)');
 	});
 
 	it('keeps its trailing delimiter when an item is appended, and the new gap takes the options\' class', () => {

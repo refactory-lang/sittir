@@ -183,7 +183,7 @@ describe('depth is one fact per position', () => {
 		if (typeof item === 'number' || !rust.is.structItem(item) || item.$type !== rust.kinds.StructItemBrace) throw new Error('expected a struct item with a body');
 		expect(await copy('rust', item)).toBe(struct);
 		const body = item.$query().$descendants.ofType(rust.kinds.FieldDeclarationList).at(0)!;
-		const edited = body.$with.elements(...body);
+		const edited = body.$with.elements(body.elements()!);
 		expect(item.$with.body(edited).$render()).toBe(struct);
 	});
 
@@ -192,7 +192,7 @@ describe('depth is one fact per position', () => {
 		if (typeof item === 'number' || !rust.is.enumItem(item)) throw new Error('expected an enum item');
 		expect(await copy('rust', item)).toBe(enumeration);
 		const body = item.$query().$descendants.ofType(rust.kinds.EnumVariantList).at(0)!;
-		const edited = body.$with.elements(...body);
+		const edited = body.$with.elements(body.elements()!);
 		expect(item.$with.body(edited).$render()).toBe(enumeration);
 	});
 
@@ -201,7 +201,7 @@ describe('depth is one fact per position', () => {
 		if (typeof item === 'number' || !rust.is.unionItem(item)) throw new Error('expected a union item');
 		expect(await copy('rust', item)).toBe(union);
 		const body = item.$query().$descendants.ofType(rust.kinds.FieldDeclarationList).at(0)!;
-		const edited = body.$with.elements(...body);
+		const edited = body.$with.elements(body.elements()!);
 		expect(item.$with.body(edited).$render()).toBe(union);
 	});
 
@@ -227,7 +227,7 @@ describe('depth is one fact per position', () => {
 		const call = wrapper.expression();
 		if (typeof call === 'number' || !rust.is.callExpression(call)) throw new Error('expected a call');
 		const args = call.$query().$descendants.ofType(rust.kinds.Arguments).at(0)!;
-		const call2 = call.$with.arguments(args.$with.elements(...args));
+		const call2 = call.$with.arguments(args.$with.elements(args.elements()!));
 		const wrapper2 = wrapper.$with.expression(call2);
 		const statement2 = statement.$with.content(wrapper2);
 		const body = fn.body().$with.statements(statement2, next);

@@ -17,7 +17,10 @@ export type Held = Expect<
 	Equals<FormsHolding<T.CallExpression.Parsed, 'arguments', T.Arguments.Parsed>['$type'], TSKindId.CallExpressionCall | TSKindId.CallExpressionMember>
 >;
 export type HeldTemplate = Expect<
-	Equals<FormsHolding<T.CallExpression.Parsed, 'arguments', T.TemplateString.Parsed>['$type'], TSKindId.CallExpressionTemplateCall>
+	Equals<
+		FormsHolding<T.CallExpression.Parsed, 'arguments', T.TemplateString.Parsed>['$type'],
+		TSKindId.CallExpressionCall | TSKindId.CallExpressionMember | TSKindId.CallExpressionTemplateCall
+	>
 >;
 export type HeldNone = Expect<Equals<FormsHolding<T.CallExpression.Parsed, 'arguments', string>, never>>;
 

@@ -22,9 +22,12 @@ import type {
 	TriviaSetter,
 	GrammarInnerTrivia,
 	SlotHint,
+	ListSlotHint,
 	BoundOf,
 	ParsedOf,
 	Admit,
+	ListItems,
+	NonEmptyArgs,
 	SupertypeSurface,
 	WithNode,
 	BoundWithNode,
@@ -520,9 +523,15 @@ export interface String {
 		readonly string_content?: NonEmptyArray<StringContentText | EscapeSequence>;
 	};
 	readonly __slotHints__?: {
-		readonly stringContent: SlotHint<NonNullable<T.StringContent>, true>;
+		readonly stringContent: SlotHint<
+			Exclude<NonNullable<T.StringContent>, readonly unknown[]> | ReturnType<T.String['stringContent']>,
+			true
+		>;
+		readonly $listSlots: {
+			readonly stringContent: ListSlotHint<T.StringContent.BuildArgs>;
+		};
 	};
-	readonly stringContent: () => readonly (StringContentText | EscapeSequence)[] | undefined;
+	readonly stringContent: () => NonEmptyArray<StringContentText | EscapeSequence> | undefined;
 }
 
 export interface ImmediateString {
@@ -541,9 +550,15 @@ export interface ImmediateString {
 		readonly string_content?: NonEmptyArray<StringContentText | EscapeSequence>;
 	};
 	readonly __slotHints__?: {
-		readonly stringContent: SlotHint<NonNullable<T.StringContent>, true>;
+		readonly stringContent: SlotHint<
+			Exclude<NonNullable<T.StringContent>, readonly unknown[]> | ReturnType<T.ImmediateString['stringContent']>,
+			true
+		>;
+		readonly $listSlots: {
+			readonly stringContent: ListSlotHint<T.StringContent.BuildArgs>;
+		};
 	};
-	readonly stringContent: () => readonly (StringContentText | EscapeSequence)[] | undefined;
+	readonly stringContent: () => NonEmptyArray<StringContentText | EscapeSequence> | undefined;
 }
 
 export interface StringContent {
@@ -707,12 +722,19 @@ export interface Predicate {
 		readonly prefix: SlotHint<NonNullable<T.Predicate.Config>['prefix']>;
 		readonly name: SlotHint<T.ImmediateIdentifier>;
 		readonly type: SlotHint<NonNullable<T.Predicate.Config>['type']>;
-		readonly parameters: SlotHint<NonNullable<T.Predicate.Config>['parameters'], true>;
+		readonly parameters: SlotHint<
+			| Exclude<NonNullable<T.Predicate.Config>['parameters'], readonly unknown[]>
+			| ReturnType<T.Predicate['parameters']>,
+			true
+		>;
+		readonly $listSlots: {
+			readonly parameters: ListSlotHint<T.Parameters.BuildArgs>;
+		};
 	};
 	readonly prefix: () => TSKindId.Pound | TSKindId.Dot;
 	readonly name: () => ImmediateIdentifier;
 	readonly type: () => TSKindId.Qmark | TSKindId.Bang;
-	readonly parameters: () => readonly (Capture | String | Identifier)[] | undefined;
+	readonly parameters: () => NonEmptyArray<Capture | String | Identifier> | undefined;
 }
 
 export interface ListElementQuantifier {
@@ -1808,10 +1830,10 @@ export namespace Program {
 	}
 	export type Loose = LooseFor<TSKindId.Program>;
 	export type LooseConfig = LooseConfigFor<TSKindId.Program>;
-	export type BuildArgs = [...children: Admit<T.Definition[]>];
+	export type BuildArgs = [...children: Admit<T.Definition[]>] | [children: ListItems<Admit<T.Definition[]>>];
 	export type LooseArgs =
 		| [...children: (T.Program.Loose | LooseValue<T.Definition, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>)[]]
-		| [children: Readonly<LooseValue<T.Definition, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>[]>];
+		| [children: ListItems<LooseValue<T.Definition, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>[]>];
 	export type Kind = TSKindId.Program;
 }
 export namespace EscapeSequence {
@@ -1930,17 +1952,19 @@ export namespace StringContent {
 	}
 	export type Loose = LooseFor<TSKindId.StringContent>;
 	export type LooseConfig = LooseConfigFor<TSKindId.StringContent>;
-	export type BuildArgs = [...children: NonEmptyArray<Admit<T.StringContentText | T.EscapeSequence>>];
+	export type BuildArgs =
+		| [...children: NonEmptyArgs<Admit<T.StringContentText | T.EscapeSequence>>]
+		| [children: ListItems<NonEmptyArgs<Admit<T.StringContentText | T.EscapeSequence>>>];
 	export type LooseArgs =
 		| [
-				...children: NonEmptyArray<
+				...children: NonEmptyArgs<
 					| T.StringContent.Loose
 					| LooseValue<T.StringContentText | T.EscapeSequence, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
 				>
 		  ]
 		| [
-				children: Readonly<
-					NonEmptyArray<
+				children: ListItems<
+					NonEmptyArgs<
 						LooseValue<T.StringContentText | T.EscapeSequence, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
 					>
 				>
@@ -1974,17 +1998,19 @@ export namespace Parameters {
 	}
 	export type Loose = LooseFor<TSKindId.Parameters>;
 	export type LooseConfig = LooseConfigFor<TSKindId.Parameters>;
-	export type BuildArgs = [...children: NonEmptyArray<Admit<T.Capture | T.String | T.Identifier>>];
+	export type BuildArgs =
+		| [...children: NonEmptyArgs<Admit<T.Capture | T.String | T.Identifier>>]
+		| [children: ListItems<NonEmptyArgs<Admit<T.Capture | T.String | T.Identifier>>>];
 	export type LooseArgs =
 		| [
-				...children: NonEmptyArray<
+				...children: NonEmptyArgs<
 					| T.Parameters.Loose
 					| LooseValue<T.Capture | T.String | T.Identifier, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
 				>
 		  ]
 		| [
-				children: Readonly<
-					NonEmptyArray<
+				children: ListItems<
+					NonEmptyArgs<
 						LooseValue<T.Capture | T.String | T.Identifier, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
 					>
 				>

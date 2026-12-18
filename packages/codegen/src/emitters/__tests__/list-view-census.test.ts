@@ -76,24 +76,23 @@ describe('every kind that reads as a list is stamped, wired and typed from one f
 			for (const name of viewed) expect(installsIn(functionsOf(wrap, new RegExp(`^export function wrap${name}\\(`))), `view${name} views a list its wrap views`).toBe(1);
 		});
 
-		it(`${grammar}: every slot that holds a list is stamped with its list's items and wired to its builder`, () => {
+		it(`${grammar}: every slot that holds a list is stamped with its held kind's builder arguments and wired to its builder`, () => {
 			const nodeMap = nodeMaps[grammar]!;
 			const types = typeSources(grammar);
-			const parents = [...nodeMap.nodes.values()].filter((node) => listSlotHints(node, nodeMap, kindEntriesOf[grammar]!).length > 0);
+			const parents = [...nodeMap.nodes.values()].filter((node) => listSlotHints(node, nodeMap).length > 0);
 			if (['rust', 'python', 'typescript'].includes(grammar)) expect(parents.length).toBeGreaterThan(0);
 			for (const node of parents) {
 				const block = compact(interfaceBlock(types, node.typeName));
-				for (const hint of listSlotHints(node, nodeMap, kindEntriesOf[grammar]!)) {
-					const view = /\$listView:ListViewHint<([\s\S]*?),\{/.exec(compact(interfaceBlock(types, hint.kind)))?.[1];
-					expect(view, `${hint.kind} view`).toBeDefined();
-					expect(block, `${node.kind}.${hint.slot}`).toContain(`readonly${hint.slot}:ListSlotHint<${view},`);
+				for (const hint of listSlotHints(node, nodeMap)) {
+					expect(compact(types), `${hint.kind.typeName} builder arguments`).toContain(`exportnamespace${hint.kind.typeName}{`);
+					expect(block, `${node.kind}.${hint.slot}`).toContain(`readonly${hint.slot}:ListSlotHint<T.${hint.kind.typeName}.BuildArgs${hint.empty ? '|[]' : ''}>;`);
 				}
 			}
 			const stamped = [...types.matchAll(/readonly \$listSlots: \{/g)];
 			expect(stamped).toHaveLength(parents.length);
 			for (const file of ['wrap.ts', 'factories/objects.ts']) {
 				const wired = [...read(grammar, file).matchAll(/kind: TSKindId\.\w+ as const,\s*optional: (?:true|false),\s*make:/g)];
-				expect(wired, file).toHaveLength(parents.reduce((total, node) => total + listSlotHints(node, nodeMap, kindEntriesOf[grammar]!).length, 0));
+				expect(wired, file).toHaveLength(parents.reduce((total, node) => total + listSlotHints(node, nodeMap).length, 0));
 			}
 		});
 	}

@@ -56,7 +56,7 @@ describe("a list slot's separator gaps take the options' class, whatever its sou
 		const array = rustArray(source);
 		const items = elementsOf(array);
 		expect(rs.render(array.$snapshot()).toString()).toBe(snapshot);
-		expect(array.$with.elements(...items.slice(0, 2), nine(), ...items.slice(2)).$render()).toBe(inserted);
+		expect(array.$with.elements([at(items, 0), at(items, 1), nine(), ...items.slice(2)]).$render()).toBe(inserted);
 	});
 
 	it("gives an item moved into another list the options' class", () => {

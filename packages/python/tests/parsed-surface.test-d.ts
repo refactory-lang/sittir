@@ -52,7 +52,7 @@ export function aListSlotTakesItsBuilderArguments(): string {
 	const item = engine.parse('def f(a):\n    pass\n').statements()[0]!;
 	if (!engine.is.functionDefinition(item)) return '';
 	const params = item.parameters();
-	const fromItems = item.$with.parameters(...params);
+	const fromItems = item.$with.parameters([...params]);
 	const fromNode = item.$with.parameters(params);
 	return fromItems.$render() + fromNode.$render();
 }

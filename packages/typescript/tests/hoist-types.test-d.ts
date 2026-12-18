@@ -12,7 +12,7 @@ type Equals<A, B> = (<X>() => X extends A ? 1 : 2) extends <X>() => X extends B 
 function expectTrue<_T extends true>(): void {}
 
 export function chainOfTwoReadsAsItsElements(): void {
-	expectTrue<Equals<ReturnType<T.ClassDeclaration['typeParameters']>, readonly T.TypeParameter[] | undefined>>();
+	expectTrue<Equals<ReturnType<T.ClassDeclaration['typeParameters']>, readonly [T.TypeParameter, ...T.TypeParameter[]] | undefined>>();
 	expectTrue<Equals<ReturnType<T.TypeParameters['elements']>, readonly [T.TypeParameter, ...T.TypeParameter[]]>>();
 }
 
