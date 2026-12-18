@@ -73,6 +73,8 @@ import {
 	objectInner,
 	describeValue,
 	restItems,
+	leadsWithOptions,
+	withOptions,
 	blankArmRead,
 	blankArmStored,
 	spelledMember,
@@ -842,7 +844,14 @@ function buildImportList$with(node: Held, setter: string, args: readonly unknown
 	switch (setter) {
 		case 'names':
 			return applySetter(args, (...vs: NonEmptyArray<Admit<T.DottedName | T.AliasedImport>>) =>
-				rebuilt(node, handle, () => buildImportList(options, ...restItems(vs)))
+				rebuilt(node, handle, () =>
+					leadsWithOptions(vs, ['delimiter'])
+						? withOptions(
+								buildImportList(options, ...(restItems(vs.slice(1)) as unknown as typeof vs)),
+								vs[0] as object
+							)
+						: buildImportList(options, ...restItems(vs))
+				)
 			);
 		case 'delimiter':
 			return applySetter(args, (v?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken) =>
@@ -4362,12 +4371,22 @@ function buildExpressionList$with(node: Held, setter: string, args: readonly unk
 		case 'elements':
 			return applySetter(args, (...vs: NonEmptyArray<Admit<T.Expression>>) =>
 				rebuilt(node, handle, () =>
-					buildExpressionList(
-						restItems(vs).length === 1 && options.delimiter === Delimiter.None
-							? { ...options, delimiter: undefined }
-							: options,
-						...restItems(vs)
-					)
+					leadsWithOptions(vs, ['delimiter'])
+						? withOptions(
+								buildExpressionList(
+									(restItems(vs.slice(1)) as unknown as typeof vs).length === 1 && options.delimiter === Delimiter.None
+										? { ...options, delimiter: undefined }
+										: options,
+									...(restItems(vs.slice(1)) as unknown as typeof vs)
+								),
+								vs[0] as object
+							)
+						: buildExpressionList(
+								restItems(vs).length === 1 && options.delimiter === Delimiter.None
+									? { ...options, delimiter: undefined }
+									: options,
+								...restItems(vs)
+							)
 				)
 			);
 		case 'delimiter':
@@ -5390,7 +5409,14 @@ function buildParametersElements$with(node: Held, setter: string, args: readonly
 	switch (setter) {
 		case 'items':
 			return applySetter(args, (...vs: NonEmptyArray<Admit<T.Parameter>>) =>
-				rebuilt(node, handle, () => buildParametersElements(options, ...restItems(vs)))
+				rebuilt(node, handle, () =>
+					leadsWithOptions(vs, ['delimiter'])
+						? withOptions(
+								buildParametersElements(options, ...(restItems(vs.slice(1)) as unknown as typeof vs)),
+								vs[0] as object
+							)
+						: buildParametersElements(options, ...restItems(vs))
+				)
 			);
 		case 'delimiter':
 			return applySetter(args, (v?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken) =>
@@ -5512,7 +5538,11 @@ function buildPatterns$with(node: Held, setter: string, args: readonly unknown[]
 	switch (setter) {
 		case 'items':
 			return applySetter(args, (...vs: NonEmptyArray<Admit<T.Pattern>>) =>
-				rebuilt(node, handle, () => buildPatterns(options, ...restItems(vs)))
+				rebuilt(node, handle, () =>
+					leadsWithOptions(vs, ['delimiter'])
+						? withOptions(buildPatterns(options, ...(restItems(vs.slice(1)) as unknown as typeof vs)), vs[0] as object)
+						: buildPatterns(options, ...restItems(vs))
+				)
 			);
 		case 'delimiter':
 			return applySetter(args, (v?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken) =>
@@ -8734,7 +8764,14 @@ function buildCollectionElements$with(node: Held, setter: string, args: readonly
 			return applySetter(
 				args,
 				(...vs: NonEmptyArray<Admit<T.Expression | T.Yield | T.ListSplat | T.ParenthesizedListSplat>>) =>
-					rebuilt(node, handle, () => buildCollectionElements(options, ...restItems(vs)))
+					rebuilt(node, handle, () =>
+						leadsWithOptions(vs, ['delimiter'])
+							? withOptions(
+									buildCollectionElements(options, ...(restItems(vs.slice(1)) as unknown as typeof vs)),
+									vs[0] as object
+								)
+							: buildCollectionElements(options, ...restItems(vs))
+					)
 			);
 		case 'delimiter':
 			return applySetter(args, (v?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken) =>
@@ -9739,7 +9776,14 @@ function buildSimpleStatementsElements$with(node: Held, setter: string, args: re
 	switch (setter) {
 		case 'items':
 			return applySetter(args, (...vs: NonEmptyArray<Admit<T.SimpleStatement>>) =>
-				rebuilt(node, handle, () => buildSimpleStatementsElements(options, ...restItems(vs)))
+				rebuilt(node, handle, () =>
+					leadsWithOptions(vs, ['delimiter'])
+						? withOptions(
+								buildSimpleStatementsElements(options, ...(restItems(vs.slice(1)) as unknown as typeof vs)),
+								vs[0] as object
+							)
+						: buildSimpleStatementsElements(options, ...restItems(vs))
+				)
 			);
 		case 'delimiter':
 			return applySetter(args, (v?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken) =>
@@ -9861,7 +9905,11 @@ function buildSubjects$with(node: Held, setter: string, args: readonly unknown[]
 	switch (setter) {
 		case 'elements':
 			return applySetter(args, (...vs: NonEmptyArray<Admit<T.Expression>>) =>
-				rebuilt(node, handle, () => buildSubjects(options, ...restItems(vs)))
+				rebuilt(node, handle, () =>
+					leadsWithOptions(vs, ['delimiter'])
+						? withOptions(buildSubjects(options, ...(restItems(vs.slice(1)) as unknown as typeof vs)), vs[0] as object)
+						: buildSubjects(options, ...restItems(vs))
+				)
 			);
 		case 'delimiter':
 			return applySetter(args, (v?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken) =>
@@ -9997,7 +10045,14 @@ function buildWithClauseWithItems$with(node: Held, setter: string, args: readonl
 				args,
 				(args) =>
 					applySetter(args, (...vs: NonEmptyArray<Admit<T.WithItem>>) =>
-						rebuilt(node, handle, () => buildWithClauseWithItems(options, ...restItems(vs)))
+						rebuilt(node, handle, () =>
+							leadsWithOptions(vs, ['delimiter'])
+								? withOptions(
+										buildWithClauseWithItems(options, ...(restItems(vs.slice(1)) as unknown as typeof vs)),
+										vs[0] as object
+									)
+								: buildWithClauseWithItems(options, ...restItems(vs))
+						)
 					),
 				undefined,
 				(args: readonly never[]) => args.map((v) => wrapHoisted(v, (v: never) => buildWithItem(v), TSKindId.WithItem)),
@@ -10134,7 +10189,11 @@ function buildTypes$with(node: Held, setter: string, args: readonly unknown[]): 
 				args,
 				(args) =>
 					applySetter(args, (...vs: NonEmptyArray<Admit<T.Type>>) =>
-						rebuilt(node, handle, () => buildTypes(options, ...restItems(vs)))
+						rebuilt(node, handle, () =>
+							leadsWithOptions(vs, ['delimiter'])
+								? withOptions(buildTypes(options, ...(restItems(vs.slice(1)) as unknown as typeof vs)), vs[0] as object)
+								: buildTypes(options, ...restItems(vs))
+						)
 					),
 				undefined,
 				(args: readonly never[]) => args.map((v) => wrapHoisted(v, (v: never) => buildType(v), TSKindId.Type)),
@@ -10296,7 +10355,15 @@ function buildArgumentListElements$with(node: Held, setter: string, args: readon
 					...vs: NonEmptyArray<
 						Admit<T.Expression | T.ListSplat | T.DictionarySplat | T.ParenthesizedListSplat | T.KeywordArgument>
 					>
-				) => rebuilt(node, handle, () => buildArgumentListElements(options, ...restItems(vs)))
+				) =>
+					rebuilt(node, handle, () =>
+						leadsWithOptions(vs, ['delimiter'])
+							? withOptions(
+									buildArgumentListElements(options, ...(restItems(vs.slice(1)) as unknown as typeof vs)),
+									vs[0] as object
+								)
+							: buildArgumentListElements(options, ...restItems(vs))
+					)
 			);
 		case 'delimiter':
 			return applySetter(args, (v?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken) =>
@@ -10432,7 +10499,14 @@ function buildListPatternCasePatterns$with(node: Held, setter: string, args: rea
 				args,
 				(args) =>
 					applySetter(args, (...vs: NonEmptyArray<Admit<T.CasePattern>>) =>
-						rebuilt(node, handle, () => buildListPatternCasePatterns(options, ...restItems(vs)))
+						rebuilt(node, handle, () =>
+							leadsWithOptions(vs, ['delimiter'])
+								? withOptions(
+										buildListPatternCasePatterns(options, ...(restItems(vs.slice(1)) as unknown as typeof vs)),
+										vs[0] as object
+									)
+								: buildListPatternCasePatterns(options, ...restItems(vs))
+						)
 					),
 				undefined,
 				(args: readonly never[]) =>
@@ -10564,7 +10638,14 @@ function buildDictPatternElements$with(node: Held, setter: string, args: readonl
 	switch (setter) {
 		case 'items':
 			return applySetter(args, (...vs: NonEmptyArray<Admit<T.KeyValuePattern | T.SplatPattern>>) =>
-				rebuilt(node, handle, () => buildDictPatternElements(options, ...restItems(vs)))
+				rebuilt(node, handle, () =>
+					leadsWithOptions(vs, ['delimiter'])
+						? withOptions(
+								buildDictPatternElements(options, ...(restItems(vs.slice(1)) as unknown as typeof vs)),
+								vs[0] as object
+							)
+						: buildDictPatternElements(options, ...restItems(vs))
+				)
 			);
 		case 'delimiter':
 			return applySetter(args, (v?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken) =>
@@ -10690,7 +10771,14 @@ function buildSubscripts$with(node: Held, setter: string, args: readonly unknown
 	switch (setter) {
 		case 'elements':
 			return applySetter(args, (...vs: NonEmptyArray<Admit<T.Expression | T.Slice>>) =>
-				rebuilt(node, handle, () => buildSubscripts(options, ...restItems(vs)))
+				rebuilt(node, handle, () =>
+					leadsWithOptions(vs, ['delimiter'])
+						? withOptions(
+								buildSubscripts(options, ...(restItems(vs.slice(1)) as unknown as typeof vs)),
+								vs[0] as object
+							)
+						: buildSubscripts(options, ...restItems(vs))
+				)
 			);
 		case 'delimiter':
 			return applySetter(args, (v?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken) =>
@@ -10816,7 +10904,14 @@ function buildDictionaryElements$with(node: Held, setter: string, args: readonly
 	switch (setter) {
 		case 'items':
 			return applySetter(args, (...vs: NonEmptyArray<Admit<T.Pair | T.DictionarySplat>>) =>
-				rebuilt(node, handle, () => buildDictionaryElements(options, ...restItems(vs)))
+				rebuilt(node, handle, () =>
+					leadsWithOptions(vs, ['delimiter'])
+						? withOptions(
+								buildDictionaryElements(options, ...(restItems(vs.slice(1)) as unknown as typeof vs)),
+								vs[0] as object
+							)
+						: buildDictionaryElements(options, ...restItems(vs))
+				)
 			);
 		case 'delimiter':
 			return applySetter(args, (v?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken) =>
@@ -11133,7 +11228,14 @@ function buildTypeParamsItems$with(node: Held, setter: string, args: readonly un
 	switch (setter) {
 		case 'items':
 			return applySetter(args, (...vs: NonEmptyArray<Admit<T.TypeParam>>) =>
-				rebuilt(node, handle, () => buildTypeParamsItems(options, ...restItems(vs)))
+				rebuilt(node, handle, () =>
+					leadsWithOptions(vs, ['delimiter'])
+						? withOptions(
+								buildTypeParamsItems(options, ...(restItems(vs.slice(1)) as unknown as typeof vs)),
+								vs[0] as object
+							)
+						: buildTypeParamsItems(options, ...restItems(vs))
+				)
 			);
 		case 'delimiter':
 			return applySetter(args, (v?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken) =>
@@ -11264,12 +11366,22 @@ function buildTuplePatternElements$with(node: Held, setter: string, args: readon
 		case 'items':
 			return applySetter(args, (...vs: NonEmptyArray<Admit<T.Pattern>>) =>
 				rebuilt(node, handle, () =>
-					buildTuplePatternElements(
-						restItems(vs).length === 1 && options.delimiter === Delimiter.None
-							? { ...options, delimiter: undefined }
-							: options,
-						...restItems(vs)
-					)
+					leadsWithOptions(vs, ['delimiter'])
+						? withOptions(
+								buildTuplePatternElements(
+									(restItems(vs.slice(1)) as unknown as typeof vs).length === 1 && options.delimiter === Delimiter.None
+										? { ...options, delimiter: undefined }
+										: options,
+									...(restItems(vs.slice(1)) as unknown as typeof vs)
+								),
+								vs[0] as object
+							)
+						: buildTuplePatternElements(
+								restItems(vs).length === 1 && options.delimiter === Delimiter.None
+									? { ...options, delimiter: undefined }
+									: options,
+								...restItems(vs)
+							)
 				)
 			);
 		case 'delimiter':
@@ -11413,12 +11525,23 @@ function buildTupleElements$with(node: Held, setter: string, args: readonly unkn
 				args,
 				(...vs: NonEmptyArray<Admit<T.Expression | T.Yield | T.ListSplat | T.ParenthesizedListSplat>>) =>
 					rebuilt(node, handle, () =>
-						buildTupleElements(
-							restItems(vs).length === 1 && options.delimiter === Delimiter.None
-								? { ...options, delimiter: undefined }
-								: options,
-							...restItems(vs)
-						)
+						leadsWithOptions(vs, ['delimiter'])
+							? withOptions(
+									buildTupleElements(
+										(restItems(vs.slice(1)) as unknown as typeof vs).length === 1 &&
+											options.delimiter === Delimiter.None
+											? { ...options, delimiter: undefined }
+											: options,
+										...(restItems(vs.slice(1)) as unknown as typeof vs)
+									),
+									vs[0] as object
+								)
+							: buildTupleElements(
+									restItems(vs).length === 1 && options.delimiter === Delimiter.None
+										? { ...options, delimiter: undefined }
+										: options,
+									...restItems(vs)
+								)
 					)
 			);
 		case 'delimiter':
@@ -11918,7 +12041,14 @@ function buildPrintArguments$with(node: Held, setter: string, args: readonly unk
 	switch (setter) {
 		case 'items':
 			return applySetter(args, (...vs: NonEmptyArray<Admit<T.Expression>>) =>
-				rebuilt(node, handle, () => buildPrintArguments(options, ...restItems(vs)))
+				rebuilt(node, handle, () =>
+					leadsWithOptions(vs, ['delimiter'])
+						? withOptions(
+								buildPrintArguments(options, ...(restItems(vs.slice(1)) as unknown as typeof vs)),
+								vs[0] as object
+							)
+						: buildPrintArguments(options, ...restItems(vs))
+				)
 			);
 		case 'delimiter':
 			return applySetter(args, (v?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken) =>
@@ -12044,7 +12174,14 @@ function buildPrintChevronArguments$with(node: Held, setter: string, args: reado
 	switch (setter) {
 		case 'items':
 			return applySetter(args, (...vs: NonEmptyArray<Admit<T.Expression>>) =>
-				rebuilt(node, handle, () => buildPrintChevronArguments(options, ...restItems(vs)))
+				rebuilt(node, handle, () =>
+					leadsWithOptions(vs, ['delimiter'])
+						? withOptions(
+								buildPrintChevronArguments(options, ...(restItems(vs.slice(1)) as unknown as typeof vs)),
+								vs[0] as object
+							)
+						: buildPrintChevronArguments(options, ...restItems(vs))
+				)
 			);
 		case 'delimiter':
 			return applySetter(args, (v?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken) =>
@@ -14843,7 +14980,14 @@ function buildExpressionStatementTuple$with(node: Held, setter: string, args: re
 	switch (setter) {
 		case 'elements':
 			return applySetter(args, (...vs: NonEmptyArray<Admit<T.Expression>>) =>
-				rebuilt(node, handle, () => buildExpressionStatementTuple(options, ...restItems(vs)))
+				rebuilt(node, handle, () =>
+					leadsWithOptions(vs, ['delimiter'])
+						? withOptions(
+								buildExpressionStatementTuple(options, ...(restItems(vs.slice(1)) as unknown as typeof vs)),
+								vs[0] as object
+							)
+						: buildExpressionStatementTuple(options, ...restItems(vs))
+				)
 			);
 		case 'delimiter':
 			return applySetter(args, (v?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken) =>
@@ -14979,7 +15123,14 @@ function buildWithClauseBare$with(node: Held, setter: string, args: readonly unk
 				args,
 				(args) =>
 					applySetter(args, (...vs: NonEmptyArray<Admit<T.WithItem>>) =>
-						rebuilt(node, handle, () => buildWithClauseBare(options, ...restItems(vs)))
+						rebuilt(node, handle, () =>
+							leadsWithOptions(vs, ['delimiter'])
+								? withOptions(
+										buildWithClauseBare(options, ...(restItems(vs.slice(1)) as unknown as typeof vs)),
+										vs[0] as object
+									)
+								: buildWithClauseBare(options, ...restItems(vs))
+						)
 					),
 				undefined,
 				(args: readonly never[]) => args.map((v) => wrapHoisted(v, (v: never) => buildWithItem(v), TSKindId.WithItem)),
@@ -16717,7 +16868,11 @@ function buildNames$with(node: Held, setter: string, args: readonly unknown[]): 
 	switch (setter) {
 		case 'names':
 			return applySetter(args, (...vs: NonEmptyArray<Admit<T.DottedName | T.AliasedImport>>) =>
-				rebuilt(node, handle, () => buildNames(options, ...restItems(vs)))
+				rebuilt(node, handle, () =>
+					leadsWithOptions(vs, ['delimiter'])
+						? withOptions(buildNames(options, ...(restItems(vs.slice(1)) as unknown as typeof vs)), vs[0] as object)
+						: buildNames(options, ...restItems(vs))
+				)
 			);
 		case 'delimiter':
 			return applySetter(args, (v?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken) =>
@@ -16860,12 +17015,22 @@ function buildBareTuplePattern$with(node: Held, setter: string, args: readonly u
 		case 'elements':
 			return applySetter(args, (...vs: NonEmptyArray<Admit<T.Pattern | T.CasePattern>>) =>
 				rebuilt(node, handle, () =>
-					buildBareTuplePattern(
-						restItems(vs).length === 1 && options.delimiter === Delimiter.None
-							? { ...options, delimiter: undefined }
-							: options,
-						...restItems(vs)
-					)
+					leadsWithOptions(vs, ['delimiter'])
+						? withOptions(
+								buildBareTuplePattern(
+									(restItems(vs.slice(1)) as unknown as typeof vs).length === 1 && options.delimiter === Delimiter.None
+										? { ...options, delimiter: undefined }
+										: options,
+									...(restItems(vs.slice(1)) as unknown as typeof vs)
+								),
+								vs[0] as object
+							)
+						: buildBareTuplePattern(
+								restItems(vs).length === 1 && options.delimiter === Delimiter.None
+									? { ...options, delimiter: undefined }
+									: options,
+								...restItems(vs)
+							)
 				)
 			);
 		case 'delimiter':

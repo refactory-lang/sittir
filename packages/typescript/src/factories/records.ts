@@ -43,6 +43,8 @@ import {
 	leafLiteral,
 	describeValue,
 	restItems,
+	leadsWithOptions,
+	withOptions,
 	blankArmStored,
 	toElement,
 	admitHoles,
@@ -1343,7 +1345,14 @@ function withVariableDeclaration(node: object, setter: string, args: readonly un
 	switch (setter) {
 		case 'declarators':
 			return applySetter(args, (...vs: NonEmptyArgs<Admit<T.VariableDeclarator>>) =>
-				rebuilt(node, handle, () => buildVariableDeclaration$set(node, 'declarators', restItems(vs)))
+				rebuilt(node, handle, () =>
+					leadsWithOptions(vs, ['terminator'])
+						? withOptions(
+								buildVariableDeclaration$set(node, 'declarators', restItems(vs.slice(1)) as unknown as typeof vs),
+								vs[0] as object
+							)
+						: buildVariableDeclaration$set(node, 'declarators', restItems(vs))
+				)
 			);
 		case 'terminator':
 			return applySetter(args, (spelling: TSKindId.AutomaticSemicolon | TSKindId.Semi) =>
@@ -1763,7 +1772,14 @@ function withStatementBlock(node: object, setter: string, args: readonly unknown
 	switch (setter) {
 		case 'statements':
 			return applySetter(args, (...vs: Admit<T.Statement>[]) =>
-				rebuilt(node, handle, () => buildStatementBlock$set(node, 'statements', restItems(vs)))
+				rebuilt(node, handle, () =>
+					leadsWithOptions(vs, ['terminator'])
+						? withOptions(
+								buildStatementBlock$set(node, 'statements', restItems(vs.slice(1)) as unknown as typeof vs),
+								vs[0] as object
+							)
+						: buildStatementBlock$set(node, 'statements', restItems(vs))
+				)
 			);
 		case 'terminator':
 			return applySetter(args, (spelling: TSKindId.AutomaticSemicolon | null) =>
@@ -18338,7 +18354,12 @@ function withExportSpecifiers(node: object, setter: string, args: readonly unkno
 						args,
 						{ slot: 'items', make: buildExportSpecifier, wrapper: { kind: TSKindId.ExportSpecifier, content: 'name' } },
 						(...vs: NonEmptyArray<Admit<T.ExportSpecifier | T.Identifier | T.String | TSKindId.DefaultKeyword>>) =>
-							_buildExportSpecifiers$set(node, 'items', restItems(vs))
+							leadsWithOptions(vs, ['delimiter'])
+								? withOptions(
+										_buildExportSpecifiers$set(node, 'items', restItems(vs.slice(1)) as unknown as typeof vs),
+										vs[0] as object
+									)
+								: _buildExportSpecifiers$set(node, 'items', restItems(vs))
 					)
 				)
 			);
@@ -18476,7 +18497,14 @@ function withImportSpecifiers(node: object, setter: string, args: readonly unkno
 	switch (setter) {
 		case 'items':
 			return applySetter(args, (...vs: NonEmptyArray<Admit<T.ImportSpecifier>>) =>
-				rebuilt(node, handle, () => _buildImportSpecifiers$set(node, 'items', restItems(vs)))
+				rebuilt(node, handle, () =>
+					leadsWithOptions(vs, ['delimiter'])
+						? withOptions(
+								_buildImportSpecifiers$set(node, 'items', restItems(vs.slice(1)) as unknown as typeof vs),
+								vs[0] as object
+							)
+						: _buildImportSpecifiers$set(node, 'items', restItems(vs))
+				)
 			);
 		case 'delimiter':
 			return applySetter(args, (v?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken) =>
@@ -18630,7 +18658,14 @@ function withFormalParametersElements(node: object, setter: string, args: readon
 	switch (setter) {
 		case 'items':
 			return applySetter(args, (...vs: NonEmptyArray<Admit<T.RequiredParameter | T.OptionalParameter>>) =>
-				rebuilt(node, handle, () => _buildFormalParametersElements$set(node, 'items', restItems(vs)))
+				rebuilt(node, handle, () =>
+					leadsWithOptions(vs, ['delimiter'])
+						? withOptions(
+								_buildFormalParametersElements$set(node, 'items', restItems(vs.slice(1)) as unknown as typeof vs),
+								vs[0] as object
+							)
+						: _buildFormalParametersElements$set(node, 'items', restItems(vs))
+				)
 			);
 		case 'delimiter':
 			return applySetter(args, (v?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken) =>
@@ -18814,7 +18849,14 @@ function withEnumBodyElements(node: object, setter: string, args: readonly unkno
 	switch (setter) {
 		case 'items':
 			return applySetter(args, (...vs: NonEmptyArray<Admit<T.EnumBodyElement>>) =>
-				rebuilt(node, handle, () => _buildEnumBodyElements$set(node, 'items', restItems(vs)))
+				rebuilt(node, handle, () =>
+					leadsWithOptions(vs, ['delimiter'])
+						? withOptions(
+								_buildEnumBodyElements$set(node, 'items', restItems(vs.slice(1)) as unknown as typeof vs),
+								vs[0] as object
+							)
+						: _buildEnumBodyElements$set(node, 'items', restItems(vs))
+				)
 			);
 		case 'delimiter':
 			return applySetter(args, (v?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken) =>
@@ -18943,7 +18985,14 @@ function withTypes(node: object, setter: string, args: readonly unknown[]): unkn
 	switch (setter) {
 		case 'items':
 			return applySetter(args, (...vs: NonEmptyArray<Admit<T.Type>>) =>
-				rebuilt(node, handle, () => _buildTypes$set(node, 'items', restItems(vs)))
+				rebuilt(node, handle, () =>
+					leadsWithOptions(vs, ['delimiter'])
+						? withOptions(
+								_buildTypes$set(node, 'items', restItems(vs.slice(1)) as unknown as typeof vs),
+								vs[0] as object
+							)
+						: _buildTypes$set(node, 'items', restItems(vs))
+				)
 			);
 		case 'delimiter':
 			return applySetter(args, (v?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken) =>
@@ -19109,7 +19158,12 @@ function withTypeParametersElements(node: object, setter: string, args: readonly
 						args,
 						{ slot: 'items', make: buildTypeParameter, wrapper: { kind: TSKindId.TypeParameter, content: 'name' } },
 						(...vs: NonEmptyArray<Admit<T.TypeParameter | T.Identifier>>) =>
-							_buildTypeParametersElements$set(node, 'items', restItems(vs))
+							leadsWithOptions(vs, ['delimiter'])
+								? withOptions(
+										_buildTypeParametersElements$set(node, 'items', restItems(vs.slice(1)) as unknown as typeof vs),
+										vs[0] as object
+									)
+								: _buildTypeParametersElements$set(node, 'items', restItems(vs))
 					)
 				)
 			);
@@ -19287,7 +19341,15 @@ function withTupleTypeMembers(node: object, setter: string, args: readonly unkno
 					...vs: NonEmptyArray<
 						Admit<T.TupleParameter | T.OptionalTupleParameter | T.OptionalType | T.RestType | T.Type>
 					>
-				) => rebuilt(node, handle, () => _buildTupleTypeMembers$set(node, 'items', restItems(vs)))
+				) =>
+					rebuilt(node, handle, () =>
+						leadsWithOptions(vs, ['delimiter'])
+							? withOptions(
+									_buildTupleTypeMembers$set(node, 'items', restItems(vs.slice(1)) as unknown as typeof vs),
+									vs[0] as object
+								)
+							: _buildTupleTypeMembers$set(node, 'items', restItems(vs))
+					)
 			);
 		case 'delimiter':
 			return applySetter(args, (v?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken) =>
@@ -20130,7 +20192,15 @@ function withObjectTypeContent(node: object, setter: string, args: readonly unkn
 							| T.MethodSignature
 						>
 					>
-				) => rebuilt(node, handle, () => _buildObjectTypeContent$set(node, 'items', restItems(vs)))
+				) =>
+					rebuilt(node, handle, () =>
+						leadsWithOptions(vs, ['separator', 'delimiter'])
+							? withOptions(
+									_buildObjectTypeContent$set(node, 'items', restItems(vs.slice(1)) as unknown as typeof vs),
+									vs[0] as object
+								)
+							: _buildObjectTypeContent$set(node, 'items', restItems(vs))
+					)
 			);
 		case 'separator':
 			return applySetter(args, (v: TSKindId.Comma | TSKindId.Semi | TSKindId.AutomaticSemicolon) =>

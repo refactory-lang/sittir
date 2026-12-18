@@ -68,6 +68,8 @@ import {
 	objectInner,
 	describeValue,
 	restItems,
+	leadsWithOptions,
+	withOptions,
 	toElement,
 	kindIdStorage,
 	listStorage,
@@ -12855,7 +12857,14 @@ function buildResources$with(node: Held, setter: string, args: readonly unknown[
 				args,
 				(args) =>
 					applySetter(args, (...vs: NonEmptyArray<Admit<T.Resource>>) =>
-						rebuilt(node, handle, () => buildResources(options, ...restItems(vs)))
+						rebuilt(node, handle, () =>
+							leadsWithOptions(vs, ['delimiter'])
+								? withOptions(
+										buildResources(options, ...(restItems(vs.slice(1)) as unknown as typeof vs)),
+										vs[0] as object
+									)
+								: buildResources(options, ...restItems(vs))
+						)
 					),
 				undefined,
 				(args: readonly never[]) => args.map((v) => wrapHoisted(v, (v: never) => buildResource(v), TSKindId.Resource)),
@@ -13007,7 +13016,15 @@ function buildElementValues$with(node: Held, setter: string, args: readonly unkn
 				args,
 				(
 					...vs: NonEmptyArray<Admit<T.Expression | T.ElementValueArrayInitializer | T.MarkerAnnotation | T.Annotation>>
-				) => rebuilt(node, handle, () => buildElementValues(options, ...restItems(vs)))
+				) =>
+					rebuilt(node, handle, () =>
+						leadsWithOptions(vs, ['delimiter'])
+							? withOptions(
+									buildElementValues(options, ...(restItems(vs.slice(1)) as unknown as typeof vs)),
+									vs[0] as object
+								)
+							: buildElementValues(options, ...restItems(vs))
+					)
 			);
 		case 'delimiter':
 			return applySetter(args, (v?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken) =>
@@ -13154,7 +13171,12 @@ function buildEnumConstants$with(node: Held, setter: string, args: readonly unkn
 						args,
 						{ slot: 'items', make: buildEnumConstant, wrapper: { kind: TSKindId.EnumConstant, content: 'name' } },
 						(...vs: NonEmptyArray<Admit<T.EnumConstant | T.Identifier>>) =>
-							buildEnumConstants(options, ...restItems(vs))
+							leadsWithOptions(vs, ['delimiter'])
+								? withOptions(
+										buildEnumConstants(options, ...(restItems(vs.slice(1)) as unknown as typeof vs)),
+										vs[0] as object
+									)
+								: buildEnumConstants(options, ...restItems(vs))
 					)
 				)
 			);
@@ -13467,7 +13489,14 @@ function buildVariableInitializers$with(node: Held, setter: string, args: readon
 	switch (setter) {
 		case 'items':
 			return applySetter(args, (...vs: NonEmptyArray<Admit<T.Expression | T.ArrayInitializer>>) =>
-				rebuilt(node, handle, () => buildVariableInitializers(options, ...restItems(vs)))
+				rebuilt(node, handle, () =>
+					leadsWithOptions(vs, ['delimiter'])
+						? withOptions(
+								buildVariableInitializers(options, ...(restItems(vs.slice(1)) as unknown as typeof vs)),
+								vs[0] as object
+							)
+						: buildVariableInitializers(options, ...restItems(vs))
+				)
 			);
 		case 'delimiter':
 			return applySetter(args, (v?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken) =>

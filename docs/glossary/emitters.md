@@ -7243,7 +7243,7 @@ A kind with setters, or that owns a list, stamps `__slotHints__` (`emitSlotHints
 
 ### `packages/codegen/src/emitters/types.ts::emitSlotHints`
 
-Prints the type-only `__slotHints__` member of a kind interface: one `SlotHint` per setter of the kind's built surface, whose config is the union of the configs of the groups the slot seats (`elementConfigsOf`), keyed by the setter name that its accessor and `$with` share, `$listView` when `listViewHint` is defined, `$flat` (the union of one `FlatHint` per entry of `groupSeatHints`) when the node seats a group, and `$listSlots` with one `ListSlotHint` per slot `listSlotHints` names, carrying the element config only for a list whose element group has one. The node surface types read these hints and never re-derive a slot's input, or whether a kind or a slot holds a list, from storage keys.
+Prints the type-only `__slotHints__` member of a kind interface: one `SlotHint` per setter of the kind's built surface (an optional slot whose read is a never-empty list takes that read in place of its input's arrays, `NonEmptyArray<E> | undefined`, so what it reads passes back and an empty array is refused), whose config is the union of the configs of the groups the slot seats (`elementConfigsOf`), keyed by the setter name that its accessor and `$with` share, `$listView` when `listViewHint` is defined, `$flat` (the union of one `FlatHint` per entry of `groupSeatHints`) when the node seats a group, and `$listSlots` with one `ListSlotHint` per slot `listSlotHints` names, carrying the element config only for a list whose element group has one. The node surface types read these hints and never re-derive a slot's input, or whether a kind or a slot holds a list, from storage keys.
 
 ### `packages/codegen/src/emitters/types.ts::enumStorageDiscriminantExpr`
 
@@ -14445,6 +14445,14 @@ The one-array type of a builder whose sole slot repeats, strict or loose, with t
 ### `packages/codegen/src/emitters/factories.ts::itemsElementConfigOf`
 
 The config object of the element group of a kind built from items (`buildsFromItems`): the group's kind and the slot its items fill. A list slot's setter admits it beside each element, as the list's own builder does. `undefined` when the kind has no grouped element.
+
+### `packages/codegen/src/emitters/factories.ts::itemsOptionsOf`
+
+The slot a kind's builder fills with its items and the option keys the builder takes before them, or `undefined` when it takes none: a list gives its content slot and its option keys (`listOptionKeys`), a compound its spread slot and the keys of its leading options. The parsed node's items setter splits a leading options object by them.
+
+### `packages/codegen/src/emitters/factories.ts::leadingOptionsSet`
+
+A setter body that takes the options a builder takes before its items. When the arguments lead with an options object for `keys` (`leadsWithOptions`), the items after it are set and the options applied over the result with `withOptions`, so an option not given keeps the list's own; otherwise the items are set as given. `set` renders the body for an items expression and `param` names the rest parameter. With no keys it is `set` of all the arguments.
 
 ### `packages/codegen/src/emitters/node-members.ts::HoistSet`
 

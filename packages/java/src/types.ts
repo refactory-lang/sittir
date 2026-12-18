@@ -4210,7 +4210,11 @@ export interface ElementValueArrayInitializer {
 			| ElementValues;
 	};
 	readonly __slotHints__?: {
-		readonly elementValues: SlotHint<NonNullable<T.ElementValues>, true>;
+		readonly elementValues: SlotHint<
+			| Exclude<NonNullable<T.ElementValues>, readonly unknown[]>
+			| ReturnType<T.ElementValueArrayInitializer['elementValues']>,
+			true
+		>;
 		readonly $listView: ListViewHint<
 			T.Expression | T.ElementValueArrayInitializer | T.MarkerAnnotation | T.Annotation,
 			{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
@@ -4481,7 +4485,11 @@ export interface EnumDeclaration {
 	readonly __slotHints__?: {
 		readonly modifiers: SlotHint<T.Modifiers, true>;
 		readonly name: SlotHint<T.Identifier>;
-		readonly interfaces: SlotHint<NonNullable<T.EnumDeclaration.Config>['interfaces'], true>;
+		readonly interfaces: SlotHint<
+			| Exclude<NonNullable<T.EnumDeclaration.Config>['interfaces'], readonly unknown[]>
+			| ReturnType<T.EnumDeclaration['interfaces']>,
+			true
+		>;
 		readonly body: SlotHint<T.EnumBody>;
 		readonly $listSlots: {
 			readonly modifiers: ListSlotHint<T.Modifiers.BuildArgs>;
@@ -4526,7 +4534,11 @@ export interface EnumBody {
 		)[];
 	};
 	readonly __slotHints__?: {
-		readonly enumConstants: SlotHint<NonNullable<T.EnumBody.Config>['enumConstants'], true>;
+		readonly enumConstants: SlotHint<
+			| Exclude<NonNullable<T.EnumBody.Config>['enumConstants'], readonly unknown[]>
+			| ReturnType<T.EnumBody['enumConstants']>,
+			true
+		>;
 		readonly enumBodyDeclarations: SlotHint<T.EnumBodyDeclarations, true>;
 		readonly $listSlots: {
 			readonly enumConstants: ListSlotHint<T.EnumConstants.BuildArgs>;
@@ -4749,10 +4761,22 @@ export interface ClassDeclaration {
 	readonly __slotHints__?: {
 		readonly modifiers: SlotHint<T.Modifiers, true>;
 		readonly name: SlotHint<T.Identifier>;
-		readonly typeParameters: SlotHint<NonNullable<T.ClassDeclaration.Config>['typeParameters'], true>;
+		readonly typeParameters: SlotHint<
+			| Exclude<NonNullable<T.ClassDeclaration.Config>['typeParameters'], readonly unknown[]>
+			| ReturnType<T.ClassDeclaration['typeParameters']>,
+			true
+		>;
 		readonly extends: SlotHint<NonNullable<T.ClassDeclaration.Config>['extends'], true>;
-		readonly implements: SlotHint<NonNullable<T.ClassDeclaration.Config>['implements'], true>;
-		readonly permits: SlotHint<NonNullable<T.ClassDeclaration.Config>['permits'], true>;
+		readonly implements: SlotHint<
+			| Exclude<NonNullable<T.ClassDeclaration.Config>['implements'], readonly unknown[]>
+			| ReturnType<T.ClassDeclaration['implements']>,
+			true
+		>;
+		readonly permits: SlotHint<
+			| Exclude<NonNullable<T.ClassDeclaration.Config>['permits'], readonly unknown[]>
+			| ReturnType<T.ClassDeclaration['permits']>,
+			true
+		>;
 		readonly body: SlotHint<T.ClassBody>;
 		readonly $listSlots: {
 			readonly modifiers: ListSlotHint<T.Modifiers.BuildArgs>;
@@ -4911,7 +4935,11 @@ export interface TypeParameter {
 	readonly __slotHints__?: {
 		readonly annotations: SlotHint<(T.MarkerAnnotation | T.Annotation)[], true, true>;
 		readonly identifier: SlotHint<T.Identifier>;
-		readonly bounds: SlotHint<NonNullable<T.TypeParameter.Config>['bounds'], true>;
+		readonly bounds: SlotHint<
+			| Exclude<NonNullable<T.TypeParameter.Config>['bounds'], readonly unknown[]>
+			| ReturnType<T.TypeParameter['bounds']>,
+			true
+		>;
 		readonly $listSlots: {
 			readonly bounds: ListSlotHint<T.TypeBound.BuildArgs>;
 		};
@@ -5207,10 +5235,18 @@ export interface ConstructorDeclaration {
 	};
 	readonly __slotHints__?: {
 		readonly modifiers: SlotHint<T.Modifiers, true>;
-		readonly typeParameters: SlotHint<NonNullable<T.ConstructorDeclaration.Config>['typeParameters'], true>;
+		readonly typeParameters: SlotHint<
+			| Exclude<NonNullable<T.ConstructorDeclaration.Config>['typeParameters'], readonly unknown[]>
+			| ReturnType<T.ConstructorDeclaration['typeParameters']>,
+			true
+		>;
 		readonly name: SlotHint<T.Identifier>;
 		readonly parameters: SlotHint<T.FormalParameters>;
-		readonly throws: SlotHint<NonNullable<T.ConstructorDeclaration.Config>['throws'], true>;
+		readonly throws: SlotHint<
+			| Exclude<NonNullable<T.ConstructorDeclaration.Config>['throws'], readonly unknown[]>
+			| ReturnType<T.ConstructorDeclaration['throws']>,
+			true
+		>;
 		readonly body: SlotHint<T.ConstructorBody>;
 		readonly $listSlots: {
 			readonly modifiers: ListSlotHint<T.Modifiers.BuildArgs>;
@@ -5424,9 +5460,17 @@ export interface RecordDeclaration {
 	readonly __slotHints__?: {
 		readonly modifiers: SlotHint<T.Modifiers, true>;
 		readonly name: SlotHint<T.Identifier>;
-		readonly typeParameters: SlotHint<NonNullable<T.RecordDeclaration.Config>['typeParameters'], true>;
+		readonly typeParameters: SlotHint<
+			| Exclude<NonNullable<T.RecordDeclaration.Config>['typeParameters'], readonly unknown[]>
+			| ReturnType<T.RecordDeclaration['typeParameters']>,
+			true
+		>;
 		readonly parameters: SlotHint<T.FormalParameters>;
-		readonly implements: SlotHint<NonNullable<T.RecordDeclaration.Config>['implements'], true>;
+		readonly implements: SlotHint<
+			| Exclude<NonNullable<T.RecordDeclaration.Config>['implements'], readonly unknown[]>
+			| ReturnType<T.RecordDeclaration['implements']>,
+			true
+		>;
 		readonly body: SlotHint<T.ClassBody>;
 		readonly $listSlots: {
 			readonly modifiers: ListSlotHint<T.Modifiers.BuildArgs>;
@@ -5697,9 +5741,21 @@ export interface InterfaceDeclaration {
 	readonly __slotHints__?: {
 		readonly modifiers: SlotHint<T.Modifiers, true>;
 		readonly name: SlotHint<T.Identifier>;
-		readonly typeParameters: SlotHint<NonNullable<T.InterfaceDeclaration.Config>['typeParameters'], true>;
-		readonly extendsInterfaces: SlotHint<NonNullable<T.InterfaceDeclaration.Config>['extendsInterfaces'], true>;
-		readonly permits: SlotHint<NonNullable<T.InterfaceDeclaration.Config>['permits'], true>;
+		readonly typeParameters: SlotHint<
+			| Exclude<NonNullable<T.InterfaceDeclaration.Config>['typeParameters'], readonly unknown[]>
+			| ReturnType<T.InterfaceDeclaration['typeParameters']>,
+			true
+		>;
+		readonly extendsInterfaces: SlotHint<
+			| Exclude<NonNullable<T.InterfaceDeclaration.Config>['extendsInterfaces'], readonly unknown[]>
+			| ReturnType<T.InterfaceDeclaration['extendsInterfaces']>,
+			true
+		>;
+		readonly permits: SlotHint<
+			| Exclude<NonNullable<T.InterfaceDeclaration.Config>['permits'], readonly unknown[]>
+			| ReturnType<T.InterfaceDeclaration['permits']>,
+			true
+		>;
 		readonly body: SlotHint<T.InterfaceBody>;
 		readonly $listSlots: {
 			readonly modifiers: ListSlotHint<T.Modifiers.BuildArgs>;
@@ -5913,7 +5969,11 @@ export interface ArrayInitializer {
 		readonly variable_initializers?: NonEmptyArray<Expression | ArrayInitializer> | VariableInitializers;
 	};
 	readonly __slotHints__?: {
-		readonly variableInitializers: SlotHint<NonNullable<T.VariableInitializers>, true>;
+		readonly variableInitializers: SlotHint<
+			| Exclude<NonNullable<T.VariableInitializers>, readonly unknown[]>
+			| ReturnType<T.ArrayInitializer['variableInitializers']>,
+			true
+		>;
 		readonly $listView: ListViewHint<
 			T.Expression | T.ArrayInitializer,
 			{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
@@ -6393,13 +6453,21 @@ export interface MethodDeclaration {
 	};
 	readonly __slotHints__?: {
 		readonly modifiers: SlotHint<T.Modifiers, true>;
-		readonly typeParameters: SlotHint<NonNullable<T.MethodDeclaration.Config>['typeParameters'], true>;
+		readonly typeParameters: SlotHint<
+			| Exclude<NonNullable<T.MethodDeclaration.Config>['typeParameters'], readonly unknown[]>
+			| ReturnType<T.MethodDeclaration['typeParameters']>,
+			true
+		>;
 		readonly annotations: SlotHint<(T.MarkerAnnotation | T.Annotation)[], true, true>;
 		readonly returnType: SlotHint<NonNullable<T.MethodDeclaration.Config>['returnType']>;
 		readonly name: SlotHint<T.Identifier>;
 		readonly parameters: SlotHint<T.FormalParameters>;
 		readonly dimensions: SlotHint<T.Dimensions, true>;
-		readonly throws: SlotHint<NonNullable<T.MethodDeclaration.Config>['throws'], true>;
+		readonly throws: SlotHint<
+			| Exclude<NonNullable<T.MethodDeclaration.Config>['throws'], readonly unknown[]>
+			| ReturnType<T.MethodDeclaration['throws']>,
+			true
+		>;
 		readonly body: SlotHint<T.Block, true>;
 		readonly $listSlots: {
 			readonly modifiers: ListSlotHint<T.Modifiers.BuildArgs>;

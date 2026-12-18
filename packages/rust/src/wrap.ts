@@ -2,6 +2,8 @@
 
 import {
 	restItems,
+	leadsWithOptions,
+	withOptions,
 	admitSlot,
 	markEdited as $edited,
 	RECEIVER,
@@ -9896,10 +9898,21 @@ function wrapMacroRules$with(node: Held, setter: string, args: readonly unknown[
 		case 'items':
 			return applySetter(args, (...v: NonEmptyArray<NonNullable<T.MacroRules['_item']>[number]>) =>
 				rebuilt(node, handle, () =>
-					wrapMacroRules(
-						{ ...$edited(data), _item: admitSlot(handle, TSKindId.MacroRules, 'items', restItems(v)) },
-						tree
-					)
+					leadsWithOptions(v, ['delimiter'])
+						? withOptions(
+								wrapMacroRules(
+									{
+										...$edited(data),
+										_item: admitSlot(handle, TSKindId.MacroRules, 'items', restItems(v.slice(1)) as unknown as typeof v)
+									},
+									tree
+								),
+								v[0] as object
+							)
+						: wrapMacroRules(
+								{ ...$edited(data), _item: admitSlot(handle, TSKindId.MacroRules, 'items', restItems(v)) },
+								tree
+							)
 				)
 			);
 		case 'delimiter':
@@ -10006,10 +10019,29 @@ function wrapEnumVariantListElements$with(node: Held, setter: string, args: read
 							wrapper: { kind: TSKindId.AttributedEnumVariant, content: 'enumVariant' }
 						},
 						(...v: NonEmptyArray<NonNullable<T.EnumVariantListElements['_item']>[number]>) =>
-							wrapEnumVariantListElements(
-								{ ...$edited(data), _item: admitSlot(handle, TSKindId.EnumVariantListElements, 'items', restItems(v)) },
-								tree
-							)
+							leadsWithOptions(v, ['delimiter'])
+								? withOptions(
+										wrapEnumVariantListElements(
+											{
+												...$edited(data),
+												_item: admitSlot(
+													handle,
+													TSKindId.EnumVariantListElements,
+													'items',
+													restItems(v.slice(1)) as unknown as typeof v
+												)
+											},
+											tree
+										),
+										v[0] as object
+									)
+								: wrapEnumVariantListElements(
+										{
+											...$edited(data),
+											_item: admitSlot(handle, TSKindId.EnumVariantListElements, 'items', restItems(v))
+										},
+										tree
+									)
 					)
 				)
 			);
@@ -10117,13 +10149,29 @@ function wrapFieldDeclarationListElements$with(node: Held, setter: string, args:
 							wrapper: { kind: TSKindId.AttributedFieldDeclaration, content: 'fieldDeclaration' }
 						},
 						(...v: NonEmptyArray<NonNullable<T.FieldDeclarationListElements['_item']>[number]>) =>
-							wrapFieldDeclarationListElements(
-								{
-									...$edited(data),
-									_item: admitSlot(handle, TSKindId.FieldDeclarationListElements, 'items', restItems(v))
-								},
-								tree
-							)
+							leadsWithOptions(v, ['delimiter'])
+								? withOptions(
+										wrapFieldDeclarationListElements(
+											{
+												...$edited(data),
+												_item: admitSlot(
+													handle,
+													TSKindId.FieldDeclarationListElements,
+													'items',
+													restItems(v.slice(1)) as unknown as typeof v
+												)
+											},
+											tree
+										),
+										v[0] as object
+									)
+								: wrapFieldDeclarationListElements(
+										{
+											...$edited(data),
+											_item: admitSlot(handle, TSKindId.FieldDeclarationListElements, 'items', restItems(v))
+										},
+										tree
+									)
 					)
 				)
 			);
@@ -10234,13 +10282,29 @@ function wrapOrderedFieldDeclarationListElements$with(node: Held, setter: string
 							wrapper: { kind: TSKindId.AttributedOrderedField, content: 'type' }
 						},
 						(...v: NonEmptyArray<NonNullable<T.OrderedFieldDeclarationListElements['_item']>[number]>) =>
-							wrapOrderedFieldDeclarationListElements(
-								{
-									...$edited(data),
-									_item: admitSlot(handle, TSKindId.OrderedFieldDeclarationListElements, 'items', restItems(v))
-								},
-								tree
-							)
+							leadsWithOptions(v, ['delimiter'])
+								? withOptions(
+										wrapOrderedFieldDeclarationListElements(
+											{
+												...$edited(data),
+												_item: admitSlot(
+													handle,
+													TSKindId.OrderedFieldDeclarationListElements,
+													'items',
+													restItems(v.slice(1)) as unknown as typeof v
+												)
+											},
+											tree
+										),
+										v[0] as object
+									)
+								: wrapOrderedFieldDeclarationListElements(
+										{
+											...$edited(data),
+											_item: admitSlot(handle, TSKindId.OrderedFieldDeclarationListElements, 'items', restItems(v))
+										},
+										tree
+									)
 					)
 				)
 			);
@@ -10334,10 +10398,26 @@ function wrapWherePredicates$with(node: Held, setter: string, args: readonly unk
 		case 'items':
 			return applySetter(args, (...v: NonEmptyArray<NonNullable<T.WherePredicates['_item']>[number]>) =>
 				rebuilt(node, handle, () =>
-					wrapWherePredicates(
-						{ ...$edited(data), _item: admitSlot(handle, TSKindId.WherePredicates, 'items', restItems(v)) },
-						tree
-					)
+					leadsWithOptions(v, ['delimiter'])
+						? withOptions(
+								wrapWherePredicates(
+									{
+										...$edited(data),
+										_item: admitSlot(
+											handle,
+											TSKindId.WherePredicates,
+											'items',
+											restItems(v.slice(1)) as unknown as typeof v
+										)
+									},
+									tree
+								),
+								v[0] as object
+							)
+						: wrapWherePredicates(
+								{ ...$edited(data), _item: admitSlot(handle, TSKindId.WherePredicates, 'items', restItems(v)) },
+								tree
+							)
 				)
 			);
 		case 'delimiter':
@@ -10444,10 +10524,29 @@ function wrapTypeParametersElements$with(node: Held, setter: string, args: reado
 							wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content' }
 						},
 						(...v: NonEmptyArray<NonNullable<T.TypeParametersElements['_item']>[number]>) =>
-							wrapTypeParametersElements(
-								{ ...$edited(data), _item: admitSlot(handle, TSKindId.TypeParametersElements, 'items', restItems(v)) },
-								tree
-							)
+							leadsWithOptions(v, ['delimiter'])
+								? withOptions(
+										wrapTypeParametersElements(
+											{
+												...$edited(data),
+												_item: admitSlot(
+													handle,
+													TSKindId.TypeParametersElements,
+													'items',
+													restItems(v.slice(1)) as unknown as typeof v
+												)
+											},
+											tree
+										),
+										v[0] as object
+									)
+								: wrapTypeParametersElements(
+										{
+											...$edited(data),
+											_item: admitSlot(handle, TSKindId.TypeParametersElements, 'items', restItems(v))
+										},
+										tree
+									)
 					)
 				)
 			);
@@ -10534,10 +10633,21 @@ function wrapUseClauses$with(node: Held, setter: string, args: readonly unknown[
 		case 'items':
 			return applySetter(args, (...v: NonEmptyArray<NonNullable<T.UseClauses['_item']>[number]>) =>
 				rebuilt(node, handle, () =>
-					wrapUseClauses(
-						{ ...$edited(data), _item: admitSlot(handle, TSKindId.UseClauses, 'items', restItems(v)) },
-						tree
-					)
+					leadsWithOptions(v, ['delimiter'])
+						? withOptions(
+								wrapUseClauses(
+									{
+										...$edited(data),
+										_item: admitSlot(handle, TSKindId.UseClauses, 'items', restItems(v.slice(1)) as unknown as typeof v)
+									},
+									tree
+								),
+								v[0] as object
+							)
+						: wrapUseClauses(
+								{ ...$edited(data), _item: admitSlot(handle, TSKindId.UseClauses, 'items', restItems(v)) },
+								tree
+							)
 				)
 			);
 		case 'delimiter':
@@ -10641,10 +10751,26 @@ function wrapParametersElements$with(node: Held, setter: string, args: readonly 
 							wrapper: { kind: TSKindId.AttributedParameter, content: 'content' }
 						},
 						(...v: NonEmptyArray<NonNullable<T.ParametersElements['_item']>[number]>) =>
-							wrapParametersElements(
-								{ ...$edited(data), _item: admitSlot(handle, TSKindId.ParametersElements, 'items', restItems(v)) },
-								tree
-							)
+							leadsWithOptions(v, ['delimiter'])
+								? withOptions(
+										wrapParametersElements(
+											{
+												...$edited(data),
+												_item: admitSlot(
+													handle,
+													TSKindId.ParametersElements,
+													'items',
+													restItems(v.slice(1)) as unknown as typeof v
+												)
+											},
+											tree
+										),
+										v[0] as object
+									)
+								: wrapParametersElements(
+										{ ...$edited(data), _item: admitSlot(handle, TSKindId.ParametersElements, 'items', restItems(v)) },
+										tree
+									)
 					)
 				)
 			);
@@ -10731,7 +10857,21 @@ function wrapLifetimes$with(node: Held, setter: string, args: readonly unknown[]
 		case 'items':
 			return applySetter(args, (...v: NonEmptyArray<NonNullable<T.Lifetimes['_item']>[number]>) =>
 				rebuilt(node, handle, () =>
-					wrapLifetimes({ ...$edited(data), _item: admitSlot(handle, TSKindId.Lifetimes, 'items', restItems(v)) }, tree)
+					leadsWithOptions(v, ['delimiter'])
+						? withOptions(
+								wrapLifetimes(
+									{
+										...$edited(data),
+										_item: admitSlot(handle, TSKindId.Lifetimes, 'items', restItems(v.slice(1)) as unknown as typeof v)
+									},
+									tree
+								),
+								v[0] as object
+							)
+						: wrapLifetimes(
+								{ ...$edited(data), _item: admitSlot(handle, TSKindId.Lifetimes, 'items', restItems(v)) },
+								tree
+							)
 				)
 			);
 		case 'delimiter':
@@ -10817,7 +10957,18 @@ function wrapTypes$with(node: Held, setter: string, args: readonly unknown[]): u
 		case 'items':
 			return applySetter(args, (...v: NonEmptyArray<NonNullable<T.Types['_item']>[number]>) =>
 				rebuilt(node, handle, () =>
-					wrapTypes({ ...$edited(data), _item: admitSlot(handle, TSKindId.Types, 'items', restItems(v)) }, tree)
+					leadsWithOptions(v, ['delimiter'])
+						? withOptions(
+								wrapTypes(
+									{
+										...$edited(data),
+										_item: admitSlot(handle, TSKindId.Types, 'items', restItems(v.slice(1)) as unknown as typeof v)
+									},
+									tree
+								),
+								v[0] as object
+							)
+						: wrapTypes({ ...$edited(data), _item: admitSlot(handle, TSKindId.Types, 'items', restItems(v)) }, tree)
 				)
 			);
 		case 'delimiter':
@@ -10907,10 +11058,26 @@ function wrapUseBoundsElements$with(node: Held, setter: string, args: readonly u
 		case 'items':
 			return applySetter(args, (...v: NonEmptyArray<NonNullable<T.UseBoundsElements['_item']>[number]>) =>
 				rebuilt(node, handle, () =>
-					wrapUseBoundsElements(
-						{ ...$edited(data), _item: admitSlot(handle, TSKindId.UseBoundsElements, 'items', restItems(v)) },
-						tree
-					)
+					leadsWithOptions(v, ['delimiter'])
+						? withOptions(
+								wrapUseBoundsElements(
+									{
+										...$edited(data),
+										_item: admitSlot(
+											handle,
+											TSKindId.UseBoundsElements,
+											'items',
+											restItems(v.slice(1)) as unknown as typeof v
+										)
+									},
+									tree
+								),
+								v[0] as object
+							)
+						: wrapUseBoundsElements(
+								{ ...$edited(data), _item: admitSlot(handle, TSKindId.UseBoundsElements, 'items', restItems(v)) },
+								tree
+							)
 				)
 			);
 		case 'delimiter':
@@ -11017,10 +11184,29 @@ function wrapTypeArgumentsElements$with(node: Held, setter: string, args: readon
 							wrapper: { kind: TSKindId.TypeArgument, content: 'content' }
 						},
 						(...v: NonEmptyArray<NonNullable<T.TypeArgumentsElements['_item']>[number]>) =>
-							wrapTypeArgumentsElements(
-								{ ...$edited(data), _item: admitSlot(handle, TSKindId.TypeArgumentsElements, 'items', restItems(v)) },
-								tree
-							)
+							leadsWithOptions(v, ['delimiter'])
+								? withOptions(
+										wrapTypeArgumentsElements(
+											{
+												...$edited(data),
+												_item: admitSlot(
+													handle,
+													TSKindId.TypeArgumentsElements,
+													'items',
+													restItems(v.slice(1)) as unknown as typeof v
+												)
+											},
+											tree
+										),
+										v[0] as object
+									)
+								: wrapTypeArgumentsElements(
+										{
+											...$edited(data),
+											_item: admitSlot(handle, TSKindId.TypeArgumentsElements, 'items', restItems(v))
+										},
+										tree
+									)
 					)
 				)
 			);
@@ -11125,10 +11311,26 @@ function wrapArgumentsElements$with(node: Held, setter: string, args: readonly u
 							wrapper: { kind: TSKindId.Argument, content: 'expression' }
 						},
 						(...v: NonEmptyArray<NonNullable<T.ArgumentsElements['_item']>[number]>) =>
-							wrapArgumentsElements(
-								{ ...$edited(data), _item: admitSlot(handle, TSKindId.ArgumentsElements, 'items', restItems(v)) },
-								tree
-							)
+							leadsWithOptions(v, ['delimiter'])
+								? withOptions(
+										wrapArgumentsElements(
+											{
+												...$edited(data),
+												_item: admitSlot(
+													handle,
+													TSKindId.ArgumentsElements,
+													'items',
+													restItems(v.slice(1)) as unknown as typeof v
+												)
+											},
+											tree
+										),
+										v[0] as object
+									)
+								: wrapArgumentsElements(
+										{ ...$edited(data), _item: admitSlot(handle, TSKindId.ArgumentsElements, 'items', restItems(v)) },
+										tree
+									)
 					)
 				)
 			);
@@ -11222,13 +11424,29 @@ function wrapFieldInitializerListElements$with(node: Held, setter: string, args:
 		case 'items':
 			return applySetter(args, (...v: NonEmptyArray<NonNullable<T.FieldInitializerListElements['_item']>[number]>) =>
 				rebuilt(node, handle, () =>
-					wrapFieldInitializerListElements(
-						{
-							...$edited(data),
-							_item: admitSlot(handle, TSKindId.FieldInitializerListElements, 'items', restItems(v))
-						},
-						tree
-					)
+					leadsWithOptions(v, ['delimiter'])
+						? withOptions(
+								wrapFieldInitializerListElements(
+									{
+										...$edited(data),
+										_item: admitSlot(
+											handle,
+											TSKindId.FieldInitializerListElements,
+											'items',
+											restItems(v.slice(1)) as unknown as typeof v
+										)
+									},
+									tree
+								),
+								v[0] as object
+							)
+						: wrapFieldInitializerListElements(
+								{
+									...$edited(data),
+									_item: admitSlot(handle, TSKindId.FieldInitializerListElements, 'items', restItems(v))
+								},
+								tree
+							)
 				)
 			);
 		case 'delimiter':
@@ -11321,10 +11539,26 @@ function wrapTuplePatternElements$with(node: Held, setter: string, args: readonl
 		case 'items':
 			return applySetter(args, (...v: NonEmptyArray<NonNullable<T.TuplePatternElements['_item']>[number]>) =>
 				rebuilt(node, handle, () =>
-					wrapTuplePatternElements(
-						{ ...$edited(data), _item: admitSlot(handle, TSKindId.TuplePatternElements, 'items', restItems(v)) },
-						tree
-					)
+					leadsWithOptions(v, ['delimiter'])
+						? withOptions(
+								wrapTuplePatternElements(
+									{
+										...$edited(data),
+										_item: admitSlot(
+											handle,
+											TSKindId.TuplePatternElements,
+											'items',
+											restItems(v.slice(1)) as unknown as typeof v
+										)
+									},
+									tree
+								),
+								v[0] as object
+							)
+						: wrapTuplePatternElements(
+								{ ...$edited(data), _item: admitSlot(handle, TSKindId.TuplePatternElements, 'items', restItems(v)) },
+								tree
+							)
 				)
 			);
 		case 'delimiter':
@@ -11410,7 +11644,21 @@ function wrapPatterns$with(node: Held, setter: string, args: readonly unknown[])
 		case 'items':
 			return applySetter(args, (...v: NonEmptyArray<NonNullable<T.Patterns['_item']>[number]>) =>
 				rebuilt(node, handle, () =>
-					wrapPatterns({ ...$edited(data), _item: admitSlot(handle, TSKindId.Patterns, 'items', restItems(v)) }, tree)
+					leadsWithOptions(v, ['delimiter'])
+						? withOptions(
+								wrapPatterns(
+									{
+										...$edited(data),
+										_item: admitSlot(handle, TSKindId.Patterns, 'items', restItems(v.slice(1)) as unknown as typeof v)
+									},
+									tree
+								),
+								v[0] as object
+							)
+						: wrapPatterns(
+								{ ...$edited(data), _item: admitSlot(handle, TSKindId.Patterns, 'items', restItems(v)) },
+								tree
+							)
 				)
 			);
 		case 'delimiter':
@@ -11503,10 +11751,26 @@ function wrapStructPatternElements$with(node: Held, setter: string, args: readon
 		case 'items':
 			return applySetter(args, (...v: NonEmptyArray<NonNullable<T.StructPatternElements['_item']>[number]>) =>
 				rebuilt(node, handle, () =>
-					wrapStructPatternElements(
-						{ ...$edited(data), _item: admitSlot(handle, TSKindId.StructPatternElements, 'items', restItems(v)) },
-						tree
-					)
+					leadsWithOptions(v, ['delimiter'])
+						? withOptions(
+								wrapStructPatternElements(
+									{
+										...$edited(data),
+										_item: admitSlot(
+											handle,
+											TSKindId.StructPatternElements,
+											'items',
+											restItems(v.slice(1)) as unknown as typeof v
+										)
+									},
+									tree
+								),
+								v[0] as object
+							)
+						: wrapStructPatternElements(
+								{ ...$edited(data), _item: admitSlot(handle, TSKindId.StructPatternElements, 'items', restItems(v)) },
+								tree
+							)
 				)
 			);
 		case 'delimiter':
@@ -11726,10 +11990,29 @@ function wrapArrayExpressionListElements$with(node: Held, setter: string, args: 
 		case 'items':
 			return applySetter(args, (...v: NonEmptyArray<NonNullable<T.ArrayExpressionListElements['_item']>[number]>) =>
 				rebuilt(node, handle, () =>
-					wrapArrayExpressionListElements(
-						{ ...$edited(data), _item: admitSlot(handle, TSKindId.ArrayExpressionListElements, 'items', restItems(v)) },
-						tree
-					)
+					leadsWithOptions(v, ['delimiter'])
+						? withOptions(
+								wrapArrayExpressionListElements(
+									{
+										...$edited(data),
+										_item: admitSlot(
+											handle,
+											TSKindId.ArrayExpressionListElements,
+											'items',
+											restItems(v.slice(1)) as unknown as typeof v
+										)
+									},
+									tree
+								),
+								v[0] as object
+							)
+						: wrapArrayExpressionListElements(
+								{
+									...$edited(data),
+									_item: admitSlot(handle, TSKindId.ArrayExpressionListElements, 'items', restItems(v))
+								},
+								tree
+							)
 				)
 			);
 		case 'delimiter':
@@ -11822,10 +12105,26 @@ function wrapTupleExpressionElements$with(node: Held, setter: string, args: read
 		case 'items':
 			return applySetter(args, (...v: NonEmptyArray<NonNullable<T.TupleExpressionElements['_item']>[number]>) =>
 				rebuilt(node, handle, () =>
-					wrapTupleExpressionElements(
-						{ ...$edited(data), _item: admitSlot(handle, TSKindId.TupleExpressionElements, 'items', restItems(v)) },
-						tree
-					)
+					leadsWithOptions(v, ['delimiter'])
+						? withOptions(
+								wrapTupleExpressionElements(
+									{
+										...$edited(data),
+										_item: admitSlot(
+											handle,
+											TSKindId.TupleExpressionElements,
+											'items',
+											restItems(v.slice(1)) as unknown as typeof v
+										)
+									},
+									tree
+								),
+								v[0] as object
+							)
+						: wrapTupleExpressionElements(
+								{ ...$edited(data), _item: admitSlot(handle, TSKindId.TupleExpressionElements, 'items', restItems(v)) },
+								tree
+							)
 				)
 			);
 		case 'delimiter':

@@ -37,6 +37,8 @@ import {
 	leafLiteral,
 	describeValue,
 	restItems,
+	leadsWithOptions,
+	withOptions,
 	toElement,
 	kindIdStorage,
 	listStorage,
@@ -16321,7 +16323,14 @@ function withResources(node: object, setter: string, args: readonly unknown[]): 
 				args,
 				(args) =>
 					applySetter(args, (...vs: NonEmptyArray<Admit<T.Resource>>) =>
-						rebuilt(node, handle, () => _buildResources$set(node, 'items', restItems(vs)))
+						rebuilt(node, handle, () =>
+							leadsWithOptions(vs, ['delimiter'])
+								? withOptions(
+										_buildResources$set(node, 'items', restItems(vs.slice(1)) as unknown as typeof vs),
+										vs[0] as object
+									)
+								: _buildResources$set(node, 'items', restItems(vs))
+						)
 					),
 				undefined,
 				(args: readonly never[]) => args.map((v) => wrapHoisted(v, (v: never) => buildResource(v), TSKindId.Resource)),
@@ -16494,7 +16503,15 @@ function withElementValues(node: object, setter: string, args: readonly unknown[
 				args,
 				(
 					...vs: NonEmptyArray<Admit<T.Expression | T.ElementValueArrayInitializer | T.MarkerAnnotation | T.Annotation>>
-				) => rebuilt(node, handle, () => _buildElementValues$set(node, 'items', restItems(vs)))
+				) =>
+					rebuilt(node, handle, () =>
+						leadsWithOptions(vs, ['delimiter'])
+							? withOptions(
+									_buildElementValues$set(node, 'items', restItems(vs.slice(1)) as unknown as typeof vs),
+									vs[0] as object
+								)
+							: _buildElementValues$set(node, 'items', restItems(vs))
+					)
 			);
 		case 'delimiter':
 			return applySetter(args, (v?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken) =>
@@ -16660,7 +16677,12 @@ function withEnumConstants(node: object, setter: string, args: readonly unknown[
 						args,
 						{ slot: 'items', make: buildEnumConstant, wrapper: { kind: TSKindId.EnumConstant, content: 'name' } },
 						(...vs: NonEmptyArray<Admit<T.EnumConstant | T.Identifier>>) =>
-							_buildEnumConstants$set(node, 'items', restItems(vs))
+							leadsWithOptions(vs, ['delimiter'])
+								? withOptions(
+										_buildEnumConstants$set(node, 'items', restItems(vs.slice(1)) as unknown as typeof vs),
+										vs[0] as object
+									)
+								: _buildEnumConstants$set(node, 'items', restItems(vs))
 					)
 				)
 			);
@@ -17045,7 +17067,14 @@ function withVariableInitializers(node: object, setter: string, args: readonly u
 	switch (setter) {
 		case 'items':
 			return applySetter(args, (...vs: NonEmptyArray<Admit<T.Expression | T.ArrayInitializer>>) =>
-				rebuilt(node, handle, () => _buildVariableInitializers$set(node, 'items', restItems(vs)))
+				rebuilt(node, handle, () =>
+					leadsWithOptions(vs, ['delimiter'])
+						? withOptions(
+								_buildVariableInitializers$set(node, 'items', restItems(vs.slice(1)) as unknown as typeof vs),
+								vs[0] as object
+							)
+						: _buildVariableInitializers$set(node, 'items', restItems(vs))
+				)
 			);
 		case 'delimiter':
 			return applySetter(args, (v?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken) =>

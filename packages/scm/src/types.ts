@@ -523,7 +523,10 @@ export interface String {
 		readonly string_content?: NonEmptyArray<StringContentText | EscapeSequence>;
 	};
 	readonly __slotHints__?: {
-		readonly stringContent: SlotHint<NonNullable<T.StringContent>, true>;
+		readonly stringContent: SlotHint<
+			Exclude<NonNullable<T.StringContent>, readonly unknown[]> | ReturnType<T.String['stringContent']>,
+			true
+		>;
 		readonly $listSlots: {
 			readonly stringContent: ListSlotHint<T.StringContent.BuildArgs>;
 		};
@@ -547,7 +550,10 @@ export interface ImmediateString {
 		readonly string_content?: NonEmptyArray<StringContentText | EscapeSequence>;
 	};
 	readonly __slotHints__?: {
-		readonly stringContent: SlotHint<NonNullable<T.StringContent>, true>;
+		readonly stringContent: SlotHint<
+			Exclude<NonNullable<T.StringContent>, readonly unknown[]> | ReturnType<T.ImmediateString['stringContent']>,
+			true
+		>;
 		readonly $listSlots: {
 			readonly stringContent: ListSlotHint<T.StringContent.BuildArgs>;
 		};
@@ -716,7 +722,11 @@ export interface Predicate {
 		readonly prefix: SlotHint<NonNullable<T.Predicate.Config>['prefix']>;
 		readonly name: SlotHint<T.ImmediateIdentifier>;
 		readonly type: SlotHint<NonNullable<T.Predicate.Config>['type']>;
-		readonly parameters: SlotHint<NonNullable<T.Predicate.Config>['parameters'], true>;
+		readonly parameters: SlotHint<
+			| Exclude<NonNullable<T.Predicate.Config>['parameters'], readonly unknown[]>
+			| ReturnType<T.Predicate['parameters']>,
+			true
+		>;
 		readonly $listSlots: {
 			readonly parameters: ListSlotHint<T.Parameters.BuildArgs>;
 		};

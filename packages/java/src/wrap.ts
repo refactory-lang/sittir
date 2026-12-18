@@ -2,6 +2,8 @@
 
 import {
 	restItems,
+	leadsWithOptions,
+	withOptions,
 	admitSlot,
 	markEdited as $edited,
 	RECEIVER,
@@ -9817,10 +9819,26 @@ function wrapResources$with(node: Held, setter: string, args: readonly unknown[]
 				(args) =>
 					applySetter(args, (...v: NonEmptyArray<NonNullable<T.Resources['_item']>[number]>) =>
 						rebuilt(node, handle, () =>
-							wrapResources(
-								{ ...$edited(data), _item: admitSlot(handle, TSKindId.Resources, 'items', restItems(v)) },
-								tree
-							)
+							leadsWithOptions(v, ['delimiter'])
+								? withOptions(
+										wrapResources(
+											{
+												...$edited(data),
+												_item: admitSlot(
+													handle,
+													TSKindId.Resources,
+													'items',
+													restItems(v.slice(1)) as unknown as typeof v
+												)
+											},
+											tree
+										),
+										v[0] as object
+									)
+								: wrapResources(
+										{ ...$edited(data), _item: admitSlot(handle, TSKindId.Resources, 'items', restItems(v)) },
+										tree
+									)
 						)
 					),
 				undefined,
@@ -9920,10 +9938,26 @@ function wrapElementValues$with(node: Held, setter: string, args: readonly unkno
 		case 'items':
 			return applySetter(args, (...v: NonEmptyArray<NonNullable<T.ElementValues['_item']>[number]>) =>
 				rebuilt(node, handle, () =>
-					wrapElementValues(
-						{ ...$edited(data), _item: admitSlot(handle, TSKindId.ElementValues, 'items', restItems(v)) },
-						tree
-					)
+					leadsWithOptions(v, ['delimiter'])
+						? withOptions(
+								wrapElementValues(
+									{
+										...$edited(data),
+										_item: admitSlot(
+											handle,
+											TSKindId.ElementValues,
+											'items',
+											restItems(v.slice(1)) as unknown as typeof v
+										)
+									},
+									tree
+								),
+								v[0] as object
+							)
+						: wrapElementValues(
+								{ ...$edited(data), _item: admitSlot(handle, TSKindId.ElementValues, 'items', restItems(v)) },
+								tree
+							)
 				)
 			);
 		case 'delimiter':
@@ -10026,10 +10060,26 @@ function wrapEnumConstants$with(node: Held, setter: string, args: readonly unkno
 						args,
 						{ slot: 'items', make: RAW.buildEnumConstant, wrapper: { kind: TSKindId.EnumConstant, content: 'name' } },
 						(...v: NonEmptyArray<NonNullable<T.EnumConstants['_item']>[number]>) =>
-							wrapEnumConstants(
-								{ ...$edited(data), _item: admitSlot(handle, TSKindId.EnumConstants, 'items', restItems(v)) },
-								tree
-							)
+							leadsWithOptions(v, ['delimiter'])
+								? withOptions(
+										wrapEnumConstants(
+											{
+												...$edited(data),
+												_item: admitSlot(
+													handle,
+													TSKindId.EnumConstants,
+													'items',
+													restItems(v.slice(1)) as unknown as typeof v
+												)
+											},
+											tree
+										),
+										v[0] as object
+									)
+								: wrapEnumConstants(
+										{ ...$edited(data), _item: admitSlot(handle, TSKindId.EnumConstants, 'items', restItems(v)) },
+										tree
+									)
 					)
 				)
 			);
@@ -10266,10 +10316,26 @@ function wrapVariableInitializers$with(node: Held, setter: string, args: readonl
 		case 'items':
 			return applySetter(args, (...v: NonEmptyArray<NonNullable<T.VariableInitializers['_item']>[number]>) =>
 				rebuilt(node, handle, () =>
-					wrapVariableInitializers(
-						{ ...$edited(data), _item: admitSlot(handle, TSKindId.VariableInitializers, 'items', restItems(v)) },
-						tree
-					)
+					leadsWithOptions(v, ['delimiter'])
+						? withOptions(
+								wrapVariableInitializers(
+									{
+										...$edited(data),
+										_item: admitSlot(
+											handle,
+											TSKindId.VariableInitializers,
+											'items',
+											restItems(v.slice(1)) as unknown as typeof v
+										)
+									},
+									tree
+								),
+								v[0] as object
+							)
+						: wrapVariableInitializers(
+								{ ...$edited(data), _item: admitSlot(handle, TSKindId.VariableInitializers, 'items', restItems(v)) },
+								tree
+							)
 				)
 			);
 		case 'delimiter':

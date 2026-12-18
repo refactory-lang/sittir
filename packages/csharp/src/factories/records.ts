@@ -38,6 +38,8 @@ import {
 	leafLiteral,
 	describeValue,
 	restItems,
+	leadsWithOptions,
+	withOptions,
 	toElement,
 	admitHoles,
 	admitSplicedEnvelope,
@@ -27164,7 +27166,13 @@ function withAttributes(node: object, setter: string, args: readonly unknown[]):
 							...vs: NonEmptyArray<
 								Admit<T.Attribute | T.AliasQualifiedName | T.QualifiedName | T.Identifier | T.GenericName>
 							>
-						) => _buildAttributes$set(node, 'items', restItems(vs))
+						) =>
+							leadsWithOptions(vs, ['delimiter'])
+								? withOptions(
+										_buildAttributes$set(node, 'items', restItems(vs.slice(1)) as unknown as typeof vs),
+										vs[0] as object
+									)
+								: _buildAttributes$set(node, 'items', restItems(vs))
 					)
 				)
 			);
@@ -27326,7 +27334,18 @@ function withEnumMemberDeclarationListElements(node: object, setter: string, arg
 			return applySetter(
 				args,
 				(...vs: NonEmptyArray<Admit<T.EnumMemberDeclaration | T.PreprocIfInEnumMemberDeclaration>>) =>
-					rebuilt(node, handle, () => _buildEnumMemberDeclarationListElements$set(node, 'items', restItems(vs)))
+					rebuilt(node, handle, () =>
+						leadsWithOptions(vs, ['delimiter'])
+							? withOptions(
+									_buildEnumMemberDeclarationListElements$set(
+										node,
+										'items',
+										restItems(vs.slice(1)) as unknown as typeof vs
+									),
+									vs[0] as object
+								)
+							: _buildEnumMemberDeclarationListElements$set(node, 'items', restItems(vs))
+					)
 			);
 		case 'delimiter':
 			return applySetter(args, (v?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken) =>
@@ -27487,7 +27506,12 @@ function withArguments(node: object, setter: string, args: readonly unknown[]): 
 						args,
 						{ slot: 'items', make: buildArgument, wrapper: { kind: TSKindId.Argument, content: 'content' } },
 						(...vs: NonEmptyArray<Admit<T.Argument | T.Expression | T.DeclarationExpression>>) =>
-							_buildArguments$set(node, 'items', restItems(vs))
+							leadsWithOptions(vs, ['delimiter'])
+								? withOptions(
+										_buildArguments$set(node, 'items', restItems(vs.slice(1)) as unknown as typeof vs),
+										vs[0] as object
+									)
+								: _buildArguments$set(node, 'items', restItems(vs))
 					)
 				)
 			);
@@ -27848,7 +27872,14 @@ function withListPatternElements(node: object, setter: string, args: readonly un
 	switch (setter) {
 		case 'items':
 			return applySetter(args, (...vs: NonEmptyArray<Admit<T.Pattern | TSKindId.DotDot>>) =>
-				rebuilt(node, handle, () => _buildListPatternElements$set(node, 'items', restItems(vs)))
+				rebuilt(node, handle, () =>
+					leadsWithOptions(vs, ['delimiter'])
+						? withOptions(
+								_buildListPatternElements$set(node, 'items', restItems(vs.slice(1)) as unknown as typeof vs),
+								vs[0] as object
+							)
+						: _buildListPatternElements$set(node, 'items', restItems(vs))
+				)
 			);
 		case 'delimiter':
 			return applySetter(args, (v?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken) =>
@@ -28010,7 +28041,12 @@ function withSubpatterns(node: object, setter: string, args: readonly unknown[])
 						args,
 						{ slot: 'items', make: buildSubpattern, wrapper: { kind: TSKindId.Subpattern, content: 'pattern' } },
 						(...vs: NonEmptyArray<Admit<T.Subpattern | T.Pattern>>) =>
-							_buildSubpatterns$set(node, 'items', restItems(vs))
+							leadsWithOptions(vs, ['delimiter'])
+								? withOptions(
+										_buildSubpatterns$set(node, 'items', restItems(vs.slice(1)) as unknown as typeof vs),
+										vs[0] as object
+									)
+								: _buildSubpatterns$set(node, 'items', restItems(vs))
 					)
 				)
 			);
@@ -28152,7 +28188,14 @@ function withSwitchExpressionArms(node: object, setter: string, args: readonly u
 	switch (setter) {
 		case 'items':
 			return applySetter(args, (...vs: NonEmptyArray<Admit<T.SwitchExpressionArm>>) =>
-				rebuilt(node, handle, () => _buildSwitchExpressionArms$set(node, 'items', restItems(vs)))
+				rebuilt(node, handle, () =>
+					leadsWithOptions(vs, ['delimiter'])
+						? withOptions(
+								_buildSwitchExpressionArms$set(node, 'items', restItems(vs.slice(1)) as unknown as typeof vs),
+								vs[0] as object
+							)
+						: _buildSwitchExpressionArms$set(node, 'items', restItems(vs))
+				)
 			);
 		case 'delimiter':
 			return applySetter(args, (v?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken) =>
@@ -28319,7 +28362,16 @@ function withAnonymousObjectMemberDeclarators(node: object, setter: string, args
 						args,
 						{ slot: 'items', keys: ['name', 'value'], make: buildAnonymousObjectMemberDeclaratorArm },
 						(...vs: NonEmptyArray<Admit<T.AnonymousObjectMemberDeclaratorArm | T.Expression>>) =>
-							_buildAnonymousObjectMemberDeclarators$set(node, 'items', restItems(vs))
+							leadsWithOptions(vs, ['delimiter'])
+								? withOptions(
+										_buildAnonymousObjectMemberDeclarators$set(
+											node,
+											'items',
+											restItems(vs.slice(1)) as unknown as typeof vs
+										),
+										vs[0] as object
+									)
+								: _buildAnonymousObjectMemberDeclarators$set(node, 'items', restItems(vs))
 					)
 				)
 			);
@@ -28467,7 +28519,14 @@ function withCollectionElements(node: object, setter: string, args: readonly unk
 				args,
 				(args) =>
 					applySetter(args, (...vs: NonEmptyArray<Admit<T.CollectionElement>>) =>
-						rebuilt(node, handle, () => _buildCollectionElements$set(node, 'items', restItems(vs)))
+						rebuilt(node, handle, () =>
+							leadsWithOptions(vs, ['delimiter'])
+								? withOptions(
+										_buildCollectionElements$set(node, 'items', restItems(vs.slice(1)) as unknown as typeof vs),
+										vs[0] as object
+									)
+								: _buildCollectionElements$set(node, 'items', restItems(vs))
+						)
 					),
 				undefined,
 				(args: readonly never[]) =>
@@ -28608,7 +28667,14 @@ function withExpressions(node: object, setter: string, args: readonly unknown[])
 	switch (setter) {
 		case 'items':
 			return applySetter(args, (...vs: NonEmptyArray<Admit<T.Expression>>) =>
-				rebuilt(node, handle, () => _buildExpressions$set(node, 'items', restItems(vs)))
+				rebuilt(node, handle, () =>
+					leadsWithOptions(vs, ['delimiter'])
+						? withOptions(
+								_buildExpressions$set(node, 'items', restItems(vs.slice(1)) as unknown as typeof vs),
+								vs[0] as object
+							)
+						: _buildExpressions$set(node, 'items', restItems(vs))
+				)
 			);
 		case 'delimiter':
 			return applySetter(args, (v?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken) =>
@@ -28744,7 +28810,14 @@ function withWithInitializers(node: object, setter: string, args: readonly unkno
 	switch (setter) {
 		case 'items':
 			return applySetter(args, (...vs: NonEmptyArray<Admit<T.WithInitializer>>) =>
-				rebuilt(node, handle, () => _buildWithInitializers$set(node, 'items', restItems(vs)))
+				rebuilt(node, handle, () =>
+					leadsWithOptions(vs, ['delimiter'])
+						? withOptions(
+								_buildWithInitializers$set(node, 'items', restItems(vs.slice(1)) as unknown as typeof vs),
+								vs[0] as object
+							)
+						: _buildWithInitializers$set(node, 'items', restItems(vs))
+				)
 			);
 		case 'delimiter':
 			return applySetter(args, (v?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken) =>

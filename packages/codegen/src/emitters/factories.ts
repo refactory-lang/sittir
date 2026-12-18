@@ -2339,10 +2339,11 @@ function fieldCarryingFactoryText(
 	]);
 	const copies = backend === 'records' && ownText === undefined && plan.viewPlan === undefined && check === undefined && (spreadFacts !== null || leadingOptions === undefined);
 	const copied: CopiedSlot[] = [];
-	const setBy = (f: AssembledNonterminal, slot: Omit<CopiedSlot, 'slot'>, input: string, full: Pick<SetterEntry, 'body' | 'reads'>): Pick<SetterEntry, 'body' | 'reads'> => {
+	const setBy = (f: AssembledNonterminal, slot: Omit<CopiedSlot, 'slot'>, input: string, full: Pick<SetterEntry, 'body' | 'reads'>, keys: readonly string[] = []): Pick<SetterEntry, 'body' | 'reads'> => {
 		if (!copies || crossRead.has(f)) return full;
 		copied.push({ slot: f, ...slot });
-		return { body: `${setFn}$set(node, ${asciiJson(f.propertyName)}, ${input})`, reads: [] };
+		const set = (items: string): string => `${setFn}$set(node, ${asciiJson(f.propertyName)}, ${items})`;
+		return { body: keys.length === 0 ? set(input) : leadingOptionsSet(keys, set), reads: [] };
 	};
 	const call = (callee: string, args: string): string => (backend === 'records' ? `${callee}$patch(node, ${args})` : `${callee}(${args})`);
 	const spellingWith = (rebuild: (patch: string) => string, reads: readonly string[]): SetterEntry[] =>
@@ -2359,13 +2360,12 @@ function fieldCarryingFactoryText(
 		const setter = spreadFacts.slot.propertyName;
 		const optionsFirst = leadingOptions === undefined ? '' : 'options, ';
 		valueSourceFor = (f) => (f === spreadFacts.slot ? admittedSlotInput(f, bareElementRejection(f, 'children', nodeMap, node.typeName), nodeMap, kindEntries, node.typeName) : '');
-		const items = 'restItems(vs)';
-		const content = { body: call(fn, `${optionsFirst}...${items}`), reads: optionsFirst === '' ? [] : ['options'] };
+		const content = { body: leadingOptionsSet(leadingOptions?.keys ?? [], (items) => call(fn, `${optionsFirst}...${items}`)), reads: optionsFirst === '' ? [] : ['options'] };
 		setters = [
 			{
 				name: setter,
 				params: `...vs: ${slotItemsTypeOf(spreadFacts.slot, (s) => admitNodes(spreadElementType(s, nodeMap, kindEntries)))}`,
-				...(leadingOptions === undefined ? content : setBy(spreadFacts.slot, { local: 'children', input: strictParamType(surface.param), partial: false }, items, content))
+				...(leadingOptions === undefined ? content : setBy(spreadFacts.slot, { local: 'children', input: strictParamType(surface.param), partial: false }, 'restItems(vs)', content, leadingOptions.keys))
 			},
 			...spellingWith((patch) => call(fn, `${patch}, ...children`), ['options', 'children'])
 		];
@@ -3169,6 +3169,17 @@ function elementSpecOf(kind: AssembledNode, nodeMap: NodeMap, kindEntries: reado
 	return fact === undefined ? '' : `, element: { ${elementConfigFields(fact, factoryScope)} }`;
 }
 
+export function itemsOptionsOf(kind: AssembledNode, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): { readonly slot: AssembledNonterminal; readonly keys: readonly string[] } | undefined {
+	const nodeStorage = storageNodeOf(kind);
+	if (nodeStorage instanceof AssembledList) {
+		const surface = separatedListSurface(kind as AssembledList | AssembledAlias<AssembledList>, nodeMap, kindEntries);
+		return surface.optionsType === undefined ? undefined : { slot: canonicalSeparatedListField(nodeStorage), keys: listOptionKeys(surface) };
+	}
+	if (!isSlotBearingCompound(nodeStorage)) return undefined;
+	const { spreadFacts, leadingOptions } = resolveFactorySurface(kind as FieldCarryingNode | AssembledAlias<FieldCarryingNode>, nodeMap, kindEntries);
+	return spreadFacts === null || leadingOptions === undefined ? undefined : { slot: spreadFacts.slot, keys: leadingOptions.keys };
+}
+
 export function itemsElementConfigOf(kind: AssembledNode, nodeMap: NodeMap): ElementConfigFact | undefined {
 	const list = listViewTarget(kind, nodeMap)?.list;
 	const items = list === undefined ? soleSlotFacts(kind, nodeMap)?.slot.propertyName : canonicalSeparatedListField(storageNodeOf(list)).propertyName;
@@ -3558,6 +3569,12 @@ export interface KeyedConfigSplit {
 	readonly listKey: string;
 }
 
+export function leadingOptionsSet(keys: readonly string[], set: (items: string) => string, param = 'vs'): string {
+	const items = set(`restItems(${param})`);
+	if (keys.length === 0) return items;
+	return `leadsWithOptions(${param}, ${asciiJson(keys)}) ? withOptions(${set(`(restItems(${param}.slice(1)) as unknown as typeof ${param})`)}, ${param}[0] as object) : ${items}`;
+}
+
 export function leadingOptionsSplit(options: LeadingOptions, restName: string, restType: string, source = 'args', keyed?: KeyedConfigSplit): string[] {
 	const head = `${source}[0]`;
 	const optsFirst =
@@ -3678,14 +3695,16 @@ function emitSeparatedListFactory(
 			copies
 				? { body: `${impl}$set(node, ${asciiJson(option)}, { ${option}: v })`, reads: [] }
 				: { body: backend === 'records' ? `${impl}$patch(node, elements, { ...options, ${option}: v })` : `${fn}({ ...options, ${option}: v }, ...elements)`, reads: ['elements', 'options'] };
-		const carried = soleTrailing ? '(restItems(vs).length === 1 && options.delimiter === Delimiter.None ? { ...options, delimiter: undefined } : options)' : 'options';
-		const contentSet = copies
-			? `${impl}$set(node, ${asciiJson(contentAccessorName)}, restItems(vs))`
-			: backend !== 'records'
-				? `${fn}(${hasOptions ? `${carried}, ` : ''}...restItems(vs))`
-				: hasOptions
-					? `${impl}$patch(node, restItems(vs), ${carried})`
-					: `${impl}$patch(node, ...restItems(vs))`;
+		const carriedOf = (items: string): string => (soleTrailing ? `(${items}.length === 1 && options.delimiter === Delimiter.None ? { ...options, delimiter: undefined } : options)` : 'options');
+		const contentSetOf = (items: string): string =>
+			copies
+				? `${impl}$set(node, ${asciiJson(contentAccessorName)}, ${items})`
+				: backend !== 'records'
+					? `${fn}(${hasOptions ? `${carriedOf(items)}, ` : ''}...${items})`
+					: hasOptions
+						? `${impl}$patch(node, ${items}, ${carriedOf(items)})`
+						: `${impl}$patch(node, ...${items})`;
+		const contentSet = leadingOptionsSet(hasOptions ? listOptionKeys(surface) : [], contentSetOf);
 		const setters: SetterEntry[] = [{ name: contentAccessorName, params: `...vs: ${elementsType}`, body: contentSet, reads: hasOptions && !copies ? ['options'] : [] }];
 		if (hasSeparatorKindOption) {
 			setters.push({ name: 'separator', params: `v: ${separatorKindUnion}`, ...optionsSet('separator') });
@@ -3906,7 +3925,7 @@ export class FactoryEmitter implements CodegenEmitter<string> {
 		lines.push(`import type { ${SITTIR_TYPES_IMPORT_CANDIDATES.join(', ')} } from '@sittir/types';`);
 		if (hasDelimited(nodeMap)) lines.push(`import type { DelimitedSpec } from '@sittir/common/utils';`);
 		lines.push(`import type { ${OBJECT_MEMBER_TYPES.join(', ')} } from '@sittir/common/utils';`);
-		const utilsImports = ['currentHandle', 'admitChildren', ...(hasDelimited(nodeMap) ? ['checkDelimited'] : []), ...(anyShapes(nodeMap, kindEntries) ? ['hasSlot'] : []), ...(anyOptionsOnlyRoutes(nodeMap, kindEntries) ? ['isNodeValue'] : []),...seatedSetterImports(nodeMap, kindEntries), 'rebuilt', 'refuseJSON', 'nodeEquals', 'releaseNothing', 'RECEIVER', 'SOURCE', 'Source', ...OBJECT_MEMBER_VALUES, ...triviaInnerImports(config), 'describeValue', 'restItems', ...blankArmImports(nodeMap), ...spelledReadImports(nodeMap), ...(usesElementWrap ? ['toElement'] : []), ...storageCoercionImports];
+		const utilsImports = ['currentHandle', 'admitChildren', ...(hasDelimited(nodeMap) ? ['checkDelimited'] : []), ...(anyShapes(nodeMap, kindEntries) ? ['hasSlot'] : []), ...(anyOptionsOnlyRoutes(nodeMap, kindEntries) ? ['isNodeValue'] : []),...seatedSetterImports(nodeMap, kindEntries), 'rebuilt', 'refuseJSON', 'nodeEquals', 'releaseNothing', 'RECEIVER', 'SOURCE', 'Source', ...OBJECT_MEMBER_VALUES, ...triviaInnerImports(config), 'describeValue', 'restItems', 'leadsWithOptions', 'withOptions', ...blankArmImports(nodeMap), ...spelledReadImports(nodeMap), ...(usesElementWrap ? ['toElement'] : []), ...storageCoercionImports];
 		const utilsImportAt = lines.length;
 		lines.push(utilsImportLine(utilsImports));
 		lines.push('');
@@ -4088,7 +4107,7 @@ export class FactoryEmitter implements CodegenEmitter<string> {
 		if (backend === 'records') lines.push(...this.#views.tableLines(), '');
 
 		const tailImports = backend === 'records' ? ['DelimitedSpec', ...this.#utilsImports, ...RECORD_CONSTRUCTION_IMPORTS, ...RECORD_VIEW_TYPES] : [];
-		return pruneUnusedImports(lines, ['Delimiter', 'describeValue', 'hoistedWith', 'hoistRead', 'listElementsHop', 'wrapHoisted', 'wrapHoistedEach', ...SITTIR_TYPES_IMPORT_CANDIDATES, ...OBJECT_MEMBER_VALUES, 'objectInner', ...OBJECT_MEMBER_TYPES, ...tailImports]).join('\n');
+		return pruneUnusedImports(lines, ['Delimiter', 'describeValue', 'leadsWithOptions', 'withOptions', 'hoistedWith', 'hoistRead', 'listElementsHop', 'wrapHoisted', 'wrapHoistedEach', ...SITTIR_TYPES_IMPORT_CANDIDATES, ...OBJECT_MEMBER_VALUES, 'objectInner', ...OBJECT_MEMBER_TYPES, ...tailImports]).join('\n');
 	}
 
 }

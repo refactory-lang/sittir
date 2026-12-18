@@ -22,7 +22,7 @@ describe.each(['arena', 'object'] as const)('a typescript alias over a visible k
 		const root = e.parse('interface I { a: string }\ninterface J { b: number }\n');
 		const [first, second] = [...e.query(root).$descendants.ofType(e.kinds.InterfaceBody)];
 		if (!e.is.interfaceBody(first!) || !e.is.interfaceBody(second!)) throw new Error('expected interface bodies');
-		const edited = first.$with.members(second.members() ?? []);
+		const edited = first.$with.members(second.members());
 		expect(edited.$type).toBe(e.kinds.InterfaceBody);
 		expect(String(e.render(edited))).toContain('b: number');
 		expect(String(e.render(edited))).not.toContain('a: string');

@@ -4152,7 +4152,11 @@ export interface EnumMemberDeclarationList {
 			| EnumMemberDeclarationListElements;
 	};
 	readonly __slotHints__?: {
-		readonly elements: SlotHint<NonNullable<T.EnumMemberDeclarationListElements>, true>;
+		readonly elements: SlotHint<
+			| Exclude<NonNullable<T.EnumMemberDeclarationListElements>, readonly unknown[]>
+			| ReturnType<T.EnumMemberDeclarationList['elements']>,
+			true
+		>;
 		readonly $listView: ListViewHint<
 			T.EnumMemberDeclaration | T.PreprocIfInEnumMemberDeclaration,
 			{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
@@ -4302,7 +4306,11 @@ export interface InterfaceDeclaration {
 			true
 		>;
 		readonly name: SlotHint<T.Identifier>;
-		readonly typeParameters: SlotHint<NonNullable<T.InterfaceDeclaration.Config>['typeParameters'], true>;
+		readonly typeParameters: SlotHint<
+			| Exclude<NonNullable<T.InterfaceDeclaration.Config>['typeParameters'], readonly unknown[]>
+			| ReturnType<T.InterfaceDeclaration['typeParameters']>,
+			true
+		>;
 		readonly baseList: SlotHint<T.BaseList, true>;
 		readonly typeParameterConstraintsClauses: SlotHint<T.TypeParameterConstraintsClause[], true, true>;
 		readonly declarationListBody: SlotHint<NonNullable<T.InterfaceDeclaration.Config>['declarationListBody']>;
@@ -4488,7 +4496,11 @@ export interface DelegateDeclaration {
 		>;
 		readonly type: SlotHint<NonNullable<T.DelegateDeclaration.Config>['type']>;
 		readonly name: SlotHint<T.Identifier>;
-		readonly typeParameters: SlotHint<NonNullable<T.DelegateDeclaration.Config>['typeParameters'], true>;
+		readonly typeParameters: SlotHint<
+			| Exclude<NonNullable<T.DelegateDeclaration.Config>['typeParameters'], readonly unknown[]>
+			| ReturnType<T.DelegateDeclaration['typeParameters']>,
+			true
+		>;
 		readonly parameters: SlotHint<NonNullable<T.DelegateDeclaration.Config>['parameters']>;
 		readonly typeParameterConstraintsClauses: SlotHint<T.TypeParameterConstraintsClause[], true, true>;
 		readonly $listSlots: {
@@ -5780,7 +5792,11 @@ export interface MethodDeclaration {
 			true
 		>;
 		readonly name: SlotHint<T.Identifier>;
-		readonly typeParameters: SlotHint<NonNullable<T.MethodDeclaration.Config>['typeParameters'], true>;
+		readonly typeParameters: SlotHint<
+			| Exclude<NonNullable<T.MethodDeclaration.Config>['typeParameters'], readonly unknown[]>
+			| ReturnType<T.MethodDeclaration['typeParameters']>,
+			true
+		>;
 		readonly parameters: SlotHint<NonNullable<T.MethodDeclaration.Config>['parameters']>;
 		readonly typeParameterConstraintsClauses: SlotHint<T.TypeParameterConstraintsClause[], true, true>;
 		readonly body: SlotHint<T.Block | T.ArrowExpressionClause, true>;
@@ -7148,7 +7164,11 @@ export interface VariableDeclarator {
 	};
 	readonly __slotHints__?: {
 		readonly content: SlotHint<T.TuplePattern | T.Identifier>;
-		readonly bracketedArgumentList: SlotHint<NonNullable<T.VariableDeclarator.Config>['bracketedArgumentList'], true>;
+		readonly bracketedArgumentList: SlotHint<
+			| Exclude<NonNullable<T.VariableDeclarator.Config>['bracketedArgumentList'], readonly unknown[]>
+			| ReturnType<T.VariableDeclarator['bracketedArgumentList']>,
+			true
+		>;
 		readonly expression: SlotHint<NonNullable<T.VariableDeclarator.Config>['expression'], true>;
 		readonly $listSlots: {
 			readonly bracketedArgumentList: ListSlotHint<T.BracketedArgumentList.BuildArgs>;
@@ -8258,7 +8278,11 @@ export interface ForStatement {
 		readonly updates: _W0;
 	};
 	readonly __slotHints__?: {
-		readonly initializer: SlotHint<NonNullable<T.ForStatement.Config>['initializer'], true>;
+		readonly initializer: SlotHint<
+			| Exclude<NonNullable<T.ForStatement.Config>['initializer'], readonly unknown[]>
+			| ReturnType<T.ForStatement['initializer']>,
+			true
+		>;
 		readonly condition: SlotHint<NonNullable<T.ForStatement.Config>['condition'], true>;
 		readonly updates: SlotHint<
 			Extract<NonNullable<NonNullable<T.ForStatement.Config>['updates']>, readonly unknown[]>[number][],
@@ -9108,7 +9132,11 @@ export interface LocalFunctionStatement {
 		>;
 		readonly type: SlotHint<NonNullable<T.LocalFunctionStatement.Config>['type']>;
 		readonly name: SlotHint<T.Identifier>;
-		readonly typeParameters: SlotHint<NonNullable<T.LocalFunctionStatement.Config>['typeParameters'], true>;
+		readonly typeParameters: SlotHint<
+			| Exclude<NonNullable<T.LocalFunctionStatement.Config>['typeParameters'], readonly unknown[]>
+			| ReturnType<T.LocalFunctionStatement['typeParameters']>,
+			true
+		>;
 		readonly parameters: SlotHint<NonNullable<T.LocalFunctionStatement.Config>['parameters']>;
 		readonly typeParameterConstraintsClauses: SlotHint<T.TypeParameterConstraintsClause[], true, true>;
 		readonly body: SlotHint<T.Block | T.ArrowExpressionClause, true>;
@@ -9577,7 +9605,10 @@ export interface PropertyPatternClause {
 		readonly subpatterns?: NonEmptyArray<Subpattern> | Subpatterns;
 	};
 	readonly __slotHints__?: {
-		readonly subpatterns: SlotHint<NonNullable<T.Subpatterns>, true>;
+		readonly subpatterns: SlotHint<
+			Exclude<NonNullable<T.Subpatterns>, readonly unknown[]> | ReturnType<T.PropertyPatternClause['subpatterns']>,
+			true
+		>;
 		readonly $listView: ListViewHint<
 			T.Subpattern | T.Pattern,
 			{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
@@ -10941,7 +10972,11 @@ export interface SwitchExpression {
 	};
 	readonly __slotHints__?: {
 		readonly expression: SlotHint<NonNullable<T.SwitchExpression.Config>['expression']>;
-		readonly switchExpressionArms: SlotHint<NonNullable<T.SwitchExpression.Config>['switchExpressionArms'], true>;
+		readonly switchExpressionArms: SlotHint<
+			| Exclude<NonNullable<T.SwitchExpression.Config>['switchExpressionArms'], readonly unknown[]>
+			| ReturnType<T.SwitchExpression['switchExpressionArms']>,
+			true
+		>;
 		readonly $listSlots: {
 			readonly switchExpressionArms: ListSlotHint<T.SwitchExpressionArms.BuildArgs>;
 		};
@@ -11716,7 +11751,11 @@ export interface AnonymousObjectCreationExpression {
 			| AnonymousObjectMemberDeclarators;
 	};
 	readonly __slotHints__?: {
-		readonly anonymousObjectMemberDeclarators: SlotHint<NonNullable<T.AnonymousObjectMemberDeclarators>, true>;
+		readonly anonymousObjectMemberDeclarators: SlotHint<
+			| Exclude<NonNullable<T.AnonymousObjectMemberDeclarators>, readonly unknown[]>
+			| ReturnType<T.AnonymousObjectCreationExpression['anonymousObjectMemberDeclarators']>,
+			true
+		>;
 		readonly $listView: ListViewHint<
 			T.AnonymousObjectMemberDeclaratorArm | T.Expression,
 			{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
@@ -11922,7 +11961,10 @@ export interface InitializerExpression {
 		readonly expressions?: NonEmptyArray<Expression> | Expressions;
 	};
 	readonly __slotHints__?: {
-		readonly expressions: SlotHint<NonNullable<T.Expressions>, true>;
+		readonly expressions: SlotHint<
+			Exclude<NonNullable<T.Expressions>, readonly unknown[]> | ReturnType<T.InitializerExpression['expressions']>,
+			true
+		>;
 		readonly $listView: ListViewHint<
 			T.Expression,
 			{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
@@ -12089,7 +12131,11 @@ export interface WithExpression {
 	};
 	readonly __slotHints__?: {
 		readonly expression: SlotHint<NonNullable<T.WithExpression.Config>['expression']>;
-		readonly withInitializers: SlotHint<NonNullable<T.WithExpression.Config>['withInitializers'], true>;
+		readonly withInitializers: SlotHint<
+			| Exclude<NonNullable<T.WithExpression.Config>['withInitializers'], readonly unknown[]>
+			| ReturnType<T.WithExpression['withInitializers']>,
+			true
+		>;
 		readonly $listSlots: {
 			readonly withInitializers: ListSlotHint<T.WithInitializers.BuildArgs>;
 		};

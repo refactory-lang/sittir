@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
+import { Delimiter } from '@sittir/common/utils';
 import python from '../src/index.ts';
 import type * as T from '../src/types.ts';
 
@@ -16,6 +17,30 @@ describe.each(['object', 'arena'] as const)("a list slot's setter takes its item
 		using engine = await createEngine(python, { nodeStorage });
 		const fn = engine.parse(SOURCE).statements()[0] as T.FunctionDefinition.Parsed;
 		expect(fn.$with.parameters([...fn.parameters(), engine.build.identifier('c')]).$render()).toBe('def f(a, b, c,):\n    pass');
+	});
+
+	it('takes its options before the items, as its builder does', async () => {
+		using engine = await createEngine(python, { nodeStorage });
+		const fn = engine.parse(SOURCE).statements()[0] as T.FunctionDefinition.Parsed;
+		const [first, second] = fn.parameters();
+		expect(fn.$with.parameters({ delimiter: Delimiter.None }, first!, second!).$render()).toBe('def f(a, b):\n    pass');
+		expect(fn.$with.parameters({ delimiter: Delimiter.Trailing }, first!).$render()).toBe('def f(a,):\n    pass');
+	});
+
+	it('takes its options before one array of the items, as its builder does', async () => {
+		using engine = await createEngine(python, { nodeStorage });
+		const fn = engine.parse(SOURCE).statements()[0] as T.FunctionDefinition.Parsed;
+		const [first, second] = fn.parameters();
+		expect(fn.$with.parameters({ delimiter: Delimiter.None }, [first!, second!]).$render()).toBe('def f(a, b):\n    pass');
+		expect(fn.$with.parameters({ delimiter: Delimiter.Trailing }, [first!]).$render()).toBe('def f(a,):\n    pass');
+	});
+
+	it('builds a listed slot from its options and items, as its builder does', async () => {
+		using engine = await createEngine(python, { nodeStorage });
+		const cls = engine.parse('class C(a, b):\n    pass\n').statements()[0] as T.ClassDefinition.Parsed;
+		const base = engine.build.identifier('a');
+		expect(cls.$with.bases({ delimiter: Delimiter.Trailing }, base).$render()).toBe('class C(a,):\n    pass');
+		expect(cls.$with.bases({ delimiter: Delimiter.Trailing }, [base]).$render()).toBe('class C(a,):\n    pass');
 	});
 
 	it('takes back the value read from the slot, keeping the source', async () => {

@@ -2795,7 +2795,11 @@ export interface FunctionDefinition {
 	readonly __slotHints__?: {
 		readonly async: SlotHint<NonNullable<T.FunctionDefinition.Config>['async'], true>;
 		readonly name: SlotHint<T.Identifier>;
-		readonly typeParameters: SlotHint<NonNullable<T.FunctionDefinition.Config>['typeParameters'], true>;
+		readonly typeParameters: SlotHint<
+			| Exclude<NonNullable<T.FunctionDefinition.Config>['typeParameters'], readonly unknown[]>
+			| ReturnType<T.FunctionDefinition['typeParameters']>,
+			true
+		>;
 		readonly parameters: SlotHint<NonNullable<T.FunctionDefinition.Config>['parameters']>;
 		readonly returnType: SlotHint<NonNullable<T.FunctionDefinition.Config>['returnType'], true>;
 		readonly body: SlotHint<T.Suite>;
@@ -2835,7 +2839,10 @@ export interface Parameters {
 		readonly elements?: NonEmptyArray<Parameter> | ParametersElements;
 	};
 	readonly __slotHints__?: {
-		readonly elements: SlotHint<NonNullable<T.ParametersElements>, true>;
+		readonly elements: SlotHint<
+			Exclude<NonNullable<T.ParametersElements>, readonly unknown[]> | ReturnType<T.Parameters['elements']>,
+			true
+		>;
 		readonly $listView: ListViewHint<
 			T.Parameter,
 			{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
@@ -3002,7 +3009,11 @@ export interface TypeAliasStatement {
 	};
 	readonly __slotHints__?: {
 		readonly name: SlotHint<T.Identifier>;
-		readonly typeParameters: SlotHint<NonNullable<T.TypeAliasStatement.Config>['typeParameters'], true>;
+		readonly typeParameters: SlotHint<
+			| Exclude<NonNullable<T.TypeAliasStatement.Config>['typeParameters'], readonly unknown[]>
+			| ReturnType<T.TypeAliasStatement['typeParameters']>,
+			true
+		>;
 		readonly value: SlotHint<NonNullable<T.TypeAliasStatement.Config>['value']>;
 		readonly $listSlots: {
 			readonly typeParameters: ListSlotHint<T.TypeParams.BuildArgs>;
@@ -3040,7 +3051,11 @@ export interface ClassDefinition {
 	};
 	readonly __slotHints__?: {
 		readonly name: SlotHint<T.Identifier>;
-		readonly typeParameters: SlotHint<NonNullable<T.ClassDefinition.Config>['typeParameters'], true>;
+		readonly typeParameters: SlotHint<
+			| Exclude<NonNullable<T.ClassDefinition.Config>['typeParameters'], readonly unknown[]>
+			| ReturnType<T.ClassDefinition['typeParameters']>,
+			true
+		>;
 		readonly bases: SlotHint<T.ArgumentList, true>;
 		readonly body: SlotHint<Exclude<T.Suite, T.SuiteBlock> | T.SuiteBlockClassDeclaration>;
 		readonly $listSlots: {
@@ -3111,7 +3126,10 @@ export interface ArgumentList {
 			| ArgumentListElements;
 	};
 	readonly __slotHints__?: {
-		readonly arguments: SlotHint<NonNullable<T.ArgumentListElements>, true>;
+		readonly arguments: SlotHint<
+			Exclude<NonNullable<T.ArgumentListElements>, readonly unknown[]> | ReturnType<T.ArgumentList['arguments']>,
+			true
+		>;
 		readonly $listView: ListViewHint<
 			T.Expression | T.ListSplat | T.DictionarySplat | T.ParenthesizedListSplat | T.KeywordArgument,
 			{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
@@ -3489,7 +3507,10 @@ export interface DictPattern {
 		readonly elements?: NonEmptyArray<KeyValuePattern | SplatPattern> | DictPatternElements;
 	};
 	readonly __slotHints__?: {
-		readonly elements: SlotHint<NonNullable<T.DictPatternElements>, true>;
+		readonly elements: SlotHint<
+			Exclude<NonNullable<T.DictPatternElements>, readonly unknown[]> | ReturnType<T.DictPattern['elements']>,
+			true
+		>;
 		readonly $listView: ListViewHint<
 			T.KeyValuePattern | T.SplatPattern,
 			{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
@@ -3762,7 +3783,10 @@ export interface TuplePattern {
 		readonly elements?: NonEmptyArray<Pattern> | TuplePatternElements;
 	};
 	readonly __slotHints__?: {
-		readonly elements: SlotHint<NonNullable<T.TuplePatternElements>, true>;
+		readonly elements: SlotHint<
+			Exclude<NonNullable<T.TuplePatternElements>, readonly unknown[]> | ReturnType<T.TuplePattern['elements']>,
+			true
+		>;
 		readonly $listView: ListViewHint<
 			T.Pattern,
 			{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
@@ -3790,7 +3814,10 @@ export interface ListPattern {
 		readonly elements?: NonEmptyArray<Pattern> | Patterns;
 	};
 	readonly __slotHints__?: {
-		readonly elements: SlotHint<NonNullable<T.Patterns>, true>;
+		readonly elements: SlotHint<
+			Exclude<NonNullable<T.Patterns>, readonly unknown[]> | ReturnType<T.ListPattern['elements']>,
+			true
+		>;
 		readonly $listView: ListViewHint<
 			T.Pattern,
 			{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
@@ -4523,7 +4550,10 @@ export interface List {
 		readonly elements?: NonEmptyArray<Expression | Yield | ListSplat | ParenthesizedListSplat> | CollectionElements;
 	};
 	readonly __slotHints__?: {
-		readonly elements: SlotHint<NonNullable<T.CollectionElements>, true>;
+		readonly elements: SlotHint<
+			Exclude<NonNullable<T.CollectionElements>, readonly unknown[]> | ReturnType<T.List['elements']>,
+			true
+		>;
 		readonly $listView: ListViewHint<
 			T.Expression | T.Yield | T.ListSplat | T.ParenthesizedListSplat,
 			{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
@@ -4579,7 +4609,10 @@ export interface Tuple {
 		readonly elements?: NonEmptyArray<Expression | Yield | ListSplat | ParenthesizedListSplat> | TupleElements;
 	};
 	readonly __slotHints__?: {
-		readonly elements: SlotHint<NonNullable<T.TupleElements>, true>;
+		readonly elements: SlotHint<
+			Exclude<NonNullable<T.TupleElements>, readonly unknown[]> | ReturnType<T.Tuple['elements']>,
+			true
+		>;
 		readonly $listView: ListViewHint<
 			T.Expression | T.Yield | T.ListSplat | T.ParenthesizedListSplat,
 			{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
@@ -4607,7 +4640,10 @@ export interface Dictionary {
 		readonly elements?: NonEmptyArray<Pair | DictionarySplat> | DictionaryElements;
 	};
 	readonly __slotHints__?: {
-		readonly elements: SlotHint<NonNullable<T.DictionaryElements>, true>;
+		readonly elements: SlotHint<
+			Exclude<NonNullable<T.DictionaryElements>, readonly unknown[]> | ReturnType<T.Dictionary['elements']>,
+			true
+		>;
 		readonly $listView: ListViewHint<
 			T.Pair | T.DictionarySplat,
 			{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
@@ -5516,7 +5552,11 @@ export interface PrintStatementChevron {
 	};
 	readonly __slotHints__?: {
 		readonly chevron: SlotHint<NonNullable<T.PrintStatementChevron.Config>['chevron']>;
-		readonly arguments: SlotHint<NonNullable<T.PrintStatementChevron.Config>['arguments'], true>;
+		readonly arguments: SlotHint<
+			| Exclude<NonNullable<T.PrintStatementChevron.Config>['arguments'], readonly unknown[]>
+			| ReturnType<T.PrintStatementChevron['arguments']>,
+			true
+		>;
 		readonly $listSlots: {
 			readonly arguments: ListSlotHint<T.PrintChevronArguments.BuildArgs>;
 		};
@@ -6441,7 +6481,11 @@ export interface ConstructorDeclaration {
 	};
 	readonly __slotHints__?: {
 		readonly async: SlotHint<NonNullable<T.ConstructorDeclaration.Config>['async'], true>;
-		readonly typeParameters: SlotHint<NonNullable<T.ConstructorDeclaration.Config>['typeParameters'], true>;
+		readonly typeParameters: SlotHint<
+			| Exclude<NonNullable<T.ConstructorDeclaration.Config>['typeParameters'], readonly unknown[]>
+			| ReturnType<T.ConstructorDeclaration['typeParameters']>,
+			true
+		>;
 		readonly parameters: SlotHint<NonNullable<T.ConstructorDeclaration.Config>['parameters']>;
 		readonly returnType: SlotHint<NonNullable<T.ConstructorDeclaration.Config>['returnType'], true>;
 		readonly body: SlotHint<T.Suite>;
@@ -6686,7 +6730,11 @@ export interface LambdaExpression {
 		readonly body: _W0;
 	};
 	readonly __slotHints__?: {
-		readonly parameters: SlotHint<NonNullable<T.LambdaExpression.Config>['parameters'], true>;
+		readonly parameters: SlotHint<
+			| Exclude<NonNullable<T.LambdaExpression.Config>['parameters'], readonly unknown[]>
+			| ReturnType<T.LambdaExpression['parameters']>,
+			true
+		>;
 		readonly body: SlotHint<NonNullable<T.LambdaExpression.Config>['body']>;
 		readonly $listSlots: {
 			readonly parameters: ListSlotHint<T.LambdaParameters.BuildArgs>;
@@ -6776,7 +6824,11 @@ export interface MethodDeclaration {
 	readonly __slotHints__?: {
 		readonly async: SlotHint<NonNullable<T.MethodDeclaration.Config>['async'], true>;
 		readonly name: SlotHint<T.Identifier>;
-		readonly typeParameters: SlotHint<NonNullable<T.MethodDeclaration.Config>['typeParameters'], true>;
+		readonly typeParameters: SlotHint<
+			| Exclude<NonNullable<T.MethodDeclaration.Config>['typeParameters'], readonly unknown[]>
+			| ReturnType<T.MethodDeclaration['typeParameters']>,
+			true
+		>;
 		readonly parameters: SlotHint<NonNullable<T.MethodDeclaration.Config>['parameters']>;
 		readonly returnType: SlotHint<NonNullable<T.MethodDeclaration.Config>['returnType'], true>;
 		readonly body: SlotHint<T.Suite>;
