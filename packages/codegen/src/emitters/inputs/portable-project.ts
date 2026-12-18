@@ -1,5 +1,4 @@
-import type { PortableBuildArm, PortableSeat, PortableSlotRoute } from '@sittir/types/portable-build';
-import type { PortableFact, PortableStep, QueryPlan, QuerySlotEntry, QuerySubject } from '@sittir/types';
+import type { PortableBuildArm, PortableFact, PortableSeat, PortableSlotRoute, PortableStep, QueryPlan, QuerySlotEntry, QuerySubject } from '@sittir/types/portable-build';
 
 export interface ProjectionEntry {
 	readonly path: string;
