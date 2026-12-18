@@ -30,6 +30,10 @@
 		"./vocabulary": {
 			"types": "./src/vocabulary/index.ts",
 			"import": "./src/vocabulary/index.ts"
+		},
+		"./portable-build": {
+			"types": "./src/portable-build.ts",
+			"import": "./src/portable-build.ts"
 		}
 	},
 	"publishConfig": {

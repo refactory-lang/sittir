@@ -47,6 +47,7 @@
 			"@sittir/model/variant": ["./packages/model/src/variant.ts"],
 			"@sittir/model/wire": ["./packages/model/src/wire.ts"],
 			"@sittir/types": ["./packages/types/src/index.ts"],
+			"@sittir/types/portable-build": ["./packages/types/src/portable-build.ts"],
 			"@sittir/types/vocabulary": ["./packages/types/src/vocabulary/index.ts"],
 			"@sittir/common": ["./packages/common/src/index.ts"],
 			"@sittir/common/engine": ["./packages/common/src/engine-boundary.ts"],

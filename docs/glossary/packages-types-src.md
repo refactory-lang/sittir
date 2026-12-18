@@ -366,7 +366,7 @@ The brand on a count slot's input hint, carrying the keyword's text: the slot ho
 
 Whether a type carries the `CountedKeyword` brand. It distributes over a union, so an optional hint, which may be `undefined`, gives `boolean`, not `true`. `ConfigHoistedValue`'s count arm therefore applies only to a required hint (a `repeat1` count); an optional count's config value stays the brand, which takes a plain number, as an optional boolean slot's stays `BooleanKeyword`.
 
-### `packages/types/src/query.ts::QueryPlan`
+### `packages/types/src/portable-build.ts::QueryPlan`
 
 The plan language one condition compiles to, which the native walk and `holds` both evaluate. Leaves read the values a slot holds, the slot named by its number in each kind (`SlotSubject`): `eq` and `match` their text, `present` that one exists, and `is` their kind ids: the id the read stores for a value it stores as a unit (an enum kind's member, however its node spells it), and the stamped kind id of any other. An `is` leaf may instead test the node itself (`SelfText`), by its stamped kind: under a `child` step that guards a kind's own plan to the nodes of that kind. The ids are expanded by membership when the plan is compiled, as `ofType` expands them, so the evaluators compare ids and never names. `child` moves the condition to a node the slot holds, narrowed by an anchor, so a flag spelled inside a wrapper (rust `function_item (function_modifiers "async")`) is still one plan. `not`, `and` and `or` combine. A constant is `and` or `or` over no plans, never an op of its own: a plan that always holds (a flag the kind's own form spells) is `{ op: 'and', of: [] }`, and one that never holds is `{ op: 'or', of: [] }`.
 
@@ -494,7 +494,7 @@ Each kind's slot flags by stamped kind id and slot accessor (`slotFlagsOf`): for
 
 The one anchor vocabulary shared by a portable read test's `via` step, a plan's `child` step and a build table's step (`PortableSlotStep::anchor`), declared beside the table so the pinned emitter's input imports nothing: `first`, `last`, or `only`, which reaches the node only when the slot holds exactly one.
 
-### `packages/types/src/query.ts::SlotSubject`
+### `packages/types/src/portable-build.ts::SlotSubject`
 
 A slot by its number in each kind that has it, keyed by stamped kind id. The number is the slot's position among the kind's native node slots, the numbering the native read routes children by, so a plan names a slot exactly as the read does: the evaluator asks the node's kind how it finds its slots (`ReadNode::router`: its children one at a time, a group of its token's text, or the node itself for an envelope) and keeps what lands in that number. Numbers are per kind, so a plan over several kinds, or a step that lands on several, carries one per kind, expanded when it is compiled as `is` membership is. A node of a kind the map lacks holds nothing there.
 
@@ -502,11 +502,11 @@ A slot by its number in each kind that has it, keyed by stamped kind id. The num
 
 The recorder member of one slot of a node type: a `PresenceRef` when the slot's hint takes a `BooleanKeyword`, else a `SlotRef`. Over a union it is the union of each member's, so a slot that is boolean in one kind and text in another has an `eq` taking `string & boolean`, which no argument satisfies: the union rule the recorder applies to slots, applied to their members.
 
-### `packages/types/src/query.ts::QueryPlan::delimiter`
+### `packages/types/src/portable-build.ts::QueryPlan::delimiter`
 
 The delimiter a query plan reads through, when it has one.
 
-### `packages/types/src/query.ts::QueryPlan::min`
+### `packages/types/src/portable-build.ts::QueryPlan::min`
 
 The minimum count a query plan requires.
 
