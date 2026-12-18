@@ -541,11 +541,14 @@ export interface PortableIds {
 		| TSKindId.DictPattern
 		| TSKindId.ListPattern
 		| TSKindId.BareTuplePattern
-		| TSKindId.TuplePattern;
-	'pattern.expression.binary': TSKindId.ComplexPattern;
+		| TSKindId.TuplePattern
+		| TSKindId.UnionPattern;
+	'pattern.expression.binary': TSKindId.ComplexPattern | TSKindId.UnionPattern;
 	'pattern.expression.binary.arithmetic': TSKindId.ComplexPattern;
 	'pattern.expression.binary.arithmetic.add': TSKindId.ComplexPattern;
 	'pattern.expression.binary.arithmetic.subtract': TSKindId.ComplexPattern;
+	'pattern.expression.binary.logical': TSKindId.UnionPattern;
+	'pattern.expression.binary.logical.or': TSKindId.UnionPattern;
 	'pattern.expression.call': TSKindId.ClassPattern;
 	'pattern.expression.call.construct': TSKindId.ClassPattern;
 	'pattern.expression.collection':
@@ -1041,6 +1044,8 @@ export interface PortableTexts {
 	'pattern.expression.binary.arithmetic': never;
 	'pattern.expression.binary.arithmetic.add': never;
 	'pattern.expression.binary.arithmetic.subtract': never;
+	'pattern.expression.binary.logical': never;
+	'pattern.expression.binary.logical.or': never;
 	'pattern.expression.call': never;
 	'pattern.expression.call.construct': never;
 	'pattern.expression.collection': never;
@@ -1591,6 +1596,7 @@ export interface PortableKindsAt {
 	'pattern.expression.binary': {
 		readonly $namespace: 'pattern.expression.binary';
 		readonly arithmetic: PortableKindsAt['pattern.expression.binary.arithmetic'];
+		readonly logical: PortableKindsAt['pattern.expression.binary.logical'];
 	};
 	'pattern.expression.binary.arithmetic': {
 		readonly $path: 'pattern.expression.binary.arithmetic';
@@ -1599,6 +1605,11 @@ export interface PortableKindsAt {
 	};
 	'pattern.expression.binary.arithmetic.add': { readonly $path: 'pattern.expression.binary.arithmetic.add' };
 	'pattern.expression.binary.arithmetic.subtract': { readonly $path: 'pattern.expression.binary.arithmetic.subtract' };
+	'pattern.expression.binary.logical': {
+		readonly $namespace: 'pattern.expression.binary.logical';
+		readonly or: PortableKindsAt['pattern.expression.binary.logical.or'];
+	};
+	'pattern.expression.binary.logical.or': { readonly $path: 'pattern.expression.binary.logical.or' };
 	'pattern.expression.call': {
 		readonly $namespace: 'pattern.expression.call';
 		readonly construct: PortableKindsAt['pattern.expression.call.construct'];
@@ -1619,7 +1630,7 @@ export interface PortableKindsAt {
 	'pattern.expression.collection.tuple.bare': { readonly $path: 'pattern.expression.collection.tuple.bare' };
 	'pattern.identifier': { readonly $namespace: 'pattern.identifier' };
 	'pattern.literal': { readonly $namespace: 'pattern.literal' };
-	'pattern.or': { readonly $path: 'pattern.or' };
+	'pattern.or': { readonly $namespace: 'pattern.or' };
 	'pattern.wildcard': { readonly $path: 'pattern.wildcard' };
 	statement: {
 		readonly $path: 'statement';
@@ -3013,7 +3024,10 @@ export interface PortableIsAt {
 		PythonNode,
 		TSKindId,
 		PortableTexts['pattern.expression.binary']
-	> & { readonly arithmetic: PortableIsAt['pattern.expression.binary.arithmetic'] };
+	> & {
+		readonly arithmetic: PortableIsAt['pattern.expression.binary.arithmetic'];
+		readonly logical: PortableIsAt['pattern.expression.binary.logical'];
+	};
 	'pattern.expression.binary.arithmetic': PortableGuard<
 		PortableIds['pattern.expression.binary.arithmetic'],
 		PythonNode,
@@ -3034,6 +3048,18 @@ export interface PortableIsAt {
 		PythonNode,
 		TSKindId,
 		PortableTexts['pattern.expression.binary.arithmetic.subtract']
+	> & {};
+	'pattern.expression.binary.logical': PortableGuard<
+		PortableIds['pattern.expression.binary.logical'],
+		PythonNode,
+		TSKindId,
+		PortableTexts['pattern.expression.binary.logical']
+	> & { readonly or: PortableIsAt['pattern.expression.binary.logical.or'] };
+	'pattern.expression.binary.logical.or': PortableGuard<
+		PortableIds['pattern.expression.binary.logical.or'],
+		PythonNode,
+		TSKindId,
+		PortableTexts['pattern.expression.binary.logical.or']
 	> & {};
 	'pattern.expression.call': PortableGuard<
 		PortableIds['pattern.expression.call'],
@@ -3969,7 +3995,7 @@ const table: PortableTable = {
 				TSKindId.WildcardPattern
 			],
 			exact: true,
-			targets: ['identifier', 'literal']
+			targets: ['identifier', 'literal', 'pattern.expression.binary.logical.or']
 		},
 		'pattern.declaration': { ids: [TSKindId.CaseAsPattern], exact: true },
 		'pattern.declaration.variable': { ids: [TSKindId.CaseAsPattern], exact: true },
@@ -4007,14 +4033,17 @@ const table: PortableTable = {
 				TSKindId.DictPattern,
 				TSKindId.ListPattern,
 				TSKindId.BareTuplePattern,
-				TSKindId.TuplePattern
+				TSKindId.TuplePattern,
+				TSKindId.UnionPattern
 			],
 			exact: true
 		},
-		'pattern.expression.binary': { ids: [TSKindId.ComplexPattern], exact: true },
+		'pattern.expression.binary': { ids: [TSKindId.ComplexPattern, TSKindId.UnionPattern], exact: true },
 		'pattern.expression.binary.arithmetic': { ids: [TSKindId.ComplexPattern], exact: true },
 		'pattern.expression.binary.arithmetic.add': { ids: [TSKindId.ComplexPattern], exact: false },
 		'pattern.expression.binary.arithmetic.subtract': { ids: [TSKindId.ComplexPattern], exact: false },
+		'pattern.expression.binary.logical': { ids: [TSKindId.UnionPattern], exact: true },
+		'pattern.expression.binary.logical.or': { ids: [TSKindId.UnionPattern], exact: true },
 		'pattern.expression.call': { ids: [TSKindId.ClassPattern], exact: true },
 		'pattern.expression.call.construct': { ids: [TSKindId.ClassPattern], exact: true },
 		'pattern.expression.collection': {
@@ -4080,7 +4109,7 @@ const table: PortableTable = {
 			exact: true,
 			targets: ['literal']
 		},
-		'pattern.or': { ids: [TSKindId.UnionPattern], exact: true },
+		'pattern.or': { ids: [TSKindId.UnionPattern], exact: true, targets: ['pattern.expression.binary.logical.or'] },
 		'pattern.wildcard': { ids: [TSKindId.WildcardPattern], exact: true },
 		statement: {
 			ids: [
@@ -5073,7 +5102,7 @@ const table: PortableTable = {
 			},
 			{ path: 'expression.unary', within: [], test: [] }
 		],
-		[TSKindId.UnionPattern]: [{ path: 'pattern.or', within: [], test: [] }],
+		[TSKindId.UnionPattern]: [{ path: 'pattern.expression.binary.logical.or', within: [], test: [] }],
 		[TSKindId.UnionType]: [{ path: 'type.union', within: [], test: [] }],
 		[TSKindId.WhileStatement]: [{ path: 'statement.loop.while', within: [], test: [] }],
 		[TSKindId.WildcardImport]: [{ path: 'clause.import.wildcard', within: [], test: [] }],

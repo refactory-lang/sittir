@@ -573,6 +573,9 @@ type clause_let$285_pattern$Item =
 	| BuildInput<RustMap, 'pattern.declaration.variable'>
 	| TailInput<RustMap, 'pattern.declaration.variable', 'variable'>
 	| RustMap['nodes']['pattern.declaration.variable']
+	| BuildInput<RustMap, 'pattern.expression.binary.logical.or'>
+	| TailInput<RustMap, 'pattern.expression.binary.logical.or', 'or'>
+	| RustMap['nodes']['pattern.expression.binary.logical.or']
 	| BuildInput<RustMap, 'pattern.expression.call.construct'>
 	| TailInput<RustMap, 'pattern.expression.call.construct', 'construct'>
 	| RustMap['nodes']['pattern.expression.call.construct']
@@ -603,9 +606,6 @@ type clause_let$285_pattern$Item =
 	| BuildInput<RustMap, 'pattern.expression.reference'>
 	| TailInput<RustMap, 'pattern.expression.reference', 'reference'>
 	| RustMap['nodes']['pattern.expression.reference']
-	| BuildInput<RustMap, 'pattern.or'>
-	| TailInput<RustMap, 'pattern.or', 'or'>
-	| RustMap['nodes']['pattern.or']
 	| BuildInput<RustMap, 'pattern.statement.block.const'>
 	| TailInput<RustMap, 'pattern.statement.block.const', 'const'>
 	| RustMap['nodes']['pattern.statement.block.const'];
@@ -740,6 +740,9 @@ const clause_let$285_pattern = (value: clause_let$285_pattern$Item) => {
 			)
 				return pattern_declaration_variable$319(value);
 			return pattern_declaration_variable$322(value);
+		case 'or':
+		case 'pattern.expression.binary.logical.or':
+			return pattern_expression_binary_logical_or$440(value);
 		case 'construct':
 		case 'pattern.expression.call.construct':
 			if (value.fields !== undefined && value.type !== undefined && value.arguments === undefined)
@@ -777,9 +780,6 @@ const clause_let$285_pattern = (value: clause_let$285_pattern$Item) => {
 		case 'reference':
 		case 'pattern.expression.reference':
 			return pattern_expression_reference$323(value);
-		case 'or':
-		case 'pattern.or':
-			return pattern_or$440(value);
 		case 'const':
 		case 'pattern.statement.block.const':
 			return pattern_statement_block_const$488(value);
@@ -7296,6 +7296,9 @@ type declaration_variable$206_name$Item =
 	| BuildInput<RustMap, 'pattern.declaration.variable'>
 	| TailInput<RustMap, 'pattern.declaration.variable', 'variable'>
 	| RustMap['nodes']['pattern.declaration.variable']
+	| BuildInput<RustMap, 'pattern.expression.binary.logical.or'>
+	| TailInput<RustMap, 'pattern.expression.binary.logical.or', 'or'>
+	| RustMap['nodes']['pattern.expression.binary.logical.or']
 	| BuildInput<RustMap, 'pattern.expression.call.construct'>
 	| TailInput<RustMap, 'pattern.expression.call.construct', 'construct'>
 	| RustMap['nodes']['pattern.expression.call.construct']
@@ -7326,9 +7329,6 @@ type declaration_variable$206_name$Item =
 	| BuildInput<RustMap, 'pattern.expression.reference'>
 	| TailInput<RustMap, 'pattern.expression.reference', 'reference'>
 	| RustMap['nodes']['pattern.expression.reference']
-	| BuildInput<RustMap, 'pattern.or'>
-	| TailInput<RustMap, 'pattern.or', 'or'>
-	| RustMap['nodes']['pattern.or']
 	| BuildInput<RustMap, 'pattern.statement.block.const'>
 	| TailInput<RustMap, 'pattern.statement.block.const', 'const'>
 	| RustMap['nodes']['pattern.statement.block.const'];
@@ -7401,6 +7401,9 @@ const declaration_variable$206_name = (value: declaration_variable$206_name$Item
 		case 'variable':
 		case 'pattern.declaration.variable':
 			return unbuilt('declaration.variable.name', value);
+		case 'or':
+		case 'pattern.expression.binary.logical.or':
+			return unbuilt('declaration.variable.name', value);
 		case 'construct':
 		case 'pattern.expression.call.construct':
 			return unbuilt('declaration.variable.name', value);
@@ -7430,9 +7433,6 @@ const declaration_variable$206_name = (value: declaration_variable$206_name$Item
 			return unbuilt('declaration.variable.name', value);
 		case 'reference':
 		case 'pattern.expression.reference':
-			return unbuilt('declaration.variable.name', value);
-		case 'or':
-		case 'pattern.or':
 			return unbuilt('declaration.variable.name', value);
 		case 'const':
 		case 'pattern.statement.block.const':
@@ -8328,6 +8328,9 @@ type declaration_variable$222_name$Item =
 	| BuildInput<RustMap, 'pattern.declaration.variable'>
 	| TailInput<RustMap, 'pattern.declaration.variable', 'variable'>
 	| RustMap['nodes']['pattern.declaration.variable']
+	| BuildInput<RustMap, 'pattern.expression.binary.logical.or'>
+	| TailInput<RustMap, 'pattern.expression.binary.logical.or', 'or'>
+	| RustMap['nodes']['pattern.expression.binary.logical.or']
 	| BuildInput<RustMap, 'pattern.expression.call.construct'>
 	| TailInput<RustMap, 'pattern.expression.call.construct', 'construct'>
 	| RustMap['nodes']['pattern.expression.call.construct']
@@ -8358,9 +8361,6 @@ type declaration_variable$222_name$Item =
 	| BuildInput<RustMap, 'pattern.expression.reference'>
 	| TailInput<RustMap, 'pattern.expression.reference', 'reference'>
 	| RustMap['nodes']['pattern.expression.reference']
-	| BuildInput<RustMap, 'pattern.or'>
-	| TailInput<RustMap, 'pattern.or', 'or'>
-	| RustMap['nodes']['pattern.or']
 	| BuildInput<RustMap, 'pattern.statement.block.const'>
 	| TailInput<RustMap, 'pattern.statement.block.const', 'const'>
 	| RustMap['nodes']['pattern.statement.block.const'];
@@ -8495,6 +8495,9 @@ const declaration_variable$222_name = (value: declaration_variable$222_name$Item
 			)
 				return pattern_declaration_variable$319(value);
 			return pattern_declaration_variable$322(value);
+		case 'or':
+		case 'pattern.expression.binary.logical.or':
+			return pattern_expression_binary_logical_or$440(value);
 		case 'construct':
 		case 'pattern.expression.call.construct':
 			if (value.fields !== undefined && value.type !== undefined && value.arguments === undefined)
@@ -8532,9 +8535,6 @@ const declaration_variable$222_name = (value: declaration_variable$222_name$Item
 		case 'reference':
 		case 'pattern.expression.reference':
 			return pattern_expression_reference$323(value);
-		case 'or':
-		case 'pattern.or':
-			return pattern_or$440(value);
 		case 'const':
 		case 'pattern.statement.block.const':
 			return pattern_statement_block_const$488(value);
@@ -82539,6 +82539,9 @@ type pattern_element_struct_field$418_pattern$Item =
 	| BuildInput<RustMap, 'pattern.declaration.variable'>
 	| TailInput<RustMap, 'pattern.declaration.variable', 'variable'>
 	| RustMap['nodes']['pattern.declaration.variable']
+	| BuildInput<RustMap, 'pattern.expression.binary.logical.or'>
+	| TailInput<RustMap, 'pattern.expression.binary.logical.or', 'or'>
+	| RustMap['nodes']['pattern.expression.binary.logical.or']
 	| BuildInput<RustMap, 'pattern.expression.call.construct'>
 	| TailInput<RustMap, 'pattern.expression.call.construct', 'construct'>
 	| RustMap['nodes']['pattern.expression.call.construct']
@@ -82569,9 +82572,6 @@ type pattern_element_struct_field$418_pattern$Item =
 	| BuildInput<RustMap, 'pattern.expression.reference'>
 	| TailInput<RustMap, 'pattern.expression.reference', 'reference'>
 	| RustMap['nodes']['pattern.expression.reference']
-	| BuildInput<RustMap, 'pattern.or'>
-	| TailInput<RustMap, 'pattern.or', 'or'>
-	| RustMap['nodes']['pattern.or']
 	| BuildInput<RustMap, 'pattern.statement.block.const'>
 	| TailInput<RustMap, 'pattern.statement.block.const', 'const'>
 	| RustMap['nodes']['pattern.statement.block.const'];
@@ -82706,6 +82706,9 @@ const pattern_element_struct_field$418_pattern = (value: pattern_element_struct_
 			)
 				return pattern_declaration_variable$319(value);
 			return pattern_declaration_variable$322(value);
+		case 'or':
+		case 'pattern.expression.binary.logical.or':
+			return pattern_expression_binary_logical_or$440(value);
 		case 'construct':
 		case 'pattern.expression.call.construct':
 			if (value.fields !== undefined && value.type !== undefined && value.arguments === undefined)
@@ -82743,9 +82746,6 @@ const pattern_element_struct_field$418_pattern = (value: pattern_element_struct_
 		case 'reference':
 		case 'pattern.expression.reference':
 			return pattern_expression_reference$323(value);
-		case 'or':
-		case 'pattern.or':
-			return pattern_or$440(value);
 		case 'const':
 		case 'pattern.statement.block.const':
 			return pattern_statement_block_const$488(value);
@@ -82753,7 +82753,7 @@ const pattern_element_struct_field$418_pattern = (value: pattern_element_struct_
 			return unbuilt('pattern.element.struct.field.pattern', value);
 	}
 };
-type pattern_expression_call_construct$315_arguments$item$Item =
+type pattern_expression_binary_logical_or$440_patterns$item$Item =
 	| '..'
 	| '_'
 	| 'false'
@@ -82770,7 +82770,7 @@ type pattern_expression_call_construct$315_arguments$item$Item =
 	| RustMap['nodes']['identifier']
 	| BuildInput<RustMap, 'identifier.qualified'>
 	| TailInput<RustMap, 'identifier.qualified', 'qualified'>
-	| RustMap['narrowings']['pattern.expression.call.construct']['arguments']['identifier.qualified']
+	| RustMap['narrowings']['pattern.expression.binary.logical.or']['patterns']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -82849,9 +82849,282 @@ type pattern_expression_call_construct$315_arguments$item$Item =
 	| BuildInput<RustMap, 'pattern.expression.reference'>
 	| TailInput<RustMap, 'pattern.expression.reference', 'reference'>
 	| RustMap['nodes']['pattern.expression.reference']
-	| BuildInput<RustMap, 'pattern.or'>
-	| TailInput<RustMap, 'pattern.or', 'or'>
-	| RustMap['nodes']['pattern.or']
+	| BuildInput<RustMap, 'pattern.statement.block.const'>
+	| TailInput<RustMap, 'pattern.statement.block.const', 'const'>
+	| RustMap['nodes']['pattern.statement.block.const'];
+const pattern_expression_binary_logical_or$440_patterns$item = (
+	value: pattern_expression_binary_logical_or$440_patterns$item$Item
+) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case '..':
+				return 318;
+			case '_':
+				return 438;
+			default:
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
+				return b.identifier(value);
+		}
+	}
+	if (typeof value === 'number') {
+		if (Number.isSafeInteger(value)) {
+			return literal_number_integer$141({ $path: 'literal.number.integer', $value: value });
+		}
+		return literal_number_float$162({ $path: 'literal.number.float', $value: value });
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$118({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$119({ $path: 'literal.boolean.false', $value: value });
+	}
+	if (isNode(value)) {
+		if (
+			seated(
+				value,
+				[
+					1, 118, 119, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 260, 312, 313, 314, 315, 316, 318, 319,
+					320, 321, 322, 323, 326, 327, 328, 329, 330, 331, 333, 355, 372, 422, 423, 424, 438, 439, 488, 491
+				]
+			)
+		)
+			return value;
+		return unseated('pattern.expression.binary.logical.or.patterns', value);
+	}
+	switch (value.$path) {
+		case 'identifier':
+			return identifier$1(value);
+		case 'qualified':
+		case 'identifier.qualified':
+			return identifier_qualified$260(value);
+		case 'false':
+		case 'literal.boolean.false':
+			return literal_boolean_false$119(value);
+		case 'true':
+		case 'literal.boolean.true':
+			return literal_boolean_true$118(value);
+		case 'character':
+		case 'literal.character':
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
+				return literal_character$145(value);
+			if (
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
+				value.content !== undefined
+			)
+				return literal_character$150(value);
+			if (
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
+				value.content !== undefined
+			)
+				return literal_character$147(value);
+			if (
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
+				value.content !== undefined
+			)
+				return literal_character$149(value);
+			if (
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
+				value.content !== undefined
+			)
+				return literal_character$148(value);
+			return unbuilt('pattern.expression.binary.logical.or.patterns', value);
+		case 'float':
+		case 'literal.number.float':
+			return literal_number_float$162(value);
+		case 'integer':
+		case 'literal.number.integer':
+			return literal_number_integer$141(value);
+		case 'binary':
+		case 'literal.number.integer.binary':
+			return literal_number_integer_binary$143(value);
+		case 'hex':
+		case 'literal.number.integer.hex':
+			return literal_number_integer_hex$142(value);
+		case 'octal':
+		case 'literal.number.integer.octal':
+			return literal_number_integer_octal$144(value);
+		case 'negative':
+		case 'literal.number.negative':
+			return literal_number_negative$327(value);
+		case 'string':
+		case 'literal.string':
+			return literal_string$329(value);
+		case 'bytes':
+		case 'literal.string.bytes':
+			return literal_string_bytes$329(value);
+		case 'bytes.raw':
+		case 'literal.string.bytes.raw':
+			return literal_string_bytes_raw$330(value);
+		case 'c':
+		case 'literal.string.c':
+			return literal_string_c$329(value);
+		case 'c.raw':
+		case 'literal.string.c.raw':
+			return literal_string_c_raw$330(value);
+		case 'string.raw':
+		case 'literal.string.raw':
+			return literal_string_raw$330(value);
+		case 'variable':
+		case 'pattern.declaration.variable':
+			if ((value.$modifiers ?? []).includes('byReference') && value.name !== undefined)
+				return pattern_declaration_variable$321(value);
+			if (
+				!(value.$modifiers ?? []).includes('byReference') &&
+				(value.$modifiers ?? []).includes('mutable') &&
+				value.name !== undefined
+			)
+				return pattern_declaration_variable$319(value);
+			return pattern_declaration_variable$322(value);
+		case 'construct':
+		case 'pattern.expression.call.construct':
+			if (value.fields !== undefined && value.type !== undefined && value.arguments === undefined)
+				return pattern_expression_call_construct$316(value);
+			if (value.arguments !== undefined && value.type !== undefined && value.fields === undefined)
+				return pattern_expression_call_construct$315(value);
+			return unbuilt('pattern.expression.binary.logical.or.patterns', value);
+		case 'macro':
+		case 'pattern.expression.call.macro':
+			return pattern_expression_call_macro$491(value);
+		case 'list':
+		case 'pattern.expression.collection.list':
+			return pattern_expression_collection_list$314(value);
+		case 'tuple':
+		case 'pattern.expression.collection.tuple':
+			return pattern_expression_collection_tuple$313(value);
+		case 'instantiation':
+		case 'pattern.expression.instantiation':
+			return pattern_expression_instantiation$312(value);
+		case 'parenthesized':
+		case 'pattern.expression.parenthesized':
+			return pattern_expression_parenthesized$439(value);
+		case 'exclusive':
+		case 'pattern.expression.range.exclusive':
+			if (value.start !== undefined && value.end === undefined) return pattern_expression_range_exclusive$424(value);
+			if (value.end !== undefined && value.start === undefined) return pattern_expression_range_exclusive$422(value);
+			return pattern_expression_range_exclusive$423(value);
+		case 'inclusive':
+		case 'pattern.expression.range.inclusive':
+			if (value.end !== undefined && value.start === undefined) return pattern_expression_range_inclusive$422(value);
+			return pattern_expression_range_inclusive$423(value);
+		case 'legacy':
+		case 'pattern.expression.range.inclusive.legacy':
+			return pattern_expression_range_inclusive_legacy$423(value);
+		case 'reference':
+		case 'pattern.expression.reference':
+			return pattern_expression_reference$323(value);
+		case 'const':
+		case 'pattern.statement.block.const':
+			return pattern_statement_block_const$488(value);
+		default:
+			return unbuilt('pattern.expression.binary.logical.or.patterns', value);
+	}
+};
+type pattern_expression_call_construct$315_arguments$item$Item =
+	| '..'
+	| '_'
+	| 'false'
+	| 'true'
+	| Text<RustMap, 'identifier'>
+	| Text<RustMap, 'literal.character'>
+	| Text<RustMap, 'literal.number.float'>
+	| Text<RustMap, 'pattern.element.struct.base'>
+	| Text<RustMap, 'pattern.wildcard'>
+	| false
+	| number
+	| true
+	| BuildInput<RustMap, 'identifier'>
+	| RustMap['nodes']['identifier']
+	| BuildInput<RustMap, 'identifier.qualified'>
+	| TailInput<RustMap, 'identifier.qualified', 'qualified'>
+	| RustMap['narrowings']['pattern.expression.call.construct']['arguments']['identifier.qualified']
+	| BuildInput<RustMap, 'literal.boolean.false'>
+	| TailInput<RustMap, 'literal.boolean.false', 'false'>
+	| RustMap['nodes']['literal.boolean.false']
+	| BuildInput<RustMap, 'literal.boolean.true'>
+	| TailInput<RustMap, 'literal.boolean.true', 'true'>
+	| RustMap['nodes']['literal.boolean.true']
+	| BuildInput<RustMap, 'literal.character'>
+	| TailInput<RustMap, 'literal.character', 'character'>
+	| RustMap['nodes']['literal.character']
+	| BuildInput<RustMap, 'literal.number.float'>
+	| TailInput<RustMap, 'literal.number.float', 'float'>
+	| RustMap['nodes']['literal.number.float']
+	| BuildInput<RustMap, 'literal.number.integer'>
+	| TailInput<RustMap, 'literal.number.integer', 'integer'>
+	| RustMap['nodes']['literal.number.integer']
+	| BuildInput<RustMap, 'literal.number.integer.binary'>
+	| TailInput<RustMap, 'literal.number.integer.binary', 'binary'>
+	| RustMap['nodes']['literal.number.integer.binary']
+	| BuildInput<RustMap, 'literal.number.integer.hex'>
+	| TailInput<RustMap, 'literal.number.integer.hex', 'hex'>
+	| RustMap['nodes']['literal.number.integer.hex']
+	| BuildInput<RustMap, 'literal.number.integer.octal'>
+	| TailInput<RustMap, 'literal.number.integer.octal', 'octal'>
+	| RustMap['nodes']['literal.number.integer.octal']
+	| BuildInput<RustMap, 'literal.number.negative'>
+	| TailInput<RustMap, 'literal.number.negative', 'negative'>
+	| RustMap['nodes']['literal.number.negative']
+	| BuildInput<RustMap, 'literal.string'>
+	| TailInput<RustMap, 'literal.string', 'string'>
+	| RustMap['nodes']['literal.string']
+	| BuildInput<RustMap, 'literal.string.bytes'>
+	| TailInput<RustMap, 'literal.string.bytes', 'bytes'>
+	| RustMap['nodes']['literal.string.bytes']
+	| BuildInput<RustMap, 'literal.string.bytes.raw'>
+	| TailInput<RustMap, 'literal.string.bytes.raw', 'bytes.raw'>
+	| RustMap['nodes']['literal.string.bytes.raw']
+	| BuildInput<RustMap, 'literal.string.c'>
+	| TailInput<RustMap, 'literal.string.c', 'c'>
+	| RustMap['nodes']['literal.string.c']
+	| BuildInput<RustMap, 'literal.string.c.raw'>
+	| TailInput<RustMap, 'literal.string.c.raw', 'c.raw'>
+	| RustMap['nodes']['literal.string.c.raw']
+	| BuildInput<RustMap, 'literal.string.raw'>
+	| TailInput<RustMap, 'literal.string.raw', 'string.raw'>
+	| RustMap['nodes']['literal.string.raw']
+	| BuildInput<RustMap, 'pattern.declaration.variable'>
+	| TailInput<RustMap, 'pattern.declaration.variable', 'variable'>
+	| RustMap['nodes']['pattern.declaration.variable']
+	| BuildInput<RustMap, 'pattern.expression.binary.logical.or'>
+	| TailInput<RustMap, 'pattern.expression.binary.logical.or', 'or'>
+	| RustMap['nodes']['pattern.expression.binary.logical.or']
+	| BuildInput<RustMap, 'pattern.expression.call.construct'>
+	| TailInput<RustMap, 'pattern.expression.call.construct', 'construct'>
+	| RustMap['nodes']['pattern.expression.call.construct']
+	| BuildInput<RustMap, 'pattern.expression.call.macro'>
+	| TailInput<RustMap, 'pattern.expression.call.macro', 'macro'>
+	| RustMap['nodes']['pattern.expression.call.macro']
+	| BuildInput<RustMap, 'pattern.expression.collection.list'>
+	| TailInput<RustMap, 'pattern.expression.collection.list', 'list'>
+	| RustMap['nodes']['pattern.expression.collection.list']
+	| BuildInput<RustMap, 'pattern.expression.collection.tuple'>
+	| TailInput<RustMap, 'pattern.expression.collection.tuple', 'tuple'>
+	| RustMap['nodes']['pattern.expression.collection.tuple']
+	| BuildInput<RustMap, 'pattern.expression.instantiation'>
+	| TailInput<RustMap, 'pattern.expression.instantiation', 'instantiation'>
+	| RustMap['nodes']['pattern.expression.instantiation']
+	| BuildInput<RustMap, 'pattern.expression.parenthesized'>
+	| TailInput<RustMap, 'pattern.expression.parenthesized', 'parenthesized'>
+	| RustMap['nodes']['pattern.expression.parenthesized']
+	| BuildInput<RustMap, 'pattern.expression.range.exclusive'>
+	| TailInput<RustMap, 'pattern.expression.range.exclusive', 'exclusive'>
+	| RustMap['nodes']['pattern.expression.range.exclusive']
+	| BuildInput<RustMap, 'pattern.expression.range.inclusive'>
+	| TailInput<RustMap, 'pattern.expression.range.inclusive', 'inclusive'>
+	| RustMap['nodes']['pattern.expression.range.inclusive']
+	| BuildInput<RustMap, 'pattern.expression.range.inclusive.legacy'>
+	| TailInput<RustMap, 'pattern.expression.range.inclusive.legacy', 'legacy'>
+	| RustMap['nodes']['pattern.expression.range.inclusive.legacy']
+	| BuildInput<RustMap, 'pattern.expression.reference'>
+	| TailInput<RustMap, 'pattern.expression.reference', 'reference'>
+	| RustMap['nodes']['pattern.expression.reference']
 	| BuildInput<RustMap, 'pattern.statement.block.const'>
 	| TailInput<RustMap, 'pattern.statement.block.const', 'const'>
 	| RustMap['nodes']['pattern.statement.block.const'];
@@ -82988,6 +83261,9 @@ const pattern_expression_call_construct$315_arguments$item = (
 			)
 				return pattern_declaration_variable$319(value);
 			return pattern_declaration_variable$322(value);
+		case 'or':
+		case 'pattern.expression.binary.logical.or':
+			return pattern_expression_binary_logical_or$440(value);
 		case 'construct':
 		case 'pattern.expression.call.construct':
 			if (value.fields !== undefined && value.type !== undefined && value.arguments === undefined)
@@ -83025,9 +83301,6 @@ const pattern_expression_call_construct$315_arguments$item = (
 		case 'reference':
 		case 'pattern.expression.reference':
 			return pattern_expression_reference$323(value);
-		case 'or':
-		case 'pattern.or':
-			return pattern_or$440(value);
 		case 'const':
 		case 'pattern.statement.block.const':
 			return pattern_statement_block_const$488(value);
@@ -83269,6 +83542,9 @@ type pattern_expression_collection_list$314_elements$item$Item =
 	| BuildInput<RustMap, 'pattern.declaration.variable'>
 	| TailInput<RustMap, 'pattern.declaration.variable', 'variable'>
 	| RustMap['nodes']['pattern.declaration.variable']
+	| BuildInput<RustMap, 'pattern.expression.binary.logical.or'>
+	| TailInput<RustMap, 'pattern.expression.binary.logical.or', 'or'>
+	| RustMap['nodes']['pattern.expression.binary.logical.or']
 	| BuildInput<RustMap, 'pattern.expression.call.construct'>
 	| TailInput<RustMap, 'pattern.expression.call.construct', 'construct'>
 	| RustMap['nodes']['pattern.expression.call.construct']
@@ -83299,9 +83575,6 @@ type pattern_expression_collection_list$314_elements$item$Item =
 	| BuildInput<RustMap, 'pattern.expression.reference'>
 	| TailInput<RustMap, 'pattern.expression.reference', 'reference'>
 	| RustMap['nodes']['pattern.expression.reference']
-	| BuildInput<RustMap, 'pattern.or'>
-	| TailInput<RustMap, 'pattern.or', 'or'>
-	| RustMap['nodes']['pattern.or']
 	| BuildInput<RustMap, 'pattern.statement.block.const'>
 	| TailInput<RustMap, 'pattern.statement.block.const', 'const'>
 	| RustMap['nodes']['pattern.statement.block.const'];
@@ -83438,6 +83711,9 @@ const pattern_expression_collection_list$314_elements$item = (
 			)
 				return pattern_declaration_variable$319(value);
 			return pattern_declaration_variable$322(value);
+		case 'or':
+		case 'pattern.expression.binary.logical.or':
+			return pattern_expression_binary_logical_or$440(value);
 		case 'construct':
 		case 'pattern.expression.call.construct':
 			if (value.fields !== undefined && value.type !== undefined && value.arguments === undefined)
@@ -83475,9 +83751,6 @@ const pattern_expression_collection_list$314_elements$item = (
 		case 'reference':
 		case 'pattern.expression.reference':
 			return pattern_expression_reference$323(value);
-		case 'or':
-		case 'pattern.or':
-			return pattern_or$440(value);
 		case 'const':
 		case 'pattern.statement.block.const':
 			return pattern_statement_block_const$488(value);
@@ -83551,6 +83824,9 @@ type pattern_expression_collection_tuple$313_elements$item$Item =
 	| BuildInput<RustMap, 'pattern.declaration.variable'>
 	| TailInput<RustMap, 'pattern.declaration.variable', 'variable'>
 	| RustMap['nodes']['pattern.declaration.variable']
+	| BuildInput<RustMap, 'pattern.expression.binary.logical.or'>
+	| TailInput<RustMap, 'pattern.expression.binary.logical.or', 'or'>
+	| RustMap['nodes']['pattern.expression.binary.logical.or']
 	| BuildInput<RustMap, 'pattern.expression.call.construct'>
 	| TailInput<RustMap, 'pattern.expression.call.construct', 'construct'>
 	| RustMap['nodes']['pattern.expression.call.construct']
@@ -83581,9 +83857,6 @@ type pattern_expression_collection_tuple$313_elements$item$Item =
 	| BuildInput<RustMap, 'pattern.expression.reference'>
 	| TailInput<RustMap, 'pattern.expression.reference', 'reference'>
 	| RustMap['nodes']['pattern.expression.reference']
-	| BuildInput<RustMap, 'pattern.or'>
-	| TailInput<RustMap, 'pattern.or', 'or'>
-	| RustMap['nodes']['pattern.or']
 	| BuildInput<RustMap, 'pattern.statement.block.const'>
 	| TailInput<RustMap, 'pattern.statement.block.const', 'const'>
 	| RustMap['nodes']['pattern.statement.block.const'];
@@ -83720,6 +83993,9 @@ const pattern_expression_collection_tuple$313_elements$item = (
 			)
 				return pattern_declaration_variable$319(value);
 			return pattern_declaration_variable$322(value);
+		case 'or':
+		case 'pattern.expression.binary.logical.or':
+			return pattern_expression_binary_logical_or$440(value);
 		case 'construct':
 		case 'pattern.expression.call.construct':
 			if (value.fields !== undefined && value.type !== undefined && value.arguments === undefined)
@@ -83757,9 +84033,6 @@ const pattern_expression_collection_tuple$313_elements$item = (
 		case 'reference':
 		case 'pattern.expression.reference':
 			return pattern_expression_reference$323(value);
-		case 'or':
-		case 'pattern.or':
-			return pattern_or$440(value);
 		case 'const':
 		case 'pattern.statement.block.const':
 			return pattern_statement_block_const$488(value);
@@ -83884,6 +84157,9 @@ type pattern_expression_parenthesized$439_pattern$Item =
 	| BuildInput<RustMap, 'pattern.declaration.variable'>
 	| TailInput<RustMap, 'pattern.declaration.variable', 'variable'>
 	| RustMap['nodes']['pattern.declaration.variable']
+	| BuildInput<RustMap, 'pattern.expression.binary.logical.or'>
+	| TailInput<RustMap, 'pattern.expression.binary.logical.or', 'or'>
+	| RustMap['nodes']['pattern.expression.binary.logical.or']
 	| BuildInput<RustMap, 'pattern.expression.call.construct'>
 	| TailInput<RustMap, 'pattern.expression.call.construct', 'construct'>
 	| RustMap['nodes']['pattern.expression.call.construct']
@@ -83914,9 +84190,6 @@ type pattern_expression_parenthesized$439_pattern$Item =
 	| BuildInput<RustMap, 'pattern.expression.reference'>
 	| TailInput<RustMap, 'pattern.expression.reference', 'reference'>
 	| RustMap['nodes']['pattern.expression.reference']
-	| BuildInput<RustMap, 'pattern.or'>
-	| TailInput<RustMap, 'pattern.or', 'or'>
-	| RustMap['nodes']['pattern.or']
 	| BuildInput<RustMap, 'pattern.statement.block.const'>
 	| TailInput<RustMap, 'pattern.statement.block.const', 'const'>
 	| RustMap['nodes']['pattern.statement.block.const'];
@@ -84051,6 +84324,9 @@ const pattern_expression_parenthesized$439_pattern = (value: pattern_expression_
 			)
 				return pattern_declaration_variable$319(value);
 			return pattern_declaration_variable$322(value);
+		case 'or':
+		case 'pattern.expression.binary.logical.or':
+			return pattern_expression_binary_logical_or$440(value);
 		case 'construct':
 		case 'pattern.expression.call.construct':
 			if (value.fields !== undefined && value.type !== undefined && value.arguments === undefined)
@@ -84088,9 +84364,6 @@ const pattern_expression_parenthesized$439_pattern = (value: pattern_expression_
 		case 'reference':
 		case 'pattern.expression.reference':
 			return pattern_expression_reference$323(value);
-		case 'or':
-		case 'pattern.or':
-			return pattern_or$440(value);
 		case 'const':
 		case 'pattern.statement.block.const':
 			return pattern_statement_block_const$488(value);
@@ -86230,277 +86503,6 @@ const pattern_expression_reference$323_pattern = (value: pattern_expression_refe
 			return pattern_statement_block_const$488(value);
 		default:
 			return unbuilt('pattern.expression.reference.pattern', value);
-	}
-};
-type pattern_or$440_patterns$item$Item =
-	| '..'
-	| '_'
-	| 'false'
-	| 'true'
-	| Text<RustMap, 'identifier'>
-	| Text<RustMap, 'literal.character'>
-	| Text<RustMap, 'literal.number.float'>
-	| Text<RustMap, 'pattern.element.struct.base'>
-	| Text<RustMap, 'pattern.wildcard'>
-	| false
-	| number
-	| true
-	| BuildInput<RustMap, 'identifier'>
-	| RustMap['nodes']['identifier']
-	| BuildInput<RustMap, 'identifier.qualified'>
-	| TailInput<RustMap, 'identifier.qualified', 'qualified'>
-	| RustMap['narrowings']['pattern.or']['patterns']['identifier.qualified']
-	| BuildInput<RustMap, 'literal.boolean.false'>
-	| TailInput<RustMap, 'literal.boolean.false', 'false'>
-	| RustMap['nodes']['literal.boolean.false']
-	| BuildInput<RustMap, 'literal.boolean.true'>
-	| TailInput<RustMap, 'literal.boolean.true', 'true'>
-	| RustMap['nodes']['literal.boolean.true']
-	| BuildInput<RustMap, 'literal.character'>
-	| TailInput<RustMap, 'literal.character', 'character'>
-	| RustMap['nodes']['literal.character']
-	| BuildInput<RustMap, 'literal.number.float'>
-	| TailInput<RustMap, 'literal.number.float', 'float'>
-	| RustMap['nodes']['literal.number.float']
-	| BuildInput<RustMap, 'literal.number.integer'>
-	| TailInput<RustMap, 'literal.number.integer', 'integer'>
-	| RustMap['nodes']['literal.number.integer']
-	| BuildInput<RustMap, 'literal.number.integer.binary'>
-	| TailInput<RustMap, 'literal.number.integer.binary', 'binary'>
-	| RustMap['nodes']['literal.number.integer.binary']
-	| BuildInput<RustMap, 'literal.number.integer.hex'>
-	| TailInput<RustMap, 'literal.number.integer.hex', 'hex'>
-	| RustMap['nodes']['literal.number.integer.hex']
-	| BuildInput<RustMap, 'literal.number.integer.octal'>
-	| TailInput<RustMap, 'literal.number.integer.octal', 'octal'>
-	| RustMap['nodes']['literal.number.integer.octal']
-	| BuildInput<RustMap, 'literal.number.negative'>
-	| TailInput<RustMap, 'literal.number.negative', 'negative'>
-	| RustMap['nodes']['literal.number.negative']
-	| BuildInput<RustMap, 'literal.string'>
-	| TailInput<RustMap, 'literal.string', 'string'>
-	| RustMap['nodes']['literal.string']
-	| BuildInput<RustMap, 'literal.string.bytes'>
-	| TailInput<RustMap, 'literal.string.bytes', 'bytes'>
-	| RustMap['nodes']['literal.string.bytes']
-	| BuildInput<RustMap, 'literal.string.bytes.raw'>
-	| TailInput<RustMap, 'literal.string.bytes.raw', 'bytes.raw'>
-	| RustMap['nodes']['literal.string.bytes.raw']
-	| BuildInput<RustMap, 'literal.string.c'>
-	| TailInput<RustMap, 'literal.string.c', 'c'>
-	| RustMap['nodes']['literal.string.c']
-	| BuildInput<RustMap, 'literal.string.c.raw'>
-	| TailInput<RustMap, 'literal.string.c.raw', 'c.raw'>
-	| RustMap['nodes']['literal.string.c.raw']
-	| BuildInput<RustMap, 'literal.string.raw'>
-	| TailInput<RustMap, 'literal.string.raw', 'string.raw'>
-	| RustMap['nodes']['literal.string.raw']
-	| BuildInput<RustMap, 'pattern.declaration.variable'>
-	| TailInput<RustMap, 'pattern.declaration.variable', 'variable'>
-	| RustMap['nodes']['pattern.declaration.variable']
-	| BuildInput<RustMap, 'pattern.expression.call.construct'>
-	| TailInput<RustMap, 'pattern.expression.call.construct', 'construct'>
-	| RustMap['nodes']['pattern.expression.call.construct']
-	| BuildInput<RustMap, 'pattern.expression.call.macro'>
-	| TailInput<RustMap, 'pattern.expression.call.macro', 'macro'>
-	| RustMap['nodes']['pattern.expression.call.macro']
-	| BuildInput<RustMap, 'pattern.expression.collection.list'>
-	| TailInput<RustMap, 'pattern.expression.collection.list', 'list'>
-	| RustMap['nodes']['pattern.expression.collection.list']
-	| BuildInput<RustMap, 'pattern.expression.collection.tuple'>
-	| TailInput<RustMap, 'pattern.expression.collection.tuple', 'tuple'>
-	| RustMap['nodes']['pattern.expression.collection.tuple']
-	| BuildInput<RustMap, 'pattern.expression.instantiation'>
-	| TailInput<RustMap, 'pattern.expression.instantiation', 'instantiation'>
-	| RustMap['nodes']['pattern.expression.instantiation']
-	| BuildInput<RustMap, 'pattern.expression.parenthesized'>
-	| TailInput<RustMap, 'pattern.expression.parenthesized', 'parenthesized'>
-	| RustMap['nodes']['pattern.expression.parenthesized']
-	| BuildInput<RustMap, 'pattern.expression.range.exclusive'>
-	| TailInput<RustMap, 'pattern.expression.range.exclusive', 'exclusive'>
-	| RustMap['nodes']['pattern.expression.range.exclusive']
-	| BuildInput<RustMap, 'pattern.expression.range.inclusive'>
-	| TailInput<RustMap, 'pattern.expression.range.inclusive', 'inclusive'>
-	| RustMap['nodes']['pattern.expression.range.inclusive']
-	| BuildInput<RustMap, 'pattern.expression.range.inclusive.legacy'>
-	| TailInput<RustMap, 'pattern.expression.range.inclusive.legacy', 'legacy'>
-	| RustMap['nodes']['pattern.expression.range.inclusive.legacy']
-	| BuildInput<RustMap, 'pattern.expression.reference'>
-	| TailInput<RustMap, 'pattern.expression.reference', 'reference'>
-	| RustMap['nodes']['pattern.expression.reference']
-	| BuildInput<RustMap, 'pattern.statement.block.const'>
-	| TailInput<RustMap, 'pattern.statement.block.const', 'const'>
-	| RustMap['nodes']['pattern.statement.block.const'];
-const pattern_or$440_patterns$item = (value: pattern_or$440_patterns$item$Item) => {
-	if (typeof value === 'string') {
-		switch (value) {
-			case '..':
-				return 318;
-			case '_':
-				return 438;
-			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
-		}
-	}
-	if (typeof value === 'number') {
-		if (Number.isSafeInteger(value)) {
-			return literal_number_integer$141({ $path: 'literal.number.integer', $value: value });
-		}
-		return literal_number_float$162({ $path: 'literal.number.float', $value: value });
-	}
-	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$118({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$119({ $path: 'literal.boolean.false', $value: value });
-	}
-	if (isNode(value)) {
-		if (
-			seated(
-				value,
-				[
-					1, 118, 119, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 260, 312, 313, 314, 315, 316, 318, 319,
-					320, 321, 322, 323, 326, 327, 328, 329, 330, 331, 333, 355, 372, 422, 423, 424, 438, 439, 488, 491
-				]
-			)
-		)
-			return value;
-		return unseated('pattern.or.patterns', value);
-	}
-	switch (value.$path) {
-		case 'identifier':
-			return identifier$1(value);
-		case 'qualified':
-		case 'identifier.qualified':
-			return identifier_qualified$260(value);
-		case 'false':
-		case 'literal.boolean.false':
-			return literal_boolean_false$119(value);
-		case 'true':
-		case 'literal.boolean.true':
-			return literal_boolean_true$118(value);
-		case 'character':
-		case 'literal.character':
-			if (
-				(typeof value.content !== 'string'
-					? !partIs(value.content, 'literal.string.escape')
-					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
-				value.content !== undefined
-			)
-				return literal_character$145(value);
-			if (
-				partIs(value.content, 'literal.string.escape') &&
-				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
-				value.content !== undefined
-			)
-				return literal_character$150(value);
-			if (
-				partIs(value.content, 'literal.string.escape') &&
-				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
-				value.content !== undefined
-			)
-				return literal_character$147(value);
-			if (
-				partIs(value.content, 'literal.string.escape') &&
-				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
-				value.content !== undefined
-			)
-				return literal_character$149(value);
-			if (
-				partIs(value.content, 'literal.string.escape') &&
-				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
-				value.content !== undefined
-			)
-				return literal_character$148(value);
-			return unbuilt('pattern.or.patterns', value);
-		case 'float':
-		case 'literal.number.float':
-			return literal_number_float$162(value);
-		case 'integer':
-		case 'literal.number.integer':
-			return literal_number_integer$141(value);
-		case 'binary':
-		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$143(value);
-		case 'hex':
-		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$142(value);
-		case 'octal':
-		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$144(value);
-		case 'negative':
-		case 'literal.number.negative':
-			return literal_number_negative$327(value);
-		case 'string':
-		case 'literal.string':
-			return literal_string$329(value);
-		case 'bytes':
-		case 'literal.string.bytes':
-			return literal_string_bytes$329(value);
-		case 'bytes.raw':
-		case 'literal.string.bytes.raw':
-			return literal_string_bytes_raw$330(value);
-		case 'c':
-		case 'literal.string.c':
-			return literal_string_c$329(value);
-		case 'c.raw':
-		case 'literal.string.c.raw':
-			return literal_string_c_raw$330(value);
-		case 'string.raw':
-		case 'literal.string.raw':
-			return literal_string_raw$330(value);
-		case 'variable':
-		case 'pattern.declaration.variable':
-			if ((value.$modifiers ?? []).includes('byReference') && value.name !== undefined)
-				return pattern_declaration_variable$321(value);
-			if (
-				!(value.$modifiers ?? []).includes('byReference') &&
-				(value.$modifiers ?? []).includes('mutable') &&
-				value.name !== undefined
-			)
-				return pattern_declaration_variable$319(value);
-			return pattern_declaration_variable$322(value);
-		case 'construct':
-		case 'pattern.expression.call.construct':
-			if (value.fields !== undefined && value.type !== undefined && value.arguments === undefined)
-				return pattern_expression_call_construct$316(value);
-			if (value.arguments !== undefined && value.type !== undefined && value.fields === undefined)
-				return pattern_expression_call_construct$315(value);
-			return unbuilt('pattern.or.patterns', value);
-		case 'macro':
-		case 'pattern.expression.call.macro':
-			return pattern_expression_call_macro$491(value);
-		case 'list':
-		case 'pattern.expression.collection.list':
-			return pattern_expression_collection_list$314(value);
-		case 'tuple':
-		case 'pattern.expression.collection.tuple':
-			return pattern_expression_collection_tuple$313(value);
-		case 'instantiation':
-		case 'pattern.expression.instantiation':
-			return pattern_expression_instantiation$312(value);
-		case 'parenthesized':
-		case 'pattern.expression.parenthesized':
-			return pattern_expression_parenthesized$439(value);
-		case 'exclusive':
-		case 'pattern.expression.range.exclusive':
-			if (value.start !== undefined && value.end === undefined) return pattern_expression_range_exclusive$424(value);
-			if (value.end !== undefined && value.start === undefined) return pattern_expression_range_exclusive$422(value);
-			return pattern_expression_range_exclusive$423(value);
-		case 'inclusive':
-		case 'pattern.expression.range.inclusive':
-			if (value.end !== undefined && value.start === undefined) return pattern_expression_range_inclusive$422(value);
-			return pattern_expression_range_inclusive$423(value);
-		case 'legacy':
-		case 'pattern.expression.range.inclusive.legacy':
-			return pattern_expression_range_inclusive_legacy$423(value);
-		case 'reference':
-		case 'pattern.expression.reference':
-			return pattern_expression_reference$323(value);
-		case 'const':
-		case 'pattern.statement.block.const':
-			return pattern_statement_block_const$488(value);
-		default:
-			return unbuilt('pattern.or.patterns', value);
 	}
 };
 type pattern_statement_block_const$488_statements$Item =
@@ -106220,6 +106222,9 @@ type statement_loop_for_each$296_target$Item =
 	| BuildInput<RustMap, 'pattern.declaration.variable'>
 	| TailInput<RustMap, 'pattern.declaration.variable', 'variable'>
 	| RustMap['nodes']['pattern.declaration.variable']
+	| BuildInput<RustMap, 'pattern.expression.binary.logical.or'>
+	| TailInput<RustMap, 'pattern.expression.binary.logical.or', 'or'>
+	| RustMap['nodes']['pattern.expression.binary.logical.or']
 	| BuildInput<RustMap, 'pattern.expression.call.construct'>
 	| TailInput<RustMap, 'pattern.expression.call.construct', 'construct'>
 	| RustMap['nodes']['pattern.expression.call.construct']
@@ -106250,9 +106255,6 @@ type statement_loop_for_each$296_target$Item =
 	| BuildInput<RustMap, 'pattern.expression.reference'>
 	| TailInput<RustMap, 'pattern.expression.reference', 'reference'>
 	| RustMap['nodes']['pattern.expression.reference']
-	| BuildInput<RustMap, 'pattern.or'>
-	| TailInput<RustMap, 'pattern.or', 'or'>
-	| RustMap['nodes']['pattern.or']
 	| BuildInput<RustMap, 'pattern.statement.block.const'>
 	| TailInput<RustMap, 'pattern.statement.block.const', 'const'>
 	| RustMap['nodes']['pattern.statement.block.const'];
@@ -106387,6 +106389,9 @@ const statement_loop_for_each$296_target = (value: statement_loop_for_each$296_t
 			)
 				return pattern_declaration_variable$319(value);
 			return pattern_declaration_variable$322(value);
+		case 'or':
+		case 'pattern.expression.binary.logical.or':
+			return pattern_expression_binary_logical_or$440(value);
 		case 'construct':
 		case 'pattern.expression.call.construct':
 			if (value.fields !== undefined && value.type !== undefined && value.arguments === undefined)
@@ -106424,9 +106429,6 @@ const statement_loop_for_each$296_target = (value: statement_loop_for_each$296_t
 		case 'reference':
 		case 'pattern.expression.reference':
 			return pattern_expression_reference$323(value);
-		case 'or':
-		case 'pattern.or':
-			return pattern_or$440(value);
 		case 'const':
 		case 'pattern.statement.block.const':
 			return pattern_statement_block_const$488(value);
@@ -114869,6 +114871,20 @@ const pattern_element_struct_field$418 = (
 		byReference: (input.$modifiers ?? []).includes('byReference')
 	});
 };
+const pattern_expression_binary_logical_or$440 = (
+	input: PathInput<RustMap, 'pattern.expression.binary.logical.or', 'or'>
+): ReturnType<typeof b.orPatternList> => {
+	const unroutedSlot = unroutedIn(input, ['patterns']);
+	if (unroutedSlot !== undefined) return unrouted('pattern.expression.binary.logical.or', unroutedSlot);
+	return b.orPatternList(
+		b.orPatternElements(
+			...nonEmpty(
+				'pattern.expression.binary.logical.or.patterns',
+				(input.patterns ?? []).map(pattern_expression_binary_logical_or$440_patterns$item)
+			)
+		)
+	);
+};
 const pattern_expression_call_construct$315 = (
 	input: PathInput<RustMap, 'pattern.expression.call.construct', 'construct'>
 ): ReturnType<typeof b.tupleStructPattern> => {
@@ -115085,13 +115101,6 @@ const pattern_expression_reference$323 = (
 		pattern: pattern_expression_reference$323_pattern(input.pattern),
 		exclusive: (input.$modifiers ?? []).includes('exclusive')
 	});
-};
-const pattern_or$440 = (input: PathInput<RustMap, 'pattern.or', 'or'>): ReturnType<typeof b.orPatternList> => {
-	const unroutedSlot = unroutedIn(input, ['patterns']);
-	if (unroutedSlot !== undefined) return unrouted('pattern.or', unroutedSlot);
-	return b.orPatternList(
-		b.orPatternElements(...nonEmpty('pattern.or.patterns', (input.patterns ?? []).map(pattern_or$440_patterns$item)))
-	);
 };
 const pattern_statement_block_const$488 = (
 	input: PathInput<RustMap, 'pattern.statement.block.const', 'const'>
@@ -116814,6 +116823,9 @@ const pattern_element_struct_field = (input: PathInput<RustMap, 'pattern.element
 	if (input.member !== undefined && input.pattern === undefined) return pattern_element_struct_field$417(input);
 	return pattern_element_struct_field$418(input);
 };
+const pattern_expression_binary_logical_or = (input: PathInput<RustMap, 'pattern.expression.binary.logical.or'>) => {
+	return pattern_expression_binary_logical_or$440(input);
+};
 const pattern_expression_call_construct = (input: PathInput<RustMap, 'pattern.expression.call.construct'>) => {
 	if (input.fields !== undefined && input.type !== undefined && input.arguments === undefined)
 		return pattern_expression_call_construct$316(input);
@@ -116858,9 +116870,6 @@ const pattern_expression_range_inclusive_legacy = (
 };
 const pattern_expression_reference = (input: PathInput<RustMap, 'pattern.expression.reference'>) => {
 	return pattern_expression_reference$323(input);
-};
-const pattern_or = (input: PathInput<RustMap, 'pattern.or'>) => {
-	return pattern_or$440(input);
 };
 const pattern_statement_block_const = (input: PathInput<RustMap, 'pattern.statement.block.const'>) => {
 	return pattern_statement_block_const$488(input);
@@ -117173,6 +117182,7 @@ export const portableBuild = {
 		declaration: { variable: pattern_declaration_variable },
 		element: { struct: { base: pattern_element_struct_base, field: pattern_element_struct_field } },
 		expression: {
+			binary: { logical: { or: pattern_expression_binary_logical_or } },
 			call: { construct: pattern_expression_call_construct, macro: pattern_expression_call_macro },
 			collection: { list: pattern_expression_collection_list, tuple: pattern_expression_collection_tuple },
 			instantiation: pattern_expression_instantiation,
@@ -117185,7 +117195,6 @@ export const portableBuild = {
 			}),
 			reference: pattern_expression_reference
 		},
-		or: pattern_or,
 		statement: { block: { const: pattern_statement_block_const } },
 		wildcard: pattern_wildcard
 	},

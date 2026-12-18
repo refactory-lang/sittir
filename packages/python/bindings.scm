@@ -286,7 +286,7 @@
 (list_splat_pattern target: (_) @pattern)
 (dictionary_splat_pattern) @pattern.element.splat.dictionary
 (dictionary_splat_pattern target: (_) @pattern)
-(union_pattern) @pattern.or
+(union_pattern) @pattern.expression.binary.logical.or
 (union_pattern simple_pattern: (_) @patterns)
 (dict_pattern) @pattern.expression.collection.dict
 (key_value_pattern) @pattern.element.pair

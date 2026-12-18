@@ -43,7 +43,7 @@ const rows: ReadonlyArray<readonly [row: string, source: string, path: string, r
 		[]
 	],
 	['C16', 'try:\n    pass\nexcept* E:\n    pass\n', 'clause.catch', { type: 'E', $modifiers: ['group'] }, ['$flags']],
-	['Y14', 'match x:\n    case A | B | C:\n        pass\n', 'pattern.or', { patterns: [expect.objectContaining({ name: 'A' }), expect.objectContaining({ name: 'B' }), expect.objectContaining({ name: 'C' })] }, ['left', 'right']],
+	['Y14', 'match x:\n    case A | B | C:\n        pass\n', 'pattern.expression.binary.logical.or', { patterns: [expect.objectContaining({ name: 'A' }), expect.objectContaining({ name: 'B' }), expect.objectContaining({ name: 'C' })] }, ['left', 'right']],
 	['Y31', 'x: int | None\n', 'type.union', { types: ['int', { $path: 'literal.null' }] }, ['left', 'right']],
 	['Y31', 'x: None | list[str]\n', 'type.union', { types: [{ $path: 'literal.null' }, { $path: 'type.expression.instantiation', type: 'list', typeArguments: ['str'] }] }, ['left', 'right']],
 	['Y31', 'x: int | list[str] | None\n', 'type.union', { types: ['int', { $path: 'type.expression.instantiation', type: 'list', typeArguments: ['str'] }, { $path: 'literal.null' }] }, ['left', 'right']],

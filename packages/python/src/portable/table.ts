@@ -16287,6 +16287,56 @@ export const build: PortableBuildTable = {
 			],
 			modifiers: ['negative']
 		},
+		'pattern.expression.binary.logical.or': {
+			root: true,
+			arms: [
+				{
+					kind: 191,
+					builder: 'unionPattern',
+					slots: [
+						{
+							name: 'patterns',
+							steps: [
+								{
+									key: 'patterns'
+								}
+							],
+							multiple: true,
+							nonEmpty: true,
+							list: true,
+							seats: [
+								{
+									at: [191, 'patterns'],
+									kinds: [
+										68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 187, 191, 192, 195, 196,
+										251, 252, 259, 260, 284, 285, 290, 293, 294, 295, 296, 297, 298
+									],
+									tokens: {
+										_: 290
+									},
+									many: true
+								}
+							],
+							takers: {
+								integer: 'literal.number.integer',
+								float: 'literal.number.float',
+								bigint: 'literal.number.integer.big',
+								true: 'literal.boolean.true',
+								false: 'literal.boolean.false'
+							}
+						}
+					],
+					presets: [],
+					modifiers: {},
+					when: [
+						{
+							absent: [],
+							required: ['patterns']
+						}
+					]
+				}
+			]
+		},
 		'pattern.expression.call.construct': {
 			root: true,
 			arms: [
@@ -16939,56 +16989,6 @@ export const build: PortableBuildTable = {
 				}
 			],
 			modifiers: ['trailingComma']
-		},
-		'pattern.or': {
-			root: true,
-			arms: [
-				{
-					kind: 191,
-					builder: 'unionPattern',
-					slots: [
-						{
-							name: 'patterns',
-							steps: [
-								{
-									key: 'patterns'
-								}
-							],
-							multiple: true,
-							nonEmpty: true,
-							list: true,
-							seats: [
-								{
-									at: [191, 'patterns'],
-									kinds: [
-										68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 187, 191, 192, 195, 196,
-										251, 252, 259, 260, 284, 285, 290, 293, 294, 295, 296, 297, 298
-									],
-									tokens: {
-										_: 290
-									},
-									many: true
-								}
-							],
-							takers: {
-								integer: 'literal.number.integer',
-								float: 'literal.number.float',
-								bigint: 'literal.number.integer.big',
-								true: 'literal.boolean.true',
-								false: 'literal.boolean.false'
-							}
-						}
-					],
-					presets: [],
-					modifiers: {},
-					when: [
-						{
-							absent: [],
-							required: ['patterns']
-						}
-					]
-				}
-			]
 		},
 		'pattern.wildcard': {
 			root: true,

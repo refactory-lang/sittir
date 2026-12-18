@@ -5177,10 +5177,18 @@ declare module './pattern.ts' {
 						| V.Pattern.Expression.Binary.Arithmetic.Add<G>
 						| V.Pattern.Expression.Binary.Arithmetic.Subtract<G>;
 				}
+				namespace Logical {
+					interface Or<
+						G extends GrammarMap,
+						K extends gate.Under<'pattern.expression.binary.logical.or'> = 'pattern.expression.binary.logical.or'
+					> extends matchExpressions.Pattern.Expression.Binary.Logical.Or<G, K> {}
+					type Any<G extends GrammarMap> = V.Pattern.Expression.Binary.Logical.Or<G>;
+				}
 				type Any<G extends GrammarMap> =
 					| V.Pattern.Expression.Binary.Arithmetic<G>
 					| V.Pattern.Expression.Binary.Arithmetic.Add<G>
-					| V.Pattern.Expression.Binary.Arithmetic.Subtract<G>;
+					| V.Pattern.Expression.Binary.Arithmetic.Subtract<G>
+					| V.Pattern.Expression.Binary.Logical.Or<G>;
 			}
 			namespace Call {
 				interface Construct<
@@ -5273,6 +5281,7 @@ declare module './pattern.ts' {
 				| V.Pattern.Expression.Binary.Arithmetic<G>
 				| V.Pattern.Expression.Binary.Arithmetic.Add<G>
 				| V.Pattern.Expression.Binary.Arithmetic.Subtract<G>
+				| V.Pattern.Expression.Binary.Logical.Or<G>
 				| V.Pattern.Expression.Call.Construct<G>
 				| V.Pattern.Expression.Call.Macro<G>
 				| V.Pattern.Expression.Collection.List<G>
@@ -5288,8 +5297,7 @@ declare module './pattern.ts' {
 				| V.Pattern.Expression.Range.Inclusive.Legacy<G>
 				| V.Pattern.Expression.Reference<G>;
 		}
-		interface Or<G extends GrammarMap, K extends gate.Under<'pattern.or'> = 'pattern.or'> extends matchExpressions
-			.Pattern.Or<G, K> {}
+		type Or<G extends GrammarMap> = gate.In<G, features.MatchExpressions, V.Pattern.Expression.Binary.Logical.Or<G>>;
 		namespace Statement {
 			namespace Block {
 				interface Const<
@@ -5315,6 +5323,7 @@ declare module './pattern.ts' {
 			| V.Pattern.Expression.Binary.Arithmetic<G>
 			| V.Pattern.Expression.Binary.Arithmetic.Add<G>
 			| V.Pattern.Expression.Binary.Arithmetic.Subtract<G>
+			| V.Pattern.Expression.Binary.Logical.Or<G>
 			| V.Pattern.Expression.Call.Construct<G>
 			| V.Pattern.Expression.Call.Macro<G>
 			| V.Pattern.Expression.Collection.List<G>
@@ -7697,6 +7706,11 @@ declare module './map.ts' {
 			features.ComplexNumbers,
 			V.Pattern.Expression.Binary.Arithmetic.Subtract<G>
 		>;
+		readonly 'pattern.expression.binary.logical.or': gate.In<
+			G,
+			features.MatchExpressions,
+			V.Pattern.Expression.Binary.Logical.Or<G>
+		>;
 		readonly 'pattern.expression.call.construct': gate.In<
 			G,
 			features.StructPatterns,
@@ -7759,7 +7773,6 @@ declare module './map.ts' {
 			V.Pattern.Expression.Range.Inclusive.Legacy<G>
 		>;
 		readonly 'pattern.expression.reference': gate.In<G, features.References, V.Pattern.Expression.Reference<G>>;
-		readonly 'pattern.or': gate.In<G, features.MatchExpressions, V.Pattern.Or<G>>;
 		readonly 'pattern.statement.block.const': gate.In<
 			G,
 			features.CompileTimeEvaluation,

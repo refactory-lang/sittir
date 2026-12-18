@@ -35,7 +35,7 @@ const rows: ReadonlyArray<readonly [row: string, source: string, path: string, r
 	['X2', 'fn f() {\n    let m!() = x;\n}\n', 'pattern.expression.call.macro', { callee: 'm', arguments: { $path: 'element.macro.token_tree.delimited.paren' } }, ['function', 'macro']],
 	['X3', 'fn f() {\n    match x {\n        const {\n            N\n        } => {}\n    }\n}\n', 'pattern.statement.block.const', { trailingExpression: 'N' }, []],
 	['Y1', 'fn f() {\n    match x {\n        Some(m!()) | 1 => {}\n    }\n}\n', 'pattern.expression.call.construct', { type: 'Some', arguments: [{ $path: 'pattern.expression.call.macro', callee: 'm' }] }, []],
-	['Y14', 'fn f() {\n    match x {\n        A | B | C => {}\n    }\n}\n', 'pattern.or', { patterns: ['A', 'B', 'C'] }, ['left', 'right']],
+	['Y14', 'fn f() {\n    match x {\n        A | B | C => {}\n    }\n}\n', 'pattern.expression.binary.logical.or', { patterns: ['A', 'B', 'C'] }, ['left', 'right']],
 	['Y16', 'type A = Box<dyn B + Send>;\n', 'type.dynamic', { bounds: ['B', 'Send'] }, ['trait', 'left', 'right']],
 	['Y16', 'type A = B + Send;\n', 'type.dynamic.bare', { bounds: ['B', 'Send'] }, ['left', 'right']],
 	['Y16', 'fn f() -> impl A + B {}\n', 'type.abstract', { bounds: ['A', 'B'] }, ['trait', 'typeParameters']],
@@ -68,7 +68,7 @@ const rows: ReadonlyArray<readonly [row: string, source: string, path: string, r
 	['Y23', 'fn f() {\n    let (a,) = t;\n}\n', 'pattern.expression.collection.tuple', { elements: ['a'] }, []],
 	['Y23', 'fn f() {\n    let (..) = t;\n}\n', 'pattern.expression.collection.tuple', { elements: ['..'] }, []],
 	['Y23', 'fn f() {\n    let () = t;\n}\n', 'pattern.expression.collection.tuple', { elements: [] }, []],
-	['Y23', 'fn f(x: &u8) {\n    match x {\n        &(1 | 2) => {}\n        _ => {}\n    }\n}\n', 'pattern.expression.reference', { pattern: { $path: 'pattern.expression.parenthesized', pattern: { $path: 'pattern.or' } } }, []],
+	['Y23', 'fn f(x: &u8) {\n    match x {\n        &(1 | 2) => {}\n        _ => {}\n    }\n}\n', 'pattern.expression.reference', { pattern: { $path: 'pattern.expression.parenthesized', pattern: { $path: 'pattern.expression.binary.logical.or' } } }, []],
 	['Y19', 'impl Send for X {}\n', 'declaration.extension', { implements: 'Send', type: 'X', members: [] }, ['trait']],
 	['Y7', '#[derive(Debug)]\nstruct S;\n', 'attribute', { path: 'derive', tokens: { tokens: ['Debug'] } }, ['input', 'value']],
 	['Y7', '#![inner]\n', 'attribute', { $modifiers: ['inner'], path: 'inner' }, ['input', 'tokens', 'value']],
@@ -134,8 +134,8 @@ const refused: ReadonlyArray<readonly [row: string, source: string]> = [
 ];
 
 const normalized: ReadonlyArray<readonly [row: string, source: string, path: string, read: Record<string, unknown>, built: string]> = [
-	['Y2', 'fn f() {\n    let (| x | x, 1) = t;\n}\n', 'pattern.expression.collection.tuple', { elements: [{ $path: 'pattern.or', patterns: ['x', 'x'] }, { $path: 'literal.number.integer', $value: 1 }] }, 'fn f() {\n    let (x | x, 1) = t;\n}\n'],
-	['Y14', 'fn f() {\n    match x {\n        | A | B => {}\n    }\n}\n', 'pattern.or', { patterns: ['A', 'B'] }, 'fn f() {\n    match x {\n        A | B => {}\n    }\n}\n'],
+	['Y2', 'fn f() {\n    let (| x | x, 1) = t;\n}\n', 'pattern.expression.collection.tuple', { elements: [{ $path: 'pattern.expression.binary.logical.or', patterns: ['x', 'x'] }, { $path: 'literal.number.integer', $value: 1 }] }, 'fn f() {\n    let (x | x, 1) = t;\n}\n'],
+	['Y14', 'fn f() {\n    match x {\n        | A | B => {}\n    }\n}\n', 'pattern.expression.binary.logical.or', { patterns: ['A', 'B'] }, 'fn f() {\n    match x {\n        A | B => {}\n    }\n}\n'],
 	['Y14', 'fn f() {\n    match x {\n        | A => {}\n    }\n}\n', 'clause.case.match', { pattern: 'A' }, 'fn f() {\n    match x {\n        A => {}\n    }\n}\n']
 ];
 
@@ -170,7 +170,7 @@ describe.each(Object.entries(engines))('rust reads take the compiler names, and 
 
 	it('Y14: a built or-pattern writes its cases without a leading bar', async () => {
 		const { build } = await runtime;
-		expect(String(engine.render(build({ $path: 'pattern.or', patterns: ['A', 'B'] } as never) as never))).toBe('A | B');
+		expect(String(engine.render(build({ $path: 'pattern.expression.binary.logical.or', patterns: ['A', 'B'] } as never) as never))).toBe('A | B');
 	});
 
 	it.each(normalized)('%s: %j reads %s, and builds the preferred form', async (_row, source, path, read, built) => {

@@ -704,8 +704,8 @@ describe.each(STORAGES)('python: a negative number in an or-pattern, in %s stora
 		using engine = await createEngine(await languageByName('python'), { api: 'strict', nodeStorage });
 		const runtime = await portableRuntime(engine);
 		const generated = scopeBuilders(engine, (await generatedBuild('python')) as object);
-		const structure = [...structuresIn(runtime.read(engine.parse(`match x:\n    case ${pattern}:\n        pass\n`)))].find((candidate) => candidate.$path === 'pattern.or')!;
-		for (const built of [runtime.build(structure), (functionAt(generated, 'pattern.or') as PathFunction)(structure)]) {
+		const structure = [...structuresIn(runtime.read(engine.parse(`match x:\n    case ${pattern}:\n        pass\n`)))].find((candidate) => candidate.$path === 'pattern.expression.binary.logical.or')!;
+		for (const built of [runtime.build(structure), (functionAt(generated, 'pattern.expression.binary.logical.or') as PathFunction)(structure)]) {
 			expect(engine.render(built as never).toString()).toBe(rendered);
 			expect(runtime.read(built as never)).toEqual(structure);
 		}

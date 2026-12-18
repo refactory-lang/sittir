@@ -60240,6 +60240,69 @@ export const build: PortableBuildTable = {
 			],
 			modifiers: ['byReference', 'mutable']
 		},
+		'pattern.expression.binary.logical.or': {
+			root: true,
+			arms: [
+				{
+					kind: 440,
+					builder: 'orPatternList',
+					slots: [
+						{
+							name: 'patterns',
+							steps: [
+								{
+									key: 'elements',
+									stored: '_elements',
+									builder: 'orPatternElements'
+								},
+								{
+									key: 'items'
+								}
+							],
+							multiple: false,
+							nonEmpty: true,
+							list: true,
+							seats: [
+								{
+									at: [354, 'items'],
+									kinds: [
+										1, 118, 119, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 260, 312, 313, 314, 315, 316,
+										318, 319, 320, 321, 322, 323, 326, 327, 328, 329, 330, 331, 333, 355, 372, 422, 423, 424, 438, 439,
+										488, 491
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										'..': 318,
+										_: 438
+									},
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									many: true
+								}
+							],
+							takers: {
+								integer: 'literal.number.integer',
+								float: 'literal.number.float',
+								true: 'literal.boolean.true',
+								false: 'literal.boolean.false'
+							}
+						}
+					],
+					presets: [],
+					modifiers: {},
+					when: [
+						{
+							absent: [],
+							required: ['patterns']
+						}
+					],
+					options: ['leadingVert']
+				}
+			]
+		},
 		'pattern.expression.call.construct': {
 			root: true,
 			arms: [
@@ -61410,69 +61473,6 @@ export const build: PortableBuildTable = {
 				}
 			],
 			modifiers: ['exclusive']
-		},
-		'pattern.or': {
-			root: true,
-			arms: [
-				{
-					kind: 440,
-					builder: 'orPatternList',
-					slots: [
-						{
-							name: 'patterns',
-							steps: [
-								{
-									key: 'elements',
-									stored: '_elements',
-									builder: 'orPatternElements'
-								},
-								{
-									key: 'items'
-								}
-							],
-							multiple: false,
-							nonEmpty: true,
-							list: true,
-							seats: [
-								{
-									at: [354, 'items'],
-									kinds: [
-										1, 118, 119, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 260, 312, 313, 314, 315, 316,
-										318, 319, 320, 321, 322, 323, 326, 327, 328, 329, 330, 331, 333, 355, 372, 422, 423, 424, 438, 439,
-										488, 491
-									],
-									leaf: 'identifier',
-									texts: [1],
-									tokens: {
-										'..': 318,
-										_: 438
-									},
-									pattern: {
-										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									},
-									many: true
-								}
-							],
-							takers: {
-								integer: 'literal.number.integer',
-								float: 'literal.number.float',
-								true: 'literal.boolean.true',
-								false: 'literal.boolean.false'
-							}
-						}
-					],
-					presets: [],
-					modifiers: {},
-					when: [
-						{
-							absent: [],
-							required: ['patterns']
-						}
-					],
-					options: ['leadingVert']
-				}
-			]
 		},
 		'pattern.statement.block.const': {
 			root: true,

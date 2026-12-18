@@ -1360,6 +1360,9 @@ type clause_case_match$161_pattern$Item =
 	| BuildInput<PythonMap, 'pattern.expression.binary.arithmetic.subtract'>
 	| TailInput<PythonMap, 'pattern.expression.binary.arithmetic.subtract', 'subtract'>
 	| PythonMap['nodes']['pattern.expression.binary.arithmetic.subtract']
+	| BuildInput<PythonMap, 'pattern.expression.binary.logical.or'>
+	| TailInput<PythonMap, 'pattern.expression.binary.logical.or', 'or'>
+	| PythonMap['nodes']['pattern.expression.binary.logical.or']
 	| BuildInput<PythonMap, 'pattern.expression.call.construct'>
 	| TailInput<PythonMap, 'pattern.expression.call.construct', 'construct'>
 	| PythonMap['nodes']['pattern.expression.call.construct']
@@ -1374,10 +1377,7 @@ type clause_case_match$161_pattern$Item =
 	| PythonMap['nodes']['pattern.expression.collection.tuple']
 	| BuildInput<PythonMap, 'pattern.expression.collection.tuple.bare'>
 	| TailInput<PythonMap, 'pattern.expression.collection.tuple.bare', 'bare'>
-	| PythonMap['narrowings']['clause.case.match']['pattern']['pattern.expression.collection.tuple.bare']
-	| BuildInput<PythonMap, 'pattern.or'>
-	| TailInput<PythonMap, 'pattern.or', 'or'>
-	| PythonMap['nodes']['pattern.or'];
+	| PythonMap['narrowings']['clause.case.match']['pattern']['pattern.expression.collection.tuple.bare'];
 const clause_case_match$161_pattern = (value: clause_case_match$161_pattern$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -1541,6 +1541,9 @@ const clause_case_match$161_pattern = (value: clause_case_match$161_pattern$Item
 		case 'subtract':
 		case 'pattern.expression.binary.arithmetic.subtract':
 			return b.casePattern(b.simplePattern(pattern_expression_binary_arithmetic_subtract$196(value)));
+		case 'or':
+		case 'pattern.expression.binary.logical.or':
+			return b.casePattern(b.simplePattern(pattern_expression_binary_logical_or$191(value)));
 		case 'construct':
 		case 'pattern.expression.call.construct':
 			return unbuilt('clause.case.match.pattern', value);
@@ -1556,9 +1559,6 @@ const clause_case_match$161_pattern = (value: clause_case_match$161_pattern$Item
 		case 'bare':
 		case 'pattern.expression.collection.tuple.bare':
 			return pattern_expression_collection_tuple_bare$281(value);
-		case 'or':
-		case 'pattern.or':
-			return b.casePattern(b.simplePattern(pattern_or$191(value)));
 		default:
 			return unbuilt('clause.case.match.pattern', value);
 	}
@@ -63742,6 +63742,9 @@ type pattern_declaration_variable$190_pattern$Item =
 	| BuildInput<PythonMap, 'pattern.expression.binary.arithmetic.subtract'>
 	| TailInput<PythonMap, 'pattern.expression.binary.arithmetic.subtract', 'subtract'>
 	| PythonMap['nodes']['pattern.expression.binary.arithmetic.subtract']
+	| BuildInput<PythonMap, 'pattern.expression.binary.logical.or'>
+	| TailInput<PythonMap, 'pattern.expression.binary.logical.or', 'or'>
+	| PythonMap['nodes']['pattern.expression.binary.logical.or']
 	| BuildInput<PythonMap, 'pattern.expression.call.construct'>
 	| TailInput<PythonMap, 'pattern.expression.call.construct', 'construct'>
 	| PythonMap['nodes']['pattern.expression.call.construct']
@@ -63753,10 +63756,7 @@ type pattern_declaration_variable$190_pattern$Item =
 	| PythonMap['nodes']['pattern.expression.collection.map']
 	| BuildInput<PythonMap, 'pattern.expression.collection.tuple'>
 	| TailInput<PythonMap, 'pattern.expression.collection.tuple', 'tuple'>
-	| PythonMap['nodes']['pattern.expression.collection.tuple']
-	| BuildInput<PythonMap, 'pattern.or'>
-	| TailInput<PythonMap, 'pattern.or', 'or'>
-	| PythonMap['nodes']['pattern.or'];
+	| PythonMap['nodes']['pattern.expression.collection.tuple'];
 const pattern_declaration_variable$190_pattern = (value: pattern_declaration_variable$190_pattern$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -63919,6 +63919,9 @@ const pattern_declaration_variable$190_pattern = (value: pattern_declaration_var
 		case 'subtract':
 		case 'pattern.expression.binary.arithmetic.subtract':
 			return b.casePattern(b.simplePattern(pattern_expression_binary_arithmetic_subtract$196(value)));
+		case 'or':
+		case 'pattern.expression.binary.logical.or':
+			return b.casePattern(b.simplePattern(pattern_expression_binary_logical_or$191(value)));
 		case 'construct':
 		case 'pattern.expression.call.construct':
 			return unbuilt('pattern.declaration.variable.pattern', value);
@@ -63931,9 +63934,6 @@ const pattern_declaration_variable$190_pattern = (value: pattern_declaration_var
 		case 'tuple':
 		case 'pattern.expression.collection.tuple':
 			return b.casePattern(b.simplePattern(pattern_expression_collection_tuple$284(value)));
-		case 'or':
-		case 'pattern.or':
-			return b.casePattern(b.simplePattern(pattern_or$191(value)));
 		default:
 			return unbuilt('pattern.declaration.variable.pattern', value);
 	}
@@ -64058,6 +64058,9 @@ type pattern_element_pair$193_key$Item =
 	| BuildInput<PythonMap, 'pattern.expression.binary.arithmetic.subtract'>
 	| TailInput<PythonMap, 'pattern.expression.binary.arithmetic.subtract', 'subtract'>
 	| PythonMap['nodes']['pattern.expression.binary.arithmetic.subtract']
+	| BuildInput<PythonMap, 'pattern.expression.binary.logical.or'>
+	| TailInput<PythonMap, 'pattern.expression.binary.logical.or', 'or'>
+	| PythonMap['nodes']['pattern.expression.binary.logical.or']
 	| BuildInput<PythonMap, 'pattern.expression.call.construct'>
 	| TailInput<PythonMap, 'pattern.expression.call.construct', 'construct'>
 	| PythonMap['nodes']['pattern.expression.call.construct']
@@ -64069,10 +64072,7 @@ type pattern_element_pair$193_key$Item =
 	| PythonMap['nodes']['pattern.expression.collection.map']
 	| BuildInput<PythonMap, 'pattern.expression.collection.tuple'>
 	| TailInput<PythonMap, 'pattern.expression.collection.tuple', 'tuple'>
-	| PythonMap['nodes']['pattern.expression.collection.tuple']
-	| BuildInput<PythonMap, 'pattern.or'>
-	| TailInput<PythonMap, 'pattern.or', 'or'>
-	| PythonMap['nodes']['pattern.or'];
+	| PythonMap['nodes']['pattern.expression.collection.tuple'];
 const pattern_element_pair$193_key = (value: pattern_element_pair$193_key$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -64220,6 +64220,9 @@ const pattern_element_pair$193_key = (value: pattern_element_pair$193_key$Item) 
 		case 'subtract':
 		case 'pattern.expression.binary.arithmetic.subtract':
 			return pattern_expression_binary_arithmetic_subtract$196(value);
+		case 'or':
+		case 'pattern.expression.binary.logical.or':
+			return pattern_expression_binary_logical_or$191(value);
 		case 'construct':
 		case 'pattern.expression.call.construct':
 			return unbuilt('pattern.element.pair.key', value);
@@ -64232,9 +64235,6 @@ const pattern_element_pair$193_key = (value: pattern_element_pair$193_key$Item) 
 		case 'tuple':
 		case 'pattern.expression.collection.tuple':
 			return pattern_expression_collection_tuple$284(value);
-		case 'or':
-		case 'pattern.or':
-			return pattern_or$191(value);
 		default:
 			return unbuilt('pattern.element.pair.key', value);
 	}
@@ -64365,6 +64365,9 @@ type pattern_element_pair$193_value$Item =
 	| BuildInput<PythonMap, 'pattern.expression.binary.arithmetic.subtract'>
 	| TailInput<PythonMap, 'pattern.expression.binary.arithmetic.subtract', 'subtract'>
 	| PythonMap['nodes']['pattern.expression.binary.arithmetic.subtract']
+	| BuildInput<PythonMap, 'pattern.expression.binary.logical.or'>
+	| TailInput<PythonMap, 'pattern.expression.binary.logical.or', 'or'>
+	| PythonMap['nodes']['pattern.expression.binary.logical.or']
 	| BuildInput<PythonMap, 'pattern.expression.call.construct'>
 	| TailInput<PythonMap, 'pattern.expression.call.construct', 'construct'>
 	| PythonMap['nodes']['pattern.expression.call.construct']
@@ -64376,10 +64379,7 @@ type pattern_element_pair$193_value$Item =
 	| PythonMap['nodes']['pattern.expression.collection.map']
 	| BuildInput<PythonMap, 'pattern.expression.collection.tuple'>
 	| TailInput<PythonMap, 'pattern.expression.collection.tuple', 'tuple'>
-	| PythonMap['nodes']['pattern.expression.collection.tuple']
-	| BuildInput<PythonMap, 'pattern.or'>
-	| TailInput<PythonMap, 'pattern.or', 'or'>
-	| PythonMap['nodes']['pattern.or'];
+	| PythonMap['nodes']['pattern.expression.collection.tuple'];
 const pattern_element_pair$193_value = (value: pattern_element_pair$193_value$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -64542,6 +64542,9 @@ const pattern_element_pair$193_value = (value: pattern_element_pair$193_value$It
 		case 'subtract':
 		case 'pattern.expression.binary.arithmetic.subtract':
 			return b.casePattern(b.simplePattern(pattern_expression_binary_arithmetic_subtract$196(value)));
+		case 'or':
+		case 'pattern.expression.binary.logical.or':
+			return b.casePattern(b.simplePattern(pattern_expression_binary_logical_or$191(value)));
 		case 'construct':
 		case 'pattern.expression.call.construct':
 			return unbuilt('pattern.element.pair.value', value);
@@ -64554,9 +64557,6 @@ const pattern_element_pair$193_value = (value: pattern_element_pair$193_value$It
 		case 'tuple':
 		case 'pattern.expression.collection.tuple':
 			return b.casePattern(b.simplePattern(pattern_expression_collection_tuple$284(value)));
-		case 'or':
-		case 'pattern.or':
-			return b.casePattern(b.simplePattern(pattern_or$191(value)));
 		default:
 			return unbuilt('pattern.element.pair.value', value);
 	}
@@ -64851,6 +64851,9 @@ type pattern_element_struct_field$194_pattern$Item =
 	| BuildInput<PythonMap, 'pattern.expression.binary.arithmetic.subtract'>
 	| TailInput<PythonMap, 'pattern.expression.binary.arithmetic.subtract', 'subtract'>
 	| PythonMap['nodes']['pattern.expression.binary.arithmetic.subtract']
+	| BuildInput<PythonMap, 'pattern.expression.binary.logical.or'>
+	| TailInput<PythonMap, 'pattern.expression.binary.logical.or', 'or'>
+	| PythonMap['nodes']['pattern.expression.binary.logical.or']
 	| BuildInput<PythonMap, 'pattern.expression.call.construct'>
 	| TailInput<PythonMap, 'pattern.expression.call.construct', 'construct'>
 	| PythonMap['nodes']['pattern.expression.call.construct']
@@ -64862,10 +64865,7 @@ type pattern_element_struct_field$194_pattern$Item =
 	| PythonMap['nodes']['pattern.expression.collection.map']
 	| BuildInput<PythonMap, 'pattern.expression.collection.tuple'>
 	| TailInput<PythonMap, 'pattern.expression.collection.tuple', 'tuple'>
-	| PythonMap['nodes']['pattern.expression.collection.tuple']
-	| BuildInput<PythonMap, 'pattern.or'>
-	| TailInput<PythonMap, 'pattern.or', 'or'>
-	| PythonMap['nodes']['pattern.or'];
+	| PythonMap['nodes']['pattern.expression.collection.tuple'];
 const pattern_element_struct_field$194_pattern = (value: pattern_element_struct_field$194_pattern$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -65013,6 +65013,9 @@ const pattern_element_struct_field$194_pattern = (value: pattern_element_struct_
 		case 'subtract':
 		case 'pattern.expression.binary.arithmetic.subtract':
 			return pattern_expression_binary_arithmetic_subtract$196(value);
+		case 'or':
+		case 'pattern.expression.binary.logical.or':
+			return pattern_expression_binary_logical_or$191(value);
 		case 'construct':
 		case 'pattern.expression.call.construct':
 			return unbuilt('pattern.element.struct.field.pattern', value);
@@ -65025,9 +65028,6 @@ const pattern_element_struct_field$194_pattern = (value: pattern_element_struct_
 		case 'tuple':
 		case 'pattern.expression.collection.tuple':
 			return pattern_expression_collection_tuple$284(value);
-		case 'or':
-		case 'pattern.or':
-			return pattern_or$191(value);
 		default:
 			return unbuilt('pattern.element.struct.field.pattern', value);
 	}
@@ -65440,6 +65440,309 @@ const pattern_expression_binary_arithmetic_subtract$196_real = (
 			return unbuilt('pattern.expression.binary.arithmetic.subtract.real', value);
 	}
 };
+type pattern_expression_binary_logical_or$191_patterns$Item =
+	| '_'
+	| Text<PythonMap, 'literal.number.integer'>
+	| Text<PythonMap, 'literal.number.integer.imaginary'>
+	| Text<PythonMap, 'pattern.wildcard'>
+	| bigint
+	| false
+	| number
+	| true
+	| BuildInput<PythonMap, 'identifier.qualified'>
+	| TailInput<PythonMap, 'identifier.qualified', 'qualified'>
+	| PythonMap['nodes']['identifier.qualified']
+	| BuildInput<PythonMap, 'literal.boolean.false'>
+	| TailInput<PythonMap, 'literal.boolean.false', 'false'>
+	| PythonMap['nodes']['literal.boolean.false']
+	| BuildInput<PythonMap, 'literal.boolean.true'>
+	| TailInput<PythonMap, 'literal.boolean.true', 'true'>
+	| PythonMap['nodes']['literal.boolean.true']
+	| BuildInput<PythonMap, 'literal.null'>
+	| TailInput<PythonMap, 'literal.null', 'null'>
+	| PythonMap['nodes']['literal.null']
+	| BuildInput<PythonMap, 'literal.number.float'>
+	| TailInput<PythonMap, 'literal.number.float', 'float'>
+	| PythonMap['nodes']['literal.number.float']
+	| BuildInput<PythonMap, 'literal.number.float.leading_point'>
+	| TailInput<PythonMap, 'literal.number.float.leading_point', 'leading_point'>
+	| PythonMap['nodes']['literal.number.float.leading_point']
+	| BuildInput<PythonMap, 'literal.number.float.scientific'>
+	| TailInput<PythonMap, 'literal.number.float.scientific', 'scientific'>
+	| PythonMap['nodes']['literal.number.float.scientific']
+	| BuildInput<PythonMap, 'literal.number.integer'>
+	| TailInput<PythonMap, 'literal.number.integer', 'integer'>
+	| PythonMap['nodes']['literal.number.integer']
+	| BuildInput<PythonMap, 'literal.number.integer.big'>
+	| TailInput<PythonMap, 'literal.number.integer.big', 'big'>
+	| PythonMap['nodes']['literal.number.integer.big']
+	| BuildInput<PythonMap, 'literal.number.integer.big.binary'>
+	| TailInput<PythonMap, 'literal.number.integer.big.binary', 'big.binary'>
+	| PythonMap['nodes']['literal.number.integer.big.binary']
+	| BuildInput<PythonMap, 'literal.number.integer.big.hex'>
+	| TailInput<PythonMap, 'literal.number.integer.big.hex', 'big.hex'>
+	| PythonMap['nodes']['literal.number.integer.big.hex']
+	| BuildInput<PythonMap, 'literal.number.integer.big.octal'>
+	| TailInput<PythonMap, 'literal.number.integer.big.octal', 'big.octal'>
+	| PythonMap['nodes']['literal.number.integer.big.octal']
+	| BuildInput<PythonMap, 'literal.number.integer.binary'>
+	| TailInput<PythonMap, 'literal.number.integer.binary', 'integer.binary'>
+	| PythonMap['nodes']['literal.number.integer.binary']
+	| BuildInput<PythonMap, 'literal.number.integer.hex'>
+	| TailInput<PythonMap, 'literal.number.integer.hex', 'integer.hex'>
+	| PythonMap['nodes']['literal.number.integer.hex']
+	| BuildInput<PythonMap, 'literal.number.integer.imaginary'>
+	| TailInput<PythonMap, 'literal.number.integer.imaginary', 'imaginary'>
+	| PythonMap['nodes']['literal.number.integer.imaginary']
+	| BuildInput<PythonMap, 'literal.number.integer.octal'>
+	| TailInput<PythonMap, 'literal.number.integer.octal', 'integer.octal'>
+	| PythonMap['nodes']['literal.number.integer.octal']
+	| BuildInput<PythonMap, 'literal.number.negative'>
+	| TailInput<PythonMap, 'literal.number.negative', 'negative'>
+	| PythonMap['nodes']['literal.number.negative']
+	| BuildInput<PythonMap, 'literal.string'>
+	| TailInput<PythonMap, 'literal.string', 'string'>
+	| PythonMap['nodes']['literal.string']
+	| BuildInput<PythonMap, 'literal.string.bytes'>
+	| TailInput<PythonMap, 'literal.string.bytes', 'bytes'>
+	| PythonMap['nodes']['literal.string.bytes']
+	| BuildInput<PythonMap, 'literal.string.bytes.multiline'>
+	| TailInput<PythonMap, 'literal.string.bytes.multiline', 'bytes.multiline'>
+	| PythonMap['nodes']['literal.string.bytes.multiline']
+	| BuildInput<PythonMap, 'literal.string.bytes.raw'>
+	| TailInput<PythonMap, 'literal.string.bytes.raw', 'bytes.raw'>
+	| PythonMap['nodes']['literal.string.bytes.raw']
+	| BuildInput<PythonMap, 'literal.string.bytes.raw.multiline'>
+	| TailInput<PythonMap, 'literal.string.bytes.raw.multiline', 'bytes.raw.multiline'>
+	| PythonMap['nodes']['literal.string.bytes.raw.multiline']
+	| BuildInput<PythonMap, 'literal.string.concatenated'>
+	| TailInput<PythonMap, 'literal.string.concatenated', 'concatenated'>
+	| PythonMap['nodes']['literal.string.concatenated']
+	| BuildInput<PythonMap, 'literal.string.interpolated'>
+	| TailInput<PythonMap, 'literal.string.interpolated', 'interpolated'>
+	| PythonMap['nodes']['literal.string.interpolated']
+	| BuildInput<PythonMap, 'literal.string.interpolated.deferred'>
+	| TailInput<PythonMap, 'literal.string.interpolated.deferred', 'deferred'>
+	| PythonMap['nodes']['literal.string.interpolated.deferred']
+	| BuildInput<PythonMap, 'literal.string.interpolated.deferred.multiline'>
+	| TailInput<PythonMap, 'literal.string.interpolated.deferred.multiline', 'deferred.multiline'>
+	| PythonMap['nodes']['literal.string.interpolated.deferred.multiline']
+	| BuildInput<PythonMap, 'literal.string.interpolated.deferred.raw'>
+	| TailInput<PythonMap, 'literal.string.interpolated.deferred.raw', 'deferred.raw'>
+	| PythonMap['nodes']['literal.string.interpolated.deferred.raw']
+	| BuildInput<PythonMap, 'literal.string.interpolated.deferred.raw.multiline'>
+	| TailInput<PythonMap, 'literal.string.interpolated.deferred.raw.multiline', 'deferred.raw.multiline'>
+	| PythonMap['nodes']['literal.string.interpolated.deferred.raw.multiline']
+	| BuildInput<PythonMap, 'literal.string.interpolated.multiline'>
+	| TailInput<PythonMap, 'literal.string.interpolated.multiline', 'interpolated.multiline'>
+	| PythonMap['nodes']['literal.string.interpolated.multiline']
+	| BuildInput<PythonMap, 'literal.string.interpolated.raw'>
+	| TailInput<PythonMap, 'literal.string.interpolated.raw', 'interpolated.raw'>
+	| PythonMap['nodes']['literal.string.interpolated.raw']
+	| BuildInput<PythonMap, 'literal.string.interpolated.raw.multiline'>
+	| TailInput<PythonMap, 'literal.string.interpolated.raw.multiline', 'interpolated.raw.multiline'>
+	| PythonMap['nodes']['literal.string.interpolated.raw.multiline']
+	| BuildInput<PythonMap, 'literal.string.multiline'>
+	| TailInput<PythonMap, 'literal.string.multiline', 'string.multiline'>
+	| PythonMap['nodes']['literal.string.multiline']
+	| BuildInput<PythonMap, 'literal.string.raw'>
+	| TailInput<PythonMap, 'literal.string.raw', 'string.raw'>
+	| PythonMap['nodes']['literal.string.raw']
+	| BuildInput<PythonMap, 'literal.string.raw.multiline'>
+	| TailInput<PythonMap, 'literal.string.raw.multiline', 'string.raw.multiline'>
+	| PythonMap['nodes']['literal.string.raw.multiline']
+	| BuildInput<PythonMap, 'literal.string.unicode'>
+	| TailInput<PythonMap, 'literal.string.unicode', 'unicode'>
+	| PythonMap['nodes']['literal.string.unicode']
+	| BuildInput<PythonMap, 'pattern.expression.binary.arithmetic.add'>
+	| TailInput<PythonMap, 'pattern.expression.binary.arithmetic.add', 'add'>
+	| PythonMap['nodes']['pattern.expression.binary.arithmetic.add']
+	| BuildInput<PythonMap, 'pattern.expression.binary.arithmetic.subtract'>
+	| TailInput<PythonMap, 'pattern.expression.binary.arithmetic.subtract', 'subtract'>
+	| PythonMap['nodes']['pattern.expression.binary.arithmetic.subtract']
+	| BuildInput<PythonMap, 'pattern.expression.binary.logical.or'>
+	| TailInput<PythonMap, 'pattern.expression.binary.logical.or', 'or'>
+	| PythonMap['nodes']['pattern.expression.binary.logical.or']
+	| BuildInput<PythonMap, 'pattern.expression.call.construct'>
+	| TailInput<PythonMap, 'pattern.expression.call.construct', 'construct'>
+	| PythonMap['nodes']['pattern.expression.call.construct']
+	| BuildInput<PythonMap, 'pattern.expression.collection.list'>
+	| TailInput<PythonMap, 'pattern.expression.collection.list', 'list'>
+	| PythonMap['nodes']['pattern.expression.collection.list']
+	| BuildInput<PythonMap, 'pattern.expression.collection.map'>
+	| TailInput<PythonMap, 'pattern.expression.collection.map', 'map'>
+	| PythonMap['nodes']['pattern.expression.collection.map']
+	| BuildInput<PythonMap, 'pattern.expression.collection.tuple'>
+	| TailInput<PythonMap, 'pattern.expression.collection.tuple', 'tuple'>
+	| PythonMap['nodes']['pattern.expression.collection.tuple'];
+const pattern_expression_binary_logical_or$191_patterns = (
+	value: pattern_expression_binary_logical_or$191_patterns$Item
+) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case '_':
+				return 290;
+			default:
+				return untexted('pattern.expression.binary.logical.or.patterns', value);
+		}
+	}
+	if (typeof value === 'bigint') {
+		return literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value });
+	}
+	if (typeof value === 'number') {
+		if (Number.isSafeInteger(value)) {
+			return literal_number_integer$100({ $path: 'literal.number.integer', $value: value });
+		}
+		return literal_number_float$101({ $path: 'literal.number.float', $value: value });
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$68({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$69({ $path: 'literal.boolean.false', $value: value });
+	}
+	if (isNode(value)) {
+		if (
+			seated(
+				value,
+				[
+					68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 187, 191, 192, 195, 196, 251, 252,
+					259, 260, 284, 285, 290, 293, 294, 295, 296, 297, 298
+				]
+			)
+		)
+			return value;
+		return unseated('pattern.expression.binary.logical.or.patterns', value);
+	}
+	switch (value.$path) {
+		case 'qualified':
+		case 'identifier.qualified':
+			return identifier_qualified$187(value);
+		case 'false':
+		case 'literal.boolean.false':
+			return literal_boolean_false$69(value);
+		case 'true':
+		case 'literal.boolean.true':
+			return literal_boolean_true$68(value);
+		case 'null':
+		case 'literal.null':
+			return literal_null$70(value);
+		case 'float':
+		case 'literal.number.float':
+			return literal_number_float$101(value);
+		case 'leading_point':
+		case 'literal.number.float.leading_point':
+			return literal_number_float_leading_point$102(value);
+		case 'scientific':
+		case 'literal.number.float.scientific':
+			return literal_number_float_scientific$103(value);
+		case 'integer':
+		case 'literal.number.integer':
+			return literal_number_integer$100(value);
+		case 'big':
+		case 'literal.number.integer.big':
+			return literal_number_integer_big$98(value);
+		case 'big.binary':
+		case 'literal.number.integer.big.binary':
+			return literal_number_integer_big_binary$94(value);
+		case 'big.hex':
+		case 'literal.number.integer.big.hex':
+			return literal_number_integer_big_hex$90(value);
+		case 'big.octal':
+		case 'literal.number.integer.big.octal':
+			return literal_number_integer_big_octal$92(value);
+		case 'integer.binary':
+		case 'literal.number.integer.binary':
+			return literal_number_integer_binary$95(value);
+		case 'integer.hex':
+		case 'literal.number.integer.hex':
+			return literal_number_integer_hex$91(value);
+		case 'imaginary':
+		case 'literal.number.integer.imaginary':
+			return unbuilt('pattern.expression.binary.logical.or.patterns', value);
+		case 'integer.octal':
+		case 'literal.number.integer.octal':
+			return literal_number_integer_octal$93(value);
+		case 'negative':
+		case 'literal.number.negative':
+			return literal_number_negative$298$189(value);
+		case 'string':
+		case 'literal.string':
+			return literal_string$252(value);
+		case 'bytes':
+		case 'literal.string.bytes':
+			return literal_string_bytes$252(value);
+		case 'bytes.multiline':
+		case 'literal.string.bytes.multiline':
+			return unbuilt('pattern.expression.binary.logical.or.patterns', value);
+		case 'bytes.raw':
+		case 'literal.string.bytes.raw':
+			return unbuilt('pattern.expression.binary.logical.or.patterns', value);
+		case 'bytes.raw.multiline':
+		case 'literal.string.bytes.raw.multiline':
+			return unbuilt('pattern.expression.binary.logical.or.patterns', value);
+		case 'concatenated':
+		case 'literal.string.concatenated':
+			return literal_string_concatenated$251(value);
+		case 'interpolated':
+		case 'literal.string.interpolated':
+			return literal_string_interpolated$252(value);
+		case 'deferred':
+		case 'literal.string.interpolated.deferred':
+			return literal_string_interpolated_deferred$252(value);
+		case 'deferred.multiline':
+		case 'literal.string.interpolated.deferred.multiline':
+			return unbuilt('pattern.expression.binary.logical.or.patterns', value);
+		case 'deferred.raw':
+		case 'literal.string.interpolated.deferred.raw':
+			return literal_string_interpolated_deferred_raw$252(value);
+		case 'deferred.raw.multiline':
+		case 'literal.string.interpolated.deferred.raw.multiline':
+			return unbuilt('pattern.expression.binary.logical.or.patterns', value);
+		case 'interpolated.multiline':
+		case 'literal.string.interpolated.multiline':
+			return unbuilt('pattern.expression.binary.logical.or.patterns', value);
+		case 'interpolated.raw':
+		case 'literal.string.interpolated.raw':
+			return literal_string_interpolated_raw$252(value);
+		case 'interpolated.raw.multiline':
+		case 'literal.string.interpolated.raw.multiline':
+			return unbuilt('pattern.expression.binary.logical.or.patterns', value);
+		case 'string.multiline':
+		case 'literal.string.multiline':
+			return unbuilt('pattern.expression.binary.logical.or.patterns', value);
+		case 'string.raw':
+		case 'literal.string.raw':
+			return unbuilt('pattern.expression.binary.logical.or.patterns', value);
+		case 'string.raw.multiline':
+		case 'literal.string.raw.multiline':
+			return unbuilt('pattern.expression.binary.logical.or.patterns', value);
+		case 'unicode':
+		case 'literal.string.unicode':
+			return literal_string_unicode$252(value);
+		case 'add':
+		case 'pattern.expression.binary.arithmetic.add':
+			return pattern_expression_binary_arithmetic_add$196(value);
+		case 'subtract':
+		case 'pattern.expression.binary.arithmetic.subtract':
+			return pattern_expression_binary_arithmetic_subtract$196(value);
+		case 'or':
+		case 'pattern.expression.binary.logical.or':
+			return pattern_expression_binary_logical_or$191(value);
+		case 'construct':
+		case 'pattern.expression.call.construct':
+			return unbuilt('pattern.expression.binary.logical.or.patterns', value);
+		case 'list':
+		case 'pattern.expression.collection.list':
+			return pattern_expression_collection_list$285(value);
+		case 'map':
+		case 'pattern.expression.collection.map':
+			return pattern_expression_collection_map$192(value);
+		case 'tuple':
+		case 'pattern.expression.collection.tuple':
+			return pattern_expression_collection_tuple$284(value);
+		default:
+			return unbuilt('pattern.expression.binary.logical.or.patterns', value);
+	}
+};
 type pattern_expression_collection_list$202_elements$item$Item =
 	| '_'
 	| Text<PythonMap, 'identifier'>
@@ -65578,6 +65881,9 @@ type pattern_expression_collection_list$202_elements$item$Item =
 	| BuildInput<PythonMap, 'pattern.expression.binary.arithmetic.subtract'>
 	| TailInput<PythonMap, 'pattern.expression.binary.arithmetic.subtract', 'subtract'>
 	| PythonMap['nodes']['pattern.expression.binary.arithmetic.subtract']
+	| BuildInput<PythonMap, 'pattern.expression.binary.logical.or'>
+	| TailInput<PythonMap, 'pattern.expression.binary.logical.or', 'or'>
+	| PythonMap['nodes']['pattern.expression.binary.logical.or']
 	| BuildInput<PythonMap, 'pattern.expression.call.construct'>
 	| TailInput<PythonMap, 'pattern.expression.call.construct', 'construct'>
 	| PythonMap['nodes']['pattern.expression.call.construct']
@@ -65589,10 +65895,7 @@ type pattern_expression_collection_list$202_elements$item$Item =
 	| PythonMap['nodes']['pattern.expression.collection.map']
 	| BuildInput<PythonMap, 'pattern.expression.collection.tuple'>
 	| TailInput<PythonMap, 'pattern.expression.collection.tuple', 'tuple'>
-	| PythonMap['nodes']['pattern.expression.collection.tuple']
-	| BuildInput<PythonMap, 'pattern.or'>
-	| TailInput<PythonMap, 'pattern.or', 'or'>
-	| PythonMap['nodes']['pattern.or'];
+	| PythonMap['nodes']['pattern.expression.collection.tuple'];
 const pattern_expression_collection_list$202_elements$item = (
 	value: pattern_expression_collection_list$202_elements$item$Item
 ) => {
@@ -65742,6 +66045,9 @@ const pattern_expression_collection_list$202_elements$item = (
 		case 'subtract':
 		case 'pattern.expression.binary.arithmetic.subtract':
 			return unbuilt('pattern.expression.collection.list.elements', value);
+		case 'or':
+		case 'pattern.expression.binary.logical.or':
+			return unbuilt('pattern.expression.collection.list.elements', value);
 		case 'construct':
 		case 'pattern.expression.call.construct':
 			return unbuilt('pattern.expression.collection.list.elements', value);
@@ -65754,9 +66060,6 @@ const pattern_expression_collection_list$202_elements$item = (
 		case 'tuple':
 		case 'pattern.expression.collection.tuple':
 			return pattern_expression_collection_tuple$201(value);
-		case 'or':
-		case 'pattern.or':
-			return unbuilt('pattern.expression.collection.list.elements', value);
 		default:
 			return unbuilt('pattern.expression.collection.list.elements', value);
 	}
@@ -65899,6 +66202,9 @@ type pattern_expression_collection_list$285_elements$item$Item =
 	| BuildInput<PythonMap, 'pattern.expression.binary.arithmetic.subtract'>
 	| TailInput<PythonMap, 'pattern.expression.binary.arithmetic.subtract', 'subtract'>
 	| PythonMap['nodes']['pattern.expression.binary.arithmetic.subtract']
+	| BuildInput<PythonMap, 'pattern.expression.binary.logical.or'>
+	| TailInput<PythonMap, 'pattern.expression.binary.logical.or', 'or'>
+	| PythonMap['nodes']['pattern.expression.binary.logical.or']
 	| BuildInput<PythonMap, 'pattern.expression.call.construct'>
 	| TailInput<PythonMap, 'pattern.expression.call.construct', 'construct'>
 	| PythonMap['nodes']['pattern.expression.call.construct']
@@ -65910,10 +66216,7 @@ type pattern_expression_collection_list$285_elements$item$Item =
 	| PythonMap['nodes']['pattern.expression.collection.map']
 	| BuildInput<PythonMap, 'pattern.expression.collection.tuple'>
 	| TailInput<PythonMap, 'pattern.expression.collection.tuple', 'tuple'>
-	| PythonMap['nodes']['pattern.expression.collection.tuple']
-	| BuildInput<PythonMap, 'pattern.or'>
-	| TailInput<PythonMap, 'pattern.or', 'or'>
-	| PythonMap['nodes']['pattern.or'];
+	| PythonMap['nodes']['pattern.expression.collection.tuple'];
 const pattern_expression_collection_list$285_elements$item = (
 	value: pattern_expression_collection_list$285_elements$item$Item
 ) => {
@@ -66090,6 +66393,9 @@ const pattern_expression_collection_list$285_elements$item = (
 		case 'subtract':
 		case 'pattern.expression.binary.arithmetic.subtract':
 			return b.casePattern(b.simplePattern(pattern_expression_binary_arithmetic_subtract$196(value)));
+		case 'or':
+		case 'pattern.expression.binary.logical.or':
+			return b.casePattern(b.simplePattern(pattern_expression_binary_logical_or$191(value)));
 		case 'construct':
 		case 'pattern.expression.call.construct':
 			return unbuilt('pattern.expression.collection.list.elements', value);
@@ -66102,9 +66408,6 @@ const pattern_expression_collection_list$285_elements$item = (
 		case 'tuple':
 		case 'pattern.expression.collection.tuple':
 			return b.casePattern(b.simplePattern(pattern_expression_collection_tuple$284(value)));
-		case 'or':
-		case 'pattern.or':
-			return b.casePattern(b.simplePattern(pattern_or$191(value)));
 		default:
 			return unbuilt('pattern.expression.collection.list.elements', value);
 	}
@@ -66278,6 +66581,9 @@ type pattern_expression_collection_tuple$201_elements$item$Item =
 	| BuildInput<PythonMap, 'pattern.expression.binary.arithmetic.subtract'>
 	| TailInput<PythonMap, 'pattern.expression.binary.arithmetic.subtract', 'subtract'>
 	| PythonMap['nodes']['pattern.expression.binary.arithmetic.subtract']
+	| BuildInput<PythonMap, 'pattern.expression.binary.logical.or'>
+	| TailInput<PythonMap, 'pattern.expression.binary.logical.or', 'or'>
+	| PythonMap['nodes']['pattern.expression.binary.logical.or']
 	| BuildInput<PythonMap, 'pattern.expression.call.construct'>
 	| TailInput<PythonMap, 'pattern.expression.call.construct', 'construct'>
 	| PythonMap['nodes']['pattern.expression.call.construct']
@@ -66289,10 +66595,7 @@ type pattern_expression_collection_tuple$201_elements$item$Item =
 	| PythonMap['nodes']['pattern.expression.collection.map']
 	| BuildInput<PythonMap, 'pattern.expression.collection.tuple'>
 	| TailInput<PythonMap, 'pattern.expression.collection.tuple', 'tuple'>
-	| PythonMap['nodes']['pattern.expression.collection.tuple']
-	| BuildInput<PythonMap, 'pattern.or'>
-	| TailInput<PythonMap, 'pattern.or', 'or'>
-	| PythonMap['nodes']['pattern.or'];
+	| PythonMap['nodes']['pattern.expression.collection.tuple'];
 const pattern_expression_collection_tuple$201_elements$item = (
 	value: pattern_expression_collection_tuple$201_elements$item$Item
 ) => {
@@ -66445,6 +66748,9 @@ const pattern_expression_collection_tuple$201_elements$item = (
 		case 'subtract':
 		case 'pattern.expression.binary.arithmetic.subtract':
 			return unbuilt('pattern.expression.collection.tuple.elements', value);
+		case 'or':
+		case 'pattern.expression.binary.logical.or':
+			return unbuilt('pattern.expression.collection.tuple.elements', value);
 		case 'construct':
 		case 'pattern.expression.call.construct':
 			return unbuilt('pattern.expression.collection.tuple.elements', value);
@@ -66457,9 +66763,6 @@ const pattern_expression_collection_tuple$201_elements$item = (
 		case 'tuple':
 		case 'pattern.expression.collection.tuple':
 			return pattern_expression_collection_tuple$201(value);
-		case 'or':
-		case 'pattern.or':
-			return unbuilt('pattern.expression.collection.tuple.elements', value);
 		default:
 			return unbuilt('pattern.expression.collection.tuple.elements', value);
 	}
@@ -66602,6 +66905,9 @@ type pattern_expression_collection_tuple$284_elements$item$Item =
 	| BuildInput<PythonMap, 'pattern.expression.binary.arithmetic.subtract'>
 	| TailInput<PythonMap, 'pattern.expression.binary.arithmetic.subtract', 'subtract'>
 	| PythonMap['nodes']['pattern.expression.binary.arithmetic.subtract']
+	| BuildInput<PythonMap, 'pattern.expression.binary.logical.or'>
+	| TailInput<PythonMap, 'pattern.expression.binary.logical.or', 'or'>
+	| PythonMap['nodes']['pattern.expression.binary.logical.or']
 	| BuildInput<PythonMap, 'pattern.expression.call.construct'>
 	| TailInput<PythonMap, 'pattern.expression.call.construct', 'construct'>
 	| PythonMap['nodes']['pattern.expression.call.construct']
@@ -66613,10 +66919,7 @@ type pattern_expression_collection_tuple$284_elements$item$Item =
 	| PythonMap['nodes']['pattern.expression.collection.map']
 	| BuildInput<PythonMap, 'pattern.expression.collection.tuple'>
 	| TailInput<PythonMap, 'pattern.expression.collection.tuple', 'tuple'>
-	| PythonMap['nodes']['pattern.expression.collection.tuple']
-	| BuildInput<PythonMap, 'pattern.or'>
-	| TailInput<PythonMap, 'pattern.or', 'or'>
-	| PythonMap['nodes']['pattern.or'];
+	| PythonMap['nodes']['pattern.expression.collection.tuple'];
 const pattern_expression_collection_tuple$284_elements$item = (
 	value: pattern_expression_collection_tuple$284_elements$item$Item
 ) => {
@@ -66793,6 +67096,9 @@ const pattern_expression_collection_tuple$284_elements$item = (
 		case 'subtract':
 		case 'pattern.expression.binary.arithmetic.subtract':
 			return b.casePattern(b.simplePattern(pattern_expression_binary_arithmetic_subtract$196(value)));
+		case 'or':
+		case 'pattern.expression.binary.logical.or':
+			return b.casePattern(b.simplePattern(pattern_expression_binary_logical_or$191(value)));
 		case 'construct':
 		case 'pattern.expression.call.construct':
 			return unbuilt('pattern.expression.collection.tuple.elements', value);
@@ -66805,9 +67111,6 @@ const pattern_expression_collection_tuple$284_elements$item = (
 		case 'tuple':
 		case 'pattern.expression.collection.tuple':
 			return b.casePattern(b.simplePattern(pattern_expression_collection_tuple$284(value)));
-		case 'or':
-		case 'pattern.or':
-			return b.casePattern(b.simplePattern(pattern_or$191(value)));
 		default:
 			return unbuilt('pattern.expression.collection.tuple.elements', value);
 	}
@@ -66950,6 +67253,9 @@ type pattern_expression_collection_tuple_bare$222_elements$Item =
 	| BuildInput<PythonMap, 'pattern.expression.binary.arithmetic.subtract'>
 	| TailInput<PythonMap, 'pattern.expression.binary.arithmetic.subtract', 'subtract'>
 	| PythonMap['nodes']['pattern.expression.binary.arithmetic.subtract']
+	| BuildInput<PythonMap, 'pattern.expression.binary.logical.or'>
+	| TailInput<PythonMap, 'pattern.expression.binary.logical.or', 'or'>
+	| PythonMap['nodes']['pattern.expression.binary.logical.or']
 	| BuildInput<PythonMap, 'pattern.expression.call.construct'>
 	| TailInput<PythonMap, 'pattern.expression.call.construct', 'construct'>
 	| PythonMap['nodes']['pattern.expression.call.construct']
@@ -66961,10 +67267,7 @@ type pattern_expression_collection_tuple_bare$222_elements$Item =
 	| PythonMap['nodes']['pattern.expression.collection.map']
 	| BuildInput<PythonMap, 'pattern.expression.collection.tuple'>
 	| TailInput<PythonMap, 'pattern.expression.collection.tuple', 'tuple'>
-	| PythonMap['nodes']['pattern.expression.collection.tuple']
-	| BuildInput<PythonMap, 'pattern.or'>
-	| TailInput<PythonMap, 'pattern.or', 'or'>
-	| PythonMap['nodes']['pattern.or'];
+	| PythonMap['nodes']['pattern.expression.collection.tuple'];
 const pattern_expression_collection_tuple_bare$222_elements = (
 	value: pattern_expression_collection_tuple_bare$222_elements$Item
 ) => {
@@ -67117,6 +67420,9 @@ const pattern_expression_collection_tuple_bare$222_elements = (
 		case 'subtract':
 		case 'pattern.expression.binary.arithmetic.subtract':
 			return unbuilt('pattern.expression.collection.tuple.bare.elements', value);
+		case 'or':
+		case 'pattern.expression.binary.logical.or':
+			return unbuilt('pattern.expression.collection.tuple.bare.elements', value);
 		case 'construct':
 		case 'pattern.expression.call.construct':
 			return unbuilt('pattern.expression.collection.tuple.bare.elements', value);
@@ -67129,9 +67435,6 @@ const pattern_expression_collection_tuple_bare$222_elements = (
 		case 'tuple':
 		case 'pattern.expression.collection.tuple':
 			return pattern_expression_collection_tuple$201(value);
-		case 'or':
-		case 'pattern.or':
-			return unbuilt('pattern.expression.collection.tuple.bare.elements', value);
 		default:
 			return unbuilt('pattern.expression.collection.tuple.bare.elements', value);
 	}
@@ -67274,6 +67577,9 @@ type pattern_expression_collection_tuple_bare$281_elements$Item =
 	| BuildInput<PythonMap, 'pattern.expression.binary.arithmetic.subtract'>
 	| TailInput<PythonMap, 'pattern.expression.binary.arithmetic.subtract', 'subtract'>
 	| PythonMap['nodes']['pattern.expression.binary.arithmetic.subtract']
+	| BuildInput<PythonMap, 'pattern.expression.binary.logical.or'>
+	| TailInput<PythonMap, 'pattern.expression.binary.logical.or', 'or'>
+	| PythonMap['nodes']['pattern.expression.binary.logical.or']
 	| BuildInput<PythonMap, 'pattern.expression.call.construct'>
 	| TailInput<PythonMap, 'pattern.expression.call.construct', 'construct'>
 	| PythonMap['nodes']['pattern.expression.call.construct']
@@ -67285,10 +67591,7 @@ type pattern_expression_collection_tuple_bare$281_elements$Item =
 	| PythonMap['nodes']['pattern.expression.collection.map']
 	| BuildInput<PythonMap, 'pattern.expression.collection.tuple'>
 	| TailInput<PythonMap, 'pattern.expression.collection.tuple', 'tuple'>
-	| PythonMap['nodes']['pattern.expression.collection.tuple']
-	| BuildInput<PythonMap, 'pattern.or'>
-	| TailInput<PythonMap, 'pattern.or', 'or'>
-	| PythonMap['nodes']['pattern.or'];
+	| PythonMap['nodes']['pattern.expression.collection.tuple'];
 const pattern_expression_collection_tuple_bare$281_elements = (
 	value: pattern_expression_collection_tuple_bare$281_elements$Item
 ) => {
@@ -67465,6 +67768,9 @@ const pattern_expression_collection_tuple_bare$281_elements = (
 		case 'subtract':
 		case 'pattern.expression.binary.arithmetic.subtract':
 			return b.casePattern(b.simplePattern(pattern_expression_binary_arithmetic_subtract$196(value)));
+		case 'or':
+		case 'pattern.expression.binary.logical.or':
+			return b.casePattern(b.simplePattern(pattern_expression_binary_logical_or$191(value)));
 		case 'construct':
 		case 'pattern.expression.call.construct':
 			return unbuilt('pattern.expression.collection.tuple.bare.elements', value);
@@ -67477,312 +67783,8 @@ const pattern_expression_collection_tuple_bare$281_elements = (
 		case 'tuple':
 		case 'pattern.expression.collection.tuple':
 			return b.casePattern(b.simplePattern(pattern_expression_collection_tuple$284(value)));
-		case 'or':
-		case 'pattern.or':
-			return b.casePattern(b.simplePattern(pattern_or$191(value)));
 		default:
 			return unbuilt('pattern.expression.collection.tuple.bare.elements', value);
-	}
-};
-type pattern_or$191_patterns$Item =
-	| '_'
-	| Text<PythonMap, 'literal.number.integer'>
-	| Text<PythonMap, 'literal.number.integer.imaginary'>
-	| Text<PythonMap, 'pattern.wildcard'>
-	| bigint
-	| false
-	| number
-	| true
-	| BuildInput<PythonMap, 'identifier.qualified'>
-	| TailInput<PythonMap, 'identifier.qualified', 'qualified'>
-	| PythonMap['nodes']['identifier.qualified']
-	| BuildInput<PythonMap, 'literal.boolean.false'>
-	| TailInput<PythonMap, 'literal.boolean.false', 'false'>
-	| PythonMap['nodes']['literal.boolean.false']
-	| BuildInput<PythonMap, 'literal.boolean.true'>
-	| TailInput<PythonMap, 'literal.boolean.true', 'true'>
-	| PythonMap['nodes']['literal.boolean.true']
-	| BuildInput<PythonMap, 'literal.null'>
-	| TailInput<PythonMap, 'literal.null', 'null'>
-	| PythonMap['nodes']['literal.null']
-	| BuildInput<PythonMap, 'literal.number.float'>
-	| TailInput<PythonMap, 'literal.number.float', 'float'>
-	| PythonMap['nodes']['literal.number.float']
-	| BuildInput<PythonMap, 'literal.number.float.leading_point'>
-	| TailInput<PythonMap, 'literal.number.float.leading_point', 'leading_point'>
-	| PythonMap['nodes']['literal.number.float.leading_point']
-	| BuildInput<PythonMap, 'literal.number.float.scientific'>
-	| TailInput<PythonMap, 'literal.number.float.scientific', 'scientific'>
-	| PythonMap['nodes']['literal.number.float.scientific']
-	| BuildInput<PythonMap, 'literal.number.integer'>
-	| TailInput<PythonMap, 'literal.number.integer', 'integer'>
-	| PythonMap['nodes']['literal.number.integer']
-	| BuildInput<PythonMap, 'literal.number.integer.big'>
-	| TailInput<PythonMap, 'literal.number.integer.big', 'big'>
-	| PythonMap['nodes']['literal.number.integer.big']
-	| BuildInput<PythonMap, 'literal.number.integer.big.binary'>
-	| TailInput<PythonMap, 'literal.number.integer.big.binary', 'big.binary'>
-	| PythonMap['nodes']['literal.number.integer.big.binary']
-	| BuildInput<PythonMap, 'literal.number.integer.big.hex'>
-	| TailInput<PythonMap, 'literal.number.integer.big.hex', 'big.hex'>
-	| PythonMap['nodes']['literal.number.integer.big.hex']
-	| BuildInput<PythonMap, 'literal.number.integer.big.octal'>
-	| TailInput<PythonMap, 'literal.number.integer.big.octal', 'big.octal'>
-	| PythonMap['nodes']['literal.number.integer.big.octal']
-	| BuildInput<PythonMap, 'literal.number.integer.binary'>
-	| TailInput<PythonMap, 'literal.number.integer.binary', 'integer.binary'>
-	| PythonMap['nodes']['literal.number.integer.binary']
-	| BuildInput<PythonMap, 'literal.number.integer.hex'>
-	| TailInput<PythonMap, 'literal.number.integer.hex', 'integer.hex'>
-	| PythonMap['nodes']['literal.number.integer.hex']
-	| BuildInput<PythonMap, 'literal.number.integer.imaginary'>
-	| TailInput<PythonMap, 'literal.number.integer.imaginary', 'imaginary'>
-	| PythonMap['nodes']['literal.number.integer.imaginary']
-	| BuildInput<PythonMap, 'literal.number.integer.octal'>
-	| TailInput<PythonMap, 'literal.number.integer.octal', 'integer.octal'>
-	| PythonMap['nodes']['literal.number.integer.octal']
-	| BuildInput<PythonMap, 'literal.number.negative'>
-	| TailInput<PythonMap, 'literal.number.negative', 'negative'>
-	| PythonMap['nodes']['literal.number.negative']
-	| BuildInput<PythonMap, 'literal.string'>
-	| TailInput<PythonMap, 'literal.string', 'string'>
-	| PythonMap['nodes']['literal.string']
-	| BuildInput<PythonMap, 'literal.string.bytes'>
-	| TailInput<PythonMap, 'literal.string.bytes', 'bytes'>
-	| PythonMap['nodes']['literal.string.bytes']
-	| BuildInput<PythonMap, 'literal.string.bytes.multiline'>
-	| TailInput<PythonMap, 'literal.string.bytes.multiline', 'bytes.multiline'>
-	| PythonMap['nodes']['literal.string.bytes.multiline']
-	| BuildInput<PythonMap, 'literal.string.bytes.raw'>
-	| TailInput<PythonMap, 'literal.string.bytes.raw', 'bytes.raw'>
-	| PythonMap['nodes']['literal.string.bytes.raw']
-	| BuildInput<PythonMap, 'literal.string.bytes.raw.multiline'>
-	| TailInput<PythonMap, 'literal.string.bytes.raw.multiline', 'bytes.raw.multiline'>
-	| PythonMap['nodes']['literal.string.bytes.raw.multiline']
-	| BuildInput<PythonMap, 'literal.string.concatenated'>
-	| TailInput<PythonMap, 'literal.string.concatenated', 'concatenated'>
-	| PythonMap['nodes']['literal.string.concatenated']
-	| BuildInput<PythonMap, 'literal.string.interpolated'>
-	| TailInput<PythonMap, 'literal.string.interpolated', 'interpolated'>
-	| PythonMap['nodes']['literal.string.interpolated']
-	| BuildInput<PythonMap, 'literal.string.interpolated.deferred'>
-	| TailInput<PythonMap, 'literal.string.interpolated.deferred', 'deferred'>
-	| PythonMap['nodes']['literal.string.interpolated.deferred']
-	| BuildInput<PythonMap, 'literal.string.interpolated.deferred.multiline'>
-	| TailInput<PythonMap, 'literal.string.interpolated.deferred.multiline', 'deferred.multiline'>
-	| PythonMap['nodes']['literal.string.interpolated.deferred.multiline']
-	| BuildInput<PythonMap, 'literal.string.interpolated.deferred.raw'>
-	| TailInput<PythonMap, 'literal.string.interpolated.deferred.raw', 'deferred.raw'>
-	| PythonMap['nodes']['literal.string.interpolated.deferred.raw']
-	| BuildInput<PythonMap, 'literal.string.interpolated.deferred.raw.multiline'>
-	| TailInput<PythonMap, 'literal.string.interpolated.deferred.raw.multiline', 'deferred.raw.multiline'>
-	| PythonMap['nodes']['literal.string.interpolated.deferred.raw.multiline']
-	| BuildInput<PythonMap, 'literal.string.interpolated.multiline'>
-	| TailInput<PythonMap, 'literal.string.interpolated.multiline', 'interpolated.multiline'>
-	| PythonMap['nodes']['literal.string.interpolated.multiline']
-	| BuildInput<PythonMap, 'literal.string.interpolated.raw'>
-	| TailInput<PythonMap, 'literal.string.interpolated.raw', 'interpolated.raw'>
-	| PythonMap['nodes']['literal.string.interpolated.raw']
-	| BuildInput<PythonMap, 'literal.string.interpolated.raw.multiline'>
-	| TailInput<PythonMap, 'literal.string.interpolated.raw.multiline', 'interpolated.raw.multiline'>
-	| PythonMap['nodes']['literal.string.interpolated.raw.multiline']
-	| BuildInput<PythonMap, 'literal.string.multiline'>
-	| TailInput<PythonMap, 'literal.string.multiline', 'string.multiline'>
-	| PythonMap['nodes']['literal.string.multiline']
-	| BuildInput<PythonMap, 'literal.string.raw'>
-	| TailInput<PythonMap, 'literal.string.raw', 'string.raw'>
-	| PythonMap['nodes']['literal.string.raw']
-	| BuildInput<PythonMap, 'literal.string.raw.multiline'>
-	| TailInput<PythonMap, 'literal.string.raw.multiline', 'string.raw.multiline'>
-	| PythonMap['nodes']['literal.string.raw.multiline']
-	| BuildInput<PythonMap, 'literal.string.unicode'>
-	| TailInput<PythonMap, 'literal.string.unicode', 'unicode'>
-	| PythonMap['nodes']['literal.string.unicode']
-	| BuildInput<PythonMap, 'pattern.expression.binary.arithmetic.add'>
-	| TailInput<PythonMap, 'pattern.expression.binary.arithmetic.add', 'add'>
-	| PythonMap['nodes']['pattern.expression.binary.arithmetic.add']
-	| BuildInput<PythonMap, 'pattern.expression.binary.arithmetic.subtract'>
-	| TailInput<PythonMap, 'pattern.expression.binary.arithmetic.subtract', 'subtract'>
-	| PythonMap['nodes']['pattern.expression.binary.arithmetic.subtract']
-	| BuildInput<PythonMap, 'pattern.expression.call.construct'>
-	| TailInput<PythonMap, 'pattern.expression.call.construct', 'construct'>
-	| PythonMap['nodes']['pattern.expression.call.construct']
-	| BuildInput<PythonMap, 'pattern.expression.collection.list'>
-	| TailInput<PythonMap, 'pattern.expression.collection.list', 'list'>
-	| PythonMap['nodes']['pattern.expression.collection.list']
-	| BuildInput<PythonMap, 'pattern.expression.collection.map'>
-	| TailInput<PythonMap, 'pattern.expression.collection.map', 'map'>
-	| PythonMap['nodes']['pattern.expression.collection.map']
-	| BuildInput<PythonMap, 'pattern.expression.collection.tuple'>
-	| TailInput<PythonMap, 'pattern.expression.collection.tuple', 'tuple'>
-	| PythonMap['nodes']['pattern.expression.collection.tuple']
-	| BuildInput<PythonMap, 'pattern.or'>
-	| TailInput<PythonMap, 'pattern.or', 'or'>
-	| PythonMap['nodes']['pattern.or'];
-const pattern_or$191_patterns = (value: pattern_or$191_patterns$Item) => {
-	if (typeof value === 'string') {
-		switch (value) {
-			case '_':
-				return 290;
-			default:
-				return untexted('pattern.or.patterns', value);
-		}
-	}
-	if (typeof value === 'bigint') {
-		return literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value });
-	}
-	if (typeof value === 'number') {
-		if (Number.isSafeInteger(value)) {
-			return literal_number_integer$100({ $path: 'literal.number.integer', $value: value });
-		}
-		return literal_number_float$101({ $path: 'literal.number.float', $value: value });
-	}
-	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$68({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$69({ $path: 'literal.boolean.false', $value: value });
-	}
-	if (isNode(value)) {
-		if (
-			seated(
-				value,
-				[
-					68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 187, 191, 192, 195, 196, 251, 252,
-					259, 260, 284, 285, 290, 293, 294, 295, 296, 297, 298
-				]
-			)
-		)
-			return value;
-		return unseated('pattern.or.patterns', value);
-	}
-	switch (value.$path) {
-		case 'qualified':
-		case 'identifier.qualified':
-			return identifier_qualified$187(value);
-		case 'false':
-		case 'literal.boolean.false':
-			return literal_boolean_false$69(value);
-		case 'true':
-		case 'literal.boolean.true':
-			return literal_boolean_true$68(value);
-		case 'null':
-		case 'literal.null':
-			return literal_null$70(value);
-		case 'float':
-		case 'literal.number.float':
-			return literal_number_float$101(value);
-		case 'leading_point':
-		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$102(value);
-		case 'scientific':
-		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$103(value);
-		case 'integer':
-		case 'literal.number.integer':
-			return literal_number_integer$100(value);
-		case 'big':
-		case 'literal.number.integer.big':
-			return literal_number_integer_big$98(value);
-		case 'big.binary':
-		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$94(value);
-		case 'big.hex':
-		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$90(value);
-		case 'big.octal':
-		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$92(value);
-		case 'integer.binary':
-		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$95(value);
-		case 'integer.hex':
-		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$91(value);
-		case 'imaginary':
-		case 'literal.number.integer.imaginary':
-			return unbuilt('pattern.or.patterns', value);
-		case 'integer.octal':
-		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$93(value);
-		case 'negative':
-		case 'literal.number.negative':
-			return literal_number_negative$298$189(value);
-		case 'string':
-		case 'literal.string':
-			return literal_string$252(value);
-		case 'bytes':
-		case 'literal.string.bytes':
-			return literal_string_bytes$252(value);
-		case 'bytes.multiline':
-		case 'literal.string.bytes.multiline':
-			return unbuilt('pattern.or.patterns', value);
-		case 'bytes.raw':
-		case 'literal.string.bytes.raw':
-			return unbuilt('pattern.or.patterns', value);
-		case 'bytes.raw.multiline':
-		case 'literal.string.bytes.raw.multiline':
-			return unbuilt('pattern.or.patterns', value);
-		case 'concatenated':
-		case 'literal.string.concatenated':
-			return literal_string_concatenated$251(value);
-		case 'interpolated':
-		case 'literal.string.interpolated':
-			return literal_string_interpolated$252(value);
-		case 'deferred':
-		case 'literal.string.interpolated.deferred':
-			return literal_string_interpolated_deferred$252(value);
-		case 'deferred.multiline':
-		case 'literal.string.interpolated.deferred.multiline':
-			return unbuilt('pattern.or.patterns', value);
-		case 'deferred.raw':
-		case 'literal.string.interpolated.deferred.raw':
-			return literal_string_interpolated_deferred_raw$252(value);
-		case 'deferred.raw.multiline':
-		case 'literal.string.interpolated.deferred.raw.multiline':
-			return unbuilt('pattern.or.patterns', value);
-		case 'interpolated.multiline':
-		case 'literal.string.interpolated.multiline':
-			return unbuilt('pattern.or.patterns', value);
-		case 'interpolated.raw':
-		case 'literal.string.interpolated.raw':
-			return literal_string_interpolated_raw$252(value);
-		case 'interpolated.raw.multiline':
-		case 'literal.string.interpolated.raw.multiline':
-			return unbuilt('pattern.or.patterns', value);
-		case 'string.multiline':
-		case 'literal.string.multiline':
-			return unbuilt('pattern.or.patterns', value);
-		case 'string.raw':
-		case 'literal.string.raw':
-			return unbuilt('pattern.or.patterns', value);
-		case 'string.raw.multiline':
-		case 'literal.string.raw.multiline':
-			return unbuilt('pattern.or.patterns', value);
-		case 'unicode':
-		case 'literal.string.unicode':
-			return literal_string_unicode$252(value);
-		case 'add':
-		case 'pattern.expression.binary.arithmetic.add':
-			return pattern_expression_binary_arithmetic_add$196(value);
-		case 'subtract':
-		case 'pattern.expression.binary.arithmetic.subtract':
-			return pattern_expression_binary_arithmetic_subtract$196(value);
-		case 'construct':
-		case 'pattern.expression.call.construct':
-			return unbuilt('pattern.or.patterns', value);
-		case 'list':
-		case 'pattern.expression.collection.list':
-			return pattern_expression_collection_list$285(value);
-		case 'map':
-		case 'pattern.expression.collection.map':
-			return pattern_expression_collection_map$192(value);
-		case 'tuple':
-		case 'pattern.expression.collection.tuple':
-			return pattern_expression_collection_tuple$284(value);
-		case 'or':
-		case 'pattern.or':
-			return pattern_or$191(value);
-		default:
-			return unbuilt('pattern.or.patterns', value);
 	}
 };
 type statement_assert$146_condition$Item =
@@ -90636,6 +90638,18 @@ const pattern_expression_binary_arithmetic_subtract$196 = (
 		negative: (input.$modifiers ?? []).includes('negative')
 	});
 };
+const pattern_expression_binary_logical_or$191 = (
+	input: PathInput<PythonMap, 'pattern.expression.binary.logical.or', 'or'>
+): ReturnType<typeof b.unionPattern> => {
+	const unroutedSlot = unroutedIn(input, ['patterns']);
+	if (unroutedSlot !== undefined) return unrouted('pattern.expression.binary.logical.or', unroutedSlot);
+	return b.unionPattern(
+		...nonEmpty(
+			'pattern.expression.binary.logical.or.patterns',
+			(input.patterns ?? []).map(pattern_expression_binary_logical_or$191_patterns)
+		)
+	);
+};
 const pattern_expression_collection_list$202 = (
 	input: PathInput<PythonMap, 'pattern.expression.collection.list', 'list'>
 ): ReturnType<typeof b.listPattern> => {
@@ -90755,11 +90769,6 @@ const pattern_expression_collection_tuple_bare$281 = (
 					(input.elements ?? []).map(pattern_expression_collection_tuple_bare$281_elements)
 				)
 			);
-};
-const pattern_or$191 = (input: PathInput<PythonMap, 'pattern.or', 'or'>): ReturnType<typeof b.unionPattern> => {
-	const unroutedSlot = unroutedIn(input, ['patterns']);
-	if (unroutedSlot !== undefined) return unrouted('pattern.or', unroutedSlot);
-	return b.unionPattern(...nonEmpty('pattern.or.patterns', (input.patterns ?? []).map(pattern_or$191_patterns)));
 };
 const pattern_wildcard$290 = (input: PathInput<PythonMap, 'pattern.wildcard', 'wildcard'>) => {
 	const unroutedSlot = unroutedIn(input, []);
@@ -91649,11 +91658,11 @@ const pattern_expression_binary_arithmetic_subtract = (
 ) => {
 	return pattern_expression_binary_arithmetic_subtract$196(input);
 };
+const pattern_expression_binary_logical_or = (input: PathInput<PythonMap, 'pattern.expression.binary.logical.or'>) => {
+	return pattern_expression_binary_logical_or$191(input);
+};
 const pattern_expression_collection_map = (input: PathInput<PythonMap, 'pattern.expression.collection.map'>) => {
 	return pattern_expression_collection_map$192(input);
-};
-const pattern_or = (input: PathInput<PythonMap, 'pattern.or'>) => {
-	return pattern_or$191(input);
 };
 const pattern_wildcard = (input: PathInput<PythonMap, 'pattern.wildcard'>) => {
 	return pattern_wildcard$290(input);
@@ -91864,11 +91873,11 @@ export const portableBuild = {
 				arithmetic: {
 					add: pattern_expression_binary_arithmetic_add,
 					subtract: pattern_expression_binary_arithmetic_subtract
-				}
+				},
+				logical: { or: pattern_expression_binary_logical_or }
 			},
 			collection: { map: pattern_expression_collection_map }
 		},
-		or: pattern_or,
 		wildcard: pattern_wildcard
 	},
 	statement: {

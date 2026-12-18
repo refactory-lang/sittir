@@ -778,6 +778,7 @@ export interface PortableIds {
 	'pattern.expression':
 		| TSKindId.GenericPattern
 		| TSKindId.MacroPattern
+		| TSKindId.OrPatternList
 		| TSKindId.ParenthesizedPattern
 		| TSKindId.RangePatternBounded
 		| TSKindId.RangePatternLowerBounded
@@ -787,6 +788,9 @@ export interface PortableIds {
 		| TSKindId.StructPattern
 		| TSKindId.TuplePattern
 		| TSKindId.TupleStructPattern;
+	'pattern.expression.binary': TSKindId.OrPatternList;
+	'pattern.expression.binary.logical': TSKindId.OrPatternList;
+	'pattern.expression.binary.logical.or': TSKindId.OrPatternList;
 	'pattern.expression.call': TSKindId.MacroPattern | TSKindId.StructPattern | TSKindId.TupleStructPattern;
 	'pattern.expression.call.construct': TSKindId.StructPattern | TSKindId.TupleStructPattern;
 	'pattern.expression.call.macro': TSKindId.MacroPattern;
@@ -1607,6 +1611,9 @@ export interface PortableTexts {
 	'pattern.element.struct.base': '..';
 	'pattern.element.struct.field': never;
 	'pattern.expression': never;
+	'pattern.expression.binary': never;
+	'pattern.expression.binary.logical': never;
+	'pattern.expression.binary.logical.or': never;
 	'pattern.expression.call': never;
 	'pattern.expression.call.construct': never;
 	'pattern.expression.call.macro': never;
@@ -2603,6 +2610,7 @@ export interface PortableKindsAt {
 	'pattern.element.struct.field': { readonly $path: 'pattern.element.struct.field' };
 	'pattern.expression': {
 		readonly $namespace: 'pattern.expression';
+		readonly binary: PortableKindsAt['pattern.expression.binary'];
 		readonly call: PortableKindsAt['pattern.expression.call'];
 		readonly collection: PortableKindsAt['pattern.expression.collection'];
 		readonly instantiation: PortableKindsAt['pattern.expression.instantiation'];
@@ -2610,6 +2618,15 @@ export interface PortableKindsAt {
 		readonly range: PortableKindsAt['pattern.expression.range'];
 		readonly reference: PortableKindsAt['pattern.expression.reference'];
 	};
+	'pattern.expression.binary': {
+		readonly $namespace: 'pattern.expression.binary';
+		readonly logical: PortableKindsAt['pattern.expression.binary.logical'];
+	};
+	'pattern.expression.binary.logical': {
+		readonly $namespace: 'pattern.expression.binary.logical';
+		readonly or: PortableKindsAt['pattern.expression.binary.logical.or'];
+	};
+	'pattern.expression.binary.logical.or': { readonly $path: 'pattern.expression.binary.logical.or' };
 	'pattern.expression.call': {
 		readonly $namespace: 'pattern.expression.call';
 		readonly construct: PortableKindsAt['pattern.expression.call.construct'];
@@ -2640,7 +2657,7 @@ export interface PortableKindsAt {
 	'pattern.expression.reference': { readonly $path: 'pattern.expression.reference' };
 	'pattern.identifier': { readonly $namespace: 'pattern.identifier' };
 	'pattern.literal': { readonly $namespace: 'pattern.literal' };
-	'pattern.or': { readonly $path: 'pattern.or' };
+	'pattern.or': { readonly $namespace: 'pattern.or' };
 	'pattern.statement': {
 		readonly $namespace: 'pattern.statement';
 		readonly block: PortableKindsAt['pattern.statement.block'];
@@ -4975,6 +4992,7 @@ export interface PortableIsAt {
 		TSKindId,
 		PortableTexts['pattern.expression']
 	> & {
+		readonly binary: PortableIsAt['pattern.expression.binary'];
 		readonly call: PortableIsAt['pattern.expression.call'];
 		readonly collection: PortableIsAt['pattern.expression.collection'];
 		readonly instantiation: PortableIsAt['pattern.expression.instantiation'];
@@ -4982,6 +5000,24 @@ export interface PortableIsAt {
 		readonly range: PortableIsAt['pattern.expression.range'];
 		readonly reference: PortableIsAt['pattern.expression.reference'];
 	};
+	'pattern.expression.binary': PortableGuard<
+		PortableIds['pattern.expression.binary'],
+		RustNode,
+		TSKindId,
+		PortableTexts['pattern.expression.binary']
+	> & { readonly logical: PortableIsAt['pattern.expression.binary.logical'] };
+	'pattern.expression.binary.logical': PortableGuard<
+		PortableIds['pattern.expression.binary.logical'],
+		RustNode,
+		TSKindId,
+		PortableTexts['pattern.expression.binary.logical']
+	> & { readonly or: PortableIsAt['pattern.expression.binary.logical.or'] };
+	'pattern.expression.binary.logical.or': PortableGuard<
+		PortableIds['pattern.expression.binary.logical.or'],
+		RustNode,
+		TSKindId,
+		PortableTexts['pattern.expression.binary.logical.or']
+	> & {};
 	'pattern.expression.call': PortableGuard<
 		PortableIds['pattern.expression.call'],
 		RustNode,
@@ -6551,7 +6587,7 @@ const table: PortableTable = {
 				TSKindId.WildcardPattern
 			],
 			exact: true,
-			targets: ['identifier', 'literal']
+			targets: ['identifier', 'literal', 'pattern.expression.binary.logical.or']
 		},
 		'pattern.declaration': { ids: [TSKindId.CapturedPattern, TSKindId.MutPattern, TSKindId.RefPattern], exact: true },
 		'pattern.declaration.variable': {
@@ -6572,6 +6608,7 @@ const table: PortableTable = {
 			ids: [
 				TSKindId.GenericPattern,
 				TSKindId.MacroPattern,
+				TSKindId.OrPatternList,
 				TSKindId.ParenthesizedPattern,
 				TSKindId.RangePatternBounded,
 				TSKindId.RangePatternLowerBounded,
@@ -6584,6 +6621,9 @@ const table: PortableTable = {
 			],
 			exact: true
 		},
+		'pattern.expression.binary': { ids: [TSKindId.OrPatternList], exact: true },
+		'pattern.expression.binary.logical': { ids: [TSKindId.OrPatternList], exact: true },
+		'pattern.expression.binary.logical.or': { ids: [TSKindId.OrPatternList], exact: true },
 		'pattern.expression.call': {
 			ids: [TSKindId.MacroPattern, TSKindId.StructPattern, TSKindId.TupleStructPattern],
 			exact: true
@@ -6654,7 +6694,7 @@ const table: PortableTable = {
 			exact: true,
 			targets: ['literal']
 		},
-		'pattern.or': { ids: [TSKindId.OrPatternList], exact: true },
+		'pattern.or': { ids: [TSKindId.OrPatternList], exact: true, targets: ['pattern.expression.binary.logical.or'] },
 		'pattern.statement': { ids: [TSKindId.ConstPattern], exact: true },
 		'pattern.statement.block': { ids: [TSKindId.ConstPattern], exact: true },
 		'pattern.statement.block.const': { ids: [TSKindId.ConstPattern], exact: true },
@@ -8856,7 +8896,7 @@ const table: PortableTable = {
 		[TSKindId.MutPattern]: [{ path: 'pattern.declaration.variable', within: [], test: [] }],
 		[TSKindId.NegativeLiteral]: [{ path: 'literal.number.negative', within: [], test: [] }],
 		[TSKindId.NeverType]: [{ path: 'type.primitive.never', within: [], test: [] }],
-		[TSKindId.OrPatternList]: [{ path: 'pattern.or', within: [], test: [] }],
+		[TSKindId.OrPatternList]: [{ path: 'pattern.expression.binary.logical.or', within: [], test: [] }],
 		[TSKindId.Parameter]: [
 			{
 				path: 'declaration.parameter.receiver',

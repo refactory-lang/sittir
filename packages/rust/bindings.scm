@@ -454,7 +454,7 @@
 (field_pattern name: (_) @member)
 (remaining_field_pattern) @pattern.element.struct.base
 (slice_pattern (patterns)? @elements) @pattern.expression.collection.slice
-(or_pattern_list) @pattern.or
+(or_pattern_list) @pattern.expression.binary.logical.or
 (or_pattern_list (or_pattern_elements item: (_) @patterns))
 ((or_pattern_list leading_vert: _ @dropped) (#set! reason "a leading bar is a preference: rustc holds the same cases without it"))
 (or_pattern_prefix (_) @element)

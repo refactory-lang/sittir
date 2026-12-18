@@ -1252,6 +1252,14 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
+    "message": "declaration.variable.name: pattern.expression.binary.logical.or is a path the slot's type admits that arm 206's seats don't place, though another arm of declaration.variable does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "rust",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
     "message": "declaration.variable.name: pattern.expression.call.construct is a path the slot's type admits that arm 206's seats don't place, though another arm of declaration.variable does"
   },
   {
@@ -1325,14 +1333,6 @@
     "severity": "warning",
     "canProceed": true,
     "message": "declaration.variable.name: pattern.expression.reference is a path the slot's type admits that arm 206's seats don't place, though another arm of declaration.variable does"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unplaced-arm",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.variable.name: pattern.or is a path the slot's type admits that arm 206's seats don't place, though another arm of declaration.variable does"
   },
   {
     "scope": "grammar",

@@ -14885,10 +14885,10 @@
       }
     },
     "or_pattern_list": {
-      "vocab": "pattern.or",
+      "vocab": "pattern.expression.binary.logical.or",
       "read": [
         {
-          "vocab": "pattern.or",
+          "vocab": "pattern.expression.binary.logical.or",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -24913,26 +24913,26 @@
       },
       {
         "depth": 2,
-        "paths": 73,
-        "kinds": 96,
+        "paths": 72,
+        "kinds": 95,
         "refinements": 5
       },
       {
         "depth": 3,
-        "paths": 106,
+        "paths": 107,
         "kinds": 121,
         "refinements": 58
       },
       {
         "depth": 4,
-        "paths": 110,
+        "paths": 111,
         "kinds": 77,
         "refinements": 73
       },
       {
         "depth": 5,
-        "paths": 50,
-        "kinds": 22,
+        "paths": 51,
+        "kinds": 23,
         "refinements": 50
       },
       {

@@ -8922,10 +8922,10 @@
       ]
     },
     "union_pattern": {
-      "vocab": "pattern.or",
+      "vocab": "pattern.expression.binary.logical.or",
       "read": [
         {
-          "vocab": "pattern.or",
+          "vocab": "pattern.expression.binary.logical.or",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -9491,8 +9491,8 @@
       },
       {
         "depth": 2,
-        "paths": 65,
-        "kinds": 63,
+        "paths": 64,
+        "kinds": 62,
         "refinements": 1
       },
       {
@@ -9503,14 +9503,14 @@
       },
       {
         "depth": 4,
-        "paths": 73,
+        "paths": 74,
         "kinds": 30,
         "refinements": 33
       },
       {
         "depth": 5,
-        "paths": 12,
-        "kinds": 10,
+        "paths": 13,
+        "kinds": 11,
         "refinements": 12
       },
       {
