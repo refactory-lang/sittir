@@ -1,0 +1,75 @@
+# Lazy JS drafts
+
+This is a standalone experiment with the existing arena runtime. The opt-in `editable(receiver)` facade makes the callback callable without modifying any node, package, generated code or native binding. The experiment allows multiple writes in one synchronous callback. The [single-edit design](../../../specs/2026-12-16-textref-rendered-text-design.md) remains the reference for the existing handoff.
+
+## Try it
+
+With the Rust grammar built, run this example from this directory as an ES module.
+
+```js
+import rust from '../../../../../packages/rust/dist/index.js'
+import { editable } from './draft.mjs'
+
+const engine = await rust.createEngine({ storage: 'arena' })
+try {
+  const input = await engine.parse('fn foo(a: i32, b: i32) {}')
+  const edit = editable(input)
+  const output = edit.$with(draft => {
+    const fn = draft.statements[0]
+    const second = fn.parameters[1]
+    fn.parameters.splice(0, 1)
+    second.name = engine.build.identifier('value')
+    fn.name = engine.build.identifier('renamed')
+  })
+  console.log(input.$render())   // fn foo(a: i32, b: i32) {}
+  console.log(output.$render())  // fn renamed(value: i32) {}
+  console.log(edit.stats)
+} finally {
+  engine.dispose()
+}
+```
+
+The callback returns nothing. A read-only call returns the receiver itself. A changed call returns a regular handle of the receiver's kind. A view follows its occurrence across index changes. Replacing or removing that occurrence invalidates the view and its descendants. All views expire on exit, including when the callback throws. Use a same-engine factory leaf for replacement. Read a leaf with `.text`. The list surface supports length, indexed reads, indexed replacement and `splice(start, count, ...items)` with integer bounds. Splice returns nothing so deleting a range never has to hydrate the removed items.
+
+## What gets copied
+
+1. Pin the receiver once. Derive shared accessor prototypes from the grammar's query slots and builder places. A field read uses the original word or a local override. A child view is keyed by its parent and slot or original item position. Two cells pointing to the same record can change independently.
+2. Indexing into an unchanged list reads one cell. Point replacements use a sparse map. The first structural change creates an ordering of original ranges and inserted tokens. Later reads resolve against this order. Lookup is linear in the number of pieces. Removing items also invalidates any cached occurrences.
+3. After successful return, check edited paths, then use the existing JS arena scope, record and run allocators, ownership operations and list options. Write reachable changed holders once, reuse unchanged cells with holds, and create the ordinary result view at the root. The native renderer sees a regular arena record. No JS draft crosses the binding.
+4. A changed flat run still costs a linear pass over its final items. The result's public wrappers can also materialize data. The counters cover the prototype's own reads, views and structural writes. Factory calls inside user code, runtime wrappers, text allocations and memory retained by existing backing rules are outside those counters.
+
+## Checks
+
+From the repo root, use a built checkout with the JS packages and arena-enabled native bindings. The extra language checks need the Python and TypeScript bindings as well.
+
+```sh
+D=docs/superpowers/probes/2026-12-17-textref/draft
+export SITTIR_ALLOW_DEBUG_VALIDATE=1
+node --test "$D/order.test.mjs" "$D/draft.test.mjs"
+node --test "$D/languages.test.mjs"
+node "$D/compare.mjs"
+```
+
+The 6,400-item test reads one element and replaces eight. It observes two draft views, one original item read, one published run and two records. The live arena count returns to zero after both versions are released. The order test checks 2,000 deterministic splices against a JS array. The language checks rename a function and release the original before the first render of the result.
+
+### Rebuild timing
+
+On macOS arm64 with Node 26.15.0 and a development binding, each cell below is the median of three process medians in milliseconds. Each process alternated the two paths for six warmups and twenty measured calls per row. Both paths publish **one** result. The setter copies the exposed items, applies all substitutions, then calls `$with.elements(...items)`. The draft replaces the same positions by index. The timer includes result construction. Output checks, rendering, release and waiting for cleanup happen afterward.
+
+| Items | Replacements | Setter | Draft |
+|---:|---:|---:|---:|
+| 64 | 1 | 0.105 | 0.088 |
+| 64 | 8 | 0.095 | 0.080 |
+| 1,024 | 1 | 0.384 | 0.251 |
+| 1,024 | 8 | 0.302 | 0.222 |
+| 6,400 | 1 | 1.350 | 0.942 |
+| 6,400 | 8 | 1.322 | 0.967 |
+
+This microbenchmark uses repeated built identifiers. It measures two JS publication paths. It cannot estimate a native speedup. If wide runs dominate a representative workload, measure a bulk copy-and-retain operation on unchanged spans before considering any transport for draft objects.
+
+## Limits
+
+- This exercise uses the private arena codec and trusted grammar values. It covers materialized records with generated slot metadata. Object storage, independent root leaves, count slots, unit edits and a complete set of grammar-specific projections and admission checks are outside its scope. Do not use it as a public validator.
+- The Rust parameter example preserves the attributed wrapper on reads and recreates it for inserted plain parameters. The probe handles optional separated lists with an unambiguous item layout. It does not generate adapters for every possible wrapper or form.
+- It rejects changed holders with trivia rows or replacement metadata it cannot preserve. Existing unchanged subtrees retain their bytes. The existing renderer formats rebuilt regions. This experiment does not implement immutable trivia editing, replacement tables, source rebasing or asynchronous release.
+- The proxy is a small indexed view. It is not an Array. Callbacks must be synchronous and must not manually dispose the engine or release handles during editing. Intermediate node construction by explicit factory calls follows the engine's ordinary lifetime rules.
