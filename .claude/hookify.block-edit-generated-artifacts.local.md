@@ -5,7 +5,7 @@ event: file
 conditions:
   - field: file_path
     operator: regex_match
-    pattern: 'packages/(rust|python|typescript)/(src/|\.sittir/|factory-map\.json5$|overrides\.suggested\.ts$)|rust/crates/sittir-(rust|python|typescript)/src/'
+    pattern: 'packages/(?!(?:cli|codegen|common|model|tools|types)/)[^/]+/(src/|\.sittir/|factory-map\.json5$|overrides\.suggested\.ts$)|rust/crates/sittir-(?!(?:core|engine|node-macros|parity-tests)/)[^/]+/src/'
 action: block
 ---
 
@@ -14,6 +14,6 @@ action: block
 Hand-editing it will be overwritten on the next regen and diverges from the source of truth. Instead:
 
 1. Fix the codegen — `packages/codegen/src/**` — or the grammar overrides — `packages/<lang>/grammar.sittir.ts` (note: `grammar.sittir.ts` is editable; `overrides.suggested.ts` is generated).
-2. Regenerate: `pnpm exec tsx packages/cli/src/cli.ts gen --grammar <rust|python|typescript> --all --output packages/<lang>/src`
+2. Regenerate: `pnpm exec tsx packages/cli/src/cli.ts gen --grammar <lang> --all --output packages/<lang>/src`
 
-(Editable by design: `packages/codegen/src/**`, `packages/<lang>/grammar.sittir.ts`, and the hand-written crates `rust/crates/sittir-core`/`sittir-parity-tests`. Blocked: `packages/{rust,python,typescript}/{src,.sittir}`, `factory-map.json5`, `overrides.suggested.ts`, `rust/crates/sittir-{rust,python,typescript}/src/**` — including inside `.claude/worktrees/`.)
+(Editable by design: `packages/codegen/src/**`, `packages/<lang>/grammar.sittir.ts`, and the hand-written packages `packages/{cli,codegen,common,model,tools,types}` and crates `rust/crates/sittir-{core,engine,node-macros,parity-tests}`. Blocked, for every grammar package: `packages/<lang>/{src,.sittir}`, `factory-map.json5`, `overrides.suggested.ts`, `rust/crates/sittir-<lang>/src/**` — including inside `.claude/worktrees/`.)

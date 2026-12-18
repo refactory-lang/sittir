@@ -102,7 +102,7 @@ The bootstrap and any codegen change must leave the stable grammars byte-identic
 
 ```bash
 pnpm run regen:all                      # every grammar, native builds + workspace check
-git diff --stat -- packages/{rust,typescript,python} rust/crates   # only expected churn
+git diff --stat -- packages rust/crates   # only expected churn
 pnpm exec tsx packages/cli/src/cli.ts validate counts && pnpm run validate:history
 ```
 

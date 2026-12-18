@@ -24,11 +24,11 @@ Apply it concretely:
 
 Generated files are derived artifacts. If they are wrong, fix `packages/codegen/src/` or `packages/<lang>/grammar.sittir.ts`, then regenerate.
 
-Never hand-edit:
+Never hand-edit, in any grammar package (`pnpm exec tsx packages/tools/src/scripts/list-grammars.ts all` lists them):
 
-- `packages/{rust,python,typescript}/src/*`
-- `packages/{rust,python,typescript}/.sittir/*`
-- `packages/{rust,python,typescript}/overrides.suggested.ts` (written next to `grammar.sittir.ts` only when there are suggestions)
+- `packages/<lang>/src/*`
+- `packages/<lang>/.sittir/*`
+- `packages/<lang>/overrides.suggested.ts` (written next to `grammar.sittir.ts` only when there are suggestions)
 
 ## Generated-output hygiene
 
