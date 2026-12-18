@@ -4,5 +4,6 @@
 		"tree-sitter-cli 0.27.1",
 		"wasi-sdk 34.0",
 		"binaryen 132"
-	]
+	],
+	"wasm": "2c049e34fc89e635a7f6db217a678ccdb22073a9a162b750d8b83d5d8335ae48"
 }

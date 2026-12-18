@@ -26,7 +26,7 @@ export const probeKind: CommandModule = {
 			.option('--full', 'Emit complete multi-lane trace (like --trace)')
 			.option(
 				'--shipped',
-				"Also parse with the grammar's shipped upstream wasm (tree-sitter-<lang> on npm) and include its cst/sexp/hasError for comparison against the override parser"
+				"Also parse with the grammar's upstream parser (.sittir/upstream.wasm, the unmodified upstream grammar) and include its cst/sexp/hasError for comparison against the override parser"
 			)
 			.action(
 				async (opts: {

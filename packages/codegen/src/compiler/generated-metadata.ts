@@ -5,7 +5,7 @@ import { languageAt, languageOf, treeParser, type ParserLanguage, type TreeParse
 import { grammarPackage, REPO_ROOT, sittirDirOf, type GrammarPackage } from '../grammars.ts';
 import type * as TS from 'web-tree-sitter';
 import { fromMissingParserTables, fromStaleParser, GrammarDiagnosticError } from './diagnostics/grammar-diagnostics.ts';
-import { builtParserWasm } from '../transpile/compile-parser.ts';
+import { builtParserWasm, builtUpstreamWasm } from '../transpile/compile-parser.ts';
 import {
 	deriveFieldRuntimeName,
 	joinIdNames,
@@ -34,6 +34,15 @@ export async function loadPackageIdTables(pkg: GrammarPackage): Promise<Generate
 	const grammarJson: GrammarJson = JSON.parse(readFileSync(grammarJsonPath, 'utf8'));
 	const tables = await deriveGeneratedIdTablesFromParserCSource(readFileSync(parserCPath, 'utf8'), relative(REPO_ROOT, parserCPath), grammarJson);
 	return { ...tables, parser: await loadBuiltParser(pkg, grammarJson) };
+}
+
+export async function upstreamLanguageOf(pkg: Pick<GrammarPackage, 'dir' | 'name'>): Promise<ParserLanguage> {
+	const wasm = builtUpstreamWasm(pkg.dir);
+	if (!wasm.fresh) {
+		const stale = fromStaleParser(pkg.name, relative(REPO_ROOT, wasm.wasmPath), wasm.reason);
+		throw new GrammarDiagnosticError([stale], [stale]);
+	}
+	return languageOf(wasm.bytes, wasm.record.wasm);
 }
 
 async function loadBuiltParser(pkg: GrammarPackage, grammar: GrammarJson): Promise<BuiltParser> {

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { treeParser, type TSNode } from '../validate/common.ts';
-import { ourLanguageOf, upstreamLanguageOf } from './upstream-parse.ts';
+import { ourLanguageOf } from './upstream-parse.ts';
+import { upstreamLanguageOf } from '../validate/common.ts';
 
 const STARRED_RIGHT_HAND_SIDES = ['x = *a, *b\n', 'x = *a, b\n', 'x = b, *a\n', 'x = y = *a, *b\n'];
 
