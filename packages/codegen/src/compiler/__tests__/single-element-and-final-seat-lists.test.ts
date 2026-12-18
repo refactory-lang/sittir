@@ -149,7 +149,7 @@ describe('a terminated list beside a lone element written without its separator'
 	it('binds the trailing-comma modifier as a separator written after one lone element or after two elements', async () => {
 		const model = slotModelOf(buildNodeModel(nodeMap, generatedIdTables), raw);
 		expect(model.get('tuple_elements')?.list).toMatchObject({ singleElementNeedsTrailing: true, singleElementNoTrailingKinds: ['rest'] });
-		const bindings = resolveModifiers(await readBindings('(tuple_elements "," @trailingComma .) @pattern.tuple'), modifierVocabulary('trailingComma'), model);
+		const bindings = resolveModifiers(await readBindings('(tuple_elements "," @trailingComma .) @pattern.expression.collection.tuple'), modifierVocabulary('trailingComma'), model);
 		const route = resolveRoutes({ grammar: 'g', bindings, model, textTokens: new Set(), layoutSlots: [], vocabulary: EMPTY_VOCABULARY })
 			.slots.get('tuple_elements')
 			?.find((r) => r.name === 'trailingComma');

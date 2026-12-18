@@ -15,9 +15,9 @@ const py = await createEngine(python);
 
 export function aWildcardRestIsACasePatternNotAParameter(): void {
 	// @ts-expect-error a rest of _ names no parameter
-	py.build.typedParameter({ name: py.build.restPattern('_'), type: py.build.identifier('int') });
-	py.build.typedParameter({ name: py.build.restPattern('args'), type: py.build.identifier('int') });
-	py.build.typedParameter({ name: py.build.restPattern({ pattern: 'args' }), type: py.build.identifier('int') });
+	py.build.typedParameter({ name: py.build.spreadPattern('_'), type: py.build.identifier('int') });
+	py.build.typedParameter({ name: py.build.spreadPattern('args'), type: py.build.identifier('int') });
+	py.build.typedParameter({ name: py.build.spreadPattern({ pattern: 'args' }), type: py.build.identifier('int') });
 }
 
 export function aCaseTupleTakesTheCasePatternsItIsGiven(): void {

@@ -161,8 +161,8 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly decoratedDefinitionClassDeclaration: Builders['buildDecoratedDefinitionClassDeclaration'];
 	readonly names: Builders['buildNames'];
 	readonly bareTuplePattern: Builders['buildBareTuplePattern'];
-	readonly restPattern: Builders['buildRestPattern'];
-	readonly mapRestPattern: Builders['buildMapRestPattern'];
+	readonly spreadPattern: Builders['buildSpreadPattern'];
+	readonly mapSpreadPattern: Builders['buildMapSpreadPattern'];
 	readonly lambdaExpression: Builders['buildLambdaExpression'];
 	readonly formatExpression: Builders['buildFormatExpression'];
 	readonly methodDeclaration: Builders['buildMethodDeclaration'];
@@ -324,25 +324,25 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		} as const)
 	);
 	const splatPattern: Overlay.Routes<Builders>['splatPattern'] = Object.freeze({
-		list: $at('buildRestPattern'),
-		dictionary: $at('buildMapRestPattern')
+		list: $at('buildSpreadPattern'),
+		dictionary: $at('buildMapSpreadPattern')
 	} as const);
 	const parameter: Overlay.Routes<Builders>['parameter'] = Object.freeze({
 		identifier: F.buildIdentifier,
 		typed: $at('buildTypedParameter'),
 		default: $at('buildDefaultParameter'),
 		typedDefault: $at('buildTypedDefaultParameter'),
-		listSplat: $at('buildRestPattern'),
+		listSplat: $at('buildSpreadPattern'),
 		tuple: $at('buildTuplePattern'),
 		keywordSeparator: F.buildKeywordSeparator,
 		positionalSeparator: F.buildPositionalSeparator,
-		dictionarySplat: $at('buildMapRestPattern')
+		dictionarySplat: $at('buildMapSpreadPattern')
 	} as const);
 	const pattern: Overlay.Routes<Builders>['pattern'] = Object.freeze({
 		identifier: F.buildIdentifier,
 		subscript: subscript,
 		attribute: $at('buildAttribute'),
-		listSplat: $at('buildRestPattern'),
+		listSplat: $at('buildSpreadPattern'),
 		tuple: $at('buildTuplePattern'),
 		list: $at('buildListPattern')
 	} as const);
@@ -1133,7 +1133,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		parenthesized: $at('buildParenthesizedExpression'),
 		generator: $at('buildGeneratorExpression'),
 		ellipsis: F.buildEllipsis,
-		listSplat: $at('buildRestPattern')
+		listSplat: $at('buildSpreadPattern')
 	} as const);
 	const yieldFromClause$comparison: Overlay.Routes<Builders>['yieldFromClause$comparison'] =
 		K.yieldFromClause$comparison(F.buildYieldFromClause, comparisonOperator);
@@ -2486,8 +2486,8 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		decoratedDefinitionClassDeclaration: $at('buildDecoratedDefinitionClassDeclaration'),
 		names: $at('buildNames'),
 		bareTuplePattern: $at('buildBareTuplePattern'),
-		restPattern: $at('buildRestPattern'),
-		mapRestPattern: $at('buildMapRestPattern'),
+		spreadPattern: $at('buildSpreadPattern'),
+		mapSpreadPattern: $at('buildMapSpreadPattern'),
 		lambdaExpression: $at('buildLambdaExpression'),
 		formatExpression: $at('buildFormatExpression'),
 		methodDeclaration: $at('buildMethodDeclaration'),

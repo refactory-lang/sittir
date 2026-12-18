@@ -350,7 +350,7 @@
         "named": true
       },
       {
-        "type": "map_rest_pattern",
+        "type": "map_spread_pattern",
         "named": true
       },
       {
@@ -358,7 +358,7 @@
         "named": true
       },
       {
-        "type": "rest_pattern",
+        "type": "spread_pattern",
         "named": true
       },
       {
@@ -392,7 +392,7 @@
         "named": true
       },
       {
-        "type": "rest_pattern",
+        "type": "spread_pattern",
         "named": true
       },
       {
@@ -478,15 +478,15 @@
         "named": true
       },
       {
-        "type": "rest_pattern",
-        "named": true
-      },
-      {
         "type": "set",
         "named": true
       },
       {
         "type": "set_comprehension",
+        "named": true
+      },
+      {
+        "type": "spread_pattern",
         "named": true
       },
       {
@@ -1965,7 +1965,7 @@
             "named": true
           },
           {
-            "type": "map_rest_pattern",
+            "type": "map_spread_pattern",
             "named": true
           }
         ]
@@ -3269,7 +3269,7 @@
             "named": true
           },
           {
-            "type": "rest_pattern",
+            "type": "spread_pattern",
             "named": true
           }
         ]
@@ -3293,7 +3293,7 @@
     }
   },
   {
-    "type": "map_rest_pattern",
+    "type": "map_spread_pattern",
     "named": true,
     "fields": {
       "pattern": {
@@ -3866,34 +3866,6 @@
     }
   },
   {
-    "type": "rest_pattern",
-    "named": true,
-    "fields": {
-      "pattern": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "_",
-            "named": false
-          },
-          {
-            "type": "attribute",
-            "named": true
-          },
-          {
-            "type": "identifier",
-            "named": true
-          },
-          {
-            "type": "subscript",
-            "named": true
-          }
-        ]
-      }
-    }
-  },
-  {
     "type": "return_statement",
     "named": true,
     "fields": {},
@@ -4216,6 +4188,34 @@
           },
           {
             "type": "identifier",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "spread_pattern",
+    "named": true,
+    "fields": {
+      "pattern": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "_",
+            "named": false
+          },
+          {
+            "type": "attribute",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "subscript",
             "named": true
           }
         ]
@@ -4786,11 +4786,11 @@
             "named": true
           },
           {
-            "type": "map_rest_pattern",
+            "type": "map_spread_pattern",
             "named": true
           },
           {
-            "type": "rest_pattern",
+            "type": "spread_pattern",
             "named": true
           }
         ]

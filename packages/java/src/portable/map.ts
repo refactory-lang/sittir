@@ -6328,11 +6328,11 @@ export interface JavaMap extends V.GrammarMap {
 		readonly pattern: {
 			readonly $forms: V.Form<'content'>;
 		};
+		readonly 'pattern.element.struct.field': {
+			readonly $forms: V.Form<'content'>;
+		};
 		readonly 'pattern.expression.call.construct': {
 			readonly $forms: V.Form<'content' | 'recordPatternBody'>;
-		};
-		readonly 'pattern.struct.field': {
-			readonly $forms: V.Form<'content'>;
 		};
 		readonly 'pattern.wildcard': {
 			readonly $text: PortableTexts['pattern.wildcard'];
@@ -7094,8 +7094,8 @@ export interface JavaMap extends V.GrammarMap {
 			readonly 'literal.string.text': TSKindId.MultilineStringFragment | TSKindId.StringFragment;
 			readonly modifier: TSKindId.Modifiers;
 			readonly pattern: TSKindId.Pattern;
+			readonly 'pattern.element.struct.field': TSKindId.RecordPatternComponent;
 			readonly 'pattern.expression.call.construct': TSKindId.RecordPattern;
-			readonly 'pattern.struct.field': TSKindId.RecordPatternComponent;
 			readonly 'pattern.wildcard': TSKindId.UnderscorePattern;
 			readonly 'statement.assert': TSKindId.AssertStatement;
 			readonly 'statement.block': TSKindId.Block;
@@ -7251,8 +7251,8 @@ export interface JavaMap extends V.GrammarMap {
 		readonly 'literal.string.text': never;
 		readonly modifier: never;
 		readonly pattern: never;
+		readonly 'pattern.element.struct.field': never;
 		readonly 'pattern.expression.call.construct': never;
-		readonly 'pattern.struct.field': never;
 		readonly 'pattern.wildcard': never;
 		readonly 'statement.assert': never;
 		readonly 'statement.block': never;

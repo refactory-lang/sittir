@@ -38,7 +38,7 @@ export namespace Declaration {
 		// claimed by prt
 		readonly $path: K;
 		readonly name?: Slot<G, K, 'name', unknown>;
-		readonly value?: Slot<G, K, 'value', V.Expression.Any<G> | V.Declaration.Constant<G> | V.Declaration.Variable<G> | V.Pattern.Tuple.Bare<G>>;
+		readonly value?: Slot<G, K, 'value', V.Expression.Any<G> | V.Declaration.Constant<G> | V.Declaration.Variable<G> | V.Pattern.Expression.Collection.Tuple.Bare<G>>;
 	}
 	export namespace Parameter {
 		export type AnyWithType<G extends GrammarMap> = V.Declaration.Parameter.Any<G> | V.Type.Any<G>;

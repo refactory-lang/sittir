@@ -274,38 +274,38 @@
 (type_conversion) @expression.interpolation.conversion
 
 ; ── pattern ────────────────────────────────────────────────────────────────────
-(tuple_pattern) @pattern.tuple
-(pattern_list) @pattern.tuple.bare
+(tuple_pattern) @pattern.expression.collection.tuple
+(pattern_list) @pattern.expression.collection.tuple.bare
 (pattern_list item: (_) @elements)
 (pattern_list "," @trailingComma .)
-(case_pattern_list) @pattern.tuple.bare
+(case_pattern_list) @pattern.expression.collection.tuple.bare
 (case_pattern_list item: (_) @elements)
 (case_pattern_list "," @trailingComma .)
-(list_pattern (patterns)? @elements) @pattern.list
-(list_splat_pattern) @pattern.splat
+(list_pattern (patterns)? @elements) @pattern.expression.collection.list
+(list_splat_pattern) @pattern.element.splat
 (list_splat_pattern target: (_) @pattern)
-(dictionary_splat_pattern) @pattern.splat.dictionary
+(dictionary_splat_pattern) @pattern.element.splat.dictionary
 (dictionary_splat_pattern target: (_) @pattern)
 (union_pattern) @pattern.or
 (union_pattern simple_pattern: (_) @patterns)
-(dict_pattern) @pattern.dict
-(key_value_pattern) @pattern.object.pair
+(dict_pattern) @pattern.expression.collection.dict
+(key_value_pattern) @pattern.element.pair
 (key_value_pattern key: (_) @key value: (_) @value)
-(splat_pattern_list) @pattern.splat
+(splat_pattern_list) @pattern.element.splat
 (splat_pattern_list name: (_) @pattern)
-(splat_pattern_dictionary) @pattern.splat.dictionary
+(splat_pattern_dictionary) @pattern.element.splat.dictionary
 (splat_pattern_dictionary name: (_) @pattern)
 (class_pattern name: (_) @type) @pattern.expression.call.construct
 (class_pattern arguments: (class_pattern_arguments item: (_) @arguments item: (case_pattern (keyword_pattern)) @fields))
-(keyword_pattern value: (_) @pattern) @pattern.struct.field
+(keyword_pattern value: (_) @pattern) @pattern.element.struct.field
 (keyword_pattern name: (_) @member)
 (wildcard_pattern) @pattern.wildcard
-(complex_pattern) @pattern.complex
+(complex_pattern) @pattern.expression.binary.arithmetic
 (complex_pattern negative: _ @negative)
-(complex_pattern operator: "+") @pattern.complex.add
-(complex_pattern operator: "-") @pattern.complex.subtract
-(case_tuple_pattern) @pattern.tuple
-(case_list_pattern) @pattern.list
+(complex_pattern operator: "+") @pattern.expression.binary.arithmetic.add
+(complex_pattern operator: "-") @pattern.expression.binary.arithmetic.subtract
+(case_tuple_pattern) @pattern.expression.collection.tuple
+(case_list_pattern) @pattern.expression.collection.list
 (case_as_pattern) @pattern.as
 (case_as_pattern (case_pattern) @pattern)
 (case_as_pattern (identifier) @name)

@@ -211,8 +211,8 @@ export const buildDecoratedDefinitionClassDeclaration = dispatched(
 );
 export const buildNames = dispatched(() => backend().buildNames);
 export const buildBareTuplePattern = dispatched(() => backend().buildBareTuplePattern);
-export const buildRestPattern = dispatched(() => backend().buildRestPattern);
-export const buildMapRestPattern = dispatched(() => backend().buildMapRestPattern);
+export const buildSpreadPattern = dispatched(() => backend().buildSpreadPattern);
+export const buildMapSpreadPattern = dispatched(() => backend().buildMapSpreadPattern);
 export const buildAsPatternTarget = dispatched(() => backend().buildAsPatternTarget);
 export const buildLambdaExpression = dispatched(() => backend().buildLambdaExpression);
 export const buildFormatExpression = dispatched(() => backend().buildFormatExpression);
@@ -420,8 +420,8 @@ export const _factoryMap = {
 	decorated_definition_class_declaration: buildDecoratedDefinitionClassDeclaration,
 	names: buildNames,
 	bare_tuple_pattern: buildBareTuplePattern,
-	rest_pattern: buildRestPattern,
-	map_rest_pattern: buildMapRestPattern,
+	spread_pattern: buildSpreadPattern,
+	map_spread_pattern: buildMapSpreadPattern,
 	as_pattern_target: buildAsPatternTarget,
 	lambda_expression: buildLambdaExpression,
 	format_expression: buildFormatExpression,

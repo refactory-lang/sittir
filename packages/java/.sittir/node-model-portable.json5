@@ -5214,10 +5214,10 @@
       }
     },
     "record_pattern_component": {
-      "vocab": "pattern.struct.field",
+      "vocab": "pattern.element.struct.field",
       "read": [
         {
-          "vocab": "pattern.struct.field",
+          "vocab": "pattern.element.struct.field",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -6642,13 +6642,13 @@
       {
         "depth": 3,
         "paths": 55,
-        "kinds": 65,
+        "kinds": 64,
         "refinements": 26
       },
       {
         "depth": 4,
-        "paths": 55,
-        "kinds": 18,
+        "paths": 56,
+        "kinds": 19,
         "refinements": 22
       },
       {

@@ -4589,28 +4589,28 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 	});
 
-	describe('rest_pattern', () => {
+	describe('spread_pattern', () => {
 		it('factory produces correct type', () => {
-			const node = ir.restPattern({ $type: TSKindId.Identifier, text: 'test' } as never);
-			expect(node.$type).toBe(TSKindId.RestPattern);
+			const node = ir.spreadPattern({ $type: TSKindId.Identifier, text: 'test' } as never);
+			expect(node.$type).toBe(TSKindId.SpreadPattern);
 			expectBuiltNode(node);
 		});
 		it('render produces non-empty string', () => {
-			const node = ir.restPattern({ $type: TSKindId.Identifier, text: 'test' } as never);
+			const node = ir.spreadPattern({ $type: TSKindId.Identifier, text: 'test' } as never);
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
 			expect(rendered).toContain('test');
 		});
 	});
 
-	describe('map_rest_pattern', () => {
+	describe('map_spread_pattern', () => {
 		it('factory produces correct type', () => {
-			const node = ir.mapRestPattern({ $type: TSKindId.Identifier, text: 'test' } as never);
-			expect(node.$type).toBe(TSKindId.MapRestPattern);
+			const node = ir.mapSpreadPattern({ $type: TSKindId.Identifier, text: 'test' } as never);
+			expect(node.$type).toBe(TSKindId.MapSpreadPattern);
 			expectBuiltNode(node);
 		});
 		it('render produces non-empty string', () => {
-			const node = ir.mapRestPattern({ $type: TSKindId.Identifier, text: 'test' } as never);
+			const node = ir.mapSpreadPattern({ $type: TSKindId.Identifier, text: 'test' } as never);
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
 			expect(rendered).toContain('test');

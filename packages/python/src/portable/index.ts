@@ -35,11 +35,11 @@ export interface PortableIds {
 		| TSKindId.ClassDefinition
 		| TSKindId.ConstructorDeclaration
 		| TSKindId.DefaultParameter
-		| TSKindId.MapRestPattern
+		| TSKindId.MapSpreadPattern
 		| TSKindId.DottedName
 		| TSKindId.FunctionDefinition
 		| TSKindId.Identifier
-		| TSKindId.RestPattern
+		| TSKindId.SpreadPattern
 		| TSKindId.MemberType
 		| TSKindId.MethodDeclaration
 		| TSKindId.SplatPatternDictionary
@@ -70,19 +70,19 @@ export interface PortableIds {
 	'declaration.member.type': TSKindId.ClassDefinition | TSKindId.TypeAliasStatement;
 	'declaration.parameter':
 		| TSKindId.DefaultParameter
-		| TSKindId.MapRestPattern
+		| TSKindId.MapSpreadPattern
 		| TSKindId.DottedName
 		| TSKindId.Identifier
-		| TSKindId.RestPattern
+		| TSKindId.SpreadPattern
 		| TSKindId.MemberType
 		| TSKindId.SplatPatternDictionary
 		| TSKindId.SplatPatternList
 		| TSKindId.TypedDefaultParameter
 		| TSKindId.TypedParameter;
 	'declaration.parameter.identifier': TSKindId.DottedName | TSKindId.Identifier | TSKindId.MemberType;
-	'declaration.parameter.rest':
-		| TSKindId.MapRestPattern
-		| TSKindId.RestPattern
+	'declaration.parameter.spread':
+		| TSKindId.MapSpreadPattern
+		| TSKindId.SpreadPattern
 		| TSKindId.SplatPatternDictionary
 		| TSKindId.SplatPatternList;
 	'declaration.type': TSKindId.ClassDefinition | TSKindId.TypeAliasStatement;
@@ -134,7 +134,7 @@ export interface PortableIds {
 		| TSKindId.ConditionalExpression
 		| TSKindId.Dictionary
 		| TSKindId.DictionaryComprehension
-		| TSKindId.MapRestPattern
+		| TSKindId.MapSpreadPattern
 		| TSKindId.DottedName
 		| TSKindId.Ellipsis
 		| TSKindId.EscapeInterpolation
@@ -171,7 +171,7 @@ export interface PortableIds {
 		| TSKindId.LambdaWithinForInClause
 		| TSKindId.List
 		| TSKindId.ListComprehension
-		| TSKindId.RestPattern
+		| TSKindId.SpreadPattern
 		| TSKindId.MemberType
 		| TSKindId.NamedExpression
 		| TSKindId.None
@@ -321,12 +321,12 @@ export interface PortableIds {
 		| TSKindId.True;
 	'expression.member': TSKindId.Attribute;
 	'expression.parenthesized': TSKindId.ParenthesizedExpression;
-	'expression.rest':
-		| TSKindId.MapRestPattern
-		| TSKindId.RestPattern
+	'expression.slice': TSKindId.Slice;
+	'expression.spread':
+		| TSKindId.MapSpreadPattern
+		| TSKindId.SpreadPattern
 		| TSKindId.SplatPatternDictionary
 		| TSKindId.SplatPatternList;
-	'expression.slice': TSKindId.Slice;
 	'expression.subscript': TSKindId.Subscript;
 	'expression.unary': TSKindId.NotOperator | TSKindId.UnaryOperator;
 	'expression.unary.bitwise_not': TSKindId.UnaryOperator;
@@ -471,7 +471,7 @@ export interface PortableIds {
 		| TSKindId.ComplexPattern
 		| TSKindId.ConcatenatedString
 		| TSKindId.DictPattern
-		| TSKindId.MapRestPattern
+		| TSKindId.MapSpreadPattern
 		| TSKindId.DottedName
 		| TSKindId.Ellipsis
 		| TSKindId.EscapeInterpolation
@@ -501,7 +501,7 @@ export interface PortableIds {
 		| TSKindId.KeyValuePattern
 		| TSKindId.KeywordPattern
 		| TSKindId.ListPattern
-		| TSKindId.RestPattern
+		| TSKindId.SpreadPattern
 		| TSKindId.MemberType
 		| TSKindId.None
 		| TSKindId.BareTuplePattern
@@ -515,14 +515,55 @@ export interface PortableIds {
 		| TSKindId.UnionPattern
 		| TSKindId.WildcardPattern;
 	'pattern.as': TSKindId.CaseAsPattern;
-	'pattern.complex': TSKindId.ComplexPattern;
-	'pattern.complex.add': TSKindId.ComplexPattern;
-	'pattern.complex.subtract': TSKindId.ComplexPattern;
-	'pattern.expression': TSKindId.ClassPattern;
+	'pattern.element':
+		| TSKindId.MapSpreadPattern
+		| TSKindId.KeyValuePattern
+		| TSKindId.KeywordPattern
+		| TSKindId.SpreadPattern
+		| TSKindId.SplatPatternDictionary
+		| TSKindId.SplatPatternList;
+	'pattern.element.pair': TSKindId.KeyValuePattern;
+	'pattern.element.spread':
+		| TSKindId.MapSpreadPattern
+		| TSKindId.SpreadPattern
+		| TSKindId.SplatPatternDictionary
+		| TSKindId.SplatPatternList;
+	'pattern.element.spread.map': TSKindId.MapSpreadPattern | TSKindId.SplatPatternDictionary;
+	'pattern.element.struct': TSKindId.KeywordPattern;
+	'pattern.element.struct.field': TSKindId.KeywordPattern;
+	'pattern.expression':
+		| TSKindId.CaseListPattern
+		| TSKindId.CasePatternList
+		| TSKindId.CaseTuplePattern
+		| TSKindId.ClassPattern
+		| TSKindId.ComplexPattern
+		| TSKindId.DictPattern
+		| TSKindId.ListPattern
+		| TSKindId.BareTuplePattern
+		| TSKindId.TuplePattern;
+	'pattern.expression.binary': TSKindId.ComplexPattern;
+	'pattern.expression.binary.arithmetic': TSKindId.ComplexPattern;
+	'pattern.expression.binary.arithmetic.add': TSKindId.ComplexPattern;
+	'pattern.expression.binary.arithmetic.subtract': TSKindId.ComplexPattern;
 	'pattern.expression.call': TSKindId.ClassPattern;
 	'pattern.expression.call.construct': TSKindId.ClassPattern;
+	'pattern.expression.collection':
+		| TSKindId.CaseListPattern
+		| TSKindId.CasePatternList
+		| TSKindId.CaseTuplePattern
+		| TSKindId.DictPattern
+		| TSKindId.ListPattern
+		| TSKindId.BareTuplePattern
+		| TSKindId.TuplePattern;
+	'pattern.expression.collection.list': TSKindId.CaseListPattern | TSKindId.ListPattern;
+	'pattern.expression.collection.map': TSKindId.DictPattern;
+	'pattern.expression.collection.tuple':
+		| TSKindId.CasePatternList
+		| TSKindId.CaseTuplePattern
+		| TSKindId.BareTuplePattern
+		| TSKindId.TuplePattern;
+	'pattern.expression.collection.tuple.bare': TSKindId.CasePatternList | TSKindId.BareTuplePattern;
 	'pattern.identifier': TSKindId.DottedName | TSKindId.Identifier | TSKindId.MemberType;
-	'pattern.list': TSKindId.CaseListPattern | TSKindId.ListPattern;
 	'pattern.literal':
 		| TSKindId.ConcatenatedString
 		| TSKindId.Ellipsis
@@ -554,24 +595,7 @@ export interface PortableIds {
 		| TSKindId.String
 		| TSKindId.StringFragment
 		| TSKindId.True;
-	'pattern.map': TSKindId.DictPattern;
-	'pattern.object': TSKindId.KeyValuePattern;
-	'pattern.object.pair': TSKindId.KeyValuePattern;
 	'pattern.or': TSKindId.UnionPattern;
-	'pattern.rest':
-		| TSKindId.MapRestPattern
-		| TSKindId.RestPattern
-		| TSKindId.SplatPatternDictionary
-		| TSKindId.SplatPatternList;
-	'pattern.rest.map': TSKindId.MapRestPattern | TSKindId.SplatPatternDictionary;
-	'pattern.struct': TSKindId.KeywordPattern;
-	'pattern.struct.field': TSKindId.KeywordPattern;
-	'pattern.tuple':
-		| TSKindId.CasePatternList
-		| TSKindId.CaseTuplePattern
-		| TSKindId.BareTuplePattern
-		| TSKindId.TuplePattern;
-	'pattern.tuple.bare': TSKindId.CasePatternList | TSKindId.BareTuplePattern;
 	'pattern.wildcard': TSKindId.WildcardPattern;
 	statement:
 		| TSKindId.AssertStatement
@@ -597,7 +621,7 @@ export interface PortableIds {
 		| TSKindId.DeleteStatement
 		| TSKindId.Dictionary
 		| TSKindId.DictionaryComprehension
-		| TSKindId.MapRestPattern
+		| TSKindId.MapSpreadPattern
 		| TSKindId.DottedName
 		| TSKindId.ElifClause
 		| TSKindId.Ellipsis
@@ -643,7 +667,7 @@ export interface PortableIds {
 		| TSKindId.LambdaWithinForInClause
 		| TSKindId.List
 		| TSKindId.ListComprehension
-		| TSKindId.RestPattern
+		| TSKindId.SpreadPattern
 		| TSKindId.MatchStatement
 		| TSKindId.MemberType
 		| TSKindId.MethodDeclaration
@@ -695,11 +719,11 @@ export interface PortableIds {
 		| TSKindId.ClassDefinition
 		| TSKindId.ConstructorDeclaration
 		| TSKindId.DefaultParameter
-		| TSKindId.MapRestPattern
+		| TSKindId.MapSpreadPattern
 		| TSKindId.DottedName
 		| TSKindId.FunctionDefinition
 		| TSKindId.Identifier
-		| TSKindId.RestPattern
+		| TSKindId.SpreadPattern
 		| TSKindId.MemberType
 		| TSKindId.MethodDeclaration
 		| TSKindId.SplatPatternDictionary
@@ -725,7 +749,7 @@ export interface PortableIds {
 		| TSKindId.ConditionalExpression
 		| TSKindId.Dictionary
 		| TSKindId.DictionaryComprehension
-		| TSKindId.MapRestPattern
+		| TSKindId.MapSpreadPattern
 		| TSKindId.DottedName
 		| TSKindId.Ellipsis
 		| TSKindId.EscapeInterpolation
@@ -762,7 +786,7 @@ export interface PortableIds {
 		| TSKindId.LambdaWithinForInClause
 		| TSKindId.List
 		| TSKindId.ListComprehension
-		| TSKindId.RestPattern
+		| TSKindId.SpreadPattern
 		| TSKindId.MemberType
 		| TSKindId.NamedExpression
 		| TSKindId.None
@@ -846,7 +870,7 @@ export interface PortableTexts {
 	'declaration.member.type': never;
 	'declaration.parameter': never;
 	'declaration.parameter.identifier': never;
-	'declaration.parameter.rest': never;
+	'declaration.parameter.spread': never;
 	'declaration.type': never;
 	'declaration.type.class': never;
 	'declaration.type.type_alias': never;
@@ -949,8 +973,8 @@ export interface PortableTexts {
 	'expression.literal': never;
 	'expression.member': never;
 	'expression.parenthesized': never;
-	'expression.rest': never;
 	'expression.slice': never;
+	'expression.spread': never;
 	'expression.subscript': never;
 	'expression.unary': never;
 	'expression.unary.bitwise_not': never;
@@ -1004,25 +1028,27 @@ export interface PortableTexts {
 	'literal.string.unicode': never;
 	pattern: '_';
 	'pattern.as': never;
-	'pattern.complex': never;
-	'pattern.complex.add': never;
-	'pattern.complex.subtract': never;
+	'pattern.element': never;
+	'pattern.element.pair': never;
+	'pattern.element.spread': never;
+	'pattern.element.spread.map': never;
+	'pattern.element.struct': never;
+	'pattern.element.struct.field': never;
 	'pattern.expression': never;
+	'pattern.expression.binary': never;
+	'pattern.expression.binary.arithmetic': never;
+	'pattern.expression.binary.arithmetic.add': never;
+	'pattern.expression.binary.arithmetic.subtract': never;
 	'pattern.expression.call': never;
 	'pattern.expression.call.construct': never;
+	'pattern.expression.collection': never;
+	'pattern.expression.collection.list': never;
+	'pattern.expression.collection.map': never;
+	'pattern.expression.collection.tuple': never;
+	'pattern.expression.collection.tuple.bare': never;
 	'pattern.identifier': never;
-	'pattern.list': never;
 	'pattern.literal': never;
-	'pattern.map': never;
-	'pattern.object': never;
-	'pattern.object.pair': never;
 	'pattern.or': never;
-	'pattern.rest': never;
-	'pattern.rest.map': never;
-	'pattern.struct': never;
-	'pattern.struct.field': never;
-	'pattern.tuple': never;
-	'pattern.tuple.bare': never;
 	'pattern.wildcard': '_';
 	statement: 'break' | 'continue' | 'pass';
 	'statement.assert': never;
@@ -1128,10 +1154,10 @@ export interface PortableKindsAt {
 	'declaration.parameter': {
 		readonly $path: 'declaration.parameter';
 		readonly identifier: PortableKindsAt['declaration.parameter.identifier'];
-		readonly rest: PortableKindsAt['declaration.parameter.rest'];
+		readonly spread: PortableKindsAt['declaration.parameter.spread'];
 	};
 	'declaration.parameter.identifier': { readonly $namespace: 'declaration.parameter.identifier' };
-	'declaration.parameter.rest': { readonly $namespace: 'declaration.parameter.rest' };
+	'declaration.parameter.spread': { readonly $namespace: 'declaration.parameter.spread' };
 	'declaration.type': {
 		readonly $namespace: 'declaration.type';
 		readonly class: PortableKindsAt['declaration.type.class'];
@@ -1219,8 +1245,8 @@ export interface PortableKindsAt {
 		readonly literal: PortableKindsAt['expression.literal'];
 		readonly member: PortableKindsAt['expression.member'];
 		readonly parenthesized: PortableKindsAt['expression.parenthesized'];
-		readonly rest: PortableKindsAt['expression.rest'];
 		readonly slice: PortableKindsAt['expression.slice'];
+		readonly spread: PortableKindsAt['expression.spread'];
 		readonly subscript: PortableKindsAt['expression.subscript'];
 		readonly unary: PortableKindsAt['expression.unary'];
 		readonly yield: PortableKindsAt['expression.yield'];
@@ -1389,8 +1415,8 @@ export interface PortableKindsAt {
 	'expression.literal': { readonly $namespace: 'expression.literal' };
 	'expression.member': { readonly $path: 'expression.member' };
 	'expression.parenthesized': { readonly $path: 'expression.parenthesized' };
-	'expression.rest': { readonly $namespace: 'expression.rest' };
 	'expression.slice': { readonly $path: 'expression.slice' };
+	'expression.spread': { readonly $namespace: 'expression.spread' };
 	'expression.subscript': { readonly $path: 'expression.subscript' };
 	'expression.unary': {
 		readonly $path: 'expression.unary';
@@ -1525,49 +1551,69 @@ export interface PortableKindsAt {
 	pattern: {
 		readonly $path: 'pattern';
 		readonly as: PortableKindsAt['pattern.as'];
-		readonly complex: PortableKindsAt['pattern.complex'];
+		readonly element: PortableKindsAt['pattern.element'];
 		readonly expression: PortableKindsAt['pattern.expression'];
 		readonly identifier: PortableKindsAt['pattern.identifier'];
-		readonly list: PortableKindsAt['pattern.list'];
 		readonly literal: PortableKindsAt['pattern.literal'];
-		readonly map: PortableKindsAt['pattern.map'];
-		readonly object: PortableKindsAt['pattern.object'];
 		readonly or: PortableKindsAt['pattern.or'];
-		readonly rest: PortableKindsAt['pattern.rest'];
-		readonly struct: PortableKindsAt['pattern.struct'];
-		readonly tuple: PortableKindsAt['pattern.tuple'];
 		readonly wildcard: PortableKindsAt['pattern.wildcard'];
 	};
 	'pattern.as': { readonly $path: 'pattern.as' };
-	'pattern.complex': {
-		readonly $path: 'pattern.complex';
-		readonly add: PortableKindsAt['pattern.complex.add'];
-		readonly subtract: PortableKindsAt['pattern.complex.subtract'];
+	'pattern.element': {
+		readonly $namespace: 'pattern.element';
+		readonly pair: PortableKindsAt['pattern.element.pair'];
+		readonly spread: PortableKindsAt['pattern.element.spread'];
+		readonly struct: PortableKindsAt['pattern.element.struct'];
 	};
-	'pattern.complex.add': { readonly $path: 'pattern.complex.add' };
-	'pattern.complex.subtract': { readonly $path: 'pattern.complex.subtract' };
+	'pattern.element.pair': { readonly $path: 'pattern.element.pair' };
+	'pattern.element.spread': {
+		readonly $path: 'pattern.element.spread';
+		readonly map: PortableKindsAt['pattern.element.spread.map'];
+	};
+	'pattern.element.spread.map': { readonly $path: 'pattern.element.spread.map' };
+	'pattern.element.struct': {
+		readonly $path: 'pattern.element.struct';
+		readonly field: PortableKindsAt['pattern.element.struct.field'];
+	};
+	'pattern.element.struct.field': { readonly $path: 'pattern.element.struct.field' };
 	'pattern.expression': {
 		readonly $namespace: 'pattern.expression';
+		readonly binary: PortableKindsAt['pattern.expression.binary'];
 		readonly call: PortableKindsAt['pattern.expression.call'];
+		readonly collection: PortableKindsAt['pattern.expression.collection'];
 	};
+	'pattern.expression.binary': {
+		readonly $namespace: 'pattern.expression.binary';
+		readonly arithmetic: PortableKindsAt['pattern.expression.binary.arithmetic'];
+	};
+	'pattern.expression.binary.arithmetic': {
+		readonly $path: 'pattern.expression.binary.arithmetic';
+		readonly add: PortableKindsAt['pattern.expression.binary.arithmetic.add'];
+		readonly subtract: PortableKindsAt['pattern.expression.binary.arithmetic.subtract'];
+	};
+	'pattern.expression.binary.arithmetic.add': { readonly $path: 'pattern.expression.binary.arithmetic.add' };
+	'pattern.expression.binary.arithmetic.subtract': { readonly $path: 'pattern.expression.binary.arithmetic.subtract' };
 	'pattern.expression.call': {
 		readonly $namespace: 'pattern.expression.call';
 		readonly construct: PortableKindsAt['pattern.expression.call.construct'];
 	};
 	'pattern.expression.call.construct': { readonly $path: 'pattern.expression.call.construct' };
+	'pattern.expression.collection': {
+		readonly $namespace: 'pattern.expression.collection';
+		readonly list: PortableKindsAt['pattern.expression.collection.list'];
+		readonly map: PortableKindsAt['pattern.expression.collection.map'];
+		readonly tuple: PortableKindsAt['pattern.expression.collection.tuple'];
+	};
+	'pattern.expression.collection.list': { readonly $path: 'pattern.expression.collection.list' };
+	'pattern.expression.collection.map': { readonly $path: 'pattern.expression.collection.map' };
+	'pattern.expression.collection.tuple': {
+		readonly $path: 'pattern.expression.collection.tuple';
+		readonly bare: PortableKindsAt['pattern.expression.collection.tuple.bare'];
+	};
+	'pattern.expression.collection.tuple.bare': { readonly $path: 'pattern.expression.collection.tuple.bare' };
 	'pattern.identifier': { readonly $namespace: 'pattern.identifier' };
-	'pattern.list': { readonly $path: 'pattern.list' };
 	'pattern.literal': { readonly $namespace: 'pattern.literal' };
-	'pattern.map': { readonly $path: 'pattern.map' };
-	'pattern.object': { readonly $path: 'pattern.object'; readonly pair: PortableKindsAt['pattern.object.pair'] };
-	'pattern.object.pair': { readonly $path: 'pattern.object.pair' };
 	'pattern.or': { readonly $path: 'pattern.or' };
-	'pattern.rest': { readonly $path: 'pattern.rest'; readonly map: PortableKindsAt['pattern.rest.map'] };
-	'pattern.rest.map': { readonly $path: 'pattern.rest.map' };
-	'pattern.struct': { readonly $path: 'pattern.struct'; readonly field: PortableKindsAt['pattern.struct.field'] };
-	'pattern.struct.field': { readonly $path: 'pattern.struct.field' };
-	'pattern.tuple': { readonly $path: 'pattern.tuple'; readonly bare: PortableKindsAt['pattern.tuple.bare'] };
-	'pattern.tuple.bare': { readonly $path: 'pattern.tuple.bare' };
 	'pattern.wildcard': { readonly $path: 'pattern.wildcard' };
 	statement: {
 		readonly $path: 'statement';
@@ -1809,7 +1855,7 @@ export interface PortableIsAt {
 		PortableTexts['declaration.parameter']
 	> & {
 		readonly identifier: PortableIsAt['declaration.parameter.identifier'];
-		readonly rest: PortableIsAt['declaration.parameter.rest'];
+		readonly spread: PortableIsAt['declaration.parameter.spread'];
 	};
 	'declaration.parameter.identifier': PortableGuard<
 		PortableIds['declaration.parameter.identifier'],
@@ -1817,11 +1863,11 @@ export interface PortableIsAt {
 		TSKindId,
 		PortableTexts['declaration.parameter.identifier']
 	> & {};
-	'declaration.parameter.rest': PortableGuard<
-		PortableIds['declaration.parameter.rest'],
+	'declaration.parameter.spread': PortableGuard<
+		PortableIds['declaration.parameter.spread'],
 		PythonNode,
 		TSKindId,
-		PortableTexts['declaration.parameter.rest']
+		PortableTexts['declaration.parameter.spread']
 	> & {};
 	'declaration.type': PortableGuard<
 		PortableIds['declaration.type'],
@@ -2026,8 +2072,8 @@ export interface PortableIsAt {
 		readonly literal: PortableIsAt['expression.literal'];
 		readonly member: PortableIsAt['expression.member'];
 		readonly parenthesized: PortableIsAt['expression.parenthesized'];
-		readonly rest: PortableIsAt['expression.rest'];
 		readonly slice: PortableIsAt['expression.slice'];
+		readonly spread: PortableIsAt['expression.spread'];
 		readonly subscript: PortableIsAt['expression.subscript'];
 		readonly unary: PortableIsAt['expression.unary'];
 		readonly yield: PortableIsAt['expression.yield'];
@@ -2538,17 +2584,17 @@ export interface PortableIsAt {
 		TSKindId,
 		PortableTexts['expression.parenthesized']
 	> & {};
-	'expression.rest': PortableGuard<
-		PortableIds['expression.rest'],
-		PythonNode,
-		TSKindId,
-		PortableTexts['expression.rest']
-	> & {};
 	'expression.slice': PortableGuard<
 		PortableIds['expression.slice'],
 		PythonNode,
 		TSKindId,
 		PortableTexts['expression.slice']
+	> & {};
+	'expression.spread': PortableGuard<
+		PortableIds['expression.spread'],
+		PythonNode,
+		TSKindId,
+		PortableTexts['expression.spread']
 	> & {};
 	'expression.subscript': PortableGuard<
 		PortableIds['expression.subscript'],
@@ -2887,47 +2933,91 @@ export interface PortableIsAt {
 	> & {};
 	pattern: PortableGuard<PortableIds['pattern'], PythonNode, TSKindId, PortableTexts['pattern']> & {
 		readonly as: PortableIsAt['pattern.as'];
-		readonly complex: PortableIsAt['pattern.complex'];
+		readonly element: PortableIsAt['pattern.element'];
 		readonly expression: PortableIsAt['pattern.expression'];
 		readonly identifier: PortableIsAt['pattern.identifier'];
-		readonly list: PortableIsAt['pattern.list'];
 		readonly literal: PortableIsAt['pattern.literal'];
-		readonly map: PortableIsAt['pattern.map'];
-		readonly object: PortableIsAt['pattern.object'];
 		readonly or: PortableIsAt['pattern.or'];
-		readonly rest: PortableIsAt['pattern.rest'];
-		readonly struct: PortableIsAt['pattern.struct'];
-		readonly tuple: PortableIsAt['pattern.tuple'];
 		readonly wildcard: PortableIsAt['pattern.wildcard'];
 	};
 	'pattern.as': PortableGuard<PortableIds['pattern.as'], PythonNode, TSKindId, PortableTexts['pattern.as']> & {};
-	'pattern.complex': PortableGuard<
-		PortableIds['pattern.complex'],
+	'pattern.element': PortableGuard<
+		PortableIds['pattern.element'],
 		PythonNode,
 		TSKindId,
-		PortableTexts['pattern.complex']
+		PortableTexts['pattern.element']
 	> & {
-		readonly add: PortableIsAt['pattern.complex.add'];
-		readonly subtract: PortableIsAt['pattern.complex.subtract'];
+		readonly pair: PortableIsAt['pattern.element.pair'];
+		readonly spread: PortableIsAt['pattern.element.spread'];
+		readonly struct: PortableIsAt['pattern.element.struct'];
 	};
-	'pattern.complex.add': PortableGuard<
-		PortableIds['pattern.complex.add'],
+	'pattern.element.pair': PortableGuard<
+		PortableIds['pattern.element.pair'],
 		PythonNode,
 		TSKindId,
-		PortableTexts['pattern.complex.add']
+		PortableTexts['pattern.element.pair']
 	> & {};
-	'pattern.complex.subtract': PortableGuard<
-		PortableIds['pattern.complex.subtract'],
+	'pattern.element.spread': PortableGuard<
+		PortableIds['pattern.element.spread'],
 		PythonNode,
 		TSKindId,
-		PortableTexts['pattern.complex.subtract']
+		PortableTexts['pattern.element.spread']
+	> & { readonly map: PortableIsAt['pattern.element.spread.map'] };
+	'pattern.element.spread.map': PortableGuard<
+		PortableIds['pattern.element.spread.map'],
+		PythonNode,
+		TSKindId,
+		PortableTexts['pattern.element.spread.map']
+	> & {};
+	'pattern.element.struct': PortableGuard<
+		PortableIds['pattern.element.struct'],
+		PythonNode,
+		TSKindId,
+		PortableTexts['pattern.element.struct']
+	> & { readonly field: PortableIsAt['pattern.element.struct.field'] };
+	'pattern.element.struct.field': PortableGuard<
+		PortableIds['pattern.element.struct.field'],
+		PythonNode,
+		TSKindId,
+		PortableTexts['pattern.element.struct.field']
 	> & {};
 	'pattern.expression': PortableGuard<
 		PortableIds['pattern.expression'],
 		PythonNode,
 		TSKindId,
 		PortableTexts['pattern.expression']
-	> & { readonly call: PortableIsAt['pattern.expression.call'] };
+	> & {
+		readonly binary: PortableIsAt['pattern.expression.binary'];
+		readonly call: PortableIsAt['pattern.expression.call'];
+		readonly collection: PortableIsAt['pattern.expression.collection'];
+	};
+	'pattern.expression.binary': PortableGuard<
+		PortableIds['pattern.expression.binary'],
+		PythonNode,
+		TSKindId,
+		PortableTexts['pattern.expression.binary']
+	> & { readonly arithmetic: PortableIsAt['pattern.expression.binary.arithmetic'] };
+	'pattern.expression.binary.arithmetic': PortableGuard<
+		PortableIds['pattern.expression.binary.arithmetic'],
+		PythonNode,
+		TSKindId,
+		PortableTexts['pattern.expression.binary.arithmetic']
+	> & {
+		readonly add: PortableIsAt['pattern.expression.binary.arithmetic.add'];
+		readonly subtract: PortableIsAt['pattern.expression.binary.arithmetic.subtract'];
+	};
+	'pattern.expression.binary.arithmetic.add': PortableGuard<
+		PortableIds['pattern.expression.binary.arithmetic.add'],
+		PythonNode,
+		TSKindId,
+		PortableTexts['pattern.expression.binary.arithmetic.add']
+	> & {};
+	'pattern.expression.binary.arithmetic.subtract': PortableGuard<
+		PortableIds['pattern.expression.binary.arithmetic.subtract'],
+		PythonNode,
+		TSKindId,
+		PortableTexts['pattern.expression.binary.arithmetic.subtract']
+	> & {};
 	'pattern.expression.call': PortableGuard<
 		PortableIds['pattern.expression.call'],
 		PythonNode,
@@ -2940,63 +3030,53 @@ export interface PortableIsAt {
 		TSKindId,
 		PortableTexts['pattern.expression.call.construct']
 	> & {};
+	'pattern.expression.collection': PortableGuard<
+		PortableIds['pattern.expression.collection'],
+		PythonNode,
+		TSKindId,
+		PortableTexts['pattern.expression.collection']
+	> & {
+		readonly list: PortableIsAt['pattern.expression.collection.list'];
+		readonly map: PortableIsAt['pattern.expression.collection.map'];
+		readonly tuple: PortableIsAt['pattern.expression.collection.tuple'];
+	};
+	'pattern.expression.collection.list': PortableGuard<
+		PortableIds['pattern.expression.collection.list'],
+		PythonNode,
+		TSKindId,
+		PortableTexts['pattern.expression.collection.list']
+	> & {};
+	'pattern.expression.collection.map': PortableGuard<
+		PortableIds['pattern.expression.collection.map'],
+		PythonNode,
+		TSKindId,
+		PortableTexts['pattern.expression.collection.map']
+	> & {};
+	'pattern.expression.collection.tuple': PortableGuard<
+		PortableIds['pattern.expression.collection.tuple'],
+		PythonNode,
+		TSKindId,
+		PortableTexts['pattern.expression.collection.tuple']
+	> & { readonly bare: PortableIsAt['pattern.expression.collection.tuple.bare'] };
+	'pattern.expression.collection.tuple.bare': PortableGuard<
+		PortableIds['pattern.expression.collection.tuple.bare'],
+		PythonNode,
+		TSKindId,
+		PortableTexts['pattern.expression.collection.tuple.bare']
+	> & {};
 	'pattern.identifier': PortableGuard<
 		PortableIds['pattern.identifier'],
 		PythonNode,
 		TSKindId,
 		PortableTexts['pattern.identifier']
 	> & {};
-	'pattern.list': PortableGuard<PortableIds['pattern.list'], PythonNode, TSKindId, PortableTexts['pattern.list']> & {};
 	'pattern.literal': PortableGuard<
 		PortableIds['pattern.literal'],
 		PythonNode,
 		TSKindId,
 		PortableTexts['pattern.literal']
 	> & {};
-	'pattern.map': PortableGuard<PortableIds['pattern.map'], PythonNode, TSKindId, PortableTexts['pattern.map']> & {};
-	'pattern.object': PortableGuard<
-		PortableIds['pattern.object'],
-		PythonNode,
-		TSKindId,
-		PortableTexts['pattern.object']
-	> & { readonly pair: PortableIsAt['pattern.object.pair'] };
-	'pattern.object.pair': PortableGuard<
-		PortableIds['pattern.object.pair'],
-		PythonNode,
-		TSKindId,
-		PortableTexts['pattern.object.pair']
-	> & {};
 	'pattern.or': PortableGuard<PortableIds['pattern.or'], PythonNode, TSKindId, PortableTexts['pattern.or']> & {};
-	'pattern.rest': PortableGuard<PortableIds['pattern.rest'], PythonNode, TSKindId, PortableTexts['pattern.rest']> & {
-		readonly map: PortableIsAt['pattern.rest.map'];
-	};
-	'pattern.rest.map': PortableGuard<
-		PortableIds['pattern.rest.map'],
-		PythonNode,
-		TSKindId,
-		PortableTexts['pattern.rest.map']
-	> & {};
-	'pattern.struct': PortableGuard<
-		PortableIds['pattern.struct'],
-		PythonNode,
-		TSKindId,
-		PortableTexts['pattern.struct']
-	> & { readonly field: PortableIsAt['pattern.struct.field'] };
-	'pattern.struct.field': PortableGuard<
-		PortableIds['pattern.struct.field'],
-		PythonNode,
-		TSKindId,
-		PortableTexts['pattern.struct.field']
-	> & {};
-	'pattern.tuple': PortableGuard<PortableIds['pattern.tuple'], PythonNode, TSKindId, PortableTexts['pattern.tuple']> & {
-		readonly bare: PortableIsAt['pattern.tuple.bare'];
-	};
-	'pattern.tuple.bare': PortableGuard<
-		PortableIds['pattern.tuple.bare'],
-		PythonNode,
-		TSKindId,
-		PortableTexts['pattern.tuple.bare']
-	> & {};
 	'pattern.wildcard': PortableGuard<
 		PortableIds['pattern.wildcard'],
 		PythonNode,
@@ -3277,11 +3357,11 @@ const table: PortableTable = {
 				TSKindId.ClassDefinition,
 				TSKindId.ConstructorDeclaration,
 				TSKindId.DefaultParameter,
-				TSKindId.MapRestPattern,
+				TSKindId.MapSpreadPattern,
 				TSKindId.DottedName,
 				TSKindId.FunctionDefinition,
 				TSKindId.Identifier,
-				TSKindId.RestPattern,
+				TSKindId.SpreadPattern,
 				TSKindId.MemberType,
 				TSKindId.MethodDeclaration,
 				TSKindId.SplatPatternDictionary,
@@ -3294,7 +3374,7 @@ const table: PortableTable = {
 				TSKindId.TypedParameter
 			],
 			exact: true,
-			targets: ['declaration.constant', 'declaration.type', 'identifier', 'pattern.rest']
+			targets: ['declaration.constant', 'declaration.type', 'identifier', 'pattern.element.spread']
 		},
 		'declaration.constant': {
 			ids: [TSKindId.AssignmentEq, TSKindId.AssignmentType, TSKindId.AssignmentTyped],
@@ -3336,10 +3416,10 @@ const table: PortableTable = {
 		'declaration.parameter': {
 			ids: [
 				TSKindId.DefaultParameter,
-				TSKindId.MapRestPattern,
+				TSKindId.MapSpreadPattern,
 				TSKindId.DottedName,
 				TSKindId.Identifier,
-				TSKindId.RestPattern,
+				TSKindId.SpreadPattern,
 				TSKindId.MemberType,
 				TSKindId.SplatPatternDictionary,
 				TSKindId.SplatPatternList,
@@ -3347,17 +3427,22 @@ const table: PortableTable = {
 				TSKindId.TypedParameter
 			],
 			exact: true,
-			targets: ['identifier', 'pattern.rest']
+			targets: ['identifier', 'pattern.element.spread']
 		},
 		'declaration.parameter.identifier': {
 			ids: [TSKindId.DottedName, TSKindId.Identifier, TSKindId.MemberType],
 			exact: true,
 			targets: ['identifier']
 		},
-		'declaration.parameter.rest': {
-			ids: [TSKindId.MapRestPattern, TSKindId.RestPattern, TSKindId.SplatPatternDictionary, TSKindId.SplatPatternList],
+		'declaration.parameter.spread': {
+			ids: [
+				TSKindId.MapSpreadPattern,
+				TSKindId.SpreadPattern,
+				TSKindId.SplatPatternDictionary,
+				TSKindId.SplatPatternList
+			],
 			exact: true,
-			targets: ['pattern.rest']
+			targets: ['pattern.element.spread']
 		},
 		'declaration.type': { ids: [TSKindId.ClassDefinition, TSKindId.TypeAliasStatement], exact: true },
 		'declaration.type.class': { ids: [TSKindId.ClassDefinition], exact: true },
@@ -3419,7 +3504,7 @@ const table: PortableTable = {
 				TSKindId.ConditionalExpression,
 				TSKindId.Dictionary,
 				TSKindId.DictionaryComprehension,
-				TSKindId.MapRestPattern,
+				TSKindId.MapSpreadPattern,
 				TSKindId.DottedName,
 				TSKindId.Ellipsis,
 				TSKindId.EscapeInterpolation,
@@ -3456,7 +3541,7 @@ const table: PortableTable = {
 				TSKindId.LambdaWithinForInClause,
 				TSKindId.List,
 				TSKindId.ListComprehension,
-				TSKindId.RestPattern,
+				TSKindId.SpreadPattern,
 				TSKindId.MemberType,
 				TSKindId.NamedExpression,
 				TSKindId.None,
@@ -3480,7 +3565,7 @@ const table: PortableTable = {
 				TSKindId.Yield
 			],
 			exact: false,
-			targets: ['identifier', 'literal', 'pattern.rest']
+			targets: ['identifier', 'literal', 'pattern.element.spread']
 		},
 		'expression.assignment': { ids: [TSKindId.AugmentedAssignment, TSKindId.NamedExpression], exact: true },
 		'expression.assignment.compound': { ids: [TSKindId.AugmentedAssignment], exact: true },
@@ -3632,12 +3717,17 @@ const table: PortableTable = {
 		},
 		'expression.member': { ids: [TSKindId.Attribute], exact: true },
 		'expression.parenthesized': { ids: [TSKindId.ParenthesizedExpression], exact: true },
-		'expression.rest': {
-			ids: [TSKindId.MapRestPattern, TSKindId.RestPattern, TSKindId.SplatPatternDictionary, TSKindId.SplatPatternList],
-			exact: true,
-			targets: ['pattern.rest']
-		},
 		'expression.slice': { ids: [TSKindId.Slice], exact: true },
+		'expression.spread': {
+			ids: [
+				TSKindId.MapSpreadPattern,
+				TSKindId.SpreadPattern,
+				TSKindId.SplatPatternDictionary,
+				TSKindId.SplatPatternList
+			],
+			exact: true,
+			targets: ['pattern.element.spread']
+		},
 		'expression.subscript': { ids: [TSKindId.Subscript], exact: true },
 		'expression.unary': { ids: [TSKindId.NotOperator, TSKindId.UnaryOperator], exact: true },
 		'expression.unary.bitwise_not': { ids: [TSKindId.UnaryOperator], exact: false },
@@ -3817,7 +3907,7 @@ const table: PortableTable = {
 				TSKindId.ComplexPattern,
 				TSKindId.ConcatenatedString,
 				TSKindId.DictPattern,
-				TSKindId.MapRestPattern,
+				TSKindId.MapSpreadPattern,
 				TSKindId.DottedName,
 				TSKindId.Ellipsis,
 				TSKindId.EscapeInterpolation,
@@ -3847,7 +3937,7 @@ const table: PortableTable = {
 				TSKindId.KeyValuePattern,
 				TSKindId.KeywordPattern,
 				TSKindId.ListPattern,
-				TSKindId.RestPattern,
+				TSKindId.SpreadPattern,
 				TSKindId.MemberType,
 				TSKindId.None,
 				TSKindId.BareTuplePattern,
@@ -3865,18 +3955,77 @@ const table: PortableTable = {
 			targets: ['identifier', 'literal']
 		},
 		'pattern.as': { ids: [TSKindId.CaseAsPattern], exact: true },
-		'pattern.complex': { ids: [TSKindId.ComplexPattern], exact: true },
-		'pattern.complex.add': { ids: [TSKindId.ComplexPattern], exact: false },
-		'pattern.complex.subtract': { ids: [TSKindId.ComplexPattern], exact: false },
-		'pattern.expression': { ids: [TSKindId.ClassPattern], exact: true },
+		'pattern.element': {
+			ids: [
+				TSKindId.MapSpreadPattern,
+				TSKindId.KeyValuePattern,
+				TSKindId.KeywordPattern,
+				TSKindId.SpreadPattern,
+				TSKindId.SplatPatternDictionary,
+				TSKindId.SplatPatternList
+			],
+			exact: true
+		},
+		'pattern.element.pair': { ids: [TSKindId.KeyValuePattern], exact: true },
+		'pattern.element.spread': {
+			ids: [
+				TSKindId.MapSpreadPattern,
+				TSKindId.SpreadPattern,
+				TSKindId.SplatPatternDictionary,
+				TSKindId.SplatPatternList
+			],
+			exact: true
+		},
+		'pattern.element.spread.map': { ids: [TSKindId.MapSpreadPattern, TSKindId.SplatPatternDictionary], exact: true },
+		'pattern.element.struct': { ids: [TSKindId.KeywordPattern], exact: true },
+		'pattern.element.struct.field': { ids: [TSKindId.KeywordPattern], exact: true },
+		'pattern.expression': {
+			ids: [
+				TSKindId.CaseListPattern,
+				TSKindId.CasePatternList,
+				TSKindId.CaseTuplePattern,
+				TSKindId.ClassPattern,
+				TSKindId.ComplexPattern,
+				TSKindId.DictPattern,
+				TSKindId.ListPattern,
+				TSKindId.BareTuplePattern,
+				TSKindId.TuplePattern
+			],
+			exact: true
+		},
+		'pattern.expression.binary': { ids: [TSKindId.ComplexPattern], exact: true },
+		'pattern.expression.binary.arithmetic': { ids: [TSKindId.ComplexPattern], exact: true },
+		'pattern.expression.binary.arithmetic.add': { ids: [TSKindId.ComplexPattern], exact: false },
+		'pattern.expression.binary.arithmetic.subtract': { ids: [TSKindId.ComplexPattern], exact: false },
 		'pattern.expression.call': { ids: [TSKindId.ClassPattern], exact: true },
 		'pattern.expression.call.construct': { ids: [TSKindId.ClassPattern], exact: true },
+		'pattern.expression.collection': {
+			ids: [
+				TSKindId.CaseListPattern,
+				TSKindId.CasePatternList,
+				TSKindId.CaseTuplePattern,
+				TSKindId.DictPattern,
+				TSKindId.ListPattern,
+				TSKindId.BareTuplePattern,
+				TSKindId.TuplePattern
+			],
+			exact: true
+		},
+		'pattern.expression.collection.list': { ids: [TSKindId.CaseListPattern, TSKindId.ListPattern], exact: true },
+		'pattern.expression.collection.map': { ids: [TSKindId.DictPattern], exact: true },
+		'pattern.expression.collection.tuple': {
+			ids: [TSKindId.CasePatternList, TSKindId.CaseTuplePattern, TSKindId.BareTuplePattern, TSKindId.TuplePattern],
+			exact: true
+		},
+		'pattern.expression.collection.tuple.bare': {
+			ids: [TSKindId.CasePatternList, TSKindId.BareTuplePattern],
+			exact: true
+		},
 		'pattern.identifier': {
 			ids: [TSKindId.DottedName, TSKindId.Identifier, TSKindId.MemberType],
 			exact: true,
 			targets: ['identifier']
 		},
-		'pattern.list': { ids: [TSKindId.CaseListPattern, TSKindId.ListPattern], exact: true },
 		'pattern.literal': {
 			ids: [
 				TSKindId.ConcatenatedString,
@@ -3913,22 +4062,7 @@ const table: PortableTable = {
 			exact: true,
 			targets: ['literal']
 		},
-		'pattern.map': { ids: [TSKindId.DictPattern], exact: true },
-		'pattern.object': { ids: [TSKindId.KeyValuePattern], exact: true },
-		'pattern.object.pair': { ids: [TSKindId.KeyValuePattern], exact: true },
 		'pattern.or': { ids: [TSKindId.UnionPattern], exact: true },
-		'pattern.rest': {
-			ids: [TSKindId.MapRestPattern, TSKindId.RestPattern, TSKindId.SplatPatternDictionary, TSKindId.SplatPatternList],
-			exact: true
-		},
-		'pattern.rest.map': { ids: [TSKindId.MapRestPattern, TSKindId.SplatPatternDictionary], exact: true },
-		'pattern.struct': { ids: [TSKindId.KeywordPattern], exact: true },
-		'pattern.struct.field': { ids: [TSKindId.KeywordPattern], exact: true },
-		'pattern.tuple': {
-			ids: [TSKindId.CasePatternList, TSKindId.CaseTuplePattern, TSKindId.BareTuplePattern, TSKindId.TuplePattern],
-			exact: true
-		},
-		'pattern.tuple.bare': { ids: [TSKindId.CasePatternList, TSKindId.BareTuplePattern], exact: true },
 		'pattern.wildcard': { ids: [TSKindId.WildcardPattern], exact: true },
 		statement: {
 			ids: [
@@ -3955,7 +4089,7 @@ const table: PortableTable = {
 				TSKindId.DeleteStatement,
 				TSKindId.Dictionary,
 				TSKindId.DictionaryComprehension,
-				TSKindId.MapRestPattern,
+				TSKindId.MapSpreadPattern,
 				TSKindId.DottedName,
 				TSKindId.ElifClause,
 				TSKindId.Ellipsis,
@@ -4001,7 +4135,7 @@ const table: PortableTable = {
 				TSKindId.LambdaWithinForInClause,
 				TSKindId.List,
 				TSKindId.ListComprehension,
-				TSKindId.RestPattern,
+				TSKindId.SpreadPattern,
 				TSKindId.MatchStatement,
 				TSKindId.MemberType,
 				TSKindId.MethodDeclaration,
@@ -4051,7 +4185,7 @@ const table: PortableTable = {
 				'expression',
 				'identifier',
 				'literal',
-				'pattern.rest'
+				'pattern.element.spread'
 			]
 		},
 		'statement.assert': { ids: [TSKindId.AssertStatement], exact: true },
@@ -4069,11 +4203,11 @@ const table: PortableTable = {
 				TSKindId.ClassDefinition,
 				TSKindId.ConstructorDeclaration,
 				TSKindId.DefaultParameter,
-				TSKindId.MapRestPattern,
+				TSKindId.MapSpreadPattern,
 				TSKindId.DottedName,
 				TSKindId.FunctionDefinition,
 				TSKindId.Identifier,
-				TSKindId.RestPattern,
+				TSKindId.SpreadPattern,
 				TSKindId.MemberType,
 				TSKindId.MethodDeclaration,
 				TSKindId.SplatPatternDictionary,
@@ -4086,7 +4220,7 @@ const table: PortableTable = {
 				TSKindId.TypedParameter
 			],
 			exact: true,
-			targets: ['declaration', 'declaration.constant', 'declaration.type', 'identifier', 'pattern.rest']
+			targets: ['declaration', 'declaration.constant', 'declaration.type', 'identifier', 'pattern.element.spread']
 		},
 		'statement.delete': { ids: [TSKindId.DeleteStatement], exact: true },
 		'statement.empty': { ids: [TSKindId.PassStatement], exact: true },
@@ -4104,7 +4238,7 @@ const table: PortableTable = {
 				TSKindId.ConditionalExpression,
 				TSKindId.Dictionary,
 				TSKindId.DictionaryComprehension,
-				TSKindId.MapRestPattern,
+				TSKindId.MapSpreadPattern,
 				TSKindId.DottedName,
 				TSKindId.Ellipsis,
 				TSKindId.EscapeInterpolation,
@@ -4141,7 +4275,7 @@ const table: PortableTable = {
 				TSKindId.LambdaWithinForInClause,
 				TSKindId.List,
 				TSKindId.ListComprehension,
-				TSKindId.RestPattern,
+				TSKindId.SpreadPattern,
 				TSKindId.MemberType,
 				TSKindId.NamedExpression,
 				TSKindId.None,
@@ -4165,7 +4299,7 @@ const table: PortableTable = {
 				TSKindId.Yield
 			],
 			exact: false,
-			targets: ['expression', 'identifier', 'literal', 'pattern.rest']
+			targets: ['expression', 'identifier', 'literal', 'pattern.element.spread']
 		},
 		'statement.global': { ids: [TSKindId.GlobalStatement], exact: true },
 		'statement.if': { ids: [TSKindId.ElifClause, TSKindId.IfStatement], exact: true },
@@ -4417,9 +4551,9 @@ const table: PortableTable = {
 		],
 		[TSKindId.CaseAsPattern]: [{ path: 'pattern.as', within: [], test: [] }],
 		[TSKindId.CaseClause]: [{ path: 'clause.case.match', within: [], test: [] }],
-		[TSKindId.CaseListPattern]: [{ path: 'pattern.list', within: [], test: [] }],
-		[TSKindId.CasePatternList]: [{ path: 'pattern.tuple.bare', within: [], test: [] }],
-		[TSKindId.CaseTuplePattern]: [{ path: 'pattern.tuple', within: [], test: [] }],
+		[TSKindId.CaseListPattern]: [{ path: 'pattern.expression.collection.list', within: [], test: [] }],
+		[TSKindId.CasePatternList]: [{ path: 'pattern.expression.collection.tuple.bare', within: [], test: [] }],
+		[TSKindId.CaseTuplePattern]: [{ path: 'pattern.expression.collection.tuple', within: [], test: [] }],
 		[TSKindId.ClassDefinition]: [{ path: 'declaration.type.class', within: [], test: [] }],
 		[TSKindId.ClassPattern]: [{ path: 'pattern.expression.call.construct', within: [], test: [] }],
 		[TSKindId.Comment]: [{ path: 'comment.line', within: [], test: [] }],
@@ -4581,17 +4715,17 @@ const table: PortableTable = {
 			{ path: 'element.comparator', within: [], test: [] }
 		],
 		[TSKindId.ComplexPattern]: [
-			{ path: 'pattern.complex', within: [], test: [] },
 			{
-				path: 'pattern.complex.add',
+				path: 'pattern.expression.binary.arithmetic.add',
 				within: [],
 				test: [{ up: 0, via: [], plan: { op: 'eq', text: '+', slots: { '196': 2 } } }]
 			},
 			{
-				path: 'pattern.complex.subtract',
+				path: 'pattern.expression.binary.arithmetic.subtract',
 				within: [],
 				test: [{ up: 0, via: [], plan: { op: 'eq', text: '-', slots: { '196': 2 } } }]
-			}
+			},
+			{ path: 'pattern.expression.binary.arithmetic', within: [], test: [] }
 		],
 		[TSKindId.ConcatenatedString]: [{ path: 'literal.string.concatenated', within: [], test: [] }],
 		[TSKindId.ConditionalExpression]: [{ path: 'expression.conditional', within: [], test: [] }],
@@ -4600,11 +4734,11 @@ const table: PortableTable = {
 		[TSKindId.ContinueStatement]: [{ path: 'statement.continue', within: [], test: [] }],
 		[TSKindId.DefaultParameter]: [{ path: 'declaration.parameter', within: [], test: [] }],
 		[TSKindId.DeleteStatement]: [{ path: 'statement.delete', within: [], test: [] }],
-		[TSKindId.DictPattern]: [{ path: 'pattern.map', within: [], test: [] }],
+		[TSKindId.DictPattern]: [{ path: 'pattern.expression.collection.map', within: [], test: [] }],
 		[TSKindId.Dictionary]: [{ path: 'expression.collection.map', within: [], test: [] }],
 		[TSKindId.DictionaryComprehension]: [{ path: 'expression.comprehension.map', within: [], test: [] }],
 		[TSKindId.DictionarySplat]: [{ path: 'element.spread.map', within: [], test: [] }],
-		[TSKindId.MapRestPattern]: [{ path: 'pattern.rest.map', within: [], test: [] }],
+		[TSKindId.MapSpreadPattern]: [{ path: 'pattern.element.spread.map', within: [], test: [] }],
 		[TSKindId.DottedName]: [{ path: 'identifier.qualified', within: [], test: [] }],
 		[TSKindId.ElifClause]: [{ path: 'statement.if', within: [], test: [] }],
 		[TSKindId.Ellipsis]: [{ path: 'literal.ellipsis', within: [], test: [] }],
@@ -4682,16 +4816,16 @@ const table: PortableTable = {
 		[TSKindId.IntegerOctalLong]: [{ path: 'literal.number.integer.big.octal', within: [], test: [] }],
 		[TSKindId.IntegerOctalPlain]: [{ path: 'literal.number.integer.octal', within: [], test: [] }],
 		[TSKindId.Interpolation]: [{ path: 'expression.interpolation', within: [], test: [] }],
-		[TSKindId.KeyValuePattern]: [{ path: 'pattern.object.pair', within: [], test: [] }],
+		[TSKindId.KeyValuePattern]: [{ path: 'pattern.element.pair', within: [], test: [] }],
 		[TSKindId.KeywordArgument]: [{ path: 'argument.named', within: [], test: [] }],
-		[TSKindId.KeywordPattern]: [{ path: 'pattern.struct.field', within: [], test: [] }],
+		[TSKindId.KeywordPattern]: [{ path: 'pattern.element.struct.field', within: [], test: [] }],
 		[TSKindId.LambdaExpression]: [{ path: 'expression.lambda', within: [], test: [] }],
 		[TSKindId.LambdaWithinForInClause]: [{ path: 'expression.lambda', within: [], test: [] }],
 		[TSKindId.List]: [{ path: 'expression.collection.list', within: [], test: [] }],
 		[TSKindId.ListComprehension]: [{ path: 'expression.comprehension.list', within: [], test: [] }],
-		[TSKindId.ListPattern]: [{ path: 'pattern.list', within: [], test: [] }],
+		[TSKindId.ListPattern]: [{ path: 'pattern.expression.collection.list', within: [], test: [] }],
 		[TSKindId.ListSplat]: [{ path: 'element.spread', within: [], test: [] }],
-		[TSKindId.RestPattern]: [{ path: 'pattern.rest', within: [], test: [] }],
+		[TSKindId.SpreadPattern]: [{ path: 'pattern.element.spread', within: [], test: [] }],
 		[TSKindId.MatchStatement]: [{ path: 'statement.match', within: [], test: [] }],
 		[TSKindId.MemberType]: [{ path: 'identifier.qualified', within: [], test: [] }],
 		[TSKindId.MethodDeclaration]: [
@@ -4721,7 +4855,7 @@ const table: PortableTable = {
 		[TSKindId.ParenthesizedExpression]: [{ path: 'expression.parenthesized', within: [], test: [] }],
 		[TSKindId.ParenthesizedListSplat]: [{ path: 'element.spread.parenthesized', within: [], test: [] }],
 		[TSKindId.PassStatement]: [{ path: 'statement.empty', within: [], test: [] }],
-		[TSKindId.BareTuplePattern]: [{ path: 'pattern.tuple.bare', within: [], test: [] }],
+		[TSKindId.BareTuplePattern]: [{ path: 'pattern.expression.collection.tuple.bare', within: [], test: [] }],
 		[TSKindId.PrintStatementChevron]: [{ path: 'statement.print', within: [], test: [] }],
 		[TSKindId.PrintStatementPlain]: [{ path: 'statement.print', within: [], test: [] }],
 		[TSKindId.RaiseStatement]: [{ path: 'statement.throw', within: [], test: [] }],
@@ -4731,8 +4865,8 @@ const table: PortableTable = {
 		[TSKindId.SetComprehension]: [{ path: 'expression.comprehension.set', within: [], test: [] }],
 		[TSKindId.SimplePatternNegative]: [{ path: 'literal.number.negative', within: [], test: [] }],
 		[TSKindId.Slice]: [{ path: 'expression.slice', within: [], test: [] }],
-		[TSKindId.SplatPatternDictionary]: [{ path: 'pattern.rest.map', within: [], test: [] }],
-		[TSKindId.SplatPatternList]: [{ path: 'pattern.rest', within: [], test: [] }],
+		[TSKindId.SplatPatternDictionary]: [{ path: 'pattern.element.spread.map', within: [], test: [] }],
+		[TSKindId.SplatPatternList]: [{ path: 'pattern.element.spread', within: [], test: [] }],
 		[TSKindId.SplatType]: [{ path: 'type.rest', within: [], test: [] }],
 		[TSKindId.String]: [
 			{
@@ -4895,7 +5029,7 @@ const table: PortableTable = {
 		[TSKindId.True]: [{ path: 'literal.boolean.true', within: [], test: [] }],
 		[TSKindId.TryStatement]: [{ path: 'statement.try', within: [], test: [] }],
 		[TSKindId.Tuple]: [{ path: 'expression.collection.tuple', within: [], test: [] }],
-		[TSKindId.TuplePattern]: [{ path: 'pattern.tuple', within: [], test: [] }],
+		[TSKindId.TuplePattern]: [{ path: 'pattern.expression.collection.tuple', within: [], test: [] }],
 		[TSKindId.TypeAliasStatement]: [{ path: 'declaration.type.type_alias', within: [], test: [] }],
 		[TSKindId.TypeConversion]: [{ path: 'expression.interpolation.conversion', within: [], test: [] }],
 		[TSKindId.TypeParamParamSpec]: [{ path: 'declaration.type_parameter.parameters', within: [], test: [] }],
@@ -5474,10 +5608,10 @@ declare module '../types.js' {
 	interface TypedDefaultParameter {
 		readonly __slotModifiers__?: { readonly default: 'privateName' };
 	}
-	interface RestPattern {
+	interface SpreadPattern {
 		readonly __slotModifiers__?: { readonly pattern: 'privateName' };
 	}
-	interface MapRestPattern {
+	interface MapSpreadPattern {
 		readonly __slotModifiers__?: { readonly pattern: 'privateName' };
 	}
 	interface AsPattern {

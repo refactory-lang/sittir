@@ -5078,7 +5078,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "pattern.object.pair: modifier computed's preset is not one keyword"
+    "message": "pattern.element.pair: modifier computed's preset is not one keyword"
   },
   {
     "scope": "grammar",

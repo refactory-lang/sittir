@@ -700,7 +700,18 @@ export interface PortableIds {
 		| TSKindId.Undefined
 		| TSKindId.UnescapedDoubleStringFragment
 		| TSKindId.UnescapedSingleStringFragment;
-	'pattern.assignment': TSKindId.AssignmentPattern;
+	'pattern.element': TSKindId.PairPattern | TSKindId.RestPattern;
+	'pattern.element.pair': TSKindId.PairPattern;
+	'pattern.element.spread': TSKindId.RestPattern;
+	'pattern.expression':
+		| TSKindId.ArrayPattern
+		| TSKindId.AssignmentPattern
+		| TSKindId.ObjectAssignmentPattern
+		| TSKindId.ObjectPattern;
+	'pattern.expression.assignment': TSKindId.AssignmentPattern | TSKindId.ObjectAssignmentPattern;
+	'pattern.expression.collection': TSKindId.ArrayPattern | TSKindId.ObjectPattern;
+	'pattern.expression.collection.list': TSKindId.ArrayPattern;
+	'pattern.expression.collection.object': TSKindId.ObjectPattern;
 	'pattern.identifier':
 		| TSKindId.DefaultKeyword
 		| TSKindId.Identifier
@@ -710,7 +721,6 @@ export interface PortableIds {
 		| TSKindId.Super
 		| TSKindId.This
 		| TSKindId.TypeQueryMemberExpression;
-	'pattern.list': TSKindId.ArrayPattern;
 	'pattern.literal':
 		| TSKindId.TemplateChars
 		| TSKindId.EscapeSequence
@@ -739,10 +749,6 @@ export interface PortableIds {
 		| TSKindId.Undefined
 		| TSKindId.UnescapedDoubleStringFragment
 		| TSKindId.UnescapedSingleStringFragment;
-	'pattern.object': TSKindId.ObjectAssignmentPattern | TSKindId.ObjectPattern | TSKindId.PairPattern;
-	'pattern.object.assignment': TSKindId.ObjectAssignmentPattern;
-	'pattern.object.pair': TSKindId.PairPattern;
-	'pattern.rest': TSKindId.RestPattern;
 	statement:
 		| TSKindId.TemplateChars
 		| TSKindId.AbstractClassDeclaration
@@ -1424,14 +1430,16 @@ export interface PortableTexts {
 	'modifier.visibility.protected': 'protected';
 	'modifier.visibility.public': 'public';
 	pattern: 'default' | 'super' | 'this';
-	'pattern.assignment': never;
+	'pattern.element': never;
+	'pattern.element.pair': never;
+	'pattern.element.spread': never;
+	'pattern.expression': never;
+	'pattern.expression.assignment': never;
+	'pattern.expression.collection': never;
+	'pattern.expression.collection.list': never;
+	'pattern.expression.collection.object': never;
 	'pattern.identifier': 'default' | 'super' | 'this';
-	'pattern.list': never;
 	'pattern.literal': never;
-	'pattern.object': never;
-	'pattern.object.assignment': never;
-	'pattern.object.pair': never;
-	'pattern.rest': never;
 	statement: ';' | 'default' | 'import' | 'import.meta' | 'new.target' | 'super' | 'this';
 	'statement.block': never;
 	'statement.break': never;
@@ -2209,25 +2217,33 @@ export interface PortableKindsAt {
 	'modifier.visibility.public': { readonly $path: 'modifier.visibility.public' };
 	pattern: {
 		readonly $path: 'pattern';
-		readonly assignment: PortableKindsAt['pattern.assignment'];
+		readonly element: PortableKindsAt['pattern.element'];
+		readonly expression: PortableKindsAt['pattern.expression'];
 		readonly identifier: PortableKindsAt['pattern.identifier'];
-		readonly list: PortableKindsAt['pattern.list'];
 		readonly literal: PortableKindsAt['pattern.literal'];
-		readonly object: PortableKindsAt['pattern.object'];
-		readonly rest: PortableKindsAt['pattern.rest'];
 	};
-	'pattern.assignment': { readonly $path: 'pattern.assignment' };
+	'pattern.element': {
+		readonly $namespace: 'pattern.element';
+		readonly pair: PortableKindsAt['pattern.element.pair'];
+		readonly spread: PortableKindsAt['pattern.element.spread'];
+	};
+	'pattern.element.pair': { readonly $path: 'pattern.element.pair' };
+	'pattern.element.spread': { readonly $path: 'pattern.element.spread' };
+	'pattern.expression': {
+		readonly $namespace: 'pattern.expression';
+		readonly assignment: PortableKindsAt['pattern.expression.assignment'];
+		readonly collection: PortableKindsAt['pattern.expression.collection'];
+	};
+	'pattern.expression.assignment': { readonly $path: 'pattern.expression.assignment' };
+	'pattern.expression.collection': {
+		readonly $namespace: 'pattern.expression.collection';
+		readonly list: PortableKindsAt['pattern.expression.collection.list'];
+		readonly object: PortableKindsAt['pattern.expression.collection.object'];
+	};
+	'pattern.expression.collection.list': { readonly $path: 'pattern.expression.collection.list' };
+	'pattern.expression.collection.object': { readonly $path: 'pattern.expression.collection.object' };
 	'pattern.identifier': { readonly $namespace: 'pattern.identifier' };
-	'pattern.list': { readonly $path: 'pattern.list' };
 	'pattern.literal': { readonly $namespace: 'pattern.literal' };
-	'pattern.object': {
-		readonly $path: 'pattern.object';
-		readonly assignment: PortableKindsAt['pattern.object.assignment'];
-		readonly pair: PortableKindsAt['pattern.object.pair'];
-	};
-	'pattern.object.assignment': { readonly $path: 'pattern.object.assignment' };
-	'pattern.object.pair': { readonly $path: 'pattern.object.pair' };
-	'pattern.rest': { readonly $path: 'pattern.rest' };
 	statement: {
 		readonly $path: 'statement';
 		readonly block: PortableKindsAt['statement.block'];
@@ -4186,18 +4202,64 @@ export interface PortableIsAt {
 		PortableTexts['modifier.visibility.public']
 	> & {};
 	pattern: PortableGuard<PortableIds['pattern'], TypescriptNode, TSKindId, PortableTexts['pattern']> & {
-		readonly assignment: PortableIsAt['pattern.assignment'];
+		readonly element: PortableIsAt['pattern.element'];
+		readonly expression: PortableIsAt['pattern.expression'];
 		readonly identifier: PortableIsAt['pattern.identifier'];
-		readonly list: PortableIsAt['pattern.list'];
 		readonly literal: PortableIsAt['pattern.literal'];
-		readonly object: PortableIsAt['pattern.object'];
-		readonly rest: PortableIsAt['pattern.rest'];
 	};
-	'pattern.assignment': PortableGuard<
-		PortableIds['pattern.assignment'],
+	'pattern.element': PortableGuard<
+		PortableIds['pattern.element'],
 		TypescriptNode,
 		TSKindId,
-		PortableTexts['pattern.assignment']
+		PortableTexts['pattern.element']
+	> & { readonly pair: PortableIsAt['pattern.element.pair']; readonly spread: PortableIsAt['pattern.element.spread'] };
+	'pattern.element.pair': PortableGuard<
+		PortableIds['pattern.element.pair'],
+		TypescriptNode,
+		TSKindId,
+		PortableTexts['pattern.element.pair']
+	> & {};
+	'pattern.element.spread': PortableGuard<
+		PortableIds['pattern.element.spread'],
+		TypescriptNode,
+		TSKindId,
+		PortableTexts['pattern.element.spread']
+	> & {};
+	'pattern.expression': PortableGuard<
+		PortableIds['pattern.expression'],
+		TypescriptNode,
+		TSKindId,
+		PortableTexts['pattern.expression']
+	> & {
+		readonly assignment: PortableIsAt['pattern.expression.assignment'];
+		readonly collection: PortableIsAt['pattern.expression.collection'];
+	};
+	'pattern.expression.assignment': PortableGuard<
+		PortableIds['pattern.expression.assignment'],
+		TypescriptNode,
+		TSKindId,
+		PortableTexts['pattern.expression.assignment']
+	> & {};
+	'pattern.expression.collection': PortableGuard<
+		PortableIds['pattern.expression.collection'],
+		TypescriptNode,
+		TSKindId,
+		PortableTexts['pattern.expression.collection']
+	> & {
+		readonly list: PortableIsAt['pattern.expression.collection.list'];
+		readonly object: PortableIsAt['pattern.expression.collection.object'];
+	};
+	'pattern.expression.collection.list': PortableGuard<
+		PortableIds['pattern.expression.collection.list'],
+		TypescriptNode,
+		TSKindId,
+		PortableTexts['pattern.expression.collection.list']
+	> & {};
+	'pattern.expression.collection.object': PortableGuard<
+		PortableIds['pattern.expression.collection.object'],
+		TypescriptNode,
+		TSKindId,
+		PortableTexts['pattern.expression.collection.object']
 	> & {};
 	'pattern.identifier': PortableGuard<
 		PortableIds['pattern.identifier'],
@@ -4205,44 +4267,11 @@ export interface PortableIsAt {
 		TSKindId,
 		PortableTexts['pattern.identifier']
 	> & {};
-	'pattern.list': PortableGuard<
-		PortableIds['pattern.list'],
-		TypescriptNode,
-		TSKindId,
-		PortableTexts['pattern.list']
-	> & {};
 	'pattern.literal': PortableGuard<
 		PortableIds['pattern.literal'],
 		TypescriptNode,
 		TSKindId,
 		PortableTexts['pattern.literal']
-	> & {};
-	'pattern.object': PortableGuard<
-		PortableIds['pattern.object'],
-		TypescriptNode,
-		TSKindId,
-		PortableTexts['pattern.object']
-	> & {
-		readonly assignment: PortableIsAt['pattern.object.assignment'];
-		readonly pair: PortableIsAt['pattern.object.pair'];
-	};
-	'pattern.object.assignment': PortableGuard<
-		PortableIds['pattern.object.assignment'],
-		TypescriptNode,
-		TSKindId,
-		PortableTexts['pattern.object.assignment']
-	> & {};
-	'pattern.object.pair': PortableGuard<
-		PortableIds['pattern.object.pair'],
-		TypescriptNode,
-		TSKindId,
-		PortableTexts['pattern.object.pair']
-	> & {};
-	'pattern.rest': PortableGuard<
-		PortableIds['pattern.rest'],
-		TypescriptNode,
-		TSKindId,
-		PortableTexts['pattern.rest']
 	> & {};
 	statement: PortableGuard<PortableIds['statement'], TypescriptNode, TSKindId, PortableTexts['statement']> & {
 		readonly block: PortableIsAt['statement.block'];
@@ -5699,7 +5728,25 @@ const table: PortableTable = {
 			exact: false,
 			targets: ['identifier', 'literal']
 		},
-		'pattern.assignment': { ids: [TSKindId.AssignmentPattern], exact: true },
+		'pattern.element': { ids: [TSKindId.PairPattern, TSKindId.RestPattern], exact: true },
+		'pattern.element.pair': { ids: [TSKindId.PairPattern], exact: true },
+		'pattern.element.spread': { ids: [TSKindId.RestPattern], exact: true },
+		'pattern.expression': {
+			ids: [
+				TSKindId.ArrayPattern,
+				TSKindId.AssignmentPattern,
+				TSKindId.ObjectAssignmentPattern,
+				TSKindId.ObjectPattern
+			],
+			exact: true
+		},
+		'pattern.expression.assignment': {
+			ids: [TSKindId.AssignmentPattern, TSKindId.ObjectAssignmentPattern],
+			exact: true
+		},
+		'pattern.expression.collection': { ids: [TSKindId.ArrayPattern, TSKindId.ObjectPattern], exact: true },
+		'pattern.expression.collection.list': { ids: [TSKindId.ArrayPattern], exact: true },
+		'pattern.expression.collection.object': { ids: [TSKindId.ObjectPattern], exact: true },
 		'pattern.identifier': {
 			ids: [
 				TSKindId.DefaultKeyword,
@@ -5714,7 +5761,6 @@ const table: PortableTable = {
 			exact: false,
 			targets: ['identifier']
 		},
-		'pattern.list': { ids: [TSKindId.ArrayPattern], exact: true },
 		'pattern.literal': {
 			ids: [
 				TSKindId.TemplateChars,
@@ -5748,13 +5794,6 @@ const table: PortableTable = {
 			exact: true,
 			targets: ['literal']
 		},
-		'pattern.object': {
-			ids: [TSKindId.ObjectAssignmentPattern, TSKindId.ObjectPattern, TSKindId.PairPattern],
-			exact: true
-		},
-		'pattern.object.assignment': { ids: [TSKindId.ObjectAssignmentPattern], exact: true },
-		'pattern.object.pair': { ids: [TSKindId.PairPattern], exact: true },
-		'pattern.rest': { ids: [TSKindId.RestPattern], exact: true },
 		statement: {
 			ids: [
 				TSKindId.TemplateChars,
@@ -6309,13 +6348,13 @@ const table: PortableTable = {
 			{ path: 'type.primitive', within: [], test: [] }
 		],
 		[TSKindId.Array]: [{ path: 'expression.collection.list', within: [], test: [] }],
-		[TSKindId.ArrayPattern]: [{ path: 'pattern.list', within: [], test: [] }],
+		[TSKindId.ArrayPattern]: [{ path: 'pattern.expression.collection.list', within: [], test: [] }],
 		[TSKindId.ArrayType]: [{ path: 'type.expression.collection.list', within: [], test: [] }],
 		[TSKindId.ArrowFunction]: [{ path: 'expression.lambda', within: [], test: [] }],
 		[TSKindId.AsExpression]: [{ path: 'expression.cast.assertion', within: [], test: [] }],
 		[TSKindId.Asserts]: [{ path: 'type.predicate', within: [], test: [] }],
 		[TSKindId.AssignmentExpression]: [{ path: 'expression.assignment', within: [], test: [] }],
-		[TSKindId.AssignmentPattern]: [{ path: 'pattern.assignment', within: [], test: [] }],
+		[TSKindId.AssignmentPattern]: [{ path: 'pattern.expression.assignment', within: [], test: [] }],
 		[TSKindId.AugmentedAssignmentExpression]: [
 			{
 				path: 'expression.assignment.compound.add',
@@ -7135,12 +7174,12 @@ const table: PortableTable = {
 			{ path: 'literal.number', within: [], test: [] }
 		],
 		[TSKindId.Object]: [{ path: 'expression.collection.object', within: [], test: [] }],
-		[TSKindId.ObjectAssignmentPattern]: [{ path: 'pattern.object.assignment', within: [], test: [] }],
+		[TSKindId.ObjectAssignmentPattern]: [{ path: 'pattern.expression.assignment', within: [], test: [] }],
 		[TSKindId.ObjectKeyword]: [
 			{ path: 'type.primitive.object', within: [], test: [] },
 			{ path: 'type.primitive', within: [], test: [] }
 		],
-		[TSKindId.ObjectPattern]: [{ path: 'pattern.object', within: [], test: [] }],
+		[TSKindId.ObjectPattern]: [{ path: 'pattern.expression.collection.object', within: [], test: [] }],
 		[TSKindId.ObjectType]: [{ path: 'type.expression.collection.object', within: [], test: [] }],
 		[TSKindId.OptionalParameter]: [
 			{
@@ -7172,7 +7211,7 @@ const table: PortableTable = {
 		[TSKindId.OptionalTupleParameter]: [{ path: 'element.tuple.member.optional', within: [], test: [] }],
 		[TSKindId.OptionalType]: [{ path: 'type.optional', within: [], test: [] }],
 		[TSKindId.Pair]: [{ path: 'element.pair', within: [], test: [] }],
-		[TSKindId.PairPattern]: [{ path: 'pattern.object.pair', within: [], test: [] }],
+		[TSKindId.PairPattern]: [{ path: 'pattern.element.pair', within: [], test: [] }],
 		[TSKindId.ParenthesizedExpressionSequence]: [{ path: 'expression.parenthesized', within: [], test: [] }],
 		[TSKindId.ParenthesizedExpressionTyped]: [{ path: 'expression.parenthesized', within: [], test: [] }],
 		[TSKindId.ParenthesizedType]: [{ path: 'type.expression.parenthesized', within: [], test: [] }],
@@ -7350,7 +7389,7 @@ const table: PortableTable = {
 			},
 			{ path: 'declaration.parameter', within: [], test: [] }
 		],
-		[TSKindId.RestPattern]: [{ path: 'pattern.rest', within: [], test: [] }],
+		[TSKindId.RestPattern]: [{ path: 'pattern.element.spread', within: [], test: [] }],
 		[TSKindId.RestType]: [{ path: 'type.rest', within: [], test: [] }],
 		[TSKindId.ReturnStatement]: [{ path: 'statement.return', within: [], test: [] }],
 		[TSKindId.SatisfiesExpression]: [{ path: 'expression.cast.satisfies', within: [], test: [] }],

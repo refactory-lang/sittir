@@ -7830,7 +7830,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(module statements: (function_definition name: (identifier) parameters: (parameters elements: (parameters_elements item: (identifier))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (identifier))) (newline)) (dedent)))) statements: (function_definition name: (identifier) parameters: (parameters elements: (parameters_elements item: (default_parameter name: (identifier) default: (identifier)))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (identifier))) (newline)) (dedent)))) statements: (function_definition name: (identifier) parameters: (parameters elements: (parameters_elements item: (rest_pattern pattern: (identifier)))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (identifier))) (newline)) (dedent)))) statements: (function_definition name: (identifier) parameters: (parameters elements: (parameters_elements item: (map_rest_pattern pattern: (identifier)))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (identifier))) (newline)) (dedent)))) statements: (function_definition name: (identifier) parameters: (parameters) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (identifier))) (newline)) (dedent)))))",
+    "expectedReparseTree": "(module statements: (function_definition name: (identifier) parameters: (parameters elements: (parameters_elements item: (identifier))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (identifier))) (newline)) (dedent)))) statements: (function_definition name: (identifier) parameters: (parameters elements: (parameters_elements item: (default_parameter name: (identifier) default: (identifier)))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (identifier))) (newline)) (dedent)))) statements: (function_definition name: (identifier) parameters: (parameters elements: (parameters_elements item: (spread_pattern pattern: (identifier)))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (identifier))) (newline)) (dedent)))) statements: (function_definition name: (identifier) parameters: (parameters elements: (parameters_elements item: (map_spread_pattern pattern: (identifier)))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (identifier))) (newline)) (dedent)))) statements: (function_definition name: (identifier) parameters: (parameters) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (identifier))) (newline)) (dedent)))))",
     "expectedSourceOut": "\ndef a(print):\n  b\n\n\ndef a(printer=print):\n  c\n\n\ndef a(*print):\n  b\n\n\ndef a(**print):\n  b\n\n\ndef print():\n  a\n",
     "grammar": "python",
     "kind": "roundtrip",
@@ -8029,7 +8029,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(function_definition name: (identifier) parameters: (parameters elements: (parameters_elements item: (rest_pattern pattern: (identifier)))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (identifier))) (newline)) (dedent))))",
+    "expectedReparseTree": "(function_definition name: (identifier) parameters: (parameters elements: (parameters_elements item: (spread_pattern pattern: (identifier)))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (identifier))) (newline)) (dedent))))",
     "expectedSourceOut": "def a(*print):\n  b\n",
     "grammar": "python",
     "kind": "roundtrip",
@@ -8095,7 +8095,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(function_definition name: (identifier) parameters: (parameters elements: (parameters_elements item: (map_rest_pattern pattern: (identifier)))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (identifier))) (newline)) (dedent))))",
+    "expectedReparseTree": "(function_definition name: (identifier) parameters: (parameters elements: (parameters_elements item: (map_spread_pattern pattern: (identifier)))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (identifier))) (newline)) (dedent))))",
     "expectedSourceOut": "def a(**print):\n  b\n",
     "grammar": "python",
     "kind": "roundtrip",
@@ -8251,7 +8251,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(parameters elements: (parameters_elements item: (rest_pattern pattern: (identifier))))",
+    "expectedReparseTree": "(parameters elements: (parameters_elements item: (spread_pattern pattern: (identifier))))",
     "expectedSourceOut": "(*print)",
     "grammar": "python",
     "kind": "roundtrip",
@@ -8285,7 +8285,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(parameters elements: (parameters_elements item: (map_rest_pattern pattern: (identifier))))",
+    "expectedReparseTree": "(parameters elements: (parameters_elements item: (map_spread_pattern pattern: (identifier))))",
     "expectedSourceOut": "(**print)",
     "grammar": "python",
     "kind": "roundtrip",
@@ -8400,7 +8400,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(parameters_elements item: (rest_pattern pattern: (identifier)))",
+    "expectedReparseTree": "(parameters_elements item: (spread_pattern pattern: (identifier)))",
     "expectedSourceOut": "*print",
     "grammar": "python",
     "kind": "roundtrip",
@@ -8431,7 +8431,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(parameters_elements item: (map_rest_pattern pattern: (identifier)))",
+    "expectedReparseTree": "(parameters_elements item: (map_spread_pattern pattern: (identifier)))",
     "expectedSourceOut": "**print",
     "grammar": "python",
     "kind": "roundtrip",
@@ -9335,16 +9335,16 @@
       }
     },
     "kind": "render",
-    "pattern": "rest_pattern",
+    "pattern": "spread_pattern",
     "source": "\ndef a(print):\n  b\ndef a(printer=print):\n  c\ndef a(*print):\n  b\ndef a(**print):\n  b\ndef print():\n  a\n"
   },
   {
     "edits": [],
-    "expectedReparseTree": "(rest_pattern pattern: (identifier))",
+    "expectedReparseTree": "(spread_pattern pattern: (identifier))",
     "expectedSourceOut": "*print",
     "grammar": "python",
     "kind": "roundtrip",
-    "pattern": "rest_pattern",
+    "pattern": "spread_pattern",
     "sourceIn": "*print",
     "wrappedOffset": 3,
     "wrappedText": "a, *print = (1,)"
@@ -9360,16 +9360,16 @@
       }
     },
     "kind": "render",
-    "pattern": "map_rest_pattern",
+    "pattern": "map_spread_pattern",
     "source": "\ndef a(print):\n  b\ndef a(printer=print):\n  c\ndef a(*print):\n  b\ndef a(**print):\n  b\ndef print():\n  a\n"
   },
   {
     "edits": [],
-    "expectedReparseTree": "(map_rest_pattern pattern: (identifier))",
+    "expectedReparseTree": "(map_spread_pattern pattern: (identifier))",
     "expectedSourceOut": "**print",
     "grammar": "python",
     "kind": "roundtrip",
-    "pattern": "map_rest_pattern",
+    "pattern": "map_spread_pattern",
     "sourceIn": "**print",
     "wrappedOffset": 7,
     "wrappedText": "def _f(**print):\n    pass"
@@ -19485,7 +19485,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(module statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (assignment_eq name: (identifier) value: (integer_decimal_plain)))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (assignment_eq name: (bare_tuple_pattern elements: (identifier) elements: (identifier)) value: (expression_list elements: (integer_decimal_plain) elements: (integer_decimal_plain))))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (assignment_eq name: (bare_tuple_pattern elements: (identifier) elements: (rest_pattern pattern: (identifier))) value: (expression_list elements: (integer_decimal_plain) elements: (integer_decimal_plain) elements: (integer_decimal_plain))))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (assignment_eq name: (bare_tuple_pattern elements: (identifier)) value: (expression_list elements: (integer_decimal_plain) elements: (integer_decimal_plain))))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (assignment_eq name: (subscript object: (identifier) index: (subscripts elements: (identifier))) value: (assignment_eq name: (identifier) value: (identifier))))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (assignment_eq name: (bare_tuple_pattern elements: (identifier) elements: (rest_pattern pattern: (attribute object: (identifier) property: (identifier)))) value: (identifier)))) (newline)))",
+    "expectedReparseTree": "(module statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (assignment_eq name: (identifier) value: (integer_decimal_plain)))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (assignment_eq name: (bare_tuple_pattern elements: (identifier) elements: (identifier)) value: (expression_list elements: (integer_decimal_plain) elements: (integer_decimal_plain))))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (assignment_eq name: (bare_tuple_pattern elements: (identifier) elements: (spread_pattern pattern: (identifier))) value: (expression_list elements: (integer_decimal_plain) elements: (integer_decimal_plain) elements: (integer_decimal_plain))))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (assignment_eq name: (bare_tuple_pattern elements: (identifier)) value: (expression_list elements: (integer_decimal_plain) elements: (integer_decimal_plain))))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (assignment_eq name: (subscript object: (identifier) index: (subscripts elements: (identifier))) value: (assignment_eq name: (identifier) value: (identifier))))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (assignment_eq name: (bare_tuple_pattern elements: (identifier) elements: (spread_pattern pattern: (attribute object: (identifier) property: (identifier)))) value: (identifier)))) (newline)))",
     "expectedSourceOut": "\na = 1\na, b = 1, 2\na, *c = 1, 2, 3\na, = 1, 2\na[b] = c = d\na, *b.c = d\n",
     "grammar": "python",
     "kind": "roundtrip",
@@ -19655,7 +19655,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(simple_statements statements: (simple_statements_elements item: (expression_statement (assignment_eq name: (bare_tuple_pattern elements: (identifier) elements: (rest_pattern pattern: (identifier))) value: (expression_list elements: (integer_decimal_plain) elements: (integer_decimal_plain) elements: (integer_decimal_plain))))) (newline))",
+    "expectedReparseTree": "(simple_statements statements: (simple_statements_elements item: (expression_statement (assignment_eq name: (bare_tuple_pattern elements: (identifier) elements: (spread_pattern pattern: (identifier))) value: (expression_list elements: (integer_decimal_plain) elements: (integer_decimal_plain) elements: (integer_decimal_plain))))) (newline))",
     "expectedSourceOut": "a, *c = 1, 2, 3\n",
     "grammar": "python",
     "kind": "roundtrip",
@@ -19834,7 +19834,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(simple_statements statements: (simple_statements_elements item: (expression_statement (assignment_eq name: (bare_tuple_pattern elements: (identifier) elements: (rest_pattern pattern: (attribute object: (identifier) property: (identifier)))) value: (identifier)))) (newline))",
+    "expectedReparseTree": "(simple_statements statements: (simple_statements_elements item: (expression_statement (assignment_eq name: (bare_tuple_pattern elements: (identifier) elements: (spread_pattern pattern: (attribute object: (identifier) property: (identifier)))) value: (identifier)))) (newline))",
     "expectedSourceOut": "a, *b.c = d\n",
     "grammar": "python",
     "kind": "roundtrip",
@@ -19995,7 +19995,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(simple_statements_elements item: (expression_statement (assignment_eq name: (bare_tuple_pattern elements: (identifier) elements: (rest_pattern pattern: (identifier))) value: (expression_list elements: (integer_decimal_plain) elements: (integer_decimal_plain) elements: (integer_decimal_plain)))))",
+    "expectedReparseTree": "(simple_statements_elements item: (expression_statement (assignment_eq name: (bare_tuple_pattern elements: (identifier) elements: (spread_pattern pattern: (identifier))) value: (expression_list elements: (integer_decimal_plain) elements: (integer_decimal_plain) elements: (integer_decimal_plain)))))",
     "expectedSourceOut": "a, *c = 1, 2, 3",
     "grammar": "python",
     "kind": "roundtrip",
@@ -20165,7 +20165,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(simple_statements_elements item: (expression_statement (assignment_eq name: (bare_tuple_pattern elements: (identifier) elements: (rest_pattern pattern: (attribute object: (identifier) property: (identifier)))) value: (identifier))))",
+    "expectedReparseTree": "(simple_statements_elements item: (expression_statement (assignment_eq name: (bare_tuple_pattern elements: (identifier) elements: (spread_pattern pattern: (attribute object: (identifier) property: (identifier)))) value: (identifier))))",
     "expectedSourceOut": "a, *b.c = d",
     "grammar": "python",
     "kind": "roundtrip",
@@ -20308,7 +20308,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(expression_statement (assignment_eq name: (bare_tuple_pattern elements: (identifier) elements: (rest_pattern pattern: (identifier))) value: (expression_list elements: (integer_decimal_plain) elements: (integer_decimal_plain) elements: (integer_decimal_plain))))",
+    "expectedReparseTree": "(expression_statement (assignment_eq name: (bare_tuple_pattern elements: (identifier) elements: (spread_pattern pattern: (identifier))) value: (expression_list elements: (integer_decimal_plain) elements: (integer_decimal_plain) elements: (integer_decimal_plain))))",
     "expectedSourceOut": "a, *c = 1, 2, 3",
     "grammar": "python",
     "kind": "roundtrip",
@@ -20460,7 +20460,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(expression_statement (assignment_eq name: (bare_tuple_pattern elements: (identifier) elements: (rest_pattern pattern: (attribute object: (identifier) property: (identifier)))) value: (identifier)))",
+    "expectedReparseTree": "(expression_statement (assignment_eq name: (bare_tuple_pattern elements: (identifier) elements: (spread_pattern pattern: (attribute object: (identifier) property: (identifier)))) value: (identifier)))",
     "expectedSourceOut": "a, *b.c = d",
     "grammar": "python",
     "kind": "roundtrip",
@@ -20594,7 +20594,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(assignment_eq name: (bare_tuple_pattern elements: (identifier) elements: (rest_pattern pattern: (identifier))) value: (expression_list elements: (integer_decimal_plain) elements: (integer_decimal_plain) elements: (integer_decimal_plain)))",
+    "expectedReparseTree": "(assignment_eq name: (bare_tuple_pattern elements: (identifier) elements: (spread_pattern pattern: (identifier))) value: (expression_list elements: (integer_decimal_plain) elements: (integer_decimal_plain) elements: (integer_decimal_plain)))",
     "expectedSourceOut": "a, *c = 1, 2, 3",
     "grammar": "python",
     "kind": "roundtrip",
@@ -20766,7 +20766,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(assignment_eq name: (bare_tuple_pattern elements: (identifier) elements: (rest_pattern pattern: (attribute object: (identifier) property: (identifier)))) value: (identifier))",
+    "expectedReparseTree": "(assignment_eq name: (bare_tuple_pattern elements: (identifier) elements: (spread_pattern pattern: (attribute object: (identifier) property: (identifier)))) value: (identifier))",
     "expectedSourceOut": "a, *b.c = d",
     "grammar": "python",
     "kind": "roundtrip",
@@ -20833,7 +20833,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(bare_tuple_pattern elements: (identifier) elements: (rest_pattern pattern: (identifier)))",
+    "expectedReparseTree": "(bare_tuple_pattern elements: (identifier) elements: (spread_pattern pattern: (identifier)))",
     "expectedSourceOut": "a, *c",
     "grammar": "python",
     "kind": "roundtrip",
@@ -20903,7 +20903,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(bare_tuple_pattern elements: (identifier) elements: (rest_pattern pattern: (attribute object: (identifier) property: (identifier))))",
+    "expectedReparseTree": "(bare_tuple_pattern elements: (identifier) elements: (spread_pattern pattern: (attribute object: (identifier) property: (identifier))))",
     "expectedSourceOut": "a, *b.c",
     "grammar": "python",
     "kind": "roundtrip",
@@ -21023,16 +21023,16 @@
       }
     },
     "kind": "render",
-    "pattern": "rest_pattern",
+    "pattern": "spread_pattern",
     "source": "\na = 1\na, b = 1, 2\na, *c = 1, 2, 3\na, = 1, 2\na[b] = c = d\na, *b.c = d\n"
   },
   {
     "edits": [],
-    "expectedReparseTree": "(rest_pattern pattern: (identifier))",
+    "expectedReparseTree": "(spread_pattern pattern: (identifier))",
     "expectedSourceOut": "*c",
     "grammar": "python",
     "kind": "roundtrip",
-    "pattern": "rest_pattern",
+    "pattern": "spread_pattern",
     "sourceIn": "*c",
     "wrappedOffset": 3,
     "wrappedText": "a, *c = (1,)"
@@ -21055,16 +21055,16 @@
       }
     },
     "kind": "render",
-    "pattern": "rest_pattern",
+    "pattern": "spread_pattern",
     "source": "\na = 1\na, b = 1, 2\na, *c = 1, 2, 3\na, = 1, 2\na[b] = c = d\na, *b.c = d\n"
   },
   {
     "edits": [],
-    "expectedReparseTree": "(rest_pattern pattern: (attribute object: (identifier) property: (identifier)))",
+    "expectedReparseTree": "(spread_pattern pattern: (attribute object: (identifier) property: (identifier)))",
     "expectedSourceOut": "*b.c",
     "grammar": "python",
     "kind": "roundtrip",
-    "pattern": "rest_pattern",
+    "pattern": "spread_pattern",
     "sourceIn": "*b.c",
     "wrappedOffset": 3,
     "wrappedText": "a, *b.c = (1,)"
@@ -30401,7 +30401,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(module statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (lambda_expression parameters: (lambda_parameters (parameters_elements item: (identifier) item: (identifier))) body: (call callee: (identifier) arguments: (argument_list arguments: (argument_list_elements item: (binary_operator left: (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)) right: (identifier)))))))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (lambda_expression body: (true)))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (lambda_expression parameters: (lambda_parameters (parameters_elements item: (identifier) item: (default_parameter name: (identifier) default: (identifier)) item: (rest_pattern pattern: (identifier)) item: (map_rest_pattern pattern: (identifier)))) body: (identifier)))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (lambda_expression parameters: (lambda_parameters (parameters_elements item: (tuple_pattern elements: (tuple_pattern_elements item: (identifier) item: (identifier))))) body: (tuple elements: (tuple_elements item: (identifier) item: (identifier)))))) (newline)))",
+    "expectedReparseTree": "(module statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (lambda_expression parameters: (lambda_parameters (parameters_elements item: (identifier) item: (identifier))) body: (call callee: (identifier) arguments: (argument_list arguments: (argument_list_elements item: (binary_operator left: (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)) right: (identifier)))))))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (lambda_expression body: (true)))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (lambda_expression parameters: (lambda_parameters (parameters_elements item: (identifier) item: (default_parameter name: (identifier) default: (identifier)) item: (spread_pattern pattern: (identifier)) item: (map_spread_pattern pattern: (identifier)))) body: (identifier)))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (lambda_expression parameters: (lambda_parameters (parameters_elements item: (tuple_pattern elements: (tuple_pattern_elements item: (identifier) item: (identifier))))) body: (tuple elements: (tuple_elements item: (identifier) item: (identifier)))))) (newline)))",
     "expectedSourceOut": "\nlambda b, c: d(\"e\" % f)\nlambda: True\nlambda a, b=c, *d, **e: a\nlambda (a, b): (a, b)\n",
     "grammar": "python",
     "kind": "roundtrip",
@@ -30607,7 +30607,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(simple_statements statements: (simple_statements_elements item: (expression_statement (lambda_expression parameters: (lambda_parameters (parameters_elements item: (identifier) item: (default_parameter name: (identifier) default: (identifier)) item: (rest_pattern pattern: (identifier)) item: (map_rest_pattern pattern: (identifier)))) body: (identifier)))) (newline))",
+    "expectedReparseTree": "(simple_statements statements: (simple_statements_elements item: (expression_statement (lambda_expression parameters: (lambda_parameters (parameters_elements item: (identifier) item: (default_parameter name: (identifier) default: (identifier)) item: (spread_pattern pattern: (identifier)) item: (map_spread_pattern pattern: (identifier)))) body: (identifier)))) (newline))",
     "expectedSourceOut": "lambda a, b=c, *d, **e: a\n",
     "grammar": "python",
     "kind": "roundtrip",
@@ -30880,7 +30880,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(simple_statements_elements item: (expression_statement (lambda_expression parameters: (lambda_parameters (parameters_elements item: (identifier) item: (default_parameter name: (identifier) default: (identifier)) item: (rest_pattern pattern: (identifier)) item: (map_rest_pattern pattern: (identifier)))) body: (identifier))))",
+    "expectedReparseTree": "(simple_statements_elements item: (expression_statement (lambda_expression parameters: (lambda_parameters (parameters_elements item: (identifier) item: (default_parameter name: (identifier) default: (identifier)) item: (spread_pattern pattern: (identifier)) item: (map_spread_pattern pattern: (identifier)))) body: (identifier))))",
     "expectedSourceOut": "lambda a, b=c, *d, **e: a",
     "grammar": "python",
     "kind": "roundtrip",
@@ -31132,7 +31132,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(expression_statement (lambda_expression parameters: (lambda_parameters (parameters_elements item: (identifier) item: (default_parameter name: (identifier) default: (identifier)) item: (rest_pattern pattern: (identifier)) item: (map_rest_pattern pattern: (identifier)))) body: (identifier)))",
+    "expectedReparseTree": "(expression_statement (lambda_expression parameters: (lambda_parameters (parameters_elements item: (identifier) item: (default_parameter name: (identifier) default: (identifier)) item: (spread_pattern pattern: (identifier)) item: (map_spread_pattern pattern: (identifier)))) body: (identifier)))",
     "expectedSourceOut": "lambda a, b=c, *d, **e: a",
     "grammar": "python",
     "kind": "roundtrip",
@@ -31369,7 +31369,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(lambda_expression parameters: (lambda_parameters (parameters_elements item: (identifier) item: (default_parameter name: (identifier) default: (identifier)) item: (rest_pattern pattern: (identifier)) item: (map_rest_pattern pattern: (identifier)))) body: (identifier))",
+    "expectedReparseTree": "(lambda_expression parameters: (lambda_parameters (parameters_elements item: (identifier) item: (default_parameter name: (identifier) default: (identifier)) item: (spread_pattern pattern: (identifier)) item: (map_spread_pattern pattern: (identifier)))) body: (identifier))",
     "expectedSourceOut": "lambda a, b=c, *d, **e: a",
     "grammar": "python",
     "kind": "roundtrip",
@@ -31524,7 +31524,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(lambda_parameters (parameters_elements item: (identifier) item: (default_parameter name: (identifier) default: (identifier)) item: (rest_pattern pattern: (identifier)) item: (map_rest_pattern pattern: (identifier))))",
+    "expectedReparseTree": "(lambda_parameters (parameters_elements item: (identifier) item: (default_parameter name: (identifier) default: (identifier)) item: (spread_pattern pattern: (identifier)) item: (map_spread_pattern pattern: (identifier))))",
     "expectedSourceOut": "a, b=c, *d, **e",
     "grammar": "python",
     "kind": "roundtrip",
@@ -31653,7 +31653,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(parameters_elements item: (identifier) item: (default_parameter name: (identifier) default: (identifier)) item: (rest_pattern pattern: (identifier)) item: (map_rest_pattern pattern: (identifier)))",
+    "expectedReparseTree": "(parameters_elements item: (identifier) item: (default_parameter name: (identifier) default: (identifier)) item: (spread_pattern pattern: (identifier)) item: (map_spread_pattern pattern: (identifier)))",
     "expectedSourceOut": "a, b=c, *d, **e",
     "grammar": "python",
     "kind": "roundtrip",
@@ -32011,16 +32011,16 @@
       }
     },
     "kind": "render",
-    "pattern": "rest_pattern",
+    "pattern": "spread_pattern",
     "source": "\nlambda b, c: d(\"e\" % f)\nlambda: True\nlambda a, b = c, *d, **e: a\nlambda (a, b): (a, b)\n"
   },
   {
     "edits": [],
-    "expectedReparseTree": "(rest_pattern pattern: (identifier))",
+    "expectedReparseTree": "(spread_pattern pattern: (identifier))",
     "expectedSourceOut": "*d",
     "grammar": "python",
     "kind": "roundtrip",
-    "pattern": "rest_pattern",
+    "pattern": "spread_pattern",
     "sourceIn": "*d",
     "wrappedOffset": 3,
     "wrappedText": "a, *d = (1,)"
@@ -32036,16 +32036,16 @@
       }
     },
     "kind": "render",
-    "pattern": "map_rest_pattern",
+    "pattern": "map_spread_pattern",
     "source": "\nlambda b, c: d(\"e\" % f)\nlambda: True\nlambda a, b = c, *d, **e: a\nlambda (a, b): (a, b)\n"
   },
   {
     "edits": [],
-    "expectedReparseTree": "(map_rest_pattern pattern: (identifier))",
+    "expectedReparseTree": "(map_spread_pattern pattern: (identifier))",
     "expectedSourceOut": "**e",
     "grammar": "python",
     "kind": "roundtrip",
-    "pattern": "map_rest_pattern",
+    "pattern": "map_spread_pattern",
     "sourceIn": "**e",
     "wrappedOffset": 7,
     "wrappedText": "def _f(**e):\n    pass"
@@ -36797,7 +36797,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(module statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (assignment_eq name: (bare_tuple_pattern elements: (identifier) elements: (identifier)) value: (expression_list elements: (list elements: (collection_elements item: (integer_decimal_plain) item: (integer_decimal_plain))) elements: (integer_decimal_plain))))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (assignment_eq name: (bare_tuple_pattern elements: (identifier) elements: (identifier) elements: (identifier) elements: (identifier)) value: (expression_list elements: (integer_decimal_plain) elements: (rest_pattern pattern: (identifier)) elements: (identifier))))) (newline)))",
+    "expectedReparseTree": "(module statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (assignment_eq name: (bare_tuple_pattern elements: (identifier) elements: (identifier)) value: (expression_list elements: (list elements: (collection_elements item: (integer_decimal_plain) item: (integer_decimal_plain))) elements: (integer_decimal_plain))))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (assignment_eq name: (bare_tuple_pattern elements: (identifier) elements: (identifier) elements: (identifier) elements: (identifier)) value: (expression_list elements: (integer_decimal_plain) elements: (spread_pattern pattern: (identifier)) elements: (identifier))))) (newline)))",
     "expectedSourceOut": "\na, c = [1, 2], 3\nw, x, y, z = 0, *a, c\n",
     "grammar": "python",
     "kind": "roundtrip",
@@ -36947,7 +36947,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(simple_statements statements: (simple_statements_elements item: (expression_statement (assignment_eq name: (bare_tuple_pattern elements: (identifier) elements: (identifier) elements: (identifier) elements: (identifier)) value: (expression_list elements: (integer_decimal_plain) elements: (rest_pattern pattern: (identifier)) elements: (identifier))))) (newline))",
+    "expectedReparseTree": "(simple_statements statements: (simple_statements_elements item: (expression_statement (assignment_eq name: (bare_tuple_pattern elements: (identifier) elements: (identifier) elements: (identifier) elements: (identifier)) value: (expression_list elements: (integer_decimal_plain) elements: (spread_pattern pattern: (identifier)) elements: (identifier))))) (newline))",
     "expectedSourceOut": "w, x, y, z = 0, *a, c\n",
     "grammar": "python",
     "kind": "roundtrip",
@@ -37091,7 +37091,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(simple_statements_elements item: (expression_statement (assignment_eq name: (bare_tuple_pattern elements: (identifier) elements: (identifier) elements: (identifier) elements: (identifier)) value: (expression_list elements: (integer_decimal_plain) elements: (rest_pattern pattern: (identifier)) elements: (identifier)))))",
+    "expectedReparseTree": "(simple_statements_elements item: (expression_statement (assignment_eq name: (bare_tuple_pattern elements: (identifier) elements: (identifier) elements: (identifier) elements: (identifier)) value: (expression_list elements: (integer_decimal_plain) elements: (spread_pattern pattern: (identifier)) elements: (identifier)))))",
     "expectedSourceOut": "w, x, y, z = 0, *a, c",
     "grammar": "python",
     "kind": "roundtrip",
@@ -37223,7 +37223,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(expression_statement (assignment_eq name: (bare_tuple_pattern elements: (identifier) elements: (identifier) elements: (identifier) elements: (identifier)) value: (expression_list elements: (integer_decimal_plain) elements: (rest_pattern pattern: (identifier)) elements: (identifier))))",
+    "expectedReparseTree": "(expression_statement (assignment_eq name: (bare_tuple_pattern elements: (identifier) elements: (identifier) elements: (identifier) elements: (identifier)) value: (expression_list elements: (integer_decimal_plain) elements: (spread_pattern pattern: (identifier)) elements: (identifier))))",
     "expectedSourceOut": "w, x, y, z = 0, *a, c",
     "grammar": "python",
     "kind": "roundtrip",
@@ -37349,7 +37349,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(assignment_eq name: (bare_tuple_pattern elements: (identifier) elements: (identifier) elements: (identifier) elements: (identifier)) value: (expression_list elements: (integer_decimal_plain) elements: (rest_pattern pattern: (identifier)) elements: (identifier)))",
+    "expectedReparseTree": "(assignment_eq name: (bare_tuple_pattern elements: (identifier) elements: (identifier) elements: (identifier) elements: (identifier)) value: (expression_list elements: (integer_decimal_plain) elements: (spread_pattern pattern: (identifier)) elements: (identifier)))",
     "expectedSourceOut": "w, x, y, z = 0, *a, c",
     "grammar": "python",
     "kind": "roundtrip",
@@ -37505,7 +37505,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(expression_list elements: (integer_decimal_plain) elements: (rest_pattern pattern: (identifier)) elements: (identifier))",
+    "expectedReparseTree": "(expression_list elements: (integer_decimal_plain) elements: (spread_pattern pattern: (identifier)) elements: (identifier))",
     "expectedSourceOut": "0, *a, c",
     "grammar": "python",
     "kind": "roundtrip",
@@ -37592,16 +37592,16 @@
       }
     },
     "kind": "render",
-    "pattern": "rest_pattern",
+    "pattern": "spread_pattern",
     "source": "\na,c = [1,2],3\nw, x, y, z = 0, *a, c\n"
   },
   {
     "edits": [],
-    "expectedReparseTree": "(rest_pattern pattern: (identifier))",
+    "expectedReparseTree": "(spread_pattern pattern: (identifier))",
     "expectedSourceOut": "*a",
     "grammar": "python",
     "kind": "roundtrip",
-    "pattern": "rest_pattern",
+    "pattern": "spread_pattern",
     "sourceIn": "*a",
     "wrappedOffset": 3,
     "wrappedText": "a, *a = (1,)"
@@ -49850,7 +49850,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(module (comment) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (string string_start: (string_start) content: (string_content elements: (string_fragment)) content: (interpolation expression: (call callee: (identifier) arguments: (argument_list arguments: (argument_list_elements item: (string string_start: (string_start) content: (string_content elements: (string_fragment)) content: (interpolation expression: (identifier)) content: (string_content elements: (string_fragment)) string_end: (string_end)))))) content: (string_content elements: (string_fragment)) string_end: (string_end)))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (string string_start: (string_start) content: (string_content elements: (string_fragment)) content: (interpolation expression: (identifier)) content: (string_content elements: (string_fragment)) string_end: (string_end)))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (string string_start: (string_start) content: (string_content elements: (string_fragment)) content: (interpolation expression: (identifier)) content: (string_content elements: (string_fragment)) string_end: (string_end)))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (string string_start: (string_start) content: (string_content elements: (string_fragment) elements: (escape_interpolation) elements: (escape_interpolation) elements: (string_fragment)) string_end: (string_end)))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (string string_start: (string_start) content: (string_content elements: (string_fragment)) content: (interpolation expression: (identifier)) content: (string_content elements: (escape_interpolation)) string_end: (string_end)))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (string string_start: (string_start) content: (string_content elements: (string_fragment) elements: (escape_interpolation)) content: (interpolation expression: (identifier)) string_end: (string_end)))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (string string_start: (string_start) content: (string_content elements: (string_fragment) elements: (escape_interpolation) elements: (string_fragment) elements: (escape_interpolation)) string_end: (string_end)))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (string string_start: (string_start) content: (string_content elements: (string_fragment) elements: (escape_interpolation)) content: (interpolation expression: (identifier)) content: (string_content elements: (escape_interpolation)) string_end: (string_end)))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (string string_start: (string_start) content: (interpolation expression: (expression_list elements: (identifier))) string_end: (string_end)))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (string string_start: (string_start) content: (interpolation expression: (yield (identifier))) string_end: (string_end)))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (string string_start: (string_start) content: (interpolation expression: (expression_list elements: (rest_pattern pattern: (identifier)))) string_end: (string_end)))) (newline)) statements: (function_definition name: (identifier) parameters: (parameters) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (return_statement (string string_start: (string_start) content: (string_content elements: (string_fragment)) content: (interpolation expression: (conditional_expression consequence: (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)) condition: (true) alternative: (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)))) string_end: (string_end)))) (newline)) (dedent)))) statements: (function_definition name: (identifier) parameters: (parameters elements: (parameters_elements item: (identifier))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (call callee: (attribute object: (identifier) property: (identifier)) arguments: (argument_list arguments: (argument_list_elements item: (string string_start: (string_start) content: (string_content elements: (string_fragment)) content: (interpolation expression: (integer_decimal_plain) (comment)) string_end: (string_end)) item: (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end))))))) (newline)) (dedent)))))",
+    "expectedReparseTree": "(module (comment) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (string string_start: (string_start) content: (string_content elements: (string_fragment)) content: (interpolation expression: (call callee: (identifier) arguments: (argument_list arguments: (argument_list_elements item: (string string_start: (string_start) content: (string_content elements: (string_fragment)) content: (interpolation expression: (identifier)) content: (string_content elements: (string_fragment)) string_end: (string_end)))))) content: (string_content elements: (string_fragment)) string_end: (string_end)))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (string string_start: (string_start) content: (string_content elements: (string_fragment)) content: (interpolation expression: (identifier)) content: (string_content elements: (string_fragment)) string_end: (string_end)))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (string string_start: (string_start) content: (string_content elements: (string_fragment)) content: (interpolation expression: (identifier)) content: (string_content elements: (string_fragment)) string_end: (string_end)))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (string string_start: (string_start) content: (string_content elements: (string_fragment) elements: (escape_interpolation) elements: (escape_interpolation) elements: (string_fragment)) string_end: (string_end)))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (string string_start: (string_start) content: (string_content elements: (string_fragment)) content: (interpolation expression: (identifier)) content: (string_content elements: (escape_interpolation)) string_end: (string_end)))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (string string_start: (string_start) content: (string_content elements: (string_fragment) elements: (escape_interpolation)) content: (interpolation expression: (identifier)) string_end: (string_end)))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (string string_start: (string_start) content: (string_content elements: (string_fragment) elements: (escape_interpolation) elements: (string_fragment) elements: (escape_interpolation)) string_end: (string_end)))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (string string_start: (string_start) content: (string_content elements: (string_fragment) elements: (escape_interpolation)) content: (interpolation expression: (identifier)) content: (string_content elements: (escape_interpolation)) string_end: (string_end)))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (string string_start: (string_start) content: (interpolation expression: (expression_list elements: (identifier))) string_end: (string_end)))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (string string_start: (string_start) content: (interpolation expression: (yield (identifier))) string_end: (string_end)))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (string string_start: (string_start) content: (interpolation expression: (expression_list elements: (spread_pattern pattern: (identifier)))) string_end: (string_end)))) (newline)) statements: (function_definition name: (identifier) parameters: (parameters) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (return_statement (string string_start: (string_start) content: (string_content elements: (string_fragment)) content: (interpolation expression: (conditional_expression consequence: (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)) condition: (true) alternative: (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)))) string_end: (string_end)))) (newline)) (dedent)))) statements: (function_definition name: (identifier) parameters: (parameters elements: (parameters_elements item: (identifier))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (call callee: (attribute object: (identifier) property: (identifier)) arguments: (argument_list arguments: (argument_list_elements item: (string string_start: (string_start) content: (string_content elements: (string_fragment)) content: (interpolation expression: (integer_decimal_plain) (comment)) string_end: (string_end)) item: (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end))))))) (newline)) (dedent)))))",
     "expectedSourceOut": "\n# nested!\nf\"a {b(f'c {e} d')} e\"\nf\"\"\"a\"{b}c\"\"\"\nf\"\"\"a\"\"{b}c\"\"\"\nf\"a {{}} e\"\nf\"a {b}}}\"\nf\"a {{{b}\"\nf\"a {{b}}\"\nf\"a {{{b}}}\"\nf\"{c,}\"\nf\"{yield d}\"\nf\"{*a,}\"\n\ndef function():\n    return f\"\"\"\n{\"string1\" if True else \"string2\"}\"\"\"\n\n\ndef test(self):\n    self.assertEqual(f'''A complex trick: {2 # two\n    }''', 'A complex trick: 2')\n",
     "grammar": "python",
     "kind": "roundtrip",
@@ -50637,7 +50637,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(simple_statements statements: (simple_statements_elements item: (expression_statement (string string_start: (string_start) content: (interpolation expression: (expression_list elements: (rest_pattern pattern: (identifier)))) string_end: (string_end)))) (newline))",
+    "expectedReparseTree": "(simple_statements statements: (simple_statements_elements item: (expression_statement (string string_start: (string_start) content: (interpolation expression: (expression_list elements: (spread_pattern pattern: (identifier)))) string_end: (string_end)))) (newline))",
     "expectedSourceOut": "f\"{*a,}\"\n",
     "grammar": "python",
     "kind": "roundtrip",
@@ -51617,7 +51617,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(simple_statements_elements item: (expression_statement (string string_start: (string_start) content: (interpolation expression: (expression_list elements: (rest_pattern pattern: (identifier)))) string_end: (string_end))))",
+    "expectedReparseTree": "(simple_statements_elements item: (expression_statement (string string_start: (string_start) content: (interpolation expression: (expression_list elements: (spread_pattern pattern: (identifier)))) string_end: (string_end))))",
     "expectedSourceOut": "f\"{*a,}\"",
     "grammar": "python",
     "kind": "roundtrip",
@@ -52525,7 +52525,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(expression_statement (string string_start: (string_start) content: (interpolation expression: (expression_list elements: (rest_pattern pattern: (identifier)))) string_end: (string_end)))",
+    "expectedReparseTree": "(expression_statement (string string_start: (string_start) content: (interpolation expression: (expression_list elements: (spread_pattern pattern: (identifier)))) string_end: (string_end)))",
     "expectedSourceOut": "f\"{*a,}\"",
     "grammar": "python",
     "kind": "roundtrip",
@@ -53348,7 +53348,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(string string_start: (string_start) content: (interpolation expression: (expression_list elements: (rest_pattern pattern: (identifier)))) string_end: (string_end))",
+    "expectedReparseTree": "(string string_start: (string_start) content: (interpolation expression: (expression_list elements: (spread_pattern pattern: (identifier)))) string_end: (string_end))",
     "expectedSourceOut": "f\"{*a,}\"",
     "grammar": "python",
     "kind": "roundtrip",
@@ -53958,7 +53958,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(interpolation expression: (expression_list elements: (rest_pattern pattern: (identifier))))",
+    "expectedReparseTree": "(interpolation expression: (expression_list elements: (spread_pattern pattern: (identifier))))",
     "expectedSourceOut": "{*a,}",
     "grammar": "python",
     "kind": "roundtrip",
@@ -54620,7 +54620,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(expression_list elements: (rest_pattern pattern: (identifier)))",
+    "expectedReparseTree": "(expression_list elements: (spread_pattern pattern: (identifier)))",
     "expectedSourceOut": "*a,",
     "grammar": "python",
     "kind": "roundtrip",
@@ -54665,16 +54665,16 @@
       }
     },
     "kind": "render",
-    "pattern": "rest_pattern",
+    "pattern": "spread_pattern",
     "source": "\n# nested!\nf\"a {b(f'c {e} d')} e\"\nf\"\"\"a\"{b}c\"\"\"\nf\"\"\"a\"\"{b}c\"\"\"\nf\"a {{}} e\"\nf\"a {b}}}\"\nf\"a {{{b}\"\nf\"a {{b}}\"\nf\"a {{{b}}}\"\nf\"{c,}\"\nf\"{yield d}\"\nf\"{*a,}\"\n\ndef function():\n    return f\"\"\"\n{\"string1\" if True else\n \"string2\"}\"\"\"\n\ndef test(self):\n    self.assertEqual(f'''A complex trick: {\n2  # two\n}''', 'A complex trick: 2')\n"
   },
   {
     "edits": [],
-    "expectedReparseTree": "(rest_pattern pattern: (identifier))",
+    "expectedReparseTree": "(spread_pattern pattern: (identifier))",
     "expectedSourceOut": "*a",
     "grammar": "python",
     "kind": "roundtrip",
-    "pattern": "rest_pattern",
+    "pattern": "spread_pattern",
     "sourceIn": "*a",
     "wrappedOffset": 3,
     "wrappedText": "a, *a = (1,)"
@@ -83020,7 +83020,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(module statements: (match_statement subject: (subjects elements: (call callee: (attribute object: (identifier) property: (identifier)) arguments: (argument_list))) body: (match_block (indent) alternative: (case_clause pattern: (case_pattern (simple_pattern (case_list_pattern elements: (list_pattern_case_patterns item: (case_pattern (simple_pattern (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)))) item: (rest_pattern pattern: (identifier)))))) body: (suite_block (indent) (block statements: (for_statement target: (identifier) iterable: (identifier) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (call callee: (attribute object: (identifier) property: (identifier)) arguments: (argument_list arguments: (argument_list_elements item: (identifier) item: (identifier)))))) (newline)) (dedent)))) (dedent)))) (dedent))))",
+    "expectedReparseTree": "(module statements: (match_statement subject: (subjects elements: (call callee: (attribute object: (identifier) property: (identifier)) arguments: (argument_list))) body: (match_block (indent) alternative: (case_clause pattern: (case_pattern (simple_pattern (case_list_pattern elements: (list_pattern_case_patterns item: (case_pattern (simple_pattern (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)))) item: (spread_pattern pattern: (identifier)))))) body: (suite_block (indent) (block statements: (for_statement target: (identifier) iterable: (identifier) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (call callee: (attribute object: (identifier) property: (identifier)) arguments: (argument_list arguments: (argument_list_elements item: (identifier) item: (identifier)))))) (newline)) (dedent)))) (dedent)))) (dedent))))",
     "expectedSourceOut": "\nmatch command.split():\n    case [\"drop\", *objects]:\n        for obj in objects:\n            character.drop(obj, current_room)\n",
     "grammar": "python",
     "kind": "roundtrip",
@@ -83194,7 +83194,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(match_statement subject: (subjects elements: (call callee: (attribute object: (identifier) property: (identifier)) arguments: (argument_list))) body: (match_block (indent) alternative: (case_clause pattern: (case_pattern (simple_pattern (case_list_pattern elements: (list_pattern_case_patterns item: (case_pattern (simple_pattern (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)))) item: (rest_pattern pattern: (identifier)))))) body: (suite_block (indent) (block statements: (for_statement target: (identifier) iterable: (identifier) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (call callee: (attribute object: (identifier) property: (identifier)) arguments: (argument_list arguments: (argument_list_elements item: (identifier) item: (identifier)))))) (newline)) (dedent)))) (dedent)))) (dedent)))",
+    "expectedReparseTree": "(match_statement subject: (subjects elements: (call callee: (attribute object: (identifier) property: (identifier)) arguments: (argument_list))) body: (match_block (indent) alternative: (case_clause pattern: (case_pattern (simple_pattern (case_list_pattern elements: (list_pattern_case_patterns item: (case_pattern (simple_pattern (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)))) item: (spread_pattern pattern: (identifier)))))) body: (suite_block (indent) (block statements: (for_statement target: (identifier) iterable: (identifier) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (call callee: (attribute object: (identifier) property: (identifier)) arguments: (argument_list arguments: (argument_list_elements item: (identifier) item: (identifier)))))) (newline)) (dedent)))) (dedent)))) (dedent)))",
     "expectedSourceOut": "match command.split():\n    case [\"drop\", *objects]:\n        for obj in objects:\n            character.drop(obj, current_room)\n",
     "grammar": "python",
     "kind": "roundtrip",
@@ -83581,7 +83581,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(match_block (indent) alternative: (case_clause pattern: (case_pattern (simple_pattern (case_list_pattern elements: (list_pattern_case_patterns item: (case_pattern (simple_pattern (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)))) item: (rest_pattern pattern: (identifier)))))) body: (suite_block (indent) (block statements: (for_statement target: (identifier) iterable: (identifier) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (call callee: (attribute object: (identifier) property: (identifier)) arguments: (argument_list arguments: (argument_list_elements item: (identifier) item: (identifier)))))) (newline)) (dedent)))) (dedent)))) (dedent))",
+    "expectedReparseTree": "(match_block (indent) alternative: (case_clause pattern: (case_pattern (simple_pattern (case_list_pattern elements: (list_pattern_case_patterns item: (case_pattern (simple_pattern (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)))) item: (spread_pattern pattern: (identifier)))))) body: (suite_block (indent) (block statements: (for_statement target: (identifier) iterable: (identifier) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (call callee: (attribute object: (identifier) property: (identifier)) arguments: (argument_list arguments: (argument_list_elements item: (identifier) item: (identifier)))))) (newline)) (dedent)))) (dedent)))) (dedent))",
     "expectedSourceOut": "case [\"drop\", *objects]:\n        for obj in objects:\n            character.drop(obj, current_room)\n",
     "grammar": "python",
     "kind": "roundtrip",
@@ -83724,7 +83724,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(case_clause pattern: (case_pattern (simple_pattern (case_list_pattern elements: (list_pattern_case_patterns item: (case_pattern (simple_pattern (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)))) item: (rest_pattern pattern: (identifier)))))) body: (suite_block (indent) (block statements: (for_statement target: (identifier) iterable: (identifier) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (call callee: (attribute object: (identifier) property: (identifier)) arguments: (argument_list arguments: (argument_list_elements item: (identifier) item: (identifier)))))) (newline)) (dedent)))) (dedent))))",
+    "expectedReparseTree": "(case_clause pattern: (case_pattern (simple_pattern (case_list_pattern elements: (list_pattern_case_patterns item: (case_pattern (simple_pattern (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)))) item: (spread_pattern pattern: (identifier)))))) body: (suite_block (indent) (block statements: (for_statement target: (identifier) iterable: (identifier) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (call callee: (attribute object: (identifier) property: (identifier)) arguments: (argument_list arguments: (argument_list_elements item: (identifier) item: (identifier)))))) (newline)) (dedent)))) (dedent))))",
     "expectedSourceOut": "case [\"drop\", *objects]:\n    for obj in objects:\n        character.drop(obj, current_room)\n",
     "grammar": "python",
     "kind": "roundtrip",
@@ -83793,7 +83793,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(case_pattern (simple_pattern (case_list_pattern elements: (list_pattern_case_patterns item: (case_pattern (simple_pattern (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)))) item: (rest_pattern pattern: (identifier))))))",
+    "expectedReparseTree": "(case_pattern (simple_pattern (case_list_pattern elements: (list_pattern_case_patterns item: (case_pattern (simple_pattern (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)))) item: (spread_pattern pattern: (identifier))))))",
     "expectedSourceOut": "[\"drop\", *objects]",
     "grammar": "python",
     "kind": "roundtrip",
@@ -83906,7 +83906,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(simple_pattern (case_list_pattern elements: (list_pattern_case_patterns item: (case_pattern (simple_pattern (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)))) item: (rest_pattern pattern: (identifier)))))",
+    "expectedReparseTree": "(simple_pattern (case_list_pattern elements: (list_pattern_case_patterns item: (case_pattern (simple_pattern (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)))) item: (spread_pattern pattern: (identifier)))))",
     "expectedSourceOut": "[\"drop\", *objects]",
     "grammar": "python",
     "kind": "roundtrip",
@@ -84013,7 +84013,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(case_list_pattern elements: (list_pattern_case_patterns item: (case_pattern (simple_pattern (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)))) item: (rest_pattern pattern: (identifier))))",
+    "expectedReparseTree": "(case_list_pattern elements: (list_pattern_case_patterns item: (case_pattern (simple_pattern (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)))) item: (spread_pattern pattern: (identifier))))",
     "expectedSourceOut": "[\"drop\", *objects]",
     "grammar": "python",
     "kind": "roundtrip",
@@ -84073,7 +84073,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(list_pattern_case_patterns item: (case_pattern (simple_pattern (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)))) item: (rest_pattern pattern: (identifier)))",
+    "expectedReparseTree": "(list_pattern_case_patterns item: (case_pattern (simple_pattern (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)))) item: (spread_pattern pattern: (identifier)))",
     "expectedSourceOut": "\"drop\", *objects",
     "grammar": "python",
     "kind": "roundtrip",
@@ -84134,16 +84134,16 @@
       }
     },
     "kind": "render",
-    "pattern": "rest_pattern",
+    "pattern": "spread_pattern",
     "source": "\nmatch command.split():\n    case [\"drop\", *objects]:\n        for obj in objects:\n            character.drop(obj, current_room)\n"
   },
   {
     "edits": [],
-    "expectedReparseTree": "(rest_pattern pattern: (identifier))",
+    "expectedReparseTree": "(spread_pattern pattern: (identifier))",
     "expectedSourceOut": "*objects",
     "grammar": "python",
     "kind": "roundtrip",
-    "pattern": "rest_pattern",
+    "pattern": "spread_pattern",
     "sourceIn": "*objects",
     "wrappedOffset": 23,
     "wrappedText": "match 0:\n    \n    case *objects,:\n        pass"
@@ -85084,7 +85084,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(module statements: (match_statement subject: (subjects elements: (call callee: (attribute object: (identifier) property: (identifier)) arguments: (argument_list))) body: (match_block (indent) (comment) alternative: (case_clause pattern: (case_pattern (simple_pattern (case_list_pattern elements: (list_pattern_case_patterns item: (case_pattern (simple_pattern (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)))))))) body: (suite_inline statements: (simple_statements_elements item: (expression_statement (ellipsis))) (comment) (newline))) alternative: (case_clause pattern: (case_pattern (simple_pattern (case_list_pattern elements: (list_pattern_case_patterns item: (case_pattern (simple_pattern (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)))) item: (case_pattern (simple_pattern (dotted_name name: (identifier)))))))) body: (suite_inline statements: (simple_statements_elements item: (pass_statement)) (newline))) alternative: (case_clause pattern: (case_pattern (simple_pattern (case_list_pattern elements: (list_pattern_case_patterns item: (case_pattern (simple_pattern (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)))) item: (rest_pattern pattern: (identifier)))))) body: (suite_inline statements: (simple_statements_elements item: (pass_statement)) (newline))) alternative: (case_clause pattern: (case_pattern (simple_pattern (wildcard_pattern))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (call callee: (identifier) arguments: (argument_list arguments: (argument_list_elements item: (string string_start: (string_start) content: (string_content elements: (string_fragment)) content: (interpolation expression: (identifier) conversion: (type_conversion)) string_end: (string_end))))))) (newline)) (dedent)))) (dedent))))",
+    "expectedReparseTree": "(module statements: (match_statement subject: (subjects elements: (call callee: (attribute object: (identifier) property: (identifier)) arguments: (argument_list))) body: (match_block (indent) (comment) alternative: (case_clause pattern: (case_pattern (simple_pattern (case_list_pattern elements: (list_pattern_case_patterns item: (case_pattern (simple_pattern (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)))))))) body: (suite_inline statements: (simple_statements_elements item: (expression_statement (ellipsis))) (comment) (newline))) alternative: (case_clause pattern: (case_pattern (simple_pattern (case_list_pattern elements: (list_pattern_case_patterns item: (case_pattern (simple_pattern (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)))) item: (case_pattern (simple_pattern (dotted_name name: (identifier)))))))) body: (suite_inline statements: (simple_statements_elements item: (pass_statement)) (newline))) alternative: (case_clause pattern: (case_pattern (simple_pattern (case_list_pattern elements: (list_pattern_case_patterns item: (case_pattern (simple_pattern (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)))) item: (spread_pattern pattern: (identifier)))))) body: (suite_inline statements: (simple_statements_elements item: (pass_statement)) (newline))) alternative: (case_clause pattern: (case_pattern (simple_pattern (wildcard_pattern))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (call callee: (identifier) arguments: (argument_list arguments: (argument_list_elements item: (string string_start: (string_start) content: (string_content elements: (string_fragment)) content: (interpolation expression: (identifier) conversion: (type_conversion)) string_end: (string_end))))))) (newline)) (dedent)))) (dedent))))",
     "expectedSourceOut": "\nmatch command.split():\n    # ^ conditional\n    case [\"quit\"]: ... # Code omitted for brevity\n    case [\"go\", direction]: pass\n    case [\"drop\", *objects]: pass\n    case _:\n        print(f\"Sorry, I couldn't understand {command!r}\")\n",
     "grammar": "python",
     "kind": "roundtrip",
@@ -85429,7 +85429,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(match_statement subject: (subjects elements: (call callee: (attribute object: (identifier) property: (identifier)) arguments: (argument_list))) body: (match_block (indent) (comment) alternative: (case_clause pattern: (case_pattern (simple_pattern (case_list_pattern elements: (list_pattern_case_patterns item: (case_pattern (simple_pattern (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)))))))) body: (suite_inline statements: (simple_statements_elements item: (expression_statement (ellipsis))) (comment) (newline))) alternative: (case_clause pattern: (case_pattern (simple_pattern (case_list_pattern elements: (list_pattern_case_patterns item: (case_pattern (simple_pattern (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)))) item: (case_pattern (simple_pattern (dotted_name name: (identifier)))))))) body: (suite_inline statements: (simple_statements_elements item: (pass_statement)) (newline))) alternative: (case_clause pattern: (case_pattern (simple_pattern (case_list_pattern elements: (list_pattern_case_patterns item: (case_pattern (simple_pattern (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)))) item: (rest_pattern pattern: (identifier)))))) body: (suite_inline statements: (simple_statements_elements item: (pass_statement)) (newline))) alternative: (case_clause pattern: (case_pattern (simple_pattern (wildcard_pattern))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (call callee: (identifier) arguments: (argument_list arguments: (argument_list_elements item: (string string_start: (string_start) content: (string_content elements: (string_fragment)) content: (interpolation expression: (identifier) conversion: (type_conversion)) string_end: (string_end))))))) (newline)) (dedent)))) (dedent)))",
+    "expectedReparseTree": "(match_statement subject: (subjects elements: (call callee: (attribute object: (identifier) property: (identifier)) arguments: (argument_list))) body: (match_block (indent) (comment) alternative: (case_clause pattern: (case_pattern (simple_pattern (case_list_pattern elements: (list_pattern_case_patterns item: (case_pattern (simple_pattern (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)))))))) body: (suite_inline statements: (simple_statements_elements item: (expression_statement (ellipsis))) (comment) (newline))) alternative: (case_clause pattern: (case_pattern (simple_pattern (case_list_pattern elements: (list_pattern_case_patterns item: (case_pattern (simple_pattern (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)))) item: (case_pattern (simple_pattern (dotted_name name: (identifier)))))))) body: (suite_inline statements: (simple_statements_elements item: (pass_statement)) (newline))) alternative: (case_clause pattern: (case_pattern (simple_pattern (case_list_pattern elements: (list_pattern_case_patterns item: (case_pattern (simple_pattern (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)))) item: (spread_pattern pattern: (identifier)))))) body: (suite_inline statements: (simple_statements_elements item: (pass_statement)) (newline))) alternative: (case_clause pattern: (case_pattern (simple_pattern (wildcard_pattern))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (call callee: (identifier) arguments: (argument_list arguments: (argument_list_elements item: (string string_start: (string_start) content: (string_content elements: (string_fragment)) content: (interpolation expression: (identifier) conversion: (type_conversion)) string_end: (string_end))))))) (newline)) (dedent)))) (dedent)))",
     "expectedSourceOut": "match command.split():\n    # ^ conditional\n    case [\"quit\"]: ... # Code omitted for brevity\n    case [\"go\", direction]: pass\n    case [\"drop\", *objects]: pass\n    case _:\n        print(f\"Sorry, I couldn't understand {command!r}\")\n",
     "grammar": "python",
     "kind": "roundtrip",
@@ -86007,7 +86007,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(match_block (indent) (comment) alternative: (case_clause pattern: (case_pattern (simple_pattern (case_list_pattern elements: (list_pattern_case_patterns item: (case_pattern (simple_pattern (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)))))))) body: (suite_inline statements: (simple_statements_elements item: (expression_statement (ellipsis))) (comment) (newline))) alternative: (case_clause pattern: (case_pattern (simple_pattern (case_list_pattern elements: (list_pattern_case_patterns item: (case_pattern (simple_pattern (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)))) item: (case_pattern (simple_pattern (dotted_name name: (identifier)))))))) body: (suite_inline statements: (simple_statements_elements item: (pass_statement)) (newline))) alternative: (case_clause pattern: (case_pattern (simple_pattern (case_list_pattern elements: (list_pattern_case_patterns item: (case_pattern (simple_pattern (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)))) item: (rest_pattern pattern: (identifier)))))) body: (suite_inline statements: (simple_statements_elements item: (pass_statement)) (newline))) alternative: (case_clause pattern: (case_pattern (simple_pattern (wildcard_pattern))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (call callee: (identifier) arguments: (argument_list arguments: (argument_list_elements item: (string string_start: (string_start) content: (string_content elements: (string_fragment)) content: (interpolation expression: (identifier) conversion: (type_conversion)) string_end: (string_end))))))) (newline)) (dedent)))) (dedent))",
+    "expectedReparseTree": "(match_block (indent) (comment) alternative: (case_clause pattern: (case_pattern (simple_pattern (case_list_pattern elements: (list_pattern_case_patterns item: (case_pattern (simple_pattern (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)))))))) body: (suite_inline statements: (simple_statements_elements item: (expression_statement (ellipsis))) (comment) (newline))) alternative: (case_clause pattern: (case_pattern (simple_pattern (case_list_pattern elements: (list_pattern_case_patterns item: (case_pattern (simple_pattern (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)))) item: (case_pattern (simple_pattern (dotted_name name: (identifier)))))))) body: (suite_inline statements: (simple_statements_elements item: (pass_statement)) (newline))) alternative: (case_clause pattern: (case_pattern (simple_pattern (case_list_pattern elements: (list_pattern_case_patterns item: (case_pattern (simple_pattern (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)))) item: (spread_pattern pattern: (identifier)))))) body: (suite_inline statements: (simple_statements_elements item: (pass_statement)) (newline))) alternative: (case_clause pattern: (case_pattern (simple_pattern (wildcard_pattern))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (call callee: (identifier) arguments: (argument_list arguments: (argument_list_elements item: (string string_start: (string_start) content: (string_content elements: (string_fragment)) content: (interpolation expression: (identifier) conversion: (type_conversion)) string_end: (string_end))))))) (newline)) (dedent)))) (dedent))",
     "expectedSourceOut": "# ^ conditional\n    case [\"quit\"]: ... # Code omitted for brevity\n    case [\"go\", direction]: pass\n    case [\"drop\", *objects]: pass\n    case _:\n        print(f\"Sorry, I couldn't understand {command!r}\")\n",
     "grammar": "python",
     "kind": "roundtrip",
@@ -86265,7 +86265,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(case_clause pattern: (case_pattern (simple_pattern (case_list_pattern elements: (list_pattern_case_patterns item: (case_pattern (simple_pattern (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)))) item: (rest_pattern pattern: (identifier)))))) body: (suite_inline statements: (simple_statements_elements item: (pass_statement)) (newline)))",
+    "expectedReparseTree": "(case_clause pattern: (case_pattern (simple_pattern (case_list_pattern elements: (list_pattern_case_patterns item: (case_pattern (simple_pattern (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)))) item: (spread_pattern pattern: (identifier)))))) body: (suite_inline statements: (simple_statements_elements item: (pass_statement)) (newline)))",
     "expectedSourceOut": "case [\"drop\", *objects]: pass\n",
     "grammar": "python",
     "kind": "roundtrip",
@@ -86696,7 +86696,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(case_pattern (simple_pattern (case_list_pattern elements: (list_pattern_case_patterns item: (case_pattern (simple_pattern (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)))) item: (rest_pattern pattern: (identifier))))))",
+    "expectedReparseTree": "(case_pattern (simple_pattern (case_list_pattern elements: (list_pattern_case_patterns item: (case_pattern (simple_pattern (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)))) item: (spread_pattern pattern: (identifier))))))",
     "expectedSourceOut": "[\"drop\", *objects]",
     "grammar": "python",
     "kind": "roundtrip",
@@ -87081,7 +87081,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(simple_pattern (case_list_pattern elements: (list_pattern_case_patterns item: (case_pattern (simple_pattern (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)))) item: (rest_pattern pattern: (identifier)))))",
+    "expectedReparseTree": "(simple_pattern (case_list_pattern elements: (list_pattern_case_patterns item: (case_pattern (simple_pattern (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)))) item: (spread_pattern pattern: (identifier)))))",
     "expectedSourceOut": "[\"drop\", *objects]",
     "grammar": "python",
     "kind": "roundtrip",
@@ -87335,7 +87335,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(case_list_pattern elements: (list_pattern_case_patterns item: (case_pattern (simple_pattern (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)))) item: (rest_pattern pattern: (identifier))))",
+    "expectedReparseTree": "(case_list_pattern elements: (list_pattern_case_patterns item: (case_pattern (simple_pattern (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)))) item: (spread_pattern pattern: (identifier))))",
     "expectedSourceOut": "[\"drop\", *objects]",
     "grammar": "python",
     "kind": "roundtrip",
@@ -87514,7 +87514,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(list_pattern_case_patterns item: (case_pattern (simple_pattern (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)))) item: (rest_pattern pattern: (identifier)))",
+    "expectedReparseTree": "(list_pattern_case_patterns item: (case_pattern (simple_pattern (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)))) item: (spread_pattern pattern: (identifier)))",
     "expectedSourceOut": "\"drop\", *objects",
     "grammar": "python",
     "kind": "roundtrip",
@@ -88095,16 +88095,16 @@
       }
     },
     "kind": "render",
-    "pattern": "rest_pattern",
+    "pattern": "spread_pattern",
     "source": "\nmatch command.split():\n# ^ conditional\n    case [\"quit\"]: ... # Code omitted for brevity\n    case [\"go\", direction]: pass\n    case [\"drop\", *objects]: pass\n    case _:\n        print(f\"Sorry, I couldn't understand {command!r}\")\n"
   },
   {
     "edits": [],
-    "expectedReparseTree": "(rest_pattern pattern: (identifier))",
+    "expectedReparseTree": "(spread_pattern pattern: (identifier))",
     "expectedSourceOut": "*objects",
     "grammar": "python",
     "kind": "roundtrip",
-    "pattern": "rest_pattern",
+    "pattern": "spread_pattern",
     "sourceIn": "*objects",
     "wrappedOffset": 23,
     "wrappedText": "match 0:\n    \n    case *objects,:\n        pass"
@@ -98696,7 +98696,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(module statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (assignment_eq name: (identifier) value: (integer_decimal_plain)))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (assignment_eq name: (bare_tuple_pattern elements: (identifier) elements: (identifier)) value: (expression_list elements: (integer_decimal_plain) elements: (integer_decimal_plain))))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (assignment_typed name: (identifier) type: (type (identifier)) value: (identifier)))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (assignment_eq name: (bare_tuple_pattern elements: (identifier) elements: (identifier)) value: (expression_list elements: (integer_decimal_plain) elements: (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)))))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (assignment_eq name: (bare_tuple_pattern elements: (rest_pattern pattern: (identifier)) elements: (identifier)) value: (list elements: (collection_elements item: (integer_decimal_plain) item: (integer_decimal_plain) item: (integer_decimal_plain)))))) (newline)) statements: (function_definition name: (identifier) parameters: (parameters elements: (parameters_elements item: (map_rest_pattern pattern: (identifier)))) body: (suite_inline statements: (simple_statements_elements item: (pass_statement)) (newline))))",
+    "expectedReparseTree": "(module statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (assignment_eq name: (identifier) value: (integer_decimal_plain)))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (assignment_eq name: (bare_tuple_pattern elements: (identifier) elements: (identifier)) value: (expression_list elements: (integer_decimal_plain) elements: (integer_decimal_plain))))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (assignment_typed name: (identifier) type: (type (identifier)) value: (identifier)))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (assignment_eq name: (bare_tuple_pattern elements: (identifier) elements: (identifier)) value: (expression_list elements: (integer_decimal_plain) elements: (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)))))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (assignment_eq name: (bare_tuple_pattern elements: (spread_pattern pattern: (identifier)) elements: (identifier)) value: (list elements: (collection_elements item: (integer_decimal_plain) item: (integer_decimal_plain) item: (integer_decimal_plain)))))) (newline)) statements: (function_definition name: (identifier) parameters: (parameters elements: (parameters_elements item: (map_spread_pattern pattern: (identifier)))) body: (suite_inline statements: (simple_statements_elements item: (pass_statement)) (newline))))",
     "expectedSourceOut": "\nmatch = 2\nmatch, a = 2, 3\nmatch: int = secret\nx, match = 2, \"hey, what's up?\"\n*match, last = [1, 2, 3]\ndef foo(**match): pass\n",
     "grammar": "python",
     "kind": "roundtrip",
@@ -98997,7 +98997,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(simple_statements statements: (simple_statements_elements item: (expression_statement (assignment_eq name: (bare_tuple_pattern elements: (rest_pattern pattern: (identifier)) elements: (identifier)) value: (list elements: (collection_elements item: (integer_decimal_plain) item: (integer_decimal_plain) item: (integer_decimal_plain)))))) (newline))",
+    "expectedReparseTree": "(simple_statements statements: (simple_statements_elements item: (expression_statement (assignment_eq name: (bare_tuple_pattern elements: (spread_pattern pattern: (identifier)) elements: (identifier)) value: (list elements: (collection_elements item: (integer_decimal_plain) item: (integer_decimal_plain) item: (integer_decimal_plain)))))) (newline))",
     "expectedSourceOut": "*match, last = [1, 2, 3]\n",
     "grammar": "python",
     "kind": "roundtrip",
@@ -99283,7 +99283,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(simple_statements_elements item: (expression_statement (assignment_eq name: (bare_tuple_pattern elements: (rest_pattern pattern: (identifier)) elements: (identifier)) value: (list elements: (collection_elements item: (integer_decimal_plain) item: (integer_decimal_plain) item: (integer_decimal_plain))))))",
+    "expectedReparseTree": "(simple_statements_elements item: (expression_statement (assignment_eq name: (bare_tuple_pattern elements: (spread_pattern pattern: (identifier)) elements: (identifier)) value: (list elements: (collection_elements item: (integer_decimal_plain) item: (integer_decimal_plain) item: (integer_decimal_plain))))))",
     "expectedSourceOut": "*match, last = [1, 2, 3]",
     "grammar": "python",
     "kind": "roundtrip",
@@ -99564,7 +99564,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(expression_statement (assignment_eq name: (bare_tuple_pattern elements: (rest_pattern pattern: (identifier)) elements: (identifier)) value: (list elements: (collection_elements item: (integer_decimal_plain) item: (integer_decimal_plain) item: (integer_decimal_plain)))))",
+    "expectedReparseTree": "(expression_statement (assignment_eq name: (bare_tuple_pattern elements: (spread_pattern pattern: (identifier)) elements: (identifier)) value: (list elements: (collection_elements item: (integer_decimal_plain) item: (integer_decimal_plain) item: (integer_decimal_plain)))))",
     "expectedSourceOut": "*match, last = [1, 2, 3]",
     "grammar": "python",
     "kind": "roundtrip",
@@ -99769,7 +99769,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(assignment_eq name: (bare_tuple_pattern elements: (rest_pattern pattern: (identifier)) elements: (identifier)) value: (list elements: (collection_elements item: (integer_decimal_plain) item: (integer_decimal_plain) item: (integer_decimal_plain))))",
+    "expectedReparseTree": "(assignment_eq name: (bare_tuple_pattern elements: (spread_pattern pattern: (identifier)) elements: (identifier)) value: (list elements: (collection_elements item: (integer_decimal_plain) item: (integer_decimal_plain) item: (integer_decimal_plain))))",
     "expectedSourceOut": "*match, last = [1, 2, 3]",
     "grammar": "python",
     "kind": "roundtrip",
@@ -99868,7 +99868,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(bare_tuple_pattern elements: (rest_pattern pattern: (identifier)) elements: (identifier))",
+    "expectedReparseTree": "(bare_tuple_pattern elements: (spread_pattern pattern: (identifier)) elements: (identifier))",
     "expectedSourceOut": "*match, last",
     "grammar": "python",
     "kind": "roundtrip",
@@ -100073,16 +100073,16 @@
       }
     },
     "kind": "render",
-    "pattern": "rest_pattern",
+    "pattern": "spread_pattern",
     "source": "\nmatch = 2\nmatch, a = 2, 3\nmatch: int = secret\nx, match = 2, \"hey, what's up?\"\n*match, last = [1, 2, 3]\ndef foo(**match): pass\n"
   },
   {
     "edits": [],
-    "expectedReparseTree": "(rest_pattern pattern: (identifier))",
+    "expectedReparseTree": "(spread_pattern pattern: (identifier))",
     "expectedSourceOut": "*match",
     "grammar": "python",
     "kind": "roundtrip",
-    "pattern": "rest_pattern",
+    "pattern": "spread_pattern",
     "sourceIn": "*match",
     "wrappedOffset": 3,
     "wrappedText": "a, *match = (1,)"
@@ -100205,7 +100205,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(function_definition name: (identifier) parameters: (parameters elements: (parameters_elements item: (map_rest_pattern pattern: (identifier)))) body: (suite_inline statements: (simple_statements_elements item: (pass_statement)) (newline)))",
+    "expectedReparseTree": "(function_definition name: (identifier) parameters: (parameters elements: (parameters_elements item: (map_spread_pattern pattern: (identifier)))) body: (suite_inline statements: (simple_statements_elements item: (pass_statement)) (newline)))",
     "expectedSourceOut": "def foo(**match): pass\n",
     "grammar": "python",
     "kind": "roundtrip",
@@ -100239,7 +100239,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(parameters elements: (parameters_elements item: (map_rest_pattern pattern: (identifier))))",
+    "expectedReparseTree": "(parameters elements: (parameters_elements item: (map_spread_pattern pattern: (identifier))))",
     "expectedSourceOut": "(**match)",
     "grammar": "python",
     "kind": "roundtrip",
@@ -100270,7 +100270,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(parameters_elements item: (map_rest_pattern pattern: (identifier)))",
+    "expectedReparseTree": "(parameters_elements item: (map_spread_pattern pattern: (identifier)))",
     "expectedSourceOut": "**match",
     "grammar": "python",
     "kind": "roundtrip",
@@ -100290,16 +100290,16 @@
       }
     },
     "kind": "render",
-    "pattern": "map_rest_pattern",
+    "pattern": "map_spread_pattern",
     "source": "\nmatch = 2\nmatch, a = 2, 3\nmatch: int = secret\nx, match = 2, \"hey, what's up?\"\n*match, last = [1, 2, 3]\ndef foo(**match): pass\n"
   },
   {
     "edits": [],
-    "expectedReparseTree": "(map_rest_pattern pattern: (identifier))",
+    "expectedReparseTree": "(map_spread_pattern pattern: (identifier))",
     "expectedSourceOut": "**match",
     "grammar": "python",
     "kind": "roundtrip",
-    "pattern": "map_rest_pattern",
+    "pattern": "map_spread_pattern",
     "sourceIn": "**match",
     "wrappedOffset": 7,
     "wrappedText": "def _f(**match):\n    pass"
@@ -107241,7 +107241,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(module statements: (match_statement subject: (subjects elements: (tuple elements: (tuple_elements item: (integer_decimal_plain) item: (integer_decimal_plain) item: (integer_decimal_plain)))) body: (match_block (indent) alternative: (case_clause pattern: (bare_tuple_pattern elements: (case_pattern (simple_pattern (integer_decimal_plain))) elements: (case_pattern (simple_pattern (integer_decimal_plain)))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (assignment_eq name: (identifier) value: (integer_decimal_plain)))) (newline)) (dedent)))) alternative: (case_clause pattern: (bare_tuple_pattern elements: (case_pattern (simple_pattern (integer_decimal_plain))) elements: (rest_pattern pattern: (identifier))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (assignment_eq name: (identifier) value: (integer_decimal_plain)))) (newline)) (dedent)))) (dedent))))",
+    "expectedReparseTree": "(module statements: (match_statement subject: (subjects elements: (tuple elements: (tuple_elements item: (integer_decimal_plain) item: (integer_decimal_plain) item: (integer_decimal_plain)))) body: (match_block (indent) alternative: (case_clause pattern: (bare_tuple_pattern elements: (case_pattern (simple_pattern (integer_decimal_plain))) elements: (case_pattern (simple_pattern (integer_decimal_plain)))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (assignment_eq name: (identifier) value: (integer_decimal_plain)))) (newline)) (dedent)))) alternative: (case_clause pattern: (bare_tuple_pattern elements: (case_pattern (simple_pattern (integer_decimal_plain))) elements: (spread_pattern pattern: (identifier))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (assignment_eq name: (identifier) value: (integer_decimal_plain)))) (newline)) (dedent)))) (dedent))))",
     "expectedSourceOut": "\nmatch (0, 1, 2):\n    case 0, 1:\n        x = 0\n    case 0, *x:\n        x = 0\n",
     "grammar": "python",
     "kind": "roundtrip",
@@ -107411,7 +107411,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(match_statement subject: (subjects elements: (tuple elements: (tuple_elements item: (integer_decimal_plain) item: (integer_decimal_plain) item: (integer_decimal_plain)))) body: (match_block (indent) alternative: (case_clause pattern: (bare_tuple_pattern elements: (case_pattern (simple_pattern (integer_decimal_plain))) elements: (case_pattern (simple_pattern (integer_decimal_plain)))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (assignment_eq name: (identifier) value: (integer_decimal_plain)))) (newline)) (dedent)))) alternative: (case_clause pattern: (bare_tuple_pattern elements: (case_pattern (simple_pattern (integer_decimal_plain))) elements: (rest_pattern pattern: (identifier))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (assignment_eq name: (identifier) value: (integer_decimal_plain)))) (newline)) (dedent)))) (dedent)))",
+    "expectedReparseTree": "(match_statement subject: (subjects elements: (tuple elements: (tuple_elements item: (integer_decimal_plain) item: (integer_decimal_plain) item: (integer_decimal_plain)))) body: (match_block (indent) alternative: (case_clause pattern: (bare_tuple_pattern elements: (case_pattern (simple_pattern (integer_decimal_plain))) elements: (case_pattern (simple_pattern (integer_decimal_plain)))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (assignment_eq name: (identifier) value: (integer_decimal_plain)))) (newline)) (dedent)))) alternative: (case_clause pattern: (bare_tuple_pattern elements: (case_pattern (simple_pattern (integer_decimal_plain))) elements: (spread_pattern pattern: (identifier))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (assignment_eq name: (identifier) value: (integer_decimal_plain)))) (newline)) (dedent)))) (dedent)))",
     "expectedSourceOut": "match (0, 1, 2):\n    case 0, 1:\n        x = 0\n    case 0, *x:\n        x = 0\n",
     "grammar": "python",
     "kind": "roundtrip",
@@ -107671,7 +107671,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(match_block (indent) alternative: (case_clause pattern: (bare_tuple_pattern elements: (case_pattern (simple_pattern (integer_decimal_plain))) elements: (case_pattern (simple_pattern (integer_decimal_plain)))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (assignment_eq name: (identifier) value: (integer_decimal_plain)))) (newline)) (dedent)))) alternative: (case_clause pattern: (bare_tuple_pattern elements: (case_pattern (simple_pattern (integer_decimal_plain))) elements: (rest_pattern pattern: (identifier))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (assignment_eq name: (identifier) value: (integer_decimal_plain)))) (newline)) (dedent)))) (dedent))",
+    "expectedReparseTree": "(match_block (indent) alternative: (case_clause pattern: (bare_tuple_pattern elements: (case_pattern (simple_pattern (integer_decimal_plain))) elements: (case_pattern (simple_pattern (integer_decimal_plain)))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (assignment_eq name: (identifier) value: (integer_decimal_plain)))) (newline)) (dedent)))) alternative: (case_clause pattern: (bare_tuple_pattern elements: (case_pattern (simple_pattern (integer_decimal_plain))) elements: (spread_pattern pattern: (identifier))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (assignment_eq name: (identifier) value: (integer_decimal_plain)))) (newline)) (dedent)))) (dedent))",
     "expectedSourceOut": "case 0, 1:\n        x = 0\n    case 0, *x:\n        x = 0\n",
     "grammar": "python",
     "kind": "roundtrip",
@@ -107824,7 +107824,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(case_clause pattern: (bare_tuple_pattern elements: (case_pattern (simple_pattern (integer_decimal_plain))) elements: (rest_pattern pattern: (identifier))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (assignment_eq name: (identifier) value: (integer_decimal_plain)))) (newline)) (dedent))))",
+    "expectedReparseTree": "(case_clause pattern: (bare_tuple_pattern elements: (case_pattern (simple_pattern (integer_decimal_plain))) elements: (spread_pattern pattern: (identifier))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (assignment_eq name: (identifier) value: (integer_decimal_plain)))) (newline)) (dedent))))",
     "expectedSourceOut": "case 0, *x:\n    x = 0\n",
     "grammar": "python",
     "kind": "roundtrip",
@@ -107909,7 +107909,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(bare_tuple_pattern elements: (case_pattern (simple_pattern (integer_decimal_plain))) elements: (rest_pattern pattern: (identifier)))",
+    "expectedReparseTree": "(bare_tuple_pattern elements: (case_pattern (simple_pattern (integer_decimal_plain))) elements: (spread_pattern pattern: (identifier)))",
     "expectedSourceOut": "0, *x",
     "grammar": "python",
     "kind": "roundtrip",
@@ -108558,16 +108558,16 @@
       }
     },
     "kind": "render",
-    "pattern": "rest_pattern",
+    "pattern": "spread_pattern",
     "source": "\nmatch (0, 1, 2):\n    case 0,1:\n        x = 0\n    case 0, *x:\n        x = 0\n"
   },
   {
     "edits": [],
-    "expectedReparseTree": "(rest_pattern pattern: (identifier))",
+    "expectedReparseTree": "(spread_pattern pattern: (identifier))",
     "expectedSourceOut": "*x",
     "grammar": "python",
     "kind": "roundtrip",
-    "pattern": "rest_pattern",
+    "pattern": "spread_pattern",
     "sourceIn": "*x",
     "wrappedOffset": 23,
     "wrappedText": "match 0:\n    \n    case *x,:\n        pass"
@@ -108652,7 +108652,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(module statements: (match_statement subject: (subjects elements: (identifier)) body: (match_block (indent) alternative: (case_clause pattern: (bare_tuple_pattern elements: (rest_pattern pattern: (identifier))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (assignment_eq name: (identifier) value: (integer_decimal_plain)))) (newline)) (dedent)))) (dedent))))",
+    "expectedReparseTree": "(module statements: (match_statement subject: (subjects elements: (identifier)) body: (match_block (indent) alternative: (case_clause pattern: (bare_tuple_pattern elements: (spread_pattern pattern: (identifier))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (assignment_eq name: (identifier) value: (integer_decimal_plain)))) (newline)) (dedent)))) (dedent))))",
     "expectedSourceOut": "\nmatch x,:\n    case *x,:\n        y = 0\n",
     "grammar": "python",
     "kind": "roundtrip",
@@ -108735,7 +108735,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(match_statement subject: (subjects elements: (identifier)) body: (match_block (indent) alternative: (case_clause pattern: (bare_tuple_pattern elements: (rest_pattern pattern: (identifier))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (assignment_eq name: (identifier) value: (integer_decimal_plain)))) (newline)) (dedent)))) (dedent)))",
+    "expectedReparseTree": "(match_statement subject: (subjects elements: (identifier)) body: (match_block (indent) alternative: (case_clause pattern: (bare_tuple_pattern elements: (spread_pattern pattern: (identifier))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (assignment_eq name: (identifier) value: (integer_decimal_plain)))) (newline)) (dedent)))) (dedent)))",
     "expectedSourceOut": "match x,:\n    case *x,:\n        y = 0\n",
     "grammar": "python",
     "kind": "roundtrip",
@@ -108833,7 +108833,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(match_block (indent) alternative: (case_clause pattern: (bare_tuple_pattern elements: (rest_pattern pattern: (identifier))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (assignment_eq name: (identifier) value: (integer_decimal_plain)))) (newline)) (dedent)))) (dedent))",
+    "expectedReparseTree": "(match_block (indent) alternative: (case_clause pattern: (bare_tuple_pattern elements: (spread_pattern pattern: (identifier))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (assignment_eq name: (identifier) value: (integer_decimal_plain)))) (newline)) (dedent)))) (dedent))",
     "expectedSourceOut": "case *x,:\n        y = 0\n",
     "grammar": "python",
     "kind": "roundtrip",
@@ -108898,7 +108898,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(case_clause pattern: (bare_tuple_pattern elements: (rest_pattern pattern: (identifier))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (assignment_eq name: (identifier) value: (integer_decimal_plain)))) (newline)) (dedent))))",
+    "expectedReparseTree": "(case_clause pattern: (bare_tuple_pattern elements: (spread_pattern pattern: (identifier))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (assignment_eq name: (identifier) value: (integer_decimal_plain)))) (newline)) (dedent))))",
     "expectedSourceOut": "case *x,:\n    y = 0\n",
     "grammar": "python",
     "kind": "roundtrip",
@@ -108929,7 +108929,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(bare_tuple_pattern elements: (rest_pattern pattern: (identifier)))",
+    "expectedReparseTree": "(bare_tuple_pattern elements: (spread_pattern pattern: (identifier)))",
     "expectedSourceOut": "*x,",
     "grammar": "python",
     "kind": "roundtrip",
@@ -108949,16 +108949,16 @@
       }
     },
     "kind": "render",
-    "pattern": "rest_pattern",
+    "pattern": "spread_pattern",
     "source": "\nmatch x,:\n    case *x,:\n        y = 0\n"
   },
   {
     "edits": [],
-    "expectedReparseTree": "(rest_pattern pattern: (identifier))",
+    "expectedReparseTree": "(spread_pattern pattern: (identifier))",
     "expectedSourceOut": "*x",
     "grammar": "python",
     "kind": "roundtrip",
-    "pattern": "rest_pattern",
+    "pattern": "spread_pattern",
     "sourceIn": "*x",
     "wrappedOffset": 23,
     "wrappedText": "match 0:\n    \n    case *x,:\n        pass"
@@ -156036,7 +156036,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(module statements: (match_statement subject: (subjects elements: (identifier)) body: (match_block (indent) alternative: (case_clause pattern: (bare_tuple_pattern elements: (case_pattern (simple_pattern (dotted_name name: (identifier)))) elements: (rest_pattern pattern: (identifier)) elements: (case_pattern (simple_pattern (dotted_name name: (identifier))))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (pass_statement)) (newline)) (dedent)))) (dedent))))",
+    "expectedReparseTree": "(module statements: (match_statement subject: (subjects elements: (identifier)) body: (match_block (indent) alternative: (case_clause pattern: (bare_tuple_pattern elements: (case_pattern (simple_pattern (dotted_name name: (identifier)))) elements: (spread_pattern pattern: (identifier)) elements: (case_pattern (simple_pattern (dotted_name name: (identifier))))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (pass_statement)) (newline)) (dedent)))) (dedent))))",
     "expectedSourceOut": "\nmatch x:\n    case a1, *a2, a3:\n        pass\n",
     "grammar": "python",
     "kind": "roundtrip",
@@ -156132,7 +156132,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(match_statement subject: (subjects elements: (identifier)) body: (match_block (indent) alternative: (case_clause pattern: (bare_tuple_pattern elements: (case_pattern (simple_pattern (dotted_name name: (identifier)))) elements: (rest_pattern pattern: (identifier)) elements: (case_pattern (simple_pattern (dotted_name name: (identifier))))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (pass_statement)) (newline)) (dedent)))) (dedent)))",
+    "expectedReparseTree": "(match_statement subject: (subjects elements: (identifier)) body: (match_block (indent) alternative: (case_clause pattern: (bare_tuple_pattern elements: (case_pattern (simple_pattern (dotted_name name: (identifier)))) elements: (spread_pattern pattern: (identifier)) elements: (case_pattern (simple_pattern (dotted_name name: (identifier))))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (pass_statement)) (newline)) (dedent)))) (dedent)))",
     "expectedSourceOut": "match x:\n    case a1, *a2, a3:\n        pass\n",
     "grammar": "python",
     "kind": "roundtrip",
@@ -156243,7 +156243,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(match_block (indent) alternative: (case_clause pattern: (bare_tuple_pattern elements: (case_pattern (simple_pattern (dotted_name name: (identifier)))) elements: (rest_pattern pattern: (identifier)) elements: (case_pattern (simple_pattern (dotted_name name: (identifier))))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (pass_statement)) (newline)) (dedent)))) (dedent))",
+    "expectedReparseTree": "(match_block (indent) alternative: (case_clause pattern: (bare_tuple_pattern elements: (case_pattern (simple_pattern (dotted_name name: (identifier)))) elements: (spread_pattern pattern: (identifier)) elements: (case_pattern (simple_pattern (dotted_name name: (identifier))))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (pass_statement)) (newline)) (dedent)))) (dedent))",
     "expectedSourceOut": "case a1, *a2, a3:\n        pass\n",
     "grammar": "python",
     "kind": "roundtrip",
@@ -156321,7 +156321,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(case_clause pattern: (bare_tuple_pattern elements: (case_pattern (simple_pattern (dotted_name name: (identifier)))) elements: (rest_pattern pattern: (identifier)) elements: (case_pattern (simple_pattern (dotted_name name: (identifier))))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (pass_statement)) (newline)) (dedent))))",
+    "expectedReparseTree": "(case_clause pattern: (bare_tuple_pattern elements: (case_pattern (simple_pattern (dotted_name name: (identifier)))) elements: (spread_pattern pattern: (identifier)) elements: (case_pattern (simple_pattern (dotted_name name: (identifier))))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (pass_statement)) (newline)) (dedent))))",
     "expectedSourceOut": "case a1, *a2, a3:\n    pass\n",
     "grammar": "python",
     "kind": "roundtrip",
@@ -156378,7 +156378,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(bare_tuple_pattern elements: (case_pattern (simple_pattern (dotted_name name: (identifier)))) elements: (rest_pattern pattern: (identifier)) elements: (case_pattern (simple_pattern (dotted_name name: (identifier)))))",
+    "expectedReparseTree": "(bare_tuple_pattern elements: (case_pattern (simple_pattern (dotted_name name: (identifier)))) elements: (spread_pattern pattern: (identifier)) elements: (case_pattern (simple_pattern (dotted_name name: (identifier)))))",
     "expectedSourceOut": "a1, *a2, a3",
     "grammar": "python",
     "kind": "roundtrip",
@@ -156566,16 +156566,16 @@
       }
     },
     "kind": "render",
-    "pattern": "rest_pattern",
+    "pattern": "spread_pattern",
     "source": "\nmatch x:\n    case a1, *a2, a3:\n        pass\n"
   },
   {
     "edits": [],
-    "expectedReparseTree": "(rest_pattern pattern: (identifier))",
+    "expectedReparseTree": "(spread_pattern pattern: (identifier))",
     "expectedSourceOut": "*a2",
     "grammar": "python",
     "kind": "roundtrip",
-    "pattern": "rest_pattern",
+    "pattern": "spread_pattern",
     "sourceIn": "*a2",
     "wrappedOffset": 23,
     "wrappedText": "match 0:\n    \n    case *a2,:\n        pass"
@@ -179368,7 +179368,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(module statements: (function_definition name: (identifier) parameters: (parameters) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (identifier))) (newline)) (dedent)))) statements: (function_definition name: (identifier) parameters: (parameters elements: (parameters_elements item: (identifier))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (identifier))) (newline)) (dedent)))) statements: (function_definition name: (identifier) parameters: (parameters elements: (parameters_elements item: (identifier) item: (identifier))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (identifier))) (newline)) (dedent)))) statements: (function_definition name: (identifier) parameters: (parameters elements: (parameters_elements item: (typed_parameter name: (identifier) type: (type (identifier))))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (identifier))) (newline)) (dedent)))) statements: (function_definition name: (identifier) parameters: (parameters elements: (parameters_elements item: (typed_parameter name: (identifier) type: (type (attribute object: (identifier) property: (identifier)))))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (identifier))) (newline)) (dedent)))) statements: (function_definition name: (identifier) parameters: (parameters elements: (parameters_elements item: (typed_parameter name: (identifier) type: (type (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier))))))))) return_type: (type (identifier)) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (identifier))) (newline)) (dedent)))) statements: (function_definition name: (identifier) parameters: (parameters elements: (parameters_elements item: (identifier) item: (default_parameter name: (identifier) default: (identifier)) item: (rest_pattern pattern: (identifier)) item: (map_rest_pattern pattern: (identifier)))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (identifier))) (newline)) (dedent)))) statements: (function_definition name: (identifier) parameters: (parameters elements: (parameters_elements item: (typed_parameter name: (identifier) type: (type (identifier))))) return_type: (type (none)) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (return_statement (none))) (newline)) (dedent)))) statements: (function_definition name: (identifier) parameters: (parameters elements: (parameters_elements item: (typed_default_parameter name: (identifier) type: (type (identifier)) default: (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end))) item: (default_parameter name: (identifier) default: (identifier)))) return_type: (type (none)) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (return_statement (none))) (newline)) (dedent)))))",
+    "expectedReparseTree": "(module statements: (function_definition name: (identifier) parameters: (parameters) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (identifier))) (newline)) (dedent)))) statements: (function_definition name: (identifier) parameters: (parameters elements: (parameters_elements item: (identifier))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (identifier))) (newline)) (dedent)))) statements: (function_definition name: (identifier) parameters: (parameters elements: (parameters_elements item: (identifier) item: (identifier))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (identifier))) (newline)) (dedent)))) statements: (function_definition name: (identifier) parameters: (parameters elements: (parameters_elements item: (typed_parameter name: (identifier) type: (type (identifier))))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (identifier))) (newline)) (dedent)))) statements: (function_definition name: (identifier) parameters: (parameters elements: (parameters_elements item: (typed_parameter name: (identifier) type: (type (attribute object: (identifier) property: (identifier)))))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (identifier))) (newline)) (dedent)))) statements: (function_definition name: (identifier) parameters: (parameters elements: (parameters_elements item: (typed_parameter name: (identifier) type: (type (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier))))))))) return_type: (type (identifier)) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (identifier))) (newline)) (dedent)))) statements: (function_definition name: (identifier) parameters: (parameters elements: (parameters_elements item: (identifier) item: (default_parameter name: (identifier) default: (identifier)) item: (spread_pattern pattern: (identifier)) item: (map_spread_pattern pattern: (identifier)))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (identifier))) (newline)) (dedent)))) statements: (function_definition name: (identifier) parameters: (parameters elements: (parameters_elements item: (typed_parameter name: (identifier) type: (type (identifier))))) return_type: (type (none)) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (return_statement (none))) (newline)) (dedent)))) statements: (function_definition name: (identifier) parameters: (parameters elements: (parameters_elements item: (typed_default_parameter name: (identifier) type: (type (identifier)) default: (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end))) item: (default_parameter name: (identifier) default: (identifier)))) return_type: (type (none)) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (return_statement (none))) (newline)) (dedent)))))",
     "expectedSourceOut": "\nasync def a():\n  b\n\n\nasync def c(d):\n  e\n\n\nasync def g(g, h,):\n  i\n\n\nasync def c(a: str):\n  a\n\n\nasync def c(a: b.c):\n  a\n\n\nasync def d(a: Sequence[T]) -> T:\n  a\n\n\nasync def i(a, b=c, *c, **d):\n  a\n\n\nasync def d(a: str) -> None:\n  return None\n\n\nasync def d(a: str = \"default\", b=c) -> None:\n  return None\n",
     "grammar": "python",
     "kind": "roundtrip",
@@ -179891,7 +179891,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(function_definition name: (identifier) parameters: (parameters elements: (parameters_elements item: (identifier) item: (default_parameter name: (identifier) default: (identifier)) item: (rest_pattern pattern: (identifier)) item: (map_rest_pattern pattern: (identifier)))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (identifier))) (newline)) (dedent))))",
+    "expectedReparseTree": "(function_definition name: (identifier) parameters: (parameters elements: (parameters_elements item: (identifier) item: (default_parameter name: (identifier) default: (identifier)) item: (spread_pattern pattern: (identifier)) item: (map_spread_pattern pattern: (identifier)))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (identifier))) (newline)) (dedent))))",
     "expectedSourceOut": "async def i(a, b=c, *c, **d):\n  a\n",
     "grammar": "python",
     "kind": "roundtrip",
@@ -180365,7 +180365,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(parameters elements: (parameters_elements item: (identifier) item: (default_parameter name: (identifier) default: (identifier)) item: (rest_pattern pattern: (identifier)) item: (map_rest_pattern pattern: (identifier))))",
+    "expectedReparseTree": "(parameters elements: (parameters_elements item: (identifier) item: (default_parameter name: (identifier) default: (identifier)) item: (spread_pattern pattern: (identifier)) item: (map_spread_pattern pattern: (identifier))))",
     "expectedSourceOut": "(a, b=c, *c, **d)",
     "grammar": "python",
     "kind": "roundtrip",
@@ -182199,7 +182199,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(parameters_elements item: (identifier) item: (default_parameter name: (identifier) default: (identifier)) item: (rest_pattern pattern: (identifier)) item: (map_rest_pattern pattern: (identifier)))",
+    "expectedReparseTree": "(parameters_elements item: (identifier) item: (default_parameter name: (identifier) default: (identifier)) item: (spread_pattern pattern: (identifier)) item: (map_spread_pattern pattern: (identifier)))",
     "expectedSourceOut": "a, b=c, *c, **d",
     "grammar": "python",
     "kind": "roundtrip",
@@ -182921,16 +182921,16 @@
       }
     },
     "kind": "render",
-    "pattern": "rest_pattern",
+    "pattern": "spread_pattern",
     "source": "\nasync def a():\n  b\n\nasync def c(d):\n  e\n\nasync def g(g, h,):\n  i\n\nasync def c(a: str):\n  a\n\nasync def c(a: b.c):\n  a\n\nasync def d(a: Sequence[T]) -> T:\n  a\n\nasync def i(a, b=c, *c, **d):\n  a\n\nasync def d(a: str) -> None:\n  return None\n\nasync def d(a:str=\"default\", b=c) -> None:\n  return None\n"
   },
   {
     "edits": [],
-    "expectedReparseTree": "(rest_pattern pattern: (identifier))",
+    "expectedReparseTree": "(spread_pattern pattern: (identifier))",
     "expectedSourceOut": "*c",
     "grammar": "python",
     "kind": "roundtrip",
-    "pattern": "rest_pattern",
+    "pattern": "spread_pattern",
     "sourceIn": "*c",
     "wrappedOffset": 3,
     "wrappedText": "a, *c = (1,)"
@@ -182946,16 +182946,16 @@
       }
     },
     "kind": "render",
-    "pattern": "map_rest_pattern",
+    "pattern": "map_spread_pattern",
     "source": "\nasync def a():\n  b\n\nasync def c(d):\n  e\n\nasync def g(g, h,):\n  i\n\nasync def c(a: str):\n  a\n\nasync def c(a: b.c):\n  a\n\nasync def d(a: Sequence[T]) -> T:\n  a\n\nasync def i(a, b=c, *c, **d):\n  a\n\nasync def d(a: str) -> None:\n  return None\n\nasync def d(a:str=\"default\", b=c) -> None:\n  return None\n"
   },
   {
     "edits": [],
-    "expectedReparseTree": "(map_rest_pattern pattern: (identifier))",
+    "expectedReparseTree": "(map_spread_pattern pattern: (identifier))",
     "expectedSourceOut": "**d",
     "grammar": "python",
     "kind": "roundtrip",
-    "pattern": "map_rest_pattern",
+    "pattern": "map_spread_pattern",
     "sourceIn": "**d",
     "wrappedOffset": 7,
     "wrappedText": "def _f(**d):\n    pass"
@@ -183624,7 +183624,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(module statements: (function_definition name: (identifier) parameters: (parameters elements: (parameters_elements item: (tuple_pattern elements: (tuple_pattern_elements item: (identifier) item: (identifier))))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (return_statement (tuple elements: (tuple_elements item: (identifier) item: (identifier))))) (newline)) (dedent)))) statements: (function_definition name: (identifier) parameters: (parameters elements: (parameters_elements item: (typed_parameter name: (rest_pattern pattern: (identifier)) type: (type (identifier))))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (pass_statement)) (newline)) (dedent)))) statements: (function_definition name: (identifier) parameters: (parameters elements: (parameters_elements item: (typed_parameter name: (map_rest_pattern pattern: (identifier)) type: (type (identifier))))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (pass_statement)) (newline)) (dedent)))) statements: (function_definition name: (identifier) parameters: (parameters) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (nonlocal_statement names: (identifier))) (newline)) (dedent)))) statements: (function_definition name: (identifier) parameters: (parameters elements: (parameters_elements item: (identifier) item: (identifier) item: (positional_separator) item: (identifier) item: (keyword_separator) item: (default_parameter name: (identifier) default: (integer_decimal_plain)) item: (map_rest_pattern pattern: (identifier)))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (return_statement (expression_list elements: (identifier) elements: (identifier) elements: (identifier) elements: (identifier) elements: (identifier)))) (newline)) (dedent)))) statements: (function_definition name: (identifier) parameters: (parameters elements: (parameters_elements item: (rest_pattern pattern: (identifier)))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (call callee: (identifier) arguments: (argument_list arguments: (argument_list_elements item: (parenthesized_list_splat expression: (list_splat expression: (identifier)))))))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (call callee: (identifier) arguments: (argument_list arguments: (argument_list_elements item: (parenthesized_list_splat expression: (parenthesized_list_splat expression: (list_splat expression: (identifier))))))))) (newline)) (dedent)))) statements: (function_definition name: (identifier) parameters: (parameters) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (pass_statement)) (newline)) (dedent)))) (line_continuation_newline) (line_continuation_newline) (line_continuation_newline))",
+    "expectedReparseTree": "(module statements: (function_definition name: (identifier) parameters: (parameters elements: (parameters_elements item: (tuple_pattern elements: (tuple_pattern_elements item: (identifier) item: (identifier))))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (return_statement (tuple elements: (tuple_elements item: (identifier) item: (identifier))))) (newline)) (dedent)))) statements: (function_definition name: (identifier) parameters: (parameters elements: (parameters_elements item: (typed_parameter name: (spread_pattern pattern: (identifier)) type: (type (identifier))))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (pass_statement)) (newline)) (dedent)))) statements: (function_definition name: (identifier) parameters: (parameters elements: (parameters_elements item: (typed_parameter name: (map_spread_pattern pattern: (identifier)) type: (type (identifier))))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (pass_statement)) (newline)) (dedent)))) statements: (function_definition name: (identifier) parameters: (parameters) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (nonlocal_statement names: (identifier))) (newline)) (dedent)))) statements: (function_definition name: (identifier) parameters: (parameters elements: (parameters_elements item: (identifier) item: (identifier) item: (positional_separator) item: (identifier) item: (keyword_separator) item: (default_parameter name: (identifier) default: (integer_decimal_plain)) item: (map_spread_pattern pattern: (identifier)))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (return_statement (expression_list elements: (identifier) elements: (identifier) elements: (identifier) elements: (identifier) elements: (identifier)))) (newline)) (dedent)))) statements: (function_definition name: (identifier) parameters: (parameters elements: (parameters_elements item: (spread_pattern pattern: (identifier)))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (call callee: (identifier) arguments: (argument_list arguments: (argument_list_elements item: (parenthesized_list_splat expression: (list_splat expression: (identifier)))))))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (call callee: (identifier) arguments: (argument_list arguments: (argument_list_elements item: (parenthesized_list_splat expression: (parenthesized_list_splat expression: (list_splat expression: (identifier))))))))) (newline)) (dedent)))) statements: (function_definition name: (identifier) parameters: (parameters) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (pass_statement)) (newline)) (dedent)))) (line_continuation_newline) (line_continuation_newline) (line_continuation_newline))",
     "expectedSourceOut": "\ndef e((a, b)):\n  return (a, b)\n\n\ndef e(*list: str):\n  pass\n\n\ndef e(**list: str):\n  pass\n\n\ndef f():\n  nonlocal a\n\n\ndef g(h, i, /, j, *, k=100, **kwarg):\n  return h, i, j, k, kwarg\n\n\ndef h(*a):\n  i((*a))\n  j(((*a)))\n\n\ndef foo():\n  pass \\\n\\\n\\\n",
     "grammar": "python",
     "kind": "roundtrip",
@@ -183783,7 +183783,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(function_definition name: (identifier) parameters: (parameters elements: (parameters_elements item: (typed_parameter name: (rest_pattern pattern: (identifier)) type: (type (identifier))))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (pass_statement)) (newline)) (dedent))))",
+    "expectedReparseTree": "(function_definition name: (identifier) parameters: (parameters elements: (parameters_elements item: (typed_parameter name: (spread_pattern pattern: (identifier)) type: (type (identifier))))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (pass_statement)) (newline)) (dedent))))",
     "expectedSourceOut": "def e(*list: str):\n  pass\n",
     "grammar": "python",
     "kind": "roundtrip",
@@ -183853,7 +183853,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(function_definition name: (identifier) parameters: (parameters elements: (parameters_elements item: (typed_parameter name: (map_rest_pattern pattern: (identifier)) type: (type (identifier))))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (pass_statement)) (newline)) (dedent))))",
+    "expectedReparseTree": "(function_definition name: (identifier) parameters: (parameters elements: (parameters_elements item: (typed_parameter name: (map_spread_pattern pattern: (identifier)) type: (type (identifier))))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (pass_statement)) (newline)) (dedent))))",
     "expectedSourceOut": "def e(**list: str):\n  pass\n",
     "grammar": "python",
     "kind": "roundtrip",
@@ -184021,7 +184021,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(function_definition name: (identifier) parameters: (parameters elements: (parameters_elements item: (identifier) item: (identifier) item: (positional_separator) item: (identifier) item: (keyword_separator) item: (default_parameter name: (identifier) default: (integer_decimal_plain)) item: (map_rest_pattern pattern: (identifier)))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (return_statement (expression_list elements: (identifier) elements: (identifier) elements: (identifier) elements: (identifier) elements: (identifier)))) (newline)) (dedent))))",
+    "expectedReparseTree": "(function_definition name: (identifier) parameters: (parameters elements: (parameters_elements item: (identifier) item: (identifier) item: (positional_separator) item: (identifier) item: (keyword_separator) item: (default_parameter name: (identifier) default: (integer_decimal_plain)) item: (map_spread_pattern pattern: (identifier)))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (return_statement (expression_list elements: (identifier) elements: (identifier) elements: (identifier) elements: (identifier) elements: (identifier)))) (newline)) (dedent))))",
     "expectedSourceOut": "def g(h, i, /, j, *, k=100, **kwarg):\n  return h, i, j, k, kwarg\n",
     "grammar": "python",
     "kind": "roundtrip",
@@ -184150,7 +184150,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(function_definition name: (identifier) parameters: (parameters elements: (parameters_elements item: (rest_pattern pattern: (identifier)))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (call callee: (identifier) arguments: (argument_list arguments: (argument_list_elements item: (parenthesized_list_splat expression: (list_splat expression: (identifier)))))))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (call callee: (identifier) arguments: (argument_list arguments: (argument_list_elements item: (parenthesized_list_splat expression: (parenthesized_list_splat expression: (list_splat expression: (identifier))))))))) (newline)) (dedent))))",
+    "expectedReparseTree": "(function_definition name: (identifier) parameters: (parameters elements: (parameters_elements item: (spread_pattern pattern: (identifier)))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (call callee: (identifier) arguments: (argument_list arguments: (argument_list_elements item: (parenthesized_list_splat expression: (list_splat expression: (identifier)))))))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (call callee: (identifier) arguments: (argument_list arguments: (argument_list_elements item: (parenthesized_list_splat expression: (parenthesized_list_splat expression: (list_splat expression: (identifier))))))))) (newline)) (dedent))))",
     "expectedSourceOut": "def h(*a):\n  i((*a))\n  j(((*a)))\n",
     "grammar": "python",
     "kind": "roundtrip",
@@ -184285,7 +184285,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(parameters elements: (parameters_elements item: (typed_parameter name: (rest_pattern pattern: (identifier)) type: (type (identifier)))))",
+    "expectedReparseTree": "(parameters elements: (parameters_elements item: (typed_parameter name: (spread_pattern pattern: (identifier)) type: (type (identifier)))))",
     "expectedSourceOut": "(*list: str)",
     "grammar": "python",
     "kind": "roundtrip",
@@ -184329,7 +184329,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(parameters elements: (parameters_elements item: (typed_parameter name: (map_rest_pattern pattern: (identifier)) type: (type (identifier)))))",
+    "expectedReparseTree": "(parameters elements: (parameters_elements item: (typed_parameter name: (map_spread_pattern pattern: (identifier)) type: (type (identifier)))))",
     "expectedSourceOut": "(**list: str)",
     "grammar": "python",
     "kind": "roundtrip",
@@ -184409,7 +184409,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(parameters elements: (parameters_elements item: (identifier) item: (identifier) item: (positional_separator) item: (identifier) item: (keyword_separator) item: (default_parameter name: (identifier) default: (integer_decimal_plain)) item: (map_rest_pattern pattern: (identifier))))",
+    "expectedReparseTree": "(parameters elements: (parameters_elements item: (identifier) item: (identifier) item: (positional_separator) item: (identifier) item: (keyword_separator) item: (default_parameter name: (identifier) default: (integer_decimal_plain)) item: (map_spread_pattern pattern: (identifier))))",
     "expectedSourceOut": "(h, i, /, j, *, k=100, **kwarg)",
     "grammar": "python",
     "kind": "roundtrip",
@@ -184443,7 +184443,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(parameters elements: (parameters_elements item: (rest_pattern pattern: (identifier))))",
+    "expectedReparseTree": "(parameters elements: (parameters_elements item: (spread_pattern pattern: (identifier))))",
     "expectedSourceOut": "(*a)",
     "grammar": "python",
     "kind": "roundtrip",
@@ -184546,7 +184546,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(parameters_elements item: (typed_parameter name: (rest_pattern pattern: (identifier)) type: (type (identifier))))",
+    "expectedReparseTree": "(parameters_elements item: (typed_parameter name: (spread_pattern pattern: (identifier)) type: (type (identifier))))",
     "expectedSourceOut": "*list: str",
     "grammar": "python",
     "kind": "roundtrip",
@@ -184587,7 +184587,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(parameters_elements item: (typed_parameter name: (map_rest_pattern pattern: (identifier)) type: (type (identifier))))",
+    "expectedReparseTree": "(parameters_elements item: (typed_parameter name: (map_spread_pattern pattern: (identifier)) type: (type (identifier))))",
     "expectedSourceOut": "**list: str",
     "grammar": "python",
     "kind": "roundtrip",
@@ -184643,7 +184643,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(parameters_elements item: (identifier) item: (identifier) item: (positional_separator) item: (identifier) item: (keyword_separator) item: (default_parameter name: (identifier) default: (integer_decimal_plain)) item: (map_rest_pattern pattern: (identifier)))",
+    "expectedReparseTree": "(parameters_elements item: (identifier) item: (identifier) item: (positional_separator) item: (identifier) item: (keyword_separator) item: (default_parameter name: (identifier) default: (integer_decimal_plain)) item: (map_spread_pattern pattern: (identifier)))",
     "expectedSourceOut": "h, i, /, j, *, k=100, **kwarg",
     "grammar": "python",
     "kind": "roundtrip",
@@ -184674,7 +184674,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(parameters_elements item: (rest_pattern pattern: (identifier)))",
+    "expectedReparseTree": "(parameters_elements item: (spread_pattern pattern: (identifier)))",
     "expectedSourceOut": "*a",
     "grammar": "python",
     "kind": "roundtrip",
@@ -186311,7 +186311,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(typed_parameter name: (rest_pattern pattern: (identifier)) type: (type (identifier)))",
+    "expectedReparseTree": "(typed_parameter name: (spread_pattern pattern: (identifier)) type: (type (identifier)))",
     "expectedSourceOut": "*list: str",
     "grammar": "python",
     "kind": "roundtrip",
@@ -186346,7 +186346,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(typed_parameter name: (map_rest_pattern pattern: (identifier)) type: (type (identifier)))",
+    "expectedReparseTree": "(typed_parameter name: (map_spread_pattern pattern: (identifier)) type: (type (identifier)))",
     "expectedSourceOut": "**list: str",
     "grammar": "python",
     "kind": "roundtrip",
@@ -186366,16 +186366,16 @@
       }
     },
     "kind": "render",
-    "pattern": "rest_pattern",
+    "pattern": "spread_pattern",
     "source": "\ndef e((a,b)):\n  return (a,b)\n\ndef e(*list: str):\n  pass\n\ndef e(**list: str):\n  pass\n\ndef f():\n  nonlocal a\n\ndef g(h, i, /, j, *, k=100, **kwarg):\n  return h,i,j,k,kwarg\n\ndef h(*a):\n  i((*a))\n  j(((*a)))\n\ndef foo():\n    pass \\\n\\\n\\\n"
   },
   {
     "edits": [],
-    "expectedReparseTree": "(rest_pattern pattern: (identifier))",
+    "expectedReparseTree": "(spread_pattern pattern: (identifier))",
     "expectedSourceOut": "*list",
     "grammar": "python",
     "kind": "roundtrip",
-    "pattern": "rest_pattern",
+    "pattern": "spread_pattern",
     "sourceIn": "*list",
     "wrappedOffset": 3,
     "wrappedText": "a, *list = (1,)"
@@ -186391,16 +186391,16 @@
       }
     },
     "kind": "render",
-    "pattern": "rest_pattern",
+    "pattern": "spread_pattern",
     "source": "\ndef e((a,b)):\n  return (a,b)\n\ndef e(*list: str):\n  pass\n\ndef e(**list: str):\n  pass\n\ndef f():\n  nonlocal a\n\ndef g(h, i, /, j, *, k=100, **kwarg):\n  return h,i,j,k,kwarg\n\ndef h(*a):\n  i((*a))\n  j(((*a)))\n\ndef foo():\n    pass \\\n\\\n\\\n"
   },
   {
     "edits": [],
-    "expectedReparseTree": "(rest_pattern pattern: (identifier))",
+    "expectedReparseTree": "(spread_pattern pattern: (identifier))",
     "expectedSourceOut": "*a",
     "grammar": "python",
     "kind": "roundtrip",
-    "pattern": "rest_pattern",
+    "pattern": "spread_pattern",
     "sourceIn": "*a",
     "wrappedOffset": 3,
     "wrappedText": "a, *a = (1,)"
@@ -186466,16 +186466,16 @@
       }
     },
     "kind": "render",
-    "pattern": "map_rest_pattern",
+    "pattern": "map_spread_pattern",
     "source": "\ndef e((a,b)):\n  return (a,b)\n\ndef e(*list: str):\n  pass\n\ndef e(**list: str):\n  pass\n\ndef f():\n  nonlocal a\n\ndef g(h, i, /, j, *, k=100, **kwarg):\n  return h,i,j,k,kwarg\n\ndef h(*a):\n  i((*a))\n  j(((*a)))\n\ndef foo():\n    pass \\\n\\\n\\\n"
   },
   {
     "edits": [],
-    "expectedReparseTree": "(map_rest_pattern pattern: (identifier))",
+    "expectedReparseTree": "(map_spread_pattern pattern: (identifier))",
     "expectedSourceOut": "**list",
     "grammar": "python",
     "kind": "roundtrip",
-    "pattern": "map_rest_pattern",
+    "pattern": "map_spread_pattern",
     "sourceIn": "**list",
     "wrappedOffset": 7,
     "wrappedText": "def _f(**list):\n    pass"
@@ -186491,16 +186491,16 @@
       }
     },
     "kind": "render",
-    "pattern": "map_rest_pattern",
+    "pattern": "map_spread_pattern",
     "source": "\ndef e((a,b)):\n  return (a,b)\n\ndef e(*list: str):\n  pass\n\ndef e(**list: str):\n  pass\n\ndef f():\n  nonlocal a\n\ndef g(h, i, /, j, *, k=100, **kwarg):\n  return h,i,j,k,kwarg\n\ndef h(*a):\n  i((*a))\n  j(((*a)))\n\ndef foo():\n    pass \\\n\\\n\\\n"
   },
   {
     "edits": [],
-    "expectedReparseTree": "(map_rest_pattern pattern: (identifier))",
+    "expectedReparseTree": "(map_spread_pattern pattern: (identifier))",
     "expectedSourceOut": "**kwarg",
     "grammar": "python",
     "kind": "roundtrip",
-    "pattern": "map_rest_pattern",
+    "pattern": "map_spread_pattern",
     "sourceIn": "**kwarg",
     "wrappedOffset": 7,
     "wrappedText": "def _f(**kwarg):\n    pass"

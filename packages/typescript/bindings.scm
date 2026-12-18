@@ -451,15 +451,15 @@
 (class (class_heritage (implements_clause type: (_) @implements)))
 
 ; ── pattern ────────────────────────────────────────────────────────────────────
-(object_pattern) @pattern.object
-(object_assignment_pattern) @pattern.object.assignment
+(object_pattern) @pattern.expression.collection.object
+(object_assignment_pattern) @pattern.expression.assignment
 (object_assignment_pattern left: (_) @name right: (_) @default)
-(pair_pattern) @pattern.object.pair
+(pair_pattern) @pattern.element.pair
 (pair_pattern key: (computed_property_name) @key @computed)
-(array_pattern) @pattern.array
-(rest_pattern) @pattern.rest
+(array_pattern) @pattern.expression.collection.array
+(rest_pattern) @pattern.element.spread
 (rest_pattern (_) @pattern)
-(assignment_pattern) @pattern.assignment
+(assignment_pattern) @pattern.expression.assignment
 (assignment_pattern left: (_) @name right: (_) @default)
 
 ; ── type ───────────────────────────────────────────────────────────────────────

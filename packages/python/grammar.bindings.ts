@@ -3,7 +3,7 @@
 import sittir from './grammar.sittir.ts';
 import { alias, copy, edit, enrich, field, merge, wire } from '../codegen/src/dsl/dsl-authoring.ts';
 
-export const hash = "b1fdae18acba07b9dc0583f879df2ffc02ebb7a0caf7f6e5ae670d6ffd58ee8d";
+export const hash = "56d5fadf5a296bab459938a20735ee4071d47b06ed07574c6197a30560ffa2c4";
 
 export const renames = {
 	module: "file",
@@ -63,6 +63,7 @@ export const renames = {
 	dict_pattern: "map_pattern",
 	class_pattern: "construct_pattern",
 	keyword_pattern: "field_struct_pattern",
+	complex_pattern: "arithmetic_pattern",
 	generic_type: "instantiation_expression_type",
 	splat_type: "rest_type",
 	string: "string_literal",
@@ -105,7 +106,7 @@ export default grammar(
 			class_pattern: { "0": field("type") },
 			conditional_expression: { "0": field("consequence") },
 			default_parameter: { "2": field("default") },
-			dictionary_splat_pattern: [{ "1": field("pattern") }, { ".": merge("map_rest_pattern", ["dictionary_splat_pattern", "splat_pattern_dictionary"]) }],
+			dictionary_splat_pattern: [{ "1": field("pattern") }, { ".": merge("map_spread_pattern", ["dictionary_splat_pattern", "splat_pattern_dictionary"]) }],
 			expression_list: { "0": field("elements"), "1/1/0/0/1": field("elements") },
 			expression_statement_tuple: { "0": field("elements"), "1/0/1": field("elements") },
 			for_in_clause: { "2": field("target"), "4": field("iterables") },
@@ -117,7 +118,7 @@ export default grammar(
 			keyword_pattern: { "0": field("member"), "2": field("pattern") },
 			list: { "1/0": field("elements") },
 			list_pattern: { "1/0": field("elements") },
-			list_splat_pattern: [{ "1": field("pattern") }, { ".": merge("rest_pattern", ["list_splat_pattern", "splat_pattern_list"]) }],
+			list_splat_pattern: [{ "1": field("pattern") }, { ".": merge("spread_pattern", ["list_splat_pattern", "splat_pattern_list"]) }],
 			match_statement: { "1": field("subject"), "1/0": field("elements"), "1/1/0/1": field("elements") },
 			member_type: { "0": field("qualifier") },
 			named_expression: { "0": field("left"), "2": field("right") },

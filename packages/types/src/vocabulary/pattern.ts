@@ -8,7 +8,7 @@ export interface Pattern<G extends GrammarMap, K extends Under<'pattern'> = 'pat
 export interface PatternSynonyms {
 	readonly list: 'array' | 'slice';
 	readonly map: 'dictionary' | 'dict';
-	readonly rest: 'splat' | 'unpack';
+	readonly spread: 'splat' | 'unpack';
 	readonly struct: 'record';
 }
 export namespace Pattern {

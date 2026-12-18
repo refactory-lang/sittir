@@ -672,8 +672,8 @@ to sit on the body for `print` to read as a name where upstream reads it so
 Upstream reaches `list_splat_pattern` two ways: as a pattern, and through
 `primary_expression`'s last arm, which aliases it to `list_splat`. Enrich drops
 that alias, so a text upstream shows as `list_splat` either way has two kinds
-here (`rest_pattern` and `list_splat`), and the parser has to choose between
-them. `prec.dynamic(-1)` on the rule's own body makes `rest_pattern` the last
+here (`spread_pattern` and `list_splat`), and the parser has to choose between
+them. `prec.dynamic(-1)` on the rule's own body makes `spread_pattern` the last
 resort on either route:
 
 - a `list_splat` wins wherever it applies, so `f(*a)`, `(*a, *b)` and
@@ -740,7 +740,7 @@ deleting it makes the output worse or breaks generation; the floor only
 shrinks.
 
 - `list_splat_pattern` (declared `'alias-shape'`, unverified: no detector): without it a built `list_splat`
-  in a tuple reads back as `rest_pattern`, and read-render-parse and built-render-parse each lose a case.
+  in a tuple reads back as `spread_pattern`, and read-render-parse and built-render-parse each lose a case.
   missing detector: 'alias-shape' ← an upstream alias enrich drops, leaving two kinds where upstream shows one.
 - `string_content` (declared `'alias-shape'`, unverified: no detector): upstream's arms `_string_content` and
   `_not_escape_sequence` are hidden, so the repeated `elements` slot never sees a node and the reader throws;

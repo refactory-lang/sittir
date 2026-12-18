@@ -176,25 +176,25 @@ export interface Routes<Builders extends AnyBuilders> {
 		readonly empty: Builders['buildSuiteEmpty'];
 	};
 	readonly splatPattern: {
-		readonly list: Builders['buildRestPattern'];
-		readonly dictionary: Builders['buildMapRestPattern'];
+		readonly list: Builders['buildSpreadPattern'];
+		readonly dictionary: Builders['buildMapSpreadPattern'];
 	};
 	readonly parameter: {
 		readonly identifier: typeof F.buildIdentifier;
 		readonly typed: Builders['buildTypedParameter'];
 		readonly default: Builders['buildDefaultParameter'];
 		readonly typedDefault: Builders['buildTypedDefaultParameter'];
-		readonly listSplat: Builders['buildRestPattern'];
+		readonly listSplat: Builders['buildSpreadPattern'];
 		readonly tuple: Builders['buildTuplePattern'];
 		readonly keywordSeparator: typeof F.buildKeywordSeparator;
 		readonly positionalSeparator: typeof F.buildPositionalSeparator;
-		readonly dictionarySplat: Builders['buildMapRestPattern'];
+		readonly dictionarySplat: Builders['buildMapSpreadPattern'];
 	};
 	readonly pattern: {
 		readonly identifier: typeof F.buildIdentifier;
 		readonly subscript: Overlay.Routes<Builders>['subscript'];
 		readonly attribute: Builders['buildAttribute'];
-		readonly listSplat: Builders['buildRestPattern'];
+		readonly listSplat: Builders['buildSpreadPattern'];
 		readonly tuple: Builders['buildTuplePattern'];
 		readonly list: Builders['buildListPattern'];
 	};
@@ -1746,7 +1746,7 @@ export interface Routes<Builders extends AnyBuilders> {
 		readonly parenthesized: Builders['buildParenthesizedExpression'];
 		readonly generator: Builders['buildGeneratorExpression'];
 		readonly ellipsis: typeof F.buildEllipsis;
-		readonly listSplat: Builders['buildRestPattern'];
+		readonly listSplat: Builders['buildSpreadPattern'];
 	};
 	readonly yieldFromClause$comparison: Seat<
 		ArgsOf<Overlay.Routes<Builders>['comparisonOperator']>,
@@ -1841,7 +1841,7 @@ export interface Routes<Builders extends AnyBuilders> {
 		ReturnType<typeof F.buildYieldFromClause>
 	>;
 	readonly yieldFromClause$primary$listSplat: Seat<
-		ArgsOf<Builders['buildRestPattern']>,
+		ArgsOf<Builders['buildSpreadPattern']>,
 		ReturnType<typeof F.buildYieldFromClause>
 	>;
 	readonly yieldFromClause$named$identifier: Seat<
@@ -2049,7 +2049,7 @@ export interface Routes<Builders extends AnyBuilders> {
 		ArgsOf<Builders['buildGeneratorExpression']>,
 		ReturnType<typeof F.buildYield>
 	>;
-	readonly yield_$primary$listSplat: Seat<ArgsOf<Builders['buildRestPattern']>, ReturnType<typeof F.buildYield>>;
+	readonly yield_$primary$listSplat: Seat<ArgsOf<Builders['buildSpreadPattern']>, ReturnType<typeof F.buildYield>>;
 	readonly yield_$named$identifier: Seat<
 		ArgsOf<Overlay.Routes<Builders>['namedExpression$identifier']>,
 		ReturnType<typeof F.buildYield>
@@ -2250,7 +2250,7 @@ export interface Routes<Builders extends AnyBuilders> {
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$primary$listSplat: Seat<
-		ArgsOf<Builders['buildRestPattern']>,
+		ArgsOf<Builders['buildSpreadPattern']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$named$identifier: Seat<
@@ -2733,7 +2733,7 @@ export interface Routes<Builders extends AnyBuilders> {
 		ReturnType<typeof F.buildReturnStatement>
 	>;
 	readonly returnStatement$primary$listSplat: Seat<
-		ArgsOf<Builders['buildRestPattern']>,
+		ArgsOf<Builders['buildSpreadPattern']>,
 		ReturnType<typeof F.buildReturnStatement>
 	>;
 	readonly returnStatement$named$identifier: Seat<
@@ -2871,7 +2871,7 @@ export interface Routes<Builders extends AnyBuilders> {
 		ReturnType<typeof F.buildDeleteStatement>
 	>;
 	readonly deleteStatement$primary$listSplat: Seat<
-		ArgsOf<Builders['buildRestPattern']>,
+		ArgsOf<Builders['buildSpreadPattern']>,
 		ReturnType<typeof F.buildDeleteStatement>
 	>;
 	readonly deleteStatement$named$identifier: Seat<
@@ -3282,14 +3282,14 @@ export interface Routes<Builders extends AnyBuilders> {
 	) => ReturnType<Builders['buildRaiseStatement']>;
 	readonly raiseStatement$primary$listSplat: <
 		const V extends OmitEach<ArgsOf<Builders['buildRaiseStatement']>[0], 'expressions'> & {
-			expressions: ArgsOf<Builders['buildRestPattern']>;
+			expressions: ArgsOf<Builders['buildSpreadPattern']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Builders['buildRaiseStatement']>[0], 'expressions'> & {
-					expressions: ArgsOf<Builders['buildRestPattern']>;
+					expressions: ArgsOf<Builders['buildSpreadPattern']>;
 				}
 			>,
 		options?: OptionsArg<Builders['buildRaiseStatement']>
@@ -3391,7 +3391,7 @@ export interface Routes<Builders extends AnyBuilders> {
 		ReturnType<typeof F.buildType>
 	>;
 	readonly type$primary$generator: Seat<ArgsOf<Builders['buildGeneratorExpression']>, ReturnType<typeof F.buildType>>;
-	readonly type$primary$listSplat: Seat<ArgsOf<Builders['buildRestPattern']>, ReturnType<typeof F.buildType>>;
+	readonly type$primary$listSplat: Seat<ArgsOf<Builders['buildSpreadPattern']>, ReturnType<typeof F.buildType>>;
 	readonly type$named$identifier: Seat<
 		ArgsOf<Overlay.Routes<Builders>['namedExpression$identifier']>,
 		ReturnType<typeof F.buildType>

@@ -734,8 +734,8 @@ const _BARE_ACCEPTS: Record<string, ReadonlySet<number> | undefined> = {
 		1, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 187, 188, 189, 190, 191, 192, 193, 194,
 		195, 196, 198, 201, 202, 205, 206, 225, 226, 251, 252, 269, 270, 280, 284, 285, 290, 298
 	]),
-	rest_pattern: new Set([1, 225, 226]),
-	map_rest_pattern: new Set([1, 225, 226]),
+	spread_pattern: new Set([1, 225, 226]),
+	map_spread_pattern: new Set([1, 225, 226]),
 	as_pattern_target: new Set([
 		1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 173, 174, 181, 186, 205, 211,
 		212, 213, 214, 217, 218, 224, 225, 226, 228, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 250, 251, 252,
@@ -1000,8 +1000,8 @@ const _wrapKindIds: { readonly [kind: string]: number } = {
 	suite_block_class_declaration: TSKindId.SuiteBlockClassDeclaration,
 	names: TSKindId.Names,
 	bare_tuple_pattern: TSKindId.BareTuplePattern,
-	rest_pattern: TSKindId.RestPattern,
-	map_rest_pattern: TSKindId.MapRestPattern,
+	spread_pattern: TSKindId.SpreadPattern,
+	map_spread_pattern: TSKindId.MapSpreadPattern,
 	as_pattern_target: TSKindId.AsPatternTarget
 };
 
@@ -1118,8 +1118,8 @@ const _wrapDirectKinds: ReadonlySet<string> = new Set([
 	'type_param_type_var_tuple',
 	'type_param_param_spec',
 	'suite_block_class_declaration',
-	'rest_pattern',
-	'map_rest_pattern',
+	'spread_pattern',
+	'map_spread_pattern',
 	'as_pattern_target'
 ]);
 
@@ -1317,10 +1317,10 @@ function _wrapWithChildren(kind: string, children: readonly unknown[]): unknown 
 			return (coerceToNames as (...args: unknown[]) => unknown)(...children);
 		case 'bare_tuple_pattern':
 			return (coerceToBareTuplePattern as (...args: unknown[]) => unknown)(...children);
-		case 'rest_pattern':
-			return F.buildRestPattern(children[0] as Parameters<typeof F.buildRestPattern>[0]);
-		case 'map_rest_pattern':
-			return F.buildMapRestPattern(children[0] as Parameters<typeof F.buildMapRestPattern>[0]);
+		case 'spread_pattern':
+			return F.buildSpreadPattern(children[0] as Parameters<typeof F.buildSpreadPattern>[0]);
+		case 'map_spread_pattern':
+			return F.buildMapSpreadPattern(children[0] as Parameters<typeof F.buildMapSpreadPattern>[0]);
 		case 'as_pattern_target':
 			return F.buildAsPatternTarget(children[0] as Parameters<typeof F.buildAsPatternTarget>[0]);
 		default:
@@ -1433,7 +1433,7 @@ const _super_suite_class_definition: readonly string[] = [
 	'suite_block_class_declaration',
 	'suite_empty'
 ];
-const _super_splat_pattern: readonly string[] = ['rest_pattern', 'map_rest_pattern'];
+const _super_splat_pattern: readonly string[] = ['spread_pattern', 'map_spread_pattern'];
 const _super_escape_sequence: readonly string[] = [
 	'escape_sequence_unicode_fixed',
 	'escape_sequence_unicode_wide',
@@ -1509,7 +1509,7 @@ const _K8: readonly string[] = [
 	'tuple',
 	'parenthesized_expression',
 	'generator_expression',
-	'rest_pattern',
+	'spread_pattern',
 	'conditional_expression',
 	'named_expression'
 ];
@@ -1547,7 +1547,7 @@ const _K9: readonly string[] = [
 	'tuple',
 	'parenthesized_expression',
 	'generator_expression',
-	'rest_pattern',
+	'spread_pattern',
 	'conditional_expression',
 	'named_expression',
 	'expression_statement_tuple',
@@ -1591,7 +1591,7 @@ const _K10: readonly string[] = [
 	'tuple',
 	'parenthesized_expression',
 	'generator_expression',
-	'rest_pattern',
+	'spread_pattern',
 	'conditional_expression',
 	'named_expression',
 	'expression_list'
@@ -1602,7 +1602,7 @@ const _K13: readonly string[] = ['identifier'];
 const _K14: readonly string[] = [
 	'subscript',
 	'attribute',
-	'rest_pattern',
+	'spread_pattern',
 	'tuple_pattern',
 	'list_pattern',
 	'bare_tuple_pattern'
@@ -1641,7 +1641,7 @@ const _K15: readonly string[] = [
 	'tuple',
 	'parenthesized_expression',
 	'generator_expression',
-	'rest_pattern',
+	'spread_pattern',
 	'conditional_expression',
 	'named_expression',
 	'as_pattern'
@@ -1702,11 +1702,11 @@ const _K25: readonly string[] = [
 	'typed_parameter',
 	'default_parameter',
 	'typed_default_parameter',
-	'rest_pattern',
+	'spread_pattern',
 	'tuple_pattern',
-	'map_rest_pattern'
+	'map_spread_pattern'
 ];
-const _K26: readonly string[] = ['subscript', 'attribute', 'rest_pattern', 'tuple_pattern', 'list_pattern'];
+const _K26: readonly string[] = ['subscript', 'attribute', 'spread_pattern', 'tuple_pattern', 'list_pattern'];
 const _K27: readonly string[] = ['tuple_pattern'];
 const _K28: readonly string[] = [
 	'await',
@@ -1738,7 +1738,7 @@ const _K28: readonly string[] = [
 	'tuple',
 	'parenthesized_expression',
 	'generator_expression',
-	'rest_pattern'
+	'spread_pattern'
 ];
 const _K29: readonly string[] = [
 	'comparison_operator',
@@ -1774,7 +1774,7 @@ const _K29: readonly string[] = [
 	'tuple',
 	'parenthesized_expression',
 	'generator_expression',
-	'rest_pattern',
+	'spread_pattern',
 	'conditional_expression',
 	'named_expression',
 	'expression_list',
@@ -1816,7 +1816,7 @@ const _K30: readonly string[] = [
 	'tuple',
 	'parenthesized_expression',
 	'generator_expression',
-	'rest_pattern',
+	'spread_pattern',
 	'conditional_expression',
 	'named_expression',
 	'expression_list'
@@ -1856,7 +1856,7 @@ const _K32: readonly string[] = [
 	'tuple',
 	'parenthesized_expression',
 	'generator_expression',
-	'rest_pattern',
+	'spread_pattern',
 	'conditional_expression',
 	'named_expression',
 	'splat_type',
@@ -1900,7 +1900,7 @@ const _K34: readonly string[] = [
 	'tuple',
 	'parenthesized_expression',
 	'generator_expression',
-	'rest_pattern',
+	'spread_pattern',
 	'conditional_expression',
 	'named_expression',
 	'yield'
@@ -1939,7 +1939,7 @@ const _K35: readonly string[] = [
 	'tuple',
 	'parenthesized_expression',
 	'generator_expression',
-	'rest_pattern',
+	'spread_pattern',
 	'conditional_expression',
 	'named_expression',
 	'yield',
@@ -2002,7 +2002,7 @@ const _K44: readonly string[] = [
 	'tuple',
 	'parenthesized_expression',
 	'generator_expression',
-	'rest_pattern',
+	'spread_pattern',
 	'conditional_expression',
 	'named_expression',
 	'list_splat',
@@ -2010,8 +2010,8 @@ const _K44: readonly string[] = [
 	'parenthesized_list_splat',
 	'keyword_argument'
 ];
-const _K45: readonly string[] = ['case_pattern', 'rest_pattern'];
-const _K46: readonly string[] = ['key_value_pattern', 'map_rest_pattern'];
+const _K45: readonly string[] = ['case_pattern', 'spread_pattern'];
+const _K46: readonly string[] = ['key_value_pattern', 'map_spread_pattern'];
 const _K47: readonly string[] = [
 	'comparison_operator',
 	'not_operator',
@@ -2046,7 +2046,7 @@ const _K47: readonly string[] = [
 	'tuple',
 	'parenthesized_expression',
 	'generator_expression',
-	'rest_pattern',
+	'spread_pattern',
 	'conditional_expression',
 	'named_expression',
 	'slice'
@@ -2091,7 +2091,7 @@ const _K54: readonly string[] = [
 	'tuple',
 	'parenthesized_expression',
 	'generator_expression',
-	'rest_pattern',
+	'spread_pattern',
 	'conditional_expression',
 	'named_expression',
 	'expression_list',
@@ -2118,7 +2118,7 @@ const _K56: readonly string[] = ['class_definition', 'method_declaration', 'cons
 const _K57: readonly string[] = [
 	'subscript',
 	'attribute',
-	'rest_pattern',
+	'spread_pattern',
 	'tuple_pattern',
 	'list_pattern',
 	'case_pattern'
@@ -3795,7 +3795,7 @@ export function coerceToExpressionList(...input: T.ExpressionList.LooseArgs): Re
 				'tuple',
 				'parenthesized_expression',
 				'generator_expression',
-				'rest_pattern',
+				'spread_pattern',
 				'conditional_expression',
 				'named_expression'
 			]
@@ -4297,9 +4297,9 @@ export function coerceToParametersElements(
 				'typed_parameter',
 				'default_parameter',
 				'typed_default_parameter',
-				'rest_pattern',
+				'spread_pattern',
 				'tuple_pattern',
-				'map_rest_pattern'
+				'map_spread_pattern'
 			]
 		) as unknown as NonEmptyArray<Admit<T.Parameter>>)
 	);
@@ -4328,7 +4328,7 @@ export function coerceToPatterns(...input: T.Patterns.LooseArgs): ReturnType<typ
 			_rest,
 			undefined,
 			(els) => _resolveMany<T.Pattern>(els, _K13, _K26, undefined, _S0, 'Patterns.items'),
-			['identifier', 'subscript', 'attribute', 'rest_pattern', 'tuple_pattern', 'list_pattern']
+			['identifier', 'subscript', 'attribute', 'spread_pattern', 'tuple_pattern', 'list_pattern']
 		) as unknown as NonEmptyArray<Admit<T.Pattern>>)
 	);
 }
@@ -4968,7 +4968,7 @@ export function coerceToCall(input: T.Call.Loose): ReturnType<typeof F.buildCall
 export function resolveTypedParameter_name(
 	value: T.TypedParameter.LooseConfig['name']
 ): Admit<T.TypedParameter['_name']> {
-	return _resolveOne<T.Identifier | T.ListSplatPattern | T.MapRestPattern>(
+	return _resolveOne<T.Identifier | T.ListSplatPattern | T.MapSpreadPattern>(
 		value,
 		_K13,
 		_super_splat_pattern,
@@ -5598,7 +5598,7 @@ export function coerceToCollectionElements(
 				'tuple',
 				'parenthesized_expression',
 				'generator_expression',
-				'rest_pattern',
+				'spread_pattern',
 				'conditional_expression',
 				'named_expression',
 				'yield',
@@ -6146,7 +6146,7 @@ export function coerceToSubjects(...input: T.Subjects.LooseArgs): ReturnType<typ
 				'tuple',
 				'parenthesized_expression',
 				'generator_expression',
-				'rest_pattern',
+				'spread_pattern',
 				'conditional_expression',
 				'named_expression'
 			]
@@ -6285,7 +6285,7 @@ export function coerceToArgumentListElements(
 				'tuple',
 				'parenthesized_expression',
 				'generator_expression',
-				'rest_pattern',
+				'spread_pattern',
 				'conditional_expression',
 				'named_expression',
 				'list_splat',
@@ -6322,7 +6322,7 @@ export function coerceToListPatternCasePatterns(
 		options,
 		...(_listElements(_rest, undefined, (els) => _resolveMany<T.CasePattern | T.SplatPatternList>(els, _K0, _K45), [
 			'case_pattern',
-			'rest_pattern'
+			'spread_pattern'
 		]) as unknown as NonEmptyArray<Admit<T.CasePattern | T.SplatPatternList>>)
 	);
 }
@@ -6352,7 +6352,7 @@ export function coerceToDictPatternElements(
 			_rest,
 			undefined,
 			(els) => _resolveMany<T.KeyValuePattern | T.SplatPatternDictionary>(els, _K0, _K46),
-			['key_value_pattern', 'map_rest_pattern']
+			['key_value_pattern', 'map_spread_pattern']
 		) as unknown as NonEmptyArray<Admit<T.KeyValuePattern | T.SplatPatternDictionary>>)
 	);
 }
@@ -6427,7 +6427,7 @@ export function coerceToSubscripts(...input: T.Subscripts.LooseArgs): ReturnType
 				'tuple',
 				'parenthesized_expression',
 				'generator_expression',
-				'rest_pattern',
+				'spread_pattern',
 				'conditional_expression',
 				'named_expression',
 				'slice'
@@ -6585,7 +6585,7 @@ export function coerceToTuplePatternElements(
 			_rest,
 			undefined,
 			(els) => _resolveMany<T.Pattern>(els, _K13, _K26, undefined, _S0, 'TuplePatternElements.items'),
-			['identifier', 'subscript', 'attribute', 'rest_pattern', 'tuple_pattern', 'list_pattern']
+			['identifier', 'subscript', 'attribute', 'spread_pattern', 'tuple_pattern', 'list_pattern']
 		) as unknown as NonEmptyArray<Admit<T.Pattern>>)
 	);
 }
@@ -6667,7 +6667,7 @@ export function coerceToTupleElements(...input: T.TupleElements.LooseArgs): Retu
 				'tuple',
 				'parenthesized_expression',
 				'generator_expression',
-				'rest_pattern',
+				'spread_pattern',
 				'conditional_expression',
 				'named_expression',
 				'yield',
@@ -6867,7 +6867,7 @@ export function coerceToPrintArguments(...input: T.PrintArguments.LooseArgs): Re
 				'tuple',
 				'parenthesized_expression',
 				'generator_expression',
-				'rest_pattern',
+				'spread_pattern',
 				'conditional_expression',
 				'named_expression'
 			]
@@ -6947,7 +6947,7 @@ export function coerceToPrintChevronArguments(
 				'tuple',
 				'parenthesized_expression',
 				'generator_expression',
-				'rest_pattern',
+				'spread_pattern',
 				'conditional_expression',
 				'named_expression'
 			]
@@ -8678,7 +8678,7 @@ export function coerceToExpressionStatementTuple(
 				'tuple',
 				'parenthesized_expression',
 				'generator_expression',
-				'rest_pattern',
+				'spread_pattern',
 				'conditional_expression',
 				'named_expression'
 			]
@@ -9314,14 +9314,14 @@ export function coerceToBareTuplePattern(
 					_S0,
 					'BareTuplePattern.elements'
 				),
-			['identifier', 'subscript', 'attribute', 'rest_pattern', 'tuple_pattern', 'list_pattern', 'case_pattern']
+			['identifier', 'subscript', 'attribute', 'spread_pattern', 'tuple_pattern', 'list_pattern', 'case_pattern']
 		) as unknown as NonEmptyArray<Admit<T.Pattern | T.CasePattern | T.SplatPatternList>>)
 	);
 }
 
-export function resolveRestPattern_pattern(
-	value: T.RestPattern.LooseConfig['pattern']
-): Admit<T.RestPattern['_pattern']> {
+export function resolveSpreadPattern_pattern(
+	value: T.SpreadPattern.LooseConfig['pattern']
+): Admit<T.SpreadPattern['_pattern']> {
 	return _keywordOr(value, [['_', TSKindId.Underscore] as const], () =>
 		coerceMixedEnumStorage(
 			_resolveKindEnum(value, [TSKindId.Underscore], () =>
@@ -9331,7 +9331,7 @@ export function resolveRestPattern_pattern(
 					_K58,
 					undefined,
 					_S1,
-					'RestPattern.pattern'
+					'SpreadPattern.pattern'
 				)
 			),
 			[['_', TSKindId.Underscore] as const]
@@ -9339,14 +9339,14 @@ export function resolveRestPattern_pattern(
 	);
 }
 
-export function coerceToRestPattern<const I extends T.RestPattern.Loose>(
-	input: I & RefuseUndeclared<I, T.RestPattern.Loose>
+export function coerceToSpreadPattern<const I extends T.SpreadPattern.Loose>(
+	input: I & RefuseUndeclared<I, T.SpreadPattern.Loose>
 ): FoldBuilt<
 	I,
-	TSKindId.RestPattern,
+	TSKindId.SpreadPattern,
 	SupertypeSurface<
 		{
-			readonly $type: TSKindId.RestPattern;
+			readonly $type: TSKindId.SpreadPattern;
 			readonly pattern: () => FoldRead<
 				I extends { readonly $type: unknown } | string ? I : I extends { readonly pattern: infer X } ? X : I,
 				{ readonly _: TSKindId.Underscore },
@@ -9355,29 +9355,29 @@ export function coerceToRestPattern<const I extends T.RestPattern.Loose>(
 		},
 		T.BoundByKindId
 	>,
-	ReturnType<typeof F.buildRestPattern>
+	ReturnType<typeof F.buildSpreadPattern>
 >;
-export function coerceToRestPattern(input: T.RestPattern.Loose): ReturnType<typeof F.buildRestPattern> {
-	if (isNodeOfKind(input, TSKindId.RestPattern)) return input as unknown as ReturnType<typeof F.buildRestPattern>;
-	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'pattern', TSKindId.RestPattern))
-		currentHandle()?.admit?.(TSKindId.RestPattern, [input], undefined, true);
-	return F.buildRestPattern(
+export function coerceToSpreadPattern(input: T.SpreadPattern.Loose): ReturnType<typeof F.buildSpreadPattern> {
+	if (isNodeOfKind(input, TSKindId.SpreadPattern)) return input as unknown as ReturnType<typeof F.buildSpreadPattern>;
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'pattern', TSKindId.SpreadPattern))
+		currentHandle()?.admit?.(TSKindId.SpreadPattern, [input], undefined, true);
+	return F.buildSpreadPattern(
 		_keywordOr(
-			configFieldOr(input, 'pattern', () => input, TSKindId.RestPattern),
+			configFieldOr(input, 'pattern', () => input, TSKindId.SpreadPattern),
 			[['_', TSKindId.Underscore] as const],
 			() =>
 				coerceMixedEnumStorage(
 					_resolveKindEnum(
-						configFieldOr(input, 'pattern', () => input, TSKindId.RestPattern),
+						configFieldOr(input, 'pattern', () => input, TSKindId.SpreadPattern),
 						[TSKindId.Underscore],
 						() =>
 							_resolveOne<T.Identifier | T.Subscript | T.Attribute | TSKindId.Underscore>(
-								configFieldOr(input, 'pattern', () => input, TSKindId.RestPattern),
+								configFieldOr(input, 'pattern', () => input, TSKindId.SpreadPattern),
 								_K13,
 								_K58,
 								undefined,
 								_S1,
-								'RestPattern.pattern'
+								'SpreadPattern.pattern'
 							)
 					),
 					[['_', TSKindId.Underscore] as const]
@@ -9386,27 +9386,27 @@ export function coerceToRestPattern(input: T.RestPattern.Loose): ReturnType<type
 	);
 }
 
-export function resolveMapRestPattern_pattern(
-	value: T.MapRestPattern.LooseConfig['pattern']
-): Admit<T.MapRestPattern['_pattern']> {
+export function resolveMapSpreadPattern_pattern(
+	value: T.MapSpreadPattern.LooseConfig['pattern']
+): Admit<T.MapSpreadPattern['_pattern']> {
 	return _resolveOne<T.Identifier | T.Subscript | T.Attribute>(
 		value,
 		_K13,
 		_K58,
 		undefined,
 		_S0,
-		'MapRestPattern.pattern'
+		'MapSpreadPattern.pattern'
 	);
 }
 
-export function coerceToMapRestPattern<const I extends T.MapRestPattern.Loose>(
-	input: I & RefuseUndeclared<I, T.MapRestPattern.Loose>
+export function coerceToMapSpreadPattern<const I extends T.MapSpreadPattern.Loose>(
+	input: I & RefuseUndeclared<I, T.MapSpreadPattern.Loose>
 ): FoldBuilt<
 	I,
-	TSKindId.MapRestPattern,
+	TSKindId.MapSpreadPattern,
 	SupertypeSurface<
 		{
-			readonly $type: TSKindId.MapRestPattern;
+			readonly $type: TSKindId.MapSpreadPattern;
 			readonly pattern: () => FoldRead<
 				I extends { readonly $type: unknown } | string ? I : I extends { readonly pattern: infer X } ? X : I,
 				{},
@@ -9415,20 +9415,21 @@ export function coerceToMapRestPattern<const I extends T.MapRestPattern.Loose>(
 		},
 		T.BoundByKindId
 	>,
-	ReturnType<typeof F.buildMapRestPattern>
+	ReturnType<typeof F.buildMapSpreadPattern>
 >;
-export function coerceToMapRestPattern(input: T.MapRestPattern.Loose): ReturnType<typeof F.buildMapRestPattern> {
-	if (isNodeOfKind(input, TSKindId.MapRestPattern)) return input as unknown as ReturnType<typeof F.buildMapRestPattern>;
-	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'pattern', TSKindId.MapRestPattern))
-		currentHandle()?.admit?.(TSKindId.MapRestPattern, [input], undefined, true);
-	return F.buildMapRestPattern(
+export function coerceToMapSpreadPattern(input: T.MapSpreadPattern.Loose): ReturnType<typeof F.buildMapSpreadPattern> {
+	if (isNodeOfKind(input, TSKindId.MapSpreadPattern))
+		return input as unknown as ReturnType<typeof F.buildMapSpreadPattern>;
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'pattern', TSKindId.MapSpreadPattern))
+		currentHandle()?.admit?.(TSKindId.MapSpreadPattern, [input], undefined, true);
+	return F.buildMapSpreadPattern(
 		_resolveOne<T.Identifier | T.Subscript | T.Attribute>(
-			configFieldOr(input, 'pattern', () => input, TSKindId.MapRestPattern),
+			configFieldOr(input, 'pattern', () => input, TSKindId.MapSpreadPattern),
 			_K13,
 			_K58,
 			undefined,
 			_S0,
-			'MapRestPattern.pattern'
+			'MapSpreadPattern.pattern'
 		)
 	);
 }
@@ -9848,8 +9849,8 @@ export interface _FromMap {
 	readonly decorated_definition_class_declaration: typeof coerceToDecoratedDefinitionClassDeclaration;
 	readonly names: typeof coerceToNames;
 	readonly bare_tuple_pattern: typeof coerceToBareTuplePattern;
-	readonly rest_pattern: typeof coerceToRestPattern;
-	readonly map_rest_pattern: typeof coerceToMapRestPattern;
+	readonly spread_pattern: typeof coerceToSpreadPattern;
+	readonly map_spread_pattern: typeof coerceToMapSpreadPattern;
 	readonly as_pattern_target: typeof coerceToAsPatternTarget;
 	readonly lambda_expression: typeof coerceToLambdaExpression;
 	readonly format_expression: typeof coerceToFormatExpression;
@@ -10054,8 +10055,8 @@ export const _fromMap: _FromMap = {
 	decorated_definition_class_declaration: coerceToDecoratedDefinitionClassDeclaration,
 	names: coerceToNames,
 	bare_tuple_pattern: coerceToBareTuplePattern,
-	rest_pattern: coerceToRestPattern,
-	map_rest_pattern: coerceToMapRestPattern,
+	spread_pattern: coerceToSpreadPattern,
+	map_spread_pattern: coerceToMapSpreadPattern,
 	as_pattern_target: coerceToAsPatternTarget,
 	lambda_expression: coerceToLambdaExpression,
 	format_expression: coerceToFormatExpression,
@@ -10292,8 +10293,8 @@ export const _slotKeys: { readonly [kind: string]: readonly string[] | undefined
 		decorated_definition_class_declaration: ['decorators', 'definition'],
 		names: ['names'],
 		bare_tuple_pattern: ['elements'],
-		rest_pattern: ['pattern'],
-		map_rest_pattern: ['pattern'],
+		spread_pattern: ['pattern'],
+		map_spread_pattern: ['pattern'],
 		as_pattern_target: ['content'],
 		lambda_expression: ['parameters', 'body'],
 		format_expression: ['expression', 'debug', 'conversion', 'formatSpec'],

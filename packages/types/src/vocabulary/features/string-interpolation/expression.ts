@@ -9,7 +9,7 @@ export namespace Expression {
 		// p only
 		readonly debug?: Flag;
 		// p only
-		readonly expression?: Slot<G, K, 'expression', V.Expression.Any<G> | V.Pattern.Tuple.Bare<G>>;
+		readonly expression?: Slot<G, K, 'expression', V.Expression.Any<G> | V.Pattern.Expression.Collection.Tuple.Bare<G>>;
 		readonly formatSpec?: Slot<G, K, 'formatSpec', V.Expression.Interpolation.Format<G>>;
 		// p only
 	}

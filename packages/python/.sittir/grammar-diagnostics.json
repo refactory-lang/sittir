@@ -515,7 +515,7 @@
     "severity": "info",
     "canProceed": true,
     "slotName": "elements",
-    "message": "pattern.list.elements: each of its kinds holds pattern.rest under a different narrowing, so it takes only what every one admits: ListSplatPattern & SplatPatternList"
+    "message": "pattern.expression.collection.list.elements: each of its kinds holds pattern.element.spread under a different narrowing, so it takes only what every one admits: ListSplatPattern & SplatPatternList"
   },
   {
     "scope": "grammar",
@@ -524,7 +524,7 @@
     "severity": "info",
     "canProceed": true,
     "slotName": "elements",
-    "message": "pattern.tuple.elements: each of its kinds holds pattern.rest under a different narrowing, so it takes only what every one admits: ListSplatPattern & SplatPatternList"
+    "message": "pattern.expression.collection.tuple.elements: each of its kinds holds pattern.element.spread under a different narrowing, so it takes only what every one admits: ListSplatPattern & SplatPatternList"
   },
   {
     "scope": "grammar",
@@ -533,7 +533,7 @@
     "severity": "info",
     "canProceed": true,
     "slotName": "elements",
-    "message": "pattern.tuple.bare.elements: each of its kinds holds pattern.rest under a different narrowing, so it takes only what every one admits: ListSplatPattern & SplatPatternList"
+    "message": "pattern.expression.collection.tuple.bare.elements: each of its kinds holds pattern.element.spread under a different narrowing, so it takes only what every one admits: ListSplatPattern & SplatPatternList"
   },
   {
     "scope": "grammar",
@@ -541,7 +541,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.parameter.name: pattern.tuple is a path the slot's type admits that arm 229's seats don't place, though another arm of declaration.parameter does"
+    "message": "declaration.parameter.name: pattern.expression.collection.tuple is a path the slot's type admits that arm 229's seats don't place, though another arm of declaration.parameter does"
   },
   {
     "scope": "grammar",
@@ -549,7 +549,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.parameter.name: pattern.rest is a path the slot's type admits that arm 203's seats don't place, though another arm of declaration.parameter does"
+    "message": "declaration.parameter.name: pattern.element.spread is a path the slot's type admits that arm 203's seats don't place, though another arm of declaration.parameter does"
   },
   {
     "scope": "grammar",
@@ -557,7 +557,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.parameter.name: pattern.rest.map is a path the slot's type admits that arm 203's seats don't place, though another arm of declaration.parameter does"
+    "message": "declaration.parameter.name: pattern.element.spread.map is a path the slot's type admits that arm 203's seats don't place, though another arm of declaration.parameter does"
   },
   {
     "scope": "grammar",
@@ -565,7 +565,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.parameter.name: pattern.rest is a path the slot's type admits that arm 204's seats don't place, though another arm of declaration.parameter does"
+    "message": "declaration.parameter.name: pattern.element.spread is a path the slot's type admits that arm 204's seats don't place, though another arm of declaration.parameter does"
   },
   {
     "scope": "grammar",
@@ -573,7 +573,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.parameter.name: pattern.rest.map is a path the slot's type admits that arm 204's seats don't place, though another arm of declaration.parameter does"
+    "message": "declaration.parameter.name: pattern.element.spread.map is a path the slot's type admits that arm 204's seats don't place, though another arm of declaration.parameter does"
   },
   {
     "scope": "grammar",
@@ -581,7 +581,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.parameter.name: pattern.tuple is a path the slot's type admits that arm 204's seats don't place, though another arm of declaration.parameter does"
+    "message": "declaration.parameter.name: pattern.expression.collection.tuple is a path the slot's type admits that arm 204's seats don't place, though another arm of declaration.parameter does"
   },
   {
     "scope": "grammar",
@@ -589,7 +589,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "pattern.rest.pattern: expression.member is a path the slot's type admits that arm 302's seats don't place, though another arm of pattern.rest does"
+    "message": "pattern.element.spread.pattern: expression.member is a path the slot's type admits that arm 302's seats don't place, though another arm of pattern.element.spread does"
   },
   {
     "scope": "grammar",
@@ -597,7 +597,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "pattern.rest.pattern: expression.subscript is a path the slot's type admits that arm 302's seats don't place, though another arm of pattern.rest does"
+    "message": "pattern.element.spread.pattern: expression.subscript is a path the slot's type admits that arm 302's seats don't place, though another arm of pattern.element.spread does"
   },
   {
     "scope": "grammar",
@@ -605,7 +605,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "pattern.rest.map.pattern: expression.member is a path the slot's type admits that arm 303's seats don't place, though another arm of pattern.rest.map does"
+    "message": "pattern.element.spread.map.pattern: expression.member is a path the slot's type admits that arm 303's seats don't place, though another arm of pattern.element.spread.map does"
   },
   {
     "scope": "grammar",
@@ -613,7 +613,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "pattern.rest.map.pattern: expression.subscript is a path the slot's type admits that arm 303's seats don't place, though another arm of pattern.rest.map does"
+    "message": "pattern.element.spread.map.pattern: expression.subscript is a path the slot's type admits that arm 303's seats don't place, though another arm of pattern.element.spread.map does"
   },
   {
     "scope": "grammar",

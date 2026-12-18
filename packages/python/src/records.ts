@@ -282,8 +282,8 @@ export const records = {
 	SuiteBlockClassDeclarationNode: { words: 3, block_class_declaration: { word: 2 } },
 	DecoratedDefinitionClassDeclarationNode: { words: 4, decorator: { word: 2, run: true }, definition: { word: 3 } },
 	BareTuplePatternNode: { words: 3, elements: { word: 2, run: true } },
-	RestPatternNode: { words: 3, pattern: { word: 2 } },
-	MapRestPatternNode: { words: 3, pattern: { word: 2 } },
+	SpreadPatternNode: { words: 3, pattern: { word: 2 } },
+	MapSpreadPatternNode: { words: 3, pattern: { word: 2 } },
 	AsPatternTargetNode: { words: 3, content: { word: 2 } },
 	LambdaExpressionNode: { words: 4, parameters: { word: 2 }, body: { word: 3 } }
 } as const;

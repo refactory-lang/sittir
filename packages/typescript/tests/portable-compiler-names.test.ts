@@ -34,8 +34,8 @@ const rows: ReadonlyArray<readonly [row: string, source: string, path: string, r
 	['N27', 'type A = readonly string[];\n', 'type.expression.unary.readonly', { type: { $path: 'type.expression.collection.list' } }, []],
 	['N20', 'export { a as b };\n', 'clause.export', { specifiers: [{ $path: 'clause.export.specifier' }] }, ['exportSpecifiers']],
 	['N21', 'export * as ns from "m";\n', 'clause.export.namespace', { name: 'ns' }, ['moduleExportName']],
-	['N22', 'let [a = 1] = x;\n', 'pattern.assignment', { name: 'a', default: integer }, ['left', 'right']],
-	['N22', 'let { a = 1 } = x;\n', 'pattern.object.assignment', { name: 'a', default: integer }, ['left', 'right']],
+	['N22', 'let [a = 1] = x;\n', 'pattern.expression.assignment', { name: 'a', default: integer }, ['left', 'right']],
+	['N22', 'let { a = 1 } = x;\n', 'pattern.expression.assignment', { name: 'a', default: integer }, ['left', 'right']],
 	['N24', 'import j from "a" assert { type: "json" };\n', 'clause.import.attributes.legacy', { elements: [{ $path: 'element.pair' }] }, ['attributeKind', 'operator']],
 	['N24', 'import j from "a" with { type: "json" };\n', 'clause.import.attributes', { elements: [{ $path: 'element.pair' }] }, ['attributeKind', 'operator']],
 	['N25', 'import j from "a" with { type: "json" };\n', 'statement.import', { attributes: { $path: 'clause.import.attributes' } }, ['importAttribute']],
@@ -152,7 +152,7 @@ const accepted: ReadonlyArray<readonly [row: string, source: string, path: strin
 const normalized: ReadonlyArray<readonly [row: string, source: string, path: string, read: Record<string, unknown>, built: string, list: string]> = [
 	['C9', 'import j from "a" with { "type": "json", };\n', 'clause.import.attributes', { elements: [{ $path: 'element.pair', key: { $path: 'literal.string' } }] }, 'import j from "a" with { "type": "json" };\n', 'elements'],
 	['Y26', 'x = { a, };\n', 'expression.collection.object', { properties: ['a'] }, 'x = { a };\n', 'properties'],
-	['Y26', 'const { a, } = o;\n', 'pattern.object', { properties: ['a'] }, 'const { a } = o;\n', 'properties'],
+	['Y26', 'const { a, } = o;\n', 'pattern.expression.collection.object', { properties: ['a'] }, 'const { a } = o;\n', 'properties'],
 	['Y15', 'type A = | B | C;\n', 'type.union', { types: ['B', 'C'] }, 'type A = B | C;\n', 'types'],
 	['Y15', 'type A = & B & C;\n', 'type.intersection', { types: ['B', 'C'] }, 'type A = B & C;\n', 'types']
 ];

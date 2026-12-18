@@ -16,7 +16,7 @@ const caseOf = (pattern: string): string => `match x:\n    case ${pattern}:\n   
 
 const complexIn = (value: unknown): Read | undefined => {
 	if (value === null || typeof value !== 'object') return undefined;
-	if (typeof (value as Read).$path === 'string' && (value as Read).$path!.startsWith('pattern.complex'))
+	if (typeof (value as Read).$path === 'string' && (value as Read).$path!.startsWith('pattern.expression.binary.arithmetic'))
 		return value as Read;
 	for (const item of Object.values(value)) {
 		const found = complexIn(item);
@@ -27,7 +27,7 @@ const complexIn = (value: unknown): Read | undefined => {
 
 describe.each(STORAGES)("a complex pattern's leading minus is a modifier, in %s", (_storage, storage) => {
 	const engineOf = () => createEngine(python, { api: 'strict', ...storage });
-	const negative = (is: unknown): Guard => (is as { pattern: { complex: { negative: Guard } } }).pattern.complex.negative;
+	const negative = (is: unknown): Guard => (is as { pattern: { expression: { binary: { arithmetic: { negative: Guard } } } } }).pattern.expression.binary.arithmetic.negative;
 
 	it('holds on a parsed pattern that writes the minus, and not on one that does not', async () => {
 		using engine = await engineOf();
@@ -45,9 +45,9 @@ describe.each(STORAGES)("a complex pattern's leading minus is a modifier, in %s"
 		using engine = await engineOf();
 		const runtime = await portableRuntime(engine);
 		const read = (pattern: string): Read | undefined => complexIn(runtime.read(runtime.engine.parse(caseOf(pattern))));
-		expect(read('-1+2j')).toMatchObject({ $path: 'pattern.complex.add', $modifiers: ['negative'] });
-		expect(read('-1-2j')).toMatchObject({ $path: 'pattern.complex.subtract', $modifiers: ['negative'] });
-		expect(read('1+2j')).toMatchObject({ $path: 'pattern.complex.add' });
+		expect(read('-1+2j')).toMatchObject({ $path: 'pattern.expression.binary.arithmetic.add', $modifiers: ['negative'] });
+		expect(read('-1-2j')).toMatchObject({ $path: 'pattern.expression.binary.arithmetic.subtract', $modifiers: ['negative'] });
+		expect(read('1+2j')).toMatchObject({ $path: 'pattern.expression.binary.arithmetic.add' });
 		expect(read('1+2j')).not.toHaveProperty('$modifiers');
 	});
 

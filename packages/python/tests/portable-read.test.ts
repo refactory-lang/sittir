@@ -121,7 +121,7 @@ describe('the portable read', () => {
 		expect(tuple('x = 1, 2,')).toMatchObject({ $path: 'expression.collection.tuple.bare', $modifiers: ['trailingComma'] });
 		expect(tuple('x = 1, 2')).not.toHaveProperty('$modifiers');
 		expect(tuple('x = 1,')).not.toHaveProperty('$modifiers');
-		expect((firstOf('a, b, = c') as Read).name).toMatchObject({ $path: 'pattern.tuple.bare', $modifiers: ['trailingComma'] });
+		expect((firstOf('a, b, = c') as Read).name).toMatchObject({ $path: 'pattern.expression.collection.tuple.bare', $modifiers: ['trailingComma'] });
 		for (const source of ['x = 1, 2,\n', 'x = 1, 2\n', 'x = 1,\n', 'a, b, = c\n', 'for a, b, in c:\n    pass\n', 'match x:\n    case a, b,:\n        pass\n']) expect(roundTrip(source)).toBe(source);
 		const built = (flags: readonly string[]) =>
 			String(
@@ -158,7 +158,7 @@ describe('the portable read', () => {
 		const negative = { $path: 'literal.number.negative', value: { $path: 'literal.number.integer', $value: 1 } };
 		expect(firstOf('def f():\n    yield from x\n')).toMatchObject({ statements: [{ $path: 'expression.yield.delegate', expression: 'x' }] });
 		expect(firstOf('match x:\n    case -1:\n        pass\n')).toMatchObject({ arms: [{ pattern: negative }] });
-		expect(firstOf('match x:\n    case C(x=-1):\n        pass\n')).toMatchObject({ arms: [{ pattern: { fields: [{ $path: 'pattern.struct.field', pattern: negative }] } }] });
+		expect(firstOf('match x:\n    case C(x=-1):\n        pass\n')).toMatchObject({ arms: [{ pattern: { fields: [{ $path: 'pattern.element.struct.field', pattern: negative }] } }] });
 		expect(firstOf('a, b,\n')).toEqual({ $path: 'expression.collection.tuple.bare', $modifiers: ['trailingComma'], elements: ['a', 'b'] });
 		expect(() => runtime.build(negative as never)).toThrow('portable build: literal.number.negative has no root build in python; it builds in a holder slot of _simple_pattern, key_value_pattern, keyword_pattern, union_pattern');
 	});

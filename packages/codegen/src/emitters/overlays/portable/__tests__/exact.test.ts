@@ -79,13 +79,13 @@ describe('exactSlotsOf', () => {
 
 	it("narrows a slot to the kinds its claim's tests guarantee: a constant's name is the identifier its claim tests, where a variable's from the same field holds patterns too", () => {
 		expect(setIn(python, 'declaration.constant', 'name').kinds).toEqual(['identifier']);
-		expect(setIn(python, 'declaration.variable', 'name').kinds).toContain('pattern.tuple');
+		expect(setIn(python, 'declaration.variable', 'name').kinds).toContain('pattern.expression.collection.tuple');
 	});
 
 	it("leaves out of a base path's slot what its refinement's selector on that slot takes: a pattern-named declarator reads as declaration.variable.pattern", async () => {
 		const typescript = await exactOf('typescript');
 		expect(setIn(typescript, 'declaration.variable', 'name').kinds).toEqual(['identifier']);
-		expect(setIn(typescript, 'declaration.variable.pattern', 'name').kinds).toEqual(['pattern.list', 'pattern.object']);
+		expect(setIn(typescript, 'declaration.variable.pattern', 'name').kinds).toEqual(['pattern.expression.collection.list', 'pattern.expression.collection.object']);
 	}, 180_000);
 
 	it('puts a raw arm whose reasons are all decided per value in the per-value group', () => {

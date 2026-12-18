@@ -399,6 +399,9 @@ export interface PortableIds {
 		| TSKindId.This
 		| TSKindId.True
 		| TSKindId.UnderscorePattern;
+	'pattern.element': TSKindId.RecordPatternComponent;
+	'pattern.element.struct': TSKindId.RecordPatternComponent;
+	'pattern.element.struct.field': TSKindId.RecordPatternComponent;
 	'pattern.expression': TSKindId.RecordPattern;
 	'pattern.expression.call': TSKindId.RecordPattern;
 	'pattern.expression.call.construct': TSKindId.RecordPattern;
@@ -436,8 +439,6 @@ export interface PortableIds {
 		| TSKindId.StringLiteralLine
 		| TSKindId.StringLiteralTextBlock
 		| TSKindId.True;
-	'pattern.struct': TSKindId.RecordPatternComponent;
-	'pattern.struct.field': TSKindId.RecordPatternComponent;
 	'pattern.wildcard': TSKindId.UnderscorePattern;
 	statement:
 		| TSKindId.UnqualifiedObjectCreationExpression
@@ -831,13 +832,14 @@ export interface PortableTexts {
 	'literal.string.text': never;
 	modifier: never;
 	pattern: '_' | 'super' | 'this';
+	'pattern.element': never;
+	'pattern.element.struct': never;
+	'pattern.element.struct.field': never;
 	'pattern.expression': never;
 	'pattern.expression.call': never;
 	'pattern.expression.call.construct': never;
 	'pattern.identifier': 'super' | 'this';
 	'pattern.literal': never;
-	'pattern.struct': never;
-	'pattern.struct.field': never;
 	'pattern.wildcard': '_';
 	statement: 'super' | 'this';
 	'statement.assert': never;
@@ -1230,12 +1232,21 @@ export interface PortableKindsAt {
 	modifier: { readonly $path: 'modifier' };
 	pattern: {
 		readonly $path: 'pattern';
+		readonly element: PortableKindsAt['pattern.element'];
 		readonly expression: PortableKindsAt['pattern.expression'];
 		readonly identifier: PortableKindsAt['pattern.identifier'];
 		readonly literal: PortableKindsAt['pattern.literal'];
-		readonly struct: PortableKindsAt['pattern.struct'];
 		readonly wildcard: PortableKindsAt['pattern.wildcard'];
 	};
+	'pattern.element': {
+		readonly $namespace: 'pattern.element';
+		readonly struct: PortableKindsAt['pattern.element.struct'];
+	};
+	'pattern.element.struct': {
+		readonly $path: 'pattern.element.struct';
+		readonly field: PortableKindsAt['pattern.element.struct.field'];
+	};
+	'pattern.element.struct.field': { readonly $path: 'pattern.element.struct.field' };
 	'pattern.expression': {
 		readonly $namespace: 'pattern.expression';
 		readonly call: PortableKindsAt['pattern.expression.call'];
@@ -1247,8 +1258,6 @@ export interface PortableKindsAt {
 	'pattern.expression.call.construct': { readonly $path: 'pattern.expression.call.construct' };
 	'pattern.identifier': { readonly $namespace: 'pattern.identifier' };
 	'pattern.literal': { readonly $namespace: 'pattern.literal' };
-	'pattern.struct': { readonly $path: 'pattern.struct'; readonly field: PortableKindsAt['pattern.struct.field'] };
-	'pattern.struct.field': { readonly $path: 'pattern.struct.field' };
 	'pattern.wildcard': { readonly $path: 'pattern.wildcard' };
 	statement: {
 		readonly $path: 'statement';
@@ -2283,12 +2292,30 @@ export interface PortableIsAt {
 	> & {};
 	modifier: PortableGuard<PortableIds['modifier'], JavaNode, TSKindId, PortableTexts['modifier']> & {};
 	pattern: PortableGuard<PortableIds['pattern'], JavaNode, TSKindId, PortableTexts['pattern']> & {
+		readonly element: PortableIsAt['pattern.element'];
 		readonly expression: PortableIsAt['pattern.expression'];
 		readonly identifier: PortableIsAt['pattern.identifier'];
 		readonly literal: PortableIsAt['pattern.literal'];
-		readonly struct: PortableIsAt['pattern.struct'];
 		readonly wildcard: PortableIsAt['pattern.wildcard'];
 	};
+	'pattern.element': PortableGuard<
+		PortableIds['pattern.element'],
+		JavaNode,
+		TSKindId,
+		PortableTexts['pattern.element']
+	> & { readonly struct: PortableIsAt['pattern.element.struct'] };
+	'pattern.element.struct': PortableGuard<
+		PortableIds['pattern.element.struct'],
+		JavaNode,
+		TSKindId,
+		PortableTexts['pattern.element.struct']
+	> & { readonly field: PortableIsAt['pattern.element.struct.field'] };
+	'pattern.element.struct.field': PortableGuard<
+		PortableIds['pattern.element.struct.field'],
+		JavaNode,
+		TSKindId,
+		PortableTexts['pattern.element.struct.field']
+	> & {};
 	'pattern.expression': PortableGuard<
 		PortableIds['pattern.expression'],
 		JavaNode,
@@ -2318,18 +2345,6 @@ export interface PortableIsAt {
 		JavaNode,
 		TSKindId,
 		PortableTexts['pattern.literal']
-	> & {};
-	'pattern.struct': PortableGuard<
-		PortableIds['pattern.struct'],
-		JavaNode,
-		TSKindId,
-		PortableTexts['pattern.struct']
-	> & { readonly field: PortableIsAt['pattern.struct.field'] };
-	'pattern.struct.field': PortableGuard<
-		PortableIds['pattern.struct.field'],
-		JavaNode,
-		TSKindId,
-		PortableTexts['pattern.struct.field']
 	> & {};
 	'pattern.wildcard': PortableGuard<
 		PortableIds['pattern.wildcard'],
@@ -3104,6 +3119,9 @@ const table: PortableTable = {
 			exact: true,
 			targets: ['identifier', 'literal']
 		},
+		'pattern.element': { ids: [TSKindId.RecordPatternComponent], exact: true },
+		'pattern.element.struct': { ids: [TSKindId.RecordPatternComponent], exact: true },
+		'pattern.element.struct.field': { ids: [TSKindId.RecordPatternComponent], exact: true },
 		'pattern.expression': { ids: [TSKindId.RecordPattern], exact: true },
 		'pattern.expression.call': { ids: [TSKindId.RecordPattern], exact: true },
 		'pattern.expression.call.construct': { ids: [TSKindId.RecordPattern], exact: true },
@@ -3151,8 +3169,6 @@ const table: PortableTable = {
 			exact: true,
 			targets: ['literal']
 		},
-		'pattern.struct': { ids: [TSKindId.RecordPatternComponent], exact: true },
-		'pattern.struct.field': { ids: [TSKindId.RecordPatternComponent], exact: true },
 		'pattern.wildcard': { ids: [TSKindId.UnderscorePattern], exact: true },
 		statement: {
 			ids: [
@@ -3904,7 +3920,7 @@ const table: PortableTable = {
 		[TSKindId.ReceiverParameter]: [{ path: 'declaration.parameter.receiver', within: [], test: [] }],
 		[TSKindId.RecordDeclaration]: [{ path: 'declaration.type.class', within: [], test: [] }],
 		[TSKindId.RecordPattern]: [{ path: 'pattern.expression.call.construct', within: [], test: [] }],
-		[TSKindId.RecordPatternComponent]: [{ path: 'pattern.struct.field', within: [], test: [] }],
+		[TSKindId.RecordPatternComponent]: [{ path: 'pattern.element.struct.field', within: [], test: [] }],
 		[TSKindId.ReturnStatement]: [{ path: 'statement.return', within: [], test: [] }],
 		[TSKindId.ScopedIdentifier]: [{ path: 'identifier.qualified', within: [], test: [] }],
 		[TSKindId.ScopedTypeIdentifier]: [{ path: 'identifier.qualified', within: [], test: [] }],

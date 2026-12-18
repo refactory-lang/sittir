@@ -2749,7 +2749,7 @@
             }
           },
           "named": true,
-          "value": "rest_pattern"
+          "value": "spread_pattern"
         },
         {
           "type": "ALIAS",
@@ -2762,7 +2762,7 @@
             }
           },
           "named": true,
-          "value": "map_rest_pattern"
+          "value": "map_spread_pattern"
         }
       ]
     },
@@ -3050,7 +3050,7 @@
             }
           },
           "named": true,
-          "value": "rest_pattern"
+          "value": "spread_pattern"
         },
         {
           "type": "SYMBOL",
@@ -3091,7 +3091,7 @@
             }
           },
           "named": true,
-          "value": "map_rest_pattern"
+          "value": "map_spread_pattern"
         }
       ]
     },
@@ -3146,7 +3146,7 @@
             }
           },
           "named": true,
-          "value": "rest_pattern"
+          "value": "spread_pattern"
         },
         {
           "type": "SYMBOL",
@@ -3782,7 +3782,7 @@
             }
           },
           "named": true,
-          "value": "rest_pattern"
+          "value": "spread_pattern"
         }
       ]
     },
@@ -5005,7 +5005,7 @@
                     "name": "list_splat_pattern"
                   },
                   "named": true,
-                  "value": "rest_pattern"
+                  "value": "spread_pattern"
                 },
                 {
                   "type": "ALIAS",
@@ -5014,7 +5014,7 @@
                     "name": "dictionary_splat_pattern"
                   },
                   "named": true,
-                  "value": "map_rest_pattern"
+                  "value": "map_spread_pattern"
                 }
               ]
             },
@@ -6863,7 +6863,7 @@
                   "name": "splat_pattern_list"
                 },
                 "named": true,
-                "value": "rest_pattern"
+                "value": "spread_pattern"
               }
             ]
           },
@@ -6897,7 +6897,7 @@
                         "name": "splat_pattern_list"
                       },
                       "named": true,
-                      "value": "rest_pattern"
+                      "value": "spread_pattern"
                     }
                   ]
                 },
@@ -6957,7 +6957,7 @@
                   }
                 },
                 "named": true,
-                "value": "map_rest_pattern"
+                "value": "map_spread_pattern"
               }
             ]
           },
@@ -7003,7 +7003,7 @@
                         }
                       },
                       "named": true,
-                      "value": "map_rest_pattern"
+                      "value": "map_spread_pattern"
                     }
                   ]
                 },
@@ -7566,7 +7566,7 @@
                       "name": "splat_pattern_list"
                     },
                     "named": true,
-                    "value": "rest_pattern"
+                    "value": "spread_pattern"
                   }
                 ]
               },
@@ -7602,7 +7602,7 @@
                         "name": "splat_pattern_list"
                       },
                       "named": true,
-                      "value": "rest_pattern"
+                      "value": "spread_pattern"
                     }
                   ]
                 },
@@ -7637,7 +7637,7 @@
                       "name": "splat_pattern_list"
                     },
                     "named": true,
-                    "value": "rest_pattern"
+                    "value": "spread_pattern"
                   }
                 ]
               },

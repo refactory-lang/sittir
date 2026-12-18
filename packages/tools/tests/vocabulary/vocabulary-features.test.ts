@@ -433,7 +433,7 @@ describe('the sub-grammar boundaries', () => {
 			kindOf('Member', 'expression.member', 'Expression'),
 			kindOf('Assignment', 'expression.assignment', 'Expression', slots)
 		]);
-	const pattern = (...members: readonly string[]): string => root('Pattern', [kindOf('Rest', 'pattern.rest', 'Pattern'), ...members]);
+	const pattern = (...members: readonly string[]): string => root('Pattern', [kindOf('Rest', 'pattern.element.spread', 'Pattern'), ...members]);
 	const ROOTS = {
 		'clause.ts': root('Clause', [kindOf('Bounds', 'clause.bounds', 'Clause'), beneath('Bounds', [kindOf('Removed', 'clause.bounds.removed', 'Clause.Bounds')])]),
 		'expression.ts': expression(),
@@ -477,7 +477,7 @@ describe('a name an alias takes in place of its target’s last segment', () => 
 			...(aliases['declaration'] ?? [])
 		]),
 		'expression.ts': root('Expression', [kindOf('Function', 'expression.function', 'Expression'), kindOf('Class', 'expression.class', 'Expression'), ...(aliases['expression'] ?? [])]),
-		'pattern.ts': root('Pattern', [kindOf('Rest', 'pattern.rest', 'Pattern'), ...(aliases['pattern'] ?? [])]),
+		'pattern.ts': root('Pattern', [kindOf('Rest', 'pattern.element.spread', 'Pattern'), ...(aliases['pattern'] ?? [])]),
 		'statement.ts': root('Statement', [kindOf('If', 'statement.if', 'Statement'), beneath('Switch', [kindOf('Type', 'statement.switch.type', 'Statement')])]),
 		'type.ts': root('Type', [kindOf('Rest', 'type.rest', 'Type'), beneath('Expression', [kindOf('Or', 'type.expression.or', 'Type')]), ...(aliases['type'] ?? [])])
 	});

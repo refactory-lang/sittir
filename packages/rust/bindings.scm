@@ -446,35 +446,35 @@
 (scoped_identifier path: (_) @qualifier)
 
 ; ── pattern ────────────────────────────────────────────────────────────────────
-(tuple_pattern) @pattern.tuple
-(parenthesized_pattern) @pattern.parenthesized
+(tuple_pattern) @pattern.expression.collection.tuple
+(parenthesized_pattern) @pattern.expression.parenthesized
 (struct_pattern) @pattern.expression.call.construct
 (tuple_struct_pattern (patterns)? @arguments) @pattern.expression.call.construct
-(field_pattern ref: _? @byReference) @pattern.struct.field
+(field_pattern ref: _? @byReference) @pattern.element.struct.field
 (field_pattern name: (_) @member)
-(remaining_field_pattern) @pattern.struct.rest
-(slice_pattern (patterns)? @elements) @pattern.slice
+(remaining_field_pattern) @pattern.element.struct.base
+(slice_pattern (patterns)? @elements) @pattern.expression.collection.slice
 (or_pattern_list) @pattern.or
 (or_pattern_list (or_pattern_elements item: (_) @patterns))
 ((or_pattern_list leading_vert: _ @dropped) (#set! reason "a leading bar is a preference: rustc holds the same cases without it"))
 (or_pattern_prefix (_) @element)
-(range_pattern) @pattern.range
-(range_pattern_upper_bounded "..=") @pattern.range.inclusive
-(range_pattern_upper_bounded "..") @pattern.range.exclusive
-(range_pattern_bounded "..=") @pattern.range.inclusive
-(range_pattern_bounded "...") @pattern.range.inclusive.legacy
-(range_pattern_bounded "..") @pattern.range.exclusive
-(range_pattern_lower_bounded !end) @pattern.range.exclusive
+(range_pattern) @pattern.expression.range
+(range_pattern_upper_bounded "..=") @pattern.expression.range.inclusive
+(range_pattern_upper_bounded "..") @pattern.expression.range.exclusive
+(range_pattern_bounded "..=") @pattern.expression.range.inclusive
+(range_pattern_bounded "...") @pattern.expression.range.inclusive.legacy
+(range_pattern_bounded "..") @pattern.expression.range.exclusive
+(range_pattern_lower_bounded !end) @pattern.expression.range.exclusive
 (ref_pattern) @pattern.reference
 (reference_pattern) @pattern.reference.value
 (reference_pattern (mutable_specifier) @exclusive)
 (mut_pattern) @pattern.mutable
 (captured_pattern) @pattern.as
-(generic_pattern) @pattern.generic
+(generic_pattern) @pattern.expression.instantiation
 (generic_pattern name: (_) @type)
 (wildcard_pattern) @pattern.wildcard
-(macro_pattern) @pattern.macro
-(const_pattern) @pattern.const
+(macro_pattern) @pattern.expression.call.macro
+(const_pattern) @pattern.statement.block.const
 (const_pattern body: (block statements: (_) @statements))
 (const_pattern body: (block trailing_expression: (_) @trailingExpression))
 

@@ -413,7 +413,7 @@ describe("a construction pattern, whose braces and parentheses are two kinds of 
 			readonly fields: readonly { readonly $path: string }[];
 		};
 		expect(structure.arguments.map((argument) => argument.$path)).toEqual(['literal.number.integer']);
-		expect(structure.fields.map((field) => field.$path)).toEqual(['pattern.struct.field']);
+		expect(structure.fields.map((field) => field.$path)).toEqual(['pattern.element.struct.field']);
 		expect(engine.render(runtime.build(structure) as never).toString()).toBe('C(1, x=2)');
 	});
 });
@@ -481,9 +481,9 @@ describe('a path whose arms no test tells apart', () => {
 	it('python: *x has no root build, since more than one seat takes each of its forms', async () => {
 		using engine = await createEngine(await languageByName('python'), { api: 'strict' });
 		const runtime = await portableRuntime(engine);
-		const rest = [...structuresIn(runtime.read(engine.parse('a, *x = z\n')))].find((candidate) => candidate.$path === 'pattern.rest')!;
-		expect(() => runtime.build(rest)).toThrow('portable build: pattern.rest has no root build in python');
-		expect(typeof functionAt(scopeBuilders(engine, (await generatedBuild('python')) as object), 'pattern.rest')).not.toBe('function');
+		const rest = [...structuresIn(runtime.read(engine.parse('a, *x = z\n')))].find((candidate) => candidate.$path === 'pattern.element.spread')!;
+		expect(() => runtime.build(rest)).toThrow('portable build: pattern.element.spread has no root build in python');
+		expect(typeof functionAt(scopeBuilders(engine, (await generatedBuild('python')) as object), 'pattern.element.spread')).not.toBe('function');
 	});
 });
 
@@ -716,7 +716,7 @@ describe.each(STORAGES)('rust: a range pattern read through either claim of its 
 	it.each(['d..', '1..', 'd..e', '1..2', '..d', 'd..=e', '..=d', 'd...e'])('%s builds back as it reads', async (pattern) => {
 		using engine = await createEngine(await languageByName('rust'), { api: 'strict', nodeStorage });
 		const runtime = await portableRuntime(engine);
-		const structure = [...structuresIn(runtime.read(engine.parse(`fn f() { match x { ${pattern} => a, } }\n`)))].find((candidate) => candidate.$path.startsWith('pattern.range'))!;
+		const structure = [...structuresIn(runtime.read(engine.parse(`fn f() { match x { ${pattern} => a, } }\n`)))].find((candidate) => candidate.$path.startsWith('pattern.expression.range'))!;
 		const built = runtime.build(structure);
 		expect(engine.render(built as never).toString()).toBe(pattern);
 		expect(runtime.read(built as never)).toEqual(structure);
@@ -732,8 +732,8 @@ describe.each(STORAGES)('rust: a range pattern read through either claim of its 
 	] as const)('%s reads its bounds as start and end', async (pattern, bounds) => {
 		using engine = await createEngine(await languageByName('rust'), { api: 'strict', nodeStorage });
 		const runtime = await portableRuntime(engine);
-		const { $path: path, ...slots } = [...structuresIn(runtime.read(engine.parse(`fn f() { match x { ${pattern} => a, } }\n`)))].find((candidate) => candidate.$path.startsWith('pattern.range'))!;
-		expect(path).toMatch(/^pattern\.range\./);
+		const { $path: path, ...slots } = [...structuresIn(runtime.read(engine.parse(`fn f() { match x { ${pattern} => a, } }\n`)))].find((candidate) => candidate.$path.startsWith('pattern.expression.range'))!;
+		expect(path).toMatch(/^pattern\.expression\.range\./);
 		expect(slots).toEqual(bounds);
 	});
 });
@@ -985,9 +985,9 @@ const KINDS_PICK_GRAMMARS = ['python', 'typescript'] as const;
 const KINDS_PICKS: Readonly<Record<(typeof KINDS_PICK_GRAMMARS)[number], { readonly path: string; readonly sources: readonly string[]; readonly excluded?: (element: unknown) => PortableStructure }>> = {
 	typescript: { path: 'expression.parenthesized', sources: ['(a, b);\n', '(a);\n'] },
 	python: {
-		path: 'pattern.tuple',
+		path: 'pattern.expression.collection.tuple',
 		sources: ['(a, b) = c\n', 'match p:\n    case (1, b):\n        pass\n'],
-		excluded: (element) => ({ $path: 'declaration.variable', name: { $path: 'pattern.tuple', elements: [element, 'b'] }, value: 'c' })
+		excluded: (element) => ({ $path: 'declaration.variable', name: { $path: 'pattern.expression.collection.tuple', elements: [element, 'b'] }, value: 'c' })
 	}
 };
 
@@ -1035,14 +1035,14 @@ describe('the generated portable build, by the engine that scopes it', () => {
 	it('refuses a slot the path admits that its arm has no route for, as the interpreter does', async () => {
 		using engine = await createEngine(await languageByName('python'), { api: 'strict' });
 		const runtime = await portableRuntime(engine);
-		const portableBuild = (await generatedBuild('python')) as { readonly pattern: { readonly struct: { readonly field: PathFunction } } };
-		const field = scopeBuilders(engine, portableBuild).pattern.struct.field;
-		const read = [...structuresIn(runtime.read(engine.parse('match p:\n    case Point(x=1):\n        pass\n')))].find((structure) => structure.$path === 'pattern.struct.field')!;
+		const portableBuild = (await generatedBuild('python')) as { readonly pattern: { readonly element: { readonly struct: { readonly field: PathFunction } } } };
+		const field = scopeBuilders(engine, portableBuild).pattern.element.struct.field;
+		const read = [...structuresIn(runtime.read(engine.parse('match p:\n    case Point(x=1):\n        pass\n')))].find((structure) => structure.$path === 'pattern.element.struct.field')!;
 		const render = (node: unknown): string => engine.render(node as never).toString();
 		expect(render(field(read))).toBe(render(runtime.build(read)));
 		const stated = { ...read, type: 'Point' };
 		expect(() => runtime.build(stated)).toThrow(/has no slot type/);
-		expect(() => field(stated)).toThrow('pattern.struct.field has no slot type');
+		expect(() => field(stated)).toThrow('pattern.element.struct.field has no slot type');
 	});
 
 	it('refuses a key no arm routes on a nested text item, as the interpreter does', async () => {

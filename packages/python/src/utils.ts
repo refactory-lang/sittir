@@ -1654,10 +1654,10 @@ export const structure: StructureTable = Object.freeze({
 		config: ['name', 'type', 'default']
 	},
 	205: {
-		kind: 'rest_pattern',
+		kind: 'spread_pattern',
 		required: [['_pattern', 'pattern']],
-		single: [['_pattern', 'RestPattern.pattern']],
-		nodeOnly: [['_pattern', 'RestPattern.pattern', 'buildIdentifier(\u2026)', [1, 225, 226]]],
+		single: [['_pattern', 'SpreadPattern.pattern']],
+		nodeOnly: [['_pattern', 'SpreadPattern.pattern', 'buildIdentifier(\u2026)', [1, 225, 226]]],
 		narrowings: [
 			['list_splat_pattern', [['pattern', [1, 225, 226], true]]],
 			['splat_pattern_list', [['pattern', [1, 89], true]]]
@@ -1665,10 +1665,10 @@ export const structure: StructureTable = Object.freeze({
 		config: ['pattern']
 	},
 	206: {
-		kind: 'map_rest_pattern',
+		kind: 'map_spread_pattern',
 		required: [['_pattern', 'pattern']],
-		single: [['_pattern', 'MapRestPattern.pattern']],
-		nodeOnly: [['_pattern', 'MapRestPattern.pattern', 'buildIdentifier(\u2026)', [1, 225, 226]]],
+		single: [['_pattern', 'MapSpreadPattern.pattern']],
+		nodeOnly: [['_pattern', 'MapSpreadPattern.pattern', 'buildIdentifier(\u2026)', [1, 225, 226]]],
 		narrowings: [['splat_pattern_dictionary', [['pattern', [1], true]]]],
 		config: ['pattern']
 	},
@@ -1824,7 +1824,7 @@ export const structure: StructureTable = Object.freeze({
 		kind: 'bare_tuple_pattern',
 		nonEmpty: [['_elements', 'bare_tuple_pattern.elements']],
 		nodeOnly: [
-			['_elements', 'BareTuplePattern.elements', 'a built Pattern / CasePattern / RestPattern', [188, 200, 205]]
+			['_elements', 'BareTuplePattern.elements', 'a built Pattern / CasePattern / SpreadPattern', [188, 200, 205]]
 		],
 		narrowings: [
 			['pattern_list', [['elements', [200], true, [[205, ['list_splat_pattern']]]]]],
@@ -2393,14 +2393,14 @@ export const structure: StructureTable = Object.freeze({
 	269: {
 		kind: 'list_pattern_case_patterns',
 		nonEmpty: [['_item', 'list_pattern_case_patterns.elements']],
-		nodeOnly: [['_item', 'ListPatternCasePatterns.items', 'a built CasePattern / RestPattern', [188, 205]]],
+		nodeOnly: [['_item', 'ListPatternCasePatterns.items', 'a built CasePattern / SpreadPattern', [188, 205]]],
 		folds: [['_item', 'list_pattern_case_patterns.elements', 205, ['splat_pattern_list']]],
 		lists: [['items', false, 0]]
 	},
 	270: {
 		kind: 'dict_pattern_elements',
 		nonEmpty: [['_item', 'dict_pattern_elements.elements']],
-		nodeOnly: [['_item', 'DictPatternElements.items', 'a built KeyValuePattern / MapRestPattern', [193, 206]]],
+		nodeOnly: [['_item', 'DictPatternElements.items', 'a built KeyValuePattern / MapSpreadPattern', [193, 206]]],
 		folds: [['_item', 'dict_pattern_elements.elements', 206, ['splat_pattern_dictionary']]],
 		lists: [['items', false, 0]]
 	},

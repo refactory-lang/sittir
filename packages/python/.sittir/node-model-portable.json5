@@ -1639,10 +1639,10 @@
       ]
     },
     "case_list_pattern": {
-      "vocab": "pattern.list",
+      "vocab": "pattern.expression.collection.list",
       "read": [
         {
-          "vocab": "pattern.list",
+          "vocab": "pattern.expression.collection.list",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -1684,10 +1684,10 @@
       }
     },
     "case_pattern_list": {
-      "vocab": "pattern.tuple.bare",
+      "vocab": "pattern.expression.collection.tuple.bare",
       "read": [
         {
-          "vocab": "pattern.tuple.bare",
+          "vocab": "pattern.expression.collection.tuple.bare",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -1729,10 +1729,10 @@
       }
     },
     "case_tuple_pattern": {
-      "vocab": "pattern.tuple",
+      "vocab": "pattern.expression.collection.tuple",
       "read": [
         {
-          "vocab": "pattern.tuple",
+          "vocab": "pattern.expression.collection.tuple",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -2781,17 +2781,10 @@
       ]
     },
     "complex_pattern": {
-      "vocab": "pattern.complex",
+      "vocab": "pattern.expression.binary.arithmetic",
       "read": [
         {
-          "vocab": "pattern.complex",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": []
-        },
-        {
-          "vocab": "pattern.complex.add",
+          "vocab": "pattern.expression.binary.arithmetic.add",
           "toplevel": true,
           "within": [],
           "pins": [
@@ -2816,7 +2809,7 @@
           ]
         },
         {
-          "vocab": "pattern.complex.subtract",
+          "vocab": "pattern.expression.binary.arithmetic.subtract",
           "toplevel": true,
           "within": [],
           "pins": [
@@ -2839,15 +2832,22 @@
               }
             }
           ]
+        },
+        {
+          "vocab": "pattern.expression.binary.arithmetic",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
         }
       ],
       "covered": [
         {
-          "path": "pattern.complex",
+          "path": "pattern.expression.binary.arithmetic",
           "cases": 2,
           "refinements": [
-            "pattern.complex.add",
-            "pattern.complex.subtract"
+            "pattern.expression.binary.arithmetic.add",
+            "pattern.expression.binary.arithmetic.subtract"
           ]
         }
       ],
@@ -3371,10 +3371,10 @@
       }
     },
     "dict_pattern": {
-      "vocab": "pattern.map",
+      "vocab": "pattern.expression.collection.map",
       "read": [
         {
-          "vocab": "pattern.map",
+          "vocab": "pattern.expression.collection.map",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -3528,10 +3528,10 @@
       }
     },
     "dictionary_splat_pattern": {
-      "vocab": "pattern.rest.map",
+      "vocab": "pattern.element.spread.map",
       "read": [
         {
-          "vocab": "pattern.rest.map",
+          "vocab": "pattern.element.spread.map",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -5646,10 +5646,10 @@
       ]
     },
     "key_value_pattern": {
-      "vocab": "pattern.object.pair",
+      "vocab": "pattern.element.pair",
       "read": [
         {
-          "vocab": "pattern.object.pair",
+          "vocab": "pattern.element.pair",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -5718,10 +5718,10 @@
       ]
     },
     "keyword_pattern": {
-      "vocab": "pattern.struct.field",
+      "vocab": "pattern.element.struct.field",
       "read": [
         {
-          "vocab": "pattern.struct.field",
+          "vocab": "pattern.element.struct.field",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -5905,10 +5905,10 @@
       ]
     },
     "list_pattern": {
-      "vocab": "pattern.list",
+      "vocab": "pattern.expression.collection.list",
       "read": [
         {
-          "vocab": "pattern.list",
+          "vocab": "pattern.expression.collection.list",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -5982,10 +5982,10 @@
       }
     },
     "list_splat_pattern": {
-      "vocab": "pattern.rest",
+      "vocab": "pattern.element.spread",
       "read": [
         {
-          "vocab": "pattern.rest",
+          "vocab": "pattern.element.spread",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -6880,10 +6880,10 @@
       "slots": []
     },
     "pattern_list": {
-      "vocab": "pattern.tuple.bare",
+      "vocab": "pattern.expression.collection.tuple.bare",
       "read": [
         {
-          "vocab": "pattern.tuple.bare",
+          "vocab": "pattern.expression.collection.tuple.bare",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -7351,10 +7351,10 @@
       }
     },
     "splat_pattern_dictionary": {
-      "vocab": "pattern.rest.map",
+      "vocab": "pattern.element.spread.map",
       "read": [
         {
-          "vocab": "pattern.rest.map",
+          "vocab": "pattern.element.spread.map",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -7384,10 +7384,10 @@
       }
     },
     "splat_pattern_list": {
-      "vocab": "pattern.rest",
+      "vocab": "pattern.element.spread",
       "read": [
         {
-          "vocab": "pattern.rest",
+          "vocab": "pattern.element.spread",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -8468,10 +8468,10 @@
       }
     },
     "tuple_pattern": {
-      "vocab": "pattern.tuple",
+      "vocab": "pattern.expression.collection.tuple",
       "read": [
         {
-          "vocab": "pattern.tuple",
+          "vocab": "pattern.expression.collection.tuple",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -9491,27 +9491,27 @@
       },
       {
         "depth": 2,
-        "paths": 71,
-        "kinds": 72,
+        "paths": 65,
+        "kinds": 64,
         "refinements": 1
       },
       {
         "depth": 3,
-        "paths": 68,
-        "kinds": 59,
-        "refinements": 38
+        "paths": 67,
+        "kinds": 55,
+        "refinements": 34
       },
       {
         "depth": 4,
-        "paths": 67,
-        "kinds": 21,
-        "refinements": 32
+        "paths": 73,
+        "kinds": 30,
+        "refinements": 33
       },
       {
         "depth": 5,
-        "paths": 9,
-        "kinds": 7,
-        "refinements": 9
+        "paths": 12,
+        "kinds": 10,
+        "refinements": 12
       },
       {
         "depth": 6,

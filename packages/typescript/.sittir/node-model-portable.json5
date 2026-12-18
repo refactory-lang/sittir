@@ -1082,10 +1082,10 @@
       }
     },
     "array_pattern": {
-      "vocab": "pattern.list",
+      "vocab": "pattern.expression.collection.list",
       "read": [
         {
-          "vocab": "pattern.list",
+          "vocab": "pattern.expression.collection.list",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -1588,10 +1588,10 @@
       ]
     },
     "assignment_pattern": {
-      "vocab": "pattern.assignment",
+      "vocab": "pattern.expression.assignment",
       "read": [
         {
-          "vocab": "pattern.assignment",
+          "vocab": "pattern.expression.assignment",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -12027,10 +12027,10 @@
       }
     },
     "object_assignment_pattern": {
-      "vocab": "pattern.object.assignment",
+      "vocab": "pattern.expression.assignment",
       "read": [
         {
-          "vocab": "pattern.object.assignment",
+          "vocab": "pattern.expression.assignment",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -12083,10 +12083,10 @@
       "slots": []
     },
     "object_pattern": {
-      "vocab": "pattern.object",
+      "vocab": "pattern.expression.collection.object",
       "read": [
         {
-          "vocab": "pattern.object",
+          "vocab": "pattern.expression.collection.object",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -12494,10 +12494,10 @@
       ]
     },
     "pair_pattern": {
-      "vocab": "pattern.object.pair",
+      "vocab": "pattern.element.pair",
       "read": [
         {
-          "vocab": "pattern.object.pair",
+          "vocab": "pattern.element.pair",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -13996,10 +13996,10 @@
       ]
     },
     "rest_pattern": {
-      "vocab": "pattern.rest",
+      "vocab": "pattern.element.spread",
       "read": [
         {
-          "vocab": "pattern.rest",
+          "vocab": "pattern.element.spread",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -16409,20 +16409,20 @@
       },
       {
         "depth": 2,
-        "paths": 82,
-        "kinds": 119,
+        "paths": 80,
+        "kinds": 115,
         "refinements": 3
       },
       {
         "depth": 3,
-        "paths": 107,
-        "kinds": 95,
-        "refinements": 66
+        "paths": 109,
+        "kinds": 97,
+        "refinements": 64
       },
       {
         "depth": 4,
-        "paths": 89,
-        "kinds": 41,
+        "paths": 91,
+        "kinds": 43,
         "refinements": 50
       },
       {

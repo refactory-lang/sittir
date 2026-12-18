@@ -53,7 +53,7 @@ describe.each(Object.entries(engines))('typescript reads nest as tsc nests them,
 	it.each([
 		['for (const k of m) { f(k); }', { $path: 'statement.loop.for_each', target: { $path: 'declaration.variable.constant', declarators: [{ $path: 'declaration.variable', name: 'k' }] }, iterable: 'm', statements: [call('f', 'k')] }],
 		['for (let k of m) { f(k); }', { $path: 'statement.loop.for_each', target: { $path: 'declaration.variable.reassignable', declarators: [{ $path: 'declaration.variable', name: 'k' }] }, iterable: 'm' }],
-		['for (const [a, b] of m) { f(a); }', { $path: 'statement.loop.for_each', target: { $path: 'declaration.variable.constant', declarators: [{ $path: 'declaration.variable.pattern', name: { $path: 'pattern.list', elements: ['a', 'b'] } }] }, iterable: 'm' }],
+		['for (const [a, b] of m) { f(a); }', { $path: 'statement.loop.for_each', target: { $path: 'declaration.variable.constant', declarators: [{ $path: 'declaration.variable.pattern', name: { $path: 'pattern.expression.collection.list', elements: ['a', 'b'] } }] }, iterable: 'm' }],
 		['for (k of m) { f(k); }', { $path: 'statement.loop.for_each', target: 'k', iterable: 'm' }],
 		['for (k in m) { f(k); }', { $path: 'statement.loop.for_each.enumerate', target: 'k', iterable: 'm' }],
 		['for (const k in m) { f(k); }', { $path: 'statement.loop.for_each.enumerate', target: { $path: 'declaration.variable.constant', declarators: [{ $path: 'declaration.variable', name: 'k' }] }, iterable: 'm' }],

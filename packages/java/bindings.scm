@@ -176,7 +176,7 @@
 (record_pattern) @pattern.expression.call.construct
 (type_pattern) @declaration.variable
 ((type_pattern final: "final") @declaration.variable.constant)
-(record_pattern_component) @pattern.struct.field
+(record_pattern_component) @pattern.element.struct.field
 (underscore_pattern) @pattern.wildcard
 
 ; ── type ───────────────────────────────────────────────────────────────────────

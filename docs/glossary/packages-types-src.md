@@ -734,9 +734,9 @@ The synonym that stands for the canonical `list` in this vocabulary: 'array' | '
 
 The synonym that stands for the canonical `map` in this vocabulary: 'dictionary' | 'dict'.
 
-### `packages/types/src/vocabulary/pattern.ts::PatternSynonyms::rest`
+### `packages/types/src/vocabulary/pattern.ts::PatternSynonyms::spread`
 
-The synonym that stands for the canonical `rest` in this vocabulary: 'splat' | 'unpack'.
+The synonym that stands for the canonical `spread` in this vocabulary: 'splat' | 'unpack'.
 
 ### `packages/types/src/vocabulary/pattern.ts::PatternSynonyms::struct`
 
@@ -874,9 +874,9 @@ Widens the slot input types of a factory signature, keyed by slot name.
 
 The match-arm clause of rust's declarations: an arm's `attributes`.
 
-### `packages/types/src/vocabulary/features/complex-numbers/pattern.ts::Pattern::Complex`
+### `packages/types/src/vocabulary/features/complex-numbers/pattern.ts::Pattern::Expression::Binary::Arithmetic`
 
-The complex-number pattern kind.
+The `pattern.expression.binary.arithmetic` node: python's complex-number pattern, `case 1+2j:`, which `ast` reads as a `MatchValue` holding a `BinOp`. It holds `real` and `imaginary`, and `negative` when the real part is negated; `.add` and `.subtract` name the operator.
 
 ### `packages/types/src/vocabulary/identifier.ts::Identifier::Qualified`
 
@@ -1676,7 +1676,7 @@ The legacy form of the inclusive range expression: a sub-kind of `Expression.Ran
 
 ### `packages/types/src/vocabulary/features/range-expressions/pattern.ts::Legacy`
 
-The legacy form of the inclusive range pattern: a sub-kind of `Pattern.Range.Inclusive`, with the `$kind` `pattern.range.inclusive.legacy`, claimed by the `r` pattern.
+The legacy form of the inclusive range pattern: a sub-kind of `Pattern.Expression.Range.Inclusive`, with the `$kind` `pattern.expression.range.inclusive.legacy`, claimed by the `r` pattern.
 
 ### `packages/types/src/vocabulary/features/c-strings/index.ts::CStrings`
 
@@ -2170,9 +2170,9 @@ Coercive equality: an interface marked `'coercive-equality': true`. `==` and `!=
 
 The compile-time-evaluation pattern of the vocabulary.
 
-### `packages/types/src/vocabulary/features/compile-time-evaluation/pattern.ts::Pattern::Const`
+### `packages/types/src/vocabulary/features/compile-time-evaluation/pattern.ts::Pattern::Statement::Block::Const`
 
-The alias `pattern.const`, of `statement.block.const`: rust's const block is a pattern.
+The `pattern.statement.block.const` node: rust's const block in a pattern, `const { N } => …`, syn's `Pat::Const`. It holds the block's `statements` and `trailingExpression`, as the host's `statement.block.const` does.
 
 ### `packages/types/src/vocabulary/features/compile-time-evaluation/statement.ts::Statement`
 
@@ -2234,9 +2234,9 @@ The `Loop` namespace of counted loops. It groups the `Counted` arm, a loop with 
 
 The python-destructuring expression of the vocabulary.
 
-### `packages/types/src/vocabulary/features/destructuring/python-destructuring/expression.ts::Expression::Rest`
+### `packages/types/src/vocabulary/features/destructuring/python-destructuring/expression.ts::Expression::Spread`
 
-The alias `expression.rest`, of `pattern.rest`: python's `*x` stands where an expression does.
+The alias `expression.spread`, of `pattern.element.spread`: python's `*x` stands where an expression does.
 
 ### `packages/types/src/vocabulary/features/error-propagation/statement.ts::Statement`
 
@@ -2338,9 +2338,9 @@ The alias syntactic-metaprogramming adds beneath `declaration.member`: a macro c
 
 The syntactic-metaprogramming pattern of the vocabulary.
 
-### `packages/types/src/vocabulary/features/syntactic-metaprogramming/pattern.ts::Pattern::Macro`
+### `packages/types/src/vocabulary/features/syntactic-metaprogramming/pattern.ts::Pattern::Expression::Call::Macro`
 
-The alias `pattern.macro`, of `expression.call.macro`: a macro call stands as a pattern.
+The `pattern.expression.call.macro` node: a macro call in a pattern position, rustc's `PatKind::MacCall` and syn's `Pat::Macro`. It is the pattern sub-grammar's own kind, not an alias of the host's `expression.call.macro`.
 
 ### `packages/types/src/vocabulary/features/syntactic-metaprogramming/type.ts::Type`
 
@@ -3208,7 +3208,7 @@ One resource of a `statement.resource`, held in its `resources` list: python's `
 
 ### `packages/types/src/vocabulary/features/struct-patterns/pattern.ts::Pattern::Expression::Call::Construct`
 
-A pattern that matches a value a constructor built and destructures it: rust's `S { a: p }` and `S(a, b)`, java's record pattern. `type` names the constructor, the positional subpatterns are `arguments` and the named ones `fields` (each a `pattern.struct.field`). Rust's braced and parenthesized forms are two kinds of this one path: the build takes the braced form for `fields` and the parenthesized one for `arguments`, so `m::S {}` (`fields: []`) and `m::S()` (`arguments: []`) each rebuild as themselves.
+A pattern that matches a value a constructor built and destructures it: rust's `S { a: p }` and `S(a, b)`, java's record pattern. `type` names the constructor, the positional subpatterns are `arguments` and the named ones `fields` (each a `pattern.element.struct.field`). Rust's braced and parenthesized forms are two kinds of this one path: the build takes the braced form for `fields` and the parenthesized one for `arguments`, so `m::S {}` (`fields: []`) and `m::S()` (`arguments: []`) each rebuild as themselves.
 
 ### `packages/types/src/vocabulary/features/switch-patterns/index.ts::SwitchPatterns`
 
@@ -3262,13 +3262,13 @@ The trait-object namespace under bare-trait-objects, which holds the bare refine
 
 The `type.dynamic.bare` node: a trait object written without `dyn`. It holds the same `bounds` as `type.dynamic`. Rust's `B + Send` reads it, and so does a `?Sized` alone in a type position, which rustc reads as a trait object of that one bound. It is a refinement, not a spelling, because the bare form is one the language offers and rustc's AST keeps the difference, as with turbofish.
 
-### `packages/types/src/vocabulary/features/destructuring/tuple-patterns/pattern.ts::Pattern::Parenthesized`
+### `packages/types/src/vocabulary/features/destructuring/tuple-patterns/pattern.ts::Pattern::Expression::Parenthesized`
 
-The `pattern.parenthesized` node: a pattern in parentheses, which binds as the pattern inside it does. It holds one `pattern`. Rust's `(p)` reads it, as rustc's `PatKind::Paren` holds it, while `(p,)` is a one-element `pattern.tuple`; the two bind differently, since with `t: (u8,)` the pattern `(a)` binds `a` to the whole tuple and `(b,)` binds `b` to its `u8`.
+The `pattern.expression.parenthesized` node: a pattern in parentheses, which binds as the pattern inside it does. It holds one `pattern`. Rust's `(p)` reads it, as rustc's `PatKind::Paren` holds it, while `(p,)` is a one-element `pattern.expression.collection.tuple`; the two bind differently, since with `t: (u8,)` the pattern `(a)` binds `a` to the whole tuple and `(b,)` binds `b` to its `u8`.
 
-### `packages/types/src/vocabulary/features/key-value-pairs/pattern.ts::Pattern::Object::Pair`
+### `packages/types/src/vocabulary/features/key-value-pairs/pattern.ts::Pattern::Element::Pair`
 
-The `pattern.object.pair` node: one entry of a pattern that matches by key, binding what it finds under `key` to the pattern in `value`. Typescript's `{ a: x }` in a destructuring pattern reads it, and so does python's `"a": x` in a mapping pattern, `case {"a": x}:`, which holds its pairs as a dict expression holds its own. It belongs to the key-value-pairs feature, which python composes, rather than to destructuring. Its key takes `V.Pattern.AnyWithExpression | string`, as its value does, so python's number keys, negative or complex, fit without a slot whose type spells kinds of two sub-grammars.
+The `pattern.element.pair` node: one entry of a pattern that matches by key, binding what it finds under `key` to the pattern in `value`. Typescript's `{ a: x }` in a destructuring pattern reads it, and so does python's `"a": x` in a mapping pattern, `case {"a": x}:`, which holds its pairs as a dict expression holds its own. It belongs to the key-value-pairs feature, which python composes, rather than to destructuring. Its key takes `V.Pattern.AnyWithExpression | string`, as its value does, so python's number keys, negative or complex, fit without a slot whose type spells kinds of two sub-grammars.
 
 ### `packages/types/src/vocabulary/features/modules/javascript-modules/clause.ts::Clause::Import::Attributes::Legacy`
 

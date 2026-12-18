@@ -4043,10 +4043,10 @@
       ]
     },
     "const_pattern": {
-      "vocab": "pattern.const",
+      "vocab": "pattern.statement.block.const",
       "read": [
         {
-          "vocab": "pattern.const",
+          "vocab": "pattern.statement.block.const",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -8137,10 +8137,10 @@
       }
     },
     "field_pattern_named": {
-      "vocab": "pattern.struct.field",
+      "vocab": "pattern.element.struct.field",
       "read": [
         {
-          "vocab": "pattern.struct.field",
+          "vocab": "pattern.element.struct.field",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -8198,10 +8198,10 @@
       ]
     },
     "field_pattern_shorthand": {
-      "vocab": "pattern.struct.field",
+      "vocab": "pattern.element.struct.field",
       "read": [
         {
-          "vocab": "pattern.struct.field",
+          "vocab": "pattern.element.struct.field",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -10437,10 +10437,10 @@
       ]
     },
     "generic_pattern": {
-      "vocab": "pattern.generic",
+      "vocab": "pattern.expression.instantiation",
       "read": [
         {
-          "vocab": "pattern.generic",
+          "vocab": "pattern.expression.instantiation",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -11817,10 +11817,10 @@
       ]
     },
     "macro_pattern": {
-      "vocab": "pattern.macro",
+      "vocab": "pattern.expression.call.macro",
       "read": [
         {
-          "vocab": "pattern.macro",
+          "vocab": "pattern.expression.call.macro",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -15057,10 +15057,10 @@
       }
     },
     "parenthesized_pattern": {
-      "vocab": "pattern.parenthesized",
+      "vocab": "pattern.expression.parenthesized",
       "read": [
         {
-          "vocab": "pattern.parenthesized",
+          "vocab": "pattern.expression.parenthesized",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -15493,10 +15493,10 @@
       }
     },
     "range_pattern_bounded": {
-      "vocab": "pattern.range",
+      "vocab": "pattern.expression.range",
       "read": [
         {
-          "vocab": "pattern.range.inclusive",
+          "vocab": "pattern.expression.range.inclusive",
           "toplevel": true,
           "within": [],
           "pins": [
@@ -15521,7 +15521,7 @@
           ]
         },
         {
-          "vocab": "pattern.range.inclusive.legacy",
+          "vocab": "pattern.expression.range.inclusive.legacy",
           "toplevel": true,
           "within": [],
           "pins": [
@@ -15546,7 +15546,7 @@
           ]
         },
         {
-          "vocab": "pattern.range.exclusive",
+          "vocab": "pattern.expression.range.exclusive",
           "toplevel": true,
           "within": [],
           "pins": [
@@ -15571,7 +15571,7 @@
           ]
         },
         {
-          "vocab": "pattern.range",
+          "vocab": "pattern.expression.range",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -15580,12 +15580,12 @@
       ],
       "covered": [
         {
-          "path": "pattern.range",
+          "path": "pattern.expression.range",
           "cases": 3,
           "refinements": [
-            "pattern.range.exclusive",
-            "pattern.range.inclusive",
-            "pattern.range.inclusive.legacy"
+            "pattern.expression.range.exclusive",
+            "pattern.expression.range.inclusive",
+            "pattern.expression.range.inclusive.legacy"
           ]
         }
       ],
@@ -15615,17 +15615,17 @@
       ]
     },
     "range_pattern_lower_bounded": {
-      "vocab": "pattern.range.exclusive",
+      "vocab": "pattern.expression.range.exclusive",
       "read": [
         {
-          "vocab": "pattern.range.exclusive",
+          "vocab": "pattern.expression.range.exclusive",
           "toplevel": true,
           "within": [],
           "pins": [],
           "test": []
         },
         {
-          "vocab": "pattern.range",
+          "vocab": "pattern.expression.range",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -15647,10 +15647,10 @@
       ]
     },
     "range_pattern_upper_bounded": {
-      "vocab": "pattern.range",
+      "vocab": "pattern.expression.range",
       "read": [
         {
-          "vocab": "pattern.range.inclusive",
+          "vocab": "pattern.expression.range.inclusive",
           "toplevel": true,
           "within": [],
           "pins": [
@@ -15675,7 +15675,7 @@
           ]
         },
         {
-          "vocab": "pattern.range.exclusive",
+          "vocab": "pattern.expression.range.exclusive",
           "toplevel": true,
           "within": [],
           "pins": [
@@ -15700,7 +15700,7 @@
           ]
         },
         {
-          "vocab": "pattern.range",
+          "vocab": "pattern.expression.range",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -15709,11 +15709,11 @@
       ],
       "covered": [
         {
-          "path": "pattern.range",
+          "path": "pattern.expression.range",
           "cases": 2,
           "refinements": [
-            "pattern.range.exclusive",
-            "pattern.range.inclusive"
+            "pattern.expression.range.exclusive",
+            "pattern.expression.range.inclusive"
           ]
         }
       ],
@@ -16123,10 +16123,10 @@
       ]
     },
     "remaining_field_pattern": {
-      "vocab": "pattern.struct.rest",
+      "vocab": "pattern.element.struct.base",
       "read": [
         {
-          "vocab": "pattern.struct.rest",
+          "vocab": "pattern.element.struct.base",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -17849,10 +17849,10 @@
       ]
     },
     "slice_pattern": {
-      "vocab": "pattern.list",
+      "vocab": "pattern.expression.collection.list",
       "read": [
         {
-          "vocab": "pattern.list",
+          "vocab": "pattern.expression.collection.list",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -21677,10 +21677,10 @@
       }
     },
     "tuple_pattern": {
-      "vocab": "pattern.tuple",
+      "vocab": "pattern.expression.collection.tuple",
       "read": [
         {
-          "vocab": "pattern.tuple",
+          "vocab": "pattern.expression.collection.tuple",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -24862,27 +24862,27 @@
       },
       {
         "depth": 2,
-        "paths": 81,
-        "kinds": 108,
+        "paths": 75,
+        "kinds": 99,
         "refinements": 5
       },
       {
         "depth": 3,
-        "paths": 103,
-        "kinds": 119,
-        "refinements": 61
+        "paths": 105,
+        "kinds": 118,
+        "refinements": 59
       },
       {
         "depth": 4,
-        "paths": 103,
-        "kinds": 68,
-        "refinements": 72
+        "paths": 110,
+        "kinds": 77,
+        "refinements": 73
       },
       {
         "depth": 5,
-        "paths": 49,
-        "kinds": 21,
-        "refinements": 49
+        "paths": 50,
+        "kinds": 22,
+        "refinements": 50
       },
       {
         "depth": 6,

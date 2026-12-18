@@ -2396,7 +2396,7 @@ declare module './declaration.ts' {
 					references.Declaration.Parameter.Receiver<G, K>['reference']
 				>;
 			}
-			type Rest<G extends GrammarMap> = gate.In<G, features.PythonDeclarations, V.Pattern.Rest.Any<G>>;
+			type Spread<G extends GrammarMap> = gate.In<G, features.PythonDeclarations, V.Pattern.Element.Spread.Any<G>>;
 			interface Variadic<
 				G extends GrammarMap,
 				K extends gate.Under<'declaration.parameter.variadic'> = 'declaration.parameter.variadic'
@@ -2415,7 +2415,7 @@ declare module './declaration.ts' {
 				| V.Declaration.Parameter.Protected<G>
 				| V.Declaration.Parameter.Public<G>
 				| V.Declaration.Parameter.Receiver<G>
-				| V.Declaration.Parameter.Rest<G>
+				| V.Declaration.Parameter.Spread<G>
 				| V.Declaration.Parameter.Variadic<G>;
 		}
 		namespace Type {
@@ -3298,7 +3298,7 @@ declare module './declaration.ts' {
 			| V.Declaration.Parameter.Protected<G>
 			| V.Declaration.Parameter.Public<G>
 			| V.Declaration.Parameter.Receiver<G>
-			| V.Declaration.Parameter.Rest<G>
+			| V.Declaration.Parameter.Spread<G>
 			| V.Declaration.Parameter.Variadic<G>
 			| V.Declaration.Type.Class<G>
 			| V.Declaration.Type.Class.Record<G>
@@ -4353,7 +4353,6 @@ declare module './expression.ts' {
 			G extends GrammarMap,
 			K extends gate.Under<'expression.reference'> = 'expression.reference'
 		> extends references.Expression.Reference<G, K> {}
-		type Rest<G extends GrammarMap> = gate.In<G, features.PythonDestructuring, V.Pattern.Rest.Any<G>>;
 		type Return<G extends GrammarMap> = gate.In<G, features.RustExpressions, V.Statement.Return<G>>;
 		interface Sequence<
 			G extends GrammarMap,
@@ -4366,6 +4365,7 @@ declare module './expression.ts' {
 			readonly capacity?: gate.In<G, features.GoExpressions, goExpressions.Expression.Slice<G, K>['capacity']>;
 			readonly object?: gate.In<G, features.GoExpressions, goExpressions.Expression.Slice<G, K>['object']>;
 		}
+		type Spread<G extends GrammarMap> = gate.In<G, features.PythonDestructuring, V.Pattern.Element.Spread.Any<G>>;
 		interface Subscript<G extends GrammarMap, K extends gate.Under<'expression.subscript'> = 'expression.subscript'> {
 			readonly optionalChain?: gate.In<
 				G,
@@ -4559,10 +4559,10 @@ declare module './expression.ts' {
 			| V.Expression.Range.Inclusive<G>
 			| V.Expression.Range.Inclusive.Legacy<G>
 			| V.Expression.Reference<G>
-			| V.Expression.Rest<G>
 			| V.Expression.Return<G>
 			| V.Expression.Sequence<G>
 			| V.Expression.Slice<G>
+			| V.Expression.Spread<G>
 			| V.Expression.Subscript<G>
 			| V.Expression.Switch<G>
 			| V.Expression.Unary<G>
@@ -5071,29 +5071,6 @@ declare module './pattern.ts' {
 	namespace Pattern {
 		interface As<G extends GrammarMap, K extends gate.Under<'pattern.as'> = 'pattern.as'> extends matchExpressions
 			.Pattern.As<G, K> {}
-		interface Assignment<
-			G extends GrammarMap,
-			K extends gate.Under<'pattern.assignment'> = 'pattern.assignment'
-		> extends objectPatterns.Pattern.Assignment<G, K> {}
-		interface Complex<
-			G extends GrammarMap,
-			K extends gate.Under<'pattern.complex'> = 'pattern.complex'
-		> extends complexNumbers.Pattern.Complex<G, K> {}
-		namespace Complex {
-			interface Add<
-				G extends GrammarMap,
-				K extends gate.Under<'pattern.complex.add'> = 'pattern.complex.add'
-			> extends complexNumbers.Pattern.Complex.Add<G, K> {}
-			interface Subtract<
-				G extends GrammarMap,
-				K extends gate.Under<'pattern.complex.subtract'> = 'pattern.complex.subtract'
-			> extends complexNumbers.Pattern.Complex.Subtract<G, K> {}
-			type Any<G extends GrammarMap> = V.Pattern.Complex<G> | V.Pattern.Complex.Add<G> | V.Pattern.Complex.Subtract<G>;
-		}
-		interface Const<
-			G extends GrammarMap,
-			K extends gate.Under<'pattern.const'> = 'pattern.const'
-		> extends compileTimeEvaluation.Pattern.Const<G, K> {}
 		namespace Declaration {
 			interface Variable<
 				G extends GrammarMap,
@@ -5108,81 +5085,185 @@ declare module './pattern.ts' {
 			}
 			type Any<G extends GrammarMap> = V.Pattern.Declaration.Variable<G> | V.Pattern.Declaration.Variable.Constant<G>;
 		}
+		namespace Element {
+			interface Pair<
+				G extends GrammarMap,
+				K extends gate.Under<'pattern.element.pair'> = 'pattern.element.pair'
+			> extends keyValuePairs.Pattern.Element.Pair<G, K> {
+				readonly computed?: gate.In<G, features.ComputedKeys, computedKeys.Pattern.Element.Pair<G, K>['computed']>;
+			}
+			interface Spread<
+				G extends GrammarMap,
+				K extends gate.Under<'pattern.element.spread'> = 'pattern.element.spread'
+			> extends restPatterns.Pattern.Element.Spread<G, K> {}
+			namespace Spread {
+				interface Map<
+					G extends GrammarMap,
+					K extends gate.Under<'pattern.element.spread.map'> = 'pattern.element.spread.map'
+				> extends pythonDestructuring.Pattern.Element.Spread.Map<G, K> {}
+				type Any<G extends GrammarMap> = V.Pattern.Element.Spread<G> | V.Pattern.Element.Spread.Map<G>;
+			}
+			interface Struct<
+				G extends GrammarMap,
+				K extends gate.Under<'pattern.element.struct'> = 'pattern.element.struct'
+			> extends structPatterns.Pattern.Element.Struct<G, K> {}
+			namespace Struct {
+				type Base<G extends GrammarMap> = tupleStructs.Pattern.Element.Struct.Base<G>;
+				interface Field<
+					G extends GrammarMap,
+					K extends gate.Under<'pattern.element.struct.field'> = 'pattern.element.struct.field'
+				> extends structPatterns.Pattern.Element.Struct.Field<G, K> {}
+				type Any<G extends GrammarMap> =
+					| V.Pattern.Element.Struct<G>
+					| V.Pattern.Element.Struct.Base<G>
+					| V.Pattern.Element.Struct.Field<G>;
+			}
+			type Any<G extends GrammarMap> =
+				| V.Pattern.Element.Pair<G>
+				| V.Pattern.Element.Spread<G>
+				| V.Pattern.Element.Spread.Map<G>
+				| V.Pattern.Element.Struct<G>
+				| V.Pattern.Element.Struct.Base<G>
+				| V.Pattern.Element.Struct.Field<G>;
+		}
 		namespace Expression {
+			interface Assignment<
+				G extends GrammarMap,
+				K extends gate.Under<'pattern.expression.assignment'> = 'pattern.expression.assignment'
+			> extends objectPatterns.Pattern.Expression.Assignment<G, K> {}
+			namespace Binary {
+				interface Arithmetic<
+					G extends GrammarMap,
+					K extends gate.Under<'pattern.expression.binary.arithmetic'> = 'pattern.expression.binary.arithmetic'
+				> extends complexNumbers.Pattern.Expression.Binary.Arithmetic<G, K> {}
+				namespace Arithmetic {
+					interface Add<
+						G extends GrammarMap,
+						K extends gate.Under<'pattern.expression.binary.arithmetic.add'> =
+							'pattern.expression.binary.arithmetic.add'
+					> extends complexNumbers.Pattern.Expression.Binary.Arithmetic.Add<G, K> {}
+					interface Subtract<
+						G extends GrammarMap,
+						K extends gate.Under<'pattern.expression.binary.arithmetic.subtract'> =
+							'pattern.expression.binary.arithmetic.subtract'
+					> extends complexNumbers.Pattern.Expression.Binary.Arithmetic.Subtract<G, K> {}
+					type Any<G extends GrammarMap> =
+						| V.Pattern.Expression.Binary.Arithmetic<G>
+						| V.Pattern.Expression.Binary.Arithmetic.Add<G>
+						| V.Pattern.Expression.Binary.Arithmetic.Subtract<G>;
+				}
+				type Any<G extends GrammarMap> =
+					| V.Pattern.Expression.Binary.Arithmetic<G>
+					| V.Pattern.Expression.Binary.Arithmetic.Add<G>
+					| V.Pattern.Expression.Binary.Arithmetic.Subtract<G>;
+			}
 			namespace Call {
 				interface Construct<
 					G extends GrammarMap,
 					K extends gate.Under<'pattern.expression.call.construct'> = 'pattern.expression.call.construct'
 				> extends structPatterns.Pattern.Expression.Call.Construct<G, K> {}
-				type Any<G extends GrammarMap> = V.Pattern.Expression.Call.Construct<G>;
+				interface Macro<
+					G extends GrammarMap,
+					K extends gate.Under<'pattern.expression.call.macro'> = 'pattern.expression.call.macro'
+				> extends syntacticMetaprogramming.Pattern.Expression.Call.Macro<G, K> {}
+				type Any<G extends GrammarMap> = V.Pattern.Expression.Call.Construct<G> | V.Pattern.Expression.Call.Macro<G>;
 			}
-			type Any<G extends GrammarMap> = V.Pattern.Expression.Call.Construct<G>;
+			namespace Collection {
+				interface List<
+					G extends GrammarMap,
+					K extends gate.Under<'pattern.expression.collection.list'> = 'pattern.expression.collection.list'
+				> extends destructuring.Pattern.Expression.Collection.List<G, K> {}
+				interface Map<
+					G extends GrammarMap,
+					K extends gate.Under<'pattern.expression.collection.map'> = 'pattern.expression.collection.map'
+				> extends mappingPatterns.Pattern.Expression.Collection.Map<G, K> {}
+				interface Object<
+					G extends GrammarMap,
+					K extends gate.Under<'pattern.expression.collection.object'> = 'pattern.expression.collection.object'
+				> extends objectPatterns.Pattern.Expression.Collection.Object<G, K> {}
+				interface Tuple<
+					G extends GrammarMap,
+					K extends gate.Under<'pattern.expression.collection.tuple'> = 'pattern.expression.collection.tuple'
+				> extends tuplePatterns.Pattern.Expression.Collection.Tuple<G, K> {}
+				namespace Tuple {
+					interface Bare<
+						G extends GrammarMap,
+						K extends gate.Under<'pattern.expression.collection.tuple.bare'> =
+							'pattern.expression.collection.tuple.bare'
+					> extends pythonDestructuring.Pattern.Expression.Collection.Tuple.Bare<G, K> {}
+					type Any<G extends GrammarMap> =
+						| V.Pattern.Expression.Collection.Tuple<G>
+						| V.Pattern.Expression.Collection.Tuple.Bare<G>;
+				}
+				type Any<G extends GrammarMap> =
+					| V.Pattern.Expression.Collection.List<G>
+					| V.Pattern.Expression.Collection.Map<G>
+					| V.Pattern.Expression.Collection.Object<G>
+					| V.Pattern.Expression.Collection.Tuple<G>
+					| V.Pattern.Expression.Collection.Tuple.Bare<G>;
+			}
+			interface Instantiation<
+				G extends GrammarMap,
+				K extends gate.Under<'pattern.expression.instantiation'> = 'pattern.expression.instantiation'
+			> extends genericItems.Pattern.Expression.Instantiation<G, K> {}
+			interface Parenthesized<
+				G extends GrammarMap,
+				K extends gate.Under<'pattern.expression.parenthesized'> = 'pattern.expression.parenthesized'
+			> extends tuplePatterns.Pattern.Expression.Parenthesized<G, K> {}
+			interface Range<
+				G extends GrammarMap,
+				K extends gate.Under<'pattern.expression.range'> = 'pattern.expression.range'
+			> extends rangeExpressions.Pattern.Expression.Range<G, K> {}
+			namespace Range {
+				interface Exclusive<
+					G extends GrammarMap,
+					K extends gate.Under<'pattern.expression.range.exclusive'> = 'pattern.expression.range.exclusive'
+				> extends rangeExpressions.Pattern.Expression.Range.Exclusive<G, K> {}
+				interface Inclusive<
+					G extends GrammarMap,
+					K extends gate.Under<'pattern.expression.range.inclusive'> = 'pattern.expression.range.inclusive'
+				> extends rangeExpressions.Pattern.Expression.Range.Inclusive<G, K> {}
+				namespace Inclusive {
+					interface Legacy<
+						G extends GrammarMap,
+						K extends gate.Under<'pattern.expression.range.inclusive.legacy'> =
+							'pattern.expression.range.inclusive.legacy'
+					> extends rangeExpressions.Pattern.Expression.Range.Inclusive.Legacy<G, K> {}
+					type Any<G extends GrammarMap> =
+						| V.Pattern.Expression.Range.Inclusive<G>
+						| V.Pattern.Expression.Range.Inclusive.Legacy<G>;
+				}
+				type Any<G extends GrammarMap> =
+					| V.Pattern.Expression.Range<G>
+					| V.Pattern.Expression.Range.Exclusive<G>
+					| V.Pattern.Expression.Range.Inclusive<G>
+					| V.Pattern.Expression.Range.Inclusive.Legacy<G>;
+			}
+			type Any<G extends GrammarMap> =
+				| V.Pattern.Expression.Assignment<G>
+				| V.Pattern.Expression.Binary.Arithmetic<G>
+				| V.Pattern.Expression.Binary.Arithmetic.Add<G>
+				| V.Pattern.Expression.Binary.Arithmetic.Subtract<G>
+				| V.Pattern.Expression.Call.Construct<G>
+				| V.Pattern.Expression.Call.Macro<G>
+				| V.Pattern.Expression.Collection.List<G>
+				| V.Pattern.Expression.Collection.Map<G>
+				| V.Pattern.Expression.Collection.Object<G>
+				| V.Pattern.Expression.Collection.Tuple<G>
+				| V.Pattern.Expression.Collection.Tuple.Bare<G>
+				| V.Pattern.Expression.Instantiation<G>
+				| V.Pattern.Expression.Parenthesized<G>
+				| V.Pattern.Expression.Range<G>
+				| V.Pattern.Expression.Range.Exclusive<G>
+				| V.Pattern.Expression.Range.Inclusive<G>
+				| V.Pattern.Expression.Range.Inclusive.Legacy<G>;
 		}
-		interface Generic<
-			G extends GrammarMap,
-			K extends gate.Under<'pattern.generic'> = 'pattern.generic'
-		> extends genericItems.Pattern.Generic<G, K> {}
-		interface List<G extends GrammarMap, K extends gate.Under<'pattern.list'> = 'pattern.list'> extends destructuring
-			.Pattern.List<G, K> {}
-		interface Macro<
-			G extends GrammarMap,
-			K extends gate.Under<'pattern.macro'> = 'pattern.macro'
-		> extends syntacticMetaprogramming.Pattern.Macro<G, K> {}
-		interface Map<G extends GrammarMap, K extends gate.Under<'pattern.map'> = 'pattern.map'> extends mappingPatterns
-			.Pattern.Map<G, K> {}
 		interface Mutable<
 			G extends GrammarMap,
 			K extends gate.Under<'pattern.mutable'> = 'pattern.mutable'
 		> extends rustDeclarations.Pattern.Mutable<G, K> {}
-		interface Object<
-			G extends GrammarMap,
-			K extends gate.Under<'pattern.object'> = 'pattern.object'
-		> extends objectPatterns.Pattern.Object<G, K> {}
-		namespace Object {
-			interface Assignment<
-				G extends GrammarMap,
-				K extends gate.Under<'pattern.object.assignment'> = 'pattern.object.assignment'
-			> extends objectPatterns.Pattern.Object.Assignment<G, K> {}
-			interface Pair<
-				G extends GrammarMap,
-				K extends gate.Under<'pattern.object.pair'> = 'pattern.object.pair'
-			> extends keyValuePairs.Pattern.Object.Pair<G, K> {
-				readonly computed?: gate.In<G, features.ComputedKeys, computedKeys.Pattern.Object.Pair<G, K>['computed']>;
-			}
-			type Any<G extends GrammarMap> = V.Pattern.Object<G> | V.Pattern.Object.Assignment<G> | V.Pattern.Object.Pair<G>;
-		}
 		interface Or<G extends GrammarMap, K extends gate.Under<'pattern.or'> = 'pattern.or'> extends matchExpressions
 			.Pattern.Or<G, K> {}
-		interface Parenthesized<
-			G extends GrammarMap,
-			K extends gate.Under<'pattern.parenthesized'> = 'pattern.parenthesized'
-		> extends tuplePatterns.Pattern.Parenthesized<G, K> {}
-		interface Range<
-			G extends GrammarMap,
-			K extends gate.Under<'pattern.range'> = 'pattern.range'
-		> extends rangeExpressions.Pattern.Range<G, K> {}
-		namespace Range {
-			interface Exclusive<
-				G extends GrammarMap,
-				K extends gate.Under<'pattern.range.exclusive'> = 'pattern.range.exclusive'
-			> extends rangeExpressions.Pattern.Range.Exclusive<G, K> {}
-			interface Inclusive<
-				G extends GrammarMap,
-				K extends gate.Under<'pattern.range.inclusive'> = 'pattern.range.inclusive'
-			> extends rangeExpressions.Pattern.Range.Inclusive<G, K> {}
-			namespace Inclusive {
-				interface Legacy<
-					G extends GrammarMap,
-					K extends gate.Under<'pattern.range.inclusive.legacy'> = 'pattern.range.inclusive.legacy'
-				> extends rangeExpressions.Pattern.Range.Inclusive.Legacy<G, K> {}
-				type Any<G extends GrammarMap> = V.Pattern.Range.Inclusive<G> | V.Pattern.Range.Inclusive.Legacy<G>;
-			}
-			type Any<G extends GrammarMap> =
-				| V.Pattern.Range<G>
-				| V.Pattern.Range.Exclusive<G>
-				| V.Pattern.Range.Inclusive<G>
-				| V.Pattern.Range.Inclusive.Legacy<G>;
-		}
 		interface Reference<
 			G extends GrammarMap,
 			K extends gate.Under<'pattern.reference'> = 'pattern.reference'
@@ -5194,73 +5275,52 @@ declare module './pattern.ts' {
 			> extends references.Pattern.Reference.Value<G, K> {}
 			type Any<G extends GrammarMap> = V.Pattern.Reference<G> | V.Pattern.Reference.Value<G>;
 		}
-		interface Rest<G extends GrammarMap, K extends gate.Under<'pattern.rest'> = 'pattern.rest'> extends restPatterns
-			.Pattern.Rest<G, K> {}
-		namespace Rest {
-			interface Map<
-				G extends GrammarMap,
-				K extends gate.Under<'pattern.rest.map'> = 'pattern.rest.map'
-			> extends pythonDestructuring.Pattern.Rest.Map<G, K> {}
-			type Any<G extends GrammarMap> = V.Pattern.Rest<G> | V.Pattern.Rest.Map<G>;
-		}
-		interface Struct<
-			G extends GrammarMap,
-			K extends gate.Under<'pattern.struct'> = 'pattern.struct'
-		> extends structPatterns.Pattern.Struct<G, K> {}
-		namespace Struct {
-			interface Field<
-				G extends GrammarMap,
-				K extends gate.Under<'pattern.struct.field'> = 'pattern.struct.field'
-			> extends structPatterns.Pattern.Struct.Field<G, K> {}
-			type Rest<G extends GrammarMap> = tupleStructs.Pattern.Struct.Rest<G>;
-			type Any<G extends GrammarMap> = V.Pattern.Struct<G> | V.Pattern.Struct.Field<G> | V.Pattern.Struct.Rest<G>;
-		}
-		interface Tuple<G extends GrammarMap, K extends gate.Under<'pattern.tuple'> = 'pattern.tuple'> extends tuplePatterns
-			.Pattern.Tuple<G, K> {}
-		namespace Tuple {
-			interface Bare<
-				G extends GrammarMap,
-				K extends gate.Under<'pattern.tuple.bare'> = 'pattern.tuple.bare'
-			> extends pythonDestructuring.Pattern.Tuple.Bare<G, K> {}
-			type Any<G extends GrammarMap> = V.Pattern.Tuple<G> | V.Pattern.Tuple.Bare<G>;
+		namespace Statement {
+			namespace Block {
+				interface Const<
+					G extends GrammarMap,
+					K extends gate.Under<'pattern.statement.block.const'> = 'pattern.statement.block.const'
+				> extends compileTimeEvaluation.Pattern.Statement.Block.Const<G, K> {}
+				type Any<G extends GrammarMap> = V.Pattern.Statement.Block.Const<G>;
+			}
+			type Any<G extends GrammarMap> = V.Pattern.Statement.Block.Const<G>;
 		}
 		type Wildcard<G extends GrammarMap> = wildcardPatterns.Pattern.Wildcard<G>;
 		type Any<G extends GrammarMap> =
 			| V.Pattern<G>
 			| V.Pattern.As<G>
-			| V.Pattern.Assignment<G>
-			| V.Pattern.Complex<G>
-			| V.Pattern.Complex.Add<G>
-			| V.Pattern.Complex.Subtract<G>
-			| V.Pattern.Const<G>
 			| V.Pattern.Declaration.Variable<G>
 			| V.Pattern.Declaration.Variable.Constant<G>
+			| V.Pattern.Element.Pair<G>
+			| V.Pattern.Element.Spread<G>
+			| V.Pattern.Element.Spread.Map<G>
+			| V.Pattern.Element.Struct<G>
+			| V.Pattern.Element.Struct.Base<G>
+			| V.Pattern.Element.Struct.Field<G>
+			| V.Pattern.Expression.Assignment<G>
+			| V.Pattern.Expression.Binary.Arithmetic<G>
+			| V.Pattern.Expression.Binary.Arithmetic.Add<G>
+			| V.Pattern.Expression.Binary.Arithmetic.Subtract<G>
 			| V.Pattern.Expression.Call.Construct<G>
-			| V.Pattern.Generic<G>
+			| V.Pattern.Expression.Call.Macro<G>
+			| V.Pattern.Expression.Collection.List<G>
+			| V.Pattern.Expression.Collection.Map<G>
+			| V.Pattern.Expression.Collection.Object<G>
+			| V.Pattern.Expression.Collection.Tuple<G>
+			| V.Pattern.Expression.Collection.Tuple.Bare<G>
+			| V.Pattern.Expression.Instantiation<G>
+			| V.Pattern.Expression.Parenthesized<G>
+			| V.Pattern.Expression.Range<G>
+			| V.Pattern.Expression.Range.Exclusive<G>
+			| V.Pattern.Expression.Range.Inclusive<G>
+			| V.Pattern.Expression.Range.Inclusive.Legacy<G>
 			| V.Pattern.Identifier<G>
-			| V.Pattern.List<G>
 			| V.Pattern.Literal<G>
-			| V.Pattern.Macro<G>
-			| V.Pattern.Map<G>
 			| V.Pattern.Mutable<G>
-			| V.Pattern.Object<G>
-			| V.Pattern.Object.Assignment<G>
-			| V.Pattern.Object.Pair<G>
 			| V.Pattern.Or<G>
-			| V.Pattern.Parenthesized<G>
-			| V.Pattern.Range<G>
-			| V.Pattern.Range.Exclusive<G>
-			| V.Pattern.Range.Inclusive<G>
-			| V.Pattern.Range.Inclusive.Legacy<G>
 			| V.Pattern.Reference<G>
 			| V.Pattern.Reference.Value<G>
-			| V.Pattern.Rest<G>
-			| V.Pattern.Rest.Map<G>
-			| V.Pattern.Struct<G>
-			| V.Pattern.Struct.Field<G>
-			| V.Pattern.Struct.Rest<G>
-			| V.Pattern.Tuple<G>
-			| V.Pattern.Tuple.Bare<G>
+			| V.Pattern.Statement.Block.Const<G>
 			| V.Pattern.Wildcard<G>;
 	}
 }
@@ -7598,11 +7658,6 @@ declare module './map.ts' {
 		>;
 		readonly pattern: V.Pattern<G>;
 		readonly 'pattern.as': gate.In<G, features.MatchExpressions, V.Pattern.As<G>>;
-		readonly 'pattern.assignment': gate.In<G, features.ObjectPatterns, V.Pattern.Assignment<G>>;
-		readonly 'pattern.complex': gate.In<G, features.ComplexNumbers, V.Pattern.Complex<G>>;
-		readonly 'pattern.complex.add': gate.In<G, features.ComplexNumbers, V.Pattern.Complex.Add<G>>;
-		readonly 'pattern.complex.subtract': gate.In<G, features.ComplexNumbers, V.Pattern.Complex.Subtract<G>>;
-		readonly 'pattern.const': gate.In<G, features.CompileTimeEvaluation, V.Pattern.Const<G>>;
 		readonly 'pattern.declaration.variable': gate.In<
 			G,
 			features.DeclarationPatterns,
@@ -7613,38 +7668,98 @@ declare module './map.ts' {
 			features.JavaPatterns,
 			V.Pattern.Declaration.Variable.Constant<G>
 		>;
+		readonly 'pattern.element.pair': gate.In<G, features.KeyValuePairs, V.Pattern.Element.Pair<G>>;
+		readonly 'pattern.element.spread': gate.In<G, features.RestPatterns, V.Pattern.Element.Spread<G>>;
+		readonly 'pattern.element.spread.map': gate.In<G, features.PythonDestructuring, V.Pattern.Element.Spread.Map<G>>;
+		readonly 'pattern.element.struct': gate.In<G, features.StructPatterns, V.Pattern.Element.Struct<G>>;
+		readonly 'pattern.element.struct.base': gate.In<G, features.TupleStructs, V.Pattern.Element.Struct.Base<G>>;
+		readonly 'pattern.element.struct.field': gate.In<G, features.StructPatterns, V.Pattern.Element.Struct.Field<G>>;
+		readonly 'pattern.expression.assignment': gate.In<G, features.ObjectPatterns, V.Pattern.Expression.Assignment<G>>;
+		readonly 'pattern.expression.binary.arithmetic': gate.In<
+			G,
+			features.ComplexNumbers,
+			V.Pattern.Expression.Binary.Arithmetic<G>
+		>;
+		readonly 'pattern.expression.binary.arithmetic.add': gate.In<
+			G,
+			features.ComplexNumbers,
+			V.Pattern.Expression.Binary.Arithmetic.Add<G>
+		>;
+		readonly 'pattern.expression.binary.arithmetic.subtract': gate.In<
+			G,
+			features.ComplexNumbers,
+			V.Pattern.Expression.Binary.Arithmetic.Subtract<G>
+		>;
 		readonly 'pattern.expression.call.construct': gate.In<
 			G,
 			features.StructPatterns,
 			V.Pattern.Expression.Call.Construct<G>
 		>;
-		readonly 'pattern.generic': gate.In<G, features.GenericItems, V.Pattern.Generic<G>>;
-		readonly 'pattern.list': gate.In<G, features.Destructuring, V.Pattern.List<G>>;
-		readonly 'pattern.macro': gate.In<G, features.SyntacticMetaprogramming, V.Pattern.Macro<G>>;
-		readonly 'pattern.map': gate.In<G, features.MappingPatterns, V.Pattern.Map<G>>;
-		readonly 'pattern.mutable': gate.In<G, features.RustDeclarations, V.Pattern.Mutable<G>>;
-		readonly 'pattern.object': gate.In<G, features.ObjectPatterns, V.Pattern.Object<G>>;
-		readonly 'pattern.object.assignment': gate.In<G, features.ObjectPatterns, V.Pattern.Object.Assignment<G>>;
-		readonly 'pattern.object.pair': gate.In<G, features.KeyValuePairs, V.Pattern.Object.Pair<G>>;
-		readonly 'pattern.or': gate.In<G, features.MatchExpressions, V.Pattern.Or<G>>;
-		readonly 'pattern.parenthesized': gate.In<G, features.TuplePatterns, V.Pattern.Parenthesized<G>>;
-		readonly 'pattern.range': gate.In<G, features.RangeExpressions, V.Pattern.Range<G>>;
-		readonly 'pattern.range.exclusive': gate.In<G, features.RangeExpressions, V.Pattern.Range.Exclusive<G>>;
-		readonly 'pattern.range.inclusive': gate.In<G, features.RangeExpressions, V.Pattern.Range.Inclusive<G>>;
-		readonly 'pattern.range.inclusive.legacy': gate.In<
+		readonly 'pattern.expression.call.macro': gate.In<
+			G,
+			features.SyntacticMetaprogramming,
+			V.Pattern.Expression.Call.Macro<G>
+		>;
+		readonly 'pattern.expression.collection.list': gate.In<
+			G,
+			features.Destructuring,
+			V.Pattern.Expression.Collection.List<G>
+		>;
+		readonly 'pattern.expression.collection.map': gate.In<
+			G,
+			features.MappingPatterns,
+			V.Pattern.Expression.Collection.Map<G>
+		>;
+		readonly 'pattern.expression.collection.object': gate.In<
+			G,
+			features.ObjectPatterns,
+			V.Pattern.Expression.Collection.Object<G>
+		>;
+		readonly 'pattern.expression.collection.tuple': gate.In<
+			G,
+			features.TuplePatterns,
+			V.Pattern.Expression.Collection.Tuple<G>
+		>;
+		readonly 'pattern.expression.collection.tuple.bare': gate.In<
+			G,
+			features.PythonDestructuring,
+			V.Pattern.Expression.Collection.Tuple.Bare<G>
+		>;
+		readonly 'pattern.expression.instantiation': gate.In<
+			G,
+			features.GenericItems,
+			V.Pattern.Expression.Instantiation<G>
+		>;
+		readonly 'pattern.expression.parenthesized': gate.In<
+			G,
+			features.TuplePatterns,
+			V.Pattern.Expression.Parenthesized<G>
+		>;
+		readonly 'pattern.expression.range': gate.In<G, features.RangeExpressions, V.Pattern.Expression.Range<G>>;
+		readonly 'pattern.expression.range.exclusive': gate.In<
 			G,
 			features.RangeExpressions,
-			V.Pattern.Range.Inclusive.Legacy<G>
+			V.Pattern.Expression.Range.Exclusive<G>
 		>;
+		readonly 'pattern.expression.range.inclusive': gate.In<
+			G,
+			features.RangeExpressions,
+			V.Pattern.Expression.Range.Inclusive<G>
+		>;
+		readonly 'pattern.expression.range.inclusive.legacy': gate.In<
+			G,
+			features.RangeExpressions,
+			V.Pattern.Expression.Range.Inclusive.Legacy<G>
+		>;
+		readonly 'pattern.mutable': gate.In<G, features.RustDeclarations, V.Pattern.Mutable<G>>;
+		readonly 'pattern.or': gate.In<G, features.MatchExpressions, V.Pattern.Or<G>>;
 		readonly 'pattern.reference': gate.In<G, features.References, V.Pattern.Reference<G>>;
 		readonly 'pattern.reference.value': gate.In<G, features.References, V.Pattern.Reference.Value<G>>;
-		readonly 'pattern.rest': gate.In<G, features.RestPatterns, V.Pattern.Rest<G>>;
-		readonly 'pattern.rest.map': gate.In<G, features.PythonDestructuring, V.Pattern.Rest.Map<G>>;
-		readonly 'pattern.struct': gate.In<G, features.StructPatterns, V.Pattern.Struct<G>>;
-		readonly 'pattern.struct.field': gate.In<G, features.StructPatterns, V.Pattern.Struct.Field<G>>;
-		readonly 'pattern.struct.rest': gate.In<G, features.TupleStructs, V.Pattern.Struct.Rest<G>>;
-		readonly 'pattern.tuple': gate.In<G, features.TuplePatterns, V.Pattern.Tuple<G>>;
-		readonly 'pattern.tuple.bare': gate.In<G, features.PythonDestructuring, V.Pattern.Tuple.Bare<G>>;
+		readonly 'pattern.statement.block.const': gate.In<
+			G,
+			features.CompileTimeEvaluation,
+			V.Pattern.Statement.Block.Const<G>
+		>;
 		readonly 'pattern.wildcard': gate.In<G, features.WildcardPatterns, V.Pattern.Wildcard<G>>;
 		readonly statement: V.Statement<G>;
 		readonly 'statement.assert': gate.In<G, features.Assertions, V.Statement.Assert<G>>;
@@ -9056,13 +9171,13 @@ declare module './utils.ts' {
 		readonly 'expression.update.decrement': { readonly prefix: object };
 		readonly 'expression.update.increment': { readonly prefix: object };
 		readonly 'literal.character': { readonly byte: object };
-		readonly 'pattern.complex': { readonly negative: object };
-		readonly 'pattern.complex.add': { readonly negative: object };
-		readonly 'pattern.complex.subtract': { readonly negative: object };
-		readonly 'pattern.object.pair': { readonly computed: features.ComputedKeys };
+		readonly 'pattern.element.pair': { readonly computed: features.ComputedKeys };
+		readonly 'pattern.element.struct.field': { readonly byReference: object; readonly mutable: object };
+		readonly 'pattern.expression.binary.arithmetic': { readonly negative: object };
+		readonly 'pattern.expression.binary.arithmetic.add': { readonly negative: object };
+		readonly 'pattern.expression.binary.arithmetic.subtract': { readonly negative: object };
+		readonly 'pattern.expression.collection.tuple.bare': { readonly trailingComma: object };
 		readonly 'pattern.reference.value': { readonly exclusive: object };
-		readonly 'pattern.struct.field': { readonly byReference: object; readonly mutable: object };
-		readonly 'pattern.tuple.bare': { readonly trailingComma: object };
 		readonly 'statement.block.async': { readonly move: object };
 		readonly 'statement.block.generator': { readonly move: object };
 		readonly 'statement.export': { readonly typeOnly: features.TypeOnlyImports };

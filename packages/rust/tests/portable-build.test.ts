@@ -89,15 +89,15 @@ describe('the portable build through the strict table', () => {
 	});
 
 	it("merges a range form's slots into its holder's through the form's mount, and builds a range without a start through the prefix form", () => {
-		expect(render(runtime.build({ $path: 'pattern.range.inclusive', start: 'a', end: 'b' }))).toBe('a..=b');
-		expect(render(runtime.build({ $path: 'pattern.range.exclusive', start: 'a', end: 'b' }))).toBe('a..b');
-		expect(render(runtime.build({ $path: 'pattern.range.exclusive', start: 'a' }))).toBe('a..');
-		expect(render(runtime.build({ $path: 'pattern.range.inclusive', end: 'b' }))).toBe('..=b');
+		expect(render(runtime.build({ $path: 'pattern.expression.range.inclusive', start: 'a', end: 'b' }))).toBe('a..=b');
+		expect(render(runtime.build({ $path: 'pattern.expression.range.exclusive', start: 'a', end: 'b' }))).toBe('a..b');
+		expect(render(runtime.build({ $path: 'pattern.expression.range.exclusive', start: 'a' }))).toBe('a..');
+		expect(render(runtime.build({ $path: 'pattern.expression.range.inclusive', end: 'b' }))).toBe('..=b');
 	});
 
 	it('builds a bare range with no operator to choose, and refuses one whose operator only a refinement presets', () => {
-		expect(render(runtime.build({ $path: 'pattern.range', start: 'a' }))).toBe('a..');
-		expect(() => runtime.build({ $path: 'pattern.range', start: 'a', end: 'b' })).toThrow(/pattern\.range: range_pattern_lower_bounded has no slot/);
+		expect(render(runtime.build({ $path: 'pattern.expression.range', start: 'a' }))).toBe('a..');
+		expect(() => runtime.build({ $path: 'pattern.expression.range', start: 'a', end: 'b' })).toThrow(/pattern\.expression\.range: range_pattern_lower_bounded has no slot/);
 	});
 
 	it("builds a function type's trait form through the mount that seats the form's input at its holder's key", () => {

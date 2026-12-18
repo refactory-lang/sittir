@@ -3391,10 +3391,10 @@
 			"field": "list_splat_after"
 		}
 	],
-	"map_rest_pattern": [
+	"map_spread_pattern": [
 		{
 			"kind": "seam",
-			"field": "map_rest_pattern_before"
+			"field": "map_spread_pattern_before"
 		},
 		{
 			"kind": "text",
@@ -3410,7 +3410,7 @@
 		},
 		{
 			"kind": "seam",
-			"field": "map_rest_pattern_after"
+			"field": "map_spread_pattern_after"
 		}
 	],
 	"match_block": [
@@ -4075,32 +4075,6 @@
 			"field": "relative_import_after"
 		}
 	],
-	"rest_pattern": [
-		{
-			"kind": "seam",
-			"field": "rest_pattern_before"
-		},
-		{
-			"kind": "text",
-			"text": "*"
-		},
-		{
-			"kind": "seam",
-			"field": "star_after"
-		},
-		{
-			"kind": "slot",
-			"name": "pattern",
-			"join": {
-				"previous": true,
-				"next": false
-			}
-		},
-		{
-			"kind": "seam",
-			"field": "rest_pattern_after"
-		}
-	],
 	"return_statement": [
 		{
 			"kind": "seam",
@@ -4349,6 +4323,32 @@
 		{
 			"kind": "seam",
 			"field": "splat_type_after"
+		}
+	],
+	"spread_pattern": [
+		{
+			"kind": "seam",
+			"field": "spread_pattern_before"
+		},
+		{
+			"kind": "text",
+			"text": "*"
+		},
+		{
+			"kind": "seam",
+			"field": "star_after"
+		},
+		{
+			"kind": "slot",
+			"name": "pattern",
+			"join": {
+				"previous": true,
+				"next": false
+			}
+		},
+		{
+			"kind": "seam",
+			"field": "spread_pattern_after"
 		}
 	],
 	"string": [

@@ -1588,8 +1588,8 @@ describe("keptKinds over a supertype the slot holds", () => {
 	});
 
 	it('routes no grammar slot whose values, beside the kinds a slot\'s path leads through, a child test of a refinement tells', async () => {
-		const rows = ['(rng) @pattern.range', '(rng (rng_right "..=")) @pattern.range.inclusive', '(rng (rng_right right: (_) @right))'];
-		const told = resolveRoutes(await grammar([...rows, '(rng (_dots)) @pattern.range.exclusive'].join('\n')));
+		const rows = ['(rng) @pattern.expression.range', '(rng (rng_right "..=")) @pattern.expression.range.inclusive', '(rng (rng_right right: (_) @right))'];
+		const told = resolveRoutes(await grammar([...rows, '(rng (_dots)) @pattern.expression.range.exclusive'].join('\n')));
 		expect(told.slots.get('rng')?.map((r) => r.name)).toEqual(['left', 'right']);
 		const untold = resolveRoutes(await grammar(rows.join('\n')));
 		expect(untold.slots.get('rng')?.map((r) => r.name)).toEqual(['left', 'content', 'right']);
@@ -2288,7 +2288,7 @@ describe('a list\'s trailing separator', () => {
 	});
 
 	it('reads one item of a kind the list writes alone without its separator as the modifier, beside two items or more', async () => {
-		expect((await slotsOf('(lone_items "," @trailingComma .) @pattern.tuple', 'lone_items')).find((m) => m.name === 'trailingComma')).toEqual({
+		expect((await slotsOf('(lone_items "," @trailingComma .) @pattern.expression.collection.tuple', 'lone_items')).find((m) => m.name === 'trailingComma')).toEqual({
 			route: 'delimiter',
 			name: 'trailingComma',
 			delimiter: 2,

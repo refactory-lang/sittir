@@ -274,10 +274,10 @@ export function unchecked(any: Text<Core, 'type.primitive.unchecked'>): Type.Pri
 
 // A hole in a list literal or list pattern is null, and only a context composing elisions admits one.
 type Elided = Contract<Elisions>;
-export function elided(x: Expression.Any<Elided>, p: Pattern.Any<Elided>): readonly [Expression.Collection.List<Elided>, Pattern.List<Elided>] {
+export function elided(x: Expression.Any<Elided>, p: Pattern.Any<Elided>): readonly [Expression.Collection.List<Elided>, Pattern.Expression.Collection.List<Elided>] {
 	return [
 		{ $path: 'expression.collection.list', elements: [x, null, x] },
-		{ $path: 'pattern.list', elements: [p, null, p] }
+		{ $path: 'pattern.expression.collection.list', elements: [p, null, p] }
 	];
 }
 export function unelided(x: Expression.Any<Bare>): Expression.Collection.List<Bare> {

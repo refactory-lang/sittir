@@ -7982,7 +7982,7 @@ function withTypedParameter(node: object, setter: string, args: readonly unknown
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'name':
-			return applySetter(args, (value: Admit<T.Identifier | T.ListSplatPattern | T.MapRestPattern>) =>
+			return applySetter(args, (value: Admit<T.Identifier | T.ListSplatPattern | T.MapSpreadPattern>) =>
 				rebuilt(node, handle, () => buildTypedParameter$set(node, 'name', { name: value }))
 			);
 		case 'type':
@@ -11635,7 +11635,7 @@ function _buildListPatternCasePatterns(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.ListPatternCasePatterns.Bound {
 	currentHandle()?.admit?.(TSKindId.ListPatternCasePatterns, elements);
-	const _item = rejectBareText(elements, 'ListPatternCasePatterns.items', 'a built CasePattern / RestPattern');
+	const _item = rejectBareText(elements, 'ListPatternCasePatterns.items', 'a built CasePattern / SpreadPattern');
 	const _delimiter = options.delimiter;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'list_pattern_case_patterns', { items: _item });
@@ -11656,7 +11656,7 @@ function _buildListPatternCasePatterns$patch(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.ListPatternCasePatterns.Bound {
 	currentHandle()?.admit?.(TSKindId.ListPatternCasePatterns, elements);
-	const _item = rejectBareText(elements, 'ListPatternCasePatterns.items', 'a built CasePattern / RestPattern');
+	const _item = rejectBareText(elements, 'ListPatternCasePatterns.items', 'a built CasePattern / SpreadPattern');
 	const _delimiter = options.delimiter;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'list_pattern_case_patterns', { items: _item });
@@ -11699,7 +11699,7 @@ function _buildListPatternCasePatterns$set(
 	switch (slot) {
 		case 'items': {
 			const elements = input;
-			const _item = rejectBareText(elements, 'ListPatternCasePatterns.items', 'a built CasePattern / RestPattern');
+			const _item = rejectBareText(elements, 'ListPatternCasePatterns.items', 'a built CasePattern / SpreadPattern');
 			return setSlot(
 				source,
 				TSKindId.ListPatternCasePatterns as const,
@@ -11774,7 +11774,7 @@ function _buildDictPatternElements(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.DictPatternElements.Bound {
 	currentHandle()?.admit?.(TSKindId.DictPatternElements, elements);
-	const _item = rejectBareText(elements, 'DictPatternElements.items', 'a built KeyValuePattern / MapRestPattern');
+	const _item = rejectBareText(elements, 'DictPatternElements.items', 'a built KeyValuePattern / MapSpreadPattern');
 	const _delimiter = options.delimiter;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'dict_pattern_elements', { items: _item });
@@ -11795,7 +11795,7 @@ function _buildDictPatternElements$patch(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.DictPatternElements.Bound {
 	currentHandle()?.admit?.(TSKindId.DictPatternElements, elements);
-	const _item = rejectBareText(elements, 'DictPatternElements.items', 'a built KeyValuePattern / MapRestPattern');
+	const _item = rejectBareText(elements, 'DictPatternElements.items', 'a built KeyValuePattern / MapSpreadPattern');
 	const _delimiter = options.delimiter;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'dict_pattern_elements', { items: _item });
@@ -11838,7 +11838,7 @@ function _buildDictPatternElements$set(
 	switch (slot) {
 		case 'items': {
 			const elements = input;
-			const _item = rejectBareText(elements, 'DictPatternElements.items', 'a built KeyValuePattern / MapRestPattern');
+			const _item = rejectBareText(elements, 'DictPatternElements.items', 'a built KeyValuePattern / MapSpreadPattern');
 			return setSlot(
 				source,
 				TSKindId.DictPatternElements as const,
@@ -19118,7 +19118,7 @@ function _buildBareTuplePattern(
 	const _elements = rejectBareText(
 		elements,
 		'BareTuplePattern.elements',
-		'a built Pattern / CasePattern / RestPattern'
+		'a built Pattern / CasePattern / SpreadPattern'
 	);
 	const _delimiter = options.delimiter;
 	if (elements.length === 1 && _delimiter === Delimiter.None)
@@ -19147,7 +19147,7 @@ function _buildBareTuplePattern$patch(
 	const _elements = rejectBareText(
 		elements,
 		'BareTuplePattern.elements',
-		'a built Pattern / CasePattern / RestPattern'
+		'a built Pattern / CasePattern / SpreadPattern'
 	);
 	const _delimiter = options.delimiter;
 	if (elements.length === 1 && _delimiter === Delimiter.None)
@@ -19198,105 +19198,107 @@ function withBareTuplePattern(node: object, setter: string, args: readonly unkno
 	throw new Error(`bare_tuple_pattern has no $with.${setter}`);
 }
 
-export function buildRestPattern<V extends Admit<T.Identifier | T.Subscript | T.Attribute | TSKindId.Underscore>>(
-	value: V & RefuseUndeclared<V, RefusedWordsAt<T.RestPattern, 'pattern'>>
+export function buildSpreadPattern<V extends Admit<T.Identifier | T.Subscript | T.Attribute | TSKindId.Underscore>>(
+	value: V & RefuseUndeclared<V, RefusedWordsAt<T.SpreadPattern, 'pattern'>>
 ): SupertypeSurface<
 	{
-		readonly $type: TSKindId.RestPattern;
+		readonly $type: TSKindId.SpreadPattern;
 		readonly pattern: () => FoldRead<V, { readonly _: TSKindId.Underscore }, never>;
 	},
 	T.BoundByKindId
 >;
-export function buildRestPattern(
+export function buildSpreadPattern(
 	value: Admit<T.Identifier | T.Subscript | T.Attribute | TSKindId.Underscore>
-): T.RestPattern.Bound {
-	const _pattern = kindIdStorage<NonNullable<T.RestPattern['_pattern']>>(value);
+): T.SpreadPattern.Bound {
+	const _pattern = kindIdStorage<NonNullable<T.SpreadPattern['_pattern']>>(value);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'rest_pattern', { pattern: _pattern });
+	if (handle !== undefined) admitChildren(handle, 'spread_pattern', { pattern: _pattern });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.RestPattern as const, { _pattern });
+	handle?.verifyStored?.(TSKindId.SpreadPattern as const, { _pattern });
 	return arena.scope(() => {
-		const record = arena.record(TSKindId.RestPattern as const);
+		const record = arena.record(TSKindId.SpreadPattern as const);
 		storeCell(arena, record, 2, _pattern);
 		const node = arena.view(record);
-		return node as unknown as T.RestPattern.Bound;
+		return node as unknown as T.SpreadPattern.Bound;
 	});
 }
 
-function buildRestPattern$patch(
+function buildSpreadPattern$patch(
 	source: object,
 	value: Admit<T.Identifier | T.Subscript | T.Attribute | TSKindId.Underscore>
-): T.RestPattern.Bound {
-	const _pattern = kindIdStorage<NonNullable<T.RestPattern['_pattern']>>(value);
+): T.SpreadPattern.Bound {
+	const _pattern = kindIdStorage<NonNullable<T.SpreadPattern['_pattern']>>(value);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'rest_pattern', { pattern: _pattern });
+	if (handle !== undefined) admitChildren(handle, 'spread_pattern', { pattern: _pattern });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.RestPattern as const, { _pattern });
+	handle?.verifyStored?.(TSKindId.SpreadPattern as const, { _pattern });
 	return arena.scope(() => {
-		const record = arena.copy(source, TSKindId.RestPattern as const);
+		const record = arena.copy(source, TSKindId.SpreadPattern as const);
 		patchCell(arena, record, 2, carriedSlot(source, 'pattern', _pattern));
 		const node = arena.view(record);
-		return node as unknown as T.RestPattern.Bound;
+		return node as unknown as T.SpreadPattern.Bound;
 	});
 }
-function withRestPattern(node: object, setter: string, args: readonly unknown[]): unknown {
+function withSpreadPattern(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'pattern':
 			return applySetter(
 				args,
 				(value: Admit<NonNullable<T.Identifier | T.Subscript | T.Attribute | TSKindId.Underscore>>) =>
-					rebuilt(node, handle, () => buildRestPattern$patch(node, value))
+					rebuilt(node, handle, () => buildSpreadPattern$patch(node, value))
 			);
 	}
-	throw new Error(`rest_pattern has no $with.${setter}`);
+	throw new Error(`spread_pattern has no $with.${setter}`);
 }
 
-export function buildMapRestPattern<V extends Admit<T.Identifier | T.Subscript | T.Attribute>>(
-	value: V & RefuseUndeclared<V, RefusedWordsAt<T.MapRestPattern, 'pattern'>>
+export function buildMapSpreadPattern<V extends Admit<T.Identifier | T.Subscript | T.Attribute>>(
+	value: V & RefuseUndeclared<V, RefusedWordsAt<T.MapSpreadPattern, 'pattern'>>
 ): SupertypeSurface<
-	{ readonly $type: TSKindId.MapRestPattern; readonly pattern: () => FoldRead<V, {}, never> },
+	{ readonly $type: TSKindId.MapSpreadPattern; readonly pattern: () => FoldRead<V, {}, never> },
 	T.BoundByKindId
 >;
-export function buildMapRestPattern(value: Admit<T.Identifier | T.Subscript | T.Attribute>): T.MapRestPattern.Bound {
+export function buildMapSpreadPattern(
+	value: Admit<T.Identifier | T.Subscript | T.Attribute>
+): T.MapSpreadPattern.Bound {
 	const _pattern = value;
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'map_rest_pattern', { pattern: _pattern });
+	if (handle !== undefined) admitChildren(handle, 'map_spread_pattern', { pattern: _pattern });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.MapRestPattern as const, { _pattern });
+	handle?.verifyStored?.(TSKindId.MapSpreadPattern as const, { _pattern });
 	return arena.scope(() => {
-		const record = arena.record(TSKindId.MapRestPattern as const);
+		const record = arena.record(TSKindId.MapSpreadPattern as const);
 		storeCell(arena, record, 2, _pattern);
 		const node = arena.view(record);
-		return node as unknown as T.MapRestPattern.Bound;
+		return node as unknown as T.MapSpreadPattern.Bound;
 	});
 }
 
-function buildMapRestPattern$patch(
+function buildMapSpreadPattern$patch(
 	source: object,
 	value: Admit<T.Identifier | T.Subscript | T.Attribute>
-): T.MapRestPattern.Bound {
+): T.MapSpreadPattern.Bound {
 	const _pattern = value;
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'map_rest_pattern', { pattern: _pattern });
+	if (handle !== undefined) admitChildren(handle, 'map_spread_pattern', { pattern: _pattern });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.MapRestPattern as const, { _pattern });
+	handle?.verifyStored?.(TSKindId.MapSpreadPattern as const, { _pattern });
 	return arena.scope(() => {
-		const record = arena.copy(source, TSKindId.MapRestPattern as const);
+		const record = arena.copy(source, TSKindId.MapSpreadPattern as const);
 		patchCell(arena, record, 2, carriedSlot(source, 'pattern', _pattern));
 		const node = arena.view(record);
-		return node as unknown as T.MapRestPattern.Bound;
+		return node as unknown as T.MapSpreadPattern.Bound;
 	});
 }
-function withMapRestPattern(node: object, setter: string, args: readonly unknown[]): unknown {
+function withMapSpreadPattern(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'pattern':
 			return applySetter(args, (value: Admit<T.Identifier | T.Subscript | T.Attribute>) =>
-				rebuilt(node, handle, () => buildMapRestPattern$patch(node, value))
+				rebuilt(node, handle, () => buildMapSpreadPattern$patch(node, value))
 			);
 	}
-	throw new Error(`map_rest_pattern has no $with.${setter}`);
+	throw new Error(`map_spread_pattern has no $with.${setter}`);
 }
 
 export function buildAsPatternTarget<V extends Admit<T.Expression>>(
@@ -20202,8 +20204,8 @@ export type FluentKindMap = {
 	decorated_definition_class_declaration: T.DecoratedDefinitionClassDeclaration.Bound;
 	names: T.Names.Bound;
 	bare_tuple_pattern: T.BareTuplePattern.Bound;
-	rest_pattern: T.RestPattern.Bound;
-	map_rest_pattern: T.MapRestPattern.Bound;
+	spread_pattern: T.SpreadPattern.Bound;
+	map_spread_pattern: T.MapSpreadPattern.Bound;
 	as_pattern_target: T.AsPatternTarget.Bound;
 	lambda_expression: T.LambdaExpression.Bound;
 	format_expression: T.FormatExpression.Bound;
@@ -20412,8 +20414,8 @@ export const _factoryMap = {
 	decorated_definition_class_declaration: buildDecoratedDefinitionClassDeclaration,
 	names: buildNames,
 	bare_tuple_pattern: buildBareTuplePattern,
-	rest_pattern: buildRestPattern,
-	map_rest_pattern: buildMapRestPattern,
+	spread_pattern: buildSpreadPattern,
+	map_spread_pattern: buildMapSpreadPattern,
 	as_pattern_target: buildAsPatternTarget,
 	lambda_expression: buildLambdaExpression,
 	format_expression: buildFormatExpression,
@@ -20509,8 +20511,8 @@ export const builtViews: BuiltViews = Object.freeze({
 		202: withListPattern,
 		203: withDefaultParameter,
 		204: withTypedDefaultParameter,
-		205: withRestPattern,
-		206: withMapRestPattern,
+		205: withSpreadPattern,
+		206: withMapSpreadPattern,
 		207: withAsPattern,
 		211: withNotOperator,
 		212: withBooleanOperator,

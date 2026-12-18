@@ -38,7 +38,7 @@ export namespace Expression {
 			// claimed by prt
 			readonly $path: K;
 			readonly left: Slot<G, K, 'left', V.Pattern.AnyWithExpression<G> | string>;
-			readonly right: Slot<G, K, 'right', V.Expression.Any<G> | V.Pattern.Tuple.Bare<G>>;
+			readonly right: Slot<G, K, 'right', V.Expression.Any<G> | V.Pattern.Expression.Collection.Tuple.Bare<G>>;
 		}
 		export namespace Compound {
 			export interface Add<G extends GrammarMap, K extends Under<'expression.assignment.compound.add'> = 'expression.assignment.compound.add'> extends SubKindOf<V.Expression.Assignment.Compound<G, K>> {

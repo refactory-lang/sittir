@@ -13702,6 +13702,44 @@ export const build: PortableBuildTable = {
 				}
 			]
 		},
+		'pattern.element.struct.field': {
+			root: true,
+			arms: [
+				{
+					kind: 208,
+					builder: 'recordPatternComponent',
+					slots: [
+						{
+							name: 'content',
+							steps: [
+								{
+									key: 'content'
+								}
+							],
+							multiple: false,
+							seats: [
+								{
+									at: [208, 'content'],
+									kinds: [67, 322],
+									tokens: {
+										_: 67
+									}
+								}
+							]
+						}
+					],
+					presets: [],
+					modifiers: {},
+					when: [
+						{
+							absent: [],
+							required: ['content']
+						}
+					]
+				}
+			],
+			modifiers: ['byReference', 'mutable']
+		},
 		'pattern.expression.call.construct': {
 			root: true,
 			arms: [
@@ -13769,44 +13807,6 @@ export const build: PortableBuildTable = {
 					]
 				}
 			]
-		},
-		'pattern.struct.field': {
-			root: true,
-			arms: [
-				{
-					kind: 208,
-					builder: 'recordPatternComponent',
-					slots: [
-						{
-							name: 'content',
-							steps: [
-								{
-									key: 'content'
-								}
-							],
-							multiple: false,
-							seats: [
-								{
-									at: [208, 'content'],
-									kinds: [67, 322],
-									tokens: {
-										_: 67
-									}
-								}
-							]
-						}
-					],
-					presets: [],
-					modifiers: {},
-					when: [
-						{
-							absent: [],
-							required: ['content']
-						}
-					]
-				}
-			],
-			modifiers: ['byReference', 'mutable']
 		},
 		'pattern.wildcard': {
 			root: true,

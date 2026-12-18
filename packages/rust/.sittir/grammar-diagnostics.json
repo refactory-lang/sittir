@@ -1212,14 +1212,6 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.variable.name: pattern.const is a path the slot's type admits that arm 206's seats don't place, though another arm of declaration.variable does"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unplaced-arm",
-    "severity": "warning",
-    "canProceed": true,
     "message": "declaration.variable.name: pattern.expression.call.construct is a path the slot's type admits that arm 206's seats don't place, though another arm of declaration.variable does"
   },
   {
@@ -1228,7 +1220,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.variable.name: pattern.generic is a path the slot's type admits that arm 206's seats don't place, though another arm of declaration.variable does"
+    "message": "declaration.variable.name: pattern.expression.call.macro is a path the slot's type admits that arm 206's seats don't place, though another arm of declaration.variable does"
   },
   {
     "scope": "grammar",
@@ -1236,7 +1228,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.variable.name: pattern.list is a path the slot's type admits that arm 206's seats don't place, though another arm of declaration.variable does"
+    "message": "declaration.variable.name: pattern.expression.collection.list is a path the slot's type admits that arm 206's seats don't place, though another arm of declaration.variable does"
   },
   {
     "scope": "grammar",
@@ -1244,7 +1236,47 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.variable.name: pattern.macro is a path the slot's type admits that arm 206's seats don't place, though another arm of declaration.variable does"
+    "message": "declaration.variable.name: pattern.expression.collection.tuple is a path the slot's type admits that arm 206's seats don't place, though another arm of declaration.variable does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "rust",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "declaration.variable.name: pattern.expression.instantiation is a path the slot's type admits that arm 206's seats don't place, though another arm of declaration.variable does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "rust",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "declaration.variable.name: pattern.expression.parenthesized is a path the slot's type admits that arm 206's seats don't place, though another arm of declaration.variable does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "rust",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "declaration.variable.name: pattern.expression.range.exclusive is a path the slot's type admits that arm 206's seats don't place, though another arm of declaration.variable does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "rust",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "declaration.variable.name: pattern.expression.range.inclusive is a path the slot's type admits that arm 206's seats don't place, though another arm of declaration.variable does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "rust",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "declaration.variable.name: pattern.expression.range.inclusive.legacy is a path the slot's type admits that arm 206's seats don't place, though another arm of declaration.variable does"
   },
   {
     "scope": "grammar",
@@ -1268,38 +1300,6 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.variable.name: pattern.parenthesized is a path the slot's type admits that arm 206's seats don't place, though another arm of declaration.variable does"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unplaced-arm",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.variable.name: pattern.range.exclusive is a path the slot's type admits that arm 206's seats don't place, though another arm of declaration.variable does"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unplaced-arm",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.variable.name: pattern.range.inclusive is a path the slot's type admits that arm 206's seats don't place, though another arm of declaration.variable does"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unplaced-arm",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.variable.name: pattern.range.inclusive.legacy is a path the slot's type admits that arm 206's seats don't place, though another arm of declaration.variable does"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unplaced-arm",
-    "severity": "warning",
-    "canProceed": true,
     "message": "declaration.variable.name: pattern.reference is a path the slot's type admits that arm 206's seats don't place, though another arm of declaration.variable does"
   },
   {
@@ -1316,7 +1316,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.variable.name: pattern.tuple is a path the slot's type admits that arm 206's seats don't place, though another arm of declaration.variable does"
+    "message": "declaration.variable.name: pattern.statement.block.const is a path the slot's type admits that arm 206's seats don't place, though another arm of declaration.variable does"
   },
   {
     "scope": "grammar",

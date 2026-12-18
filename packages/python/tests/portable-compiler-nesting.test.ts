@@ -95,7 +95,7 @@ describe.each(Object.entries(engines))("python reads nest as python's ast nests 
 						$path: 'pattern.expression.call.construct',
 						type: { $path: 'identifier.qualified', name: 'Point' },
 						arguments: [integer(1)],
-						fields: [{ $path: 'pattern.struct.field', member: 'x', pattern: integer(2) }]
+						fields: [{ $path: 'pattern.element.struct.field', member: 'x', pattern: integer(2) }]
 					}
 				}
 			]

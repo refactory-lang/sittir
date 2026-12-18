@@ -103,17 +103,17 @@ describe('portable is: python', async () => {
 		expect(at('literal.string.bytes')(b)).toBe(true);
 	});
 
-	it('reads a mapping pattern as pattern.map and a `**` rest as the map rest, never as a mapping pattern', () => {
+	it('reads a mapping pattern as pattern.expression.collection.map and a `**` rest as the map rest, never as a mapping pattern', () => {
 		const SOURCE = 'match v:\n    case {"k": v, **rest}:\n        pass\n    case [*xs, *_]:\n        pass\n';
 		const mapping = find(SOURCE, 'dict_pattern');
-		const mapRest = find(SOURCE, 'map_rest_pattern');
-		const rest = find(SOURCE, 'rest_pattern');
-		expect(at('pattern.map')(mapping)).toBe(true);
-		expect(at('pattern.map')(mapRest)).toBe(false);
-		expect(at('pattern.rest.map')(mapRest)).toBe(true);
-		expect(at('pattern.rest')(mapRest)).toBe(true);
-		expect(at('pattern.rest')(rest)).toBe(true);
-		expect(at('pattern.rest.map')(rest)).toBe(false);
+		const mapRest = find(SOURCE, 'map_spread_pattern');
+		const rest = find(SOURCE, 'spread_pattern');
+		expect(at('pattern.expression.collection.map')(mapping)).toBe(true);
+		expect(at('pattern.expression.collection.map')(mapRest)).toBe(false);
+		expect(at('pattern.element.spread.map')(mapRest)).toBe(true);
+		expect(at('pattern.element.spread')(mapRest)).toBe(true);
+		expect(at('pattern.element.spread')(rest)).toBe(true);
+		expect(at('pattern.element.spread.map')(rest)).toBe(false);
 	});
 
 	it('reads an except clause as the one catch kind, and its finally as no catch', () => {
@@ -191,12 +191,12 @@ describe('portable is: python', async () => {
 
 	it('reads a splat as a rest pattern or type, and a double splat pattern as its map refinement', () => {
 		const SOURCE = 'def f(*a, **k): pass\ndef g(a: *Ts): pass\n';
-		const rest = find(SOURCE, 'rest_pattern');
-		const map = find(SOURCE, 'map_rest_pattern');
+		const rest = find(SOURCE, 'spread_pattern');
+		const map = find(SOURCE, 'map_spread_pattern');
 		const restType = find(SOURCE, 'splat_type');
-		expect(at('pattern.rest')(rest)).toBe(true);
-		expect(at('pattern.rest.map')(rest)).toBe(false);
-		expect(at('pattern.rest.map')(map)).toBe(true);
+		expect(at('pattern.element.spread')(rest)).toBe(true);
+		expect(at('pattern.element.spread.map')(rest)).toBe(false);
+		expect(at('pattern.element.spread.map')(map)).toBe(true);
 		expect(at('type.rest')(restType)).toBe(true);
 	});
 
@@ -265,7 +265,7 @@ describe('portable is: rust', async () => {
 		const captured = find(SOURCE, 'captured_pattern');
 		const slice = find(SOURCE, 'slice_pattern');
 		expect(at('pattern.as')(captured)).toBe(true);
-		expect(at('pattern.list')(slice)).toBe(true);
+		expect(at('pattern.expression.collection.list')(slice)).toBe(true);
 	});
 
 	it('reads a numeric cast as the conversion, a renamed use as the import alias and an extern crate as the package import', () => {
@@ -384,20 +384,20 @@ describe('portable is: rust', async () => {
 		const inclusive = find(SOURCE, 'range_pattern_upper_bounded', '..=5');
 		const exclusive = find(SOURCE, 'range_pattern_upper_bounded', '..9');
 		const left = find(SOURCE, 'range_pattern_bounded', '1..=5');
-		expect(at('pattern.range.inclusive')(inclusive)).toBe(true);
-		expect(at('pattern.range.exclusive')(inclusive)).toBe(false);
-		expect(at('pattern.range.exclusive')(exclusive)).toBe(true);
-		expect(at('pattern.range.inclusive')(exclusive)).toBe(false);
-		expect(at('pattern.range')(left)).toBe(true);
-		expect(at('pattern.range.exclusive')(left)).toBe(false);
+		expect(at('pattern.expression.range.inclusive')(inclusive)).toBe(true);
+		expect(at('pattern.expression.range.exclusive')(inclusive)).toBe(false);
+		expect(at('pattern.expression.range.exclusive')(exclusive)).toBe(true);
+		expect(at('pattern.expression.range.inclusive')(exclusive)).toBe(false);
+		expect(at('pattern.expression.range')(left)).toBe(true);
+		expect(at('pattern.expression.range.exclusive')(left)).toBe(false);
 	});
 
 	it('reads a range with a left bound by its operator, as tree-sitter matches the claims', () => {
 		const SOURCE = 'fn f() { match x { 1..=5 => {}, 1...5 => {}, 1..5 => {}, 1.. => {}, _ => {} } }\n';
 		const ranges = ['1..=5', '1...5', '1..5', '1..'].map((text) => find(SOURCE, text === '1..' ? 'range_pattern_lower_bounded' : 'range_pattern_bounded', text));
-		expect(ranges.map((n) => at('pattern.range.inclusive')(n))).toEqual([true, true, false, false]);
-		expect(ranges.map((n) => at('pattern.range.exclusive')(n))).toEqual([false, false, true, true]);
-		expect(ranges.map((n) => at('pattern.range')(n))).toEqual([true, true, true, true]);
+		expect(ranges.map((n) => at('pattern.expression.range.inclusive')(n))).toEqual([true, true, false, false]);
+		expect(ranges.map((n) => at('pattern.expression.range.exclusive')(n))).toEqual([false, false, true, true]);
+		expect(ranges.map((n) => at('pattern.expression.range')(n))).toEqual([true, true, true, true]);
 	});
 
 	it('pins a range expression by its operator, and reads a range open at either end as exclusive', () => {
@@ -500,8 +500,8 @@ describe('portable is: typescript', async () => {
 		const list = find(SOURCE, 'array_pattern');
 		const rest = find(SOURCE, 'rest_pattern');
 		const restType = find(SOURCE, 'rest_type');
-		expect(at('pattern.list')(list)).toBe(true);
-		expect(at('pattern.rest')(rest)).toBe(true);
+		expect(at('pattern.expression.collection.list')(list)).toBe(true);
+		expect(at('pattern.element.spread')(rest)).toBe(true);
 		expect(at('type.rest')(restType)).toBe(true);
 	});
 

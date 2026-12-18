@@ -1704,6 +1704,14 @@
     "code": "vocabulary-disagreement",
     "severity": "warning",
     "canProceed": true,
+    "message": "pattern.element.struct.field.content: routed, but its interface does not declare it"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "java",
+    "code": "vocabulary-disagreement",
+    "severity": "warning",
+    "canProceed": true,
     "message": "pattern.expression.call.construct.content: routed, but its interface does not declare it"
   },
   {
@@ -1713,14 +1721,6 @@
     "severity": "warning",
     "canProceed": true,
     "message": "pattern.expression.call.construct.recordPatternBody: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "pattern.struct.field.content: routed, but its interface does not declare it"
   },
   {
     "scope": "grammar",
@@ -2167,7 +2167,7 @@
     "canProceed": false,
     "ownerKind": "record_pattern_component_arm",
     "slotName": "content",
-    "message": "pattern.struct.field.content: record_pattern_component_arm is seated here, and no claim or container reads it, so a read of it carries the node"
+    "message": "pattern.element.struct.field.content: record_pattern_component_arm is seated here, and no claim or container reads it, so a read of it carries the node"
   },
   {
     "scope": "grammar",
@@ -3055,7 +3055,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "pattern.expression.call.construct: content has no exact set"
+    "message": "pattern.element.struct.field: content has no exact set"
   },
   {
     "scope": "grammar",
@@ -3063,7 +3063,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "pattern.struct.field: content has no exact set"
+    "message": "pattern.expression.call.construct: content has no exact set"
   },
   {
     "scope": "grammar",

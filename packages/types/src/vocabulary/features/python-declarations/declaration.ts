@@ -36,7 +36,7 @@ export namespace Declaration {
 	}
 	export namespace Parameter {
 		export type Identifier<G extends GrammarMap> = V.Identifier.Any<G>;
-		export type Rest<G extends GrammarMap> = V.Pattern.Rest.Any<G>;
+		export type Spread<G extends GrammarMap> = V.Pattern.Element.Spread.Any<G>;
 		export type AnyWithPattern<G extends GrammarMap> =
 			| V.Declaration.Parameter.Any<G>
 			| gate.In<G, features.PythonDeclarations, V.Pattern.Any<G>>;

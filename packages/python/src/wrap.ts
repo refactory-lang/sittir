@@ -13070,13 +13070,13 @@ function wrapBareTuplePattern$with(node: Held, setter: string, args: readonly un
 	throw new Error(`bare_tuple_pattern has no $with.${setter}`);
 }
 
-export function wrapRestPattern(data: T.RestPattern, tree: TreeHandle): T.RestPattern.Parsed {
+export function wrapSpreadPattern(data: T.SpreadPattern, tree: TreeHandle): T.SpreadPattern.Parsed {
 	const handle = currentHandle();
 	const node = {
 		...data,
-		$type: TSKindId.RestPattern as const,
+		$type: TSKindId.SpreadPattern as const,
 		$with: undefined as unknown as object,
-		pattern: O.objectRestPattern$pattern,
+		pattern: O.objectSpreadPattern$pattern,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -13090,71 +13090,74 @@ export function wrapRestPattern(data: T.RestPattern, tree: TreeHandle): T.RestPa
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
-		[WITH]: wrapRestPattern$with,
+		[WITH]: wrapSpreadPattern$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { pattern: O.objectRestPattern$with$pattern, [RECEIVER]: node };
+	node.$with = { pattern: O.objectSpreadPattern$with$pattern, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.RestPattern.Parsed;
+	return node as unknown as T.SpreadPattern.Parsed;
 }
-function wrapRestPattern$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+function wrapSpreadPattern$with(node: Held, setter: string, args: readonly unknown[]): unknown {
 	const handle = node[HANDLE];
-	const data = node[INPUT] as T.RestPattern;
+	const data = node[INPUT] as T.SpreadPattern;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
 		case 'pattern':
-			return applySetter(args, (v: NonNullable<T.RestPattern['_pattern']>) =>
+			return applySetter(args, (v: NonNullable<T.SpreadPattern['_pattern']>) =>
 				rebuilt(node, handle, () =>
-					wrapRestPattern({ ...$edited(data), _pattern: admitSlot(handle, TSKindId.RestPattern, 'pattern', v) }, tree)
-				)
-			);
-	}
-	throw new Error(`rest_pattern has no $with.${setter}`);
-}
-
-export function wrapMapRestPattern(data: T.MapRestPattern, tree: TreeHandle): T.MapRestPattern.Parsed {
-	const handle = currentHandle();
-	const node = {
-		...data,
-		$type: TSKindId.MapRestPattern as const,
-		$with: undefined as unknown as object,
-		pattern: O.objectMapRestPattern$pattern,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
-		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
-		$engine: handle && objectEngine,
-		[TREE]: treeTokenOf(data) ?? null,
-		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
-		[HANDLE]: handle,
-		[READ_TREE]: tree,
-		[INPUT]: data,
-		[WITH]: wrapMapRestPattern$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = { pattern: O.objectMapRestPattern$with$pattern, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.MapRestPattern.Parsed;
-}
-function wrapMapRestPattern$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const data = node[INPUT] as T.MapRestPattern;
-	const tree = node[READ_TREE] as TreeHandle;
-	switch (setter) {
-		case 'pattern':
-			return applySetter(args, (v: NonNullable<T.MapRestPattern['_pattern']>) =>
-				rebuilt(node, handle, () =>
-					wrapMapRestPattern(
-						{ ...$edited(data), _pattern: admitSlot(handle, TSKindId.MapRestPattern, 'pattern', v) },
+					wrapSpreadPattern(
+						{ ...$edited(data), _pattern: admitSlot(handle, TSKindId.SpreadPattern, 'pattern', v) },
 						tree
 					)
 				)
 			);
 	}
-	throw new Error(`map_rest_pattern has no $with.${setter}`);
+	throw new Error(`spread_pattern has no $with.${setter}`);
+}
+
+export function wrapMapSpreadPattern(data: T.MapSpreadPattern, tree: TreeHandle): T.MapSpreadPattern.Parsed {
+	const handle = currentHandle();
+	const node = {
+		...data,
+		$type: TSKindId.MapSpreadPattern as const,
+		$with: undefined as unknown as object,
+		pattern: O.objectMapSpreadPattern$pattern,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
+		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
+		$engine: handle && objectEngine,
+		[TREE]: treeTokenOf(data) ?? null,
+		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
+		[HANDLE]: handle,
+		[READ_TREE]: tree,
+		[INPUT]: data,
+		[WITH]: wrapMapSpreadPattern$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = { pattern: O.objectMapSpreadPattern$with$pattern, [RECEIVER]: node };
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.MapSpreadPattern.Parsed;
+}
+function wrapMapSpreadPattern$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const data = node[INPUT] as T.MapSpreadPattern;
+	const tree = node[READ_TREE] as TreeHandle;
+	switch (setter) {
+		case 'pattern':
+			return applySetter(args, (v: NonNullable<T.MapSpreadPattern['_pattern']>) =>
+				rebuilt(node, handle, () =>
+					wrapMapSpreadPattern(
+						{ ...$edited(data), _pattern: admitSlot(handle, TSKindId.MapSpreadPattern, 'pattern', v) },
+						tree
+					)
+				)
+			);
+	}
+	throw new Error(`map_spread_pattern has no $with.${setter}`);
 }
 
 export function wrapAsPatternTarget(data: T.AsPatternTarget, tree: TreeHandle): T.AsPatternTarget.Parsed {
@@ -16796,7 +16799,7 @@ function viewCall(data: RecordPosition, tree: TreeHandle): T.Call.Parsed {
 }
 
 function viewTypedParameter$name(this: RecordHandle) {
-	return viewSlot<T.Identifier | T.ListSplatPattern | T.MapRestPattern>(this, 2);
+	return viewSlot<T.Identifier | T.ListSplatPattern | T.MapSpreadPattern>(this, 2);
 }
 function viewTypedParameter$type(this: RecordHandle) {
 	return hoistRead(
@@ -21479,18 +21482,18 @@ function viewBareTuplePattern(data: RecordPosition, tree: TreeHandle): T.BareTup
 	return node as unknown as T.BareTuplePattern.Parsed;
 }
 
-function viewRestPattern$pattern(this: RecordHandle) {
+function viewSpreadPattern$pattern(this: RecordHandle) {
 	return viewSlot<T.Identifier | T.Subscript | T.Attribute | TSKindId.Underscore>(this, 2);
 }
-function viewRestPattern(data: RecordPosition, tree: TreeHandle): T.RestPattern.Parsed {
+function viewSpreadPattern(data: RecordPosition, tree: TreeHandle): T.SpreadPattern.Parsed {
 	const node = {
-		$type: TSKindId.RestPattern as const,
+		$type: TSKindId.SpreadPattern as const,
 		$tree: tree,
 		$at: data.$at,
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		pattern: viewRestPattern$pattern,
+		pattern: viewSpreadPattern$pattern,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -21504,21 +21507,21 @@ function viewRestPattern(data: RecordPosition, tree: TreeHandle): T.RestPattern.
 	};
 	node.$with = { pattern: $with$pattern, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	return node as unknown as T.RestPattern.Parsed;
+	return node as unknown as T.SpreadPattern.Parsed;
 }
 
-function viewMapRestPattern$pattern(this: RecordHandle) {
+function viewMapSpreadPattern$pattern(this: RecordHandle) {
 	return viewSlot<T.Identifier | T.Subscript | T.Attribute>(this, 2);
 }
-function viewMapRestPattern(data: RecordPosition, tree: TreeHandle): T.MapRestPattern.Parsed {
+function viewMapSpreadPattern(data: RecordPosition, tree: TreeHandle): T.MapSpreadPattern.Parsed {
 	const node = {
-		$type: TSKindId.MapRestPattern as const,
+		$type: TSKindId.MapSpreadPattern as const,
 		$tree: tree,
 		$at: data.$at,
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		pattern: viewMapRestPattern$pattern,
+		pattern: viewMapSpreadPattern$pattern,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -21532,7 +21535,7 @@ function viewMapRestPattern(data: RecordPosition, tree: TreeHandle): T.MapRestPa
 	};
 	node.$with = { pattern: $with$pattern, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	return node as unknown as T.MapRestPattern.Parsed;
+	return node as unknown as T.MapSpreadPattern.Parsed;
 }
 
 function viewAsPatternTarget$content(this: RecordHandle) {
@@ -22290,10 +22293,10 @@ const _wrapTable: Record<number, (data: _UntypedNode, tree: TreeHandle) => objec
 	[TSKindId.Names]: (d, t) => wrapNames(d as unknown as T.Names, t),
 	[TSKindId.BareTuplePattern]: (d, t) => wrapBareTuplePattern(d as unknown as T.BareTuplePattern, t),
 	[TSKindId.CasePatternList]: (d, t) => wrapBareTuplePattern(d as unknown as T.BareTuplePattern, t),
-	[TSKindId.RestPattern]: (d, t) => wrapRestPattern(d as unknown as T.RestPattern, t),
-	[TSKindId.SplatPatternList]: (d, t) => wrapRestPattern(d as unknown as T.RestPattern, t),
-	[TSKindId.MapRestPattern]: (d, t) => wrapMapRestPattern(d as unknown as T.MapRestPattern, t),
-	[TSKindId.SplatPatternDictionary]: (d, t) => wrapMapRestPattern(d as unknown as T.MapRestPattern, t),
+	[TSKindId.SpreadPattern]: (d, t) => wrapSpreadPattern(d as unknown as T.SpreadPattern, t),
+	[TSKindId.SplatPatternList]: (d, t) => wrapSpreadPattern(d as unknown as T.SpreadPattern, t),
+	[TSKindId.MapSpreadPattern]: (d, t) => wrapMapSpreadPattern(d as unknown as T.MapSpreadPattern, t),
+	[TSKindId.SplatPatternDictionary]: (d, t) => wrapMapSpreadPattern(d as unknown as T.MapSpreadPattern, t),
 	[TSKindId.AsPatternTarget]: (d, t) => wrapAsPatternTarget(d as unknown as T.AsPatternTarget, t),
 	[TSKindId.LambdaExpression]: (d, t) => wrapLambdaExpression(d as unknown as T.LambdaExpression, t),
 	[TSKindId.LambdaWithinForInClause]: (d, t) => wrapLambdaExpression(d as unknown as T.LambdaExpression, t),
@@ -22486,10 +22489,10 @@ const _viewTable: Record<number, (data: RecordPosition, tree: TreeHandle) => obj
 	[TSKindId.Names]: viewNames,
 	[TSKindId.BareTuplePattern]: viewBareTuplePattern,
 	[TSKindId.CasePatternList]: viewBareTuplePattern,
-	[TSKindId.RestPattern]: viewRestPattern,
-	[TSKindId.SplatPatternList]: viewRestPattern,
-	[TSKindId.MapRestPattern]: viewMapRestPattern,
-	[TSKindId.SplatPatternDictionary]: viewMapRestPattern,
+	[TSKindId.SpreadPattern]: viewSpreadPattern,
+	[TSKindId.SplatPatternList]: viewSpreadPattern,
+	[TSKindId.MapSpreadPattern]: viewMapSpreadPattern,
+	[TSKindId.SplatPatternDictionary]: viewMapSpreadPattern,
 	[TSKindId.AsPatternTarget]: viewAsPatternTarget,
 	[TSKindId.LambdaExpression]: viewLambdaExpression,
 	[TSKindId.LambdaWithinForInClause]: viewLambdaExpression,

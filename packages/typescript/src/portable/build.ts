@@ -16639,15 +16639,15 @@ type declaration_parameter$325_name$Item =
 	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
 	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
 	| TypeScriptMap['nodes']['literal.null.undefined']
-	| BuildInput<TypeScriptMap, 'pattern.list'>
-	| TailInput<TypeScriptMap, 'pattern.list', 'list'>
-	| TypeScriptMap['nodes']['pattern.list']
-	| BuildInput<TypeScriptMap, 'pattern.object'>
-	| TailInput<TypeScriptMap, 'pattern.object', 'object'>
-	| TypeScriptMap['nodes']['pattern.object']
-	| BuildInput<TypeScriptMap, 'pattern.rest'>
-	| TailInput<TypeScriptMap, 'pattern.rest', 'rest'>
-	| TypeScriptMap['nodes']['pattern.rest'];
+	| BuildInput<TypeScriptMap, 'pattern.element.spread'>
+	| TailInput<TypeScriptMap, 'pattern.element.spread', 'spread'>
+	| TypeScriptMap['nodes']['pattern.element.spread']
+	| BuildInput<TypeScriptMap, 'pattern.expression.collection.list'>
+	| TailInput<TypeScriptMap, 'pattern.expression.collection.list', 'list'>
+	| TypeScriptMap['nodes']['pattern.expression.collection.list']
+	| BuildInput<TypeScriptMap, 'pattern.expression.collection.object'>
+	| TailInput<TypeScriptMap, 'pattern.expression.collection.object', 'object'>
+	| TypeScriptMap['nodes']['pattern.expression.collection.object'];
 const declaration_parameter$325_name = (value: declaration_parameter$325_name$Item) => {
 	if (typeof value === 'string') {
 		if (
@@ -16681,15 +16681,15 @@ const declaration_parameter$325_name = (value: declaration_parameter$325_name$It
 		case 'undefined':
 		case 'literal.null.undefined':
 			return b.lhsExpression(literal_null_undefined$105(value));
+		case 'spread':
+		case 'pattern.element.spread':
+			return pattern_element_spread$289(value);
 		case 'list':
-		case 'pattern.list':
-			return b.lhsExpression(pattern_list$241(value));
+		case 'pattern.expression.collection.list':
+			return b.lhsExpression(pattern_expression_collection_list$241(value));
 		case 'object':
-		case 'pattern.object':
-			return b.lhsExpression(pattern_object$237(value));
-		case 'rest':
-		case 'pattern.rest':
-			return pattern_rest$289(value);
+		case 'pattern.expression.collection.object':
+			return b.lhsExpression(pattern_expression_collection_object$237(value));
 		default:
 			return unbuilt('declaration.parameter.name', value);
 	}
@@ -17674,15 +17674,15 @@ type declaration_parameter$326_name$Item =
 	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
 	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
 	| TypeScriptMap['nodes']['literal.null.undefined']
-	| BuildInput<TypeScriptMap, 'pattern.list'>
-	| TailInput<TypeScriptMap, 'pattern.list', 'list'>
-	| TypeScriptMap['nodes']['pattern.list']
-	| BuildInput<TypeScriptMap, 'pattern.object'>
-	| TailInput<TypeScriptMap, 'pattern.object', 'object'>
-	| TypeScriptMap['nodes']['pattern.object']
-	| BuildInput<TypeScriptMap, 'pattern.rest'>
-	| TailInput<TypeScriptMap, 'pattern.rest', 'rest'>
-	| TypeScriptMap['nodes']['pattern.rest'];
+	| BuildInput<TypeScriptMap, 'pattern.element.spread'>
+	| TailInput<TypeScriptMap, 'pattern.element.spread', 'spread'>
+	| TypeScriptMap['nodes']['pattern.element.spread']
+	| BuildInput<TypeScriptMap, 'pattern.expression.collection.list'>
+	| TailInput<TypeScriptMap, 'pattern.expression.collection.list', 'list'>
+	| TypeScriptMap['nodes']['pattern.expression.collection.list']
+	| BuildInput<TypeScriptMap, 'pattern.expression.collection.object'>
+	| TailInput<TypeScriptMap, 'pattern.expression.collection.object', 'object'>
+	| TypeScriptMap['nodes']['pattern.expression.collection.object'];
 const declaration_parameter$326_name = (value: declaration_parameter$326_name$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -17721,15 +17721,15 @@ const declaration_parameter$326_name = (value: declaration_parameter$326_name$It
 		case 'undefined':
 		case 'literal.null.undefined':
 			return b.lhsExpression(literal_null_undefined$105(value));
+		case 'spread':
+		case 'pattern.element.spread':
+			return pattern_element_spread$289(value);
 		case 'list':
-		case 'pattern.list':
-			return b.lhsExpression(pattern_list$241(value));
+		case 'pattern.expression.collection.list':
+			return b.lhsExpression(pattern_expression_collection_list$241(value));
 		case 'object':
-		case 'pattern.object':
-			return b.lhsExpression(pattern_object$237(value));
-		case 'rest':
-		case 'pattern.rest':
-			return pattern_rest$289(value);
+		case 'pattern.expression.collection.object':
+			return b.lhsExpression(pattern_expression_collection_object$237(value));
 		default:
 			return unbuilt('declaration.parameter.name', value);
 	}
@@ -18714,15 +18714,15 @@ type declaration_parameter_private$325_name$Item =
 	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
 	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
 	| TypeScriptMap['nodes']['literal.null.undefined']
-	| BuildInput<TypeScriptMap, 'pattern.list'>
-	| TailInput<TypeScriptMap, 'pattern.list', 'list'>
-	| TypeScriptMap['nodes']['pattern.list']
-	| BuildInput<TypeScriptMap, 'pattern.object'>
-	| TailInput<TypeScriptMap, 'pattern.object', 'object'>
-	| TypeScriptMap['nodes']['pattern.object']
-	| BuildInput<TypeScriptMap, 'pattern.rest'>
-	| TailInput<TypeScriptMap, 'pattern.rest', 'rest'>
-	| TypeScriptMap['nodes']['pattern.rest'];
+	| BuildInput<TypeScriptMap, 'pattern.element.spread'>
+	| TailInput<TypeScriptMap, 'pattern.element.spread', 'spread'>
+	| TypeScriptMap['nodes']['pattern.element.spread']
+	| BuildInput<TypeScriptMap, 'pattern.expression.collection.list'>
+	| TailInput<TypeScriptMap, 'pattern.expression.collection.list', 'list'>
+	| TypeScriptMap['nodes']['pattern.expression.collection.list']
+	| BuildInput<TypeScriptMap, 'pattern.expression.collection.object'>
+	| TailInput<TypeScriptMap, 'pattern.expression.collection.object', 'object'>
+	| TypeScriptMap['nodes']['pattern.expression.collection.object'];
 const declaration_parameter_private$325_name = (value: declaration_parameter_private$325_name$Item) => {
 	if (typeof value === 'string') {
 		if (
@@ -18756,15 +18756,15 @@ const declaration_parameter_private$325_name = (value: declaration_parameter_pri
 		case 'undefined':
 		case 'literal.null.undefined':
 			return b.lhsExpression(literal_null_undefined$105(value));
+		case 'spread':
+		case 'pattern.element.spread':
+			return pattern_element_spread$289(value);
 		case 'list':
-		case 'pattern.list':
-			return b.lhsExpression(pattern_list$241(value));
+		case 'pattern.expression.collection.list':
+			return b.lhsExpression(pattern_expression_collection_list$241(value));
 		case 'object':
-		case 'pattern.object':
-			return b.lhsExpression(pattern_object$237(value));
-		case 'rest':
-		case 'pattern.rest':
-			return pattern_rest$289(value);
+		case 'pattern.expression.collection.object':
+			return b.lhsExpression(pattern_expression_collection_object$237(value));
 		default:
 			return unbuilt('declaration.parameter.private.name', value);
 	}
@@ -19749,15 +19749,15 @@ type declaration_parameter_private$326_name$Item =
 	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
 	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
 	| TypeScriptMap['nodes']['literal.null.undefined']
-	| BuildInput<TypeScriptMap, 'pattern.list'>
-	| TailInput<TypeScriptMap, 'pattern.list', 'list'>
-	| TypeScriptMap['nodes']['pattern.list']
-	| BuildInput<TypeScriptMap, 'pattern.object'>
-	| TailInput<TypeScriptMap, 'pattern.object', 'object'>
-	| TypeScriptMap['nodes']['pattern.object']
-	| BuildInput<TypeScriptMap, 'pattern.rest'>
-	| TailInput<TypeScriptMap, 'pattern.rest', 'rest'>
-	| TypeScriptMap['nodes']['pattern.rest'];
+	| BuildInput<TypeScriptMap, 'pattern.element.spread'>
+	| TailInput<TypeScriptMap, 'pattern.element.spread', 'spread'>
+	| TypeScriptMap['nodes']['pattern.element.spread']
+	| BuildInput<TypeScriptMap, 'pattern.expression.collection.list'>
+	| TailInput<TypeScriptMap, 'pattern.expression.collection.list', 'list'>
+	| TypeScriptMap['nodes']['pattern.expression.collection.list']
+	| BuildInput<TypeScriptMap, 'pattern.expression.collection.object'>
+	| TailInput<TypeScriptMap, 'pattern.expression.collection.object', 'object'>
+	| TypeScriptMap['nodes']['pattern.expression.collection.object'];
 const declaration_parameter_private$326_name = (value: declaration_parameter_private$326_name$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -19796,15 +19796,15 @@ const declaration_parameter_private$326_name = (value: declaration_parameter_pri
 		case 'undefined':
 		case 'literal.null.undefined':
 			return b.lhsExpression(literal_null_undefined$105(value));
+		case 'spread':
+		case 'pattern.element.spread':
+			return pattern_element_spread$289(value);
 		case 'list':
-		case 'pattern.list':
-			return b.lhsExpression(pattern_list$241(value));
+		case 'pattern.expression.collection.list':
+			return b.lhsExpression(pattern_expression_collection_list$241(value));
 		case 'object':
-		case 'pattern.object':
-			return b.lhsExpression(pattern_object$237(value));
-		case 'rest':
-		case 'pattern.rest':
-			return pattern_rest$289(value);
+		case 'pattern.expression.collection.object':
+			return b.lhsExpression(pattern_expression_collection_object$237(value));
 		default:
 			return unbuilt('declaration.parameter.private.name', value);
 	}
@@ -20789,15 +20789,15 @@ type declaration_parameter_protected$325_name$Item =
 	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
 	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
 	| TypeScriptMap['nodes']['literal.null.undefined']
-	| BuildInput<TypeScriptMap, 'pattern.list'>
-	| TailInput<TypeScriptMap, 'pattern.list', 'list'>
-	| TypeScriptMap['nodes']['pattern.list']
-	| BuildInput<TypeScriptMap, 'pattern.object'>
-	| TailInput<TypeScriptMap, 'pattern.object', 'object'>
-	| TypeScriptMap['nodes']['pattern.object']
-	| BuildInput<TypeScriptMap, 'pattern.rest'>
-	| TailInput<TypeScriptMap, 'pattern.rest', 'rest'>
-	| TypeScriptMap['nodes']['pattern.rest'];
+	| BuildInput<TypeScriptMap, 'pattern.element.spread'>
+	| TailInput<TypeScriptMap, 'pattern.element.spread', 'spread'>
+	| TypeScriptMap['nodes']['pattern.element.spread']
+	| BuildInput<TypeScriptMap, 'pattern.expression.collection.list'>
+	| TailInput<TypeScriptMap, 'pattern.expression.collection.list', 'list'>
+	| TypeScriptMap['nodes']['pattern.expression.collection.list']
+	| BuildInput<TypeScriptMap, 'pattern.expression.collection.object'>
+	| TailInput<TypeScriptMap, 'pattern.expression.collection.object', 'object'>
+	| TypeScriptMap['nodes']['pattern.expression.collection.object'];
 const declaration_parameter_protected$325_name = (value: declaration_parameter_protected$325_name$Item) => {
 	if (typeof value === 'string') {
 		if (
@@ -20831,15 +20831,15 @@ const declaration_parameter_protected$325_name = (value: declaration_parameter_p
 		case 'undefined':
 		case 'literal.null.undefined':
 			return b.lhsExpression(literal_null_undefined$105(value));
+		case 'spread':
+		case 'pattern.element.spread':
+			return pattern_element_spread$289(value);
 		case 'list':
-		case 'pattern.list':
-			return b.lhsExpression(pattern_list$241(value));
+		case 'pattern.expression.collection.list':
+			return b.lhsExpression(pattern_expression_collection_list$241(value));
 		case 'object':
-		case 'pattern.object':
-			return b.lhsExpression(pattern_object$237(value));
-		case 'rest':
-		case 'pattern.rest':
-			return pattern_rest$289(value);
+		case 'pattern.expression.collection.object':
+			return b.lhsExpression(pattern_expression_collection_object$237(value));
 		default:
 			return unbuilt('declaration.parameter.protected.name', value);
 	}
@@ -21824,15 +21824,15 @@ type declaration_parameter_protected$326_name$Item =
 	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
 	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
 	| TypeScriptMap['nodes']['literal.null.undefined']
-	| BuildInput<TypeScriptMap, 'pattern.list'>
-	| TailInput<TypeScriptMap, 'pattern.list', 'list'>
-	| TypeScriptMap['nodes']['pattern.list']
-	| BuildInput<TypeScriptMap, 'pattern.object'>
-	| TailInput<TypeScriptMap, 'pattern.object', 'object'>
-	| TypeScriptMap['nodes']['pattern.object']
-	| BuildInput<TypeScriptMap, 'pattern.rest'>
-	| TailInput<TypeScriptMap, 'pattern.rest', 'rest'>
-	| TypeScriptMap['nodes']['pattern.rest'];
+	| BuildInput<TypeScriptMap, 'pattern.element.spread'>
+	| TailInput<TypeScriptMap, 'pattern.element.spread', 'spread'>
+	| TypeScriptMap['nodes']['pattern.element.spread']
+	| BuildInput<TypeScriptMap, 'pattern.expression.collection.list'>
+	| TailInput<TypeScriptMap, 'pattern.expression.collection.list', 'list'>
+	| TypeScriptMap['nodes']['pattern.expression.collection.list']
+	| BuildInput<TypeScriptMap, 'pattern.expression.collection.object'>
+	| TailInput<TypeScriptMap, 'pattern.expression.collection.object', 'object'>
+	| TypeScriptMap['nodes']['pattern.expression.collection.object'];
 const declaration_parameter_protected$326_name = (value: declaration_parameter_protected$326_name$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -21871,15 +21871,15 @@ const declaration_parameter_protected$326_name = (value: declaration_parameter_p
 		case 'undefined':
 		case 'literal.null.undefined':
 			return b.lhsExpression(literal_null_undefined$105(value));
+		case 'spread':
+		case 'pattern.element.spread':
+			return pattern_element_spread$289(value);
 		case 'list':
-		case 'pattern.list':
-			return b.lhsExpression(pattern_list$241(value));
+		case 'pattern.expression.collection.list':
+			return b.lhsExpression(pattern_expression_collection_list$241(value));
 		case 'object':
-		case 'pattern.object':
-			return b.lhsExpression(pattern_object$237(value));
-		case 'rest':
-		case 'pattern.rest':
-			return pattern_rest$289(value);
+		case 'pattern.expression.collection.object':
+			return b.lhsExpression(pattern_expression_collection_object$237(value));
 		default:
 			return unbuilt('declaration.parameter.protected.name', value);
 	}
@@ -22864,15 +22864,15 @@ type declaration_parameter_public$325_name$Item =
 	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
 	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
 	| TypeScriptMap['nodes']['literal.null.undefined']
-	| BuildInput<TypeScriptMap, 'pattern.list'>
-	| TailInput<TypeScriptMap, 'pattern.list', 'list'>
-	| TypeScriptMap['nodes']['pattern.list']
-	| BuildInput<TypeScriptMap, 'pattern.object'>
-	| TailInput<TypeScriptMap, 'pattern.object', 'object'>
-	| TypeScriptMap['nodes']['pattern.object']
-	| BuildInput<TypeScriptMap, 'pattern.rest'>
-	| TailInput<TypeScriptMap, 'pattern.rest', 'rest'>
-	| TypeScriptMap['nodes']['pattern.rest'];
+	| BuildInput<TypeScriptMap, 'pattern.element.spread'>
+	| TailInput<TypeScriptMap, 'pattern.element.spread', 'spread'>
+	| TypeScriptMap['nodes']['pattern.element.spread']
+	| BuildInput<TypeScriptMap, 'pattern.expression.collection.list'>
+	| TailInput<TypeScriptMap, 'pattern.expression.collection.list', 'list'>
+	| TypeScriptMap['nodes']['pattern.expression.collection.list']
+	| BuildInput<TypeScriptMap, 'pattern.expression.collection.object'>
+	| TailInput<TypeScriptMap, 'pattern.expression.collection.object', 'object'>
+	| TypeScriptMap['nodes']['pattern.expression.collection.object'];
 const declaration_parameter_public$325_name = (value: declaration_parameter_public$325_name$Item) => {
 	if (typeof value === 'string') {
 		if (
@@ -22906,15 +22906,15 @@ const declaration_parameter_public$325_name = (value: declaration_parameter_publ
 		case 'undefined':
 		case 'literal.null.undefined':
 			return b.lhsExpression(literal_null_undefined$105(value));
+		case 'spread':
+		case 'pattern.element.spread':
+			return pattern_element_spread$289(value);
 		case 'list':
-		case 'pattern.list':
-			return b.lhsExpression(pattern_list$241(value));
+		case 'pattern.expression.collection.list':
+			return b.lhsExpression(pattern_expression_collection_list$241(value));
 		case 'object':
-		case 'pattern.object':
-			return b.lhsExpression(pattern_object$237(value));
-		case 'rest':
-		case 'pattern.rest':
-			return pattern_rest$289(value);
+		case 'pattern.expression.collection.object':
+			return b.lhsExpression(pattern_expression_collection_object$237(value));
 		default:
 			return unbuilt('declaration.parameter.public.name', value);
 	}
@@ -23899,15 +23899,15 @@ type declaration_parameter_public$326_name$Item =
 	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
 	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
 	| TypeScriptMap['nodes']['literal.null.undefined']
-	| BuildInput<TypeScriptMap, 'pattern.list'>
-	| TailInput<TypeScriptMap, 'pattern.list', 'list'>
-	| TypeScriptMap['nodes']['pattern.list']
-	| BuildInput<TypeScriptMap, 'pattern.object'>
-	| TailInput<TypeScriptMap, 'pattern.object', 'object'>
-	| TypeScriptMap['nodes']['pattern.object']
-	| BuildInput<TypeScriptMap, 'pattern.rest'>
-	| TailInput<TypeScriptMap, 'pattern.rest', 'rest'>
-	| TypeScriptMap['nodes']['pattern.rest'];
+	| BuildInput<TypeScriptMap, 'pattern.element.spread'>
+	| TailInput<TypeScriptMap, 'pattern.element.spread', 'spread'>
+	| TypeScriptMap['nodes']['pattern.element.spread']
+	| BuildInput<TypeScriptMap, 'pattern.expression.collection.list'>
+	| TailInput<TypeScriptMap, 'pattern.expression.collection.list', 'list'>
+	| TypeScriptMap['nodes']['pattern.expression.collection.list']
+	| BuildInput<TypeScriptMap, 'pattern.expression.collection.object'>
+	| TailInput<TypeScriptMap, 'pattern.expression.collection.object', 'object'>
+	| TypeScriptMap['nodes']['pattern.expression.collection.object'];
 const declaration_parameter_public$326_name = (value: declaration_parameter_public$326_name$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -23946,15 +23946,15 @@ const declaration_parameter_public$326_name = (value: declaration_parameter_publ
 		case 'undefined':
 		case 'literal.null.undefined':
 			return b.lhsExpression(literal_null_undefined$105(value));
+		case 'spread':
+		case 'pattern.element.spread':
+			return pattern_element_spread$289(value);
 		case 'list':
-		case 'pattern.list':
-			return b.lhsExpression(pattern_list$241(value));
+		case 'pattern.expression.collection.list':
+			return b.lhsExpression(pattern_expression_collection_list$241(value));
 		case 'object':
-		case 'pattern.object':
-			return b.lhsExpression(pattern_object$237(value));
-		case 'rest':
-		case 'pattern.rest':
-			return pattern_rest$289(value);
+		case 'pattern.expression.collection.object':
+			return b.lhsExpression(pattern_expression_collection_object$237(value));
 		default:
 			return unbuilt('declaration.parameter.public.name', value);
 	}
@@ -27816,12 +27816,12 @@ const declaration_variable_constant$447_declarators = (value: declaration_variab
 	}
 };
 type declaration_variable_pattern$402_name$Item =
-	| BuildInput<TypeScriptMap, 'pattern.list'>
-	| TailInput<TypeScriptMap, 'pattern.list', 'list'>
-	| TypeScriptMap['nodes']['pattern.list']
-	| BuildInput<TypeScriptMap, 'pattern.object'>
-	| TailInput<TypeScriptMap, 'pattern.object', 'object'>
-	| TypeScriptMap['nodes']['pattern.object'];
+	| BuildInput<TypeScriptMap, 'pattern.expression.collection.list'>
+	| TailInput<TypeScriptMap, 'pattern.expression.collection.list', 'list'>
+	| TypeScriptMap['nodes']['pattern.expression.collection.list']
+	| BuildInput<TypeScriptMap, 'pattern.expression.collection.object'>
+	| TailInput<TypeScriptMap, 'pattern.expression.collection.object', 'object'>
+	| TypeScriptMap['nodes']['pattern.expression.collection.object'];
 const declaration_variable_pattern$402_name = (value: declaration_variable_pattern$402_name$Item) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.variable.pattern.name', value);
@@ -27835,22 +27835,22 @@ const declaration_variable_pattern$402_name = (value: declaration_variable_patte
 	}
 	switch (value.$path) {
 		case 'list':
-		case 'pattern.list':
-			return pattern_list$241(value);
+		case 'pattern.expression.collection.list':
+			return pattern_expression_collection_list$241(value);
 		case 'object':
-		case 'pattern.object':
-			return pattern_object$237(value);
+		case 'pattern.expression.collection.object':
+			return pattern_expression_collection_object$237(value);
 		default:
 			return unbuilt('declaration.variable.pattern.name', value);
 	}
 };
 type declaration_variable_pattern$440_name$Item =
-	| BuildInput<TypeScriptMap, 'pattern.list'>
-	| TailInput<TypeScriptMap, 'pattern.list', 'list'>
-	| TypeScriptMap['nodes']['pattern.list']
-	| BuildInput<TypeScriptMap, 'pattern.object'>
-	| TailInput<TypeScriptMap, 'pattern.object', 'object'>
-	| TypeScriptMap['nodes']['pattern.object'];
+	| BuildInput<TypeScriptMap, 'pattern.expression.collection.list'>
+	| TailInput<TypeScriptMap, 'pattern.expression.collection.list', 'list'>
+	| TypeScriptMap['nodes']['pattern.expression.collection.list']
+	| BuildInput<TypeScriptMap, 'pattern.expression.collection.object'>
+	| TailInput<TypeScriptMap, 'pattern.expression.collection.object', 'object'>
+	| TypeScriptMap['nodes']['pattern.expression.collection.object'];
 const declaration_variable_pattern$440_name = (value: declaration_variable_pattern$440_name$Item) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.variable.pattern.name', value);
@@ -27864,11 +27864,11 @@ const declaration_variable_pattern$440_name = (value: declaration_variable_patte
 	}
 	switch (value.$path) {
 		case 'list':
-		case 'pattern.list':
-			return pattern_list$241(value);
+		case 'pattern.expression.collection.list':
+			return pattern_expression_collection_list$241(value);
 		case 'object':
-		case 'pattern.object':
-			return pattern_object$237(value);
+		case 'pattern.expression.collection.object':
+			return pattern_expression_collection_object$237(value);
 		default:
 			return unbuilt('declaration.variable.pattern.name', value);
 	}
@@ -30003,9 +30003,9 @@ type element_tuple_member$332_name$Item =
 	| Text<TypeScriptMap, 'identifier'>
 	| BuildInput<TypeScriptMap, 'identifier'>
 	| TypeScriptMap['nodes']['identifier']
-	| PathInput<TypeScriptMap, 'pattern.rest'>
-	| TailInput<TypeScriptMap, 'pattern.rest', 'rest'>
-	| TypeScriptMap['nodes']['pattern.rest'];
+	| PathInput<TypeScriptMap, 'pattern.element.spread'>
+	| TailInput<TypeScriptMap, 'pattern.element.spread', 'spread'>
+	| TypeScriptMap['nodes']['pattern.element.spread'];
 const element_tuple_member$332_name = (value: element_tuple_member$332_name$Item) => {
 	if (typeof value === 'string') {
 		if (
@@ -30027,9 +30027,9 @@ const element_tuple_member$332_name = (value: element_tuple_member$332_name$Item
 		case 'identifier':
 			return identifier$1(value);
 		case undefined:
-		case 'rest':
-		case 'pattern.rest':
-			return pattern_rest$289(value);
+		case 'spread':
+		case 'pattern.element.spread':
+			return pattern_element_spread$289(value);
 		default:
 			return unbuilt('element.tuple.member.name', value);
 	}
@@ -30687,12 +30687,12 @@ type expression_assignment$260_left$Item =
 	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
 	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
 	| TypeScriptMap['nodes']['literal.null.undefined']
-	| BuildInput<TypeScriptMap, 'pattern.list'>
-	| TailInput<TypeScriptMap, 'pattern.list', 'list'>
-	| TypeScriptMap['nodes']['pattern.list']
-	| BuildInput<TypeScriptMap, 'pattern.object'>
-	| TailInput<TypeScriptMap, 'pattern.object', 'object'>
-	| TypeScriptMap['nodes']['pattern.object'];
+	| BuildInput<TypeScriptMap, 'pattern.expression.collection.list'>
+	| TailInput<TypeScriptMap, 'pattern.expression.collection.list', 'list'>
+	| TypeScriptMap['nodes']['pattern.expression.collection.list']
+	| BuildInput<TypeScriptMap, 'pattern.expression.collection.object'>
+	| TailInput<TypeScriptMap, 'pattern.expression.collection.object', 'object'>
+	| TypeScriptMap['nodes']['pattern.expression.collection.object'];
 const expression_assignment$260_left = (value: expression_assignment$260_left$Item) => {
 	if (typeof value === 'string') {
 		if (
@@ -30737,11 +30737,11 @@ const expression_assignment$260_left = (value: expression_assignment$260_left$It
 		case 'literal.null.undefined':
 			return b.lhsExpression(literal_null_undefined$105(value));
 		case 'list':
-		case 'pattern.list':
-			return b.lhsExpression(pattern_list$241(value));
+		case 'pattern.expression.collection.list':
+			return b.lhsExpression(pattern_expression_collection_list$241(value));
 		case 'object':
-		case 'pattern.object':
-			return b.lhsExpression(pattern_object$237(value));
+		case 'pattern.expression.collection.object':
+			return b.lhsExpression(pattern_expression_collection_object$237(value));
 		default:
 			return unbuilt('expression.assignment.left', value);
 	}
@@ -102114,7 +102114,71 @@ const literal_string_interpolated$272_elements = (value: literal_string_interpol
 			return unbuilt('literal.string.interpolated.elements', value);
 	}
 };
-type pattern_assignment$238_default$Item =
+type pattern_element_spread$289_pattern$Item =
+	| Text<TypeScriptMap, 'identifier'>
+	| BuildInput<TypeScriptMap, 'expression.cast.non_null'>
+	| TailInput<TypeScriptMap, 'expression.cast.non_null', 'non_null'>
+	| TypeScriptMap['nodes']['expression.cast.non_null']
+	| BuildInput<TypeScriptMap, 'expression.member'>
+	| TailInput<TypeScriptMap, 'expression.member', 'member'>
+	| TypeScriptMap['nodes']['expression.member']
+	| BuildInput<TypeScriptMap, 'expression.subscript'>
+	| TailInput<TypeScriptMap, 'expression.subscript', 'subscript'>
+	| TypeScriptMap['nodes']['expression.subscript']
+	| BuildInput<TypeScriptMap, 'identifier'>
+	| TypeScriptMap['nodes']['identifier']
+	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
+	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
+	| TypeScriptMap['nodes']['literal.null.undefined']
+	| BuildInput<TypeScriptMap, 'pattern.expression.collection.list'>
+	| TailInput<TypeScriptMap, 'pattern.expression.collection.list', 'list'>
+	| TypeScriptMap['nodes']['pattern.expression.collection.list']
+	| BuildInput<TypeScriptMap, 'pattern.expression.collection.object'>
+	| TailInput<TypeScriptMap, 'pattern.expression.collection.object', 'object'>
+	| TypeScriptMap['nodes']['pattern.expression.collection.object'];
+const pattern_element_spread$289_pattern = (value: pattern_element_spread$289_pattern$Item) => {
+	if (typeof value === 'string') {
+		if (
+			/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+				value
+			)
+		)
+			return b.identifier(value);
+		return b.identifier(value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered('pattern.element.spread.pattern', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [1, 105, 237, 241, 257, 258, 297])) return value;
+		return unseated('pattern.element.spread.pattern', value);
+	}
+	switch (value.$path) {
+		case 'non_null':
+		case 'expression.cast.non_null':
+			return expression_cast_non_null$297(value);
+		case 'member':
+		case 'expression.member':
+			return unbuilt('pattern.element.spread.pattern', value);
+		case 'subscript':
+		case 'expression.subscript':
+			return expression_subscript$258(value);
+		case 'identifier':
+			return identifier$1(value);
+		case 'undefined':
+		case 'literal.null.undefined':
+			return literal_null_undefined$105(value);
+		case 'list':
+		case 'pattern.expression.collection.list':
+			return pattern_expression_collection_list$241(value);
+		case 'object':
+		case 'pattern.expression.collection.object':
+			return pattern_expression_collection_object$237(value);
+		default:
+			return unbuilt('pattern.element.spread.pattern', value);
+	}
+};
+type pattern_expression_assignment$238_default$Item =
 	| 'import.meta'
 	| 'new.target'
 	| 'super'
@@ -102403,7 +102467,7 @@ type pattern_assignment$238_default$Item =
 			readonly $path: 'literal.number';
 			readonly $value: number | bigint;
 	  };
-const pattern_assignment$238_default = (value: pattern_assignment$238_default$Item) => {
+const pattern_expression_assignment$238_default = (value: pattern_expression_assignment$238_default$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'import.meta':
@@ -102449,7 +102513,7 @@ const pattern_assignment$238_default = (value: pattern_assignment$238_default$It
 			)
 		)
 			return value;
-		return unseated('pattern.assignment.default', value);
+		return unseated('pattern.expression.assignment.default', value);
 	}
 	switch (value.$path) {
 		case 'assignment':
@@ -102595,7 +102659,7 @@ const pattern_assignment$238_default = (value: pattern_assignment$238_default$It
 			return expression_call_construct_bare$255(value);
 		case 'call.member':
 		case 'expression.call.member':
-			return unbuilt('pattern.assignment.default', value);
+			return unbuilt('pattern.expression.assignment.default', value);
 		case 'template':
 		case 'expression.call.template':
 			return expression_call_template$424(value);
@@ -102613,7 +102677,7 @@ const pattern_assignment$238_default = (value: pattern_assignment$238_default$It
 			return expression_cast_satisfies$304(value);
 		case 'class':
 		case 'expression.class':
-			return unbuilt('pattern.assignment.default', value);
+			return unbuilt('pattern.expression.assignment.default', value);
 		case 'list':
 		case 'expression.collection.list':
 			return expression_collection_list$240(value);
@@ -102625,15 +102689,15 @@ const pattern_assignment$238_default = (value: pattern_assignment$238_default$It
 			return expression_conditional$266(value);
 		case 'function':
 		case 'expression.function':
-			return unbuilt('pattern.assignment.default', value);
+			return unbuilt('pattern.expression.assignment.default', value);
 		case 'instantiation':
 		case 'expression.instantiation':
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('pattern.assignment.default', value);
+			return unbuilt('pattern.expression.assignment.default', value);
 		case 'expression.member':
-			return unbuilt('pattern.assignment.default', value);
+			return unbuilt('pattern.expression.assignment.default', value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -102683,7 +102747,7 @@ const pattern_assignment$238_default = (value: pattern_assignment$238_default$It
 			return expression_yield$235(value);
 		case 'delegate':
 		case 'expression.yield.delegate':
-			return unbuilt('pattern.assignment.default', value);
+			return unbuilt('pattern.expression.assignment.default', value);
 		case 'identifier':
 			return identifier$1(value);
 		case 'false':
@@ -102752,12 +102816,12 @@ const pattern_assignment$238_default = (value: pattern_assignment$238_default$It
 				}
 				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
-			return unbuilt('pattern.assignment.default', value);
+			return unbuilt('pattern.expression.assignment.default', value);
 		default:
-			return unbuilt('pattern.assignment.default', value);
+			return unbuilt('pattern.expression.assignment.default', value);
 	}
 };
-type pattern_assignment$238_name$Item =
+type pattern_expression_assignment$238_name$Item =
 	| Text<TypeScriptMap, 'identifier'>
 	| BuildInput<TypeScriptMap, 'expression.cast.non_null'>
 	| TailInput<TypeScriptMap, 'expression.cast.non_null', 'non_null'>
@@ -102773,16 +102837,16 @@ type pattern_assignment$238_name$Item =
 	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
 	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
 	| TypeScriptMap['nodes']['literal.null.undefined']
-	| BuildInput<TypeScriptMap, 'pattern.list'>
-	| TailInput<TypeScriptMap, 'pattern.list', 'list'>
-	| TypeScriptMap['nodes']['pattern.list']
-	| BuildInput<TypeScriptMap, 'pattern.object'>
-	| TailInput<TypeScriptMap, 'pattern.object', 'object'>
-	| TypeScriptMap['nodes']['pattern.object']
-	| BuildInput<TypeScriptMap, 'pattern.rest'>
-	| TailInput<TypeScriptMap, 'pattern.rest', 'rest'>
-	| TypeScriptMap['nodes']['pattern.rest'];
-const pattern_assignment$238_name = (value: pattern_assignment$238_name$Item) => {
+	| BuildInput<TypeScriptMap, 'pattern.element.spread'>
+	| TailInput<TypeScriptMap, 'pattern.element.spread', 'spread'>
+	| TypeScriptMap['nodes']['pattern.element.spread']
+	| BuildInput<TypeScriptMap, 'pattern.expression.collection.list'>
+	| TailInput<TypeScriptMap, 'pattern.expression.collection.list', 'list'>
+	| TypeScriptMap['nodes']['pattern.expression.collection.list']
+	| BuildInput<TypeScriptMap, 'pattern.expression.collection.object'>
+	| TailInput<TypeScriptMap, 'pattern.expression.collection.object', 'object'>
+	| TypeScriptMap['nodes']['pattern.expression.collection.object'];
+const pattern_expression_assignment$238_name = (value: pattern_expression_assignment$238_name$Item) => {
 	if (typeof value === 'string') {
 		if (
 			/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
@@ -102793,12 +102857,12 @@ const pattern_assignment$238_name = (value: pattern_assignment$238_name$Item) =>
 		return b.lhsExpression(b.identifier(value));
 	}
 	if (typeof value === 'number') {
-		return unnumbered('pattern.assignment.name', Number.isSafeInteger(value) ? 'integer' : 'float');
+		return unnumbered('pattern.expression.assignment.name', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
 		if (seated(value, [288, 289])) return value;
 		if (seated(value, [1, 105, 237, 241, 257, 258, 297])) return b.lhsExpression(value);
-		return unseated('pattern.assignment.name', value);
+		return unseated('pattern.expression.assignment.name', value);
 	}
 	switch (value.$path) {
 		case 'non_null':
@@ -102806,7 +102870,7 @@ const pattern_assignment$238_name = (value: pattern_assignment$238_name$Item) =>
 			return b.lhsExpression(expression_cast_non_null$297(value));
 		case 'member':
 		case 'expression.member':
-			return unbuilt('pattern.assignment.name', value);
+			return unbuilt('pattern.expression.assignment.name', value);
 		case 'subscript':
 		case 'expression.subscript':
 			return b.lhsExpression(expression_subscript$258(value));
@@ -102815,145 +102879,20 @@ const pattern_assignment$238_name = (value: pattern_assignment$238_name$Item) =>
 		case 'undefined':
 		case 'literal.null.undefined':
 			return b.lhsExpression(literal_null_undefined$105(value));
+		case 'spread':
+		case 'pattern.element.spread':
+			return pattern_element_spread$289(value);
 		case 'list':
-		case 'pattern.list':
-			return b.lhsExpression(pattern_list$241(value));
+		case 'pattern.expression.collection.list':
+			return b.lhsExpression(pattern_expression_collection_list$241(value));
 		case 'object':
-		case 'pattern.object':
-			return b.lhsExpression(pattern_object$237(value));
-		case 'rest':
-		case 'pattern.rest':
-			return pattern_rest$289(value);
+		case 'pattern.expression.collection.object':
+			return b.lhsExpression(pattern_expression_collection_object$237(value));
 		default:
-			return unbuilt('pattern.assignment.name', value);
+			return unbuilt('pattern.expression.assignment.name', value);
 	}
 };
-type pattern_list$241_elements$Item =
-	| Text<TypeScriptMap, 'identifier'>
-	| BuildInput<TypeScriptMap, 'expression.cast.non_null'>
-	| TailInput<TypeScriptMap, 'expression.cast.non_null', 'non_null'>
-	| TypeScriptMap['nodes']['expression.cast.non_null']
-	| BuildInput<TypeScriptMap, 'expression.member'>
-	| TailInput<TypeScriptMap, 'expression.member', 'member'>
-	| TypeScriptMap['nodes']['expression.member']
-	| BuildInput<TypeScriptMap, 'expression.subscript'>
-	| TailInput<TypeScriptMap, 'expression.subscript', 'subscript'>
-	| TypeScriptMap['nodes']['expression.subscript']
-	| BuildInput<TypeScriptMap, 'identifier'>
-	| TypeScriptMap['nodes']['identifier']
-	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
-	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
-	| TypeScriptMap['nodes']['literal.null.undefined']
-	| BuildInput<TypeScriptMap, 'pattern.assignment'>
-	| TailInput<TypeScriptMap, 'pattern.assignment', 'assignment'>
-	| TypeScriptMap['nodes']['pattern.assignment']
-	| BuildInput<TypeScriptMap, 'pattern.list'>
-	| TailInput<TypeScriptMap, 'pattern.list', 'list'>
-	| TypeScriptMap['nodes']['pattern.list']
-	| BuildInput<TypeScriptMap, 'pattern.object'>
-	| TailInput<TypeScriptMap, 'pattern.object', 'object'>
-	| TypeScriptMap['nodes']['pattern.object']
-	| BuildInput<TypeScriptMap, 'pattern.rest'>
-	| TailInput<TypeScriptMap, 'pattern.rest', 'rest'>
-	| TypeScriptMap['nodes']['pattern.rest'];
-const pattern_list$241_elements = (value: pattern_list$241_elements$Item) => {
-	if (value === null) return null;
-	if (typeof value === 'string') {
-		if (
-			/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-				value
-			)
-		)
-			return b.lhsExpression(b.identifier(value));
-		return b.lhsExpression(b.identifier(value));
-	}
-	if (typeof value === 'number') {
-		return unnumbered('pattern.list.elements', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [238, 288, 289])) return value;
-		if (seated(value, [1, 105, 237, 241, 257, 258, 297])) return b.lhsExpression(value);
-		return unseated('pattern.list.elements', value);
-	}
-	switch (value.$path) {
-		case 'non_null':
-		case 'expression.cast.non_null':
-			return b.lhsExpression(expression_cast_non_null$297(value));
-		case 'member':
-		case 'expression.member':
-			return unbuilt('pattern.list.elements', value);
-		case 'subscript':
-		case 'expression.subscript':
-			return b.lhsExpression(expression_subscript$258(value));
-		case 'identifier':
-			return b.lhsExpression(identifier$1(value));
-		case 'undefined':
-		case 'literal.null.undefined':
-			return b.lhsExpression(literal_null_undefined$105(value));
-		case 'assignment':
-		case 'pattern.assignment':
-			return pattern_assignment$238(value);
-		case 'list':
-		case 'pattern.list':
-			return b.lhsExpression(pattern_list$241(value));
-		case 'object':
-		case 'pattern.object':
-			return b.lhsExpression(pattern_object$237(value));
-		case 'rest':
-		case 'pattern.rest':
-			return pattern_rest$289(value);
-		default:
-			return unbuilt('pattern.list.elements', value);
-	}
-};
-type pattern_object$237_properties$Item =
-	| Text<TypeScriptMap, 'identifier'>
-	| BuildInput<TypeScriptMap, 'identifier'>
-	| TypeScriptMap['nodes']['identifier']
-	| BuildInput<TypeScriptMap, 'pattern.object.assignment'>
-	| TailInput<TypeScriptMap, 'pattern.object.assignment', 'assignment'>
-	| TypeScriptMap['nodes']['pattern.object.assignment']
-	| BuildInput<TypeScriptMap, 'pattern.object.pair'>
-	| TailInput<TypeScriptMap, 'pattern.object.pair', 'pair'>
-	| TypeScriptMap['nodes']['pattern.object.pair']
-	| BuildInput<TypeScriptMap, 'pattern.rest'>
-	| TailInput<TypeScriptMap, 'pattern.rest', 'rest'>
-	| TypeScriptMap['nodes']['pattern.rest'];
-const pattern_object$237_properties = (value: pattern_object$237_properties$Item) => {
-	if (value === null) return null;
-	if (typeof value === 'string') {
-		if (
-			/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-				value
-			)
-		)
-			return b.identifier(value);
-		return b.identifier(value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered('pattern.object.properties', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [1, 239, 289, 292])) return value;
-		return unseated('pattern.object.properties', value);
-	}
-	switch (value.$path) {
-		case 'identifier':
-			return identifier$1(value);
-		case 'assignment':
-		case 'pattern.object.assignment':
-			return pattern_object_assignment$239(value);
-		case 'pair':
-		case 'pattern.object.pair':
-			return unbuilt('pattern.object.properties', value);
-		case 'rest':
-		case 'pattern.rest':
-			return pattern_rest$289(value);
-		default:
-			return unbuilt('pattern.object.properties', value);
-	}
-};
-type pattern_object_assignment$239_default$Item =
+type pattern_expression_assignment$239_default$Item =
 	| 'import.meta'
 	| 'new.target'
 	| 'super'
@@ -103242,7 +103181,7 @@ type pattern_object_assignment$239_default$Item =
 			readonly $path: 'literal.number';
 			readonly $value: number | bigint;
 	  };
-const pattern_object_assignment$239_default = (value: pattern_object_assignment$239_default$Item) => {
+const pattern_expression_assignment$239_default = (value: pattern_expression_assignment$239_default$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'import.meta':
@@ -103288,7 +103227,7 @@ const pattern_object_assignment$239_default = (value: pattern_object_assignment$
 			)
 		)
 			return value;
-		return unseated('pattern.object.assignment.default', value);
+		return unseated('pattern.expression.assignment.default', value);
 	}
 	switch (value.$path) {
 		case 'assignment':
@@ -103434,7 +103373,7 @@ const pattern_object_assignment$239_default = (value: pattern_object_assignment$
 			return expression_call_construct_bare$255(value);
 		case 'call.member':
 		case 'expression.call.member':
-			return unbuilt('pattern.object.assignment.default', value);
+			return unbuilt('pattern.expression.assignment.default', value);
 		case 'template':
 		case 'expression.call.template':
 			return expression_call_template$424(value);
@@ -103452,7 +103391,7 @@ const pattern_object_assignment$239_default = (value: pattern_object_assignment$
 			return expression_cast_satisfies$304(value);
 		case 'class':
 		case 'expression.class':
-			return unbuilt('pattern.object.assignment.default', value);
+			return unbuilt('pattern.expression.assignment.default', value);
 		case 'list':
 		case 'expression.collection.list':
 			return expression_collection_list$240(value);
@@ -103464,15 +103403,15 @@ const pattern_object_assignment$239_default = (value: pattern_object_assignment$
 			return expression_conditional$266(value);
 		case 'function':
 		case 'expression.function':
-			return unbuilt('pattern.object.assignment.default', value);
+			return unbuilt('pattern.expression.assignment.default', value);
 		case 'instantiation':
 		case 'expression.instantiation':
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('pattern.object.assignment.default', value);
+			return unbuilt('pattern.expression.assignment.default', value);
 		case 'expression.member':
-			return unbuilt('pattern.object.assignment.default', value);
+			return unbuilt('pattern.expression.assignment.default', value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -103522,7 +103461,7 @@ const pattern_object_assignment$239_default = (value: pattern_object_assignment$
 			return expression_yield$235(value);
 		case 'delegate':
 		case 'expression.yield.delegate':
-			return unbuilt('pattern.object.assignment.default', value);
+			return unbuilt('pattern.expression.assignment.default', value);
 		case 'identifier':
 			return identifier$1(value);
 		case 'false':
@@ -103591,52 +103530,12 @@ const pattern_object_assignment$239_default = (value: pattern_object_assignment$
 				}
 				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
-			return unbuilt('pattern.object.assignment.default', value);
+			return unbuilt('pattern.expression.assignment.default', value);
 		default:
-			return unbuilt('pattern.object.assignment.default', value);
+			return unbuilt('pattern.expression.assignment.default', value);
 	}
 };
-type pattern_object_assignment$239_name$Item =
-	| Text<TypeScriptMap, 'identifier'>
-	| BuildInput<TypeScriptMap, 'identifier'>
-	| TypeScriptMap['nodes']['identifier']
-	| BuildInput<TypeScriptMap, 'pattern.list'>
-	| TailInput<TypeScriptMap, 'pattern.list', 'list'>
-	| TypeScriptMap['nodes']['pattern.list']
-	| BuildInput<TypeScriptMap, 'pattern.object'>
-	| TailInput<TypeScriptMap, 'pattern.object', 'object'>
-	| TypeScriptMap['nodes']['pattern.object'];
-const pattern_object_assignment$239_name = (value: pattern_object_assignment$239_name$Item) => {
-	if (typeof value === 'string') {
-		if (
-			/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-				value
-			)
-		)
-			return b.identifier(value);
-		return b.identifier(value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered('pattern.object.assignment.name', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [1, 237, 241])) return value;
-		return unseated('pattern.object.assignment.name', value);
-	}
-	switch (value.$path) {
-		case 'identifier':
-			return identifier$1(value);
-		case 'list':
-		case 'pattern.list':
-			return pattern_list$241(value);
-		case 'object':
-		case 'pattern.object':
-			return pattern_object$237(value);
-		default:
-			return unbuilt('pattern.object.assignment.name', value);
-	}
-};
-type pattern_rest$289_pattern$Item =
+type pattern_expression_assignment$239_name$Item =
 	| Text<TypeScriptMap, 'identifier'>
 	| BuildInput<TypeScriptMap, 'expression.cast.non_null'>
 	| TailInput<TypeScriptMap, 'expression.cast.non_null', 'non_null'>
@@ -103652,13 +103551,16 @@ type pattern_rest$289_pattern$Item =
 	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
 	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
 	| TypeScriptMap['nodes']['literal.null.undefined']
-	| BuildInput<TypeScriptMap, 'pattern.list'>
-	| TailInput<TypeScriptMap, 'pattern.list', 'list'>
-	| TypeScriptMap['nodes']['pattern.list']
-	| BuildInput<TypeScriptMap, 'pattern.object'>
-	| TailInput<TypeScriptMap, 'pattern.object', 'object'>
-	| TypeScriptMap['nodes']['pattern.object'];
-const pattern_rest$289_pattern = (value: pattern_rest$289_pattern$Item) => {
+	| BuildInput<TypeScriptMap, 'pattern.element.spread'>
+	| TailInput<TypeScriptMap, 'pattern.element.spread', 'spread'>
+	| TypeScriptMap['nodes']['pattern.element.spread']
+	| BuildInput<TypeScriptMap, 'pattern.expression.collection.list'>
+	| TailInput<TypeScriptMap, 'pattern.expression.collection.list', 'list'>
+	| TypeScriptMap['nodes']['pattern.expression.collection.list']
+	| BuildInput<TypeScriptMap, 'pattern.expression.collection.object'>
+	| TailInput<TypeScriptMap, 'pattern.expression.collection.object', 'object'>
+	| TypeScriptMap['nodes']['pattern.expression.collection.object'];
+const pattern_expression_assignment$239_name = (value: pattern_expression_assignment$239_name$Item) => {
 	if (typeof value === 'string') {
 		if (
 			/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
@@ -103669,35 +103571,170 @@ const pattern_rest$289_pattern = (value: pattern_rest$289_pattern$Item) => {
 		return b.identifier(value);
 	}
 	if (typeof value === 'number') {
-		return unnumbered('pattern.rest.pattern', Number.isSafeInteger(value) ? 'integer' : 'float');
+		return unnumbered('pattern.expression.assignment.name', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [1, 105, 237, 241, 257, 258, 297])) return value;
-		return unseated('pattern.rest.pattern', value);
+		if (seated(value, [1, 237, 241])) return value;
+		return unseated('pattern.expression.assignment.name', value);
 	}
 	switch (value.$path) {
 		case 'non_null':
 		case 'expression.cast.non_null':
-			return expression_cast_non_null$297(value);
+			return unbuilt('pattern.expression.assignment.name', value);
 		case 'member':
 		case 'expression.member':
-			return unbuilt('pattern.rest.pattern', value);
+			return unbuilt('pattern.expression.assignment.name', value);
 		case 'subscript':
 		case 'expression.subscript':
-			return expression_subscript$258(value);
+			return unbuilt('pattern.expression.assignment.name', value);
 		case 'identifier':
 			return identifier$1(value);
 		case 'undefined':
 		case 'literal.null.undefined':
-			return literal_null_undefined$105(value);
+			return unbuilt('pattern.expression.assignment.name', value);
+		case 'spread':
+		case 'pattern.element.spread':
+			return unbuilt('pattern.expression.assignment.name', value);
 		case 'list':
-		case 'pattern.list':
-			return pattern_list$241(value);
+		case 'pattern.expression.collection.list':
+			return pattern_expression_collection_list$241(value);
 		case 'object':
-		case 'pattern.object':
-			return pattern_object$237(value);
+		case 'pattern.expression.collection.object':
+			return pattern_expression_collection_object$237(value);
 		default:
-			return unbuilt('pattern.rest.pattern', value);
+			return unbuilt('pattern.expression.assignment.name', value);
+	}
+};
+type pattern_expression_collection_list$241_elements$Item =
+	| Text<TypeScriptMap, 'identifier'>
+	| BuildInput<TypeScriptMap, 'expression.cast.non_null'>
+	| TailInput<TypeScriptMap, 'expression.cast.non_null', 'non_null'>
+	| TypeScriptMap['nodes']['expression.cast.non_null']
+	| BuildInput<TypeScriptMap, 'expression.member'>
+	| TailInput<TypeScriptMap, 'expression.member', 'member'>
+	| TypeScriptMap['nodes']['expression.member']
+	| BuildInput<TypeScriptMap, 'expression.subscript'>
+	| TailInput<TypeScriptMap, 'expression.subscript', 'subscript'>
+	| TypeScriptMap['nodes']['expression.subscript']
+	| BuildInput<TypeScriptMap, 'identifier'>
+	| TypeScriptMap['nodes']['identifier']
+	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
+	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
+	| TypeScriptMap['nodes']['literal.null.undefined']
+	| BuildInput<TypeScriptMap, 'pattern.element.spread'>
+	| TailInput<TypeScriptMap, 'pattern.element.spread', 'spread'>
+	| TypeScriptMap['nodes']['pattern.element.spread']
+	| BuildInput<TypeScriptMap, 'pattern.expression.assignment'>
+	| TailInput<TypeScriptMap, 'pattern.expression.assignment', 'assignment'>
+	| TypeScriptMap['nodes']['pattern.expression.assignment']
+	| BuildInput<TypeScriptMap, 'pattern.expression.collection.list'>
+	| TailInput<TypeScriptMap, 'pattern.expression.collection.list', 'list'>
+	| TypeScriptMap['nodes']['pattern.expression.collection.list']
+	| BuildInput<TypeScriptMap, 'pattern.expression.collection.object'>
+	| TailInput<TypeScriptMap, 'pattern.expression.collection.object', 'object'>
+	| TypeScriptMap['nodes']['pattern.expression.collection.object'];
+const pattern_expression_collection_list$241_elements = (
+	value: pattern_expression_collection_list$241_elements$Item
+) => {
+	if (value === null) return null;
+	if (typeof value === 'string') {
+		if (
+			/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+				value
+			)
+		)
+			return b.lhsExpression(b.identifier(value));
+		return b.lhsExpression(b.identifier(value));
+	}
+	if (typeof value === 'number') {
+		return unnumbered('pattern.expression.collection.list.elements', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [238, 288, 289])) return value;
+		if (seated(value, [1, 105, 237, 241, 257, 258, 297])) return b.lhsExpression(value);
+		return unseated('pattern.expression.collection.list.elements', value);
+	}
+	switch (value.$path) {
+		case 'non_null':
+		case 'expression.cast.non_null':
+			return b.lhsExpression(expression_cast_non_null$297(value));
+		case 'member':
+		case 'expression.member':
+			return unbuilt('pattern.expression.collection.list.elements', value);
+		case 'subscript':
+		case 'expression.subscript':
+			return b.lhsExpression(expression_subscript$258(value));
+		case 'identifier':
+			return b.lhsExpression(identifier$1(value));
+		case 'undefined':
+		case 'literal.null.undefined':
+			return b.lhsExpression(literal_null_undefined$105(value));
+		case 'spread':
+		case 'pattern.element.spread':
+			return pattern_element_spread$289(value);
+		case 'assignment':
+		case 'pattern.expression.assignment':
+			return pattern_expression_assignment$238(value);
+		case 'list':
+		case 'pattern.expression.collection.list':
+			return b.lhsExpression(pattern_expression_collection_list$241(value));
+		case 'object':
+		case 'pattern.expression.collection.object':
+			return b.lhsExpression(pattern_expression_collection_object$237(value));
+		default:
+			return unbuilt('pattern.expression.collection.list.elements', value);
+	}
+};
+type pattern_expression_collection_object$237_properties$Item =
+	| Text<TypeScriptMap, 'identifier'>
+	| BuildInput<TypeScriptMap, 'identifier'>
+	| TypeScriptMap['nodes']['identifier']
+	| BuildInput<TypeScriptMap, 'pattern.element.pair'>
+	| TailInput<TypeScriptMap, 'pattern.element.pair', 'pair'>
+	| TypeScriptMap['nodes']['pattern.element.pair']
+	| BuildInput<TypeScriptMap, 'pattern.element.spread'>
+	| TailInput<TypeScriptMap, 'pattern.element.spread', 'spread'>
+	| TypeScriptMap['nodes']['pattern.element.spread']
+	| BuildInput<TypeScriptMap, 'pattern.expression.assignment'>
+	| TailInput<TypeScriptMap, 'pattern.expression.assignment', 'assignment'>
+	| TypeScriptMap['nodes']['pattern.expression.assignment'];
+const pattern_expression_collection_object$237_properties = (
+	value: pattern_expression_collection_object$237_properties$Item
+) => {
+	if (value === null) return null;
+	if (typeof value === 'string') {
+		if (
+			/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+				value
+			)
+		)
+			return b.identifier(value);
+		return b.identifier(value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered(
+			'pattern.expression.collection.object.properties',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
+	}
+	if (isNode(value)) {
+		if (seated(value, [1, 239, 289, 292])) return value;
+		return unseated('pattern.expression.collection.object.properties', value);
+	}
+	switch (value.$path) {
+		case 'identifier':
+			return identifier$1(value);
+		case 'pair':
+		case 'pattern.element.pair':
+			return unbuilt('pattern.expression.collection.object.properties', value);
+		case 'spread':
+		case 'pattern.element.spread':
+			return pattern_element_spread$289(value);
+		case 'assignment':
+		case 'pattern.expression.assignment':
+			return pattern_expression_assignment$239(value);
+		default:
+			return unbuilt('pattern.expression.collection.object.properties', value);
 	}
 };
 type statement_block$209_label$Item =
@@ -114161,12 +114198,12 @@ type statement_loop_for_each$214_target$Item =
 	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
 	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
 	| TypeScriptMap['nodes']['literal.null.undefined']
-	| BuildInput<TypeScriptMap, 'pattern.list'>
-	| TailInput<TypeScriptMap, 'pattern.list', 'list'>
-	| TypeScriptMap['nodes']['pattern.list']
-	| BuildInput<TypeScriptMap, 'pattern.object'>
-	| TailInput<TypeScriptMap, 'pattern.object', 'object'>
-	| TypeScriptMap['nodes']['pattern.object'];
+	| BuildInput<TypeScriptMap, 'pattern.expression.collection.list'>
+	| TailInput<TypeScriptMap, 'pattern.expression.collection.list', 'list'>
+	| TypeScriptMap['nodes']['pattern.expression.collection.list']
+	| BuildInput<TypeScriptMap, 'pattern.expression.collection.object'>
+	| TailInput<TypeScriptMap, 'pattern.expression.collection.object', 'object'>
+	| TypeScriptMap['nodes']['pattern.expression.collection.object'];
 const statement_loop_for_each$214_target = (value: statement_loop_for_each$214_target$Item) => {
 	if (typeof value === 'string') {
 		if (
@@ -114223,11 +114260,11 @@ const statement_loop_for_each$214_target = (value: statement_loop_for_each$214_t
 		case 'literal.null.undefined':
 			return b.lhsExpression(literal_null_undefined$105(value));
 		case 'list':
-		case 'pattern.list':
-			return b.lhsExpression(pattern_list$241(value));
+		case 'pattern.expression.collection.list':
+			return b.lhsExpression(pattern_expression_collection_list$241(value));
 		case 'object':
-		case 'pattern.object':
-			return b.lhsExpression(pattern_object$237(value));
+		case 'pattern.expression.collection.object':
+			return b.lhsExpression(pattern_expression_collection_object$237(value));
 		default:
 			return unbuilt('statement.loop.for_each.target', value);
 	}
@@ -115928,12 +115965,12 @@ type statement_loop_for_each_enumerate$214_target$Item =
 	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
 	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
 	| TypeScriptMap['nodes']['literal.null.undefined']
-	| BuildInput<TypeScriptMap, 'pattern.list'>
-	| TailInput<TypeScriptMap, 'pattern.list', 'list'>
-	| TypeScriptMap['nodes']['pattern.list']
-	| BuildInput<TypeScriptMap, 'pattern.object'>
-	| TailInput<TypeScriptMap, 'pattern.object', 'object'>
-	| TypeScriptMap['nodes']['pattern.object'];
+	| BuildInput<TypeScriptMap, 'pattern.expression.collection.list'>
+	| TailInput<TypeScriptMap, 'pattern.expression.collection.list', 'list'>
+	| TypeScriptMap['nodes']['pattern.expression.collection.list']
+	| BuildInput<TypeScriptMap, 'pattern.expression.collection.object'>
+	| TailInput<TypeScriptMap, 'pattern.expression.collection.object', 'object'>
+	| TypeScriptMap['nodes']['pattern.expression.collection.object'];
 const statement_loop_for_each_enumerate$214_target = (value: statement_loop_for_each_enumerate$214_target$Item) => {
 	if (typeof value === 'string') {
 		if (
@@ -115990,11 +116027,11 @@ const statement_loop_for_each_enumerate$214_target = (value: statement_loop_for_
 		case 'literal.null.undefined':
 			return b.lhsExpression(literal_null_undefined$105(value));
 		case 'list':
-		case 'pattern.list':
-			return b.lhsExpression(pattern_list$241(value));
+		case 'pattern.expression.collection.list':
+			return b.lhsExpression(pattern_expression_collection_list$241(value));
 		case 'object':
-		case 'pattern.object':
-			return b.lhsExpression(pattern_object$237(value));
+		case 'pattern.expression.collection.object':
+			return b.lhsExpression(pattern_expression_collection_object$237(value));
 		default:
 			return unbuilt('statement.loop.for_each.enumerate.target', value);
 	}
@@ -132967,46 +133004,46 @@ const modifier_visibility_public$32 = (input: PathInput<TypeScriptMap, 'modifier
 	if (unroutedSlot !== undefined) return unrouted('modifier.visibility.public', unroutedSlot);
 	return 32;
 };
-const pattern_assignment$238 = (
-	input: PathInput<TypeScriptMap, 'pattern.assignment', 'assignment'>
-): ReturnType<typeof b.assignmentPattern> => {
-	const unroutedSlot = unroutedIn(input, ['default', 'name']);
-	if (unroutedSlot !== undefined) return unrouted('pattern.assignment', unroutedSlot);
-	return b.assignmentPattern({
-		name: pattern_assignment$238_name(input.name),
-		default: pattern_assignment$238_default(input.default)
-	});
-};
-const pattern_list$241 = (
-	input: PathInput<TypeScriptMap, 'pattern.list', 'list'>
-): ReturnType<typeof b.arrayPattern> => {
-	const unroutedSlot = unroutedIn(input, ['elements']);
-	if (unroutedSlot !== undefined) return unrouted('pattern.list', unroutedSlot);
-	return b.arrayPattern(...(input.elements ?? []).map(pattern_list$241_elements));
-};
-const pattern_object$237 = (
-	input: PathInput<TypeScriptMap, 'pattern.object', 'object'>
-): ReturnType<typeof b.objectPattern> => {
-	const unroutedSlot = unroutedIn(input, ['properties']);
-	if (unroutedSlot !== undefined) return unrouted('pattern.object', unroutedSlot);
-	return b.objectPattern(...(input.properties ?? []).map(pattern_object$237_properties));
-};
-const pattern_object_assignment$239 = (
-	input: PathInput<TypeScriptMap, 'pattern.object.assignment', 'assignment'>
-): ReturnType<typeof b.objectAssignmentPattern> => {
-	const unroutedSlot = unroutedIn(input, ['default', 'name']);
-	if (unroutedSlot !== undefined) return unrouted('pattern.object.assignment', unroutedSlot);
-	return b.objectAssignmentPattern({
-		name: pattern_object_assignment$239_name(input.name),
-		default: pattern_object_assignment$239_default(input.default)
-	});
-};
-const pattern_rest$289 = (
-	input: PathInput<TypeScriptMap, 'pattern.rest', 'rest'>
+const pattern_element_spread$289 = (
+	input: PathInput<TypeScriptMap, 'pattern.element.spread', 'spread'>
 ): ReturnType<typeof b.restPattern> => {
 	const unroutedSlot = unroutedIn(input, ['pattern']);
-	if (unroutedSlot !== undefined) return unrouted('pattern.rest', unroutedSlot);
-	return b.restPattern(pattern_rest$289_pattern(input.pattern));
+	if (unroutedSlot !== undefined) return unrouted('pattern.element.spread', unroutedSlot);
+	return b.restPattern(pattern_element_spread$289_pattern(input.pattern));
+};
+const pattern_expression_assignment$238 = (
+	input: PathInput<TypeScriptMap, 'pattern.expression.assignment', 'assignment'>
+): ReturnType<typeof b.assignmentPattern> => {
+	const unroutedSlot = unroutedIn(input, ['default', 'name']);
+	if (unroutedSlot !== undefined) return unrouted('pattern.expression.assignment', unroutedSlot);
+	return b.assignmentPattern({
+		name: pattern_expression_assignment$238_name(input.name),
+		default: pattern_expression_assignment$238_default(input.default)
+	});
+};
+const pattern_expression_assignment$239 = (
+	input: PathInput<TypeScriptMap, 'pattern.expression.assignment', 'assignment'>
+): ReturnType<typeof b.objectAssignmentPattern> => {
+	const unroutedSlot = unroutedIn(input, ['default', 'name']);
+	if (unroutedSlot !== undefined) return unrouted('pattern.expression.assignment', unroutedSlot);
+	return b.objectAssignmentPattern({
+		name: pattern_expression_assignment$239_name(input.name),
+		default: pattern_expression_assignment$239_default(input.default)
+	});
+};
+const pattern_expression_collection_list$241 = (
+	input: PathInput<TypeScriptMap, 'pattern.expression.collection.list', 'list'>
+): ReturnType<typeof b.arrayPattern> => {
+	const unroutedSlot = unroutedIn(input, ['elements']);
+	if (unroutedSlot !== undefined) return unrouted('pattern.expression.collection.list', unroutedSlot);
+	return b.arrayPattern(...(input.elements ?? []).map(pattern_expression_collection_list$241_elements));
+};
+const pattern_expression_collection_object$237 = (
+	input: PathInput<TypeScriptMap, 'pattern.expression.collection.object', 'object'>
+): ReturnType<typeof b.objectPattern> => {
+	const unroutedSlot = unroutedIn(input, ['properties']);
+	if (unroutedSlot !== undefined) return unrouted('pattern.expression.collection.object', unroutedSlot);
+	return b.objectPattern(...(input.properties ?? []).map(pattern_expression_collection_object$237_properties));
 };
 const statement_block$209 = (
 	input: PathInput<TypeScriptMap, 'statement.block', 'block'>
@@ -134247,20 +134284,16 @@ const modifier_visibility_protected = (input: PathInput<TypeScriptMap, 'modifier
 const modifier_visibility_public = (input: PathInput<TypeScriptMap, 'modifier.visibility.public'>) => {
 	return modifier_visibility_public$32(input);
 };
-const pattern_assignment = (input: PathInput<TypeScriptMap, 'pattern.assignment'>) => {
-	return pattern_assignment$238(input);
+const pattern_element_spread = (input: PathInput<TypeScriptMap, 'pattern.element.spread'>) => {
+	return pattern_element_spread$289(input);
 };
-const pattern_list = (input: PathInput<TypeScriptMap, 'pattern.list'>) => {
-	return pattern_list$241(input);
+const pattern_expression_collection_list = (input: PathInput<TypeScriptMap, 'pattern.expression.collection.list'>) => {
+	return pattern_expression_collection_list$241(input);
 };
-const pattern_object = (input: PathInput<TypeScriptMap, 'pattern.object'>) => {
-	return pattern_object$237(input);
-};
-const pattern_object_assignment = (input: PathInput<TypeScriptMap, 'pattern.object.assignment'>) => {
-	return pattern_object_assignment$239(input);
-};
-const pattern_rest = (input: PathInput<TypeScriptMap, 'pattern.rest'>) => {
-	return pattern_rest$289(input);
+const pattern_expression_collection_object = (
+	input: PathInput<TypeScriptMap, 'pattern.expression.collection.object'>
+) => {
+	return pattern_expression_collection_object$237(input);
 };
 const statement_block = (input: PathInput<TypeScriptMap, 'statement.block'>) => {
 	if (input.label !== undefined) return unrouted('statement.block', 'label');
@@ -134646,10 +134679,10 @@ export const portableBuild = {
 		})
 	},
 	pattern: {
-		assignment: pattern_assignment,
-		list: pattern_list,
-		object: Object.assign(pattern_object, { assignment: pattern_object_assignment }),
-		rest: pattern_rest
+		element: { spread: pattern_element_spread },
+		expression: {
+			collection: { list: pattern_expression_collection_list, object: pattern_expression_collection_object }
+		}
 	},
 	statement: {
 		block: statement_block,

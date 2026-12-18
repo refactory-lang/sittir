@@ -94,7 +94,7 @@ describe('the portable build table', () => {
 	});
 
 	it('keys python list patterns by holder, with no hidden kind', () => {
-		const arms = armsOf('python', 'pattern.list');
+		const arms = armsOf('python', 'pattern.expression.collection.list');
 		expect(arms.map((arm) => arm.kind).sort()).toEqual([python.kinds.CaseListPattern, python.kinds.ListPattern].sort());
 		for (const arm of arms) expect(arm.holders?.length ?? 0).toBeGreaterThan(0);
 	});
@@ -275,9 +275,9 @@ describe('the portable build table', () => {
 	});
 
 	it('drops an arm with a required grammar slot no slot, modifier or preset fills, so a bare path builds only the forms with nothing to preset', () => {
-		expect(armsOf('rust', 'pattern.range').map((arm) => arm.kind)).toEqual([rust.kinds.RangePatternLowerBounded]);
+		expect(armsOf('rust', 'pattern.expression.range').map((arm) => arm.kind)).toEqual([rust.kinds.RangePatternLowerBounded]);
 		expect(armsOf('rust', 'expression.binary')).toEqual([]);
-		expect(armsOf('rust', 'pattern.range.inclusive').length).toBeGreaterThan(0);
+		expect(armsOf('rust', 'pattern.expression.range.inclusive').length).toBeGreaterThan(0);
 	});
 
 	it("requires the slots that complete the kind a route enters: an except clause's name, its type", () => {
@@ -386,9 +386,9 @@ describe('the portable build table', () => {
 
 	const expectedDiagnostics: Readonly<Record<keyof typeof languages, readonly string[]>> = {
 		python: [
-			'portable-narrowing-intersected pattern.list.elements',
-			'portable-narrowing-intersected pattern.tuple.bare.elements',
-			'portable-narrowing-intersected pattern.tuple.elements',
+			'portable-narrowing-intersected pattern.expression.collection.list.elements',
+			'portable-narrowing-intersected pattern.expression.collection.tuple.bare.elements',
+			'portable-narrowing-intersected pattern.expression.collection.tuple.elements',
 			'portable-value-unshaped literal.number.integer.imaginary'
 		],
 		rust: [

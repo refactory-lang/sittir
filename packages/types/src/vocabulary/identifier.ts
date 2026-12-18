@@ -26,7 +26,7 @@ export namespace Identifier {
 			| V.Expression.Any<G>
 			| V.Identifier.Any<G>
 			| V.Literal.Any<G>
-			| V.Pattern.Rest<G>
+			| V.Pattern.Element.Spread<G>
 			| string
 			| V.Type.Any<G>
 		>;

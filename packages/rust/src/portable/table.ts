@@ -59848,145 +59848,163 @@ export const build: PortableBuildTable = {
 				}
 			]
 		},
-		'pattern.const': {
+		'pattern.element.struct.base': {
 			root: true,
 			arms: [
 				{
-					kind: 487,
-					builder: 'constPattern',
+					kind: 318,
+					slots: [],
+					presets: [],
+					modifiers: {},
+					when: []
+				}
+			]
+		},
+		'pattern.element.struct.field': {
+			root: true,
+			arms: [
+				{
+					kind: 416,
+					builder: 'fieldPatternShorthand',
 					slots: [
 						{
-							name: 'statements',
+							name: 'member',
 							steps: [
 								{
-									key: 'body',
-									builder: 'block'
-								},
-								{
-									key: 'statements',
-									optional: true
-								}
-							],
-							multiple: false,
-							list: true,
-							seats: [
-								{
-									at: [310, 'statements'],
-									kinds: [
-										177, 178, 180, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256,
-										388, 389, 397, 398, 418, 419, 420, 424, 425, 426
-									],
-									tokens: {
-										';': 178
-									},
-									many: true
-								},
-								{
-									at: [179, 'content'],
-									kinds: [284, 289, 294, 295, 296, 297, 306, 307, 308, 309, 310],
-									within: [
-										{
-											builder: 'expressionStatement',
-											key: 'content'
-										}
-									]
-								},
-								{
-									at: [396, 'expression'],
-									kinds: [
-										1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263,
-										264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296,
-										297, 298, 301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373,
-										374, 375, 376, 377, 378, 392, 393, 394, 395, 444, 445
-									],
-									leaf: 'identifier',
-									texts: [1],
-									tokens: {
-										'()': 278,
-										self: 129
-									},
-									pattern: {
-										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									},
-									within: [
-										{
-											builder: 'expressionStatement.withSemi',
-											key: 'expression',
-											through: ['content'],
-											sets: {
-												kind: 396,
-												modifiers: ['terminated'],
-												elements: [256]
-											}
-										}
-									]
-								},
-								{
-									at: [190, 'attribute'],
-									kinds: [192],
-									within: [
-										{
-											builder: 'attributeItem',
-											key: 'attribute'
-										}
-									]
-								},
-								{
-									at: [191, 'attribute'],
-									kinds: [192],
-									within: [
-										{
-											builder: 'innerAttributeItem',
-											key: 'attribute',
-											sets: {
-												kind: 191,
-												modifiers: ['inner']
-											}
-										}
-									]
-								}
-							],
-							takers: {
-								integer: 'literal.number.integer',
-								float: 'literal.number.float',
-								true: 'literal.boolean.true',
-								false: 'literal.boolean.false'
-							}
-						},
-						{
-							name: 'trailingExpression',
-							steps: [
-								{
-									key: 'body',
-									builder: 'block'
-								},
-								{
-									key: 'trailingExpression',
-									optional: true
+									key: 'member'
 								}
 							],
 							multiple: false,
 							list: false,
 							seats: [
 								{
-									at: [310, 'trailingExpression'],
+									at: [416, 'member'],
+									kinds: [1],
+									leaf: 'identifier',
+									texts: [1],
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									}
+								}
+							]
+						}
+					],
+					presets: [],
+					modifiers: {
+						mutable: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'mutable',
+											optional: true
+										}
+									],
+									kind: 59,
+									presence: true
+								}
+							]
+						},
+						byReference: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'byReference',
+											optional: true
+										}
+									],
+									kind: 116,
+									presence: true
+								}
+							]
+						}
+					},
+					when: [
+						{
+							absent: ['pattern'],
+							required: ['member']
+						}
+					]
+				},
+				{
+					kind: 417,
+					builder: 'fieldPatternNamed',
+					slots: [
+						{
+							name: 'member',
+							steps: [
+								{
+									key: 'member'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [417, 'member'],
+									kinds: [1],
+									leaf: 'identifier',
+									texts: [1],
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									}
+								}
+							]
+						},
+						{
+							name: 'pattern',
+							steps: [
+								{
+									key: 'pattern'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [417, 'pattern'],
 									kinds: [
-										1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263,
-										264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296,
-										297, 298, 301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373,
-										374, 375, 376, 377, 378, 392, 393, 394, 395, 444, 445
+										1, 119, 120, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 260, 311, 312, 313, 314, 315,
+										316, 318, 319, 320, 321, 322, 323, 324, 326, 327, 328, 329, 330, 331, 333, 355, 371, 421, 422, 423,
+										437, 438, 439, 487, 490
 									],
 									leaf: 'identifier',
 									texts: [1],
 									tokens: {
-										'()': 278,
-										self: 129
+										'..': 318,
+										_: 437
 									},
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
 									}
+								},
+								{
+									at: [440, 'patternNoTopAlt'],
+									kinds: [
+										1, 119, 120, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 260, 312, 313, 314, 315, 316,
+										318, 319, 320, 321, 322, 323, 326, 327, 328, 329, 330, 331, 333, 355, 371, 421, 422, 423, 437, 438,
+										487, 490
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										'..': 318,
+										_: 437
+									},
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'orPatternPrefix',
+											key: 'patternNoTopAlt'
+										}
+									]
 								}
 							],
 							takers: {
@@ -59998,10 +60016,45 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					modifiers: {},
-					when: []
+					modifiers: {
+						mutable: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'mutable',
+											optional: true
+										}
+									],
+									kind: 59,
+									presence: true
+								}
+							]
+						},
+						byReference: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'byReference',
+											optional: true
+										}
+									],
+									kind: 116,
+									presence: true
+								}
+							]
+						}
+					},
+					when: [
+						{
+							absent: [],
+							required: ['member', 'pattern']
+						}
+					]
 				}
-			]
+			],
+			modifiers: ['byReference', 'mutable']
 		},
 		'pattern.expression.call.construct': {
 			root: true,
@@ -60189,25 +60242,25 @@ export const build: PortableBuildTable = {
 				}
 			]
 		},
-		'pattern.generic': {
+		'pattern.expression.call.macro': {
 			root: true,
 			arms: [
 				{
-					kind: 312,
-					builder: 'genericPattern',
+					kind: 490,
+					builder: 'macroPattern',
 					slots: [
 						{
-							name: 'type',
+							name: 'callee',
 							steps: [
 								{
-									key: 'type'
+									key: 'callee'
 								}
 							],
 							multiple: false,
 							list: false,
 							seats: [
 								{
-									at: [312, 'type'],
+									at: [490, 'callee'],
 									kinds: [1, 260],
 									leaf: 'identifier',
 									texts: [1],
@@ -60219,35 +60272,18 @@ export const build: PortableBuildTable = {
 							]
 						},
 						{
-							name: 'typeArguments',
+							name: 'arguments',
 							steps: [
 								{
-									key: 'typeArguments',
-									stored: '_type_arguments'
+									key: 'arguments'
 								}
 							],
 							multiple: false,
-							nonEmpty: true,
-							list: true,
+							list: false,
 							seats: [
 								{
-									at: [312, 'typeArguments'],
-									kinds: []
-								},
-								{
-									at: [348, 'items'],
-									kinds: [432],
-									within: [
-										{
-											builder: 'typeArguments',
-											key: 'elements'
-										},
-										{
-											builder: 'typeArgumentsElements',
-											key: 'items'
-										}
-									],
-									many: true
+									at: [490, 'arguments'],
+									kinds: [257, 413, 414, 415]
 								}
 							]
 						}
@@ -60257,13 +60293,13 @@ export const build: PortableBuildTable = {
 					when: [
 						{
 							absent: [],
-							required: ['type', 'typeArguments']
+							required: ['arguments', 'callee']
 						}
 					]
 				}
 			]
 		},
-		'pattern.list': {
+		'pattern.expression.collection.list': {
 			root: true,
 			arms: [
 				{
@@ -60354,129 +60390,56 @@ export const build: PortableBuildTable = {
 				}
 			]
 		},
-		'pattern.macro': {
+		'pattern.expression.collection.tuple': {
 			root: true,
 			arms: [
 				{
-					kind: 490,
-					builder: 'macroPattern',
+					kind: 313,
+					builder: 'tuplePattern',
 					slots: [
 						{
-							name: 'callee',
-							steps: [
-								{
-									key: 'callee'
-								}
-							],
-							multiple: false,
-							list: false,
-							seats: [
-								{
-									at: [490, 'callee'],
-									kinds: [1, 260],
-									leaf: 'identifier',
-									texts: [1],
-									pattern: {
-										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									}
-								}
-							]
-						},
-						{
-							name: 'arguments',
-							steps: [
-								{
-									key: 'arguments'
-								}
-							],
-							multiple: false,
-							list: false,
-							seats: [
-								{
-									at: [490, 'arguments'],
-									kinds: [257, 413, 414, 415]
-								}
-							]
-						}
-					],
-					presets: [],
-					modifiers: {},
-					when: [
-						{
-							absent: [],
-							required: ['arguments', 'callee']
-						}
-					]
-				}
-			]
-		},
-		'pattern.mutable': {
-			root: true,
-			arms: [
-				{
-					kind: 319,
-					builder: 'mutPattern',
-					slots: [
-						{
-							name: 'pattern',
-							steps: [
-								{
-									key: 'pattern'
-								}
-							],
-							multiple: false,
-							list: false,
-							seats: [
-								{
-									at: [319, 'pattern'],
-									kinds: [1, 322],
-									leaf: 'identifier',
-									texts: [1],
-									pattern: {
-										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									}
-								}
-							]
-						}
-					],
-					presets: [],
-					modifiers: {},
-					when: [
-						{
-							absent: [],
-							required: ['pattern']
-						}
-					]
-				}
-			]
-		},
-		'pattern.or': {
-			root: true,
-			arms: [
-				{
-					kind: 439,
-					builder: 'orPatternList',
-					slots: [
-						{
-							name: 'patterns',
+							name: 'elements',
 							steps: [
 								{
 									key: 'elements',
 									stored: '_elements',
-									builder: 'orPatternElements'
-								},
-								{
-									key: 'items'
+									optional: true
 								}
 							],
 							multiple: false,
-							nonEmpty: true,
 							list: true,
 							seats: [
 								{
-									at: [354, 'items'],
+									at: [313, 'elements'],
+									kinds: []
+								},
+								{
+									at: [443, 'items'],
+									kinds: [
+										1, 119, 120, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 260, 311, 312, 313, 314, 315,
+										316, 318, 319, 320, 321, 322, 323, 324, 326, 327, 328, 329, 330, 331, 333, 355, 371, 421, 422, 423,
+										437, 438, 439, 487, 490
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										'..': 318,
+										_: 437
+									},
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'tuplePatternElements',
+											key: 'items'
+										}
+									],
+									many: true
+								},
+								{
+									at: [440, 'patternNoTopAlt'],
 									kinds: [
 										1, 119, 120, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 260, 312, 313, 314, 315, 316,
 										318, 319, 320, 321, 322, 323, 326, 327, 328, 329, 330, 331, 333, 355, 371, 421, 422, 423, 437, 438,
@@ -60492,7 +60455,16 @@ export const build: PortableBuildTable = {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
 									},
-									many: true
+									within: [
+										{
+											builder: 'tuplePatternElements',
+											key: 'items'
+										},
+										{
+											builder: 'orPatternPrefix',
+											key: 'patternNoTopAlt'
+										}
+									]
 								}
 							],
 							takers: {
@@ -60505,17 +60477,85 @@ export const build: PortableBuildTable = {
 					],
 					presets: [],
 					modifiers: {},
-					when: [
-						{
-							absent: [],
-							required: ['patterns']
-						}
-					],
-					options: ['leadingVert']
+					when: []
 				}
 			]
 		},
-		'pattern.parenthesized': {
+		'pattern.expression.instantiation': {
+			root: true,
+			arms: [
+				{
+					kind: 312,
+					builder: 'genericPattern',
+					slots: [
+						{
+							name: 'type',
+							steps: [
+								{
+									key: 'type'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [312, 'type'],
+									kinds: [1, 260],
+									leaf: 'identifier',
+									texts: [1],
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									}
+								}
+							]
+						},
+						{
+							name: 'typeArguments',
+							steps: [
+								{
+									key: 'typeArguments',
+									stored: '_type_arguments'
+								}
+							],
+							multiple: false,
+							nonEmpty: true,
+							list: true,
+							seats: [
+								{
+									at: [312, 'typeArguments'],
+									kinds: []
+								},
+								{
+									at: [348, 'items'],
+									kinds: [432],
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'elements'
+										},
+										{
+											builder: 'typeArgumentsElements',
+											key: 'items'
+										}
+									],
+									many: true
+								}
+							]
+						}
+					],
+					presets: [],
+					modifiers: {},
+					when: [
+						{
+							absent: [],
+							required: ['type', 'typeArguments']
+						}
+					]
+				}
+			]
+		},
+		'pattern.expression.parenthesized': {
 			root: true,
 			arms: [
 				{
@@ -60594,7 +60634,7 @@ export const build: PortableBuildTable = {
 				}
 			]
 		},
-		'pattern.range': {
+		'pattern.expression.range': {
 			root: true,
 			arms: [
 				{
@@ -60649,7 +60689,7 @@ export const build: PortableBuildTable = {
 				}
 			]
 		},
-		'pattern.range.exclusive': {
+		'pattern.expression.range.exclusive': {
 			root: true,
 			arms: [
 				{
@@ -60858,7 +60898,7 @@ export const build: PortableBuildTable = {
 				}
 			]
 		},
-		'pattern.range.inclusive': {
+		'pattern.expression.range.inclusive': {
 			root: true,
 			arms: [
 				{
@@ -61017,7 +61057,7 @@ export const build: PortableBuildTable = {
 				}
 			]
 		},
-		'pattern.range.inclusive.legacy': {
+		'pattern.expression.range.inclusive.legacy': {
 			root: true,
 			arms: [
 				{
@@ -61114,6 +61154,110 @@ export const build: PortableBuildTable = {
 							required: ['end', 'start']
 						}
 					]
+				}
+			]
+		},
+		'pattern.mutable': {
+			root: true,
+			arms: [
+				{
+					kind: 319,
+					builder: 'mutPattern',
+					slots: [
+						{
+							name: 'pattern',
+							steps: [
+								{
+									key: 'pattern'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [319, 'pattern'],
+									kinds: [1, 322],
+									leaf: 'identifier',
+									texts: [1],
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									}
+								}
+							]
+						}
+					],
+					presets: [],
+					modifiers: {},
+					when: [
+						{
+							absent: [],
+							required: ['pattern']
+						}
+					]
+				}
+			]
+		},
+		'pattern.or': {
+			root: true,
+			arms: [
+				{
+					kind: 439,
+					builder: 'orPatternList',
+					slots: [
+						{
+							name: 'patterns',
+							steps: [
+								{
+									key: 'elements',
+									stored: '_elements',
+									builder: 'orPatternElements'
+								},
+								{
+									key: 'items'
+								}
+							],
+							multiple: false,
+							nonEmpty: true,
+							list: true,
+							seats: [
+								{
+									at: [354, 'items'],
+									kinds: [
+										1, 119, 120, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 260, 312, 313, 314, 315, 316,
+										318, 319, 320, 321, 322, 323, 326, 327, 328, 329, 330, 331, 333, 355, 371, 421, 422, 423, 437, 438,
+										487, 490
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										'..': 318,
+										_: 437
+									},
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									many: true
+								}
+							],
+							takers: {
+								integer: 'literal.number.integer',
+								float: 'literal.number.float',
+								true: 'literal.boolean.true',
+								false: 'literal.boolean.false'
+							}
+						}
+					],
+					presets: [],
+					modifiers: {},
+					when: [
+						{
+							absent: [],
+							required: ['patterns']
+						}
+					],
+					options: ['leadingVert']
 				}
 			]
 		},
@@ -61228,140 +61372,62 @@ export const build: PortableBuildTable = {
 			],
 			modifiers: ['exclusive']
 		},
-		'pattern.struct.field': {
+		'pattern.statement.block.const': {
 			root: true,
 			arms: [
 				{
-					kind: 416,
-					builder: 'fieldPatternShorthand',
+					kind: 487,
+					builder: 'constPattern',
 					slots: [
 						{
-							name: 'member',
+							name: 'statements',
 							steps: [
 								{
-									key: 'member'
-								}
-							],
-							multiple: false,
-							list: false,
-							seats: [
-								{
-									at: [416, 'member'],
-									kinds: [1],
-									leaf: 'identifier',
-									texts: [1],
-									pattern: {
-										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									}
-								}
-							]
-						}
-					],
-					presets: [],
-					modifiers: {
-						mutable: {
-							presets: [
-								{
-									steps: [
-										{
-											key: 'mutable',
-											optional: true
-										}
-									],
-									kind: 59,
-									presence: true
-								}
-							]
-						},
-						byReference: {
-							presets: [
-								{
-									steps: [
-										{
-											key: 'byReference',
-											optional: true
-										}
-									],
-									kind: 116,
-									presence: true
-								}
-							]
-						}
-					},
-					when: [
-						{
-							absent: ['pattern'],
-							required: ['member']
-						}
-					]
-				},
-				{
-					kind: 417,
-					builder: 'fieldPatternNamed',
-					slots: [
-						{
-							name: 'member',
-							steps: [
-								{
-									key: 'member'
-								}
-							],
-							multiple: false,
-							list: false,
-							seats: [
-								{
-									at: [417, 'member'],
-									kinds: [1],
-									leaf: 'identifier',
-									texts: [1],
-									pattern: {
-										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									}
-								}
-							]
-						},
-						{
-							name: 'pattern',
-							steps: [
-								{
-									key: 'pattern'
-								}
-							],
-							multiple: false,
-							list: false,
-							seats: [
-								{
-									at: [417, 'pattern'],
-									kinds: [
-										1, 119, 120, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 260, 311, 312, 313, 314, 315,
-										316, 318, 319, 320, 321, 322, 323, 324, 326, 327, 328, 329, 330, 331, 333, 355, 371, 421, 422, 423,
-										437, 438, 439, 487, 490
-									],
-									leaf: 'identifier',
-									texts: [1],
-									tokens: {
-										'..': 318,
-										_: 437
-									},
-									pattern: {
-										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									}
+									key: 'body',
+									builder: 'block'
 								},
 								{
-									at: [440, 'patternNoTopAlt'],
+									key: 'statements',
+									optional: true
+								}
+							],
+							multiple: false,
+							list: true,
+							seats: [
+								{
+									at: [310, 'statements'],
 									kinds: [
-										1, 119, 120, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 260, 312, 313, 314, 315, 316,
-										318, 319, 320, 321, 322, 323, 326, 327, 328, 329, 330, 331, 333, 355, 371, 421, 422, 423, 437, 438,
-										487, 490
+										177, 178, 180, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256,
+										388, 389, 397, 398, 418, 419, 420, 424, 425, 426
+									],
+									tokens: {
+										';': 178
+									},
+									many: true
+								},
+								{
+									at: [179, 'content'],
+									kinds: [284, 289, 294, 295, 296, 297, 306, 307, 308, 309, 310],
+									within: [
+										{
+											builder: 'expressionStatement',
+											key: 'content'
+										}
+									]
+								},
+								{
+									at: [396, 'expression'],
+									kinds: [
+										1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263,
+										264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296,
+										297, 298, 301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373,
+										374, 375, 376, 377, 378, 392, 393, 394, 395, 444, 445
 									],
 									leaf: 'identifier',
 									texts: [1],
 									tokens: {
-										'..': 318,
-										_: 437
+										'()': 278,
+										self: 129
 									},
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
@@ -61369,8 +61435,38 @@ export const build: PortableBuildTable = {
 									},
 									within: [
 										{
-											builder: 'orPatternPrefix',
-											key: 'patternNoTopAlt'
+											builder: 'expressionStatement.withSemi',
+											key: 'expression',
+											through: ['content'],
+											sets: {
+												kind: 396,
+												modifiers: ['terminated'],
+												elements: [256]
+											}
+										}
+									]
+								},
+								{
+									at: [190, 'attribute'],
+									kinds: [192],
+									within: [
+										{
+											builder: 'attributeItem',
+											key: 'attribute'
+										}
+									]
+								},
+								{
+									at: [191, 'attribute'],
+									kinds: [192],
+									within: [
+										{
+											builder: 'innerAttributeItem',
+											key: 'attribute',
+											sets: {
+												kind: 191,
+												modifiers: ['inner']
+											}
 										}
 									]
 								}
@@ -61381,136 +61477,40 @@ export const build: PortableBuildTable = {
 								true: 'literal.boolean.true',
 								false: 'literal.boolean.false'
 							}
-						}
-					],
-					presets: [],
-					modifiers: {
-						mutable: {
-							presets: [
-								{
-									steps: [
-										{
-											key: 'mutable',
-											optional: true
-										}
-									],
-									kind: 59,
-									presence: true
-								}
-							]
 						},
-						byReference: {
-							presets: [
-								{
-									steps: [
-										{
-											key: 'byReference',
-											optional: true
-										}
-									],
-									kind: 116,
-									presence: true
-								}
-							]
-						}
-					},
-					when: [
 						{
-							absent: [],
-							required: ['member', 'pattern']
-						}
-					]
-				}
-			],
-			modifiers: ['byReference', 'mutable']
-		},
-		'pattern.struct.rest': {
-			root: true,
-			arms: [
-				{
-					kind: 318,
-					slots: [],
-					presets: [],
-					modifiers: {},
-					when: []
-				}
-			]
-		},
-		'pattern.tuple': {
-			root: true,
-			arms: [
-				{
-					kind: 313,
-					builder: 'tuplePattern',
-					slots: [
-						{
-							name: 'elements',
+							name: 'trailingExpression',
 							steps: [
 								{
-									key: 'elements',
-									stored: '_elements',
+									key: 'body',
+									builder: 'block'
+								},
+								{
+									key: 'trailingExpression',
 									optional: true
 								}
 							],
 							multiple: false,
-							list: true,
+							list: false,
 							seats: [
 								{
-									at: [313, 'elements'],
-									kinds: []
-								},
-								{
-									at: [443, 'items'],
+									at: [310, 'trailingExpression'],
 									kinds: [
-										1, 119, 120, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 260, 311, 312, 313, 314, 315,
-										316, 318, 319, 320, 321, 322, 323, 324, 326, 327, 328, 329, 330, 331, 333, 355, 371, 421, 422, 423,
-										437, 438, 439, 487, 490
+										1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263,
+										264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296,
+										297, 298, 301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373,
+										374, 375, 376, 377, 378, 392, 393, 394, 395, 444, 445
 									],
 									leaf: 'identifier',
 									texts: [1],
 									tokens: {
-										'..': 318,
-										_: 437
+										'()': 278,
+										self: 129
 									},
 									pattern: {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
-									},
-									within: [
-										{
-											builder: 'tuplePatternElements',
-											key: 'items'
-										}
-									],
-									many: true
-								},
-								{
-									at: [440, 'patternNoTopAlt'],
-									kinds: [
-										1, 119, 120, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 260, 312, 313, 314, 315, 316,
-										318, 319, 320, 321, 322, 323, 326, 327, 328, 329, 330, 331, 333, 355, 371, 421, 422, 423, 437, 438,
-										487, 490
-									],
-									leaf: 'identifier',
-									texts: [1],
-									tokens: {
-										'..': 318,
-										_: 437
-									},
-									pattern: {
-										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									},
-									within: [
-										{
-											builder: 'tuplePatternElements',
-											key: 'items'
-										},
-										{
-											builder: 'orPatternPrefix',
-											key: 'patternNoTopAlt'
-										}
-									]
+									}
 								}
 							],
 							takers: {

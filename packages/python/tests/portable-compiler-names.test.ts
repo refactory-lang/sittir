@@ -26,7 +26,7 @@ const rows: ReadonlyArray<readonly [row: string, source: string, path: string, r
 	['N3', 'exec code in g\n', 'statement.exec', { code: 'code', globals: 'g' }, ['inClauses', 'locals']],
 	['N4', 'print a, b,\n', 'statement.print', { arguments: ['a', 'b'], $modifiers: ['suppressNewline'] }, ['trailingComma', '$flags']],
 	['N6', 'del a, b[1]\n', 'statement.delete', { targets: { $path: 'expression.collection.tuple.bare' } }, ['expressions']],
-	['N8', 'match x:\n    case -1 + 2j:\n        pass\n', 'pattern.complex.add', { $modifiers: ['negative'] }, ['$flags']],
+	['N8', 'match x:\n    case -1 + 2j:\n        pass\n', 'pattern.expression.binary.arithmetic.add', { $modifiers: ['negative'] }, ['$flags']],
 	['N26', 'class C:\n    def __init__(self):\n        "doc"\n', 'declaration.member.constructor', { doc: { $path: 'literal.string' } }, ['name']],
 	[
 		'C14',
@@ -67,19 +67,19 @@ const rows: ReadonlyArray<readonly [row: string, source: string, path: string, r
 	[
 		'Y21',
 		'match x:\n    case {"k": v, **rest}:\n        pass\n',
-		'pattern.map',
-		{ elements: [{ $path: 'pattern.object.pair', key: { $path: 'literal.string' }, value: { name: 'v' } }, { $path: 'pattern.rest.map', pattern: 'rest' }] },
+		'pattern.expression.collection.map',
+		{ elements: [{ $path: 'pattern.element.pair', key: { $path: 'literal.string' }, value: { name: 'v' } }, { $path: 'pattern.element.spread.map', pattern: 'rest' }] },
 		[]
 	],
 	[
 		'Y21',
 		'match x:\n    case {1 + 2j: v, a.b: w, -1: z}:\n        pass\n',
-		'pattern.map',
+		'pattern.expression.collection.map',
 		{
 			elements: [
-				{ $path: 'pattern.object.pair', key: { $path: 'pattern.complex.add' }, value: { name: 'v' } },
-				{ $path: 'pattern.object.pair', key: { $path: 'identifier.qualified', name: 'b' }, value: { name: 'w' } },
-				{ $path: 'pattern.object.pair', key: { $path: 'literal.number.negative' }, value: { name: 'z' } }
+				{ $path: 'pattern.element.pair', key: { $path: 'pattern.expression.binary.arithmetic.add' }, value: { name: 'v' } },
+				{ $path: 'pattern.element.pair', key: { $path: 'identifier.qualified', name: 'b' }, value: { name: 'w' } },
+				{ $path: 'pattern.element.pair', key: { $path: 'literal.number.negative' }, value: { name: 'z' } }
 			]
 		},
 		[]
@@ -87,7 +87,7 @@ const rows: ReadonlyArray<readonly [row: string, source: string, path: string, r
 	['D1', 'f(x)\n', 'expression.call', { callee: 'f', arguments: ['x'] }, ['function']],
 	['D1', 'o.m(x)\n', 'expression.call.member', { callee: { $path: 'expression.member', object: 'o', property: 'm' } }, ['function']],
 	['D4', 'f(key=1)\n', 'argument.named', { parameter: 'key' }, ['name']],
-	['D9', 'match p:\n    case Point(x=px):\n        pass\n', 'pattern.struct.field', { member: 'x' }, ['name', 'field']],
+	['D9', 'match p:\n    case Point(x=px):\n        pass\n', 'pattern.element.struct.field', { member: 'x' }, ['name', 'field']],
 	['D16', 'from a.b import c\n', 'statement.import.from', { module: { $path: 'identifier.qualified' } }, ['moduleName']],
 	['D16', 'from .. import x\n', 'clause.import.relative', { level: 2 }, ['name', 'module']]
 ];
