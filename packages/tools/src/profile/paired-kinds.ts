@@ -36,6 +36,10 @@ const timed = { calibrated: true, forcedGc: false, unit: 'ms' } as const;
 const held = (mode: HeldMode): KindTraits => ({ calibrated: false, forcedGc: true, unit: 'bytes', held: mode });
 const rebuilt = (shape: RebuiltShape): KindTraits => ({ calibrated: false, forcedGc: true, unit: 'bytes', grammar: 'rust', rebuilt: shape });
 
+export const MINIMUM_BATCHES: Readonly<Partial<Record<WorkerKind, Readonly<Record<string, number>>>>> = { built: { typescript: 18 } };
+
+export const minimumBatches = (kind: WorkerKind, grammar: string): number => MINIMUM_BATCHES[kind]?.[grammar] ?? 1;
+
 export const KINDS: Readonly<Record<WorkerKind, KindTraits>> = {
 	corpus: timed,
 	built: timed,

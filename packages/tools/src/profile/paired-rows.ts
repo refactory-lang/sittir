@@ -29,10 +29,10 @@ export const valuesOf = (base: Pick<WorkerResult, 'rows'>, other: Pick<WorkerRes
 
 export const ratioOf = ({ base, other }: RowValues): number | null => (base > 0 && other > 0 ? other / base : null);
 
-export function floorOf(history: readonly NoiseEntry[], controlled: string, grammar: string, row: string): Floor {
-	const own = rowFloor(history, grammar, row);
+export function floorOf(history: readonly NoiseEntry[], controlled: string, grammar: string, row: string, minimumOf: (grammar: string) => number): Floor {
+	const own = rowFloor(history, grammar, row, minimumOf(grammar));
 	if (own !== null) return { floor: own, borrowed: false };
-	return { floor: rowFloor(history, controlled, row), borrowed: grammar !== controlled };
+	return { floor: rowFloor(history, controlled, row, minimumOf(controlled)), borrowed: grammar !== controlled };
 }
 
 interface CleanRow {
