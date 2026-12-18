@@ -12,6 +12,8 @@ The experimental baseline is [`ef805f1`](https://github.com/refactory-lang/sitti
 | Does a fresh leaf release its old file? | The list and its elements wrapper each retained the parsed holder. Either one held the extra 4 MiB. | Detach both and replace every lookup through the old read. |
 | Can copied and generated formatting coexist? | The existing writer respaced `x  +=  1` and changed the block. A token splice preserves the gaps. | Copy compatible runs and format only the generated region. |
 
+The [JS draft experiment](draft/README.md) separately tests a callback with multiple edits through an opt-in facade. It uses the same built runtime and leaves the public API unchanged.
+
 ## What was exercised
 
 - [table.mjs](table.mjs) is an independent UTF-8 byte model. It uses strings for completed targets and object identity for the captured state of a delayed job. It has no arena, real concurrency, scheduling or layout engine.
