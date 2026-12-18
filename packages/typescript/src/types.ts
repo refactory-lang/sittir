@@ -4477,9 +4477,6 @@ export interface FunctionExpression {
 	readonly __refusedWords__?: {
 		readonly name: _W0;
 	};
-	readonly __shadowedTexts__?: {
-		readonly returnType: _W2;
-	};
 	readonly __slotHints__?: {
 		readonly async: SlotHint<NonNullable<T.FunctionExpression.Config>['async'], true>;
 		readonly name: SlotHint<T.Identifier, true>;
@@ -4542,9 +4539,6 @@ export interface FunctionDeclaration {
 	readonly __refusedWords__?: {
 		readonly name: _W0;
 	};
-	readonly __shadowedTexts__?: {
-		readonly returnType: _W2;
-	};
 	readonly __slotHints__?: {
 		readonly async: SlotHint<NonNullable<T.FunctionDeclaration.Config>['async'], true>;
 		readonly name: SlotHint<T.Identifier>;
@@ -4605,9 +4599,6 @@ export interface GeneratorFunction {
 	};
 	readonly __refusedWords__?: {
 		readonly name: _W0;
-	};
-	readonly __shadowedTexts__?: {
-		readonly returnType: _W2;
 	};
 	readonly __slotHints__?: {
 		readonly async: SlotHint<NonNullable<T.GeneratorFunction.Config>['async'], true>;
@@ -4670,9 +4661,6 @@ export interface GeneratorFunctionDeclaration {
 	};
 	readonly __refusedWords__?: {
 		readonly name: _W0;
-	};
-	readonly __shadowedTexts__?: {
-		readonly returnType: _W2;
 	};
 	readonly __slotHints__?: {
 		readonly async: SlotHint<NonNullable<T.GeneratorFunctionDeclaration.Config>['async'], true>;
@@ -5700,9 +5688,6 @@ export interface FunctionSignature {
 	};
 	readonly __refusedWords__?: {
 		readonly name: _W0;
-	};
-	readonly __shadowedTexts__?: {
-		readonly returnType: _W2;
 	};
 	readonly __slotHints__?: {
 		readonly async: SlotHint<NonNullable<T.FunctionSignature.Config>['async'], true>;
@@ -7272,9 +7257,6 @@ export interface TemplateLiteralType {
 	readonly __slotNames__?: {
 		readonly _elements: 'elements';
 	};
-	readonly __shadowedTexts__?: {
-		readonly elements: _W2;
-	};
 	readonly __slotHints__?: {
 		readonly elements: SlotHint<(T.TemplateChars | T.EscapeSequence | T.TemplateType)[], false, true>;
 	};
@@ -8400,9 +8382,6 @@ export interface CallSignature {
 		readonly type_parameters?: NonEmptyArray<TypeParameter> | TypeParametersElements;
 		readonly parameters: readonly (FormalParametersElements | FormalParametersElementsReceiver)[];
 	};
-	readonly __shadowedTexts__?: {
-		readonly returnType: _W2;
-	};
 	readonly __slotHints__?: {
 		readonly typeParameters: SlotHint<NonNullable<T.CallSignature.Config>['typeParameters'], true>;
 		readonly parameters: SlotHint<NonNullable<T.CallSignature.Config>['parameters']>;
@@ -8542,7 +8521,6 @@ export interface TypeParameter {
 		readonly name: _W0;
 	};
 	readonly __shadowedTexts__?: {
-		readonly constraint: _W2;
 		readonly default: _W2;
 	};
 	readonly __slotHints__?: {
@@ -9320,9 +9298,6 @@ export interface GetAccessorSignature {
 	readonly __slotNames__?: {
 		readonly _type: 'type';
 	};
-	readonly __shadowedTexts__?: {
-		readonly type: _W2;
-	};
 	readonly __slotHints__?: {
 		readonly type: SlotHint<T.TypeAnnotation | T.AssertsAnnotation | T.TypePredicateAnnotation, true>;
 	};
@@ -10018,7 +9993,6 @@ export interface IndexSignatureColon {
 	};
 	readonly __shadowedTexts__?: {
 		readonly indexType: _W2;
-		readonly type: _W2;
 	};
 	readonly __slotHints__?: {
 		readonly sign: SlotHint<NonNullable<T.IndexSignatureColon.Config>['sign'], true>;
@@ -10051,9 +10025,6 @@ export interface IndexSignatureMappedTypeClause {
 	readonly __inputHints__?: {
 		readonly sign?: KindEnum<'-' | '+', TSKindId.Dash | TSKindId.Plus>;
 		readonly readonly?: BaseBooleanKeyword<'readonly'>;
-	};
-	readonly __shadowedTexts__?: {
-		readonly type: _W2;
 	};
 	readonly __slotHints__?: {
 		readonly sign: SlotHint<NonNullable<T.IndexSignatureMappedTypeClause.Config>['sign'], true>;
@@ -11156,9 +11127,6 @@ export interface MethodDefinitionPlain {
 		readonly parameters: readonly (FormalParametersElements | FormalParametersElementsReceiver)[];
 		readonly body: readonly Statement[];
 	};
-	readonly __shadowedTexts__?: {
-		readonly returnType: _W2;
-	};
 	readonly __slotHints__?: {
 		readonly accessibilityModifier: SlotHint<
 			NonNullable<T.MethodDefinitionPlain.Config>['accessibilityModifier'],
@@ -11231,9 +11199,6 @@ export interface MethodDefinitionGetter {
 	readonly __looseHints__?: {
 		readonly override?: 'override' | 'override';
 		readonly body: readonly Statement[];
-	};
-	readonly __shadowedTexts__?: {
-		readonly type: _W2;
 	};
 	readonly __slotHints__?: {
 		readonly accessibilityModifier: SlotHint<
@@ -11363,9 +11328,6 @@ export interface MethodSignaturePlain {
 		readonly type_parameters?: NonEmptyArray<TypeParameter> | TypeParametersElements;
 		readonly parameters: readonly (FormalParametersElements | FormalParametersElementsReceiver)[];
 	};
-	readonly __shadowedTexts__?: {
-		readonly returnType: _W2;
-	};
 	readonly __slotHints__?: {
 		readonly accessibilityModifier: SlotHint<NonNullable<T.MethodSignaturePlain.Config>['accessibilityModifier'], true>;
 		readonly static: SlotHint<NonNullable<T.MethodSignaturePlain.Config>['static'], true>;
@@ -11430,9 +11392,6 @@ export interface MethodSignatureGetter {
 	};
 	readonly __looseHints__?: {
 		readonly override?: 'override' | 'override';
-	};
-	readonly __shadowedTexts__?: {
-		readonly type: _W2;
 	};
 	readonly __slotHints__?: {
 		readonly accessibilityModifier: SlotHint<
@@ -11546,9 +11505,6 @@ export interface AbstractMethodSignaturePlain {
 		readonly type_parameters?: NonEmptyArray<TypeParameter> | TypeParametersElements;
 		readonly parameters: readonly (FormalParametersElements | FormalParametersElementsReceiver)[];
 	};
-	readonly __shadowedTexts__?: {
-		readonly returnType: _W2;
-	};
 	readonly __slotHints__?: {
 		readonly accessibilityModifier: SlotHint<
 			NonNullable<T.AbstractMethodSignaturePlain.Config>['accessibilityModifier'],
@@ -11607,9 +11563,6 @@ export interface AbstractMethodSignatureGetter {
 	};
 	readonly __looseHints__?: {
 		readonly override?: 'override' | 'override';
-	};
-	readonly __shadowedTexts__?: {
-		readonly type: _W2;
 	};
 	readonly __slotHints__?: {
 		readonly accessibilityModifier: SlotHint<

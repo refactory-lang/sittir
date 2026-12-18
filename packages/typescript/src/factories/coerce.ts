@@ -7614,7 +7614,7 @@ export function coerceToTemplateType(input: T.TemplateType.Loose): ReturnType<ty
 }
 
 export function coerceToTemplateLiteralType<const A extends T.TemplateLiteralType.LooseArgs>(
-	...args: RefusingInput<A, T.TemplateLiteralType.LooseArgs | ShadowedTextsAt<T.TemplateLiteralType, 'elements'>>
+	...args: RefusingInput<A, T.TemplateLiteralType.LooseArgs>
 ): ReturnType<typeof F.buildTemplateLiteralType>;
 export function coerceToTemplateLiteralType(
 	...input: T.TemplateLiteralType.LooseArgs

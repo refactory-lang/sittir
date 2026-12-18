@@ -6694,10 +6694,7 @@ export function resolvePointerType_type(value: T.PointerType.LooseConfig['type']
 }
 
 export function coerceToPointerType<const I extends T.PointerType.Loose>(
-	input: RefusingInput<
-		I,
-		T.PointerType.Loose | RefusedWordsAt<T.PointerType, 'type'> | ShadowedTextsAt<T.PointerType, 'type'>
-	>
+	input: RefusingInput<I, T.PointerType.Loose>
 ): ReturnType<typeof F.buildPointerType>;
 export function coerceToPointerType(input: T.PointerType.Loose): ReturnType<typeof F.buildPointerType> {
 	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'type', TSKindId.PointerType))
@@ -7067,10 +7064,7 @@ export function resolveScopedType_type(value: T.ScopedType.LooseConfig['type']):
 }
 
 export function coerceToScopedType<const I extends T.ScopedType.Loose>(
-	input: RefusingInput<
-		I,
-		T.ScopedType.Loose | RefusedWordsAt<T.ScopedType, 'type'> | ShadowedTextsAt<T.ScopedType, 'type'>
-	>
+	input: RefusingInput<I, T.ScopedType.Loose>
 ): ReturnType<typeof F.buildScopedType>;
 export function coerceToScopedType(input: T.ScopedType.Loose): ReturnType<typeof F.buildScopedType> {
 	if (isNodeOfKind(input, TSKindId.ScopedType)) return input as unknown as ReturnType<typeof F.buildScopedType>;
@@ -7218,12 +7212,7 @@ export function resolveExpressionStatement_expressionStatementExpression(
 }
 
 export function coerceToExpressionStatement<const I extends T.ExpressionStatement.Loose>(
-	input: RefusingInput<
-		I,
-		| T.ExpressionStatement.Loose
-		| RefusedWordsAt<T.ExpressionStatement, 'expressionStatementExpression'>
-		| ShadowedTextsAt<T.ExpressionStatement, 'expressionStatementExpression'>
-	>
+	input: RefusingInput<I, T.ExpressionStatement.Loose>
 ): ReturnType<typeof F.buildExpressionStatement>;
 export function coerceToExpressionStatement(
 	input: T.ExpressionStatement.Loose
@@ -10960,15 +10949,10 @@ export function resolveCollectionExpression_collectionElements(
 
 export function coerceToCollectionExpression(): T.EmptyCollectionExpression;
 export function coerceToCollectionExpression<const A extends T.CollectionElements.LooseArgs>(
-	...args: RefusingInput<A, T.CollectionElements.LooseArgs | ShadowedTextsAt<T.CollectionElements, 'items'>>
+	...args: RefusingInput<A, T.CollectionElements.LooseArgs>
 ): ReturnType<typeof F.buildCollectionExpression>;
 export function coerceToCollectionExpression<const I extends T.CollectionExpression.Loose | undefined>(
-	input: RefusingInput<
-		I,
-		| T.CollectionExpression.Loose
-		| RefusedWordsAt<T.CollectionExpression, 'collectionElements'>
-		| ShadowedTextsAt<T.CollectionExpression, 'collectionElements'>
-	>
+	input: RefusingInput<I, T.CollectionExpression.Loose>
 ): ReturnType<typeof F.buildCollectionExpression>;
 export function coerceToCollectionExpression(input?: undefined): ReturnType<typeof F.buildCollectionExpression>;
 export function coerceToCollectionExpression(...args: unknown[]): ReturnType<typeof F.buildCollectionExpression> {
@@ -11001,12 +10985,7 @@ export function resolveCollectionElement_content(
 }
 
 export function coerceToCollectionElement<const I extends T.CollectionElement.Loose>(
-	input: RefusingInput<
-		I,
-		| T.CollectionElement.Loose
-		| RefusedWordsAt<T.CollectionElement, 'content'>
-		| ShadowedTextsAt<T.CollectionElement, 'content'>
-	>
+	input: RefusingInput<I, T.CollectionElement.Loose>
 ): ReturnType<typeof F.buildCollectionElement>;
 export function coerceToCollectionElement(
 	input: T.CollectionElement.Loose
@@ -14031,7 +14010,7 @@ export function coerceToAnonymousObjectMemberDeclarators(
 }
 
 export function coerceToCollectionElements<const A extends T.CollectionElements.LooseArgs>(
-	...args: RefusingInput<A, T.CollectionElements.LooseArgs | ShadowedTextsAt<T.CollectionElements, 'items'>>
+	...args: RefusingInput<A, T.CollectionElements.LooseArgs>
 ): ReturnType<typeof F.buildCollectionElements>;
 export function coerceToCollectionElements(
 	...input: T.CollectionElements.LooseArgs

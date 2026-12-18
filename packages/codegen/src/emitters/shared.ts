@@ -317,12 +317,10 @@ export function shadowedMemberTexts(field: AssembledNonterminal, nodeMap: NodeMa
 export function shadowedSlotTexts(holder: string, field: AssembledNonterminal, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): readonly string[] {
 	const chain = wrapperChainFor(nodeMap, holder, field.name);
 	const slot = chain === undefined ? field : chain.slots[chain.slots.length - 1]!;
-	const contents = slotKindNames(slot).flatMap((kind) => {
-		const wrapper = nodeMap.nodes.get(kind);
-		const content = transparentWrapperContentSlot(kind, nodeMap) ?? (wrapper === undefined ? undefined : bareValueSlot(wrapper, nodeMap));
-		return content === undefined ? [] : [content];
-	});
-	return [...new Set([slot, ...contents].flatMap((each) => shadowedMemberTexts(each, nodeMap, kindEntries)))];
+	const kinds = slotKindNames(slot);
+	const content = kinds.length === 1 ? transparentWrapperContentSlot(kinds[0]!, nodeMap) : undefined;
+	const own = shadowedMemberTexts(slot, nodeMap, kindEntries);
+	return content === undefined ? own : [...new Set([...own, ...shadowedMemberTexts(content, nodeMap, kindEntries)])];
 }
 
 export function shadowedWordsAt(holder: { readonly kind: string; readonly typeName: string }, slot: AssembledNonterminal | undefined, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[], withRefused: boolean): string | undefined {
