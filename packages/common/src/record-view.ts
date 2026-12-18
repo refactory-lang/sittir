@@ -319,7 +319,7 @@ function listed(value: unknown): unknown {
 	return Symbol.iterator in value ? [...(value as Iterable<unknown>)] : value;
 }
 
-function treeOfNode(node: object): TreeHandle | undefined {
+export function treeOfNode(node: object): TreeHandle | undefined {
 	return isRecordPosition(node) ? node.$tree : (arenaRefOf(node)?.arena.tree ?? treeOf(node));
 }
 

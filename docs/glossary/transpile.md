@@ -551,7 +551,7 @@ Returns the path to `.sittir/parser.wasm`, building it only when `builtParserWas
 
 ### `packages/codegen/src/transpile/compile-parser.ts::UpstreamRecord`
 
-What a generation built the committed `upstream.wasm` and parser with: the upstream key (`upstreamKeyOf`) and the toolchain list hashed into it (`treeSitterToolchain`), written side by side from the same list so the two never disagree. The list is the committed tree's record of its toolchain, which verification compares when no local generation vouches for the tree (`toolchainMove`).
+What a generation built the committed `upstream.wasm` and parser with: the upstream key (`upstreamKeyOf`), the toolchain list hashed into it (`treeSitterToolchain`), written side by side from the same list so the two never disagree, and `wasm`, the digest of the bytes it built, which `builtUpstreamWasm` checks the file against. The list is the committed tree's record of its toolchain, which verification compares when no local generation vouches for the tree (`toolchainMove`).
 
 ### `packages/codegen/src/transpile/compile-parser.ts::readUpstreamRecord`
 
@@ -575,7 +575,23 @@ Generates and builds the staged upstream grammar to the given wasm path with the
 
 ### `packages/codegen/src/transpile/compile-parser.ts::ensureUpstreamWasm`
 
-Writes `.sittir/upstream.wasm`, the upstream judge, when its key differs from the recorded one or the file is missing, after installing a missing wasm toolchain (`ensureWasmToolchain`). It then writes the `UpstreamRecord` whether or not it rebuilt, so the committed toolchain list is current even when the key was. The regen runs it beside `buildParserWasm`, so the judge follows every change to the upstream grammar and costs only the key when nothing changed.
+Writes `.sittir/upstream.wasm`, the upstream judge, when its key differs from the recorded one or the file is not the one its record names (`builtUpstreamWasm`: missing, unrecorded, or other bytes), after installing a missing wasm toolchain (`ensureWasmToolchain`). It then writes the `UpstreamRecord` whether or not it rebuilt, with the digest of the bytes it built or kept, so the committed toolchain list is current even when the key was. The regen runs it beside `buildParserWasm`, before the compile reads the file (`compiler/compile.ts::compileGrammar`), so the judge follows every change to the upstream grammar and costs only the key and one digest when nothing changed.
+
+### `packages/codegen/src/transpile/compile-parser.ts::BuiltWasm`
+
+A committed wasm checked against the record beside it: when `fresh`, its bytes and the record, whose `wasm` digest those bytes have; otherwise the reason it can't be read (it does not exist, no record names what it was built from, the record says it was built from other inputs, or its bytes are not the ones the record names). `ParserWasm` (`builtParserWasm`) and `builtUpstreamWasm` both return it, from one check.
+
+### `packages/codegen/src/transpile/compile-parser.ts::ParserWasm`
+
+The grammar's own `.sittir/parser.wasm` checked against `parser.json` (`BuiltWasm` of a `ParserRecord`).
+
+### `packages/codegen/src/transpile/compile-parser.ts::builtParserWasm`
+
+The grammar's own `.sittir/parser.wasm`, fresh when `parser.json` records the parser sources it reads now (`parserSourceKey`) and the digest of its bytes. A stale one carries the reason, which `compiler/generated-metadata.ts` reports as `stale-parser` and `ensureParserWasm` answers by rebuilding.
+
+### `packages/codegen/src/transpile/compile-parser.ts::builtUpstreamWasm`
+
+The grammar's `.sittir/upstream.wasm`, fresh when its bytes are the ones `upstream.json` records (`UpstreamRecord.wasm`). It does not compare the record's key with upstream's current inputs: computing the key runs tree-sitter, which is `ensureUpstreamWasm`'s work in the regen. Its readers are `ensureUpstreamWasm`, which rebuilds a stale file, and the loader (`compiler/generated-metadata.ts::upstreamLanguageOf`), which refuses one.
 
 ### `packages/codegen/src/transpile/tree-sitter-cli.ts::NODE_FLOOR`
 

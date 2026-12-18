@@ -4,8 +4,8 @@ import { tmpdir } from 'node:os';
 import { join, resolve, dirname } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { ensureWasmToolchain, runTreeSitterCli, treeSitterToolchain } from './tree-sitter-cli.ts';
-import { UPSTREAM_GENERATION_CONFLICTS, sittirDirOf } from '../grammars.ts';
-import { BASE_ENTRY, UPSTREAM_WASM, upstreamPackage, type GrammarName } from '@sittir/model/grammars';
+import { UPSTREAM_GENERATION_CONFLICTS, sittirDirOf, upstreamWasmOf } from '../grammars.ts';
+import { BASE_ENTRY, upstreamPackage, type GrammarName } from '@sittir/model/grammars';
 import { sha256 } from '../util/content-hash.ts';
 import { namedFrom, type PathFlavor } from '../util/files.ts';
 import { parserSourceFiles, quotedIncludesOf } from './parser-sources.ts';
@@ -17,6 +17,7 @@ const PARSER_WASM = 'parser.wasm';
 export interface UpstreamRecord {
 	readonly key: string;
 	readonly toolchain: readonly string[];
+	readonly wasm: string;
 }
 
 export function readUpstreamRecord(sittirDir: string): Partial<UpstreamRecord> | undefined {
@@ -49,24 +50,33 @@ export function ensureParserWasm(grammarDir: string): { readonly wasmPath: strin
 	return { wasmPath: buildParserWasm(grammarDir), built: true };
 }
 
-export type ParserWasm = { readonly wasmPath: string } & (
-	| { readonly fresh: true; readonly bytes: Uint8Array; readonly record: ParserRecord }
+export type BuiltWasm<R> = { readonly wasmPath: string } & (
+	| { readonly fresh: true; readonly bytes: Uint8Array; readonly record: R }
 	| { readonly fresh: false; readonly reason: string }
 );
 
+export type ParserWasm = BuiltWasm<ParserRecord>;
+
+function recordedWasm<R extends { readonly wasm: string }>(wasmPath: string, recordName: string, current: (recorded: Partial<R>) => R | string): BuiltWasm<R> {
+	const recordPath = join(dirname(wasmPath), recordName);
+	if (!existsSync(wasmPath)) return { wasmPath, fresh: false, reason: 'it does not exist' };
+	if (!existsSync(recordPath)) return { wasmPath, fresh: false, reason: `no ${recordName} records what it was built from` };
+	const record = current(JSON.parse(readFileSync(recordPath, 'utf8')) as Partial<R>);
+	if (typeof record === 'string') return { wasmPath, fresh: false, reason: record };
+	const bytes = new Uint8Array(readFileSync(wasmPath));
+	if (sha256(bytes) !== record.wasm) return { wasmPath, fresh: false, reason: `its bytes are not the ones ${recordName} records` };
+	return { wasmPath, fresh: true, bytes, record };
+}
+
 export function builtParserWasm(grammarDir: string): ParserWasm {
 	const sittirDir = sittirDirOf({ dir: grammarDir });
-	const wasmPath = join(sittirDir, PARSER_WASM);
-	const recordPath = join(sittirDir, PARSER_RECORD);
-	if (!existsSync(wasmPath)) return { wasmPath, fresh: false, reason: 'it does not exist' };
-	if (!existsSync(recordPath)) return { wasmPath, fresh: false, reason: `no ${PARSER_RECORD} records what it was built from` };
-	const recorded = JSON.parse(readFileSync(recordPath, 'utf8')) as Partial<ParserRecord>;
-	const source = parserSourceKey(sittirDir);
-	if (recorded.source !== source) return { wasmPath, fresh: false, reason: 'it was built from other sources than it reads now' };
-	const bytes = new Uint8Array(readFileSync(wasmPath));
-	const wasm = sha256(bytes);
-	if (recorded.wasm !== wasm) return { wasmPath, fresh: false, reason: `its bytes are not the ones ${PARSER_RECORD} records` };
-	return { wasmPath, fresh: true, bytes, record: { source, wasm } };
+	return recordedWasm<ParserRecord>(join(sittirDir, PARSER_WASM), PARSER_RECORD, ({ source, wasm = '' }) =>
+		source === parserSourceKey(sittirDir) ? { source, wasm } : 'it was built from other sources than it reads now'
+	);
+}
+
+export function builtUpstreamWasm(grammarDir: string): BuiltWasm<UpstreamRecord> {
+	return recordedWasm<UpstreamRecord>(upstreamWasmOf({ dir: grammarDir }), UPSTREAM_RECORD, ({ key = '', toolchain = [], wasm = '' }) => ({ key, toolchain, wasm }));
 }
 
 export function parserSourceKey(sittirDir: string, flavor?: PathFlavor): string {
@@ -114,18 +124,18 @@ export function buildUpstreamWasm(grammarDir: string, out: string): string {
 
 export function ensureUpstreamWasm(grammarDir: string): { readonly wasmPath: string; readonly built: boolean } {
 	const sittirDir = sittirDirOf({ dir: grammarDir });
-	const wasmPath = join(sittirDir, UPSTREAM_WASM);
-	const recorded = readUpstreamRecord(sittirDir)?.key;
+	const current = builtUpstreamWasm(grammarDir);
+	const { wasmPath } = current;
 	ensureWasmToolchain();
 	const toolchain = treeSitterToolchain();
 	return withUpstreamGrammar(grammarDir, (dir, scannerFiles) => {
 		const key = upstreamKeyOf(dir, scannerFiles, toolchain);
-		const built = key !== recorded || !existsSync(wasmPath);
+		const built = !current.fresh || current.record.key !== key;
 		if (built) {
 			runTreeSitterCli(['generate'], dir, 'pipe');
 			runTreeSitterCli(['build', '--wasm', '-o', wasmPath], dir, 'pipe');
 		}
-		writeUpstreamRecord(sittirDir, { key, toolchain });
+		writeUpstreamRecord(sittirDir, { key, toolchain, wasm: current.fresh && !built ? current.record.wasm : sha256(readFileSync(wasmPath)) });
 		return { wasmPath, built };
 	});
 }

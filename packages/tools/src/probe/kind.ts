@@ -42,8 +42,8 @@
  *
  * With `--shipped`:
  *   - `shipped`: `{ cst, sexp, hasError }` from parsing the SAME source with
- *                the grammar's shipped upstream wasm (`tree-sitter-<lang>` on
- *                npm) instead of sittir's override-compiled
+ *                the grammar's upstream parser (`.sittir/upstream.wasm`, the
+ *                unmodified upstream grammar) instead of sittir's override-compiled
  *                `packages/<lang>/.sittir/parser.wasm`. Lets a single probe
  *                answer "does this diverge in the override grammar, or does
  *                the real grammar already parse it this way?" without
@@ -94,7 +94,7 @@ import {
 	buildKindToSupertypes,
 	loadReparseHosts,
 	wrapForReparse,
-	upstreamWasmPath,
+	upstreamLanguageOf,
 	type TSNode,
 	type TreeParser,
 	type ParserLanguage,
@@ -620,8 +620,8 @@ export async function probe(
 }
 
 /**
- * Parse `source` with the grammar's shipped upstream wasm (the
- * `tree-sitter-<lang>` npm package's own `.wasm`) rather than sittir's
+ * Parse `source` with the grammar's upstream parser (`.sittir/upstream.wasm`,
+ * the unmodified upstream grammar) rather than sittir's
  * override-compiled `packages/<lang>/.sittir/parser.wasm`. This is the
  * "unmodified base grammar" lane: it answers whether a parse divergence
  * originates in the override grammar or already exists upstream, without
@@ -632,9 +632,7 @@ async function probeShipped(
 	source: string,
 	target: { kind?: string; range?: { start: number; end: number } }
 ): Promise<ProbeShippedReport | undefined> {
-	const wasmPath = upstreamWasmPath(grammar);
-	if (wasmPath === undefined) return undefined;
-	using parser = treeParser(await languageAt(wasmPath));
+	using parser = treeParser(await upstreamLanguageOf(grammar));
 	using tree = parser.parse(source);
 	let node = tree.root;
 	if (target.range) {

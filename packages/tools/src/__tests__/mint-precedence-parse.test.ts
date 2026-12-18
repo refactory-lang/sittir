@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { treeParser } from '../validate/common.ts';
-import { namedSpans, ourLanguageOf, upstreamLanguageOf } from './upstream-parse.ts';
+import { namedSpans, ourLanguageOf } from './upstream-parse.ts';
+import { upstreamLanguageOf } from '../validate/common.ts';
 
 const UPDATES_UNDER_A_UNARY = ['void a++;\n', 'delete a++;\n', '~a++;\n', '+a--;\n', '- -a++;\n'];
 

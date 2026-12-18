@@ -17,6 +17,7 @@ export const PORTABLE_TYPE_TESTS = 'tests/*.portable.test-d.ts';
 export const PORTABLE_BUILD_FILE = 'portable/build.ts';
 
 export const PORTABLE_TABLE_FILE = 'portable/table.ts';
+export const PORTABLE_PROJECT_FILE = 'portable/project.ts';
 
 export const PORTABLE_MAP_FILE = 'portable/map.ts';
 
