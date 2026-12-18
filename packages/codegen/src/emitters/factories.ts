@@ -3438,7 +3438,6 @@ export function separatedListSurface(
 ): {
 	readonly elemType: string;
 	readonly storageElemType: string;
-	readonly elemTypeForArray: string;
 	readonly strictElemType: string;
 	readonly looseElemTypeForArray: string;
 	readonly elementsType: string;
@@ -3492,7 +3491,6 @@ export function separatedListSurface(
 		}
 	}
 	const strictElemType = admitNodes(elemType);
-	const elemTypeForArray = strictElemType;
 	const seated = finalSeatOf(contentSlot) !== undefined;
 	const listType = (whole: string, seat: (slot: AssembledNonterminal) => string): string =>
 		seated ? slotListTypeOf(contentSlot, seat, 'mutable') : arrayTypeOf(nodeStorage.nonEmpty, whole, 'mutable');
@@ -3501,7 +3499,6 @@ export function separatedListSurface(
 	return {
 		elemType,
 		storageElemType: baseElemType,
-		elemTypeForArray,
 		strictElemType,
 		looseElemTypeForArray: parenthesizeUnion(looseElemType),
 		elementsType: listType(strictElemType, (slot) => admitNodes(rawOf(slot))),
@@ -3610,7 +3607,7 @@ function emitSeparatedListFactory(
 	const contentStorageKey = listContentStorageKey(nodeStorage);
 	const contentAccessorName = canonical?.propertyName ?? 'content';
 	const surface = separatedListSurface(node, nodeMap, kindEntries);
-	const { elemTypeForArray, elementsType, separatorKindUnion, hasSeparatorKindOption, hasDelimiterOption } = surface;
+	const { elementsType, separatorKindUnion, hasSeparatorKindOption, hasDelimiterOption } = surface;
 	const delimiterUnion = delimiterUnionFor(nodeStorage);
 	const hasOptions = surface.optionsType !== undefined;
 	const optionsType = surface.optionsType ?? '{  }';
