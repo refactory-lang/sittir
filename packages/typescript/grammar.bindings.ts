@@ -3,7 +3,7 @@
 import sittir from './grammar.sittir.ts';
 import { alias, copy, edit, enrich, field, merge, lead, match, wire } from '../codegen/src/dsl/dsl-authoring.ts';
 
-export const hash = "6a82d25dedd1d7cf4675978086a6f5ebdf9a48d7a2dc6cca7da8e10eccf62688";
+export const hash = "416e448988786811a5b58fb8b1eb9e67069f415386f2434d8a8f2b800c038550";
 
 export const renames = {
 	program: "file",
@@ -71,14 +71,21 @@ export const renames = {
 	pair_pattern: "pair_object_pattern",
 	array_pattern: "list_pattern",
 	predefined_type: "primitive_type",
-	constructor_type: "constructor_function_type",
-	mapped_type_type_parameter: "type_parameter_type",
-	lookup_type: "indexed_access_type",
-	type_query: "query_type",
+	generic_type: "instantiation_expression_type",
+	array_type: "list_expression_type",
+	tuple_type: "tuple_expression_type",
+	function_type: "function_expression_type",
+	constructor_type: "constructor_function_expression_type",
+	object_type: "object_expression_type",
+	lookup_type: "subscript_expression_type",
+	conditional_type: "conditional_expression_type",
+	type_query: "typeof_unary_expression_type",
+	import_type: "import_expression_type",
 	type_predicate: "predicate_type",
-	readonly_type: "readonly_operator_type",
+	readonly_type: "readonly_unary_expression_type",
+	parenthesized_type: "parenthesized_expression_type",
 	template_literal_type: "template_type",
-	index_type_query: "keyof_operator_type",
+	index_type_query: "keyof_unary_expression_type",
 	string: "string_literal",
 	escape_sequence: "escape_string_literal",
 	template_string: "interpolated_string_literal",
@@ -146,6 +153,7 @@ export default grammar(
 			import_specifier_as: { "0/0": field("type_only") },
 			import_specifier_name: { "0/0": field("type_only") },
 			import_statement: { "1": field("type_only"), "3/0": field("attributes") },
+			infer_type: { "2/0/1": field("bounds") },
 			instantiation_expression: { "0": field("function") },
 			intersection_type_list: { "0": field("types"), "1/0/1": field("types") },
 			intersection_type_prefix: { "1": field("types"), "2/0/1": field("types") },

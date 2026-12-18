@@ -482,7 +482,7 @@ export const querySlots: QuerySlots = Object.freeze({
 	340: [['elements', 0, undefined, '_elements']],
 	341: [
 		['name', 0, undefined, '_name'],
-		['type', 1, undefined, '_type']
+		['bounds', 1, undefined, '_bounds']
 	],
 	342: [
 		['checkType', 0, undefined, '_check_type'],
@@ -2589,13 +2589,13 @@ export const structure: StructureTable = Object.freeze({
 		required: [['_name', 'name']],
 		single: [
 			['_name', 'InferType.name'],
-			['_type', 'InferType.type']
+			['_bounds', 'InferType.bounds']
 		],
 		nodeOnly: [
 			['_name', 'InferType.name', 'buildIdentifier(\u2026)', [1]],
-			['_type', 'InferType.type', 'a built Type', [331]]
+			['_bounds', 'InferType.bounds', 'a built Type', [331]]
 		],
-		config: ['name', 'type']
+		config: ['name', 'bounds']
 	},
 	342: {
 		kind: 'conditional_type',

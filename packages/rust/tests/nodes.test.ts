@@ -1146,19 +1146,6 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 	});
 
-	describe('array_type', () => {
-		it('factory produces correct type', () => {
-			const node = ir.arrayType({ element: TSKindId.UnitType as never });
-			expect(node.$type).toBe(TSKindId.ArrayType);
-			expectBuiltNode(node);
-		});
-		it('render produces non-empty string', () => {
-			const node = ir.arrayType({ element: TSKindId.UnitType as never });
-			const rendered = node.$render!();
-			expect(rendered.length).toBeGreaterThan(0);
-		});
-	});
-
 	describe('tuple_type', () => {
 		it('factory produces correct type', () => {
 			const node = ir.tupleType(ir.tupleTypeElements(TSKindId.UnitType as never) as never);
@@ -3908,6 +3895,39 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
 			expect(rendered).toContain('test');
+		});
+	});
+
+	describe('array_type_semi', () => {
+		it('factory produces correct type', () => {
+			const node = ir.arrayTypeSemi({
+				element: TSKindId.UnitType as never,
+				length: { $type: TSKindId.Identifier, text: 'test' } as never
+			});
+			expect(node.$type).toBe(TSKindId.ArrayTypeSemi);
+			expectBuiltNode(node);
+		});
+		it('render produces non-empty string', () => {
+			const node = ir.arrayTypeSemi({
+				element: TSKindId.UnitType as never,
+				length: { $type: TSKindId.Identifier, text: 'test' } as never
+			});
+			const rendered = node.$render!();
+			expect(rendered.length).toBeGreaterThan(0);
+		});
+	});
+
+	describe('array_type_list', () => {
+		it('factory produces correct type', () => {
+			const node = ir.arrayTypeList(TSKindId.UnitType as never);
+			expect(node.$type).toBe(TSKindId.ArrayTypeList);
+			expectBuiltNode(node);
+		});
+		it('render produces non-empty string', () => {
+			const node = ir.arrayTypeList(TSKindId.UnitType as never);
+			const rendered = node.$render!();
+			expect(rendered.length).toBeGreaterThan(0);
+			expect(rendered).toContain('()');
 		});
 	});
 

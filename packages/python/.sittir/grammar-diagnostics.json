@@ -997,6 +997,6 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "type.nullable: a preset at typeParameter.types.items that is not one keyword or text"
+    "message": "type.expression.instantiation.nullable: a preset at typeParameter.types.items that is not one keyword or text"
   }
 ]

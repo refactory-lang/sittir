@@ -480,11 +480,20 @@ export declare namespace Statement.Loop.While {
 	}
 }
 
-export declare namespace Type.Generic.Turbofish {
-	type Child = V.Type.Generic.Turbofish<RustMap>;
-	type Parent = V.Type.Generic<RustMap, 'type.generic.turbofish'>;
+export declare namespace Type.Expression.Instantiation.Turbofish {
+	type Child = V.Type.Expression.Instantiation.Turbofish<RustMap>;
+	type Parent = V.Type.Expression.Instantiation<RustMap, 'type.expression.instantiation.turbofish'>;
 	interface Restated {
 		readonly type: Fit<Child['type'], Parent['type']>;
 		readonly typeArguments: Fit<Child['typeArguments'], Parent['typeArguments']>;
+	}
+}
+
+export declare namespace Type.Expression.Reference.Raw {
+	type Child = V.Type.Expression.Reference.Raw<RustMap>;
+	type Parent = V.Type.Expression.Reference<RustMap, 'type.expression.reference.raw'>;
+	interface Restated {
+		readonly exclusive: Fit<Child['exclusive'], Parent['exclusive']>;
+		readonly lifetime: Fit<Child['lifetime'], Parent['lifetime']>;
 	}
 }

@@ -450,3 +450,12 @@ export declare namespace Statement.Loop.While {
 		readonly statements: Fit<Child['statements'], Parent['statements']>;
 	}
 }
+
+export declare namespace Type.Expression.Instantiation.Nullable {
+	type Child = V.Type.Expression.Instantiation.Nullable<PythonMap>;
+	type Parent = V.Type.Expression.Instantiation<PythonMap, 'type.expression.instantiation.nullable'>;
+	interface Restated {
+		readonly type: Fit<Child['type'], Parent['type']>;
+		readonly typeArguments: Fit<Child['typeArguments'], Parent['typeArguments']>;
+	}
+}

@@ -2,10 +2,10 @@
   "grammar": "go",
   "kinds": {
     "_pointer_type_field_declaration_arm": {
-      "vocab": "type.pointer",
+      "vocab": "type.expression.reference",
       "read": [
         {
-          "vocab": "type.pointer",
+          "vocab": "type.expression.reference",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -48,10 +48,10 @@
       }
     },
     "array_type": {
-      "vocab": "type.array",
+      "vocab": "type.expression.collection.list.repeat",
       "read": [
         {
-          "vocab": "type.array",
+          "vocab": "type.expression.collection.list.repeat",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -2251,10 +2251,10 @@
       ]
     },
     "function_type": {
-      "vocab": "type.function",
+      "vocab": "type.expression.function",
       "read": [
         {
-          "vocab": "type.function",
+          "vocab": "type.expression.function",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -2287,10 +2287,10 @@
       ]
     },
     "generic_type": {
-      "vocab": "type.generic",
+      "vocab": "type.expression.instantiation",
       "read": [
         {
-          "vocab": "type.generic",
+          "vocab": "type.expression.instantiation",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -2557,10 +2557,10 @@
       "slots": []
     },
     "implicit_length_array_type": {
-      "vocab": "type.array",
+      "vocab": "type.expression.collection.list",
       "read": [
         {
-          "vocab": "type.array",
+          "vocab": "type.expression.collection.list",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -3348,10 +3348,10 @@
       }
     },
     "parenthesized_type": {
-      "vocab": "type.parenthesized",
+      "vocab": "type.expression.parenthesized",
       "read": [
         {
-          "vocab": "type.parenthesized",
+          "vocab": "type.expression.parenthesized",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -3381,10 +3381,10 @@
       }
     },
     "pointer_type": {
-      "vocab": "type.pointer",
+      "vocab": "type.expression.reference",
       "read": [
         {
-          "vocab": "type.pointer",
+          "vocab": "type.expression.reference",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -3827,10 +3827,10 @@
       ]
     },
     "slice_type": {
-      "vocab": "type.array",
+      "vocab": "type.expression.collection.list",
       "read": [
         {
-          "vocab": "type.array",
+          "vocab": "type.expression.collection.list",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -3927,10 +3927,10 @@
       }
     },
     "struct_type": {
-      "vocab": "type.object",
+      "vocab": "type.expression.collection.object",
       "read": [
         {
-          "vocab": "type.object",
+          "vocab": "type.expression.collection.object",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -4968,21 +4968,27 @@
       },
       {
         "depth": 2,
-        "paths": 51,
-        "kinds": 53,
+        "paths": 46,
+        "kinds": 44,
         "refinements": 8
       },
       {
         "depth": 3,
-        "paths": 44,
-        "kinds": 40,
+        "paths": 49,
+        "kinds": 45,
         "refinements": 29
       },
       {
         "depth": 4,
-        "paths": 41,
-        "kinds": 21,
+        "paths": 43,
+        "kinds": 24,
         "refinements": 13
+      },
+      {
+        "depth": 5,
+        "paths": 1,
+        "kinds": 1,
+        "refinements": 1
       }
     ]
   }

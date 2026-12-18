@@ -14,18 +14,18 @@ const engines = {
 
 describe("a struct type, whose fields sit in an optional member of its required field list", () => {
 	it("doesn't require its fields: their slot sits in the field list's optional member, so the read leaves it out of `struct{}`", () => {
-		const [arm] = table.paths['type.object']!.arms;
+		const [arm] = table.paths['type.expression.collection.object']!.arms;
 		expect(arm!.slots.map((slot) => slot.name)).toContain('fieldDeclarationList');
 		expect(arm!.when.flatMap((test) => ('absent' in test ? test.required : []))).not.toContain('fieldDeclarationList');
 	});
 
 	describe.each(Object.entries(engines))('in %s storage', (_, engine) => {
-		it.each(['struct{}', 'struct{ X int }', 'struct{ X int; Y string }'])('%s reads as type.object and builds back', async (text) => {
+		it.each(['struct{}', 'struct{ X int }', 'struct{ X int; Y string }'])('%s reads as type.expression.collection.object and builds back', async (text) => {
 			const runtime = await portableRuntime(engine);
 			const parsed = engine.parse(`package p\nvar v ${text}\n`);
 			const holder = [...parsed.$query().$descendants.ofType(engine.kinds.StructType)][0]!;
 			const read = runtime.read(holder) as { readonly $path: string };
-			expect(read.$path).toBe('type.object');
+			expect(read.$path).toBe('type.expression.collection.object');
 			const built = runtime.build(read as never) as { readonly $type: number };
 			expect(built.$type).toBe(engine.kinds.StructType);
 			const rendered = String(engine.render(built as never));

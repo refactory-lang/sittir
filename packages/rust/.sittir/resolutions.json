@@ -1,5 +1,5 @@
 {
-	"grammarHash": "0cd6db937f941511ee0fda009eaf9be0bcb17723b721be0756a45ef302a30538",
+	"grammarHash": "98ba0c85a8aec4056b86f61bf639970e2850b006f8ce76e2276afcf4d1386198",
 	"resolutions": [
 		{"resolution":{"kind":"AddConflict","symbols":["_abstract_type_elements"]},"step":"default","sourceChains":[["_abstract_type_elements"]],"conflict":{"symbolSequence":["'impl'","'?'","'impl'","_trait_object_bound"],"lookahead":"'+'","interpretations":["_abstract_type_elements","_abstract_type_elements"]}},
 		{"resolution":{"kind":"AddConflict","symbols":["_attributed_parameter","_wildcard_pattern"]},"step":"default","sourceChains":[["_attributed_parameter"],["_wildcard_pattern","_pattern"]],"conflict":{"symbolSequence":["'fn'","identifier","'('","identifier","'('","'_'"],"lookahead":"')'","interpretations":["_attributed_parameter","_wildcard_pattern"]}},
@@ -24,7 +24,7 @@
 		{"resolution":{"kind":"AddConflict","symbols":["visibility_modifier_pub"]},"step":"upstream-declared","sourceChains":[["visibility_modifier_pub","visibility_modifier"]],"conflict":{"symbolSequence":["'struct'","identifier","'('","'pub'"],"lookahead":"'('","interpretations":["visibility_modifier_pub","visibility_modifier_pub"]}}
 	],
 	"bound": {
-		"grammarHash": "48221555c453dc44e202628f1f54c58d2cdb5ed1273887e77a579af9fc9e4bdf",
+		"grammarHash": "3239df47c0f5be2e58e3e42379f045f16344eb95073c4f08fe34c39c9e85f4f5",
 		"resolutions": []
 	}
 }

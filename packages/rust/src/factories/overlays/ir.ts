@@ -56,7 +56,6 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly visibilityModifier: Overlay.Routes<Builders>['visibilityModifier'];
 	readonly bracketedType: Builders['buildBracketedType'];
 	readonly lifetime: Builders['buildLifetime'];
-	readonly arrayType: Builders['buildArrayType'];
 	readonly tupleType: Builders['buildTupleType'];
 	readonly genericFunction: Builders['buildGenericFunction'];
 	readonly genericType: Builders['buildGenericType'];
@@ -202,6 +201,8 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly parenthesizedPattern: Builders['buildParenthesizedPattern'];
 	readonly orPatternList: Builders['buildOrPatternList'];
 	readonly orPatternPrefix: Overlay.Routes<Builders>['orPatternPrefix'];
+	readonly arrayTypeSemi: Builders['buildArrayTypeSemi'];
+	readonly arrayTypeList: Builders['buildArrayTypeList'];
 	readonly tuplePatternElements: Builders['buildTuplePatternElements'];
 	readonly arrayExpressionSemi: Builders['buildArrayExpressionSemi'];
 	readonly arrayExpressionList: Builders['buildArrayExpressionList'];
@@ -222,6 +223,7 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly foreignModItem: Overlay.Routes<Builders>['foreignModItem'];
 	readonly structItem: Overlay.Routes<Builders>['structItem'];
 	readonly wherePredicate: Overlay.Routes<Builders>['wherePredicate'];
+	readonly arrayType: Overlay.Routes<Builders>['arrayType'];
 	readonly functionType: Overlay.Routes<Builders>['functionType'];
 	readonly pointerType: Overlay.Routes<Builders>['pointerType'];
 	readonly delimTokenTree: Overlay.Routes<Builders>['delimTokenTree'];
@@ -665,6 +667,12 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 			typeBound: $at('buildWherePredicateTypeBound')
 		} as const)
 	);
+	const arrayType: Overlay.Routes<Builders>['arrayType'] = Object.freeze(
+		Object.assign(delegate($at('buildArrayTypeList')), {
+			semi: $at('buildArrayTypeSemi'),
+			list: $at('buildArrayTypeList')
+		} as const)
+	);
 	const functionType: Overlay.Routes<Builders>['functionType'] = Object.freeze({
 		traitForm: $at('buildFunctionTypeTraitForm'),
 		fnForm: $at('buildFunctionTypeFnForm')
@@ -921,7 +929,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		visibilityModifier: visibilityModifier,
 		bracketedType: $at('buildBracketedType'),
 		lifetime: $at('buildLifetime'),
-		arrayType: $at('buildArrayType'),
 		tupleType: $at('buildTupleType'),
 		genericFunction: $at('buildGenericFunction'),
 		genericType: $at('buildGenericType'),
@@ -1067,6 +1074,8 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		parenthesizedPattern: $at('buildParenthesizedPattern'),
 		orPatternList: $at('buildOrPatternList'),
 		orPatternPrefix: orPatternPrefix,
+		arrayTypeSemi: $at('buildArrayTypeSemi'),
+		arrayTypeList: $at('buildArrayTypeList'),
 		tuplePatternElements: $at('buildTuplePatternElements'),
 		arrayExpressionSemi: $at('buildArrayExpressionSemi'),
 		arrayExpressionList: $at('buildArrayExpressionList'),
@@ -1087,6 +1096,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		foreignModItem: foreignModItem,
 		structItem: structItem,
 		wherePredicate: wherePredicate,
+		arrayType: arrayType,
 		functionType: functionType,
 		pointerType: pointerType,
 		delimTokenTree: delimTokenTree,
@@ -1169,7 +1179,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 			qualifiedIdentifier: $at('buildQualifiedIdentifier'),
 			tuple: $at('buildTupleType'),
 			unit: F.buildUnitType,
-			array: $at('buildArrayType'),
+			array: arrayType,
 			function: functionType,
 			identifier: F.buildIdentifier,
 			macro: $at('buildMacroType'),

@@ -4803,12 +4803,12 @@ type declaration_function$170_returnType$Item =
 	| BuildInput<PythonMap, 'type.constrained'>
 	| TailInput<PythonMap, 'type.constrained', 'constrained'>
 	| PythonMap['nodes']['type.constrained']
-	| BuildInput<PythonMap, 'type.generic'>
-	| TailInput<PythonMap, 'type.generic', 'generic'>
-	| PythonMap['nodes']['type.generic']
-	| BuildInput<PythonMap, 'type.nullable'>
-	| TailInput<PythonMap, 'type.nullable', 'nullable'>
-	| PythonMap['nodes']['type.nullable']
+	| BuildInput<PythonMap, 'type.expression.instantiation'>
+	| TailInput<PythonMap, 'type.expression.instantiation', 'instantiation'>
+	| PythonMap['nodes']['type.expression.instantiation']
+	| BuildInput<PythonMap, 'type.expression.instantiation.nullable'>
+	| TailInput<PythonMap, 'type.expression.instantiation.nullable', 'nullable'>
+	| PythonMap['nodes']['type.expression.instantiation.nullable']
 	| BuildInput<PythonMap, 'type.rest'>
 	| PythonMap['nodes']['type.rest']
 	| BuildInput<PythonMap, 'type.union'>
@@ -5102,11 +5102,11 @@ const declaration_function$170_returnType = (value: declaration_function$170_ret
 		case 'constrained':
 		case 'type.constrained':
 			return b.type(type_constrained$234(value));
-		case 'generic':
-		case 'type.generic':
-			return b.type(type_generic$232(value));
+		case 'instantiation':
+		case 'type.expression.instantiation':
+			return b.type(type_expression_instantiation$232(value));
 		case 'nullable':
-		case 'type.nullable':
+		case 'type.expression.instantiation.nullable':
 			return unbuilt('declaration.function.returnType', value);
 		case 'type.rest':
 			return b.type(type_rest$231(value));
@@ -7652,12 +7652,12 @@ type declaration_member_accessor_getter$363_type$Item =
 	| BuildInput<PythonMap, 'type.constrained'>
 	| TailInput<PythonMap, 'type.constrained', 'constrained'>
 	| PythonMap['nodes']['type.constrained']
-	| BuildInput<PythonMap, 'type.generic'>
-	| TailInput<PythonMap, 'type.generic', 'generic'>
-	| PythonMap['nodes']['type.generic']
-	| BuildInput<PythonMap, 'type.nullable'>
-	| TailInput<PythonMap, 'type.nullable', 'nullable'>
-	| PythonMap['nodes']['type.nullable']
+	| BuildInput<PythonMap, 'type.expression.instantiation'>
+	| TailInput<PythonMap, 'type.expression.instantiation', 'instantiation'>
+	| PythonMap['nodes']['type.expression.instantiation']
+	| BuildInput<PythonMap, 'type.expression.instantiation.nullable'>
+	| TailInput<PythonMap, 'type.expression.instantiation.nullable', 'nullable'>
+	| PythonMap['nodes']['type.expression.instantiation.nullable']
 	| BuildInput<PythonMap, 'type.rest'>
 	| PythonMap['nodes']['type.rest']
 	| BuildInput<PythonMap, 'type.union'>
@@ -7951,11 +7951,11 @@ const declaration_member_accessor_getter$363_type = (value: declaration_member_a
 		case 'constrained':
 		case 'type.constrained':
 			return b.type(type_constrained$234(value));
-		case 'generic':
-		case 'type.generic':
-			return b.type(type_generic$232(value));
+		case 'instantiation':
+		case 'type.expression.instantiation':
+			return b.type(type_expression_instantiation$232(value));
 		case 'nullable':
-		case 'type.nullable':
+		case 'type.expression.instantiation.nullable':
 			return unbuilt('declaration.member.accessor.getter.type', value);
 		case 'type.rest':
 			return b.type(type_rest$231(value));
@@ -9067,12 +9067,12 @@ type declaration_member_constructor$319_returnType$Item =
 	| BuildInput<PythonMap, 'type.constrained'>
 	| TailInput<PythonMap, 'type.constrained', 'constrained'>
 	| PythonMap['nodes']['type.constrained']
-	| BuildInput<PythonMap, 'type.generic'>
-	| TailInput<PythonMap, 'type.generic', 'generic'>
-	| PythonMap['nodes']['type.generic']
-	| BuildInput<PythonMap, 'type.nullable'>
-	| TailInput<PythonMap, 'type.nullable', 'nullable'>
-	| PythonMap['nodes']['type.nullable']
+	| BuildInput<PythonMap, 'type.expression.instantiation'>
+	| TailInput<PythonMap, 'type.expression.instantiation', 'instantiation'>
+	| PythonMap['nodes']['type.expression.instantiation']
+	| BuildInput<PythonMap, 'type.expression.instantiation.nullable'>
+	| TailInput<PythonMap, 'type.expression.instantiation.nullable', 'nullable'>
+	| PythonMap['nodes']['type.expression.instantiation.nullable']
 	| BuildInput<PythonMap, 'type.rest'>
 	| PythonMap['nodes']['type.rest']
 	| BuildInput<PythonMap, 'type.union'>
@@ -9366,11 +9366,11 @@ const declaration_member_constructor$319_returnType = (value: declaration_member
 		case 'constrained':
 		case 'type.constrained':
 			return b.type(type_constrained$234(value));
-		case 'generic':
-		case 'type.generic':
-			return b.type(type_generic$232(value));
+		case 'instantiation':
+		case 'type.expression.instantiation':
+			return b.type(type_expression_instantiation$232(value));
 		case 'nullable':
-		case 'type.nullable':
+		case 'type.expression.instantiation.nullable':
 			return unbuilt('declaration.member.constructor.returnType', value);
 		case 'type.rest':
 			return b.type(type_rest$231(value));
@@ -11047,12 +11047,12 @@ type declaration_member_method_static$363_returnType$Item =
 	| BuildInput<PythonMap, 'type.constrained'>
 	| TailInput<PythonMap, 'type.constrained', 'constrained'>
 	| PythonMap['nodes']['type.constrained']
-	| BuildInput<PythonMap, 'type.generic'>
-	| TailInput<PythonMap, 'type.generic', 'generic'>
-	| PythonMap['nodes']['type.generic']
-	| BuildInput<PythonMap, 'type.nullable'>
-	| TailInput<PythonMap, 'type.nullable', 'nullable'>
-	| PythonMap['nodes']['type.nullable']
+	| BuildInput<PythonMap, 'type.expression.instantiation'>
+	| TailInput<PythonMap, 'type.expression.instantiation', 'instantiation'>
+	| PythonMap['nodes']['type.expression.instantiation']
+	| BuildInput<PythonMap, 'type.expression.instantiation.nullable'>
+	| TailInput<PythonMap, 'type.expression.instantiation.nullable', 'nullable'>
+	| PythonMap['nodes']['type.expression.instantiation.nullable']
 	| BuildInput<PythonMap, 'type.rest'>
 	| PythonMap['nodes']['type.rest']
 	| BuildInput<PythonMap, 'type.union'>
@@ -11348,11 +11348,11 @@ const declaration_member_method_static$363_returnType = (
 		case 'constrained':
 		case 'type.constrained':
 			return b.type(type_constrained$234(value));
-		case 'generic':
-		case 'type.generic':
-			return b.type(type_generic$232(value));
+		case 'instantiation':
+		case 'type.expression.instantiation':
+			return b.type(type_expression_instantiation$232(value));
 		case 'nullable':
-		case 'type.nullable':
+		case 'type.expression.instantiation.nullable':
 			return unbuilt('declaration.member.method.static.returnType', value);
 		case 'type.rest':
 			return b.type(type_rest$231(value));
@@ -13821,12 +13821,12 @@ type declaration_parameter$204_type$Item =
 	| BuildInput<PythonMap, 'type.constrained'>
 	| TailInput<PythonMap, 'type.constrained', 'constrained'>
 	| PythonMap['nodes']['type.constrained']
-	| BuildInput<PythonMap, 'type.generic'>
-	| TailInput<PythonMap, 'type.generic', 'generic'>
-	| PythonMap['nodes']['type.generic']
-	| BuildInput<PythonMap, 'type.nullable'>
-	| TailInput<PythonMap, 'type.nullable', 'nullable'>
-	| PythonMap['nodes']['type.nullable']
+	| BuildInput<PythonMap, 'type.expression.instantiation'>
+	| TailInput<PythonMap, 'type.expression.instantiation', 'instantiation'>
+	| PythonMap['nodes']['type.expression.instantiation']
+	| BuildInput<PythonMap, 'type.expression.instantiation.nullable'>
+	| TailInput<PythonMap, 'type.expression.instantiation.nullable', 'nullable'>
+	| PythonMap['nodes']['type.expression.instantiation.nullable']
 	| BuildInput<PythonMap, 'type.rest'>
 	| PythonMap['nodes']['type.rest']
 	| BuildInput<PythonMap, 'type.union'>
@@ -14120,11 +14120,11 @@ const declaration_parameter$204_type = (value: declaration_parameter$204_type$It
 		case 'constrained':
 		case 'type.constrained':
 			return b.type(type_constrained$234(value));
-		case 'generic':
-		case 'type.generic':
-			return b.type(type_generic$232(value));
+		case 'instantiation':
+		case 'type.expression.instantiation':
+			return b.type(type_expression_instantiation$232(value));
 		case 'nullable':
-		case 'type.nullable':
+		case 'type.expression.instantiation.nullable':
 			return unbuilt('declaration.parameter.type', value);
 		case 'type.rest':
 			return b.type(type_rest$231(value));
@@ -14439,12 +14439,12 @@ type declaration_parameter$229_type$Item =
 	| BuildInput<PythonMap, 'type.constrained'>
 	| TailInput<PythonMap, 'type.constrained', 'constrained'>
 	| PythonMap['nodes']['type.constrained']
-	| BuildInput<PythonMap, 'type.generic'>
-	| TailInput<PythonMap, 'type.generic', 'generic'>
-	| PythonMap['nodes']['type.generic']
-	| BuildInput<PythonMap, 'type.nullable'>
-	| TailInput<PythonMap, 'type.nullable', 'nullable'>
-	| PythonMap['nodes']['type.nullable']
+	| BuildInput<PythonMap, 'type.expression.instantiation'>
+	| TailInput<PythonMap, 'type.expression.instantiation', 'instantiation'>
+	| PythonMap['nodes']['type.expression.instantiation']
+	| BuildInput<PythonMap, 'type.expression.instantiation.nullable'>
+	| TailInput<PythonMap, 'type.expression.instantiation.nullable', 'nullable'>
+	| PythonMap['nodes']['type.expression.instantiation.nullable']
 	| BuildInput<PythonMap, 'type.rest'>
 	| PythonMap['nodes']['type.rest']
 	| BuildInput<PythonMap, 'type.union'>
@@ -14738,11 +14738,11 @@ const declaration_parameter$229_type = (value: declaration_parameter$229_type$It
 		case 'constrained':
 		case 'type.constrained':
 			return b.type(type_constrained$234(value));
-		case 'generic':
-		case 'type.generic':
-			return b.type(type_generic$232(value));
+		case 'instantiation':
+		case 'type.expression.instantiation':
+			return b.type(type_expression_instantiation$232(value));
 		case 'nullable':
-		case 'type.nullable':
+		case 'type.expression.instantiation.nullable':
 			return unbuilt('declaration.parameter.type', value);
 		case 'type.rest':
 			return b.type(type_rest$231(value));
@@ -17363,12 +17363,12 @@ type declaration_type_parameter$315_bounds$Item =
 	| BuildInput<PythonMap, 'type.constrained'>
 	| TailInput<PythonMap, 'type.constrained', 'constrained'>
 	| PythonMap['nodes']['type.constrained']
-	| BuildInput<PythonMap, 'type.generic'>
-	| TailInput<PythonMap, 'type.generic', 'generic'>
-	| PythonMap['nodes']['type.generic']
-	| BuildInput<PythonMap, 'type.nullable'>
-	| TailInput<PythonMap, 'type.nullable', 'nullable'>
-	| PythonMap['nodes']['type.nullable']
+	| BuildInput<PythonMap, 'type.expression.instantiation'>
+	| TailInput<PythonMap, 'type.expression.instantiation', 'instantiation'>
+	| PythonMap['nodes']['type.expression.instantiation']
+	| BuildInput<PythonMap, 'type.expression.instantiation.nullable'>
+	| TailInput<PythonMap, 'type.expression.instantiation.nullable', 'nullable'>
+	| PythonMap['nodes']['type.expression.instantiation.nullable']
 	| BuildInput<PythonMap, 'type.rest'>
 	| PythonMap['nodes']['type.rest']
 	| BuildInput<PythonMap, 'type.union'>
@@ -17662,11 +17662,11 @@ const declaration_type_parameter$315_bounds = (value: declaration_type_parameter
 		case 'constrained':
 		case 'type.constrained':
 			return b.type(type_constrained$234(value));
-		case 'generic':
-		case 'type.generic':
-			return b.type(type_generic$232(value));
+		case 'instantiation':
+		case 'type.expression.instantiation':
+			return b.type(type_expression_instantiation$232(value));
 		case 'nullable':
-		case 'type.nullable':
+		case 'type.expression.instantiation.nullable':
 			return unbuilt('declaration.type_parameter.bounds', value);
 		case 'type.rest':
 			return b.type(type_rest$231(value));
@@ -18077,12 +18077,12 @@ type declaration_type_type_alias$178_value$Item =
 	| BuildInput<PythonMap, 'type.constrained'>
 	| TailInput<PythonMap, 'type.constrained', 'constrained'>
 	| PythonMap['nodes']['type.constrained']
-	| BuildInput<PythonMap, 'type.generic'>
-	| TailInput<PythonMap, 'type.generic', 'generic'>
-	| PythonMap['nodes']['type.generic']
-	| BuildInput<PythonMap, 'type.nullable'>
-	| TailInput<PythonMap, 'type.nullable', 'nullable'>
-	| PythonMap['nodes']['type.nullable']
+	| BuildInput<PythonMap, 'type.expression.instantiation'>
+	| TailInput<PythonMap, 'type.expression.instantiation', 'instantiation'>
+	| PythonMap['nodes']['type.expression.instantiation']
+	| BuildInput<PythonMap, 'type.expression.instantiation.nullable'>
+	| TailInput<PythonMap, 'type.expression.instantiation.nullable', 'nullable'>
+	| PythonMap['nodes']['type.expression.instantiation.nullable']
 	| BuildInput<PythonMap, 'type.rest'>
 	| PythonMap['nodes']['type.rest']
 	| BuildInput<PythonMap, 'type.union'>
@@ -18376,11 +18376,11 @@ const declaration_type_type_alias$178_value = (value: declaration_type_type_alia
 		case 'constrained':
 		case 'type.constrained':
 			return b.type(type_constrained$234(value));
-		case 'generic':
-		case 'type.generic':
-			return b.type(type_generic$232(value));
+		case 'instantiation':
+		case 'type.expression.instantiation':
+			return b.type(type_expression_instantiation$232(value));
 		case 'nullable':
-		case 'type.nullable':
+		case 'type.expression.instantiation.nullable':
 			return unbuilt('declaration.type.type_alias.value', value);
 		case 'type.rest':
 			return b.type(type_rest$231(value));
@@ -19355,12 +19355,12 @@ type declaration_variable$305_type$Item =
 	| BuildInput<PythonMap, 'type.constrained'>
 	| TailInput<PythonMap, 'type.constrained', 'constrained'>
 	| PythonMap['nodes']['type.constrained']
-	| BuildInput<PythonMap, 'type.generic'>
-	| TailInput<PythonMap, 'type.generic', 'generic'>
-	| PythonMap['nodes']['type.generic']
-	| BuildInput<PythonMap, 'type.nullable'>
-	| TailInput<PythonMap, 'type.nullable', 'nullable'>
-	| PythonMap['nodes']['type.nullable']
+	| BuildInput<PythonMap, 'type.expression.instantiation'>
+	| TailInput<PythonMap, 'type.expression.instantiation', 'instantiation'>
+	| PythonMap['nodes']['type.expression.instantiation']
+	| BuildInput<PythonMap, 'type.expression.instantiation.nullable'>
+	| TailInput<PythonMap, 'type.expression.instantiation.nullable', 'nullable'>
+	| PythonMap['nodes']['type.expression.instantiation.nullable']
 	| BuildInput<PythonMap, 'type.rest'>
 	| PythonMap['nodes']['type.rest']
 	| BuildInput<PythonMap, 'type.union'>
@@ -19654,11 +19654,11 @@ const declaration_variable$305_type = (value: declaration_variable$305_type$Item
 		case 'constrained':
 		case 'type.constrained':
 			return b.type(type_constrained$234(value));
-		case 'generic':
-		case 'type.generic':
-			return b.type(type_generic$232(value));
+		case 'instantiation':
+		case 'type.expression.instantiation':
+			return b.type(type_expression_instantiation$232(value));
 		case 'nullable':
-		case 'type.nullable':
+		case 'type.expression.instantiation.nullable':
 			return unbuilt('declaration.variable.type', value);
 		case 'type.rest':
 			return b.type(type_rest$231(value));
@@ -19991,12 +19991,12 @@ type declaration_variable$306_type$Item =
 	| BuildInput<PythonMap, 'type.constrained'>
 	| TailInput<PythonMap, 'type.constrained', 'constrained'>
 	| PythonMap['nodes']['type.constrained']
-	| BuildInput<PythonMap, 'type.generic'>
-	| TailInput<PythonMap, 'type.generic', 'generic'>
-	| PythonMap['nodes']['type.generic']
-	| BuildInput<PythonMap, 'type.nullable'>
-	| TailInput<PythonMap, 'type.nullable', 'nullable'>
-	| PythonMap['nodes']['type.nullable']
+	| BuildInput<PythonMap, 'type.expression.instantiation'>
+	| TailInput<PythonMap, 'type.expression.instantiation', 'instantiation'>
+	| PythonMap['nodes']['type.expression.instantiation']
+	| BuildInput<PythonMap, 'type.expression.instantiation.nullable'>
+	| TailInput<PythonMap, 'type.expression.instantiation.nullable', 'nullable'>
+	| PythonMap['nodes']['type.expression.instantiation.nullable']
 	| BuildInput<PythonMap, 'type.rest'>
 	| PythonMap['nodes']['type.rest']
 	| BuildInput<PythonMap, 'type.union'>
@@ -20290,11 +20290,11 @@ const declaration_variable$306_type = (value: declaration_variable$306_type$Item
 		case 'constrained':
 		case 'type.constrained':
 			return b.type(type_constrained$234(value));
-		case 'generic':
-		case 'type.generic':
-			return b.type(type_generic$232(value));
+		case 'instantiation':
+		case 'type.expression.instantiation':
+			return b.type(type_expression_instantiation$232(value));
 		case 'nullable':
-		case 'type.nullable':
+		case 'type.expression.instantiation.nullable':
 			return unbuilt('declaration.variable.type', value);
 		case 'type.rest':
 			return b.type(type_rest$231(value));
@@ -61913,12 +61913,12 @@ type identifier_qualified$187_qualifier$Item =
 	| BuildInput<PythonMap, 'type.constrained'>
 	| TailInput<PythonMap, 'type.constrained', 'constrained'>
 	| PythonMap['nodes']['type.constrained']
-	| BuildInput<PythonMap, 'type.generic'>
-	| TailInput<PythonMap, 'type.generic', 'generic'>
-	| PythonMap['nodes']['type.generic']
-	| BuildInput<PythonMap, 'type.nullable'>
-	| TailInput<PythonMap, 'type.nullable', 'nullable'>
-	| PythonMap['nodes']['type.nullable']
+	| BuildInput<PythonMap, 'type.expression.instantiation'>
+	| TailInput<PythonMap, 'type.expression.instantiation', 'instantiation'>
+	| PythonMap['nodes']['type.expression.instantiation']
+	| BuildInput<PythonMap, 'type.expression.instantiation.nullable'>
+	| TailInput<PythonMap, 'type.expression.instantiation.nullable', 'nullable'>
+	| PythonMap['nodes']['type.expression.instantiation.nullable']
 	| BuildInput<PythonMap, 'type.rest'>
 	| PythonMap['nodes']['type.rest']
 	| BuildInput<PythonMap, 'type.union'>
@@ -62197,11 +62197,11 @@ const identifier_qualified$187_qualifier = (value: identifier_qualified$187_qual
 		case 'constrained':
 		case 'type.constrained':
 			return unbuilt('identifier.qualified.qualifier', value);
-		case 'generic':
-		case 'type.generic':
+		case 'instantiation':
+		case 'type.expression.instantiation':
 			return unbuilt('identifier.qualified.qualifier', value);
 		case 'nullable':
-		case 'type.nullable':
+		case 'type.expression.instantiation.nullable':
 			return unbuilt('identifier.qualified.qualifier', value);
 		case 'type.rest':
 			return unbuilt('identifier.qualified.qualifier', value);
@@ -62498,12 +62498,12 @@ type identifier_qualified$235_qualifier$Item =
 	| BuildInput<PythonMap, 'type.constrained'>
 	| TailInput<PythonMap, 'type.constrained', 'constrained'>
 	| PythonMap['nodes']['type.constrained']
-	| BuildInput<PythonMap, 'type.generic'>
-	| TailInput<PythonMap, 'type.generic', 'generic'>
-	| PythonMap['nodes']['type.generic']
-	| BuildInput<PythonMap, 'type.nullable'>
-	| TailInput<PythonMap, 'type.nullable', 'nullable'>
-	| PythonMap['nodes']['type.nullable']
+	| BuildInput<PythonMap, 'type.expression.instantiation'>
+	| TailInput<PythonMap, 'type.expression.instantiation', 'instantiation'>
+	| PythonMap['nodes']['type.expression.instantiation']
+	| BuildInput<PythonMap, 'type.expression.instantiation.nullable'>
+	| TailInput<PythonMap, 'type.expression.instantiation.nullable', 'nullable'>
+	| PythonMap['nodes']['type.expression.instantiation.nullable']
 	| BuildInput<PythonMap, 'type.rest'>
 	| PythonMap['nodes']['type.rest']
 	| BuildInput<PythonMap, 'type.union'>
@@ -62797,11 +62797,11 @@ const identifier_qualified$235_qualifier = (value: identifier_qualified$235_qual
 		case 'constrained':
 		case 'type.constrained':
 			return b.type(type_constrained$234(value));
-		case 'generic':
-		case 'type.generic':
-			return b.type(type_generic$232(value));
+		case 'instantiation':
+		case 'type.expression.instantiation':
+			return b.type(type_expression_instantiation$232(value));
 		case 'nullable':
-		case 'type.nullable':
+		case 'type.expression.instantiation.nullable':
 			return unbuilt('identifier.qualified.qualifier', value);
 		case 'type.rest':
 			return b.type(type_rest$231(value));
@@ -86804,12 +86804,12 @@ type type_constrained$234_baseType$Item =
 	| BuildInput<PythonMap, 'type.constrained'>
 	| TailInput<PythonMap, 'type.constrained', 'constrained'>
 	| PythonMap['nodes']['type.constrained']
-	| BuildInput<PythonMap, 'type.generic'>
-	| TailInput<PythonMap, 'type.generic', 'generic'>
-	| PythonMap['nodes']['type.generic']
-	| BuildInput<PythonMap, 'type.nullable'>
-	| TailInput<PythonMap, 'type.nullable', 'nullable'>
-	| PythonMap['nodes']['type.nullable']
+	| BuildInput<PythonMap, 'type.expression.instantiation'>
+	| TailInput<PythonMap, 'type.expression.instantiation', 'instantiation'>
+	| PythonMap['nodes']['type.expression.instantiation']
+	| BuildInput<PythonMap, 'type.expression.instantiation.nullable'>
+	| TailInput<PythonMap, 'type.expression.instantiation.nullable', 'nullable'>
+	| PythonMap['nodes']['type.expression.instantiation.nullable']
 	| BuildInput<PythonMap, 'type.rest'>
 	| PythonMap['nodes']['type.rest']
 	| BuildInput<PythonMap, 'type.union'>
@@ -87103,11 +87103,11 @@ const type_constrained$234_baseType = (value: type_constrained$234_baseType$Item
 		case 'constrained':
 		case 'type.constrained':
 			return b.type(type_constrained$234(value));
-		case 'generic':
-		case 'type.generic':
-			return b.type(type_generic$232(value));
+		case 'instantiation':
+		case 'type.expression.instantiation':
+			return b.type(type_expression_instantiation$232(value));
 		case 'nullable':
-		case 'type.nullable':
+		case 'type.expression.instantiation.nullable':
 			return unbuilt('type.constrained.baseType', value);
 		case 'type.rest':
 			return b.type(type_rest$231(value));
@@ -87381,12 +87381,12 @@ type type_constrained$234_constraint$Item =
 	| BuildInput<PythonMap, 'type.constrained'>
 	| TailInput<PythonMap, 'type.constrained', 'constrained'>
 	| PythonMap['nodes']['type.constrained']
-	| BuildInput<PythonMap, 'type.generic'>
-	| TailInput<PythonMap, 'type.generic', 'generic'>
-	| PythonMap['nodes']['type.generic']
-	| BuildInput<PythonMap, 'type.nullable'>
-	| TailInput<PythonMap, 'type.nullable', 'nullable'>
-	| PythonMap['nodes']['type.nullable']
+	| BuildInput<PythonMap, 'type.expression.instantiation'>
+	| TailInput<PythonMap, 'type.expression.instantiation', 'instantiation'>
+	| PythonMap['nodes']['type.expression.instantiation']
+	| BuildInput<PythonMap, 'type.expression.instantiation.nullable'>
+	| TailInput<PythonMap, 'type.expression.instantiation.nullable', 'nullable'>
+	| PythonMap['nodes']['type.expression.instantiation.nullable']
 	| BuildInput<PythonMap, 'type.rest'>
 	| PythonMap['nodes']['type.rest']
 	| BuildInput<PythonMap, 'type.union'>
@@ -87680,11 +87680,11 @@ const type_constrained$234_constraint = (value: type_constrained$234_constraint$
 		case 'constrained':
 		case 'type.constrained':
 			return b.type(type_constrained$234(value));
-		case 'generic':
-		case 'type.generic':
-			return b.type(type_generic$232(value));
+		case 'instantiation':
+		case 'type.expression.instantiation':
+			return b.type(type_expression_instantiation$232(value));
 		case 'nullable':
-		case 'type.nullable':
+		case 'type.expression.instantiation.nullable':
 			return unbuilt('type.constrained.constraint', value);
 		case 'type.rest':
 			return b.type(type_rest$231(value));
@@ -87695,30 +87695,30 @@ const type_constrained$234_constraint = (value: type_constrained$234_constraint$
 			return unbuilt('type.constrained.constraint', value);
 	}
 };
-type type_generic$232_type$Item =
+type type_expression_instantiation$232_type$Item =
 	| Text<PythonMap, 'identifier'>
 	| BuildInput<PythonMap, 'identifier'>
 	| PythonMap['nodes']['identifier'];
-const type_generic$232_type = (value: type_generic$232_type$Item) => {
+const type_expression_instantiation$232_type = (value: type_expression_instantiation$232_type$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
 		return b.identifier(value);
 	}
 	if (typeof value === 'number') {
-		return unnumbered('type.generic.type', Number.isSafeInteger(value) ? 'integer' : 'float');
+		return unnumbered('type.expression.instantiation.type', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
 		if (seated(value, [1])) return value;
-		return unseated('type.generic.type', value);
+		return unseated('type.expression.instantiation.type', value);
 	}
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(value);
 		default:
-			return unbuilt('type.generic.type', value);
+			return unbuilt('type.expression.instantiation.type', value);
 	}
 };
-type type_generic$232_typeArguments$item$Item =
+type type_expression_instantiation$232_typeArguments$item$Item =
 	| Text<PythonMap, 'identifier'>
 	| Text<PythonMap, 'literal.number.integer'>
 	| Text<PythonMap, 'literal.number.integer.imaginary'>
@@ -87848,7 +87848,7 @@ type type_generic$232_typeArguments$item$Item =
 	| PythonMap['nodes']['expression.conditional']
 	| BuildInput<PythonMap, 'expression.lambda'>
 	| TailInput<PythonMap, 'expression.lambda', 'lambda'>
-	| PythonMap['narrowings']['type.generic']['typeArguments']['expression.lambda']
+	| PythonMap['narrowings']['type.expression.instantiation']['typeArguments']['expression.lambda']
 	| BuildInput<PythonMap, 'expression.member'>
 	| PythonMap['nodes']['expression.member']
 	| BuildInput<PythonMap, 'expression.parenthesized'>
@@ -87977,22 +87977,24 @@ type type_generic$232_typeArguments$item$Item =
 	| TailInput<PythonMap, 'literal.string.unicode', 'unicode'>
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
-	| PythonMap['narrowings']['type.generic']['typeArguments']['pattern.rest']
+	| PythonMap['narrowings']['type.expression.instantiation']['typeArguments']['pattern.rest']
 	| BuildInput<PythonMap, 'type.constrained'>
 	| TailInput<PythonMap, 'type.constrained', 'constrained'>
 	| PythonMap['nodes']['type.constrained']
-	| BuildInput<PythonMap, 'type.generic'>
-	| TailInput<PythonMap, 'type.generic', 'generic'>
-	| PythonMap['nodes']['type.generic']
-	| BuildInput<PythonMap, 'type.nullable'>
-	| TailInput<PythonMap, 'type.nullable', 'nullable'>
-	| PythonMap['nodes']['type.nullable']
+	| BuildInput<PythonMap, 'type.expression.instantiation'>
+	| TailInput<PythonMap, 'type.expression.instantiation', 'instantiation'>
+	| PythonMap['nodes']['type.expression.instantiation']
+	| BuildInput<PythonMap, 'type.expression.instantiation.nullable'>
+	| TailInput<PythonMap, 'type.expression.instantiation.nullable', 'nullable'>
+	| PythonMap['nodes']['type.expression.instantiation.nullable']
 	| BuildInput<PythonMap, 'type.rest'>
 	| PythonMap['nodes']['type.rest']
 	| BuildInput<PythonMap, 'type.union'>
 	| TailInput<PythonMap, 'type.union', 'union'>
 	| PythonMap['nodes']['type.union'];
-const type_generic$232_typeArguments$item = (value: type_generic$232_typeArguments$item$Item) => {
+const type_expression_instantiation$232_typeArguments$item = (
+	value: type_expression_instantiation$232_typeArguments$item$Item
+) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.type(b.identifier(value));
 		return b.type(b.identifier(value));
@@ -88022,7 +88024,7 @@ const type_generic$232_typeArguments$item = (value: type_generic$232_typeArgumen
 			)
 		)
 			return b.type(value);
-		return unseated('type.generic.typeArguments', value);
+		return unseated('type.expression.instantiation.typeArguments', value);
 	}
 	switch (value.$path) {
 		case 'assignment':
@@ -88066,31 +88068,31 @@ const type_generic$232_typeArguments$item = (value: type_generic$232_typeArgumen
 			return b.type(expression_binary_comparison_chain$217(value));
 		case 'equal':
 		case 'expression.binary.comparison.equal':
-			return unbuilt('type.generic.typeArguments', value);
+			return unbuilt('type.expression.instantiation.typeArguments', value);
 		case 'greater':
 		case 'expression.binary.comparison.greater':
-			return unbuilt('type.generic.typeArguments', value);
+			return unbuilt('type.expression.instantiation.typeArguments', value);
 		case 'greater_equal':
 		case 'expression.binary.comparison.greater_equal':
-			return unbuilt('type.generic.typeArguments', value);
+			return unbuilt('type.expression.instantiation.typeArguments', value);
 		case 'less':
 		case 'expression.binary.comparison.less':
-			return unbuilt('type.generic.typeArguments', value);
+			return unbuilt('type.expression.instantiation.typeArguments', value);
 		case 'less_equal':
 		case 'expression.binary.comparison.less_equal':
-			return unbuilt('type.generic.typeArguments', value);
+			return unbuilt('type.expression.instantiation.typeArguments', value);
 		case 'not_equal':
 		case 'expression.binary.comparison.not_equal':
-			return unbuilt('type.generic.typeArguments', value);
+			return unbuilt('type.expression.instantiation.typeArguments', value);
 		case 'legacy':
 		case 'expression.binary.comparison.not_equal.legacy':
-			return unbuilt('type.generic.typeArguments', value);
+			return unbuilt('type.expression.instantiation.typeArguments', value);
 		case 'is':
 		case 'expression.binary.identity.is':
-			return unbuilt('type.generic.typeArguments', value);
+			return unbuilt('type.expression.instantiation.typeArguments', value);
 		case 'is_not':
 		case 'expression.binary.identity.is_not':
-			return unbuilt('type.generic.typeArguments', value);
+			return unbuilt('type.expression.instantiation.typeArguments', value);
 		case 'logical.and':
 		case 'expression.binary.logical.and':
 			return b.type(expression_binary_logical_and$212(value));
@@ -88102,10 +88104,10 @@ const type_generic$232_typeArguments$item = (value: type_generic$232_typeArgumen
 			return b.type(expression_binary_matrix_multiply$213(value));
 		case 'in':
 		case 'expression.binary.membership.in':
-			return unbuilt('type.generic.typeArguments', value);
+			return unbuilt('type.expression.instantiation.typeArguments', value);
 		case 'not_in':
 		case 'expression.binary.membership.not_in':
-			return unbuilt('type.generic.typeArguments', value);
+			return unbuilt('type.expression.instantiation.typeArguments', value);
 		case 'left':
 		case 'expression.binary.shift.left':
 			return b.type(expression_binary_shift_left$213(value));
@@ -88117,7 +88119,7 @@ const type_generic$232_typeArguments$item = (value: type_generic$232_typeArgumen
 			return b.type(expression_call$228(value));
 		case 'call.member':
 		case 'expression.call.member':
-			return unbuilt('type.generic.typeArguments', value);
+			return unbuilt('type.expression.instantiation.typeArguments', value);
 		case 'collection.list':
 		case 'expression.collection.list':
 			return b.type(expression_collection_list$237(value));
@@ -88149,7 +88151,7 @@ const type_generic$232_typeArguments$item = (value: type_generic$232_typeArgumen
 		case 'expression.lambda':
 			return b.type(expression_lambda$218(value));
 		case 'expression.member':
-			return unbuilt('type.generic.typeArguments', value);
+			return unbuilt('type.expression.instantiation.typeArguments', value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			return b.type(expression_parenthesized$246(value));
@@ -88217,7 +88219,7 @@ const type_generic$232_typeArguments$item = (value: type_generic$232_typeArgumen
 			return b.type(literal_number_integer_hex$91(value));
 		case 'imaginary':
 		case 'literal.number.integer.imaginary':
-			return unbuilt('type.generic.typeArguments', value);
+			return unbuilt('type.expression.instantiation.typeArguments', value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
 			return b.type(literal_number_integer_octal$93(value));
@@ -88229,13 +88231,13 @@ const type_generic$232_typeArguments$item = (value: type_generic$232_typeArgumen
 			return b.type(literal_string_bytes$252(value));
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
-			return unbuilt('type.generic.typeArguments', value);
+			return unbuilt('type.expression.instantiation.typeArguments', value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('type.generic.typeArguments', value);
+			return unbuilt('type.expression.instantiation.typeArguments', value);
 		case 'bytes.raw.multiline':
 		case 'literal.string.bytes.raw.multiline':
-			return unbuilt('type.generic.typeArguments', value);
+			return unbuilt('type.expression.instantiation.typeArguments', value);
 		case 'concatenated':
 		case 'literal.string.concatenated':
 			return b.type(literal_string_concatenated$251(value));
@@ -88247,31 +88249,31 @@ const type_generic$232_typeArguments$item = (value: type_generic$232_typeArgumen
 			return b.type(literal_string_interpolated_deferred$252(value));
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
-			return unbuilt('type.generic.typeArguments', value);
+			return unbuilt('type.expression.instantiation.typeArguments', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
 			return b.type(literal_string_interpolated_deferred_raw$252(value));
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
-			return unbuilt('type.generic.typeArguments', value);
+			return unbuilt('type.expression.instantiation.typeArguments', value);
 		case 'interpolated.multiline':
 		case 'literal.string.interpolated.multiline':
-			return unbuilt('type.generic.typeArguments', value);
+			return unbuilt('type.expression.instantiation.typeArguments', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
 			return b.type(literal_string_interpolated_raw$252(value));
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
-			return unbuilt('type.generic.typeArguments', value);
+			return unbuilt('type.expression.instantiation.typeArguments', value);
 		case 'string.multiline':
 		case 'literal.string.multiline':
-			return unbuilt('type.generic.typeArguments', value);
+			return unbuilt('type.expression.instantiation.typeArguments', value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('type.generic.typeArguments', value);
+			return unbuilt('type.expression.instantiation.typeArguments', value);
 		case 'string.raw.multiline':
 		case 'literal.string.raw.multiline':
-			return unbuilt('type.generic.typeArguments', value);
+			return unbuilt('type.expression.instantiation.typeArguments', value);
 		case 'unicode':
 		case 'literal.string.unicode':
 			return b.type(literal_string_unicode$252(value));
@@ -88280,31 +88282,31 @@ const type_generic$232_typeArguments$item = (value: type_generic$232_typeArgumen
 		case 'constrained':
 		case 'type.constrained':
 			return b.type(type_constrained$234(value));
-		case 'generic':
-		case 'type.generic':
-			return b.type(type_generic$232(value));
+		case 'instantiation':
+		case 'type.expression.instantiation':
+			return b.type(type_expression_instantiation$232(value));
 		case 'nullable':
-		case 'type.nullable':
-			return unbuilt('type.generic.typeArguments', value);
+		case 'type.expression.instantiation.nullable':
+			return unbuilt('type.expression.instantiation.typeArguments', value);
 		case 'type.rest':
 			return b.type(type_rest$231(value));
 		case 'union':
 		case 'type.union':
 			return b.type(type_union$233(value));
 		default:
-			return unbuilt('type.generic.typeArguments', value);
+			return unbuilt('type.expression.instantiation.typeArguments', value);
 	}
 };
 type type_rest$231_type$Item =
 	| Text<PythonMap, 'identifier'>
 	| BuildInput<PythonMap, 'identifier'>
 	| PythonMap['nodes']['identifier']
-	| BuildInput<PythonMap, 'type.generic'>
-	| TailInput<PythonMap, 'type.generic', 'generic'>
-	| PythonMap['nodes']['type.generic']
-	| BuildInput<PythonMap, 'type.nullable'>
-	| TailInput<PythonMap, 'type.nullable', 'nullable'>
-	| PythonMap['nodes']['type.nullable'];
+	| BuildInput<PythonMap, 'type.expression.instantiation'>
+	| TailInput<PythonMap, 'type.expression.instantiation', 'instantiation'>
+	| PythonMap['nodes']['type.expression.instantiation']
+	| BuildInput<PythonMap, 'type.expression.instantiation.nullable'>
+	| TailInput<PythonMap, 'type.expression.instantiation.nullable', 'nullable'>
+	| PythonMap['nodes']['type.expression.instantiation.nullable'];
 const type_rest$231_type = (value: type_rest$231_type$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
@@ -88320,11 +88322,11 @@ const type_rest$231_type = (value: type_rest$231_type$Item) => {
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(value);
-		case 'generic':
-		case 'type.generic':
-			return type_generic$232(value);
+		case 'instantiation':
+		case 'type.expression.instantiation':
+			return type_expression_instantiation$232(value);
 		case 'nullable':
-		case 'type.nullable':
+		case 'type.expression.instantiation.nullable':
 			return unbuilt('type.rest.type', value);
 		default:
 			return unbuilt('type.rest.type', value);
@@ -88593,12 +88595,12 @@ type type_union$233_types$Item =
 	| BuildInput<PythonMap, 'type.constrained'>
 	| TailInput<PythonMap, 'type.constrained', 'constrained'>
 	| PythonMap['nodes']['type.constrained']
-	| BuildInput<PythonMap, 'type.generic'>
-	| TailInput<PythonMap, 'type.generic', 'generic'>
-	| PythonMap['nodes']['type.generic']
-	| BuildInput<PythonMap, 'type.nullable'>
-	| TailInput<PythonMap, 'type.nullable', 'nullable'>
-	| PythonMap['nodes']['type.nullable']
+	| BuildInput<PythonMap, 'type.expression.instantiation'>
+	| TailInput<PythonMap, 'type.expression.instantiation', 'instantiation'>
+	| PythonMap['nodes']['type.expression.instantiation']
+	| BuildInput<PythonMap, 'type.expression.instantiation.nullable'>
+	| TailInput<PythonMap, 'type.expression.instantiation.nullable', 'nullable'>
+	| PythonMap['nodes']['type.expression.instantiation.nullable']
 	| BuildInput<PythonMap, 'type.rest'>
 	| PythonMap['nodes']['type.rest']
 	| BuildInput<PythonMap, 'type.union'>
@@ -88892,11 +88894,11 @@ const type_union$233_types = (value: type_union$233_types$Item) => {
 		case 'constrained':
 		case 'type.constrained':
 			return b.type(type_constrained$234(value));
-		case 'generic':
-		case 'type.generic':
-			return b.type(type_generic$232(value));
+		case 'instantiation':
+		case 'type.expression.instantiation':
+			return b.type(type_expression_instantiation$232(value));
 		case 'nullable':
-		case 'type.nullable':
+		case 'type.expression.instantiation.nullable':
 			return unbuilt('type.union.types', value);
 		case 'type.rest':
 			return b.type(type_rest$231(value));
@@ -91070,14 +91072,22 @@ const type_constrained$234 = (
 		constraint: type_constrained$234_constraint(input.constraint)
 	});
 };
-const type_generic$232 = (input: PathInput<PythonMap, 'type.generic', 'generic'>): ReturnType<typeof b.genericType> => {
+const type_expression_instantiation$232 = (
+	input: PathInput<PythonMap, 'type.expression.instantiation', 'instantiation'>
+): ReturnType<typeof b.genericType> => {
 	const unroutedSlot = unroutedIn(input, ['type', 'typeArguments']);
-	if (unroutedSlot !== undefined) return unrouted('type.generic', unroutedSlot);
+	if (unroutedSlot !== undefined) return unrouted('type.expression.instantiation', unroutedSlot);
 	return b.genericType({
-		type: input.type === undefined ? missing('type.generic.type') : type_generic$232_type(input.type),
+		type:
+			input.type === undefined
+				? missing('type.expression.instantiation.type')
+				: type_expression_instantiation$232_type(input.type),
 		typeParameter: b.typeParameter(
 			b.types(
-				...nonEmpty('type.generic.typeArguments', (input.typeArguments ?? []).map(type_generic$232_typeArguments$item))
+				...nonEmpty(
+					'type.expression.instantiation.typeArguments',
+					(input.typeArguments ?? []).map(type_expression_instantiation$232_typeArguments$item)
+				)
 			)
 		)
 	});
@@ -91642,8 +91652,8 @@ const statement_try = (input: PathInput<PythonMap, 'statement.try'>) => {
 const type_constrained = (input: PathInput<PythonMap, 'type.constrained'>) => {
 	return type_constrained$234(input);
 };
-const type_generic = (input: PathInput<PythonMap, 'type.generic'>) => {
-	return type_generic$232(input);
+const type_expression_instantiation = (input: PathInput<PythonMap, 'type.expression.instantiation'>) => {
+	return type_expression_instantiation$232(input);
 };
 const type_rest = (input: PathInput<PythonMap, 'type.rest'>) => {
 	return type_rest$231(input);
@@ -91807,5 +91817,10 @@ export const portableBuild = {
 		throw: statement_throw,
 		try: statement_try
 	},
-	type: { constrained: type_constrained, generic: type_generic, rest: type_rest, union: type_union }
+	type: {
+		constrained: type_constrained,
+		expression: { instantiation: type_expression_instantiation },
+		rest: type_rest,
+		union: type_union
+	}
 };

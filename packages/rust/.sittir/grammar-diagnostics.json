@@ -1724,7 +1724,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method: arm 490 builds parameters through more than one form"
+    "message": "declaration.member.method: arm 492 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -2476,6 +2476,6 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "type.function: a container at content with no builder of its own"
+    "message": "type.expression.function: a container at content with no builder of its own"
   }
 ]

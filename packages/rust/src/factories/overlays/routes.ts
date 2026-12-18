@@ -470,6 +470,10 @@ export interface Routes<Builders extends AnyBuilders> {
 		readonly lifetime: Builders['buildWherePredicateLifetime'];
 		readonly typeBound: Builders['buildWherePredicateTypeBound'];
 	};
+	readonly arrayType: Builders['buildArrayTypeList'] & {
+		readonly semi: Builders['buildArrayTypeSemi'];
+		readonly list: Builders['buildArrayTypeList'];
+	};
 	readonly functionType: {
 		readonly traitForm: Builders['buildFunctionTypeTraitForm'];
 		readonly fnForm: Builders['buildFunctionTypeFnForm'];

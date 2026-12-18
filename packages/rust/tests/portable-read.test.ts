@@ -138,7 +138,7 @@ describe('the portable read', () => {
 	it('reads a `self` parameter with a type as the receiver with no name, and builds the `self` back', () => {
 		const source = 'fn f(self: Box<Self>, x: u8) {}\n';
 		const receiver = readFirst(source).receiver;
-		expect(receiver).toMatchObject({ $path: 'declaration.parameter.receiver', type: { $path: 'type.generic', type: 'Box' } });
+		expect(receiver).toMatchObject({ $path: 'declaration.parameter.receiver', type: { $path: 'type.expression.instantiation', type: 'Box' } });
 		expect(receiver).not.toHaveProperty('name');
 		expect(roundTrip(source)).toBe(source);
 	});

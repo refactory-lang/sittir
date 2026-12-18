@@ -86795,11 +86795,11 @@
                   "$type": 339,
                   "_type": {
                     "$type": 341,
+                    "_bounds": 39,
                     "_name": {
                       "$text": "N",
                       "$type": 1
-                    },
-                    "_type": 39
+                    }
                   }
                 }
               ]
@@ -86814,7 +86814,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(program statements: (type_alias_declaration name: (identifier) type_parameters: (type_parameters elements: (type_parameters_elements item: (type_parameter name: (identifier)) item: (type_parameter name: (identifier)))) value: (template_literal_type elements: (template_type type: (identifier)) elements: (template_type type: (identifier)))) statements: (type_alias_declaration name: (identifier) value: (template_literal_type elements: (template_type type: (lookup_type object_type: (identifier) index_type: (literal_type (number_decimal)))) elements: (string_fragment) elements: (template_type type: (identifier)) elements: (string_fragment) elements: (template_type type: (generic_type type: (identifier) type_arguments: (type_arguments (types item: (identifier) item: (identifier)))))) terminator: (automatic_semicolon)) statements: (type_alias_declaration name: (identifier) value: (template_literal_type elements: (string_fragment) elements: (template_type type: (literal_type (string_single elements: (string_fragment)))) elements: (template_type type: (literal_type (number_decimal))) elements: (string_fragment)) terminator: (automatic_semicolon)) statements: (type_alias_declaration name: (identifier) type_parameters: (type_parameters elements: (type_parameters_elements item: (type_parameter name: (identifier)) item: (type_parameter name: (identifier)))) value: (conditional_type check_type: (identifier) extends_type: (identifier) consequence: (conditional_type check_type: (identifier) extends_type: (predefined_type) consequence: (template_literal_type elements: (template_type type: (identifier)) elements: (template_type type: (conditional_type check_type: (literal_type (string_double)) extends_type: (identifier) consequence: (literal_type (string_double)) alternative: (literal_type (string_double elements: (string_fragment))))) elements: (template_type type: (identifier))) alternative: (predefined_type)) alternative: (predefined_type)) terminator: (automatic_semicolon)) statements: (type_alias_declaration name: (identifier) type_parameters: (type_parameters elements: (type_parameters_elements item: (type_parameter name: (identifier) constraint: (constraint type: (predefined_type))))) value: (conditional_type check_type: (identifier) extends_type: (template_literal_type elements: (template_type type: (infer_type name: (identifier)))) consequence: (generic_type type: (identifier) type_arguments: (type_arguments (types item: (identifier)))) alternative: (identifier))) statements: (type_alias_declaration name: (identifier) value: (template_literal_type elements: (template_type type: (intersection_type_list types: (literal_type (true)) types: (parenthesized_type type: (union_type_list types: (literal_type (string_single elements: (string_fragment))) types: (literal_type (false)))))))) statements: (type_alias_declaration name: (identifier) type_parameters: (type_parameters elements: (type_parameters_elements item: (type_parameter name: (identifier) constraint: (constraint type: (predefined_type))))) value: (conditional_type check_type: (identifier) extends_type: (template_literal_type elements: (template_type type: (infer_type name: (identifier) type: (predefined_type)))) consequence: (identifier) alternative: (predefined_type))))",
+    "expectedReparseTree": "(program statements: (type_alias_declaration name: (identifier) type_parameters: (type_parameters elements: (type_parameters_elements item: (type_parameter name: (identifier)) item: (type_parameter name: (identifier)))) value: (template_literal_type elements: (template_type type: (identifier)) elements: (template_type type: (identifier)))) statements: (type_alias_declaration name: (identifier) value: (template_literal_type elements: (template_type type: (lookup_type object_type: (identifier) index_type: (literal_type (number_decimal)))) elements: (string_fragment) elements: (template_type type: (identifier)) elements: (string_fragment) elements: (template_type type: (generic_type type: (identifier) type_arguments: (type_arguments (types item: (identifier) item: (identifier)))))) terminator: (automatic_semicolon)) statements: (type_alias_declaration name: (identifier) value: (template_literal_type elements: (string_fragment) elements: (template_type type: (literal_type (string_single elements: (string_fragment)))) elements: (template_type type: (literal_type (number_decimal))) elements: (string_fragment)) terminator: (automatic_semicolon)) statements: (type_alias_declaration name: (identifier) type_parameters: (type_parameters elements: (type_parameters_elements item: (type_parameter name: (identifier)) item: (type_parameter name: (identifier)))) value: (conditional_type check_type: (identifier) extends_type: (identifier) consequence: (conditional_type check_type: (identifier) extends_type: (predefined_type) consequence: (template_literal_type elements: (template_type type: (identifier)) elements: (template_type type: (conditional_type check_type: (literal_type (string_double)) extends_type: (identifier) consequence: (literal_type (string_double)) alternative: (literal_type (string_double elements: (string_fragment))))) elements: (template_type type: (identifier))) alternative: (predefined_type)) alternative: (predefined_type)) terminator: (automatic_semicolon)) statements: (type_alias_declaration name: (identifier) type_parameters: (type_parameters elements: (type_parameters_elements item: (type_parameter name: (identifier) constraint: (constraint type: (predefined_type))))) value: (conditional_type check_type: (identifier) extends_type: (template_literal_type elements: (template_type type: (infer_type name: (identifier)))) consequence: (generic_type type: (identifier) type_arguments: (type_arguments (types item: (identifier)))) alternative: (identifier))) statements: (type_alias_declaration name: (identifier) value: (template_literal_type elements: (template_type type: (intersection_type_list types: (literal_type (true)) types: (parenthesized_type type: (union_type_list types: (literal_type (string_single elements: (string_fragment))) types: (literal_type (false)))))))) statements: (type_alias_declaration name: (identifier) type_parameters: (type_parameters elements: (type_parameters_elements item: (type_parameter name: (identifier) constraint: (constraint type: (predefined_type))))) value: (conditional_type check_type: (identifier) extends_type: (template_literal_type elements: (template_type type: (infer_type name: (identifier) bounds: (predefined_type)))) consequence: (identifier) alternative: (predefined_type))))",
     "expectedSourceOut": "\ntype A<B, C> = `${B}${C}`;\ntype A = `${B[0]}-foo-${C}-bar-${D<U, D>}`\ntype A = `[${'a'}${0}]`\ntype A<B, C> = B extends C ? C extends string ? `${C}${\"\" extends C ? \"\" : \".\"}${B}` : never : never\ntype Trim<S extends string> = S extends `${infer R}` ? Trim<R> : S;\ntype A = `${true & ('foo' | false)}`;\ntype StringToNumber<S extends string> = S extends `${infer N extends number}` ? N : never;",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -87385,11 +87385,11 @@
               "$type": 339,
               "_type": {
                 "$type": 341,
+                "_bounds": 39,
                 "_name": {
                   "$text": "N",
                   "$type": 1
-                },
-                "_type": 39
+                }
               }
             }
           ]
@@ -87402,7 +87402,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(type_alias_declaration name: (identifier) type_parameters: (type_parameters elements: (type_parameters_elements item: (type_parameter name: (identifier) constraint: (constraint type: (predefined_type))))) value: (conditional_type check_type: (identifier) extends_type: (template_literal_type elements: (template_type type: (infer_type name: (identifier) type: (predefined_type)))) consequence: (identifier) alternative: (predefined_type)))",
+    "expectedReparseTree": "(type_alias_declaration name: (identifier) type_parameters: (type_parameters elements: (type_parameters_elements item: (type_parameter name: (identifier) constraint: (constraint type: (predefined_type))))) value: (conditional_type check_type: (identifier) extends_type: (template_literal_type elements: (template_type type: (infer_type name: (identifier) bounds: (predefined_type)))) consequence: (identifier) alternative: (predefined_type)))",
     "expectedSourceOut": "type StringToNumber<S extends string> = S extends `${infer N extends number}` ? N : never;",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -88247,11 +88247,11 @@
           "$type": 339,
           "_type": {
             "$type": 341,
+            "_bounds": 39,
             "_name": {
               "$text": "N",
               "$type": 1
-            },
-            "_type": 39
+            }
           }
         }
       ]
@@ -88262,7 +88262,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(template_literal_type elements: (template_type type: (infer_type name: (identifier) type: (predefined_type))))",
+    "expectedReparseTree": "(template_literal_type elements: (template_type type: (infer_type name: (identifier) bounds: (predefined_type))))",
     "expectedSourceOut": "`${infer N extends number}`",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -88680,11 +88680,11 @@
       "$type": 339,
       "_type": {
         "$type": 341,
+        "_bounds": 39,
         "_name": {
           "$text": "N",
           "$type": 1
-        },
-        "_type": 39
+        }
       }
     },
     "kind": "render",
@@ -88693,7 +88693,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(template_type type: (infer_type name: (identifier) type: (predefined_type)))",
+    "expectedReparseTree": "(template_type type: (infer_type name: (identifier) bounds: (predefined_type)))",
     "expectedSourceOut": "${infer N extends number}",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -89540,11 +89540,11 @@
             "$type": 339,
             "_type": {
               "$type": 341,
+              "_bounds": 39,
               "_name": {
                 "$text": "N",
                 "$type": 1
-              },
-              "_type": 39
+              }
             }
           }
         ]
@@ -89556,7 +89556,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(conditional_type check_type: (identifier) extends_type: (template_literal_type elements: (template_type type: (infer_type name: (identifier) type: (predefined_type)))) consequence: (identifier) alternative: (predefined_type))",
+    "expectedReparseTree": "(conditional_type check_type: (identifier) extends_type: (template_literal_type elements: (template_type type: (infer_type name: (identifier) bounds: (predefined_type)))) consequence: (identifier) alternative: (predefined_type))",
     "expectedSourceOut": "S extends `${infer N extends number}` ? N : never",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -89712,11 +89712,11 @@
     "grammar": "typescript",
     "input": {
       "$type": 341,
+      "_bounds": 39,
       "_name": {
         "$text": "N",
         "$type": 1
-      },
-      "_type": 39
+      }
     },
     "kind": "render",
     "pattern": "infer_type",
@@ -89724,7 +89724,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(infer_type name: (identifier) type: (predefined_type))",
+    "expectedReparseTree": "(infer_type name: (identifier) bounds: (predefined_type))",
     "expectedSourceOut": "infer N extends number",
     "grammar": "typescript",
     "kind": "roundtrip",

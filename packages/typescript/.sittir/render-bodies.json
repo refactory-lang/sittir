@@ -4957,7 +4957,7 @@
 			"kind": "if",
 			"arms": [
 				{
-					"test": "type",
+					"test": "bounds",
 					"body": [
 						{
 							"kind": "seam",
@@ -4975,11 +4975,11 @@
 							"kind": "if",
 							"arms": [
 								{
-									"test": "type",
+									"test": "bounds",
 									"body": [
 										{
 											"kind": "slot",
-											"name": "type",
+											"name": "bounds",
 											"join": {
 												"previous": false,
 												"next": true

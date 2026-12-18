@@ -58,7 +58,6 @@ export const buildExternModifier = dispatched(() => backend().buildExternModifie
 export const buildVisibilityModifier = dispatched(() => backend().buildVisibilityModifier);
 export const buildBracketedType = dispatched(() => backend().buildBracketedType);
 export const buildLifetime = dispatched(() => backend().buildLifetime);
-export const buildArrayType = dispatched(() => backend().buildArrayType);
 export const buildTupleType = dispatched(() => backend().buildTupleType);
 export const buildUnitType = O.buildUnitType;
 export const buildGenericFunction = dispatched(() => backend().buildGenericFunction);
@@ -248,6 +247,8 @@ export const buildWildcardPattern = O.buildWildcardPattern;
 export const buildParenthesizedPattern = dispatched(() => backend().buildParenthesizedPattern);
 export const buildOrPatternList = dispatched(() => backend().buildOrPatternList);
 export const buildOrPatternPrefix = dispatched(() => backend().buildOrPatternPrefix);
+export const buildArrayTypeSemi = dispatched(() => backend().buildArrayTypeSemi);
+export const buildArrayTypeList = dispatched(() => backend().buildArrayTypeList);
 export const buildTuplePatternElements = dispatched(() => backend().buildTuplePatternElements);
 export const buildArrayExpressionSemi = dispatched(() => backend().buildArrayExpressionSemi);
 export const buildArrayExpressionList = dispatched(() => backend().buildArrayExpressionList);
@@ -338,7 +339,6 @@ export const _factoryMap = {
 	visibility_modifier: buildVisibilityModifier,
 	bracketed_type: buildBracketedType,
 	lifetime: buildLifetime,
-	array_type: buildArrayType,
 	tuple_type: buildTupleType,
 	unit_type: buildUnitType,
 	generic_function: buildGenericFunction,
@@ -526,6 +526,8 @@ export const _factoryMap = {
 	parenthesized_pattern: buildParenthesizedPattern,
 	or_pattern_list: buildOrPatternList,
 	or_pattern_prefix: buildOrPatternPrefix,
+	array_type_semi: buildArrayTypeSemi,
+	array_type_list: buildArrayTypeList,
 	tuple_pattern_elements: buildTuplePatternElements,
 	array_expression_semi: buildArrayExpressionSemi,
 	array_expression_list: buildArrayExpressionList,

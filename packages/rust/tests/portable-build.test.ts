@@ -101,13 +101,13 @@ describe('the portable build through the strict table', () => {
 	});
 
 	it("builds a function type's trait form through the mount that seats the form's input at its holder's key", () => {
-		expect(render(runtime.build({ $path: 'type.function', trait: 'Fn', parameters: [] }))).toBe('Fn()');
+		expect(render(runtime.build({ $path: 'type.expression.function', trait: 'Fn', parameters: [] }))).toBe('Fn()');
 	});
 
 	it("builds a function type with no trait through the fn form, which its sibling arm presets", () => {
-		expect(render(runtime.build({ $path: 'type.function', parameters: [], returnType: 'u8' }))).toBe('fn() -> u8');
-		expect(render(runtime.build({ $path: 'type.function', $modifiers: ['unsafe'], parameters: [] }))).toBe('unsafe fn()');
-		expect(() => runtime.build({ $path: 'type.function', trait: 'Fn', extern: 'x', parameters: [] })).toThrow(/no rust form of type\.function/);
+		expect(render(runtime.build({ $path: 'type.expression.function', parameters: [], returnType: 'u8' }))).toBe('fn() -> u8');
+		expect(render(runtime.build({ $path: 'type.expression.function', $modifiers: ['unsafe'], parameters: [] }))).toBe('unsafe fn()');
+		expect(() => runtime.build({ $path: 'type.expression.function', trait: 'Fn', extern: 'x', parameters: [] })).toThrow(/no rust form of type\.function/);
 	});
 
 	it("writes a fn form's `fn` tight to its parameters whatever precedes it, and leaves a trait form's spacing as it was", () => {

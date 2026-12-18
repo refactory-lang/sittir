@@ -38021,7 +38021,7 @@ export const build: PortableBuildTable = {
 						[335, 'type'],
 						[337, 'type'],
 						[339, 'type'],
-						[341, 'type'],
+						[341, 'bounds'],
 						[342, 'checkType'],
 						[342, 'extendsType'],
 						[342, 'consequence'],
@@ -43356,7 +43356,301 @@ export const build: PortableBuildTable = {
 				}
 			]
 		},
-		'type.array': {
+		'type.declaration.type_parameter': {
+			root: true,
+			arms: [
+				{
+					kind: 393,
+					builder: 'mappedTypeTypeParameter',
+					slots: [
+						{
+							name: 'name',
+							steps: [
+								{
+									key: 'name'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [393, 'name'],
+									kinds: [1],
+									leaf: 'identifier',
+									texts: [1],
+									pattern: {
+										source:
+											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
+										flags: 'u'
+									}
+								}
+							]
+						},
+						{
+							name: 'bounds',
+							steps: [
+								{
+									key: 'bounds'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [393, 'bounds'],
+									kinds: [
+										1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350,
+										351, 352, 354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 451, 452, 453, 524
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										any: 38,
+										boolean: 40,
+										const: 109,
+										never: 122,
+										number: 39,
+										object: 44,
+										string: 41,
+										symbol: 42,
+										this: 524,
+										'unique symbol': 120,
+										unknown: 121,
+										void: 88
+									},
+									pattern: {
+										source:
+											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
+										flags: 'u'
+									}
+								}
+							]
+						}
+					],
+					presets: [],
+					modifiers: {},
+					when: [
+						{
+							absent: [],
+							required: ['bounds', 'name']
+						}
+					],
+					holders: [[397, 'typeParameter']]
+				},
+				{
+					kind: 341,
+					builder: 'inferType',
+					slots: [
+						{
+							name: 'name',
+							steps: [
+								{
+									key: 'name'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [341, 'name'],
+									kinds: [1],
+									leaf: 'identifier',
+									texts: [1],
+									pattern: {
+										source:
+											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
+										flags: 'u'
+									}
+								}
+							]
+						},
+						{
+							name: 'bounds',
+							steps: [
+								{
+									key: 'bounds',
+									optional: true
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [341, 'bounds'],
+									kinds: [
+										1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350,
+										351, 352, 354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 451, 452, 453, 524
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										any: 38,
+										boolean: 40,
+										const: 109,
+										never: 122,
+										number: 39,
+										object: 44,
+										string: 41,
+										symbol: 42,
+										this: 524,
+										'unique symbol': 120,
+										unknown: 121,
+										void: 88
+									},
+									pattern: {
+										source:
+											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
+										flags: 'u'
+									}
+								}
+							]
+						}
+					],
+					presets: [],
+					modifiers: {},
+					when: [
+						{
+							absent: [],
+							required: ['name']
+						}
+					]
+				}
+			]
+		},
+		'type.expression.call.import': {
+			root: true,
+			arms: [
+				{
+					kind: 392,
+					builder: 'importType',
+					slots: [
+						{
+							name: 'source',
+							steps: [
+								{
+									key: 'source'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [392, 'source'],
+									kinds: [271, 426, 427]
+								}
+							]
+						},
+						{
+							name: 'attributes',
+							steps: [
+								{
+									key: 'attributes',
+									optional: true
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [392, 'attributes'],
+									kinds: [389]
+								}
+							]
+						},
+						{
+							name: 'qualifier',
+							steps: [
+								{
+									key: 'qualifier',
+									optional: true
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [392, 'qualifier'],
+									kinds: [1, 242],
+									leaf: 'identifier',
+									texts: [1],
+									pattern: {
+										source:
+											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
+										flags: 'u'
+									}
+								}
+							]
+						},
+						{
+							name: 'typeArguments',
+							steps: [
+								{
+									key: 'typeArguments',
+									stored: '_type_arguments',
+									optional: true
+								}
+							],
+							multiple: false,
+							list: true,
+							seats: [
+								{
+									at: [392, 'typeArguments'],
+									kinds: []
+								},
+								{
+									at: [379, 'items'],
+									kinds: [
+										1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350,
+										351, 352, 354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 451, 452, 453, 524
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										any: 38,
+										boolean: 40,
+										const: 109,
+										never: 122,
+										number: 39,
+										object: 44,
+										string: 41,
+										symbol: 42,
+										this: 524,
+										'unique symbol': 120,
+										unknown: 121,
+										void: 88
+									},
+									pattern: {
+										source:
+											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'types'
+										},
+										{
+											builder: 'types',
+											key: 'items'
+										}
+									],
+									many: true
+								}
+							]
+						}
+					],
+					presets: [],
+					modifiers: {},
+					when: [
+						{
+							absent: [],
+							required: ['source']
+						}
+					]
+				}
+			]
+		},
+		'type.expression.collection.list': {
 			root: true,
 			arms: [
 				{
@@ -43415,7 +43709,157 @@ export const build: PortableBuildTable = {
 				}
 			]
 		},
-		'type.conditional': {
+		'type.expression.collection.object': {
+			root: true,
+			arms: [
+				{
+					kind: 357,
+					builder: 'objectType',
+					slots: [
+						{
+							name: 'opening',
+							steps: [
+								{
+									key: 'opening'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [357, 'opening'],
+									kinds: [5, 123],
+									tokens: {
+										'{': 5,
+										'{|': 123
+									}
+								}
+							]
+						},
+						{
+							name: 'members',
+							steps: [
+								{
+									key: 'members',
+									stored: '_members',
+									optional: true
+								}
+							],
+							multiple: false,
+							list: true,
+							seats: [
+								{
+									at: [357, 'members'],
+									kinds: []
+								},
+								{
+									at: [403, 'items'],
+									kinds: [189, 298, 358, 359, 364, 365, 420, 421, 422, 433, 434, 472, 473, 474],
+									within: [
+										{
+											builder: 'objectTypeContent',
+											key: 'items'
+										}
+									],
+									many: true
+								}
+							]
+						},
+						{
+							name: 'closing',
+							steps: [
+								{
+									key: 'closing'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [357, 'closing'],
+									kinds: [6, 124],
+									tokens: {
+										'|}': 124,
+										'}': 6
+									}
+								}
+							]
+						}
+					],
+					presets: [],
+					modifiers: {},
+					when: [
+						{
+							absent: [],
+							required: ['closing', 'opening']
+						}
+					]
+				}
+			]
+		},
+		'type.expression.collection.tuple': {
+			root: true,
+			arms: [
+				{
+					kind: 367,
+					builder: 'tupleType',
+					slots: [
+						{
+							name: 'elements',
+							steps: [
+								{
+									key: 'tupleTypeMembers',
+									stored: '_tuple_type_members',
+									builder: 'tupleTypeMembers',
+									optional: true
+								},
+								{
+									key: 'items'
+								}
+							],
+							multiple: false,
+							list: true,
+							seats: [
+								{
+									at: [381, 'items'],
+									kinds: [
+										1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 332, 333, 334, 335, 337, 338, 340, 341,
+										342, 343, 349, 350, 351, 352, 354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 451, 452,
+										453, 524
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										any: 38,
+										boolean: 40,
+										const: 109,
+										never: 122,
+										number: 39,
+										object: 44,
+										string: 41,
+										symbol: 42,
+										this: 524,
+										'unique symbol': 120,
+										unknown: 121,
+										void: 88
+									},
+									pattern: {
+										source:
+											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
+										flags: 'u'
+									},
+									many: true
+								}
+							]
+						}
+					],
+					presets: [],
+					modifiers: {},
+					when: []
+				}
+			]
+		},
+		'type.expression.conditional': {
 			root: true,
 			arms: [
 				{
@@ -43594,89 +44038,7 @@ export const build: PortableBuildTable = {
 				}
 			]
 		},
-		'type.declaration.type_parameter': {
-			root: true,
-			arms: [
-				{
-					kind: 393,
-					builder: 'mappedTypeTypeParameter',
-					slots: [
-						{
-							name: 'name',
-							steps: [
-								{
-									key: 'name'
-								}
-							],
-							multiple: false,
-							list: false,
-							seats: [
-								{
-									at: [393, 'name'],
-									kinds: [1],
-									leaf: 'identifier',
-									texts: [1],
-									pattern: {
-										source:
-											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
-										flags: 'u'
-									}
-								}
-							]
-						},
-						{
-							name: 'bounds',
-							steps: [
-								{
-									key: 'bounds'
-								}
-							],
-							multiple: false,
-							list: false,
-							seats: [
-								{
-									at: [393, 'bounds'],
-									kinds: [
-										1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350,
-										351, 352, 354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 451, 452, 453, 524
-									],
-									leaf: 'identifier',
-									texts: [1],
-									tokens: {
-										any: 38,
-										boolean: 40,
-										const: 109,
-										never: 122,
-										number: 39,
-										object: 44,
-										string: 41,
-										symbol: 42,
-										this: 524,
-										'unique symbol': 120,
-										unknown: 121,
-										void: 88
-									},
-									pattern: {
-										source:
-											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
-										flags: 'u'
-									}
-								}
-							]
-						}
-					],
-					presets: [],
-					modifiers: {},
-					when: [
-						{
-							absent: [],
-							required: ['bounds', 'name']
-						}
-					]
-				}
-			]
-		},
-		'type.function': {
+		'type.expression.function': {
 			root: true,
 			arms: [
 				{
@@ -43867,7 +44229,7 @@ export const build: PortableBuildTable = {
 				}
 			]
 		},
-		'type.function.constructor': {
+		'type.expression.function.constructor': {
 			root: true,
 			arms: [
 				{
@@ -44074,7 +44436,7 @@ export const build: PortableBuildTable = {
 			],
 			modifiers: ['abstract']
 		},
-		'type.generic': {
+		'type.expression.instantiation': {
 			root: true,
 			arms: [
 				{
@@ -44173,88 +44535,25 @@ export const build: PortableBuildTable = {
 				}
 			]
 		},
-		'type.import': {
+		'type.expression.parenthesized': {
 			root: true,
 			arms: [
 				{
-					kind: 392,
-					builder: 'importType',
+					kind: 354,
+					builder: 'parenthesizedType',
 					slots: [
 						{
-							name: 'source',
+							name: 'type',
 							steps: [
 								{
-									key: 'source'
+									key: 'type'
 								}
 							],
 							multiple: false,
 							list: false,
 							seats: [
 								{
-									at: [392, 'source'],
-									kinds: [271, 426, 427]
-								}
-							]
-						},
-						{
-							name: 'attributes',
-							steps: [
-								{
-									key: 'attributes',
-									optional: true
-								}
-							],
-							multiple: false,
-							list: false,
-							seats: [
-								{
-									at: [392, 'attributes'],
-									kinds: [389]
-								}
-							]
-						},
-						{
-							name: 'qualifier',
-							steps: [
-								{
-									key: 'qualifier',
-									optional: true
-								}
-							],
-							multiple: false,
-							list: false,
-							seats: [
-								{
-									at: [392, 'qualifier'],
-									kinds: [1, 242],
-									leaf: 'identifier',
-									texts: [1],
-									pattern: {
-										source:
-											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
-										flags: 'u'
-									}
-								}
-							]
-						},
-						{
-							name: 'typeArguments',
-							steps: [
-								{
-									key: 'typeArguments',
-									stored: '_type_arguments',
-									optional: true
-								}
-							],
-							multiple: false,
-							list: true,
-							seats: [
-								{
-									at: [392, 'typeArguments'],
-									kinds: []
-								},
-								{
-									at: [379, 'items'],
+									at: [354, 'type'],
 									kinds: [
 										1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350,
 										351, 352, 354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 451, 452, 453, 524
@@ -44279,18 +44578,7 @@ export const build: PortableBuildTable = {
 										source:
 											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
 										flags: 'u'
-									},
-									within: [
-										{
-											builder: 'typeArguments',
-											key: 'types'
-										},
-										{
-											builder: 'types',
-											key: 'items'
-										}
-									],
-									many: true
+									}
 								}
 							]
 						}
@@ -44300,13 +44588,13 @@ export const build: PortableBuildTable = {
 					when: [
 						{
 							absent: [],
-							required: ['source']
+							required: ['type']
 						}
 					]
 				}
 			]
 		},
-		'type.indexed_access': {
+		'type.expression.subscript': {
 			root: true,
 			arms: [
 				{
@@ -44405,28 +44693,45 @@ export const build: PortableBuildTable = {
 				}
 			]
 		},
-		'type.infer': {
+		'type.expression.unary.keyof': {
 			root: true,
 			arms: [
 				{
-					kind: 341,
-					builder: 'inferType',
+					kind: 350,
+					builder: 'indexTypeQuery',
 					slots: [
 						{
-							name: 'name',
+							name: 'type',
 							steps: [
 								{
-									key: 'name'
+									key: 'type'
 								}
 							],
 							multiple: false,
 							list: false,
 							seats: [
 								{
-									at: [341, 'name'],
-									kinds: [1],
+									at: [350, 'type'],
+									kinds: [
+										1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 338, 340, 341, 342, 343, 349, 350, 351, 352,
+										354, 355, 357, 366, 367, 368, 369, 370, 392, 397, 450, 451, 452, 453, 524
+									],
 									leaf: 'identifier',
 									texts: [1],
+									tokens: {
+										any: 38,
+										boolean: 40,
+										const: 109,
+										never: 122,
+										number: 39,
+										object: 44,
+										string: 41,
+										symbol: 42,
+										this: 524,
+										'unique symbol': 120,
+										unknown: 121,
+										void: 88
+									},
 									pattern: {
 										source:
 											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -44434,20 +44739,38 @@ export const build: PortableBuildTable = {
 									}
 								}
 							]
-						},
+						}
+					],
+					presets: [],
+					modifiers: {},
+					when: [
+						{
+							absent: [],
+							required: ['type']
+						}
+					]
+				}
+			]
+		},
+		'type.expression.unary.readonly': {
+			root: true,
+			arms: [
+				{
+					kind: 368,
+					builder: 'readonlyType',
+					slots: [
 						{
 							name: 'type',
 							steps: [
 								{
-									key: 'type',
-									optional: true
+									key: 'type'
 								}
 							],
 							multiple: false,
 							list: false,
 							seats: [
 								{
-									at: [341, 'type'],
+									at: [368, 'type'],
 									kinds: [
 										1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350,
 										351, 352, 354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 451, 452, 453, 524
@@ -44482,9 +44805,66 @@ export const build: PortableBuildTable = {
 					when: [
 						{
 							absent: [],
-							required: ['name']
+							required: ['type']
 						}
 					]
+				}
+			]
+		},
+		'type.expression.unary.typeof': {
+			root: true,
+			arms: [
+				{
+					kind: 349,
+					builder: 'typeQuery',
+					slots: [
+						{
+							name: 'expression',
+							steps: [
+								{
+									key: 'expression'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [349, 'expression'],
+									kinds: [1, 277, 346, 347, 348, 392],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										this: 277
+									},
+									pattern: {
+										source:
+											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
+										flags: 'u'
+									}
+								}
+							]
+						}
+					],
+					presets: [],
+					modifiers: {},
+					when: [
+						{
+							absent: [],
+							required: ['expression']
+						}
+					]
+				}
+			]
+		},
+		'type.expression.unary.unique': {
+			root: true,
+			arms: [
+				{
+					kind: 120,
+					slots: [],
+					presets: [],
+					modifiers: {},
+					when: []
 				}
 			]
 		},
@@ -45912,224 +46292,6 @@ export const build: PortableBuildTable = {
 				}
 			]
 		},
-		'type.object': {
-			root: true,
-			arms: [
-				{
-					kind: 357,
-					builder: 'objectType',
-					slots: [
-						{
-							name: 'opening',
-							steps: [
-								{
-									key: 'opening'
-								}
-							],
-							multiple: false,
-							list: false,
-							seats: [
-								{
-									at: [357, 'opening'],
-									kinds: [5, 123],
-									tokens: {
-										'{': 5,
-										'{|': 123
-									}
-								}
-							]
-						},
-						{
-							name: 'members',
-							steps: [
-								{
-									key: 'members',
-									stored: '_members',
-									optional: true
-								}
-							],
-							multiple: false,
-							list: true,
-							seats: [
-								{
-									at: [357, 'members'],
-									kinds: []
-								},
-								{
-									at: [403, 'items'],
-									kinds: [189, 298, 358, 359, 364, 365, 420, 421, 422, 433, 434, 472, 473, 474],
-									within: [
-										{
-											builder: 'objectTypeContent',
-											key: 'items'
-										}
-									],
-									many: true
-								}
-							]
-						},
-						{
-							name: 'closing',
-							steps: [
-								{
-									key: 'closing'
-								}
-							],
-							multiple: false,
-							list: false,
-							seats: [
-								{
-									at: [357, 'closing'],
-									kinds: [6, 124],
-									tokens: {
-										'|}': 124,
-										'}': 6
-									}
-								}
-							]
-						}
-					],
-					presets: [],
-					modifiers: {},
-					when: [
-						{
-							absent: [],
-							required: ['closing', 'opening']
-						}
-					]
-				}
-			]
-		},
-		'type.operator.keyof': {
-			root: true,
-			arms: [
-				{
-					kind: 350,
-					builder: 'indexTypeQuery',
-					slots: [
-						{
-							name: 'type',
-							steps: [
-								{
-									key: 'type'
-								}
-							],
-							multiple: false,
-							list: false,
-							seats: [
-								{
-									at: [350, 'type'],
-									kinds: [
-										1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 338, 340, 341, 342, 343, 349, 350, 351, 352,
-										354, 355, 357, 366, 367, 368, 369, 370, 392, 397, 450, 451, 452, 453, 524
-									],
-									leaf: 'identifier',
-									texts: [1],
-									tokens: {
-										any: 38,
-										boolean: 40,
-										const: 109,
-										never: 122,
-										number: 39,
-										object: 44,
-										string: 41,
-										symbol: 42,
-										this: 524,
-										'unique symbol': 120,
-										unknown: 121,
-										void: 88
-									},
-									pattern: {
-										source:
-											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
-										flags: 'u'
-									}
-								}
-							]
-						}
-					],
-					presets: [],
-					modifiers: {},
-					when: [
-						{
-							absent: [],
-							required: ['type']
-						}
-					]
-				}
-			]
-		},
-		'type.operator.readonly': {
-			root: true,
-			arms: [
-				{
-					kind: 368,
-					builder: 'readonlyType',
-					slots: [
-						{
-							name: 'type',
-							steps: [
-								{
-									key: 'type'
-								}
-							],
-							multiple: false,
-							list: false,
-							seats: [
-								{
-									at: [368, 'type'],
-									kinds: [
-										1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350,
-										351, 352, 354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 451, 452, 453, 524
-									],
-									leaf: 'identifier',
-									texts: [1],
-									tokens: {
-										any: 38,
-										boolean: 40,
-										const: 109,
-										never: 122,
-										number: 39,
-										object: 44,
-										string: 41,
-										symbol: 42,
-										this: 524,
-										'unique symbol': 120,
-										unknown: 121,
-										void: 88
-									},
-									pattern: {
-										source:
-											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
-										flags: 'u'
-									}
-								}
-							]
-						}
-					],
-					presets: [],
-					modifiers: {},
-					when: [
-						{
-							absent: [],
-							required: ['type']
-						}
-					]
-				}
-			]
-		},
-		'type.operator.unique': {
-			root: true,
-			arms: [
-				{
-					kind: 120,
-					slots: [],
-					presets: [],
-					modifiers: {},
-					when: []
-				}
-			]
-		},
 		'type.optional': {
 			root: true,
 			arms: [
@@ -46149,65 +46311,6 @@ export const build: PortableBuildTable = {
 							seats: [
 								{
 									at: [334, 'type'],
-									kinds: [
-										1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350,
-										351, 352, 354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 451, 452, 453, 524
-									],
-									leaf: 'identifier',
-									texts: [1],
-									tokens: {
-										any: 38,
-										boolean: 40,
-										const: 109,
-										never: 122,
-										number: 39,
-										object: 44,
-										string: 41,
-										symbol: 42,
-										this: 524,
-										'unique symbol': 120,
-										unknown: 121,
-										void: 88
-									},
-									pattern: {
-										source:
-											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
-										flags: 'u'
-									}
-								}
-							]
-						}
-					],
-					presets: [],
-					modifiers: {},
-					when: [
-						{
-							absent: [],
-							required: ['type']
-						}
-					]
-				}
-			]
-		},
-		'type.parenthesized': {
-			root: true,
-			arms: [
-				{
-					kind: 354,
-					builder: 'parenthesizedType',
-					slots: [
-						{
-							name: 'type',
-							steps: [
-								{
-									key: 'type'
-								}
-							],
-							multiple: false,
-							list: false,
-							seats: [
-								{
-									at: [354, 'type'],
 									kinds: [
 										1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350,
 										351, 352, 354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 451, 452, 453, 524
@@ -46716,51 +46819,6 @@ export const build: PortableBuildTable = {
 				}
 			]
 		},
-		'type.query': {
-			root: true,
-			arms: [
-				{
-					kind: 349,
-					builder: 'typeQuery',
-					slots: [
-						{
-							name: 'expression',
-							steps: [
-								{
-									key: 'expression'
-								}
-							],
-							multiple: false,
-							list: false,
-							seats: [
-								{
-									at: [349, 'expression'],
-									kinds: [1, 277, 346, 347, 348, 392],
-									leaf: 'identifier',
-									texts: [1],
-									tokens: {
-										this: 277
-									},
-									pattern: {
-										source:
-											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
-										flags: 'u'
-									}
-								}
-							]
-						}
-					],
-					presets: [],
-					modifiers: {},
-					when: [
-						{
-							absent: [],
-							required: ['expression']
-						}
-					]
-				}
-			]
-		},
 		'type.receiver': {
 			root: true,
 			arms: [
@@ -46857,68 +46915,6 @@ export const build: PortableBuildTable = {
 									texts: [172],
 									pattern: {
 										source: '^(?:(?:(?:[^`\\\\$]|\\$+[^`\\\\${])+\\$*|\\$+))$',
-										flags: 'u'
-									},
-									many: true
-								}
-							]
-						}
-					],
-					presets: [],
-					modifiers: {},
-					when: []
-				}
-			]
-		},
-		'type.tuple': {
-			root: true,
-			arms: [
-				{
-					kind: 367,
-					builder: 'tupleType',
-					slots: [
-						{
-							name: 'elements',
-							steps: [
-								{
-									key: 'tupleTypeMembers',
-									stored: '_tuple_type_members',
-									builder: 'tupleTypeMembers',
-									optional: true
-								},
-								{
-									key: 'items'
-								}
-							],
-							multiple: false,
-							list: true,
-							seats: [
-								{
-									at: [381, 'items'],
-									kinds: [
-										1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 332, 333, 334, 335, 337, 338, 340, 341,
-										342, 343, 349, 350, 351, 352, 354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 451, 452,
-										453, 524
-									],
-									leaf: 'identifier',
-									texts: [1],
-									tokens: {
-										any: 38,
-										boolean: 40,
-										const: 109,
-										never: 122,
-										number: 39,
-										object: 44,
-										string: 41,
-										symbol: 42,
-										this: 524,
-										'unique symbol': 120,
-										unknown: 121,
-										void: 88
-									},
-									pattern: {
-										source:
-											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
 										flags: 'u'
 									},
 									many: true

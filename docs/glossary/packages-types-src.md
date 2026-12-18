@@ -2346,9 +2346,9 @@ The alias `pattern.macro`, of `expression.call.macro`: a macro call stands as a 
 
 The syntactic-metaprogramming type of the vocabulary.
 
-### `packages/types/src/vocabulary/features/syntactic-metaprogramming/type.ts::Type::Macro`
+### `packages/types/src/vocabulary/features/syntactic-metaprogramming/type.ts::Type::Expression::Call::Macro`
 
-The alias `type.macro`, of `expression.call.macro`: a macro call stands as a type.
+The `type.expression.call.macro` node: a macro call in a type position, rustc's `TyKind::MacCall` and syn's `Type::Macro`. It is the type sub-grammar's own kind, not an alias of the host's `expression.call.macro`.
 
 ### `packages/types/src/vocabulary/features/type-aliases/associated-types/declaration.ts::Declaration::Member`
 
@@ -2882,7 +2882,7 @@ The go-declarations feature: what Go's declarations hold that the other language
 
 The go-declarations type of the vocabulary.
 
-### `packages/types/src/vocabulary/features/go-declarations/type.ts::Type::Function`
+### `packages/types/src/vocabulary/features/go-declarations/type.ts::Type::Expression::Function`
 
 The function type's member under Go's declarations: `results`, its result parameters, as a function declaration's.
 
@@ -3238,7 +3238,7 @@ The variable declaration's flags under disposable declarations. `disposable` mar
 
 The generic-signatures type namespace: the type kinds the generic-signatures feature adds slots to.
 
-### `packages/types/src/vocabulary/features/parametric-polymorphism/generic-signatures/type.ts::Type::Function`
+### `packages/types/src/vocabulary/features/parametric-polymorphism/generic-signatures/type.ts::Type::Expression::Function`
 
 A function type's `typeParameters`: the type parameters and lifetimes a generic function type declares. The slot sits in generic-signatures rather than parametric-polymorphism, so a grammar that composes parametric polymorphism without generic signatures, as python does, holds no such slot.
 
@@ -3330,9 +3330,9 @@ The non-null-assertions vocabulary feature: asserting that a value, or a variabl
 
 The `declaration.member.field.optional` node: a class field marked optional, `x?: number;`, whose value may be absent. It holds what a field holds. A signature in an interface or object type, and a method or parameter, carries optionality as the `optional` flag instead.
 
-### `packages/types/src/vocabulary/features/type-annotations/static-types/type.ts::Type::Parenthesized`
+### `packages/types/src/vocabulary/features/type-annotations/static-types/type.ts::Type::Expression::Parenthesized`
 
-The `type.parenthesized` node: a type in parentheses, which means the type inside it. It holds one `type`. Typescript's `(A | B)[]` reads it, and so does rust's `(T)` in a type or a trait bound, while rust's `(T,)` is a one-element `type.tuple`.
+The `type.expression.parenthesized` node: a type in parentheses, which means the type inside it. It holds one `type`. Typescript's `(A | B)[]` reads it, and so does rust's `(T)` in a type or a trait bound, while rust's `(T,)` is a one-element `type.expression.collection.tuple`.
 
 ### `packages/types/src/vocabulary/features/type-annotations/type-algebra/type.ts::Type::Declaration::TypeParameter`
 
@@ -3370,21 +3370,21 @@ The `type.mapped.optional` node: a mapped type whose members become optional, `{
 
 The `type.mapped.required` node: a mapped type whose members drop optionality, `{ [K in T]-?: V }`. It holds what `type.mapped` holds; the path, not a slot, tells the modifier.
 
-### `packages/types/src/vocabulary/features/type-annotations/type-algebra/type.ts::Type::Operator::Keyof`
+### `packages/types/src/vocabulary/features/type-annotations/type-algebra/type.ts::Type::Expression::Unary::Keyof`
 
-The `type.operator.keyof` node: `keyof T`, the union of a type's keys. It holds the operand `type`, which, unlike the optional operand of `type.operator`, it requires.
+The `type.expression.unary.keyof` node: `keyof T`, the union of a type's keys. It holds the operand `type`, which, unlike the optional operand of `type.expression.unary`, it requires.
 
-### `packages/types/src/vocabulary/features/type-annotations/type-algebra/type.ts::Type::Operator::Readonly`
+### `packages/types/src/vocabulary/features/type-annotations/type-algebra/type.ts::Type::Expression::Unary::Readonly`
 
-The `type.operator.readonly` node: `readonly T[]` or `readonly [A, B]`, an array or tuple type whose elements cannot be assigned. It holds the operand `type`, which, unlike the optional operand of `type.operator`, it requires.
+The `type.expression.unary.readonly` node: `readonly T[]` or `readonly [A, B]`, an array or tuple type whose elements cannot be assigned. It holds the operand `type`, which, unlike the optional operand of `type.expression.unary`, it requires.
 
-### `packages/types/src/vocabulary/features/type-annotations/type-algebra/type.ts::Type::Operator::Unique`
+### `packages/types/src/vocabulary/features/type-annotations/type-algebra/type.ts::Type::Expression::Unary::Unique`
 
-The `type.operator.unique` kind: `unique symbol`, the type of one particular symbol value. Typescript's grammar reads it as a predefined type, so the kind is its text, with no operand slot, though tsc reads it as the `unique` operator applied to `symbol`.
+The `type.expression.unary.unique` kind: `unique symbol`, the type of one particular symbol value. Typescript's grammar reads it as a predefined type, so the kind is its text, with no operand slot, though tsc reads it as the `unique` operator applied to `symbol`.
 
 ### `packages/types/src/vocabulary/features/type-annotations/type-algebra/type.ts::Type::Primitive::Symbol`
 
-The `type.primitive.symbol` kind: typescript's `symbol` type, the type of every symbol value. The kind is its text. A predefined type whose text is `symbol` reads it, and one whose text starts with `unique` reads `type.operator.unique` instead.
+The `type.primitive.symbol` kind: typescript's `symbol` type, the type of every symbol value. The kind is its text. A predefined type whose text is `symbol` reads it, and one whose text starts with `unique` reads `type.expression.unary.unique` instead.
 
 ### `packages/types/src/vocabulary/features/modules/import-trees/declaration.ts::Declaration`
 

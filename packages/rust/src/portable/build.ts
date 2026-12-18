@@ -122,6 +122,7 @@ type clause_bounds_removed$217_type$Item =
 	| 'u8'
 	| 'usize'
 	| Text<RustMap, 'identifier'>
+	| Text<RustMap, 'type.expression.unit'>
 	| Text<RustMap, 'type.primitive.boolean'>
 	| Text<RustMap, 'type.primitive.character'>
 	| Text<RustMap, 'type.primitive.floating.float32'>
@@ -134,7 +135,6 @@ type clause_bounds_removed$217_type$Item =
 	| Text<RustMap, 'type.primitive.integral.size'>
 	| Text<RustMap, 'type.primitive.never'>
 	| Text<RustMap, 'type.primitive.string'>
-	| Text<RustMap, 'type.unit'>
 	| BuildInput<RustMap, 'identifier'>
 	| RustMap['nodes']['identifier']
 	| BuildInput<RustMap, 'identifier.qualified'>
@@ -143,33 +143,36 @@ type clause_bounds_removed$217_type$Item =
 	| BuildInput<RustMap, 'type.abstract'>
 	| TailInput<RustMap, 'type.abstract', 'abstract'>
 	| RustMap['nodes']['type.abstract']
-	| BuildInput<RustMap, 'type.array'>
-	| TailInput<RustMap, 'type.array', 'array'>
-	| RustMap['nodes']['type.array']
 	| BuildInput<RustMap, 'type.dynamic'>
 	| TailInput<RustMap, 'type.dynamic', 'dynamic'>
 	| RustMap['nodes']['type.dynamic']
-	| BuildInput<RustMap, 'type.function'>
-	| TailInput<RustMap, 'type.function', 'function'>
-	| RustMap['nodes']['type.function']
-	| BuildInput<RustMap, 'type.generic'>
-	| TailInput<RustMap, 'type.generic', 'generic'>
-	| RustMap['nodes']['type.generic']
-	| BuildInput<RustMap, 'type.macro'>
-	| TailInput<RustMap, 'type.macro', 'macro'>
-	| RustMap['nodes']['type.macro']
-	| BuildInput<RustMap, 'type.parenthesized'>
-	| TailInput<RustMap, 'type.parenthesized', 'parenthesized'>
-	| RustMap['nodes']['type.parenthesized']
-	| BuildInput<RustMap, 'type.pointer'>
-	| TailInput<RustMap, 'type.pointer', 'pointer'>
-	| RustMap['nodes']['type.pointer']
-	| BuildInput<RustMap, 'type.reference'>
-	| TailInput<RustMap, 'type.reference', 'reference'>
-	| RustMap['nodes']['type.reference']
-	| BuildInput<RustMap, 'type.tuple'>
-	| TailInput<RustMap, 'type.tuple', 'tuple'>
-	| RustMap['nodes']['type.tuple'];
+	| BuildInput<RustMap, 'type.expression.call.macro'>
+	| TailInput<RustMap, 'type.expression.call.macro', 'macro'>
+	| RustMap['nodes']['type.expression.call.macro']
+	| BuildInput<RustMap, 'type.expression.collection.list'>
+	| TailInput<RustMap, 'type.expression.collection.list', 'list'>
+	| RustMap['nodes']['type.expression.collection.list']
+	| BuildInput<RustMap, 'type.expression.collection.list.repeat'>
+	| TailInput<RustMap, 'type.expression.collection.list.repeat', 'repeat'>
+	| RustMap['nodes']['type.expression.collection.list.repeat']
+	| BuildInput<RustMap, 'type.expression.collection.tuple'>
+	| TailInput<RustMap, 'type.expression.collection.tuple', 'tuple'>
+	| RustMap['nodes']['type.expression.collection.tuple']
+	| BuildInput<RustMap, 'type.expression.function'>
+	| TailInput<RustMap, 'type.expression.function', 'function'>
+	| RustMap['nodes']['type.expression.function']
+	| BuildInput<RustMap, 'type.expression.instantiation'>
+	| TailInput<RustMap, 'type.expression.instantiation', 'instantiation'>
+	| RustMap['nodes']['type.expression.instantiation']
+	| BuildInput<RustMap, 'type.expression.parenthesized'>
+	| TailInput<RustMap, 'type.expression.parenthesized', 'parenthesized'>
+	| RustMap['nodes']['type.expression.parenthesized']
+	| BuildInput<RustMap, 'type.expression.reference'>
+	| TailInput<RustMap, 'type.expression.reference', 'reference'>
+	| RustMap['nodes']['type.expression.reference']
+	| BuildInput<RustMap, 'type.expression.reference.raw'>
+	| TailInput<RustMap, 'type.expression.reference.raw', 'raw'>
+	| RustMap['nodes']['type.expression.reference.raw'];
 const clause_bounds_removed$217_type = (value: clause_bounds_removed$217_type$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -225,7 +228,7 @@ const clause_bounds_removed$217_type = (value: clause_bounds_removed$217_type$It
 				value,
 				[
 					1, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 238, 240, 241, 243, 249, 250, 251, 252,
-					253, 262, 338, 361, 384, 390, 391, 489
+					253, 262, 338, 361, 384, 390, 391, 441, 442, 491
 				]
 			)
 		)
@@ -241,34 +244,38 @@ const clause_bounds_removed$217_type = (value: clause_bounds_removed$217_type$It
 		case 'abstract':
 		case 'type.abstract':
 			return type_abstract$252(value);
-		case 'array':
-		case 'type.array':
-			return type_array$238(value);
 		case 'dynamic':
 		case 'type.dynamic':
 			return type_dynamic$253(value);
-		case 'function':
-		case 'type.function':
-			return unbuilt('clause.bounds.removed.type', value);
-		case 'generic':
-		case 'type.generic':
-			return type_generic$243(value);
 		case 'macro':
-		case 'type.macro':
-			return type_macro$489(value);
-		case 'parenthesized':
-		case 'type.parenthesized':
-			return type_parenthesized$361(value);
-		case 'pointer':
-		case 'type.pointer':
-			if ((value.$modifiers ?? []).includes('writable') && value.type !== undefined) return type_pointer$391(value);
-			return type_pointer$390(value);
-		case 'reference':
-		case 'type.reference':
-			return type_reference$249(value);
+		case 'type.expression.call.macro':
+			return type_expression_call_macro$491(value);
+		case 'list':
+		case 'type.expression.collection.list':
+			return type_expression_collection_list$442(value);
+		case 'repeat':
+		case 'type.expression.collection.list.repeat':
+			return type_expression_collection_list_repeat$441(value);
 		case 'tuple':
-		case 'type.tuple':
-			return type_tuple$240(value);
+		case 'type.expression.collection.tuple':
+			return type_expression_collection_tuple$240(value);
+		case 'function':
+		case 'type.expression.function':
+			return unbuilt('clause.bounds.removed.type', value);
+		case 'instantiation':
+		case 'type.expression.instantiation':
+			return type_expression_instantiation$243(value);
+		case 'parenthesized':
+		case 'type.expression.parenthesized':
+			return type_expression_parenthesized$361(value);
+		case 'reference':
+		case 'type.expression.reference':
+			return type_expression_reference$249(value);
+		case 'raw':
+		case 'type.expression.reference.raw':
+			if ((value.$modifiers ?? []).includes('writable') && value.type !== undefined)
+				return type_expression_reference_raw$391(value);
+			return type_expression_reference_raw$390(value);
 		default:
 			return unbuilt('clause.bounds.removed.type', value);
 	}
@@ -319,7 +326,7 @@ const clause_import_alias$227_name = (value: clause_import_alias$227_name$Item) 
 			case 'crate':
 				return 131;
 			case 'self':
-				return 491;
+				return 493;
 			case 'super':
 				return 130;
 			default:
@@ -331,14 +338,14 @@ const clause_import_alias$227_name = (value: clause_import_alias$227_name$Item) 
 		return unnumbered('clause.import.alias.name', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [1, 130, 131, 260, 491])) return value;
+		if (seated(value, [1, 130, 131, 260, 493])) return value;
 		return unseated('clause.import.alias.name', value);
 	}
 	switch (value.$path) {
 		case 'identifier':
 			if (value.$value === 'super') return identifier$130(value);
 			if (value.$value === 'crate') return identifier$131(value);
-			if (value.$value === 'self') return identifier$491(value);
+			if (value.$value === 'self') return identifier$493(value);
 			return identifier$1(value);
 		case undefined:
 		case 'qualified':
@@ -399,7 +406,7 @@ const clause_import_list$226_items$item = (value: clause_import_list$226_items$i
 			case 'crate':
 				return 131;
 			case 'self':
-				return 491;
+				return 493;
 			case 'super':
 				return 130;
 			default:
@@ -411,7 +418,7 @@ const clause_import_list$226_items$item = (value: clause_import_list$226_items$i
 		return unnumbered('clause.import.list.items', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [1, 130, 131, 225, 226, 227, 228, 260, 491])) return value;
+		if (seated(value, [1, 130, 131, 225, 226, 227, 228, 260, 493])) return value;
 		return unseated('clause.import.list.items', value);
 	}
 	switch (value.$path) {
@@ -430,7 +437,7 @@ const clause_import_list$226_items$item = (value: clause_import_list$226_items$i
 		case 'identifier':
 			if (value.$value === 'super') return identifier$130(value);
 			if (value.$value === 'crate') return identifier$131(value);
-			if (value.$value === 'self') return identifier$491(value);
+			if (value.$value === 'self') return identifier$493(value);
 			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
@@ -471,7 +478,7 @@ const clause_import_list_scoped$225_path = (value: clause_import_list_scoped$225
 			case 'crate':
 				return 131;
 			case 'self':
-				return 491;
+				return 493;
 			case 'super':
 				return 130;
 			default:
@@ -483,14 +490,14 @@ const clause_import_list_scoped$225_path = (value: clause_import_list_scoped$225
 		return unnumbered('clause.import.list.scoped.path', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [1, 130, 131, 260, 491])) return value;
+		if (seated(value, [1, 130, 131, 260, 493])) return value;
 		return unseated('clause.import.list.scoped.path', value);
 	}
 	switch (value.$path) {
 		case 'identifier':
 			if (value.$value === 'super') return identifier$130(value);
 			if (value.$value === 'crate') return identifier$131(value);
-			if (value.$value === 'self') return identifier$491(value);
+			if (value.$value === 'self') return identifier$493(value);
 			return identifier$1(value);
 		case undefined:
 		case 'qualified':
@@ -638,8 +645,8 @@ const clause_let$285_pattern = (value: clause_let$285_pattern$Item) => {
 				value,
 				[
 					1, 119, 120, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 260, 311, 312, 313, 314, 315, 316, 318,
-					319, 320, 321, 322, 323, 324, 326, 327, 328, 329, 330, 331, 333, 355, 371, 421, 422, 423, 437, 438, 439, 485,
-					488
+					319, 320, 321, 322, 323, 324, 326, 327, 328, 329, 330, 331, 333, 355, 371, 421, 422, 423, 437, 438, 439, 487,
+					490
 				]
 			)
 		)
@@ -733,7 +740,7 @@ const clause_let$285_pattern = (value: clause_let$285_pattern$Item) => {
 			return pattern_as$322(value);
 		case 'const':
 		case 'pattern.const':
-			return pattern_const$485(value);
+			return pattern_const$487(value);
 		case 'construct':
 		case 'pattern.expression.call.construct':
 			if (value.fields !== undefined && value.type !== undefined && value.arguments === undefined)
@@ -749,7 +756,7 @@ const clause_let$285_pattern = (value: clause_let$285_pattern$Item) => {
 			return pattern_list$314(value);
 		case 'macro':
 		case 'pattern.macro':
-			return pattern_macro$488(value);
+			return pattern_macro$490(value);
 		case 'mutable':
 		case 'pattern.mutable':
 			return pattern_mutable$319(value);
@@ -1073,7 +1080,7 @@ const clause_let$285_value = (value: clause_let$285_value$Item) => {
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
 					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
-					393, 394, 395, 442, 443
+					393, 394, 395, 444, 445
 				]
 			)
 		)
@@ -1188,10 +1195,10 @@ const clause_let$285_value = (value: clause_let$285_value$Item) => {
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$443(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$442(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -1699,7 +1706,7 @@ const clause_let_chain$286_left = (value: clause_let_chain$286_left$Item) => {
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 285, 286, 289, 294, 295, 296, 297, 298,
 					301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377,
-					378, 392, 393, 394, 395, 442, 443
+					378, 392, 393, 394, 395, 444, 445
 				]
 			)
 		)
@@ -1820,10 +1827,10 @@ const clause_let_chain$286_left = (value: clause_let_chain$286_left$Item) => {
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$443(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$442(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -2328,7 +2335,7 @@ const clause_let_chain$286_rights = (value: clause_let_chain$286_rights$Item) =>
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 285, 289, 294, 295, 296, 297, 298, 301,
 					302, 303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378,
-					392, 393, 394, 395, 442, 443
+					392, 393, 394, 395, 444, 445
 				]
 			)
 		)
@@ -2446,10 +2453,10 @@ const clause_let_chain$286_rights = (value: clause_let_chain$286_rights$Item) =>
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$443(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$442(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -2776,6 +2783,7 @@ type declaration_constant$205_type$Item =
 	| 'u8'
 	| 'usize'
 	| Text<RustMap, 'identifier'>
+	| Text<RustMap, 'type.expression.unit'>
 	| Text<RustMap, 'type.primitive.boolean'>
 	| Text<RustMap, 'type.primitive.character'>
 	| Text<RustMap, 'type.primitive.floating.float32'>
@@ -2788,7 +2796,6 @@ type declaration_constant$205_type$Item =
 	| Text<RustMap, 'type.primitive.integral.size'>
 	| Text<RustMap, 'type.primitive.never'>
 	| Text<RustMap, 'type.primitive.string'>
-	| Text<RustMap, 'type.unit'>
 	| BuildInput<RustMap, 'identifier'>
 	| RustMap['nodes']['identifier']
 	| BuildInput<RustMap, 'identifier.qualified'>
@@ -2797,36 +2804,39 @@ type declaration_constant$205_type$Item =
 	| BuildInput<RustMap, 'type.abstract'>
 	| TailInput<RustMap, 'type.abstract', 'abstract'>
 	| RustMap['nodes']['type.abstract']
-	| BuildInput<RustMap, 'type.array'>
-	| TailInput<RustMap, 'type.array', 'array'>
-	| RustMap['nodes']['type.array']
 	| BuildInput<RustMap, 'type.dynamic'>
 	| TailInput<RustMap, 'type.dynamic', 'dynamic'>
 	| RustMap['nodes']['type.dynamic']
 	| BuildInput<RustMap, 'type.dynamic.bare'>
 	| TailInput<RustMap, 'type.dynamic.bare', 'bare'>
 	| RustMap['nodes']['type.dynamic.bare']
-	| BuildInput<RustMap, 'type.function'>
-	| TailInput<RustMap, 'type.function', 'function'>
-	| RustMap['nodes']['type.function']
-	| BuildInput<RustMap, 'type.generic'>
-	| TailInput<RustMap, 'type.generic', 'generic'>
-	| RustMap['nodes']['type.generic']
-	| BuildInput<RustMap, 'type.macro'>
-	| TailInput<RustMap, 'type.macro', 'macro'>
-	| RustMap['nodes']['type.macro']
-	| BuildInput<RustMap, 'type.parenthesized'>
-	| TailInput<RustMap, 'type.parenthesized', 'parenthesized'>
-	| RustMap['nodes']['type.parenthesized']
-	| BuildInput<RustMap, 'type.pointer'>
-	| TailInput<RustMap, 'type.pointer', 'pointer'>
-	| RustMap['nodes']['type.pointer']
-	| BuildInput<RustMap, 'type.reference'>
-	| TailInput<RustMap, 'type.reference', 'reference'>
-	| RustMap['nodes']['type.reference']
-	| BuildInput<RustMap, 'type.tuple'>
-	| TailInput<RustMap, 'type.tuple', 'tuple'>
-	| RustMap['nodes']['type.tuple'];
+	| BuildInput<RustMap, 'type.expression.call.macro'>
+	| TailInput<RustMap, 'type.expression.call.macro', 'macro'>
+	| RustMap['nodes']['type.expression.call.macro']
+	| BuildInput<RustMap, 'type.expression.collection.list'>
+	| TailInput<RustMap, 'type.expression.collection.list', 'list'>
+	| RustMap['nodes']['type.expression.collection.list']
+	| BuildInput<RustMap, 'type.expression.collection.list.repeat'>
+	| TailInput<RustMap, 'type.expression.collection.list.repeat', 'repeat'>
+	| RustMap['nodes']['type.expression.collection.list.repeat']
+	| BuildInput<RustMap, 'type.expression.collection.tuple'>
+	| TailInput<RustMap, 'type.expression.collection.tuple', 'tuple'>
+	| RustMap['nodes']['type.expression.collection.tuple']
+	| BuildInput<RustMap, 'type.expression.function'>
+	| TailInput<RustMap, 'type.expression.function', 'function'>
+	| RustMap['nodes']['type.expression.function']
+	| BuildInput<RustMap, 'type.expression.instantiation'>
+	| TailInput<RustMap, 'type.expression.instantiation', 'instantiation'>
+	| RustMap['nodes']['type.expression.instantiation']
+	| BuildInput<RustMap, 'type.expression.parenthesized'>
+	| TailInput<RustMap, 'type.expression.parenthesized', 'parenthesized'>
+	| RustMap['nodes']['type.expression.parenthesized']
+	| BuildInput<RustMap, 'type.expression.reference'>
+	| TailInput<RustMap, 'type.expression.reference', 'reference'>
+	| RustMap['nodes']['type.expression.reference']
+	| BuildInput<RustMap, 'type.expression.reference.raw'>
+	| TailInput<RustMap, 'type.expression.reference.raw', 'raw'>
+	| RustMap['nodes']['type.expression.reference.raw'];
 const declaration_constant$205_type = (value: declaration_constant$205_type$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -2882,7 +2892,7 @@ const declaration_constant$205_type = (value: declaration_constant$205_type$Item
 				value,
 				[
 					1, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 235, 238, 239, 240, 241, 243, 245, 249,
-					250, 251, 252, 253, 262, 338, 361, 384, 385, 390, 391, 489
+					250, 251, 252, 253, 262, 338, 361, 384, 385, 390, 391, 441, 442, 491
 				]
 			)
 		)
@@ -2898,37 +2908,41 @@ const declaration_constant$205_type = (value: declaration_constant$205_type$Item
 		case 'abstract':
 		case 'type.abstract':
 			return type_abstract$252(value);
-		case 'array':
-		case 'type.array':
-			return type_array$238(value);
 		case 'dynamic':
 		case 'type.dynamic':
 			return type_dynamic$253(value);
 		case 'bare':
 		case 'type.dynamic.bare':
 			return type_dynamic_bare$245(value);
-		case 'function':
-		case 'type.function':
-			return unbuilt('declaration.constant.type', value);
-		case 'generic':
-		case 'type.generic':
-			return type_generic$243(value);
 		case 'macro':
-		case 'type.macro':
-			return type_macro$489(value);
-		case 'parenthesized':
-		case 'type.parenthesized':
-			return type_parenthesized$361(value);
-		case 'pointer':
-		case 'type.pointer':
-			if ((value.$modifiers ?? []).includes('writable') && value.type !== undefined) return type_pointer$391(value);
-			return type_pointer$390(value);
-		case 'reference':
-		case 'type.reference':
-			return type_reference$249(value);
+		case 'type.expression.call.macro':
+			return type_expression_call_macro$491(value);
+		case 'list':
+		case 'type.expression.collection.list':
+			return type_expression_collection_list$442(value);
+		case 'repeat':
+		case 'type.expression.collection.list.repeat':
+			return type_expression_collection_list_repeat$441(value);
 		case 'tuple':
-		case 'type.tuple':
-			return type_tuple$240(value);
+		case 'type.expression.collection.tuple':
+			return type_expression_collection_tuple$240(value);
+		case 'function':
+		case 'type.expression.function':
+			return unbuilt('declaration.constant.type', value);
+		case 'instantiation':
+		case 'type.expression.instantiation':
+			return type_expression_instantiation$243(value);
+		case 'parenthesized':
+		case 'type.expression.parenthesized':
+			return type_expression_parenthesized$361(value);
+		case 'reference':
+		case 'type.expression.reference':
+			return type_expression_reference$249(value);
+		case 'raw':
+		case 'type.expression.reference.raw':
+			if ((value.$modifiers ?? []).includes('writable') && value.type !== undefined)
+				return type_expression_reference_raw$391(value);
+			return type_expression_reference_raw$390(value);
 		default:
 			return unbuilt('declaration.constant.type', value);
 	}
@@ -3222,7 +3236,7 @@ const declaration_constant$205_value = (value: declaration_constant$205_value$It
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
 					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
-					393, 394, 395, 442, 443
+					393, 394, 395, 444, 445
 				]
 			)
 		)
@@ -3337,10 +3351,10 @@ const declaration_constant$205_value = (value: declaration_constant$205_value$It
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$443(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$442(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -4152,7 +4166,7 @@ const declaration_member_enum_member$200_value = (value: declaration_member_enum
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
 					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
-					393, 394, 395, 442, 443
+					393, 394, 395, 444, 445
 				]
 			)
 		)
@@ -4267,10 +4281,10 @@ const declaration_member_enum_member$200_value = (value: declaration_member_enum
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$443(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$442(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -5763,7 +5777,7 @@ const declaration_parameter_receiver$230_lifetime = (value: declaration_paramete
 	}
 	return identifier_lifetime$237(value);
 };
-type declaration_parameter_receiver$447_type$Item =
+type declaration_parameter_receiver$449_type$Item =
 	| '!'
 	| '()'
 	| 'bool'
@@ -5784,6 +5798,7 @@ type declaration_parameter_receiver$447_type$Item =
 	| 'u8'
 	| 'usize'
 	| Text<RustMap, 'identifier'>
+	| Text<RustMap, 'type.expression.unit'>
 	| Text<RustMap, 'type.primitive.boolean'>
 	| Text<RustMap, 'type.primitive.character'>
 	| Text<RustMap, 'type.primitive.floating.float32'>
@@ -5796,7 +5811,6 @@ type declaration_parameter_receiver$447_type$Item =
 	| Text<RustMap, 'type.primitive.integral.size'>
 	| Text<RustMap, 'type.primitive.never'>
 	| Text<RustMap, 'type.primitive.string'>
-	| Text<RustMap, 'type.unit'>
 	| BuildInput<RustMap, 'identifier'>
 	| RustMap['nodes']['identifier']
 	| BuildInput<RustMap, 'identifier.qualified'>
@@ -5805,37 +5819,40 @@ type declaration_parameter_receiver$447_type$Item =
 	| BuildInput<RustMap, 'type.abstract'>
 	| TailInput<RustMap, 'type.abstract', 'abstract'>
 	| RustMap['nodes']['type.abstract']
-	| BuildInput<RustMap, 'type.array'>
-	| TailInput<RustMap, 'type.array', 'array'>
-	| RustMap['nodes']['type.array']
 	| BuildInput<RustMap, 'type.dynamic'>
 	| TailInput<RustMap, 'type.dynamic', 'dynamic'>
 	| RustMap['nodes']['type.dynamic']
 	| BuildInput<RustMap, 'type.dynamic.bare'>
 	| TailInput<RustMap, 'type.dynamic.bare', 'bare'>
 	| RustMap['nodes']['type.dynamic.bare']
-	| BuildInput<RustMap, 'type.function'>
-	| TailInput<RustMap, 'type.function', 'function'>
-	| RustMap['nodes']['type.function']
-	| BuildInput<RustMap, 'type.generic'>
-	| TailInput<RustMap, 'type.generic', 'generic'>
-	| RustMap['nodes']['type.generic']
-	| BuildInput<RustMap, 'type.macro'>
-	| TailInput<RustMap, 'type.macro', 'macro'>
-	| RustMap['nodes']['type.macro']
-	| BuildInput<RustMap, 'type.parenthesized'>
-	| TailInput<RustMap, 'type.parenthesized', 'parenthesized'>
-	| RustMap['nodes']['type.parenthesized']
-	| BuildInput<RustMap, 'type.pointer'>
-	| TailInput<RustMap, 'type.pointer', 'pointer'>
-	| RustMap['nodes']['type.pointer']
-	| BuildInput<RustMap, 'type.reference'>
-	| TailInput<RustMap, 'type.reference', 'reference'>
-	| RustMap['nodes']['type.reference']
-	| BuildInput<RustMap, 'type.tuple'>
-	| TailInput<RustMap, 'type.tuple', 'tuple'>
-	| RustMap['nodes']['type.tuple'];
-const declaration_parameter_receiver$447_type = (value: declaration_parameter_receiver$447_type$Item) => {
+	| BuildInput<RustMap, 'type.expression.call.macro'>
+	| TailInput<RustMap, 'type.expression.call.macro', 'macro'>
+	| RustMap['nodes']['type.expression.call.macro']
+	| BuildInput<RustMap, 'type.expression.collection.list'>
+	| TailInput<RustMap, 'type.expression.collection.list', 'list'>
+	| RustMap['nodes']['type.expression.collection.list']
+	| BuildInput<RustMap, 'type.expression.collection.list.repeat'>
+	| TailInput<RustMap, 'type.expression.collection.list.repeat', 'repeat'>
+	| RustMap['nodes']['type.expression.collection.list.repeat']
+	| BuildInput<RustMap, 'type.expression.collection.tuple'>
+	| TailInput<RustMap, 'type.expression.collection.tuple', 'tuple'>
+	| RustMap['nodes']['type.expression.collection.tuple']
+	| BuildInput<RustMap, 'type.expression.function'>
+	| TailInput<RustMap, 'type.expression.function', 'function'>
+	| RustMap['nodes']['type.expression.function']
+	| BuildInput<RustMap, 'type.expression.instantiation'>
+	| TailInput<RustMap, 'type.expression.instantiation', 'instantiation'>
+	| RustMap['nodes']['type.expression.instantiation']
+	| BuildInput<RustMap, 'type.expression.parenthesized'>
+	| TailInput<RustMap, 'type.expression.parenthesized', 'parenthesized'>
+	| RustMap['nodes']['type.expression.parenthesized']
+	| BuildInput<RustMap, 'type.expression.reference'>
+	| TailInput<RustMap, 'type.expression.reference', 'reference'>
+	| RustMap['nodes']['type.expression.reference']
+	| BuildInput<RustMap, 'type.expression.reference.raw'>
+	| TailInput<RustMap, 'type.expression.reference.raw', 'raw'>
+	| RustMap['nodes']['type.expression.reference.raw'];
+const declaration_parameter_receiver$449_type = (value: declaration_parameter_receiver$449_type$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case '!':
@@ -5890,7 +5907,7 @@ const declaration_parameter_receiver$447_type = (value: declaration_parameter_re
 				value,
 				[
 					1, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 235, 238, 239, 240, 241, 243, 245, 249,
-					250, 251, 252, 253, 262, 338, 361, 384, 385, 390, 391, 489
+					250, 251, 252, 253, 262, 338, 361, 384, 385, 390, 391, 441, 442, 491
 				]
 			)
 		)
@@ -5906,37 +5923,41 @@ const declaration_parameter_receiver$447_type = (value: declaration_parameter_re
 		case 'abstract':
 		case 'type.abstract':
 			return type_abstract$252(value);
-		case 'array':
-		case 'type.array':
-			return type_array$238(value);
 		case 'dynamic':
 		case 'type.dynamic':
 			return type_dynamic$253(value);
 		case 'bare':
 		case 'type.dynamic.bare':
 			return type_dynamic_bare$245(value);
-		case 'function':
-		case 'type.function':
-			return unbuilt('declaration.parameter.receiver.type', value);
-		case 'generic':
-		case 'type.generic':
-			return type_generic$243(value);
 		case 'macro':
-		case 'type.macro':
-			return type_macro$489(value);
-		case 'parenthesized':
-		case 'type.parenthesized':
-			return type_parenthesized$361(value);
-		case 'pointer':
-		case 'type.pointer':
-			if ((value.$modifiers ?? []).includes('writable') && value.type !== undefined) return type_pointer$391(value);
-			return type_pointer$390(value);
-		case 'reference':
-		case 'type.reference':
-			return type_reference$249(value);
+		case 'type.expression.call.macro':
+			return type_expression_call_macro$491(value);
+		case 'list':
+		case 'type.expression.collection.list':
+			return type_expression_collection_list$442(value);
+		case 'repeat':
+		case 'type.expression.collection.list.repeat':
+			return type_expression_collection_list_repeat$441(value);
 		case 'tuple':
-		case 'type.tuple':
-			return type_tuple$240(value);
+		case 'type.expression.collection.tuple':
+			return type_expression_collection_tuple$240(value);
+		case 'function':
+		case 'type.expression.function':
+			return unbuilt('declaration.parameter.receiver.type', value);
+		case 'instantiation':
+		case 'type.expression.instantiation':
+			return type_expression_instantiation$243(value);
+		case 'parenthesized':
+		case 'type.expression.parenthesized':
+			return type_expression_parenthesized$361(value);
+		case 'reference':
+		case 'type.expression.reference':
+			return type_expression_reference$249(value);
+		case 'raw':
+		case 'type.expression.reference.raw':
+			if ((value.$modifiers ?? []).includes('writable') && value.type !== undefined)
+				return type_expression_reference_raw$391(value);
+			return type_expression_reference_raw$390(value);
 		default:
 			return unbuilt('declaration.parameter.receiver.type', value);
 	}
@@ -6074,7 +6095,7 @@ const declaration_parameter_variadic$231_pattern = (value: declaration_parameter
 				value,
 				[
 					1, 119, 120, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 260, 312, 313, 314, 315, 316, 318, 319,
-					320, 321, 322, 323, 326, 327, 328, 329, 330, 331, 333, 355, 371, 421, 422, 423, 437, 438, 485, 488
+					320, 321, 322, 323, 326, 327, 328, 329, 330, 331, 333, 355, 371, 421, 422, 423, 437, 438, 487, 490
 				]
 			)
 		)
@@ -6168,7 +6189,7 @@ const declaration_parameter_variadic$231_pattern = (value: declaration_parameter
 			return pattern_as$322(value);
 		case 'const':
 		case 'pattern.const':
-			return pattern_const$485(value);
+			return pattern_const$487(value);
 		case 'construct':
 		case 'pattern.expression.call.construct':
 			if (value.fields !== undefined && value.type !== undefined && value.arguments === undefined)
@@ -6184,7 +6205,7 @@ const declaration_parameter_variadic$231_pattern = (value: declaration_parameter
 			return pattern_list$314(value);
 		case 'macro':
 		case 'pattern.macro':
-			return pattern_macro$488(value);
+			return pattern_macro$490(value);
 		case 'mutable':
 		case 'pattern.mutable':
 			return pattern_mutable$319(value);
@@ -6237,6 +6258,7 @@ type declaration_type_parameter$220_bounds$item$Item =
 	| 'u8'
 	| 'usize'
 	| Text<RustMap, 'identifier'>
+	| Text<RustMap, 'type.expression.unit'>
 	| Text<RustMap, 'type.primitive.boolean'>
 	| Text<RustMap, 'type.primitive.character'>
 	| Text<RustMap, 'type.primitive.floating.float32'>
@@ -6249,7 +6271,6 @@ type declaration_type_parameter$220_bounds$item$Item =
 	| Text<RustMap, 'type.primitive.integral.size'>
 	| Text<RustMap, 'type.primitive.never'>
 	| Text<RustMap, 'type.primitive.string'>
-	| Text<RustMap, 'type.unit'>
 	| BuildInput<RustMap, 'clause.bounds.higher_ranked'>
 	| TailInput<RustMap, 'clause.bounds.higher_ranked', 'higher_ranked'>
 	| RustMap['nodes']['clause.bounds.higher_ranked']
@@ -6267,33 +6288,36 @@ type declaration_type_parameter$220_bounds$item$Item =
 	| BuildInput<RustMap, 'type.abstract'>
 	| TailInput<RustMap, 'type.abstract', 'abstract'>
 	| RustMap['nodes']['type.abstract']
-	| BuildInput<RustMap, 'type.array'>
-	| TailInput<RustMap, 'type.array', 'array'>
-	| RustMap['nodes']['type.array']
 	| BuildInput<RustMap, 'type.dynamic'>
 	| TailInput<RustMap, 'type.dynamic', 'dynamic'>
 	| RustMap['nodes']['type.dynamic']
-	| BuildInput<RustMap, 'type.function'>
-	| TailInput<RustMap, 'type.function', 'function'>
-	| RustMap['nodes']['type.function']
-	| BuildInput<RustMap, 'type.generic'>
-	| TailInput<RustMap, 'type.generic', 'generic'>
-	| RustMap['nodes']['type.generic']
-	| BuildInput<RustMap, 'type.macro'>
-	| TailInput<RustMap, 'type.macro', 'macro'>
-	| RustMap['nodes']['type.macro']
-	| BuildInput<RustMap, 'type.parenthesized'>
-	| TailInput<RustMap, 'type.parenthesized', 'parenthesized'>
-	| RustMap['nodes']['type.parenthesized']
-	| BuildInput<RustMap, 'type.pointer'>
-	| TailInput<RustMap, 'type.pointer', 'pointer'>
-	| RustMap['nodes']['type.pointer']
-	| BuildInput<RustMap, 'type.reference'>
-	| TailInput<RustMap, 'type.reference', 'reference'>
-	| RustMap['nodes']['type.reference']
-	| BuildInput<RustMap, 'type.tuple'>
-	| TailInput<RustMap, 'type.tuple', 'tuple'>
-	| RustMap['nodes']['type.tuple'];
+	| BuildInput<RustMap, 'type.expression.call.macro'>
+	| TailInput<RustMap, 'type.expression.call.macro', 'macro'>
+	| RustMap['nodes']['type.expression.call.macro']
+	| BuildInput<RustMap, 'type.expression.collection.list'>
+	| TailInput<RustMap, 'type.expression.collection.list', 'list'>
+	| RustMap['nodes']['type.expression.collection.list']
+	| BuildInput<RustMap, 'type.expression.collection.list.repeat'>
+	| TailInput<RustMap, 'type.expression.collection.list.repeat', 'repeat'>
+	| RustMap['nodes']['type.expression.collection.list.repeat']
+	| BuildInput<RustMap, 'type.expression.collection.tuple'>
+	| TailInput<RustMap, 'type.expression.collection.tuple', 'tuple'>
+	| RustMap['nodes']['type.expression.collection.tuple']
+	| BuildInput<RustMap, 'type.expression.function'>
+	| TailInput<RustMap, 'type.expression.function', 'function'>
+	| RustMap['nodes']['type.expression.function']
+	| BuildInput<RustMap, 'type.expression.instantiation'>
+	| TailInput<RustMap, 'type.expression.instantiation', 'instantiation'>
+	| RustMap['nodes']['type.expression.instantiation']
+	| BuildInput<RustMap, 'type.expression.parenthesized'>
+	| TailInput<RustMap, 'type.expression.parenthesized', 'parenthesized'>
+	| RustMap['nodes']['type.expression.parenthesized']
+	| BuildInput<RustMap, 'type.expression.reference'>
+	| TailInput<RustMap, 'type.expression.reference', 'reference'>
+	| RustMap['nodes']['type.expression.reference']
+	| BuildInput<RustMap, 'type.expression.reference.raw'>
+	| TailInput<RustMap, 'type.expression.reference.raw', 'raw'>
+	| RustMap['nodes']['type.expression.reference.raw'];
 const declaration_type_parameter$220_bounds$item = (value: declaration_type_parameter$220_bounds$item$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -6349,7 +6373,7 @@ const declaration_type_parameter$220_bounds$item = (value: declaration_type_para
 				value,
 				[
 					1, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 216, 217, 237, 238, 240, 241, 243, 249,
-					250, 251, 252, 253, 262, 338, 361, 384, 390, 391, 489
+					250, 251, 252, 253, 262, 338, 361, 384, 390, 391, 441, 442, 491
 				]
 			)
 		)
@@ -6374,34 +6398,38 @@ const declaration_type_parameter$220_bounds$item = (value: declaration_type_para
 		case 'abstract':
 		case 'type.abstract':
 			return type_abstract$252(value);
-		case 'array':
-		case 'type.array':
-			return type_array$238(value);
 		case 'dynamic':
 		case 'type.dynamic':
 			return type_dynamic$253(value);
-		case 'function':
-		case 'type.function':
-			return unbuilt('declaration.type_parameter.bounds', value);
-		case 'generic':
-		case 'type.generic':
-			return type_generic$243(value);
 		case 'macro':
-		case 'type.macro':
-			return type_macro$489(value);
-		case 'parenthesized':
-		case 'type.parenthesized':
-			return type_parenthesized$361(value);
-		case 'pointer':
-		case 'type.pointer':
-			if ((value.$modifiers ?? []).includes('writable') && value.type !== undefined) return type_pointer$391(value);
-			return type_pointer$390(value);
-		case 'reference':
-		case 'type.reference':
-			return type_reference$249(value);
+		case 'type.expression.call.macro':
+			return type_expression_call_macro$491(value);
+		case 'list':
+		case 'type.expression.collection.list':
+			return type_expression_collection_list$442(value);
+		case 'repeat':
+		case 'type.expression.collection.list.repeat':
+			return type_expression_collection_list_repeat$441(value);
 		case 'tuple':
-		case 'type.tuple':
-			return type_tuple$240(value);
+		case 'type.expression.collection.tuple':
+			return type_expression_collection_tuple$240(value);
+		case 'function':
+		case 'type.expression.function':
+			return unbuilt('declaration.type_parameter.bounds', value);
+		case 'instantiation':
+		case 'type.expression.instantiation':
+			return type_expression_instantiation$243(value);
+		case 'parenthesized':
+		case 'type.expression.parenthesized':
+			return type_expression_parenthesized$361(value);
+		case 'reference':
+		case 'type.expression.reference':
+			return type_expression_reference$249(value);
+		case 'raw':
+		case 'type.expression.reference.raw':
+			if ((value.$modifiers ?? []).includes('writable') && value.type !== undefined)
+				return type_expression_reference_raw$391(value);
+			return type_expression_reference_raw$390(value);
 		default:
 			return unbuilt('declaration.type_parameter.bounds', value);
 	}
@@ -6427,6 +6455,7 @@ type declaration_type_parameter$220_default$Item =
 	| 'u8'
 	| 'usize'
 	| Text<RustMap, 'identifier'>
+	| Text<RustMap, 'type.expression.unit'>
 	| Text<RustMap, 'type.primitive.boolean'>
 	| Text<RustMap, 'type.primitive.character'>
 	| Text<RustMap, 'type.primitive.floating.float32'>
@@ -6439,7 +6468,6 @@ type declaration_type_parameter$220_default$Item =
 	| Text<RustMap, 'type.primitive.integral.size'>
 	| Text<RustMap, 'type.primitive.never'>
 	| Text<RustMap, 'type.primitive.string'>
-	| Text<RustMap, 'type.unit'>
 	| BuildInput<RustMap, 'identifier'>
 	| RustMap['nodes']['identifier']
 	| BuildInput<RustMap, 'identifier.qualified'>
@@ -6448,36 +6476,39 @@ type declaration_type_parameter$220_default$Item =
 	| BuildInput<RustMap, 'type.abstract'>
 	| TailInput<RustMap, 'type.abstract', 'abstract'>
 	| RustMap['nodes']['type.abstract']
-	| BuildInput<RustMap, 'type.array'>
-	| TailInput<RustMap, 'type.array', 'array'>
-	| RustMap['nodes']['type.array']
 	| BuildInput<RustMap, 'type.dynamic'>
 	| TailInput<RustMap, 'type.dynamic', 'dynamic'>
 	| RustMap['nodes']['type.dynamic']
 	| BuildInput<RustMap, 'type.dynamic.bare'>
 	| TailInput<RustMap, 'type.dynamic.bare', 'bare'>
 	| RustMap['nodes']['type.dynamic.bare']
-	| BuildInput<RustMap, 'type.function'>
-	| TailInput<RustMap, 'type.function', 'function'>
-	| RustMap['nodes']['type.function']
-	| BuildInput<RustMap, 'type.generic'>
-	| TailInput<RustMap, 'type.generic', 'generic'>
-	| RustMap['nodes']['type.generic']
-	| BuildInput<RustMap, 'type.macro'>
-	| TailInput<RustMap, 'type.macro', 'macro'>
-	| RustMap['nodes']['type.macro']
-	| BuildInput<RustMap, 'type.parenthesized'>
-	| TailInput<RustMap, 'type.parenthesized', 'parenthesized'>
-	| RustMap['nodes']['type.parenthesized']
-	| BuildInput<RustMap, 'type.pointer'>
-	| TailInput<RustMap, 'type.pointer', 'pointer'>
-	| RustMap['nodes']['type.pointer']
-	| BuildInput<RustMap, 'type.reference'>
-	| TailInput<RustMap, 'type.reference', 'reference'>
-	| RustMap['nodes']['type.reference']
-	| BuildInput<RustMap, 'type.tuple'>
-	| TailInput<RustMap, 'type.tuple', 'tuple'>
-	| RustMap['nodes']['type.tuple'];
+	| BuildInput<RustMap, 'type.expression.call.macro'>
+	| TailInput<RustMap, 'type.expression.call.macro', 'macro'>
+	| RustMap['nodes']['type.expression.call.macro']
+	| BuildInput<RustMap, 'type.expression.collection.list'>
+	| TailInput<RustMap, 'type.expression.collection.list', 'list'>
+	| RustMap['nodes']['type.expression.collection.list']
+	| BuildInput<RustMap, 'type.expression.collection.list.repeat'>
+	| TailInput<RustMap, 'type.expression.collection.list.repeat', 'repeat'>
+	| RustMap['nodes']['type.expression.collection.list.repeat']
+	| BuildInput<RustMap, 'type.expression.collection.tuple'>
+	| TailInput<RustMap, 'type.expression.collection.tuple', 'tuple'>
+	| RustMap['nodes']['type.expression.collection.tuple']
+	| BuildInput<RustMap, 'type.expression.function'>
+	| TailInput<RustMap, 'type.expression.function', 'function'>
+	| RustMap['nodes']['type.expression.function']
+	| BuildInput<RustMap, 'type.expression.instantiation'>
+	| TailInput<RustMap, 'type.expression.instantiation', 'instantiation'>
+	| RustMap['nodes']['type.expression.instantiation']
+	| BuildInput<RustMap, 'type.expression.parenthesized'>
+	| TailInput<RustMap, 'type.expression.parenthesized', 'parenthesized'>
+	| RustMap['nodes']['type.expression.parenthesized']
+	| BuildInput<RustMap, 'type.expression.reference'>
+	| TailInput<RustMap, 'type.expression.reference', 'reference'>
+	| RustMap['nodes']['type.expression.reference']
+	| BuildInput<RustMap, 'type.expression.reference.raw'>
+	| TailInput<RustMap, 'type.expression.reference.raw', 'raw'>
+	| RustMap['nodes']['type.expression.reference.raw'];
 const declaration_type_parameter$220_default = (value: declaration_type_parameter$220_default$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -6533,7 +6564,7 @@ const declaration_type_parameter$220_default = (value: declaration_type_paramete
 				value,
 				[
 					1, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 235, 238, 239, 240, 241, 243, 245, 249,
-					250, 251, 252, 253, 262, 338, 361, 384, 385, 390, 391, 489
+					250, 251, 252, 253, 262, 338, 361, 384, 385, 390, 391, 441, 442, 491
 				]
 			)
 		)
@@ -6549,37 +6580,41 @@ const declaration_type_parameter$220_default = (value: declaration_type_paramete
 		case 'abstract':
 		case 'type.abstract':
 			return type_abstract$252(value);
-		case 'array':
-		case 'type.array':
-			return type_array$238(value);
 		case 'dynamic':
 		case 'type.dynamic':
 			return type_dynamic$253(value);
 		case 'bare':
 		case 'type.dynamic.bare':
 			return type_dynamic_bare$245(value);
-		case 'function':
-		case 'type.function':
-			return unbuilt('declaration.type_parameter.default', value);
-		case 'generic':
-		case 'type.generic':
-			return type_generic$243(value);
 		case 'macro':
-		case 'type.macro':
-			return type_macro$489(value);
-		case 'parenthesized':
-		case 'type.parenthesized':
-			return type_parenthesized$361(value);
-		case 'pointer':
-		case 'type.pointer':
-			if ((value.$modifiers ?? []).includes('writable') && value.type !== undefined) return type_pointer$391(value);
-			return type_pointer$390(value);
-		case 'reference':
-		case 'type.reference':
-			return type_reference$249(value);
+		case 'type.expression.call.macro':
+			return type_expression_call_macro$491(value);
+		case 'list':
+		case 'type.expression.collection.list':
+			return type_expression_collection_list$442(value);
+		case 'repeat':
+		case 'type.expression.collection.list.repeat':
+			return type_expression_collection_list_repeat$441(value);
 		case 'tuple':
-		case 'type.tuple':
-			return type_tuple$240(value);
+		case 'type.expression.collection.tuple':
+			return type_expression_collection_tuple$240(value);
+		case 'function':
+		case 'type.expression.function':
+			return unbuilt('declaration.type_parameter.default', value);
+		case 'instantiation':
+		case 'type.expression.instantiation':
+			return type_expression_instantiation$243(value);
+		case 'parenthesized':
+		case 'type.expression.parenthesized':
+			return type_expression_parenthesized$361(value);
+		case 'reference':
+		case 'type.expression.reference':
+			return type_expression_reference$249(value);
+		case 'raw':
+		case 'type.expression.reference.raw':
+			if ((value.$modifiers ?? []).includes('writable') && value.type !== undefined)
+				return type_expression_reference_raw$391(value);
+			return type_expression_reference_raw$390(value);
 		default:
 			return unbuilt('declaration.type_parameter.default', value);
 	}
@@ -6628,6 +6663,7 @@ type declaration_type_parameter_lifetime$221_bounds$item$Item =
 	| 'u8'
 	| 'usize'
 	| Text<RustMap, 'identifier'>
+	| Text<RustMap, 'type.expression.unit'>
 	| Text<RustMap, 'type.primitive.boolean'>
 	| Text<RustMap, 'type.primitive.character'>
 	| Text<RustMap, 'type.primitive.floating.float32'>
@@ -6640,7 +6676,6 @@ type declaration_type_parameter_lifetime$221_bounds$item$Item =
 	| Text<RustMap, 'type.primitive.integral.size'>
 	| Text<RustMap, 'type.primitive.never'>
 	| Text<RustMap, 'type.primitive.string'>
-	| Text<RustMap, 'type.unit'>
 	| BuildInput<RustMap, 'clause.bounds.higher_ranked'>
 	| TailInput<RustMap, 'clause.bounds.higher_ranked', 'higher_ranked'>
 	| RustMap['nodes']['clause.bounds.higher_ranked']
@@ -6658,33 +6693,36 @@ type declaration_type_parameter_lifetime$221_bounds$item$Item =
 	| BuildInput<RustMap, 'type.abstract'>
 	| TailInput<RustMap, 'type.abstract', 'abstract'>
 	| RustMap['nodes']['type.abstract']
-	| BuildInput<RustMap, 'type.array'>
-	| TailInput<RustMap, 'type.array', 'array'>
-	| RustMap['nodes']['type.array']
 	| BuildInput<RustMap, 'type.dynamic'>
 	| TailInput<RustMap, 'type.dynamic', 'dynamic'>
 	| RustMap['nodes']['type.dynamic']
-	| BuildInput<RustMap, 'type.function'>
-	| TailInput<RustMap, 'type.function', 'function'>
-	| RustMap['nodes']['type.function']
-	| BuildInput<RustMap, 'type.generic'>
-	| TailInput<RustMap, 'type.generic', 'generic'>
-	| RustMap['nodes']['type.generic']
-	| BuildInput<RustMap, 'type.macro'>
-	| TailInput<RustMap, 'type.macro', 'macro'>
-	| RustMap['nodes']['type.macro']
-	| BuildInput<RustMap, 'type.parenthesized'>
-	| TailInput<RustMap, 'type.parenthesized', 'parenthesized'>
-	| RustMap['nodes']['type.parenthesized']
-	| BuildInput<RustMap, 'type.pointer'>
-	| TailInput<RustMap, 'type.pointer', 'pointer'>
-	| RustMap['nodes']['type.pointer']
-	| BuildInput<RustMap, 'type.reference'>
-	| TailInput<RustMap, 'type.reference', 'reference'>
-	| RustMap['nodes']['type.reference']
-	| BuildInput<RustMap, 'type.tuple'>
-	| TailInput<RustMap, 'type.tuple', 'tuple'>
-	| RustMap['nodes']['type.tuple'];
+	| BuildInput<RustMap, 'type.expression.call.macro'>
+	| TailInput<RustMap, 'type.expression.call.macro', 'macro'>
+	| RustMap['nodes']['type.expression.call.macro']
+	| BuildInput<RustMap, 'type.expression.collection.list'>
+	| TailInput<RustMap, 'type.expression.collection.list', 'list'>
+	| RustMap['nodes']['type.expression.collection.list']
+	| BuildInput<RustMap, 'type.expression.collection.list.repeat'>
+	| TailInput<RustMap, 'type.expression.collection.list.repeat', 'repeat'>
+	| RustMap['nodes']['type.expression.collection.list.repeat']
+	| BuildInput<RustMap, 'type.expression.collection.tuple'>
+	| TailInput<RustMap, 'type.expression.collection.tuple', 'tuple'>
+	| RustMap['nodes']['type.expression.collection.tuple']
+	| BuildInput<RustMap, 'type.expression.function'>
+	| TailInput<RustMap, 'type.expression.function', 'function'>
+	| RustMap['nodes']['type.expression.function']
+	| BuildInput<RustMap, 'type.expression.instantiation'>
+	| TailInput<RustMap, 'type.expression.instantiation', 'instantiation'>
+	| RustMap['nodes']['type.expression.instantiation']
+	| BuildInput<RustMap, 'type.expression.parenthesized'>
+	| TailInput<RustMap, 'type.expression.parenthesized', 'parenthesized'>
+	| RustMap['nodes']['type.expression.parenthesized']
+	| BuildInput<RustMap, 'type.expression.reference'>
+	| TailInput<RustMap, 'type.expression.reference', 'reference'>
+	| RustMap['nodes']['type.expression.reference']
+	| BuildInput<RustMap, 'type.expression.reference.raw'>
+	| TailInput<RustMap, 'type.expression.reference.raw', 'raw'>
+	| RustMap['nodes']['type.expression.reference.raw'];
 const declaration_type_parameter_lifetime$221_bounds$item = (
 	value: declaration_type_parameter_lifetime$221_bounds$item$Item
 ) => {
@@ -6742,7 +6780,7 @@ const declaration_type_parameter_lifetime$221_bounds$item = (
 				value,
 				[
 					1, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 216, 217, 237, 238, 240, 241, 243, 249,
-					250, 251, 252, 253, 262, 338, 361, 384, 390, 391, 489
+					250, 251, 252, 253, 262, 338, 361, 384, 390, 391, 441, 442, 491
 				]
 			)
 		)
@@ -6767,34 +6805,38 @@ const declaration_type_parameter_lifetime$221_bounds$item = (
 		case 'abstract':
 		case 'type.abstract':
 			return type_abstract$252(value);
-		case 'array':
-		case 'type.array':
-			return type_array$238(value);
 		case 'dynamic':
 		case 'type.dynamic':
 			return type_dynamic$253(value);
-		case 'function':
-		case 'type.function':
-			return unbuilt('declaration.type_parameter.lifetime.bounds', value);
-		case 'generic':
-		case 'type.generic':
-			return type_generic$243(value);
 		case 'macro':
-		case 'type.macro':
-			return type_macro$489(value);
-		case 'parenthesized':
-		case 'type.parenthesized':
-			return type_parenthesized$361(value);
-		case 'pointer':
-		case 'type.pointer':
-			if ((value.$modifiers ?? []).includes('writable') && value.type !== undefined) return type_pointer$391(value);
-			return type_pointer$390(value);
-		case 'reference':
-		case 'type.reference':
-			return type_reference$249(value);
+		case 'type.expression.call.macro':
+			return type_expression_call_macro$491(value);
+		case 'list':
+		case 'type.expression.collection.list':
+			return type_expression_collection_list$442(value);
+		case 'repeat':
+		case 'type.expression.collection.list.repeat':
+			return type_expression_collection_list_repeat$441(value);
 		case 'tuple':
-		case 'type.tuple':
-			return type_tuple$240(value);
+		case 'type.expression.collection.tuple':
+			return type_expression_collection_tuple$240(value);
+		case 'function':
+		case 'type.expression.function':
+			return unbuilt('declaration.type_parameter.lifetime.bounds', value);
+		case 'instantiation':
+		case 'type.expression.instantiation':
+			return type_expression_instantiation$243(value);
+		case 'parenthesized':
+		case 'type.expression.parenthesized':
+			return type_expression_parenthesized$361(value);
+		case 'reference':
+		case 'type.expression.reference':
+			return type_expression_reference$249(value);
+		case 'raw':
+		case 'type.expression.reference.raw':
+			if ((value.$modifiers ?? []).includes('writable') && value.type !== undefined)
+				return type_expression_reference_raw$391(value);
+			return type_expression_reference_raw$390(value);
 		default:
 			return unbuilt('declaration.type_parameter.lifetime.bounds', value);
 	}
@@ -7032,6 +7074,7 @@ type declaration_type_parameter_value$219_type$Item =
 	| 'u8'
 	| 'usize'
 	| Text<RustMap, 'identifier'>
+	| Text<RustMap, 'type.expression.unit'>
 	| Text<RustMap, 'type.primitive.boolean'>
 	| Text<RustMap, 'type.primitive.character'>
 	| Text<RustMap, 'type.primitive.floating.float32'>
@@ -7044,7 +7087,6 @@ type declaration_type_parameter_value$219_type$Item =
 	| Text<RustMap, 'type.primitive.integral.size'>
 	| Text<RustMap, 'type.primitive.never'>
 	| Text<RustMap, 'type.primitive.string'>
-	| Text<RustMap, 'type.unit'>
 	| BuildInput<RustMap, 'identifier'>
 	| RustMap['nodes']['identifier']
 	| BuildInput<RustMap, 'identifier.qualified'>
@@ -7053,36 +7095,39 @@ type declaration_type_parameter_value$219_type$Item =
 	| BuildInput<RustMap, 'type.abstract'>
 	| TailInput<RustMap, 'type.abstract', 'abstract'>
 	| RustMap['nodes']['type.abstract']
-	| BuildInput<RustMap, 'type.array'>
-	| TailInput<RustMap, 'type.array', 'array'>
-	| RustMap['nodes']['type.array']
 	| BuildInput<RustMap, 'type.dynamic'>
 	| TailInput<RustMap, 'type.dynamic', 'dynamic'>
 	| RustMap['nodes']['type.dynamic']
 	| BuildInput<RustMap, 'type.dynamic.bare'>
 	| TailInput<RustMap, 'type.dynamic.bare', 'bare'>
 	| RustMap['nodes']['type.dynamic.bare']
-	| BuildInput<RustMap, 'type.function'>
-	| TailInput<RustMap, 'type.function', 'function'>
-	| RustMap['nodes']['type.function']
-	| BuildInput<RustMap, 'type.generic'>
-	| TailInput<RustMap, 'type.generic', 'generic'>
-	| RustMap['nodes']['type.generic']
-	| BuildInput<RustMap, 'type.macro'>
-	| TailInput<RustMap, 'type.macro', 'macro'>
-	| RustMap['nodes']['type.macro']
-	| BuildInput<RustMap, 'type.parenthesized'>
-	| TailInput<RustMap, 'type.parenthesized', 'parenthesized'>
-	| RustMap['nodes']['type.parenthesized']
-	| BuildInput<RustMap, 'type.pointer'>
-	| TailInput<RustMap, 'type.pointer', 'pointer'>
-	| RustMap['nodes']['type.pointer']
-	| BuildInput<RustMap, 'type.reference'>
-	| TailInput<RustMap, 'type.reference', 'reference'>
-	| RustMap['nodes']['type.reference']
-	| BuildInput<RustMap, 'type.tuple'>
-	| TailInput<RustMap, 'type.tuple', 'tuple'>
-	| RustMap['nodes']['type.tuple'];
+	| BuildInput<RustMap, 'type.expression.call.macro'>
+	| TailInput<RustMap, 'type.expression.call.macro', 'macro'>
+	| RustMap['nodes']['type.expression.call.macro']
+	| BuildInput<RustMap, 'type.expression.collection.list'>
+	| TailInput<RustMap, 'type.expression.collection.list', 'list'>
+	| RustMap['nodes']['type.expression.collection.list']
+	| BuildInput<RustMap, 'type.expression.collection.list.repeat'>
+	| TailInput<RustMap, 'type.expression.collection.list.repeat', 'repeat'>
+	| RustMap['nodes']['type.expression.collection.list.repeat']
+	| BuildInput<RustMap, 'type.expression.collection.tuple'>
+	| TailInput<RustMap, 'type.expression.collection.tuple', 'tuple'>
+	| RustMap['nodes']['type.expression.collection.tuple']
+	| BuildInput<RustMap, 'type.expression.function'>
+	| TailInput<RustMap, 'type.expression.function', 'function'>
+	| RustMap['nodes']['type.expression.function']
+	| BuildInput<RustMap, 'type.expression.instantiation'>
+	| TailInput<RustMap, 'type.expression.instantiation', 'instantiation'>
+	| RustMap['nodes']['type.expression.instantiation']
+	| BuildInput<RustMap, 'type.expression.parenthesized'>
+	| TailInput<RustMap, 'type.expression.parenthesized', 'parenthesized'>
+	| RustMap['nodes']['type.expression.parenthesized']
+	| BuildInput<RustMap, 'type.expression.reference'>
+	| TailInput<RustMap, 'type.expression.reference', 'reference'>
+	| RustMap['nodes']['type.expression.reference']
+	| BuildInput<RustMap, 'type.expression.reference.raw'>
+	| TailInput<RustMap, 'type.expression.reference.raw', 'raw'>
+	| RustMap['nodes']['type.expression.reference.raw'];
 const declaration_type_parameter_value$219_type = (value: declaration_type_parameter_value$219_type$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -7138,7 +7183,7 @@ const declaration_type_parameter_value$219_type = (value: declaration_type_param
 				value,
 				[
 					1, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 235, 238, 239, 240, 241, 243, 245, 249,
-					250, 251, 252, 253, 262, 338, 361, 384, 385, 390, 391, 489
+					250, 251, 252, 253, 262, 338, 361, 384, 385, 390, 391, 441, 442, 491
 				]
 			)
 		)
@@ -7154,37 +7199,41 @@ const declaration_type_parameter_value$219_type = (value: declaration_type_param
 		case 'abstract':
 		case 'type.abstract':
 			return type_abstract$252(value);
-		case 'array':
-		case 'type.array':
-			return type_array$238(value);
 		case 'dynamic':
 		case 'type.dynamic':
 			return type_dynamic$253(value);
 		case 'bare':
 		case 'type.dynamic.bare':
 			return type_dynamic_bare$245(value);
-		case 'function':
-		case 'type.function':
-			return unbuilt('declaration.type_parameter.value.type', value);
-		case 'generic':
-		case 'type.generic':
-			return type_generic$243(value);
 		case 'macro':
-		case 'type.macro':
-			return type_macro$489(value);
-		case 'parenthesized':
-		case 'type.parenthesized':
-			return type_parenthesized$361(value);
-		case 'pointer':
-		case 'type.pointer':
-			if ((value.$modifiers ?? []).includes('writable') && value.type !== undefined) return type_pointer$391(value);
-			return type_pointer$390(value);
-		case 'reference':
-		case 'type.reference':
-			return type_reference$249(value);
+		case 'type.expression.call.macro':
+			return type_expression_call_macro$491(value);
+		case 'list':
+		case 'type.expression.collection.list':
+			return type_expression_collection_list$442(value);
+		case 'repeat':
+		case 'type.expression.collection.list.repeat':
+			return type_expression_collection_list_repeat$441(value);
 		case 'tuple':
-		case 'type.tuple':
-			return type_tuple$240(value);
+		case 'type.expression.collection.tuple':
+			return type_expression_collection_tuple$240(value);
+		case 'function':
+		case 'type.expression.function':
+			return unbuilt('declaration.type_parameter.value.type', value);
+		case 'instantiation':
+		case 'type.expression.instantiation':
+			return type_expression_instantiation$243(value);
+		case 'parenthesized':
+		case 'type.expression.parenthesized':
+			return type_expression_parenthesized$361(value);
+		case 'reference':
+		case 'type.expression.reference':
+			return type_expression_reference$249(value);
+		case 'raw':
+		case 'type.expression.reference.raw':
+			if ((value.$modifiers ?? []).includes('writable') && value.type !== undefined)
+				return type_expression_reference_raw$391(value);
+			return type_expression_reference_raw$390(value);
 		default:
 			return unbuilt('declaration.type_parameter.value.type', value);
 	}
@@ -7433,6 +7482,7 @@ type declaration_variable$206_type$Item =
 	| 'u8'
 	| 'usize'
 	| Text<RustMap, 'identifier'>
+	| Text<RustMap, 'type.expression.unit'>
 	| Text<RustMap, 'type.primitive.boolean'>
 	| Text<RustMap, 'type.primitive.character'>
 	| Text<RustMap, 'type.primitive.floating.float32'>
@@ -7445,7 +7495,6 @@ type declaration_variable$206_type$Item =
 	| Text<RustMap, 'type.primitive.integral.size'>
 	| Text<RustMap, 'type.primitive.never'>
 	| Text<RustMap, 'type.primitive.string'>
-	| Text<RustMap, 'type.unit'>
 	| BuildInput<RustMap, 'identifier'>
 	| RustMap['nodes']['identifier']
 	| BuildInput<RustMap, 'identifier.qualified'>
@@ -7454,36 +7503,39 @@ type declaration_variable$206_type$Item =
 	| BuildInput<RustMap, 'type.abstract'>
 	| TailInput<RustMap, 'type.abstract', 'abstract'>
 	| RustMap['nodes']['type.abstract']
-	| BuildInput<RustMap, 'type.array'>
-	| TailInput<RustMap, 'type.array', 'array'>
-	| RustMap['nodes']['type.array']
 	| BuildInput<RustMap, 'type.dynamic'>
 	| TailInput<RustMap, 'type.dynamic', 'dynamic'>
 	| RustMap['nodes']['type.dynamic']
 	| BuildInput<RustMap, 'type.dynamic.bare'>
 	| TailInput<RustMap, 'type.dynamic.bare', 'bare'>
 	| RustMap['nodes']['type.dynamic.bare']
-	| BuildInput<RustMap, 'type.function'>
-	| TailInput<RustMap, 'type.function', 'function'>
-	| RustMap['nodes']['type.function']
-	| BuildInput<RustMap, 'type.generic'>
-	| TailInput<RustMap, 'type.generic', 'generic'>
-	| RustMap['nodes']['type.generic']
-	| BuildInput<RustMap, 'type.macro'>
-	| TailInput<RustMap, 'type.macro', 'macro'>
-	| RustMap['nodes']['type.macro']
-	| BuildInput<RustMap, 'type.parenthesized'>
-	| TailInput<RustMap, 'type.parenthesized', 'parenthesized'>
-	| RustMap['nodes']['type.parenthesized']
-	| BuildInput<RustMap, 'type.pointer'>
-	| TailInput<RustMap, 'type.pointer', 'pointer'>
-	| RustMap['nodes']['type.pointer']
-	| BuildInput<RustMap, 'type.reference'>
-	| TailInput<RustMap, 'type.reference', 'reference'>
-	| RustMap['nodes']['type.reference']
-	| BuildInput<RustMap, 'type.tuple'>
-	| TailInput<RustMap, 'type.tuple', 'tuple'>
-	| RustMap['nodes']['type.tuple'];
+	| BuildInput<RustMap, 'type.expression.call.macro'>
+	| TailInput<RustMap, 'type.expression.call.macro', 'macro'>
+	| RustMap['nodes']['type.expression.call.macro']
+	| BuildInput<RustMap, 'type.expression.collection.list'>
+	| TailInput<RustMap, 'type.expression.collection.list', 'list'>
+	| RustMap['nodes']['type.expression.collection.list']
+	| BuildInput<RustMap, 'type.expression.collection.list.repeat'>
+	| TailInput<RustMap, 'type.expression.collection.list.repeat', 'repeat'>
+	| RustMap['nodes']['type.expression.collection.list.repeat']
+	| BuildInput<RustMap, 'type.expression.collection.tuple'>
+	| TailInput<RustMap, 'type.expression.collection.tuple', 'tuple'>
+	| RustMap['nodes']['type.expression.collection.tuple']
+	| BuildInput<RustMap, 'type.expression.function'>
+	| TailInput<RustMap, 'type.expression.function', 'function'>
+	| RustMap['nodes']['type.expression.function']
+	| BuildInput<RustMap, 'type.expression.instantiation'>
+	| TailInput<RustMap, 'type.expression.instantiation', 'instantiation'>
+	| RustMap['nodes']['type.expression.instantiation']
+	| BuildInput<RustMap, 'type.expression.parenthesized'>
+	| TailInput<RustMap, 'type.expression.parenthesized', 'parenthesized'>
+	| RustMap['nodes']['type.expression.parenthesized']
+	| BuildInput<RustMap, 'type.expression.reference'>
+	| TailInput<RustMap, 'type.expression.reference', 'reference'>
+	| RustMap['nodes']['type.expression.reference']
+	| BuildInput<RustMap, 'type.expression.reference.raw'>
+	| TailInput<RustMap, 'type.expression.reference.raw', 'raw'>
+	| RustMap['nodes']['type.expression.reference.raw'];
 const declaration_variable$206_type = (value: declaration_variable$206_type$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -7539,7 +7591,7 @@ const declaration_variable$206_type = (value: declaration_variable$206_type$Item
 				value,
 				[
 					1, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 235, 238, 239, 240, 241, 243, 245, 249,
-					250, 251, 252, 253, 262, 338, 361, 384, 385, 390, 391, 489
+					250, 251, 252, 253, 262, 338, 361, 384, 385, 390, 391, 441, 442, 491
 				]
 			)
 		)
@@ -7555,37 +7607,41 @@ const declaration_variable$206_type = (value: declaration_variable$206_type$Item
 		case 'abstract':
 		case 'type.abstract':
 			return type_abstract$252(value);
-		case 'array':
-		case 'type.array':
-			return type_array$238(value);
 		case 'dynamic':
 		case 'type.dynamic':
 			return type_dynamic$253(value);
 		case 'bare':
 		case 'type.dynamic.bare':
 			return type_dynamic_bare$245(value);
-		case 'function':
-		case 'type.function':
-			return unbuilt('declaration.variable.type', value);
-		case 'generic':
-		case 'type.generic':
-			return type_generic$243(value);
 		case 'macro':
-		case 'type.macro':
-			return type_macro$489(value);
-		case 'parenthesized':
-		case 'type.parenthesized':
-			return type_parenthesized$361(value);
-		case 'pointer':
-		case 'type.pointer':
-			if ((value.$modifiers ?? []).includes('writable') && value.type !== undefined) return type_pointer$391(value);
-			return type_pointer$390(value);
-		case 'reference':
-		case 'type.reference':
-			return type_reference$249(value);
+		case 'type.expression.call.macro':
+			return type_expression_call_macro$491(value);
+		case 'list':
+		case 'type.expression.collection.list':
+			return type_expression_collection_list$442(value);
+		case 'repeat':
+		case 'type.expression.collection.list.repeat':
+			return type_expression_collection_list_repeat$441(value);
 		case 'tuple':
-		case 'type.tuple':
-			return type_tuple$240(value);
+		case 'type.expression.collection.tuple':
+			return type_expression_collection_tuple$240(value);
+		case 'function':
+		case 'type.expression.function':
+			return unbuilt('declaration.variable.type', value);
+		case 'instantiation':
+		case 'type.expression.instantiation':
+			return type_expression_instantiation$243(value);
+		case 'parenthesized':
+		case 'type.expression.parenthesized':
+			return type_expression_parenthesized$361(value);
+		case 'reference':
+		case 'type.expression.reference':
+			return type_expression_reference$249(value);
+		case 'raw':
+		case 'type.expression.reference.raw':
+			if ((value.$modifiers ?? []).includes('writable') && value.type !== undefined)
+				return type_expression_reference_raw$391(value);
+			return type_expression_reference_raw$390(value);
 		default:
 			return unbuilt('declaration.variable.type', value);
 	}
@@ -7879,7 +7935,7 @@ const declaration_variable$206_value = (value: declaration_variable$206_value$It
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
 					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
-					393, 394, 395, 442, 443
+					393, 394, 395, 444, 445
 				]
 			)
 		)
@@ -7994,10 +8050,10 @@ const declaration_variable$206_value = (value: declaration_variable$206_value$It
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$443(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$442(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -8364,8 +8420,8 @@ const declaration_variable$222_name = (value: declaration_variable$222_name$Item
 				value,
 				[
 					1, 119, 120, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 260, 311, 312, 313, 314, 315, 316, 318,
-					319, 320, 321, 322, 323, 324, 326, 327, 328, 329, 330, 331, 333, 355, 371, 421, 422, 423, 437, 438, 439, 485,
-					488
+					319, 320, 321, 322, 323, 324, 326, 327, 328, 329, 330, 331, 333, 355, 371, 421, 422, 423, 437, 438, 439, 487,
+					490
 				]
 			)
 		)
@@ -8459,7 +8515,7 @@ const declaration_variable$222_name = (value: declaration_variable$222_name$Item
 			return pattern_as$322(value);
 		case 'const':
 		case 'pattern.const':
-			return pattern_const$485(value);
+			return pattern_const$487(value);
 		case 'construct':
 		case 'pattern.expression.call.construct':
 			if (value.fields !== undefined && value.type !== undefined && value.arguments === undefined)
@@ -8475,7 +8531,7 @@ const declaration_variable$222_name = (value: declaration_variable$222_name$Item
 			return pattern_list$314(value);
 		case 'macro':
 		case 'pattern.macro':
-			return pattern_macro$488(value);
+			return pattern_macro$490(value);
 		case 'mutable':
 		case 'pattern.mutable':
 			return pattern_mutable$319(value);
@@ -8531,6 +8587,7 @@ type declaration_variable$222_type$Item =
 	| 'u8'
 	| 'usize'
 	| Text<RustMap, 'identifier'>
+	| Text<RustMap, 'type.expression.unit'>
 	| Text<RustMap, 'type.primitive.boolean'>
 	| Text<RustMap, 'type.primitive.character'>
 	| Text<RustMap, 'type.primitive.floating.float32'>
@@ -8543,7 +8600,6 @@ type declaration_variable$222_type$Item =
 	| Text<RustMap, 'type.primitive.integral.size'>
 	| Text<RustMap, 'type.primitive.never'>
 	| Text<RustMap, 'type.primitive.string'>
-	| Text<RustMap, 'type.unit'>
 	| BuildInput<RustMap, 'identifier'>
 	| RustMap['nodes']['identifier']
 	| BuildInput<RustMap, 'identifier.qualified'>
@@ -8552,36 +8608,39 @@ type declaration_variable$222_type$Item =
 	| BuildInput<RustMap, 'type.abstract'>
 	| TailInput<RustMap, 'type.abstract', 'abstract'>
 	| RustMap['nodes']['type.abstract']
-	| BuildInput<RustMap, 'type.array'>
-	| TailInput<RustMap, 'type.array', 'array'>
-	| RustMap['nodes']['type.array']
 	| BuildInput<RustMap, 'type.dynamic'>
 	| TailInput<RustMap, 'type.dynamic', 'dynamic'>
 	| RustMap['nodes']['type.dynamic']
 	| BuildInput<RustMap, 'type.dynamic.bare'>
 	| TailInput<RustMap, 'type.dynamic.bare', 'bare'>
 	| RustMap['nodes']['type.dynamic.bare']
-	| BuildInput<RustMap, 'type.function'>
-	| TailInput<RustMap, 'type.function', 'function'>
-	| RustMap['nodes']['type.function']
-	| BuildInput<RustMap, 'type.generic'>
-	| TailInput<RustMap, 'type.generic', 'generic'>
-	| RustMap['nodes']['type.generic']
-	| BuildInput<RustMap, 'type.macro'>
-	| TailInput<RustMap, 'type.macro', 'macro'>
-	| RustMap['nodes']['type.macro']
-	| BuildInput<RustMap, 'type.parenthesized'>
-	| TailInput<RustMap, 'type.parenthesized', 'parenthesized'>
-	| RustMap['nodes']['type.parenthesized']
-	| BuildInput<RustMap, 'type.pointer'>
-	| TailInput<RustMap, 'type.pointer', 'pointer'>
-	| RustMap['nodes']['type.pointer']
-	| BuildInput<RustMap, 'type.reference'>
-	| TailInput<RustMap, 'type.reference', 'reference'>
-	| RustMap['nodes']['type.reference']
-	| BuildInput<RustMap, 'type.tuple'>
-	| TailInput<RustMap, 'type.tuple', 'tuple'>
-	| RustMap['nodes']['type.tuple'];
+	| BuildInput<RustMap, 'type.expression.call.macro'>
+	| TailInput<RustMap, 'type.expression.call.macro', 'macro'>
+	| RustMap['nodes']['type.expression.call.macro']
+	| BuildInput<RustMap, 'type.expression.collection.list'>
+	| TailInput<RustMap, 'type.expression.collection.list', 'list'>
+	| RustMap['nodes']['type.expression.collection.list']
+	| BuildInput<RustMap, 'type.expression.collection.list.repeat'>
+	| TailInput<RustMap, 'type.expression.collection.list.repeat', 'repeat'>
+	| RustMap['nodes']['type.expression.collection.list.repeat']
+	| BuildInput<RustMap, 'type.expression.collection.tuple'>
+	| TailInput<RustMap, 'type.expression.collection.tuple', 'tuple'>
+	| RustMap['nodes']['type.expression.collection.tuple']
+	| BuildInput<RustMap, 'type.expression.function'>
+	| TailInput<RustMap, 'type.expression.function', 'function'>
+	| RustMap['nodes']['type.expression.function']
+	| BuildInput<RustMap, 'type.expression.instantiation'>
+	| TailInput<RustMap, 'type.expression.instantiation', 'instantiation'>
+	| RustMap['nodes']['type.expression.instantiation']
+	| BuildInput<RustMap, 'type.expression.parenthesized'>
+	| TailInput<RustMap, 'type.expression.parenthesized', 'parenthesized'>
+	| RustMap['nodes']['type.expression.parenthesized']
+	| BuildInput<RustMap, 'type.expression.reference'>
+	| TailInput<RustMap, 'type.expression.reference', 'reference'>
+	| RustMap['nodes']['type.expression.reference']
+	| BuildInput<RustMap, 'type.expression.reference.raw'>
+	| TailInput<RustMap, 'type.expression.reference.raw', 'raw'>
+	| RustMap['nodes']['type.expression.reference.raw'];
 const declaration_variable$222_type = (value: declaration_variable$222_type$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -8637,7 +8696,7 @@ const declaration_variable$222_type = (value: declaration_variable$222_type$Item
 				value,
 				[
 					1, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 235, 238, 239, 240, 241, 243, 245, 249,
-					250, 251, 252, 253, 262, 338, 361, 384, 385, 390, 391, 489
+					250, 251, 252, 253, 262, 338, 361, 384, 385, 390, 391, 441, 442, 491
 				]
 			)
 		)
@@ -8653,37 +8712,41 @@ const declaration_variable$222_type = (value: declaration_variable$222_type$Item
 		case 'abstract':
 		case 'type.abstract':
 			return type_abstract$252(value);
-		case 'array':
-		case 'type.array':
-			return type_array$238(value);
 		case 'dynamic':
 		case 'type.dynamic':
 			return type_dynamic$253(value);
 		case 'bare':
 		case 'type.dynamic.bare':
 			return type_dynamic_bare$245(value);
-		case 'function':
-		case 'type.function':
-			return unbuilt('declaration.variable.type', value);
-		case 'generic':
-		case 'type.generic':
-			return type_generic$243(value);
 		case 'macro':
-		case 'type.macro':
-			return type_macro$489(value);
-		case 'parenthesized':
-		case 'type.parenthesized':
-			return type_parenthesized$361(value);
-		case 'pointer':
-		case 'type.pointer':
-			if ((value.$modifiers ?? []).includes('writable') && value.type !== undefined) return type_pointer$391(value);
-			return type_pointer$390(value);
-		case 'reference':
-		case 'type.reference':
-			return type_reference$249(value);
+		case 'type.expression.call.macro':
+			return type_expression_call_macro$491(value);
+		case 'list':
+		case 'type.expression.collection.list':
+			return type_expression_collection_list$442(value);
+		case 'repeat':
+		case 'type.expression.collection.list.repeat':
+			return type_expression_collection_list_repeat$441(value);
 		case 'tuple':
-		case 'type.tuple':
-			return type_tuple$240(value);
+		case 'type.expression.collection.tuple':
+			return type_expression_collection_tuple$240(value);
+		case 'function':
+		case 'type.expression.function':
+			return unbuilt('declaration.variable.type', value);
+		case 'instantiation':
+		case 'type.expression.instantiation':
+			return type_expression_instantiation$243(value);
+		case 'parenthesized':
+		case 'type.expression.parenthesized':
+			return type_expression_parenthesized$361(value);
+		case 'reference':
+		case 'type.expression.reference':
+			return type_expression_reference$249(value);
+		case 'raw':
+		case 'type.expression.reference.raw':
+			if ((value.$modifiers ?? []).includes('writable') && value.type !== undefined)
+				return type_expression_reference_raw$391(value);
+			return type_expression_reference_raw$390(value);
 		default:
 			return unbuilt('declaration.variable.type', value);
 	}
@@ -8977,7 +9040,7 @@ const declaration_variable$222_value = (value: declaration_variable$222_value$It
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
 					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
-					393, 394, 395, 442, 443
+					393, 394, 395, 444, 445
 				]
 			)
 		)
@@ -9092,10 +9155,10 @@ const declaration_variable$222_value = (value: declaration_variable$222_value$It
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$443(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$442(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -9611,7 +9674,7 @@ const element_attributed$367_value = (value: element_attributed$367_value$Item) 
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
 					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
-					393, 394, 395, 442, 443
+					393, 394, 395, 444, 445
 				]
 			)
 		)
@@ -9726,10 +9789,10 @@ const element_attributed$367_value = (value: element_attributed$367_value$Item) 
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$443(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$442(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -20011,6 +20074,7 @@ type element_predicate_lifetime$386_bounds$item$Item =
 	| 'u8'
 	| 'usize'
 	| Text<RustMap, 'identifier'>
+	| Text<RustMap, 'type.expression.unit'>
 	| Text<RustMap, 'type.primitive.boolean'>
 	| Text<RustMap, 'type.primitive.character'>
 	| Text<RustMap, 'type.primitive.floating.float32'>
@@ -20023,7 +20087,6 @@ type element_predicate_lifetime$386_bounds$item$Item =
 	| Text<RustMap, 'type.primitive.integral.size'>
 	| Text<RustMap, 'type.primitive.never'>
 	| Text<RustMap, 'type.primitive.string'>
-	| Text<RustMap, 'type.unit'>
 	| BuildInput<RustMap, 'clause.bounds.higher_ranked'>
 	| TailInput<RustMap, 'clause.bounds.higher_ranked', 'higher_ranked'>
 	| RustMap['nodes']['clause.bounds.higher_ranked']
@@ -20041,33 +20104,36 @@ type element_predicate_lifetime$386_bounds$item$Item =
 	| BuildInput<RustMap, 'type.abstract'>
 	| TailInput<RustMap, 'type.abstract', 'abstract'>
 	| RustMap['nodes']['type.abstract']
-	| BuildInput<RustMap, 'type.array'>
-	| TailInput<RustMap, 'type.array', 'array'>
-	| RustMap['nodes']['type.array']
 	| BuildInput<RustMap, 'type.dynamic'>
 	| TailInput<RustMap, 'type.dynamic', 'dynamic'>
 	| RustMap['nodes']['type.dynamic']
-	| BuildInput<RustMap, 'type.function'>
-	| TailInput<RustMap, 'type.function', 'function'>
-	| RustMap['nodes']['type.function']
-	| BuildInput<RustMap, 'type.generic'>
-	| TailInput<RustMap, 'type.generic', 'generic'>
-	| RustMap['nodes']['type.generic']
-	| BuildInput<RustMap, 'type.macro'>
-	| TailInput<RustMap, 'type.macro', 'macro'>
-	| RustMap['nodes']['type.macro']
-	| BuildInput<RustMap, 'type.parenthesized'>
-	| TailInput<RustMap, 'type.parenthesized', 'parenthesized'>
-	| RustMap['nodes']['type.parenthesized']
-	| BuildInput<RustMap, 'type.pointer'>
-	| TailInput<RustMap, 'type.pointer', 'pointer'>
-	| RustMap['nodes']['type.pointer']
-	| BuildInput<RustMap, 'type.reference'>
-	| TailInput<RustMap, 'type.reference', 'reference'>
-	| RustMap['nodes']['type.reference']
-	| BuildInput<RustMap, 'type.tuple'>
-	| TailInput<RustMap, 'type.tuple', 'tuple'>
-	| RustMap['nodes']['type.tuple'];
+	| BuildInput<RustMap, 'type.expression.call.macro'>
+	| TailInput<RustMap, 'type.expression.call.macro', 'macro'>
+	| RustMap['nodes']['type.expression.call.macro']
+	| BuildInput<RustMap, 'type.expression.collection.list'>
+	| TailInput<RustMap, 'type.expression.collection.list', 'list'>
+	| RustMap['nodes']['type.expression.collection.list']
+	| BuildInput<RustMap, 'type.expression.collection.list.repeat'>
+	| TailInput<RustMap, 'type.expression.collection.list.repeat', 'repeat'>
+	| RustMap['nodes']['type.expression.collection.list.repeat']
+	| BuildInput<RustMap, 'type.expression.collection.tuple'>
+	| TailInput<RustMap, 'type.expression.collection.tuple', 'tuple'>
+	| RustMap['nodes']['type.expression.collection.tuple']
+	| BuildInput<RustMap, 'type.expression.function'>
+	| TailInput<RustMap, 'type.expression.function', 'function'>
+	| RustMap['nodes']['type.expression.function']
+	| BuildInput<RustMap, 'type.expression.instantiation'>
+	| TailInput<RustMap, 'type.expression.instantiation', 'instantiation'>
+	| RustMap['nodes']['type.expression.instantiation']
+	| BuildInput<RustMap, 'type.expression.parenthesized'>
+	| TailInput<RustMap, 'type.expression.parenthesized', 'parenthesized'>
+	| RustMap['nodes']['type.expression.parenthesized']
+	| BuildInput<RustMap, 'type.expression.reference'>
+	| TailInput<RustMap, 'type.expression.reference', 'reference'>
+	| RustMap['nodes']['type.expression.reference']
+	| BuildInput<RustMap, 'type.expression.reference.raw'>
+	| TailInput<RustMap, 'type.expression.reference.raw', 'raw'>
+	| RustMap['nodes']['type.expression.reference.raw'];
 const element_predicate_lifetime$386_bounds$item = (value: element_predicate_lifetime$386_bounds$item$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -20123,7 +20189,7 @@ const element_predicate_lifetime$386_bounds$item = (value: element_predicate_lif
 				value,
 				[
 					1, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 216, 217, 237, 238, 240, 241, 243, 249,
-					250, 251, 252, 253, 262, 338, 361, 384, 390, 391, 489
+					250, 251, 252, 253, 262, 338, 361, 384, 390, 391, 441, 442, 491
 				]
 			)
 		)
@@ -20148,34 +20214,38 @@ const element_predicate_lifetime$386_bounds$item = (value: element_predicate_lif
 		case 'abstract':
 		case 'type.abstract':
 			return type_abstract$252(value);
-		case 'array':
-		case 'type.array':
-			return type_array$238(value);
 		case 'dynamic':
 		case 'type.dynamic':
 			return type_dynamic$253(value);
-		case 'function':
-		case 'type.function':
-			return unbuilt('element.predicate.lifetime.bounds', value);
-		case 'generic':
-		case 'type.generic':
-			return type_generic$243(value);
 		case 'macro':
-		case 'type.macro':
-			return type_macro$489(value);
-		case 'parenthesized':
-		case 'type.parenthesized':
-			return type_parenthesized$361(value);
-		case 'pointer':
-		case 'type.pointer':
-			if ((value.$modifiers ?? []).includes('writable') && value.type !== undefined) return type_pointer$391(value);
-			return type_pointer$390(value);
-		case 'reference':
-		case 'type.reference':
-			return type_reference$249(value);
+		case 'type.expression.call.macro':
+			return type_expression_call_macro$491(value);
+		case 'list':
+		case 'type.expression.collection.list':
+			return type_expression_collection_list$442(value);
+		case 'repeat':
+		case 'type.expression.collection.list.repeat':
+			return type_expression_collection_list_repeat$441(value);
 		case 'tuple':
-		case 'type.tuple':
-			return type_tuple$240(value);
+		case 'type.expression.collection.tuple':
+			return type_expression_collection_tuple$240(value);
+		case 'function':
+		case 'type.expression.function':
+			return unbuilt('element.predicate.lifetime.bounds', value);
+		case 'instantiation':
+		case 'type.expression.instantiation':
+			return type_expression_instantiation$243(value);
+		case 'parenthesized':
+		case 'type.expression.parenthesized':
+			return type_expression_parenthesized$361(value);
+		case 'reference':
+		case 'type.expression.reference':
+			return type_expression_reference$249(value);
+		case 'raw':
+		case 'type.expression.reference.raw':
+			if ((value.$modifiers ?? []).includes('writable') && value.type !== undefined)
+				return type_expression_reference_raw$391(value);
+			return type_expression_reference_raw$390(value);
 		default:
 			return unbuilt('element.predicate.lifetime.bounds', value);
 	}
@@ -20469,7 +20539,7 @@ const element_struct_base$283_value = (value: element_struct_base$283_value$Item
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
 					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
-					393, 394, 395, 442, 443
+					393, 394, 395, 444, 445
 				]
 			)
 		)
@@ -20584,10 +20654,10 @@ const element_struct_base$283_value = (value: element_struct_base$283_value$Item
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$443(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$442(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -21216,7 +21286,7 @@ const element_struct_field$282_value = (value: element_struct_field$282_value$It
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
 					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
-					393, 394, 395, 442, 443
+					393, 394, 395, 444, 445
 				]
 			)
 		)
@@ -21331,10 +21401,10 @@ const element_struct_field$282_value = (value: element_struct_field$282_value$It
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$443(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$442(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -21591,6 +21661,7 @@ type element_type_binding$248_type$Item =
 	| 'u8'
 	| 'usize'
 	| Text<RustMap, 'identifier'>
+	| Text<RustMap, 'type.expression.unit'>
 	| Text<RustMap, 'type.primitive.boolean'>
 	| Text<RustMap, 'type.primitive.character'>
 	| Text<RustMap, 'type.primitive.floating.float32'>
@@ -21603,7 +21674,6 @@ type element_type_binding$248_type$Item =
 	| Text<RustMap, 'type.primitive.integral.size'>
 	| Text<RustMap, 'type.primitive.never'>
 	| Text<RustMap, 'type.primitive.string'>
-	| Text<RustMap, 'type.unit'>
 	| BuildInput<RustMap, 'identifier'>
 	| RustMap['nodes']['identifier']
 	| BuildInput<RustMap, 'identifier.qualified'>
@@ -21612,36 +21682,39 @@ type element_type_binding$248_type$Item =
 	| BuildInput<RustMap, 'type.abstract'>
 	| TailInput<RustMap, 'type.abstract', 'abstract'>
 	| RustMap['nodes']['type.abstract']
-	| BuildInput<RustMap, 'type.array'>
-	| TailInput<RustMap, 'type.array', 'array'>
-	| RustMap['nodes']['type.array']
 	| BuildInput<RustMap, 'type.dynamic'>
 	| TailInput<RustMap, 'type.dynamic', 'dynamic'>
 	| RustMap['nodes']['type.dynamic']
 	| BuildInput<RustMap, 'type.dynamic.bare'>
 	| TailInput<RustMap, 'type.dynamic.bare', 'bare'>
 	| RustMap['nodes']['type.dynamic.bare']
-	| BuildInput<RustMap, 'type.function'>
-	| TailInput<RustMap, 'type.function', 'function'>
-	| RustMap['nodes']['type.function']
-	| BuildInput<RustMap, 'type.generic'>
-	| TailInput<RustMap, 'type.generic', 'generic'>
-	| RustMap['nodes']['type.generic']
-	| BuildInput<RustMap, 'type.macro'>
-	| TailInput<RustMap, 'type.macro', 'macro'>
-	| RustMap['nodes']['type.macro']
-	| BuildInput<RustMap, 'type.parenthesized'>
-	| TailInput<RustMap, 'type.parenthesized', 'parenthesized'>
-	| RustMap['nodes']['type.parenthesized']
-	| BuildInput<RustMap, 'type.pointer'>
-	| TailInput<RustMap, 'type.pointer', 'pointer'>
-	| RustMap['nodes']['type.pointer']
-	| BuildInput<RustMap, 'type.reference'>
-	| TailInput<RustMap, 'type.reference', 'reference'>
-	| RustMap['nodes']['type.reference']
-	| BuildInput<RustMap, 'type.tuple'>
-	| TailInput<RustMap, 'type.tuple', 'tuple'>
-	| RustMap['nodes']['type.tuple'];
+	| BuildInput<RustMap, 'type.expression.call.macro'>
+	| TailInput<RustMap, 'type.expression.call.macro', 'macro'>
+	| RustMap['nodes']['type.expression.call.macro']
+	| BuildInput<RustMap, 'type.expression.collection.list'>
+	| TailInput<RustMap, 'type.expression.collection.list', 'list'>
+	| RustMap['nodes']['type.expression.collection.list']
+	| BuildInput<RustMap, 'type.expression.collection.list.repeat'>
+	| TailInput<RustMap, 'type.expression.collection.list.repeat', 'repeat'>
+	| RustMap['nodes']['type.expression.collection.list.repeat']
+	| BuildInput<RustMap, 'type.expression.collection.tuple'>
+	| TailInput<RustMap, 'type.expression.collection.tuple', 'tuple'>
+	| RustMap['nodes']['type.expression.collection.tuple']
+	| BuildInput<RustMap, 'type.expression.function'>
+	| TailInput<RustMap, 'type.expression.function', 'function'>
+	| RustMap['nodes']['type.expression.function']
+	| BuildInput<RustMap, 'type.expression.instantiation'>
+	| TailInput<RustMap, 'type.expression.instantiation', 'instantiation'>
+	| RustMap['nodes']['type.expression.instantiation']
+	| BuildInput<RustMap, 'type.expression.parenthesized'>
+	| TailInput<RustMap, 'type.expression.parenthesized', 'parenthesized'>
+	| RustMap['nodes']['type.expression.parenthesized']
+	| BuildInput<RustMap, 'type.expression.reference'>
+	| TailInput<RustMap, 'type.expression.reference', 'reference'>
+	| RustMap['nodes']['type.expression.reference']
+	| BuildInput<RustMap, 'type.expression.reference.raw'>
+	| TailInput<RustMap, 'type.expression.reference.raw', 'raw'>
+	| RustMap['nodes']['type.expression.reference.raw'];
 const element_type_binding$248_type = (value: element_type_binding$248_type$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -21697,7 +21770,7 @@ const element_type_binding$248_type = (value: element_type_binding$248_type$Item
 				value,
 				[
 					1, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 235, 238, 239, 240, 241, 243, 245, 249,
-					250, 251, 252, 253, 262, 338, 361, 384, 385, 390, 391, 489
+					250, 251, 252, 253, 262, 338, 361, 384, 385, 390, 391, 441, 442, 491
 				]
 			)
 		)
@@ -21713,37 +21786,41 @@ const element_type_binding$248_type = (value: element_type_binding$248_type$Item
 		case 'abstract':
 		case 'type.abstract':
 			return type_abstract$252(value);
-		case 'array':
-		case 'type.array':
-			return type_array$238(value);
 		case 'dynamic':
 		case 'type.dynamic':
 			return type_dynamic$253(value);
 		case 'bare':
 		case 'type.dynamic.bare':
 			return type_dynamic_bare$245(value);
-		case 'function':
-		case 'type.function':
-			return unbuilt('element.type_binding.type', value);
-		case 'generic':
-		case 'type.generic':
-			return type_generic$243(value);
 		case 'macro':
-		case 'type.macro':
-			return type_macro$489(value);
-		case 'parenthesized':
-		case 'type.parenthesized':
-			return type_parenthesized$361(value);
-		case 'pointer':
-		case 'type.pointer':
-			if ((value.$modifiers ?? []).includes('writable') && value.type !== undefined) return type_pointer$391(value);
-			return type_pointer$390(value);
-		case 'reference':
-		case 'type.reference':
-			return type_reference$249(value);
+		case 'type.expression.call.macro':
+			return type_expression_call_macro$491(value);
+		case 'list':
+		case 'type.expression.collection.list':
+			return type_expression_collection_list$442(value);
+		case 'repeat':
+		case 'type.expression.collection.list.repeat':
+			return type_expression_collection_list_repeat$441(value);
 		case 'tuple':
-		case 'type.tuple':
-			return type_tuple$240(value);
+		case 'type.expression.collection.tuple':
+			return type_expression_collection_tuple$240(value);
+		case 'function':
+		case 'type.expression.function':
+			return unbuilt('element.type_binding.type', value);
+		case 'instantiation':
+		case 'type.expression.instantiation':
+			return type_expression_instantiation$243(value);
+		case 'parenthesized':
+		case 'type.expression.parenthesized':
+			return type_expression_parenthesized$361(value);
+		case 'reference':
+		case 'type.expression.reference':
+			return type_expression_reference$249(value);
+		case 'raw':
+		case 'type.expression.reference.raw':
+			if ((value.$modifiers ?? []).includes('writable') && value.type !== undefined)
+				return type_expression_reference_raw$391(value);
+			return type_expression_reference_raw$390(value);
 		default:
 			return unbuilt('element.type_binding.type', value);
 	}
@@ -22053,7 +22130,7 @@ const expression_assignment$268_left = (value: expression_assignment$268_left$It
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
 					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
-					393, 394, 395, 442, 443
+					393, 394, 395, 444, 445
 				]
 			)
 		)
@@ -22168,10 +22245,10 @@ const expression_assignment$268_left = (value: expression_assignment$268_left$It
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$443(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$442(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -22673,7 +22750,7 @@ const expression_assignment$268_right = (value: expression_assignment$268_right$
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
 					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
-					393, 394, 395, 442, 443
+					393, 394, 395, 444, 445
 				]
 			)
 		)
@@ -22788,10 +22865,10 @@ const expression_assignment$268_right = (value: expression_assignment$268_right$
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$443(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$442(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -23293,7 +23370,7 @@ const expression_assignment_compound_add$269_left = (value: expression_assignmen
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
 					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
-					393, 394, 395, 442, 443
+					393, 394, 395, 444, 445
 				]
 			)
 		)
@@ -23408,10 +23485,10 @@ const expression_assignment_compound_add$269_left = (value: expression_assignmen
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$443(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$442(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -23913,7 +23990,7 @@ const expression_assignment_compound_add$269_right = (value: expression_assignme
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
 					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
-					393, 394, 395, 442, 443
+					393, 394, 395, 444, 445
 				]
 			)
 		)
@@ -24028,10 +24105,10 @@ const expression_assignment_compound_add$269_right = (value: expression_assignme
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$443(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$442(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -24535,7 +24612,7 @@ const expression_assignment_compound_bitwise_and$269_left = (
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
 					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
-					393, 394, 395, 442, 443
+					393, 394, 395, 444, 445
 				]
 			)
 		)
@@ -24650,10 +24727,10 @@ const expression_assignment_compound_bitwise_and$269_left = (
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$443(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$442(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -25157,7 +25234,7 @@ const expression_assignment_compound_bitwise_and$269_right = (
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
 					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
-					393, 394, 395, 442, 443
+					393, 394, 395, 444, 445
 				]
 			)
 		)
@@ -25272,10 +25349,10 @@ const expression_assignment_compound_bitwise_and$269_right = (
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$443(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$442(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -25779,7 +25856,7 @@ const expression_assignment_compound_bitwise_or$269_left = (
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
 					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
-					393, 394, 395, 442, 443
+					393, 394, 395, 444, 445
 				]
 			)
 		)
@@ -25894,10 +25971,10 @@ const expression_assignment_compound_bitwise_or$269_left = (
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$443(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$442(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -26401,7 +26478,7 @@ const expression_assignment_compound_bitwise_or$269_right = (
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
 					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
-					393, 394, 395, 442, 443
+					393, 394, 395, 444, 445
 				]
 			)
 		)
@@ -26516,10 +26593,10 @@ const expression_assignment_compound_bitwise_or$269_right = (
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$443(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$442(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -27023,7 +27100,7 @@ const expression_assignment_compound_bitwise_xor$269_left = (
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
 					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
-					393, 394, 395, 442, 443
+					393, 394, 395, 444, 445
 				]
 			)
 		)
@@ -27138,10 +27215,10 @@ const expression_assignment_compound_bitwise_xor$269_left = (
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$443(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$442(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -27645,7 +27722,7 @@ const expression_assignment_compound_bitwise_xor$269_right = (
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
 					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
-					393, 394, 395, 442, 443
+					393, 394, 395, 444, 445
 				]
 			)
 		)
@@ -27760,10 +27837,10 @@ const expression_assignment_compound_bitwise_xor$269_right = (
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$443(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$442(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -28265,7 +28342,7 @@ const expression_assignment_compound_divide$269_left = (value: expression_assign
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
 					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
-					393, 394, 395, 442, 443
+					393, 394, 395, 444, 445
 				]
 			)
 		)
@@ -28380,10 +28457,10 @@ const expression_assignment_compound_divide$269_left = (value: expression_assign
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$443(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$442(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -28887,7 +28964,7 @@ const expression_assignment_compound_divide$269_right = (
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
 					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
-					393, 394, 395, 442, 443
+					393, 394, 395, 444, 445
 				]
 			)
 		)
@@ -29002,10 +29079,10 @@ const expression_assignment_compound_divide$269_right = (
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$443(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$442(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -29507,7 +29584,7 @@ const expression_assignment_compound_modulo$269_left = (value: expression_assign
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
 					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
-					393, 394, 395, 442, 443
+					393, 394, 395, 444, 445
 				]
 			)
 		)
@@ -29622,10 +29699,10 @@ const expression_assignment_compound_modulo$269_left = (value: expression_assign
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$443(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$442(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -30129,7 +30206,7 @@ const expression_assignment_compound_modulo$269_right = (
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
 					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
-					393, 394, 395, 442, 443
+					393, 394, 395, 444, 445
 				]
 			)
 		)
@@ -30244,10 +30321,10 @@ const expression_assignment_compound_modulo$269_right = (
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$443(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$442(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -30751,7 +30828,7 @@ const expression_assignment_compound_multiply$269_left = (
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
 					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
-					393, 394, 395, 442, 443
+					393, 394, 395, 444, 445
 				]
 			)
 		)
@@ -30866,10 +30943,10 @@ const expression_assignment_compound_multiply$269_left = (
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$443(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$442(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -31373,7 +31450,7 @@ const expression_assignment_compound_multiply$269_right = (
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
 					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
-					393, 394, 395, 442, 443
+					393, 394, 395, 444, 445
 				]
 			)
 		)
@@ -31488,10 +31565,10 @@ const expression_assignment_compound_multiply$269_right = (
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$443(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$442(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -31995,7 +32072,7 @@ const expression_assignment_compound_shift_left$269_left = (
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
 					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
-					393, 394, 395, 442, 443
+					393, 394, 395, 444, 445
 				]
 			)
 		)
@@ -32110,10 +32187,10 @@ const expression_assignment_compound_shift_left$269_left = (
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$443(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$442(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -32617,7 +32694,7 @@ const expression_assignment_compound_shift_left$269_right = (
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
 					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
-					393, 394, 395, 442, 443
+					393, 394, 395, 444, 445
 				]
 			)
 		)
@@ -32732,10 +32809,10 @@ const expression_assignment_compound_shift_left$269_right = (
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$443(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$442(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -33239,7 +33316,7 @@ const expression_assignment_compound_shift_right$269_left = (
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
 					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
-					393, 394, 395, 442, 443
+					393, 394, 395, 444, 445
 				]
 			)
 		)
@@ -33354,10 +33431,10 @@ const expression_assignment_compound_shift_right$269_left = (
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$443(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$442(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -33861,7 +33938,7 @@ const expression_assignment_compound_shift_right$269_right = (
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
 					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
-					393, 394, 395, 442, 443
+					393, 394, 395, 444, 445
 				]
 			)
 		)
@@ -33976,10 +34053,10 @@ const expression_assignment_compound_shift_right$269_right = (
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$443(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$442(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -34483,7 +34560,7 @@ const expression_assignment_compound_subtract$269_left = (
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
 					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
-					393, 394, 395, 442, 443
+					393, 394, 395, 444, 445
 				]
 			)
 		)
@@ -34598,10 +34675,10 @@ const expression_assignment_compound_subtract$269_left = (
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$443(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$442(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -35105,7 +35182,7 @@ const expression_assignment_compound_subtract$269_right = (
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
 					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
-					393, 394, 395, 442, 443
+					393, 394, 395, 444, 445
 				]
 			)
 		)
@@ -35220,10 +35297,10 @@ const expression_assignment_compound_subtract$269_right = (
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$443(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$442(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -35725,7 +35802,7 @@ const expression_await$304_expression = (value: expression_await$304_expression$
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
 					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
-					393, 394, 395, 442, 443
+					393, 394, 395, 444, 445
 				]
 			)
 		)
@@ -35840,10 +35917,10 @@ const expression_await$304_expression = (value: expression_await$304_expression$
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$443(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$442(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -36345,7 +36422,7 @@ const expression_binary_arithmetic_add$267_left = (value: expression_binary_arit
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
 					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
-					393, 394, 395, 442, 443
+					393, 394, 395, 444, 445
 				]
 			)
 		)
@@ -36460,10 +36537,10 @@ const expression_binary_arithmetic_add$267_left = (value: expression_binary_arit
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$443(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$442(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -36965,7 +37042,7 @@ const expression_binary_arithmetic_add$267_right = (value: expression_binary_ari
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
 					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
-					393, 394, 395, 442, 443
+					393, 394, 395, 444, 445
 				]
 			)
 		)
@@ -37080,10 +37157,10 @@ const expression_binary_arithmetic_add$267_right = (value: expression_binary_ari
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$443(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$442(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -37585,7 +37662,7 @@ const expression_binary_arithmetic_divide$267_left = (value: expression_binary_a
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
 					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
-					393, 394, 395, 442, 443
+					393, 394, 395, 444, 445
 				]
 			)
 		)
@@ -37700,10 +37777,10 @@ const expression_binary_arithmetic_divide$267_left = (value: expression_binary_a
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$443(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$442(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -38205,7 +38282,7 @@ const expression_binary_arithmetic_divide$267_right = (value: expression_binary_
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
 					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
-					393, 394, 395, 442, 443
+					393, 394, 395, 444, 445
 				]
 			)
 		)
@@ -38320,10 +38397,10 @@ const expression_binary_arithmetic_divide$267_right = (value: expression_binary_
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$443(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$442(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -38825,7 +38902,7 @@ const expression_binary_arithmetic_modulo$267_left = (value: expression_binary_a
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
 					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
-					393, 394, 395, 442, 443
+					393, 394, 395, 444, 445
 				]
 			)
 		)
@@ -38940,10 +39017,10 @@ const expression_binary_arithmetic_modulo$267_left = (value: expression_binary_a
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$443(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$442(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -39445,7 +39522,7 @@ const expression_binary_arithmetic_modulo$267_right = (value: expression_binary_
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
 					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
-					393, 394, 395, 442, 443
+					393, 394, 395, 444, 445
 				]
 			)
 		)
@@ -39560,10 +39637,10 @@ const expression_binary_arithmetic_modulo$267_right = (value: expression_binary_
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$443(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$442(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -40065,7 +40142,7 @@ const expression_binary_arithmetic_multiply$267_left = (value: expression_binary
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
 					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
-					393, 394, 395, 442, 443
+					393, 394, 395, 444, 445
 				]
 			)
 		)
@@ -40180,10 +40257,10 @@ const expression_binary_arithmetic_multiply$267_left = (value: expression_binary
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$443(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$442(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -40687,7 +40764,7 @@ const expression_binary_arithmetic_multiply$267_right = (
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
 					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
-					393, 394, 395, 442, 443
+					393, 394, 395, 444, 445
 				]
 			)
 		)
@@ -40802,10 +40879,10 @@ const expression_binary_arithmetic_multiply$267_right = (
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$443(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$442(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -41307,7 +41384,7 @@ const expression_binary_arithmetic_subtract$267_left = (value: expression_binary
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
 					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
-					393, 394, 395, 442, 443
+					393, 394, 395, 444, 445
 				]
 			)
 		)
@@ -41422,10 +41499,10 @@ const expression_binary_arithmetic_subtract$267_left = (value: expression_binary
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$443(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$442(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -41929,7 +42006,7 @@ const expression_binary_arithmetic_subtract$267_right = (
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
 					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
-					393, 394, 395, 442, 443
+					393, 394, 395, 444, 445
 				]
 			)
 		)
@@ -42044,10 +42121,10 @@ const expression_binary_arithmetic_subtract$267_right = (
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$443(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$442(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -42549,7 +42626,7 @@ const expression_binary_bitwise_and$267_left = (value: expression_binary_bitwise
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
 					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
-					393, 394, 395, 442, 443
+					393, 394, 395, 444, 445
 				]
 			)
 		)
@@ -42664,10 +42741,10 @@ const expression_binary_bitwise_and$267_left = (value: expression_binary_bitwise
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$443(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$442(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -43169,7 +43246,7 @@ const expression_binary_bitwise_and$267_right = (value: expression_binary_bitwis
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
 					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
-					393, 394, 395, 442, 443
+					393, 394, 395, 444, 445
 				]
 			)
 		)
@@ -43284,10 +43361,10 @@ const expression_binary_bitwise_and$267_right = (value: expression_binary_bitwis
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$443(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$442(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -43789,7 +43866,7 @@ const expression_binary_bitwise_or$267_left = (value: expression_binary_bitwise_
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
 					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
-					393, 394, 395, 442, 443
+					393, 394, 395, 444, 445
 				]
 			)
 		)
@@ -43904,10 +43981,10 @@ const expression_binary_bitwise_or$267_left = (value: expression_binary_bitwise_
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$443(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$442(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -44409,7 +44486,7 @@ const expression_binary_bitwise_or$267_right = (value: expression_binary_bitwise
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
 					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
-					393, 394, 395, 442, 443
+					393, 394, 395, 444, 445
 				]
 			)
 		)
@@ -44524,10 +44601,10 @@ const expression_binary_bitwise_or$267_right = (value: expression_binary_bitwise
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$443(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$442(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -45029,7 +45106,7 @@ const expression_binary_bitwise_xor$267_left = (value: expression_binary_bitwise
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
 					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
-					393, 394, 395, 442, 443
+					393, 394, 395, 444, 445
 				]
 			)
 		)
@@ -45144,10 +45221,10 @@ const expression_binary_bitwise_xor$267_left = (value: expression_binary_bitwise
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$443(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$442(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -45649,7 +45726,7 @@ const expression_binary_bitwise_xor$267_right = (value: expression_binary_bitwis
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
 					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
-					393, 394, 395, 442, 443
+					393, 394, 395, 444, 445
 				]
 			)
 		)
@@ -45764,10 +45841,10 @@ const expression_binary_bitwise_xor$267_right = (value: expression_binary_bitwis
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$443(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$442(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -46269,7 +46346,7 @@ const expression_binary_comparison_equal$267_left = (value: expression_binary_co
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
 					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
-					393, 394, 395, 442, 443
+					393, 394, 395, 444, 445
 				]
 			)
 		)
@@ -46384,10 +46461,10 @@ const expression_binary_comparison_equal$267_left = (value: expression_binary_co
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$443(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$442(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -46889,7 +46966,7 @@ const expression_binary_comparison_equal$267_right = (value: expression_binary_c
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
 					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
-					393, 394, 395, 442, 443
+					393, 394, 395, 444, 445
 				]
 			)
 		)
@@ -47004,10 +47081,10 @@ const expression_binary_comparison_equal$267_right = (value: expression_binary_c
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$443(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$442(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -47509,7 +47586,7 @@ const expression_binary_comparison_greater$267_left = (value: expression_binary_
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
 					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
-					393, 394, 395, 442, 443
+					393, 394, 395, 444, 445
 				]
 			)
 		)
@@ -47624,10 +47701,10 @@ const expression_binary_comparison_greater$267_left = (value: expression_binary_
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$443(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$442(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -48129,7 +48206,7 @@ const expression_binary_comparison_greater$267_right = (value: expression_binary
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
 					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
-					393, 394, 395, 442, 443
+					393, 394, 395, 444, 445
 				]
 			)
 		)
@@ -48244,10 +48321,10 @@ const expression_binary_comparison_greater$267_right = (value: expression_binary
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$443(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$442(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -48751,7 +48828,7 @@ const expression_binary_comparison_greater_equal$267_left = (
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
 					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
-					393, 394, 395, 442, 443
+					393, 394, 395, 444, 445
 				]
 			)
 		)
@@ -48866,10 +48943,10 @@ const expression_binary_comparison_greater_equal$267_left = (
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$443(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$442(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -49373,7 +49450,7 @@ const expression_binary_comparison_greater_equal$267_right = (
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
 					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
-					393, 394, 395, 442, 443
+					393, 394, 395, 444, 445
 				]
 			)
 		)
@@ -49488,10 +49565,10 @@ const expression_binary_comparison_greater_equal$267_right = (
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$443(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$442(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -49993,7 +50070,7 @@ const expression_binary_comparison_less$267_left = (value: expression_binary_com
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
 					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
-					393, 394, 395, 442, 443
+					393, 394, 395, 444, 445
 				]
 			)
 		)
@@ -50108,10 +50185,10 @@ const expression_binary_comparison_less$267_left = (value: expression_binary_com
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$443(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$442(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -50613,7 +50690,7 @@ const expression_binary_comparison_less$267_right = (value: expression_binary_co
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
 					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
-					393, 394, 395, 442, 443
+					393, 394, 395, 444, 445
 				]
 			)
 		)
@@ -50728,10 +50805,10 @@ const expression_binary_comparison_less$267_right = (value: expression_binary_co
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$443(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$442(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -51235,7 +51312,7 @@ const expression_binary_comparison_less_equal$267_left = (
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
 					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
-					393, 394, 395, 442, 443
+					393, 394, 395, 444, 445
 				]
 			)
 		)
@@ -51350,10 +51427,10 @@ const expression_binary_comparison_less_equal$267_left = (
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$443(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$442(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -51857,7 +51934,7 @@ const expression_binary_comparison_less_equal$267_right = (
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
 					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
-					393, 394, 395, 442, 443
+					393, 394, 395, 444, 445
 				]
 			)
 		)
@@ -51972,10 +52049,10 @@ const expression_binary_comparison_less_equal$267_right = (
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$443(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$442(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -52479,7 +52556,7 @@ const expression_binary_comparison_not_equal$267_left = (
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
 					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
-					393, 394, 395, 442, 443
+					393, 394, 395, 444, 445
 				]
 			)
 		)
@@ -52594,10 +52671,10 @@ const expression_binary_comparison_not_equal$267_left = (
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$443(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$442(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -53101,7 +53178,7 @@ const expression_binary_comparison_not_equal$267_right = (
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
 					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
-					393, 394, 395, 442, 443
+					393, 394, 395, 444, 445
 				]
 			)
 		)
@@ -53216,10 +53293,10 @@ const expression_binary_comparison_not_equal$267_right = (
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$443(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$442(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -53721,7 +53798,7 @@ const expression_binary_logical_and$267_left = (value: expression_binary_logical
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
 					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
-					393, 394, 395, 442, 443
+					393, 394, 395, 444, 445
 				]
 			)
 		)
@@ -53836,10 +53913,10 @@ const expression_binary_logical_and$267_left = (value: expression_binary_logical
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$443(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$442(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -54341,7 +54418,7 @@ const expression_binary_logical_and$267_right = (value: expression_binary_logica
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
 					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
-					393, 394, 395, 442, 443
+					393, 394, 395, 444, 445
 				]
 			)
 		)
@@ -54456,10 +54533,10 @@ const expression_binary_logical_and$267_right = (value: expression_binary_logica
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$443(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$442(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -54961,7 +55038,7 @@ const expression_binary_logical_or$267_left = (value: expression_binary_logical_
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
 					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
-					393, 394, 395, 442, 443
+					393, 394, 395, 444, 445
 				]
 			)
 		)
@@ -55076,10 +55153,10 @@ const expression_binary_logical_or$267_left = (value: expression_binary_logical_
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$443(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$442(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -55581,7 +55658,7 @@ const expression_binary_logical_or$267_right = (value: expression_binary_logical
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
 					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
-					393, 394, 395, 442, 443
+					393, 394, 395, 444, 445
 				]
 			)
 		)
@@ -55696,10 +55773,10 @@ const expression_binary_logical_or$267_right = (value: expression_binary_logical
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$443(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$442(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -56201,7 +56278,7 @@ const expression_binary_shift_left$267_count = (value: expression_binary_shift_l
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
 					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
-					393, 394, 395, 442, 443
+					393, 394, 395, 444, 445
 				]
 			)
 		)
@@ -56316,10 +56393,10 @@ const expression_binary_shift_left$267_count = (value: expression_binary_shift_l
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$443(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$442(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -56821,7 +56898,7 @@ const expression_binary_shift_left$267_operand = (value: expression_binary_shift
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
 					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
-					393, 394, 395, 442, 443
+					393, 394, 395, 444, 445
 				]
 			)
 		)
@@ -56936,10 +57013,10 @@ const expression_binary_shift_left$267_operand = (value: expression_binary_shift
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$443(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$442(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -57441,7 +57518,7 @@ const expression_binary_shift_right$267_count = (value: expression_binary_shift_
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
 					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
-					393, 394, 395, 442, 443
+					393, 394, 395, 444, 445
 				]
 			)
 		)
@@ -57556,10 +57633,10 @@ const expression_binary_shift_right$267_count = (value: expression_binary_shift_
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$443(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$442(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -58061,7 +58138,7 @@ const expression_binary_shift_right$267_operand = (value: expression_binary_shif
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
 					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
-					393, 394, 395, 442, 443
+					393, 394, 395, 444, 445
 				]
 			)
 		)
@@ -58176,10 +58253,10 @@ const expression_binary_shift_right$267_operand = (value: expression_binary_shif
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$443(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$442(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -58746,7 +58823,7 @@ const expression_cast_conversion$270_expression = (value: expression_cast_conver
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
 					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
-					393, 394, 395, 442, 443
+					393, 394, 395, 444, 445
 				]
 			)
 		)
@@ -58861,10 +58938,10 @@ const expression_cast_conversion$270_expression = (value: expression_cast_conver
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$443(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$442(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -59098,6 +59175,7 @@ type expression_cast_conversion$270_type$Item =
 	| 'u8'
 	| 'usize'
 	| Text<RustMap, 'identifier'>
+	| Text<RustMap, 'type.expression.unit'>
 	| Text<RustMap, 'type.primitive.boolean'>
 	| Text<RustMap, 'type.primitive.character'>
 	| Text<RustMap, 'type.primitive.floating.float32'>
@@ -59110,7 +59188,6 @@ type expression_cast_conversion$270_type$Item =
 	| Text<RustMap, 'type.primitive.integral.size'>
 	| Text<RustMap, 'type.primitive.never'>
 	| Text<RustMap, 'type.primitive.string'>
-	| Text<RustMap, 'type.unit'>
 	| BuildInput<RustMap, 'identifier'>
 	| RustMap['nodes']['identifier']
 	| BuildInput<RustMap, 'identifier.qualified'>
@@ -59119,36 +59196,39 @@ type expression_cast_conversion$270_type$Item =
 	| BuildInput<RustMap, 'type.abstract'>
 	| TailInput<RustMap, 'type.abstract', 'abstract'>
 	| RustMap['nodes']['type.abstract']
-	| BuildInput<RustMap, 'type.array'>
-	| TailInput<RustMap, 'type.array', 'array'>
-	| RustMap['nodes']['type.array']
 	| BuildInput<RustMap, 'type.dynamic'>
 	| TailInput<RustMap, 'type.dynamic', 'dynamic'>
 	| RustMap['nodes']['type.dynamic']
 	| BuildInput<RustMap, 'type.dynamic.bare'>
 	| TailInput<RustMap, 'type.dynamic.bare', 'bare'>
 	| RustMap['nodes']['type.dynamic.bare']
-	| BuildInput<RustMap, 'type.function'>
-	| TailInput<RustMap, 'type.function', 'function'>
-	| RustMap['nodes']['type.function']
-	| BuildInput<RustMap, 'type.generic'>
-	| TailInput<RustMap, 'type.generic', 'generic'>
-	| RustMap['nodes']['type.generic']
-	| BuildInput<RustMap, 'type.macro'>
-	| TailInput<RustMap, 'type.macro', 'macro'>
-	| RustMap['nodes']['type.macro']
-	| BuildInput<RustMap, 'type.parenthesized'>
-	| TailInput<RustMap, 'type.parenthesized', 'parenthesized'>
-	| RustMap['nodes']['type.parenthesized']
-	| BuildInput<RustMap, 'type.pointer'>
-	| TailInput<RustMap, 'type.pointer', 'pointer'>
-	| RustMap['nodes']['type.pointer']
-	| BuildInput<RustMap, 'type.reference'>
-	| TailInput<RustMap, 'type.reference', 'reference'>
-	| RustMap['nodes']['type.reference']
-	| BuildInput<RustMap, 'type.tuple'>
-	| TailInput<RustMap, 'type.tuple', 'tuple'>
-	| RustMap['nodes']['type.tuple'];
+	| BuildInput<RustMap, 'type.expression.call.macro'>
+	| TailInput<RustMap, 'type.expression.call.macro', 'macro'>
+	| RustMap['nodes']['type.expression.call.macro']
+	| BuildInput<RustMap, 'type.expression.collection.list'>
+	| TailInput<RustMap, 'type.expression.collection.list', 'list'>
+	| RustMap['nodes']['type.expression.collection.list']
+	| BuildInput<RustMap, 'type.expression.collection.list.repeat'>
+	| TailInput<RustMap, 'type.expression.collection.list.repeat', 'repeat'>
+	| RustMap['nodes']['type.expression.collection.list.repeat']
+	| BuildInput<RustMap, 'type.expression.collection.tuple'>
+	| TailInput<RustMap, 'type.expression.collection.tuple', 'tuple'>
+	| RustMap['nodes']['type.expression.collection.tuple']
+	| BuildInput<RustMap, 'type.expression.function'>
+	| TailInput<RustMap, 'type.expression.function', 'function'>
+	| RustMap['nodes']['type.expression.function']
+	| BuildInput<RustMap, 'type.expression.instantiation'>
+	| TailInput<RustMap, 'type.expression.instantiation', 'instantiation'>
+	| RustMap['nodes']['type.expression.instantiation']
+	| BuildInput<RustMap, 'type.expression.parenthesized'>
+	| TailInput<RustMap, 'type.expression.parenthesized', 'parenthesized'>
+	| RustMap['nodes']['type.expression.parenthesized']
+	| BuildInput<RustMap, 'type.expression.reference'>
+	| TailInput<RustMap, 'type.expression.reference', 'reference'>
+	| RustMap['nodes']['type.expression.reference']
+	| BuildInput<RustMap, 'type.expression.reference.raw'>
+	| TailInput<RustMap, 'type.expression.reference.raw', 'raw'>
+	| RustMap['nodes']['type.expression.reference.raw'];
 const expression_cast_conversion$270_type = (value: expression_cast_conversion$270_type$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -59204,7 +59284,7 @@ const expression_cast_conversion$270_type = (value: expression_cast_conversion$2
 				value,
 				[
 					1, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 235, 238, 239, 240, 241, 243, 245, 249,
-					250, 251, 252, 253, 262, 338, 361, 384, 385, 390, 391, 489
+					250, 251, 252, 253, 262, 338, 361, 384, 385, 390, 391, 441, 442, 491
 				]
 			)
 		)
@@ -59220,42 +59300,46 @@ const expression_cast_conversion$270_type = (value: expression_cast_conversion$2
 		case 'abstract':
 		case 'type.abstract':
 			return type_abstract$252(value);
-		case 'array':
-		case 'type.array':
-			return type_array$238(value);
 		case 'dynamic':
 		case 'type.dynamic':
 			return type_dynamic$253(value);
 		case 'bare':
 		case 'type.dynamic.bare':
 			return type_dynamic_bare$245(value);
-		case 'function':
-		case 'type.function':
-			return unbuilt('expression.cast.conversion.type', value);
-		case 'generic':
-		case 'type.generic':
-			return type_generic$243(value);
 		case 'macro':
-		case 'type.macro':
-			return type_macro$489(value);
-		case 'parenthesized':
-		case 'type.parenthesized':
-			return type_parenthesized$361(value);
-		case 'pointer':
-		case 'type.pointer':
-			if ((value.$modifiers ?? []).includes('writable') && value.type !== undefined) return type_pointer$391(value);
-			return type_pointer$390(value);
-		case 'reference':
-		case 'type.reference':
-			return type_reference$249(value);
+		case 'type.expression.call.macro':
+			return type_expression_call_macro$491(value);
+		case 'list':
+		case 'type.expression.collection.list':
+			return type_expression_collection_list$442(value);
+		case 'repeat':
+		case 'type.expression.collection.list.repeat':
+			return type_expression_collection_list_repeat$441(value);
 		case 'tuple':
-		case 'type.tuple':
-			return type_tuple$240(value);
+		case 'type.expression.collection.tuple':
+			return type_expression_collection_tuple$240(value);
+		case 'function':
+		case 'type.expression.function':
+			return unbuilt('expression.cast.conversion.type', value);
+		case 'instantiation':
+		case 'type.expression.instantiation':
+			return type_expression_instantiation$243(value);
+		case 'parenthesized':
+		case 'type.expression.parenthesized':
+			return type_expression_parenthesized$361(value);
+		case 'reference':
+		case 'type.expression.reference':
+			return type_expression_reference$249(value);
+		case 'raw':
+		case 'type.expression.reference.raw':
+			if ((value.$modifiers ?? []).includes('writable') && value.type !== undefined)
+				return type_expression_reference_raw$391(value);
+			return type_expression_reference_raw$390(value);
 		default:
 			return unbuilt('expression.cast.conversion.type', value);
 	}
 };
-type expression_collection_list$443_elements$item$Item =
+type expression_collection_list$445_elements$item$Item =
 	| '()'
 	| 'false'
 	| 'self'
@@ -59517,7 +59601,7 @@ type expression_collection_list$443_elements$item$Item =
 	| BuildInput<RustMap, 'statement.return'>
 	| TailInput<RustMap, 'statement.return', 'return'>
 	| RustMap['nodes']['statement.return'];
-const expression_collection_list$443_elements$item = (value: expression_collection_list$443_elements$item$Item) => {
+const expression_collection_list$445_elements$item = (value: expression_collection_list$445_elements$item$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case '()':
@@ -59547,7 +59631,7 @@ const expression_collection_list$443_elements$item = (value: expression_collecti
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
 					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 367, 371, 373, 374, 375, 376, 377, 378,
-					392, 393, 394, 395, 442, 443
+					392, 393, 394, 395, 444, 445
 				]
 			)
 		)
@@ -59665,10 +59749,10 @@ const expression_collection_list$443_elements$item = (value: expression_collecti
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$443(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$442(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -59881,7 +59965,7 @@ const expression_collection_list$443_elements$item = (value: expression_collecti
 			return unbuilt('expression.collection.list.elements', value);
 	}
 };
-type expression_collection_list_repeat$442_element$Item =
+type expression_collection_list_repeat$444_element$Item =
 	| '()'
 	| 'false'
 	| 'self'
@@ -60140,7 +60224,7 @@ type expression_collection_list_repeat$442_element$Item =
 	| BuildInput<RustMap, 'statement.return'>
 	| TailInput<RustMap, 'statement.return', 'return'>
 	| RustMap['nodes']['statement.return'];
-const expression_collection_list_repeat$442_element = (value: expression_collection_list_repeat$442_element$Item) => {
+const expression_collection_list_repeat$444_element = (value: expression_collection_list_repeat$444_element$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case '()':
@@ -60170,7 +60254,7 @@ const expression_collection_list_repeat$442_element = (value: expression_collect
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
 					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
-					393, 394, 395, 442, 443
+					393, 394, 395, 444, 445
 				]
 			)
 		)
@@ -60285,10 +60369,10 @@ const expression_collection_list_repeat$442_element = (value: expression_collect
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$443(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$442(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -60501,7 +60585,7 @@ const expression_collection_list_repeat$442_element = (value: expression_collect
 			return unbuilt('expression.collection.list.repeat.element', value);
 	}
 };
-type expression_collection_list_repeat$442_length$Item =
+type expression_collection_list_repeat$444_length$Item =
 	| '()'
 	| 'false'
 	| 'self'
@@ -60760,7 +60844,7 @@ type expression_collection_list_repeat$442_length$Item =
 	| BuildInput<RustMap, 'statement.return'>
 	| TailInput<RustMap, 'statement.return', 'return'>
 	| RustMap['nodes']['statement.return'];
-const expression_collection_list_repeat$442_length = (value: expression_collection_list_repeat$442_length$Item) => {
+const expression_collection_list_repeat$444_length = (value: expression_collection_list_repeat$444_length$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case '()':
@@ -60790,7 +60874,7 @@ const expression_collection_list_repeat$442_length = (value: expression_collecti
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
 					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
-					393, 394, 395, 442, 443
+					393, 394, 395, 444, 445
 				]
 			)
 		)
@@ -60905,10 +60989,10 @@ const expression_collection_list_repeat$442_length = (value: expression_collecti
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$443(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$442(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -61158,9 +61242,9 @@ type expression_collection_struct$279_type$Item =
 	| BuildInput<RustMap, 'identifier.qualified'>
 	| TailInput<RustMap, 'identifier.qualified', 'qualified'>
 	| RustMap['narrowings']['expression.collection.struct']['type']['identifier.qualified']
-	| BuildInput<RustMap, 'type.generic.turbofish'>
-	| TailInput<RustMap, 'type.generic.turbofish', 'turbofish'>
-	| RustMap['nodes']['type.generic.turbofish'];
+	| BuildInput<RustMap, 'type.expression.instantiation.turbofish'>
+	| TailInput<RustMap, 'type.expression.instantiation.turbofish', 'turbofish'>
+	| RustMap['nodes']['type.expression.instantiation.turbofish'];
 const expression_collection_struct$279_type = (value: expression_collection_struct$279_type$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
@@ -61180,8 +61264,8 @@ const expression_collection_struct$279_type = (value: expression_collection_stru
 		case 'identifier.qualified':
 			return identifier_qualified$261(value);
 		case 'turbofish':
-		case 'type.generic.turbofish':
-			return type_generic_turbofish$244(value);
+		case 'type.expression.instantiation.turbofish':
+			return type_expression_instantiation_turbofish$244(value);
 		default:
 			return unbuilt('expression.collection.struct.type', value);
 	}
@@ -61478,7 +61562,7 @@ const expression_collection_tuple$277_elements$item = (value: expression_collect
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
 					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 367, 371, 373, 374, 375, 376, 377, 378,
-					392, 393, 394, 395, 442, 443
+					392, 393, 394, 395, 444, 445
 				]
 			)
 		)
@@ -61596,10 +61680,10 @@ const expression_collection_tuple$277_elements$item = (value: expression_collect
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$443(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$442(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -61883,7 +61967,7 @@ const expression_lambda$373_parameters = (value: expression_lambda$373_parameter
 		return unnumbered('expression.lambda.parameters', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [232, 484])) return b.closureParameters(value);
+		if (seated(value, [232, 486])) return b.closureParameters(value);
 		return unseated('expression.lambda.parameters', value);
 	}
 	switch (value.$path) {
@@ -61918,7 +62002,7 @@ const expression_lambda$373_parameters$item = (value: expression_lambda$373_para
 		return unnumbered('expression.lambda.parameters', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [232, 484])) return value;
+		if (seated(value, [232, 486])) return value;
 		return unseated('expression.lambda.parameters', value);
 	}
 	switch (value.$path) {
@@ -61957,6 +62041,7 @@ type expression_lambda$373_returnType$Item =
 	| 'u8'
 	| 'usize'
 	| Text<RustMap, 'identifier'>
+	| Text<RustMap, 'type.expression.unit'>
 	| Text<RustMap, 'type.primitive.boolean'>
 	| Text<RustMap, 'type.primitive.character'>
 	| Text<RustMap, 'type.primitive.floating.float32'>
@@ -61969,7 +62054,6 @@ type expression_lambda$373_returnType$Item =
 	| Text<RustMap, 'type.primitive.integral.size'>
 	| Text<RustMap, 'type.primitive.never'>
 	| Text<RustMap, 'type.primitive.string'>
-	| Text<RustMap, 'type.unit'>
 	| BuildInput<RustMap, 'identifier'>
 	| RustMap['nodes']['identifier']
 	| BuildInput<RustMap, 'identifier.qualified'>
@@ -61978,36 +62062,39 @@ type expression_lambda$373_returnType$Item =
 	| BuildInput<RustMap, 'type.abstract'>
 	| TailInput<RustMap, 'type.abstract', 'abstract'>
 	| RustMap['nodes']['type.abstract']
-	| BuildInput<RustMap, 'type.array'>
-	| TailInput<RustMap, 'type.array', 'array'>
-	| RustMap['nodes']['type.array']
 	| BuildInput<RustMap, 'type.dynamic'>
 	| TailInput<RustMap, 'type.dynamic', 'dynamic'>
 	| RustMap['nodes']['type.dynamic']
 	| BuildInput<RustMap, 'type.dynamic.bare'>
 	| TailInput<RustMap, 'type.dynamic.bare', 'bare'>
 	| RustMap['nodes']['type.dynamic.bare']
-	| BuildInput<RustMap, 'type.function'>
-	| TailInput<RustMap, 'type.function', 'function'>
-	| RustMap['nodes']['type.function']
-	| BuildInput<RustMap, 'type.generic'>
-	| TailInput<RustMap, 'type.generic', 'generic'>
-	| RustMap['nodes']['type.generic']
-	| BuildInput<RustMap, 'type.macro'>
-	| TailInput<RustMap, 'type.macro', 'macro'>
-	| RustMap['nodes']['type.macro']
-	| BuildInput<RustMap, 'type.parenthesized'>
-	| TailInput<RustMap, 'type.parenthesized', 'parenthesized'>
-	| RustMap['nodes']['type.parenthesized']
-	| BuildInput<RustMap, 'type.pointer'>
-	| TailInput<RustMap, 'type.pointer', 'pointer'>
-	| RustMap['nodes']['type.pointer']
-	| BuildInput<RustMap, 'type.reference'>
-	| TailInput<RustMap, 'type.reference', 'reference'>
-	| RustMap['nodes']['type.reference']
-	| BuildInput<RustMap, 'type.tuple'>
-	| TailInput<RustMap, 'type.tuple', 'tuple'>
-	| RustMap['nodes']['type.tuple'];
+	| BuildInput<RustMap, 'type.expression.call.macro'>
+	| TailInput<RustMap, 'type.expression.call.macro', 'macro'>
+	| RustMap['nodes']['type.expression.call.macro']
+	| BuildInput<RustMap, 'type.expression.collection.list'>
+	| TailInput<RustMap, 'type.expression.collection.list', 'list'>
+	| RustMap['nodes']['type.expression.collection.list']
+	| BuildInput<RustMap, 'type.expression.collection.list.repeat'>
+	| TailInput<RustMap, 'type.expression.collection.list.repeat', 'repeat'>
+	| RustMap['nodes']['type.expression.collection.list.repeat']
+	| BuildInput<RustMap, 'type.expression.collection.tuple'>
+	| TailInput<RustMap, 'type.expression.collection.tuple', 'tuple'>
+	| RustMap['nodes']['type.expression.collection.tuple']
+	| BuildInput<RustMap, 'type.expression.function'>
+	| TailInput<RustMap, 'type.expression.function', 'function'>
+	| RustMap['nodes']['type.expression.function']
+	| BuildInput<RustMap, 'type.expression.instantiation'>
+	| TailInput<RustMap, 'type.expression.instantiation', 'instantiation'>
+	| RustMap['nodes']['type.expression.instantiation']
+	| BuildInput<RustMap, 'type.expression.parenthesized'>
+	| TailInput<RustMap, 'type.expression.parenthesized', 'parenthesized'>
+	| RustMap['nodes']['type.expression.parenthesized']
+	| BuildInput<RustMap, 'type.expression.reference'>
+	| TailInput<RustMap, 'type.expression.reference', 'reference'>
+	| RustMap['nodes']['type.expression.reference']
+	| BuildInput<RustMap, 'type.expression.reference.raw'>
+	| TailInput<RustMap, 'type.expression.reference.raw', 'raw'>
+	| RustMap['nodes']['type.expression.reference.raw'];
 const expression_lambda$373_returnType = (value: expression_lambda$373_returnType$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -62063,7 +62150,7 @@ const expression_lambda$373_returnType = (value: expression_lambda$373_returnTyp
 				value,
 				[
 					1, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 235, 238, 239, 240, 241, 243, 245, 249,
-					250, 251, 252, 253, 262, 338, 361, 384, 385, 390, 391, 489
+					250, 251, 252, 253, 262, 338, 361, 384, 385, 390, 391, 441, 442, 491
 				]
 			)
 		)
@@ -62079,37 +62166,41 @@ const expression_lambda$373_returnType = (value: expression_lambda$373_returnTyp
 		case 'abstract':
 		case 'type.abstract':
 			return type_abstract$252(value);
-		case 'array':
-		case 'type.array':
-			return type_array$238(value);
 		case 'dynamic':
 		case 'type.dynamic':
 			return type_dynamic$253(value);
 		case 'bare':
 		case 'type.dynamic.bare':
 			return type_dynamic_bare$245(value);
-		case 'function':
-		case 'type.function':
-			return unbuilt('expression.lambda.returnType', value);
-		case 'generic':
-		case 'type.generic':
-			return type_generic$243(value);
 		case 'macro':
-		case 'type.macro':
-			return type_macro$489(value);
-		case 'parenthesized':
-		case 'type.parenthesized':
-			return type_parenthesized$361(value);
-		case 'pointer':
-		case 'type.pointer':
-			if ((value.$modifiers ?? []).includes('writable') && value.type !== undefined) return type_pointer$391(value);
-			return type_pointer$390(value);
-		case 'reference':
-		case 'type.reference':
-			return type_reference$249(value);
+		case 'type.expression.call.macro':
+			return type_expression_call_macro$491(value);
+		case 'list':
+		case 'type.expression.collection.list':
+			return type_expression_collection_list$442(value);
+		case 'repeat':
+		case 'type.expression.collection.list.repeat':
+			return type_expression_collection_list_repeat$441(value);
 		case 'tuple':
-		case 'type.tuple':
-			return type_tuple$240(value);
+		case 'type.expression.collection.tuple':
+			return type_expression_collection_tuple$240(value);
+		case 'function':
+		case 'type.expression.function':
+			return unbuilt('expression.lambda.returnType', value);
+		case 'instantiation':
+		case 'type.expression.instantiation':
+			return type_expression_instantiation$243(value);
+		case 'parenthesized':
+		case 'type.expression.parenthesized':
+			return type_expression_parenthesized$361(value);
+		case 'reference':
+		case 'type.expression.reference':
+			return type_expression_reference$249(value);
+		case 'raw':
+		case 'type.expression.reference.raw':
+			if ((value.$modifiers ?? []).includes('writable') && value.type !== undefined)
+				return type_expression_reference_raw$391(value);
+			return type_expression_reference_raw$390(value);
 		default:
 			return unbuilt('expression.lambda.returnType', value);
 	}
@@ -62696,7 +62787,7 @@ const expression_lambda$373_statements = (value: expression_lambda$373_statement
 				[
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 260, 263, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 298, 301, 302, 303, 304, 305, 325, 328, 329, 330,
-					331, 333, 371, 373, 374, 375, 376, 377, 378, 392, 393, 394, 395, 442, 443
+					331, 333, 371, 373, 374, 375, 376, 377, 378, 392, 393, 394, 395, 444, 445
 				]
 			)
 		)
@@ -63079,10 +63170,10 @@ const expression_lambda$373_statements = (value: expression_lambda$373_statement
 			return b.expressionStatement.withSemi(expression_cast_conversion$270(value));
 		case 'list':
 		case 'expression.collection.list':
-			return b.expressionStatement.withSemi(expression_collection_list$443(value));
+			return b.expressionStatement.withSemi(expression_collection_list$445(value));
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return b.expressionStatement.withSemi(expression_collection_list_repeat$442(value));
+			return b.expressionStatement.withSemi(expression_collection_list_repeat$444(value));
 		case 'collection.struct':
 		case 'expression.collection.struct':
 			return b.expressionStatement.withSemi(expression_collection_struct$279(value));
@@ -63605,7 +63696,7 @@ const expression_lambda$373_trailingExpression = (value: expression_lambda$373_t
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
 					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
-					393, 394, 395, 442, 443
+					393, 394, 395, 444, 445
 				]
 			)
 		)
@@ -63720,10 +63811,10 @@ const expression_lambda$373_trailingExpression = (value: expression_lambda$373_t
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$443(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$442(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -64224,7 +64315,7 @@ const expression_lambda$374_body = (value: expression_lambda$374_body$Item) => {
 				[
 					1, 119, 120, 129, 136, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 256, 260, 264, 265, 267,
 					268, 269, 270, 271, 272, 273, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 301, 302, 303, 304, 305, 306,
-					307, 308, 309, 329, 330, 373, 374, 375, 376, 377, 378, 392, 393, 394, 395, 442, 443
+					307, 308, 309, 329, 330, 373, 374, 375, 376, 377, 378, 392, 393, 394, 395, 444, 445
 				]
 			)
 		)
@@ -64339,10 +64430,10 @@ const expression_lambda$374_body = (value: expression_lambda$374_body$Item) => {
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$443(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$442(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -64570,7 +64661,7 @@ const expression_lambda$374_parameters = (value: expression_lambda$374_parameter
 		return unnumbered('expression.lambda.parameters', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [232, 484])) return b.closureParameters(value);
+		if (seated(value, [232, 486])) return b.closureParameters(value);
 		return unseated('expression.lambda.parameters', value);
 	}
 	switch (value.$path) {
@@ -64605,7 +64696,7 @@ const expression_lambda$374_parameters$item = (value: expression_lambda$374_para
 		return unnumbered('expression.lambda.parameters', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [232, 484])) return value;
+		if (seated(value, [232, 486])) return value;
 		return unseated('expression.lambda.parameters', value);
 	}
 	switch (value.$path) {
@@ -65205,7 +65296,7 @@ const expression_lambda$374_statements = (value: expression_lambda$374_statement
 				[
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 260, 263, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 298, 301, 302, 303, 304, 305, 325, 328, 329, 330,
-					331, 333, 371, 373, 374, 375, 376, 377, 378, 392, 393, 394, 395, 442, 443
+					331, 333, 371, 373, 374, 375, 376, 377, 378, 392, 393, 394, 395, 444, 445
 				]
 			)
 		)
@@ -65588,10 +65679,10 @@ const expression_lambda$374_statements = (value: expression_lambda$374_statement
 			return b.expressionStatement.withSemi(expression_cast_conversion$270(value));
 		case 'list':
 		case 'expression.collection.list':
-			return b.expressionStatement.withSemi(expression_collection_list$443(value));
+			return b.expressionStatement.withSemi(expression_collection_list$445(value));
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return b.expressionStatement.withSemi(expression_collection_list_repeat$442(value));
+			return b.expressionStatement.withSemi(expression_collection_list_repeat$444(value));
 		case 'collection.struct':
 		case 'expression.collection.struct':
 			return b.expressionStatement.withSemi(expression_collection_struct$279(value));
@@ -66114,7 +66205,7 @@ const expression_lambda$374_trailingExpression = (value: expression_lambda$374_t
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
 					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
-					393, 394, 395, 442, 443
+					393, 394, 395, 444, 445
 				]
 			)
 		)
@@ -66229,10 +66320,10 @@ const expression_lambda$374_trailingExpression = (value: expression_lambda$374_t
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$443(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$442(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -66734,7 +66825,7 @@ const expression_member$305_object = (value: expression_member$305_object$Item) 
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
 					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
-					393, 394, 395, 442, 443
+					393, 394, 395, 444, 445
 				]
 			)
 		)
@@ -66849,10 +66940,10 @@ const expression_member$305_object = (value: expression_member$305_object$Item) 
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$443(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$442(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -67405,7 +67496,7 @@ const expression_parenthesized$276_expression = (value: expression_parenthesized
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
 					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
-					393, 394, 395, 442, 443
+					393, 394, 395, 444, 445
 				]
 			)
 		)
@@ -67520,10 +67611,10 @@ const expression_parenthesized$276_expression = (value: expression_parenthesized
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$443(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$442(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -68025,7 +68116,7 @@ const expression_propagate$265_argument = (value: expression_propagate$265_argum
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
 					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
-					393, 394, 395, 442, 443
+					393, 394, 395, 444, 445
 				]
 			)
 		)
@@ -68140,10 +68231,10 @@ const expression_propagate$265_argument = (value: expression_propagate$265_argum
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$443(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$442(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -68645,7 +68736,7 @@ const expression_range$393_start = (value: expression_range$393_start$Item) => {
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
 					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
-					393, 394, 395, 442, 443
+					393, 394, 395, 444, 445
 				]
 			)
 		)
@@ -68760,10 +68851,10 @@ const expression_range$393_start = (value: expression_range$393_start$Item) => {
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$443(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$442(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -69265,7 +69356,7 @@ const expression_range$394_end = (value: expression_range$394_end$Item) => {
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
 					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
-					393, 394, 395, 442, 443
+					393, 394, 395, 444, 445
 				]
 			)
 		)
@@ -69380,10 +69471,10 @@ const expression_range$394_end = (value: expression_range$394_end$Item) => {
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$443(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$442(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -69885,7 +69976,7 @@ const expression_range_exclusive$392_end = (value: expression_range_exclusive$39
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
 					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
-					393, 394, 395, 442, 443
+					393, 394, 395, 444, 445
 				]
 			)
 		)
@@ -70000,10 +70091,10 @@ const expression_range_exclusive$392_end = (value: expression_range_exclusive$39
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$443(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$442(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -70505,7 +70596,7 @@ const expression_range_exclusive$392_start = (value: expression_range_exclusive$
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
 					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
-					393, 394, 395, 442, 443
+					393, 394, 395, 444, 445
 				]
 			)
 		)
@@ -70620,10 +70711,10 @@ const expression_range_exclusive$392_start = (value: expression_range_exclusive$
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$443(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$442(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -71125,7 +71216,7 @@ const expression_range_exclusive$393_start = (value: expression_range_exclusive$
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
 					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
-					393, 394, 395, 442, 443
+					393, 394, 395, 444, 445
 				]
 			)
 		)
@@ -71240,10 +71331,10 @@ const expression_range_exclusive$393_start = (value: expression_range_exclusive$
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$443(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$442(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -71745,7 +71836,7 @@ const expression_range_exclusive$394_end = (value: expression_range_exclusive$39
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
 					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
-					393, 394, 395, 442, 443
+					393, 394, 395, 444, 445
 				]
 			)
 		)
@@ -71860,10 +71951,10 @@ const expression_range_exclusive$394_end = (value: expression_range_exclusive$39
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$443(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$442(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -72365,7 +72456,7 @@ const expression_range_inclusive$392_end = (value: expression_range_inclusive$39
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
 					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
-					393, 394, 395, 442, 443
+					393, 394, 395, 444, 445
 				]
 			)
 		)
@@ -72480,10 +72571,10 @@ const expression_range_inclusive$392_end = (value: expression_range_inclusive$39
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$443(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$442(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -72985,7 +73076,7 @@ const expression_range_inclusive$392_start = (value: expression_range_inclusive$
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
 					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
-					393, 394, 395, 442, 443
+					393, 394, 395, 444, 445
 				]
 			)
 		)
@@ -73100,10 +73191,10 @@ const expression_range_inclusive$392_start = (value: expression_range_inclusive$
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$443(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$442(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -73605,7 +73696,7 @@ const expression_range_inclusive_legacy$392_end = (value: expression_range_inclu
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
 					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
-					393, 394, 395, 442, 443
+					393, 394, 395, 444, 445
 				]
 			)
 		)
@@ -73720,10 +73811,10 @@ const expression_range_inclusive_legacy$392_end = (value: expression_range_inclu
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$443(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$442(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -74225,7 +74316,7 @@ const expression_range_inclusive_legacy$392_start = (value: expression_range_inc
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
 					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
-					393, 394, 395, 442, 443
+					393, 394, 395, 444, 445
 				]
 			)
 		)
@@ -74340,10 +74431,10 @@ const expression_range_inclusive_legacy$392_start = (value: expression_range_inc
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$443(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$442(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -74845,7 +74936,7 @@ const expression_reference$375_argument = (value: expression_reference$375_argum
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
 					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
-					393, 394, 395, 442, 443
+					393, 394, 395, 444, 445
 				]
 			)
 		)
@@ -74960,10 +75051,10 @@ const expression_reference$375_argument = (value: expression_reference$375_argum
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$443(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$442(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -75465,7 +75556,7 @@ const expression_reference$376_argument = (value: expression_reference$376_argum
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
 					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
-					393, 394, 395, 442, 443
+					393, 394, 395, 444, 445
 				]
 			)
 		)
@@ -75580,10 +75671,10 @@ const expression_reference$376_argument = (value: expression_reference$376_argum
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$443(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$442(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -76085,7 +76176,7 @@ const expression_reference$377_argument = (value: expression_reference$377_argum
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
 					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
-					393, 394, 395, 442, 443
+					393, 394, 395, 444, 445
 				]
 			)
 		)
@@ -76200,10 +76291,10 @@ const expression_reference$377_argument = (value: expression_reference$377_argum
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$443(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$442(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -76705,7 +76796,7 @@ const expression_reference$378_argument = (value: expression_reference$378_argum
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
 					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
-					393, 394, 395, 442, 443
+					393, 394, 395, 444, 445
 				]
 			)
 		)
@@ -76820,10 +76911,10 @@ const expression_reference$378_argument = (value: expression_reference$378_argum
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$443(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$442(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -77325,7 +77416,7 @@ const expression_subscript$303_index = (value: expression_subscript$303_index$It
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
 					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
-					393, 394, 395, 442, 443
+					393, 394, 395, 444, 445
 				]
 			)
 		)
@@ -77440,10 +77531,10 @@ const expression_subscript$303_index = (value: expression_subscript$303_index$It
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$443(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$442(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -77945,7 +78036,7 @@ const expression_subscript$303_object = (value: expression_subscript$303_object$
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
 					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
-					393, 394, 395, 442, 443
+					393, 394, 395, 444, 445
 				]
 			)
 		)
@@ -78060,10 +78151,10 @@ const expression_subscript$303_object = (value: expression_subscript$303_object$
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$443(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$442(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -78565,7 +78656,7 @@ const expression_unary_deref$264_argument = (value: expression_unary_deref$264_a
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
 					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
-					393, 394, 395, 442, 443
+					393, 394, 395, 444, 445
 				]
 			)
 		)
@@ -78680,10 +78771,10 @@ const expression_unary_deref$264_argument = (value: expression_unary_deref$264_a
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$443(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$442(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -79185,7 +79276,7 @@ const expression_unary_negation$264_argument = (value: expression_unary_negation
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
 					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
-					393, 394, 395, 442, 443
+					393, 394, 395, 444, 445
 				]
 			)
 		)
@@ -79300,10 +79391,10 @@ const expression_unary_negation$264_argument = (value: expression_unary_negation
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$443(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$442(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -79805,7 +79896,7 @@ const expression_unary_not$264_argument = (value: expression_unary_not$264_argum
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
 					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
-					393, 394, 395, 442, 443
+					393, 394, 395, 444, 445
 				]
 			)
 		)
@@ -79920,10 +80011,10 @@ const expression_unary_not$264_argument = (value: expression_unary_not$264_argum
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$443(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$442(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -80425,7 +80516,7 @@ const expression_yield$272_expression = (value: expression_yield$272_expression$
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
 					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
-					393, 394, 395, 442, 443
+					393, 394, 395, 444, 445
 				]
 			)
 		)
@@ -80540,10 +80631,10 @@ const expression_yield$272_expression = (value: expression_yield$272_expression$
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$443(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$442(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -80841,12 +80932,12 @@ type identifier_qualified$260_qualifier$Item =
 	| RustMap['nodes']['identifier']
 	| BuildInput<RustMap, 'identifier.qualified'>
 	| RustMap['narrowings']['identifier.qualified']['qualifier']['identifier.qualified']
-	| BuildInput<RustMap, 'type.generic'>
-	| TailInput<RustMap, 'type.generic', 'generic'>
-	| RustMap['nodes']['type.generic']
-	| BuildInput<RustMap, 'type.generic.turbofish'>
-	| TailInput<RustMap, 'type.generic.turbofish', 'turbofish'>
-	| RustMap['nodes']['type.generic.turbofish']
+	| BuildInput<RustMap, 'type.expression.instantiation'>
+	| TailInput<RustMap, 'type.expression.instantiation', 'instantiation'>
+	| RustMap['nodes']['type.expression.instantiation']
+	| BuildInput<RustMap, 'type.expression.instantiation.turbofish'>
+	| TailInput<RustMap, 'type.expression.instantiation.turbofish', 'turbofish'>
+	| RustMap['nodes']['type.expression.instantiation.turbofish']
 	| BuildInput<RustMap, 'type.qualified'>
 	| RustMap['nodes']['type.qualified'];
 const identifier_qualified$260_qualifier = (value: identifier_qualified$260_qualifier$Item) => {
@@ -80855,7 +80946,7 @@ const identifier_qualified$260_qualifier = (value: identifier_qualified$260_qual
 			case 'crate':
 				return 131;
 			case 'self':
-				return 491;
+				return 493;
 			case 'super':
 				return 130;
 			default:
@@ -80867,23 +80958,23 @@ const identifier_qualified$260_qualifier = (value: identifier_qualified$260_qual
 		return unnumbered('identifier.qualified.qualifier', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [1, 130, 131, 236, 244, 260, 491])) return value;
+		if (seated(value, [1, 130, 131, 236, 244, 260, 493])) return value;
 		return unseated('identifier.qualified.qualifier', value);
 	}
 	switch (value.$path) {
 		case 'identifier':
 			if (value.$value === 'super') return identifier$130(value);
 			if (value.$value === 'crate') return identifier$131(value);
-			if (value.$value === 'self') return identifier$491(value);
+			if (value.$value === 'self') return identifier$493(value);
 			return identifier$1(value);
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
-		case 'generic':
-		case 'type.generic':
+		case 'instantiation':
+		case 'type.expression.instantiation':
 			return unbuilt('identifier.qualified.qualifier', value);
 		case 'turbofish':
-		case 'type.generic.turbofish':
-			return type_generic_turbofish$244(value);
+		case 'type.expression.instantiation.turbofish':
+			return type_expression_instantiation_turbofish$244(value);
 		case 'type.qualified':
 			return type_qualified$236(value);
 		default:
@@ -80923,12 +81014,12 @@ type identifier_qualified$261_qualifier$Item =
 	| RustMap['nodes']['identifier']
 	| BuildInput<RustMap, 'identifier.qualified'>
 	| RustMap['narrowings']['identifier.qualified']['qualifier']['identifier.qualified']
-	| BuildInput<RustMap, 'type.generic'>
-	| TailInput<RustMap, 'type.generic', 'generic'>
-	| RustMap['nodes']['type.generic']
-	| BuildInput<RustMap, 'type.generic.turbofish'>
-	| TailInput<RustMap, 'type.generic.turbofish', 'turbofish'>
-	| RustMap['nodes']['type.generic.turbofish']
+	| BuildInput<RustMap, 'type.expression.instantiation'>
+	| TailInput<RustMap, 'type.expression.instantiation', 'instantiation'>
+	| RustMap['nodes']['type.expression.instantiation']
+	| BuildInput<RustMap, 'type.expression.instantiation.turbofish'>
+	| TailInput<RustMap, 'type.expression.instantiation.turbofish', 'turbofish'>
+	| RustMap['nodes']['type.expression.instantiation.turbofish']
 	| BuildInput<RustMap, 'type.qualified'>
 	| RustMap['nodes']['type.qualified'];
 const identifier_qualified$261_qualifier = (value: identifier_qualified$261_qualifier$Item) => {
@@ -80937,7 +81028,7 @@ const identifier_qualified$261_qualifier = (value: identifier_qualified$261_qual
 			case 'crate':
 				return 131;
 			case 'self':
-				return 491;
+				return 493;
 			case 'super':
 				return 130;
 			default:
@@ -80949,23 +81040,23 @@ const identifier_qualified$261_qualifier = (value: identifier_qualified$261_qual
 		return unnumbered('identifier.qualified.qualifier', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [1, 130, 131, 244, 260, 491])) return value;
+		if (seated(value, [1, 130, 131, 244, 260, 493])) return value;
 		return unseated('identifier.qualified.qualifier', value);
 	}
 	switch (value.$path) {
 		case 'identifier':
 			if (value.$value === 'super') return identifier$130(value);
 			if (value.$value === 'crate') return identifier$131(value);
-			if (value.$value === 'self') return identifier$491(value);
+			if (value.$value === 'self') return identifier$493(value);
 			return identifier$1(value);
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
-		case 'generic':
-		case 'type.generic':
+		case 'instantiation':
+		case 'type.expression.instantiation':
 			return unbuilt('identifier.qualified.qualifier', value);
 		case 'turbofish':
-		case 'type.generic.turbofish':
-			return type_generic_turbofish$244(value);
+		case 'type.expression.instantiation.turbofish':
+			return type_expression_instantiation_turbofish$244(value);
 		case 'type.qualified':
 			return unbuilt('identifier.qualified.qualifier', value);
 		default:
@@ -81005,12 +81096,12 @@ type identifier_qualified$262_qualifier$Item =
 	| RustMap['nodes']['identifier']
 	| BuildInput<RustMap, 'identifier.qualified'>
 	| RustMap['narrowings']['identifier.qualified']['qualifier']['identifier.qualified']
-	| BuildInput<RustMap, 'type.generic'>
-	| TailInput<RustMap, 'type.generic', 'generic'>
-	| RustMap['nodes']['type.generic']
-	| BuildInput<RustMap, 'type.generic.turbofish'>
-	| TailInput<RustMap, 'type.generic.turbofish', 'turbofish'>
-	| RustMap['nodes']['type.generic.turbofish']
+	| BuildInput<RustMap, 'type.expression.instantiation'>
+	| TailInput<RustMap, 'type.expression.instantiation', 'instantiation'>
+	| RustMap['nodes']['type.expression.instantiation']
+	| BuildInput<RustMap, 'type.expression.instantiation.turbofish'>
+	| TailInput<RustMap, 'type.expression.instantiation.turbofish', 'turbofish'>
+	| RustMap['nodes']['type.expression.instantiation.turbofish']
 	| BuildInput<RustMap, 'type.qualified'>
 	| RustMap['nodes']['type.qualified'];
 const identifier_qualified$262_qualifier = (value: identifier_qualified$262_qualifier$Item) => {
@@ -81019,7 +81110,7 @@ const identifier_qualified$262_qualifier = (value: identifier_qualified$262_qual
 			case 'crate':
 				return 131;
 			case 'self':
-				return 491;
+				return 493;
 			case 'super':
 				return 130;
 			default:
@@ -81031,23 +81122,23 @@ const identifier_qualified$262_qualifier = (value: identifier_qualified$262_qual
 		return unnumbered('identifier.qualified.qualifier', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [1, 130, 131, 236, 243, 244, 260, 491])) return value;
+		if (seated(value, [1, 130, 131, 236, 243, 244, 260, 493])) return value;
 		return unseated('identifier.qualified.qualifier', value);
 	}
 	switch (value.$path) {
 		case 'identifier':
 			if (value.$value === 'super') return identifier$130(value);
 			if (value.$value === 'crate') return identifier$131(value);
-			if (value.$value === 'self') return identifier$491(value);
+			if (value.$value === 'self') return identifier$493(value);
 			return identifier$1(value);
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
-		case 'generic':
-		case 'type.generic':
-			return type_generic$243(value);
+		case 'instantiation':
+		case 'type.expression.instantiation':
+			return type_expression_instantiation$243(value);
 		case 'turbofish':
-		case 'type.generic.turbofish':
-			return type_generic_turbofish$244(value);
+		case 'type.expression.instantiation.turbofish':
+			return type_expression_instantiation_turbofish$244(value);
 		case 'type.qualified':
 			return type_qualified$236(value);
 		default:
@@ -81634,7 +81725,7 @@ const pattern_as$322_pattern = (value: pattern_as$322_pattern$Item) => {
 				value,
 				[
 					1, 119, 120, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 260, 312, 313, 314, 315, 316, 318, 319,
-					320, 321, 322, 323, 326, 327, 328, 329, 330, 331, 333, 355, 371, 421, 422, 423, 437, 438, 485, 488
+					320, 321, 322, 323, 326, 327, 328, 329, 330, 331, 333, 355, 371, 421, 422, 423, 437, 438, 487, 490
 				]
 			)
 		)
@@ -81728,7 +81819,7 @@ const pattern_as$322_pattern = (value: pattern_as$322_pattern$Item) => {
 			return pattern_as$322(value);
 		case 'const':
 		case 'pattern.const':
-			return pattern_const$485(value);
+			return pattern_const$487(value);
 		case 'construct':
 		case 'pattern.expression.call.construct':
 			if (value.fields !== undefined && value.type !== undefined && value.arguments === undefined)
@@ -81744,7 +81835,7 @@ const pattern_as$322_pattern = (value: pattern_as$322_pattern$Item) => {
 			return pattern_list$314(value);
 		case 'macro':
 		case 'pattern.macro':
-			return pattern_macro$488(value);
+			return pattern_macro$490(value);
 		case 'mutable':
 		case 'pattern.mutable':
 			return pattern_mutable$319(value);
@@ -81776,7 +81867,7 @@ const pattern_as$322_pattern = (value: pattern_as$322_pattern$Item) => {
 			return unbuilt('pattern.as.pattern', value);
 	}
 };
-type pattern_const$485_statements$Item =
+type pattern_const$487_statements$Item =
 	| '()'
 	| ';'
 	| 'false'
@@ -82309,7 +82400,7 @@ type pattern_const$485_statements$Item =
 	| BuildInput<RustMap, 'statement.return'>
 	| TailInput<RustMap, 'statement.return', 'return'>
 	| RustMap['nodes']['statement.return'];
-const pattern_const$485_statements = (value: pattern_const$485_statements$Item) => {
+const pattern_const$487_statements = (value: pattern_const$487_statements$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case ';':
@@ -82358,7 +82449,7 @@ const pattern_const$485_statements = (value: pattern_const$485_statements$Item) 
 				[
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 260, 263, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 298, 301, 302, 303, 304, 305, 325, 328, 329, 330,
-					331, 333, 371, 373, 374, 375, 376, 377, 378, 392, 393, 394, 395, 442, 443
+					331, 333, 371, 373, 374, 375, 376, 377, 378, 392, 393, 394, 395, 444, 445
 				]
 			)
 		)
@@ -82741,10 +82832,10 @@ const pattern_const$485_statements = (value: pattern_const$485_statements$Item) 
 			return b.expressionStatement.withSemi(expression_cast_conversion$270(value));
 		case 'list':
 		case 'expression.collection.list':
-			return b.expressionStatement.withSemi(expression_collection_list$443(value));
+			return b.expressionStatement.withSemi(expression_collection_list$445(value));
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return b.expressionStatement.withSemi(expression_collection_list_repeat$442(value));
+			return b.expressionStatement.withSemi(expression_collection_list_repeat$444(value));
 		case 'collection.struct':
 		case 'expression.collection.struct':
 			return b.expressionStatement.withSemi(expression_collection_struct$279(value));
@@ -82978,7 +83069,7 @@ const pattern_const$485_statements = (value: pattern_const$485_statements$Item) 
 			return unbuilt('pattern.const.statements', value);
 	}
 };
-type pattern_const$485_trailingExpression$Item =
+type pattern_const$487_trailingExpression$Item =
 	| '()'
 	| 'false'
 	| 'self'
@@ -83237,7 +83328,7 @@ type pattern_const$485_trailingExpression$Item =
 	| BuildInput<RustMap, 'statement.return'>
 	| TailInput<RustMap, 'statement.return', 'return'>
 	| RustMap['nodes']['statement.return'];
-const pattern_const$485_trailingExpression = (value: pattern_const$485_trailingExpression$Item) => {
+const pattern_const$487_trailingExpression = (value: pattern_const$487_trailingExpression$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case '()':
@@ -83267,7 +83358,7 @@ const pattern_const$485_trailingExpression = (value: pattern_const$485_trailingE
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
 					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
-					393, 394, 395, 442, 443
+					393, 394, 395, 444, 445
 				]
 			)
 		)
@@ -83382,10 +83473,10 @@ const pattern_const$485_trailingExpression = (value: pattern_const$485_trailingE
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$443(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$442(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -83738,8 +83829,8 @@ const pattern_expression_call_construct$315_arguments$item = (
 				value,
 				[
 					1, 119, 120, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 260, 311, 312, 313, 314, 315, 316, 318,
-					319, 320, 321, 322, 323, 324, 326, 327, 328, 329, 330, 331, 333, 355, 371, 421, 422, 423, 437, 438, 439, 485,
-					488
+					319, 320, 321, 322, 323, 324, 326, 327, 328, 329, 330, 331, 333, 355, 371, 421, 422, 423, 437, 438, 439, 487,
+					490
 				]
 			)
 		)
@@ -83833,7 +83924,7 @@ const pattern_expression_call_construct$315_arguments$item = (
 			return pattern_as$322(value);
 		case 'const':
 		case 'pattern.const':
-			return pattern_const$485(value);
+			return pattern_const$487(value);
 		case 'construct':
 		case 'pattern.expression.call.construct':
 			if (value.fields !== undefined && value.type !== undefined && value.arguments === undefined)
@@ -83849,7 +83940,7 @@ const pattern_expression_call_construct$315_arguments$item = (
 			return pattern_list$314(value);
 		case 'macro':
 		case 'pattern.macro':
-			return pattern_macro$488(value);
+			return pattern_macro$490(value);
 		case 'mutable':
 		case 'pattern.mutable':
 			return pattern_mutable$319(value);
@@ -83891,9 +83982,9 @@ type pattern_expression_call_construct$315_type$Item =
 	| BuildInput<RustMap, 'identifier.qualified'>
 	| TailInput<RustMap, 'identifier.qualified', 'qualified'>
 	| RustMap['narrowings']['pattern.expression.call.construct']['type']['identifier.qualified']
-	| BuildInput<RustMap, 'type.generic.turbofish'>
-	| TailInput<RustMap, 'type.generic.turbofish', 'turbofish'>
-	| RustMap['nodes']['type.generic.turbofish'];
+	| BuildInput<RustMap, 'type.expression.instantiation.turbofish'>
+	| TailInput<RustMap, 'type.expression.instantiation.turbofish', 'turbofish'>
+	| RustMap['nodes']['type.expression.instantiation.turbofish'];
 const pattern_expression_call_construct$315_type = (value: pattern_expression_call_construct$315_type$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
@@ -83913,8 +84004,8 @@ const pattern_expression_call_construct$315_type = (value: pattern_expression_ca
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		case 'turbofish':
-		case 'type.generic.turbofish':
-			return type_generic_turbofish$244(value);
+		case 'type.expression.instantiation.turbofish':
+			return type_expression_instantiation_turbofish$244(value);
 		default:
 			return unbuilt('pattern.expression.call.construct.type', value);
 	}
@@ -83959,9 +84050,9 @@ type pattern_expression_call_construct$316_type$Item =
 	| BuildInput<RustMap, 'identifier.qualified'>
 	| TailInput<RustMap, 'identifier.qualified', 'qualified'>
 	| RustMap['narrowings']['pattern.expression.call.construct']['type']['identifier.qualified']
-	| BuildInput<RustMap, 'type.generic.turbofish'>
-	| TailInput<RustMap, 'type.generic.turbofish', 'turbofish'>
-	| RustMap['nodes']['type.generic.turbofish'];
+	| BuildInput<RustMap, 'type.expression.instantiation.turbofish'>
+	| TailInput<RustMap, 'type.expression.instantiation.turbofish', 'turbofish'>
+	| RustMap['nodes']['type.expression.instantiation.turbofish'];
 const pattern_expression_call_construct$316_type = (value: pattern_expression_call_construct$316_type$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
@@ -83981,8 +84072,8 @@ const pattern_expression_call_construct$316_type = (value: pattern_expression_ca
 		case 'identifier.qualified':
 			return identifier_qualified$262(value);
 		case 'turbofish':
-		case 'type.generic.turbofish':
-			return type_generic_turbofish$244(value);
+		case 'type.expression.instantiation.turbofish':
+			return type_expression_instantiation_turbofish$244(value);
 		default:
 			return unbuilt('pattern.expression.call.construct.type', value);
 	}
@@ -84171,8 +84262,8 @@ const pattern_list$314_elements$item = (value: pattern_list$314_elements$item$It
 				value,
 				[
 					1, 119, 120, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 260, 311, 312, 313, 314, 315, 316, 318,
-					319, 320, 321, 322, 323, 324, 326, 327, 328, 329, 330, 331, 333, 355, 371, 421, 422, 423, 437, 438, 439, 485,
-					488
+					319, 320, 321, 322, 323, 324, 326, 327, 328, 329, 330, 331, 333, 355, 371, 421, 422, 423, 437, 438, 439, 487,
+					490
 				]
 			)
 		)
@@ -84266,7 +84357,7 @@ const pattern_list$314_elements$item = (value: pattern_list$314_elements$item$It
 			return pattern_as$322(value);
 		case 'const':
 		case 'pattern.const':
-			return pattern_const$485(value);
+			return pattern_const$487(value);
 		case 'construct':
 		case 'pattern.expression.call.construct':
 			if (value.fields !== undefined && value.type !== undefined && value.arguments === undefined)
@@ -84282,7 +84373,7 @@ const pattern_list$314_elements$item = (value: pattern_list$314_elements$item$It
 			return pattern_list$314(value);
 		case 'macro':
 		case 'pattern.macro':
-			return pattern_macro$488(value);
+			return pattern_macro$490(value);
 		case 'mutable':
 		case 'pattern.mutable':
 			return pattern_mutable$319(value);
@@ -84317,7 +84408,7 @@ const pattern_list$314_elements$item = (value: pattern_list$314_elements$item$It
 			return unbuilt('pattern.list.elements', value);
 	}
 };
-type pattern_macro$488_arguments$Item =
+type pattern_macro$490_arguments$Item =
 	| BuildInput<RustMap, 'element.macro.token_tree.delimited.brace'>
 	| TailInput<RustMap, 'element.macro.token_tree.delimited.brace', 'brace'>
 	| RustMap['nodes']['element.macro.token_tree.delimited.brace']
@@ -84327,7 +84418,7 @@ type pattern_macro$488_arguments$Item =
 	| BuildInput<RustMap, 'element.macro.token_tree.delimited.paren'>
 	| TailInput<RustMap, 'element.macro.token_tree.delimited.paren', 'paren'>
 	| RustMap['nodes']['element.macro.token_tree.delimited.paren'];
-const pattern_macro$488_arguments = (value: pattern_macro$488_arguments$Item) => {
+const pattern_macro$490_arguments = (value: pattern_macro$490_arguments$Item) => {
 	if (typeof value === 'string') {
 		return untexted('pattern.macro.arguments', value);
 	}
@@ -84352,14 +84443,14 @@ const pattern_macro$488_arguments = (value: pattern_macro$488_arguments$Item) =>
 			return unbuilt('pattern.macro.arguments', value);
 	}
 };
-type pattern_macro$488_callee$Item =
+type pattern_macro$490_callee$Item =
 	| Text<RustMap, 'identifier'>
 	| BuildInput<RustMap, 'identifier'>
 	| RustMap['nodes']['identifier']
 	| PathInput<RustMap, 'identifier.qualified'>
 	| TailInput<RustMap, 'identifier.qualified', 'qualified'>
 	| RustMap['narrowings']['pattern.macro']['callee']['identifier.qualified'];
-const pattern_macro$488_callee = (value: pattern_macro$488_callee$Item) => {
+const pattern_macro$490_callee = (value: pattern_macro$490_callee$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
 		return b.identifier(value);
@@ -84545,7 +84636,7 @@ const pattern_or$439_patterns$item = (value: pattern_or$439_patterns$item$Item) 
 				value,
 				[
 					1, 119, 120, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 260, 312, 313, 314, 315, 316, 318, 319,
-					320, 321, 322, 323, 326, 327, 328, 329, 330, 331, 333, 355, 371, 421, 422, 423, 437, 438, 485, 488
+					320, 321, 322, 323, 326, 327, 328, 329, 330, 331, 333, 355, 371, 421, 422, 423, 437, 438, 487, 490
 				]
 			)
 		)
@@ -84639,7 +84730,7 @@ const pattern_or$439_patterns$item = (value: pattern_or$439_patterns$item$Item) 
 			return pattern_as$322(value);
 		case 'const':
 		case 'pattern.const':
-			return pattern_const$485(value);
+			return pattern_const$487(value);
 		case 'construct':
 		case 'pattern.expression.call.construct':
 			if (value.fields !== undefined && value.type !== undefined && value.arguments === undefined)
@@ -84655,7 +84746,7 @@ const pattern_or$439_patterns$item = (value: pattern_or$439_patterns$item$Item) 
 			return pattern_list$314(value);
 		case 'macro':
 		case 'pattern.macro':
-			return pattern_macro$488(value);
+			return pattern_macro$490(value);
 		case 'mutable':
 		case 'pattern.mutable':
 			return pattern_mutable$319(value);
@@ -84825,8 +84916,8 @@ const pattern_parenthesized$438_pattern = (value: pattern_parenthesized$438_patt
 				value,
 				[
 					1, 119, 120, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 260, 311, 312, 313, 314, 315, 316, 318,
-					319, 320, 321, 322, 323, 324, 326, 327, 328, 329, 330, 331, 333, 355, 371, 421, 422, 423, 437, 438, 439, 485,
-					488
+					319, 320, 321, 322, 323, 324, 326, 327, 328, 329, 330, 331, 333, 355, 371, 421, 422, 423, 437, 438, 439, 487,
+					490
 				]
 			)
 		)
@@ -84920,7 +85011,7 @@ const pattern_parenthesized$438_pattern = (value: pattern_parenthesized$438_patt
 			return pattern_as$322(value);
 		case 'const':
 		case 'pattern.const':
-			return pattern_const$485(value);
+			return pattern_const$487(value);
 		case 'construct':
 		case 'pattern.expression.call.construct':
 			if (value.fields !== undefined && value.type !== undefined && value.arguments === undefined)
@@ -84936,7 +85027,7 @@ const pattern_parenthesized$438_pattern = (value: pattern_parenthesized$438_patt
 			return pattern_list$314(value);
 		case 'macro':
 		case 'pattern.macro':
-			return pattern_macro$488(value);
+			return pattern_macro$490(value);
 		case 'mutable':
 		case 'pattern.mutable':
 			return pattern_mutable$319(value);
@@ -85039,7 +85130,7 @@ const pattern_range$423_start = (value: pattern_range$423_start$Item) => {
 			case 'crate':
 				return 131;
 			case 'self':
-				return 491;
+				return 493;
 			case 'super':
 				return 130;
 			default:
@@ -85063,7 +85154,7 @@ const pattern_range$423_start = (value: pattern_range$423_start$Item) => {
 				value,
 				[
 					1, 119, 120, 130, 131, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 260, 326, 327, 328, 329, 330,
-					331, 333, 371, 491
+					331, 333, 371, 493
 				]
 			)
 		)
@@ -85074,7 +85165,7 @@ const pattern_range$423_start = (value: pattern_range$423_start$Item) => {
 		case 'identifier':
 			if (value.$value === 'super') return identifier$130(value);
 			if (value.$value === 'crate') return identifier$131(value);
-			if (value.$value === 'self') return identifier$491(value);
+			if (value.$value === 'self') return identifier$493(value);
 			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
@@ -85227,7 +85318,7 @@ const pattern_range_exclusive$421_end = (value: pattern_range_exclusive$421_end$
 			case 'crate':
 				return 131;
 			case 'self':
-				return 491;
+				return 493;
 			case 'super':
 				return 130;
 			default:
@@ -85251,7 +85342,7 @@ const pattern_range_exclusive$421_end = (value: pattern_range_exclusive$421_end$
 				value,
 				[
 					1, 119, 120, 130, 131, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 260, 326, 327, 328, 329, 330,
-					331, 333, 371, 491
+					331, 333, 371, 493
 				]
 			)
 		)
@@ -85262,7 +85353,7 @@ const pattern_range_exclusive$421_end = (value: pattern_range_exclusive$421_end$
 		case 'identifier':
 			if (value.$value === 'super') return identifier$130(value);
 			if (value.$value === 'crate') return identifier$131(value);
-			if (value.$value === 'self') return identifier$491(value);
+			if (value.$value === 'self') return identifier$493(value);
 			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
@@ -85415,7 +85506,7 @@ const pattern_range_exclusive$422_end = (value: pattern_range_exclusive$422_end$
 			case 'crate':
 				return 131;
 			case 'self':
-				return 491;
+				return 493;
 			case 'super':
 				return 130;
 			default:
@@ -85439,7 +85530,7 @@ const pattern_range_exclusive$422_end = (value: pattern_range_exclusive$422_end$
 				value,
 				[
 					1, 119, 120, 130, 131, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 260, 326, 327, 328, 329, 330,
-					331, 333, 371, 491
+					331, 333, 371, 493
 				]
 			)
 		)
@@ -85450,7 +85541,7 @@ const pattern_range_exclusive$422_end = (value: pattern_range_exclusive$422_end$
 		case 'identifier':
 			if (value.$value === 'super') return identifier$130(value);
 			if (value.$value === 'crate') return identifier$131(value);
-			if (value.$value === 'self') return identifier$491(value);
+			if (value.$value === 'self') return identifier$493(value);
 			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
@@ -85603,7 +85694,7 @@ const pattern_range_exclusive$422_start = (value: pattern_range_exclusive$422_st
 			case 'crate':
 				return 131;
 			case 'self':
-				return 491;
+				return 493;
 			case 'super':
 				return 130;
 			default:
@@ -85627,7 +85718,7 @@ const pattern_range_exclusive$422_start = (value: pattern_range_exclusive$422_st
 				value,
 				[
 					1, 119, 120, 130, 131, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 260, 326, 327, 328, 329, 330,
-					331, 333, 371, 491
+					331, 333, 371, 493
 				]
 			)
 		)
@@ -85638,7 +85729,7 @@ const pattern_range_exclusive$422_start = (value: pattern_range_exclusive$422_st
 		case 'identifier':
 			if (value.$value === 'super') return identifier$130(value);
 			if (value.$value === 'crate') return identifier$131(value);
-			if (value.$value === 'self') return identifier$491(value);
+			if (value.$value === 'self') return identifier$493(value);
 			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
@@ -85791,7 +85882,7 @@ const pattern_range_exclusive$423_start = (value: pattern_range_exclusive$423_st
 			case 'crate':
 				return 131;
 			case 'self':
-				return 491;
+				return 493;
 			case 'super':
 				return 130;
 			default:
@@ -85815,7 +85906,7 @@ const pattern_range_exclusive$423_start = (value: pattern_range_exclusive$423_st
 				value,
 				[
 					1, 119, 120, 130, 131, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 260, 326, 327, 328, 329, 330,
-					331, 333, 371, 491
+					331, 333, 371, 493
 				]
 			)
 		)
@@ -85826,7 +85917,7 @@ const pattern_range_exclusive$423_start = (value: pattern_range_exclusive$423_st
 		case 'identifier':
 			if (value.$value === 'super') return identifier$130(value);
 			if (value.$value === 'crate') return identifier$131(value);
-			if (value.$value === 'self') return identifier$491(value);
+			if (value.$value === 'self') return identifier$493(value);
 			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
@@ -85979,7 +86070,7 @@ const pattern_range_inclusive$421_end = (value: pattern_range_inclusive$421_end$
 			case 'crate':
 				return 131;
 			case 'self':
-				return 491;
+				return 493;
 			case 'super':
 				return 130;
 			default:
@@ -86003,7 +86094,7 @@ const pattern_range_inclusive$421_end = (value: pattern_range_inclusive$421_end$
 				value,
 				[
 					1, 119, 120, 130, 131, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 260, 326, 327, 328, 329, 330,
-					331, 333, 371, 491
+					331, 333, 371, 493
 				]
 			)
 		)
@@ -86014,7 +86105,7 @@ const pattern_range_inclusive$421_end = (value: pattern_range_inclusive$421_end$
 		case 'identifier':
 			if (value.$value === 'super') return identifier$130(value);
 			if (value.$value === 'crate') return identifier$131(value);
-			if (value.$value === 'self') return identifier$491(value);
+			if (value.$value === 'self') return identifier$493(value);
 			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
@@ -86167,7 +86258,7 @@ const pattern_range_inclusive$422_end = (value: pattern_range_inclusive$422_end$
 			case 'crate':
 				return 131;
 			case 'self':
-				return 491;
+				return 493;
 			case 'super':
 				return 130;
 			default:
@@ -86191,7 +86282,7 @@ const pattern_range_inclusive$422_end = (value: pattern_range_inclusive$422_end$
 				value,
 				[
 					1, 119, 120, 130, 131, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 260, 326, 327, 328, 329, 330,
-					331, 333, 371, 491
+					331, 333, 371, 493
 				]
 			)
 		)
@@ -86202,7 +86293,7 @@ const pattern_range_inclusive$422_end = (value: pattern_range_inclusive$422_end$
 		case 'identifier':
 			if (value.$value === 'super') return identifier$130(value);
 			if (value.$value === 'crate') return identifier$131(value);
-			if (value.$value === 'self') return identifier$491(value);
+			if (value.$value === 'self') return identifier$493(value);
 			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
@@ -86355,7 +86446,7 @@ const pattern_range_inclusive$422_start = (value: pattern_range_inclusive$422_st
 			case 'crate':
 				return 131;
 			case 'self':
-				return 491;
+				return 493;
 			case 'super':
 				return 130;
 			default:
@@ -86379,7 +86470,7 @@ const pattern_range_inclusive$422_start = (value: pattern_range_inclusive$422_st
 				value,
 				[
 					1, 119, 120, 130, 131, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 260, 326, 327, 328, 329, 330,
-					331, 333, 371, 491
+					331, 333, 371, 493
 				]
 			)
 		)
@@ -86390,7 +86481,7 @@ const pattern_range_inclusive$422_start = (value: pattern_range_inclusive$422_st
 		case 'identifier':
 			if (value.$value === 'super') return identifier$130(value);
 			if (value.$value === 'crate') return identifier$131(value);
-			if (value.$value === 'self') return identifier$491(value);
+			if (value.$value === 'self') return identifier$493(value);
 			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
@@ -86543,7 +86634,7 @@ const pattern_range_inclusive_legacy$422_end = (value: pattern_range_inclusive_l
 			case 'crate':
 				return 131;
 			case 'self':
-				return 491;
+				return 493;
 			case 'super':
 				return 130;
 			default:
@@ -86567,7 +86658,7 @@ const pattern_range_inclusive_legacy$422_end = (value: pattern_range_inclusive_l
 				value,
 				[
 					1, 119, 120, 130, 131, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 260, 326, 327, 328, 329, 330,
-					331, 333, 371, 491
+					331, 333, 371, 493
 				]
 			)
 		)
@@ -86578,7 +86669,7 @@ const pattern_range_inclusive_legacy$422_end = (value: pattern_range_inclusive_l
 		case 'identifier':
 			if (value.$value === 'super') return identifier$130(value);
 			if (value.$value === 'crate') return identifier$131(value);
-			if (value.$value === 'self') return identifier$491(value);
+			if (value.$value === 'self') return identifier$493(value);
 			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
@@ -86731,7 +86822,7 @@ const pattern_range_inclusive_legacy$422_start = (value: pattern_range_inclusive
 			case 'crate':
 				return 131;
 			case 'self':
-				return 491;
+				return 493;
 			case 'super':
 				return 130;
 			default:
@@ -86755,7 +86846,7 @@ const pattern_range_inclusive_legacy$422_start = (value: pattern_range_inclusive
 				value,
 				[
 					1, 119, 120, 130, 131, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 260, 326, 327, 328, 329, 330,
-					331, 333, 371, 491
+					331, 333, 371, 493
 				]
 			)
 		)
@@ -86766,7 +86857,7 @@ const pattern_range_inclusive_legacy$422_start = (value: pattern_range_inclusive
 		case 'identifier':
 			if (value.$value === 'super') return identifier$130(value);
 			if (value.$value === 'crate') return identifier$131(value);
-			if (value.$value === 'self') return identifier$491(value);
+			if (value.$value === 'self') return identifier$493(value);
 			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
@@ -87010,7 +87101,7 @@ const pattern_reference_value$323_pattern = (value: pattern_reference_value$323_
 				value,
 				[
 					1, 119, 120, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 260, 312, 313, 314, 315, 316, 318, 319,
-					321, 322, 323, 326, 327, 328, 329, 330, 331, 333, 371, 437, 438, 485, 488
+					321, 322, 323, 326, 327, 328, 329, 330, 331, 333, 371, 437, 438, 487, 490
 				]
 			)
 		)
@@ -87104,7 +87195,7 @@ const pattern_reference_value$323_pattern = (value: pattern_reference_value$323_
 			return pattern_as$322(value);
 		case 'const':
 		case 'pattern.const':
-			return pattern_const$485(value);
+			return pattern_const$487(value);
 		case 'construct':
 		case 'pattern.expression.call.construct':
 			if (value.fields !== undefined && value.type !== undefined && value.arguments === undefined)
@@ -87120,7 +87211,7 @@ const pattern_reference_value$323_pattern = (value: pattern_reference_value$323_
 			return pattern_list$314(value);
 		case 'macro':
 		case 'pattern.macro':
-			return pattern_macro$488(value);
+			return pattern_macro$490(value);
 		case 'mutable':
 		case 'pattern.mutable':
 			return pattern_mutable$319(value);
@@ -87324,8 +87415,8 @@ const pattern_struct_field$417_pattern = (value: pattern_struct_field$417_patter
 				value,
 				[
 					1, 119, 120, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 260, 311, 312, 313, 314, 315, 316, 318,
-					319, 320, 321, 322, 323, 324, 326, 327, 328, 329, 330, 331, 333, 355, 371, 421, 422, 423, 437, 438, 439, 485,
-					488
+					319, 320, 321, 322, 323, 324, 326, 327, 328, 329, 330, 331, 333, 355, 371, 421, 422, 423, 437, 438, 439, 487,
+					490
 				]
 			)
 		)
@@ -87419,7 +87510,7 @@ const pattern_struct_field$417_pattern = (value: pattern_struct_field$417_patter
 			return pattern_as$322(value);
 		case 'const':
 		case 'pattern.const':
-			return pattern_const$485(value);
+			return pattern_const$487(value);
 		case 'construct':
 		case 'pattern.expression.call.construct':
 			if (value.fields !== undefined && value.type !== undefined && value.arguments === undefined)
@@ -87435,7 +87526,7 @@ const pattern_struct_field$417_pattern = (value: pattern_struct_field$417_patter
 			return pattern_list$314(value);
 		case 'macro':
 		case 'pattern.macro':
-			return pattern_macro$488(value);
+			return pattern_macro$490(value);
 		case 'mutable':
 		case 'pattern.mutable':
 			return pattern_mutable$319(value);
@@ -87608,8 +87699,8 @@ const pattern_tuple$313_elements$item = (value: pattern_tuple$313_elements$item$
 				value,
 				[
 					1, 119, 120, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 260, 311, 312, 313, 314, 315, 316, 318,
-					319, 320, 321, 322, 323, 324, 326, 327, 328, 329, 330, 331, 333, 355, 371, 421, 422, 423, 437, 438, 439, 485,
-					488
+					319, 320, 321, 322, 323, 324, 326, 327, 328, 329, 330, 331, 333, 355, 371, 421, 422, 423, 437, 438, 439, 487,
+					490
 				]
 			)
 		)
@@ -87703,7 +87794,7 @@ const pattern_tuple$313_elements$item = (value: pattern_tuple$313_elements$item$
 			return pattern_as$322(value);
 		case 'const':
 		case 'pattern.const':
-			return pattern_const$485(value);
+			return pattern_const$487(value);
 		case 'construct':
 		case 'pattern.expression.call.construct':
 			if (value.fields !== undefined && value.type !== undefined && value.arguments === undefined)
@@ -87719,7 +87810,7 @@ const pattern_tuple$313_elements$item = (value: pattern_tuple$313_elements$item$
 			return pattern_list$314(value);
 		case 'macro':
 		case 'pattern.macro':
-			return pattern_macro$488(value);
+			return pattern_macro$490(value);
 		case 'mutable':
 		case 'pattern.mutable':
 			return pattern_mutable$319(value);
@@ -88350,7 +88441,7 @@ const statement_block$310_statements = (value: statement_block$310_statements$It
 				[
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 260, 263, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 298, 301, 302, 303, 304, 305, 325, 328, 329, 330,
-					331, 333, 371, 373, 374, 375, 376, 377, 378, 392, 393, 394, 395, 442, 443
+					331, 333, 371, 373, 374, 375, 376, 377, 378, 392, 393, 394, 395, 444, 445
 				]
 			)
 		)
@@ -88733,10 +88824,10 @@ const statement_block$310_statements = (value: statement_block$310_statements$It
 			return b.expressionStatement.withSemi(expression_cast_conversion$270(value));
 		case 'list':
 		case 'expression.collection.list':
-			return b.expressionStatement.withSemi(expression_collection_list$443(value));
+			return b.expressionStatement.withSemi(expression_collection_list$445(value));
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return b.expressionStatement.withSemi(expression_collection_list_repeat$442(value));
+			return b.expressionStatement.withSemi(expression_collection_list_repeat$444(value));
 		case 'collection.struct':
 		case 'expression.collection.struct':
 			return b.expressionStatement.withSemi(expression_collection_struct$279(value));
@@ -89259,7 +89350,7 @@ const statement_block$310_trailingExpression = (value: statement_block$310_trail
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
 					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
-					393, 394, 395, 442, 443
+					393, 394, 395, 444, 445
 				]
 			)
 		)
@@ -89374,10 +89465,10 @@ const statement_block$310_trailingExpression = (value: statement_block$310_trail
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$443(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$442(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -90172,7 +90263,7 @@ const statement_block_async$307_statements = (value: statement_block_async$307_s
 				[
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 260, 263, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 298, 301, 302, 303, 304, 305, 325, 328, 329, 330,
-					331, 333, 371, 373, 374, 375, 376, 377, 378, 392, 393, 394, 395, 442, 443
+					331, 333, 371, 373, 374, 375, 376, 377, 378, 392, 393, 394, 395, 444, 445
 				]
 			)
 		)
@@ -90555,10 +90646,10 @@ const statement_block_async$307_statements = (value: statement_block_async$307_s
 			return b.expressionStatement.withSemi(expression_cast_conversion$270(value));
 		case 'list':
 		case 'expression.collection.list':
-			return b.expressionStatement.withSemi(expression_collection_list$443(value));
+			return b.expressionStatement.withSemi(expression_collection_list$445(value));
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return b.expressionStatement.withSemi(expression_collection_list_repeat$442(value));
+			return b.expressionStatement.withSemi(expression_collection_list_repeat$444(value));
 		case 'collection.struct':
 		case 'expression.collection.struct':
 			return b.expressionStatement.withSemi(expression_collection_struct$279(value));
@@ -91081,7 +91172,7 @@ const statement_block_async$307_trailingExpression = (value: statement_block_asy
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
 					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
-					393, 394, 395, 442, 443
+					393, 394, 395, 444, 445
 				]
 			)
 		)
@@ -91196,10 +91287,10 @@ const statement_block_async$307_trailingExpression = (value: statement_block_asy
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$443(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$442(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -91994,7 +92085,7 @@ const statement_block_const$297_statements = (value: statement_block_const$297_s
 				[
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 260, 263, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 298, 301, 302, 303, 304, 305, 325, 328, 329, 330,
-					331, 333, 371, 373, 374, 375, 376, 377, 378, 392, 393, 394, 395, 442, 443
+					331, 333, 371, 373, 374, 375, 376, 377, 378, 392, 393, 394, 395, 444, 445
 				]
 			)
 		)
@@ -92377,10 +92468,10 @@ const statement_block_const$297_statements = (value: statement_block_const$297_s
 			return b.expressionStatement.withSemi(expression_cast_conversion$270(value));
 		case 'list':
 		case 'expression.collection.list':
-			return b.expressionStatement.withSemi(expression_collection_list$443(value));
+			return b.expressionStatement.withSemi(expression_collection_list$445(value));
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return b.expressionStatement.withSemi(expression_collection_list_repeat$442(value));
+			return b.expressionStatement.withSemi(expression_collection_list_repeat$444(value));
 		case 'collection.struct':
 		case 'expression.collection.struct':
 			return b.expressionStatement.withSemi(expression_collection_struct$279(value));
@@ -92903,7 +92994,7 @@ const statement_block_const$297_trailingExpression = (value: statement_block_con
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
 					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
-					393, 394, 395, 442, 443
+					393, 394, 395, 444, 445
 				]
 			)
 		)
@@ -93018,10 +93109,10 @@ const statement_block_const$297_trailingExpression = (value: statement_block_con
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$443(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$442(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -93816,7 +93907,7 @@ const statement_block_generator$308_statements = (value: statement_block_generat
 				[
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 260, 263, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 298, 301, 302, 303, 304, 305, 325, 328, 329, 330,
-					331, 333, 371, 373, 374, 375, 376, 377, 378, 392, 393, 394, 395, 442, 443
+					331, 333, 371, 373, 374, 375, 376, 377, 378, 392, 393, 394, 395, 444, 445
 				]
 			)
 		)
@@ -94199,10 +94290,10 @@ const statement_block_generator$308_statements = (value: statement_block_generat
 			return b.expressionStatement.withSemi(expression_cast_conversion$270(value));
 		case 'list':
 		case 'expression.collection.list':
-			return b.expressionStatement.withSemi(expression_collection_list$443(value));
+			return b.expressionStatement.withSemi(expression_collection_list$445(value));
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return b.expressionStatement.withSemi(expression_collection_list_repeat$442(value));
+			return b.expressionStatement.withSemi(expression_collection_list_repeat$444(value));
 		case 'collection.struct':
 		case 'expression.collection.struct':
 			return b.expressionStatement.withSemi(expression_collection_struct$279(value));
@@ -94727,7 +94818,7 @@ const statement_block_generator$308_trailingExpression = (
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
 					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
-					393, 394, 395, 442, 443
+					393, 394, 395, 444, 445
 				]
 			)
 		)
@@ -94842,10 +94933,10 @@ const statement_block_generator$308_trailingExpression = (
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$443(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$442(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -95640,7 +95731,7 @@ const statement_block_try$309_statements = (value: statement_block_try$309_state
 				[
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 260, 263, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 298, 301, 302, 303, 304, 305, 325, 328, 329, 330,
-					331, 333, 371, 373, 374, 375, 376, 377, 378, 392, 393, 394, 395, 442, 443
+					331, 333, 371, 373, 374, 375, 376, 377, 378, 392, 393, 394, 395, 444, 445
 				]
 			)
 		)
@@ -96023,10 +96114,10 @@ const statement_block_try$309_statements = (value: statement_block_try$309_state
 			return b.expressionStatement.withSemi(expression_cast_conversion$270(value));
 		case 'list':
 		case 'expression.collection.list':
-			return b.expressionStatement.withSemi(expression_collection_list$443(value));
+			return b.expressionStatement.withSemi(expression_collection_list$445(value));
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return b.expressionStatement.withSemi(expression_collection_list_repeat$442(value));
+			return b.expressionStatement.withSemi(expression_collection_list_repeat$444(value));
 		case 'collection.struct':
 		case 'expression.collection.struct':
 			return b.expressionStatement.withSemi(expression_collection_struct$279(value));
@@ -96549,7 +96640,7 @@ const statement_block_try$309_trailingExpression = (value: statement_block_try$3
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
 					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
-					393, 394, 395, 442, 443
+					393, 394, 395, 444, 445
 				]
 			)
 		)
@@ -96664,10 +96755,10 @@ const statement_block_try$309_trailingExpression = (value: statement_block_try$3
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$443(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$442(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -97462,7 +97553,7 @@ const statement_block_unsafe$306_statements = (value: statement_block_unsafe$306
 				[
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 260, 263, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 298, 301, 302, 303, 304, 305, 325, 328, 329, 330,
-					331, 333, 371, 373, 374, 375, 376, 377, 378, 392, 393, 394, 395, 442, 443
+					331, 333, 371, 373, 374, 375, 376, 377, 378, 392, 393, 394, 395, 444, 445
 				]
 			)
 		)
@@ -97845,10 +97936,10 @@ const statement_block_unsafe$306_statements = (value: statement_block_unsafe$306
 			return b.expressionStatement.withSemi(expression_cast_conversion$270(value));
 		case 'list':
 		case 'expression.collection.list':
-			return b.expressionStatement.withSemi(expression_collection_list$443(value));
+			return b.expressionStatement.withSemi(expression_collection_list$445(value));
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return b.expressionStatement.withSemi(expression_collection_list_repeat$442(value));
+			return b.expressionStatement.withSemi(expression_collection_list_repeat$444(value));
 		case 'collection.struct':
 		case 'expression.collection.struct':
 			return b.expressionStatement.withSemi(expression_collection_struct$279(value));
@@ -98371,7 +98462,7 @@ const statement_block_unsafe$306_trailingExpression = (value: statement_block_un
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
 					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
-					393, 394, 395, 442, 443
+					393, 394, 395, 444, 445
 				]
 			)
 		)
@@ -98486,10 +98577,10 @@ const statement_block_unsafe$306_trailingExpression = (value: statement_block_un
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$443(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$442(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -98991,7 +99082,7 @@ const statement_break$301_expression = (value: statement_break$301_expression$It
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
 					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
-					393, 394, 395, 442, 443
+					393, 394, 395, 444, 445
 				]
 			)
 		)
@@ -99106,10 +99197,10 @@ const statement_break$301_expression = (value: statement_break$301_expression$It
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$443(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$442(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -99680,7 +99771,7 @@ const statement_if$284_condition = (value: statement_if$284_condition$Item) => {
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 285, 286, 289, 294, 295, 296, 297, 298,
 					301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377,
-					378, 392, 393, 394, 395, 442, 443
+					378, 392, 393, 394, 395, 444, 445
 				]
 			)
 		)
@@ -99801,10 +99892,10 @@ const statement_if$284_condition = (value: statement_if$284_condition$Item) => {
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$443(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$442(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -100599,7 +100690,7 @@ const statement_if$284_statements = (value: statement_if$284_statements$Item) =>
 				[
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 260, 263, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 298, 301, 302, 303, 304, 305, 325, 328, 329, 330,
-					331, 333, 371, 373, 374, 375, 376, 377, 378, 392, 393, 394, 395, 442, 443
+					331, 333, 371, 373, 374, 375, 376, 377, 378, 392, 393, 394, 395, 444, 445
 				]
 			)
 		)
@@ -100982,10 +101073,10 @@ const statement_if$284_statements = (value: statement_if$284_statements$Item) =>
 			return b.expressionStatement.withSemi(expression_cast_conversion$270(value));
 		case 'list':
 		case 'expression.collection.list':
-			return b.expressionStatement.withSemi(expression_collection_list$443(value));
+			return b.expressionStatement.withSemi(expression_collection_list$445(value));
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return b.expressionStatement.withSemi(expression_collection_list_repeat$442(value));
+			return b.expressionStatement.withSemi(expression_collection_list_repeat$444(value));
 		case 'collection.struct':
 		case 'expression.collection.struct':
 			return b.expressionStatement.withSemi(expression_collection_struct$279(value));
@@ -101508,7 +101599,7 @@ const statement_if$284_trailingExpression = (value: statement_if$284_trailingExp
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
 					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
-					393, 394, 395, 442, 443
+					393, 394, 395, 444, 445
 				]
 			)
 		)
@@ -101623,10 +101714,10 @@ const statement_if$284_trailingExpression = (value: statement_if$284_trailingExp
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$443(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$442(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -101867,7 +101958,7 @@ const statement_import$223_argument = (value: statement_import$223_argument$Item
 			case 'crate':
 				return 131;
 			case 'self':
-				return 491;
+				return 493;
 			case 'super':
 				return 130;
 			default:
@@ -101879,7 +101970,7 @@ const statement_import$223_argument = (value: statement_import$223_argument$Item
 		return unnumbered('statement.import.argument', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [1, 130, 131, 225, 226, 227, 228, 260, 491])) return value;
+		if (seated(value, [1, 130, 131, 225, 226, 227, 228, 260, 493])) return value;
 		return unseated('statement.import.argument', value);
 	}
 	switch (value.$path) {
@@ -101898,7 +101989,7 @@ const statement_import$223_argument = (value: statement_import$223_argument$Item
 		case 'identifier':
 			if (value.$value === 'super') return identifier$130(value);
 			if (value.$value === 'crate') return identifier$131(value);
-			if (value.$value === 'self') return identifier$491(value);
+			if (value.$value === 'self') return identifier$493(value);
 			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
@@ -102503,7 +102594,7 @@ const statement_loop$295_statements = (value: statement_loop$295_statements$Item
 				[
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 260, 263, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 298, 301, 302, 303, 304, 305, 325, 328, 329, 330,
-					331, 333, 371, 373, 374, 375, 376, 377, 378, 392, 393, 394, 395, 442, 443
+					331, 333, 371, 373, 374, 375, 376, 377, 378, 392, 393, 394, 395, 444, 445
 				]
 			)
 		)
@@ -102886,10 +102977,10 @@ const statement_loop$295_statements = (value: statement_loop$295_statements$Item
 			return b.expressionStatement.withSemi(expression_cast_conversion$270(value));
 		case 'list':
 		case 'expression.collection.list':
-			return b.expressionStatement.withSemi(expression_collection_list$443(value));
+			return b.expressionStatement.withSemi(expression_collection_list$445(value));
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return b.expressionStatement.withSemi(expression_collection_list_repeat$442(value));
+			return b.expressionStatement.withSemi(expression_collection_list_repeat$444(value));
 		case 'collection.struct':
 		case 'expression.collection.struct':
 			return b.expressionStatement.withSemi(expression_collection_struct$279(value));
@@ -103412,7 +103503,7 @@ const statement_loop$295_trailingExpression = (value: statement_loop$295_trailin
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
 					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
-					393, 394, 395, 442, 443
+					393, 394, 395, 444, 445
 				]
 			)
 		)
@@ -103527,10 +103618,10 @@ const statement_loop$295_trailingExpression = (value: statement_loop$295_trailin
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$443(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$442(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -104032,7 +104123,7 @@ const statement_loop_for_each$296_iterable = (value: statement_loop_for_each$296
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
 					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
-					393, 394, 395, 442, 443
+					393, 394, 395, 444, 445
 				]
 			)
 		)
@@ -104147,10 +104238,10 @@ const statement_loop_for_each$296_iterable = (value: statement_loop_for_each$296
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$443(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$442(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -104961,7 +105052,7 @@ const statement_loop_for_each$296_statements = (value: statement_loop_for_each$2
 				[
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 260, 263, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 298, 301, 302, 303, 304, 305, 325, 328, 329, 330,
-					331, 333, 371, 373, 374, 375, 376, 377, 378, 392, 393, 394, 395, 442, 443
+					331, 333, 371, 373, 374, 375, 376, 377, 378, 392, 393, 394, 395, 444, 445
 				]
 			)
 		)
@@ -105344,10 +105435,10 @@ const statement_loop_for_each$296_statements = (value: statement_loop_for_each$2
 			return b.expressionStatement.withSemi(expression_cast_conversion$270(value));
 		case 'list':
 		case 'expression.collection.list':
-			return b.expressionStatement.withSemi(expression_collection_list$443(value));
+			return b.expressionStatement.withSemi(expression_collection_list$445(value));
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return b.expressionStatement.withSemi(expression_collection_list_repeat$442(value));
+			return b.expressionStatement.withSemi(expression_collection_list_repeat$444(value));
 		case 'collection.struct':
 		case 'expression.collection.struct':
 			return b.expressionStatement.withSemi(expression_collection_struct$279(value));
@@ -105719,8 +105810,8 @@ const statement_loop_for_each$296_target = (value: statement_loop_for_each$296_t
 				value,
 				[
 					1, 119, 120, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 260, 311, 312, 313, 314, 315, 316, 318,
-					319, 320, 321, 322, 323, 324, 326, 327, 328, 329, 330, 331, 333, 355, 371, 421, 422, 423, 437, 438, 439, 485,
-					488
+					319, 320, 321, 322, 323, 324, 326, 327, 328, 329, 330, 331, 333, 355, 371, 421, 422, 423, 437, 438, 439, 487,
+					490
 				]
 			)
 		)
@@ -105814,7 +105905,7 @@ const statement_loop_for_each$296_target = (value: statement_loop_for_each$296_t
 			return pattern_as$322(value);
 		case 'const':
 		case 'pattern.const':
-			return pattern_const$485(value);
+			return pattern_const$487(value);
 		case 'construct':
 		case 'pattern.expression.call.construct':
 			if (value.fields !== undefined && value.type !== undefined && value.arguments === undefined)
@@ -105830,7 +105921,7 @@ const statement_loop_for_each$296_target = (value: statement_loop_for_each$296_t
 			return pattern_list$314(value);
 		case 'macro':
 		case 'pattern.macro':
-			return pattern_macro$488(value);
+			return pattern_macro$490(value);
 		case 'mutable':
 		case 'pattern.mutable':
 			return pattern_mutable$319(value);
@@ -106154,7 +106245,7 @@ const statement_loop_for_each$296_trailingExpression = (value: statement_loop_fo
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
 					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
-					393, 394, 395, 442, 443
+					393, 394, 395, 444, 445
 				]
 			)
 		)
@@ -106269,10 +106360,10 @@ const statement_loop_for_each$296_trailingExpression = (value: statement_loop_fo
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$443(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$442(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -106780,7 +106871,7 @@ const statement_loop_while$294_condition = (value: statement_loop_while$294_cond
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 285, 286, 289, 294, 295, 296, 297, 298,
 					301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377,
-					378, 392, 393, 394, 395, 442, 443
+					378, 392, 393, 394, 395, 444, 445
 				]
 			)
 		)
@@ -106901,10 +106992,10 @@ const statement_loop_while$294_condition = (value: statement_loop_while$294_cond
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$443(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$442(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -107715,7 +107806,7 @@ const statement_loop_while$294_statements = (value: statement_loop_while$294_sta
 				[
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 260, 263, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 298, 301, 302, 303, 304, 305, 325, 328, 329, 330,
-					331, 333, 371, 373, 374, 375, 376, 377, 378, 392, 393, 394, 395, 442, 443
+					331, 333, 371, 373, 374, 375, 376, 377, 378, 392, 393, 394, 395, 444, 445
 				]
 			)
 		)
@@ -108098,10 +108189,10 @@ const statement_loop_while$294_statements = (value: statement_loop_while$294_sta
 			return b.expressionStatement.withSemi(expression_cast_conversion$270(value));
 		case 'list':
 		case 'expression.collection.list':
-			return b.expressionStatement.withSemi(expression_collection_list$443(value));
+			return b.expressionStatement.withSemi(expression_collection_list$445(value));
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return b.expressionStatement.withSemi(expression_collection_list_repeat$442(value));
+			return b.expressionStatement.withSemi(expression_collection_list_repeat$444(value));
 		case 'collection.struct':
 		case 'expression.collection.struct':
 			return b.expressionStatement.withSemi(expression_collection_struct$279(value));
@@ -108624,7 +108715,7 @@ const statement_loop_while$294_trailingExpression = (value: statement_loop_while
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
 					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
-					393, 394, 395, 442, 443
+					393, 394, 395, 444, 445
 				]
 			)
 		)
@@ -108739,10 +108830,10 @@ const statement_loop_while$294_trailingExpression = (value: statement_loop_while
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$443(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$442(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -109244,7 +109335,7 @@ const statement_return$271_expression = (value: statement_return$271_expression$
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
 					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
-					393, 394, 395, 442, 443
+					393, 394, 395, 444, 445
 				]
 			)
 		)
@@ -109359,10 +109450,10 @@ const statement_return$271_expression = (value: statement_return$271_expression$
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$443(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$442(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -109594,15 +109685,15 @@ type type_abstract$252_bounds$item$Item =
 	| BuildInput<RustMap, 'identifier.qualified'>
 	| TailInput<RustMap, 'identifier.qualified', 'qualified'>
 	| RustMap['narrowings']['type.abstract']['bounds']['identifier.qualified']
-	| BuildInput<RustMap, 'type.function'>
-	| TailInput<RustMap, 'type.function', 'function'>
-	| RustMap['nodes']['type.function']
-	| BuildInput<RustMap, 'type.generic'>
-	| TailInput<RustMap, 'type.generic', 'generic'>
-	| RustMap['nodes']['type.generic']
-	| BuildInput<RustMap, 'type.parenthesized'>
-	| TailInput<RustMap, 'type.parenthesized', 'parenthesized'>
-	| RustMap['nodes']['type.parenthesized'];
+	| BuildInput<RustMap, 'type.expression.function'>
+	| TailInput<RustMap, 'type.expression.function', 'function'>
+	| RustMap['nodes']['type.expression.function']
+	| BuildInput<RustMap, 'type.expression.instantiation'>
+	| TailInput<RustMap, 'type.expression.instantiation', 'instantiation'>
+	| RustMap['nodes']['type.expression.instantiation']
+	| BuildInput<RustMap, 'type.expression.parenthesized'>
+	| TailInput<RustMap, 'type.expression.parenthesized', 'parenthesized'>
+	| RustMap['nodes']['type.expression.parenthesized'];
 const type_abstract$252_bounds$item = (value: type_abstract$252_bounds$item$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
@@ -109634,19 +109725,226 @@ const type_abstract$252_bounds$item = (value: type_abstract$252_bounds$item$Item
 		case 'identifier.qualified':
 			return identifier_qualified$262(value);
 		case 'function':
-		case 'type.function':
+		case 'type.expression.function':
 			return unbuilt('type.abstract.bounds', value);
-		case 'generic':
-		case 'type.generic':
-			return type_generic$243(value);
+		case 'instantiation':
+		case 'type.expression.instantiation':
+			return type_expression_instantiation$243(value);
 		case 'parenthesized':
-		case 'type.parenthesized':
-			return type_parenthesized$434(value);
+		case 'type.expression.parenthesized':
+			return type_expression_parenthesized$434(value);
 		default:
 			return unbuilt('type.abstract.bounds', value);
 	}
 };
-type type_array$238_element$Item =
+type type_dynamic$253_bounds$item$Item =
+	| Text<RustMap, 'identifier'>
+	| BuildInput<RustMap, 'clause.bounds.higher_ranked'>
+	| TailInput<RustMap, 'clause.bounds.higher_ranked', 'higher_ranked'>
+	| RustMap['nodes']['clause.bounds.higher_ranked']
+	| BuildInput<RustMap, 'clause.bounds.removed'>
+	| TailInput<RustMap, 'clause.bounds.removed', 'removed'>
+	| RustMap['nodes']['clause.bounds.removed']
+	| BuildInput<RustMap, 'clause.bounds.use'>
+	| TailInput<RustMap, 'clause.bounds.use', 'use'>
+	| RustMap['nodes']['clause.bounds.use']
+	| BuildInput<RustMap, 'identifier'>
+	| RustMap['nodes']['identifier']
+	| BuildInput<RustMap, 'identifier.lifetime'>
+	| TailInput<RustMap, 'identifier.lifetime', 'lifetime'>
+	| RustMap['nodes']['identifier.lifetime']
+	| BuildInput<RustMap, 'identifier.qualified'>
+	| TailInput<RustMap, 'identifier.qualified', 'qualified'>
+	| RustMap['narrowings']['type.dynamic']['bounds']['identifier.qualified']
+	| BuildInput<RustMap, 'type.expression.function'>
+	| TailInput<RustMap, 'type.expression.function', 'function'>
+	| RustMap['nodes']['type.expression.function']
+	| BuildInput<RustMap, 'type.expression.instantiation'>
+	| TailInput<RustMap, 'type.expression.instantiation', 'instantiation'>
+	| RustMap['nodes']['type.expression.instantiation']
+	| BuildInput<RustMap, 'type.expression.parenthesized'>
+	| TailInput<RustMap, 'type.expression.parenthesized', 'parenthesized'>
+	| RustMap['nodes']['type.expression.parenthesized'];
+const type_dynamic$253_bounds$item = (value: type_dynamic$253_bounds$item$Item) => {
+	if (typeof value === 'string') {
+		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
+		return b.identifier(value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered('type.dynamic.bounds', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [1, 216, 217, 237, 243, 246, 262, 384, 434])) return value;
+		return unseated('type.dynamic.bounds', value);
+	}
+	switch (value.$path) {
+		case 'higher_ranked':
+		case 'clause.bounds.higher_ranked':
+			return unbuilt('type.dynamic.bounds', value);
+		case 'removed':
+		case 'clause.bounds.removed':
+			return clause_bounds_removed$217(value);
+		case 'use':
+		case 'clause.bounds.use':
+			return clause_bounds_use$246(value);
+		case 'identifier':
+			return identifier$1(value);
+		case 'lifetime':
+		case 'identifier.lifetime':
+			return identifier_lifetime$237(value);
+		case 'qualified':
+		case 'identifier.qualified':
+			return identifier_qualified$262(value);
+		case 'function':
+		case 'type.expression.function':
+			return unbuilt('type.dynamic.bounds', value);
+		case 'instantiation':
+		case 'type.expression.instantiation':
+			return type_expression_instantiation$243(value);
+		case 'parenthesized':
+		case 'type.expression.parenthesized':
+			return type_expression_parenthesized$434(value);
+		default:
+			return unbuilt('type.dynamic.bounds', value);
+	}
+};
+type type_dynamic_bare$245_bounds$item$Item =
+	| Text<RustMap, 'identifier'>
+	| BuildInput<RustMap, 'clause.bounds.higher_ranked'>
+	| TailInput<RustMap, 'clause.bounds.higher_ranked', 'higher_ranked'>
+	| RustMap['nodes']['clause.bounds.higher_ranked']
+	| BuildInput<RustMap, 'clause.bounds.removed'>
+	| TailInput<RustMap, 'clause.bounds.removed', 'removed'>
+	| RustMap['nodes']['clause.bounds.removed']
+	| BuildInput<RustMap, 'clause.bounds.use'>
+	| TailInput<RustMap, 'clause.bounds.use', 'use'>
+	| RustMap['nodes']['clause.bounds.use']
+	| BuildInput<RustMap, 'identifier'>
+	| RustMap['nodes']['identifier']
+	| BuildInput<RustMap, 'identifier.lifetime'>
+	| TailInput<RustMap, 'identifier.lifetime', 'lifetime'>
+	| RustMap['nodes']['identifier.lifetime']
+	| BuildInput<RustMap, 'identifier.qualified'>
+	| TailInput<RustMap, 'identifier.qualified', 'qualified'>
+	| RustMap['narrowings']['type.dynamic.bare']['bounds']['identifier.qualified']
+	| BuildInput<RustMap, 'type.expression.function'>
+	| TailInput<RustMap, 'type.expression.function', 'function'>
+	| RustMap['nodes']['type.expression.function']
+	| BuildInput<RustMap, 'type.expression.instantiation'>
+	| TailInput<RustMap, 'type.expression.instantiation', 'instantiation'>
+	| RustMap['nodes']['type.expression.instantiation']
+	| BuildInput<RustMap, 'type.expression.parenthesized'>
+	| TailInput<RustMap, 'type.expression.parenthesized', 'parenthesized'>
+	| RustMap['nodes']['type.expression.parenthesized'];
+const type_dynamic_bare$245_bounds$item = (value: type_dynamic_bare$245_bounds$item$Item) => {
+	if (typeof value === 'string') {
+		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
+		return b.identifier(value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered('type.dynamic.bare.bounds', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [1, 216, 217, 237, 243, 246, 262, 384, 434])) return value;
+		return unseated('type.dynamic.bare.bounds', value);
+	}
+	switch (value.$path) {
+		case 'higher_ranked':
+		case 'clause.bounds.higher_ranked':
+			return unbuilt('type.dynamic.bare.bounds', value);
+		case 'removed':
+		case 'clause.bounds.removed':
+			return clause_bounds_removed$217(value);
+		case 'use':
+		case 'clause.bounds.use':
+			return clause_bounds_use$246(value);
+		case 'identifier':
+			return identifier$1(value);
+		case 'lifetime':
+		case 'identifier.lifetime':
+			return identifier_lifetime$237(value);
+		case 'qualified':
+		case 'identifier.qualified':
+			return identifier_qualified$262(value);
+		case 'function':
+		case 'type.expression.function':
+			return unbuilt('type.dynamic.bare.bounds', value);
+		case 'instantiation':
+		case 'type.expression.instantiation':
+			return type_expression_instantiation$243(value);
+		case 'parenthesized':
+		case 'type.expression.parenthesized':
+			return type_expression_parenthesized$434(value);
+		default:
+			return unbuilt('type.dynamic.bare.bounds', value);
+	}
+};
+type type_expression_call_macro$491_arguments$Item =
+	| BuildInput<RustMap, 'element.macro.token_tree.delimited.brace'>
+	| TailInput<RustMap, 'element.macro.token_tree.delimited.brace', 'brace'>
+	| RustMap['nodes']['element.macro.token_tree.delimited.brace']
+	| BuildInput<RustMap, 'element.macro.token_tree.delimited.bracket'>
+	| TailInput<RustMap, 'element.macro.token_tree.delimited.bracket', 'bracket'>
+	| RustMap['nodes']['element.macro.token_tree.delimited.bracket']
+	| BuildInput<RustMap, 'element.macro.token_tree.delimited.paren'>
+	| TailInput<RustMap, 'element.macro.token_tree.delimited.paren', 'paren'>
+	| RustMap['nodes']['element.macro.token_tree.delimited.paren'];
+const type_expression_call_macro$491_arguments = (value: type_expression_call_macro$491_arguments$Item) => {
+	if (typeof value === 'string') {
+		return untexted('type.expression.call.macro.arguments', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered('type.expression.call.macro.arguments', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [257, 413, 414, 415])) return value;
+		return unseated('type.expression.call.macro.arguments', value);
+	}
+	switch (value.$path) {
+		case 'brace':
+		case 'element.macro.token_tree.delimited.brace':
+			return element_macro_token_tree_delimited_brace$415(value);
+		case 'bracket':
+		case 'element.macro.token_tree.delimited.bracket':
+			return element_macro_token_tree_delimited_bracket$414(value);
+		case 'paren':
+		case 'element.macro.token_tree.delimited.paren':
+			return element_macro_token_tree_delimited_paren$413(value);
+		default:
+			return unbuilt('type.expression.call.macro.arguments', value);
+	}
+};
+type type_expression_call_macro$491_callee$Item =
+	| Text<RustMap, 'identifier'>
+	| BuildInput<RustMap, 'identifier'>
+	| RustMap['nodes']['identifier']
+	| PathInput<RustMap, 'identifier.qualified'>
+	| TailInput<RustMap, 'identifier.qualified', 'qualified'>
+	| RustMap['narrowings']['type.expression.call.macro']['callee']['identifier.qualified'];
+const type_expression_call_macro$491_callee = (value: type_expression_call_macro$491_callee$Item) => {
+	if (typeof value === 'string') {
+		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
+		return b.identifier(value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered('type.expression.call.macro.callee', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [1, 260])) return value;
+		return unseated('type.expression.call.macro.callee', value);
+	}
+	switch (value.$path) {
+		case 'identifier':
+			return identifier$1(value);
+		case undefined:
+		case 'qualified':
+		case 'identifier.qualified':
+			return identifier_qualified$260(value);
+		default:
+			return unbuilt('type.expression.call.macro.callee', value);
+	}
+};
+type type_expression_collection_list$442_element$Item =
 	| '!'
 	| '()'
 	| 'bool'
@@ -109667,6 +109965,7 @@ type type_array$238_element$Item =
 	| 'u8'
 	| 'usize'
 	| Text<RustMap, 'identifier'>
+	| Text<RustMap, 'type.expression.unit'>
 	| Text<RustMap, 'type.primitive.boolean'>
 	| Text<RustMap, 'type.primitive.character'>
 	| Text<RustMap, 'type.primitive.floating.float32'>
@@ -109679,46 +109978,48 @@ type type_array$238_element$Item =
 	| Text<RustMap, 'type.primitive.integral.size'>
 	| Text<RustMap, 'type.primitive.never'>
 	| Text<RustMap, 'type.primitive.string'>
-	| Text<RustMap, 'type.unit'>
 	| BuildInput<RustMap, 'identifier'>
 	| RustMap['nodes']['identifier']
 	| BuildInput<RustMap, 'identifier.qualified'>
 	| TailInput<RustMap, 'identifier.qualified', 'qualified'>
-	| RustMap['narrowings']['type.array']['element']['identifier.qualified']
+	| RustMap['narrowings']['type.expression.collection.list']['element']['identifier.qualified']
 	| BuildInput<RustMap, 'type.abstract'>
 	| TailInput<RustMap, 'type.abstract', 'abstract'>
 	| RustMap['nodes']['type.abstract']
-	| BuildInput<RustMap, 'type.array'>
-	| TailInput<RustMap, 'type.array', 'array'>
-	| RustMap['nodes']['type.array']
 	| BuildInput<RustMap, 'type.dynamic'>
 	| TailInput<RustMap, 'type.dynamic', 'dynamic'>
 	| RustMap['nodes']['type.dynamic']
 	| BuildInput<RustMap, 'type.dynamic.bare'>
 	| TailInput<RustMap, 'type.dynamic.bare', 'bare'>
 	| RustMap['nodes']['type.dynamic.bare']
-	| BuildInput<RustMap, 'type.function'>
-	| TailInput<RustMap, 'type.function', 'function'>
-	| RustMap['nodes']['type.function']
-	| BuildInput<RustMap, 'type.generic'>
-	| TailInput<RustMap, 'type.generic', 'generic'>
-	| RustMap['nodes']['type.generic']
-	| BuildInput<RustMap, 'type.macro'>
-	| TailInput<RustMap, 'type.macro', 'macro'>
-	| RustMap['nodes']['type.macro']
-	| BuildInput<RustMap, 'type.parenthesized'>
-	| TailInput<RustMap, 'type.parenthesized', 'parenthesized'>
-	| RustMap['nodes']['type.parenthesized']
-	| BuildInput<RustMap, 'type.pointer'>
-	| TailInput<RustMap, 'type.pointer', 'pointer'>
-	| RustMap['nodes']['type.pointer']
-	| BuildInput<RustMap, 'type.reference'>
-	| TailInput<RustMap, 'type.reference', 'reference'>
-	| RustMap['nodes']['type.reference']
-	| BuildInput<RustMap, 'type.tuple'>
-	| TailInput<RustMap, 'type.tuple', 'tuple'>
-	| RustMap['nodes']['type.tuple'];
-const type_array$238_element = (value: type_array$238_element$Item) => {
+	| BuildInput<RustMap, 'type.expression.call.macro'>
+	| TailInput<RustMap, 'type.expression.call.macro', 'macro'>
+	| RustMap['nodes']['type.expression.call.macro']
+	| BuildInput<RustMap, 'type.expression.collection.list'>
+	| TailInput<RustMap, 'type.expression.collection.list', 'list'>
+	| RustMap['nodes']['type.expression.collection.list']
+	| BuildInput<RustMap, 'type.expression.collection.list.repeat'>
+	| TailInput<RustMap, 'type.expression.collection.list.repeat', 'repeat'>
+	| RustMap['nodes']['type.expression.collection.list.repeat']
+	| BuildInput<RustMap, 'type.expression.collection.tuple'>
+	| TailInput<RustMap, 'type.expression.collection.tuple', 'tuple'>
+	| RustMap['nodes']['type.expression.collection.tuple']
+	| BuildInput<RustMap, 'type.expression.function'>
+	| TailInput<RustMap, 'type.expression.function', 'function'>
+	| RustMap['nodes']['type.expression.function']
+	| BuildInput<RustMap, 'type.expression.instantiation'>
+	| TailInput<RustMap, 'type.expression.instantiation', 'instantiation'>
+	| RustMap['nodes']['type.expression.instantiation']
+	| BuildInput<RustMap, 'type.expression.parenthesized'>
+	| TailInput<RustMap, 'type.expression.parenthesized', 'parenthesized'>
+	| RustMap['nodes']['type.expression.parenthesized']
+	| BuildInput<RustMap, 'type.expression.reference'>
+	| TailInput<RustMap, 'type.expression.reference', 'reference'>
+	| RustMap['nodes']['type.expression.reference']
+	| BuildInput<RustMap, 'type.expression.reference.raw'>
+	| TailInput<RustMap, 'type.expression.reference.raw', 'raw'>
+	| RustMap['nodes']['type.expression.reference.raw'];
+const type_expression_collection_list$442_element = (value: type_expression_collection_list$442_element$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case '!':
@@ -109765,7 +110066,7 @@ const type_array$238_element = (value: type_array$238_element$Item) => {
 		}
 	}
 	if (typeof value === 'number') {
-		return unnumbered('type.array.element', Number.isSafeInteger(value) ? 'integer' : 'float');
+		return unnumbered('type.expression.collection.list.element', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
 		if (
@@ -109773,12 +110074,12 @@ const type_array$238_element = (value: type_array$238_element$Item) => {
 				value,
 				[
 					1, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 235, 238, 239, 240, 241, 243, 245, 249,
-					250, 251, 252, 253, 262, 338, 361, 384, 385, 390, 391, 489
+					250, 251, 252, 253, 262, 338, 361, 384, 385, 390, 391, 441, 442, 491
 				]
 			)
 		)
 			return value;
-		return unseated('type.array.element', value);
+		return unseated('type.expression.collection.list.element', value);
 	}
 	switch (value.$path) {
 		case 'identifier':
@@ -109789,42 +110090,236 @@ const type_array$238_element = (value: type_array$238_element$Item) => {
 		case 'abstract':
 		case 'type.abstract':
 			return type_abstract$252(value);
-		case 'array':
-		case 'type.array':
-			return type_array$238(value);
 		case 'dynamic':
 		case 'type.dynamic':
 			return type_dynamic$253(value);
 		case 'bare':
 		case 'type.dynamic.bare':
 			return type_dynamic_bare$245(value);
-		case 'function':
-		case 'type.function':
-			return unbuilt('type.array.element', value);
-		case 'generic':
-		case 'type.generic':
-			return type_generic$243(value);
 		case 'macro':
-		case 'type.macro':
-			return type_macro$489(value);
-		case 'parenthesized':
-		case 'type.parenthesized':
-			return type_parenthesized$361(value);
-		case 'pointer':
-		case 'type.pointer':
-			if ((value.$modifiers ?? []).includes('writable') && value.type !== undefined) return type_pointer$391(value);
-			return type_pointer$390(value);
-		case 'reference':
-		case 'type.reference':
-			return type_reference$249(value);
+		case 'type.expression.call.macro':
+			return type_expression_call_macro$491(value);
+		case 'list':
+		case 'type.expression.collection.list':
+			return type_expression_collection_list$442(value);
+		case 'repeat':
+		case 'type.expression.collection.list.repeat':
+			return type_expression_collection_list_repeat$441(value);
 		case 'tuple':
-		case 'type.tuple':
-			return type_tuple$240(value);
+		case 'type.expression.collection.tuple':
+			return type_expression_collection_tuple$240(value);
+		case 'function':
+		case 'type.expression.function':
+			return unbuilt('type.expression.collection.list.element', value);
+		case 'instantiation':
+		case 'type.expression.instantiation':
+			return type_expression_instantiation$243(value);
+		case 'parenthesized':
+		case 'type.expression.parenthesized':
+			return type_expression_parenthesized$361(value);
+		case 'reference':
+		case 'type.expression.reference':
+			return type_expression_reference$249(value);
+		case 'raw':
+		case 'type.expression.reference.raw':
+			if ((value.$modifiers ?? []).includes('writable') && value.type !== undefined)
+				return type_expression_reference_raw$391(value);
+			return type_expression_reference_raw$390(value);
 		default:
-			return unbuilt('type.array.element', value);
+			return unbuilt('type.expression.collection.list.element', value);
 	}
 };
-type type_array$238_length$Item =
+type type_expression_collection_list_repeat$441_element$Item =
+	| '!'
+	| '()'
+	| 'bool'
+	| 'char'
+	| 'f32'
+	| 'f64'
+	| 'i128'
+	| 'i16'
+	| 'i32'
+	| 'i64'
+	| 'i8'
+	| 'isize'
+	| 'str'
+	| 'u128'
+	| 'u16'
+	| 'u32'
+	| 'u64'
+	| 'u8'
+	| 'usize'
+	| Text<RustMap, 'identifier'>
+	| Text<RustMap, 'type.expression.unit'>
+	| Text<RustMap, 'type.primitive.boolean'>
+	| Text<RustMap, 'type.primitive.character'>
+	| Text<RustMap, 'type.primitive.floating.float32'>
+	| Text<RustMap, 'type.primitive.floating.float64'>
+	| Text<RustMap, 'type.primitive.integral.int128'>
+	| Text<RustMap, 'type.primitive.integral.int16'>
+	| Text<RustMap, 'type.primitive.integral.int32'>
+	| Text<RustMap, 'type.primitive.integral.int64'>
+	| Text<RustMap, 'type.primitive.integral.int8'>
+	| Text<RustMap, 'type.primitive.integral.size'>
+	| Text<RustMap, 'type.primitive.never'>
+	| Text<RustMap, 'type.primitive.string'>
+	| BuildInput<RustMap, 'identifier'>
+	| RustMap['nodes']['identifier']
+	| BuildInput<RustMap, 'identifier.qualified'>
+	| TailInput<RustMap, 'identifier.qualified', 'qualified'>
+	| RustMap['narrowings']['type.expression.collection.list.repeat']['element']['identifier.qualified']
+	| BuildInput<RustMap, 'type.abstract'>
+	| TailInput<RustMap, 'type.abstract', 'abstract'>
+	| RustMap['nodes']['type.abstract']
+	| BuildInput<RustMap, 'type.dynamic'>
+	| TailInput<RustMap, 'type.dynamic', 'dynamic'>
+	| RustMap['nodes']['type.dynamic']
+	| BuildInput<RustMap, 'type.dynamic.bare'>
+	| TailInput<RustMap, 'type.dynamic.bare', 'bare'>
+	| RustMap['nodes']['type.dynamic.bare']
+	| BuildInput<RustMap, 'type.expression.call.macro'>
+	| TailInput<RustMap, 'type.expression.call.macro', 'macro'>
+	| RustMap['nodes']['type.expression.call.macro']
+	| BuildInput<RustMap, 'type.expression.collection.list'>
+	| TailInput<RustMap, 'type.expression.collection.list', 'list'>
+	| RustMap['nodes']['type.expression.collection.list']
+	| BuildInput<RustMap, 'type.expression.collection.list.repeat'>
+	| TailInput<RustMap, 'type.expression.collection.list.repeat', 'repeat'>
+	| RustMap['nodes']['type.expression.collection.list.repeat']
+	| BuildInput<RustMap, 'type.expression.collection.tuple'>
+	| TailInput<RustMap, 'type.expression.collection.tuple', 'tuple'>
+	| RustMap['nodes']['type.expression.collection.tuple']
+	| BuildInput<RustMap, 'type.expression.function'>
+	| TailInput<RustMap, 'type.expression.function', 'function'>
+	| RustMap['nodes']['type.expression.function']
+	| BuildInput<RustMap, 'type.expression.instantiation'>
+	| TailInput<RustMap, 'type.expression.instantiation', 'instantiation'>
+	| RustMap['nodes']['type.expression.instantiation']
+	| BuildInput<RustMap, 'type.expression.parenthesized'>
+	| TailInput<RustMap, 'type.expression.parenthesized', 'parenthesized'>
+	| RustMap['nodes']['type.expression.parenthesized']
+	| BuildInput<RustMap, 'type.expression.reference'>
+	| TailInput<RustMap, 'type.expression.reference', 'reference'>
+	| RustMap['nodes']['type.expression.reference']
+	| BuildInput<RustMap, 'type.expression.reference.raw'>
+	| TailInput<RustMap, 'type.expression.reference.raw', 'raw'>
+	| RustMap['nodes']['type.expression.reference.raw'];
+const type_expression_collection_list_repeat$441_element = (
+	value: type_expression_collection_list_repeat$441_element$Item
+) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case '!':
+				return 251;
+			case '()':
+				return 241;
+			case 'bool':
+				return 74;
+			case 'char':
+				return 76;
+			case 'f32':
+				return 72;
+			case 'f64':
+				return 73;
+			case 'i128':
+				return 69;
+			case 'i16':
+				return 63;
+			case 'i32':
+				return 65;
+			case 'i64':
+				return 67;
+			case 'i8':
+				return 61;
+			case 'isize':
+				return 70;
+			case 'str':
+				return 75;
+			case 'u128':
+				return 68;
+			case 'u16':
+				return 62;
+			case 'u32':
+				return 64;
+			case 'u64':
+				return 66;
+			case 'u8':
+				return 60;
+			case 'usize':
+				return 71;
+			default:
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
+				return b.identifier(value);
+		}
+	}
+	if (typeof value === 'number') {
+		return unnumbered(
+			'type.expression.collection.list.repeat.element',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
+	}
+	if (isNode(value)) {
+		if (
+			seated(
+				value,
+				[
+					1, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 235, 238, 239, 240, 241, 243, 245, 249,
+					250, 251, 252, 253, 262, 338, 361, 384, 385, 390, 391, 441, 442, 491
+				]
+			)
+		)
+			return value;
+		return unseated('type.expression.collection.list.repeat.element', value);
+	}
+	switch (value.$path) {
+		case 'identifier':
+			return identifier$1(value);
+		case 'qualified':
+		case 'identifier.qualified':
+			return identifier_qualified$262(value);
+		case 'abstract':
+		case 'type.abstract':
+			return type_abstract$252(value);
+		case 'dynamic':
+		case 'type.dynamic':
+			return type_dynamic$253(value);
+		case 'bare':
+		case 'type.dynamic.bare':
+			return type_dynamic_bare$245(value);
+		case 'macro':
+		case 'type.expression.call.macro':
+			return type_expression_call_macro$491(value);
+		case 'list':
+		case 'type.expression.collection.list':
+			return type_expression_collection_list$442(value);
+		case 'repeat':
+		case 'type.expression.collection.list.repeat':
+			return type_expression_collection_list_repeat$441(value);
+		case 'tuple':
+		case 'type.expression.collection.tuple':
+			return type_expression_collection_tuple$240(value);
+		case 'function':
+		case 'type.expression.function':
+			return unbuilt('type.expression.collection.list.repeat.element', value);
+		case 'instantiation':
+		case 'type.expression.instantiation':
+			return type_expression_instantiation$243(value);
+		case 'parenthesized':
+		case 'type.expression.parenthesized':
+			return type_expression_parenthesized$361(value);
+		case 'reference':
+		case 'type.expression.reference':
+			return type_expression_reference$249(value);
+		case 'raw':
+		case 'type.expression.reference.raw':
+			if ((value.$modifiers ?? []).includes('writable') && value.type !== undefined)
+				return type_expression_reference_raw$391(value);
+			return type_expression_reference_raw$390(value);
+		default:
+			return unbuilt('type.expression.collection.list.repeat.element', value);
+	}
+};
+type type_expression_collection_list_repeat$441_length$Item =
 	| '()'
 	| 'false'
 	| 'self'
@@ -109998,7 +110493,7 @@ type type_array$238_length$Item =
 	| BuildInput<RustMap, 'identifier'>
 	| RustMap['nodes']['identifier']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['narrowings']['type.array']['length']['identifier.qualified']
+	| RustMap['narrowings']['type.expression.collection.list.repeat']['length']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -110083,7 +110578,9 @@ type type_array$238_length$Item =
 	| BuildInput<RustMap, 'statement.return'>
 	| TailInput<RustMap, 'statement.return', 'return'>
 	| RustMap['nodes']['statement.return'];
-const type_array$238_length = (value: type_array$238_length$Item) => {
+const type_expression_collection_list_repeat$441_length = (
+	value: type_expression_collection_list_repeat$441_length$Item
+) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case '()':
@@ -110113,12 +110610,12 @@ const type_array$238_length = (value: type_array$238_length$Item) => {
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
 					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
-					393, 394, 395, 442, 443
+					393, 394, 395, 444, 445
 				]
 			)
 		)
 			return value;
-		return unseated('type.array.length', value);
+		return unseated('type.expression.collection.list.repeat.length', value);
 	}
 	switch (value.$path) {
 		case 'assignment':
@@ -110213,25 +110710,25 @@ const type_array$238_length = (value: type_array$238_length$Item) => {
 			return expression_binary_shift_right$267(value);
 		case 'call':
 		case 'expression.call':
-			return unbuilt('type.array.length', value);
+			return unbuilt('type.expression.collection.list.repeat.length', value);
 		case 'macro':
 		case 'expression.call.macro':
 			return expression_call_macro$256(value);
 		case 'call.member':
 		case 'expression.call.member':
-			return unbuilt('type.array.length', value);
+			return unbuilt('type.expression.collection.list.repeat.length', value);
 		case 'call.qualified':
 		case 'expression.call.qualified':
-			return unbuilt('type.array.length', value);
+			return unbuilt('type.expression.collection.list.repeat.length', value);
 		case 'conversion':
 		case 'expression.cast.conversion':
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$443(value);
+			return expression_collection_list$445(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$442(value);
+			return expression_collection_list_repeat$444(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -110364,7 +110861,7 @@ const type_array$238_length = (value: type_array$238_length$Item) => {
 				value.content !== undefined
 			)
 				return literal_character$148(value);
-			return unbuilt('type.array.length', value);
+			return unbuilt('type.expression.collection.list.repeat.length', value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$162(value);
@@ -110436,174 +110933,219 @@ const type_array$238_length = (value: type_array$238_length$Item) => {
 			return statement_loop_while$294(value);
 		case 'match':
 		case 'statement.match':
-			return unbuilt('type.array.length', value);
+			return unbuilt('type.expression.collection.list.repeat.length', value);
 		case 'return':
 		case 'statement.return':
 			return statement_return$271(value);
 		default:
-			return unbuilt('type.array.length', value);
+			return unbuilt('type.expression.collection.list.repeat.length', value);
 	}
 };
-type type_dynamic$253_bounds$item$Item =
+type type_expression_collection_tuple$240_elements$item$Item =
+	| '!'
+	| '()'
+	| 'bool'
+	| 'char'
+	| 'f32'
+	| 'f64'
+	| 'i128'
+	| 'i16'
+	| 'i32'
+	| 'i64'
+	| 'i8'
+	| 'isize'
+	| 'str'
+	| 'u128'
+	| 'u16'
+	| 'u32'
+	| 'u64'
+	| 'u8'
+	| 'usize'
 	| Text<RustMap, 'identifier'>
-	| BuildInput<RustMap, 'clause.bounds.higher_ranked'>
-	| TailInput<RustMap, 'clause.bounds.higher_ranked', 'higher_ranked'>
-	| RustMap['nodes']['clause.bounds.higher_ranked']
-	| BuildInput<RustMap, 'clause.bounds.removed'>
-	| TailInput<RustMap, 'clause.bounds.removed', 'removed'>
-	| RustMap['nodes']['clause.bounds.removed']
-	| BuildInput<RustMap, 'clause.bounds.use'>
-	| TailInput<RustMap, 'clause.bounds.use', 'use'>
-	| RustMap['nodes']['clause.bounds.use']
+	| Text<RustMap, 'type.expression.unit'>
+	| Text<RustMap, 'type.primitive.boolean'>
+	| Text<RustMap, 'type.primitive.character'>
+	| Text<RustMap, 'type.primitive.floating.float32'>
+	| Text<RustMap, 'type.primitive.floating.float64'>
+	| Text<RustMap, 'type.primitive.integral.int128'>
+	| Text<RustMap, 'type.primitive.integral.int16'>
+	| Text<RustMap, 'type.primitive.integral.int32'>
+	| Text<RustMap, 'type.primitive.integral.int64'>
+	| Text<RustMap, 'type.primitive.integral.int8'>
+	| Text<RustMap, 'type.primitive.integral.size'>
+	| Text<RustMap, 'type.primitive.never'>
+	| Text<RustMap, 'type.primitive.string'>
 	| BuildInput<RustMap, 'identifier'>
 	| RustMap['nodes']['identifier']
-	| BuildInput<RustMap, 'identifier.lifetime'>
-	| TailInput<RustMap, 'identifier.lifetime', 'lifetime'>
-	| RustMap['nodes']['identifier.lifetime']
 	| BuildInput<RustMap, 'identifier.qualified'>
 	| TailInput<RustMap, 'identifier.qualified', 'qualified'>
-	| RustMap['narrowings']['type.dynamic']['bounds']['identifier.qualified']
-	| BuildInput<RustMap, 'type.function'>
-	| TailInput<RustMap, 'type.function', 'function'>
-	| RustMap['nodes']['type.function']
-	| BuildInput<RustMap, 'type.generic'>
-	| TailInput<RustMap, 'type.generic', 'generic'>
-	| RustMap['nodes']['type.generic']
-	| BuildInput<RustMap, 'type.parenthesized'>
-	| TailInput<RustMap, 'type.parenthesized', 'parenthesized'>
-	| RustMap['nodes']['type.parenthesized'];
-const type_dynamic$253_bounds$item = (value: type_dynamic$253_bounds$item$Item) => {
+	| RustMap['narrowings']['type.expression.collection.tuple']['elements']['identifier.qualified']
+	| BuildInput<RustMap, 'type.abstract'>
+	| TailInput<RustMap, 'type.abstract', 'abstract'>
+	| RustMap['nodes']['type.abstract']
+	| BuildInput<RustMap, 'type.dynamic'>
+	| TailInput<RustMap, 'type.dynamic', 'dynamic'>
+	| RustMap['nodes']['type.dynamic']
+	| BuildInput<RustMap, 'type.dynamic.bare'>
+	| TailInput<RustMap, 'type.dynamic.bare', 'bare'>
+	| RustMap['nodes']['type.dynamic.bare']
+	| BuildInput<RustMap, 'type.expression.call.macro'>
+	| TailInput<RustMap, 'type.expression.call.macro', 'macro'>
+	| RustMap['nodes']['type.expression.call.macro']
+	| BuildInput<RustMap, 'type.expression.collection.list'>
+	| TailInput<RustMap, 'type.expression.collection.list', 'list'>
+	| RustMap['nodes']['type.expression.collection.list']
+	| BuildInput<RustMap, 'type.expression.collection.list.repeat'>
+	| TailInput<RustMap, 'type.expression.collection.list.repeat', 'repeat'>
+	| RustMap['nodes']['type.expression.collection.list.repeat']
+	| BuildInput<RustMap, 'type.expression.collection.tuple'>
+	| TailInput<RustMap, 'type.expression.collection.tuple', 'tuple'>
+	| RustMap['nodes']['type.expression.collection.tuple']
+	| BuildInput<RustMap, 'type.expression.function'>
+	| TailInput<RustMap, 'type.expression.function', 'function'>
+	| RustMap['nodes']['type.expression.function']
+	| BuildInput<RustMap, 'type.expression.instantiation'>
+	| TailInput<RustMap, 'type.expression.instantiation', 'instantiation'>
+	| RustMap['nodes']['type.expression.instantiation']
+	| BuildInput<RustMap, 'type.expression.parenthesized'>
+	| TailInput<RustMap, 'type.expression.parenthesized', 'parenthesized'>
+	| RustMap['nodes']['type.expression.parenthesized']
+	| BuildInput<RustMap, 'type.expression.reference'>
+	| TailInput<RustMap, 'type.expression.reference', 'reference'>
+	| RustMap['nodes']['type.expression.reference']
+	| BuildInput<RustMap, 'type.expression.reference.raw'>
+	| TailInput<RustMap, 'type.expression.reference.raw', 'raw'>
+	| RustMap['nodes']['type.expression.reference.raw'];
+const type_expression_collection_tuple$240_elements$item = (
+	value: type_expression_collection_tuple$240_elements$item$Item
+) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
+		switch (value) {
+			case '!':
+				return 251;
+			case '()':
+				return 241;
+			case 'bool':
+				return 74;
+			case 'char':
+				return 76;
+			case 'f32':
+				return 72;
+			case 'f64':
+				return 73;
+			case 'i128':
+				return 69;
+			case 'i16':
+				return 63;
+			case 'i32':
+				return 65;
+			case 'i64':
+				return 67;
+			case 'i8':
+				return 61;
+			case 'isize':
+				return 70;
+			case 'str':
+				return 75;
+			case 'u128':
+				return 68;
+			case 'u16':
+				return 62;
+			case 'u32':
+				return 64;
+			case 'u64':
+				return 66;
+			case 'u8':
+				return 60;
+			case 'usize':
+				return 71;
+			default:
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
+				return b.identifier(value);
+		}
 	}
 	if (typeof value === 'number') {
-		return unnumbered('type.dynamic.bounds', Number.isSafeInteger(value) ? 'integer' : 'float');
+		return unnumbered('type.expression.collection.tuple.elements', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [1, 216, 217, 237, 243, 246, 262, 384, 434])) return value;
-		return unseated('type.dynamic.bounds', value);
+		if (
+			seated(
+				value,
+				[
+					1, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 235, 238, 239, 240, 241, 243, 245, 249,
+					250, 251, 252, 253, 262, 338, 361, 384, 385, 390, 391, 441, 442, 491
+				]
+			)
+		)
+			return value;
+		return unseated('type.expression.collection.tuple.elements', value);
 	}
 	switch (value.$path) {
-		case 'higher_ranked':
-		case 'clause.bounds.higher_ranked':
-			return unbuilt('type.dynamic.bounds', value);
-		case 'removed':
-		case 'clause.bounds.removed':
-			return clause_bounds_removed$217(value);
-		case 'use':
-		case 'clause.bounds.use':
-			return clause_bounds_use$246(value);
 		case 'identifier':
 			return identifier$1(value);
-		case 'lifetime':
-		case 'identifier.lifetime':
-			return identifier_lifetime$237(value);
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$262(value);
+		case 'abstract':
+		case 'type.abstract':
+			return type_abstract$252(value);
+		case 'dynamic':
+		case 'type.dynamic':
+			return type_dynamic$253(value);
+		case 'bare':
+		case 'type.dynamic.bare':
+			return type_dynamic_bare$245(value);
+		case 'macro':
+		case 'type.expression.call.macro':
+			return type_expression_call_macro$491(value);
+		case 'list':
+		case 'type.expression.collection.list':
+			return type_expression_collection_list$442(value);
+		case 'repeat':
+		case 'type.expression.collection.list.repeat':
+			return type_expression_collection_list_repeat$441(value);
+		case 'tuple':
+		case 'type.expression.collection.tuple':
+			return type_expression_collection_tuple$240(value);
 		case 'function':
-		case 'type.function':
-			return unbuilt('type.dynamic.bounds', value);
-		case 'generic':
-		case 'type.generic':
-			return type_generic$243(value);
+		case 'type.expression.function':
+			return unbuilt('type.expression.collection.tuple.elements', value);
+		case 'instantiation':
+		case 'type.expression.instantiation':
+			return type_expression_instantiation$243(value);
 		case 'parenthesized':
-		case 'type.parenthesized':
-			return type_parenthesized$434(value);
+		case 'type.expression.parenthesized':
+			return type_expression_parenthesized$361(value);
+		case 'reference':
+		case 'type.expression.reference':
+			return type_expression_reference$249(value);
+		case 'raw':
+		case 'type.expression.reference.raw':
+			if ((value.$modifiers ?? []).includes('writable') && value.type !== undefined)
+				return type_expression_reference_raw$391(value);
+			return type_expression_reference_raw$390(value);
 		default:
-			return unbuilt('type.dynamic.bounds', value);
+			return unbuilt('type.expression.collection.tuple.elements', value);
 	}
 };
-type type_dynamic_bare$245_bounds$item$Item =
-	| Text<RustMap, 'identifier'>
-	| BuildInput<RustMap, 'clause.bounds.higher_ranked'>
-	| TailInput<RustMap, 'clause.bounds.higher_ranked', 'higher_ranked'>
-	| RustMap['nodes']['clause.bounds.higher_ranked']
-	| BuildInput<RustMap, 'clause.bounds.removed'>
-	| TailInput<RustMap, 'clause.bounds.removed', 'removed'>
-	| RustMap['nodes']['clause.bounds.removed']
-	| BuildInput<RustMap, 'clause.bounds.use'>
-	| TailInput<RustMap, 'clause.bounds.use', 'use'>
-	| RustMap['nodes']['clause.bounds.use']
-	| BuildInput<RustMap, 'identifier'>
-	| RustMap['nodes']['identifier']
-	| BuildInput<RustMap, 'identifier.lifetime'>
-	| TailInput<RustMap, 'identifier.lifetime', 'lifetime'>
-	| RustMap['nodes']['identifier.lifetime']
-	| BuildInput<RustMap, 'identifier.qualified'>
-	| TailInput<RustMap, 'identifier.qualified', 'qualified'>
-	| RustMap['narrowings']['type.dynamic.bare']['bounds']['identifier.qualified']
-	| BuildInput<RustMap, 'type.function'>
-	| TailInput<RustMap, 'type.function', 'function'>
-	| RustMap['nodes']['type.function']
-	| BuildInput<RustMap, 'type.generic'>
-	| TailInput<RustMap, 'type.generic', 'generic'>
-	| RustMap['nodes']['type.generic']
-	| BuildInput<RustMap, 'type.parenthesized'>
-	| TailInput<RustMap, 'type.parenthesized', 'parenthesized'>
-	| RustMap['nodes']['type.parenthesized'];
-const type_dynamic_bare$245_bounds$item = (value: type_dynamic_bare$245_bounds$item$Item) => {
-	if (typeof value === 'string') {
-		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered('type.dynamic.bare.bounds', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [1, 216, 217, 237, 243, 246, 262, 384, 434])) return value;
-		return unseated('type.dynamic.bare.bounds', value);
-	}
-	switch (value.$path) {
-		case 'higher_ranked':
-		case 'clause.bounds.higher_ranked':
-			return unbuilt('type.dynamic.bare.bounds', value);
-		case 'removed':
-		case 'clause.bounds.removed':
-			return clause_bounds_removed$217(value);
-		case 'use':
-		case 'clause.bounds.use':
-			return clause_bounds_use$246(value);
-		case 'identifier':
-			return identifier$1(value);
-		case 'lifetime':
-		case 'identifier.lifetime':
-			return identifier_lifetime$237(value);
-		case 'qualified':
-		case 'identifier.qualified':
-			return identifier_qualified$262(value);
-		case 'function':
-		case 'type.function':
-			return unbuilt('type.dynamic.bare.bounds', value);
-		case 'generic':
-		case 'type.generic':
-			return type_generic$243(value);
-		case 'parenthesized':
-		case 'type.parenthesized':
-			return type_parenthesized$434(value);
-		default:
-			return unbuilt('type.dynamic.bare.bounds', value);
-	}
-};
-type type_generic$243_type$Item =
+type type_expression_instantiation$243_type$Item =
 	| Text<RustMap, 'identifier'>
 	| BuildInput<RustMap, 'identifier'>
 	| RustMap['nodes']['identifier']
 	| PathInput<RustMap, 'identifier.qualified'>
 	| TailInput<RustMap, 'identifier.qualified', 'qualified'>
-	| RustMap['narrowings']['type.generic']['type']['identifier.qualified'];
-const type_generic$243_type = (value: type_generic$243_type$Item) => {
+	| RustMap['narrowings']['type.expression.instantiation']['type']['identifier.qualified'];
+const type_expression_instantiation$243_type = (value: type_expression_instantiation$243_type$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
 		return b.identifier(value);
 	}
 	if (typeof value === 'number') {
-		return unnumbered('type.generic.type', Number.isSafeInteger(value) ? 'integer' : 'float');
+		return unnumbered('type.expression.instantiation.type', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 262])) return value;
-		return unseated('type.generic.type', value);
+		return unseated('type.expression.instantiation.type', value);
 	}
 	switch (value.$path) {
 		case 'identifier':
@@ -110613,43 +111155,50 @@ const type_generic$243_type = (value: type_generic$243_type$Item) => {
 		case 'identifier.qualified':
 			return identifier_qualified$262(value);
 		default:
-			return unbuilt('type.generic.type', value);
+			return unbuilt('type.expression.instantiation.type', value);
 	}
 };
-type type_generic$243_typeArguments$item$Item =
+type type_expression_instantiation$243_typeArguments$item$Item =
 	| PathInput<RustMap, 'element.type_argument'>
 	| RustMap['nodes']['element.type_argument'];
-const type_generic$243_typeArguments$item = (value: type_generic$243_typeArguments$item$Item) => {
+const type_expression_instantiation$243_typeArguments$item = (
+	value: type_expression_instantiation$243_typeArguments$item$Item
+) => {
 	if (typeof value === 'string') {
-		return untexted('type.generic.typeArguments', value);
+		return untexted('type.expression.instantiation.typeArguments', value);
 	}
 	if (typeof value === 'number') {
-		return unnumbered('type.generic.typeArguments', Number.isSafeInteger(value) ? 'integer' : 'float');
+		return unnumbered('type.expression.instantiation.typeArguments', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
 		if (seated(value, [432])) return value;
-		return unseated('type.generic.typeArguments', value);
+		return unseated('type.expression.instantiation.typeArguments', value);
 	}
-	return unbuilt('type.generic.typeArguments', value);
+	return unbuilt('type.expression.instantiation.typeArguments', value);
 };
-type type_generic_turbofish$244_type$Item =
+type type_expression_instantiation_turbofish$244_type$Item =
 	| Text<RustMap, 'identifier'>
 	| BuildInput<RustMap, 'identifier'>
 	| RustMap['nodes']['identifier']
 	| PathInput<RustMap, 'identifier.qualified'>
 	| TailInput<RustMap, 'identifier.qualified', 'qualified'>
-	| RustMap['narrowings']['type.generic.turbofish']['type']['identifier.qualified'];
-const type_generic_turbofish$244_type = (value: type_generic_turbofish$244_type$Item) => {
+	| RustMap['narrowings']['type.expression.instantiation.turbofish']['type']['identifier.qualified'];
+const type_expression_instantiation_turbofish$244_type = (
+	value: type_expression_instantiation_turbofish$244_type$Item
+) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
 		return b.identifier(value);
 	}
 	if (typeof value === 'number') {
-		return unnumbered('type.generic.turbofish.type', Number.isSafeInteger(value) ? 'integer' : 'float');
+		return unnumbered(
+			'type.expression.instantiation.turbofish.type',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 260])) return value;
-		return unseated('type.generic.turbofish.type', value);
+		return unseated('type.expression.instantiation.turbofish.type', value);
 	}
 	switch (value.$path) {
 		case 'identifier':
@@ -110659,91 +111208,31 @@ const type_generic_turbofish$244_type = (value: type_generic_turbofish$244_type$
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		default:
-			return unbuilt('type.generic.turbofish.type', value);
+			return unbuilt('type.expression.instantiation.turbofish.type', value);
 	}
 };
-type type_generic_turbofish$244_typeArguments$item$Item =
+type type_expression_instantiation_turbofish$244_typeArguments$item$Item =
 	| PathInput<RustMap, 'element.type_argument'>
 	| RustMap['nodes']['element.type_argument'];
-const type_generic_turbofish$244_typeArguments$item = (value: type_generic_turbofish$244_typeArguments$item$Item) => {
+const type_expression_instantiation_turbofish$244_typeArguments$item = (
+	value: type_expression_instantiation_turbofish$244_typeArguments$item$Item
+) => {
 	if (typeof value === 'string') {
-		return untexted('type.generic.turbofish.typeArguments', value);
+		return untexted('type.expression.instantiation.turbofish.typeArguments', value);
 	}
 	if (typeof value === 'number') {
-		return unnumbered('type.generic.turbofish.typeArguments', Number.isSafeInteger(value) ? 'integer' : 'float');
+		return unnumbered(
+			'type.expression.instantiation.turbofish.typeArguments',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
 	}
 	if (isNode(value)) {
 		if (seated(value, [432])) return value;
-		return unseated('type.generic.turbofish.typeArguments', value);
+		return unseated('type.expression.instantiation.turbofish.typeArguments', value);
 	}
-	return unbuilt('type.generic.turbofish.typeArguments', value);
+	return unbuilt('type.expression.instantiation.turbofish.typeArguments', value);
 };
-type type_macro$489_arguments$Item =
-	| BuildInput<RustMap, 'element.macro.token_tree.delimited.brace'>
-	| TailInput<RustMap, 'element.macro.token_tree.delimited.brace', 'brace'>
-	| RustMap['nodes']['element.macro.token_tree.delimited.brace']
-	| BuildInput<RustMap, 'element.macro.token_tree.delimited.bracket'>
-	| TailInput<RustMap, 'element.macro.token_tree.delimited.bracket', 'bracket'>
-	| RustMap['nodes']['element.macro.token_tree.delimited.bracket']
-	| BuildInput<RustMap, 'element.macro.token_tree.delimited.paren'>
-	| TailInput<RustMap, 'element.macro.token_tree.delimited.paren', 'paren'>
-	| RustMap['nodes']['element.macro.token_tree.delimited.paren'];
-const type_macro$489_arguments = (value: type_macro$489_arguments$Item) => {
-	if (typeof value === 'string') {
-		return untexted('type.macro.arguments', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered('type.macro.arguments', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [257, 413, 414, 415])) return value;
-		return unseated('type.macro.arguments', value);
-	}
-	switch (value.$path) {
-		case 'brace':
-		case 'element.macro.token_tree.delimited.brace':
-			return element_macro_token_tree_delimited_brace$415(value);
-		case 'bracket':
-		case 'element.macro.token_tree.delimited.bracket':
-			return element_macro_token_tree_delimited_bracket$414(value);
-		case 'paren':
-		case 'element.macro.token_tree.delimited.paren':
-			return element_macro_token_tree_delimited_paren$413(value);
-		default:
-			return unbuilt('type.macro.arguments', value);
-	}
-};
-type type_macro$489_callee$Item =
-	| Text<RustMap, 'identifier'>
-	| BuildInput<RustMap, 'identifier'>
-	| RustMap['nodes']['identifier']
-	| PathInput<RustMap, 'identifier.qualified'>
-	| TailInput<RustMap, 'identifier.qualified', 'qualified'>
-	| RustMap['narrowings']['type.macro']['callee']['identifier.qualified'];
-const type_macro$489_callee = (value: type_macro$489_callee$Item) => {
-	if (typeof value === 'string') {
-		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered('type.macro.callee', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [1, 260])) return value;
-		return unseated('type.macro.callee', value);
-	}
-	switch (value.$path) {
-		case 'identifier':
-			return identifier$1(value);
-		case undefined:
-		case 'qualified':
-		case 'identifier.qualified':
-			return identifier_qualified$260(value);
-		default:
-			return unbuilt('type.macro.callee', value);
-	}
-};
-type type_parenthesized$361_type$Item =
+type type_expression_parenthesized$361_type$Item =
 	| '!'
 	| '()'
 	| 'bool'
@@ -110764,6 +111253,7 @@ type type_parenthesized$361_type$Item =
 	| 'u8'
 	| 'usize'
 	| Text<RustMap, 'identifier'>
+	| Text<RustMap, 'type.expression.unit'>
 	| Text<RustMap, 'type.primitive.boolean'>
 	| Text<RustMap, 'type.primitive.character'>
 	| Text<RustMap, 'type.primitive.floating.float32'>
@@ -110776,46 +111266,48 @@ type type_parenthesized$361_type$Item =
 	| Text<RustMap, 'type.primitive.integral.size'>
 	| Text<RustMap, 'type.primitive.never'>
 	| Text<RustMap, 'type.primitive.string'>
-	| Text<RustMap, 'type.unit'>
 	| BuildInput<RustMap, 'identifier'>
 	| RustMap['nodes']['identifier']
 	| BuildInput<RustMap, 'identifier.qualified'>
 	| TailInput<RustMap, 'identifier.qualified', 'qualified'>
-	| RustMap['narrowings']['type.parenthesized']['type']['identifier.qualified']
+	| RustMap['narrowings']['type.expression.parenthesized']['type']['identifier.qualified']
 	| BuildInput<RustMap, 'type.abstract'>
 	| TailInput<RustMap, 'type.abstract', 'abstract'>
 	| RustMap['nodes']['type.abstract']
-	| BuildInput<RustMap, 'type.array'>
-	| TailInput<RustMap, 'type.array', 'array'>
-	| RustMap['nodes']['type.array']
 	| BuildInput<RustMap, 'type.dynamic'>
 	| TailInput<RustMap, 'type.dynamic', 'dynamic'>
 	| RustMap['nodes']['type.dynamic']
 	| BuildInput<RustMap, 'type.dynamic.bare'>
 	| TailInput<RustMap, 'type.dynamic.bare', 'bare'>
 	| RustMap['nodes']['type.dynamic.bare']
-	| BuildInput<RustMap, 'type.function'>
-	| TailInput<RustMap, 'type.function', 'function'>
-	| RustMap['nodes']['type.function']
-	| BuildInput<RustMap, 'type.generic'>
-	| TailInput<RustMap, 'type.generic', 'generic'>
-	| RustMap['nodes']['type.generic']
-	| BuildInput<RustMap, 'type.macro'>
-	| TailInput<RustMap, 'type.macro', 'macro'>
-	| RustMap['nodes']['type.macro']
-	| BuildInput<RustMap, 'type.parenthesized'>
-	| TailInput<RustMap, 'type.parenthesized', 'parenthesized'>
-	| RustMap['nodes']['type.parenthesized']
-	| BuildInput<RustMap, 'type.pointer'>
-	| TailInput<RustMap, 'type.pointer', 'pointer'>
-	| RustMap['nodes']['type.pointer']
-	| BuildInput<RustMap, 'type.reference'>
-	| TailInput<RustMap, 'type.reference', 'reference'>
-	| RustMap['nodes']['type.reference']
-	| BuildInput<RustMap, 'type.tuple'>
-	| TailInput<RustMap, 'type.tuple', 'tuple'>
-	| RustMap['nodes']['type.tuple'];
-const type_parenthesized$361_type = (value: type_parenthesized$361_type$Item) => {
+	| BuildInput<RustMap, 'type.expression.call.macro'>
+	| TailInput<RustMap, 'type.expression.call.macro', 'macro'>
+	| RustMap['nodes']['type.expression.call.macro']
+	| BuildInput<RustMap, 'type.expression.collection.list'>
+	| TailInput<RustMap, 'type.expression.collection.list', 'list'>
+	| RustMap['nodes']['type.expression.collection.list']
+	| BuildInput<RustMap, 'type.expression.collection.list.repeat'>
+	| TailInput<RustMap, 'type.expression.collection.list.repeat', 'repeat'>
+	| RustMap['nodes']['type.expression.collection.list.repeat']
+	| BuildInput<RustMap, 'type.expression.collection.tuple'>
+	| TailInput<RustMap, 'type.expression.collection.tuple', 'tuple'>
+	| RustMap['nodes']['type.expression.collection.tuple']
+	| BuildInput<RustMap, 'type.expression.function'>
+	| TailInput<RustMap, 'type.expression.function', 'function'>
+	| RustMap['nodes']['type.expression.function']
+	| BuildInput<RustMap, 'type.expression.instantiation'>
+	| TailInput<RustMap, 'type.expression.instantiation', 'instantiation'>
+	| RustMap['nodes']['type.expression.instantiation']
+	| BuildInput<RustMap, 'type.expression.parenthesized'>
+	| TailInput<RustMap, 'type.expression.parenthesized', 'parenthesized'>
+	| RustMap['nodes']['type.expression.parenthesized']
+	| BuildInput<RustMap, 'type.expression.reference'>
+	| TailInput<RustMap, 'type.expression.reference', 'reference'>
+	| RustMap['nodes']['type.expression.reference']
+	| BuildInput<RustMap, 'type.expression.reference.raw'>
+	| TailInput<RustMap, 'type.expression.reference.raw', 'raw'>
+	| RustMap['nodes']['type.expression.reference.raw'];
+const type_expression_parenthesized$361_type = (value: type_expression_parenthesized$361_type$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case '!':
@@ -110862,7 +111354,7 @@ const type_parenthesized$361_type = (value: type_parenthesized$361_type$Item) =>
 		}
 	}
 	if (typeof value === 'number') {
-		return unnumbered('type.parenthesized.type', Number.isSafeInteger(value) ? 'integer' : 'float');
+		return unnumbered('type.expression.parenthesized.type', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
 		if (
@@ -110870,12 +111362,12 @@ const type_parenthesized$361_type = (value: type_parenthesized$361_type$Item) =>
 				value,
 				[
 					1, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 235, 238, 239, 240, 241, 243, 245, 249,
-					250, 251, 252, 253, 262, 338, 361, 384, 385, 390, 391, 489
+					250, 251, 252, 253, 262, 338, 361, 384, 385, 390, 391, 441, 442, 491
 				]
 			)
 		)
 			return value;
-		return unseated('type.parenthesized.type', value);
+		return unseated('type.expression.parenthesized.type', value);
 	}
 	switch (value.$path) {
 		case 'identifier':
@@ -110886,42 +111378,46 @@ const type_parenthesized$361_type = (value: type_parenthesized$361_type$Item) =>
 		case 'abstract':
 		case 'type.abstract':
 			return type_abstract$252(value);
-		case 'array':
-		case 'type.array':
-			return type_array$238(value);
 		case 'dynamic':
 		case 'type.dynamic':
 			return type_dynamic$253(value);
 		case 'bare':
 		case 'type.dynamic.bare':
 			return type_dynamic_bare$245(value);
-		case 'function':
-		case 'type.function':
-			return unbuilt('type.parenthesized.type', value);
-		case 'generic':
-		case 'type.generic':
-			return type_generic$243(value);
 		case 'macro':
-		case 'type.macro':
-			return type_macro$489(value);
-		case 'parenthesized':
-		case 'type.parenthesized':
-			return type_parenthesized$361(value);
-		case 'pointer':
-		case 'type.pointer':
-			if ((value.$modifiers ?? []).includes('writable') && value.type !== undefined) return type_pointer$391(value);
-			return type_pointer$390(value);
-		case 'reference':
-		case 'type.reference':
-			return type_reference$249(value);
+		case 'type.expression.call.macro':
+			return type_expression_call_macro$491(value);
+		case 'list':
+		case 'type.expression.collection.list':
+			return type_expression_collection_list$442(value);
+		case 'repeat':
+		case 'type.expression.collection.list.repeat':
+			return type_expression_collection_list_repeat$441(value);
 		case 'tuple':
-		case 'type.tuple':
-			return type_tuple$240(value);
+		case 'type.expression.collection.tuple':
+			return type_expression_collection_tuple$240(value);
+		case 'function':
+		case 'type.expression.function':
+			return unbuilt('type.expression.parenthesized.type', value);
+		case 'instantiation':
+		case 'type.expression.instantiation':
+			return type_expression_instantiation$243(value);
+		case 'parenthesized':
+		case 'type.expression.parenthesized':
+			return type_expression_parenthesized$361(value);
+		case 'reference':
+		case 'type.expression.reference':
+			return type_expression_reference$249(value);
+		case 'raw':
+		case 'type.expression.reference.raw':
+			if ((value.$modifiers ?? []).includes('writable') && value.type !== undefined)
+				return type_expression_reference_raw$391(value);
+			return type_expression_reference_raw$390(value);
 		default:
-			return unbuilt('type.parenthesized.type', value);
+			return unbuilt('type.expression.parenthesized.type', value);
 	}
 };
-type type_parenthesized$434_type$Item =
+type type_expression_parenthesized$434_type$Item =
 	| '!'
 	| '()'
 	| 'bool'
@@ -110942,6 +111438,7 @@ type type_parenthesized$434_type$Item =
 	| 'u8'
 	| 'usize'
 	| Text<RustMap, 'identifier'>
+	| Text<RustMap, 'type.expression.unit'>
 	| Text<RustMap, 'type.primitive.boolean'>
 	| Text<RustMap, 'type.primitive.character'>
 	| Text<RustMap, 'type.primitive.floating.float32'>
@@ -110954,56 +111451,58 @@ type type_parenthesized$434_type$Item =
 	| Text<RustMap, 'type.primitive.integral.size'>
 	| Text<RustMap, 'type.primitive.never'>
 	| Text<RustMap, 'type.primitive.string'>
-	| Text<RustMap, 'type.unit'>
 	| BuildInput<RustMap, 'identifier'>
 	| RustMap['nodes']['identifier']
 	| BuildInput<RustMap, 'identifier.qualified'>
 	| TailInput<RustMap, 'identifier.qualified', 'qualified'>
-	| RustMap['narrowings']['type.parenthesized']['type']['identifier.qualified']
+	| RustMap['narrowings']['type.expression.parenthesized']['type']['identifier.qualified']
 	| BuildInput<RustMap, 'type.abstract'>
 	| TailInput<RustMap, 'type.abstract', 'abstract'>
 	| RustMap['nodes']['type.abstract']
-	| BuildInput<RustMap, 'type.array'>
-	| TailInput<RustMap, 'type.array', 'array'>
-	| RustMap['nodes']['type.array']
 	| BuildInput<RustMap, 'type.dynamic'>
 	| TailInput<RustMap, 'type.dynamic', 'dynamic'>
 	| RustMap['nodes']['type.dynamic']
 	| BuildInput<RustMap, 'type.dynamic.bare'>
 	| TailInput<RustMap, 'type.dynamic.bare', 'bare'>
 	| RustMap['nodes']['type.dynamic.bare']
-	| BuildInput<RustMap, 'type.function'>
-	| TailInput<RustMap, 'type.function', 'function'>
-	| RustMap['nodes']['type.function']
-	| BuildInput<RustMap, 'type.generic'>
-	| TailInput<RustMap, 'type.generic', 'generic'>
-	| RustMap['nodes']['type.generic']
-	| BuildInput<RustMap, 'type.macro'>
-	| TailInput<RustMap, 'type.macro', 'macro'>
-	| RustMap['nodes']['type.macro']
-	| BuildInput<RustMap, 'type.parenthesized'>
-	| TailInput<RustMap, 'type.parenthesized', 'parenthesized'>
-	| RustMap['nodes']['type.parenthesized']
-	| BuildInput<RustMap, 'type.pointer'>
-	| TailInput<RustMap, 'type.pointer', 'pointer'>
-	| RustMap['nodes']['type.pointer']
-	| BuildInput<RustMap, 'type.reference'>
-	| TailInput<RustMap, 'type.reference', 'reference'>
-	| RustMap['nodes']['type.reference']
-	| BuildInput<RustMap, 'type.tuple'>
-	| TailInput<RustMap, 'type.tuple', 'tuple'>
-	| RustMap['nodes']['type.tuple'];
-const type_parenthesized$434_type = (value: type_parenthesized$434_type$Item) => {
+	| BuildInput<RustMap, 'type.expression.call.macro'>
+	| TailInput<RustMap, 'type.expression.call.macro', 'macro'>
+	| RustMap['nodes']['type.expression.call.macro']
+	| BuildInput<RustMap, 'type.expression.collection.list'>
+	| TailInput<RustMap, 'type.expression.collection.list', 'list'>
+	| RustMap['nodes']['type.expression.collection.list']
+	| BuildInput<RustMap, 'type.expression.collection.list.repeat'>
+	| TailInput<RustMap, 'type.expression.collection.list.repeat', 'repeat'>
+	| RustMap['nodes']['type.expression.collection.list.repeat']
+	| BuildInput<RustMap, 'type.expression.collection.tuple'>
+	| TailInput<RustMap, 'type.expression.collection.tuple', 'tuple'>
+	| RustMap['nodes']['type.expression.collection.tuple']
+	| BuildInput<RustMap, 'type.expression.function'>
+	| TailInput<RustMap, 'type.expression.function', 'function'>
+	| RustMap['nodes']['type.expression.function']
+	| BuildInput<RustMap, 'type.expression.instantiation'>
+	| TailInput<RustMap, 'type.expression.instantiation', 'instantiation'>
+	| RustMap['nodes']['type.expression.instantiation']
+	| BuildInput<RustMap, 'type.expression.parenthesized'>
+	| TailInput<RustMap, 'type.expression.parenthesized', 'parenthesized'>
+	| RustMap['nodes']['type.expression.parenthesized']
+	| BuildInput<RustMap, 'type.expression.reference'>
+	| TailInput<RustMap, 'type.expression.reference', 'reference'>
+	| RustMap['nodes']['type.expression.reference']
+	| BuildInput<RustMap, 'type.expression.reference.raw'>
+	| TailInput<RustMap, 'type.expression.reference.raw', 'raw'>
+	| RustMap['nodes']['type.expression.reference.raw'];
+const type_expression_parenthesized$434_type = (value: type_expression_parenthesized$434_type$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
 		return b.identifier(value);
 	}
 	if (typeof value === 'number') {
-		return unnumbered('type.parenthesized.type', Number.isSafeInteger(value) ? 'integer' : 'float');
+		return unnumbered('type.expression.parenthesized.type', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 243, 245, 262, 384])) return value;
-		return unseated('type.parenthesized.type', value);
+		return unseated('type.expression.parenthesized.type', value);
 	}
 	switch (value.$path) {
 		case 'identifier':
@@ -111013,42 +111512,61 @@ const type_parenthesized$434_type = (value: type_parenthesized$434_type$Item) =>
 			return identifier_qualified$262(value);
 		case 'abstract':
 		case 'type.abstract':
-			return unbuilt('type.parenthesized.type', value);
-		case 'array':
-		case 'type.array':
-			return unbuilt('type.parenthesized.type', value);
+			return unbuilt('type.expression.parenthesized.type', value);
 		case 'dynamic':
 		case 'type.dynamic':
-			return unbuilt('type.parenthesized.type', value);
+			return unbuilt('type.expression.parenthesized.type', value);
 		case 'bare':
 		case 'type.dynamic.bare':
 			return type_dynamic_bare$245(value);
-		case 'function':
-		case 'type.function':
-			return unbuilt('type.parenthesized.type', value);
-		case 'generic':
-		case 'type.generic':
-			return type_generic$243(value);
 		case 'macro':
-		case 'type.macro':
-			return unbuilt('type.parenthesized.type', value);
-		case 'parenthesized':
-		case 'type.parenthesized':
-			return unbuilt('type.parenthesized.type', value);
-		case 'pointer':
-		case 'type.pointer':
-			return unbuilt('type.parenthesized.type', value);
-		case 'reference':
-		case 'type.reference':
-			return unbuilt('type.parenthesized.type', value);
+		case 'type.expression.call.macro':
+			return unbuilt('type.expression.parenthesized.type', value);
+		case 'list':
+		case 'type.expression.collection.list':
+			return unbuilt('type.expression.parenthesized.type', value);
+		case 'repeat':
+		case 'type.expression.collection.list.repeat':
+			return unbuilt('type.expression.parenthesized.type', value);
 		case 'tuple':
-		case 'type.tuple':
-			return unbuilt('type.parenthesized.type', value);
+		case 'type.expression.collection.tuple':
+			return unbuilt('type.expression.parenthesized.type', value);
+		case 'function':
+		case 'type.expression.function':
+			return unbuilt('type.expression.parenthesized.type', value);
+		case 'instantiation':
+		case 'type.expression.instantiation':
+			return type_expression_instantiation$243(value);
+		case 'parenthesized':
+		case 'type.expression.parenthesized':
+			return unbuilt('type.expression.parenthesized.type', value);
+		case 'reference':
+		case 'type.expression.reference':
+			return unbuilt('type.expression.parenthesized.type', value);
+		case 'raw':
+		case 'type.expression.reference.raw':
+			return unbuilt('type.expression.parenthesized.type', value);
 		default:
-			return unbuilt('type.parenthesized.type', value);
+			return unbuilt('type.expression.parenthesized.type', value);
 	}
 };
-type type_pointer$390_type$Item =
+type type_expression_reference$249_lifetime$Item =
+	| PathInput<RustMap, 'identifier.lifetime'>
+	| RustMap['nodes']['identifier.lifetime'];
+const type_expression_reference$249_lifetime = (value: type_expression_reference$249_lifetime$Item) => {
+	if (typeof value === 'string') {
+		return untexted('type.expression.reference.lifetime', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered('type.expression.reference.lifetime', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [237])) return value;
+		return unseated('type.expression.reference.lifetime', value);
+	}
+	return identifier_lifetime$237(value);
+};
+type type_expression_reference$249_type$Item =
 	| '!'
 	| '()'
 	| 'bool'
@@ -111069,6 +111587,7 @@ type type_pointer$390_type$Item =
 	| 'u8'
 	| 'usize'
 	| Text<RustMap, 'identifier'>
+	| Text<RustMap, 'type.expression.unit'>
 	| Text<RustMap, 'type.primitive.boolean'>
 	| Text<RustMap, 'type.primitive.character'>
 	| Text<RustMap, 'type.primitive.floating.float32'>
@@ -111081,46 +111600,48 @@ type type_pointer$390_type$Item =
 	| Text<RustMap, 'type.primitive.integral.size'>
 	| Text<RustMap, 'type.primitive.never'>
 	| Text<RustMap, 'type.primitive.string'>
-	| Text<RustMap, 'type.unit'>
 	| BuildInput<RustMap, 'identifier'>
 	| RustMap['nodes']['identifier']
 	| BuildInput<RustMap, 'identifier.qualified'>
 	| TailInput<RustMap, 'identifier.qualified', 'qualified'>
-	| RustMap['narrowings']['type.pointer']['type']['identifier.qualified']
+	| RustMap['narrowings']['type.expression.reference']['type']['identifier.qualified']
 	| BuildInput<RustMap, 'type.abstract'>
 	| TailInput<RustMap, 'type.abstract', 'abstract'>
 	| RustMap['nodes']['type.abstract']
-	| BuildInput<RustMap, 'type.array'>
-	| TailInput<RustMap, 'type.array', 'array'>
-	| RustMap['nodes']['type.array']
 	| BuildInput<RustMap, 'type.dynamic'>
 	| TailInput<RustMap, 'type.dynamic', 'dynamic'>
 	| RustMap['nodes']['type.dynamic']
 	| BuildInput<RustMap, 'type.dynamic.bare'>
 	| TailInput<RustMap, 'type.dynamic.bare', 'bare'>
 	| RustMap['nodes']['type.dynamic.bare']
-	| BuildInput<RustMap, 'type.function'>
-	| TailInput<RustMap, 'type.function', 'function'>
-	| RustMap['nodes']['type.function']
-	| BuildInput<RustMap, 'type.generic'>
-	| TailInput<RustMap, 'type.generic', 'generic'>
-	| RustMap['nodes']['type.generic']
-	| BuildInput<RustMap, 'type.macro'>
-	| TailInput<RustMap, 'type.macro', 'macro'>
-	| RustMap['nodes']['type.macro']
-	| BuildInput<RustMap, 'type.parenthesized'>
-	| TailInput<RustMap, 'type.parenthesized', 'parenthesized'>
-	| RustMap['nodes']['type.parenthesized']
-	| BuildInput<RustMap, 'type.pointer'>
-	| TailInput<RustMap, 'type.pointer', 'pointer'>
-	| RustMap['nodes']['type.pointer']
-	| BuildInput<RustMap, 'type.reference'>
-	| TailInput<RustMap, 'type.reference', 'reference'>
-	| RustMap['nodes']['type.reference']
-	| BuildInput<RustMap, 'type.tuple'>
-	| TailInput<RustMap, 'type.tuple', 'tuple'>
-	| RustMap['nodes']['type.tuple'];
-const type_pointer$390_type = (value: type_pointer$390_type$Item) => {
+	| BuildInput<RustMap, 'type.expression.call.macro'>
+	| TailInput<RustMap, 'type.expression.call.macro', 'macro'>
+	| RustMap['nodes']['type.expression.call.macro']
+	| BuildInput<RustMap, 'type.expression.collection.list'>
+	| TailInput<RustMap, 'type.expression.collection.list', 'list'>
+	| RustMap['nodes']['type.expression.collection.list']
+	| BuildInput<RustMap, 'type.expression.collection.list.repeat'>
+	| TailInput<RustMap, 'type.expression.collection.list.repeat', 'repeat'>
+	| RustMap['nodes']['type.expression.collection.list.repeat']
+	| BuildInput<RustMap, 'type.expression.collection.tuple'>
+	| TailInput<RustMap, 'type.expression.collection.tuple', 'tuple'>
+	| RustMap['nodes']['type.expression.collection.tuple']
+	| BuildInput<RustMap, 'type.expression.function'>
+	| TailInput<RustMap, 'type.expression.function', 'function'>
+	| RustMap['nodes']['type.expression.function']
+	| BuildInput<RustMap, 'type.expression.instantiation'>
+	| TailInput<RustMap, 'type.expression.instantiation', 'instantiation'>
+	| RustMap['nodes']['type.expression.instantiation']
+	| BuildInput<RustMap, 'type.expression.parenthesized'>
+	| TailInput<RustMap, 'type.expression.parenthesized', 'parenthesized'>
+	| RustMap['nodes']['type.expression.parenthesized']
+	| BuildInput<RustMap, 'type.expression.reference'>
+	| TailInput<RustMap, 'type.expression.reference', 'reference'>
+	| RustMap['nodes']['type.expression.reference']
+	| BuildInput<RustMap, 'type.expression.reference.raw'>
+	| TailInput<RustMap, 'type.expression.reference.raw', 'raw'>
+	| RustMap['nodes']['type.expression.reference.raw'];
+const type_expression_reference$249_type = (value: type_expression_reference$249_type$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case '!':
@@ -111167,7 +111688,7 @@ const type_pointer$390_type = (value: type_pointer$390_type$Item) => {
 		}
 	}
 	if (typeof value === 'number') {
-		return unnumbered('type.pointer.type', Number.isSafeInteger(value) ? 'integer' : 'float');
+		return unnumbered('type.expression.reference.type', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
 		if (
@@ -111175,12 +111696,12 @@ const type_pointer$390_type = (value: type_pointer$390_type$Item) => {
 				value,
 				[
 					1, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 235, 238, 239, 240, 241, 243, 245, 249,
-					250, 251, 252, 253, 262, 338, 361, 384, 385, 390, 391, 489
+					250, 251, 252, 253, 262, 338, 361, 384, 385, 390, 391, 441, 442, 491
 				]
 			)
 		)
 			return value;
-		return unseated('type.pointer.type', value);
+		return unseated('type.expression.reference.type', value);
 	}
 	switch (value.$path) {
 		case 'identifier':
@@ -111191,42 +111712,46 @@ const type_pointer$390_type = (value: type_pointer$390_type$Item) => {
 		case 'abstract':
 		case 'type.abstract':
 			return type_abstract$252(value);
-		case 'array':
-		case 'type.array':
-			return type_array$238(value);
 		case 'dynamic':
 		case 'type.dynamic':
 			return type_dynamic$253(value);
 		case 'bare':
 		case 'type.dynamic.bare':
 			return type_dynamic_bare$245(value);
-		case 'function':
-		case 'type.function':
-			return unbuilt('type.pointer.type', value);
-		case 'generic':
-		case 'type.generic':
-			return type_generic$243(value);
 		case 'macro':
-		case 'type.macro':
-			return type_macro$489(value);
-		case 'parenthesized':
-		case 'type.parenthesized':
-			return type_parenthesized$361(value);
-		case 'pointer':
-		case 'type.pointer':
-			if ((value.$modifiers ?? []).includes('writable') && value.type !== undefined) return type_pointer$391(value);
-			return type_pointer$390(value);
-		case 'reference':
-		case 'type.reference':
-			return type_reference$249(value);
+		case 'type.expression.call.macro':
+			return type_expression_call_macro$491(value);
+		case 'list':
+		case 'type.expression.collection.list':
+			return type_expression_collection_list$442(value);
+		case 'repeat':
+		case 'type.expression.collection.list.repeat':
+			return type_expression_collection_list_repeat$441(value);
 		case 'tuple':
-		case 'type.tuple':
-			return type_tuple$240(value);
+		case 'type.expression.collection.tuple':
+			return type_expression_collection_tuple$240(value);
+		case 'function':
+		case 'type.expression.function':
+			return unbuilt('type.expression.reference.type', value);
+		case 'instantiation':
+		case 'type.expression.instantiation':
+			return type_expression_instantiation$243(value);
+		case 'parenthesized':
+		case 'type.expression.parenthesized':
+			return type_expression_parenthesized$361(value);
+		case 'reference':
+		case 'type.expression.reference':
+			return type_expression_reference$249(value);
+		case 'raw':
+		case 'type.expression.reference.raw':
+			if ((value.$modifiers ?? []).includes('writable') && value.type !== undefined)
+				return type_expression_reference_raw$391(value);
+			return type_expression_reference_raw$390(value);
 		default:
-			return unbuilt('type.pointer.type', value);
+			return unbuilt('type.expression.reference.type', value);
 	}
 };
-type type_pointer$391_type$Item =
+type type_expression_reference_raw$390_type$Item =
 	| '!'
 	| '()'
 	| 'bool'
@@ -111247,6 +111772,7 @@ type type_pointer$391_type$Item =
 	| 'u8'
 	| 'usize'
 	| Text<RustMap, 'identifier'>
+	| Text<RustMap, 'type.expression.unit'>
 	| Text<RustMap, 'type.primitive.boolean'>
 	| Text<RustMap, 'type.primitive.character'>
 	| Text<RustMap, 'type.primitive.floating.float32'>
@@ -111259,46 +111785,48 @@ type type_pointer$391_type$Item =
 	| Text<RustMap, 'type.primitive.integral.size'>
 	| Text<RustMap, 'type.primitive.never'>
 	| Text<RustMap, 'type.primitive.string'>
-	| Text<RustMap, 'type.unit'>
 	| BuildInput<RustMap, 'identifier'>
 	| RustMap['nodes']['identifier']
 	| BuildInput<RustMap, 'identifier.qualified'>
 	| TailInput<RustMap, 'identifier.qualified', 'qualified'>
-	| RustMap['narrowings']['type.pointer']['type']['identifier.qualified']
+	| RustMap['narrowings']['type.expression.reference.raw']['type']['identifier.qualified']
 	| BuildInput<RustMap, 'type.abstract'>
 	| TailInput<RustMap, 'type.abstract', 'abstract'>
 	| RustMap['nodes']['type.abstract']
-	| BuildInput<RustMap, 'type.array'>
-	| TailInput<RustMap, 'type.array', 'array'>
-	| RustMap['nodes']['type.array']
 	| BuildInput<RustMap, 'type.dynamic'>
 	| TailInput<RustMap, 'type.dynamic', 'dynamic'>
 	| RustMap['nodes']['type.dynamic']
 	| BuildInput<RustMap, 'type.dynamic.bare'>
 	| TailInput<RustMap, 'type.dynamic.bare', 'bare'>
 	| RustMap['nodes']['type.dynamic.bare']
-	| BuildInput<RustMap, 'type.function'>
-	| TailInput<RustMap, 'type.function', 'function'>
-	| RustMap['nodes']['type.function']
-	| BuildInput<RustMap, 'type.generic'>
-	| TailInput<RustMap, 'type.generic', 'generic'>
-	| RustMap['nodes']['type.generic']
-	| BuildInput<RustMap, 'type.macro'>
-	| TailInput<RustMap, 'type.macro', 'macro'>
-	| RustMap['nodes']['type.macro']
-	| BuildInput<RustMap, 'type.parenthesized'>
-	| TailInput<RustMap, 'type.parenthesized', 'parenthesized'>
-	| RustMap['nodes']['type.parenthesized']
-	| BuildInput<RustMap, 'type.pointer'>
-	| TailInput<RustMap, 'type.pointer', 'pointer'>
-	| RustMap['nodes']['type.pointer']
-	| BuildInput<RustMap, 'type.reference'>
-	| TailInput<RustMap, 'type.reference', 'reference'>
-	| RustMap['nodes']['type.reference']
-	| BuildInput<RustMap, 'type.tuple'>
-	| TailInput<RustMap, 'type.tuple', 'tuple'>
-	| RustMap['nodes']['type.tuple'];
-const type_pointer$391_type = (value: type_pointer$391_type$Item) => {
+	| BuildInput<RustMap, 'type.expression.call.macro'>
+	| TailInput<RustMap, 'type.expression.call.macro', 'macro'>
+	| RustMap['nodes']['type.expression.call.macro']
+	| BuildInput<RustMap, 'type.expression.collection.list'>
+	| TailInput<RustMap, 'type.expression.collection.list', 'list'>
+	| RustMap['nodes']['type.expression.collection.list']
+	| BuildInput<RustMap, 'type.expression.collection.list.repeat'>
+	| TailInput<RustMap, 'type.expression.collection.list.repeat', 'repeat'>
+	| RustMap['nodes']['type.expression.collection.list.repeat']
+	| BuildInput<RustMap, 'type.expression.collection.tuple'>
+	| TailInput<RustMap, 'type.expression.collection.tuple', 'tuple'>
+	| RustMap['nodes']['type.expression.collection.tuple']
+	| BuildInput<RustMap, 'type.expression.function'>
+	| TailInput<RustMap, 'type.expression.function', 'function'>
+	| RustMap['nodes']['type.expression.function']
+	| BuildInput<RustMap, 'type.expression.instantiation'>
+	| TailInput<RustMap, 'type.expression.instantiation', 'instantiation'>
+	| RustMap['nodes']['type.expression.instantiation']
+	| BuildInput<RustMap, 'type.expression.parenthesized'>
+	| TailInput<RustMap, 'type.expression.parenthesized', 'parenthesized'>
+	| RustMap['nodes']['type.expression.parenthesized']
+	| BuildInput<RustMap, 'type.expression.reference'>
+	| TailInput<RustMap, 'type.expression.reference', 'reference'>
+	| RustMap['nodes']['type.expression.reference']
+	| BuildInput<RustMap, 'type.expression.reference.raw'>
+	| TailInput<RustMap, 'type.expression.reference.raw', 'raw'>
+	| RustMap['nodes']['type.expression.reference.raw'];
+const type_expression_reference_raw$390_type = (value: type_expression_reference_raw$390_type$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case '!':
@@ -111345,7 +111873,7 @@ const type_pointer$391_type = (value: type_pointer$391_type$Item) => {
 		}
 	}
 	if (typeof value === 'number') {
-		return unnumbered('type.pointer.type', Number.isSafeInteger(value) ? 'integer' : 'float');
+		return unnumbered('type.expression.reference.raw.type', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
 		if (
@@ -111353,12 +111881,12 @@ const type_pointer$391_type = (value: type_pointer$391_type$Item) => {
 				value,
 				[
 					1, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 235, 238, 239, 240, 241, 243, 245, 249,
-					250, 251, 252, 253, 262, 338, 361, 384, 385, 390, 391, 489
+					250, 251, 252, 253, 262, 338, 361, 384, 385, 390, 391, 441, 442, 491
 				]
 			)
 		)
 			return value;
-		return unseated('type.pointer.type', value);
+		return unseated('type.expression.reference.raw.type', value);
 	}
 	switch (value.$path) {
 		case 'identifier':
@@ -111369,39 +111897,228 @@ const type_pointer$391_type = (value: type_pointer$391_type$Item) => {
 		case 'abstract':
 		case 'type.abstract':
 			return type_abstract$252(value);
-		case 'array':
-		case 'type.array':
-			return type_array$238(value);
 		case 'dynamic':
 		case 'type.dynamic':
 			return type_dynamic$253(value);
 		case 'bare':
 		case 'type.dynamic.bare':
 			return type_dynamic_bare$245(value);
-		case 'function':
-		case 'type.function':
-			return unbuilt('type.pointer.type', value);
-		case 'generic':
-		case 'type.generic':
-			return type_generic$243(value);
 		case 'macro':
-		case 'type.macro':
-			return type_macro$489(value);
-		case 'parenthesized':
-		case 'type.parenthesized':
-			return type_parenthesized$361(value);
-		case 'pointer':
-		case 'type.pointer':
-			if ((value.$modifiers ?? []).includes('writable') && value.type !== undefined) return type_pointer$391(value);
-			return type_pointer$390(value);
-		case 'reference':
-		case 'type.reference':
-			return type_reference$249(value);
+		case 'type.expression.call.macro':
+			return type_expression_call_macro$491(value);
+		case 'list':
+		case 'type.expression.collection.list':
+			return type_expression_collection_list$442(value);
+		case 'repeat':
+		case 'type.expression.collection.list.repeat':
+			return type_expression_collection_list_repeat$441(value);
 		case 'tuple':
-		case 'type.tuple':
-			return type_tuple$240(value);
+		case 'type.expression.collection.tuple':
+			return type_expression_collection_tuple$240(value);
+		case 'function':
+		case 'type.expression.function':
+			return unbuilt('type.expression.reference.raw.type', value);
+		case 'instantiation':
+		case 'type.expression.instantiation':
+			return type_expression_instantiation$243(value);
+		case 'parenthesized':
+		case 'type.expression.parenthesized':
+			return type_expression_parenthesized$361(value);
+		case 'reference':
+		case 'type.expression.reference':
+			return type_expression_reference$249(value);
+		case 'raw':
+		case 'type.expression.reference.raw':
+			if ((value.$modifiers ?? []).includes('writable') && value.type !== undefined)
+				return type_expression_reference_raw$391(value);
+			return type_expression_reference_raw$390(value);
 		default:
-			return unbuilt('type.pointer.type', value);
+			return unbuilt('type.expression.reference.raw.type', value);
+	}
+};
+type type_expression_reference_raw$391_type$Item =
+	| '!'
+	| '()'
+	| 'bool'
+	| 'char'
+	| 'f32'
+	| 'f64'
+	| 'i128'
+	| 'i16'
+	| 'i32'
+	| 'i64'
+	| 'i8'
+	| 'isize'
+	| 'str'
+	| 'u128'
+	| 'u16'
+	| 'u32'
+	| 'u64'
+	| 'u8'
+	| 'usize'
+	| Text<RustMap, 'identifier'>
+	| Text<RustMap, 'type.expression.unit'>
+	| Text<RustMap, 'type.primitive.boolean'>
+	| Text<RustMap, 'type.primitive.character'>
+	| Text<RustMap, 'type.primitive.floating.float32'>
+	| Text<RustMap, 'type.primitive.floating.float64'>
+	| Text<RustMap, 'type.primitive.integral.int128'>
+	| Text<RustMap, 'type.primitive.integral.int16'>
+	| Text<RustMap, 'type.primitive.integral.int32'>
+	| Text<RustMap, 'type.primitive.integral.int64'>
+	| Text<RustMap, 'type.primitive.integral.int8'>
+	| Text<RustMap, 'type.primitive.integral.size'>
+	| Text<RustMap, 'type.primitive.never'>
+	| Text<RustMap, 'type.primitive.string'>
+	| BuildInput<RustMap, 'identifier'>
+	| RustMap['nodes']['identifier']
+	| BuildInput<RustMap, 'identifier.qualified'>
+	| TailInput<RustMap, 'identifier.qualified', 'qualified'>
+	| RustMap['narrowings']['type.expression.reference.raw']['type']['identifier.qualified']
+	| BuildInput<RustMap, 'type.abstract'>
+	| TailInput<RustMap, 'type.abstract', 'abstract'>
+	| RustMap['nodes']['type.abstract']
+	| BuildInput<RustMap, 'type.dynamic'>
+	| TailInput<RustMap, 'type.dynamic', 'dynamic'>
+	| RustMap['nodes']['type.dynamic']
+	| BuildInput<RustMap, 'type.dynamic.bare'>
+	| TailInput<RustMap, 'type.dynamic.bare', 'bare'>
+	| RustMap['nodes']['type.dynamic.bare']
+	| BuildInput<RustMap, 'type.expression.call.macro'>
+	| TailInput<RustMap, 'type.expression.call.macro', 'macro'>
+	| RustMap['nodes']['type.expression.call.macro']
+	| BuildInput<RustMap, 'type.expression.collection.list'>
+	| TailInput<RustMap, 'type.expression.collection.list', 'list'>
+	| RustMap['nodes']['type.expression.collection.list']
+	| BuildInput<RustMap, 'type.expression.collection.list.repeat'>
+	| TailInput<RustMap, 'type.expression.collection.list.repeat', 'repeat'>
+	| RustMap['nodes']['type.expression.collection.list.repeat']
+	| BuildInput<RustMap, 'type.expression.collection.tuple'>
+	| TailInput<RustMap, 'type.expression.collection.tuple', 'tuple'>
+	| RustMap['nodes']['type.expression.collection.tuple']
+	| BuildInput<RustMap, 'type.expression.function'>
+	| TailInput<RustMap, 'type.expression.function', 'function'>
+	| RustMap['nodes']['type.expression.function']
+	| BuildInput<RustMap, 'type.expression.instantiation'>
+	| TailInput<RustMap, 'type.expression.instantiation', 'instantiation'>
+	| RustMap['nodes']['type.expression.instantiation']
+	| BuildInput<RustMap, 'type.expression.parenthesized'>
+	| TailInput<RustMap, 'type.expression.parenthesized', 'parenthesized'>
+	| RustMap['nodes']['type.expression.parenthesized']
+	| BuildInput<RustMap, 'type.expression.reference'>
+	| TailInput<RustMap, 'type.expression.reference', 'reference'>
+	| RustMap['nodes']['type.expression.reference']
+	| BuildInput<RustMap, 'type.expression.reference.raw'>
+	| TailInput<RustMap, 'type.expression.reference.raw', 'raw'>
+	| RustMap['nodes']['type.expression.reference.raw'];
+const type_expression_reference_raw$391_type = (value: type_expression_reference_raw$391_type$Item) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case '!':
+				return 251;
+			case '()':
+				return 241;
+			case 'bool':
+				return 74;
+			case 'char':
+				return 76;
+			case 'f32':
+				return 72;
+			case 'f64':
+				return 73;
+			case 'i128':
+				return 69;
+			case 'i16':
+				return 63;
+			case 'i32':
+				return 65;
+			case 'i64':
+				return 67;
+			case 'i8':
+				return 61;
+			case 'isize':
+				return 70;
+			case 'str':
+				return 75;
+			case 'u128':
+				return 68;
+			case 'u16':
+				return 62;
+			case 'u32':
+				return 64;
+			case 'u64':
+				return 66;
+			case 'u8':
+				return 60;
+			case 'usize':
+				return 71;
+			default:
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
+				return b.identifier(value);
+		}
+	}
+	if (typeof value === 'number') {
+		return unnumbered('type.expression.reference.raw.type', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (
+			seated(
+				value,
+				[
+					1, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 235, 238, 239, 240, 241, 243, 245, 249,
+					250, 251, 252, 253, 262, 338, 361, 384, 385, 390, 391, 441, 442, 491
+				]
+			)
+		)
+			return value;
+		return unseated('type.expression.reference.raw.type', value);
+	}
+	switch (value.$path) {
+		case 'identifier':
+			return identifier$1(value);
+		case 'qualified':
+		case 'identifier.qualified':
+			return identifier_qualified$262(value);
+		case 'abstract':
+		case 'type.abstract':
+			return type_abstract$252(value);
+		case 'dynamic':
+		case 'type.dynamic':
+			return type_dynamic$253(value);
+		case 'bare':
+		case 'type.dynamic.bare':
+			return type_dynamic_bare$245(value);
+		case 'macro':
+		case 'type.expression.call.macro':
+			return type_expression_call_macro$491(value);
+		case 'list':
+		case 'type.expression.collection.list':
+			return type_expression_collection_list$442(value);
+		case 'repeat':
+		case 'type.expression.collection.list.repeat':
+			return type_expression_collection_list_repeat$441(value);
+		case 'tuple':
+		case 'type.expression.collection.tuple':
+			return type_expression_collection_tuple$240(value);
+		case 'function':
+		case 'type.expression.function':
+			return unbuilt('type.expression.reference.raw.type', value);
+		case 'instantiation':
+		case 'type.expression.instantiation':
+			return type_expression_instantiation$243(value);
+		case 'parenthesized':
+		case 'type.expression.parenthesized':
+			return type_expression_parenthesized$361(value);
+		case 'reference':
+		case 'type.expression.reference':
+			return type_expression_reference$249(value);
+		case 'raw':
+		case 'type.expression.reference.raw':
+			if ((value.$modifiers ?? []).includes('writable') && value.type !== undefined)
+				return type_expression_reference_raw$391(value);
+			return type_expression_reference_raw$390(value);
+		default:
+			return unbuilt('type.expression.reference.raw.type', value);
 	}
 };
 type type_qualified$236_trait$Item =
@@ -111425,6 +112142,7 @@ type type_qualified$236_trait$Item =
 	| 'u8'
 	| 'usize'
 	| Text<RustMap, 'identifier'>
+	| Text<RustMap, 'type.expression.unit'>
 	| Text<RustMap, 'type.primitive.boolean'>
 	| Text<RustMap, 'type.primitive.character'>
 	| Text<RustMap, 'type.primitive.floating.float32'>
@@ -111437,7 +112155,6 @@ type type_qualified$236_trait$Item =
 	| Text<RustMap, 'type.primitive.integral.size'>
 	| Text<RustMap, 'type.primitive.never'>
 	| Text<RustMap, 'type.primitive.string'>
-	| Text<RustMap, 'type.unit'>
 	| BuildInput<RustMap, 'identifier'>
 	| RustMap['nodes']['identifier']
 	| BuildInput<RustMap, 'identifier.qualified'>
@@ -111446,33 +112163,36 @@ type type_qualified$236_trait$Item =
 	| BuildInput<RustMap, 'type.abstract'>
 	| TailInput<RustMap, 'type.abstract', 'abstract'>
 	| RustMap['nodes']['type.abstract']
-	| BuildInput<RustMap, 'type.array'>
-	| TailInput<RustMap, 'type.array', 'array'>
-	| RustMap['nodes']['type.array']
 	| BuildInput<RustMap, 'type.dynamic'>
 	| TailInput<RustMap, 'type.dynamic', 'dynamic'>
 	| RustMap['nodes']['type.dynamic']
-	| BuildInput<RustMap, 'type.function'>
-	| TailInput<RustMap, 'type.function', 'function'>
-	| RustMap['nodes']['type.function']
-	| BuildInput<RustMap, 'type.generic'>
-	| TailInput<RustMap, 'type.generic', 'generic'>
-	| RustMap['nodes']['type.generic']
-	| BuildInput<RustMap, 'type.macro'>
-	| TailInput<RustMap, 'type.macro', 'macro'>
-	| RustMap['nodes']['type.macro']
-	| BuildInput<RustMap, 'type.parenthesized'>
-	| TailInput<RustMap, 'type.parenthesized', 'parenthesized'>
-	| RustMap['nodes']['type.parenthesized']
-	| BuildInput<RustMap, 'type.pointer'>
-	| TailInput<RustMap, 'type.pointer', 'pointer'>
-	| RustMap['nodes']['type.pointer']
-	| BuildInput<RustMap, 'type.reference'>
-	| TailInput<RustMap, 'type.reference', 'reference'>
-	| RustMap['nodes']['type.reference']
-	| BuildInput<RustMap, 'type.tuple'>
-	| TailInput<RustMap, 'type.tuple', 'tuple'>
-	| RustMap['nodes']['type.tuple'];
+	| BuildInput<RustMap, 'type.expression.call.macro'>
+	| TailInput<RustMap, 'type.expression.call.macro', 'macro'>
+	| RustMap['nodes']['type.expression.call.macro']
+	| BuildInput<RustMap, 'type.expression.collection.list'>
+	| TailInput<RustMap, 'type.expression.collection.list', 'list'>
+	| RustMap['nodes']['type.expression.collection.list']
+	| BuildInput<RustMap, 'type.expression.collection.list.repeat'>
+	| TailInput<RustMap, 'type.expression.collection.list.repeat', 'repeat'>
+	| RustMap['nodes']['type.expression.collection.list.repeat']
+	| BuildInput<RustMap, 'type.expression.collection.tuple'>
+	| TailInput<RustMap, 'type.expression.collection.tuple', 'tuple'>
+	| RustMap['nodes']['type.expression.collection.tuple']
+	| BuildInput<RustMap, 'type.expression.function'>
+	| TailInput<RustMap, 'type.expression.function', 'function'>
+	| RustMap['nodes']['type.expression.function']
+	| BuildInput<RustMap, 'type.expression.instantiation'>
+	| TailInput<RustMap, 'type.expression.instantiation', 'instantiation'>
+	| RustMap['nodes']['type.expression.instantiation']
+	| BuildInput<RustMap, 'type.expression.parenthesized'>
+	| TailInput<RustMap, 'type.expression.parenthesized', 'parenthesized'>
+	| RustMap['nodes']['type.expression.parenthesized']
+	| BuildInput<RustMap, 'type.expression.reference'>
+	| TailInput<RustMap, 'type.expression.reference', 'reference'>
+	| RustMap['nodes']['type.expression.reference']
+	| BuildInput<RustMap, 'type.expression.reference.raw'>
+	| TailInput<RustMap, 'type.expression.reference.raw', 'raw'>
+	| RustMap['nodes']['type.expression.reference.raw'];
 const type_qualified$236_trait = (value: type_qualified$236_trait$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -111528,7 +112248,7 @@ const type_qualified$236_trait = (value: type_qualified$236_trait$Item) => {
 				value,
 				[
 					1, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 238, 240, 241, 243, 249, 250, 251, 252,
-					253, 262, 338, 361, 384, 390, 391, 489
+					253, 262, 338, 361, 384, 390, 391, 441, 442, 491
 				]
 			)
 		)
@@ -111544,34 +112264,38 @@ const type_qualified$236_trait = (value: type_qualified$236_trait$Item) => {
 		case 'abstract':
 		case 'type.abstract':
 			return type_abstract$252(value);
-		case 'array':
-		case 'type.array':
-			return type_array$238(value);
 		case 'dynamic':
 		case 'type.dynamic':
 			return type_dynamic$253(value);
-		case 'function':
-		case 'type.function':
-			return unbuilt('type.qualified.trait', value);
-		case 'generic':
-		case 'type.generic':
-			return type_generic$243(value);
 		case 'macro':
-		case 'type.macro':
-			return type_macro$489(value);
-		case 'parenthesized':
-		case 'type.parenthesized':
-			return type_parenthesized$361(value);
-		case 'pointer':
-		case 'type.pointer':
-			if ((value.$modifiers ?? []).includes('writable') && value.type !== undefined) return type_pointer$391(value);
-			return type_pointer$390(value);
-		case 'reference':
-		case 'type.reference':
-			return type_reference$249(value);
+		case 'type.expression.call.macro':
+			return type_expression_call_macro$491(value);
+		case 'list':
+		case 'type.expression.collection.list':
+			return type_expression_collection_list$442(value);
+		case 'repeat':
+		case 'type.expression.collection.list.repeat':
+			return type_expression_collection_list_repeat$441(value);
 		case 'tuple':
-		case 'type.tuple':
-			return type_tuple$240(value);
+		case 'type.expression.collection.tuple':
+			return type_expression_collection_tuple$240(value);
+		case 'function':
+		case 'type.expression.function':
+			return unbuilt('type.qualified.trait', value);
+		case 'instantiation':
+		case 'type.expression.instantiation':
+			return type_expression_instantiation$243(value);
+		case 'parenthesized':
+		case 'type.expression.parenthesized':
+			return type_expression_parenthesized$361(value);
+		case 'reference':
+		case 'type.expression.reference':
+			return type_expression_reference$249(value);
+		case 'raw':
+		case 'type.expression.reference.raw':
+			if ((value.$modifiers ?? []).includes('writable') && value.type !== undefined)
+				return type_expression_reference_raw$391(value);
+			return type_expression_reference_raw$390(value);
 		default:
 			return unbuilt('type.qualified.trait', value);
 	}
@@ -111597,6 +112321,7 @@ type type_qualified$236_type$Item =
 	| 'u8'
 	| 'usize'
 	| Text<RustMap, 'identifier'>
+	| Text<RustMap, 'type.expression.unit'>
 	| Text<RustMap, 'type.primitive.boolean'>
 	| Text<RustMap, 'type.primitive.character'>
 	| Text<RustMap, 'type.primitive.floating.float32'>
@@ -111609,7 +112334,6 @@ type type_qualified$236_type$Item =
 	| Text<RustMap, 'type.primitive.integral.size'>
 	| Text<RustMap, 'type.primitive.never'>
 	| Text<RustMap, 'type.primitive.string'>
-	| Text<RustMap, 'type.unit'>
 	| BuildInput<RustMap, 'identifier'>
 	| RustMap['nodes']['identifier']
 	| BuildInput<RustMap, 'identifier.qualified'>
@@ -111618,36 +112342,39 @@ type type_qualified$236_type$Item =
 	| BuildInput<RustMap, 'type.abstract'>
 	| TailInput<RustMap, 'type.abstract', 'abstract'>
 	| RustMap['nodes']['type.abstract']
-	| BuildInput<RustMap, 'type.array'>
-	| TailInput<RustMap, 'type.array', 'array'>
-	| RustMap['nodes']['type.array']
 	| BuildInput<RustMap, 'type.dynamic'>
 	| TailInput<RustMap, 'type.dynamic', 'dynamic'>
 	| RustMap['nodes']['type.dynamic']
 	| BuildInput<RustMap, 'type.dynamic.bare'>
 	| TailInput<RustMap, 'type.dynamic.bare', 'bare'>
 	| RustMap['nodes']['type.dynamic.bare']
-	| BuildInput<RustMap, 'type.function'>
-	| TailInput<RustMap, 'type.function', 'function'>
-	| RustMap['nodes']['type.function']
-	| BuildInput<RustMap, 'type.generic'>
-	| TailInput<RustMap, 'type.generic', 'generic'>
-	| RustMap['nodes']['type.generic']
-	| BuildInput<RustMap, 'type.macro'>
-	| TailInput<RustMap, 'type.macro', 'macro'>
-	| RustMap['nodes']['type.macro']
-	| BuildInput<RustMap, 'type.parenthesized'>
-	| TailInput<RustMap, 'type.parenthesized', 'parenthesized'>
-	| RustMap['nodes']['type.parenthesized']
-	| BuildInput<RustMap, 'type.pointer'>
-	| TailInput<RustMap, 'type.pointer', 'pointer'>
-	| RustMap['nodes']['type.pointer']
-	| BuildInput<RustMap, 'type.reference'>
-	| TailInput<RustMap, 'type.reference', 'reference'>
-	| RustMap['nodes']['type.reference']
-	| BuildInput<RustMap, 'type.tuple'>
-	| TailInput<RustMap, 'type.tuple', 'tuple'>
-	| RustMap['nodes']['type.tuple'];
+	| BuildInput<RustMap, 'type.expression.call.macro'>
+	| TailInput<RustMap, 'type.expression.call.macro', 'macro'>
+	| RustMap['nodes']['type.expression.call.macro']
+	| BuildInput<RustMap, 'type.expression.collection.list'>
+	| TailInput<RustMap, 'type.expression.collection.list', 'list'>
+	| RustMap['nodes']['type.expression.collection.list']
+	| BuildInput<RustMap, 'type.expression.collection.list.repeat'>
+	| TailInput<RustMap, 'type.expression.collection.list.repeat', 'repeat'>
+	| RustMap['nodes']['type.expression.collection.list.repeat']
+	| BuildInput<RustMap, 'type.expression.collection.tuple'>
+	| TailInput<RustMap, 'type.expression.collection.tuple', 'tuple'>
+	| RustMap['nodes']['type.expression.collection.tuple']
+	| BuildInput<RustMap, 'type.expression.function'>
+	| TailInput<RustMap, 'type.expression.function', 'function'>
+	| RustMap['nodes']['type.expression.function']
+	| BuildInput<RustMap, 'type.expression.instantiation'>
+	| TailInput<RustMap, 'type.expression.instantiation', 'instantiation'>
+	| RustMap['nodes']['type.expression.instantiation']
+	| BuildInput<RustMap, 'type.expression.parenthesized'>
+	| TailInput<RustMap, 'type.expression.parenthesized', 'parenthesized'>
+	| RustMap['nodes']['type.expression.parenthesized']
+	| BuildInput<RustMap, 'type.expression.reference'>
+	| TailInput<RustMap, 'type.expression.reference', 'reference'>
+	| RustMap['nodes']['type.expression.reference']
+	| BuildInput<RustMap, 'type.expression.reference.raw'>
+	| TailInput<RustMap, 'type.expression.reference.raw', 'raw'>
+	| RustMap['nodes']['type.expression.reference.raw'];
 const type_qualified$236_type = (value: type_qualified$236_type$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -111703,7 +112430,7 @@ const type_qualified$236_type = (value: type_qualified$236_type$Item) => {
 				value,
 				[
 					1, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 235, 238, 239, 240, 241, 243, 245, 249,
-					250, 251, 252, 253, 262, 338, 361, 384, 385, 390, 391, 489
+					250, 251, 252, 253, 262, 338, 361, 384, 385, 390, 391, 441, 442, 491
 				]
 			)
 		)
@@ -111719,411 +112446,43 @@ const type_qualified$236_type = (value: type_qualified$236_type$Item) => {
 		case 'abstract':
 		case 'type.abstract':
 			return type_abstract$252(value);
-		case 'array':
-		case 'type.array':
-			return type_array$238(value);
 		case 'dynamic':
 		case 'type.dynamic':
 			return type_dynamic$253(value);
 		case 'bare':
 		case 'type.dynamic.bare':
 			return type_dynamic_bare$245(value);
+		case 'macro':
+		case 'type.expression.call.macro':
+			return type_expression_call_macro$491(value);
+		case 'list':
+		case 'type.expression.collection.list':
+			return type_expression_collection_list$442(value);
+		case 'repeat':
+		case 'type.expression.collection.list.repeat':
+			return type_expression_collection_list_repeat$441(value);
+		case 'tuple':
+		case 'type.expression.collection.tuple':
+			return type_expression_collection_tuple$240(value);
 		case 'function':
-		case 'type.function':
+		case 'type.expression.function':
 			return unbuilt('type.qualified.type', value);
-		case 'generic':
-		case 'type.generic':
-			return type_generic$243(value);
-		case 'macro':
-		case 'type.macro':
-			return type_macro$489(value);
+		case 'instantiation':
+		case 'type.expression.instantiation':
+			return type_expression_instantiation$243(value);
 		case 'parenthesized':
-		case 'type.parenthesized':
-			return type_parenthesized$361(value);
-		case 'pointer':
-		case 'type.pointer':
-			if ((value.$modifiers ?? []).includes('writable') && value.type !== undefined) return type_pointer$391(value);
-			return type_pointer$390(value);
+		case 'type.expression.parenthesized':
+			return type_expression_parenthesized$361(value);
 		case 'reference':
-		case 'type.reference':
-			return type_reference$249(value);
-		case 'tuple':
-		case 'type.tuple':
-			return type_tuple$240(value);
+		case 'type.expression.reference':
+			return type_expression_reference$249(value);
+		case 'raw':
+		case 'type.expression.reference.raw':
+			if ((value.$modifiers ?? []).includes('writable') && value.type !== undefined)
+				return type_expression_reference_raw$391(value);
+			return type_expression_reference_raw$390(value);
 		default:
 			return unbuilt('type.qualified.type', value);
-	}
-};
-type type_reference$249_lifetime$Item =
-	| PathInput<RustMap, 'identifier.lifetime'>
-	| RustMap['nodes']['identifier.lifetime'];
-const type_reference$249_lifetime = (value: type_reference$249_lifetime$Item) => {
-	if (typeof value === 'string') {
-		return untexted('type.reference.lifetime', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered('type.reference.lifetime', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [237])) return value;
-		return unseated('type.reference.lifetime', value);
-	}
-	return identifier_lifetime$237(value);
-};
-type type_reference$249_type$Item =
-	| '!'
-	| '()'
-	| 'bool'
-	| 'char'
-	| 'f32'
-	| 'f64'
-	| 'i128'
-	| 'i16'
-	| 'i32'
-	| 'i64'
-	| 'i8'
-	| 'isize'
-	| 'str'
-	| 'u128'
-	| 'u16'
-	| 'u32'
-	| 'u64'
-	| 'u8'
-	| 'usize'
-	| Text<RustMap, 'identifier'>
-	| Text<RustMap, 'type.primitive.boolean'>
-	| Text<RustMap, 'type.primitive.character'>
-	| Text<RustMap, 'type.primitive.floating.float32'>
-	| Text<RustMap, 'type.primitive.floating.float64'>
-	| Text<RustMap, 'type.primitive.integral.int128'>
-	| Text<RustMap, 'type.primitive.integral.int16'>
-	| Text<RustMap, 'type.primitive.integral.int32'>
-	| Text<RustMap, 'type.primitive.integral.int64'>
-	| Text<RustMap, 'type.primitive.integral.int8'>
-	| Text<RustMap, 'type.primitive.integral.size'>
-	| Text<RustMap, 'type.primitive.never'>
-	| Text<RustMap, 'type.primitive.string'>
-	| Text<RustMap, 'type.unit'>
-	| BuildInput<RustMap, 'identifier'>
-	| RustMap['nodes']['identifier']
-	| BuildInput<RustMap, 'identifier.qualified'>
-	| TailInput<RustMap, 'identifier.qualified', 'qualified'>
-	| RustMap['narrowings']['type.reference']['type']['identifier.qualified']
-	| BuildInput<RustMap, 'type.abstract'>
-	| TailInput<RustMap, 'type.abstract', 'abstract'>
-	| RustMap['nodes']['type.abstract']
-	| BuildInput<RustMap, 'type.array'>
-	| TailInput<RustMap, 'type.array', 'array'>
-	| RustMap['nodes']['type.array']
-	| BuildInput<RustMap, 'type.dynamic'>
-	| TailInput<RustMap, 'type.dynamic', 'dynamic'>
-	| RustMap['nodes']['type.dynamic']
-	| BuildInput<RustMap, 'type.dynamic.bare'>
-	| TailInput<RustMap, 'type.dynamic.bare', 'bare'>
-	| RustMap['nodes']['type.dynamic.bare']
-	| BuildInput<RustMap, 'type.function'>
-	| TailInput<RustMap, 'type.function', 'function'>
-	| RustMap['nodes']['type.function']
-	| BuildInput<RustMap, 'type.generic'>
-	| TailInput<RustMap, 'type.generic', 'generic'>
-	| RustMap['nodes']['type.generic']
-	| BuildInput<RustMap, 'type.macro'>
-	| TailInput<RustMap, 'type.macro', 'macro'>
-	| RustMap['nodes']['type.macro']
-	| BuildInput<RustMap, 'type.parenthesized'>
-	| TailInput<RustMap, 'type.parenthesized', 'parenthesized'>
-	| RustMap['nodes']['type.parenthesized']
-	| BuildInput<RustMap, 'type.pointer'>
-	| TailInput<RustMap, 'type.pointer', 'pointer'>
-	| RustMap['nodes']['type.pointer']
-	| BuildInput<RustMap, 'type.reference'>
-	| TailInput<RustMap, 'type.reference', 'reference'>
-	| RustMap['nodes']['type.reference']
-	| BuildInput<RustMap, 'type.tuple'>
-	| TailInput<RustMap, 'type.tuple', 'tuple'>
-	| RustMap['nodes']['type.tuple'];
-const type_reference$249_type = (value: type_reference$249_type$Item) => {
-	if (typeof value === 'string') {
-		switch (value) {
-			case '!':
-				return 251;
-			case '()':
-				return 241;
-			case 'bool':
-				return 74;
-			case 'char':
-				return 76;
-			case 'f32':
-				return 72;
-			case 'f64':
-				return 73;
-			case 'i128':
-				return 69;
-			case 'i16':
-				return 63;
-			case 'i32':
-				return 65;
-			case 'i64':
-				return 67;
-			case 'i8':
-				return 61;
-			case 'isize':
-				return 70;
-			case 'str':
-				return 75;
-			case 'u128':
-				return 68;
-			case 'u16':
-				return 62;
-			case 'u32':
-				return 64;
-			case 'u64':
-				return 66;
-			case 'u8':
-				return 60;
-			case 'usize':
-				return 71;
-			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
-		}
-	}
-	if (typeof value === 'number') {
-		return unnumbered('type.reference.type', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (
-			seated(
-				value,
-				[
-					1, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 235, 238, 239, 240, 241, 243, 245, 249,
-					250, 251, 252, 253, 262, 338, 361, 384, 385, 390, 391, 489
-				]
-			)
-		)
-			return value;
-		return unseated('type.reference.type', value);
-	}
-	switch (value.$path) {
-		case 'identifier':
-			return identifier$1(value);
-		case 'qualified':
-		case 'identifier.qualified':
-			return identifier_qualified$262(value);
-		case 'abstract':
-		case 'type.abstract':
-			return type_abstract$252(value);
-		case 'array':
-		case 'type.array':
-			return type_array$238(value);
-		case 'dynamic':
-		case 'type.dynamic':
-			return type_dynamic$253(value);
-		case 'bare':
-		case 'type.dynamic.bare':
-			return type_dynamic_bare$245(value);
-		case 'function':
-		case 'type.function':
-			return unbuilt('type.reference.type', value);
-		case 'generic':
-		case 'type.generic':
-			return type_generic$243(value);
-		case 'macro':
-		case 'type.macro':
-			return type_macro$489(value);
-		case 'parenthesized':
-		case 'type.parenthesized':
-			return type_parenthesized$361(value);
-		case 'pointer':
-		case 'type.pointer':
-			if ((value.$modifiers ?? []).includes('writable') && value.type !== undefined) return type_pointer$391(value);
-			return type_pointer$390(value);
-		case 'reference':
-		case 'type.reference':
-			return type_reference$249(value);
-		case 'tuple':
-		case 'type.tuple':
-			return type_tuple$240(value);
-		default:
-			return unbuilt('type.reference.type', value);
-	}
-};
-type type_tuple$240_elements$item$Item =
-	| '!'
-	| '()'
-	| 'bool'
-	| 'char'
-	| 'f32'
-	| 'f64'
-	| 'i128'
-	| 'i16'
-	| 'i32'
-	| 'i64'
-	| 'i8'
-	| 'isize'
-	| 'str'
-	| 'u128'
-	| 'u16'
-	| 'u32'
-	| 'u64'
-	| 'u8'
-	| 'usize'
-	| Text<RustMap, 'identifier'>
-	| Text<RustMap, 'type.primitive.boolean'>
-	| Text<RustMap, 'type.primitive.character'>
-	| Text<RustMap, 'type.primitive.floating.float32'>
-	| Text<RustMap, 'type.primitive.floating.float64'>
-	| Text<RustMap, 'type.primitive.integral.int128'>
-	| Text<RustMap, 'type.primitive.integral.int16'>
-	| Text<RustMap, 'type.primitive.integral.int32'>
-	| Text<RustMap, 'type.primitive.integral.int64'>
-	| Text<RustMap, 'type.primitive.integral.int8'>
-	| Text<RustMap, 'type.primitive.integral.size'>
-	| Text<RustMap, 'type.primitive.never'>
-	| Text<RustMap, 'type.primitive.string'>
-	| Text<RustMap, 'type.unit'>
-	| BuildInput<RustMap, 'identifier'>
-	| RustMap['nodes']['identifier']
-	| BuildInput<RustMap, 'identifier.qualified'>
-	| TailInput<RustMap, 'identifier.qualified', 'qualified'>
-	| RustMap['narrowings']['type.tuple']['elements']['identifier.qualified']
-	| BuildInput<RustMap, 'type.abstract'>
-	| TailInput<RustMap, 'type.abstract', 'abstract'>
-	| RustMap['nodes']['type.abstract']
-	| BuildInput<RustMap, 'type.array'>
-	| TailInput<RustMap, 'type.array', 'array'>
-	| RustMap['nodes']['type.array']
-	| BuildInput<RustMap, 'type.dynamic'>
-	| TailInput<RustMap, 'type.dynamic', 'dynamic'>
-	| RustMap['nodes']['type.dynamic']
-	| BuildInput<RustMap, 'type.dynamic.bare'>
-	| TailInput<RustMap, 'type.dynamic.bare', 'bare'>
-	| RustMap['nodes']['type.dynamic.bare']
-	| BuildInput<RustMap, 'type.function'>
-	| TailInput<RustMap, 'type.function', 'function'>
-	| RustMap['nodes']['type.function']
-	| BuildInput<RustMap, 'type.generic'>
-	| TailInput<RustMap, 'type.generic', 'generic'>
-	| RustMap['nodes']['type.generic']
-	| BuildInput<RustMap, 'type.macro'>
-	| TailInput<RustMap, 'type.macro', 'macro'>
-	| RustMap['nodes']['type.macro']
-	| BuildInput<RustMap, 'type.parenthesized'>
-	| TailInput<RustMap, 'type.parenthesized', 'parenthesized'>
-	| RustMap['nodes']['type.parenthesized']
-	| BuildInput<RustMap, 'type.pointer'>
-	| TailInput<RustMap, 'type.pointer', 'pointer'>
-	| RustMap['nodes']['type.pointer']
-	| BuildInput<RustMap, 'type.reference'>
-	| TailInput<RustMap, 'type.reference', 'reference'>
-	| RustMap['nodes']['type.reference']
-	| BuildInput<RustMap, 'type.tuple'>
-	| TailInput<RustMap, 'type.tuple', 'tuple'>
-	| RustMap['nodes']['type.tuple'];
-const type_tuple$240_elements$item = (value: type_tuple$240_elements$item$Item) => {
-	if (typeof value === 'string') {
-		switch (value) {
-			case '!':
-				return 251;
-			case '()':
-				return 241;
-			case 'bool':
-				return 74;
-			case 'char':
-				return 76;
-			case 'f32':
-				return 72;
-			case 'f64':
-				return 73;
-			case 'i128':
-				return 69;
-			case 'i16':
-				return 63;
-			case 'i32':
-				return 65;
-			case 'i64':
-				return 67;
-			case 'i8':
-				return 61;
-			case 'isize':
-				return 70;
-			case 'str':
-				return 75;
-			case 'u128':
-				return 68;
-			case 'u16':
-				return 62;
-			case 'u32':
-				return 64;
-			case 'u64':
-				return 66;
-			case 'u8':
-				return 60;
-			case 'usize':
-				return 71;
-			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
-		}
-	}
-	if (typeof value === 'number') {
-		return unnumbered('type.tuple.elements', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (
-			seated(
-				value,
-				[
-					1, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 235, 238, 239, 240, 241, 243, 245, 249,
-					250, 251, 252, 253, 262, 338, 361, 384, 385, 390, 391, 489
-				]
-			)
-		)
-			return value;
-		return unseated('type.tuple.elements', value);
-	}
-	switch (value.$path) {
-		case 'identifier':
-			return identifier$1(value);
-		case 'qualified':
-		case 'identifier.qualified':
-			return identifier_qualified$262(value);
-		case 'abstract':
-		case 'type.abstract':
-			return type_abstract$252(value);
-		case 'array':
-		case 'type.array':
-			return type_array$238(value);
-		case 'dynamic':
-		case 'type.dynamic':
-			return type_dynamic$253(value);
-		case 'bare':
-		case 'type.dynamic.bare':
-			return type_dynamic_bare$245(value);
-		case 'function':
-		case 'type.function':
-			return unbuilt('type.tuple.elements', value);
-		case 'generic':
-		case 'type.generic':
-			return type_generic$243(value);
-		case 'macro':
-		case 'type.macro':
-			return type_macro$489(value);
-		case 'parenthesized':
-		case 'type.parenthesized':
-			return type_parenthesized$361(value);
-		case 'pointer':
-		case 'type.pointer':
-			if ((value.$modifiers ?? []).includes('writable') && value.type !== undefined) return type_pointer$391(value);
-			return type_pointer$390(value);
-		case 'reference':
-		case 'type.reference':
-			return type_reference$249(value);
-		case 'tuple':
-		case 'type.tuple':
-			return type_tuple$240(value);
-		default:
-			return unbuilt('type.tuple.elements', value);
 	}
 };
 const clause_bounds_removed$217 = (
@@ -112420,7 +112779,7 @@ const declaration_parameter_receiver$230 = (
 		mutable: (input.$modifiers ?? []).includes('mutable')
 	});
 };
-const declaration_parameter_receiver$447 = (
+const declaration_parameter_receiver$449 = (
 	input: PathInput<RustMap, 'declaration.parameter.receiver', 'receiver'>
 ): ReturnType<typeof b.receiverParameterDeclaration> => {
 	const unroutedSlot = unroutedIn(input, ['attributes', 'type']);
@@ -112430,7 +112789,7 @@ const declaration_parameter_receiver$447 = (
 		type:
 			input.type === undefined
 				? missing('declaration.parameter.receiver.type')
-				: declaration_parameter_receiver$447_type(input.type),
+				: declaration_parameter_receiver$449_type(input.type),
 		mutable: (input.$modifiers ?? []).includes('mutable')
 	});
 };
@@ -113290,7 +113649,7 @@ const expression_cast_conversion$270 = (
 		type: expression_cast_conversion$270_type(input.type)
 	});
 };
-const expression_collection_list$443 = (
+const expression_collection_list$445 = (
 	input: PathInput<RustMap, 'expression.collection.list', 'list'>
 ): ReturnType<typeof b.arrayExpressionList> => {
 	const unroutedSlot = unroutedIn(input, ['elements']);
@@ -113301,19 +113660,19 @@ const expression_collection_list$443 = (
 		elements$first === undefined
 			? undefined
 			: b.arrayExpressionListElements(
-					expression_collection_list$443_elements$item(elements$first),
-					...elements$rest.map(expression_collection_list$443_elements$item)
+					expression_collection_list$445_elements$item(elements$first),
+					...elements$rest.map(expression_collection_list$445_elements$item)
 				)
 	);
 };
-const expression_collection_list_repeat$442 = (
+const expression_collection_list_repeat$444 = (
 	input: PathInput<RustMap, 'expression.collection.list.repeat', 'repeat'>
 ): ReturnType<typeof b.arrayExpressionSemi> => {
 	const unroutedSlot = unroutedIn(input, ['element', 'length']);
 	if (unroutedSlot !== undefined) return unrouted('expression.collection.list.repeat', unroutedSlot);
 	return b.arrayExpressionSemi({
-		element: expression_collection_list_repeat$442_element(input.element),
-		length: expression_collection_list_repeat$442_length(input.length)
+		element: expression_collection_list_repeat$444_element(input.element),
+		length: expression_collection_list_repeat$444_length(input.length)
 	});
 };
 const expression_collection_struct$279 = (
@@ -113671,10 +114030,10 @@ const identifier$131 = (input: PathInput<RustMap, 'identifier'>) => {
 	if (unroutedSlot !== undefined) return unrouted('identifier', unroutedSlot);
 	return 131;
 };
-const identifier$491 = (input: PathInput<RustMap, 'identifier'>) => {
+const identifier$493 = (input: PathInput<RustMap, 'identifier'>) => {
 	const unroutedSlot = unroutedIn(input, []);
 	if (unroutedSlot !== undefined) return unrouted('identifier', unroutedSlot);
-	return 491;
+	return 493;
 };
 const identifier_label$300 = (input: PathInput<RustMap, 'identifier.label'>): ReturnType<typeof b.label> => {
 	const unroutedSlot = unroutedIn(input, ['name']);
@@ -113966,16 +114325,16 @@ const pattern_as$322 = (input: PathInput<RustMap, 'pattern.as', 'as'>): ReturnTy
 	if (unroutedSlot !== undefined) return unrouted('pattern.as', unroutedSlot);
 	return b.capturedPattern({ name: pattern_as$322_name(input.name), pattern: pattern_as$322_pattern(input.pattern) });
 };
-const pattern_const$485 = (input: PathInput<RustMap, 'pattern.const', 'const'>): ReturnType<typeof b.constPattern> => {
+const pattern_const$487 = (input: PathInput<RustMap, 'pattern.const', 'const'>): ReturnType<typeof b.constPattern> => {
 	const unroutedSlot = unroutedIn(input, ['statements', 'trailingExpression']);
 	if (unroutedSlot !== undefined) return unrouted('pattern.const', unroutedSlot);
 	return b.constPattern(
 		b.block({
-			statements: (input.statements ?? []).map(pattern_const$485_statements),
+			statements: (input.statements ?? []).map(pattern_const$487_statements),
 			trailingExpression:
 				input.trailingExpression === undefined
 					? undefined
-					: pattern_const$485_trailingExpression(input.trailingExpression)
+					: pattern_const$487_trailingExpression(input.trailingExpression)
 		})
 	);
 };
@@ -114049,12 +114408,12 @@ const pattern_list$314 = (input: PathInput<RustMap, 'pattern.list', 'list'>): Re
 			: b.patterns(pattern_list$314_elements$item(elements$first), ...elements$rest.map(pattern_list$314_elements$item))
 	);
 };
-const pattern_macro$488 = (input: PathInput<RustMap, 'pattern.macro', 'macro'>): ReturnType<typeof b.macroPattern> => {
+const pattern_macro$490 = (input: PathInput<RustMap, 'pattern.macro', 'macro'>): ReturnType<typeof b.macroPattern> => {
 	const unroutedSlot = unroutedIn(input, ['arguments', 'callee']);
 	if (unroutedSlot !== undefined) return unrouted('pattern.macro', unroutedSlot);
 	return b.macroPattern({
-		callee: pattern_macro$488_callee(input.callee),
-		arguments: pattern_macro$488_arguments(input.arguments)
+		callee: pattern_macro$490_callee(input.callee),
+		arguments: pattern_macro$490_arguments(input.arguments)
 	});
 };
 const pattern_mutable$319 = (
@@ -114446,14 +114805,6 @@ const type_abstract$252 = (
 		b.abstractTypeElements(...nonEmpty('type.abstract.bounds', (input.bounds ?? []).map(type_abstract$252_bounds$item)))
 	);
 };
-const type_array$238 = (input: PathInput<RustMap, 'type.array', 'array'>): ReturnType<typeof b.arrayType> => {
-	const unroutedSlot = unroutedIn(input, ['element', 'length']);
-	if (unroutedSlot !== undefined) return unrouted('type.array', unroutedSlot);
-	return b.arrayType({
-		element: input.element === undefined ? missing('type.array.element') : type_array$238_element(input.element),
-		length: input.length === undefined ? undefined : type_array$238_length(input.length)
-	});
-};
 const type_dynamic$253 = (input: PathInput<RustMap, 'type.dynamic', 'dynamic'>): ReturnType<typeof b.dynamicType> => {
 	const unroutedSlot = unroutedIn(input, ['bounds']);
 	if (unroutedSlot !== undefined) return unrouted('type.dynamic', unroutedSlot);
@@ -114472,71 +114823,135 @@ const type_dynamic_bare$245 = (
 		)
 	);
 };
-const type_generic$243 = (input: PathInput<RustMap, 'type.generic', 'generic'>): ReturnType<typeof b.genericType> => {
-	const unroutedSlot = unroutedIn(input, ['type', 'typeArguments']);
-	if (unroutedSlot !== undefined) return unrouted('type.generic', unroutedSlot);
-	return b.genericType({
-		type: input.type === undefined ? missing('type.generic.type') : type_generic$243_type(input.type),
-		typeArguments: b.typeArguments(
-			b.typeArgumentsElements(
-				...nonEmpty('type.generic.typeArguments', (input.typeArguments ?? []).map(type_generic$243_typeArguments$item))
-			)
-		)
+const type_expression_call_macro$491 = (
+	input: PathInput<RustMap, 'type.expression.call.macro', 'macro'>
+): ReturnType<typeof b.macroType> => {
+	const unroutedSlot = unroutedIn(input, ['arguments', 'callee']);
+	if (unroutedSlot !== undefined) return unrouted('type.expression.call.macro', unroutedSlot);
+	return b.macroType({
+		callee: type_expression_call_macro$491_callee(input.callee),
+		arguments: type_expression_call_macro$491_arguments(input.arguments)
 	});
 };
-const type_generic_turbofish$244 = (
-	input: PathInput<RustMap, 'type.generic.turbofish', 'turbofish'>
-): ReturnType<typeof b.genericTypeWithTurbofish> => {
+const type_expression_collection_list$442 = (
+	input: PathInput<RustMap, 'type.expression.collection.list', 'list'>
+): ReturnType<typeof b.arrayTypeList> => {
+	const unroutedSlot = unroutedIn(input, ['element']);
+	if (unroutedSlot !== undefined) return unrouted('type.expression.collection.list', unroutedSlot);
+	return b.arrayTypeList(
+		input.element === undefined
+			? missing('type.expression.collection.list.element')
+			: type_expression_collection_list$442_element(input.element)
+	);
+};
+const type_expression_collection_list_repeat$441 = (
+	input: PathInput<RustMap, 'type.expression.collection.list.repeat', 'repeat'>
+): ReturnType<typeof b.arrayTypeSemi> => {
+	const unroutedSlot = unroutedIn(input, ['element', 'length']);
+	if (unroutedSlot !== undefined) return unrouted('type.expression.collection.list.repeat', unroutedSlot);
+	return b.arrayTypeSemi({
+		element:
+			input.element === undefined
+				? missing('type.expression.collection.list.repeat.element')
+				: type_expression_collection_list_repeat$441_element(input.element),
+		length: type_expression_collection_list_repeat$441_length(input.length)
+	});
+};
+const type_expression_collection_tuple$240 = (
+	input: PathInput<RustMap, 'type.expression.collection.tuple', 'tuple'>
+): ReturnType<typeof b.tupleType> => {
+	const unroutedSlot = unroutedIn(input, ['elements']);
+	if (unroutedSlot !== undefined) return unrouted('type.expression.collection.tuple', unroutedSlot);
+	return b.tupleType(
+		b.tupleTypeElements(
+			...nonEmpty(
+				'type.expression.collection.tuple.elements',
+				(input.elements ?? []).map(type_expression_collection_tuple$240_elements$item)
+			)
+		)
+	);
+};
+const type_expression_instantiation$243 = (
+	input: PathInput<RustMap, 'type.expression.instantiation', 'instantiation'>
+): ReturnType<typeof b.genericType> => {
 	const unroutedSlot = unroutedIn(input, ['type', 'typeArguments']);
-	if (unroutedSlot !== undefined) return unrouted('type.generic.turbofish', unroutedSlot);
-	return b.genericTypeWithTurbofish({
-		type: type_generic_turbofish$244_type(input.type),
+	if (unroutedSlot !== undefined) return unrouted('type.expression.instantiation', unroutedSlot);
+	return b.genericType({
+		type:
+			input.type === undefined
+				? missing('type.expression.instantiation.type')
+				: type_expression_instantiation$243_type(input.type),
 		typeArguments: b.typeArguments(
 			b.typeArgumentsElements(
 				...nonEmpty(
-					'type.generic.turbofish.typeArguments',
-					(input.typeArguments ?? []).map(type_generic_turbofish$244_typeArguments$item)
+					'type.expression.instantiation.typeArguments',
+					(input.typeArguments ?? []).map(type_expression_instantiation$243_typeArguments$item)
 				)
 			)
 		)
 	});
 };
-const type_macro$489 = (input: PathInput<RustMap, 'type.macro', 'macro'>): ReturnType<typeof b.macroType> => {
-	const unroutedSlot = unroutedIn(input, ['arguments', 'callee']);
-	if (unroutedSlot !== undefined) return unrouted('type.macro', unroutedSlot);
-	return b.macroType({
-		callee: type_macro$489_callee(input.callee),
-		arguments: type_macro$489_arguments(input.arguments)
+const type_expression_instantiation_turbofish$244 = (
+	input: PathInput<RustMap, 'type.expression.instantiation.turbofish', 'turbofish'>
+): ReturnType<typeof b.genericTypeWithTurbofish> => {
+	const unroutedSlot = unroutedIn(input, ['type', 'typeArguments']);
+	if (unroutedSlot !== undefined) return unrouted('type.expression.instantiation.turbofish', unroutedSlot);
+	return b.genericTypeWithTurbofish({
+		type: type_expression_instantiation_turbofish$244_type(input.type),
+		typeArguments: b.typeArguments(
+			b.typeArgumentsElements(
+				...nonEmpty(
+					'type.expression.instantiation.turbofish.typeArguments',
+					(input.typeArguments ?? []).map(type_expression_instantiation_turbofish$244_typeArguments$item)
+				)
+			)
+		)
 	});
 };
-const type_parenthesized$361 = (
-	input: PathInput<RustMap, 'type.parenthesized', 'parenthesized'>
+const type_expression_parenthesized$361 = (
+	input: PathInput<RustMap, 'type.expression.parenthesized', 'parenthesized'>
 ): ReturnType<typeof b.parenthesizedType> => {
 	const unroutedSlot = unroutedIn(input, ['type']);
-	if (unroutedSlot !== undefined) return unrouted('type.parenthesized', unroutedSlot);
-	return b.parenthesizedType(type_parenthesized$361_type(input.type));
+	if (unroutedSlot !== undefined) return unrouted('type.expression.parenthesized', unroutedSlot);
+	return b.parenthesizedType(type_expression_parenthesized$361_type(input.type));
 };
-const type_parenthesized$434 = (
-	input: PathInput<RustMap, 'type.parenthesized', 'parenthesized'>
+const type_expression_parenthesized$434 = (
+	input: PathInput<RustMap, 'type.expression.parenthesized', 'parenthesized'>
 ): ReturnType<typeof b.parenthesizedTraitBound> => {
 	const unroutedSlot = unroutedIn(input, ['type']);
-	if (unroutedSlot !== undefined) return unrouted('type.parenthesized', unroutedSlot);
-	return b.parenthesizedTraitBound(type_parenthesized$434_type(input.type));
+	if (unroutedSlot !== undefined) return unrouted('type.expression.parenthesized', unroutedSlot);
+	return b.parenthesizedTraitBound(type_expression_parenthesized$434_type(input.type));
 };
-const type_pointer$390 = (
-	input: PathInput<RustMap, 'type.pointer', 'pointer'>
+const type_expression_reference$249 = (
+	input: PathInput<RustMap, 'type.expression.reference', 'reference'>
+): ReturnType<typeof b.referenceType> => {
+	const unroutedSlot = unroutedIn(input, ['lifetime', 'type']);
+	if (unroutedSlot !== undefined) return unrouted('type.expression.reference', unroutedSlot);
+	return b.referenceType({
+		lifetime: input.lifetime === undefined ? undefined : type_expression_reference$249_lifetime(input.lifetime),
+		type: type_expression_reference$249_type(input.type),
+		exclusive: (input.$modifiers ?? []).includes('exclusive')
+	});
+};
+const type_expression_reference_raw$390 = (
+	input: PathInput<RustMap, 'type.expression.reference.raw', 'raw' | 'reference.raw'>
 ): ReturnType<typeof b.pointerTypeConst> => {
 	const unroutedSlot = unroutedIn(input, ['type']);
-	if (unroutedSlot !== undefined) return unrouted('type.pointer', unroutedSlot);
-	if ((input.$modifiers ?? []).includes('writable')) return unflagged('type.pointer', 'writable');
-	return b.pointerTypeConst(type_pointer$390_type(input.type));
+	if (unroutedSlot !== undefined) return unrouted('type.expression.reference.raw', unroutedSlot);
+	if ((input.$modifiers ?? []).includes('writable')) return unflagged('type.expression.reference.raw', 'writable');
+	return b.pointerTypeConst(type_expression_reference_raw$390_type(input.type));
 };
-const type_pointer$391 = (
-	input: PathInput<RustMap, 'type.pointer', 'pointer'>
+const type_expression_reference_raw$391 = (
+	input: PathInput<RustMap, 'type.expression.reference.raw', 'raw' | 'reference.raw'>
 ): ReturnType<typeof b.pointerTypeMut> => {
 	const unroutedSlot = unroutedIn(input, ['type']);
-	if (unroutedSlot !== undefined) return unrouted('type.pointer', unroutedSlot);
-	return b.pointerTypeMut(type_pointer$391_type(input.type));
+	if (unroutedSlot !== undefined) return unrouted('type.expression.reference.raw', unroutedSlot);
+	return b.pointerTypeMut(type_expression_reference_raw$391_type(input.type));
+};
+const type_expression_unit$241 = (input: PathInput<RustMap, 'type.expression.unit', 'unit'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('type.expression.unit', unroutedSlot);
+	return 241;
 };
 const type_primitive$60 = (input: PathInput<RustMap, 'type.primitive'>) => {
 	const unroutedSlot = unroutedIn(input, []);
@@ -114729,29 +115144,6 @@ const type_qualified$236 = (input: PathInput<RustMap, 'type.qualified'>): Return
 		trait: input.trait === undefined ? undefined : type_qualified$236_trait(input.trait)
 	});
 };
-const type_reference$249 = (
-	input: PathInput<RustMap, 'type.reference', 'reference'>
-): ReturnType<typeof b.referenceType> => {
-	const unroutedSlot = unroutedIn(input, ['lifetime', 'type']);
-	if (unroutedSlot !== undefined) return unrouted('type.reference', unroutedSlot);
-	return b.referenceType({
-		lifetime: input.lifetime === undefined ? undefined : type_reference$249_lifetime(input.lifetime),
-		type: type_reference$249_type(input.type),
-		exclusive: (input.$modifiers ?? []).includes('exclusive')
-	});
-};
-const type_tuple$240 = (input: PathInput<RustMap, 'type.tuple', 'tuple'>): ReturnType<typeof b.tupleType> => {
-	const unroutedSlot = unroutedIn(input, ['elements']);
-	if (unroutedSlot !== undefined) return unrouted('type.tuple', unroutedSlot);
-	return b.tupleType(
-		b.tupleTypeElements(...nonEmpty('type.tuple.elements', (input.elements ?? []).map(type_tuple$240_elements$item)))
-	);
-};
-const type_unit$241 = (input: PathInput<RustMap, 'type.unit', 'unit'>) => {
-	const unroutedSlot = unroutedIn(input, []);
-	if (unroutedSlot !== undefined) return unrouted('type.unit', unroutedSlot);
-	return 241;
-};
 const clause_bounds_removed = (input: PathInput<RustMap, 'clause.bounds.removed'>) => {
 	return clause_bounds_removed$217(input);
 };
@@ -114824,7 +115216,7 @@ const declaration_module_foreign = (input: PathInput<RustMap, 'declaration.modul
 const declaration_parameter_receiver = (input: PathInput<RustMap, 'declaration.parameter.receiver'>) => {
 	if (input.type !== undefined && input.lifetime === undefined) {
 		if (input.attributes !== undefined) return unrouted('declaration.parameter.receiver', 'attributes');
-		return declaration_parameter_receiver$447(input);
+		return declaration_parameter_receiver$449(input);
 	}
 	if (input.attributes !== undefined) return unrouted('declaration.parameter.receiver', 'attributes');
 	return declaration_parameter_receiver$230(input);
@@ -115694,10 +116086,10 @@ const expression_cast_conversion = (input: PathInput<RustMap, 'expression.cast.c
 	return expression_cast_conversion$270(input);
 };
 const expression_collection_list = (input: PathInput<RustMap, 'expression.collection.list'>) => {
-	return expression_collection_list$443(input);
+	return expression_collection_list$445(input);
 };
 const expression_collection_list_repeat = (input: PathInput<RustMap, 'expression.collection.list.repeat'>) => {
-	return expression_collection_list_repeat$442(input);
+	return expression_collection_list_repeat$444(input);
 };
 const expression_collection_struct = (input: PathInput<RustMap, 'expression.collection.struct'>) => {
 	return expression_collection_struct$279(input);
@@ -115884,7 +116276,7 @@ const pattern_as = (input: PathInput<RustMap, 'pattern.as'>) => {
 	return pattern_as$322(input);
 };
 const pattern_const = (input: PathInput<RustMap, 'pattern.const'>) => {
-	return pattern_const$485(input);
+	return pattern_const$487(input);
 };
 const pattern_expression_call_construct = (input: PathInput<RustMap, 'pattern.expression.call.construct'>) => {
 	if (input.fields !== undefined && input.type !== undefined && input.arguments === undefined)
@@ -115903,7 +116295,7 @@ const pattern_list = (input: PathInput<RustMap, 'pattern.list'>) => {
 	return pattern_list$314(input);
 };
 const pattern_macro = (input: PathInput<RustMap, 'pattern.macro'>) => {
-	return pattern_macro$488(input);
+	return pattern_macro$490(input);
 };
 const pattern_mutable = (input: PathInput<RustMap, 'pattern.mutable'>) => {
 	return pattern_mutable$319(input);
@@ -115996,27 +116388,44 @@ const statement_return = (input: PathInput<RustMap, 'statement.return'>) => {
 const type_abstract = (input: PathInput<RustMap, 'type.abstract'>) => {
 	return type_abstract$252(input);
 };
-const type_array = (input: PathInput<RustMap, 'type.array'>) => {
-	return type_array$238(input);
-};
 const type_dynamic = (input: PathInput<RustMap, 'type.dynamic'>) => {
 	return type_dynamic$253(input);
 };
 const type_dynamic_bare = (input: PathInput<RustMap, 'type.dynamic.bare'>) => {
 	return type_dynamic_bare$245(input);
 };
-const type_generic = (input: PathInput<RustMap, 'type.generic'>) => {
-	return type_generic$243(input);
+const type_expression_call_macro = (input: PathInput<RustMap, 'type.expression.call.macro'>) => {
+	return type_expression_call_macro$491(input);
 };
-const type_generic_turbofish = (input: PathInput<RustMap, 'type.generic.turbofish'>) => {
-	return type_generic_turbofish$244(input);
+const type_expression_collection_list = (input: PathInput<RustMap, 'type.expression.collection.list'>) => {
+	return type_expression_collection_list$442(input);
 };
-const type_macro = (input: PathInput<RustMap, 'type.macro'>) => {
-	return type_macro$489(input);
+const type_expression_collection_list_repeat = (
+	input: PathInput<RustMap, 'type.expression.collection.list.repeat'>
+) => {
+	return type_expression_collection_list_repeat$441(input);
 };
-const type_pointer = (input: PathInput<RustMap, 'type.pointer'>) => {
-	if ((input.$modifiers ?? []).includes('writable') && input.type !== undefined) return type_pointer$391(input);
-	return type_pointer$390(input);
+const type_expression_collection_tuple = (input: PathInput<RustMap, 'type.expression.collection.tuple'>) => {
+	return type_expression_collection_tuple$240(input);
+};
+const type_expression_instantiation = (input: PathInput<RustMap, 'type.expression.instantiation'>) => {
+	return type_expression_instantiation$243(input);
+};
+const type_expression_instantiation_turbofish = (
+	input: PathInput<RustMap, 'type.expression.instantiation.turbofish'>
+) => {
+	return type_expression_instantiation_turbofish$244(input);
+};
+const type_expression_reference = (input: PathInput<RustMap, 'type.expression.reference'>) => {
+	return type_expression_reference$249(input);
+};
+const type_expression_reference_raw = (input: PathInput<RustMap, 'type.expression.reference.raw'>) => {
+	if ((input.$modifiers ?? []).includes('writable') && input.type !== undefined)
+		return type_expression_reference_raw$391(input);
+	return type_expression_reference_raw$390(input);
+};
+const type_expression_unit = (input: PathInput<RustMap, 'type.expression.unit'>) => {
+	return type_expression_unit$241(input);
 };
 const type_primitive = (input: PathInput<RustMap, 'type.primitive'>) => {
 	if (input === 'u8') return type_primitive$60(input);
@@ -116088,15 +116497,6 @@ const type_primitive_string = (input: PathInput<RustMap, 'type.primitive.string'
 };
 const type_qualified = (input: PathInput<RustMap, 'type.qualified'>) => {
 	return type_qualified$236(input);
-};
-const type_reference = (input: PathInput<RustMap, 'type.reference'>) => {
-	return type_reference$249(input);
-};
-const type_tuple = (input: PathInput<RustMap, 'type.tuple'>) => {
-	return type_tuple$240(input);
-};
-const type_unit = (input: PathInput<RustMap, 'type.unit'>) => {
-	return type_unit$241(input);
 };
 export const portableBuild = {
 	clause: {
@@ -116278,11 +116678,19 @@ export const portableBuild = {
 	},
 	type: {
 		abstract: type_abstract,
-		array: type_array,
 		dynamic: Object.assign(type_dynamic, { bare: type_dynamic_bare }),
-		generic: Object.assign(type_generic, { turbofish: type_generic_turbofish }),
-		macro: type_macro,
-		pointer: type_pointer,
+		expression: {
+			call: { macro: type_expression_call_macro },
+			collection: {
+				list: Object.assign(type_expression_collection_list, { repeat: type_expression_collection_list_repeat }),
+				tuple: type_expression_collection_tuple
+			},
+			instantiation: Object.assign(type_expression_instantiation, {
+				turbofish: type_expression_instantiation_turbofish
+			}),
+			reference: Object.assign(type_expression_reference, { raw: type_expression_reference_raw }),
+			unit: type_expression_unit
+		},
 		primitive: Object.assign(type_primitive, {
 			boolean: type_primitive_boolean,
 			character: type_primitive_character,
@@ -116298,9 +116706,6 @@ export const portableBuild = {
 			never: type_primitive_never,
 			string: type_primitive_string
 		}),
-		qualified: type_qualified,
-		reference: type_reference,
-		tuple: type_tuple,
-		unit: type_unit
+		qualified: type_qualified
 	}
 };

@@ -72,9 +72,9 @@ export const nestedReference: NestedReceiver = { $path: 'declaration.parameter.r
 // @ts-expect-error a nested default carries its flags in $modifiers, never as a slot
 export const nestedSlot: NestedReceiver = { $path: 'declaration.parameter.receiver', reference: flag };
 
-declare const tupleMember: At<'type.tuple'>['elements'][number];
-export const oneTupleMember: In<'type.tuple'> = { $path: 'type.tuple', elements: [tupleMember] };
+declare const tupleMember: At<'type.expression.collection.tuple'>['elements'][number];
+export const oneTupleMember: In<'type.expression.collection.tuple'> = { $path: 'type.expression.collection.tuple', elements: [tupleMember] };
 // @ts-expect-error a tuple type holds at least one type
-export const noTupleMembers: In<'type.tuple'> = { $path: 'type.tuple', elements: [] };
+export const noTupleMembers: In<'type.expression.collection.tuple'> = { $path: 'type.expression.collection.tuple', elements: [] };
 declare const callee: At<'expression.call'>['callee'];
 export const plainCall: In<'expression.call'> = { $path: 'expression.call', callee, arguments: [], typeArguments: [] };

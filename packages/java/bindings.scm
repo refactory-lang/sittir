@@ -191,8 +191,8 @@
 ((floating_point_type) @type.primitive.floating.float64 (#eq? @type.primitive.floating.float64 "double"))
 (boolean_type) @type.primitive.boolean
 (void_type) @type.primitive.void
-(array_type) @type.array
-(generic_type) @type.generic
+(array_type) @type.expression.collection.list
+(generic_type) @type.expression.instantiation
 (generic_type (_) @type type_arguments: (type_arguments (_) @typeArguments))
 (modifiers) @modifier
 

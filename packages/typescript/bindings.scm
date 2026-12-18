@@ -470,12 +470,12 @@
 ((predefined_type) @type.primitive.boolean (#eq? @type.primitive.boolean "boolean"))
 ((predefined_type) @type.primitive.string (#eq? @type.primitive.string "string"))
 ((predefined_type) @type.primitive.symbol (#eq? @type.primitive.symbol "symbol"))
-((predefined_type) @type.operator.unique (#match? @type.operator.unique "^unique"))
+((predefined_type) @type.expression.unary.unique (#match? @type.expression.unary.unique "^unique"))
 ((predefined_type) @type.primitive.void (#eq? @type.primitive.void "void"))
 ((predefined_type) @type.primitive.unknown (#eq? @type.primitive.unknown "unknown"))
 ((predefined_type) @type.primitive.never (#eq? @type.primitive.never "never"))
 ((predefined_type) @type.primitive.object (#eq? @type.primitive.object "object"))
-(generic_type) @type.generic
+(generic_type) @type.expression.instantiation
 (generic_type name: (_) @type)
 (union_type_list) @type.union
 (union_type_list type: (_) @types)
@@ -485,13 +485,13 @@
 (intersection_type_list type: (_) @types)
 (intersection_type_prefix) @type.intersection
 (intersection_type_prefix type: (_) @types)
-(array_type) @type.array
-(tuple_type) @type.tuple
+(array_type) @type.expression.collection.list
+(tuple_type) @type.expression.collection.tuple
 (tuple_type (tuple_type_members item: (_) @elements))
-(function_type) @type.function
-(constructor_type) @type.function.constructor
+(function_type) @type.expression.function
+(constructor_type) @type.expression.function.constructor
 (constructor_type "abstract" @abstract)
-(object_type) @type.object
+(object_type) @type.expression.collection.object
 (mapped_type !members) @type.mapped
 (mapped_type !members question_token: (mapped_type_question_token)) @type.mapped.optional
 (mapped_type !members question_token: (mapped_type_question_token sign: "-")) @type.mapped.required
@@ -510,12 +510,13 @@
 (mapped_type_type_parameter type: (_) @bounds)
 (literal_type) @type.literal
 (literal_type (_) @value)
-(lookup_type) @type.indexed_access
-(conditional_type) @type.conditional
+(lookup_type) @type.expression.subscript
+(conditional_type) @type.expression.conditional
 (conditional_type left: (_) @checkType right: (_) @extendsType)
-(infer_type) @type.infer
-(type_query) @type.query
-(import_type) @type.import
+(infer_type) @type.declaration.type_parameter
+(infer_type type: (_) @bounds)
+(type_query) @type.expression.unary.typeof
+(import_type) @type.expression.call.import
 (import_type_attributes) @clause.import.attributes
 (import_type_attributes (import_attribute_elements item: (_) @elements))
 ((import_type_attributes trailing_comma: _ @dropped) (#set! reason "a comma after the attributes is layout: tsc holds the same attributes without it"))
@@ -524,12 +525,12 @@
 (type_query_instantiation_expression function: [(identifier) (type_query_member_expression) (type_query_subscript_expression)]) @expression.instantiation
 (type_predicate) @type.predicate
 (type_predicate name: (_) @parameter)
-(readonly_type) @type.operator.readonly
+(readonly_type) @type.expression.unary.readonly
 (optional_type) @type.optional
 (rest_type) @type.rest
-(parenthesized_type) @type.parenthesized
+(parenthesized_type) @type.expression.parenthesized
 (template_literal_type) @type.template
-(index_type_query) @type.operator.keyof
+(index_type_query) @type.expression.unary.keyof
 (asserts) @type.predicate
 (asserts "asserts" @asserts)
 (asserts (type_predicate name: (_) @parameter))

@@ -534,7 +534,7 @@ describe('portable is: typescript', async () => {
 			['expression.call', Function.prototype.call],
 			['declaration.member.signature.call', Function.prototype.call],
 			['declaration.member.constructor', Function.prototype.constructor],
-			['type.function.constructor', Function.prototype.constructor]
+			['type.expression.function.constructor', Function.prototype.constructor]
 		] as const) {
 			expect(typeof at(path), path).toBe('function');
 			expect(at(path), path).not.toBe(owned);
@@ -757,7 +757,7 @@ describe('portable is: typescript', async () => {
 
 	it('reads a unique symbol, a kind id, as the unique type operator', () => {
 		const unique = find('declare const s: unique symbol;\n', 'unique');
-		expect(at('type.operator.unique')(unique)).toBe(true);
+		expect(at('type.expression.unary.unique')(unique)).toBe(true);
 		expect(at('type.primitive.symbol')(unique)).toBe(false);
 	});
 });

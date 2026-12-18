@@ -5643,8 +5643,6 @@ declare module './type.ts' {
 		type AnyWithBounds<G extends GrammarMap> = boundClauses.Type.AnyWithBounds<G>;
 		type AnyWithExpression<G extends GrammarMap> = pythonTypeForms.Type.AnyWithExpression<G>;
 		type AnyWithTypeArgument<G extends GrammarMap> = genericItems.Type.AnyWithTypeArgument<G>;
-		interface Array<G extends GrammarMap, K extends gate.Under<'type.array'> = 'type.array'> extends staticTypes.Type
-			.Array<G, K> {}
 		interface Channel<G extends GrammarMap, K extends gate.Under<'type.channel'> = 'type.channel'> extends goTypes.Type
 			.Channel<G, K> {}
 		namespace Channel {
@@ -5658,10 +5656,6 @@ declare module './type.ts' {
 			> extends goTypes.Type.Channel.SendOnly<G, K> {}
 			type Any<G extends GrammarMap> = V.Type.Channel<G> | V.Type.Channel.ReceiveOnly<G> | V.Type.Channel.SendOnly<G>;
 		}
-		interface Conditional<
-			G extends GrammarMap,
-			K extends gate.Under<'type.conditional'> = 'type.conditional'
-		> extends typeAlgebra.Type.Conditional<G, K> {}
 		interface Constrained<
 			G extends GrammarMap,
 			K extends gate.Under<'type.constrained'> = 'type.constrained'
@@ -5700,84 +5694,209 @@ declare module './type.ts' {
 			type Any<G extends GrammarMap> = V.Type.Element.Attributed<G>;
 		}
 		namespace Expression {
+			namespace Call {
+				interface Import<
+					G extends GrammarMap,
+					K extends gate.Under<'type.expression.call.import'> = 'type.expression.call.import'
+				> extends javascriptModules.Type.Expression.Call.Import<G, K> {}
+				interface Macro<
+					G extends GrammarMap,
+					K extends gate.Under<'type.expression.call.macro'> = 'type.expression.call.macro'
+				> extends syntacticMetaprogramming.Type.Expression.Call.Macro<G, K> {}
+				type Any<G extends GrammarMap> = V.Type.Expression.Call.Import<G> | V.Type.Expression.Call.Macro<G>;
+			}
 			namespace Collection {
+				interface List<
+					G extends GrammarMap,
+					K extends gate.Under<'type.expression.collection.list'> = 'type.expression.collection.list'
+				> extends staticTypes.Type.Expression.Collection.List<G, K> {}
+				namespace List {
+					interface Repeat<
+						G extends GrammarMap,
+						K extends gate.Under<'type.expression.collection.list.repeat'> = 'type.expression.collection.list.repeat'
+					> extends systemsTypes.Type.Expression.Collection.List.Repeat<G, K> {}
+					type Any<G extends GrammarMap> =
+						| V.Type.Expression.Collection.List<G>
+						| V.Type.Expression.Collection.List.Repeat<G>;
+				}
 				interface Map<
 					G extends GrammarMap,
 					K extends gate.Under<'type.expression.collection.map'> = 'type.expression.collection.map'
 				> extends mapTypes.Type.Expression.Collection.Map<G, K> {}
-				type Any<G extends GrammarMap> = V.Type.Expression.Collection.Map<G>;
+				interface Object<
+					G extends GrammarMap,
+					K extends gate.Under<'type.expression.collection.object'> = 'type.expression.collection.object'
+				> extends typeAlgebra.Type.Expression.Collection.Object<G, K> {}
+				interface Tuple<
+					G extends GrammarMap,
+					K extends gate.Under<'type.expression.collection.tuple'> = 'type.expression.collection.tuple'
+				> extends staticTypes.Type.Expression.Collection.Tuple<G, K> {}
+				type Any<G extends GrammarMap> =
+					| V.Type.Expression.Collection.List<G>
+					| V.Type.Expression.Collection.List.Repeat<G>
+					| V.Type.Expression.Collection.Map<G>
+					| V.Type.Expression.Collection.Object<G>
+					| V.Type.Expression.Collection.Tuple<G>;
 			}
+			interface Conditional<
+				G extends GrammarMap,
+				K extends gate.Under<'type.expression.conditional'> = 'type.expression.conditional'
+			> extends typeAlgebra.Type.Expression.Conditional<G, K> {}
+			interface Function<
+				G extends GrammarMap,
+				K extends gate.Under<'type.expression.function'> = 'type.expression.function'
+			> extends staticTypes.Type.Expression.Function<G, K> {
+				readonly receiver?: gate.In<
+					G,
+					features.TypedReceivers,
+					typedReceivers.Type.Expression.Function<G, K>['receiver']
+				>;
+				readonly results?: gate.In<
+					G,
+					features.GoDeclarations,
+					goDeclarations.Type.Expression.Function<G, K>['results']
+				>;
+				readonly typeParameters?: gate.In<
+					G,
+					features.GenericSignatures,
+					genericSignatures.Type.Expression.Function<G, K>['typeParameters']
+				>;
+				readonly unsafe?: gate.In<G, features.UnsafeCode, unsafeCode.Type.Expression.Function<G, K>['unsafe']>;
+			}
+			namespace Function {
+				interface Constructor<
+					G extends GrammarMap,
+					K extends gate.Under<'type.expression.function.constructor'> = 'type.expression.function.constructor'
+				> extends typeAlgebra.Type.Expression.Function.Constructor<G, K> {
+					readonly abstract?: gate.In<
+						G,
+						features.AbstractClasses,
+						abstractClasses.Type.Expression.Function.Constructor<G, K>['abstract']
+					>;
+					readonly typeParameters?: gate.In<
+						G,
+						features.GenericExpressions,
+						genericExpressions.Type.Expression.Function.Constructor<G, K>['typeParameters']
+					>;
+				}
+				type Any<G extends GrammarMap> = V.Type.Expression.Function<G> | V.Type.Expression.Function.Constructor<G>;
+			}
+			interface Instantiation<
+				G extends GrammarMap,
+				K extends gate.Under<'type.expression.instantiation'> = 'type.expression.instantiation'
+			> extends typeAnnotations.Type.Expression.Instantiation<G, K> {}
+			namespace Instantiation {
+				interface Nullable<
+					G extends GrammarMap,
+					K extends gate.Under<'type.expression.instantiation.nullable'> = 'type.expression.instantiation.nullable'
+				> extends nullableTypes.Type.Expression.Instantiation.Nullable<G, K> {}
+				interface Turbofish<
+					G extends GrammarMap,
+					K extends gate.Under<'type.expression.instantiation.turbofish'> = 'type.expression.instantiation.turbofish'
+				> extends systemsTypes.Type.Expression.Instantiation.Turbofish<G, K> {}
+				type Any<G extends GrammarMap> =
+					| V.Type.Expression.Instantiation<G>
+					| V.Type.Expression.Instantiation.Nullable<G>
+					| V.Type.Expression.Instantiation.Turbofish<G>;
+			}
+			interface Parenthesized<
+				G extends GrammarMap,
+				K extends gate.Under<'type.expression.parenthesized'> = 'type.expression.parenthesized'
+			> extends staticTypes.Type.Expression.Parenthesized<G, K> {}
+			interface Reference<
+				G extends GrammarMap,
+				K extends gate.Under<'type.expression.reference'> = 'type.expression.reference'
+			> extends systemsTypes.Type.Expression.Reference<G, K> {
+				readonly exclusive?: gate.In<G, features.References, references.Type.Expression.Reference<G, K>['exclusive']>;
+				readonly lifetime?: gate.In<G, features.Lifetimes, lifetimes.Type.Expression.Reference<G, K>['lifetime']>;
+			}
+			namespace Reference {
+				interface Raw<
+					G extends GrammarMap,
+					K extends gate.Under<'type.expression.reference.raw'> = 'type.expression.reference.raw'
+				> extends systemsTypes.Type.Expression.Reference.Raw<G, K> {
+					readonly exclusive?: gate.In<
+						G,
+						features.References,
+						references.Type.Expression.Reference.Raw<G, K>['exclusive']
+					>;
+					readonly lifetime?: gate.In<G, features.Lifetimes, lifetimes.Type.Expression.Reference.Raw<G, K>['lifetime']>;
+					readonly writable?: gate.In<
+						G,
+						features.References,
+						references.Type.Expression.Reference.Raw<G, K>['writable']
+					>;
+				}
+				type Any<G extends GrammarMap> = V.Type.Expression.Reference<G> | V.Type.Expression.Reference.Raw<G>;
+			}
+			interface Subscript<
+				G extends GrammarMap,
+				K extends gate.Under<'type.expression.subscript'> = 'type.expression.subscript'
+			> extends typeAlgebra.Type.Expression.Subscript<G, K> {}
+			interface Unary<
+				G extends GrammarMap,
+				K extends gate.Under<'type.expression.unary'> = 'type.expression.unary'
+			> extends typeAlgebra.Type.Expression.Unary<G, K> {}
 			namespace Unary {
+				interface Keyof<
+					G extends GrammarMap,
+					K extends gate.Under<'type.expression.unary.keyof'> = 'type.expression.unary.keyof'
+				> extends typeAlgebra.Type.Expression.Unary.Keyof<G, K> {}
+				interface Readonly<
+					G extends GrammarMap,
+					K extends gate.Under<'type.expression.unary.readonly'> = 'type.expression.unary.readonly'
+				> extends typeAlgebra.Type.Expression.Unary.Readonly<G, K> {}
+				interface Typeof<
+					G extends GrammarMap,
+					K extends gate.Under<'type.expression.unary.typeof'> = 'type.expression.unary.typeof'
+				> extends typeAlgebra.Type.Expression.Unary.Typeof<G, K> {}
 				interface Underlying<
 					G extends GrammarMap,
 					K extends gate.Under<'type.expression.unary.underlying'> = 'type.expression.unary.underlying'
 				> extends goTypes.Type.Expression.Unary.Underlying<G, K> {}
-				type Any<G extends GrammarMap> = V.Type.Expression.Unary.Underlying<G>;
+				type Unique<G extends GrammarMap> = typeAlgebra.Type.Expression.Unary.Unique<G>;
+				type Any<G extends GrammarMap> =
+					| V.Type.Expression.Unary<G>
+					| V.Type.Expression.Unary.Keyof<G>
+					| V.Type.Expression.Unary.Readonly<G>
+					| V.Type.Expression.Unary.Typeof<G>
+					| V.Type.Expression.Unary.Underlying<G>
+					| V.Type.Expression.Unary.Unique<G>;
 			}
-			type Any<G extends GrammarMap> = V.Type.Expression.Collection.Map<G> | V.Type.Expression.Unary.Underlying<G>;
+			type Unit<G extends GrammarMap> = systemsTypes.Type.Expression.Unit<G>;
+			type Any<G extends GrammarMap> =
+				| V.Type.Expression<G>
+				| V.Type.Expression.Call.Import<G>
+				| V.Type.Expression.Call.Macro<G>
+				| V.Type.Expression.Collection.List<G>
+				| V.Type.Expression.Collection.List.Repeat<G>
+				| V.Type.Expression.Collection.Map<G>
+				| V.Type.Expression.Collection.Object<G>
+				| V.Type.Expression.Collection.Tuple<G>
+				| V.Type.Expression.Conditional<G>
+				| V.Type.Expression.Function<G>
+				| V.Type.Expression.Function.Constructor<G>
+				| V.Type.Expression.Instantiation<G>
+				| V.Type.Expression.Instantiation.Nullable<G>
+				| V.Type.Expression.Instantiation.Turbofish<G>
+				| V.Type.Expression.Parenthesized<G>
+				| V.Type.Expression.Reference<G>
+				| V.Type.Expression.Reference.Raw<G>
+				| V.Type.Expression.Subscript<G>
+				| V.Type.Expression.Unary<G>
+				| V.Type.Expression.Unary.Keyof<G>
+				| V.Type.Expression.Unary.Readonly<G>
+				| V.Type.Expression.Unary.Typeof<G>
+				| V.Type.Expression.Unary.Underlying<G>
+				| V.Type.Expression.Unary.Unique<G>
+				| V.Type.Expression.Unit<G>;
 		}
-		interface Function<
-			G extends GrammarMap,
-			K extends gate.Under<'type.function'> = 'type.function'
-		> extends staticTypes.Type.Function<G, K> {
-			readonly receiver?: gate.In<G, features.TypedReceivers, typedReceivers.Type.Function<G, K>['receiver']>;
-			readonly results?: gate.In<G, features.GoDeclarations, goDeclarations.Type.Function<G, K>['results']>;
-			readonly typeParameters?: gate.In<
-				G,
-				features.GenericSignatures,
-				genericSignatures.Type.Function<G, K>['typeParameters']
-			>;
-			readonly unsafe?: gate.In<G, features.UnsafeCode, unsafeCode.Type.Function<G, K>['unsafe']>;
-		}
-		namespace Function {
-			interface Constructor<
-				G extends GrammarMap,
-				K extends gate.Under<'type.function.constructor'> = 'type.function.constructor'
-			> extends typeAlgebra.Type.Function.Constructor<G, K> {
-				readonly abstract?: gate.In<
-					G,
-					features.AbstractClasses,
-					abstractClasses.Type.Function.Constructor<G, K>['abstract']
-				>;
-				readonly typeParameters?: gate.In<
-					G,
-					features.GenericExpressions,
-					genericExpressions.Type.Function.Constructor<G, K>['typeParameters']
-				>;
-			}
-			type Any<G extends GrammarMap> = V.Type.Function<G> | V.Type.Function.Constructor<G>;
-		}
-		interface Generic<
-			G extends GrammarMap,
-			K extends gate.Under<'type.generic'> = 'type.generic'
-		> extends typeAnnotations.Type.Generic<G, K> {}
-		namespace Generic {
-			interface Turbofish<
-				G extends GrammarMap,
-				K extends gate.Under<'type.generic.turbofish'> = 'type.generic.turbofish'
-			> extends systemsTypes.Type.Generic.Turbofish<G, K> {}
-			type Any<G extends GrammarMap> = V.Type.Generic<G> | V.Type.Generic.Turbofish<G>;
-		}
-		interface Import<
-			G extends GrammarMap,
-			K extends gate.Under<'type.import'> = 'type.import'
-		> extends javascriptModules.Type.Import<G, K> {}
-		interface IndexedAccess<
-			G extends GrammarMap,
-			K extends gate.Under<'type.indexed_access'> = 'type.indexed_access'
-		> extends typeAlgebra.Type.IndexedAccess<G, K> {}
-		interface Infer<G extends GrammarMap, K extends gate.Under<'type.infer'> = 'type.infer'> extends typeAlgebra.Type
-			.Infer<G, K> {}
 		interface Intersection<
 			G extends GrammarMap,
 			K extends gate.Under<'type.intersection'> = 'type.intersection'
 		> extends typeAlgebra.Type.Intersection<G, K> {}
 		interface Literal<G extends GrammarMap, K extends gate.Under<'type.literal'> = 'type.literal'> extends typeAlgebra
 			.Type.Literal<G, K> {}
-		interface Macro<
-			G extends GrammarMap,
-			K extends gate.Under<'type.macro'> = 'type.macro'
-		> extends syntacticMetaprogramming.Type.Macro<G, K> {}
 		interface Mapped<G extends GrammarMap, K extends gate.Under<'type.mapped'> = 'type.mapped'> extends typeAlgebra.Type
 			.Mapped<G, K> {}
 		namespace Mapped {
@@ -5836,44 +5955,10 @@ declare module './type.ts' {
 				| V.Type.Mapped.Readonly.Required<G>
 				| V.Type.Mapped.Required<G>;
 		}
-		interface Nullable<
-			G extends GrammarMap,
-			K extends gate.Under<'type.nullable'> = 'type.nullable'
-		> extends nullableTypes.Type.Nullable<G, K> {}
-		interface Object<G extends GrammarMap, K extends gate.Under<'type.object'> = 'type.object'> extends typeAlgebra.Type
-			.Object<G, K> {}
-		interface Operator<
-			G extends GrammarMap,
-			K extends gate.Under<'type.operator'> = 'type.operator'
-		> extends typeAlgebra.Type.Operator<G, K> {}
-		namespace Operator {
-			interface Keyof<
-				G extends GrammarMap,
-				K extends gate.Under<'type.operator.keyof'> = 'type.operator.keyof'
-			> extends typeAlgebra.Type.Operator.Keyof<G, K> {}
-			interface Readonly<
-				G extends GrammarMap,
-				K extends gate.Under<'type.operator.readonly'> = 'type.operator.readonly'
-			> extends typeAlgebra.Type.Operator.Readonly<G, K> {}
-			type Unique<G extends GrammarMap> = typeAlgebra.Type.Operator.Unique<G>;
-			type Any<G extends GrammarMap> =
-				| V.Type.Operator<G>
-				| V.Type.Operator.Keyof<G>
-				| V.Type.Operator.Readonly<G>
-				| V.Type.Operator.Unique<G>;
-		}
 		interface Optional<
 			G extends GrammarMap,
 			K extends gate.Under<'type.optional'> = 'type.optional'
 		> extends typeAlgebra.Type.Optional<G, K> {}
-		interface Parenthesized<
-			G extends GrammarMap,
-			K extends gate.Under<'type.parenthesized'> = 'type.parenthesized'
-		> extends staticTypes.Type.Parenthesized<G, K> {}
-		interface Pointer<G extends GrammarMap, K extends gate.Under<'type.pointer'> = 'type.pointer'> extends systemsTypes
-			.Type.Pointer<G, K> {
-			readonly writable?: gate.In<G, features.References, references.Type.Pointer<G, K>['writable']>;
-		}
 		interface Predicate<
 			G extends GrammarMap,
 			K extends gate.Under<'type.predicate'> = 'type.predicate'
@@ -5941,16 +6026,7 @@ declare module './type.ts' {
 			G extends GrammarMap,
 			K extends gate.Under<'type.qualified'> = 'type.qualified'
 		> extends systemsTypes.Type.Qualified<G, K> {}
-		interface Query<G extends GrammarMap, K extends gate.Under<'type.query'> = 'type.query'> extends typeAlgebra.Type
-			.Query<G, K> {}
 		type Receiver<G extends GrammarMap> = typedReceivers.Type.Receiver<G>;
-		interface Reference<
-			G extends GrammarMap,
-			K extends gate.Under<'type.reference'> = 'type.reference'
-		> extends systemsTypes.Type.Reference<G, K> {
-			readonly exclusive?: gate.In<G, features.References, references.Type.Reference<G, K>['exclusive']>;
-			readonly lifetime?: gate.In<G, features.Lifetimes, lifetimes.Type.Reference<G, K>['lifetime']>;
-		}
 		interface Rest<G extends GrammarMap, K extends gate.Under<'type.rest'> = 'type.rest'> extends unionTypes.Type.Rest<
 			G,
 			K
@@ -5959,38 +6035,48 @@ declare module './type.ts' {
 			G extends GrammarMap,
 			K extends gate.Under<'type.template'> = 'type.template'
 		> extends typeAlgebra.Type.Template<G, K> {}
-		interface Tuple<G extends GrammarMap, K extends gate.Under<'type.tuple'> = 'type.tuple'> extends staticTypes.Type
-			.Tuple<G, K> {}
 		interface Union<G extends GrammarMap, K extends gate.Under<'type.union'> = 'type.union'> extends unionTypes.Type
 			.Union<G, K> {}
-		type Unit<G extends GrammarMap> = systemsTypes.Type.Unit<G>;
 		type Any<G extends GrammarMap> =
 			| V.Type<G>
 			| V.Type.Abstract<G>
-			| V.Type.Array<G>
 			| V.Type.Channel<G>
 			| V.Type.Channel.ReceiveOnly<G>
 			| V.Type.Channel.SendOnly<G>
-			| V.Type.Conditional<G>
 			| V.Type.Constrained<G>
 			| V.Type.Declaration.Interface<G>
 			| V.Type.Declaration.TypeParameter<G>
 			| V.Type.Dynamic<G>
 			| V.Type.Dynamic.Bare<G>
 			| V.Type.Element.Attributed<G>
+			| V.Type.Expression<G>
+			| V.Type.Expression.Call.Import<G>
+			| V.Type.Expression.Call.Macro<G>
+			| V.Type.Expression.Collection.List<G>
+			| V.Type.Expression.Collection.List.Repeat<G>
 			| V.Type.Expression.Collection.Map<G>
+			| V.Type.Expression.Collection.Object<G>
+			| V.Type.Expression.Collection.Tuple<G>
+			| V.Type.Expression.Conditional<G>
+			| V.Type.Expression.Function<G>
+			| V.Type.Expression.Function.Constructor<G>
+			| V.Type.Expression.Instantiation<G>
+			| V.Type.Expression.Instantiation.Nullable<G>
+			| V.Type.Expression.Instantiation.Turbofish<G>
+			| V.Type.Expression.Parenthesized<G>
+			| V.Type.Expression.Reference<G>
+			| V.Type.Expression.Reference.Raw<G>
+			| V.Type.Expression.Subscript<G>
+			| V.Type.Expression.Unary<G>
+			| V.Type.Expression.Unary.Keyof<G>
+			| V.Type.Expression.Unary.Readonly<G>
+			| V.Type.Expression.Unary.Typeof<G>
 			| V.Type.Expression.Unary.Underlying<G>
-			| V.Type.Function<G>
-			| V.Type.Function.Constructor<G>
-			| V.Type.Generic<G>
-			| V.Type.Generic.Turbofish<G>
+			| V.Type.Expression.Unary.Unique<G>
+			| V.Type.Expression.Unit<G>
 			| V.Type.Identifier<G>
-			| V.Type.Import<G>
-			| V.Type.IndexedAccess<G>
-			| V.Type.Infer<G>
 			| V.Type.Intersection<G>
 			| V.Type.Literal<G>
-			| V.Type.Macro<G>
 			| V.Type.Mapped<G>
 			| V.Type.Mapped.Mutable<G>
 			| V.Type.Mapped.Mutable.Optional<G>
@@ -6000,15 +6086,7 @@ declare module './type.ts' {
 			| V.Type.Mapped.Readonly.Optional<G>
 			| V.Type.Mapped.Readonly.Required<G>
 			| V.Type.Mapped.Required<G>
-			| V.Type.Nullable<G>
-			| V.Type.Object<G>
-			| V.Type.Operator<G>
-			| V.Type.Operator.Keyof<G>
-			| V.Type.Operator.Readonly<G>
-			| V.Type.Operator.Unique<G>
 			| V.Type.Optional<G>
-			| V.Type.Parenthesized<G>
-			| V.Type.Pointer<G>
 			| V.Type.Predicate<G>
 			| V.Type.Primitive<G>
 			| V.Type.Primitive.Boolean<G>
@@ -6031,14 +6109,10 @@ declare module './type.ts' {
 			| V.Type.Primitive.Unknown<G>
 			| V.Type.Primitive.Void<G>
 			| V.Type.Qualified<G>
-			| V.Type.Query<G>
 			| V.Type.Receiver<G>
-			| V.Type.Reference<G>
 			| V.Type.Rest<G>
 			| V.Type.Template<G>
-			| V.Type.Tuple<G>
-			| V.Type.Union<G>
-			| V.Type.Unit<G>;
+			| V.Type.Union<G>;
 	}
 }
 
@@ -7642,29 +7716,70 @@ declare module './map.ts' {
 		readonly 'statement.try': gate.In<G, features.Exceptions, V.Statement.Try<G>>;
 		readonly type: V.Type<G>;
 		readonly 'type.abstract': gate.In<G, features.SystemsTypes, V.Type.Abstract<G>>;
-		readonly 'type.array': gate.In<G, features.StaticTypes, V.Type.Array<G>>;
 		readonly 'type.channel': gate.In<G, features.GoTypes, V.Type.Channel<G>>;
 		readonly 'type.channel.receive_only': gate.In<G, features.GoTypes, V.Type.Channel.ReceiveOnly<G>>;
 		readonly 'type.channel.send_only': gate.In<G, features.GoTypes, V.Type.Channel.SendOnly<G>>;
-		readonly 'type.conditional': gate.In<G, features.TypeAlgebra, V.Type.Conditional<G>>;
 		readonly 'type.constrained': gate.In<G, features.PythonTypeForms, V.Type.Constrained<G>>;
 		readonly 'type.declaration.interface': gate.In<G, features.GoTypes, V.Type.Declaration.Interface<G>>;
 		readonly 'type.declaration.type_parameter': gate.In<G, features.TypeAlgebra, V.Type.Declaration.TypeParameter<G>>;
 		readonly 'type.dynamic': gate.In<G, features.SystemsTypes, V.Type.Dynamic<G>>;
 		readonly 'type.dynamic.bare': gate.In<G, features.BareTraitObjects, V.Type.Dynamic.Bare<G>>;
 		readonly 'type.element.attributed': gate.In<G, features.AttributedTypes, V.Type.Element.Attributed<G>>;
+		readonly 'type.expression': V.Type.Expression<G>;
+		readonly 'type.expression.call.import': gate.In<G, features.JavaScriptModules, V.Type.Expression.Call.Import<G>>;
+		readonly 'type.expression.call.macro': gate.In<
+			G,
+			features.SyntacticMetaprogramming,
+			V.Type.Expression.Call.Macro<G>
+		>;
+		readonly 'type.expression.collection.list': gate.In<G, features.StaticTypes, V.Type.Expression.Collection.List<G>>;
+		readonly 'type.expression.collection.list.repeat': gate.In<
+			G,
+			features.SystemsTypes,
+			V.Type.Expression.Collection.List.Repeat<G>
+		>;
 		readonly 'type.expression.collection.map': gate.In<G, features.MapTypes, V.Type.Expression.Collection.Map<G>>;
+		readonly 'type.expression.collection.object': gate.In<
+			G,
+			features.TypeAlgebra,
+			V.Type.Expression.Collection.Object<G>
+		>;
+		readonly 'type.expression.collection.tuple': gate.In<
+			G,
+			features.StaticTypes,
+			V.Type.Expression.Collection.Tuple<G>
+		>;
+		readonly 'type.expression.conditional': gate.In<G, features.TypeAlgebra, V.Type.Expression.Conditional<G>>;
+		readonly 'type.expression.function': gate.In<G, features.StaticTypes, V.Type.Expression.Function<G>>;
+		readonly 'type.expression.function.constructor': gate.In<
+			G,
+			features.TypeAlgebra,
+			V.Type.Expression.Function.Constructor<G>
+		>;
+		readonly 'type.expression.instantiation': gate.In<G, features.TypeAnnotations, V.Type.Expression.Instantiation<G>>;
+		readonly 'type.expression.instantiation.nullable': gate.In<
+			G,
+			features.NullableTypes,
+			V.Type.Expression.Instantiation.Nullable<G>
+		>;
+		readonly 'type.expression.instantiation.turbofish': gate.In<
+			G,
+			features.SystemsTypes,
+			V.Type.Expression.Instantiation.Turbofish<G>
+		>;
+		readonly 'type.expression.parenthesized': gate.In<G, features.StaticTypes, V.Type.Expression.Parenthesized<G>>;
+		readonly 'type.expression.reference': gate.In<G, features.SystemsTypes, V.Type.Expression.Reference<G>>;
+		readonly 'type.expression.reference.raw': gate.In<G, features.SystemsTypes, V.Type.Expression.Reference.Raw<G>>;
+		readonly 'type.expression.subscript': gate.In<G, features.TypeAlgebra, V.Type.Expression.Subscript<G>>;
+		readonly 'type.expression.unary': gate.In<G, features.TypeAlgebra, V.Type.Expression.Unary<G>>;
+		readonly 'type.expression.unary.keyof': gate.In<G, features.TypeAlgebra, V.Type.Expression.Unary.Keyof<G>>;
+		readonly 'type.expression.unary.readonly': gate.In<G, features.TypeAlgebra, V.Type.Expression.Unary.Readonly<G>>;
+		readonly 'type.expression.unary.typeof': gate.In<G, features.TypeAlgebra, V.Type.Expression.Unary.Typeof<G>>;
 		readonly 'type.expression.unary.underlying': gate.In<G, features.GoTypes, V.Type.Expression.Unary.Underlying<G>>;
-		readonly 'type.function': gate.In<G, features.StaticTypes, V.Type.Function<G>>;
-		readonly 'type.function.constructor': gate.In<G, features.TypeAlgebra, V.Type.Function.Constructor<G>>;
-		readonly 'type.generic': gate.In<G, features.TypeAnnotations, V.Type.Generic<G>>;
-		readonly 'type.generic.turbofish': gate.In<G, features.SystemsTypes, V.Type.Generic.Turbofish<G>>;
-		readonly 'type.import': gate.In<G, features.JavaScriptModules, V.Type.Import<G>>;
-		readonly 'type.indexed_access': gate.In<G, features.TypeAlgebra, V.Type.IndexedAccess<G>>;
-		readonly 'type.infer': gate.In<G, features.TypeAlgebra, V.Type.Infer<G>>;
+		readonly 'type.expression.unary.unique': gate.In<G, features.TypeAlgebra, V.Type.Expression.Unary.Unique<G>>;
+		readonly 'type.expression.unit': gate.In<G, features.SystemsTypes, V.Type.Expression.Unit<G>>;
 		readonly 'type.intersection': gate.In<G, features.TypeAlgebra, V.Type.Intersection<G>>;
 		readonly 'type.literal': gate.In<G, features.TypeAlgebra, V.Type.Literal<G>>;
-		readonly 'type.macro': gate.In<G, features.SyntacticMetaprogramming, V.Type.Macro<G>>;
 		readonly 'type.mapped': gate.In<G, features.TypeAlgebra, V.Type.Mapped<G>>;
 		readonly 'type.mapped.mutable': gate.In<G, features.TypeAlgebra, V.Type.Mapped.Mutable<G>>;
 		readonly 'type.mapped.mutable.optional': gate.In<G, features.TypeAlgebra, V.Type.Mapped.Mutable.Optional<G>>;
@@ -7674,15 +7789,7 @@ declare module './map.ts' {
 		readonly 'type.mapped.readonly.optional': gate.In<G, features.TypeAlgebra, V.Type.Mapped.Readonly.Optional<G>>;
 		readonly 'type.mapped.readonly.required': gate.In<G, features.TypeAlgebra, V.Type.Mapped.Readonly.Required<G>>;
 		readonly 'type.mapped.required': gate.In<G, features.TypeAlgebra, V.Type.Mapped.Required<G>>;
-		readonly 'type.nullable': gate.In<G, features.NullableTypes, V.Type.Nullable<G>>;
-		readonly 'type.object': gate.In<G, features.TypeAlgebra, V.Type.Object<G>>;
-		readonly 'type.operator': gate.In<G, features.TypeAlgebra, V.Type.Operator<G>>;
-		readonly 'type.operator.keyof': gate.In<G, features.TypeAlgebra, V.Type.Operator.Keyof<G>>;
-		readonly 'type.operator.readonly': gate.In<G, features.TypeAlgebra, V.Type.Operator.Readonly<G>>;
-		readonly 'type.operator.unique': gate.In<G, features.TypeAlgebra, V.Type.Operator.Unique<G>>;
 		readonly 'type.optional': gate.In<G, features.TypeAlgebra, V.Type.Optional<G>>;
-		readonly 'type.parenthesized': gate.In<G, features.StaticTypes, V.Type.Parenthesized<G>>;
-		readonly 'type.pointer': gate.In<G, features.SystemsTypes, V.Type.Pointer<G>>;
 		readonly 'type.predicate': gate.In<G, features.TypeAlgebra, V.Type.Predicate<G>>;
 		readonly 'type.primitive': gate.In<G, features.StaticTypes, V.Type.Primitive<G>>;
 		readonly 'type.primitive.boolean': gate.In<G, features.StaticTypes, V.Type.Primitive.Boolean<G>>;
@@ -7705,14 +7812,10 @@ declare module './map.ts' {
 		readonly 'type.primitive.unknown': gate.In<G, features.TypeAlgebra, V.Type.Primitive.Unknown<G>>;
 		readonly 'type.primitive.void': gate.In<G, features.TypeAlgebra, V.Type.Primitive.Void<G>>;
 		readonly 'type.qualified': gate.In<G, features.SystemsTypes, V.Type.Qualified<G>>;
-		readonly 'type.query': gate.In<G, features.TypeAlgebra, V.Type.Query<G>>;
 		readonly 'type.receiver': gate.In<G, features.TypedReceivers, V.Type.Receiver<G>>;
-		readonly 'type.reference': gate.In<G, features.SystemsTypes, V.Type.Reference<G>>;
 		readonly 'type.rest': gate.In<G, features.UnionTypes, V.Type.Rest<G>>;
 		readonly 'type.template': gate.In<G, features.TypeAlgebra, V.Type.Template<G>>;
-		readonly 'type.tuple': gate.In<G, features.StaticTypes, V.Type.Tuple<G>>;
 		readonly 'type.union': gate.In<G, features.UnionTypes, V.Type.Union<G>>;
-		readonly 'type.unit': gate.In<G, features.SystemsTypes, V.Type.Unit<G>>;
 	}
 }
 
@@ -9011,12 +9114,13 @@ declare module './utils.ts' {
 		};
 		readonly 'statement.print': { readonly suppressNewline: object };
 		readonly 'statement.resource': { readonly async: features.AsyncContexts };
-		readonly 'type.function': { readonly unsafe: features.UnsafeCode };
-		readonly 'type.function.constructor': {
+		readonly 'type.expression.function': { readonly unsafe: features.UnsafeCode };
+		readonly 'type.expression.function.constructor': {
 			readonly abstract: features.AbstractClasses;
 			readonly unsafe: features.UnsafeCode;
 		};
-		readonly 'type.pointer': { readonly writable: features.References };
+		readonly 'type.expression.reference': { readonly exclusive: features.References };
+		readonly 'type.expression.reference.raw': { readonly writable: features.References };
 		readonly 'type.predicate': { readonly asserts: object };
 		readonly 'type.primitive.integral': { readonly unsigned: object };
 		readonly 'type.primitive.integral.int128': { readonly unsigned: object };
@@ -9025,6 +9129,5 @@ declare module './utils.ts' {
 		readonly 'type.primitive.integral.int64': { readonly unsigned: object };
 		readonly 'type.primitive.integral.int8': { readonly unsigned: object };
 		readonly 'type.primitive.integral.size': { readonly unsigned: object };
-		readonly 'type.reference': { readonly exclusive: features.References };
 	}
 }

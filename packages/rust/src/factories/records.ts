@@ -8291,99 +8291,6 @@ function withLifetime(node: object, setter: string, args: readonly unknown[]): u
 	throw new Error(`lifetime has no $with.${setter}`);
 }
 
-export function buildArrayType<
-	ElementSlot extends T.ArrayType.Config['element'],
-	LengthSlot extends T.ArrayType.Config['length']
->(
-	config: RefusingConfig<T.ArrayType.Config, { element: ElementSlot; length: LengthSlot }, T.ArrayType>
-): T.ArrayType.Bound;
-export function buildArrayType(config: T.ArrayType.Config): T.ArrayType.Bound {
-	currentHandle()?.admit?.(TSKindId.ArrayType, [config]);
-	const _element = kindIdStorage<NonNullable<T.ArrayType['_element']>>(config.element);
-	const _length = kindIdStorage<NonNullable<T.ArrayType['_length']>>(config.length);
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'array_type', { element: _element, length: _length });
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ArrayType as const, { _element, _length });
-	return arena.scope(() => {
-		const record = arena.record(TSKindId.ArrayType as const);
-		storeCell(arena, record, 2, _element);
-		storeCell(arena, record, 3, _length);
-		const node = arena.view(record);
-		return node as unknown as T.ArrayType.Bound;
-	});
-}
-
-function buildArrayType$patch(source: object, config: T.ArrayType.Config): T.ArrayType.Bound {
-	currentHandle()?.admit?.(TSKindId.ArrayType, [config]);
-	const _element = kindIdStorage<NonNullable<T.ArrayType['_element']>>(config.element);
-	const _length = kindIdStorage<NonNullable<T.ArrayType['_length']>>(config.length);
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'array_type', { element: _element, length: _length });
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ArrayType as const, { _element, _length });
-	return arena.scope(() => {
-		const record = arena.copy(source, TSKindId.ArrayType as const);
-		patchCell(arena, record, 2, carriedSlot(source, 'element', _element));
-		patchCell(arena, record, 3, carriedSlot(source, 'length', _length));
-		const node = arena.view(record);
-		return node as unknown as T.ArrayType.Bound;
-	});
-}
-function buildArrayType$set(
-	source: object,
-	...[slot, input]: ['element', Partial<T.ArrayType.Config>] | ['length', Partial<T.ArrayType.Config>]
-): T.ArrayType.Bound {
-	if (!patchesByCopy(source)) {
-		const inputs = builtInputs(source);
-		switch (slot) {
-			case 'element':
-			case 'length':
-				return buildArrayType$patch(source, { ...(inputs.config as T.ArrayType.Config), ...input });
-		}
-	}
-	switch (slot) {
-		case 'element': {
-			const config = input;
-			const _element = kindIdStorage<NonNullable<T.ArrayType['_element']>>(config.element);
-			return setSlot(
-				source,
-				TSKindId.ArrayType as const,
-				'array_type',
-				0,
-				'element',
-				_element
-			) as unknown as T.ArrayType.Bound;
-		}
-		case 'length': {
-			const config = input;
-			const _length = kindIdStorage<NonNullable<T.ArrayType['_length']>>(config.length);
-			return setSlot(
-				source,
-				TSKindId.ArrayType as const,
-				'array_type',
-				1,
-				'length',
-				_length
-			) as unknown as T.ArrayType.Bound;
-		}
-	}
-}
-function withArrayType(node: object, setter: string, args: readonly unknown[]): unknown {
-	const handle = handleOf(node as RecordHandle);
-	switch (setter) {
-		case 'element':
-			return applySetter(args, (value: Admit<NonNullable<T.ArrayType.Config>['element']>) =>
-				rebuilt(node, handle, () => buildArrayType$set(node, 'element', { element: value }))
-			);
-		case 'length':
-			return applySetter(args, (value?: Admit<NonNullable<T.ArrayType.Config>['length']>) =>
-				rebuilt(node, handle, () => buildArrayType$set(node, 'length', { length: value }))
-			);
-	}
-	throw new Error(`array_type has no $with.${setter}`);
-}
-
 export function buildTupleType<V extends Admit<T.TupleTypeElements>>(
 	value: V & RefuseUndeclared<V>
 ): ReturnType<typeof _buildTupleType>;
@@ -12953,7 +12860,7 @@ export function buildClosureParameters(
 			[
 				[
 					329, 330, 147, 148, 149, 150, 145, 146, 119, 120, 141, 142, 143, 144, 162, 327, 1, 260, 312, 313, 315, 316,
-					321, 314, 322, 323, 318, 319, 485, 488, 437, 438, 422, 423, 421, 439, 440
+					321, 314, 322, 323, 318, 319, 487, 490, 437, 438, 422, 423, 421, 439, 440
 				],
 				(v: unknown) => buildClosureParameter(v as never)
 			]
@@ -12982,7 +12889,7 @@ function buildClosureParameters$patch(
 			[
 				[
 					329, 330, 147, 148, 149, 150, 145, 146, 119, 120, 141, 142, 143, 144, 162, 327, 1, 260, 312, 313, 315, 316,
-					321, 314, 322, 323, 318, 319, 485, 488, 437, 438, 422, 423, 421, 439, 440
+					321, 314, 322, 323, 318, 319, 487, 490, 437, 438, 422, 423, 421, 439, 440
 				],
 				(v: unknown) => buildClosureParameter(v as never)
 			]
@@ -27383,6 +27290,140 @@ function withOrPatternPrefix(node: object, setter: string, args: readonly unknow
 	throw new Error(`or_pattern_prefix has no $with.${setter}`);
 }
 
+export function buildArrayTypeSemi<
+	ElementSlot extends T.ArrayTypeSemi.Config['element'],
+	LengthSlot extends T.ArrayTypeSemi.Config['length']
+>(
+	config: RefusingConfig<T.ArrayTypeSemi.Config, { element: ElementSlot; length: LengthSlot }, T.ArrayTypeSemi>
+): T.ArrayTypeSemi.Bound;
+export function buildArrayTypeSemi(config: T.ArrayTypeSemi.Config): T.ArrayTypeSemi.Bound {
+	currentHandle()?.admit?.(TSKindId.ArrayTypeSemi, [config]);
+	const _element = kindIdStorage<NonNullable<T.ArrayTypeSemi['_element']>>(config.element);
+	const _length = kindIdStorage<NonNullable<T.ArrayTypeSemi['_length']>>(config.length);
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'array_type_semi', { element: _element, length: _length });
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.ArrayTypeSemi as const, { _element, _length });
+	return arena.scope(() => {
+		const record = arena.record(TSKindId.ArrayTypeSemi as const);
+		storeCell(arena, record, 2, _element);
+		storeCell(arena, record, 3, _length);
+		const node = arena.view(record);
+		return node as unknown as T.ArrayTypeSemi.Bound;
+	});
+}
+
+function buildArrayTypeSemi$patch(source: object, config: T.ArrayTypeSemi.Config): T.ArrayTypeSemi.Bound {
+	currentHandle()?.admit?.(TSKindId.ArrayTypeSemi, [config]);
+	const _element = kindIdStorage<NonNullable<T.ArrayTypeSemi['_element']>>(config.element);
+	const _length = kindIdStorage<NonNullable<T.ArrayTypeSemi['_length']>>(config.length);
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'array_type_semi', { element: _element, length: _length });
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.ArrayTypeSemi as const, { _element, _length });
+	return arena.scope(() => {
+		const record = arena.copy(source, TSKindId.ArrayTypeSemi as const);
+		patchCell(arena, record, 2, carriedSlot(source, 'element', _element));
+		patchCell(arena, record, 3, carriedSlot(source, 'length', _length));
+		const node = arena.view(record);
+		return node as unknown as T.ArrayTypeSemi.Bound;
+	});
+}
+function buildArrayTypeSemi$set(
+	source: object,
+	...[slot, input]: ['element', Partial<T.ArrayTypeSemi.Config>] | ['length', Partial<T.ArrayTypeSemi.Config>]
+): T.ArrayTypeSemi.Bound {
+	if (!patchesByCopy(source)) {
+		const inputs = builtInputs(source);
+		switch (slot) {
+			case 'element':
+			case 'length':
+				return buildArrayTypeSemi$patch(source, { ...(inputs.config as T.ArrayTypeSemi.Config), ...input });
+		}
+	}
+	switch (slot) {
+		case 'element': {
+			const config = input;
+			const _element = kindIdStorage<NonNullable<T.ArrayTypeSemi['_element']>>(config.element);
+			return setSlot(
+				source,
+				TSKindId.ArrayTypeSemi as const,
+				'array_type_semi',
+				0,
+				'element',
+				_element
+			) as unknown as T.ArrayTypeSemi.Bound;
+		}
+		case 'length': {
+			const config = input;
+			const _length = kindIdStorage<NonNullable<T.ArrayTypeSemi['_length']>>(config.length);
+			return setSlot(
+				source,
+				TSKindId.ArrayTypeSemi as const,
+				'array_type_semi',
+				1,
+				'length',
+				_length
+			) as unknown as T.ArrayTypeSemi.Bound;
+		}
+	}
+}
+function withArrayTypeSemi(node: object, setter: string, args: readonly unknown[]): unknown {
+	const handle = handleOf(node as RecordHandle);
+	switch (setter) {
+		case 'element':
+			return applySetter(args, (value: Admit<NonNullable<T.ArrayTypeSemi.Config>['element']>) =>
+				rebuilt(node, handle, () => buildArrayTypeSemi$set(node, 'element', { element: value }))
+			);
+		case 'length':
+			return applySetter(args, (value: Admit<NonNullable<T.ArrayTypeSemi.Config>['length']>) =>
+				rebuilt(node, handle, () => buildArrayTypeSemi$set(node, 'length', { length: value }))
+			);
+	}
+	throw new Error(`array_type_semi has no $with.${setter}`);
+}
+
+export function buildArrayTypeList<V extends Admit<T.Type>>(
+	value: V & RefuseUndeclared<V, RefusedWordsAt<T.ArrayTypeList, 'element'>>
+): T.ArrayTypeList.Bound;
+export function buildArrayTypeList(value: Admit<T.Type>): T.ArrayTypeList.Bound {
+	const _element = kindIdStorage<NonNullable<T.ArrayTypeList['_element']>>(value);
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'array_type_list', { element: _element });
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.ArrayTypeList as const, { _element });
+	return arena.scope(() => {
+		const record = arena.record(TSKindId.ArrayTypeList as const);
+		storeCell(arena, record, 2, _element);
+		const node = arena.view(record);
+		return node as unknown as T.ArrayTypeList.Bound;
+	});
+}
+
+function buildArrayTypeList$patch(source: object, value: Admit<T.Type>): T.ArrayTypeList.Bound {
+	const _element = kindIdStorage<NonNullable<T.ArrayTypeList['_element']>>(value);
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'array_type_list', { element: _element });
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.ArrayTypeList as const, { _element });
+	return arena.scope(() => {
+		const record = arena.copy(source, TSKindId.ArrayTypeList as const);
+		patchCell(arena, record, 2, carriedSlot(source, 'element', _element));
+		const node = arena.view(record);
+		return node as unknown as T.ArrayTypeList.Bound;
+	});
+}
+function withArrayTypeList(node: object, setter: string, args: readonly unknown[]): unknown {
+	const handle = handleOf(node as RecordHandle);
+	switch (setter) {
+		case 'element':
+			return applySetter(args, (value: Admit<NonNullable<T.Type>>) =>
+				rebuilt(node, handle, () => buildArrayTypeList$patch(node, value))
+			);
+	}
+	throw new Error(`array_type_list has no $with.${setter}`);
+}
+
 export function buildTuplePatternElements<A extends NonEmptyArray<Admit<T.Pattern>>>(
 	...elements: A & RefuseUndeclared<A, RefusedWordsAt<T.TuplePatternElements, 'items'>>
 ): ReturnType<typeof _buildTuplePatternElements>;
@@ -30524,7 +30565,6 @@ export type FluentKindMap = {
 	visibility_modifier: T.VisibilityModifier.Bound;
 	bracketed_type: T.BracketedType.Bound;
 	lifetime: T.Lifetime.Bound;
-	array_type: T.ArrayType.Bound;
 	tuple_type: T.TupleType.Bound;
 	unit_type: T.UnitType;
 	generic_function: T.GenericFunction.Bound;
@@ -30712,6 +30752,8 @@ export type FluentKindMap = {
 	parenthesized_pattern: T.ParenthesizedPattern.Bound;
 	or_pattern_list: T.OrPatternList.Bound;
 	or_pattern_prefix: T.OrPatternPrefix.Bound;
+	array_type_semi: T.ArrayTypeSemi.Bound;
+	array_type_list: T.ArrayTypeList.Bound;
 	tuple_pattern_elements: T.TuplePatternElements.Bound;
 	array_expression_semi: T.ArrayExpressionSemi.Bound;
 	array_expression_list: T.ArrayExpressionList.Bound;
@@ -30803,7 +30845,6 @@ export const _factoryMap = {
 	visibility_modifier: buildVisibilityModifier,
 	bracketed_type: buildBracketedType,
 	lifetime: buildLifetime,
-	array_type: buildArrayType,
 	tuple_type: buildTupleType,
 	unit_type: buildUnitType,
 	generic_function: buildGenericFunction,
@@ -30991,6 +31032,8 @@ export const _factoryMap = {
 	parenthesized_pattern: buildParenthesizedPattern,
 	or_pattern_list: buildOrPatternList,
 	or_pattern_prefix: buildOrPatternPrefix,
+	array_type_semi: buildArrayTypeSemi,
+	array_type_list: buildArrayTypeList,
 	tuple_pattern_elements: buildTuplePatternElements,
 	array_expression_semi: buildArrayExpressionSemi,
 	array_expression_list: buildArrayExpressionList,
@@ -31099,7 +31142,6 @@ export const builtViews: BuiltViews = Object.freeze({
 		234: withVisibilityModifier,
 		236: withBracketedType,
 		237: withLifetime,
-		238: withArrayType,
 		240: withTupleType,
 		242: withGenericFunction,
 		243: withGenericType,
@@ -31256,22 +31298,24 @@ export const builtViews: BuiltViews = Object.freeze({
 		438: withParenthesizedPattern,
 		439: withOrPatternList,
 		440: withOrPatternPrefix,
-		441: withTuplePatternElements,
-		442: withArrayExpressionSemi,
-		443: withArrayExpressionList,
-		444: withAttributedTypeParameter,
-		445: withTraitInterfaceDeclarationBody,
-		446: withExtensionDeclarationBody,
-		447: withReceiverParameterDeclaration,
-		448: withAttributedParameterReceiver,
-		449: withParametersElementsReceiver,
-		450: withParametersElementsReceiverGroup,
-		484: withClosureParameter,
-		485: withConstPattern,
-		488: withMacroPattern,
-		489: withMacroType,
-		490: withMethodDeclaration,
-		492: withSignatureMethodDeclaration
+		441: withArrayTypeSemi,
+		442: withArrayTypeList,
+		443: withTuplePatternElements,
+		444: withArrayExpressionSemi,
+		445: withArrayExpressionList,
+		446: withAttributedTypeParameter,
+		447: withTraitInterfaceDeclarationBody,
+		448: withExtensionDeclarationBody,
+		449: withReceiverParameterDeclaration,
+		450: withAttributedParameterReceiver,
+		451: withParametersElementsReceiver,
+		452: withParametersElementsReceiverGroup,
+		486: withClosureParameter,
+		487: withConstPattern,
+		490: withMacroPattern,
+		491: withMacroType,
+		492: withMethodDeclaration,
+		494: withSignatureMethodDeclaration
 	}),
 	words: Object.freeze({
 		128: 4,
@@ -31340,7 +31384,6 @@ export const builtViews: BuiltViews = Object.freeze({
 		234: 3,
 		236: 4,
 		237: 3,
-		238: 4,
 		240: 3,
 		242: 4,
 		243: 4,
@@ -31497,22 +31540,24 @@ export const builtViews: BuiltViews = Object.freeze({
 		438: 3,
 		439: 4,
 		440: 3,
-		441: 3,
-		442: 4,
+		441: 4,
+		442: 3,
 		443: 3,
 		444: 4,
 		445: 3,
-		446: 3,
-		447: 4,
-		448: 4,
+		446: 4,
+		447: 3,
+		448: 3,
 		449: 4,
-		450: 3,
-		484: 3,
-		485: 3,
-		488: 4,
-		489: 4,
-		490: 11,
-		492: 10
+		450: 4,
+		451: 4,
+		452: 3,
+		486: 3,
+		487: 3,
+		490: 4,
+		491: 4,
+		492: 11,
+		494: 10
 	}),
 	cells: Object.freeze({
 		128: 2,
@@ -31581,7 +31626,6 @@ export const builtViews: BuiltViews = Object.freeze({
 		234: 2,
 		236: 2,
 		237: 2,
-		238: 2,
 		240: 2,
 		242: 2,
 		243: 2,
@@ -31744,16 +31788,18 @@ export const builtViews: BuiltViews = Object.freeze({
 		444: 2,
 		445: 2,
 		446: 2,
-		447: 3,
+		447: 2,
 		448: 2,
-		449: 2,
+		449: 3,
 		450: 2,
-		484: 2,
-		485: 2,
-		488: 2,
-		489: 2,
-		490: 3,
-		492: 3
+		451: 2,
+		452: 2,
+		486: 2,
+		487: 2,
+		490: 2,
+		491: 2,
+		492: 3,
+		494: 3
 	}),
 	places: Object.freeze({
 		128: [[2, false, '_content']],
@@ -32004,10 +32050,6 @@ export const builtViews: BuiltViews = Object.freeze({
 			[3, false, '_trait']
 		],
 		237: [[2, false, '_name']],
-		238: [
-			[2, false, '_element'],
-			[3, false, '_length']
-		],
 		240: [[2, false, '_elements']],
 		242: [
 			[2, false, '_function'],
@@ -32468,44 +32510,49 @@ export const builtViews: BuiltViews = Object.freeze({
 		],
 		440: [[2, false, '_pattern_no_top_alt']],
 		441: [
-			[2, true, '_item'],
-			['side', true, false]
-		],
-		442: [
 			[2, false, '_element'],
 			[3, false, '_length']
 		],
-		443: [[2, false, '_elements']],
+		442: [[2, false, '_element']],
+		443: [
+			[2, true, '_item'],
+			['side', true, false]
+		],
 		444: [
+			[2, false, '_element'],
+			[3, false, '_length']
+		],
+		445: [[2, false, '_elements']],
+		446: [
 			[2, true, '_attribute_item'],
 			[3, false, '_content']
 		],
-		445: [[2, true, '_declarations']],
-		446: [[2, true, '_declarations']],
-		447: [
+		447: [[2, true, '_declarations']],
+		448: [[2, true, '_declarations']],
+		449: [
 			[2, 0, '_mutable'],
 			[3, false, '_type']
 		],
-		448: [
+		450: [
 			[2, false, '_attribute_item'],
 			[3, false, '_content']
 		],
-		449: [
+		451: [
 			[2, false, '_receiver'],
 			[3, false, '_parameters_elements_receiver_group']
 		],
-		450: [[2, false, '_elements']],
-		484: [[2, false, '_content']],
-		485: [[2, false, '_body']],
-		488: [
-			[2, false, '_callee'],
-			[3, false, '_arguments']
-		],
-		489: [
-			[2, false, '_callee'],
-			[3, false, '_arguments']
-		],
+		452: [[2, false, '_elements']],
+		486: [[2, false, '_content']],
+		487: [[2, false, '_body']],
 		490: [
+			[2, false, '_callee'],
+			[3, false, '_arguments']
+		],
+		491: [
+			[2, false, '_callee'],
+			[3, false, '_arguments']
+		],
+		492: [
 			[3, false, '_visibility_modifier'],
 			[2, 0, '_defaultness'],
 			[2, 1, '_const'],
@@ -32519,7 +32566,7 @@ export const builtViews: BuiltViews = Object.freeze({
 			[9, false, '_where_clause'],
 			[10, false, '_body']
 		],
-		492: [
+		494: [
 			[3, false, '_visibility_modifier'],
 			[2, 0, '_defaultness'],
 			[2, 1, '_const'],

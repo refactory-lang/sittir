@@ -1081,13 +1081,40 @@ export interface PortableIds {
 		| TSKindId.Unique
 		| TSKindId.UnknownKeyword
 		| TSKindId.VoidKeyword;
-	'type.array': TSKindId.ArrayType;
-	'type.conditional': TSKindId.ConditionalType;
-	'type.declaration': TSKindId.MappedTypeTypeParameter;
-	'type.declaration.type_parameter': TSKindId.MappedTypeTypeParameter;
-	'type.function': TSKindId.ConstructorType | TSKindId.FunctionType;
-	'type.function.constructor': TSKindId.ConstructorType;
-	'type.generic': TSKindId.GenericType;
+	'type.declaration': TSKindId.InferType | TSKindId.MappedTypeTypeParameter;
+	'type.declaration.type_parameter': TSKindId.InferType | TSKindId.MappedTypeTypeParameter;
+	'type.expression':
+		| TSKindId.ArrayType
+		| TSKindId.ConditionalType
+		| TSKindId.ConstructorType
+		| TSKindId.FunctionType
+		| TSKindId.GenericType
+		| TSKindId.ImportType
+		| TSKindId.IndexTypeQuery
+		| TSKindId.LookupType
+		| TSKindId.ObjectType
+		| TSKindId.ParenthesizedType
+		| TSKindId.ReadonlyType
+		| TSKindId.TupleType
+		| TSKindId.TypeQuery
+		| TSKindId.Unique;
+	'type.expression.call': TSKindId.ImportType;
+	'type.expression.call.import': TSKindId.ImportType;
+	'type.expression.collection': TSKindId.ArrayType | TSKindId.ObjectType | TSKindId.TupleType;
+	'type.expression.collection.list': TSKindId.ArrayType;
+	'type.expression.collection.object': TSKindId.ObjectType;
+	'type.expression.collection.tuple': TSKindId.TupleType;
+	'type.expression.conditional': TSKindId.ConditionalType;
+	'type.expression.function': TSKindId.ConstructorType | TSKindId.FunctionType;
+	'type.expression.function.constructor': TSKindId.ConstructorType;
+	'type.expression.instantiation': TSKindId.GenericType;
+	'type.expression.parenthesized': TSKindId.ParenthesizedType;
+	'type.expression.subscript': TSKindId.LookupType;
+	'type.expression.unary': TSKindId.IndexTypeQuery | TSKindId.ReadonlyType | TSKindId.TypeQuery | TSKindId.Unique;
+	'type.expression.unary.keyof': TSKindId.IndexTypeQuery;
+	'type.expression.unary.readonly': TSKindId.ReadonlyType;
+	'type.expression.unary.typeof': TSKindId.TypeQuery;
+	'type.expression.unary.unique': TSKindId.Unique;
 	'type.identifier':
 		| TSKindId.DefaultKeyword
 		| TSKindId.Identifier
@@ -1097,9 +1124,6 @@ export interface PortableIds {
 		| TSKindId.Super
 		| TSKindId.This
 		| TSKindId.TypeQueryMemberExpression;
-	'type.import': TSKindId.ImportType;
-	'type.indexed_access': TSKindId.LookupType;
-	'type.infer': TSKindId.InferType;
 	'type.intersection': TSKindId.IntersectionTypeList | TSKindId.IntersectionTypePrefix;
 	'type.literal': TSKindId.LiteralType;
 	'type.mapped': TSKindId.MappedType;
@@ -1111,13 +1135,7 @@ export interface PortableIds {
 	'type.mapped.readonly.optional': TSKindId.MappedType;
 	'type.mapped.readonly.required': TSKindId.MappedType;
 	'type.mapped.required': TSKindId.MappedType;
-	'type.object': TSKindId.ObjectType;
-	'type.operator': TSKindId.IndexTypeQuery | TSKindId.ReadonlyType | TSKindId.Unique;
-	'type.operator.keyof': TSKindId.IndexTypeQuery;
-	'type.operator.readonly': TSKindId.ReadonlyType;
-	'type.operator.unique': TSKindId.Unique;
 	'type.optional': TSKindId.OptionalType;
-	'type.parenthesized': TSKindId.ParenthesizedType;
 	'type.predicate': TSKindId.Asserts | TSKindId.TypePredicate;
 	'type.primitive':
 		| TSKindId.AnyKeyword
@@ -1140,11 +1158,9 @@ export interface PortableIds {
 	'type.primitive.unchecked': TSKindId.AnyKeyword;
 	'type.primitive.unknown': TSKindId.UnknownKeyword;
 	'type.primitive.void': TSKindId.VoidKeyword;
-	'type.query': TSKindId.TypeQuery;
 	'type.receiver': TSKindId.ThisType;
 	'type.rest': TSKindId.RestType;
 	'type.template': TSKindId.TemplateLiteralType;
-	'type.tuple': TSKindId.TupleType;
 	'type.union': TSKindId.UnionTypeList | TSKindId.UnionTypePrefix;
 }
 
@@ -1456,17 +1472,27 @@ export interface PortableTexts {
 		| 'unique symbol'
 		| 'unknown'
 		| 'void';
-	'type.array': never;
-	'type.conditional': never;
 	'type.declaration': never;
 	'type.declaration.type_parameter': never;
-	'type.function': never;
-	'type.function.constructor': never;
-	'type.generic': never;
+	'type.expression': 'unique symbol';
+	'type.expression.call': never;
+	'type.expression.call.import': never;
+	'type.expression.collection': never;
+	'type.expression.collection.list': never;
+	'type.expression.collection.object': never;
+	'type.expression.collection.tuple': never;
+	'type.expression.conditional': never;
+	'type.expression.function': never;
+	'type.expression.function.constructor': never;
+	'type.expression.instantiation': never;
+	'type.expression.parenthesized': never;
+	'type.expression.subscript': never;
+	'type.expression.unary': 'unique symbol';
+	'type.expression.unary.keyof': never;
+	'type.expression.unary.readonly': never;
+	'type.expression.unary.typeof': never;
+	'type.expression.unary.unique': 'unique symbol';
 	'type.identifier': 'default' | 'super' | 'this';
-	'type.import': never;
-	'type.indexed_access': never;
-	'type.infer': never;
 	'type.intersection': never;
 	'type.literal': never;
 	'type.mapped': never;
@@ -1478,13 +1504,7 @@ export interface PortableTexts {
 	'type.mapped.readonly.optional': never;
 	'type.mapped.readonly.required': never;
 	'type.mapped.required': never;
-	'type.object': never;
-	'type.operator': 'unique symbol';
-	'type.operator.keyof': never;
-	'type.operator.readonly': never;
-	'type.operator.unique': 'unique symbol';
 	'type.optional': never;
-	'type.parenthesized': never;
 	'type.predicate': never;
 	'type.primitive':
 		| 'any'
@@ -1507,11 +1527,9 @@ export interface PortableTexts {
 	'type.primitive.unchecked': 'any';
 	'type.primitive.unknown': 'unknown';
 	'type.primitive.void': 'void';
-	'type.query': never;
 	'type.receiver': 'this';
 	'type.rest': never;
 	'type.template': never;
-	'type.tuple': never;
 	'type.union': never;
 }
 
@@ -2270,48 +2288,71 @@ export interface PortableKindsAt {
 	'statement.try': { readonly $path: 'statement.try' };
 	type: {
 		readonly $path: 'type';
-		readonly array: PortableKindsAt['type.array'];
-		readonly conditional: PortableKindsAt['type.conditional'];
 		readonly declaration: PortableKindsAt['type.declaration'];
-		readonly function: PortableKindsAt['type.function'];
-		readonly generic: PortableKindsAt['type.generic'];
+		readonly expression: PortableKindsAt['type.expression'];
 		readonly identifier: PortableKindsAt['type.identifier'];
-		readonly import: PortableKindsAt['type.import'];
-		readonly indexed_access: PortableKindsAt['type.indexed_access'];
-		readonly infer: PortableKindsAt['type.infer'];
 		readonly intersection: PortableKindsAt['type.intersection'];
 		readonly literal: PortableKindsAt['type.literal'];
 		readonly mapped: PortableKindsAt['type.mapped'];
-		readonly object: PortableKindsAt['type.object'];
-		readonly operator: PortableKindsAt['type.operator'];
 		readonly optional: PortableKindsAt['type.optional'];
-		readonly parenthesized: PortableKindsAt['type.parenthesized'];
 		readonly predicate: PortableKindsAt['type.predicate'];
 		readonly primitive: PortableKindsAt['type.primitive'];
-		readonly query: PortableKindsAt['type.query'];
 		readonly receiver: PortableKindsAt['type.receiver'];
 		readonly rest: PortableKindsAt['type.rest'];
 		readonly template: PortableKindsAt['type.template'];
-		readonly tuple: PortableKindsAt['type.tuple'];
 		readonly union: PortableKindsAt['type.union'];
 	};
-	'type.array': { readonly $path: 'type.array' };
-	'type.conditional': { readonly $path: 'type.conditional' };
 	'type.declaration': {
 		readonly $namespace: 'type.declaration';
 		readonly type_parameter: PortableKindsAt['type.declaration.type_parameter'];
 	};
 	'type.declaration.type_parameter': { readonly $path: 'type.declaration.type_parameter' };
-	'type.function': {
-		readonly $path: 'type.function';
-		readonly constructor: PortableKindsAt['type.function.constructor'];
+	'type.expression': {
+		readonly $path: 'type.expression';
+		readonly call: PortableKindsAt['type.expression.call'];
+		readonly collection: PortableKindsAt['type.expression.collection'];
+		readonly conditional: PortableKindsAt['type.expression.conditional'];
+		readonly function: PortableKindsAt['type.expression.function'];
+		readonly instantiation: PortableKindsAt['type.expression.instantiation'];
+		readonly parenthesized: PortableKindsAt['type.expression.parenthesized'];
+		readonly subscript: PortableKindsAt['type.expression.subscript'];
+		readonly unary: PortableKindsAt['type.expression.unary'];
 	};
-	'type.function.constructor': { readonly $path: 'type.function.constructor' };
-	'type.generic': { readonly $path: 'type.generic' };
+	'type.expression.call': {
+		readonly $namespace: 'type.expression.call';
+		readonly import: PortableKindsAt['type.expression.call.import'];
+	};
+	'type.expression.call.import': { readonly $path: 'type.expression.call.import' };
+	'type.expression.collection': {
+		readonly $namespace: 'type.expression.collection';
+		readonly list: PortableKindsAt['type.expression.collection.list'];
+		readonly object: PortableKindsAt['type.expression.collection.object'];
+		readonly tuple: PortableKindsAt['type.expression.collection.tuple'];
+	};
+	'type.expression.collection.list': { readonly $path: 'type.expression.collection.list' };
+	'type.expression.collection.object': { readonly $path: 'type.expression.collection.object' };
+	'type.expression.collection.tuple': { readonly $path: 'type.expression.collection.tuple' };
+	'type.expression.conditional': { readonly $path: 'type.expression.conditional' };
+	'type.expression.function': {
+		readonly $path: 'type.expression.function';
+		readonly constructor: PortableKindsAt['type.expression.function.constructor'];
+	};
+	'type.expression.function.constructor': { readonly $path: 'type.expression.function.constructor' };
+	'type.expression.instantiation': { readonly $path: 'type.expression.instantiation' };
+	'type.expression.parenthesized': { readonly $path: 'type.expression.parenthesized' };
+	'type.expression.subscript': { readonly $path: 'type.expression.subscript' };
+	'type.expression.unary': {
+		readonly $path: 'type.expression.unary';
+		readonly keyof: PortableKindsAt['type.expression.unary.keyof'];
+		readonly readonly: PortableKindsAt['type.expression.unary.readonly'];
+		readonly typeof: PortableKindsAt['type.expression.unary.typeof'];
+		readonly unique: PortableKindsAt['type.expression.unary.unique'];
+	};
+	'type.expression.unary.keyof': { readonly $path: 'type.expression.unary.keyof' };
+	'type.expression.unary.readonly': { readonly $path: 'type.expression.unary.readonly' };
+	'type.expression.unary.typeof': { readonly $path: 'type.expression.unary.typeof' };
+	'type.expression.unary.unique': { readonly $path: 'type.expression.unary.unique' };
 	'type.identifier': { readonly $namespace: 'type.identifier' };
-	'type.import': { readonly $path: 'type.import' };
-	'type.indexed_access': { readonly $path: 'type.indexed_access' };
-	'type.infer': { readonly $path: 'type.infer' };
 	'type.intersection': { readonly $path: 'type.intersection' };
 	'type.literal': { readonly $path: 'type.literal' };
 	'type.mapped': {
@@ -2337,18 +2378,7 @@ export interface PortableKindsAt {
 	'type.mapped.readonly.optional': { readonly $path: 'type.mapped.readonly.optional' };
 	'type.mapped.readonly.required': { readonly $path: 'type.mapped.readonly.required' };
 	'type.mapped.required': { readonly $path: 'type.mapped.required' };
-	'type.object': { readonly $path: 'type.object' };
-	'type.operator': {
-		readonly $path: 'type.operator';
-		readonly keyof: PortableKindsAt['type.operator.keyof'];
-		readonly readonly: PortableKindsAt['type.operator.readonly'];
-		readonly unique: PortableKindsAt['type.operator.unique'];
-	};
-	'type.operator.keyof': { readonly $path: 'type.operator.keyof' };
-	'type.operator.readonly': { readonly $path: 'type.operator.readonly' };
-	'type.operator.unique': { readonly $path: 'type.operator.unique' };
 	'type.optional': { readonly $path: 'type.optional' };
-	'type.parenthesized': { readonly $path: 'type.parenthesized' };
 	'type.predicate': { readonly $path: 'type.predicate' };
 	'type.primitive': {
 		readonly $path: 'type.primitive';
@@ -2375,11 +2405,9 @@ export interface PortableKindsAt {
 	'type.primitive.unchecked': { readonly $path: 'type.primitive.unchecked' };
 	'type.primitive.unknown': { readonly $path: 'type.primitive.unknown' };
 	'type.primitive.void': { readonly $path: 'type.primitive.void' };
-	'type.query': { readonly $path: 'type.query' };
 	'type.receiver': { readonly $path: 'type.receiver' };
 	'type.rest': { readonly $path: 'type.rest' };
 	'type.template': { readonly $path: 'type.template' };
-	'type.tuple': { readonly $path: 'type.tuple' };
 	'type.union': { readonly $path: 'type.union' };
 }
 
@@ -4394,38 +4422,20 @@ export interface PortableIsAt {
 		PortableTexts['statement.try']
 	> & {};
 	type: PortableGuard<PortableIds['type'], TypescriptNode, TSKindId, PortableTexts['type']> & {
-		readonly array: PortableIsAt['type.array'];
-		readonly conditional: PortableIsAt['type.conditional'];
 		readonly declaration: PortableIsAt['type.declaration'];
-		readonly function: PortableIsAt['type.function'];
-		readonly generic: PortableIsAt['type.generic'];
+		readonly expression: PortableIsAt['type.expression'];
 		readonly identifier: PortableIsAt['type.identifier'];
-		readonly import: PortableIsAt['type.import'];
-		readonly indexed_access: PortableIsAt['type.indexed_access'];
-		readonly infer: PortableIsAt['type.infer'];
 		readonly intersection: PortableIsAt['type.intersection'];
 		readonly literal: PortableIsAt['type.literal'];
 		readonly mapped: PortableIsAt['type.mapped'];
-		readonly object: PortableIsAt['type.object'];
-		readonly operator: PortableIsAt['type.operator'];
 		readonly optional: PortableIsAt['type.optional'];
-		readonly parenthesized: PortableIsAt['type.parenthesized'];
 		readonly predicate: PortableIsAt['type.predicate'];
 		readonly primitive: PortableIsAt['type.primitive'];
-		readonly query: PortableIsAt['type.query'];
 		readonly receiver: PortableIsAt['type.receiver'];
 		readonly rest: PortableIsAt['type.rest'];
 		readonly template: PortableIsAt['type.template'];
-		readonly tuple: PortableIsAt['type.tuple'];
 		readonly union: PortableIsAt['type.union'];
 	};
-	'type.array': PortableGuard<PortableIds['type.array'], TypescriptNode, TSKindId, PortableTexts['type.array']> & {};
-	'type.conditional': PortableGuard<
-		PortableIds['type.conditional'],
-		TypescriptNode,
-		TSKindId,
-		PortableTexts['type.conditional']
-	> & {};
 	'type.declaration': PortableGuard<
 		PortableIds['type.declaration'],
 		TypescriptNode,
@@ -4438,23 +4448,131 @@ export interface PortableIsAt {
 		TSKindId,
 		PortableTexts['type.declaration.type_parameter']
 	> & {};
-	'type.function': PortableGuard<
-		PortableIds['type.function'],
+	'type.expression': PortableGuard<
+		PortableIds['type.expression'],
 		TypescriptNode,
 		TSKindId,
-		PortableTexts['type.function']
-	> & { readonly constructor: PortableIsAt['type.function.constructor'] };
-	'type.function.constructor': PortableGuard<
-		PortableIds['type.function.constructor'],
+		PortableTexts['type.expression']
+	> & {
+		readonly call: PortableIsAt['type.expression.call'];
+		readonly collection: PortableIsAt['type.expression.collection'];
+		readonly conditional: PortableIsAt['type.expression.conditional'];
+		readonly function: PortableIsAt['type.expression.function'];
+		readonly instantiation: PortableIsAt['type.expression.instantiation'];
+		readonly parenthesized: PortableIsAt['type.expression.parenthesized'];
+		readonly subscript: PortableIsAt['type.expression.subscript'];
+		readonly unary: PortableIsAt['type.expression.unary'];
+	};
+	'type.expression.call': PortableGuard<
+		PortableIds['type.expression.call'],
 		TypescriptNode,
 		TSKindId,
-		PortableTexts['type.function.constructor']
+		PortableTexts['type.expression.call']
+	> & { readonly import: PortableIsAt['type.expression.call.import'] };
+	'type.expression.call.import': PortableGuard<
+		PortableIds['type.expression.call.import'],
+		TypescriptNode,
+		TSKindId,
+		PortableTexts['type.expression.call.import']
 	> & {};
-	'type.generic': PortableGuard<
-		PortableIds['type.generic'],
+	'type.expression.collection': PortableGuard<
+		PortableIds['type.expression.collection'],
 		TypescriptNode,
 		TSKindId,
-		PortableTexts['type.generic']
+		PortableTexts['type.expression.collection']
+	> & {
+		readonly list: PortableIsAt['type.expression.collection.list'];
+		readonly object: PortableIsAt['type.expression.collection.object'];
+		readonly tuple: PortableIsAt['type.expression.collection.tuple'];
+	};
+	'type.expression.collection.list': PortableGuard<
+		PortableIds['type.expression.collection.list'],
+		TypescriptNode,
+		TSKindId,
+		PortableTexts['type.expression.collection.list']
+	> & {};
+	'type.expression.collection.object': PortableGuard<
+		PortableIds['type.expression.collection.object'],
+		TypescriptNode,
+		TSKindId,
+		PortableTexts['type.expression.collection.object']
+	> & {};
+	'type.expression.collection.tuple': PortableGuard<
+		PortableIds['type.expression.collection.tuple'],
+		TypescriptNode,
+		TSKindId,
+		PortableTexts['type.expression.collection.tuple']
+	> & {};
+	'type.expression.conditional': PortableGuard<
+		PortableIds['type.expression.conditional'],
+		TypescriptNode,
+		TSKindId,
+		PortableTexts['type.expression.conditional']
+	> & {};
+	'type.expression.function': PortableGuard<
+		PortableIds['type.expression.function'],
+		TypescriptNode,
+		TSKindId,
+		PortableTexts['type.expression.function']
+	> & { readonly constructor: PortableIsAt['type.expression.function.constructor'] };
+	'type.expression.function.constructor': PortableGuard<
+		PortableIds['type.expression.function.constructor'],
+		TypescriptNode,
+		TSKindId,
+		PortableTexts['type.expression.function.constructor']
+	> & {};
+	'type.expression.instantiation': PortableGuard<
+		PortableIds['type.expression.instantiation'],
+		TypescriptNode,
+		TSKindId,
+		PortableTexts['type.expression.instantiation']
+	> & {};
+	'type.expression.parenthesized': PortableGuard<
+		PortableIds['type.expression.parenthesized'],
+		TypescriptNode,
+		TSKindId,
+		PortableTexts['type.expression.parenthesized']
+	> & {};
+	'type.expression.subscript': PortableGuard<
+		PortableIds['type.expression.subscript'],
+		TypescriptNode,
+		TSKindId,
+		PortableTexts['type.expression.subscript']
+	> & {};
+	'type.expression.unary': PortableGuard<
+		PortableIds['type.expression.unary'],
+		TypescriptNode,
+		TSKindId,
+		PortableTexts['type.expression.unary']
+	> & {
+		readonly keyof: PortableIsAt['type.expression.unary.keyof'];
+		readonly readonly: PortableIsAt['type.expression.unary.readonly'];
+		readonly typeof: PortableIsAt['type.expression.unary.typeof'];
+		readonly unique: PortableIsAt['type.expression.unary.unique'];
+	};
+	'type.expression.unary.keyof': PortableGuard<
+		PortableIds['type.expression.unary.keyof'],
+		TypescriptNode,
+		TSKindId,
+		PortableTexts['type.expression.unary.keyof']
+	> & {};
+	'type.expression.unary.readonly': PortableGuard<
+		PortableIds['type.expression.unary.readonly'],
+		TypescriptNode,
+		TSKindId,
+		PortableTexts['type.expression.unary.readonly']
+	> & {};
+	'type.expression.unary.typeof': PortableGuard<
+		PortableIds['type.expression.unary.typeof'],
+		TypescriptNode,
+		TSKindId,
+		PortableTexts['type.expression.unary.typeof']
+	> & {};
+	'type.expression.unary.unique': PortableGuard<
+		PortableIds['type.expression.unary.unique'],
+		TypescriptNode,
+		TSKindId,
+		PortableTexts['type.expression.unary.unique']
 	> & {};
 	'type.identifier': PortableGuard<
 		PortableIds['type.identifier'],
@@ -4462,14 +4580,6 @@ export interface PortableIsAt {
 		TSKindId,
 		PortableTexts['type.identifier']
 	> & {};
-	'type.import': PortableGuard<PortableIds['type.import'], TypescriptNode, TSKindId, PortableTexts['type.import']> & {};
-	'type.indexed_access': PortableGuard<
-		PortableIds['type.indexed_access'],
-		TypescriptNode,
-		TSKindId,
-		PortableTexts['type.indexed_access']
-	> & {};
-	'type.infer': PortableGuard<PortableIds['type.infer'], TypescriptNode, TSKindId, PortableTexts['type.infer']> & {};
 	'type.intersection': PortableGuard<
 		PortableIds['type.intersection'],
 		TypescriptNode,
@@ -4542,46 +4652,11 @@ export interface PortableIsAt {
 		TSKindId,
 		PortableTexts['type.mapped.required']
 	> & {};
-	'type.object': PortableGuard<PortableIds['type.object'], TypescriptNode, TSKindId, PortableTexts['type.object']> & {};
-	'type.operator': PortableGuard<
-		PortableIds['type.operator'],
-		TypescriptNode,
-		TSKindId,
-		PortableTexts['type.operator']
-	> & {
-		readonly keyof: PortableIsAt['type.operator.keyof'];
-		readonly readonly: PortableIsAt['type.operator.readonly'];
-		readonly unique: PortableIsAt['type.operator.unique'];
-	};
-	'type.operator.keyof': PortableGuard<
-		PortableIds['type.operator.keyof'],
-		TypescriptNode,
-		TSKindId,
-		PortableTexts['type.operator.keyof']
-	> & {};
-	'type.operator.readonly': PortableGuard<
-		PortableIds['type.operator.readonly'],
-		TypescriptNode,
-		TSKindId,
-		PortableTexts['type.operator.readonly']
-	> & {};
-	'type.operator.unique': PortableGuard<
-		PortableIds['type.operator.unique'],
-		TypescriptNode,
-		TSKindId,
-		PortableTexts['type.operator.unique']
-	> & {};
 	'type.optional': PortableGuard<
 		PortableIds['type.optional'],
 		TypescriptNode,
 		TSKindId,
 		PortableTexts['type.optional']
-	> & {};
-	'type.parenthesized': PortableGuard<
-		PortableIds['type.parenthesized'],
-		TypescriptNode,
-		TSKindId,
-		PortableTexts['type.parenthesized']
 	> & {};
 	'type.predicate': PortableGuard<
 		PortableIds['type.predicate'],
@@ -4665,7 +4740,6 @@ export interface PortableIsAt {
 		TSKindId,
 		PortableTexts['type.primitive.void']
 	> & {};
-	'type.query': PortableGuard<PortableIds['type.query'], TypescriptNode, TSKindId, PortableTexts['type.query']> & {};
 	'type.receiver': PortableGuard<
 		PortableIds['type.receiver'],
 		TypescriptNode,
@@ -4679,7 +4753,6 @@ export interface PortableIsAt {
 		TSKindId,
 		PortableTexts['type.template']
 	> & {};
-	'type.tuple': PortableGuard<PortableIds['type.tuple'], TypescriptNode, TSKindId, PortableTexts['type.tuple']> & {};
 	'type.union': PortableGuard<PortableIds['type.union'], TypescriptNode, TSKindId, PortableTexts['type.union']> & {};
 }
 
@@ -6047,13 +6120,47 @@ const table: PortableTable = {
 			exact: false,
 			targets: ['identifier']
 		},
-		'type.array': { ids: [TSKindId.ArrayType], exact: true },
-		'type.conditional': { ids: [TSKindId.ConditionalType], exact: true },
-		'type.declaration': { ids: [TSKindId.MappedTypeTypeParameter], exact: true },
-		'type.declaration.type_parameter': { ids: [TSKindId.MappedTypeTypeParameter], exact: true },
-		'type.function': { ids: [TSKindId.ConstructorType, TSKindId.FunctionType], exact: true },
-		'type.function.constructor': { ids: [TSKindId.ConstructorType], exact: true },
-		'type.generic': { ids: [TSKindId.GenericType], exact: true },
+		'type.declaration': { ids: [TSKindId.InferType, TSKindId.MappedTypeTypeParameter], exact: true },
+		'type.declaration.type_parameter': { ids: [TSKindId.InferType, TSKindId.MappedTypeTypeParameter], exact: true },
+		'type.expression': {
+			ids: [
+				TSKindId.ArrayType,
+				TSKindId.ConditionalType,
+				TSKindId.ConstructorType,
+				TSKindId.FunctionType,
+				TSKindId.GenericType,
+				TSKindId.ImportType,
+				TSKindId.IndexTypeQuery,
+				TSKindId.LookupType,
+				TSKindId.ObjectType,
+				TSKindId.ParenthesizedType,
+				TSKindId.ReadonlyType,
+				TSKindId.TupleType,
+				TSKindId.TypeQuery,
+				TSKindId.Unique
+			],
+			exact: true
+		},
+		'type.expression.call': { ids: [TSKindId.ImportType], exact: true },
+		'type.expression.call.import': { ids: [TSKindId.ImportType], exact: true },
+		'type.expression.collection': { ids: [TSKindId.ArrayType, TSKindId.ObjectType, TSKindId.TupleType], exact: true },
+		'type.expression.collection.list': { ids: [TSKindId.ArrayType], exact: true },
+		'type.expression.collection.object': { ids: [TSKindId.ObjectType], exact: true },
+		'type.expression.collection.tuple': { ids: [TSKindId.TupleType], exact: true },
+		'type.expression.conditional': { ids: [TSKindId.ConditionalType], exact: true },
+		'type.expression.function': { ids: [TSKindId.ConstructorType, TSKindId.FunctionType], exact: true },
+		'type.expression.function.constructor': { ids: [TSKindId.ConstructorType], exact: true },
+		'type.expression.instantiation': { ids: [TSKindId.GenericType], exact: true },
+		'type.expression.parenthesized': { ids: [TSKindId.ParenthesizedType], exact: true },
+		'type.expression.subscript': { ids: [TSKindId.LookupType], exact: true },
+		'type.expression.unary': {
+			ids: [TSKindId.IndexTypeQuery, TSKindId.ReadonlyType, TSKindId.TypeQuery, TSKindId.Unique],
+			exact: true
+		},
+		'type.expression.unary.keyof': { ids: [TSKindId.IndexTypeQuery], exact: true },
+		'type.expression.unary.readonly': { ids: [TSKindId.ReadonlyType], exact: true },
+		'type.expression.unary.typeof': { ids: [TSKindId.TypeQuery], exact: true },
+		'type.expression.unary.unique': { ids: [TSKindId.Unique], exact: true },
 		'type.identifier': {
 			ids: [
 				TSKindId.DefaultKeyword,
@@ -6068,9 +6175,6 @@ const table: PortableTable = {
 			exact: false,
 			targets: ['identifier']
 		},
-		'type.import': { ids: [TSKindId.ImportType], exact: true },
-		'type.indexed_access': { ids: [TSKindId.LookupType], exact: true },
-		'type.infer': { ids: [TSKindId.InferType], exact: true },
 		'type.intersection': { ids: [TSKindId.IntersectionTypeList, TSKindId.IntersectionTypePrefix], exact: true },
 		'type.literal': { ids: [TSKindId.LiteralType], exact: true },
 		'type.mapped': { ids: [TSKindId.MappedType], exact: false },
@@ -6082,13 +6186,7 @@ const table: PortableTable = {
 		'type.mapped.readonly.optional': { ids: [TSKindId.MappedType], exact: false },
 		'type.mapped.readonly.required': { ids: [TSKindId.MappedType], exact: false },
 		'type.mapped.required': { ids: [TSKindId.MappedType], exact: false },
-		'type.object': { ids: [TSKindId.ObjectType], exact: true },
-		'type.operator': { ids: [TSKindId.IndexTypeQuery, TSKindId.ReadonlyType, TSKindId.Unique], exact: true },
-		'type.operator.keyof': { ids: [TSKindId.IndexTypeQuery], exact: true },
-		'type.operator.readonly': { ids: [TSKindId.ReadonlyType], exact: true },
-		'type.operator.unique': { ids: [TSKindId.Unique], exact: true },
 		'type.optional': { ids: [TSKindId.OptionalType], exact: true },
-		'type.parenthesized': { ids: [TSKindId.ParenthesizedType], exact: true },
 		'type.predicate': { ids: [TSKindId.Asserts, TSKindId.TypePredicate], exact: true },
 		'type.primitive': {
 			ids: [
@@ -6115,11 +6213,9 @@ const table: PortableTable = {
 		'type.primitive.unchecked': { ids: [TSKindId.AnyKeyword], exact: true },
 		'type.primitive.unknown': { ids: [TSKindId.UnknownKeyword], exact: true },
 		'type.primitive.void': { ids: [TSKindId.VoidKeyword], exact: true },
-		'type.query': { ids: [TSKindId.TypeQuery], exact: true },
 		'type.receiver': { ids: [TSKindId.ThisType], exact: true },
 		'type.rest': { ids: [TSKindId.RestType], exact: true },
 		'type.template': { ids: [TSKindId.TemplateLiteralType], exact: true },
-		'type.tuple': { ids: [TSKindId.TupleType], exact: true },
 		'type.union': { ids: [TSKindId.UnionTypeList, TSKindId.UnionTypePrefix], exact: true }
 	},
 	entries: {
@@ -6214,7 +6310,7 @@ const table: PortableTable = {
 		],
 		[TSKindId.Array]: [{ path: 'expression.collection.list', within: [], test: [] }],
 		[TSKindId.ArrayPattern]: [{ path: 'pattern.list', within: [], test: [] }],
-		[TSKindId.ArrayType]: [{ path: 'type.array', within: [], test: [] }],
+		[TSKindId.ArrayType]: [{ path: 'type.expression.collection.list', within: [], test: [] }],
 		[TSKindId.ArrowFunction]: [{ path: 'expression.lambda', within: [], test: [] }],
 		[TSKindId.AsExpression]: [{ path: 'expression.cast.assertion', within: [], test: [] }],
 		[TSKindId.Asserts]: [{ path: 'type.predicate', within: [], test: [] }],
@@ -6455,7 +6551,7 @@ const table: PortableTable = {
 			{ path: 'comment.block', within: [], test: [] }
 		],
 		[TSKindId.CommentLine]: [{ path: 'comment.line', within: [], test: [] }],
-		[TSKindId.ConditionalType]: [{ path: 'type.conditional', within: [], test: [] }],
+		[TSKindId.ConditionalType]: [{ path: 'type.expression.conditional', within: [], test: [] }],
 		[TSKindId.ConstructSignature]: [{ path: 'declaration.member.signature.construct', within: [], test: [] }],
 		[TSKindId.ConstructorDeclaration]: [
 			{ path: 'declaration.member.constructor', within: [], test: [] },
@@ -6484,7 +6580,7 @@ const table: PortableTable = {
 				]
 			}
 		],
-		[TSKindId.ConstructorType]: [{ path: 'type.function.constructor', within: [], test: [] }],
+		[TSKindId.ConstructorType]: [{ path: 'type.expression.function.constructor', within: [], test: [] }],
 		[TSKindId.ContinueStatement]: [{ path: 'statement.continue', within: [], test: [] }],
 		[TSKindId.DebuggerStatement]: [{ path: 'statement.debugger', within: [], test: [] }],
 		[TSKindId.Decorator]: [{ path: 'attribute', within: [], test: [] }],
@@ -6578,10 +6674,10 @@ const table: PortableTable = {
 		[TSKindId.FunctionDeclaration]: [{ path: 'declaration.function', within: [], test: [] }],
 		[TSKindId.FunctionExpression]: [{ path: 'expression.function', within: [], test: [] }],
 		[TSKindId.FunctionSignature]: [{ path: 'declaration.function.signature', within: [], test: [] }],
-		[TSKindId.FunctionType]: [{ path: 'type.function', within: [], test: [] }],
+		[TSKindId.FunctionType]: [{ path: 'type.expression.function', within: [], test: [] }],
 		[TSKindId.GeneratorFunction]: [{ path: 'expression.function', within: [], test: [] }],
 		[TSKindId.GeneratorFunctionDeclaration]: [{ path: 'declaration.function', within: [], test: [] }],
-		[TSKindId.GenericType]: [{ path: 'type.generic', within: [], test: [] }],
+		[TSKindId.GenericType]: [{ path: 'type.expression.instantiation', within: [], test: [] }],
 		[TSKindId.HtmlComment]: [{ path: 'comment.html', within: [], test: [] }],
 		[TSKindId.Identifier]: [{ path: 'identifier', within: [], test: [] }],
 		[TSKindId.IfStatement]: [{ path: 'statement.if', within: [], test: [] }],
@@ -6607,11 +6703,11 @@ const table: PortableTable = {
 				test: [{ up: 0, via: [], plan: { op: 'is', types: [306], slots: { '196': 1 } } }]
 			}
 		],
-		[TSKindId.ImportType]: [{ path: 'type.import', within: [], test: [] }],
+		[TSKindId.ImportType]: [{ path: 'type.expression.call.import', within: [], test: [] }],
 		[TSKindId.ImportTypeAttributes]: [{ path: 'clause.import.attributes', within: [], test: [] }],
 		[TSKindId.IndexSignature]: [{ path: 'declaration.member.signature.index', within: [], test: [] }],
-		[TSKindId.IndexTypeQuery]: [{ path: 'type.operator.keyof', within: [], test: [] }],
-		[TSKindId.InferType]: [{ path: 'type.infer', within: [], test: [] }],
+		[TSKindId.IndexTypeQuery]: [{ path: 'type.expression.unary.keyof', within: [], test: [] }],
+		[TSKindId.InferType]: [{ path: 'type.declaration.type_parameter', within: [], test: [] }],
 		[TSKindId.InstantiationExpression]: [{ path: 'expression.instantiation', within: [], test: [] }],
 		[TSKindId.InterfaceDeclaration]: [
 			{
@@ -6655,7 +6751,7 @@ const table: PortableTable = {
 		],
 		[TSKindId.LiteralType]: [{ path: 'type.literal', within: [], test: [] }],
 		[TSKindId.LiteralTypeNegativeNumber]: [{ path: 'literal.number.negative', within: [], test: [] }],
-		[TSKindId.LookupType]: [{ path: 'type.indexed_access', within: [], test: [] }],
+		[TSKindId.LookupType]: [{ path: 'type.expression.subscript', within: [], test: [] }],
 		[TSKindId.MappedType]: [
 			{
 				path: 'type.mapped',
@@ -7045,7 +7141,7 @@ const table: PortableTable = {
 			{ path: 'type.primitive', within: [], test: [] }
 		],
 		[TSKindId.ObjectPattern]: [{ path: 'pattern.object', within: [], test: [] }],
-		[TSKindId.ObjectType]: [{ path: 'type.object', within: [], test: [] }],
+		[TSKindId.ObjectType]: [{ path: 'type.expression.collection.object', within: [], test: [] }],
 		[TSKindId.OptionalParameter]: [
 			{
 				path: 'declaration.parameter.private',
@@ -7079,7 +7175,7 @@ const table: PortableTable = {
 		[TSKindId.PairPattern]: [{ path: 'pattern.object.pair', within: [], test: [] }],
 		[TSKindId.ParenthesizedExpressionSequence]: [{ path: 'expression.parenthesized', within: [], test: [] }],
 		[TSKindId.ParenthesizedExpressionTyped]: [{ path: 'expression.parenthesized', within: [], test: [] }],
-		[TSKindId.ParenthesizedType]: [{ path: 'type.parenthesized', within: [], test: [] }],
+		[TSKindId.ParenthesizedType]: [{ path: 'type.expression.parenthesized', within: [], test: [] }],
 		[TSKindId.PrivateKeyword]: [
 			{ path: 'modifier.visibility.private', within: [], test: [] },
 			{ path: 'modifier.visibility', within: [], test: [] }
@@ -7190,7 +7286,7 @@ const table: PortableTable = {
 			{ path: 'modifier.visibility.public', within: [], test: [] },
 			{ path: 'modifier.visibility', within: [], test: [] }
 		],
-		[TSKindId.ReadonlyType]: [{ path: 'type.operator.readonly', within: [], test: [] }],
+		[TSKindId.ReadonlyType]: [{ path: 'type.expression.unary.readonly', within: [], test: [] }],
 		[TSKindId.ReceiverParameterDeclaration]: [
 			{ path: 'declaration.parameter.receiver', within: [], test: [] },
 			{
@@ -7314,12 +7410,12 @@ const table: PortableTable = {
 		[TSKindId.True]: [{ path: 'literal.boolean.true', within: [], test: [] }],
 		[TSKindId.TryStatement]: [{ path: 'statement.try', within: [], test: [] }],
 		[TSKindId.TupleParameter]: [{ path: 'element.tuple.member', within: [], test: [] }],
-		[TSKindId.TupleType]: [{ path: 'type.tuple', within: [], test: [] }],
+		[TSKindId.TupleType]: [{ path: 'type.expression.collection.tuple', within: [], test: [] }],
 		[TSKindId.TypeAliasDeclaration]: [{ path: 'declaration.type.type_alias', within: [], test: [] }],
 		[TSKindId.TypeAssertion]: [{ path: 'expression.cast.assertion.angle_bracket', within: [], test: [] }],
 		[TSKindId.TypeParameter]: [{ path: 'declaration.type_parameter', within: [], test: [] }],
 		[TSKindId.TypePredicate]: [{ path: 'type.predicate', within: [], test: [] }],
-		[TSKindId.TypeQuery]: [{ path: 'type.query', within: [], test: [] }],
+		[TSKindId.TypeQuery]: [{ path: 'type.expression.unary.typeof', within: [], test: [] }],
 		[TSKindId.TypeQueryInstantiationExpression]: [{ path: 'expression.instantiation', within: [], test: [] }],
 		[TSKindId.TypeQueryMemberExpression]: [
 			{
@@ -7372,7 +7468,7 @@ const table: PortableTable = {
 		[TSKindId.UnionTypeList]: [{ path: 'type.union', within: [], test: [] }],
 		[TSKindId.UnionTypePrefix]: [{ path: 'type.union', within: [], test: [] }],
 		[TSKindId.Unique]: [
-			{ path: 'type.operator.unique', within: [], test: [] },
+			{ path: 'type.expression.unary.unique', within: [], test: [] },
 			{ path: 'type.primitive', within: [], test: [] }
 		],
 		[TSKindId.UnknownKeyword]: [
@@ -8227,7 +8323,7 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 	334: { type: { abstract: { types: [], kinds: [337] } } },
 	335: { type: { abstract: { types: [], kinds: [337] } } },
 	337: { type: { abstract: { types: [], kinds: [337] } } },
-	341: { type: { abstract: { types: [], kinds: [337] } } },
+	341: { bounds: { abstract: { types: [], kinds: [337] } } },
 	342: {
 		checkType: { abstract: { types: [], kinds: [337] } },
 		extendsType: { abstract: { types: [], kinds: [337] } },
@@ -8879,7 +8975,7 @@ declare module '../types.js' {
 		readonly __slotModifiers__?: { readonly type: 'abstract' };
 	}
 	interface InferType {
-		readonly __slotModifiers__?: { readonly type: 'abstract' };
+		readonly __slotModifiers__?: { readonly bounds: 'abstract' };
 	}
 	interface ConditionalType {
 		readonly __slotModifiers__?: {

@@ -45,7 +45,7 @@ describe('exactSlotsOf', () => {
 	});
 
 	it('makes a kind with a modifier no arm builds a raw arm with reason modifiers, in the per-kind group', () => {
-		const arm = setAt('type.array', 'length').raw.find((candidate) => candidate.kind === 'char_literal_plain');
+		const arm = setAt('type.expression.collection.list.repeat', 'length').raw.find((candidate) => candidate.kind === 'char_literal_plain');
 		expect(arm?.reasons).toContain('modifiers');
 		expect(rawGroupOf(['modifiers'])).toBe('kind');
 	});

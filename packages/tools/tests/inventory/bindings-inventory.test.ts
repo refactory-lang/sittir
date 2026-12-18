@@ -178,7 +178,7 @@ describe('deriveVocabulary', () => {
 		expect(argument?.get('bounds')?.multiple).toBe(true);
 		expect(argument?.get('bounds')?.optional).toBe(true);
 		expect(argument?.get('argument')?.kinds.has('element.type_binding')).toBe(true);
-		expect(d.slots.get('type.generic.turbofish')?.get('typeArguments')?.kinds).toEqual(
+		expect(d.slots.get('type.expression.instantiation.turbofish')?.get('typeArguments')?.kinds).toEqual(
 			new Set(['element.type_argument'])
 		);
 	});

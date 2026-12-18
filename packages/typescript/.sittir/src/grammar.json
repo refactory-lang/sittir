@@ -12137,13 +12137,13 @@
         },
         {
           "type": "FIELD",
-          "name": "type",
+          "name": "bounds",
           "content": {
             "type": "SYMBOL",
             "name": "type"
           },
           "annotations": {
-            "fieldSource": "enriched"
+            "fieldSource": "override"
           }
         }
       ],

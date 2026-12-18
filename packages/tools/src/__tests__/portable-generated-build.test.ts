@@ -383,7 +383,7 @@ describe("a construction pattern, whose braces and parentheses are two kinds of 
 			const built = interpreted!() as { readonly $type: number };
 			expect(built.$type).toBe((engine.kinds as unknown as Readonly<Record<string, number>>).StructPattern);
 			expect(engine.render(built as never).toString()).toBe(text);
-			expect(generated!).toThrow('type.generic.turbofish.typeArguments: element.type_argument is not generated');
+			expect(generated!).toThrow('type.expression.instantiation.turbofish.typeArguments: element.type_argument is not generated');
 		});
 
 		it.each([
@@ -577,7 +577,7 @@ describe('a path the generated build leaves out names the cause it meets', () =>
 		['python', 'element.resource', 'a container at content with no builder of its own'],
 		['rust', 'declaration.function', 'a container at content with no builder of its own'],
 		['typescript', 'declaration.member.method.signature.public', 'a seat at name with modifier-built contents'],
-		['typescript', 'type.function', "parameters's step at formalParametersElementsReceiverGroup is seated, not a plain slot"],
+		['typescript', 'type.expression.function', "parameters's step at formalParametersElementsReceiverGroup is seated, not a plain slot"],
 		['typescript', 'statement.export', "exportClause's step at content is mounted, not a plain slot"]
 	] as const)('%s: %s', (grammar, path, cause) => {
 		expect(unfitCauseOf(grammar, path)).toBe(cause);

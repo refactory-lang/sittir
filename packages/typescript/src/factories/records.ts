@@ -13613,20 +13613,20 @@ function withTemplateLiteralType(node: object, setter: string, args: readonly un
 
 export function buildInferType<
 	NameSlot extends T.InferType.Config['name'],
-	TypeSlot extends T.InferType.Config['type']
->(config: RefusingConfig<T.InferType.Config, { name: NameSlot; type: TypeSlot }, T.InferType>): T.InferType.Bound;
+	BoundsSlot extends T.InferType.Config['bounds']
+>(config: RefusingConfig<T.InferType.Config, { name: NameSlot; bounds: BoundsSlot }, T.InferType>): T.InferType.Bound;
 export function buildInferType(config: T.InferType.Config): T.InferType.Bound {
 	currentHandle()?.admit?.(TSKindId.InferType, [config]);
 	const _name = config.name;
-	const _type = kindIdStorage<NonNullable<T.InferType['_type']>>(config.type);
+	const _bounds = kindIdStorage<NonNullable<T.InferType['_bounds']>>(config.bounds);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'infer_type', { name: _name, type: _type });
+	if (handle !== undefined) admitChildren(handle, 'infer_type', { name: _name, bounds: _bounds });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.InferType as const, { _name, _type });
+	handle?.verifyStored?.(TSKindId.InferType as const, { _name, _bounds });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.InferType as const);
 		storeCell(arena, record, 2, _name);
-		storeCell(arena, record, 3, _type);
+		storeCell(arena, record, 3, _bounds);
 		const node = arena.view(record);
 		return node as unknown as T.InferType.Bound;
 	});
@@ -13635,28 +13635,28 @@ export function buildInferType(config: T.InferType.Config): T.InferType.Bound {
 function buildInferType$patch(source: object, config: T.InferType.Config): T.InferType.Bound {
 	currentHandle()?.admit?.(TSKindId.InferType, [config]);
 	const _name = config.name;
-	const _type = kindIdStorage<NonNullable<T.InferType['_type']>>(config.type);
+	const _bounds = kindIdStorage<NonNullable<T.InferType['_bounds']>>(config.bounds);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'infer_type', { name: _name, type: _type });
+	if (handle !== undefined) admitChildren(handle, 'infer_type', { name: _name, bounds: _bounds });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.InferType as const, { _name, _type });
+	handle?.verifyStored?.(TSKindId.InferType as const, { _name, _bounds });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.InferType as const);
 		patchCell(arena, record, 2, carriedSlot(source, 'name', _name));
-		patchCell(arena, record, 3, carriedSlot(source, 'type', _type));
+		patchCell(arena, record, 3, carriedSlot(source, 'bounds', _bounds));
 		const node = arena.view(record);
 		return node as unknown as T.InferType.Bound;
 	});
 }
 function buildInferType$set(
 	source: object,
-	...[slot, input]: ['name', Partial<T.InferType.Config>] | ['type', Partial<T.InferType.Config>]
+	...[slot, input]: ['name', Partial<T.InferType.Config>] | ['bounds', Partial<T.InferType.Config>]
 ): T.InferType.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
 		switch (slot) {
 			case 'name':
-			case 'type':
+			case 'bounds':
 				return buildInferType$patch(source, { ...(inputs.config as T.InferType.Config), ...input });
 		}
 	}
@@ -13673,16 +13673,16 @@ function buildInferType$set(
 				_name
 			) as unknown as T.InferType.Bound;
 		}
-		case 'type': {
+		case 'bounds': {
 			const config = input;
-			const _type = kindIdStorage<NonNullable<T.InferType['_type']>>(config.type);
+			const _bounds = kindIdStorage<NonNullable<T.InferType['_bounds']>>(config.bounds);
 			return setSlot(
 				source,
 				TSKindId.InferType as const,
 				'infer_type',
 				1,
-				'type',
-				_type
+				'bounds',
+				_bounds
 			) as unknown as T.InferType.Bound;
 		}
 	}
@@ -13694,9 +13694,9 @@ function withInferType(node: object, setter: string, args: readonly unknown[]): 
 			return applySetter(args, (value: Admit<T.Identifier>) =>
 				rebuilt(node, handle, () => buildInferType$set(node, 'name', { name: value }))
 			);
-		case 'type':
-			return applySetter(args, (value?: Admit<NonNullable<T.InferType.Config>['type']>) =>
-				rebuilt(node, handle, () => buildInferType$set(node, 'type', { type: value }))
+		case 'bounds':
+			return applySetter(args, (value?: Admit<NonNullable<T.InferType.Config>['bounds']>) =>
+				rebuilt(node, handle, () => buildInferType$set(node, 'bounds', { bounds: value }))
 			);
 	}
 	throw new Error(`infer_type has no $with.${setter}`);
@@ -33278,7 +33278,7 @@ export const builtViews: BuiltViews = Object.freeze({
 		340: [[2, true, '_elements']],
 		341: [
 			[2, false, '_name'],
-			[3, false, '_type']
+			[3, false, '_bounds']
 		],
 		342: [
 			[2, false, '_check_type'],

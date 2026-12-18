@@ -264,10 +264,10 @@
       }
     },
     "array_type": {
-      "vocab": "type.array",
+      "vocab": "type.expression.collection.list",
       "read": [
         {
-          "vocab": "type.array",
+          "vocab": "type.expression.collection.list",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -3182,10 +3182,10 @@
       }
     },
     "generic_type": {
-      "vocab": "type.generic",
+      "vocab": "type.expression.instantiation",
       "read": [
         {
-          "vocab": "type.generic",
+          "vocab": "type.expression.instantiation",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -6635,20 +6635,20 @@
       },
       {
         "depth": 2,
-        "paths": 57,
-        "kinds": 54,
+        "paths": 56,
+        "kinds": 52,
         "refinements": 6
       },
       {
         "depth": 3,
-        "paths": 53,
-        "kinds": 64,
+        "paths": 55,
+        "kinds": 65,
         "refinements": 26
       },
       {
         "depth": 4,
-        "paths": 54,
-        "kinds": 17,
+        "paths": 55,
+        "kinds": 18,
         "refinements": 22
       },
       {

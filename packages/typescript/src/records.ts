@@ -245,7 +245,7 @@ export const records = {
 	},
 	TemplateTypeNode: { words: 3, type_: { word: 2 } },
 	TemplateLiteralTypeNode: { words: 3, elements: { word: 2, run: true } },
-	InferTypeNode: { words: 4, name: { word: 2 }, type_: { word: 3 } },
+	InferTypeNode: { words: 4, name: { word: 2 }, bounds: { word: 3 } },
 	ConditionalTypeNode: {
 		words: 6,
 		check_type: { word: 2 },

@@ -633,13 +633,29 @@ export interface PortableIds {
 		| TSKindId.QualifiedType
 		| TSKindId.SliceType
 		| TSKindId.StructType;
-	'type.array': TSKindId.ArrayType | TSKindId.ImplicitLengthArrayType | TSKindId.SliceType;
-	'type.function': TSKindId.FunctionType;
-	'type.generic': TSKindId.GenericType;
+	'type.expression':
+		| 268
+		| TSKindId.ArrayType
+		| TSKindId.FunctionType
+		| TSKindId.GenericType
+		| TSKindId.ImplicitLengthArrayType
+		| TSKindId.ParenthesizedType
+		| TSKindId.PointerType
+		| TSKindId.SliceType
+		| TSKindId.StructType;
+	'type.expression.collection':
+		| TSKindId.ArrayType
+		| TSKindId.ImplicitLengthArrayType
+		| TSKindId.SliceType
+		| TSKindId.StructType;
+	'type.expression.collection.list': TSKindId.ArrayType | TSKindId.ImplicitLengthArrayType | TSKindId.SliceType;
+	'type.expression.collection.list.repeat': TSKindId.ArrayType;
+	'type.expression.collection.object': TSKindId.StructType;
+	'type.expression.function': TSKindId.FunctionType;
+	'type.expression.instantiation': TSKindId.GenericType;
+	'type.expression.parenthesized': TSKindId.ParenthesizedType;
+	'type.expression.reference': 268 | TSKindId.PointerType;
 	'type.identifier': TSKindId.Identifier | TSKindId.QualifiedType;
-	'type.object': TSKindId.StructType;
-	'type.parenthesized': TSKindId.ParenthesizedType;
-	'type.pointer': 268 | TSKindId.PointerType;
 }
 
 export interface PortableTexts {
@@ -792,13 +808,16 @@ export interface PortableTexts {
 	'statement.return': never;
 	'statement.switch': never;
 	type: never;
-	'type.array': never;
-	'type.function': never;
-	'type.generic': never;
+	'type.expression': never;
+	'type.expression.collection': never;
+	'type.expression.collection.list': never;
+	'type.expression.collection.list.repeat': never;
+	'type.expression.collection.object': never;
+	'type.expression.function': never;
+	'type.expression.instantiation': never;
+	'type.expression.parenthesized': never;
+	'type.expression.reference': never;
 	'type.identifier': never;
-	'type.object': never;
-	'type.parenthesized': never;
-	'type.pointer': never;
 }
 
 export interface PortableKindsAt {
@@ -1159,21 +1178,33 @@ export interface PortableKindsAt {
 	'statement.switch': { readonly $path: 'statement.switch' };
 	type: {
 		readonly $path: 'type';
-		readonly array: PortableKindsAt['type.array'];
-		readonly function: PortableKindsAt['type.function'];
-		readonly generic: PortableKindsAt['type.generic'];
+		readonly expression: PortableKindsAt['type.expression'];
 		readonly identifier: PortableKindsAt['type.identifier'];
-		readonly object: PortableKindsAt['type.object'];
-		readonly parenthesized: PortableKindsAt['type.parenthesized'];
-		readonly pointer: PortableKindsAt['type.pointer'];
 	};
-	'type.array': { readonly $path: 'type.array' };
-	'type.function': { readonly $path: 'type.function' };
-	'type.generic': { readonly $path: 'type.generic' };
+	'type.expression': {
+		readonly $path: 'type.expression';
+		readonly collection: PortableKindsAt['type.expression.collection'];
+		readonly function: PortableKindsAt['type.expression.function'];
+		readonly instantiation: PortableKindsAt['type.expression.instantiation'];
+		readonly parenthesized: PortableKindsAt['type.expression.parenthesized'];
+		readonly reference: PortableKindsAt['type.expression.reference'];
+	};
+	'type.expression.collection': {
+		readonly $namespace: 'type.expression.collection';
+		readonly list: PortableKindsAt['type.expression.collection.list'];
+		readonly object: PortableKindsAt['type.expression.collection.object'];
+	};
+	'type.expression.collection.list': {
+		readonly $path: 'type.expression.collection.list';
+		readonly repeat: PortableKindsAt['type.expression.collection.list.repeat'];
+	};
+	'type.expression.collection.list.repeat': { readonly $path: 'type.expression.collection.list.repeat' };
+	'type.expression.collection.object': { readonly $path: 'type.expression.collection.object' };
+	'type.expression.function': { readonly $path: 'type.expression.function' };
+	'type.expression.instantiation': { readonly $path: 'type.expression.instantiation' };
+	'type.expression.parenthesized': { readonly $path: 'type.expression.parenthesized' };
+	'type.expression.reference': { readonly $path: 'type.expression.reference' };
 	'type.identifier': { readonly $namespace: 'type.identifier' };
-	'type.object': { readonly $path: 'type.object' };
-	'type.parenthesized': { readonly $path: 'type.parenthesized' };
-	'type.pointer': { readonly $path: 'type.pointer' };
 }
 
 export interface PortableIsAt {
@@ -2127,31 +2158,78 @@ export interface PortableIsAt {
 		PortableTexts['statement.switch']
 	> & {};
 	type: PortableGuard<PortableIds['type'], GoNode, TSKindId, PortableTexts['type']> & {
-		readonly array: PortableIsAt['type.array'];
-		readonly function: PortableIsAt['type.function'];
-		readonly generic: PortableIsAt['type.generic'];
+		readonly expression: PortableIsAt['type.expression'];
 		readonly identifier: PortableIsAt['type.identifier'];
-		readonly object: PortableIsAt['type.object'];
-		readonly parenthesized: PortableIsAt['type.parenthesized'];
-		readonly pointer: PortableIsAt['type.pointer'];
 	};
-	'type.array': PortableGuard<PortableIds['type.array'], GoNode, TSKindId, PortableTexts['type.array']> & {};
-	'type.function': PortableGuard<PortableIds['type.function'], GoNode, TSKindId, PortableTexts['type.function']> & {};
-	'type.generic': PortableGuard<PortableIds['type.generic'], GoNode, TSKindId, PortableTexts['type.generic']> & {};
+	'type.expression': PortableGuard<
+		PortableIds['type.expression'],
+		GoNode,
+		TSKindId,
+		PortableTexts['type.expression']
+	> & {
+		readonly collection: PortableIsAt['type.expression.collection'];
+		readonly function: PortableIsAt['type.expression.function'];
+		readonly instantiation: PortableIsAt['type.expression.instantiation'];
+		readonly parenthesized: PortableIsAt['type.expression.parenthesized'];
+		readonly reference: PortableIsAt['type.expression.reference'];
+	};
+	'type.expression.collection': PortableGuard<
+		PortableIds['type.expression.collection'],
+		GoNode,
+		TSKindId,
+		PortableTexts['type.expression.collection']
+	> & {
+		readonly list: PortableIsAt['type.expression.collection.list'];
+		readonly object: PortableIsAt['type.expression.collection.object'];
+	};
+	'type.expression.collection.list': PortableGuard<
+		PortableIds['type.expression.collection.list'],
+		GoNode,
+		TSKindId,
+		PortableTexts['type.expression.collection.list']
+	> & { readonly repeat: PortableIsAt['type.expression.collection.list.repeat'] };
+	'type.expression.collection.list.repeat': PortableGuard<
+		PortableIds['type.expression.collection.list.repeat'],
+		GoNode,
+		TSKindId,
+		PortableTexts['type.expression.collection.list.repeat']
+	> & {};
+	'type.expression.collection.object': PortableGuard<
+		PortableIds['type.expression.collection.object'],
+		GoNode,
+		TSKindId,
+		PortableTexts['type.expression.collection.object']
+	> & {};
+	'type.expression.function': PortableGuard<
+		PortableIds['type.expression.function'],
+		GoNode,
+		TSKindId,
+		PortableTexts['type.expression.function']
+	> & {};
+	'type.expression.instantiation': PortableGuard<
+		PortableIds['type.expression.instantiation'],
+		GoNode,
+		TSKindId,
+		PortableTexts['type.expression.instantiation']
+	> & {};
+	'type.expression.parenthesized': PortableGuard<
+		PortableIds['type.expression.parenthesized'],
+		GoNode,
+		TSKindId,
+		PortableTexts['type.expression.parenthesized']
+	> & {};
+	'type.expression.reference': PortableGuard<
+		PortableIds['type.expression.reference'],
+		GoNode,
+		TSKindId,
+		PortableTexts['type.expression.reference']
+	> & {};
 	'type.identifier': PortableGuard<
 		PortableIds['type.identifier'],
 		GoNode,
 		TSKindId,
 		PortableTexts['type.identifier']
 	> & {};
-	'type.object': PortableGuard<PortableIds['type.object'], GoNode, TSKindId, PortableTexts['type.object']> & {};
-	'type.parenthesized': PortableGuard<
-		PortableIds['type.parenthesized'],
-		GoNode,
-		TSKindId,
-		PortableTexts['type.parenthesized']
-	> & {};
-	'type.pointer': PortableGuard<PortableIds['type.pointer'], GoNode, TSKindId, PortableTexts['type.pointer']> & {};
 }
 
 export interface PortableKinds {
@@ -2902,17 +2980,39 @@ const table: PortableTable = {
 			exact: true,
 			targets: ['identifier']
 		},
-		'type.array': { ids: [TSKindId.ArrayType, TSKindId.ImplicitLengthArrayType, TSKindId.SliceType], exact: true },
-		'type.function': { ids: [TSKindId.FunctionType], exact: true },
-		'type.generic': { ids: [TSKindId.GenericType], exact: true },
-		'type.identifier': { ids: [TSKindId.Identifier, TSKindId.QualifiedType], exact: true, targets: ['identifier'] },
-		'type.object': { ids: [TSKindId.StructType], exact: true },
-		'type.parenthesized': { ids: [TSKindId.ParenthesizedType], exact: true },
-		'type.pointer': { ids: [268, TSKindId.PointerType], exact: true }
+		'type.expression': {
+			ids: [
+				268,
+				TSKindId.ArrayType,
+				TSKindId.FunctionType,
+				TSKindId.GenericType,
+				TSKindId.ImplicitLengthArrayType,
+				TSKindId.ParenthesizedType,
+				TSKindId.PointerType,
+				TSKindId.SliceType,
+				TSKindId.StructType
+			],
+			exact: true
+		},
+		'type.expression.collection': {
+			ids: [TSKindId.ArrayType, TSKindId.ImplicitLengthArrayType, TSKindId.SliceType, TSKindId.StructType],
+			exact: true
+		},
+		'type.expression.collection.list': {
+			ids: [TSKindId.ArrayType, TSKindId.ImplicitLengthArrayType, TSKindId.SliceType],
+			exact: true
+		},
+		'type.expression.collection.list.repeat': { ids: [TSKindId.ArrayType], exact: true },
+		'type.expression.collection.object': { ids: [TSKindId.StructType], exact: true },
+		'type.expression.function': { ids: [TSKindId.FunctionType], exact: true },
+		'type.expression.instantiation': { ids: [TSKindId.GenericType], exact: true },
+		'type.expression.parenthesized': { ids: [TSKindId.ParenthesizedType], exact: true },
+		'type.expression.reference': { ids: [268, TSKindId.PointerType], exact: true },
+		'type.identifier': { ids: [TSKindId.Identifier, TSKindId.QualifiedType], exact: true, targets: ['identifier'] }
 	},
 	entries: {
-		[268]: [{ path: 'type.pointer', within: [], test: [] }],
-		[TSKindId.ArrayType]: [{ path: 'type.array', within: [], test: [] }],
+		[268]: [{ path: 'type.expression.reference', within: [], test: [] }],
+		[TSKindId.ArrayType]: [{ path: 'type.expression.collection.list.repeat', within: [], test: [] }],
 		[TSKindId.AssignmentStatement]: [
 			{
 				path: 'expression.assignment.compound.add',
@@ -3199,8 +3299,8 @@ const table: PortableTable = {
 				test: [{ up: 0, via: [], plan: { op: 'not', of: { op: 'present', slots: { '144': 4 } } } }]
 			}
 		],
-		[TSKindId.FunctionType]: [{ path: 'type.function', within: [], test: [] }],
-		[TSKindId.GenericType]: [{ path: 'type.generic', within: [], test: [] }],
+		[TSKindId.FunctionType]: [{ path: 'type.expression.function', within: [], test: [] }],
+		[TSKindId.GenericType]: [{ path: 'type.expression.instantiation', within: [], test: [] }],
 		[TSKindId.Identifier]: [{ path: 'identifier', within: [], test: [] }],
 		[TSKindId.IfStatement]: [{ path: 'statement.if', within: [], test: [] }],
 		[TSKindId.ImaginaryLiteralArm1]: [{ path: 'literal.number.integer.imaginary', within: [], test: [] }],
@@ -3214,7 +3314,7 @@ const table: PortableTable = {
 		[TSKindId.ImaginaryLiteralArm9Arm1]: [{ path: 'literal.number.integer.imaginary', within: [], test: [] }],
 		[TSKindId.ImaginaryLiteralArm9Arm2]: [{ path: 'literal.number.integer.imaginary', within: [], test: [] }],
 		[TSKindId.ImaginaryLiteralArm9Arm3]: [{ path: 'literal.number.integer.imaginary', within: [], test: [] }],
-		[TSKindId.ImplicitLengthArrayType]: [{ path: 'type.array', within: [], test: [] }],
+		[TSKindId.ImplicitLengthArrayType]: [{ path: 'type.expression.collection.list', within: [], test: [] }],
 		[TSKindId.ImportDeclaration]: [{ path: 'statement.import', within: [], test: [] }],
 		[TSKindId.ImportSpec]: [
 			{
@@ -3266,8 +3366,8 @@ const table: PortableTable = {
 		[TSKindId.Nil]: [{ path: 'literal.null', within: [], test: [] }],
 		[TSKindId.ParameterDeclaration]: [{ path: 'declaration.parameter', within: [], test: [] }],
 		[TSKindId.ParenthesizedExpression]: [{ path: 'expression.parenthesized', within: [], test: [] }],
-		[TSKindId.ParenthesizedType]: [{ path: 'type.parenthesized', within: [], test: [] }],
-		[TSKindId.PointerType]: [{ path: 'type.pointer', within: [], test: [] }],
+		[TSKindId.ParenthesizedType]: [{ path: 'type.expression.parenthesized', within: [], test: [] }],
+		[TSKindId.PointerType]: [{ path: 'type.expression.reference', within: [], test: [] }],
 		[TSKindId.QualifiedType]: [{ path: 'identifier.qualified', within: [], test: [] }],
 		[TSKindId.RawStringLiteral]: [
 			{ path: 'literal.string.raw', within: [], test: [] },
@@ -3284,9 +3384,9 @@ const table: PortableTable = {
 		[TSKindId.SelectorExpression]: [{ path: 'expression.member', within: [], test: [] }],
 		[TSKindId.ShortVarDeclaration]: [{ path: 'declaration.variable', within: [], test: [] }],
 		[TSKindId.SliceExpression]: [{ path: 'expression.slice', within: [], test: [] }],
-		[TSKindId.SliceType]: [{ path: 'type.array', within: [], test: [] }],
+		[TSKindId.SliceType]: [{ path: 'type.expression.collection.list', within: [], test: [] }],
 		[TSKindId.SourceFile]: [{ path: 'file', within: [], test: [] }],
-		[TSKindId.StructType]: [{ path: 'type.object', within: [], test: [] }],
+		[TSKindId.StructType]: [{ path: 'type.expression.collection.object', within: [], test: [] }],
 		[TSKindId.True]: [{ path: 'literal.boolean.true', within: [], test: [] }],
 		[TSKindId.TypeAlias]: [
 			{

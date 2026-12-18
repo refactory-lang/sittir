@@ -7011,13 +7011,13 @@ export interface TemplateLiteralType {
 export interface InferType {
 	readonly $type: TSKindId.InferType;
 	readonly _name: Identifier;
-	readonly _type?: Type;
+	readonly _bounds?: Type;
 	readonly __slotNames__?: {
 		readonly _name: 'name';
-		readonly _type: 'type';
+		readonly _bounds: 'bounds';
 	};
 	readonly __inputHints__?: {
-		readonly type?:
+		readonly bounds?:
 			| KindEnum<
 					| 'any'
 					| 'number'
@@ -7048,14 +7048,14 @@ export interface InferType {
 	};
 	readonly __refusedWords__?: {
 		readonly name: _W0;
-		readonly type: _W0;
+		readonly bounds: _W0;
 	};
 	readonly __slotHints__?: {
 		readonly name: SlotHint<T.Identifier>;
-		readonly type: SlotHint<NonNullable<T.InferType.Config>['type'], true>;
+		readonly bounds: SlotHint<NonNullable<T.InferType.Config>['bounds'], true>;
 	};
 	readonly name: () => Identifier;
-	readonly type: () => Type | undefined;
+	readonly bounds: () => Type | undefined;
 }
 
 export interface ConditionalType {

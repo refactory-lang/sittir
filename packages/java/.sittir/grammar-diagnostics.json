@@ -1888,7 +1888,7 @@
     "code": "vocabulary-disagreement",
     "severity": "warning",
     "canProceed": true,
-    "message": "type.array.dimensions: routed, but its interface does not declare it"
+    "message": "type.expression.collection.list.dimensions: routed, but its interface does not declare it"
   },
   {
     "scope": "grammar",
@@ -3143,6 +3143,6 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "type.array: dimensions has no exact set"
+    "message": "type.expression.collection.list: dimensions has no exact set"
   }
 ]

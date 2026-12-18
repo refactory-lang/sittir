@@ -11,7 +11,7 @@ export const byText: Element = { $path: 'literal.number', $value: '1' };
 
 declare const callRead: V.Read<TypeScriptMap, 'expression.call'>;
 // @ts-expect-error an import type's source reads only as a string literal
-export const callImportSource: V.BuildInput<TypeScriptMap, 'type.import'>['source'] = callRead;
+export const callImportSource: V.BuildInput<TypeScriptMap, 'type.expression.call.import'>['source'] = callRead;
 
 type Getter = V.BuildInput<TypeScriptMap, 'declaration.member.accessor.getter'>;
 type Expect<X extends true> = X;

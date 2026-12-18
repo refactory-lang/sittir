@@ -100265,8 +100265,8 @@ export const build: PortableBuildTable = {
 				}
 			]
 		},
-		'type.array': {
-			root: false,
+		'type.expression.collection.list': {
+			root: true,
 			arms: [
 				{
 					kind: 162,
@@ -103350,42 +103350,9 @@ export const build: PortableBuildTable = {
 					modifiers: {},
 					when: [
 						{
-							absent: ['length'],
+							absent: [],
 							required: ['element']
 						}
-					],
-					holders: [
-						[144, 'returnType'],
-						[145, 'returnType'],
-						[149, 'type'],
-						[150, 'type'],
-						[151, 'type'],
-						[153, 'type'],
-						[155, 'type'],
-						[159, 'type'],
-						[160, 'element'],
-						[161, 'element'],
-						[162, 'element'],
-						[164, 'type'],
-						[166, 'type'],
-						[168, 'returnType'],
-						[169, 'types'],
-						[170, 'key'],
-						[170, 'value'],
-						[172, 'result'],
-						[203, 'types'],
-						[215, 'type'],
-						[216, 'type'],
-						[217, 'type'],
-						[222, 'returnType'],
-						[248, 'items'],
-						[253, 'type'],
-						[254, 'type'],
-						[263, 'type'],
-						[264, 'value'],
-						[265, 'value'],
-						[266, 'value'],
-						[293, 'types']
 					]
 				},
 				{
@@ -106470,12 +106437,17 @@ export const build: PortableBuildTable = {
 					modifiers: {},
 					when: [
 						{
-							absent: ['length'],
+							absent: [],
 							required: ['element']
 						}
 					],
 					holders: [[218, 'type']]
-				},
+				}
+			]
+		},
+		'type.expression.collection.list.repeat': {
+			root: true,
+			arms: [
 				{
 					kind: 160,
 					builder: 'arrayType',
@@ -109597,7 +109569,48 @@ export const build: PortableBuildTable = {
 				}
 			]
 		},
-		'type.function': {
+		'type.expression.collection.object': {
+			root: true,
+			arms: [
+				{
+					kind: 163,
+					builder: 'structType',
+					slots: [
+						{
+							name: 'fieldDeclarationList',
+							steps: [
+								{
+									key: 'fieldDeclarationList',
+									stored: '_field_declaration_list'
+								}
+							],
+							multiple: false,
+							seats: [
+								{
+									at: [163, 'fieldDeclarationList'],
+									kinds: []
+								},
+								{
+									at: [165, 'fieldDeclarationListGroup'],
+									kinds: [257],
+									within: [
+										{
+											builder: 'fieldDeclarationList',
+											key: 'fieldDeclarationListGroup',
+											optional: true
+										}
+									]
+								}
+							]
+						}
+					],
+					presets: [],
+					modifiers: {},
+					when: []
+				}
+			]
+		},
+		'type.expression.function': {
 			root: true,
 			arms: [
 				{
@@ -112738,7 +112751,7 @@ export const build: PortableBuildTable = {
 				}
 			]
 		},
-		'type.generic': {
+		'type.expression.instantiation': {
 			root: true,
 			arms: [
 				{
@@ -117436,48 +117449,7 @@ export const build: PortableBuildTable = {
 				}
 			]
 		},
-		'type.object': {
-			root: true,
-			arms: [
-				{
-					kind: 163,
-					builder: 'structType',
-					slots: [
-						{
-							name: 'fieldDeclarationList',
-							steps: [
-								{
-									key: 'fieldDeclarationList',
-									stored: '_field_declaration_list'
-								}
-							],
-							multiple: false,
-							seats: [
-								{
-									at: [163, 'fieldDeclarationList'],
-									kinds: []
-								},
-								{
-									at: [165, 'fieldDeclarationListGroup'],
-									kinds: [257],
-									within: [
-										{
-											builder: 'fieldDeclarationList',
-											key: 'fieldDeclarationListGroup',
-											optional: true
-										}
-									]
-								}
-							]
-						}
-					],
-					presets: [],
-					modifiers: {},
-					when: []
-				}
-			]
-		},
-		'type.parenthesized': {
+		'type.expression.parenthesized': {
 			root: true,
 			arms: [
 				{
@@ -120569,7 +120541,7 @@ export const build: PortableBuildTable = {
 				}
 			]
 		},
-		'type.pointer': {
+		'type.expression.reference': {
 			root: false,
 			arms: [
 				{
@@ -123738,7 +123710,7 @@ export const build: PortableBuildTable = {
 					]
 				}
 			],
-			modifiers: ['writable']
+			modifiers: ['exclusive']
 		}
 	},
 	features: [

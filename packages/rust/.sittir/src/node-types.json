@@ -572,6 +572,20 @@
     ]
   },
   {
+    "type": "array_type",
+    "named": true,
+    "subtypes": [
+      {
+        "type": "array_type_list",
+        "named": true
+      },
+      {
+        "type": "array_type_semi",
+        "named": true
+      }
+    ]
+  },
+  {
     "type": "char_literal",
     "named": true,
     "subtypes": [
@@ -1111,7 +1125,23 @@
     }
   },
   {
-    "type": "array_type",
+    "type": "array_type_list",
+    "named": true,
+    "fields": {
+      "element": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "_type",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "array_type_semi",
     "named": true,
     "fields": {
       "element": {
@@ -1126,7 +1156,7 @@
       },
       "length": {
         "multiple": false,
-        "required": false,
+        "required": true,
         "types": [
           {
             "type": "_expression",

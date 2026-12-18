@@ -439,7 +439,7 @@ describe('the sub-grammar boundaries', () => {
 		'expression.ts': expression(),
 		'identifier.ts': root('Identifier', [kindOf('Qualified', 'identifier.qualified', 'Identifier')]),
 		'pattern.ts': pattern(),
-		'type.ts': root('Type', [kindOf('Array', 'type.array', 'Type')])
+		'type.ts': root('Type', [kindOf('Array', 'type.expression.collection.list', 'Type')])
 	};
 	const crossings = async (files: Readonly<Record<string, string>>): Promise<readonly string[]> => plan(await readVocabularySource(vocabulary({ ...ROOTS, ...files }))).crossings;
 

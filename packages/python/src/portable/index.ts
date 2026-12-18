@@ -808,9 +808,10 @@ export interface PortableIds {
 		| TSKindId.SplatType
 		| TSKindId.UnionType;
 	'type.constrained': TSKindId.ConstrainedType;
-	'type.generic': TSKindId.GenericType;
+	'type.expression': TSKindId.GenericType;
+	'type.expression.instantiation': TSKindId.GenericType;
+	'type.expression.instantiation.nullable': TSKindId.GenericType;
 	'type.identifier': TSKindId.DottedName | TSKindId.Identifier | TSKindId.MemberType;
-	'type.nullable': TSKindId.GenericType;
 	'type.rest': TSKindId.SplatType;
 	'type.union': TSKindId.UnionType;
 }
@@ -1050,9 +1051,10 @@ export interface PortableTexts {
 	'statement.try': never;
 	type: never;
 	'type.constrained': never;
-	'type.generic': never;
+	'type.expression': never;
+	'type.expression.instantiation': never;
+	'type.expression.instantiation.nullable': never;
 	'type.identifier': never;
-	'type.nullable': never;
 	'type.rest': never;
 	'type.union': never;
 }
@@ -1625,16 +1627,22 @@ export interface PortableKindsAt {
 	type: {
 		readonly $path: 'type';
 		readonly constrained: PortableKindsAt['type.constrained'];
-		readonly generic: PortableKindsAt['type.generic'];
+		readonly expression: PortableKindsAt['type.expression'];
 		readonly identifier: PortableKindsAt['type.identifier'];
-		readonly nullable: PortableKindsAt['type.nullable'];
 		readonly rest: PortableKindsAt['type.rest'];
 		readonly union: PortableKindsAt['type.union'];
 	};
 	'type.constrained': { readonly $path: 'type.constrained' };
-	'type.generic': { readonly $path: 'type.generic' };
+	'type.expression': {
+		readonly $path: 'type.expression';
+		readonly instantiation: PortableKindsAt['type.expression.instantiation'];
+	};
+	'type.expression.instantiation': {
+		readonly $path: 'type.expression.instantiation';
+		readonly nullable: PortableKindsAt['type.expression.instantiation.nullable'];
+	};
+	'type.expression.instantiation.nullable': { readonly $path: 'type.expression.instantiation.nullable' };
 	'type.identifier': { readonly $namespace: 'type.identifier' };
-	'type.nullable': { readonly $path: 'type.nullable' };
 	'type.rest': { readonly $path: 'type.rest' };
 	'type.union': { readonly $path: 'type.union' };
 }
@@ -3164,9 +3172,8 @@ export interface PortableIsAt {
 	> & {};
 	type: PortableGuard<PortableIds['type'], PythonNode, TSKindId, PortableTexts['type']> & {
 		readonly constrained: PortableIsAt['type.constrained'];
-		readonly generic: PortableIsAt['type.generic'];
+		readonly expression: PortableIsAt['type.expression'];
 		readonly identifier: PortableIsAt['type.identifier'];
-		readonly nullable: PortableIsAt['type.nullable'];
 		readonly rest: PortableIsAt['type.rest'];
 		readonly union: PortableIsAt['type.union'];
 	};
@@ -3176,18 +3183,29 @@ export interface PortableIsAt {
 		TSKindId,
 		PortableTexts['type.constrained']
 	> & {};
-	'type.generic': PortableGuard<PortableIds['type.generic'], PythonNode, TSKindId, PortableTexts['type.generic']> & {};
+	'type.expression': PortableGuard<
+		PortableIds['type.expression'],
+		PythonNode,
+		TSKindId,
+		PortableTexts['type.expression']
+	> & { readonly instantiation: PortableIsAt['type.expression.instantiation'] };
+	'type.expression.instantiation': PortableGuard<
+		PortableIds['type.expression.instantiation'],
+		PythonNode,
+		TSKindId,
+		PortableTexts['type.expression.instantiation']
+	> & { readonly nullable: PortableIsAt['type.expression.instantiation.nullable'] };
+	'type.expression.instantiation.nullable': PortableGuard<
+		PortableIds['type.expression.instantiation.nullable'],
+		PythonNode,
+		TSKindId,
+		PortableTexts['type.expression.instantiation.nullable']
+	> & {};
 	'type.identifier': PortableGuard<
 		PortableIds['type.identifier'],
 		PythonNode,
 		TSKindId,
 		PortableTexts['type.identifier']
-	> & {};
-	'type.nullable': PortableGuard<
-		PortableIds['type.nullable'],
-		PythonNode,
-		TSKindId,
-		PortableTexts['type.nullable']
 	> & {};
 	'type.rest': PortableGuard<PortableIds['type.rest'], PythonNode, TSKindId, PortableTexts['type.rest']> & {};
 	'type.union': PortableGuard<PortableIds['type.union'], PythonNode, TSKindId, PortableTexts['type.union']> & {};
@@ -4181,13 +4199,14 @@ const table: PortableTable = {
 			targets: ['identifier']
 		},
 		'type.constrained': { ids: [TSKindId.ConstrainedType], exact: true },
-		'type.generic': { ids: [TSKindId.GenericType], exact: false },
+		'type.expression': { ids: [TSKindId.GenericType], exact: true },
+		'type.expression.instantiation': { ids: [TSKindId.GenericType], exact: true },
+		'type.expression.instantiation.nullable': { ids: [TSKindId.GenericType], exact: false },
 		'type.identifier': {
 			ids: [TSKindId.DottedName, TSKindId.Identifier, TSKindId.MemberType],
 			exact: true,
 			targets: ['identifier']
 		},
-		'type.nullable': { ids: [TSKindId.GenericType], exact: false },
 		'type.rest': { ids: [TSKindId.SplatType], exact: true },
 		'type.union': { ids: [TSKindId.UnionType], exact: true }
 	},
@@ -4632,7 +4651,7 @@ const table: PortableTable = {
 		[TSKindId.GeneratorExpression]: [{ path: 'expression.comprehension.generator', within: [], test: [] }],
 		[TSKindId.GenericType]: [
 			{
-				path: 'type.nullable',
+				path: 'type.expression.instantiation.nullable',
 				within: [],
 				test: [
 					{ up: 0, via: [], plan: { op: 'eq', text: 'Optional', slots: { '232': 0 } } },
@@ -4643,7 +4662,7 @@ const table: PortableTable = {
 					}
 				]
 			},
-			{ path: 'type.generic', within: [], test: [] }
+			{ path: 'type.expression.instantiation', within: [], test: [] }
 		],
 		[TSKindId.GlobalStatement]: [{ path: 'statement.global', within: [], test: [] }],
 		[TSKindId.Identifier]: [{ path: 'identifier', within: [], test: [] }],

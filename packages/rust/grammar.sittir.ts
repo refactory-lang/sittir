@@ -189,6 +189,11 @@ const PARENTHESIZED_TYPE_MEANING =
 
 const PARENTHESIZED_TYPE_GAP = [{ text: 'type A = (B);\n', form: ['(', { symbol: '_type' }, ')'], kind: 'tuple_type', meaning: PARENTHESIZED_TYPE_MEANING }] as const;
 
+const ARRAY_TYPE_MEANING =
+	"rustc reads `[T]` as a slice type (TyKind::Slice) and `[T; N]` as an array type (TyKind::Array), as syn does (Type::Slice, Type::Array); upstream's array_type takes both, its length optional";
+
+const ARRAY_TYPE_GAP = [{ text: 'type A = [u8];\n', form: ['[', { symbol: '_type' }, ']'], kind: 'array_type', meaning: ARRAY_TYPE_MEANING }] as const;
+
 const PARENTHESIZED_BOUND_PRODUCTION =
 	'Rust reference TraitBound: `?`? ForLifetimes? TypePath, or the same in parentheses, so a parenthesized bound holds one trait path; rustc refuses `dyn (&B)` ("expected a trait, found type"), `dyn (\'a)` ("lifetime bounds may not be parenthesized") and a tuple before `+` (E0178 "expected a path on the left-hand side of `+`")';
 
@@ -964,6 +969,16 @@ export default grammar(enrich(base), wire({
 		),
 		parenthesized_type: vocabulary(($) => seq('(', field('type', $._type), ')')),
 		_tuple_type_elements: vocabulary(($) => tupleElements(field('item', $._type))),
+		array_type: reauthored('semantic-gap', ARRAY_TYPE_GAP, ($) =>
+			seq(
+				'[',
+				choice(
+					variant('semi', seq(field('element', $._type), ';', field('length', $._expression))),
+					variant('list', field('element', $._type), { default: true })
+				),
+				']'
+			)
+		),
 		tuple_type: reauthored('semantic-gap', PARENTHESIZED_TYPE_GAP, ($) => seq('(', field('elements', alias($._tuple_type_elements, $.tuple_type_elements)), ')')),
 		abstract_type: reauthored('semantic-gap', TRAIT_OBJECT_BOUNDS_GAP.abstract, ($) =>
 			seq('impl', field('elements', alias($._abstract_type_elements, $.abstract_type_elements)))

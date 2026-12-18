@@ -15,9 +15,9 @@ describe('feature guard', () => {
 	});
 
 	it('gives one row to a slot claimed from a feature the grammar does not compose', () => {
-		const rows = guardRows(p, python, { paths: new Set(), slots: new Set(['type.reference.lifetime']) });
+		const rows = guardRows(p, python, { paths: new Set(), slots: new Set(['type.expression.reference.lifetime']) });
 		expect(rows.filter((row) => row.side === 'claimed-not-composed')).toEqual([
-			{ feature: 'Lifetimes', path: 'type.reference', slot: 'lifetime', side: 'claimed-not-composed' }
+			{ feature: 'Lifetimes', path: 'type.expression.reference', slot: 'lifetime', side: 'claimed-not-composed' }
 		]);
 	});
 

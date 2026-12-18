@@ -29,7 +29,7 @@ const rows: ReadonlyArray<readonly [row: string, source: string, path: string, r
 	['D1', inMethod('o.m(x);'), 'expression.call.member', { callee: { $path: 'expression.member', object: 'o', property: 'm' } }, ['function']],
 	['D6', inMethod('return Foo::bar;'), 'expression.member_reference', { object: 'Foo', method: 'bar' }, ['name']],
 	['D6', inMethod('return ArrayList::new;'), 'expression.member_reference', { object: 'ArrayList', method: 'new' }, ['name']],
-	['D7', inMethod('java.util.List<String> x = null;'), 'type.generic', { type: { $path: 'identifier.qualified' } }, ['name']]
+	['D7', inMethod('java.util.List<String> x = null;'), 'type.expression.instantiation', { type: { $path: 'identifier.qualified' } }, ['name']]
 ];
 
 describe.each(Object.entries(engines))('java reads take the compiler names, and build back, in %s storage', (_, engine) => {

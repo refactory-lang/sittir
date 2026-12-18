@@ -32,7 +32,7 @@ describe('portablePathHasFacts', () => {
 		['map', 'pattern.map', 'pattern.rest.map'],
 		['match', 'clause.match', 'clause.case.match'],
 		['member', 'expression.member', 'expression.call.member'],
-		['object', 'type.object', 'type.primitive.object'],
+		['object', 'type.expression.collection.object', 'type.primitive.object'],
 		['rest', 'pattern.rest', 'pattern.struct.rest'],
 		['signature', 'declaration.member.signature', 'declaration.member.method.signature'],
 		['struct', 'declaration.type.struct', 'declaration.member.enum_member.struct']

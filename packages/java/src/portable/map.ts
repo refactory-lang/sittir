@@ -328,8 +328,8 @@ export interface JavaMap extends V.GrammarMap {
 			readonly type:
 				| V.Read<JavaMap, 'identifier'>
 				| V.Read<JavaMap, 'identifier.qualified'>
-				| V.Read<JavaMap, 'type.array'>
-				| V.Read<JavaMap, 'type.generic'>
+				| V.Read<JavaMap, 'type.expression.collection.list'>
+				| V.Read<JavaMap, 'type.expression.instantiation'>
 				| V.Text<JavaMap, 'type.primitive.boolean'>
 				| V.Text<JavaMap, 'type.primitive.character'>
 				| V.Text<JavaMap, 'type.primitive.floating.float32'>
@@ -353,8 +353,8 @@ export interface JavaMap extends V.GrammarMap {
 			readonly type:
 				| V.Read<JavaMap, 'identifier'>
 				| V.Read<JavaMap, 'identifier.qualified'>
-				| V.Read<JavaMap, 'type.array'>
-				| V.Read<JavaMap, 'type.generic'>
+				| V.Read<JavaMap, 'type.expression.collection.list'>
+				| V.Read<JavaMap, 'type.expression.instantiation'>
 				| V.Text<JavaMap, 'type.primitive.boolean'>
 				| V.Text<JavaMap, 'type.primitive.character'>
 				| V.Text<JavaMap, 'type.primitive.floating.float32'>
@@ -378,8 +378,8 @@ export interface JavaMap extends V.GrammarMap {
 			readonly type:
 				| V.Read<JavaMap, 'identifier'>
 				| V.Read<JavaMap, 'identifier.qualified'>
-				| V.Read<JavaMap, 'type.array'>
-				| V.Read<JavaMap, 'type.generic'>
+				| V.Read<JavaMap, 'type.expression.collection.list'>
+				| V.Read<JavaMap, 'type.expression.instantiation'>
 				| V.Text<JavaMap, 'type.primitive.boolean'>
 				| V.Text<JavaMap, 'type.primitive.character'>
 				| V.Text<JavaMap, 'type.primitive.floating.float32'>
@@ -520,8 +520,8 @@ export interface JavaMap extends V.GrammarMap {
 			readonly type:
 				| V.Read<JavaMap, 'identifier'>
 				| V.Read<JavaMap, 'identifier.qualified'>
-				| V.Read<JavaMap, 'type.array'>
-				| V.Read<JavaMap, 'type.generic'>
+				| V.Read<JavaMap, 'type.expression.collection.list'>
+				| V.Read<JavaMap, 'type.expression.instantiation'>
 				| V.Text<JavaMap, 'type.primitive.boolean'>
 				| V.Text<JavaMap, 'type.primitive.character'>
 				| V.Text<JavaMap, 'type.primitive.floating.float32'>
@@ -545,8 +545,8 @@ export interface JavaMap extends V.GrammarMap {
 			readonly type:
 				| V.Read<JavaMap, 'identifier'>
 				| V.Read<JavaMap, 'identifier.qualified'>
-				| V.Read<JavaMap, 'type.array'>
-				| V.Read<JavaMap, 'type.generic'>
+				| V.Read<JavaMap, 'type.expression.collection.list'>
+				| V.Read<JavaMap, 'type.expression.instantiation'>
 				| V.Text<JavaMap, 'type.primitive.boolean'>
 				| V.Text<JavaMap, 'type.primitive.character'>
 				| V.Text<JavaMap, 'type.primitive.floating.float32'>
@@ -570,8 +570,8 @@ export interface JavaMap extends V.GrammarMap {
 			readonly type:
 				| V.Read<JavaMap, 'identifier'>
 				| V.Read<JavaMap, 'identifier.qualified'>
-				| V.Read<JavaMap, 'type.array'>
-				| V.Read<JavaMap, 'type.generic'>
+				| V.Read<JavaMap, 'type.expression.collection.list'>
+				| V.Read<JavaMap, 'type.expression.instantiation'>
 				| V.Text<JavaMap, 'type.primitive.boolean'>
 				| V.Text<JavaMap, 'type.primitive.character'>
 				| V.Text<JavaMap, 'type.primitive.floating.float32'>
@@ -595,8 +595,8 @@ export interface JavaMap extends V.GrammarMap {
 			readonly type:
 				| V.Read<JavaMap, 'identifier'>
 				| V.Read<JavaMap, 'identifier.qualified'>
-				| V.Read<JavaMap, 'type.array'>
-				| V.Read<JavaMap, 'type.generic'>
+				| V.Read<JavaMap, 'type.expression.collection.list'>
+				| V.Read<JavaMap, 'type.expression.instantiation'>
 				| V.Text<JavaMap, 'type.primitive.boolean'>
 				| V.Text<JavaMap, 'type.primitive.character'>
 				| V.Text<JavaMap, 'type.primitive.floating.float32'>
@@ -623,8 +623,8 @@ export interface JavaMap extends V.GrammarMap {
 			readonly returnType:
 				| V.Read<JavaMap, 'identifier'>
 				| V.Read<JavaMap, 'identifier.qualified'>
-				| V.Read<JavaMap, 'type.array'>
-				| V.Read<JavaMap, 'type.generic'>
+				| V.Read<JavaMap, 'type.expression.collection.list'>
+				| V.Read<JavaMap, 'type.expression.instantiation'>
 				| V.Text<JavaMap, 'type.primitive.boolean'>
 				| V.Text<JavaMap, 'type.primitive.character'>
 				| V.Text<JavaMap, 'type.primitive.floating.float32'>
@@ -654,8 +654,8 @@ export interface JavaMap extends V.GrammarMap {
 			readonly returnType:
 				| V.Read<JavaMap, 'identifier'>
 				| V.Read<JavaMap, 'identifier.qualified'>
-				| V.Read<JavaMap, 'type.array'>
-				| V.Read<JavaMap, 'type.generic'>
+				| V.Read<JavaMap, 'type.expression.collection.list'>
+				| V.Read<JavaMap, 'type.expression.instantiation'>
 				| V.Text<JavaMap, 'type.primitive.boolean'>
 				| V.Text<JavaMap, 'type.primitive.character'>
 				| V.Text<JavaMap, 'type.primitive.floating.float32'>
@@ -685,8 +685,8 @@ export interface JavaMap extends V.GrammarMap {
 			readonly returnType:
 				| V.Read<JavaMap, 'identifier'>
 				| V.Read<JavaMap, 'identifier.qualified'>
-				| V.Read<JavaMap, 'type.array'>
-				| V.Read<JavaMap, 'type.generic'>
+				| V.Read<JavaMap, 'type.expression.collection.list'>
+				| V.Read<JavaMap, 'type.expression.instantiation'>
 				| V.Text<JavaMap, 'type.primitive.boolean'>
 				| V.Text<JavaMap, 'type.primitive.character'>
 				| V.Text<JavaMap, 'type.primitive.floating.float32'>
@@ -716,8 +716,8 @@ export interface JavaMap extends V.GrammarMap {
 			readonly returnType:
 				| V.Read<JavaMap, 'identifier'>
 				| V.Read<JavaMap, 'identifier.qualified'>
-				| V.Read<JavaMap, 'type.array'>
-				| V.Read<JavaMap, 'type.generic'>
+				| V.Read<JavaMap, 'type.expression.collection.list'>
+				| V.Read<JavaMap, 'type.expression.instantiation'>
 				| V.Text<JavaMap, 'type.primitive.boolean'>
 				| V.Text<JavaMap, 'type.primitive.character'>
 				| V.Text<JavaMap, 'type.primitive.floating.float32'>
@@ -747,8 +747,8 @@ export interface JavaMap extends V.GrammarMap {
 			readonly returnType:
 				| V.Read<JavaMap, 'identifier'>
 				| V.Read<JavaMap, 'identifier.qualified'>
-				| V.Read<JavaMap, 'type.array'>
-				| V.Read<JavaMap, 'type.generic'>
+				| V.Read<JavaMap, 'type.expression.collection.list'>
+				| V.Read<JavaMap, 'type.expression.instantiation'>
 				| V.Text<JavaMap, 'type.primitive.boolean'>
 				| V.Text<JavaMap, 'type.primitive.character'>
 				| V.Text<JavaMap, 'type.primitive.floating.float32'>
@@ -778,8 +778,8 @@ export interface JavaMap extends V.GrammarMap {
 			readonly returnType:
 				| V.Read<JavaMap, 'identifier'>
 				| V.Read<JavaMap, 'identifier.qualified'>
-				| V.Read<JavaMap, 'type.array'>
-				| V.Read<JavaMap, 'type.generic'>
+				| V.Read<JavaMap, 'type.expression.collection.list'>
+				| V.Read<JavaMap, 'type.expression.instantiation'>
 				| V.Text<JavaMap, 'type.primitive.boolean'>
 				| V.Text<JavaMap, 'type.primitive.character'>
 				| V.Text<JavaMap, 'type.primitive.floating.float32'>
@@ -809,8 +809,8 @@ export interface JavaMap extends V.GrammarMap {
 			readonly returnType:
 				| V.Read<JavaMap, 'identifier'>
 				| V.Read<JavaMap, 'identifier.qualified'>
-				| V.Read<JavaMap, 'type.array'>
-				| V.Read<JavaMap, 'type.generic'>
+				| V.Read<JavaMap, 'type.expression.collection.list'>
+				| V.Read<JavaMap, 'type.expression.instantiation'>
 				| V.Text<JavaMap, 'type.primitive.boolean'>
 				| V.Text<JavaMap, 'type.primitive.character'>
 				| V.Text<JavaMap, 'type.primitive.floating.float32'>
@@ -840,8 +840,8 @@ export interface JavaMap extends V.GrammarMap {
 			readonly returnType:
 				| V.Read<JavaMap, 'identifier'>
 				| V.Read<JavaMap, 'identifier.qualified'>
-				| V.Read<JavaMap, 'type.array'>
-				| V.Read<JavaMap, 'type.generic'>
+				| V.Read<JavaMap, 'type.expression.collection.list'>
+				| V.Read<JavaMap, 'type.expression.instantiation'>
 				| V.Text<JavaMap, 'type.primitive.boolean'>
 				| V.Text<JavaMap, 'type.primitive.character'>
 				| V.Text<JavaMap, 'type.primitive.floating.float32'>
@@ -871,8 +871,8 @@ export interface JavaMap extends V.GrammarMap {
 			readonly returnType:
 				| V.Read<JavaMap, 'identifier'>
 				| V.Read<JavaMap, 'identifier.qualified'>
-				| V.Read<JavaMap, 'type.array'>
-				| V.Read<JavaMap, 'type.generic'>
+				| V.Read<JavaMap, 'type.expression.collection.list'>
+				| V.Read<JavaMap, 'type.expression.instantiation'>
 				| V.Text<JavaMap, 'type.primitive.boolean'>
 				| V.Text<JavaMap, 'type.primitive.character'>
 				| V.Text<JavaMap, 'type.primitive.floating.float32'>
@@ -902,8 +902,8 @@ export interface JavaMap extends V.GrammarMap {
 			readonly returnType:
 				| V.Read<JavaMap, 'identifier'>
 				| V.Read<JavaMap, 'identifier.qualified'>
-				| V.Read<JavaMap, 'type.array'>
-				| V.Read<JavaMap, 'type.generic'>
+				| V.Read<JavaMap, 'type.expression.collection.list'>
+				| V.Read<JavaMap, 'type.expression.instantiation'>
 				| V.Text<JavaMap, 'type.primitive.boolean'>
 				| V.Text<JavaMap, 'type.primitive.character'>
 				| V.Text<JavaMap, 'type.primitive.floating.float32'>
@@ -937,8 +937,8 @@ export interface JavaMap extends V.GrammarMap {
 			readonly type:
 				| V.Read<JavaMap, 'identifier'>
 				| V.Read<JavaMap, 'identifier.qualified'>
-				| V.Read<JavaMap, 'type.array'>
-				| V.Read<JavaMap, 'type.generic'>
+				| V.Read<JavaMap, 'type.expression.collection.list'>
+				| V.Read<JavaMap, 'type.expression.instantiation'>
 				| V.Text<JavaMap, 'type.primitive.boolean'>
 				| V.Text<JavaMap, 'type.primitive.character'>
 				| V.Text<JavaMap, 'type.primitive.floating.float32'>
@@ -971,8 +971,8 @@ export interface JavaMap extends V.GrammarMap {
 			readonly implements:
 				| V.Read<JavaMap, 'identifier'>
 				| V.Read<JavaMap, 'identifier.qualified'>
-				| V.Read<JavaMap, 'type.array'>
-				| V.Read<JavaMap, 'type.generic'>
+				| V.Read<JavaMap, 'type.expression.collection.list'>
+				| V.Read<JavaMap, 'type.expression.instantiation'>
 				| V.Text<JavaMap, 'type.primitive.boolean'>
 				| V.Text<JavaMap, 'type.primitive.character'>
 				| V.Text<JavaMap, 'type.primitive.floating.float32'>
@@ -1023,8 +1023,8 @@ export interface JavaMap extends V.GrammarMap {
 			readonly type:
 				| V.Read<JavaMap, 'identifier'>
 				| V.Read<JavaMap, 'identifier.qualified'>
-				| V.Read<JavaMap, 'type.array'>
-				| V.Read<JavaMap, 'type.generic'>
+				| V.Read<JavaMap, 'type.expression.collection.list'>
+				| V.Read<JavaMap, 'type.expression.instantiation'>
 				| V.Text<JavaMap, 'type.primitive.boolean'>
 				| V.Text<JavaMap, 'type.primitive.character'>
 				| V.Text<JavaMap, 'type.primitive.floating.float32'>
@@ -1050,8 +1050,8 @@ export interface JavaMap extends V.GrammarMap {
 			readonly type:
 				| V.Read<JavaMap, 'identifier'>
 				| V.Read<JavaMap, 'identifier.qualified'>
-				| V.Read<JavaMap, 'type.array'>
-				| V.Read<JavaMap, 'type.generic'>
+				| V.Read<JavaMap, 'type.expression.collection.list'>
+				| V.Read<JavaMap, 'type.expression.instantiation'>
 				| V.Text<JavaMap, 'type.primitive.boolean'>
 				| V.Text<JavaMap, 'type.primitive.character'>
 				| V.Text<JavaMap, 'type.primitive.floating.float32'>
@@ -5019,8 +5019,8 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'identifier'>
 				| V.Read<JavaMap, 'identifier.qualified'>
 				| V.Read<JavaMap, 'pattern.expression.call.construct'>
-				| V.Read<JavaMap, 'type.array'>
-				| V.Read<JavaMap, 'type.generic'>
+				| V.Read<JavaMap, 'type.expression.collection.list'>
+				| V.Read<JavaMap, 'type.expression.instantiation'>
 				| V.Text<JavaMap, 'type.primitive.boolean'>
 				| V.Text<JavaMap, 'type.primitive.character'>
 				| V.Text<JavaMap, 'type.primitive.floating.float32'>
@@ -5135,8 +5135,8 @@ export interface JavaMap extends V.GrammarMap {
 			readonly typeArguments:
 				| V.Read<JavaMap, 'identifier'>
 				| V.Read<JavaMap, 'identifier.qualified'>
-				| V.Read<JavaMap, 'type.array'>
-				| V.Read<JavaMap, 'type.generic'>
+				| V.Read<JavaMap, 'type.expression.collection.list'>
+				| V.Read<JavaMap, 'type.expression.instantiation'>
 				| V.Text<JavaMap, 'type.primitive.boolean'>
 				| V.Text<JavaMap, 'type.primitive.character'>
 				| V.Text<JavaMap, 'type.primitive.floating.float32'>
@@ -5243,8 +5243,8 @@ export interface JavaMap extends V.GrammarMap {
 			readonly typeArguments:
 				| V.Read<JavaMap, 'identifier'>
 				| V.Read<JavaMap, 'identifier.qualified'>
-				| V.Read<JavaMap, 'type.array'>
-				| V.Read<JavaMap, 'type.generic'>
+				| V.Read<JavaMap, 'type.expression.collection.list'>
+				| V.Read<JavaMap, 'type.expression.instantiation'>
 				| V.Text<JavaMap, 'type.primitive.boolean'>
 				| V.Text<JavaMap, 'type.primitive.character'>
 				| V.Text<JavaMap, 'type.primitive.floating.float32'>
@@ -5353,8 +5353,8 @@ export interface JavaMap extends V.GrammarMap {
 			readonly typeArguments:
 				| V.Read<JavaMap, 'identifier'>
 				| V.Read<JavaMap, 'identifier.qualified'>
-				| V.Read<JavaMap, 'type.array'>
-				| V.Read<JavaMap, 'type.generic'>
+				| V.Read<JavaMap, 'type.expression.collection.list'>
+				| V.Read<JavaMap, 'type.expression.instantiation'>
 				| V.Text<JavaMap, 'type.primitive.boolean'>
 				| V.Text<JavaMap, 'type.primitive.character'>
 				| V.Text<JavaMap, 'type.primitive.floating.float32'>
@@ -5467,7 +5467,7 @@ export interface JavaMap extends V.GrammarMap {
 			readonly type:
 				| V.Read<JavaMap, 'identifier'>
 				| V.Read<JavaMap, 'identifier.qualified'>
-				| V.Read<JavaMap, 'type.generic'>
+				| V.Read<JavaMap, 'type.expression.instantiation'>
 				| V.Text<JavaMap, 'type.primitive.boolean'>
 				| V.Text<JavaMap, 'type.primitive.character'>
 				| V.Text<JavaMap, 'type.primitive.floating.float32'>
@@ -5990,8 +5990,8 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'literal.number.integer.octal'>
 				| V.Read<JavaMap, 'literal.string'>
 				| V.Read<JavaMap, 'literal.string.multiline'>
-				| V.Read<JavaMap, 'type.array'>
-				| V.Read<JavaMap, 'type.generic'>
+				| V.Read<JavaMap, 'type.expression.collection.list'>
+				| V.Read<JavaMap, 'type.expression.instantiation'>
 				| V.Text<JavaMap, 'type.primitive.boolean'>
 				| V.Text<JavaMap, 'type.primitive.character'>
 				| V.Text<JavaMap, 'type.primitive.floating.float32'>
@@ -6028,8 +6028,8 @@ export interface JavaMap extends V.GrammarMap {
 			readonly typeArguments:
 				| V.Read<JavaMap, 'identifier'>
 				| V.Read<JavaMap, 'identifier.qualified'>
-				| V.Read<JavaMap, 'type.array'>
-				| V.Read<JavaMap, 'type.generic'>
+				| V.Read<JavaMap, 'type.expression.collection.list'>
+				| V.Read<JavaMap, 'type.expression.instantiation'>
 				| V.Text<JavaMap, 'type.primitive.boolean'>
 				| V.Text<JavaMap, 'type.primitive.character'>
 				| V.Text<JavaMap, 'type.primitive.floating.float32'>
@@ -6244,7 +6244,7 @@ export interface JavaMap extends V.GrammarMap {
 			readonly qualifier:
 				| V.Read<JavaMap, 'identifier'>
 				| V.Read<JavaMap, 'identifier.qualified'>
-				| V.Read<JavaMap, 'type.generic'>;
+				| V.Read<JavaMap, 'type.expression.instantiation'>;
 			readonly $forms: V.Form<'name' | 'scope', 'annotations' | 'qualifier'> | V.Form<'name' | 'qualifier', 'scope'>;
 		};
 		readonly 'identifier.receiver': {
@@ -6261,8 +6261,8 @@ export interface JavaMap extends V.GrammarMap {
 			readonly type:
 				| V.Read<JavaMap, 'identifier'>
 				| V.Read<JavaMap, 'identifier.qualified'>
-				| V.Read<JavaMap, 'type.array'>
-				| V.Read<JavaMap, 'type.generic'>
+				| V.Read<JavaMap, 'type.expression.collection.list'>
+				| V.Read<JavaMap, 'type.expression.instantiation'>
 				| V.Text<JavaMap, 'type.primitive.boolean'>
 				| V.Text<JavaMap, 'type.primitive.character'>
 				| V.Text<JavaMap, 'type.primitive.floating.float32'>
@@ -6856,12 +6856,12 @@ export interface JavaMap extends V.GrammarMap {
 				| T.StringLiteralTextBlock.Parsed;
 			readonly $forms: V.Form<'expression'>;
 		};
-		readonly 'type.array': {
+		readonly 'type.expression.collection.list': {
 			readonly element:
 				| V.Read<JavaMap, 'identifier'>
 				| V.Read<JavaMap, 'identifier.qualified'>
-				| V.Read<JavaMap, 'type.array'>
-				| V.Read<JavaMap, 'type.generic'>
+				| V.Read<JavaMap, 'type.expression.collection.list'>
+				| V.Read<JavaMap, 'type.expression.instantiation'>
 				| V.Text<JavaMap, 'type.primitive.boolean'>
 				| V.Text<JavaMap, 'type.primitive.character'>
 				| V.Text<JavaMap, 'type.primitive.floating.float32'>
@@ -6880,13 +6880,13 @@ export interface JavaMap extends V.GrammarMap {
 				| 'short';
 			readonly $forms: V.Form<'dimensions' | 'element'>;
 		};
-		readonly 'type.generic': {
+		readonly 'type.expression.instantiation': {
 			readonly type: V.Read<JavaMap, 'identifier'> | V.Read<JavaMap, 'identifier.qualified'>;
 			readonly typeArguments:
 				| V.Read<JavaMap, 'identifier'>
 				| V.Read<JavaMap, 'identifier.qualified'>
-				| V.Read<JavaMap, 'type.array'>
-				| V.Read<JavaMap, 'type.generic'>
+				| V.Read<JavaMap, 'type.expression.collection.list'>
+				| V.Read<JavaMap, 'type.expression.instantiation'>
 				| V.Text<JavaMap, 'type.primitive.boolean'>
 				| V.Text<JavaMap, 'type.primitive.character'>
 				| V.Text<JavaMap, 'type.primitive.floating.float32'>
@@ -7113,8 +7113,8 @@ export interface JavaMap extends V.GrammarMap {
 			readonly 'statement.switch': TSKindId.SwitchExpression;
 			readonly 'statement.throw': TSKindId.ThrowStatement;
 			readonly 'statement.try': TSKindId.TryStatementCatches | TSKindId.TryStatementFinally;
-			readonly 'type.array': TSKindId.ArrayType;
-			readonly 'type.generic': TSKindId.GenericType;
+			readonly 'type.expression.collection.list': TSKindId.ArrayType;
+			readonly 'type.expression.instantiation': TSKindId.GenericType;
 			readonly 'type.primitive.boolean': TSKindId.BooleanType;
 			readonly 'type.primitive.character': TSKindId.CharKeyword;
 			readonly 'type.primitive.floating.float32': TSKindId.FloatKeyword;
@@ -7270,8 +7270,8 @@ export interface JavaMap extends V.GrammarMap {
 		readonly 'statement.switch': never;
 		readonly 'statement.throw': never;
 		readonly 'statement.try': never;
-		readonly 'type.array': never;
-		readonly 'type.generic': never;
+		readonly 'type.expression.collection.list': never;
+		readonly 'type.expression.instantiation': never;
 		readonly 'type.primitive.boolean': never;
 		readonly 'type.primitive.character': never;
 		readonly 'type.primitive.floating': never;
@@ -7359,7 +7359,7 @@ export interface JavaMap extends V.GrammarMap {
 		readonly 'statement.loop.do_while': { readonly condition: 'expression.parenthesized' };
 		readonly 'statement.loop.while': { readonly condition: 'expression.parenthesized' };
 		readonly 'statement.resource': { readonly resources: 'expression.member' };
-		readonly 'type.generic': { readonly type: 'identifier.qualified' };
+		readonly 'type.expression.instantiation': { readonly type: 'identifier.qualified' };
 	};
 	readonly narrowings: {};
 	readonly tails: {
@@ -7592,8 +7592,8 @@ export interface JavaMap extends V.GrammarMap {
 		readonly 'declaration.constant': {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'type.array': 'array';
-				readonly 'type.generic': 'generic';
+				readonly 'type.expression.collection.list': 'list';
+				readonly 'type.expression.instantiation': 'instantiation';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'character';
 				readonly 'type.primitive.floating.float32': 'float32';
@@ -7607,8 +7607,8 @@ export interface JavaMap extends V.GrammarMap {
 		readonly 'declaration.constant.private': {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'type.array': 'array';
-				readonly 'type.generic': 'generic';
+				readonly 'type.expression.collection.list': 'list';
+				readonly 'type.expression.instantiation': 'instantiation';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'character';
 				readonly 'type.primitive.floating.float32': 'float32';
@@ -7622,8 +7622,8 @@ export interface JavaMap extends V.GrammarMap {
 		readonly 'declaration.constant.public': {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'type.array': 'array';
-				readonly 'type.generic': 'generic';
+				readonly 'type.expression.collection.list': 'list';
+				readonly 'type.expression.instantiation': 'instantiation';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'character';
 				readonly 'type.primitive.floating.float32': 'float32';
@@ -7704,8 +7704,8 @@ export interface JavaMap extends V.GrammarMap {
 		readonly 'declaration.member.field': {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'type.array': 'array';
-				readonly 'type.generic': 'generic';
+				readonly 'type.expression.collection.list': 'list';
+				readonly 'type.expression.instantiation': 'instantiation';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'character';
 				readonly 'type.primitive.floating.float32': 'float32';
@@ -7719,8 +7719,8 @@ export interface JavaMap extends V.GrammarMap {
 		readonly 'declaration.member.field.private': {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'type.array': 'array';
-				readonly 'type.generic': 'generic';
+				readonly 'type.expression.collection.list': 'list';
+				readonly 'type.expression.instantiation': 'instantiation';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'character';
 				readonly 'type.primitive.floating.float32': 'float32';
@@ -7734,8 +7734,8 @@ export interface JavaMap extends V.GrammarMap {
 		readonly 'declaration.member.field.protected': {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'type.array': 'array';
-				readonly 'type.generic': 'generic';
+				readonly 'type.expression.collection.list': 'list';
+				readonly 'type.expression.instantiation': 'instantiation';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'character';
 				readonly 'type.primitive.floating.float32': 'float32';
@@ -7749,8 +7749,8 @@ export interface JavaMap extends V.GrammarMap {
 		readonly 'declaration.member.field.public': {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'type.array': 'array';
-				readonly 'type.generic': 'generic';
+				readonly 'type.expression.collection.list': 'list';
+				readonly 'type.expression.instantiation': 'instantiation';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'character';
 				readonly 'type.primitive.floating.float32': 'float32';
@@ -7764,8 +7764,8 @@ export interface JavaMap extends V.GrammarMap {
 		readonly 'declaration.member.method': {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'type.array': 'array';
-				readonly 'type.generic': 'generic';
+				readonly 'type.expression.collection.list': 'list';
+				readonly 'type.expression.instantiation': 'instantiation';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'character';
 				readonly 'type.primitive.floating.float32': 'float32';
@@ -7780,8 +7780,8 @@ export interface JavaMap extends V.GrammarMap {
 		readonly 'declaration.member.method.private': {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'type.array': 'array';
-				readonly 'type.generic': 'generic';
+				readonly 'type.expression.collection.list': 'list';
+				readonly 'type.expression.instantiation': 'instantiation';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'character';
 				readonly 'type.primitive.floating.float32': 'float32';
@@ -7796,8 +7796,8 @@ export interface JavaMap extends V.GrammarMap {
 		readonly 'declaration.member.method.protected': {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'type.array': 'array';
-				readonly 'type.generic': 'generic';
+				readonly 'type.expression.collection.list': 'list';
+				readonly 'type.expression.instantiation': 'instantiation';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'character';
 				readonly 'type.primitive.floating.float32': 'float32';
@@ -7812,8 +7812,8 @@ export interface JavaMap extends V.GrammarMap {
 		readonly 'declaration.member.method.public': {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'type.array': 'array';
-				readonly 'type.generic': 'generic';
+				readonly 'type.expression.collection.list': 'list';
+				readonly 'type.expression.instantiation': 'instantiation';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'character';
 				readonly 'type.primitive.floating.float32': 'float32';
@@ -7828,8 +7828,8 @@ export interface JavaMap extends V.GrammarMap {
 		readonly 'declaration.member.method.signature': {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'type.array': 'array';
-				readonly 'type.generic': 'generic';
+				readonly 'type.expression.collection.list': 'list';
+				readonly 'type.expression.instantiation': 'instantiation';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'character';
 				readonly 'type.primitive.floating.float32': 'float32';
@@ -7844,8 +7844,8 @@ export interface JavaMap extends V.GrammarMap {
 		readonly 'declaration.member.method.signature.abstract': {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'type.array': 'array';
-				readonly 'type.generic': 'generic';
+				readonly 'type.expression.collection.list': 'list';
+				readonly 'type.expression.instantiation': 'instantiation';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'character';
 				readonly 'type.primitive.floating.float32': 'float32';
@@ -7860,8 +7860,8 @@ export interface JavaMap extends V.GrammarMap {
 		readonly 'declaration.member.method.static': {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'type.array': 'array';
-				readonly 'type.generic': 'generic';
+				readonly 'type.expression.collection.list': 'list';
+				readonly 'type.expression.instantiation': 'instantiation';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'character';
 				readonly 'type.primitive.floating.float32': 'float32';
@@ -7876,8 +7876,8 @@ export interface JavaMap extends V.GrammarMap {
 		readonly 'declaration.member.method.static.private': {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'type.array': 'array';
-				readonly 'type.generic': 'generic';
+				readonly 'type.expression.collection.list': 'list';
+				readonly 'type.expression.instantiation': 'instantiation';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'character';
 				readonly 'type.primitive.floating.float32': 'float32';
@@ -7892,8 +7892,8 @@ export interface JavaMap extends V.GrammarMap {
 		readonly 'declaration.member.method.static.protected': {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'type.array': 'array';
-				readonly 'type.generic': 'generic';
+				readonly 'type.expression.collection.list': 'list';
+				readonly 'type.expression.instantiation': 'instantiation';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'character';
 				readonly 'type.primitive.floating.float32': 'float32';
@@ -7908,8 +7908,8 @@ export interface JavaMap extends V.GrammarMap {
 		readonly 'declaration.member.method.static.public': {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'type.array': 'array';
-				readonly 'type.generic': 'generic';
+				readonly 'type.expression.collection.list': 'list';
+				readonly 'type.expression.instantiation': 'instantiation';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'character';
 				readonly 'type.primitive.floating.float32': 'float32';
@@ -7926,8 +7926,8 @@ export interface JavaMap extends V.GrammarMap {
 			readonly name: { readonly 'pattern.wildcard': 'wildcard' };
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'type.array': 'array';
-				readonly 'type.generic': 'generic';
+				readonly 'type.expression.collection.list': 'list';
+				readonly 'type.expression.instantiation': 'instantiation';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'character';
 				readonly 'type.primitive.floating.float32': 'float32';
@@ -7941,8 +7941,8 @@ export interface JavaMap extends V.GrammarMap {
 		readonly 'declaration.type.class': {
 			readonly implements: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'type.array': 'array';
-				readonly 'type.generic': 'generic';
+				readonly 'type.expression.collection.list': 'list';
+				readonly 'type.expression.instantiation': 'instantiation';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'character';
 				readonly 'type.primitive.floating.float32': 'float32';
@@ -7956,8 +7956,8 @@ export interface JavaMap extends V.GrammarMap {
 		readonly 'declaration.variable': {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'type.array': 'array';
-				readonly 'type.generic': 'generic';
+				readonly 'type.expression.collection.list': 'list';
+				readonly 'type.expression.instantiation': 'instantiation';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'character';
 				readonly 'type.primitive.floating.float32': 'float32';
@@ -7971,8 +7971,8 @@ export interface JavaMap extends V.GrammarMap {
 		readonly 'declaration.variable.constant': {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'type.array': 'array';
-				readonly 'type.generic': 'generic';
+				readonly 'type.expression.collection.list': 'list';
+				readonly 'type.expression.instantiation': 'instantiation';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'character';
 				readonly 'type.primitive.floating.float32': 'float32';
@@ -11114,8 +11114,8 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'declaration.variable.constant': 'constant';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'pattern.expression.call.construct': 'construct';
-				readonly 'type.array': 'array';
-				readonly 'type.generic': 'generic';
+				readonly 'type.expression.collection.list': 'list';
+				readonly 'type.expression.instantiation': 'instantiation';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'character';
 				readonly 'type.primitive.floating.float32': 'float32';
@@ -11194,8 +11194,8 @@ export interface JavaMap extends V.GrammarMap {
 			};
 			readonly typeArguments: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'type.array': 'array';
-				readonly 'type.generic': 'generic';
+				readonly 'type.expression.collection.list': 'list';
+				readonly 'type.expression.instantiation': 'instantiation';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'character';
 				readonly 'type.primitive.floating.float32': 'float32';
@@ -11274,8 +11274,8 @@ export interface JavaMap extends V.GrammarMap {
 			};
 			readonly typeArguments: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'type.array': 'array';
-				readonly 'type.generic': 'generic';
+				readonly 'type.expression.collection.list': 'list';
+				readonly 'type.expression.instantiation': 'instantiation';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'character';
 				readonly 'type.primitive.floating.float32': 'float32';
@@ -11354,8 +11354,8 @@ export interface JavaMap extends V.GrammarMap {
 			};
 			readonly typeArguments: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'type.array': 'array';
-				readonly 'type.generic': 'generic';
+				readonly 'type.expression.collection.list': 'list';
+				readonly 'type.expression.instantiation': 'instantiation';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'character';
 				readonly 'type.primitive.floating.float32': 'float32';
@@ -11434,7 +11434,7 @@ export interface JavaMap extends V.GrammarMap {
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'type.generic': 'generic';
+				readonly 'type.expression.instantiation': 'instantiation';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'character';
 				readonly 'type.primitive.floating.float32': 'float32';
@@ -11812,7 +11812,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.call.construct': 'construct';
 				readonly 'expression.call.member': 'call.member';
 				readonly 'expression.call.template': 'template';
-				readonly 'expression.collection.list': 'list';
 				readonly 'expression.member_reference': 'member_reference';
 				readonly 'expression.parenthesized': 'parenthesized';
 				readonly 'expression.subscript': 'subscript';
@@ -11830,8 +11829,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'literal.number.integer.octal': 'octal';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.multiline': 'multiline';
-				readonly 'type.array': 'array';
-				readonly 'type.generic': 'generic';
+				readonly 'type.expression.instantiation': 'instantiation';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'primitive.character';
 				readonly 'type.primitive.floating.float32': 'float32';
@@ -11843,8 +11841,8 @@ export interface JavaMap extends V.GrammarMap {
 			};
 			readonly typeArguments: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'type.array': 'array';
-				readonly 'type.generic': 'generic';
+				readonly 'type.expression.collection.list': 'list';
+				readonly 'type.expression.instantiation': 'instantiation';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'character';
 				readonly 'type.primitive.floating.float32': 'float32';
@@ -11990,13 +11988,16 @@ export interface JavaMap extends V.GrammarMap {
 			};
 		};
 		readonly 'identifier.qualified': {
-			readonly qualifier: { readonly 'identifier.qualified': 'qualified'; readonly 'type.generic': 'generic' };
+			readonly qualifier: {
+				readonly 'identifier.qualified': 'qualified';
+				readonly 'type.expression.instantiation': 'instantiation';
+			};
 		};
 		readonly 'literal.class': {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'type.array': 'array';
-				readonly 'type.generic': 'generic';
+				readonly 'type.expression.collection.list': 'list';
+				readonly 'type.expression.instantiation': 'instantiation';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'character';
 				readonly 'type.primitive.floating.float32': 'float32';
@@ -12408,11 +12409,11 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.switch': 'switch';
 			};
 		};
-		readonly 'type.array': {
+		readonly 'type.expression.collection.list': {
 			readonly element: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'type.array': 'array';
-				readonly 'type.generic': 'generic';
+				readonly 'type.expression.collection.list': 'list';
+				readonly 'type.expression.instantiation': 'instantiation';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'character';
 				readonly 'type.primitive.floating.float32': 'float32';
@@ -12423,12 +12424,12 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'type.primitive.integral.int8': 'int8';
 			};
 		};
-		readonly 'type.generic': {
+		readonly 'type.expression.instantiation': {
 			readonly type: { readonly 'identifier.qualified': 'qualified' };
 			readonly typeArguments: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'type.array': 'array';
-				readonly 'type.generic': 'generic';
+				readonly 'type.expression.collection.list': 'list';
+				readonly 'type.expression.instantiation': 'instantiation';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'character';
 				readonly 'type.primitive.floating.float32': 'float32';

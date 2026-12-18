@@ -646,8 +646,10 @@ export interface PortableIds {
 		| TSKindId.Super
 		| TSKindId.This
 		| TSKindId.VoidType;
-	'type.array': TSKindId.ArrayType;
-	'type.generic': TSKindId.GenericType;
+	'type.expression': TSKindId.ArrayType | TSKindId.GenericType;
+	'type.expression.collection': TSKindId.ArrayType;
+	'type.expression.collection.list': TSKindId.ArrayType;
+	'type.expression.instantiation': TSKindId.GenericType;
 	'type.identifier':
 		| TSKindId.Identifier
 		| TSKindId.ScopedIdentifier
@@ -858,8 +860,10 @@ export interface PortableTexts {
 	'statement.throw': never;
 	'statement.try': never;
 	type: 'boolean' | 'byte' | 'char' | 'double' | 'float' | 'int' | 'long' | 'short' | 'super' | 'this' | 'void';
-	'type.array': never;
-	'type.generic': never;
+	'type.expression': never;
+	'type.expression.collection': never;
+	'type.expression.collection.list': never;
+	'type.expression.instantiation': never;
 	'type.identifier': 'super' | 'this';
 	'type.primitive': 'boolean' | 'byte' | 'char' | 'double' | 'float' | 'int' | 'long' | 'short' | 'void';
 	'type.primitive.boolean': 'boolean';
@@ -1291,13 +1295,21 @@ export interface PortableKindsAt {
 	'statement.try': { readonly $path: 'statement.try' };
 	type: {
 		readonly $path: 'type';
-		readonly array: PortableKindsAt['type.array'];
-		readonly generic: PortableKindsAt['type.generic'];
+		readonly expression: PortableKindsAt['type.expression'];
 		readonly identifier: PortableKindsAt['type.identifier'];
 		readonly primitive: PortableKindsAt['type.primitive'];
 	};
-	'type.array': { readonly $path: 'type.array' };
-	'type.generic': { readonly $path: 'type.generic' };
+	'type.expression': {
+		readonly $path: 'type.expression';
+		readonly collection: PortableKindsAt['type.expression.collection'];
+		readonly instantiation: PortableKindsAt['type.expression.instantiation'];
+	};
+	'type.expression.collection': {
+		readonly $namespace: 'type.expression.collection';
+		readonly list: PortableKindsAt['type.expression.collection.list'];
+	};
+	'type.expression.collection.list': { readonly $path: 'type.expression.collection.list' };
+	'type.expression.instantiation': { readonly $path: 'type.expression.instantiation' };
 	'type.identifier': { readonly $namespace: 'type.identifier' };
 	'type.primitive': {
 		readonly $path: 'type.primitive';
@@ -2452,13 +2464,37 @@ export interface PortableIsAt {
 	> & {};
 	'statement.try': PortableGuard<PortableIds['statement.try'], JavaNode, TSKindId, PortableTexts['statement.try']> & {};
 	type: PortableGuard<PortableIds['type'], JavaNode, TSKindId, PortableTexts['type']> & {
-		readonly array: PortableIsAt['type.array'];
-		readonly generic: PortableIsAt['type.generic'];
+		readonly expression: PortableIsAt['type.expression'];
 		readonly identifier: PortableIsAt['type.identifier'];
 		readonly primitive: PortableIsAt['type.primitive'];
 	};
-	'type.array': PortableGuard<PortableIds['type.array'], JavaNode, TSKindId, PortableTexts['type.array']> & {};
-	'type.generic': PortableGuard<PortableIds['type.generic'], JavaNode, TSKindId, PortableTexts['type.generic']> & {};
+	'type.expression': PortableGuard<
+		PortableIds['type.expression'],
+		JavaNode,
+		TSKindId,
+		PortableTexts['type.expression']
+	> & {
+		readonly collection: PortableIsAt['type.expression.collection'];
+		readonly instantiation: PortableIsAt['type.expression.instantiation'];
+	};
+	'type.expression.collection': PortableGuard<
+		PortableIds['type.expression.collection'],
+		JavaNode,
+		TSKindId,
+		PortableTexts['type.expression.collection']
+	> & { readonly list: PortableIsAt['type.expression.collection.list'] };
+	'type.expression.collection.list': PortableGuard<
+		PortableIds['type.expression.collection.list'],
+		JavaNode,
+		TSKindId,
+		PortableTexts['type.expression.collection.list']
+	> & {};
+	'type.expression.instantiation': PortableGuard<
+		PortableIds['type.expression.instantiation'],
+		JavaNode,
+		TSKindId,
+		PortableTexts['type.expression.instantiation']
+	> & {};
 	'type.identifier': PortableGuard<
 		PortableIds['type.identifier'],
 		JavaNode,
@@ -3344,8 +3380,10 @@ const table: PortableTable = {
 			exact: true,
 			targets: ['identifier']
 		},
-		'type.array': { ids: [TSKindId.ArrayType], exact: true },
-		'type.generic': { ids: [TSKindId.GenericType], exact: true },
+		'type.expression': { ids: [TSKindId.ArrayType, TSKindId.GenericType], exact: true },
+		'type.expression.collection': { ids: [TSKindId.ArrayType], exact: true },
+		'type.expression.collection.list': { ids: [TSKindId.ArrayType], exact: true },
+		'type.expression.instantiation': { ids: [TSKindId.GenericType], exact: true },
 		'type.identifier': {
 			ids: [
 				TSKindId.Identifier,
@@ -3398,7 +3436,7 @@ const table: PortableTable = {
 		[TSKindId.ArrayAccess]: [{ path: 'expression.subscript', within: [], test: [] }],
 		[TSKindId.ArrayCreationExpression]: [{ path: 'expression.collection.list', within: [], test: [] }],
 		[TSKindId.ArrayInitializer]: [{ path: 'expression.collection.list', within: [], test: [] }],
-		[TSKindId.ArrayType]: [{ path: 'type.array', within: [], test: [] }],
+		[TSKindId.ArrayType]: [{ path: 'type.expression.collection.list', within: [], test: [] }],
 		[TSKindId.AssertStatement]: [{ path: 'statement.assert', within: [], test: [] }],
 		[TSKindId.AssignmentExpression]: [
 			{ path: 'expression.assignment', within: [], test: [] },
@@ -3707,7 +3745,7 @@ const table: PortableTable = {
 		],
 		[TSKindId.ForStatement]: [{ path: 'statement.loop.counted', within: [], test: [] }],
 		[TSKindId.FormalParameter]: [{ path: 'declaration.parameter', within: [], test: [] }],
-		[TSKindId.GenericType]: [{ path: 'type.generic', within: [], test: [] }],
+		[TSKindId.GenericType]: [{ path: 'type.expression.instantiation', within: [], test: [] }],
 		[TSKindId.HexFloatingPointLiteralArm1]: [{ path: 'literal.number.float', within: [], test: [] }],
 		[TSKindId.HexFloatingPointLiteralArm2]: [{ path: 'literal.number.float', within: [], test: [] }],
 		[TSKindId.HexIntegerLiteral]: [{ path: 'literal.number.integer.hex', within: [], test: [] }],

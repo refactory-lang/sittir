@@ -190,12 +190,12 @@ describe('the portable read', () => {
 
 	it('reads an import type as one node that holds its source string, its attributes and the name after it, and builds each back', () => {
 		const typeOf = (source: string) => ((firstOf(source) as Read).declarators as readonly Read[])[0]!.type;
-		const imported = { $path: 'type.import', source: { $path: 'literal.string', elements: ['./m'] }, typeArguments: [] };
+		const imported = { $path: 'type.expression.call.import', source: { $path: 'literal.string', elements: ['./m'] }, typeArguments: [] };
 		expect(typeOf('let a: import("./m");')).toEqual(imported);
 		expect(typeOf('let b: import("./m").T;')).toEqual({ ...imported, qualifier: 'T' });
 		expect(typeOf('let c: import("./m").A.B;')).toEqual({ ...imported, qualifier: { $path: 'identifier.qualified', qualifier: 'A', name: 'B' } });
-		expect(typeOf('let d: typeof import("./m");')).toEqual({ $path: 'type.query', expression: imported });
-		expect(typeOf('let e: typeof import("./m", { with: {} });')).toEqual({ $path: 'type.query', expression: { ...imported, attributes: { $path: 'clause.import.attributes', elements: [] } } });
+		expect(typeOf('let d: typeof import("./m");')).toEqual({ $path: 'type.expression.unary.typeof', expression: imported });
+		expect(typeOf('let e: typeof import("./m", { with: {} });')).toEqual({ $path: 'type.expression.unary.typeof', expression: { ...imported, attributes: { $path: 'clause.import.attributes', elements: [] } } });
 		for (const source of ['let a: import("./m");', 'let b: import("./m").T;', 'let c: import("./m").A.B;', 'let d: typeof import("./m");', 'let e: typeof import("./m", { with: {} });']) expect(roundTrip(source)).toBe(`${source}\n`);
 	});
 
@@ -204,7 +204,7 @@ describe('the portable read', () => {
 		expect(queried('let a: typeof Person.P;')).toEqual({ $path: 'identifier.qualified', qualifier: 'Person', name: 'P' });
 		expect(queried('let b: typeof this.colors;')).toEqual({ $path: 'identifier.qualified', qualifier: 'this', name: 'colors' });
 		expect(queried('let c: typeof f<T>;')).toEqual({ $path: 'expression.instantiation', function: 'f', typeArguments: ['T'] });
-		expect(queried('let d: typeof import("./m").T;')).toEqual({ $path: 'type.import', source: { $path: 'literal.string', elements: ['./m'] }, qualifier: 'T', typeArguments: [] });
+		expect(queried('let d: typeof import("./m").T;')).toEqual({ $path: 'type.expression.call.import', source: { $path: 'literal.string', elements: ['./m'] }, qualifier: 'T', typeArguments: [] });
 		for (const source of ['let a: typeof Person.P;', 'let b: typeof this.colors;', 'let c: typeof f<T>;', 'let d: typeof import("./m").T;', 'let e: A.B;', 'let f: import("./m").T;'])
 			expect(roundTrip(source)).toBe(`${source}\n`);
 	});
@@ -278,7 +278,7 @@ describe('the portable read', () => {
 	it('reads an instantiation by its function, as rust does, in an expression and in a type query, and builds each back', () => {
 		const instantiation = { $path: 'expression.instantiation', function: 'f', typeArguments: ['T'] };
 		expect(firstOf('f<T>;')).toMatchObject(instantiation);
-		expect(firstOf('type X = typeof f<T>;')).toMatchObject({ value: { $path: 'type.query', expression: instantiation } });
+		expect(firstOf('type X = typeof f<T>;')).toMatchObject({ value: { $path: 'type.expression.unary.typeof', expression: instantiation } });
 		expect(roundTrip('f<T>;')).toBe('f<T>;\n');
 		expect(roundTrip('type X = typeof f<T>;')).toBe('type X = typeof f<T>;\n');
 	});

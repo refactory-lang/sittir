@@ -15,6 +15,7 @@ export type StrictRowsThatTakeTheirOwnNode = Expect<
 	SameKinds<
 		TakesOwnNode<T.TypeKeyOf, T.NamespaceMap, 'BuildArgs'>,
 		  'arrayExpressionList'
+		| 'arrayTypeList'
 		| 'awaitExpression'
 		| 'delimTokenTreeBrace'
 		| 'delimTokenTreeBracket'

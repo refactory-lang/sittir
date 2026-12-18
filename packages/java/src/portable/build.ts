@@ -1117,12 +1117,12 @@ type declaration_variable$205_type$Item =
 	| BuildInput<JavaMap, 'identifier.qualified'>
 	| TailInput<JavaMap, 'identifier.qualified', 'qualified'>
 	| JavaMap['nodes']['identifier.qualified']
-	| BuildInput<JavaMap, 'type.array'>
-	| TailInput<JavaMap, 'type.array', 'array'>
-	| JavaMap['nodes']['type.array']
-	| BuildInput<JavaMap, 'type.generic'>
-	| TailInput<JavaMap, 'type.generic', 'generic'>
-	| JavaMap['nodes']['type.generic']
+	| BuildInput<JavaMap, 'type.expression.collection.list'>
+	| TailInput<JavaMap, 'type.expression.collection.list', 'list'>
+	| JavaMap['nodes']['type.expression.collection.list']
+	| BuildInput<JavaMap, 'type.expression.instantiation'>
+	| TailInput<JavaMap, 'type.expression.instantiation', 'instantiation'>
+	| JavaMap['nodes']['type.expression.instantiation']
 	| Unmapped<'java:annotated_type'>;
 const declaration_variable$205_type = (value: declaration_variable$205_type$Item) => {
 	if (typeof value === 'string') {
@@ -1162,12 +1162,12 @@ const declaration_variable$205_type = (value: declaration_variable$205_type$Item
 		case 'qualified':
 		case 'identifier.qualified':
 			return unbuilt('declaration.variable.type', value);
-		case 'array':
-		case 'type.array':
+		case 'list':
+		case 'type.expression.collection.list':
 			return unbuilt('declaration.variable.type', value);
-		case 'generic':
-		case 'type.generic':
-			return type_generic$292(value);
+		case 'instantiation':
+		case 'type.expression.instantiation':
+			return type_expression_instantiation$292(value);
 		default:
 			return unbuilt('declaration.variable.type', value);
 	}
@@ -1218,12 +1218,12 @@ type declaration_variable_constant$205_type$Item =
 	| BuildInput<JavaMap, 'identifier.qualified'>
 	| TailInput<JavaMap, 'identifier.qualified', 'qualified'>
 	| JavaMap['nodes']['identifier.qualified']
-	| BuildInput<JavaMap, 'type.array'>
-	| TailInput<JavaMap, 'type.array', 'array'>
-	| JavaMap['nodes']['type.array']
-	| BuildInput<JavaMap, 'type.generic'>
-	| TailInput<JavaMap, 'type.generic', 'generic'>
-	| JavaMap['nodes']['type.generic']
+	| BuildInput<JavaMap, 'type.expression.collection.list'>
+	| TailInput<JavaMap, 'type.expression.collection.list', 'list'>
+	| JavaMap['nodes']['type.expression.collection.list']
+	| BuildInput<JavaMap, 'type.expression.instantiation'>
+	| TailInput<JavaMap, 'type.expression.instantiation', 'instantiation'>
+	| JavaMap['nodes']['type.expression.instantiation']
 	| Unmapped<'java:annotated_type'>;
 const declaration_variable_constant$205_type = (value: declaration_variable_constant$205_type$Item) => {
 	if (typeof value === 'string') {
@@ -1263,12 +1263,12 @@ const declaration_variable_constant$205_type = (value: declaration_variable_cons
 		case 'qualified':
 		case 'identifier.qualified':
 			return unbuilt('declaration.variable.constant.type', value);
-		case 'array':
-		case 'type.array':
+		case 'list':
+		case 'type.expression.collection.list':
 			return unbuilt('declaration.variable.constant.type', value);
-		case 'generic':
-		case 'type.generic':
-			return type_generic$292(value);
+		case 'instantiation':
+		case 'type.expression.instantiation':
+			return type_expression_instantiation$292(value);
 		default:
 			return unbuilt('declaration.variable.constant.type', value);
 	}
@@ -20820,12 +20820,12 @@ type expression_binary_membership_instanceof$176_right$Item =
 	| BuildInput<JavaMap, 'pattern.expression.call.construct'>
 	| TailInput<JavaMap, 'pattern.expression.call.construct', 'construct'>
 	| JavaMap['nodes']['pattern.expression.call.construct']
-	| BuildInput<JavaMap, 'type.array'>
-	| TailInput<JavaMap, 'type.array', 'array'>
-	| JavaMap['nodes']['type.array']
-	| BuildInput<JavaMap, 'type.generic'>
-	| TailInput<JavaMap, 'type.generic', 'generic'>
-	| JavaMap['nodes']['type.generic']
+	| BuildInput<JavaMap, 'type.expression.collection.list'>
+	| TailInput<JavaMap, 'type.expression.collection.list', 'list'>
+	| JavaMap['nodes']['type.expression.collection.list']
+	| BuildInput<JavaMap, 'type.expression.instantiation'>
+	| TailInput<JavaMap, 'type.expression.instantiation', 'instantiation'>
+	| JavaMap['nodes']['type.expression.instantiation']
 	| Unmapped<'java:annotated_type'>;
 const expression_binary_membership_instanceof$176_right = (
 	value: expression_binary_membership_instanceof$176_right$Item
@@ -20879,12 +20879,12 @@ const expression_binary_membership_instanceof$176_right = (
 		case 'construct':
 		case 'pattern.expression.call.construct':
 			return unbuilt('expression.binary.membership.instanceof.right', value);
-		case 'array':
-		case 'type.array':
+		case 'list':
+		case 'type.expression.collection.list':
 			return unbuilt('expression.binary.membership.instanceof.right', value);
-		case 'generic':
-		case 'type.generic':
-			return type_generic$292(value);
+		case 'instantiation':
+		case 'type.expression.instantiation':
+			return type_expression_instantiation$292(value);
 		default:
 			return unbuilt('expression.binary.membership.instanceof.right', value);
 	}
@@ -22683,12 +22683,12 @@ type expression_call_member$192_typeArguments$item$Item =
 	| BuildInput<JavaMap, 'identifier.qualified'>
 	| TailInput<JavaMap, 'identifier.qualified', 'qualified'>
 	| JavaMap['nodes']['identifier.qualified']
-	| BuildInput<JavaMap, 'type.array'>
-	| TailInput<JavaMap, 'type.array', 'array'>
-	| JavaMap['nodes']['type.array']
-	| BuildInput<JavaMap, 'type.generic'>
-	| TailInput<JavaMap, 'type.generic', 'generic'>
-	| JavaMap['nodes']['type.generic']
+	| BuildInput<JavaMap, 'type.expression.collection.list'>
+	| TailInput<JavaMap, 'type.expression.collection.list', 'list'>
+	| JavaMap['nodes']['type.expression.collection.list']
+	| BuildInput<JavaMap, 'type.expression.instantiation'>
+	| TailInput<JavaMap, 'type.expression.instantiation', 'instantiation'>
+	| JavaMap['nodes']['type.expression.instantiation']
 	| Unmapped<'java:annotated_type'>
 	| Unmapped<'java:wildcard'>;
 const expression_call_member$192_typeArguments$item = (value: expression_call_member$192_typeArguments$item$Item) => {
@@ -22729,12 +22729,12 @@ const expression_call_member$192_typeArguments$item = (value: expression_call_me
 		case 'qualified':
 		case 'identifier.qualified':
 			return unbuilt('expression.call.member.typeArguments', value);
-		case 'array':
-		case 'type.array':
+		case 'list':
+		case 'type.expression.collection.list':
 			return unbuilt('expression.call.member.typeArguments', value);
-		case 'generic':
-		case 'type.generic':
-			return type_generic$292(value);
+		case 'instantiation':
+		case 'type.expression.instantiation':
+			return type_expression_instantiation$292(value);
 		default:
 			return unbuilt('expression.call.member.typeArguments', value);
 	}
@@ -25716,7 +25716,6 @@ type expression_member_reference$194_object$Item =
 	| TailInput<JavaMap, 'expression.call.template', 'template'>
 	| JavaMap['nodes']['expression.call.template']
 	| BuildInput<JavaMap, 'expression.collection.list'>
-	| TailInput<JavaMap, 'expression.collection.list', 'list'>
 	| JavaMap['nodes']['expression.collection.list']
 	| BuildInput<JavaMap, 'expression.member'>
 	| JavaMap['nodes']['expression.member']
@@ -25769,12 +25768,11 @@ type expression_member_reference$194_object$Item =
 	| BuildInput<JavaMap, 'literal.string.multiline'>
 	| TailInput<JavaMap, 'literal.string.multiline', 'multiline'>
 	| JavaMap['nodes']['literal.string.multiline']
-	| BuildInput<JavaMap, 'type.array'>
-	| TailInput<JavaMap, 'type.array', 'array'>
-	| JavaMap['nodes']['type.array']
-	| BuildInput<JavaMap, 'type.generic'>
-	| TailInput<JavaMap, 'type.generic', 'generic'>
-	| JavaMap['nodes']['type.generic']
+	| BuildInput<JavaMap, 'type.expression.collection.list'>
+	| JavaMap['nodes']['type.expression.collection.list']
+	| BuildInput<JavaMap, 'type.expression.instantiation'>
+	| TailInput<JavaMap, 'type.expression.instantiation', 'instantiation'>
+	| JavaMap['nodes']['type.expression.instantiation']
 	| Unmapped<'java:annotated_type'>;
 const expression_member_reference$194_object = (value: expression_member_reference$194_object$Item) => {
 	if (typeof value === 'string') {
@@ -25837,7 +25835,6 @@ const expression_member_reference$194_object = (value: expression_member_referen
 		case 'template':
 		case 'expression.call.template':
 			return unbuilt('expression.member_reference.object', value);
-		case 'list':
 		case 'expression.collection.list':
 			return unbuilt('expression.member_reference.object', value);
 		case 'expression.member':
@@ -25897,12 +25894,11 @@ const expression_member_reference$194_object = (value: expression_member_referen
 		case 'multiline':
 		case 'literal.string.multiline':
 			return literal_string_multiline$331(value);
-		case 'array':
-		case 'type.array':
+		case 'type.expression.collection.list':
 			return unbuilt('expression.member_reference.object', value);
-		case 'generic':
-		case 'type.generic':
-			return type_generic$292(value);
+		case 'instantiation':
+		case 'type.expression.instantiation':
+			return type_expression_instantiation$292(value);
 		default:
 			return unbuilt('expression.member_reference.object', value);
 	}
@@ -25930,12 +25926,12 @@ type expression_member_reference$194_typeArguments$item$Item =
 	| BuildInput<JavaMap, 'identifier.qualified'>
 	| TailInput<JavaMap, 'identifier.qualified', 'qualified'>
 	| JavaMap['nodes']['identifier.qualified']
-	| BuildInput<JavaMap, 'type.array'>
-	| TailInput<JavaMap, 'type.array', 'array'>
-	| JavaMap['nodes']['type.array']
-	| BuildInput<JavaMap, 'type.generic'>
-	| TailInput<JavaMap, 'type.generic', 'generic'>
-	| JavaMap['nodes']['type.generic']
+	| BuildInput<JavaMap, 'type.expression.collection.list'>
+	| TailInput<JavaMap, 'type.expression.collection.list', 'list'>
+	| JavaMap['nodes']['type.expression.collection.list']
+	| BuildInput<JavaMap, 'type.expression.instantiation'>
+	| TailInput<JavaMap, 'type.expression.instantiation', 'instantiation'>
+	| JavaMap['nodes']['type.expression.instantiation']
 	| Unmapped<'java:annotated_type'>
 	| Unmapped<'java:wildcard'>;
 const expression_member_reference$194_typeArguments$item = (
@@ -25978,12 +25974,12 @@ const expression_member_reference$194_typeArguments$item = (
 		case 'qualified':
 		case 'identifier.qualified':
 			return unbuilt('expression.member_reference.typeArguments', value);
-		case 'array':
-		case 'type.array':
+		case 'list':
+		case 'type.expression.collection.list':
 			return unbuilt('expression.member_reference.typeArguments', value);
-		case 'generic':
-		case 'type.generic':
-			return type_generic$292(value);
+		case 'instantiation':
+		case 'type.expression.instantiation':
+			return type_expression_instantiation$292(value);
 		default:
 			return unbuilt('expression.member_reference.typeArguments', value);
 	}
@@ -26457,12 +26453,12 @@ type literal_class$186_type$Item =
 	| BuildInput<JavaMap, 'identifier.qualified'>
 	| TailInput<JavaMap, 'identifier.qualified', 'qualified'>
 	| JavaMap['nodes']['identifier.qualified']
-	| BuildInput<JavaMap, 'type.array'>
-	| TailInput<JavaMap, 'type.array', 'array'>
-	| JavaMap['nodes']['type.array']
-	| BuildInput<JavaMap, 'type.generic'>
-	| TailInput<JavaMap, 'type.generic', 'generic'>
-	| JavaMap['nodes']['type.generic'];
+	| BuildInput<JavaMap, 'type.expression.collection.list'>
+	| TailInput<JavaMap, 'type.expression.collection.list', 'list'>
+	| JavaMap['nodes']['type.expression.collection.list']
+	| BuildInput<JavaMap, 'type.expression.instantiation'>
+	| TailInput<JavaMap, 'type.expression.instantiation', 'instantiation'>
+	| JavaMap['nodes']['type.expression.instantiation'];
 const literal_class$186_type = (value: literal_class$186_type$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -26502,12 +26498,12 @@ const literal_class$186_type = (value: literal_class$186_type$Item) => {
 		case 'qualified':
 		case 'identifier.qualified':
 			return unbuilt('literal.class.type', value);
-		case 'array':
-		case 'type.array':
+		case 'list':
+		case 'type.expression.collection.list':
 			return unbuilt('literal.class.type', value);
-		case 'generic':
-		case 'type.generic':
-			return type_generic$292(value);
+		case 'instantiation':
+		case 'type.expression.instantiation':
+			return type_expression_instantiation$292(value);
 		default:
 			return unbuilt('literal.class.type', value);
 	}
@@ -28237,24 +28233,24 @@ const statement_throw$221_expression = (value: statement_throw$221_expression$It
 			return unbuilt('statement.throw.expression', value);
 	}
 };
-type type_generic$292_type$Item =
+type type_expression_instantiation$292_type$Item =
 	| Text<JavaMap, 'identifier'>
 	| BuildInput<JavaMap, 'identifier'>
 	| JavaMap['nodes']['identifier']
 	| PathInput<JavaMap, 'identifier.qualified'>
 	| TailInput<JavaMap, 'identifier.qualified', 'qualified'>
 	| JavaMap['nodes']['identifier.qualified'];
-const type_generic$292_type = (value: type_generic$292_type$Item) => {
+const type_expression_instantiation$292_type = (value: type_expression_instantiation$292_type$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
 		return b.identifier(value);
 	}
 	if (typeof value === 'number') {
-		return unnumbered('type.generic.type', Number.isSafeInteger(value) ? 'integer' : 'float');
+		return unnumbered('type.expression.instantiation.type', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 291])) return value;
-		return unseated('type.generic.type', value);
+		return unseated('type.expression.instantiation.type', value);
 	}
 	switch (value.$path) {
 		case 'identifier':
@@ -28262,12 +28258,12 @@ const type_generic$292_type = (value: type_generic$292_type$Item) => {
 		case undefined:
 		case 'qualified':
 		case 'identifier.qualified':
-			return unbuilt('type.generic.type', value);
+			return unbuilt('type.expression.instantiation.type', value);
 		default:
-			return unbuilt('type.generic.type', value);
+			return unbuilt('type.expression.instantiation.type', value);
 	}
 };
-type type_generic$292_typeArguments$item$Item =
+type type_expression_instantiation$292_typeArguments$item$Item =
 	| 'boolean'
 	| 'byte'
 	| 'char'
@@ -28290,15 +28286,17 @@ type type_generic$292_typeArguments$item$Item =
 	| BuildInput<JavaMap, 'identifier.qualified'>
 	| TailInput<JavaMap, 'identifier.qualified', 'qualified'>
 	| JavaMap['nodes']['identifier.qualified']
-	| BuildInput<JavaMap, 'type.array'>
-	| TailInput<JavaMap, 'type.array', 'array'>
-	| JavaMap['nodes']['type.array']
-	| BuildInput<JavaMap, 'type.generic'>
-	| TailInput<JavaMap, 'type.generic', 'generic'>
-	| JavaMap['nodes']['type.generic']
+	| BuildInput<JavaMap, 'type.expression.collection.list'>
+	| TailInput<JavaMap, 'type.expression.collection.list', 'list'>
+	| JavaMap['nodes']['type.expression.collection.list']
+	| BuildInput<JavaMap, 'type.expression.instantiation'>
+	| TailInput<JavaMap, 'type.expression.instantiation', 'instantiation'>
+	| JavaMap['nodes']['type.expression.instantiation']
 	| Unmapped<'java:annotated_type'>
 	| Unmapped<'java:wildcard'>;
-const type_generic$292_typeArguments$item = (value: type_generic$292_typeArguments$item$Item) => {
+const type_expression_instantiation$292_typeArguments$item = (
+	value: type_expression_instantiation$292_typeArguments$item$Item
+) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'boolean':
@@ -28323,27 +28321,27 @@ const type_generic$292_typeArguments$item = (value: type_generic$292_typeArgumen
 		}
 	}
 	if (typeof value === 'number') {
-		return unnumbered('type.generic.typeArguments', Number.isSafeInteger(value) ? 'integer' : 'float');
+		return unnumbered('type.expression.instantiation.typeArguments', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 196, 288, 289, 290, 291, 292, 293, 294, 295]))
 			return value;
-		return unseated('type.generic.typeArguments', value);
+		return unseated('type.expression.instantiation.typeArguments', value);
 	}
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
-			return unbuilt('type.generic.typeArguments', value);
-		case 'array':
-		case 'type.array':
-			return unbuilt('type.generic.typeArguments', value);
-		case 'generic':
-		case 'type.generic':
-			return type_generic$292(value);
+			return unbuilt('type.expression.instantiation.typeArguments', value);
+		case 'list':
+		case 'type.expression.collection.list':
+			return unbuilt('type.expression.instantiation.typeArguments', value);
+		case 'instantiation':
+		case 'type.expression.instantiation':
+			return type_expression_instantiation$292(value);
 		default:
-			return unbuilt('type.generic.typeArguments', value);
+			return unbuilt('type.expression.instantiation.typeArguments', value);
 	}
 };
 const argument_named$238 = (
@@ -29211,19 +29209,24 @@ const statement_try$333 = (
 	if (unroutedSlot !== undefined) return unrouted('statement.try', unroutedSlot);
 	return b.tryStatementFinally({});
 };
-const type_generic$292 = (input: PathInput<JavaMap, 'type.generic', 'generic'>): ReturnType<typeof b.genericType> => {
+const type_expression_instantiation$292 = (
+	input: PathInput<JavaMap, 'type.expression.instantiation', 'instantiation'>
+): ReturnType<typeof b.genericType> => {
 	const unroutedSlot = unroutedIn(input, ['type', 'typeArguments']);
-	if (unroutedSlot !== undefined) return unrouted('type.generic', unroutedSlot);
+	if (unroutedSlot !== undefined) return unrouted('type.expression.instantiation', unroutedSlot);
 	const typeArguments$first = (input.typeArguments ?? [])[0];
 	const typeArguments$rest = (input.typeArguments ?? []).slice(1);
 	return b.genericType({
-		content: input.type === undefined ? missing('type.generic.type') : type_generic$292_type(input.type),
+		content:
+			input.type === undefined
+				? missing('type.expression.instantiation.type')
+				: type_expression_instantiation$292_type(input.type),
 		typeArguments:
 			typeArguments$first === undefined
 				? b.typeArguments()
 				: b.typeArguments(
-						type_generic$292_typeArguments$item(typeArguments$first),
-						...typeArguments$rest.map(type_generic$292_typeArguments$item)
+						type_expression_instantiation$292_typeArguments$item(typeArguments$first),
+						...typeArguments$rest.map(type_expression_instantiation$292_typeArguments$item)
 					)
 	});
 };
@@ -29552,8 +29555,8 @@ const statement_throw = (input: PathInput<JavaMap, 'statement.throw'>) => {
 const statement_try = (input: PathInput<JavaMap, 'statement.try'>) => {
 	return statement_try$333(input);
 };
-const type_generic = (input: PathInput<JavaMap, 'type.generic'>) => {
-	return type_generic$292(input);
+const type_expression_instantiation = (input: PathInput<JavaMap, 'type.expression.instantiation'>) => {
+	return type_expression_instantiation$292(input);
 };
 const type_primitive_boolean = (input: PathInput<JavaMap, 'type.primitive.boolean'>) => {
 	return type_primitive_boolean$109(input);
@@ -29673,7 +29676,7 @@ export const portableBuild = {
 		try: statement_try
 	},
 	type: {
-		generic: type_generic,
+		expression: { instantiation: type_expression_instantiation },
 		primitive: {
 			boolean: type_primitive_boolean,
 			character: type_primitive_character,

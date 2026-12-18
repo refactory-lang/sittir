@@ -10538,22 +10538,22 @@ export function objectTemplateLiteralType$with$elements(this: WithMembers, ...ar
 
 export function buildInferType<
 	NameSlot extends T.InferType.Config['name'],
-	TypeSlot extends T.InferType.Config['type']
->(config: RefusingConfig<T.InferType.Config, { name: NameSlot; type: TypeSlot }, T.InferType>): T.InferType.Bound;
+	BoundsSlot extends T.InferType.Config['bounds']
+>(config: RefusingConfig<T.InferType.Config, { name: NameSlot; bounds: BoundsSlot }, T.InferType>): T.InferType.Bound;
 export function buildInferType(config: T.InferType.Config): T.InferType.Bound {
 	currentHandle()?.admit?.(TSKindId.InferType, [config]);
 	const _name = config.name;
-	const _type = kindIdStorage<NonNullable<T.InferType['_type']>>(config.type);
+	const _bounds = kindIdStorage<NonNullable<T.InferType['_bounds']>>(config.bounds);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'infer_type', { name: _name, type: _type });
+	if (handle !== undefined) admitChildren(handle, 'infer_type', { name: _name, bounds: _bounds });
 	const node = {
 		$type: TSKindId.InferType as const,
 		_name,
-		_type,
+		_bounds,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
 		name: objectInferType$name,
-		type: objectInferType$type,
+		bounds: objectInferType$bounds,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -10566,7 +10566,7 @@ export function buildInferType(config: T.InferType.Config): T.InferType.Bound {
 		[WITH]: buildInferType$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { name: objectInferType$with$name, type: objectInferType$with$type, [RECEIVER]: node };
+	node.$with = { name: objectInferType$with$name, bounds: objectInferType$with$bounds, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.InferType.Bound;
 }
@@ -10579,9 +10579,9 @@ function buildInferType$with(node: Held, setter: string, args: readonly unknown[
 			return applySetter(args, (value: Admit<T.Identifier>) =>
 				rebuilt(node, handle, () => buildInferType({ ...config, name: value }))
 			);
-		case 'type':
-			return applySetter(args, (value?: Admit<NonNullable<T.InferType.Config>['type']>) =>
-				rebuilt(node, handle, () => buildInferType({ ...config, type: value }))
+		case 'bounds':
+			return applySetter(args, (value?: Admit<NonNullable<T.InferType.Config>['bounds']>) =>
+				rebuilt(node, handle, () => buildInferType({ ...config, bounds: value }))
 			);
 	}
 	throw new Error(`infer_type has no $with.${setter}`);
@@ -10589,14 +10589,14 @@ function buildInferType$with(node: Held, setter: string, args: readonly unknown[
 export function objectInferType$name(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_name');
 }
-export function objectInferType$type(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_type');
+export function objectInferType$bounds(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_bounds');
 }
 export function objectInferType$with$name(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'name', args);
 }
-export function objectInferType$with$type(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'type', args);
+export function objectInferType$with$bounds(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'bounds', args);
 }
 
 export function buildConditionalType<

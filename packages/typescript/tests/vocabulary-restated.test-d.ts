@@ -557,26 +557,34 @@ export declare namespace Statement.Loop.While {
 	}
 }
 
-export declare namespace Type.Function.Constructor {
-	type Child = V.Type.Function.Constructor<TypeScriptMap>;
-	type Parent = V.Type.Function<TypeScriptMap, 'type.function.constructor'>;
+export declare namespace Type.Expression.Function.Constructor {
+	type Child = V.Type.Expression.Function.Constructor<TypeScriptMap>;
+	type Parent = V.Type.Expression.Function<TypeScriptMap, 'type.expression.function.constructor'>;
 	interface Restated {
 		readonly parameters: Fit<Child['parameters'], Parent['parameters']>;
 		readonly typeParameters: Fit<Child['typeParameters'], Parent['typeParameters']>;
 	}
 }
 
-export declare namespace Type.Operator.Keyof {
-	type Child = V.Type.Operator.Keyof<TypeScriptMap>;
-	type Parent = V.Type.Operator<TypeScriptMap, 'type.operator.keyof'>;
+export declare namespace Type.Expression.Unary.Keyof {
+	type Child = V.Type.Expression.Unary.Keyof<TypeScriptMap>;
+	type Parent = V.Type.Expression.Unary<TypeScriptMap, 'type.expression.unary.keyof'>;
 	interface Restated {
 		readonly type: Fit<Child['type'], Parent['type']>;
 	}
 }
 
-export declare namespace Type.Operator.Readonly {
-	type Child = V.Type.Operator.Readonly<TypeScriptMap>;
-	type Parent = V.Type.Operator<TypeScriptMap, 'type.operator.readonly'>;
+export declare namespace Type.Expression.Unary.Readonly {
+	type Child = V.Type.Expression.Unary.Readonly<TypeScriptMap>;
+	type Parent = V.Type.Expression.Unary<TypeScriptMap, 'type.expression.unary.readonly'>;
+	interface Restated {
+		readonly type: Fit<Child['type'], Parent['type']>;
+	}
+}
+
+export declare namespace Type.Expression.Unary.Typeof {
+	type Child = V.Type.Expression.Unary.Typeof<TypeScriptMap>;
+	type Parent = V.Type.Expression.Unary<TypeScriptMap, 'type.expression.unary.typeof'>;
 	interface Restated {
 		readonly type: Fit<Child['type'], Parent['type']>;
 	}

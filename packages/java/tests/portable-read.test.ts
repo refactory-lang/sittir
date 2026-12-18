@@ -138,7 +138,7 @@ describe.each(Object.entries(engines))('a class literal reads as literal.class h
 		const { read, built } = await readOf('String[].class.getName()');
 		expect(read).toEqual({
 			$path: 'expression.call.member',
-			callee: { $path: 'expression.member', object: literal({ $path: 'type.array', element: 'String', dimensions: [] }), property: 'getName' },
+			callee: { $path: 'expression.member', object: literal({ $path: 'type.expression.collection.list', element: 'String', dimensions: [] }), property: 'getName' },
 			arguments: []
 		});
 		expect(built(read)).toBe('String[].class.getName()');

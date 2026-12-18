@@ -7307,9 +7307,9 @@ export function resolveInferType_name(value: T.InferType.LooseConfig['name']): A
 	return _resolveOneLeaf<T.Identifier>(value, 'identifier', _S1, 'InferType.name');
 }
 
-export function resolveInferType_type(value: T.InferType.LooseConfig['type']): Admit<T.InferType['_type']> {
+export function resolveInferType_bounds(value: T.InferType.LooseConfig['bounds']): Admit<T.InferType['_bounds']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(value, [], () => _resolveOne<T.Type>(value, _K42, _K43, undefined, _S1, 'InferType.type')),
+		_resolveKindEnum(value, [], () => _resolveOne<T.Type>(value, _K42, _K43, undefined, _S1, 'InferType.bounds')),
 		[]
 	);
 }
@@ -7322,7 +7322,7 @@ export function coerceToInferType(input: T.InferType.Loose): ReturnType<typeof F
 	currentHandle()?.admit?.(TSKindId.InferType, [input]);
 	return F.buildInferType({
 		name: resolveInferType_name(input.name),
-		type: resolveInferType_type(input.type)
+		bounds: resolveInferType_bounds(input.bounds)
 	});
 }
 
@@ -14105,7 +14105,7 @@ export const _slotKeys: { readonly [kind: string]: readonly string[] | undefined
 		constructor_type: ['abstract', 'typeParameters', 'parameters', 'type'],
 		template_type: ['type'],
 		template_literal_type: ['elements'],
-		infer_type: ['name', 'type'],
+		infer_type: ['name', 'bounds'],
 		conditional_type: ['checkType', 'extendsType', 'consequence', 'alternative'],
 		generic_type: ['type', 'typeArguments'],
 		type_predicate: ['parameter', 'type'],

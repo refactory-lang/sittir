@@ -229,10 +229,10 @@
 			"field": "array_expression_semi_after"
 		}
 	],
-	"array_type": [
+	"array_type_list": [
 		{
 			"kind": "seam",
-			"field": "array_type_before"
+			"field": "array_type_list_before"
 		},
 		{
 			"kind": "text",
@@ -247,40 +247,50 @@
 			"name": "element"
 		},
 		{
-			"kind": "if",
-			"arms": [
-				{
-					"test": "length",
-					"body": [
-						{
-							"kind": "seam",
-							"field": "semi_before"
-						},
-						{
-							"kind": "text",
-							"text": ";"
-						},
-						{
-							"kind": "seam",
-							"field": "semi_after"
-						},
-						{
-							"kind": "if",
-							"arms": [
-								{
-									"test": "length",
-									"body": [
-										{
-											"kind": "slot",
-											"name": "length"
-										}
-									]
-								}
-							]
-						}
-					]
-				}
-			]
+			"kind": "seam",
+			"field": "rbrack_before"
+		},
+		{
+			"kind": "text",
+			"text": "]"
+		},
+		{
+			"kind": "seam",
+			"field": "array_type_list_after"
+		}
+	],
+	"array_type_semi": [
+		{
+			"kind": "seam",
+			"field": "array_type_semi_before"
+		},
+		{
+			"kind": "text",
+			"text": "["
+		},
+		{
+			"kind": "seam",
+			"field": "lbrack_after"
+		},
+		{
+			"kind": "slot",
+			"name": "element"
+		},
+		{
+			"kind": "seam",
+			"field": "semi_before"
+		},
+		{
+			"kind": "text",
+			"text": ";"
+		},
+		{
+			"kind": "seam",
+			"field": "semi_after"
+		},
+		{
+			"kind": "slot",
+			"name": "length"
 		},
 		{
 			"kind": "seam",
@@ -292,7 +302,7 @@
 		},
 		{
 			"kind": "seam",
-			"field": "array_type_after"
+			"field": "array_type_semi_after"
 		}
 	],
 	"assignment_expression": [

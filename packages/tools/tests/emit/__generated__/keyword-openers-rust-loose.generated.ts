@@ -19,9 +19,7 @@ export function rebuildKeywordOpenersRustLoose() {
 			}), rs.build.parameter({
 				name: "b",
 				type: rs.build.referenceType({
-					type: rs.build.arrayType({
-						element: "Foo",
-					}),
+					type: rs.build.arrayTypeList("Foo"),
 				}),
 			})),
 			returnType: rs.build.genericType({

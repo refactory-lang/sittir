@@ -15484,7 +15484,7 @@ export const build: PortableBuildTable = {
 				}
 			]
 		},
-		'type.array': {
+		'type.expression.collection.list': {
 			root: true,
 			arms: [
 				{
@@ -15562,7 +15562,7 @@ export const build: PortableBuildTable = {
 				}
 			]
 		},
-		'type.generic': {
+		'type.expression.instantiation': {
 			root: true,
 			arms: [
 				{

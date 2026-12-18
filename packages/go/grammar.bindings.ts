@@ -3,7 +3,7 @@
 import sittir from './grammar.sittir.ts';
 import { enrich, field, wire } from '../codegen/src/dsl/dsl-authoring.ts';
 
-export const hash = "73bbeeb05ebc4283360bb7c5be5dad3d2096fcc19410fdfd12a83a45873d2147";
+export const hash = "bc1bc4bcef405a64aefae9621ad0af453551aea87940839f58fb279316cafa12";
 
 export const renames = {
 	source_file: "file",
@@ -31,7 +31,12 @@ export const renames = {
 	composite_literal: "map_expression",
 	assignment_statement: "assignment_expression",
 	blank_identifier: "wildcard_pattern",
-	struct_type: "object_type",
+	pointer_type: "reference_expression_type",
+	array_type: "repeat_list_expression_type",
+	function_type: "function_expression_type",
+	generic_type: "instantiation_expression_type",
+	struct_type: "object_expression_type",
+	parenthesized_type: "parenthesized_expression_type",
 	int_literal: "integer_number_literal",
 	int_literal_arm1: "binary_integer_number_literal",
 	int_literal_arm4: "octal_integer_number_literal",

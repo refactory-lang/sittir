@@ -216,6 +216,9 @@ export interface SubBuilderRowKind {
 	arrayExpression: TSKindId.ArrayExpressionList;
 	'arrayExpression.list': TSKindId.ArrayExpressionList;
 	'arrayExpression.semi': TSKindId.ArrayExpressionSemi;
+	arrayType: TSKindId.ArrayTypeList;
+	'arrayType.list': TSKindId.ArrayTypeList;
+	'arrayType.semi': TSKindId.ArrayTypeSemi;
 	charLiteral: TSKindId.CharLiteralPlain;
 	'charLiteral.empty': TSKindId.CharLiteralEmpty;
 	'charLiteral.escaped': TSKindId.CharLiteralEscapedSimple;

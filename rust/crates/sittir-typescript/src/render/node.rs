@@ -30727,7 +30727,7 @@ fn prepare_template_literal_type<N: TemplateLiteralTypePrepare + ?Sized>(node: &
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::INFER_TYPE, layout = [kind::INFER_KEYWORD, kind::EXTENDS_KEYWORD], words = 4, order = [name, type_], edges = ([token(kind::INFER_KEYWORD)], [slot(type_), slot(name)]), fields = InferTypeFields, prepare = InferTypePrepare, view = InferTypeNodeRecord, prepare_fn = prepare_infer_type)]
+#[node(kind = kind::INFER_TYPE, layout = [kind::INFER_KEYWORD, kind::EXTENDS_KEYWORD], words = 4, order = [name, bounds], edges = ([token(kind::INFER_KEYWORD)], [slot(bounds), slot(name)]), fields = InferTypeFields, prepare = InferTypePrepare, view = InferTypeNodeRecord, prepare_fn = prepare_infer_type)]
 pub struct InferTypeNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -30737,9 +30737,9 @@ pub struct InferTypeNode {
     #[wire(key = "_name")]
     #[slot(field = field::NAME, word = 2)]
     pub name: ::sittir_core::SlotValue<IdentifierNode>,
-    #[wire(key = "_type")]
-    #[slot(field = field::TYPE, word = 3)]
-    pub type_: Option<::sittir_core::SlotValue<Box<TypeNode>>>,
+    #[wire(key = "_bounds")]
+    #[slot(field = field::BOUNDS, word = 3)]
+    pub bounds: Option<::sittir_core::SlotValue<Box<TypeNode>>>,
 }
 
 impl ::sittir_core::view::KindOf for InferTypeNode {
@@ -30801,7 +30801,7 @@ fn prepare_infer_type<N: InferTypePrepare + ?Sized>(node: &mut N, overlay: &mut 
     ::sittir_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
     ::sittir_core::prepare::prepare_edges(::sittir_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::sittir_core::types::KindId(341), (None, None), ctx);
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.name, overlay, ctx)?;
-    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.type_, overlay, ctx)?;
+    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.bounds, overlay, ctx)?;
     Ok(())
 }
 
@@ -51321,18 +51321,18 @@ fn render_template_literal_type<N: TemplateLiteralTypeFields + ?Sized>(node: &N,
 }
 
 fn render_infer_type<N: InferTypeFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
+    let bounds = View::new(node.bounds(), "{}");
     let name = node.name();
-    let type_ = View::new(node.type_(), "{}");
     w.edge(::sittir_core::types::KindId(341), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
     w.text("infer")?;
     w.site_at(options::SITE_INFER_TYPE_INFER_KEYWORD_AFTER);
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_name", ::sittir_core::types::ItemIndex(0), w, |w| name.render(w))?;
-    if type_.is_present() {
+    if bounds.is_present() {
         w.site_at(options::SITE_INFER_TYPE_EXTENDS_KEYWORD_BEFORE);
         w.text("extends")?;
         w.site_at(options::SITE_INFER_TYPE_EXTENDS_KEYWORD_AFTER);
-        if type_.is_present() { w.join_arm(::sittir_core::render::JoinArm::NEXT); }
-        ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_type", ::sittir_core::types::ItemIndex(0), w, |w| type_.render(w))?;
+        if bounds.is_present() { w.join_arm(::sittir_core::render::JoinArm::NEXT); }
+        ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_bounds", ::sittir_core::types::ItemIndex(0), w, |w| bounds.render(w))?;
     }
     w.edge(::sittir_core::types::KindId(341), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())

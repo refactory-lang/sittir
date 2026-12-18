@@ -17,7 +17,7 @@ describe('a python type parameter is a name with an optional bound, as CPython r
 		['print(type)\n', '{"$path":"file","statements":[{"$path":"expression.call","callee":"print","arguments":["type"]}]}'],
 		[
 			'x: type[int]\n',
-			'{"$path":"file","statements":[{"$path":"declaration.variable","name":"x","type":{"$path":"type.generic","type":"type","typeArguments":["int"]}}]}'
+			'{"$path":"file","statements":[{"$path":"declaration.variable","name":"x","type":{"$path":"type.expression.instantiation","type":"type","typeArguments":["int"]}}]}'
 		]
 	])('keeps the soft keyword in %j', (source, read) => {
 		expect(readOf(source)).toBe(read);
@@ -25,7 +25,7 @@ describe('a python type parameter is a name with an optional bound, as CPython r
 
 	it('reads a generic type\'s arguments as typeArguments', () => {
 		expect(readOf('x: dict[str, int] = {}\n')).toBe(
-			'{"$path":"file","statements":[{"$path":"declaration.variable","name":"x","type":{"$path":"type.generic","type":"dict","typeArguments":["str","int"]},"value":{"$path":"expression.collection.map","elements":[]}}]}'
+			'{"$path":"file","statements":[{"$path":"declaration.variable","name":"x","type":{"$path":"type.expression.instantiation","type":"dict","typeArguments":["str","int"]},"value":{"$path":"expression.collection.map","elements":[]}}]}'
 		);
 	});
 
@@ -65,12 +65,12 @@ describe('a python type parameter is a name with an optional bound, as CPython r
 	it.each([
 		[
 			'type X[T] = list[T]\n',
-			'{"$path":"file","statements":[{"$path":"declaration.type.type_alias","name":"X","typeParameters":[{"$path":"declaration.type_parameter","name":"T","bounds":[]}],"value":{"$path":"type.generic","type":"list","typeArguments":["T"]}}]}'
+			'{"$path":"file","statements":[{"$path":"declaration.type.type_alias","name":"X","typeParameters":[{"$path":"declaration.type_parameter","name":"T","bounds":[]}],"value":{"$path":"type.expression.instantiation","type":"list","typeArguments":["T"]}}]}'
 		],
 		['type X = int\n', '{"$path":"file","statements":[{"$path":"declaration.type.type_alias","name":"X","value":"int","typeParameters":[]}]}'],
 		[
 			'type X[T: int] = list[T]\n',
-			'{"$path":"file","statements":[{"$path":"declaration.type.type_alias","name":"X","typeParameters":[{"$path":"declaration.type_parameter","name":"T","bounds":["int"]}],"value":{"$path":"type.generic","type":"list","typeArguments":["T"]}}]}'
+			'{"$path":"file","statements":[{"$path":"declaration.type.type_alias","name":"X","typeParameters":[{"$path":"declaration.type_parameter","name":"T","bounds":["int"]}],"value":{"$path":"type.expression.instantiation","type":"list","typeArguments":["T"]}}]}'
 		]
 	])('reads the alias %j as its name, parameters and value', (source, read) => {
 		expect(readOf(source)).toBe(read);

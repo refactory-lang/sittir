@@ -312,10 +312,10 @@
 
 ; ── type ───────────────────────────────────────────────────────────────────────
 (type (_) @element)
-(generic_type) @type.generic
+(generic_type) @type.expression.instantiation
 (generic_type name: (_) @type)
 (generic_type (type_parameter (_) @typeArguments))
-((generic_type (identifier) @_n (type_parameter (types . (type) @type .))) @type.nullable (#eq? @_n "Optional"))
+((generic_type (identifier) @_n (type_parameter (types . (type) @type .))) @type.expression.instantiation.nullable (#eq? @_n "Optional"))
 (union_type) @type.union
 (union_type (_) @types)
 (constrained_type) @type.constrained

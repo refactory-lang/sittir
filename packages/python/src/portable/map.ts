@@ -996,8 +996,8 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
 				| V.Read<PythonMap, 'type.constrained'>
-				| V.Read<PythonMap, 'type.generic'>
-				| V.Read<PythonMap, 'type.nullable'>
+				| V.Read<PythonMap, 'type.expression.instantiation'>
+				| V.Read<PythonMap, 'type.expression.instantiation.nullable'>
 				| V.Read<PythonMap, 'type.rest'>
 				| V.Read<PythonMap, 'type.union'>
 				| T.FloatLeadingPoint.Parsed
@@ -1309,8 +1309,8 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
 				| V.Read<PythonMap, 'type.constrained'>
-				| V.Read<PythonMap, 'type.generic'>
-				| V.Read<PythonMap, 'type.nullable'>
+				| V.Read<PythonMap, 'type.expression.instantiation'>
+				| V.Read<PythonMap, 'type.expression.instantiation.nullable'>
 				| V.Read<PythonMap, 'type.rest'>
 				| V.Read<PythonMap, 'type.union'>
 				| T.FloatLeadingPoint.Parsed
@@ -1697,8 +1697,8 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
 				| V.Read<PythonMap, 'type.constrained'>
-				| V.Read<PythonMap, 'type.generic'>
-				| V.Read<PythonMap, 'type.nullable'>
+				| V.Read<PythonMap, 'type.expression.instantiation'>
+				| V.Read<PythonMap, 'type.expression.instantiation.nullable'>
 				| V.Read<PythonMap, 'type.rest'>
 				| V.Read<PythonMap, 'type.union'>
 				| T.FloatLeadingPoint.Parsed
@@ -1915,8 +1915,8 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
 				| V.Read<PythonMap, 'type.constrained'>
-				| V.Read<PythonMap, 'type.generic'>
-				| V.Read<PythonMap, 'type.nullable'>
+				| V.Read<PythonMap, 'type.expression.instantiation'>
+				| V.Read<PythonMap, 'type.expression.instantiation.nullable'>
 				| V.Read<PythonMap, 'type.rest'>
 				| V.Read<PythonMap, 'type.union'>
 				| T.FloatLeadingPoint.Parsed
@@ -2267,8 +2267,8 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
 				| V.Read<PythonMap, 'type.constrained'>
-				| V.Read<PythonMap, 'type.generic'>
-				| V.Read<PythonMap, 'type.nullable'>
+				| V.Read<PythonMap, 'type.expression.instantiation'>
+				| V.Read<PythonMap, 'type.expression.instantiation.nullable'>
 				| V.Read<PythonMap, 'type.rest'>
 				| V.Read<PythonMap, 'type.union'>
 				| T.FloatLeadingPoint.Parsed
@@ -2618,8 +2618,8 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
 				| V.Read<PythonMap, 'type.constrained'>
-				| V.Read<PythonMap, 'type.generic'>
-				| V.Read<PythonMap, 'type.nullable'>
+				| V.Read<PythonMap, 'type.expression.instantiation'>
+				| V.Read<PythonMap, 'type.expression.instantiation.nullable'>
 				| V.Read<PythonMap, 'type.rest'>
 				| V.Read<PythonMap, 'type.union'>
 				| T.FloatLeadingPoint.Parsed
@@ -2882,8 +2882,8 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
 				| V.Read<PythonMap, 'type.constrained'>
-				| V.Read<PythonMap, 'type.generic'>
-				| V.Read<PythonMap, 'type.nullable'>
+				| V.Read<PythonMap, 'type.expression.instantiation'>
+				| V.Read<PythonMap, 'type.expression.instantiation.nullable'>
 				| V.Read<PythonMap, 'type.rest'>
 				| V.Read<PythonMap, 'type.union'>
 				| T.FloatLeadingPoint.Parsed
@@ -3211,8 +3211,8 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
 				| V.Read<PythonMap, 'type.constrained'>
-				| V.Read<PythonMap, 'type.generic'>
-				| V.Read<PythonMap, 'type.nullable'>
+				| V.Read<PythonMap, 'type.expression.instantiation'>
+				| V.Read<PythonMap, 'type.expression.instantiation.nullable'>
 				| V.Read<PythonMap, 'type.rest'>
 				| V.Read<PythonMap, 'type.union'>
 				| T.FloatLeadingPoint.Parsed
@@ -3661,8 +3661,8 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
 				| V.Read<PythonMap, 'type.constrained'>
-				| V.Read<PythonMap, 'type.generic'>
-				| V.Read<PythonMap, 'type.nullable'>
+				| V.Read<PythonMap, 'type.expression.instantiation'>
+				| V.Read<PythonMap, 'type.expression.instantiation.nullable'>
 				| V.Read<PythonMap, 'type.rest'>
 				| V.Read<PythonMap, 'type.union'>
 				| T.FloatLeadingPoint.Parsed
@@ -3759,8 +3759,8 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
 				| V.Read<PythonMap, 'type.constrained'>
-				| V.Read<PythonMap, 'type.generic'>
-				| V.Read<PythonMap, 'type.nullable'>
+				| V.Read<PythonMap, 'type.expression.instantiation'>
+				| V.Read<PythonMap, 'type.expression.instantiation.nullable'>
 				| V.Read<PythonMap, 'type.rest'>
 				| V.Read<PythonMap, 'type.union'>
 				| T.FloatLeadingPoint.Parsed
@@ -3874,8 +3874,8 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
 				| V.Read<PythonMap, 'type.constrained'>
-				| V.Read<PythonMap, 'type.generic'>
-				| V.Read<PythonMap, 'type.nullable'>
+				| V.Read<PythonMap, 'type.expression.instantiation'>
+				| V.Read<PythonMap, 'type.expression.instantiation.nullable'>
 				| V.Read<PythonMap, 'type.rest'>
 				| V.Read<PythonMap, 'type.union'>
 				| T.FloatLeadingPoint.Parsed
@@ -14393,8 +14393,8 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
 				| V.Read<PythonMap, 'type.constrained'>
-				| V.Read<PythonMap, 'type.generic'>
-				| V.Read<PythonMap, 'type.nullable'>
+				| V.Read<PythonMap, 'type.expression.instantiation'>
+				| V.Read<PythonMap, 'type.expression.instantiation.nullable'>
 				| V.Read<PythonMap, 'type.rest'>
 				| V.Read<PythonMap, 'type.union'>
 				| T.FloatLeadingPoint.Parsed
@@ -14494,8 +14494,8 @@ export interface PythonMap extends V.GrammarMap {
 								| V.Read<PythonMap, 'literal.string.unicode'>
 								| V.Read<PythonMap, 'pattern.rest'>
 								| V.Read<PythonMap, 'type.constrained'>
-								| V.Read<PythonMap, 'type.generic'>
-								| V.Read<PythonMap, 'type.nullable'>
+								| V.Read<PythonMap, 'type.expression.instantiation'>
+								| V.Read<PythonMap, 'type.expression.instantiation.nullable'>
 								| V.Read<PythonMap, 'type.rest'>
 								| V.Read<PythonMap, 'type.union'>
 								| T.FloatLeadingPoint.Parsed
@@ -18464,8 +18464,8 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
 				| V.Read<PythonMap, 'type.constrained'>
-				| V.Read<PythonMap, 'type.generic'>
-				| V.Read<PythonMap, 'type.nullable'>
+				| V.Read<PythonMap, 'type.expression.instantiation'>
+				| V.Read<PythonMap, 'type.expression.instantiation.nullable'>
 				| V.Read<PythonMap, 'type.rest'>
 				| V.Read<PythonMap, 'type.union'>
 				| T.FloatLeadingPoint.Parsed
@@ -18559,8 +18559,8 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
 				| V.Read<PythonMap, 'type.constrained'>
-				| V.Read<PythonMap, 'type.generic'>
-				| V.Read<PythonMap, 'type.nullable'>
+				| V.Read<PythonMap, 'type.expression.instantiation'>
+				| V.Read<PythonMap, 'type.expression.instantiation.nullable'>
 				| V.Read<PythonMap, 'type.rest'>
 				| V.Read<PythonMap, 'type.union'>
 				| T.FloatLeadingPoint.Parsed
@@ -18569,7 +18569,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.String.Parsed;
 			readonly $forms: V.Form<'baseType' | 'constraint'>;
 		};
-		readonly 'type.generic': {
+		readonly 'type.expression.instantiation': {
 			readonly type: V.Read<PythonMap, 'identifier'>;
 			readonly typeArguments:
 				| V.Read<PythonMap, 'expression.assignment'>
@@ -18658,8 +18658,8 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
 				| V.Read<PythonMap, 'type.constrained'>
-				| V.Read<PythonMap, 'type.generic'>
-				| V.Read<PythonMap, 'type.nullable'>
+				| V.Read<PythonMap, 'type.expression.instantiation'>
+				| V.Read<PythonMap, 'type.expression.instantiation.nullable'>
 				| V.Read<PythonMap, 'type.rest'>
 				| V.Read<PythonMap, 'type.union'>
 				| T.FloatLeadingPoint.Parsed
@@ -18668,7 +18668,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.String.Parsed;
 			readonly $forms: V.Form<'type', never, {}, 'typeArguments'>;
 		};
-		readonly 'type.nullable': {
+		readonly 'type.expression.instantiation.nullable': {
 			readonly type:
 				| V.Read<PythonMap, 'expression.assignment'>
 				| V.Read<PythonMap, 'expression.await'>
@@ -18756,8 +18756,8 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
 				| V.Read<PythonMap, 'type.constrained'>
-				| V.Read<PythonMap, 'type.generic'>
-				| V.Read<PythonMap, 'type.nullable'>
+				| V.Read<PythonMap, 'type.expression.instantiation'>
+				| V.Read<PythonMap, 'type.expression.instantiation.nullable'>
 				| V.Read<PythonMap, 'type.rest'>
 				| V.Read<PythonMap, 'type.union'>
 				| T.FloatLeadingPoint.Parsed
@@ -18769,8 +18769,8 @@ export interface PythonMap extends V.GrammarMap {
 		readonly 'type.rest': {
 			readonly type:
 				| V.Read<PythonMap, 'identifier'>
-				| V.Read<PythonMap, 'type.generic'>
-				| V.Read<PythonMap, 'type.nullable'>;
+				| V.Read<PythonMap, 'type.expression.instantiation'>
+				| V.Read<PythonMap, 'type.expression.instantiation.nullable'>;
 			readonly $forms: V.Form<'type'>;
 		};
 		readonly 'type.union': {
@@ -18861,8 +18861,8 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
 				| V.Read<PythonMap, 'type.constrained'>
-				| V.Read<PythonMap, 'type.generic'>
-				| V.Read<PythonMap, 'type.nullable'>
+				| V.Read<PythonMap, 'type.expression.instantiation'>
+				| V.Read<PythonMap, 'type.expression.instantiation.nullable'>
 				| V.Read<PythonMap, 'type.rest'>
 				| V.Read<PythonMap, 'type.union'>
 				| T.FloatLeadingPoint.Parsed
@@ -19094,8 +19094,8 @@ export interface PythonMap extends V.GrammarMap {
 			readonly 'statement.throw': TSKindId.RaiseStatement;
 			readonly 'statement.try': TSKindId.TryStatement;
 			readonly 'type.constrained': TSKindId.ConstrainedType;
-			readonly 'type.generic': TSKindId.GenericType;
-			readonly 'type.nullable': TSKindId.GenericType;
+			readonly 'type.expression.instantiation': TSKindId.GenericType;
+			readonly 'type.expression.instantiation.nullable': TSKindId.GenericType;
 			readonly 'type.rest': TSKindId.SplatType;
 			readonly 'type.union': TSKindId.UnionType;
 		},
@@ -19292,8 +19292,8 @@ export interface PythonMap extends V.GrammarMap {
 		readonly 'statement.throw': never;
 		readonly 'statement.try': never;
 		readonly 'type.constrained': never;
-		readonly 'type.generic': never;
-		readonly 'type.nullable': never;
+		readonly 'type.expression.instantiation': never;
+		readonly 'type.expression.instantiation.nullable': never;
 		readonly 'type.rest': never;
 		readonly 'type.union': never;
 	};
@@ -21488,7 +21488,7 @@ export interface PythonMap extends V.GrammarMap {
 					| SupertypeSurface<ListSplatPattern, T.ParsedByKindId>;
 			};
 		};
-		readonly 'type.generic': {
+		readonly 'type.expression.instantiation': {
 			readonly typeArguments: {
 				readonly 'expression.lambda':
 					| Exclude<PythonMap['nodes']['expression.lambda'], { readonly $type: Lambda['$type'] }>
@@ -21500,7 +21500,7 @@ export interface PythonMap extends V.GrammarMap {
 					| SupertypeSurface<ListSplatPattern, T.ParsedByKindId>;
 			};
 		};
-		readonly 'type.nullable': {
+		readonly 'type.expression.instantiation.nullable': {
 			readonly type: {
 				readonly 'expression.lambda':
 					| Exclude<PythonMap['nodes']['expression.lambda'], { readonly $type: Lambda['$type'] }>
@@ -22431,8 +22431,8 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'literal.string.raw.multiline': 'string.raw.multiline';
 				readonly 'literal.string.unicode': 'unicode';
 				readonly 'type.constrained': 'constrained';
-				readonly 'type.generic': 'generic';
-				readonly 'type.nullable': 'nullable';
+				readonly 'type.expression.instantiation': 'instantiation';
+				readonly 'type.expression.instantiation.nullable': 'nullable';
 				readonly 'type.union': 'union';
 			};
 			readonly value: {
@@ -22719,8 +22719,8 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'literal.string.raw.multiline': 'string.raw.multiline';
 				readonly 'literal.string.unicode': 'unicode';
 				readonly 'type.constrained': 'constrained';
-				readonly 'type.generic': 'generic';
-				readonly 'type.nullable': 'nullable';
+				readonly 'type.expression.instantiation': 'instantiation';
+				readonly 'type.expression.instantiation.nullable': 'nullable';
 				readonly 'type.union': 'union';
 			};
 			readonly statements: {
@@ -23083,8 +23083,8 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'literal.string.raw.multiline': 'string.raw.multiline';
 				readonly 'literal.string.unicode': 'unicode';
 				readonly 'type.constrained': 'constrained';
-				readonly 'type.generic': 'generic';
-				readonly 'type.nullable': 'nullable';
+				readonly 'type.expression.instantiation': 'instantiation';
+				readonly 'type.expression.instantiation.nullable': 'nullable';
 				readonly 'type.union': 'union';
 			};
 			readonly typeParameters: {
@@ -23287,8 +23287,8 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'literal.string.raw.multiline': 'string.raw.multiline';
 				readonly 'literal.string.unicode': 'unicode';
 				readonly 'type.constrained': 'constrained';
-				readonly 'type.generic': 'generic';
-				readonly 'type.nullable': 'nullable';
+				readonly 'type.expression.instantiation': 'instantiation';
+				readonly 'type.expression.instantiation.nullable': 'nullable';
 				readonly 'type.union': 'union';
 			};
 			readonly statements: {
@@ -23616,8 +23616,8 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'literal.string.raw.multiline': 'string.raw.multiline';
 				readonly 'literal.string.unicode': 'unicode';
 				readonly 'type.constrained': 'constrained';
-				readonly 'type.generic': 'generic';
-				readonly 'type.nullable': 'nullable';
+				readonly 'type.expression.instantiation': 'instantiation';
+				readonly 'type.expression.instantiation.nullable': 'nullable';
 				readonly 'type.union': 'union';
 			};
 			readonly statements: {
@@ -23945,8 +23945,8 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'literal.string.raw.multiline': 'string.raw.multiline';
 				readonly 'literal.string.unicode': 'unicode';
 				readonly 'type.constrained': 'constrained';
-				readonly 'type.generic': 'generic';
-				readonly 'type.nullable': 'nullable';
+				readonly 'type.expression.instantiation': 'instantiation';
+				readonly 'type.expression.instantiation.nullable': 'nullable';
 				readonly 'type.union': 'union';
 			};
 			readonly statements: {
@@ -24190,8 +24190,8 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'literal.string.raw.multiline': 'string.raw.multiline';
 				readonly 'literal.string.unicode': 'unicode';
 				readonly 'type.constrained': 'constrained';
-				readonly 'type.generic': 'generic';
-				readonly 'type.nullable': 'nullable';
+				readonly 'type.expression.instantiation': 'instantiation';
+				readonly 'type.expression.instantiation.nullable': 'nullable';
 				readonly 'type.union': 'union';
 			};
 			readonly statements: {
@@ -24499,8 +24499,8 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'literal.string.raw.multiline': 'string.raw.multiline';
 				readonly 'literal.string.unicode': 'unicode';
 				readonly 'type.constrained': 'constrained';
-				readonly 'type.generic': 'generic';
-				readonly 'type.nullable': 'nullable';
+				readonly 'type.expression.instantiation': 'instantiation';
+				readonly 'type.expression.instantiation.nullable': 'nullable';
 				readonly 'type.union': 'union';
 			};
 		};
@@ -24918,8 +24918,8 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'literal.string.raw.multiline': 'string.raw.multiline';
 				readonly 'literal.string.unicode': 'unicode';
 				readonly 'type.constrained': 'constrained';
-				readonly 'type.generic': 'generic';
-				readonly 'type.nullable': 'nullable';
+				readonly 'type.expression.instantiation': 'instantiation';
+				readonly 'type.expression.instantiation.nullable': 'nullable';
 				readonly 'type.union': 'union';
 			};
 		};
@@ -25008,8 +25008,8 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'literal.string.raw.multiline': 'string.raw.multiline';
 				readonly 'literal.string.unicode': 'unicode';
 				readonly 'type.constrained': 'constrained';
-				readonly 'type.generic': 'generic';
-				readonly 'type.nullable': 'nullable';
+				readonly 'type.expression.instantiation': 'instantiation';
+				readonly 'type.expression.instantiation.nullable': 'nullable';
 				readonly 'type.union': 'union';
 			};
 		};
@@ -25106,8 +25106,8 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'literal.string.raw.multiline': 'string.raw.multiline';
 				readonly 'literal.string.unicode': 'unicode';
 				readonly 'type.constrained': 'constrained';
-				readonly 'type.generic': 'generic';
-				readonly 'type.nullable': 'nullable';
+				readonly 'type.expression.instantiation': 'instantiation';
+				readonly 'type.expression.instantiation.nullable': 'nullable';
 				readonly 'type.union': 'union';
 			};
 			readonly value: {
@@ -34594,8 +34594,8 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'literal.string.raw.multiline': 'string.raw.multiline';
 				readonly 'literal.string.unicode': 'unicode';
 				readonly 'type.constrained': 'constrained';
-				readonly 'type.generic': 'generic';
-				readonly 'type.nullable': 'nullable';
+				readonly 'type.expression.instantiation': 'instantiation';
+				readonly 'type.expression.instantiation.nullable': 'nullable';
 				readonly 'type.union': 'union';
 			};
 		};
@@ -38006,8 +38006,8 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'literal.string.raw.multiline': 'string.raw.multiline';
 				readonly 'literal.string.unicode': 'unicode';
 				readonly 'type.constrained': 'constrained';
-				readonly 'type.generic': 'generic';
-				readonly 'type.nullable': 'nullable';
+				readonly 'type.expression.instantiation': 'instantiation';
+				readonly 'type.expression.instantiation.nullable': 'nullable';
 				readonly 'type.union': 'union';
 			};
 			readonly constraint: {
@@ -38094,12 +38094,12 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'literal.string.raw.multiline': 'string.raw.multiline';
 				readonly 'literal.string.unicode': 'unicode';
 				readonly 'type.constrained': 'constrained';
-				readonly 'type.generic': 'generic';
-				readonly 'type.nullable': 'nullable';
+				readonly 'type.expression.instantiation': 'instantiation';
+				readonly 'type.expression.instantiation.nullable': 'nullable';
 				readonly 'type.union': 'union';
 			};
 		};
-		readonly 'type.generic': {
+		readonly 'type.expression.instantiation': {
 			readonly typeArguments: {
 				readonly 'expression.assignment': 'assignment';
 				readonly 'expression.await': 'await';
@@ -38184,12 +38184,12 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'literal.string.raw.multiline': 'string.raw.multiline';
 				readonly 'literal.string.unicode': 'unicode';
 				readonly 'type.constrained': 'constrained';
-				readonly 'type.generic': 'generic';
-				readonly 'type.nullable': 'nullable';
+				readonly 'type.expression.instantiation': 'instantiation';
+				readonly 'type.expression.instantiation.nullable': 'nullable';
 				readonly 'type.union': 'union';
 			};
 		};
-		readonly 'type.nullable': {
+		readonly 'type.expression.instantiation.nullable': {
 			readonly type: {
 				readonly 'expression.assignment': 'assignment';
 				readonly 'expression.await': 'await';
@@ -38274,13 +38274,16 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'literal.string.raw.multiline': 'string.raw.multiline';
 				readonly 'literal.string.unicode': 'unicode';
 				readonly 'type.constrained': 'constrained';
-				readonly 'type.generic': 'generic';
-				readonly 'type.nullable': 'nullable';
+				readonly 'type.expression.instantiation': 'instantiation';
+				readonly 'type.expression.instantiation.nullable': 'nullable';
 				readonly 'type.union': 'union';
 			};
 		};
 		readonly 'type.rest': {
-			readonly type: { readonly 'type.generic': 'generic'; readonly 'type.nullable': 'nullable' };
+			readonly type: {
+				readonly 'type.expression.instantiation': 'instantiation';
+				readonly 'type.expression.instantiation.nullable': 'nullable';
+			};
 		};
 		readonly 'type.union': {
 			readonly types: {
@@ -38367,8 +38370,8 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'literal.string.raw.multiline': 'string.raw.multiline';
 				readonly 'literal.string.unicode': 'unicode';
 				readonly 'type.constrained': 'constrained';
-				readonly 'type.generic': 'generic';
-				readonly 'type.nullable': 'nullable';
+				readonly 'type.expression.instantiation': 'instantiation';
+				readonly 'type.expression.instantiation.nullable': 'nullable';
 				readonly 'type.union': 'union';
 			};
 		};

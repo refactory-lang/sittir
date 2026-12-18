@@ -38,7 +38,7 @@ export interface Groups<Builders extends AnyBuilders> {
 		readonly qualifiedIdentifier: Builders['buildQualifiedIdentifier'];
 		readonly tuple: Builders['buildTupleType'];
 		readonly unit: typeof F.buildUnitType;
-		readonly array: Builders['buildArrayType'];
+		readonly array: Overlay.Routes<Builders>['arrayType'];
 		readonly function: Overlay.Routes<Builders>['functionType'];
 		readonly identifier: typeof F.buildIdentifier;
 		readonly macro: Builders['buildMacroType'];

@@ -24,14 +24,14 @@ const readsAt = (value: unknown, path: string, found: Read[] = []): Read[] => {
 };
 
 const integer = { $path: 'literal.number.integer' };
-const mappedK = { $path: 'type.declaration.type_parameter', name: 'K', bounds: { $path: 'type.operator.keyof', type: 'T' } };
+const mappedK = { $path: 'type.declaration.type_parameter', name: 'K', bounds: { $path: 'type.expression.unary.keyof', type: 'T' } };
 
 const rows: ReadonlyArray<readonly [row: string, source: string, path: string, read: Record<string, unknown>, gone: readonly string[]]> = [
-	['N16', 'type A = T extends string ? 1 : 2;\n', 'type.conditional', { checkType: 'T', extendsType: 'string' }, ['left', 'right']],
+	['N16', 'type A = T extends string ? 1 : 2;\n', 'type.expression.conditional', { checkType: 'T', extendsType: 'string' }, ['left', 'right']],
 	['N17', 'class C {\n  declare x: number;\n}\n', 'declaration.member.field', { $modifiers: ['ambient'] }, ['$flags']],
-	['N18', 'type A = T["a"];\n', 'type.indexed_access', { objectType: 'T', indexType: { $path: 'type.literal' } }, ['type']],
-	['N19', 'type A = keyof T;\n', 'type.operator.keyof', { type: 'T' }, []],
-	['N27', 'type A = readonly string[];\n', 'type.operator.readonly', { type: { $path: 'type.array' } }, []],
+	['N18', 'type A = T["a"];\n', 'type.expression.subscript', { objectType: 'T', indexType: { $path: 'type.literal' } }, ['type']],
+	['N19', 'type A = keyof T;\n', 'type.expression.unary.keyof', { type: 'T' }, []],
+	['N27', 'type A = readonly string[];\n', 'type.expression.unary.readonly', { type: { $path: 'type.expression.collection.list' } }, []],
 	['N20', 'export { a as b };\n', 'clause.export', { specifiers: [{ $path: 'clause.export.specifier' }] }, ['exportSpecifiers']],
 	['N21', 'export * as ns from "m";\n', 'clause.export.namespace', { name: 'ns' }, ['moduleExportName']],
 	['N22', 'let [a = 1] = x;\n', 'pattern.assignment', { name: 'a', default: integer }, ['left', 'right']],
@@ -41,14 +41,14 @@ const rows: ReadonlyArray<readonly [row: string, source: string, path: string, r
 	['N25', 'import j from "a" with { type: "json" };\n', 'statement.import', { attributes: { $path: 'clause.import.attributes' } }, ['importAttribute']],
 	['N29', 'class C {\n  accessor x = 1;\n}\n', 'declaration.member.property', { name: 'x', value: integer }, ['accessor']],
 	['N29', 'class C {\n  x = 1;\n}\n', 'declaration.member.field', { name: 'x', value: integer }, ['accessor']],
-	['U1', 'type A = string[];\n', 'type.array', { element: 'string' }, ['type']],
-	['U3', 'type A = [string, number];\n', 'type.tuple', { elements: ['string', 'number'] }, ['tupleTypeMembers']],
+	['U1', 'type A = string[];\n', 'type.expression.collection.list', { element: 'string' }, ['type']],
+	['U3', 'type A = [string, number];\n', 'type.expression.collection.tuple', { elements: ['string', 'number'] }, ['tupleTypeMembers']],
 	['U5', 'class C {\n  x?: number;\n}\n', 'declaration.member.field.optional', { name: 'x', type: 'number' }, ['optionality', '$flags']],
 	['U5', 'class C {\n  x!: number;\n}\n', 'declaration.member.field.definite', { name: 'x', type: 'number' }, ['optionality', '$flags']],
-	['C5', 'function f<T = {}>() {}\n', 'declaration.type_parameter', { name: 'T', default: { $path: 'type.object' } }, []],
-	['C6', 'type M = {\n  [K in keyof T]: T[K];\n};\n', 'type.mapped', { typeParameter: mappedK, type: { $path: 'type.indexed_access' } }, ['mappedTypeClause', 'members', '$flags']],
-	['C6', 'type M = {\n  -readonly [K in keyof T as N]-?: T[K];\n};\n', 'type.mapped.mutable.required', { typeParameter: mappedK, nameType: 'N', type: { $path: 'type.indexed_access' } }, ['mappedTypeClause', 'sign', '$flags']],
-	['C6', 'type M = {\n  readonly [K in keyof T]?: T[K];\n};\n', 'type.mapped.readonly.optional', { typeParameter: mappedK, type: { $path: 'type.indexed_access' } }, ['mappedTypeClause', '$flags']],
+	['C5', 'function f<T = {}>() {}\n', 'declaration.type_parameter', { name: 'T', default: { $path: 'type.expression.collection.object' } }, []],
+	['C6', 'type M = {\n  [K in keyof T]: T[K];\n};\n', 'type.mapped', { typeParameter: mappedK, type: { $path: 'type.expression.subscript' } }, ['mappedTypeClause', 'members', '$flags']],
+	['C6', 'type M = {\n  -readonly [K in keyof T as N]-?: T[K];\n};\n', 'type.mapped.mutable.required', { typeParameter: mappedK, nameType: 'N', type: { $path: 'type.expression.subscript' } }, ['mappedTypeClause', 'sign', '$flags']],
+	['C6', 'type M = {\n  readonly [K in keyof T]?: T[K];\n};\n', 'type.mapped.readonly.optional', { typeParameter: mappedK, type: { $path: 'type.expression.subscript' } }, ['mappedTypeClause', '$flags']],
 	['C8', 'import x = require("y");\n', 'statement.import.alias', { name: 'x', module: { $path: 'literal.string' } }, ['moduleSpecifier', 'value', 'source']],
 	['C8', 'import "y";\n', 'statement.import', { module: { $path: 'literal.string' } }, ['moduleSpecifier', 'source']],
 	['C9', 'import j from "a" with { type: "json" };\n', 'clause.import.attributes', { elements: [{ $path: 'element.pair', key: 'type' }] }, ['object']],
@@ -65,28 +65,28 @@ const rows: ReadonlyArray<readonly [row: string, source: string, path: string, r
 	['Y15', 'type A = | B;\n', 'type.union', { types: ['B'] }, ['left', 'right']],
 	['Y15', 'type A = & B;\n', 'type.intersection', { types: ['B'] }, ['left', 'right']],
 	['Y15', 'let a = x as B | C | D;\n', 'type.union', { types: ['B', 'C', 'D'] }, []],
-	['Y29', 'type A = readonly B[] | C;\n', 'type.union', { types: [{ $path: 'type.operator.readonly', type: { $path: 'type.array', element: 'B' } }, 'C'] }, []],
-	['Y29', 'type A = readonly B[] & C;\n', 'type.intersection', { types: [{ $path: 'type.operator.readonly' }, 'C'] }, []],
-	['Y29', 'type A = new () => B | C;\n', 'type.function.constructor', { type: { $path: 'type.union', types: ['B', 'C'] } }, []],
-	['Y29', 'type A = new () => B extends C ? D : E;\n', 'type.function.constructor', { type: { $path: 'type.conditional' } }, []],
-	['Y30', 'type A = keyof readonly B[];\n', 'type.operator.keyof', { type: { $path: 'type.operator.readonly' } }, []],
-	['Y30', 'type A<T> = T extends keyof infer U ? U : never;\n', 'type.operator.keyof', { type: { $path: 'type.infer', name: 'U' } }, []],
-	['Y12', 'let a: import("m").x;\n', 'type.import', { source: { $path: 'literal.string', elements: ['m'] }, qualifier: 'x' }, ['$flags']],
-	['Y12', 'let a: import("m").x.y;\n', 'type.import', { source: { $path: 'literal.string', elements: ['m'] }, qualifier: { $path: 'identifier.qualified', qualifier: 'x', name: 'y' } }, []],
-	['Y12', 'let a: import("m").X<string>;\n', 'type.import', { qualifier: 'X', typeArguments: ['string'] }, []],
-	['Y12', 'let a: import("m").x[];\n', 'type.array', { element: { $path: 'type.import', qualifier: 'x' } }, []],
-	['Y12', 'let a: import("m").default;\n', 'type.import', { qualifier: 'default' }, []],
-	['Y12', 'let a: import("m", { with: { "resolution-mode": "import" } }).x;\n', 'type.import', { attributes: { $path: 'clause.import.attributes', elements: [{ $path: 'element.pair', key: { $path: 'literal.string' } }] }, qualifier: 'x' }, []],
-	['Y12', 'type T = typeof import("m").x;\n', 'type.query', { expression: { $path: 'type.import', qualifier: 'x' } }, []],
-	['Y12', 'type T = typeof import("m").f<string>;\n', 'type.query', { expression: { $path: 'type.import', qualifier: 'f', typeArguments: ['string'] } }, []],
-	['Y12', 'type T = typeof import("m").x["k"];\n', 'type.indexed_access', { objectType: { $path: 'type.query', expression: { $path: 'type.import', qualifier: 'x' } } }, []],
+	['Y29', 'type A = readonly B[] | C;\n', 'type.union', { types: [{ $path: 'type.expression.unary.readonly', type: { $path: 'type.expression.collection.list', element: 'B' } }, 'C'] }, []],
+	['Y29', 'type A = readonly B[] & C;\n', 'type.intersection', { types: [{ $path: 'type.expression.unary.readonly' }, 'C'] }, []],
+	['Y29', 'type A = new () => B | C;\n', 'type.expression.function.constructor', { type: { $path: 'type.union', types: ['B', 'C'] } }, []],
+	['Y29', 'type A = new () => B extends C ? D : E;\n', 'type.expression.function.constructor', { type: { $path: 'type.expression.conditional' } }, []],
+	['Y30', 'type A = keyof readonly B[];\n', 'type.expression.unary.keyof', { type: { $path: 'type.expression.unary.readonly' } }, []],
+	['Y30', 'type A<T> = T extends keyof infer U ? U : never;\n', 'type.expression.unary.keyof', { type: { $path: 'type.declaration.type_parameter', name: 'U' } }, []],
+	['Y12', 'let a: import("m").x;\n', 'type.expression.call.import', { source: { $path: 'literal.string', elements: ['m'] }, qualifier: 'x' }, ['$flags']],
+	['Y12', 'let a: import("m").x.y;\n', 'type.expression.call.import', { source: { $path: 'literal.string', elements: ['m'] }, qualifier: { $path: 'identifier.qualified', qualifier: 'x', name: 'y' } }, []],
+	['Y12', 'let a: import("m").X<string>;\n', 'type.expression.call.import', { qualifier: 'X', typeArguments: ['string'] }, []],
+	['Y12', 'let a: import("m").x[];\n', 'type.expression.collection.list', { element: { $path: 'type.expression.call.import', qualifier: 'x' } }, []],
+	['Y12', 'let a: import("m").default;\n', 'type.expression.call.import', { qualifier: 'default' }, []],
+	['Y12', 'let a: import("m", { with: { "resolution-mode": "import" } }).x;\n', 'type.expression.call.import', { attributes: { $path: 'clause.import.attributes', elements: [{ $path: 'element.pair', key: { $path: 'literal.string' } }] }, qualifier: 'x' }, []],
+	['Y12', 'type T = typeof import("m").x;\n', 'type.expression.unary.typeof', { expression: { $path: 'type.expression.call.import', qualifier: 'x' } }, []],
+	['Y12', 'type T = typeof import("m").f<string>;\n', 'type.expression.unary.typeof', { expression: { $path: 'type.expression.call.import', qualifier: 'f', typeArguments: ['string'] } }, []],
+	['Y12', 'type T = typeof import("m").x["k"];\n', 'type.expression.subscript', { objectType: { $path: 'type.expression.unary.typeof', expression: { $path: 'type.expression.call.import', qualifier: 'x' } } }, []],
 	['Y33', 'let a: A.default;\n', 'identifier.qualified', { qualifier: 'A', name: 'default' }, []],
 	['Y33', 'let a: A.in.T;\n', 'identifier.qualified', { qualifier: { $path: 'identifier.qualified', qualifier: 'A', name: 'in' }, name: 'T' }, []],
-	['Y33', 'let a: A.default<B>;\n', 'type.generic', { type: { $path: 'identifier.qualified', qualifier: 'A', name: 'default' }, typeArguments: ['B'] }, ['name']],
-	['Y33', 'let a: typeof b.default;\n', 'type.query', { expression: { $path: 'identifier.qualified', qualifier: 'b', name: 'default' } }, []],
+	['Y33', 'let a: A.default<B>;\n', 'type.expression.instantiation', { type: { $path: 'identifier.qualified', qualifier: 'A', name: 'default' }, typeArguments: ['B'] }, ['name']],
+	['Y33', 'let a: typeof b.default;\n', 'type.expression.unary.typeof', { expression: { $path: 'identifier.qualified', qualifier: 'b', name: 'default' } }, []],
 	['Y33', 'namespace a.default {}\n', 'declaration.module', { name: { $path: 'identifier.qualified', qualifier: 'a', name: 'default' } }, []],
 	['Y33', 'class C implements A.default {}\n', 'declaration.type.class', { implements: [{ $path: 'identifier.qualified', qualifier: 'A', name: 'default' }] }, []],
-	['Y33', 'let a: import("m").x.default;\n', 'type.import', { qualifier: { $path: 'identifier.qualified', qualifier: 'x', name: 'default' } }, []],
+	['Y33', 'let a: import("m").x.default;\n', 'type.expression.call.import', { qualifier: { $path: 'identifier.qualified', qualifier: 'x', name: 'default' } }, []],
 	['C7', '@a\nclass C {}\n', 'attribute', { path: 'a' }, ['arguments', 'expression']],
 	['C7', '@a.b\nclass C {}\n', 'attribute', { path: { $path: 'identifier.qualified', qualifier: 'a', name: 'b' } }, ['arguments', 'expression']],
 	['Y33', '@a.default\nclass C {}\n', 'attribute', { path: { $path: 'identifier.qualified', qualifier: 'a', name: 'default' } }, []],
@@ -108,7 +108,7 @@ const rows: ReadonlyArray<readonly [row: string, source: string, path: string, r
 	['D1', 'o.m(x);\n', 'expression.call.member', { callee: { $path: 'expression.member', object: 'o', property: 'm' } }, ['function']],
 	['D1', 'new A(x);\n', 'expression.call.construct', { callee: 'A' }, ['function']],
 	['D1', 'f`a`;\n', 'expression.call.template', { callee: 'f' }, ['function']],
-	['D7', 'let m: Map<K, V>;\n', 'type.generic', { type: 'Map', typeArguments: ['K', 'V'] }, ['name']],
+	['D7', 'let m: Map<K, V>;\n', 'type.expression.instantiation', { type: 'Map', typeArguments: ['K', 'V'] }, ['name']],
 	['D16', 'import { a } from "m";\n', 'statement.import', { module: { $path: 'literal.string' } }, ['source']],
 	['D16', 'export { a } from "m";\n', 'statement.export', { module: { $path: 'literal.string' } }, ['source']],
 	['D17', 'import x = A.B;\n', 'declaration.import.alias', { name: 'x', path: { $path: 'identifier.qualified' } }, ['value']]
@@ -144,7 +144,7 @@ const refused: ReadonlyArray<readonly [row: string, source: string]> = [
 const accepted: ReadonlyArray<readonly [row: string, source: string, path: string, read: Record<string, unknown>]> = [
 	['Y25', 'c ? () => { return } : b;\n', 'expression.conditional', { condition: 'c', alternative: 'b' }],
 	['Y25', 'c ? () => { let x } : b;\n', 'expression.conditional', { condition: 'c', alternative: 'b' }],
-	['Y25', 'type X = A extends B ? { [K in T]: V } : C;\n', 'type.conditional', { checkType: 'A', extendsType: 'B' }],
+	['Y25', 'type X = A extends B ? { [K in T]: V } : C;\n', 'type.expression.conditional', { checkType: 'A', extendsType: 'B' }],
 	['Y25', 'type F = ({a}: {a: number}) => number;\n', 'file', {}],
 	['Y25', 'type T = A extends {a} ? {b}: C;\n', 'file', {}]
 ];
@@ -204,9 +204,9 @@ describe.each(Object.entries(engines))('typescript reads take the compiler names
 		[{ $path: 'attribute', path: 'f', arguments: [] }, '@f()'],
 		[{ $path: 'attribute', path: { $path: 'identifier.qualified', qualifier: 'a', name: 'b' }, typeArguments: ['T'], arguments: ['x'] }, '@a.b<T>(x)'],
 		[{ $path: 'attribute', expression: 'g' }, '@(g)'],
-		[{ $path: 'type.import', source: { $path: 'literal.string', elements: ['m'] } }, 'import("m")'],
-		[{ $path: 'type.import', source: { $path: 'literal.string', elements: ['m'] }, qualifier: 'x' }, 'import("m").x'],
-		[{ $path: 'type.import', source: { $path: 'literal.string', elements: ['m'] }, qualifier: { $path: 'identifier.qualified', qualifier: 'x', name: 'y' }, typeArguments: ['string'] }, 'import("m").x.y<string>']
+		[{ $path: 'type.expression.call.import', source: { $path: 'literal.string', elements: ['m'] } }, 'import("m")'],
+		[{ $path: 'type.expression.call.import', source: { $path: 'literal.string', elements: ['m'] }, qualifier: 'x' }, 'import("m").x'],
+		[{ $path: 'type.expression.call.import', source: { $path: 'literal.string', elements: ['m'] }, qualifier: { $path: 'identifier.qualified', qualifier: 'x', name: 'y' }, typeArguments: ['string'] }, 'import("m").x.y<string>']
 	])('%j builds %s', async (structure, text) => {
 		const { build } = await runtime;
 		expect(String(engine.render(build(structure as never) as never))).toBe(text);
@@ -224,7 +224,7 @@ describe.each(Object.entries(engines))('typescript reads take the compiler names
 
 	it('N28: unique symbol is the unique type operator', async () => {
 		const { is } = await runtime;
-		const guards = is as unknown as { type: { operator: { unique: (value: unknown) => boolean } } };
-		expect(guards.type.operator?.unique?.('unique symbol')).toBe(true);
+		const guards = is as unknown as { type: { expression: { unary: { unique: (value: unknown) => boolean } } } };
+		expect(guards.type.expression?.unary?.unique?.('unique symbol')).toBe(true);
 	});
 });

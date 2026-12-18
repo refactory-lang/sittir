@@ -8312,7 +8312,7 @@ export function wrapInferType(data: T.InferType, tree: TreeHandle): T.InferType.
 		$type: TSKindId.InferType as const,
 		$with: undefined as unknown as object,
 		name: O.objectInferType$name,
-		type: O.objectInferType$type,
+		bounds: O.objectInferType$bounds,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -8329,7 +8329,7 @@ export function wrapInferType(data: T.InferType, tree: TreeHandle): T.InferType.
 		[WITH]: wrapInferType$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { name: O.objectInferType$with$name, type: O.objectInferType$with$type, [RECEIVER]: node };
+	node.$with = { name: O.objectInferType$with$name, bounds: O.objectInferType$with$bounds, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.InferType.Parsed;
 }
@@ -8344,10 +8344,10 @@ function wrapInferType$with(node: Held, setter: string, args: readonly unknown[]
 					wrapInferType({ ...$edited(data), _name: admitSlot(handle, TSKindId.InferType, 'name', v) }, tree)
 				)
 			);
-		case 'type':
-			return applySetter(args, (v: NonNullable<T.InferType['_type']>) =>
+		case 'bounds':
+			return applySetter(args, (v: NonNullable<T.InferType['_bounds']>) =>
 				rebuilt(node, handle, () =>
-					wrapInferType({ ...$edited(data), _type: admitSlot(handle, TSKindId.InferType, 'type', v) }, tree)
+					wrapInferType({ ...$edited(data), _bounds: admitSlot(handle, TSKindId.InferType, 'bounds', v) }, tree)
 				)
 			);
 	}
@@ -23488,7 +23488,7 @@ function viewTemplateLiteralType(data: RecordPosition, tree: TreeHandle): T.Temp
 function viewInferType$name(this: RecordHandle) {
 	return viewSlot<T.Identifier>(this, 2);
 }
-function viewInferType$type(this: RecordHandle) {
+function viewInferType$bounds(this: RecordHandle) {
 	return viewSlot<T.Type | undefined>(this, 3);
 }
 function viewInferType(data: RecordPosition, tree: TreeHandle): T.InferType.Parsed {
@@ -23500,7 +23500,7 @@ function viewInferType(data: RecordPosition, tree: TreeHandle): T.InferType.Pars
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
 		name: viewInferType$name,
-		type: viewInferType$type,
+		bounds: viewInferType$bounds,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -23512,7 +23512,7 @@ function viewInferType(data: RecordPosition, tree: TreeHandle): T.InferType.Pars
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { name: $with$name, type: $with$type, [RECEIVER]: node };
+	node.$with = { name: $with$name, bounds: $with$bounds, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.InferType.Parsed;
 }

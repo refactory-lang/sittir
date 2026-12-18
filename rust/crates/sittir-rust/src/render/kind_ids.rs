@@ -448,71 +448,73 @@ pub const _WILDCARD_PATTERN: KindId = KindId(437);
 pub const PARENTHESIZED_PATTERN: KindId = KindId(438);
 pub const OR_PATTERN_LIST: KindId = KindId(439);
 pub const OR_PATTERN_PREFIX: KindId = KindId(440);
-pub const _TUPLE_PATTERN_ELEMENTS: KindId = KindId(441);
-pub const ARRAY_EXPRESSION_SEMI: KindId = KindId(442);
-pub const ARRAY_EXPRESSION_LIST: KindId = KindId(443);
-pub const _ATTRIBUTED_TYPE_PARAMETER: KindId = KindId(444);
-pub const _TRAIT_INTERFACE_DECLARATION_BODY: KindId = KindId(445);
-pub const _EXTENSION_DECLARATION_BODY: KindId = KindId(446);
-pub const _RECEIVER_PARAMETER_DECLARATION: KindId = KindId(447);
-pub const _ATTRIBUTED_PARAMETER_RECEIVER: KindId = KindId(448);
-pub const _PARAMETERS_ELEMENTS_RECEIVER: KindId = KindId(449);
-pub const PARAMETERS_ELEMENTS_RECEIVER_GROUP: KindId = KindId(450);
-pub const SOURCE_FILE_REPEAT1: KindId = KindId(451);
-pub const TOKEN_REPETITION_PATTERN_REPEAT1: KindId = KindId(452);
-pub const TOKEN_REPETITION_REPEAT1: KindId = KindId(453);
-pub const DECLARATION_LIST_REPEAT1: KindId = KindId(454);
-pub const TRAIT_BOUNDS_REPEAT1: KindId = KindId(455);
-pub const SHORTHAND_FIELD_INITIALIZER_REPEAT1: KindId = KindId(456);
-pub const LAST_MATCH_ARM_REPEAT1: KindId = KindId(457);
-pub const STRING_LITERAL_REPEAT1: KindId = KindId(458);
-pub const MACRO_RULES_REPEAT1: KindId = KindId(459);
-pub const ENUM_VARIANT_LIST_ELEMENTS_REPEAT1: KindId = KindId(460);
-pub const FIELD_DECLARATION_LIST_ELEMENTS_REPEAT1: KindId = KindId(461);
-pub const ORDERED_FIELD_DECLARATION_LIST_ELEMENTS_REPEAT1: KindId = KindId(462);
-pub const WHERE_PREDICATES_REPEAT1: KindId = KindId(463);
-pub const TYPE_PARAMETERS_ELEMENTS_REPEAT1: KindId = KindId(464);
-pub const USE_CLAUSES_REPEAT1: KindId = KindId(465);
-pub const PARAMETERS_ELEMENTS_REPEAT1: KindId = KindId(466);
-pub const USE_BOUNDS_ELEMENTS_REPEAT1: KindId = KindId(467);
-pub const TYPE_ARGUMENTS_ELEMENTS_REPEAT1: KindId = KindId(468);
-pub const ARGUMENTS_ELEMENTS_REPEAT1: KindId = KindId(469);
-pub const FIELD_INITIALIZER_LIST_ELEMENTS_REPEAT1: KindId = KindId(470);
-pub const _CLOSURE_PARAMETERS_OPTIONAL1_REPEAT1: KindId = KindId(471);
-pub const PATTERNS_REPEAT1: KindId = KindId(472);
-pub const STRUCT_PATTERN_ELEMENTS_REPEAT1: KindId = KindId(473);
-pub const _OR_PATTERN_ELEMENTS_REPEAT1: KindId = KindId(474);
-pub const _DYNAMIC_TYPE_ELEMENTS_REPEAT1: KindId = KindId(475);
-pub const _TUPLE_TYPE_ELEMENTS_REPEAT1: KindId = KindId(476);
-pub const _ARRAY_EXPRESSION_LIST_ELEMENTS_REPEAT1: KindId = KindId(477);
-pub const _TUPLE_EXPRESSION_ELEMENTS_REPEAT1: KindId = KindId(478);
-pub const DELIM_TOKEN_TREE_PAREN_REPEAT1: KindId = KindId(479);
-pub const _MATCH_BLOCK_ARMS_REPEAT1: KindId = KindId(480);
-pub const _TUPLE_PATTERN_ELEMENTS_TUPLE_PATTERN_REPEAT1: KindId = KindId(481);
-pub const _DECLARATION_LIST_TRAIT_ITEM_REPEAT1: KindId = KindId(482);
-pub const _DECLARATION_LIST_IMPL_ITEM_REPEAT1: KindId = KindId(483);
-pub const _CLOSURE_PARAMETER: KindId = KindId(484);
-pub const _CONST_PATTERN: KindId = KindId(485);
-pub const _CRATE_VISIBILITY_MODIFIER: KindId = KindId(486);
-pub const _MACRO_PATTERN: KindId = KindId(488);
-pub const _MACRO_TYPE: KindId = KindId(489);
-pub const _METHOD_DECLARATION: KindId = KindId(490);
-pub const _SELF_MODULE: KindId = KindId(491);
-pub const _SIGNATURE_METHOD_DECLARATION: KindId = KindId(492);
+pub const ARRAY_TYPE_SEMI: KindId = KindId(441);
+pub const ARRAY_TYPE_LIST: KindId = KindId(442);
+pub const _TUPLE_PATTERN_ELEMENTS: KindId = KindId(443);
+pub const ARRAY_EXPRESSION_SEMI: KindId = KindId(444);
+pub const ARRAY_EXPRESSION_LIST: KindId = KindId(445);
+pub const _ATTRIBUTED_TYPE_PARAMETER: KindId = KindId(446);
+pub const _TRAIT_INTERFACE_DECLARATION_BODY: KindId = KindId(447);
+pub const _EXTENSION_DECLARATION_BODY: KindId = KindId(448);
+pub const _RECEIVER_PARAMETER_DECLARATION: KindId = KindId(449);
+pub const _ATTRIBUTED_PARAMETER_RECEIVER: KindId = KindId(450);
+pub const _PARAMETERS_ELEMENTS_RECEIVER: KindId = KindId(451);
+pub const PARAMETERS_ELEMENTS_RECEIVER_GROUP: KindId = KindId(452);
+pub const SOURCE_FILE_REPEAT1: KindId = KindId(453);
+pub const TOKEN_REPETITION_PATTERN_REPEAT1: KindId = KindId(454);
+pub const TOKEN_REPETITION_REPEAT1: KindId = KindId(455);
+pub const DECLARATION_LIST_REPEAT1: KindId = KindId(456);
+pub const TRAIT_BOUNDS_REPEAT1: KindId = KindId(457);
+pub const SHORTHAND_FIELD_INITIALIZER_REPEAT1: KindId = KindId(458);
+pub const LAST_MATCH_ARM_REPEAT1: KindId = KindId(459);
+pub const STRING_LITERAL_REPEAT1: KindId = KindId(460);
+pub const MACRO_RULES_REPEAT1: KindId = KindId(461);
+pub const ENUM_VARIANT_LIST_ELEMENTS_REPEAT1: KindId = KindId(462);
+pub const FIELD_DECLARATION_LIST_ELEMENTS_REPEAT1: KindId = KindId(463);
+pub const ORDERED_FIELD_DECLARATION_LIST_ELEMENTS_REPEAT1: KindId = KindId(464);
+pub const WHERE_PREDICATES_REPEAT1: KindId = KindId(465);
+pub const TYPE_PARAMETERS_ELEMENTS_REPEAT1: KindId = KindId(466);
+pub const USE_CLAUSES_REPEAT1: KindId = KindId(467);
+pub const PARAMETERS_ELEMENTS_REPEAT1: KindId = KindId(468);
+pub const USE_BOUNDS_ELEMENTS_REPEAT1: KindId = KindId(469);
+pub const TYPE_ARGUMENTS_ELEMENTS_REPEAT1: KindId = KindId(470);
+pub const ARGUMENTS_ELEMENTS_REPEAT1: KindId = KindId(471);
+pub const FIELD_INITIALIZER_LIST_ELEMENTS_REPEAT1: KindId = KindId(472);
+pub const _CLOSURE_PARAMETERS_OPTIONAL1_REPEAT1: KindId = KindId(473);
+pub const PATTERNS_REPEAT1: KindId = KindId(474);
+pub const STRUCT_PATTERN_ELEMENTS_REPEAT1: KindId = KindId(475);
+pub const _OR_PATTERN_ELEMENTS_REPEAT1: KindId = KindId(476);
+pub const _DYNAMIC_TYPE_ELEMENTS_REPEAT1: KindId = KindId(477);
+pub const _TUPLE_TYPE_ELEMENTS_REPEAT1: KindId = KindId(478);
+pub const _ARRAY_EXPRESSION_LIST_ELEMENTS_REPEAT1: KindId = KindId(479);
+pub const _TUPLE_EXPRESSION_ELEMENTS_REPEAT1: KindId = KindId(480);
+pub const DELIM_TOKEN_TREE_PAREN_REPEAT1: KindId = KindId(481);
+pub const _MATCH_BLOCK_ARMS_REPEAT1: KindId = KindId(482);
+pub const _TUPLE_PATTERN_ELEMENTS_TUPLE_PATTERN_REPEAT1: KindId = KindId(483);
+pub const _DECLARATION_LIST_TRAIT_ITEM_REPEAT1: KindId = KindId(484);
+pub const _DECLARATION_LIST_IMPL_ITEM_REPEAT1: KindId = KindId(485);
+pub const _CLOSURE_PARAMETER: KindId = KindId(486);
+pub const _CONST_PATTERN: KindId = KindId(487);
+pub const _CRATE_VISIBILITY_MODIFIER: KindId = KindId(488);
+pub const _MACRO_PATTERN: KindId = KindId(490);
+pub const _MACRO_TYPE: KindId = KindId(491);
+pub const _METHOD_DECLARATION: KindId = KindId(492);
+pub const _SELF_MODULE: KindId = KindId(493);
+pub const _SIGNATURE_METHOD_DECLARATION: KindId = KindId(494);
 pub const ERROR: KindId = KindId(65535);
-pub const LET_CHAIN: KindId = KindId(487);
+pub const LET_CHAIN: KindId = KindId(489);
 
 const _: () = assert!(ERROR.get() == KindId::ERROR.get());
 
 /// The surface kinds: list kinds, whose items the surface exposes in their place, the wrappers a list seats around each element, which expose the element in their place, unit kinds, which it exposes as a kind id, the extras that are layout members, which it assigns as layout, the depth members a layout run's excess indentation reads as, the kinds a row holds that have an inner side, their own template's or that of the kind they show as, and whether the grammar has trivia that isn't whitespace.
 pub const SURFACE_KINDS: ::sittir_core::trivia_table::SurfaceKinds = ::sittir_core::trivia_table::SurfaceKinds {
-    lists: &[KindId(339), KindId(340), KindId(341), KindId(342), KindId(343), KindId(344), KindId(345), KindId(346), KindId(347), KindId(348), KindId(349), KindId(350), KindId(351), KindId(352), KindId(362), KindId(368), KindId(369), KindId(441)],
-    wrappers: &[KindId(427), KindId(428), KindId(429), KindId(430), KindId(431), KindId(432), KindId(444)],
-    units: &[KindId(2), KindId(3), KindId(4), KindId(5), KindId(6), KindId(7), KindId(8), KindId(9), KindId(10), KindId(12), KindId(13), KindId(14), KindId(15), KindId(16), KindId(17), KindId(18), KindId(19), KindId(20), KindId(21), KindId(22), KindId(23), KindId(24), KindId(25), KindId(26), KindId(27), KindId(28), KindId(29), KindId(30), KindId(31), KindId(32), KindId(33), KindId(34), KindId(35), KindId(36), KindId(37), KindId(38), KindId(39), KindId(40), KindId(41), KindId(42), KindId(43), KindId(44), KindId(45), KindId(46), KindId(47), KindId(48), KindId(49), KindId(50), KindId(51), KindId(52), KindId(53), KindId(54), KindId(55), KindId(57), KindId(58), KindId(59), KindId(60), KindId(61), KindId(62), KindId(63), KindId(64), KindId(65), KindId(66), KindId(67), KindId(68), KindId(69), KindId(70), KindId(71), KindId(72), KindId(73), KindId(74), KindId(75), KindId(76), KindId(77), KindId(78), KindId(79), KindId(80), KindId(81), KindId(82), KindId(83), KindId(84), KindId(85), KindId(86), KindId(87), KindId(88), KindId(89), KindId(90), KindId(91), KindId(92), KindId(93), KindId(94), KindId(95), KindId(96), KindId(97), KindId(98), KindId(99), KindId(100), KindId(101), KindId(102), KindId(103), KindId(104), KindId(105), KindId(106), KindId(107), KindId(108), KindId(109), KindId(110), KindId(111), KindId(112), KindId(113), KindId(114), KindId(115), KindId(116), KindId(117), KindId(119), KindId(120), KindId(121), KindId(126), KindId(127), KindId(129), KindId(130), KindId(131), KindId(133), KindId(134), KindId(135), KindId(136), KindId(137), KindId(138), KindId(139), KindId(140), KindId(156), KindId(158), KindId(163), KindId(164), KindId(168), KindId(169), KindId(170), KindId(171), KindId(172), KindId(173), KindId(174), KindId(175), KindId(178), KindId(241), KindId(251), KindId(278), KindId(318), KindId(335), KindId(336), KindId(366), KindId(370), KindId(437), KindId(486), KindId(491)],
+    lists: &[KindId(339), KindId(340), KindId(341), KindId(342), KindId(343), KindId(344), KindId(345), KindId(346), KindId(347), KindId(348), KindId(349), KindId(350), KindId(351), KindId(352), KindId(362), KindId(368), KindId(369), KindId(443)],
+    wrappers: &[KindId(427), KindId(428), KindId(429), KindId(430), KindId(431), KindId(432), KindId(446)],
+    units: &[KindId(2), KindId(3), KindId(4), KindId(5), KindId(6), KindId(7), KindId(8), KindId(9), KindId(10), KindId(12), KindId(13), KindId(14), KindId(15), KindId(16), KindId(17), KindId(18), KindId(19), KindId(20), KindId(21), KindId(22), KindId(23), KindId(24), KindId(25), KindId(26), KindId(27), KindId(28), KindId(29), KindId(30), KindId(31), KindId(32), KindId(33), KindId(34), KindId(35), KindId(36), KindId(37), KindId(38), KindId(39), KindId(40), KindId(41), KindId(42), KindId(43), KindId(44), KindId(45), KindId(46), KindId(47), KindId(48), KindId(49), KindId(50), KindId(51), KindId(52), KindId(53), KindId(54), KindId(55), KindId(57), KindId(58), KindId(59), KindId(60), KindId(61), KindId(62), KindId(63), KindId(64), KindId(65), KindId(66), KindId(67), KindId(68), KindId(69), KindId(70), KindId(71), KindId(72), KindId(73), KindId(74), KindId(75), KindId(76), KindId(77), KindId(78), KindId(79), KindId(80), KindId(81), KindId(82), KindId(83), KindId(84), KindId(85), KindId(86), KindId(87), KindId(88), KindId(89), KindId(90), KindId(91), KindId(92), KindId(93), KindId(94), KindId(95), KindId(96), KindId(97), KindId(98), KindId(99), KindId(100), KindId(101), KindId(102), KindId(103), KindId(104), KindId(105), KindId(106), KindId(107), KindId(108), KindId(109), KindId(110), KindId(111), KindId(112), KindId(113), KindId(114), KindId(115), KindId(116), KindId(117), KindId(119), KindId(120), KindId(121), KindId(126), KindId(127), KindId(129), KindId(130), KindId(131), KindId(133), KindId(134), KindId(135), KindId(136), KindId(137), KindId(138), KindId(139), KindId(140), KindId(156), KindId(158), KindId(163), KindId(164), KindId(168), KindId(169), KindId(170), KindId(171), KindId(172), KindId(173), KindId(174), KindId(175), KindId(178), KindId(241), KindId(251), KindId(278), KindId(318), KindId(335), KindId(336), KindId(366), KindId(370), KindId(437), KindId(488), KindId(493)],
     layout: &[],
     indent: KindId(174),
     dedent: KindId(175),
-    inner: &[KindId(176), KindId(195), KindId(199), KindId(201), KindId(203), KindId(226), KindId(229), KindId(246), KindId(274), KindId(280), KindId(290), KindId(299), KindId(310), KindId(313), KindId(314), KindId(407), KindId(408), KindId(409), KindId(410), KindId(411), KindId(412), KindId(413), KindId(414), KindId(415), KindId(443), KindId(445), KindId(446)],
+    inner: &[KindId(176), KindId(195), KindId(199), KindId(201), KindId(203), KindId(226), KindId(229), KindId(246), KindId(274), KindId(280), KindId(290), KindId(299), KindId(310), KindId(313), KindId(314), KindId(407), KindId(408), KindId(409), KindId(410), KindId(411), KindId(412), KindId(413), KindId(414), KindId(415), KindId(445), KindId(447), KindId(448)],
     named_extras: true,
 };
 
@@ -523,7 +525,7 @@ pub const ROOT_KINDS: &[KindId] = &[KindId(176)];
 #[must_use]
 pub fn decided_kind(grammar: KindId, display: KindId) -> KindId {
     match (grammar.0, display.0) {
-        (_, 260 | 484..=486 | 488..=492) => display,
+        (_, 260 | 486..=488 | 490..=494) => display,
         (33 | 52..=55 | 60..=76, 1) => display,
         (124, 30) => display,
         (56, 44) => display,
@@ -823,7 +825,7 @@ pub fn kind_name_from_id(id: KindId) -> &'static str {
         284 => "if_expression", // "if_expression"
         285 => "let_condition", // "let_condition"
         286 => "_let_chain", // "_let_chain"
-        487 => "let_chain", // "_let_chain"
+        489 => "let_chain", // "_let_chain"
         287 => "_condition", // "_condition"
         288 => "else_clause", // "else_clause"
         289 => "match_expression", // "match_expression"
@@ -978,57 +980,59 @@ pub fn kind_name_from_id(id: KindId) -> &'static str {
         438 => "parenthesized_pattern", // "parenthesized_pattern"
         439 => "or_pattern_list", // "or_pattern_list"
         440 => "or_pattern_prefix", // "or_pattern_prefix"
-        441 => "tuple_pattern_elements", // "_tuple_pattern_elements_tuple_pattern"
-        442 => "array_expression_semi", // "array_expression_semi"
-        443 => "array_expression_list", // "array_expression_list"
-        444 => "attributed_type_parameter", // "_attributed_type_parameter_type_parameters"
-        445 => "trait_interface_declaration_body", // "_declaration_list_trait_item"
-        446 => "extension_declaration_body", // "_declaration_list_impl_item"
-        447 => "receiver_parameter_declaration", // "_parameter_receiver"
-        448 => "attributed_parameter_receiver", // "_attributed_parameter_receiver"
-        449 => "parameters_elements_receiver", // "_parameters_elements_receiver"
-        450 => "parameters_elements_receiver_group", // "parameters_elements_receiver_group"
-        451 => "source_file_repeat1", // "source_file_repeat1"
-        452 => "token_repetition_pattern_repeat1", // "token_repetition_pattern_repeat1"
-        453 => "token_repetition_repeat1", // "token_repetition_repeat1"
-        454 => "declaration_list_repeat1", // "declaration_list_repeat1"
-        455 => "trait_bounds_repeat1", // "trait_bounds_repeat1"
-        456 => "shorthand_field_initializer_repeat1", // "shorthand_field_initializer_repeat1"
-        457 => "last_match_arm_repeat1", // "last_match_arm_repeat1"
-        458 => "string_literal_repeat1", // "string_literal_repeat1"
-        459 => "macro_rules_repeat1", // "macro_rules_repeat1"
-        460 => "enum_variant_list_elements_repeat1", // "enum_variant_list_elements_repeat1"
-        461 => "field_declaration_list_elements_repeat1", // "field_declaration_list_elements_repeat1"
-        462 => "ordered_field_declaration_list_elements_repeat1", // "ordered_field_declaration_list_elements_repeat1"
-        463 => "where_predicates_repeat1", // "where_predicates_repeat1"
-        464 => "type_parameters_elements_repeat1", // "type_parameters_elements_repeat1"
-        465 => "use_clauses_repeat1", // "use_clauses_repeat1"
-        466 => "parameters_elements_repeat1", // "parameters_elements_repeat1"
-        467 => "use_bounds_elements_repeat1", // "use_bounds_elements_repeat1"
-        468 => "type_arguments_elements_repeat1", // "type_arguments_elements_repeat1"
-        469 => "arguments_elements_repeat1", // "arguments_elements_repeat1"
-        470 => "field_initializer_list_elements_repeat1", // "field_initializer_list_elements_repeat1"
-        471 => "_closure_parameters_optional1_repeat1", // "_closure_parameters_optional1_repeat1"
-        472 => "patterns_repeat1", // "patterns_repeat1"
-        473 => "struct_pattern_elements_repeat1", // "struct_pattern_elements_repeat1"
-        474 => "_or_pattern_elements_repeat1", // "_or_pattern_elements_repeat1"
-        475 => "_dynamic_type_elements_repeat1", // "_dynamic_type_elements_repeat1"
-        476 => "_tuple_type_elements_repeat1", // "_tuple_type_elements_repeat1"
-        477 => "_array_expression_list_elements_repeat1", // "_array_expression_list_elements_repeat1"
-        478 => "_tuple_expression_elements_repeat1", // "_tuple_expression_elements_repeat1"
-        479 => "delim_token_tree_paren_repeat1", // "delim_token_tree_paren_repeat1"
-        480 => "_match_block_arms_repeat1", // "_match_block_arms_repeat1"
-        481 => "_tuple_pattern_elements_tuple_pattern_repeat1", // "_tuple_pattern_elements_tuple_pattern_repeat1"
-        482 => "_declaration_list_trait_item_repeat1", // "_declaration_list_trait_item_repeat1"
-        483 => "_declaration_list_impl_item_repeat1", // "_declaration_list_impl_item_repeat1"
-        484 => "closure_parameter", // "_closure_parameter"
-        485 => "const_pattern", // "_const_pattern"
-        486 => "crate_visibility_modifier", // "_crate_visibility_modifier"
-        488 => "macro_pattern", // "_macro_pattern"
-        489 => "macro_type", // "_macro_type"
-        490 => "method_declaration", // "_method_declaration"
-        491 => "self_module", // "_self_module"
-        492 => "signature_method_declaration", // "_signature_method_declaration"
+        441 => "array_type_semi", // "array_type_semi"
+        442 => "array_type_list", // "array_type_list"
+        443 => "tuple_pattern_elements", // "_tuple_pattern_elements_tuple_pattern"
+        444 => "array_expression_semi", // "array_expression_semi"
+        445 => "array_expression_list", // "array_expression_list"
+        446 => "attributed_type_parameter", // "_attributed_type_parameter_type_parameters"
+        447 => "trait_interface_declaration_body", // "_declaration_list_trait_item"
+        448 => "extension_declaration_body", // "_declaration_list_impl_item"
+        449 => "receiver_parameter_declaration", // "_parameter_receiver"
+        450 => "attributed_parameter_receiver", // "_attributed_parameter_receiver"
+        451 => "parameters_elements_receiver", // "_parameters_elements_receiver"
+        452 => "parameters_elements_receiver_group", // "parameters_elements_receiver_group"
+        453 => "source_file_repeat1", // "source_file_repeat1"
+        454 => "token_repetition_pattern_repeat1", // "token_repetition_pattern_repeat1"
+        455 => "token_repetition_repeat1", // "token_repetition_repeat1"
+        456 => "declaration_list_repeat1", // "declaration_list_repeat1"
+        457 => "trait_bounds_repeat1", // "trait_bounds_repeat1"
+        458 => "shorthand_field_initializer_repeat1", // "shorthand_field_initializer_repeat1"
+        459 => "last_match_arm_repeat1", // "last_match_arm_repeat1"
+        460 => "string_literal_repeat1", // "string_literal_repeat1"
+        461 => "macro_rules_repeat1", // "macro_rules_repeat1"
+        462 => "enum_variant_list_elements_repeat1", // "enum_variant_list_elements_repeat1"
+        463 => "field_declaration_list_elements_repeat1", // "field_declaration_list_elements_repeat1"
+        464 => "ordered_field_declaration_list_elements_repeat1", // "ordered_field_declaration_list_elements_repeat1"
+        465 => "where_predicates_repeat1", // "where_predicates_repeat1"
+        466 => "type_parameters_elements_repeat1", // "type_parameters_elements_repeat1"
+        467 => "use_clauses_repeat1", // "use_clauses_repeat1"
+        468 => "parameters_elements_repeat1", // "parameters_elements_repeat1"
+        469 => "use_bounds_elements_repeat1", // "use_bounds_elements_repeat1"
+        470 => "type_arguments_elements_repeat1", // "type_arguments_elements_repeat1"
+        471 => "arguments_elements_repeat1", // "arguments_elements_repeat1"
+        472 => "field_initializer_list_elements_repeat1", // "field_initializer_list_elements_repeat1"
+        473 => "_closure_parameters_optional1_repeat1", // "_closure_parameters_optional1_repeat1"
+        474 => "patterns_repeat1", // "patterns_repeat1"
+        475 => "struct_pattern_elements_repeat1", // "struct_pattern_elements_repeat1"
+        476 => "_or_pattern_elements_repeat1", // "_or_pattern_elements_repeat1"
+        477 => "_dynamic_type_elements_repeat1", // "_dynamic_type_elements_repeat1"
+        478 => "_tuple_type_elements_repeat1", // "_tuple_type_elements_repeat1"
+        479 => "_array_expression_list_elements_repeat1", // "_array_expression_list_elements_repeat1"
+        480 => "_tuple_expression_elements_repeat1", // "_tuple_expression_elements_repeat1"
+        481 => "delim_token_tree_paren_repeat1", // "delim_token_tree_paren_repeat1"
+        482 => "_match_block_arms_repeat1", // "_match_block_arms_repeat1"
+        483 => "_tuple_pattern_elements_tuple_pattern_repeat1", // "_tuple_pattern_elements_tuple_pattern_repeat1"
+        484 => "_declaration_list_trait_item_repeat1", // "_declaration_list_trait_item_repeat1"
+        485 => "_declaration_list_impl_item_repeat1", // "_declaration_list_impl_item_repeat1"
+        486 => "closure_parameter", // "_closure_parameter"
+        487 => "const_pattern", // "_const_pattern"
+        488 => "crate_visibility_modifier", // "_crate_visibility_modifier"
+        490 => "macro_pattern", // "_macro_pattern"
+        491 => "macro_type", // "_macro_type"
+        492 => "method_declaration", // "_method_declaration"
+        493 => "self_module", // "_self_module"
+        494 => "signature_method_declaration", // "_signature_method_declaration"
         65535 => "ERROR", // "ERROR"
         _ => "<unknown>",
     }

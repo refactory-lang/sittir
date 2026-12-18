@@ -267,7 +267,7 @@ describe('the portable build table', () => {
 	});
 
 	it('builds a function type through its two forms, each its own kind with nothing to preset', () => {
-		const [traitForm, fnForm] = armsOf('rust', 'type.function');
+		const [traitForm, fnForm] = armsOf('rust', 'type.expression.function');
 		expect([traitForm!.kind, fnForm!.kind]).toEqual([rust.kinds.FunctionTypeTraitForm, rust.kinds.FunctionTypeFnForm]);
 		expect([traitForm!.presets, fnForm!.presets]).toEqual([[], []]);
 		expect(traitForm!.when).toEqual([{ absent: ['extern'], required: ['trait'] }]);

@@ -6795,8 +6795,8 @@ static const TSFieldMapEntry ts_field_map_entries[] = {
     {field_name, 1},
     {field_value, 3},
   [825] =
+    {field_bounds, 3},
     {field_name, 1},
-    {field_type, 3},
   [827] =
     {field_index_type, 2},
     {field_object_type, 0},

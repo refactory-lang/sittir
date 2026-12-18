@@ -497,24 +497,25 @@
 ((primitive_type) @type.primitive.bool (#eq? @type.primitive.bool "bool"))
 ((primitive_type) @type.primitive.char (#eq? @type.primitive.char "char"))
 ((primitive_type) @type.primitive.str (#eq? @type.primitive.str "str"))
-(generic_type) @type.generic
-(generic_type_with_turbofish) @type.generic.turbofish
+(generic_type) @type.expression.instantiation
+(generic_type_with_turbofish) @type.expression.instantiation.turbofish
 (type_argument) @element.type_argument
 (type_argument . (_) @argument)
 (type_argument (trait_bounds bounds: (_) @bounds))
-(reference_type) @type.reference
+(reference_type) @type.expression.reference
 (reference_type (mutable_specifier) @exclusive)
-(pointer_type) @type.pointer
+(pointer_type) @type.expression.reference.raw
 (pointer_type_mut (mutable_specifier) @writable)
-(array_type) @type.array
-(tuple_type) @type.tuple
+(array_type) @type.expression.collection.list
+(array_type_semi) @type.expression.collection.list.repeat
+(tuple_type) @type.expression.collection.tuple
 (tuple_type (tuple_type_elements item: (_) @elements))
-(parenthesized_type) @type.parenthesized
-(parenthesized_trait_bound) @type.parenthesized
-(unit_type) @type.unit
+(parenthesized_type) @type.expression.parenthesized
+(parenthesized_trait_bound) @type.expression.parenthesized
+(unit_type) @type.expression.unit
 (never_type) @type.primitive.never
-(function_type_trait_form) @type.function
-(function_type_fn_form) @type.function
+(function_type_trait_form) @type.expression.function
+(function_type_fn_form) @type.expression.function
 (function_type_trait_form trait: (_) @trait)
 (function_type_fn_form "unsafe" @unsafe)
 (function_type_fn_form (extern_modifier) @extern)
@@ -524,7 +525,7 @@
 (dynamic_type (dynamic_type_elements item: (_) @bounds))
 (bounded_type) @type.dynamic.bare
 (bounded_type (bounded_type_elements item: (_) @bounds))
-(macro_type) @type.macro
+(macro_type) @type.expression.call.macro
 (bracketed_type) @type.qualified
 (scoped_type_identifier) @identifier.scoped
 (scoped_type_identifier path: (_) @qualifier)

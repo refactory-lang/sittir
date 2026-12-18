@@ -22022,7 +22022,7 @@ export const build: PortableBuildTable = {
 				}
 			]
 		},
-		'type.generic': {
+		'type.expression.instantiation': {
 			root: true,
 			arms: [
 				{
@@ -22128,7 +22128,7 @@ export const build: PortableBuildTable = {
 				}
 			]
 		},
-		'type.nullable': {
+		'type.expression.instantiation.nullable': {
 			root: true,
 			arms: [
 				{
