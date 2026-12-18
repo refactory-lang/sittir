@@ -336,7 +336,7 @@ export async function run(options: PairedOptions, seams: PairedSeams = {}): Prom
 		machine ??= measured;
 		runs.push({ version: version.name, kind, grammar, byEntry: measured.byEntry, facts: measured.facts, inputs: measured.inputs });
 		if (KINDS[kind].held !== undefined) arenaMeasured.push({ kind, grammar, version: version.name, rows: measured.rows, sourceBytes: Number(measured.facts['sourceBytes']) });
-		if (KINDS[kind].rebuilt !== undefined) rebuiltMeasured.push({ kind, grammar, version: version.name, rows: measured.rows });
+		if (KINDS[kind].rebuilt !== undefined) rebuiltMeasured.push({ kind, grammar, version: version.name, storage: version.storage, rows: measured.rows });
 		return { measured, reasons };
 	};
 
@@ -562,7 +562,8 @@ export async function run(options: PairedOptions, seams: PairedSeams = {}): Prom
 	for (const name of moved) process.stderr.write(`paired-refs: ${name}'s tree changed during the run\n`);
 	for (const over of arena.filter((reading) => reading.overCeiling)) process.stderr.write(`paired-refs: ${over.kind} ${over.grammar} of ${over.version}: ${over.row} is over its ceiling\n`);
 	for (const over of rebuilt.filter((reading) => reading.overCeiling)) process.stderr.write(`paired-refs: ${over.kind} ${over.grammar} of ${over.version}: its arena chunk bytes are over their ceiling\n`);
-	return mismatches.length || moved.length || arena.some((reading) => reading.overCeiling) || rebuilt.some((reading) => reading.overCeiling) ? 1 : 0;
+	for (const unread of rebuilt.filter((reading) => reading.unread)) process.stderr.write(`paired-refs: ${unread.kind} ${unread.grammar} of ${unread.version}: an arena worker read no finite arena chunk bytes\n`);
+	return mismatches.length || moved.length || arena.some((reading) => reading.overCeiling) || rebuilt.some((reading) => reading.overCeiling || reading.unread) ? 1 : 0;
 }
 
 const SHOWN_APART = 10;

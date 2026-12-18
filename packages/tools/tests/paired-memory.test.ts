@@ -35,7 +35,7 @@ describe('arena memory by class', () => {
 });
 
 describe('the rebuilt rows\' absolute ceilings', () => {
-	const rebuilt = (kind: 'rebuilt-flat' | 'rebuilt-nested', values: number[], version = 'feature') => ({ kind, grammar: 'rust', version, rows: { [`${kind}.arenaChunkBytes`]: values } });
+	const rebuilt = (kind: 'rebuilt-flat' | 'rebuilt-nested', values: (number | null)[], version = 'feature', storage: 'arena' | 'object' = 'arena') => ({ kind, grammar: 'rust', version, storage, rows: { [`${kind}.arenaChunkBytes`]: values as number[] } });
 
 	it('are the first measurement on master with the long-run rule, rounded up to a whole chunk allowance', () => {
 		expect(REBUILT_CEILINGS).toEqual({ 'rebuilt-flat': 1_048_576, 'rebuilt-nested': 1_572_864 });
@@ -50,9 +50,17 @@ describe('the rebuilt rows\' absolute ceilings', () => {
 	});
 
 	it('read nothing from a kind that has no ceiling or no arena figure, and name a row over its ceiling in the summary', () => {
-		expect(rebuiltReadings([{ kind: 'held-read', grammar: 'rust', version: 'feature', rows: {} }])).toEqual([]);
-		expect(rebuiltReadings([rebuilt('rebuilt-nested', [])])).toEqual([]);
+		expect(rebuiltReadings([{ kind: 'held-read', grammar: 'rust', version: 'feature', storage: 'arena', rows: {} }])).toEqual([]);
+		expect(rebuiltReadings([rebuilt('rebuilt-nested', [2_000_000], 'feature', 'object')])).toEqual([]);
 		const text = rebuiltSection(rebuiltReadings([rebuilt('rebuilt-nested', [2_000_000])])).join('\n');
 		expect(text).toContain('| rust | rebuilt-nested | feature | 1.907 | 1.500 | over its ceiling |');
+	});
+
+	it('fail an arena worker that read no figure, or one that is not a finite number, and let an object worker omit it', () => {
+		const noRow = { kind: 'rebuilt-flat' as const, grammar: 'rust', version: 'feature', storage: 'arena' as const, rows: {} };
+		const unread = [rebuiltReadings([noRow]), rebuiltReadings([rebuilt('rebuilt-flat', [])]), rebuiltReadings([rebuilt('rebuilt-flat', [null])]), rebuiltReadings([rebuilt('rebuilt-flat', [1_000, Number.NaN])])];
+		for (const readings of unread) expect(readings).toMatchObject([{ kind: 'rebuilt-flat', bytes: null, unread: true, overCeiling: false }]);
+		expect(rebuiltReadings([{ ...noRow, storage: 'object' as const }, rebuilt('rebuilt-flat', [], 'feature', 'object')])).toEqual([]);
+		expect(rebuiltSection(unread[0]!).join('\n')).toContain('| rust | rebuilt-flat | feature | – | 1.000 | no figure read |');
 	});
 });

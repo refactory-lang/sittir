@@ -744,15 +744,15 @@ The absolute ceiling, in bytes, on the arena chunk bytes each rebuilt row adds: 
 
 ### `packages/tools/src/profile/paired-memory.ts::RebuiltReading`
 
-One version's reading of a rebuilt row on a grammar: the largest arena chunk bytes any of its workers read, the row's ceiling, and whether the reading is over it.
+One version's reading of a rebuilt row on a grammar: the largest arena chunk bytes any of its workers read, the row's ceiling, and whether the reading is over it. An arena worker that read no finite figure leaves `bytes` null and the reading `unread`, which fails the run as an over-ceiling reading does.
 
 ### `packages/tools/src/profile/paired-memory.ts::RebuiltMeasurement`
 
-What a rebuilt worker reports for a reading: its kind, grammar, version and rows.
+What a rebuilt worker reports for a reading: its kind, grammar, version, the storage it ran in, and its rows.
 
 ### `packages/tools/src/profile/paired-memory.ts::rebuiltReadings`
 
-The readings of the rebuilt rows: each version's largest `arenaChunkBytes` per kind and grammar, against `REBUILT_CEILINGS`. A kind with no ceiling, or a worker that reported no arena figure (object storage), yields none.
+The readings of the rebuilt rows: each version's largest `arenaChunkBytes` per kind and grammar, against `REBUILT_CEILINGS`. A kind with no ceiling, or a worker in object storage (which has no arena), yields none; an arena worker that reported no figure, an empty one or one that is not a finite number yields an `unread` reading, so a missing counter cannot pass as a clean run.
 
 ### `packages/tools/src/profile/paired-memory.ts::rebuiltSection`
 
