@@ -12,7 +12,7 @@ const rsStrict = await createEngine(rust, { api: 'strict' });
 
 type TypeArgumentsSlot = NonNullable<GenericType.LooseConfig>['typeArguments'];
 
-const field = () => rs.build.fieldDeclaration({ name: 'a', type: 'i32' });
+const field = () => rs.build.fieldDeclaration({ name: 'a', type: rs.kinds.I32Keyword });
 const strictField = () => rsStrict.build.fieldDeclaration({ name: rsStrict.build.identifier('a'), type: rs.kinds.I32Keyword });
 
 describe('a list slot takes its elements bare, one or many', () => {
@@ -29,7 +29,7 @@ describe('a list slot takes its elements bare, one or many', () => {
 		const expected = 'V {\n    a: i32,\n}';
 		expect(rs.build.enumVariant({ name: 'V', body: field() }).$render()).toBe(expected);
 		expect(rs.build.enumVariant({ name: 'V', body: [field()] }).$render()).toBe(expected);
-		expect(rs.build.enumVariant({ name: 'V', body: { $type: rs.kinds.FieldDeclaration, name: 'a', type: 'i32' } }).$render()).toBe(
+		expect(rs.build.enumVariant({ name: 'V', body: { $type: rs.kinds.FieldDeclaration, name: 'a', type: rs.kinds.I32Keyword } }).$render()).toBe(
 			expected
 		);
 	});
