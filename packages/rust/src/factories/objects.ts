@@ -74,7 +74,6 @@ import {
 	objectInner,
 	describeValue,
 	restItems,
-	leadsWithOptions,
 	withOptions,
 	blankArmRead,
 	blankArmStored,
@@ -12836,7 +12835,11 @@ function buildMacroRules$with(node: Held, setter: string, args: readonly unknown
 		case 'items':
 			return applySetter(args, (...vs: NonEmptyArray<Admit<T.MacroRule>>) =>
 				rebuilt(node, handle, () =>
-					leadsWithOptions(vs, ['delimiter'])
+					typeof vs[0] === 'object' &&
+					vs[0] !== null &&
+					!Array.isArray(vs[0]) &&
+					!('$type' in (vs[0] as object)) &&
+					Object.keys(vs[0] as object).every((k) => ['delimiter'].includes(k))
 						? withOptions(
 								buildMacroRules(options, ...(restItems(vs.slice(1)) as unknown as typeof vs)),
 								vs[0] as object
@@ -12992,7 +12995,11 @@ function buildEnumVariantListElements$with(node: Held, setter: string, args: rea
 							wrapper: { kind: TSKindId.AttributedEnumVariant, content: 'enumVariant' }
 						},
 						(...vs: NonEmptyArray<Admit<T.AttributedEnumVariant | T.EnumVariant>>) =>
-							leadsWithOptions(vs, ['delimiter'])
+							typeof vs[0] === 'object' &&
+							vs[0] !== null &&
+							!Array.isArray(vs[0]) &&
+							!('$type' in (vs[0] as object)) &&
+							Object.keys(vs[0] as object).every((k) => ['delimiter'].includes(k))
 								? withOptions(
 										buildEnumVariantListElements(options, ...(restItems(vs.slice(1)) as unknown as typeof vs)),
 										vs[0] as object
@@ -13153,7 +13160,11 @@ function buildFieldDeclarationListElements$with(node: Held, setter: string, args
 							wrapper: { kind: TSKindId.AttributedFieldDeclaration, content: 'fieldDeclaration' }
 						},
 						(...vs: NonEmptyArray<Admit<T.AttributedFieldDeclaration | T.FieldDeclaration>>) =>
-							leadsWithOptions(vs, ['delimiter'])
+							typeof vs[0] === 'object' &&
+							vs[0] !== null &&
+							!Array.isArray(vs[0]) &&
+							!('$type' in (vs[0] as object)) &&
+							Object.keys(vs[0] as object).every((k) => ['delimiter'].includes(k))
 								? withOptions(
 										buildFieldDeclarationListElements(options, ...(restItems(vs.slice(1)) as unknown as typeof vs)),
 										vs[0] as object
@@ -13315,7 +13326,11 @@ function buildOrderedFieldDeclarationListElements$with(node: Held, setter: strin
 							wrapper: { kind: TSKindId.AttributedOrderedField, content: 'type' }
 						},
 						(...vs: NonEmptyArray<Admit<T.AttributedOrderedField | T.Type>>) =>
-							leadsWithOptions(vs, ['delimiter'])
+							typeof vs[0] === 'object' &&
+							vs[0] !== null &&
+							!Array.isArray(vs[0]) &&
+							!('$type' in (vs[0] as object)) &&
+							Object.keys(vs[0] as object).every((k) => ['delimiter'].includes(k))
 								? withOptions(
 										buildOrderedFieldDeclarationListElements(
 											options,
@@ -13457,7 +13472,11 @@ function buildWherePredicates$with(node: Held, setter: string, args: readonly un
 		case 'items':
 			return applySetter(args, (...vs: NonEmptyArray<Admit<T.WherePredicate>>) =>
 				rebuilt(node, handle, () =>
-					leadsWithOptions(vs, ['delimiter'])
+					typeof vs[0] === 'object' &&
+					vs[0] !== null &&
+					!Array.isArray(vs[0]) &&
+					!('$type' in (vs[0] as object)) &&
+					Object.keys(vs[0] as object).every((k) => ['delimiter'].includes(k))
 						? withOptions(
 								buildWherePredicates(options, ...(restItems(vs.slice(1)) as unknown as typeof vs)),
 								vs[0] as object
@@ -13639,7 +13658,11 @@ function buildTypeParametersElements$with(node: Held, setter: string, args: read
 								>
 							>
 						) =>
-							leadsWithOptions(vs, ['delimiter'])
+							typeof vs[0] === 'object' &&
+							vs[0] !== null &&
+							!Array.isArray(vs[0]) &&
+							!('$type' in (vs[0] as object)) &&
+							Object.keys(vs[0] as object).every((k) => ['delimiter'].includes(k))
 								? withOptions(
 										buildTypeParametersElements(options, ...(restItems(vs.slice(1)) as unknown as typeof vs)),
 										vs[0] as object
@@ -13885,7 +13908,11 @@ function buildUseClauses$with(node: Held, setter: string, args: readonly unknown
 					>
 				) =>
 					rebuilt(node, handle, () =>
-						leadsWithOptions(vs, ['delimiter'])
+						typeof vs[0] === 'object' &&
+						vs[0] !== null &&
+						!Array.isArray(vs[0]) &&
+						!('$type' in (vs[0] as object)) &&
+						Object.keys(vs[0] as object).every((k) => ['delimiter'].includes(k))
 							? withOptions(
 									buildUseClauses(options, ...(restItems(vs.slice(1)) as unknown as typeof vs)),
 									vs[0] as object
@@ -14061,7 +14088,11 @@ function buildParametersElements$with(node: Held, setter: string, args: readonly
 								Admit<T.AttributedParameter | T.Parameter | T.VariadicParameter | TSKindId.Underscore | T.Type>
 							>
 						) =>
-							leadsWithOptions(vs, ['delimiter'])
+							typeof vs[0] === 'object' &&
+							vs[0] !== null &&
+							!Array.isArray(vs[0]) &&
+							!('$type' in (vs[0] as object)) &&
+							Object.keys(vs[0] as object).every((k) => ['delimiter'].includes(k))
 								? withOptions(
 										buildParametersElements(options, ...(restItems(vs.slice(1)) as unknown as typeof vs)),
 										vs[0] as object
@@ -14191,7 +14222,11 @@ function buildLifetimes$with(node: Held, setter: string, args: readonly unknown[
 		case 'items':
 			return applySetter(args, (...vs: NonEmptyArray<Admit<T.Lifetime>>) =>
 				rebuilt(node, handle, () =>
-					leadsWithOptions(vs, ['delimiter'])
+					typeof vs[0] === 'object' &&
+					vs[0] !== null &&
+					!Array.isArray(vs[0]) &&
+					!('$type' in (vs[0] as object)) &&
+					Object.keys(vs[0] as object).every((k) => ['delimiter'].includes(k))
 						? withOptions(buildLifetimes(options, ...(restItems(vs.slice(1)) as unknown as typeof vs)), vs[0] as object)
 						: buildLifetimes(options, ...restItems(vs))
 				)
@@ -14317,7 +14352,11 @@ function buildTypes$with(node: Held, setter: string, args: readonly unknown[]): 
 		case 'items':
 			return applySetter(args, (...vs: NonEmptyArray<Admit<T.Type>>) =>
 				rebuilt(node, handle, () =>
-					leadsWithOptions(vs, ['delimiter'])
+					typeof vs[0] === 'object' &&
+					vs[0] !== null &&
+					!Array.isArray(vs[0]) &&
+					!('$type' in (vs[0] as object)) &&
+					Object.keys(vs[0] as object).every((k) => ['delimiter'].includes(k))
 						? withOptions(buildTypes(options, ...(restItems(vs.slice(1)) as unknown as typeof vs)), vs[0] as object)
 						: buildTypes(options, ...restItems(vs))
 				)
@@ -14447,7 +14486,11 @@ function buildUseBoundsElements$with(node: Held, setter: string, args: readonly 
 		case 'items':
 			return applySetter(args, (...vs: NonEmptyArray<Admit<T.Lifetime | T.Identifier>>) =>
 				rebuilt(node, handle, () =>
-					leadsWithOptions(vs, ['delimiter'])
+					typeof vs[0] === 'object' &&
+					vs[0] !== null &&
+					!Array.isArray(vs[0]) &&
+					!('$type' in (vs[0] as object)) &&
+					Object.keys(vs[0] as object).every((k) => ['delimiter'].includes(k))
 						? withOptions(
 								buildUseBoundsElements(options, ...(restItems(vs.slice(1)) as unknown as typeof vs)),
 								vs[0] as object
@@ -14609,7 +14652,11 @@ function buildTypeArgumentsElements$with(node: Held, setter: string, args: reado
 							wrapper: { kind: TSKindId.TypeArgument, content: 'content' }
 						},
 						(...vs: NonEmptyArray<Admit<T.TypeArgument | T.Type | T.TypeBinding | T.Lifetime | T.Literal | T.Block>>) =>
-							leadsWithOptions(vs, ['delimiter'])
+							typeof vs[0] === 'object' &&
+							vs[0] !== null &&
+							!Array.isArray(vs[0]) &&
+							!('$type' in (vs[0] as object)) &&
+							Object.keys(vs[0] as object).every((k) => ['delimiter'].includes(k))
 								? withOptions(
 										buildTypeArgumentsElements(options, ...(restItems(vs.slice(1)) as unknown as typeof vs)),
 										vs[0] as object
@@ -14761,7 +14808,11 @@ function buildArgumentsElements$with(node: Held, setter: string, args: readonly 
 							wrapper: { kind: TSKindId.Argument, content: 'expression' }
 						},
 						(...vs: NonEmptyArray<Admit<T.Argument | T.Expression>>) =>
-							leadsWithOptions(vs, ['delimiter'])
+							typeof vs[0] === 'object' &&
+							vs[0] !== null &&
+							!Array.isArray(vs[0]) &&
+							!('$type' in (vs[0] as object)) &&
+							Object.keys(vs[0] as object).every((k) => ['delimiter'].includes(k))
 								? withOptions(
 										buildArgumentsElements(options, ...(restItems(vs.slice(1)) as unknown as typeof vs)),
 										vs[0] as object
@@ -14909,7 +14960,11 @@ function buildFieldInitializerListElements$with(node: Held, setter: string, args
 				args,
 				(...vs: NonEmptyArray<Admit<T.ShorthandFieldInitializer | T.FieldInitializer | T.BaseFieldInitializer>>) =>
 					rebuilt(node, handle, () =>
-						leadsWithOptions(vs, ['delimiter'])
+						typeof vs[0] === 'object' &&
+						vs[0] !== null &&
+						!Array.isArray(vs[0]) &&
+						!('$type' in (vs[0] as object)) &&
+						Object.keys(vs[0] as object).every((k) => ['delimiter'].includes(k))
 							? withOptions(
 									buildFieldInitializerListElements(options, ...(restItems(vs.slice(1)) as unknown as typeof vs)),
 									vs[0] as object
@@ -15042,7 +15097,11 @@ function buildTuplePatternElements$with(node: Held, setter: string, args: readon
 		case 'items':
 			return applySetter(args, (...vs: NonEmptyArray<Admit<T.Pattern | T.ClosureExpression>>) =>
 				rebuilt(node, handle, () =>
-					leadsWithOptions(vs, ['delimiter'])
+					typeof vs[0] === 'object' &&
+					vs[0] !== null &&
+					!Array.isArray(vs[0]) &&
+					!('$type' in (vs[0] as object)) &&
+					Object.keys(vs[0] as object).every((k) => ['delimiter'].includes(k))
 						? withOptions(
 								buildTuplePatternElements(options, ...(restItems(vs.slice(1)) as unknown as typeof vs)),
 								vs[0] as object
@@ -15171,7 +15230,11 @@ function buildPatterns$with(node: Held, setter: string, args: readonly unknown[]
 		case 'items':
 			return applySetter(args, (...vs: NonEmptyArray<Admit<T.Pattern>>) =>
 				rebuilt(node, handle, () =>
-					leadsWithOptions(vs, ['delimiter'])
+					typeof vs[0] === 'object' &&
+					vs[0] !== null &&
+					!Array.isArray(vs[0]) &&
+					!('$type' in (vs[0] as object)) &&
+					Object.keys(vs[0] as object).every((k) => ['delimiter'].includes(k))
 						? withOptions(buildPatterns(options, ...(restItems(vs.slice(1)) as unknown as typeof vs)), vs[0] as object)
 						: buildPatterns(options, ...restItems(vs))
 				)
@@ -15305,7 +15368,11 @@ function buildStructPatternElements$with(node: Held, setter: string, args: reado
 		case 'items':
 			return applySetter(args, (...vs: NonEmptyArray<Admit<T.FieldPattern | TSKindId.RemainingFieldPattern>>) =>
 				rebuilt(node, handle, () =>
-					leadsWithOptions(vs, ['delimiter'])
+					typeof vs[0] === 'object' &&
+					vs[0] !== null &&
+					!Array.isArray(vs[0]) &&
+					!('$type' in (vs[0] as object)) &&
+					Object.keys(vs[0] as object).every((k) => ['delimiter'].includes(k))
 						? withOptions(
 								buildStructPatternElements(options, ...(restItems(vs.slice(1)) as unknown as typeof vs)),
 								vs[0] as object
@@ -15597,7 +15664,11 @@ function buildArrayExpressionListElements$with(node: Held, setter: string, args:
 		case 'items':
 			return applySetter(args, (...vs: NonEmptyArray<Admit<T.AttributedElement | T.Expression>>) =>
 				rebuilt(node, handle, () =>
-					leadsWithOptions(vs, ['delimiter'])
+					typeof vs[0] === 'object' &&
+					vs[0] !== null &&
+					!Array.isArray(vs[0]) &&
+					!('$type' in (vs[0] as object)) &&
+					Object.keys(vs[0] as object).every((k) => ['delimiter'].includes(k))
 						? withOptions(
 								buildArrayExpressionListElements(options, ...(restItems(vs.slice(1)) as unknown as typeof vs)),
 								vs[0] as object
@@ -15736,7 +15807,11 @@ function buildTupleExpressionElements$with(node: Held, setter: string, args: rea
 		case 'items':
 			return applySetter(args, (...vs: NonEmptyArray<Admit<T.AttributedElement | T.Expression>>) =>
 				rebuilt(node, handle, () =>
-					leadsWithOptions(vs, ['delimiter'])
+					typeof vs[0] === 'object' &&
+					vs[0] !== null &&
+					!Array.isArray(vs[0]) &&
+					!('$type' in (vs[0] as object)) &&
+					Object.keys(vs[0] as object).every((k) => ['delimiter'].includes(k))
 						? withOptions(
 								buildTupleExpressionElements(
 									(restItems(vs.slice(1)) as unknown as typeof vs).length === 1 && options.delimiter === Delimiter.None

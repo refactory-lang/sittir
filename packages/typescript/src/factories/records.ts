@@ -43,7 +43,6 @@ import {
 	leafLiteral,
 	describeValue,
 	restItems,
-	leadsWithOptions,
 	withOptions,
 	blankArmStored,
 	toElement,
@@ -1346,7 +1345,11 @@ function withVariableDeclaration(node: object, setter: string, args: readonly un
 		case 'declarators':
 			return applySetter(args, (...vs: NonEmptyArgs<Admit<T.VariableDeclarator>>) =>
 				rebuilt(node, handle, () =>
-					leadsWithOptions(vs, ['terminator'])
+					typeof vs[0] === 'object' &&
+					vs[0] !== null &&
+					!Array.isArray(vs[0]) &&
+					!('$type' in (vs[0] as object)) &&
+					Object.keys(vs[0] as object).every((k) => ['terminator'].includes(k))
 						? withOptions(
 								buildVariableDeclaration$set(node, 'declarators', restItems(vs.slice(1)) as unknown as typeof vs),
 								vs[0] as object
@@ -1773,7 +1776,11 @@ function withStatementBlock(node: object, setter: string, args: readonly unknown
 		case 'statements':
 			return applySetter(args, (...vs: Admit<T.Statement>[]) =>
 				rebuilt(node, handle, () =>
-					leadsWithOptions(vs, ['terminator'])
+					typeof vs[0] === 'object' &&
+					vs[0] !== null &&
+					!Array.isArray(vs[0]) &&
+					!('$type' in (vs[0] as object)) &&
+					Object.keys(vs[0] as object).every((k) => ['terminator'].includes(k))
 						? withOptions(
 								buildStatementBlock$set(node, 'statements', restItems(vs.slice(1)) as unknown as typeof vs),
 								vs[0] as object
@@ -18354,7 +18361,11 @@ function withExportSpecifiers(node: object, setter: string, args: readonly unkno
 						args,
 						{ slot: 'items', make: buildExportSpecifier, wrapper: { kind: TSKindId.ExportSpecifier, content: 'name' } },
 						(...vs: NonEmptyArray<Admit<T.ExportSpecifier | T.Identifier | T.String | TSKindId.DefaultKeyword>>) =>
-							leadsWithOptions(vs, ['delimiter'])
+							typeof vs[0] === 'object' &&
+							vs[0] !== null &&
+							!Array.isArray(vs[0]) &&
+							!('$type' in (vs[0] as object)) &&
+							Object.keys(vs[0] as object).every((k) => ['delimiter'].includes(k))
 								? withOptions(
 										_buildExportSpecifiers$set(node, 'items', restItems(vs.slice(1)) as unknown as typeof vs),
 										vs[0] as object
@@ -18498,7 +18509,11 @@ function withImportSpecifiers(node: object, setter: string, args: readonly unkno
 		case 'items':
 			return applySetter(args, (...vs: NonEmptyArray<Admit<T.ImportSpecifier>>) =>
 				rebuilt(node, handle, () =>
-					leadsWithOptions(vs, ['delimiter'])
+					typeof vs[0] === 'object' &&
+					vs[0] !== null &&
+					!Array.isArray(vs[0]) &&
+					!('$type' in (vs[0] as object)) &&
+					Object.keys(vs[0] as object).every((k) => ['delimiter'].includes(k))
 						? withOptions(
 								_buildImportSpecifiers$set(node, 'items', restItems(vs.slice(1)) as unknown as typeof vs),
 								vs[0] as object
@@ -18659,7 +18674,11 @@ function withFormalParametersElements(node: object, setter: string, args: readon
 		case 'items':
 			return applySetter(args, (...vs: NonEmptyArray<Admit<T.RequiredParameter | T.OptionalParameter>>) =>
 				rebuilt(node, handle, () =>
-					leadsWithOptions(vs, ['delimiter'])
+					typeof vs[0] === 'object' &&
+					vs[0] !== null &&
+					!Array.isArray(vs[0]) &&
+					!('$type' in (vs[0] as object)) &&
+					Object.keys(vs[0] as object).every((k) => ['delimiter'].includes(k))
 						? withOptions(
 								_buildFormalParametersElements$set(node, 'items', restItems(vs.slice(1)) as unknown as typeof vs),
 								vs[0] as object
@@ -18850,7 +18869,11 @@ function withEnumBodyElements(node: object, setter: string, args: readonly unkno
 		case 'items':
 			return applySetter(args, (...vs: NonEmptyArray<Admit<T.EnumBodyElement>>) =>
 				rebuilt(node, handle, () =>
-					leadsWithOptions(vs, ['delimiter'])
+					typeof vs[0] === 'object' &&
+					vs[0] !== null &&
+					!Array.isArray(vs[0]) &&
+					!('$type' in (vs[0] as object)) &&
+					Object.keys(vs[0] as object).every((k) => ['delimiter'].includes(k))
 						? withOptions(
 								_buildEnumBodyElements$set(node, 'items', restItems(vs.slice(1)) as unknown as typeof vs),
 								vs[0] as object
@@ -18986,7 +19009,11 @@ function withTypes(node: object, setter: string, args: readonly unknown[]): unkn
 		case 'items':
 			return applySetter(args, (...vs: NonEmptyArray<Admit<T.Type>>) =>
 				rebuilt(node, handle, () =>
-					leadsWithOptions(vs, ['delimiter'])
+					typeof vs[0] === 'object' &&
+					vs[0] !== null &&
+					!Array.isArray(vs[0]) &&
+					!('$type' in (vs[0] as object)) &&
+					Object.keys(vs[0] as object).every((k) => ['delimiter'].includes(k))
 						? withOptions(
 								_buildTypes$set(node, 'items', restItems(vs.slice(1)) as unknown as typeof vs),
 								vs[0] as object
@@ -19158,7 +19185,11 @@ function withTypeParametersElements(node: object, setter: string, args: readonly
 						args,
 						{ slot: 'items', make: buildTypeParameter, wrapper: { kind: TSKindId.TypeParameter, content: 'name' } },
 						(...vs: NonEmptyArray<Admit<T.TypeParameter | T.Identifier>>) =>
-							leadsWithOptions(vs, ['delimiter'])
+							typeof vs[0] === 'object' &&
+							vs[0] !== null &&
+							!Array.isArray(vs[0]) &&
+							!('$type' in (vs[0] as object)) &&
+							Object.keys(vs[0] as object).every((k) => ['delimiter'].includes(k))
 								? withOptions(
 										_buildTypeParametersElements$set(node, 'items', restItems(vs.slice(1)) as unknown as typeof vs),
 										vs[0] as object
@@ -19343,7 +19374,11 @@ function withTupleTypeMembers(node: object, setter: string, args: readonly unkno
 					>
 				) =>
 					rebuilt(node, handle, () =>
-						leadsWithOptions(vs, ['delimiter'])
+						typeof vs[0] === 'object' &&
+						vs[0] !== null &&
+						!Array.isArray(vs[0]) &&
+						!('$type' in (vs[0] as object)) &&
+						Object.keys(vs[0] as object).every((k) => ['delimiter'].includes(k))
 							? withOptions(
 									_buildTupleTypeMembers$set(node, 'items', restItems(vs.slice(1)) as unknown as typeof vs),
 									vs[0] as object
@@ -20194,7 +20229,11 @@ function withObjectTypeContent(node: object, setter: string, args: readonly unkn
 					>
 				) =>
 					rebuilt(node, handle, () =>
-						leadsWithOptions(vs, ['separator', 'delimiter'])
+						typeof vs[0] === 'object' &&
+						vs[0] !== null &&
+						!Array.isArray(vs[0]) &&
+						!('$type' in (vs[0] as object)) &&
+						Object.keys(vs[0] as object).every((k) => ['separator', 'delimiter'].includes(k))
 							? withOptions(
 									_buildObjectTypeContent$set(node, 'items', restItems(vs.slice(1)) as unknown as typeof vs),
 									vs[0] as object

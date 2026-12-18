@@ -738,11 +738,6 @@ function listSlotValue(args: readonly unknown[], spec: Omit<ListSlotSpec, 'slot'
 	return whole ? args[0] : make(...convertElements(restItems(args), spec.element));
 }
 
-export function leadsWithOptions(args: readonly unknown[], keys: readonly string[]): boolean {
-	const head = args[0];
-	return typeof head === 'object' && head !== null && !Array.isArray(head) && !('$type' in head) && Object.keys(head).every((key) => keys.includes(key));
-}
-
 interface ElementsSeatSpec extends ElementConfig {
 	readonly slot: string;
 }

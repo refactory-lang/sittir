@@ -68,7 +68,6 @@ import {
 	objectInner,
 	describeValue,
 	restItems,
-	leadsWithOptions,
 	withOptions,
 	toElement,
 	kindIdStorage,
@@ -12858,7 +12857,11 @@ function buildResources$with(node: Held, setter: string, args: readonly unknown[
 				(args) =>
 					applySetter(args, (...vs: NonEmptyArray<Admit<T.Resource>>) =>
 						rebuilt(node, handle, () =>
-							leadsWithOptions(vs, ['delimiter'])
+							typeof vs[0] === 'object' &&
+							vs[0] !== null &&
+							!Array.isArray(vs[0]) &&
+							!('$type' in (vs[0] as object)) &&
+							Object.keys(vs[0] as object).every((k) => ['delimiter'].includes(k))
 								? withOptions(
 										buildResources(options, ...(restItems(vs.slice(1)) as unknown as typeof vs)),
 										vs[0] as object
@@ -13018,7 +13021,11 @@ function buildElementValues$with(node: Held, setter: string, args: readonly unkn
 					...vs: NonEmptyArray<Admit<T.Expression | T.ElementValueArrayInitializer | T.MarkerAnnotation | T.Annotation>>
 				) =>
 					rebuilt(node, handle, () =>
-						leadsWithOptions(vs, ['delimiter'])
+						typeof vs[0] === 'object' &&
+						vs[0] !== null &&
+						!Array.isArray(vs[0]) &&
+						!('$type' in (vs[0] as object)) &&
+						Object.keys(vs[0] as object).every((k) => ['delimiter'].includes(k))
 							? withOptions(
 									buildElementValues(options, ...(restItems(vs.slice(1)) as unknown as typeof vs)),
 									vs[0] as object
@@ -13171,7 +13178,11 @@ function buildEnumConstants$with(node: Held, setter: string, args: readonly unkn
 						args,
 						{ slot: 'items', make: buildEnumConstant, wrapper: { kind: TSKindId.EnumConstant, content: 'name' } },
 						(...vs: NonEmptyArray<Admit<T.EnumConstant | T.Identifier>>) =>
-							leadsWithOptions(vs, ['delimiter'])
+							typeof vs[0] === 'object' &&
+							vs[0] !== null &&
+							!Array.isArray(vs[0]) &&
+							!('$type' in (vs[0] as object)) &&
+							Object.keys(vs[0] as object).every((k) => ['delimiter'].includes(k))
 								? withOptions(
 										buildEnumConstants(options, ...(restItems(vs.slice(1)) as unknown as typeof vs)),
 										vs[0] as object
@@ -13490,7 +13501,11 @@ function buildVariableInitializers$with(node: Held, setter: string, args: readon
 		case 'items':
 			return applySetter(args, (...vs: NonEmptyArray<Admit<T.Expression | T.ArrayInitializer>>) =>
 				rebuilt(node, handle, () =>
-					leadsWithOptions(vs, ['delimiter'])
+					typeof vs[0] === 'object' &&
+					vs[0] !== null &&
+					!Array.isArray(vs[0]) &&
+					!('$type' in (vs[0] as object)) &&
+					Object.keys(vs[0] as object).every((k) => ['delimiter'].includes(k))
 						? withOptions(
 								buildVariableInitializers(options, ...(restItems(vs.slice(1)) as unknown as typeof vs)),
 								vs[0] as object

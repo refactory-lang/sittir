@@ -70,7 +70,6 @@ import {
 	objectInner,
 	describeValue,
 	restItems,
-	leadsWithOptions,
 	withOptions,
 	toElement,
 	admitHoles,
@@ -20769,7 +20768,11 @@ function buildAttributes$with(node: Held, setter: string, args: readonly unknown
 								Admit<T.Attribute | T.AliasQualifiedName | T.QualifiedName | T.Identifier | T.GenericName>
 							>
 						) =>
-							leadsWithOptions(vs, ['delimiter'])
+							typeof vs[0] === 'object' &&
+							vs[0] !== null &&
+							!Array.isArray(vs[0]) &&
+							!('$type' in (vs[0] as object)) &&
+							Object.keys(vs[0] as object).every((k) => ['delimiter'].includes(k))
 								? withOptions(
 										buildAttributes(options, ...(restItems(vs.slice(1)) as unknown as typeof vs)),
 										vs[0] as object
@@ -20915,7 +20918,11 @@ function buildEnumMemberDeclarationListElements$with(node: Held, setter: string,
 				args,
 				(...vs: NonEmptyArray<Admit<T.EnumMemberDeclaration | T.PreprocIfInEnumMemberDeclaration>>) =>
 					rebuilt(node, handle, () =>
-						leadsWithOptions(vs, ['delimiter'])
+						typeof vs[0] === 'object' &&
+						vs[0] !== null &&
+						!Array.isArray(vs[0]) &&
+						!('$type' in (vs[0] as object)) &&
+						Object.keys(vs[0] as object).every((k) => ['delimiter'].includes(k))
 							? withOptions(
 									buildEnumMemberDeclarationListElements(options, ...(restItems(vs.slice(1)) as unknown as typeof vs)),
 									vs[0] as object
@@ -21064,7 +21071,11 @@ function buildArguments$with(node: Held, setter: string, args: readonly unknown[
 						args,
 						{ slot: 'items', make: buildArgument, wrapper: { kind: TSKindId.Argument, content: 'content' } },
 						(...vs: NonEmptyArray<Admit<T.Argument | T.Expression | T.DeclarationExpression>>) =>
-							leadsWithOptions(vs, ['delimiter'])
+							typeof vs[0] === 'object' &&
+							vs[0] !== null &&
+							!Array.isArray(vs[0]) &&
+							!('$type' in (vs[0] as object)) &&
+							Object.keys(vs[0] as object).every((k) => ['delimiter'].includes(k))
 								? withOptions(
 										buildArguments(options, ...(restItems(vs.slice(1)) as unknown as typeof vs)),
 										vs[0] as object
@@ -21391,7 +21402,11 @@ function buildListPatternElements$with(node: Held, setter: string, args: readonl
 		case 'items':
 			return applySetter(args, (...vs: NonEmptyArray<Admit<T.Pattern | TSKindId.DotDot>>) =>
 				rebuilt(node, handle, () =>
-					leadsWithOptions(vs, ['delimiter'])
+					typeof vs[0] === 'object' &&
+					vs[0] !== null &&
+					!Array.isArray(vs[0]) &&
+					!('$type' in (vs[0] as object)) &&
+					Object.keys(vs[0] as object).every((k) => ['delimiter'].includes(k))
 						? withOptions(
 								buildListPatternElements(options, ...(restItems(vs.slice(1)) as unknown as typeof vs)),
 								vs[0] as object
@@ -21536,7 +21551,11 @@ function buildSubpatterns$with(node: Held, setter: string, args: readonly unknow
 						args,
 						{ slot: 'items', make: buildSubpattern, wrapper: { kind: TSKindId.Subpattern, content: 'pattern' } },
 						(...vs: NonEmptyArray<Admit<T.Subpattern | T.Pattern>>) =>
-							leadsWithOptions(vs, ['delimiter'])
+							typeof vs[0] === 'object' &&
+							vs[0] !== null &&
+							!Array.isArray(vs[0]) &&
+							!('$type' in (vs[0] as object)) &&
+							Object.keys(vs[0] as object).every((k) => ['delimiter'].includes(k))
 								? withOptions(
 										buildSubpatterns(options, ...(restItems(vs.slice(1)) as unknown as typeof vs)),
 										vs[0] as object
@@ -21670,7 +21689,11 @@ function buildSwitchExpressionArms$with(node: Held, setter: string, args: readon
 		case 'items':
 			return applySetter(args, (...vs: NonEmptyArray<Admit<T.SwitchExpressionArm>>) =>
 				rebuilt(node, handle, () =>
-					leadsWithOptions(vs, ['delimiter'])
+					typeof vs[0] === 'object' &&
+					vs[0] !== null &&
+					!Array.isArray(vs[0]) &&
+					!('$type' in (vs[0] as object)) &&
+					Object.keys(vs[0] as object).every((k) => ['delimiter'].includes(k))
 						? withOptions(
 								buildSwitchExpressionArms(options, ...(restItems(vs.slice(1)) as unknown as typeof vs)),
 								vs[0] as object
@@ -21821,7 +21844,11 @@ function buildAnonymousObjectMemberDeclarators$with(node: Held, setter: string, 
 						args,
 						{ slot: 'items', keys: ['name', 'value'], make: buildAnonymousObjectMemberDeclaratorArm },
 						(...vs: NonEmptyArray<Admit<T.AnonymousObjectMemberDeclaratorArm | T.Expression>>) =>
-							leadsWithOptions(vs, ['delimiter'])
+							typeof vs[0] === 'object' &&
+							vs[0] !== null &&
+							!Array.isArray(vs[0]) &&
+							!('$type' in (vs[0] as object)) &&
+							Object.keys(vs[0] as object).every((k) => ['delimiter'].includes(k))
 								? withOptions(
 										buildAnonymousObjectMemberDeclarators(options, ...(restItems(vs.slice(1)) as unknown as typeof vs)),
 										vs[0] as object
@@ -21965,7 +21992,11 @@ function buildCollectionElements$with(node: Held, setter: string, args: readonly
 				(args) =>
 					applySetter(args, (...vs: NonEmptyArray<Admit<T.CollectionElement>>) =>
 						rebuilt(node, handle, () =>
-							leadsWithOptions(vs, ['delimiter'])
+							typeof vs[0] === 'object' &&
+							vs[0] !== null &&
+							!Array.isArray(vs[0]) &&
+							!('$type' in (vs[0] as object)) &&
+							Object.keys(vs[0] as object).every((k) => ['delimiter'].includes(k))
 								? withOptions(
 										buildCollectionElements(options, ...(restItems(vs.slice(1)) as unknown as typeof vs)),
 										vs[0] as object
@@ -22100,7 +22131,11 @@ function buildExpressions$with(node: Held, setter: string, args: readonly unknow
 		case 'items':
 			return applySetter(args, (...vs: NonEmptyArray<Admit<T.Expression>>) =>
 				rebuilt(node, handle, () =>
-					leadsWithOptions(vs, ['delimiter'])
+					typeof vs[0] === 'object' &&
+					vs[0] !== null &&
+					!Array.isArray(vs[0]) &&
+					!('$type' in (vs[0] as object)) &&
+					Object.keys(vs[0] as object).every((k) => ['delimiter'].includes(k))
 						? withOptions(
 								buildExpressions(options, ...(restItems(vs.slice(1)) as unknown as typeof vs)),
 								vs[0] as object
@@ -22233,7 +22268,11 @@ function buildWithInitializers$with(node: Held, setter: string, args: readonly u
 		case 'items':
 			return applySetter(args, (...vs: NonEmptyArray<Admit<T.WithInitializer>>) =>
 				rebuilt(node, handle, () =>
-					leadsWithOptions(vs, ['delimiter'])
+					typeof vs[0] === 'object' &&
+					vs[0] !== null &&
+					!Array.isArray(vs[0]) &&
+					!('$type' in (vs[0] as object)) &&
+					Object.keys(vs[0] as object).every((k) => ['delimiter'].includes(k))
 						? withOptions(
 								buildWithInitializers(options, ...(restItems(vs.slice(1)) as unknown as typeof vs)),
 								vs[0] as object

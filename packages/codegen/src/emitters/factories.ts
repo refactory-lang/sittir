@@ -3569,17 +3569,22 @@ export interface KeyedConfigSplit {
 	readonly listKey: string;
 }
 
+function leadingOptionsTest(head: string, keys: readonly string[]): string {
+	return (
+		`typeof ${head} === 'object' && ${head} !== null && !Array.isArray(${head}) && !('$type' in (${head} as object)) && ` +
+		`Object.keys(${head} as object).every((k) => ${asciiJson(keys)}.includes(k))`
+	);
+}
+
 export function leadingOptionsSet(keys: readonly string[], set: (items: string) => string, param = 'vs'): string {
 	const items = set(`restItems(${param})`);
 	if (keys.length === 0) return items;
-	return `leadsWithOptions(${param}, ${asciiJson(keys)}) ? withOptions(${set(`(restItems(${param}.slice(1)) as unknown as typeof ${param})`)}, ${param}[0] as object) : ${items}`;
+	return `${leadingOptionsTest(`${param}[0]`, keys)} ? withOptions(${set(`(restItems(${param}.slice(1)) as unknown as typeof ${param})`)}, ${param}[0] as object) : ${items}`;
 }
 
 export function leadingOptionsSplit(options: LeadingOptions, restName: string, restType: string, source = 'args', keyed?: KeyedConfigSplit): string[] {
 	const head = `${source}[0]`;
-	const optsFirst =
-		`  const _optsFirst = typeof ${head} === 'object' && ${head} !== null && !Array.isArray(${head}) && !('$type' in (${head} as object)) && ` +
-		`Object.keys(${head} as object).every((k) => ${asciiJson(options.keys)}.includes(k));`;
+	const optsFirst = `  const _optsFirst = ${leadingOptionsTest(head, options.keys)};`;
 	if (keyed === undefined) {
 		return [
 			optsFirst,
@@ -3925,7 +3930,7 @@ export class FactoryEmitter implements CodegenEmitter<string> {
 		lines.push(`import type { ${SITTIR_TYPES_IMPORT_CANDIDATES.join(', ')} } from '@sittir/types';`);
 		if (hasDelimited(nodeMap)) lines.push(`import type { DelimitedSpec } from '@sittir/common/utils';`);
 		lines.push(`import type { ${OBJECT_MEMBER_TYPES.join(', ')} } from '@sittir/common/utils';`);
-		const utilsImports = ['currentHandle', 'admitChildren', ...(hasDelimited(nodeMap) ? ['checkDelimited'] : []), ...(anyShapes(nodeMap, kindEntries) ? ['hasSlot'] : []), ...(anyOptionsOnlyRoutes(nodeMap, kindEntries) ? ['isNodeValue'] : []),...seatedSetterImports(nodeMap, kindEntries), 'rebuilt', 'refuseJSON', 'nodeEquals', 'releaseNothing', 'RECEIVER', 'SOURCE', 'Source', ...OBJECT_MEMBER_VALUES, ...triviaInnerImports(config), 'describeValue', 'restItems', 'leadsWithOptions', 'withOptions', ...blankArmImports(nodeMap), ...spelledReadImports(nodeMap), ...(usesElementWrap ? ['toElement'] : []), ...storageCoercionImports];
+		const utilsImports = ['currentHandle', 'admitChildren', ...(hasDelimited(nodeMap) ? ['checkDelimited'] : []), ...(anyShapes(nodeMap, kindEntries) ? ['hasSlot'] : []), ...(anyOptionsOnlyRoutes(nodeMap, kindEntries) ? ['isNodeValue'] : []),...seatedSetterImports(nodeMap, kindEntries), 'rebuilt', 'refuseJSON', 'nodeEquals', 'releaseNothing', 'RECEIVER', 'SOURCE', 'Source', ...OBJECT_MEMBER_VALUES, ...triviaInnerImports(config), 'describeValue', 'restItems', 'withOptions', ...blankArmImports(nodeMap), ...spelledReadImports(nodeMap), ...(usesElementWrap ? ['toElement'] : []), ...storageCoercionImports];
 		const utilsImportAt = lines.length;
 		lines.push(utilsImportLine(utilsImports));
 		lines.push('');
@@ -4107,7 +4112,7 @@ export class FactoryEmitter implements CodegenEmitter<string> {
 		if (backend === 'records') lines.push(...this.#views.tableLines(), '');
 
 		const tailImports = backend === 'records' ? ['DelimitedSpec', ...this.#utilsImports, ...RECORD_CONSTRUCTION_IMPORTS, ...RECORD_VIEW_TYPES] : [];
-		return pruneUnusedImports(lines, ['Delimiter', 'describeValue', 'leadsWithOptions', 'withOptions', 'hoistedWith', 'hoistRead', 'listElementsHop', 'wrapHoisted', 'wrapHoistedEach', ...SITTIR_TYPES_IMPORT_CANDIDATES, ...OBJECT_MEMBER_VALUES, 'objectInner', ...OBJECT_MEMBER_TYPES, ...tailImports]).join('\n');
+		return pruneUnusedImports(lines, ['Delimiter', 'describeValue', 'withOptions', 'hoistedWith', 'hoistRead', 'listElementsHop', 'wrapHoisted', 'wrapHoistedEach', ...SITTIR_TYPES_IMPORT_CANDIDATES, ...OBJECT_MEMBER_VALUES, 'objectInner', ...OBJECT_MEMBER_TYPES, ...tailImports]).join('\n');
 	}
 
 }

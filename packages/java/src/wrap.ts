@@ -2,7 +2,6 @@
 
 import {
 	restItems,
-	leadsWithOptions,
 	withOptions,
 	admitSlot,
 	markEdited as $edited,
@@ -9819,7 +9818,11 @@ function wrapResources$with(node: Held, setter: string, args: readonly unknown[]
 				(args) =>
 					applySetter(args, (...v: NonEmptyArray<NonNullable<T.Resources['_item']>[number]>) =>
 						rebuilt(node, handle, () =>
-							leadsWithOptions(v, ['delimiter'])
+							typeof v[0] === 'object' &&
+							v[0] !== null &&
+							!Array.isArray(v[0]) &&
+							!('$type' in (v[0] as object)) &&
+							Object.keys(v[0] as object).every((k) => ['delimiter'].includes(k))
 								? withOptions(
 										wrapResources(
 											{
@@ -9938,7 +9941,11 @@ function wrapElementValues$with(node: Held, setter: string, args: readonly unkno
 		case 'items':
 			return applySetter(args, (...v: NonEmptyArray<NonNullable<T.ElementValues['_item']>[number]>) =>
 				rebuilt(node, handle, () =>
-					leadsWithOptions(v, ['delimiter'])
+					typeof v[0] === 'object' &&
+					v[0] !== null &&
+					!Array.isArray(v[0]) &&
+					!('$type' in (v[0] as object)) &&
+					Object.keys(v[0] as object).every((k) => ['delimiter'].includes(k))
 						? withOptions(
 								wrapElementValues(
 									{
@@ -10060,7 +10067,11 @@ function wrapEnumConstants$with(node: Held, setter: string, args: readonly unkno
 						args,
 						{ slot: 'items', make: RAW.buildEnumConstant, wrapper: { kind: TSKindId.EnumConstant, content: 'name' } },
 						(...v: NonEmptyArray<NonNullable<T.EnumConstants['_item']>[number]>) =>
-							leadsWithOptions(v, ['delimiter'])
+							typeof v[0] === 'object' &&
+							v[0] !== null &&
+							!Array.isArray(v[0]) &&
+							!('$type' in (v[0] as object)) &&
+							Object.keys(v[0] as object).every((k) => ['delimiter'].includes(k))
 								? withOptions(
 										wrapEnumConstants(
 											{
@@ -10316,7 +10327,11 @@ function wrapVariableInitializers$with(node: Held, setter: string, args: readonl
 		case 'items':
 			return applySetter(args, (...v: NonEmptyArray<NonNullable<T.VariableInitializers['_item']>[number]>) =>
 				rebuilt(node, handle, () =>
-					leadsWithOptions(v, ['delimiter'])
+					typeof v[0] === 'object' &&
+					v[0] !== null &&
+					!Array.isArray(v[0]) &&
+					!('$type' in (v[0] as object)) &&
+					Object.keys(v[0] as object).every((k) => ['delimiter'].includes(k))
 						? withOptions(
 								wrapVariableInitializers(
 									{

@@ -14452,7 +14452,7 @@ The slot a kind's builder fills with its items and the option keys the builder t
 
 ### `packages/codegen/src/emitters/factories.ts::leadingOptionsSet`
 
-A setter body that takes the options a builder takes before its items. When the arguments lead with an options object for `keys` (`leadsWithOptions`), the items after it are set and the options applied over the result with `withOptions`, so an option not given keeps the list's own; otherwise the items are set as given. `set` renders the body for an items expression and `param` names the rest parameter. With no keys it is `set` of all the arguments.
+A setter body that takes the options a builder takes before its items. When the arguments lead with an options object for `keys` (a plain object, neither an array nor a node, every key one of `keys`), the items after it are set and the options applied over the result with `withOptions`, so an option not given keeps the list's own; otherwise the items are set as given. `set` renders the body for an items expression and `param` names the rest parameter. With no keys it is `set` of all the arguments. The test is written inline, by the function that writes a builder's own (`leadingOptionsSplit`), so a setter and its builder split the same arguments alike with no call.
 
 ### `packages/codegen/src/emitters/node-members.ts::HoistSet`
 

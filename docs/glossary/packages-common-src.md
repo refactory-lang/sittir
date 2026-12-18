@@ -2017,10 +2017,6 @@ One hop of an object node's hoisted read: the wrapper's slot, read the way the w
 
 Fills a built object-storage list's index slots from the elements stored under `key`, hydrated as its items accessor hydrates them (`objectSlots`), so `list[i]`, iteration and the accessor hand back the same object, a placed leaf's view included; with a wrapper, an index slot holds a wrapper that carries only its content as that content (`collapseWrapper`). A list storing nothing under `key` gets no index slots. Because the slots are plain data a node holds from its build, a placed leaf's view is made here, at build, not on first read.
 
-### `packages/common/src/utils.ts::leadsWithOptions`
-
-Whether a list's items setter was given an options object ahead of its items, for the option keys its builder takes: the first argument is a plain object, neither an array nor a node, and every key it holds is one of `keys`. It is the test a generated builder's leading options split makes. A generated items setter that finds one sets the items after it, then applies the options over the result with `withOptions`.
-
 ### `packages/common/src/verify-structure.ts::checkHoisted`
 
 Checks the values given to a hoisted slot against the kinds its structure row names for that property, refusing a node of another kind with the strict factory's message.

@@ -2,7 +2,6 @@
 
 import {
 	restItems,
-	leadsWithOptions,
 	withOptions,
 	admitSlot,
 	markEdited as $edited,
@@ -757,7 +756,11 @@ function wrapVarSpecList$with(node: Held, setter: string, args: readonly unknown
 		case 'varSpecs':
 			return applySetter(args, (...v: NonNullable<T.VarSpecList['_var_spec']>[number][]) =>
 				rebuilt(node, handle, () =>
-					leadsWithOptions(v, ['separator'])
+					typeof v[0] === 'object' &&
+					v[0] !== null &&
+					!Array.isArray(v[0]) &&
+					!('$type' in (v[0] as object)) &&
+					Object.keys(v[0] as object).every((k) => ['separator'].includes(k))
 						? withOptions(
 								wrapVarSpecList(
 									{
@@ -7833,7 +7836,11 @@ function wrapImportSpecs$with(node: Held, setter: string, args: readonly unknown
 						args,
 						{ slot: 'items', make: RAW.buildImportSpec, wrapper: { kind: TSKindId.ImportSpec, content: 'path' } },
 						(...v: NonEmptyArray<NonNullable<T.ImportSpecs['_item']>[number]>) =>
-							leadsWithOptions(v, ['separator'])
+							typeof v[0] === 'object' &&
+							v[0] !== null &&
+							!Array.isArray(v[0]) &&
+							!('$type' in (v[0] as object)) &&
+							Object.keys(v[0] as object).every((k) => ['separator'].includes(k))
 								? withOptions(
 										wrapImportSpecs(
 											{
@@ -7945,7 +7952,11 @@ function wrapTypeParameterDeclarations$with(node: Held, setter: string, args: re
 		case 'items':
 			return applySetter(args, (...v: NonEmptyArray<NonNullable<T.TypeParameterDeclarations['_item']>[number]>) =>
 				rebuilt(node, handle, () =>
-					leadsWithOptions(v, ['delimiter'])
+					typeof v[0] === 'object' &&
+					v[0] !== null &&
+					!Array.isArray(v[0]) &&
+					!('$type' in (v[0] as object)) &&
+					Object.keys(v[0] as object).every((k) => ['delimiter'].includes(k))
 						? withOptions(
 								wrapTypeParameterDeclarations(
 									{
@@ -8060,7 +8071,11 @@ function wrapParameterListElements$with(node: Held, setter: string, args: readon
 		case 'items':
 			return applySetter(args, (...v: NonEmptyArray<NonNullable<T.ParameterListElements['_item']>[number]>) =>
 				rebuilt(node, handle, () =>
-					leadsWithOptions(v, ['delimiter'])
+					typeof v[0] === 'object' &&
+					v[0] !== null &&
+					!Array.isArray(v[0]) &&
+					!('$type' in (v[0] as object)) &&
+					Object.keys(v[0] as object).every((k) => ['delimiter'].includes(k))
 						? withOptions(
 								wrapParameterListElements(
 									{
@@ -8172,7 +8187,11 @@ function wrapTypeDeclarationElements$with(node: Held, setter: string, args: read
 		case 'items':
 			return applySetter(args, (...v: NonEmptyArray<NonNullable<T.TypeDeclarationElements['_item']>[number]>) =>
 				rebuilt(node, handle, () =>
-					leadsWithOptions(v, ['separator'])
+					typeof v[0] === 'object' &&
+					v[0] !== null &&
+					!Array.isArray(v[0]) &&
+					!('$type' in (v[0] as object)) &&
+					Object.keys(v[0] as object).every((k) => ['separator'].includes(k))
 						? withOptions(
 								wrapTypeDeclarationElements(
 									{
@@ -8276,7 +8295,11 @@ function wrapTypeElems$with(node: Held, setter: string, args: readonly unknown[]
 		case 'items':
 			return applySetter(args, (...v: NonEmptyArray<NonNullable<T.TypeElems['_item']>[number]>) =>
 				rebuilt(node, handle, () =>
-					leadsWithOptions(v, ['delimiter'])
+					typeof v[0] === 'object' &&
+					v[0] !== null &&
+					!Array.isArray(v[0]) &&
+					!('$type' in (v[0] as object)) &&
+					Object.keys(v[0] as object).every((k) => ['delimiter'].includes(k))
 						? withOptions(
 								wrapTypeElems(
 									{
@@ -8380,7 +8403,11 @@ function wrapFieldDeclarations$with(node: Held, setter: string, args: readonly u
 		case 'items':
 			return applySetter(args, (...v: NonEmptyArray<NonNullable<T.FieldDeclarations['_item']>[number]>) =>
 				rebuilt(node, handle, () =>
-					leadsWithOptions(v, ['separator'])
+					typeof v[0] === 'object' &&
+					v[0] !== null &&
+					!Array.isArray(v[0]) &&
+					!('$type' in (v[0] as object)) &&
+					Object.keys(v[0] as object).every((k) => ['separator'].includes(k))
 						? withOptions(
 								wrapFieldDeclarations(
 									{
@@ -8488,7 +8515,11 @@ function wrapInterfaceElems$with(node: Held, setter: string, args: readonly unkn
 		case 'items':
 			return applySetter(args, (...v: NonEmptyArray<NonNullable<T.InterfaceElems['_item']>[number]>) =>
 				rebuilt(node, handle, () =>
-					leadsWithOptions(v, ['separator'])
+					typeof v[0] === 'object' &&
+					v[0] !== null &&
+					!Array.isArray(v[0]) &&
+					!('$type' in (v[0] as object)) &&
+					Object.keys(v[0] as object).every((k) => ['separator'].includes(k))
 						? withOptions(
 								wrapInterfaceElems(
 									{
@@ -8592,7 +8623,11 @@ function wrapStatements$with(node: Held, setter: string, args: readonly unknown[
 		case 'items':
 			return applySetter(args, (...v: NonEmptyArray<NonNullable<T.Statements['_item']>[number]>) =>
 				rebuilt(node, handle, () =>
-					leadsWithOptions(v, ['separator'])
+					typeof v[0] === 'object' &&
+					v[0] !== null &&
+					!Array.isArray(v[0]) &&
+					!('$type' in (v[0] as object)) &&
+					Object.keys(v[0] as object).every((k) => ['separator'].includes(k))
 						? withOptions(
 								wrapStatements(
 									{
@@ -8912,7 +8947,11 @@ function wrapArgumentListElements$with(node: Held, setter: string, args: readonl
 		case 'items':
 			return applySetter(args, (...v: NonEmptyArray<NonNullable<T.ArgumentListElements['_item']>[number]>) =>
 				rebuilt(node, handle, () =>
-					leadsWithOptions(v, ['delimiter'])
+					typeof v[0] === 'object' &&
+					v[0] !== null &&
+					!Array.isArray(v[0]) &&
+					!('$type' in (v[0] as object)) &&
+					Object.keys(v[0] as object).every((k) => ['delimiter'].includes(k))
 						? withOptions(
 								wrapArgumentListElements(
 									{
@@ -9017,7 +9056,11 @@ function wrapTypes$with(node: Held, setter: string, args: readonly unknown[]): u
 		case 'items':
 			return applySetter(args, (...v: NonEmptyArray<NonNullable<T.Types['_item']>[number]>) =>
 				rebuilt(node, handle, () =>
-					leadsWithOptions(v, ['delimiter'])
+					typeof v[0] === 'object' &&
+					v[0] !== null &&
+					!Array.isArray(v[0]) &&
+					!('$type' in (v[0] as object)) &&
+					Object.keys(v[0] as object).every((k) => ['delimiter'].includes(k))
 						? withOptions(
 								wrapTypes(
 									{
@@ -9121,7 +9164,11 @@ function wrapLiteralValueElements$with(node: Held, setter: string, args: readonl
 		case 'items':
 			return applySetter(args, (...v: NonEmptyArray<NonNullable<T.LiteralValueElements['_item']>[number]>) =>
 				rebuilt(node, handle, () =>
-					leadsWithOptions(v, ['delimiter'])
+					typeof v[0] === 'object' &&
+					v[0] !== null &&
+					!Array.isArray(v[0]) &&
+					!('$type' in (v[0] as object)) &&
+					Object.keys(v[0] as object).every((k) => ['delimiter'].includes(k))
 						? withOptions(
 								wrapLiteralValueElements(
 									{
@@ -9327,7 +9374,11 @@ function wrapConstDeclarationArm$with(node: Held, setter: string, args: readonly
 		case 'constSpecs':
 			return applySetter(args, (...v: NonNullable<T.ConstDeclarationArm['_const_spec']>[number][]) =>
 				rebuilt(node, handle, () =>
-					leadsWithOptions(v, ['separator'])
+					typeof v[0] === 'object' &&
+					v[0] !== null &&
+					!Array.isArray(v[0]) &&
+					!('$type' in (v[0] as object)) &&
+					Object.keys(v[0] as object).every((k) => ['separator'].includes(k))
 						? withOptions(
 								wrapConstDeclarationArm(
 									{

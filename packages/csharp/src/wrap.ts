@@ -2,7 +2,6 @@
 
 import {
 	restItems,
-	leadsWithOptions,
 	withOptions,
 	admitSplicedEnvelope,
 	admitSlot,
@@ -15917,7 +15916,11 @@ function wrapAttributes$with(node: Held, setter: string, args: readonly unknown[
 						args,
 						{ slot: 'items', make: RAW.buildAttribute, wrapper: { kind: TSKindId.Attribute, content: 'name' } },
 						(...v: NonEmptyArray<NonNullable<T.Attributes['_item']>[number]>) =>
-							leadsWithOptions(v, ['delimiter'])
+							typeof v[0] === 'object' &&
+							v[0] !== null &&
+							!Array.isArray(v[0]) &&
+							!('$type' in (v[0] as object)) &&
+							Object.keys(v[0] as object).every((k) => ['delimiter'].includes(k))
 								? withOptions(
 										wrapAttributes(
 											{
@@ -16032,7 +16035,11 @@ function wrapEnumMemberDeclarationListElements$with(node: Held, setter: string, 
 				args,
 				(...v: NonEmptyArray<NonNullable<T.EnumMemberDeclarationListElements['_item']>[number]>) =>
 					rebuilt(node, handle, () =>
-						leadsWithOptions(v, ['delimiter'])
+						typeof v[0] === 'object' &&
+						v[0] !== null &&
+						!Array.isArray(v[0]) &&
+						!('$type' in (v[0] as object)) &&
+						Object.keys(v[0] as object).every((k) => ['delimiter'].includes(k))
 							? withOptions(
 									wrapEnumMemberDeclarationListElements(
 										{
@@ -16153,7 +16160,11 @@ function wrapArguments$with(node: Held, setter: string, args: readonly unknown[]
 						args,
 						{ slot: 'items', make: RAW.buildArgument, wrapper: { kind: TSKindId.Argument, content: 'content' } },
 						(...v: NonEmptyArray<NonNullable<T.Arguments['_item']>[number]>) =>
-							leadsWithOptions(v, ['delimiter'])
+							typeof v[0] === 'object' &&
+							v[0] !== null &&
+							!Array.isArray(v[0]) &&
+							!('$type' in (v[0] as object)) &&
+							Object.keys(v[0] as object).every((k) => ['delimiter'].includes(k))
 								? withOptions(
 										wrapArguments(
 											{
@@ -16440,7 +16451,11 @@ function wrapListPatternElements$with(node: Held, setter: string, args: readonly
 		case 'items':
 			return applySetter(args, (...v: NonEmptyArray<NonNullable<T.ListPatternElements['_item']>[number]>) =>
 				rebuilt(node, handle, () =>
-					leadsWithOptions(v, ['delimiter'])
+					typeof v[0] === 'object' &&
+					v[0] !== null &&
+					!Array.isArray(v[0]) &&
+					!('$type' in (v[0] as object)) &&
+					Object.keys(v[0] as object).every((k) => ['delimiter'].includes(k))
 						? withOptions(
 								wrapListPatternElements(
 									{
@@ -16558,7 +16573,11 @@ function wrapSubpatterns$with(node: Held, setter: string, args: readonly unknown
 						args,
 						{ slot: 'items', make: RAW.buildSubpattern, wrapper: { kind: TSKindId.Subpattern, content: 'pattern' } },
 						(...v: NonEmptyArray<NonNullable<T.Subpatterns['_item']>[number]>) =>
-							leadsWithOptions(v, ['delimiter'])
+							typeof v[0] === 'object' &&
+							v[0] !== null &&
+							!Array.isArray(v[0]) &&
+							!('$type' in (v[0] as object)) &&
+							Object.keys(v[0] as object).every((k) => ['delimiter'].includes(k))
 								? withOptions(
 										wrapSubpatterns(
 											{
@@ -16671,7 +16690,11 @@ function wrapSwitchExpressionArms$with(node: Held, setter: string, args: readonl
 		case 'items':
 			return applySetter(args, (...v: NonEmptyArray<NonNullable<T.SwitchExpressionArms['_item']>[number]>) =>
 				rebuilt(node, handle, () =>
-					leadsWithOptions(v, ['delimiter'])
+					typeof v[0] === 'object' &&
+					v[0] !== null &&
+					!Array.isArray(v[0]) &&
+					!('$type' in (v[0] as object)) &&
+					Object.keys(v[0] as object).every((k) => ['delimiter'].includes(k))
 						? withOptions(
 								wrapSwitchExpressionArms(
 									{
@@ -16787,7 +16810,11 @@ function wrapAnonymousObjectMemberDeclarators$with(node: Held, setter: string, a
 						args,
 						{ slot: 'items', keys: ['name', 'value'], make: RAW.buildAnonymousObjectMemberDeclaratorArm },
 						(...v: NonEmptyArray<NonNullable<T.AnonymousObjectMemberDeclarators['_item']>[number]>) =>
-							leadsWithOptions(v, ['delimiter'])
+							typeof v[0] === 'object' &&
+							v[0] !== null &&
+							!Array.isArray(v[0]) &&
+							!('$type' in (v[0] as object)) &&
+							Object.keys(v[0] as object).every((k) => ['delimiter'].includes(k))
 								? withOptions(
 										wrapAnonymousObjectMemberDeclarators(
 											{
@@ -16911,7 +16938,11 @@ function wrapCollectionElements$with(node: Held, setter: string, args: readonly 
 				(args) =>
 					applySetter(args, (...v: NonEmptyArray<NonNullable<T.CollectionElements['_item']>[number]>) =>
 						rebuilt(node, handle, () =>
-							leadsWithOptions(v, ['delimiter'])
+							typeof v[0] === 'object' &&
+							v[0] !== null &&
+							!Array.isArray(v[0]) &&
+							!('$type' in (v[0] as object)) &&
+							Object.keys(v[0] as object).every((k) => ['delimiter'].includes(k))
 								? withOptions(
 										wrapCollectionElements(
 											{
@@ -17030,7 +17061,11 @@ function wrapExpressions$with(node: Held, setter: string, args: readonly unknown
 		case 'items':
 			return applySetter(args, (...v: NonEmptyArray<NonNullable<T.Expressions['_item']>[number]>) =>
 				rebuilt(node, handle, () =>
-					leadsWithOptions(v, ['delimiter'])
+					typeof v[0] === 'object' &&
+					v[0] !== null &&
+					!Array.isArray(v[0]) &&
+					!('$type' in (v[0] as object)) &&
+					Object.keys(v[0] as object).every((k) => ['delimiter'].includes(k))
 						? withOptions(
 								wrapExpressions(
 									{
@@ -17139,7 +17174,11 @@ function wrapWithInitializers$with(node: Held, setter: string, args: readonly un
 		case 'items':
 			return applySetter(args, (...v: NonEmptyArray<NonNullable<T.WithInitializers['_item']>[number]>) =>
 				rebuilt(node, handle, () =>
-					leadsWithOptions(v, ['delimiter'])
+					typeof v[0] === 'object' &&
+					v[0] !== null &&
+					!Array.isArray(v[0]) &&
+					!('$type' in (v[0] as object)) &&
+					Object.keys(v[0] as object).every((k) => ['delimiter'].includes(k))
 						? withOptions(
 								wrapWithInitializers(
 									{
