@@ -119,7 +119,7 @@ export default grammar(enrich(base), wire({
 		parameter: {
 			'2/0': identifierOrContextualKeyword,
 			1: ($) => {
-				const mode = () => optional(field('mode', prec.dynamic(1, choice('ref', $.ref_readonly, 'out', 'in'))));
+				const mode = () => optional(field('mode', prec.dynamic(2, choice('ref', $.ref_readonly, 'out', 'in'))));
 				return seq(choice(seq(flag('this'), optional(field('scoped', prec.dynamic(1, 'scoped'))), mode()), seq(mode(), flag('this'))), optional(field('type', $.type)));
 			}
 		},

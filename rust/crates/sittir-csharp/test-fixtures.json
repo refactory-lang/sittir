@@ -19856,17 +19856,14 @@
                 {
                   "$type": 309,
                   "_attribute_lists": [],
+                  "_mode": 67,
                   "_name": {
                     "$text": "p",
                     "$type": 1
                   },
                   "_scoped": true,
                   "_this": false,
-                  "_type": {
-                    "$type": 341,
-                    "_readonly": false,
-                    "_type": 82
-                  }
+                  "_type": 82
                 }
               ]
             },
@@ -19894,6 +19891,7 @@
                 {
                   "$type": 309,
                   "_attribute_lists": [],
+                  "_mode": 67,
                   "_name": {
                     "$text": "p",
                     "$type": 1
@@ -19901,12 +19899,8 @@
                   "_scoped": true,
                   "_this": false,
                   "_type": {
-                    "$type": 341,
-                    "_readonly": false,
-                    "_type": {
-                      "$text": "scoped",
-                      "$type": 1
-                    }
+                    "$text": "scoped",
+                    "$type": 1
                   }
                 }
               ]
@@ -20365,7 +20359,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(compilation_unit top_level_items: (global_statement (local_function_statement type: (predefined_type) name: (identifier) parameters: (parameter_list) body: (block))) top_level_items: (global_statement (local_function_statement type: (predefined_type) name: (identifier) parameters: (parameter_list element: (parameter name: (identifier))) body: (block))) top_level_items: (global_statement (local_function_statement type: (predefined_type) name: (identifier) parameters: (parameter_list element: (parameter type: (ref_type type: (predefined_type)) name: (identifier))) body: (block))) top_level_items: (global_statement (local_function_statement type: (predefined_type) name: (identifier) parameters: (parameter_list element: (parameter type: (ref_type type: (identifier)) name: (identifier))) body: (block))) top_level_items: (global_statement (local_function_statement type: (predefined_type) name: (identifier) parameters: (parameter_list element: (parameter type: (predefined_type) name: (identifier))) body: (block))) top_level_items: (global_statement (local_function_statement type: (predefined_type) name: (identifier) parameters: (parameter_list) body: (block statements: (local_declaration_statement variable_declaration: (variable_declaration type: (identifier) variable_declarator: (variable_declarator name: (identifier) expression: (null_literal)))) statements: (local_declaration_statement variable_declaration: (variable_declaration type: (scoped_type type: (ref_type type: (predefined_type))) variable_declarator: (variable_declarator name: (identifier) expression: (null_literal)))) statements: (local_declaration_statement variable_declaration: (variable_declaration type: (scoped_type type: (ref_type type: (identifier))) variable_declarator: (variable_declarator name: (identifier) expression: (null_literal)))) statements: (local_declaration_statement variable_declaration: (variable_declaration type: (predefined_type) variable_declarator: (variable_declarator name: (identifier) expression: (null_literal)))) statements: (expression_statement (invocation_expression function: (identifier) arguments: (argument_list))) statements: (expression_statement (invocation_expression function: (identifier) arguments: (argument_list argument: (argument (identifier))))) statements: (local_declaration_statement variable_declaration: (variable_declaration type: (implicit_type) variable_declarator: (variable_declarator name: (identifier) expression: (binary_expression left: (identifier) right: (integer_literal_arm1))))) statements: (local_declaration_statement variable_declaration: (variable_declaration type: (implicit_type) variable_declarator: (variable_declarator name: (identifier) expression: (lambda_expression parameters: (identifier) body: (null_literal))))) statements: (local_declaration_statement variable_declaration: (variable_declaration type: (implicit_type) variable_declarator: (variable_declarator name: (identifier) expression: (lambda_expression parameters: (parameter_list element: (parameter name: (identifier))) body: (null_literal))))) statements: (local_declaration_statement variable_declaration: (variable_declaration type: (implicit_type) variable_declarator: (variable_declarator name: (identifier) expression: (lambda_expression parameters: (parameter_list element: (parameter name: (identifier)) element: (parameter name: (identifier))) body: (null_literal))))) statements: (local_declaration_statement variable_declaration: (variable_declaration type: (implicit_type) variable_declarator: (variable_declarator name: (identifier) expression: (lambda_expression type: (identifier) parameters: (parameter_list element: (parameter type: (predefined_type) name: (identifier)) element: (parameter type: (predefined_type) name: (identifier))) body: (null_literal)))))))) top_level_items: (class_declaration name: (identifier) declaration_list_body: (declaration_list_body_with_body body: (declaration_list) (optional_semi))))",
+    "expectedReparseTree": "(compilation_unit top_level_items: (global_statement (local_function_statement type: (predefined_type) name: (identifier) parameters: (parameter_list) body: (block))) top_level_items: (global_statement (local_function_statement type: (predefined_type) name: (identifier) parameters: (parameter_list element: (parameter name: (identifier))) body: (block))) top_level_items: (global_statement (local_function_statement type: (predefined_type) name: (identifier) parameters: (parameter_list element: (parameter type: (predefined_type) name: (identifier))) body: (block))) top_level_items: (global_statement (local_function_statement type: (predefined_type) name: (identifier) parameters: (parameter_list element: (parameter type: (identifier) name: (identifier))) body: (block))) top_level_items: (global_statement (local_function_statement type: (predefined_type) name: (identifier) parameters: (parameter_list element: (parameter type: (predefined_type) name: (identifier))) body: (block))) top_level_items: (global_statement (local_function_statement type: (predefined_type) name: (identifier) parameters: (parameter_list) body: (block statements: (local_declaration_statement variable_declaration: (variable_declaration type: (identifier) variable_declarator: (variable_declarator name: (identifier) expression: (null_literal)))) statements: (local_declaration_statement variable_declaration: (variable_declaration type: (scoped_type type: (ref_type type: (predefined_type))) variable_declarator: (variable_declarator name: (identifier) expression: (null_literal)))) statements: (local_declaration_statement variable_declaration: (variable_declaration type: (scoped_type type: (ref_type type: (identifier))) variable_declarator: (variable_declarator name: (identifier) expression: (null_literal)))) statements: (local_declaration_statement variable_declaration: (variable_declaration type: (predefined_type) variable_declarator: (variable_declarator name: (identifier) expression: (null_literal)))) statements: (expression_statement (invocation_expression function: (identifier) arguments: (argument_list))) statements: (expression_statement (invocation_expression function: (identifier) arguments: (argument_list argument: (argument (identifier))))) statements: (local_declaration_statement variable_declaration: (variable_declaration type: (implicit_type) variable_declarator: (variable_declarator name: (identifier) expression: (binary_expression left: (identifier) right: (integer_literal_arm1))))) statements: (local_declaration_statement variable_declaration: (variable_declaration type: (implicit_type) variable_declarator: (variable_declarator name: (identifier) expression: (lambda_expression parameters: (identifier) body: (null_literal))))) statements: (local_declaration_statement variable_declaration: (variable_declaration type: (implicit_type) variable_declarator: (variable_declarator name: (identifier) expression: (lambda_expression parameters: (parameter_list element: (parameter name: (identifier))) body: (null_literal))))) statements: (local_declaration_statement variable_declaration: (variable_declaration type: (implicit_type) variable_declarator: (variable_declarator name: (identifier) expression: (lambda_expression parameters: (parameter_list element: (parameter name: (identifier)) element: (parameter name: (identifier))) body: (null_literal))))) statements: (local_declaration_statement variable_declaration: (variable_declaration type: (implicit_type) variable_declarator: (variable_declarator name: (identifier) expression: (lambda_expression type: (identifier) parameters: (parameter_list element: (parameter type: (predefined_type) name: (identifier)) element: (parameter type: (predefined_type) name: (identifier))) body: (null_literal)))))))) top_level_items: (class_declaration name: (identifier) declaration_list_body: (declaration_list_body_with_body body: (declaration_list) (optional_semi))))",
     "expectedSourceOut": "\nvoid scoped ( ) { } void m ( scoped p ) { } void m ( scoped ref int p ) { } void m ( scoped ref scoped p ) { } void m ( int scoped ) { } void m ( ) { scoped v = null ; scoped ref int v = null ; scoped ref scoped v = null ; int scoped = null ;\n\nscoped ( ) ; m ( scoped ) ;\n\nvar x = scoped + 1 ; var l = scoped => null ; var l = ( scoped i ) => null ; var l = ( scoped , i ) => null ; var l = scoped ( int i , int j ) => null ; }\n\nclass scoped { };\n",
     "grammar": "csharp",
     "kind": "roundtrip",
@@ -20488,17 +20482,14 @@
             {
               "$type": 309,
               "_attribute_lists": [],
+              "_mode": 67,
               "_name": {
                 "$text": "p",
                 "$type": 1
               },
               "_scoped": true,
               "_this": false,
-              "_type": {
-                "$type": 341,
-                "_readonly": false,
-                "_type": 82
-              }
+              "_type": 82
             }
           ]
         },
@@ -20512,7 +20503,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(global_statement (local_function_statement type: (predefined_type) name: (identifier) parameters: (parameter_list element: (parameter type: (ref_type type: (predefined_type)) name: (identifier))) body: (block)))",
+    "expectedReparseTree": "(global_statement (local_function_statement type: (predefined_type) name: (identifier) parameters: (parameter_list element: (parameter type: (predefined_type) name: (identifier))) body: (block)))",
     "expectedSourceOut": "void m ( scoped ref int p ) { }",
     "grammar": "csharp",
     "kind": "roundtrip",
@@ -20544,6 +20535,7 @@
             {
               "$type": 309,
               "_attribute_lists": [],
+              "_mode": 67,
               "_name": {
                 "$text": "p",
                 "$type": 1
@@ -20551,12 +20543,8 @@
               "_scoped": true,
               "_this": false,
               "_type": {
-                "$type": 341,
-                "_readonly": false,
-                "_type": {
-                  "$text": "scoped",
-                  "$type": 1
-                }
+                "$text": "scoped",
+                "$type": 1
               }
             }
           ]
@@ -20571,7 +20559,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(global_statement (local_function_statement type: (predefined_type) name: (identifier) parameters: (parameter_list element: (parameter type: (ref_type type: (identifier)) name: (identifier))) body: (block)))",
+    "expectedReparseTree": "(global_statement (local_function_statement type: (predefined_type) name: (identifier) parameters: (parameter_list element: (parameter type: (identifier) name: (identifier))) body: (block)))",
     "expectedSourceOut": "void m ( scoped ref scoped p ) { }",
     "grammar": "csharp",
     "kind": "roundtrip",
@@ -21139,17 +21127,14 @@
           {
             "$type": 309,
             "_attribute_lists": [],
+            "_mode": 67,
             "_name": {
               "$text": "p",
               "$type": 1
             },
             "_scoped": true,
             "_this": false,
-            "_type": {
-              "$type": 341,
-              "_readonly": false,
-              "_type": 82
-            }
+            "_type": 82
           }
         ]
       },
@@ -21162,7 +21147,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(local_function_statement type: (predefined_type) name: (identifier) parameters: (parameter_list element: (parameter type: (ref_type type: (predefined_type)) name: (identifier))) body: (block))",
+    "expectedReparseTree": "(local_function_statement type: (predefined_type) name: (identifier) parameters: (parameter_list element: (parameter type: (predefined_type) name: (identifier))) body: (block))",
     "expectedSourceOut": "void m ( scoped ref int p ) { }",
     "grammar": "csharp",
     "kind": "roundtrip",
@@ -21192,6 +21177,7 @@
           {
             "$type": 309,
             "_attribute_lists": [],
+            "_mode": 67,
             "_name": {
               "$text": "p",
               "$type": 1
@@ -21199,12 +21185,8 @@
             "_scoped": true,
             "_this": false,
             "_type": {
-              "$type": 341,
-              "_readonly": false,
-              "_type": {
-                "$text": "scoped",
-                "$type": 1
-              }
+              "$text": "scoped",
+              "$type": 1
             }
           }
         ]
@@ -21218,7 +21200,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(local_function_statement type: (predefined_type) name: (identifier) parameters: (parameter_list element: (parameter type: (ref_type type: (identifier)) name: (identifier))) body: (block))",
+    "expectedReparseTree": "(local_function_statement type: (predefined_type) name: (identifier) parameters: (parameter_list element: (parameter type: (identifier) name: (identifier))) body: (block))",
     "expectedSourceOut": "void m ( scoped ref scoped p ) { }",
     "grammar": "csharp",
     "kind": "roundtrip",
@@ -22166,104 +22148,6 @@
     "sourceIn": "{\n    scoped v = null;\n    scoped ref int v = null;\n    scoped ref scoped v = null;\n    int scoped = null;\n\n    scoped();\n    m(scoped);\n\n    var x = scoped + 1;\n    var l = scoped => null;\n    var l = (scoped i) => null;\n    var l = (scoped, i) => null;\n    var l = scoped (int i, int j) => null;\n}",
     "wrappedOffset": 9,
     "wrappedText": "void m()\n{ scoped v = null ; scoped ref int v = null ; scoped ref scoped v = null ; int scoped = null ;\n\nscoped ( ) ; m ( scoped ) ;\n\nvar x = scoped + 1 ; var l = scoped => null ; var l = ( scoped i ) => null ; var l = ( scoped , i ) => null ; var l = scoped ( int i , int j ) => null ; }\n"
-  },
-  {
-    "expectedOutput": "ref int",
-    "grammar": "csharp",
-    "input": {
-      "$type": 341,
-      "_readonly": false,
-      "_type": 82
-    },
-    "kind": "render",
-    "pattern": "ref_type",
-    "source": "\nvoid scoped() { }\nvoid m(scoped p) { }\nvoid m(scoped ref int p) { }\nvoid m(scoped ref scoped p) { }\nvoid m(int scoped) { }\nvoid m()\n{\n    scoped v = null;\n    scoped ref int v = null;\n    scoped ref scoped v = null;\n    int scoped = null;\n\n    scoped();\n    m(scoped);\n\n    var x = scoped + 1;\n    var l = scoped => null;\n    var l = (scoped i) => null;\n    var l = (scoped, i) => null;\n    var l = scoped (int i, int j) => null;\n}\n\nclass scoped { }\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(ref_type type: (predefined_type))",
-    "expectedSourceOut": "ref int",
-    "grammar": "csharp",
-    "kind": "roundtrip",
-    "pattern": "ref_type",
-    "sourceIn": "ref int",
-    "wrappedOffset": 114,
-    "wrappedText": "public delegate int Global(ref char a = '\\n');\npublic delegate ref int Global(ref char a = '\\n');\npublic delegate ref int Global(ref char a = '\\n');\n\ndelegate void A<T>() where T:class;\n\ndelegate void A(params int [] test);\n\nclass Z {\n  delegate void Zed();\n}\n"
-  },
-  {
-    "expectedOutput": "ref scoped",
-    "grammar": "csharp",
-    "input": {
-      "$type": 341,
-      "_readonly": false,
-      "_type": {
-        "$text": "scoped",
-        "$type": 1
-      }
-    },
-    "kind": "render",
-    "pattern": "ref_type",
-    "source": "\nvoid scoped() { }\nvoid m(scoped p) { }\nvoid m(scoped ref int p) { }\nvoid m(scoped ref scoped p) { }\nvoid m(int scoped) { }\nvoid m()\n{\n    scoped v = null;\n    scoped ref int v = null;\n    scoped ref scoped v = null;\n    int scoped = null;\n\n    scoped();\n    m(scoped);\n\n    var x = scoped + 1;\n    var l = scoped => null;\n    var l = (scoped i) => null;\n    var l = (scoped, i) => null;\n    var l = scoped (int i, int j) => null;\n}\n\nclass scoped { }\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(ref_type type: (identifier))",
-    "expectedSourceOut": "ref scoped",
-    "grammar": "csharp",
-    "kind": "roundtrip",
-    "pattern": "ref_type",
-    "sourceIn": "ref scoped",
-    "wrappedOffset": 114,
-    "wrappedText": "public delegate int Global(ref char a = '\\n');\npublic delegate ref int Global(ref char a = '\\n');\npublic delegate ref scoped Global(ref char a = '\\n');\n\ndelegate void A<T>() where T:class;\n\ndelegate void A(params int [] test);\n\nclass Z {\n  delegate void Zed();\n}\n"
-  },
-  {
-    "expectedOutput": "ref int",
-    "grammar": "csharp",
-    "input": {
-      "$type": 341,
-      "_readonly": false,
-      "_type": 82
-    },
-    "kind": "render",
-    "pattern": "ref_type",
-    "source": "\nvoid scoped() { }\nvoid m(scoped p) { }\nvoid m(scoped ref int p) { }\nvoid m(scoped ref scoped p) { }\nvoid m(int scoped) { }\nvoid m()\n{\n    scoped v = null;\n    scoped ref int v = null;\n    scoped ref scoped v = null;\n    int scoped = null;\n\n    scoped();\n    m(scoped);\n\n    var x = scoped + 1;\n    var l = scoped => null;\n    var l = (scoped i) => null;\n    var l = (scoped, i) => null;\n    var l = scoped (int i, int j) => null;\n}\n\nclass scoped { }\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(ref_type type: (predefined_type))",
-    "expectedSourceOut": "ref int",
-    "grammar": "csharp",
-    "kind": "roundtrip",
-    "pattern": "ref_type",
-    "sourceIn": "ref int",
-    "wrappedOffset": 114,
-    "wrappedText": "public delegate int Global(ref char a = '\\n');\npublic delegate ref int Global(ref char a = '\\n');\npublic delegate ref int Global(ref char a = '\\n');\n\ndelegate void A<T>() where T:class;\n\ndelegate void A(params int [] test);\n\nclass Z {\n  delegate void Zed();\n}\n"
-  },
-  {
-    "expectedOutput": "ref scoped",
-    "grammar": "csharp",
-    "input": {
-      "$type": 341,
-      "_readonly": false,
-      "_type": {
-        "$text": "scoped",
-        "$type": 1
-      }
-    },
-    "kind": "render",
-    "pattern": "ref_type",
-    "source": "\nvoid scoped() { }\nvoid m(scoped p) { }\nvoid m(scoped ref int p) { }\nvoid m(scoped ref scoped p) { }\nvoid m(int scoped) { }\nvoid m()\n{\n    scoped v = null;\n    scoped ref int v = null;\n    scoped ref scoped v = null;\n    int scoped = null;\n\n    scoped();\n    m(scoped);\n\n    var x = scoped + 1;\n    var l = scoped => null;\n    var l = (scoped i) => null;\n    var l = (scoped, i) => null;\n    var l = scoped (int i, int j) => null;\n}\n\nclass scoped { }\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(ref_type type: (identifier))",
-    "expectedSourceOut": "ref scoped",
-    "grammar": "csharp",
-    "kind": "roundtrip",
-    "pattern": "ref_type",
-    "sourceIn": "ref scoped",
-    "wrappedOffset": 114,
-    "wrappedText": "public delegate int Global(ref char a = '\\n');\npublic delegate ref int Global(ref char a = '\\n');\npublic delegate ref scoped Global(ref char a = '\\n');\n\ndelegate void A<T>() where T:class;\n\ndelegate void A(params int [] test);\n\nclass Z {\n  delegate void Zed();\n}\n"
   },
   {
     "expectedOutput": "scoped v = null ;",
@@ -23553,6 +23437,55 @@
     "sourceIn": "scoped ref scoped",
     "wrappedOffset": 0,
     "wrappedText": "scoped ref scoped j = p;\n"
+  },
+  {
+    "expectedOutput": "ref int",
+    "grammar": "csharp",
+    "input": {
+      "$type": 341,
+      "_readonly": false,
+      "_type": 82
+    },
+    "kind": "render",
+    "pattern": "ref_type",
+    "source": "\nvoid scoped() { }\nvoid m(scoped p) { }\nvoid m(scoped ref int p) { }\nvoid m(scoped ref scoped p) { }\nvoid m(int scoped) { }\nvoid m()\n{\n    scoped v = null;\n    scoped ref int v = null;\n    scoped ref scoped v = null;\n    int scoped = null;\n\n    scoped();\n    m(scoped);\n\n    var x = scoped + 1;\n    var l = scoped => null;\n    var l = (scoped i) => null;\n    var l = (scoped, i) => null;\n    var l = scoped (int i, int j) => null;\n}\n\nclass scoped { }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(ref_type type: (predefined_type))",
+    "expectedSourceOut": "ref int",
+    "grammar": "csharp",
+    "kind": "roundtrip",
+    "pattern": "ref_type",
+    "sourceIn": "ref int",
+    "wrappedOffset": 114,
+    "wrappedText": "public delegate int Global(ref char a = '\\n');\npublic delegate ref int Global(ref char a = '\\n');\npublic delegate ref int Global(ref char a = '\\n');\n\ndelegate void A<T>() where T:class;\n\ndelegate void A(params int [] test);\n\nclass Z {\n  delegate void Zed();\n}\n"
+  },
+  {
+    "expectedOutput": "ref scoped",
+    "grammar": "csharp",
+    "input": {
+      "$type": 341,
+      "_readonly": false,
+      "_type": {
+        "$text": "scoped",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "ref_type",
+    "source": "\nvoid scoped() { }\nvoid m(scoped p) { }\nvoid m(scoped ref int p) { }\nvoid m(scoped ref scoped p) { }\nvoid m(int scoped) { }\nvoid m()\n{\n    scoped v = null;\n    scoped ref int v = null;\n    scoped ref scoped v = null;\n    int scoped = null;\n\n    scoped();\n    m(scoped);\n\n    var x = scoped + 1;\n    var l = scoped => null;\n    var l = (scoped i) => null;\n    var l = (scoped, i) => null;\n    var l = scoped (int i, int j) => null;\n}\n\nclass scoped { }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(ref_type type: (identifier))",
+    "expectedSourceOut": "ref scoped",
+    "grammar": "csharp",
+    "kind": "roundtrip",
+    "pattern": "ref_type",
+    "sourceIn": "ref scoped",
+    "wrappedOffset": 114,
+    "wrappedText": "public delegate int Global(ref char a = '\\n');\npublic delegate ref int Global(ref char a = '\\n');\npublic delegate ref scoped Global(ref char a = '\\n');\n\ndelegate void A<T>() where T:class;\n\ndelegate void A(params int [] test);\n\nclass Z {\n  delegate void Zed();\n}\n"
   },
   {
     "expectedOutput": "scoped ( ) ;",
@@ -167497,17 +167430,14 @@
               {
                 "$type": 309,
                 "_attribute_lists": [],
+                "_mode": 67,
                 "_name": {
                   "$text": "a",
                   "$type": 1
                 },
                 "_scoped": true,
                 "_this": true,
-                "_type": {
-                  "$type": 341,
-                  "_readonly": false,
-                  "_type": 82
-                }
+                "_type": 82
               }
             ]
           },
@@ -167795,7 +167725,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(declaration_list declarations: (method_declaration (modifier) returns: (predefined_type) name: (identifier) parameters: (parameter_list element: (parameter type: (predefined_type) name: (identifier))) body: (block statements: (return_statement expression: (identifier)))) declarations: (method_declaration returns: (predefined_type) name: (identifier) type_parameters: (type_parameter_list type_parameter: (type_parameter name: (identifier))) parameters: (parameter_list element: (parameter type: (identifier) name: (identifier))) body: (block)) declarations: (method_declaration returns: (predefined_type) name: (identifier) type_parameters: (type_parameter_list type_parameter: (type_parameter name: (identifier))) parameters: (parameter_list element: (parameter type: (identifier) name: (identifier))) (type_parameter_constraints_clause identifier: (identifier) type_parameter_constraint: (type_parameter_constraint_default (constructor_constraint))) body: (block)) declarations: (method_declaration returns: (predefined_type) name: (identifier) type_parameters: (type_parameter_list type_parameter: (type_parameter name: (identifier)) type_parameter: (type_parameter name: (identifier))) parameters: (parameter_list element: (parameter type: (identifier) name: (identifier)) element: (parameter type: (identifier) name: (identifier))) (type_parameter_constraints_clause identifier: (identifier) type_parameter_constraint: (type_parameter_constraint_default (constructor_constraint))) (type_parameter_constraints_clause identifier: (identifier) type_parameter_constraint: (type_parameter_constraint_default type: (identifier)) type_parameter_constraint: (type_parameter_constraint_default (constructor_constraint))) body: (block)) declarations: (method_declaration returns: (predefined_type) name: (identifier) parameters: (parameter_list element: (parameter type: (predefined_type) name: (identifier))) body: (block)) declarations: (method_declaration returns: (predefined_type) name: (identifier) parameters: (parameter_list element: (parameter type: (predefined_type) name: (identifier))) body: (block)) declarations: (method_declaration returns: (predefined_type) name: (identifier) parameters: (parameter_list element: (parameter type: (predefined_type) name: (identifier))) body: (block)) declarations: (method_declaration returns: (predefined_type) name: (identifier) parameters: (parameter_list element: (parameter type: (predefined_type) name: (identifier))) body: (block)) declarations: (method_declaration returns: (predefined_type) name: (identifier) parameters: (parameter_list element: (parameter type: (ref_type type: (predefined_type)) name: (identifier))) body: (block)) declarations: (method_declaration returns: (predefined_type) name: (identifier) parameters: (parameter_list element: (parameter type: (predefined_type) name: (identifier)) element: (parameter type: (predefined_type) name: (identifier))) body: (block)) declarations: (method_declaration returns: (predefined_type) name: (identifier) parameters: (parameter_list element: (parameter type: (predefined_type) name: (identifier) expression: (integer_literal_arm1))) body: (block)) declarations: (method_declaration (modifier) returns: (predefined_type) name: (identifier) parameters: (parameter_list element: (parameter type: (predefined_type) name: (identifier))) body: (block statements: (return_statement expression: (identifier)))) declarations: (property_declaration (modifier) (modifier) type: (predefined_type) name: (identifier) value: (arrow_expression_clause expression: (binary_expression left: (identifier) right: (identifier)))) declarations: (field_declaration variable_declaration: (variable_declaration type: (identifier) variable_declarator: (variable_declarator name: (identifier) expression: (lambda_expression parameters: (parameter_list element: (parameter mode: (ref_readonly) type: (predefined_type) name: (identifier))) body: (block))))) declarations: (method_declaration (modifier) returns: (predefined_type) name: (identifier) parameters: (parameter_list element: (parameter_array type: (nullable_type type: (array_type type: (predefined_type) rank: (array_rank_specifier))) name: (identifier))) body: (arrow_expression_clause expression: (integer_literal_arm1))))",
+    "expectedReparseTree": "(declaration_list declarations: (method_declaration (modifier) returns: (predefined_type) name: (identifier) parameters: (parameter_list element: (parameter type: (predefined_type) name: (identifier))) body: (block statements: (return_statement expression: (identifier)))) declarations: (method_declaration returns: (predefined_type) name: (identifier) type_parameters: (type_parameter_list type_parameter: (type_parameter name: (identifier))) parameters: (parameter_list element: (parameter type: (identifier) name: (identifier))) body: (block)) declarations: (method_declaration returns: (predefined_type) name: (identifier) type_parameters: (type_parameter_list type_parameter: (type_parameter name: (identifier))) parameters: (parameter_list element: (parameter type: (identifier) name: (identifier))) (type_parameter_constraints_clause identifier: (identifier) type_parameter_constraint: (type_parameter_constraint_default (constructor_constraint))) body: (block)) declarations: (method_declaration returns: (predefined_type) name: (identifier) type_parameters: (type_parameter_list type_parameter: (type_parameter name: (identifier)) type_parameter: (type_parameter name: (identifier))) parameters: (parameter_list element: (parameter type: (identifier) name: (identifier)) element: (parameter type: (identifier) name: (identifier))) (type_parameter_constraints_clause identifier: (identifier) type_parameter_constraint: (type_parameter_constraint_default (constructor_constraint))) (type_parameter_constraints_clause identifier: (identifier) type_parameter_constraint: (type_parameter_constraint_default type: (identifier)) type_parameter_constraint: (type_parameter_constraint_default (constructor_constraint))) body: (block)) declarations: (method_declaration returns: (predefined_type) name: (identifier) parameters: (parameter_list element: (parameter type: (predefined_type) name: (identifier))) body: (block)) declarations: (method_declaration returns: (predefined_type) name: (identifier) parameters: (parameter_list element: (parameter type: (predefined_type) name: (identifier))) body: (block)) declarations: (method_declaration returns: (predefined_type) name: (identifier) parameters: (parameter_list element: (parameter type: (predefined_type) name: (identifier))) body: (block)) declarations: (method_declaration returns: (predefined_type) name: (identifier) parameters: (parameter_list element: (parameter type: (predefined_type) name: (identifier))) body: (block)) declarations: (method_declaration returns: (predefined_type) name: (identifier) parameters: (parameter_list element: (parameter type: (predefined_type) name: (identifier))) body: (block)) declarations: (method_declaration returns: (predefined_type) name: (identifier) parameters: (parameter_list element: (parameter type: (predefined_type) name: (identifier)) element: (parameter type: (predefined_type) name: (identifier))) body: (block)) declarations: (method_declaration returns: (predefined_type) name: (identifier) parameters: (parameter_list element: (parameter type: (predefined_type) name: (identifier) expression: (integer_literal_arm1))) body: (block)) declarations: (method_declaration (modifier) returns: (predefined_type) name: (identifier) parameters: (parameter_list element: (parameter type: (predefined_type) name: (identifier))) body: (block statements: (return_statement expression: (identifier)))) declarations: (property_declaration (modifier) (modifier) type: (predefined_type) name: (identifier) value: (arrow_expression_clause expression: (binary_expression left: (identifier) right: (identifier)))) declarations: (field_declaration variable_declaration: (variable_declaration type: (identifier) variable_declarator: (variable_declarator name: (identifier) expression: (lambda_expression parameters: (parameter_list element: (parameter mode: (ref_readonly) type: (predefined_type) name: (identifier))) body: (block))))) declarations: (method_declaration (modifier) returns: (predefined_type) name: (identifier) parameters: (parameter_list element: (parameter_array type: (nullable_type type: (array_type type: (predefined_type) rank: (array_rank_specifier))) name: (identifier))) body: (arrow_expression_clause expression: (integer_literal_arm1))))",
     "expectedSourceOut": "{ private int GetBack ( int b ) { return b ; }\n\nvoid Accept < T > ( T accept ) { }\n\nvoid Accept < T > ( T accept ) where T : new() { }\n\nvoid Accept < T1 , T2 > ( T1 accept , T2 from ) where T1 : new() where T2 : T1 , new() { }\n\nvoid HasAnOut ( out int a ) { }\n\nvoid HasAnIn ( in int a ) { }\n\nvoid HasARef ( ref int a ) { }\n\nvoid M ( this ref int a ) { } void M ( this scoped ref int a ) { }\n\nvoid Keywords ( int from , string partial ) { }\n\nvoid Default ( int a = 5 ) { }\n\nstatic int Static ( int b ) { return b ; }\n\npublic readonly double Add => x + y ;\n\nDIn dIn = ( ref readonly int p ) => { } ;\n\npublic int Zero ( params int [ ] ? ints ) => 0 ; }",
     "grammar": "csharp",
     "kind": "roundtrip",
@@ -167995,6 +167925,7 @@
               {
                 "$type": 309,
                 "_attribute_lists": [],
+                "_mode": 67,
                 "_name": {
                   "$text": "p",
                   "$type": 1
@@ -168002,27 +167933,23 @@
                 "_scoped": true,
                 "_this": false,
                 "_type": {
-                  "$type": 341,
-                  "_readonly": false,
-                  "_type": {
-                    "$type": 326,
-                    "_name": {
-                      "$type": 327,
-                      "_identifier": {
-                        "$text": "Span",
-                        "$type": 1
-                      },
-                      "_type_argument_list": {
-                        "$type": 555,
-                        "_type": [
-                          82
-                        ]
-                      }
-                    },
-                    "_qualifier": {
-                      "$text": "System",
+                  "$type": 326,
+                  "_name": {
+                    "$type": 327,
+                    "_identifier": {
+                      "$text": "Span",
                       "$type": 1
+                    },
+                    "_type_argument_list": {
+                      "$type": 555,
+                      "_type": [
+                        82
+                      ]
                     }
+                  },
+                  "_qualifier": {
+                    "$text": "System",
+                    "$type": 1
                   }
                 }
               }
@@ -168039,7 +167966,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(declaration_list declarations: (method_declaration returns: (predefined_type) name: (identifier) parameters: (parameter_list element: (parameter type: (ref_type type: (qualified_name qualifier: (identifier) name: (generic_name identifier: (identifier) type_argument_list: (type_argument_list_bound type: (predefined_type))))) name: (identifier))) body: (block statements: (local_declaration_statement variable_declaration: (variable_declaration type: (scoped_type type: (ref_type type: (qualified_name qualifier: (identifier) name: (generic_name identifier: (identifier) type_argument_list: (type_argument_list_bound type: (predefined_type)))))) variable_declarator: (variable_declarator name: (identifier) expression: (ref_expression expression: (identifier))))) statements: (local_declaration_statement variable_declaration: (variable_declaration type: (scoped_type type: (qualified_name qualifier: (identifier) name: (generic_name identifier: (identifier) type_argument_list: (type_argument_list_bound type: (predefined_type))))) variable_declarator: (variable_declarator name: (identifier) expression: (identifier)))))))",
+    "expectedReparseTree": "(declaration_list declarations: (method_declaration returns: (predefined_type) name: (identifier) parameters: (parameter_list element: (parameter type: (qualified_name qualifier: (identifier) name: (generic_name identifier: (identifier) type_argument_list: (type_argument_list_bound type: (predefined_type)))) name: (identifier))) body: (block statements: (local_declaration_statement variable_declaration: (variable_declaration type: (scoped_type type: (ref_type type: (qualified_name qualifier: (identifier) name: (generic_name identifier: (identifier) type_argument_list: (type_argument_list_bound type: (predefined_type)))))) variable_declarator: (variable_declarator name: (identifier) expression: (ref_expression expression: (identifier))))) statements: (local_declaration_statement variable_declaration: (variable_declaration type: (scoped_type type: (qualified_name qualifier: (identifier) name: (generic_name identifier: (identifier) type_argument_list: (type_argument_list_bound type: (predefined_type))))) variable_declarator: (variable_declarator name: (identifier) expression: (identifier)))))))",
     "expectedSourceOut": "{ void M ( scoped ref System . Span < int > p ) { scoped ref System . Span < int > i = ref p ; scoped System . Span < int > j = p ; } }",
     "grammar": "csharp",
     "kind": "roundtrip",
@@ -168593,17 +168520,14 @@
           {
             "$type": 309,
             "_attribute_lists": [],
+            "_mode": 67,
             "_name": {
               "$text": "a",
               "$type": 1
             },
             "_scoped": true,
             "_this": true,
-            "_type": {
-              "$type": 341,
-              "_readonly": false,
-              "_type": 82
-            }
+            "_type": 82
           }
         ]
       },
@@ -168616,7 +168540,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(method_declaration returns: (predefined_type) name: (identifier) parameters: (parameter_list element: (parameter type: (ref_type type: (predefined_type)) name: (identifier))) body: (block))",
+    "expectedReparseTree": "(method_declaration returns: (predefined_type) name: (identifier) parameters: (parameter_list element: (parameter type: (predefined_type) name: (identifier))) body: (block))",
     "expectedSourceOut": "void M ( this scoped ref int a ) { }",
     "grammar": "csharp",
     "kind": "roundtrip",
@@ -169042,6 +168966,7 @@
           {
             "$type": 309,
             "_attribute_lists": [],
+            "_mode": 67,
             "_name": {
               "$text": "p",
               "$type": 1
@@ -169049,27 +168974,23 @@
             "_scoped": true,
             "_this": false,
             "_type": {
-              "$type": 341,
-              "_readonly": false,
-              "_type": {
-                "$type": 326,
-                "_name": {
-                  "$type": 327,
-                  "_identifier": {
-                    "$text": "Span",
-                    "$type": 1
-                  },
-                  "_type_argument_list": {
-                    "$type": 555,
-                    "_type": [
-                      82
-                    ]
-                  }
-                },
-                "_qualifier": {
-                  "$text": "System",
+              "$type": 326,
+              "_name": {
+                "$type": 327,
+                "_identifier": {
+                  "$text": "Span",
                   "$type": 1
+                },
+                "_type_argument_list": {
+                  "$type": 555,
+                  "_type": [
+                    82
+                  ]
                 }
+              },
+              "_qualifier": {
+                "$text": "System",
+                "$type": 1
               }
             }
           }
@@ -169084,7 +169005,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(method_declaration returns: (predefined_type) name: (identifier) parameters: (parameter_list element: (parameter type: (ref_type type: (qualified_name qualifier: (identifier) name: (generic_name identifier: (identifier) type_argument_list: (type_argument_list_bound type: (predefined_type))))) name: (identifier))) body: (block statements: (local_declaration_statement variable_declaration: (variable_declaration type: (scoped_type type: (ref_type type: (qualified_name qualifier: (identifier) name: (generic_name identifier: (identifier) type_argument_list: (type_argument_list_bound type: (predefined_type)))))) variable_declarator: (variable_declarator name: (identifier) expression: (ref_expression expression: (identifier))))) statements: (local_declaration_statement variable_declaration: (variable_declaration type: (scoped_type type: (qualified_name qualifier: (identifier) name: (generic_name identifier: (identifier) type_argument_list: (type_argument_list_bound type: (predefined_type))))) variable_declarator: (variable_declarator name: (identifier) expression: (identifier))))))",
+    "expectedReparseTree": "(method_declaration returns: (predefined_type) name: (identifier) parameters: (parameter_list element: (parameter type: (qualified_name qualifier: (identifier) name: (generic_name identifier: (identifier) type_argument_list: (type_argument_list_bound type: (predefined_type)))) name: (identifier))) body: (block statements: (local_declaration_statement variable_declaration: (variable_declaration type: (scoped_type type: (ref_type type: (qualified_name qualifier: (identifier) name: (generic_name identifier: (identifier) type_argument_list: (type_argument_list_bound type: (predefined_type)))))) variable_declarator: (variable_declarator name: (identifier) expression: (ref_expression expression: (identifier))))) statements: (local_declaration_statement variable_declaration: (variable_declaration type: (scoped_type type: (qualified_name qualifier: (identifier) name: (generic_name identifier: (identifier) type_argument_list: (type_argument_list_bound type: (predefined_type))))) variable_declarator: (variable_declarator name: (identifier) expression: (identifier))))))",
     "expectedSourceOut": "void M ( scoped ref System . Span < int > p ) { scoped ref System . Span < int > i = ref p ; scoped System . Span < int > j = p ; }",
     "grammar": "csharp",
     "kind": "roundtrip",
@@ -170015,113 +169936,6 @@
     "sourceIn": "new()",
     "wrappedOffset": 27,
     "wrappedText": "public class F<T> where T: new() {}\n"
-  },
-  {
-    "expectedOutput": "ref int",
-    "grammar": "csharp",
-    "input": {
-      "$type": 341,
-      "_readonly": false,
-      "_type": 82
-    },
-    "kind": "render",
-    "pattern": "ref_type",
-    "source": "\nclass A {\n  private int GetBack(int b) {\n    return b;\n  }\n\n  void Accept<T>(T accept) {\n  }\n\n  void Accept<T>(T accept) where T: new() {\n  }\n\n  void Accept<T1, T2>(T1 accept, T2 from)\n    where T1: new()\n    where T2: T1, new() {\n  }\n\n  void HasAnOut(out int a) {\n  }\n\n  void HasAnIn(in int a) {\n  }\n\n  void HasARef(ref int a) {\n  }\n\n  void M(this ref int a) { }\n  void M(this scoped ref int a) { }\n\n  void Keywords(int from, string partial) {\n  }\n\n  void Default(int a = 5) {\n  }\n\n  static int Static(int b) {\n    return b;\n  }\n\n  public readonly double Add => x + y;\n\n  DIn dIn = (ref readonly int p) => { };\n\n  public int Zero(params int[]? ints) => 0;\n}\n\nclass A : ISomething {\n  int ISomething.GetBack(int b) {\n    return b;\n  }\n}\n\nref struct S {\n    void M(scoped ref System.Span<int> p) {\n        scoped ref System.Span<int> i = ref p;\n        scoped System.Span<int> j = p;\n    }\n}\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(ref_type type: (predefined_type))",
-    "expectedSourceOut": "ref int",
-    "grammar": "csharp",
-    "kind": "roundtrip",
-    "pattern": "ref_type",
-    "sourceIn": "ref int",
-    "wrappedOffset": 114,
-    "wrappedText": "public delegate int Global(ref char a = '\\n');\npublic delegate ref int Global(ref char a = '\\n');\npublic delegate ref int Global(ref char a = '\\n');\n\ndelegate void A<T>() where T:class;\n\ndelegate void A(params int [] test);\n\nclass Z {\n  delegate void Zed();\n}\n"
-  },
-  {
-    "expectedOutput": "ref System . Span < int >",
-    "grammar": "csharp",
-    "input": {
-      "$type": 341,
-      "_readonly": false,
-      "_type": {
-        "$type": 326,
-        "_name": {
-          "$type": 327,
-          "_identifier": {
-            "$text": "Span",
-            "$type": 1
-          },
-          "_type_argument_list": {
-            "$type": 555,
-            "_type": [
-              82
-            ]
-          }
-        },
-        "_qualifier": {
-          "$text": "System",
-          "$type": 1
-        }
-      }
-    },
-    "kind": "render",
-    "pattern": "ref_type",
-    "source": "\nclass A {\n  private int GetBack(int b) {\n    return b;\n  }\n\n  void Accept<T>(T accept) {\n  }\n\n  void Accept<T>(T accept) where T: new() {\n  }\n\n  void Accept<T1, T2>(T1 accept, T2 from)\n    where T1: new()\n    where T2: T1, new() {\n  }\n\n  void HasAnOut(out int a) {\n  }\n\n  void HasAnIn(in int a) {\n  }\n\n  void HasARef(ref int a) {\n  }\n\n  void M(this ref int a) { }\n  void M(this scoped ref int a) { }\n\n  void Keywords(int from, string partial) {\n  }\n\n  void Default(int a = 5) {\n  }\n\n  static int Static(int b) {\n    return b;\n  }\n\n  public readonly double Add => x + y;\n\n  DIn dIn = (ref readonly int p) => { };\n\n  public int Zero(params int[]? ints) => 0;\n}\n\nclass A : ISomething {\n  int ISomething.GetBack(int b) {\n    return b;\n  }\n}\n\nref struct S {\n    void M(scoped ref System.Span<int> p) {\n        scoped ref System.Span<int> i = ref p;\n        scoped System.Span<int> j = p;\n    }\n}\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(ref_type type: (qualified_name qualifier: (identifier) name: (generic_name identifier: (identifier) type_argument_list: (type_argument_list_bound type: (predefined_type)))))",
-    "expectedSourceOut": "ref System . Span < int >",
-    "grammar": "csharp",
-    "kind": "roundtrip",
-    "pattern": "ref_type",
-    "sourceIn": "ref System.Span<int>",
-    "wrappedOffset": 114,
-    "wrappedText": "public delegate int Global(ref char a = '\\n');\npublic delegate ref int Global(ref char a = '\\n');\npublic delegate ref System . Span < int > Global(ref char a = '\\n');\n\ndelegate void A<T>() where T:class;\n\ndelegate void A(params int [] test);\n\nclass Z {\n  delegate void Zed();\n}\n"
-  },
-  {
-    "expectedOutput": "ref System . Span < int >",
-    "grammar": "csharp",
-    "input": {
-      "$type": 341,
-      "_readonly": false,
-      "_type": {
-        "$type": 326,
-        "_name": {
-          "$type": 327,
-          "_identifier": {
-            "$text": "Span",
-            "$type": 1
-          },
-          "_type_argument_list": {
-            "$type": 555,
-            "_type": [
-              82
-            ]
-          }
-        },
-        "_qualifier": {
-          "$text": "System",
-          "$type": 1
-        }
-      }
-    },
-    "kind": "render",
-    "pattern": "ref_type",
-    "source": "\nclass A {\n  private int GetBack(int b) {\n    return b;\n  }\n\n  void Accept<T>(T accept) {\n  }\n\n  void Accept<T>(T accept) where T: new() {\n  }\n\n  void Accept<T1, T2>(T1 accept, T2 from)\n    where T1: new()\n    where T2: T1, new() {\n  }\n\n  void HasAnOut(out int a) {\n  }\n\n  void HasAnIn(in int a) {\n  }\n\n  void HasARef(ref int a) {\n  }\n\n  void M(this ref int a) { }\n  void M(this scoped ref int a) { }\n\n  void Keywords(int from, string partial) {\n  }\n\n  void Default(int a = 5) {\n  }\n\n  static int Static(int b) {\n    return b;\n  }\n\n  public readonly double Add => x + y;\n\n  DIn dIn = (ref readonly int p) => { };\n\n  public int Zero(params int[]? ints) => 0;\n}\n\nclass A : ISomething {\n  int ISomething.GetBack(int b) {\n    return b;\n  }\n}\n\nref struct S {\n    void M(scoped ref System.Span<int> p) {\n        scoped ref System.Span<int> i = ref p;\n        scoped System.Span<int> j = p;\n    }\n}\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(ref_type type: (qualified_name qualifier: (identifier) name: (generic_name identifier: (identifier) type_argument_list: (type_argument_list_bound type: (predefined_type)))))",
-    "expectedSourceOut": "ref System . Span < int >",
-    "grammar": "csharp",
-    "kind": "roundtrip",
-    "pattern": "ref_type",
-    "sourceIn": "ref System.Span<int>",
-    "wrappedOffset": 114,
-    "wrappedText": "public delegate int Global(ref char a = '\\n');\npublic delegate ref int Global(ref char a = '\\n');\npublic delegate ref System . Span < int > Global(ref char a = '\\n');\n\ndelegate void A<T>() where T:class;\n\ndelegate void A(params int [] test);\n\nclass Z {\n  delegate void Zed();\n}\n"
   },
   {
     "expectedOutput": "public readonly double Add => x + y ;",
@@ -171299,6 +171113,48 @@
     "sourceIn": "scoped System.Span<int>",
     "wrappedOffset": 0,
     "wrappedText": "scoped System . Span < int > j = p;\n"
+  },
+  {
+    "expectedOutput": "ref System . Span < int >",
+    "grammar": "csharp",
+    "input": {
+      "$type": 341,
+      "_readonly": false,
+      "_type": {
+        "$type": 326,
+        "_name": {
+          "$type": 327,
+          "_identifier": {
+            "$text": "Span",
+            "$type": 1
+          },
+          "_type_argument_list": {
+            "$type": 555,
+            "_type": [
+              82
+            ]
+          }
+        },
+        "_qualifier": {
+          "$text": "System",
+          "$type": 1
+        }
+      }
+    },
+    "kind": "render",
+    "pattern": "ref_type",
+    "source": "\nclass A {\n  private int GetBack(int b) {\n    return b;\n  }\n\n  void Accept<T>(T accept) {\n  }\n\n  void Accept<T>(T accept) where T: new() {\n  }\n\n  void Accept<T1, T2>(T1 accept, T2 from)\n    where T1: new()\n    where T2: T1, new() {\n  }\n\n  void HasAnOut(out int a) {\n  }\n\n  void HasAnIn(in int a) {\n  }\n\n  void HasARef(ref int a) {\n  }\n\n  void M(this ref int a) { }\n  void M(this scoped ref int a) { }\n\n  void Keywords(int from, string partial) {\n  }\n\n  void Default(int a = 5) {\n  }\n\n  static int Static(int b) {\n    return b;\n  }\n\n  public readonly double Add => x + y;\n\n  DIn dIn = (ref readonly int p) => { };\n\n  public int Zero(params int[]? ints) => 0;\n}\n\nclass A : ISomething {\n  int ISomething.GetBack(int b) {\n    return b;\n  }\n}\n\nref struct S {\n    void M(scoped ref System.Span<int> p) {\n        scoped ref System.Span<int> i = ref p;\n        scoped System.Span<int> j = p;\n    }\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(ref_type type: (qualified_name qualifier: (identifier) name: (generic_name identifier: (identifier) type_argument_list: (type_argument_list_bound type: (predefined_type)))))",
+    "expectedSourceOut": "ref System . Span < int >",
+    "grammar": "csharp",
+    "kind": "roundtrip",
+    "pattern": "ref_type",
+    "sourceIn": "ref System.Span<int>",
+    "wrappedOffset": 114,
+    "wrappedText": "public delegate int Global(ref char a = '\\n');\npublic delegate ref int Global(ref char a = '\\n');\npublic delegate ref System . Span < int > Global(ref char a = '\\n');\n\ndelegate void A<T>() where T:class;\n\ndelegate void A(params int [] test);\n\nclass Z {\n  delegate void Zed();\n}\n"
   },
   {
     "expectedOutput": "ref p",
