@@ -340,7 +340,7 @@ What a test may stand in for: spawning a worker or a native calls run, the host'
 
 ### `packages/tools/src/profile/paired.ts::Receipt`
 
-One worker as run: version label, the comparison its pair belongs to (none for calibration and for an A/A run's pairs), kind, grammar, pair (−1 for calibration), whether it is an A/A pair, its order in the pair, batch count, start and end, the milliseconds waited for idle before it (the pair's wait on the pair's first worker, else 0), the readings before and after, the contamination reasons, the CPUs it was pinned to, its largest resident set and its result file.
+One worker as run: version label, the comparison its pair belongs to (none for calibration and for an A/A run's pairs), kind, grammar, pair (−1 for calibration), whether it is an A/A pair, its order in the pair, batch count, the minimum batch count of its kind and grammar (absent on a receipt written before it existed, which counts as one), start and end, the milliseconds waited for idle before it (the pair's wait on the pair's first worker, else 0), the readings before and after, the contamination reasons, the CPUs it was pinned to, its largest resident set and its result file.
 
 ### `packages/tools/src/profile/paired.ts::RowSummary`
 
