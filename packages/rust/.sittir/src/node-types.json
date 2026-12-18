@@ -5182,7 +5182,7 @@
     "type": "mut_pattern",
     "named": true,
     "fields": {
-      "mutable_specifier": {
+      "mutable": {
         "multiple": false,
         "required": true,
         "types": [
@@ -5192,16 +5192,22 @@
           }
         ]
       },
-      "pattern": {
+      "name": {
         "multiple": false,
         "required": true,
         "types": [
           {
-            "type": "captured_pattern",
-            "named": true
-          },
-          {
             "type": "identifier",
+            "named": true
+          }
+        ]
+      },
+      "pattern": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "_pattern_no_top_alt",
             "named": true
           }
         ]
@@ -6000,20 +6006,42 @@
     "type": "ref_pattern",
     "named": true,
     "fields": {
-      "pattern": {
+      "by_reference": {
         "multiple": false,
         "required": true,
         "types": [
           {
-            "type": "captured_pattern",
+            "type": "ref",
+            "named": false
+          }
+        ]
+      },
+      "exclusive": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "mutable_specifier",
             "named": true
-          },
+          }
+        ]
+      },
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
           {
             "type": "identifier",
             "named": true
-          },
+          }
+        ]
+      },
+      "pattern": {
+        "multiple": false,
+        "required": false,
+        "types": [
           {
-            "type": "mut_pattern",
+            "type": "_pattern_no_top_alt",
             "named": true
           }
         ]

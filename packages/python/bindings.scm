@@ -306,7 +306,7 @@
 (complex_pattern operator: "-") @pattern.expression.binary.arithmetic.subtract
 (case_tuple_pattern) @pattern.expression.collection.tuple
 (case_list_pattern) @pattern.expression.collection.list
-(case_as_pattern) @pattern.as
+(case_as_pattern) @pattern.declaration.variable
 (case_as_pattern (case_pattern) @pattern)
 (case_as_pattern (identifier) @name)
 

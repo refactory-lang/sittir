@@ -2760,7 +2760,11 @@ The declaration-patterns pattern of the vocabulary.
 
 ### `packages/types/src/vocabulary/features/declaration-patterns/pattern.ts::Pattern::Declaration`
 
-The `Declaration` namespace of declaration patterns, beneath `pattern.declaration`. Its `Variable` kind is a type pattern (Java's `String s`), its `type` and `name`, as javac's `JCBindingPattern` holds a variable declaration.
+The `Declaration` namespace of declaration patterns, beneath `pattern.declaration`. It adds `type` to `pattern.declaration.variable`: a type pattern (Java's `String s`) declares a variable of the type it tests, as javac's `JCBindingPattern` holds a variable declaration.
+
+### `packages/types/src/vocabulary/features/match-expressions/pattern.ts::Pattern::Declaration`
+
+The `Declaration` namespace of match expressions' patterns. Its `Variable`, `pattern.declaration.variable`, is a pattern that binds a `name`: rust's `mut x`, `ref x`, `ref mut x` and `x @ p` and python's `case p as x`, which rustc reads as one `PatKind::Binding` and syn as one `PatIdent`. Pattern matching adds the subpattern `pattern?`, rust's declarations add the binding's `mutable`, `byReference` and the borrow's `exclusive`, and declaration patterns add the `type` a type pattern tests.
 
 ### `packages/types/src/vocabulary/features/declarator-lists/declaration.ts::Declaration`
 

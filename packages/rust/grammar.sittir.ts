@@ -122,7 +122,18 @@ const REF_OPERAND_WITNESSES = [
 	{ text: 'fn f() { match Some(1) { ref Some(a) => 0, _ => 1 }; }\n', form: ['ref', { symbol: 'tuple_struct_pattern' }], kind: 'ref_pattern', production: BINDING_MODE_PRODUCTION }
 ] as const;
 
-const bindingModeOperands = ($: Readonly<Record<string, SymbolRule<string>>>) => [$.identifier, $.captured_pattern] as const;
+const BINDING_GAP_MEANING =
+	"rustc reads a binding's modes, its name and its subpattern as one identifier pattern (PatKind::Binding; syn's PatIdent{by_ref, mutability, ident, subpat}), where upstream nests `ref`, `mut` and `@` as patterns that each hold the next";
+
+const MUT_BINDING_GAP = [
+	{ text: 'fn f() { match t { mut x @ Some(_) => 0, _ => 1 }; }\n', form: [{ symbol: 'mutable_specifier' }, { symbol: 'captured_pattern' }], kind: 'mut_pattern', meaning: BINDING_GAP_MEANING }
+] as const;
+
+const REF_BINDING_GAP = [
+	{ text: 'fn f() { match t { ref mut x => 0 }; }\n', form: ['ref', { symbol: 'mut_pattern' }], kind: 'ref_pattern', meaning: BINDING_GAP_MEANING }
+] as const;
+
+const bindingName = ($: Readonly<Record<string, SymbolRule<string>>>) => seq(field('name', $.identifier), optional($._binding_subpattern));
 
 const REFERENCE_PATTERN_PRODUCTION =
 	'Rust reference ReferencePattern: ( `&` | `&&` ) `mut`? PatternWithoutRange. The pattern after `&` is neither an or-pattern nor a range pattern; rustc rejects `&1..=2` as a range pattern of ambiguous interpretation';
@@ -471,6 +482,8 @@ export default grammar(enrich(base), wire({
 		_let_chain: { '"&&"/after': preference('space') },
 		array_expression_semi: { '";"/after': preference('space') },
 		captured_pattern: { '"@"/after': preference('space') },
+		mut_pattern: { '"@"/after': preference('space') },
+		ref_pattern: { '"@"/after': preference('space') },
 		negative_literal: { '"-"/after': preference('tight') },
 		parameters_elements_receiver_group: { '","/after': preference('space') },
 		struct_pattern_elements: {
@@ -925,6 +938,8 @@ export default grammar(enrich(base), wire({
 
 		_pattern_no_top_alt: vocabulary(($) => choice($._pattern_without_range, $.range_pattern)),
 
+		_binding_subpattern: vocabulary(($) => seq('@', field('pattern', $._pattern_no_top_alt))),
+
 		bracketed_type: reauthored(
 			[
 				['semantic-gap', QUALIFIED_SELF_GAP],
@@ -1046,9 +1061,21 @@ export default grammar(enrich(base), wire({
 
 		parameter: reauthored('accepts-invalid-syntax', PARAMETER_TOP_ALT_WITNESSES, ($, original) => replace(original, '1/0/0', $._pattern_no_top_alt)),
 
-		mut_pattern: reauthored('accepts-invalid-syntax', MUT_OPERAND_WITNESSES, ($, original) => replace(original, '1', field('pattern', choice(...bindingModeOperands($))))),
+		mut_pattern: reauthored(
+			[
+				['accepts-invalid-syntax', MUT_OPERAND_WITNESSES],
+				['semantic-gap', MUT_BINDING_GAP]
+			],
+			($, original) => replace(original, '1', bindingName($))
+		),
 
-		ref_pattern: reauthored('accepts-invalid-syntax', REF_OPERAND_WITNESSES, ($, original) => replace(original, '1', field('pattern', choice(...bindingModeOperands($), $.mut_pattern)))),
+		ref_pattern: reauthored(
+			[
+				['accepts-invalid-syntax', REF_OPERAND_WITNESSES],
+				['semantic-gap', REF_BINDING_GAP]
+			],
+			($, original) => replace(original, '1', seq(optional($.mutable_specifier), bindingName($)))
+		),
 
 		variadic_parameter: reauthored('accepts-invalid-syntax', VARIADIC_TOP_ALT_WITNESSES, ($, original) => replace(original, '1/0/0/0', $._pattern_no_top_alt)),
 

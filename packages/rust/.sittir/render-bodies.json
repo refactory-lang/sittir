@@ -5521,11 +5521,52 @@
 		},
 		{
 			"kind": "seam",
-			"field": "mutable_specifier_after"
+			"field": "mutable_after"
 		},
 		{
 			"kind": "slot",
-			"name": "pattern"
+			"name": "name"
+		},
+		{
+			"kind": "if",
+			"arms": [
+				{
+					"test": "pattern",
+					"body": [
+						{
+							"kind": "seam",
+							"field": "at_before"
+						},
+						{
+							"kind": "text",
+							"text": "@"
+						},
+						{
+							"kind": "if",
+							"arms": [
+								{
+									"test": "pattern",
+									"body": [
+										{
+											"kind": "seam",
+											"field": "at_after"
+										},
+										{
+											"kind": "slot",
+											"name": "pattern",
+											"join": {
+												"previous": false,
+												"next": true
+											}
+										}
+									]
+								}
+							],
+							"padded": true
+						}
+					]
+				}
+			]
 		},
 		{
 			"kind": "seam",
@@ -6417,11 +6458,74 @@
 		},
 		{
 			"kind": "seam",
-			"field": "ref_keyword_after"
+			"field": "by_reference_after"
+		},
+		{
+			"kind": "if",
+			"arms": [
+				{
+					"test": "exclusive",
+					"body": [
+						{
+							"kind": "seam",
+							"field": "exclusive_before"
+						},
+						{
+							"kind": "slot",
+							"name": "exclusive"
+						},
+						{
+							"kind": "seam",
+							"field": "exclusive_after"
+						}
+					]
+				}
+			]
 		},
 		{
 			"kind": "slot",
-			"name": "pattern"
+			"name": "name"
+		},
+		{
+			"kind": "if",
+			"arms": [
+				{
+					"test": "pattern",
+					"body": [
+						{
+							"kind": "seam",
+							"field": "at_before"
+						},
+						{
+							"kind": "text",
+							"text": "@"
+						},
+						{
+							"kind": "if",
+							"arms": [
+								{
+									"test": "pattern",
+									"body": [
+										{
+											"kind": "seam",
+											"field": "at_after"
+										},
+										{
+											"kind": "slot",
+											"name": "pattern",
+											"join": {
+												"previous": false,
+												"next": true
+											}
+										}
+									]
+								}
+							],
+							"padded": true
+						}
+					]
+				}
+			]
 		},
 		{
 			"kind": "seam",

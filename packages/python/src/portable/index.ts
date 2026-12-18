@@ -514,7 +514,8 @@ export interface PortableIds {
 		| TSKindId.TuplePattern
 		| TSKindId.UnionPattern
 		| TSKindId.WildcardPattern;
-	'pattern.as': TSKindId.CaseAsPattern;
+	'pattern.declaration': TSKindId.CaseAsPattern;
+	'pattern.declaration.variable': TSKindId.CaseAsPattern;
 	'pattern.element':
 		| TSKindId.MapSpreadPattern
 		| TSKindId.KeyValuePattern
@@ -1027,7 +1028,8 @@ export interface PortableTexts {
 	'literal.string.text': never;
 	'literal.string.unicode': never;
 	pattern: '_';
-	'pattern.as': never;
+	'pattern.declaration': never;
+	'pattern.declaration.variable': never;
 	'pattern.element': never;
 	'pattern.element.pair': never;
 	'pattern.element.spread': never;
@@ -1550,7 +1552,7 @@ export interface PortableKindsAt {
 	'literal.string.unicode': { readonly $path: 'literal.string.unicode' };
 	pattern: {
 		readonly $path: 'pattern';
-		readonly as: PortableKindsAt['pattern.as'];
+		readonly declaration: PortableKindsAt['pattern.declaration'];
 		readonly element: PortableKindsAt['pattern.element'];
 		readonly expression: PortableKindsAt['pattern.expression'];
 		readonly identifier: PortableKindsAt['pattern.identifier'];
@@ -1558,7 +1560,11 @@ export interface PortableKindsAt {
 		readonly or: PortableKindsAt['pattern.or'];
 		readonly wildcard: PortableKindsAt['pattern.wildcard'];
 	};
-	'pattern.as': { readonly $path: 'pattern.as' };
+	'pattern.declaration': {
+		readonly $namespace: 'pattern.declaration';
+		readonly variable: PortableKindsAt['pattern.declaration.variable'];
+	};
+	'pattern.declaration.variable': { readonly $path: 'pattern.declaration.variable' };
 	'pattern.element': {
 		readonly $namespace: 'pattern.element';
 		readonly pair: PortableKindsAt['pattern.element.pair'];
@@ -2932,7 +2938,7 @@ export interface PortableIsAt {
 		PortableTexts['literal.string.unicode']
 	> & {};
 	pattern: PortableGuard<PortableIds['pattern'], PythonNode, TSKindId, PortableTexts['pattern']> & {
-		readonly as: PortableIsAt['pattern.as'];
+		readonly declaration: PortableIsAt['pattern.declaration'];
 		readonly element: PortableIsAt['pattern.element'];
 		readonly expression: PortableIsAt['pattern.expression'];
 		readonly identifier: PortableIsAt['pattern.identifier'];
@@ -2940,7 +2946,18 @@ export interface PortableIsAt {
 		readonly or: PortableIsAt['pattern.or'];
 		readonly wildcard: PortableIsAt['pattern.wildcard'];
 	};
-	'pattern.as': PortableGuard<PortableIds['pattern.as'], PythonNode, TSKindId, PortableTexts['pattern.as']> & {};
+	'pattern.declaration': PortableGuard<
+		PortableIds['pattern.declaration'],
+		PythonNode,
+		TSKindId,
+		PortableTexts['pattern.declaration']
+	> & { readonly variable: PortableIsAt['pattern.declaration.variable'] };
+	'pattern.declaration.variable': PortableGuard<
+		PortableIds['pattern.declaration.variable'],
+		PythonNode,
+		TSKindId,
+		PortableTexts['pattern.declaration.variable']
+	> & {};
 	'pattern.element': PortableGuard<
 		PortableIds['pattern.element'],
 		PythonNode,
@@ -3954,7 +3971,8 @@ const table: PortableTable = {
 			exact: true,
 			targets: ['identifier', 'literal']
 		},
-		'pattern.as': { ids: [TSKindId.CaseAsPattern], exact: true },
+		'pattern.declaration': { ids: [TSKindId.CaseAsPattern], exact: true },
+		'pattern.declaration.variable': { ids: [TSKindId.CaseAsPattern], exact: true },
 		'pattern.element': {
 			ids: [
 				TSKindId.MapSpreadPattern,
@@ -4549,7 +4567,7 @@ const table: PortableTable = {
 			},
 			{ path: 'expression.call', within: [], test: [] }
 		],
-		[TSKindId.CaseAsPattern]: [{ path: 'pattern.as', within: [], test: [] }],
+		[TSKindId.CaseAsPattern]: [{ path: 'pattern.declaration.variable', within: [], test: [] }],
 		[TSKindId.CaseClause]: [{ path: 'clause.case.match', within: [], test: [] }],
 		[TSKindId.CaseListPattern]: [{ path: 'pattern.expression.collection.list', within: [], test: [] }],
 		[TSKindId.CasePatternList]: [{ path: 'pattern.expression.collection.tuple.bare', within: [], test: [] }],

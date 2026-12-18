@@ -68,7 +68,7 @@ const rows: ReadonlyArray<readonly [row: string, source: string, path: string, r
 	['Y23', 'fn f() {\n    let (a,) = t;\n}\n', 'pattern.expression.collection.tuple', { elements: ['a'] }, []],
 	['Y23', 'fn f() {\n    let (..) = t;\n}\n', 'pattern.expression.collection.tuple', { elements: ['..'] }, []],
 	['Y23', 'fn f() {\n    let () = t;\n}\n', 'pattern.expression.collection.tuple', { elements: [] }, []],
-	['Y23', 'fn f(x: &u8) {\n    match x {\n        &(1 | 2) => {}\n        _ => {}\n    }\n}\n', 'pattern.reference.value', { pattern: { $path: 'pattern.expression.parenthesized', pattern: { $path: 'pattern.or' } } }, []],
+	['Y23', 'fn f(x: &u8) {\n    match x {\n        &(1 | 2) => {}\n        _ => {}\n    }\n}\n', 'pattern.expression.reference', { pattern: { $path: 'pattern.expression.parenthesized', pattern: { $path: 'pattern.or' } } }, []],
 	['Y19', 'impl Send for X {}\n', 'declaration.extension', { implements: 'Send', type: 'X', members: [] }, ['trait']],
 	['Y7', '#[derive(Debug)]\nstruct S;\n', 'attribute', { path: 'derive', tokens: { tokens: ['Debug'] } }, ['input', 'value']],
 	['Y7', '#![inner]\n', 'attribute', { $modifiers: ['inner'], path: 'inner' }, ['input', 'tokens', 'value']],

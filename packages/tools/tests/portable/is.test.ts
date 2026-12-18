@@ -209,7 +209,7 @@ describe('portable is: python', async () => {
 		const SOURCE = 'match x:\n    case [1] as y: pass\nwith open(p) as h: pass\n';
 		const caseAs = find(SOURCE, 'case_as_pattern');
 		const withAs = find(SOURCE, 'as_pattern');
-		expect(at('pattern.as')(caseAs)).toBe(true);
+		expect(at('pattern.declaration.variable')(caseAs)).toBe(true);
 		expect(at('pattern')(withAs)).toBe(false);
 	});
 
@@ -264,7 +264,7 @@ describe('portable is: rust', async () => {
 		const SOURCE = 'fn f(x: [u8; 2]) { match x { [n @ 1, _] => 1, _ => 0 }; }\n';
 		const captured = find(SOURCE, 'captured_pattern');
 		const slice = find(SOURCE, 'slice_pattern');
-		expect(at('pattern.as')(captured)).toBe(true);
+		expect(at('pattern.declaration.variable')(captured)).toBe(true);
 		expect(at('pattern.expression.collection.list')(slice)).toBe(true);
 	});
 

@@ -465,11 +465,14 @@
 (range_pattern_bounded "...") @pattern.expression.range.inclusive.legacy
 (range_pattern_bounded "..") @pattern.expression.range.exclusive
 (range_pattern_lower_bounded !end) @pattern.expression.range.exclusive
-(ref_pattern) @pattern.reference
-(reference_pattern) @pattern.reference.value
+(ref_pattern) @pattern.declaration.variable
+(ref_pattern "ref" @byReference)
+(ref_pattern (mutable_specifier) @exclusive)
+(reference_pattern) @pattern.expression.reference
 (reference_pattern (mutable_specifier) @exclusive)
-(mut_pattern) @pattern.mutable
-(captured_pattern) @pattern.as
+(mut_pattern) @pattern.declaration.variable
+(mut_pattern (mutable_specifier) @mutable)
+(captured_pattern) @pattern.declaration.variable
 (generic_pattern) @pattern.expression.instantiation
 (generic_pattern name: (_) @type)
 (wildcard_pattern) @pattern.wildcard

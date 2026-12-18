@@ -16,7 +16,7 @@ export function namedSpans(root: TSNode, except: ReadonlySet<string> = new Set()
 	const spans = new Set<string>();
 	const pending = [root];
 	for (let node = pending.pop(); node !== undefined; node = pending.pop()) {
-		if (node.isNamed && !node.isError && !except.has(node.type)) spans.add(`${node.startIndex}-${node.endIndex}`);
+		if (node.isNamed && !node.isError && !except.has(node.type) && !except.has(`${node.parent?.type}>${node.type}`)) spans.add(`${node.startIndex}-${node.endIndex}`);
 		for (const child of node.children) if (child !== null) pending.push(child);
 	}
 	return spans;

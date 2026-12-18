@@ -9128,6 +9128,7 @@ export function wrapMutPattern(data: T.MutPattern, tree: TreeHandle): T.MutPatte
 		...data,
 		$type: TSKindId.MutPattern as const,
 		$with: undefined as unknown as object,
+		name: O.objectMutPattern$name,
 		pattern: O.objectMutPattern$pattern,
 		$render: objectRender,
 		toString: handleToString,
@@ -9145,7 +9146,7 @@ export function wrapMutPattern(data: T.MutPattern, tree: TreeHandle): T.MutPatte
 		[WITH]: wrapMutPattern$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { pattern: O.objectMutPattern$with$pattern, [RECEIVER]: node };
+	node.$with = { name: O.objectMutPattern$with$name, pattern: O.objectMutPattern$with$pattern, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.MutPattern.Parsed;
 }
@@ -9154,6 +9155,12 @@ function wrapMutPattern$with(node: Held, setter: string, args: readonly unknown[
 	const data = node[INPUT] as T.MutPattern;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
+		case 'name':
+			return applySetter(args, (v: NonNullable<T.MutPattern['_name']>) =>
+				rebuilt(node, handle, () =>
+					wrapMutPattern({ ...$edited(data), _name: admitSlot(handle, TSKindId.MutPattern, 'name', v) }, tree)
+				)
+			);
 		case 'pattern':
 			return applySetter(args, (v: NonNullable<T.MutPattern['_pattern']>) =>
 				rebuilt(node, handle, () =>
@@ -9170,6 +9177,8 @@ export function wrapRefPattern(data: T.RefPattern, tree: TreeHandle): T.RefPatte
 		...data,
 		$type: TSKindId.RefPattern as const,
 		$with: undefined as unknown as object,
+		exclusive: O.objectRefPattern$exclusive,
+		name: O.objectRefPattern$name,
 		pattern: O.objectRefPattern$pattern,
 		$render: objectRender,
 		toString: handleToString,
@@ -9187,7 +9196,12 @@ export function wrapRefPattern(data: T.RefPattern, tree: TreeHandle): T.RefPatte
 		[WITH]: wrapRefPattern$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { pattern: O.objectRefPattern$with$pattern, [RECEIVER]: node };
+	node.$with = {
+		exclusive: O.objectRefPattern$with$exclusive,
+		name: O.objectRefPattern$with$name,
+		pattern: O.objectRefPattern$with$pattern,
+		[RECEIVER]: node
+	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.RefPattern.Parsed;
 }
@@ -9196,6 +9210,18 @@ function wrapRefPattern$with(node: Held, setter: string, args: readonly unknown[
 	const data = node[INPUT] as T.RefPattern;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
+		case 'exclusive':
+			return applySetter(args, (v: NonNullable<T.RefPattern['_exclusive']>) =>
+				rebuilt(node, handle, () =>
+					wrapRefPattern({ ...$edited(data), _exclusive: admitSlot(handle, TSKindId.RefPattern, 'exclusive', v) }, tree)
+				)
+			);
+		case 'name':
+			return applySetter(args, (v: NonNullable<T.RefPattern['_name']>) =>
+				rebuilt(node, handle, () =>
+					wrapRefPattern({ ...$edited(data), _name: admitSlot(handle, TSKindId.RefPattern, 'name', v) }, tree)
+				)
+			);
 		case 'pattern':
 			return applySetter(args, (v: NonNullable<T.RefPattern['_pattern']>) =>
 				rebuilt(node, handle, () =>
@@ -24331,8 +24357,11 @@ function viewStructPattern(data: RecordPosition, tree: TreeHandle): T.StructPatt
 	return node as unknown as T.StructPattern.Parsed;
 }
 
+function viewMutPattern$name(this: RecordHandle) {
+	return viewSlot<T.Identifier>(this, 2);
+}
 function viewMutPattern$pattern(this: RecordHandle) {
-	return viewSlot<T.Identifier | T.CapturedPattern>(this, 2);
+	return viewSlot<T.PatternNoTopAlt | undefined>(this, 3);
 }
 function viewMutPattern(data: RecordPosition, tree: TreeHandle): T.MutPattern.Parsed {
 	const node = {
@@ -24342,6 +24371,7 @@ function viewMutPattern(data: RecordPosition, tree: TreeHandle): T.MutPattern.Pa
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
+		name: viewMutPattern$name,
 		pattern: viewMutPattern$pattern,
 		$with: undefined as unknown as object,
 		$render: handleRender,
@@ -24354,13 +24384,19 @@ function viewMutPattern(data: RecordPosition, tree: TreeHandle): T.MutPattern.Pa
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { pattern: $with$pattern, [RECEIVER]: node };
+	node.$with = { name: $with$name, pattern: $with$pattern, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.MutPattern.Parsed;
 }
 
+function viewRefPattern$exclusive(this: RecordHandle) {
+	return recordFlag(this, 2, 0);
+}
+function viewRefPattern$name(this: RecordHandle) {
+	return viewSlot<T.Identifier>(this, 3);
+}
 function viewRefPattern$pattern(this: RecordHandle) {
-	return viewSlot<T.Identifier | T.CapturedPattern | T.MutPattern>(this, 2);
+	return viewSlot<T.PatternNoTopAlt | undefined>(this, 4);
 }
 function viewRefPattern(data: RecordPosition, tree: TreeHandle): T.RefPattern.Parsed {
 	const node = {
@@ -24370,6 +24406,8 @@ function viewRefPattern(data: RecordPosition, tree: TreeHandle): T.RefPattern.Pa
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
+		exclusive: viewRefPattern$exclusive,
+		name: viewRefPattern$name,
 		pattern: viewRefPattern$pattern,
 		$with: undefined as unknown as object,
 		$render: handleRender,
@@ -24382,7 +24420,7 @@ function viewRefPattern(data: RecordPosition, tree: TreeHandle): T.RefPattern.Pa
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { pattern: $with$pattern, [RECEIVER]: node };
+	node.$with = { exclusive: $with$exclusive, name: $with$name, pattern: $with$pattern, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.RefPattern.Parsed;
 }

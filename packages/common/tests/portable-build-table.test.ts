@@ -56,8 +56,8 @@ describe('the portable build table', () => {
 					if (slot.seats.some((seat) => seat.within !== undefined)) expect(slot.seats[0]!.text, `${arm.builder} ${slot.name}`).toBeUndefined();
 				}
 		const seatOf = (path: string, name: string) => armsOf('python', path).flatMap((arm) => arm.slots).find((slot) => slot.name === name)!.seats[0]!;
-		expect(seatOf('pattern.as', 'pattern')).toMatchObject({ kinds: [] });
-		expect(seatOf('pattern.as', 'pattern').text).toBeUndefined();
+		expect(seatOf('pattern.declaration.variable', 'pattern')).toMatchObject({ kinds: [] });
+		expect(seatOf('pattern.declaration.variable', 'pattern').text).toBeUndefined();
 		expect(seatOf('literal.number.float', 'imaginary').text).toBe(true);
 		expect(armsOf('python', 'literal.string.escape').find((arm) => arm.content !== undefined)!.content!.seats[0]!.text).toBe(true);
 	});

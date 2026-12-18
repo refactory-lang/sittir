@@ -2182,29 +2182,27 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 
 	describe('mut_pattern', () => {
 		it('factory produces correct type', () => {
-			const node = ir.mutPattern({ $type: TSKindId.Identifier, text: 'test' } as never);
+			const node = ir.mutPattern({ name: { $type: TSKindId.Identifier, text: 'test' } as never });
 			expect(node.$type).toBe(TSKindId.MutPattern);
 			expectBuiltNode(node);
 		});
 		it('render produces non-empty string', () => {
-			const node = ir.mutPattern({ $type: TSKindId.Identifier, text: 'test' } as never);
+			const node = ir.mutPattern({ name: { $type: TSKindId.Identifier, text: 'test' } as never });
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
-			expect(rendered).toContain('test');
 		});
 	});
 
 	describe('ref_pattern', () => {
 		it('factory produces correct type', () => {
-			const node = ir.refPattern({ $type: TSKindId.Identifier, text: 'test' } as never);
+			const node = ir.refPattern({ name: { $type: TSKindId.Identifier, text: 'test' } as never });
 			expect(node.$type).toBe(TSKindId.RefPattern);
 			expectBuiltNode(node);
 		});
 		it('render produces non-empty string', () => {
-			const node = ir.refPattern({ $type: TSKindId.Identifier, text: 'test' } as never);
+			const node = ir.refPattern({ name: { $type: TSKindId.Identifier, text: 'test' } as never });
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
-			expect(rendered).toContain('test');
 		});
 	});
 

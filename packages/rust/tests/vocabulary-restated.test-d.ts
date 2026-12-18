@@ -454,14 +454,6 @@ export declare namespace Literal.String.Raw {
 	}
 }
 
-export declare namespace Pattern.Reference.Value {
-	type Child = V.Pattern.Reference.Value<RustMap>;
-	type Parent = V.Pattern.Reference<RustMap, 'pattern.reference.value'>;
-	interface Restated {
-		readonly pattern: Fit<Child['pattern'], Parent['pattern']>;
-	}
-}
-
 export declare namespace Statement.Loop.ForEach {
 	type Child = V.Statement.Loop.ForEach<RustMap>;
 	type Parent = V.Statement.Loop<RustMap, 'statement.loop.for_each'>;

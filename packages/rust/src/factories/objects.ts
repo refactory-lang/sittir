@@ -10489,8 +10489,8 @@ export function buildClosureParameters(
 		[
 			[
 				[
-					329, 330, 147, 148, 149, 150, 145, 146, 119, 120, 141, 142, 143, 144, 162, 327, 1, 260, 312, 313, 315, 316,
-					321, 314, 322, 323, 318, 319, 487, 490, 437, 438, 422, 423, 421, 439, 440
+					329, 330, 147, 148, 149, 150, 145, 146, 118, 119, 141, 142, 143, 144, 162, 327, 1, 260, 312, 313, 315, 316,
+					321, 314, 322, 323, 318, 319, 488, 491, 438, 439, 423, 424, 422, 440, 441
 				],
 				(v: unknown) => buildClosureParameter(v as never)
 			]
@@ -11873,18 +11873,25 @@ export function objectStructPattern$with$fields(this: WithMembers, ...args: unkn
 
 export const buildRemainingFieldPattern: TSKindId.RemainingFieldPattern = TSKindId.RemainingFieldPattern;
 
-export function buildMutPattern<V extends Admit<T.Identifier | T.CapturedPattern>>(
-	value: V & RefuseUndeclared<V, RefusedWordsAt<T.MutPattern, 'pattern'>>
+export function buildMutPattern<
+	NameSlot extends T.MutPattern.Config['name'],
+	PatternSlot extends T.MutPattern.Config['pattern']
+>(
+	config: RefusingConfig<T.MutPattern.Config, { name: NameSlot; pattern: PatternSlot }, T.MutPattern>
 ): T.MutPattern.Bound;
-export function buildMutPattern(value: Admit<T.Identifier | T.CapturedPattern>): T.MutPattern.Bound {
-	const _pattern = value;
+export function buildMutPattern(config: T.MutPattern.Config): T.MutPattern.Bound {
+	currentHandle()?.admit?.(TSKindId.MutPattern, [config]);
+	const _name = config.name;
+	const _pattern = kindIdStorage<NonNullable<T.MutPattern['_pattern']>>(config.pattern);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'mut_pattern', { pattern: _pattern });
+	if (handle !== undefined) admitChildren(handle, 'mut_pattern', { name: _name, pattern: _pattern });
 	const node = {
 		$type: TSKindId.MutPattern as const,
+		_name,
 		_pattern,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
+		name: objectMutPattern$name,
 		pattern: objectMutPattern$pattern,
 		$render: objectRender,
 		toString: handleToString,
@@ -11894,43 +11901,66 @@ export function buildMutPattern(value: Admit<T.Identifier | T.CapturedPattern>):
 		$engine: handle && objectEngine,
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
+		[INPUT]: config,
 		[WITH]: buildMutPattern$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { pattern: objectMutPattern$with$pattern, [RECEIVER]: node };
+	node.$with = { name: objectMutPattern$with$name, pattern: objectMutPattern$with$pattern, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.MutPattern.Bound;
 }
 
 function buildMutPattern$with(node: Held, setter: string, args: readonly unknown[]): unknown {
 	const handle = node[HANDLE];
+	const config = node[INPUT] as T.MutPattern.Config;
 	switch (setter) {
+		case 'name':
+			return applySetter(args, (value: Admit<T.Identifier>) =>
+				rebuilt(node, handle, () => buildMutPattern({ ...config, name: value }))
+			);
 		case 'pattern':
-			return applySetter(args, (value: Admit<T.Identifier | T.CapturedPattern>) =>
-				rebuilt(node, handle, () => buildMutPattern(value))
+			return applySetter(args, (value?: Admit<NonNullable<T.MutPattern.Config>['pattern']>) =>
+				rebuilt(node, handle, () => buildMutPattern({ ...config, pattern: value }))
 			);
 	}
 	throw new Error(`mut_pattern has no $with.${setter}`);
 }
+export function objectMutPattern$name(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_name');
+}
 export function objectMutPattern$pattern(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_pattern');
+}
+export function objectMutPattern$with$name(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'name', args);
 }
 export function objectMutPattern$with$pattern(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'pattern', args);
 }
 
-export function buildRefPattern<V extends Admit<T.Identifier | T.CapturedPattern | T.MutPattern>>(
-	value: V & RefuseUndeclared<V, RefusedWordsAt<T.RefPattern, 'pattern'>>
+export function buildRefPattern<
+	NameSlot extends T.RefPattern.Config['name'],
+	PatternSlot extends T.RefPattern.Config['pattern']
+>(
+	config: RefusingConfig<T.RefPattern.Config, { name: NameSlot; pattern: PatternSlot }, T.RefPattern>
 ): T.RefPattern.Bound;
-export function buildRefPattern(value: Admit<T.Identifier | T.CapturedPattern | T.MutPattern>): T.RefPattern.Bound {
-	const _pattern = value;
+export function buildRefPattern(config: T.RefPattern.Config): T.RefPattern.Bound {
+	currentHandle()?.admit?.(TSKindId.RefPattern, [config]);
+	const _exclusive = strictBooleanStorage(config.exclusive);
+	const _name = config.name;
+	const _pattern = kindIdStorage<NonNullable<T.RefPattern['_pattern']>>(config.pattern);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'ref_pattern', { pattern: _pattern });
+	if (handle !== undefined)
+		admitChildren(handle, 'ref_pattern', { exclusive: _exclusive, name: _name, pattern: _pattern });
 	const node = {
 		$type: TSKindId.RefPattern as const,
+		_exclusive,
+		_name,
 		_pattern,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
+		exclusive: objectRefPattern$exclusive,
+		name: objectRefPattern$name,
 		pattern: objectRefPattern$pattern,
 		$render: objectRender,
 		toString: handleToString,
@@ -11940,26 +11970,53 @@ export function buildRefPattern(value: Admit<T.Identifier | T.CapturedPattern | 
 		$engine: handle && objectEngine,
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
+		[INPUT]: config,
 		[WITH]: buildRefPattern$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { pattern: objectRefPattern$with$pattern, [RECEIVER]: node };
+	node.$with = {
+		exclusive: objectRefPattern$with$exclusive,
+		name: objectRefPattern$with$name,
+		pattern: objectRefPattern$with$pattern,
+		[RECEIVER]: node
+	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.RefPattern.Bound;
 }
 
 function buildRefPattern$with(node: Held, setter: string, args: readonly unknown[]): unknown {
 	const handle = node[HANDLE];
+	const config = node[INPUT] as T.RefPattern.Config;
 	switch (setter) {
+		case 'exclusive':
+			return applySetter(args, (value?: Admit<NonNullable<T.RefPattern.Config>['exclusive']>) =>
+				rebuilt(node, handle, () => buildRefPattern({ ...config, exclusive: value }))
+			);
+		case 'name':
+			return applySetter(args, (value: Admit<T.Identifier>) =>
+				rebuilt(node, handle, () => buildRefPattern({ ...config, name: value }))
+			);
 		case 'pattern':
-			return applySetter(args, (value: Admit<T.Identifier | T.CapturedPattern | T.MutPattern>) =>
-				rebuilt(node, handle, () => buildRefPattern(value))
+			return applySetter(args, (value?: Admit<NonNullable<T.RefPattern.Config>['pattern']>) =>
+				rebuilt(node, handle, () => buildRefPattern({ ...config, pattern: value }))
 			);
 	}
 	throw new Error(`ref_pattern has no $with.${setter}`);
 }
+export function objectRefPattern$exclusive(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return this._exclusive;
+}
+export function objectRefPattern$name(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_name');
+}
 export function objectRefPattern$pattern(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_pattern');
+}
+export function objectRefPattern$with$exclusive(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'exclusive', args);
+}
+export function objectRefPattern$with$name(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'name', args);
 }
 export function objectRefPattern$with$pattern(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'pattern', args);

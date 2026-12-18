@@ -1493,10 +1493,10 @@
       ]
     },
     "case_as_pattern": {
-      "vocab": "pattern.as",
+      "vocab": "pattern.declaration.variable",
       "read": [
         {
-          "vocab": "pattern.as",
+          "vocab": "pattern.declaration.variable",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -9492,13 +9492,13 @@
       {
         "depth": 2,
         "paths": 65,
-        "kinds": 64,
+        "kinds": 63,
         "refinements": 1
       },
       {
         "depth": 3,
-        "paths": 67,
-        "kinds": 55,
+        "paths": 68,
+        "kinds": 56,
         "refinements": 34
       },
       {

@@ -163,6 +163,7 @@ import type * as optionalMembers from './features/type-annotations/optional-memb
 import type * as packageClauses from './features/package-clauses/index.ts';
 import type * as paramSpecs from './features/parametric-polymorphism/param-specs/index.ts';
 import type * as parametricPolymorphism from './features/parametric-polymorphism/index.ts';
+import type * as patternMatching from './features/pattern-matching/index.ts';
 import type * as postTestLoops from './features/post-test-loops/index.ts';
 import type * as printStatements from './features/print-statements/index.ts';
 import type * as pythonDeclarations from './features/python-declarations/index.ts';
@@ -5069,13 +5070,37 @@ declare module './modifier.ts' {
 
 declare module './pattern.ts' {
 	namespace Pattern {
-		interface As<G extends GrammarMap, K extends gate.Under<'pattern.as'> = 'pattern.as'> extends matchExpressions
-			.Pattern.As<G, K> {}
 		namespace Declaration {
 			interface Variable<
 				G extends GrammarMap,
 				K extends gate.Under<'pattern.declaration.variable'> = 'pattern.declaration.variable'
-			> extends declarationPatterns.Pattern.Declaration.Variable<G, K> {}
+			> extends matchExpressions.Pattern.Declaration.Variable<G, K> {
+				readonly byReference?: gate.In<
+					G,
+					features.RustDeclarations,
+					rustDeclarations.Pattern.Declaration.Variable<G, K>['byReference']
+				>;
+				readonly exclusive?: gate.In<
+					G,
+					features.RustDeclarations,
+					rustDeclarations.Pattern.Declaration.Variable<G, K>['exclusive']
+				>;
+				readonly mutable?: gate.In<
+					G,
+					features.RustDeclarations,
+					rustDeclarations.Pattern.Declaration.Variable<G, K>['mutable']
+				>;
+				readonly pattern?: gate.In<
+					G,
+					features.PatternMatching,
+					patternMatching.Pattern.Declaration.Variable<G, K>['pattern']
+				>;
+				readonly type: gate.In<
+					G,
+					features.DeclarationPatterns,
+					declarationPatterns.Pattern.Declaration.Variable<G, K>['type']
+				>;
+			}
 			namespace Variable {
 				interface Constant<
 					G extends GrammarMap,
@@ -5239,6 +5264,10 @@ declare module './pattern.ts' {
 					| V.Pattern.Expression.Range.Inclusive<G>
 					| V.Pattern.Expression.Range.Inclusive.Legacy<G>;
 			}
+			interface Reference<
+				G extends GrammarMap,
+				K extends gate.Under<'pattern.expression.reference'> = 'pattern.expression.reference'
+			> extends references.Pattern.Expression.Reference<G, K> {}
 			type Any<G extends GrammarMap> =
 				| V.Pattern.Expression.Assignment<G>
 				| V.Pattern.Expression.Binary.Arithmetic<G>
@@ -5256,25 +5285,11 @@ declare module './pattern.ts' {
 				| V.Pattern.Expression.Range<G>
 				| V.Pattern.Expression.Range.Exclusive<G>
 				| V.Pattern.Expression.Range.Inclusive<G>
-				| V.Pattern.Expression.Range.Inclusive.Legacy<G>;
+				| V.Pattern.Expression.Range.Inclusive.Legacy<G>
+				| V.Pattern.Expression.Reference<G>;
 		}
-		interface Mutable<
-			G extends GrammarMap,
-			K extends gate.Under<'pattern.mutable'> = 'pattern.mutable'
-		> extends rustDeclarations.Pattern.Mutable<G, K> {}
 		interface Or<G extends GrammarMap, K extends gate.Under<'pattern.or'> = 'pattern.or'> extends matchExpressions
 			.Pattern.Or<G, K> {}
-		interface Reference<
-			G extends GrammarMap,
-			K extends gate.Under<'pattern.reference'> = 'pattern.reference'
-		> extends references.Pattern.Reference<G, K> {}
-		namespace Reference {
-			interface Value<
-				G extends GrammarMap,
-				K extends gate.Under<'pattern.reference.value'> = 'pattern.reference.value'
-			> extends references.Pattern.Reference.Value<G, K> {}
-			type Any<G extends GrammarMap> = V.Pattern.Reference<G> | V.Pattern.Reference.Value<G>;
-		}
 		namespace Statement {
 			namespace Block {
 				interface Const<
@@ -5288,7 +5303,6 @@ declare module './pattern.ts' {
 		type Wildcard<G extends GrammarMap> = wildcardPatterns.Pattern.Wildcard<G>;
 		type Any<G extends GrammarMap> =
 			| V.Pattern<G>
-			| V.Pattern.As<G>
 			| V.Pattern.Declaration.Variable<G>
 			| V.Pattern.Declaration.Variable.Constant<G>
 			| V.Pattern.Element.Pair<G>
@@ -5314,12 +5328,10 @@ declare module './pattern.ts' {
 			| V.Pattern.Expression.Range.Exclusive<G>
 			| V.Pattern.Expression.Range.Inclusive<G>
 			| V.Pattern.Expression.Range.Inclusive.Legacy<G>
+			| V.Pattern.Expression.Reference<G>
 			| V.Pattern.Identifier<G>
 			| V.Pattern.Literal<G>
-			| V.Pattern.Mutable<G>
 			| V.Pattern.Or<G>
-			| V.Pattern.Reference<G>
-			| V.Pattern.Reference.Value<G>
 			| V.Pattern.Statement.Block.Const<G>
 			| V.Pattern.Wildcard<G>;
 	}
@@ -7657,12 +7669,7 @@ declare module './map.ts' {
 			V.Modifier.Visibility.Public.Restricted<G>
 		>;
 		readonly pattern: V.Pattern<G>;
-		readonly 'pattern.as': gate.In<G, features.MatchExpressions, V.Pattern.As<G>>;
-		readonly 'pattern.declaration.variable': gate.In<
-			G,
-			features.DeclarationPatterns,
-			V.Pattern.Declaration.Variable<G>
-		>;
+		readonly 'pattern.declaration.variable': gate.In<G, features.MatchExpressions, V.Pattern.Declaration.Variable<G>>;
 		readonly 'pattern.declaration.variable.constant': gate.In<
 			G,
 			features.JavaPatterns,
@@ -7751,10 +7758,8 @@ declare module './map.ts' {
 			features.RangeExpressions,
 			V.Pattern.Expression.Range.Inclusive.Legacy<G>
 		>;
-		readonly 'pattern.mutable': gate.In<G, features.RustDeclarations, V.Pattern.Mutable<G>>;
+		readonly 'pattern.expression.reference': gate.In<G, features.References, V.Pattern.Expression.Reference<G>>;
 		readonly 'pattern.or': gate.In<G, features.MatchExpressions, V.Pattern.Or<G>>;
-		readonly 'pattern.reference': gate.In<G, features.References, V.Pattern.Reference<G>>;
-		readonly 'pattern.reference.value': gate.In<G, features.References, V.Pattern.Reference.Value<G>>;
 		readonly 'pattern.statement.block.const': gate.In<
 			G,
 			features.CompileTimeEvaluation,
@@ -9171,13 +9176,23 @@ declare module './utils.ts' {
 		readonly 'expression.update.decrement': { readonly prefix: object };
 		readonly 'expression.update.increment': { readonly prefix: object };
 		readonly 'literal.character': { readonly byte: object };
+		readonly 'pattern.declaration.variable': {
+			readonly byReference: features.RustDeclarations;
+			readonly exclusive: features.RustDeclarations;
+			readonly mutable: features.RustDeclarations;
+		};
+		readonly 'pattern.declaration.variable.constant': {
+			readonly byReference: features.RustDeclarations;
+			readonly exclusive: features.RustDeclarations;
+			readonly mutable: features.RustDeclarations;
+		};
 		readonly 'pattern.element.pair': { readonly computed: features.ComputedKeys };
 		readonly 'pattern.element.struct.field': { readonly byReference: object; readonly mutable: object };
 		readonly 'pattern.expression.binary.arithmetic': { readonly negative: object };
 		readonly 'pattern.expression.binary.arithmetic.add': { readonly negative: object };
 		readonly 'pattern.expression.binary.arithmetic.subtract': { readonly negative: object };
 		readonly 'pattern.expression.collection.tuple.bare': { readonly trailingComma: object };
-		readonly 'pattern.reference.value': { readonly exclusive: object };
+		readonly 'pattern.expression.reference': { readonly exclusive: object };
 		readonly 'statement.block.async': { readonly move: object };
 		readonly 'statement.block.generator': { readonly move: object };
 		readonly 'statement.export': { readonly typeOnly: features.TypeOnlyImports };

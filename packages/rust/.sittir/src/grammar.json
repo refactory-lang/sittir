@@ -7737,34 +7737,42 @@
         "members": [
           {
             "type": "FIELD",
-            "name": "mutable_specifier",
+            "name": "mutable",
             "content": {
               "type": "SYMBOL",
               "name": "mutable_specifier"
             },
             "annotations": {
-              "fieldSource": "enriched"
+              "fieldSource": "override"
             }
           },
           {
-            "type": "FIELD",
-            "name": "pattern",
-            "content": {
-              "type": "CHOICE",
-              "members": [
-                {
+            "type": "SEQ",
+            "members": [
+              {
+                "type": "FIELD",
+                "name": "name",
+                "content": {
                   "type": "SYMBOL",
                   "name": "identifier"
                 },
-                {
-                  "type": "SYMBOL",
-                  "name": "captured_pattern"
+                "annotations": {
+                  "fieldSource": "override"
                 }
-              ]
-            },
-            "annotations": {
-              "fieldSource": "override"
-            }
+              },
+              {
+                "type": "CHOICE",
+                "members": [
+                  {
+                    "type": "SYMBOL",
+                    "name": "_binding_subpattern"
+                  },
+                  {
+                    "type": "BLANK"
+                  }
+                ]
+              }
+            ]
           }
         ]
       }
@@ -7803,32 +7811,67 @@
       "type": "SEQ",
       "members": [
         {
-          "type": "STRING",
-          "value": "ref"
-        },
-        {
           "type": "FIELD",
-          "name": "pattern",
+          "name": "by_reference",
           "content": {
-            "type": "CHOICE",
-            "members": [
-              {
-                "type": "SYMBOL",
-                "name": "identifier"
-              },
-              {
-                "type": "SYMBOL",
-                "name": "captured_pattern"
-              },
-              {
-                "type": "SYMBOL",
-                "name": "mut_pattern"
-              }
-            ]
+            "type": "SYMBOL",
+            "name": "_kw_by_reference"
           },
           "annotations": {
             "fieldSource": "override"
           }
+        },
+        {
+          "type": "SEQ",
+          "members": [
+            {
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "FIELD",
+                  "name": "exclusive",
+                  "content": {
+                    "type": "SYMBOL",
+                    "name": "mutable_specifier"
+                  },
+                  "annotations": {
+                    "fieldSource": "override"
+                  }
+                },
+                {
+                  "type": "BLANK"
+                }
+              ]
+            },
+            {
+              "type": "SEQ",
+              "members": [
+                {
+                  "type": "FIELD",
+                  "name": "name",
+                  "content": {
+                    "type": "SYMBOL",
+                    "name": "identifier"
+                  },
+                  "annotations": {
+                    "fieldSource": "override"
+                  }
+                },
+                {
+                  "type": "CHOICE",
+                  "members": [
+                    {
+                      "type": "SYMBOL",
+                      "name": "_binding_subpattern"
+                    },
+                    {
+                      "type": "BLANK"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -10247,6 +10290,26 @@
             "variant": "range",
             "variantOf": "_pattern_no_top_alt",
             "definedBy": "enrich"
+          }
+        }
+      ]
+    },
+    "_binding_subpattern": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "@"
+        },
+        {
+          "type": "FIELD",
+          "name": "pattern",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_pattern_no_top_alt"
+          },
+          "annotations": {
+            "fieldSource": "override"
           }
         }
       ]
@@ -16257,6 +16320,10 @@
         }
       ]
     },
+    "_kw_by_reference": {
+      "type": "STRING",
+      "value": "ref"
+    },
     "_kw_raw": {
       "type": "STRING",
       "value": "raw"
@@ -16950,6 +17017,10 @@
       "_pattern_without_range"
     ],
     [
+      "captured_pattern",
+      "_binding_subpattern"
+    ],
+    [
       "function_type",
       "_parenthesized_type_trait_object_bound"
     ],
@@ -17091,6 +17162,7 @@
     "_kw_in",
     "_kw_operator",
     "_kw_reference",
+    "_kw_by_reference",
     "_kw_raw",
     "_declaration_statement_trait_item",
     "_declaration_statement_impl_item"

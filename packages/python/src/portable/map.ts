@@ -236,7 +236,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw'>
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
-				| V.Read<PythonMap, 'pattern.as'>
+				| V.Read<PythonMap, 'pattern.declaration.variable'>
 				| V.Read<PythonMap, 'pattern.element.struct.field'>
 				| V.Read<PythonMap, 'pattern.expression.binary.arithmetic.add'>
 				| V.Read<PythonMap, 'pattern.expression.binary.arithmetic.subtract'>
@@ -14673,7 +14673,7 @@ export interface PythonMap extends V.GrammarMap {
 		readonly 'literal.string.unicode': {
 			readonly elements: V.Read<PythonMap, 'literal.string.escape'> | V.Read<PythonMap, 'literal.string.text'> | '\\';
 		};
-		readonly 'pattern.as': {
+		readonly 'pattern.declaration.variable': {
 			readonly name: V.Read<PythonMap, 'identifier'>;
 			readonly pattern:
 				| V.Read<PythonMap, 'identifier.qualified'>
@@ -14711,7 +14711,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw'>
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
-				| V.Read<PythonMap, 'pattern.as'>
+				| V.Read<PythonMap, 'pattern.declaration.variable'>
 				| V.Read<PythonMap, 'pattern.element.struct.field'>
 				| V.Read<PythonMap, 'pattern.expression.binary.arithmetic.add'>
 				| V.Read<PythonMap, 'pattern.expression.binary.arithmetic.subtract'>
@@ -14814,7 +14814,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw'>
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
-				| V.Read<PythonMap, 'pattern.as'>
+				| V.Read<PythonMap, 'pattern.declaration.variable'>
 				| V.Read<PythonMap, 'pattern.element.struct.field'>
 				| V.Read<PythonMap, 'pattern.expression.binary.arithmetic.add'>
 				| V.Read<PythonMap, 'pattern.expression.binary.arithmetic.subtract'>
@@ -15040,7 +15040,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw'>
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
-				| V.Read<PythonMap, 'pattern.as'>
+				| V.Read<PythonMap, 'pattern.declaration.variable'>
 				| V.Read<PythonMap, 'pattern.element.struct.field'>
 				| V.Read<PythonMap, 'pattern.expression.binary.arithmetic.add'>
 				| V.Read<PythonMap, 'pattern.expression.binary.arithmetic.subtract'>
@@ -15091,7 +15091,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw'>
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
-				| V.Read<PythonMap, 'pattern.as'>
+				| V.Read<PythonMap, 'pattern.declaration.variable'>
 				| V.Read<PythonMap, 'pattern.element.struct.field'>
 				| V.Read<PythonMap, 'pattern.expression.binary.arithmetic.add'>
 				| V.Read<PythonMap, 'pattern.expression.binary.arithmetic.subtract'>
@@ -15149,7 +15149,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw'>
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
-				| V.Read<PythonMap, 'pattern.as'>
+				| V.Read<PythonMap, 'pattern.declaration.variable'>
 				| V.Read<PythonMap, 'pattern.element.spread'>
 				| V.Read<PythonMap, 'pattern.element.struct.field'>
 				| V.Read<PythonMap, 'pattern.expression.binary.arithmetic.add'>
@@ -15220,7 +15220,7 @@ export interface PythonMap extends V.GrammarMap {
 								| V.Read<PythonMap, 'literal.string.raw'>
 								| V.Read<PythonMap, 'literal.string.raw.multiline'>
 								| V.Read<PythonMap, 'literal.string.unicode'>
-								| V.Read<PythonMap, 'pattern.as'>
+								| V.Read<PythonMap, 'pattern.declaration.variable'>
 								| V.Read<PythonMap, 'pattern.element.spread'>
 								| V.Read<PythonMap, 'pattern.element.struct.field'>
 								| V.Read<PythonMap, 'pattern.expression.binary.arithmetic.add'>
@@ -15282,7 +15282,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw'>
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
-				| V.Read<PythonMap, 'pattern.as'>
+				| V.Read<PythonMap, 'pattern.declaration.variable'>
 				| V.Read<PythonMap, 'pattern.element.spread'>
 				| V.Read<PythonMap, 'pattern.element.struct.field'>
 				| V.Read<PythonMap, 'pattern.expression.binary.arithmetic.add'>
@@ -15353,7 +15353,7 @@ export interface PythonMap extends V.GrammarMap {
 								| V.Read<PythonMap, 'literal.string.raw'>
 								| V.Read<PythonMap, 'literal.string.raw.multiline'>
 								| V.Read<PythonMap, 'literal.string.unicode'>
-								| V.Read<PythonMap, 'pattern.as'>
+								| V.Read<PythonMap, 'pattern.declaration.variable'>
 								| V.Read<PythonMap, 'pattern.element.spread'>
 								| V.Read<PythonMap, 'pattern.element.struct.field'>
 								| V.Read<PythonMap, 'pattern.expression.binary.arithmetic.add'>
@@ -15412,7 +15412,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw'>
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
-				| V.Read<PythonMap, 'pattern.as'>
+				| V.Read<PythonMap, 'pattern.declaration.variable'>
 				| V.Read<PythonMap, 'pattern.element.spread'>
 				| V.Read<PythonMap, 'pattern.element.struct.field'>
 				| V.Read<PythonMap, 'pattern.expression.binary.arithmetic.add'>
@@ -15484,7 +15484,7 @@ export interface PythonMap extends V.GrammarMap {
 								| V.Read<PythonMap, 'literal.string.raw'>
 								| V.Read<PythonMap, 'literal.string.raw.multiline'>
 								| V.Read<PythonMap, 'literal.string.unicode'>
-								| V.Read<PythonMap, 'pattern.as'>
+								| V.Read<PythonMap, 'pattern.declaration.variable'>
 								| V.Read<PythonMap, 'pattern.element.spread'>
 								| V.Read<PythonMap, 'pattern.element.struct.field'>
 								| V.Read<PythonMap, 'pattern.expression.binary.arithmetic.add'>
@@ -19054,7 +19054,7 @@ export interface PythonMap extends V.GrammarMap {
 			readonly 'literal.string.raw.multiline': TSKindId.String;
 			readonly 'literal.string.text': TSKindId.StringFragment;
 			readonly 'literal.string.unicode': TSKindId.String;
-			readonly 'pattern.as': TSKindId.CaseAsPattern;
+			readonly 'pattern.declaration.variable': TSKindId.CaseAsPattern;
 			readonly 'pattern.element.pair': TSKindId.KeyValuePattern;
 			readonly 'pattern.element.spread': TSKindId.SpreadPattern | TSKindId.SplatPatternList;
 			readonly 'pattern.element.spread.map': TSKindId.MapSpreadPattern | TSKindId.SplatPatternDictionary;
@@ -19255,7 +19255,7 @@ export interface PythonMap extends V.GrammarMap {
 		readonly 'literal.string.raw.multiline': never;
 		readonly 'literal.string.text': never;
 		readonly 'literal.string.unicode': never;
-		readonly 'pattern.as': never;
+		readonly 'pattern.declaration.variable': never;
 		readonly 'pattern.element.pair': never;
 		readonly 'pattern.element.spread': never;
 		readonly 'pattern.element.spread.map': never;
@@ -21841,7 +21841,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'literal.string.raw': 'string.raw';
 				readonly 'literal.string.raw.multiline': 'string.raw.multiline';
 				readonly 'literal.string.unicode': 'unicode';
-				readonly 'pattern.as': 'as';
+				readonly 'pattern.declaration.variable': 'variable';
 				readonly 'pattern.element.struct.field': 'field';
 				readonly 'pattern.expression.binary.arithmetic.add': 'add';
 				readonly 'pattern.expression.binary.arithmetic.subtract': 'subtract';
@@ -34810,7 +34810,7 @@ export interface PythonMap extends V.GrammarMap {
 		readonly 'literal.string.unicode': {
 			readonly elements: { readonly 'literal.string.escape': 'escape'; readonly 'literal.string.text': 'text' };
 		};
-		readonly 'pattern.as': {
+		readonly 'pattern.declaration.variable': {
 			readonly pattern: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'literal.boolean.false': 'false';
@@ -34847,7 +34847,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'literal.string.raw': 'string.raw';
 				readonly 'literal.string.raw.multiline': 'string.raw.multiline';
 				readonly 'literal.string.unicode': 'unicode';
-				readonly 'pattern.as': 'as';
+				readonly 'pattern.declaration.variable': 'variable';
 				readonly 'pattern.element.struct.field': 'field';
 				readonly 'pattern.expression.binary.arithmetic.add': 'add';
 				readonly 'pattern.expression.binary.arithmetic.subtract': 'subtract';
@@ -34941,7 +34941,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'literal.string.raw': 'string.raw';
 				readonly 'literal.string.raw.multiline': 'string.raw.multiline';
 				readonly 'literal.string.unicode': 'unicode';
-				readonly 'pattern.as': 'as';
+				readonly 'pattern.declaration.variable': 'variable';
 				readonly 'pattern.element.struct.field': 'field';
 				readonly 'pattern.expression.binary.arithmetic.add': 'add';
 				readonly 'pattern.expression.binary.arithmetic.subtract': 'subtract';
@@ -35133,7 +35133,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'literal.string.raw': 'string.raw';
 				readonly 'literal.string.raw.multiline': 'string.raw.multiline';
 				readonly 'literal.string.unicode': 'unicode';
-				readonly 'pattern.as': 'as';
+				readonly 'pattern.declaration.variable': 'variable';
 				readonly 'pattern.element.struct.field': 'field';
 				readonly 'pattern.expression.binary.arithmetic.add': 'add';
 				readonly 'pattern.expression.binary.arithmetic.subtract': 'subtract';
@@ -35180,7 +35180,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'literal.string.raw': 'string.raw';
 				readonly 'literal.string.raw.multiline': 'string.raw.multiline';
 				readonly 'literal.string.unicode': 'unicode';
-				readonly 'pattern.as': 'as';
+				readonly 'pattern.declaration.variable': 'variable';
 				readonly 'pattern.element.struct.field': 'field';
 				readonly 'pattern.expression.binary.arithmetic.add': 'add';
 				readonly 'pattern.expression.binary.arithmetic.subtract': 'subtract';
@@ -35231,7 +35231,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'literal.string.raw': 'string.raw';
 				readonly 'literal.string.raw.multiline': 'string.raw.multiline';
 				readonly 'literal.string.unicode': 'unicode';
-				readonly 'pattern.as': 'as';
+				readonly 'pattern.declaration.variable': 'variable';
 				readonly 'pattern.element.spread': 'spread';
 				readonly 'pattern.element.struct.field': 'field';
 				readonly 'pattern.expression.binary.arithmetic.add': 'add';
@@ -35286,7 +35286,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'literal.string.raw': 'string.raw';
 				readonly 'literal.string.raw.multiline': 'string.raw.multiline';
 				readonly 'literal.string.unicode': 'unicode';
-				readonly 'pattern.as': 'as';
+				readonly 'pattern.declaration.variable': 'variable';
 				readonly 'pattern.element.spread': 'spread';
 				readonly 'pattern.element.struct.field': 'field';
 				readonly 'pattern.expression.binary.arithmetic.add': 'add';
@@ -35338,7 +35338,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'literal.string.raw': 'string.raw';
 				readonly 'literal.string.raw.multiline': 'string.raw.multiline';
 				readonly 'literal.string.unicode': 'unicode';
-				readonly 'pattern.as': 'as';
+				readonly 'pattern.declaration.variable': 'variable';
 				readonly 'pattern.element.spread': 'spread';
 				readonly 'pattern.element.struct.field': 'field';
 				readonly 'pattern.expression.binary.arithmetic.add': 'add';

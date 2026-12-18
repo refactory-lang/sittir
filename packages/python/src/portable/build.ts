@@ -1348,9 +1348,9 @@ type clause_case_match$161_pattern$Item =
 	| BuildInput<PythonMap, 'literal.string.unicode'>
 	| TailInput<PythonMap, 'literal.string.unicode', 'unicode'>
 	| PythonMap['nodes']['literal.string.unicode']
-	| BuildInput<PythonMap, 'pattern.as'>
-	| TailInput<PythonMap, 'pattern.as', 'as'>
-	| PythonMap['nodes']['pattern.as']
+	| BuildInput<PythonMap, 'pattern.declaration.variable'>
+	| TailInput<PythonMap, 'pattern.declaration.variable', 'variable'>
+	| PythonMap['nodes']['pattern.declaration.variable']
 	| BuildInput<PythonMap, 'pattern.element.struct.field'>
 	| TailInput<PythonMap, 'pattern.element.struct.field', 'field'>
 	| PythonMap['nodes']['pattern.element.struct.field']
@@ -1529,9 +1529,9 @@ const clause_case_match$161_pattern = (value: clause_case_match$161_pattern$Item
 		case 'unicode':
 		case 'literal.string.unicode':
 			return b.casePattern(b.simplePattern(literal_string_unicode$252(value)));
-		case 'as':
-		case 'pattern.as':
-			return b.casePattern(pattern_as$190(value));
+		case 'variable':
+		case 'pattern.declaration.variable':
+			return b.casePattern(pattern_declaration_variable$190(value));
 		case 'field':
 		case 'pattern.element.struct.field':
 			return b.casePattern(pattern_element_struct_field$194(value));
@@ -63593,30 +63593,30 @@ const literal_string_unicode$252_elements = (value: literal_string_unicode$252_e
 			return unbuilt('literal.string.unicode.elements', value);
 	}
 };
-type pattern_as$190_name$Item =
+type pattern_declaration_variable$190_name$Item =
 	| Text<PythonMap, 'identifier'>
 	| BuildInput<PythonMap, 'identifier'>
 	| PythonMap['nodes']['identifier'];
-const pattern_as$190_name = (value: pattern_as$190_name$Item) => {
+const pattern_declaration_variable$190_name = (value: pattern_declaration_variable$190_name$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
 		return b.identifier(value);
 	}
 	if (typeof value === 'number') {
-		return unnumbered('pattern.as.name', Number.isSafeInteger(value) ? 'integer' : 'float');
+		return unnumbered('pattern.declaration.variable.name', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
 		if (seated(value, [1])) return value;
-		return unseated('pattern.as.name', value);
+		return unseated('pattern.declaration.variable.name', value);
 	}
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(value);
 		default:
-			return unbuilt('pattern.as.name', value);
+			return unbuilt('pattern.declaration.variable.name', value);
 	}
 };
-type pattern_as$190_pattern$Item =
+type pattern_declaration_variable$190_pattern$Item =
 	| '_'
 	| Text<PythonMap, 'literal.number.integer'>
 	| Text<PythonMap, 'literal.number.integer.imaginary'>
@@ -63730,9 +63730,9 @@ type pattern_as$190_pattern$Item =
 	| BuildInput<PythonMap, 'literal.string.unicode'>
 	| TailInput<PythonMap, 'literal.string.unicode', 'unicode'>
 	| PythonMap['nodes']['literal.string.unicode']
-	| BuildInput<PythonMap, 'pattern.as'>
-	| TailInput<PythonMap, 'pattern.as', 'as'>
-	| PythonMap['nodes']['pattern.as']
+	| BuildInput<PythonMap, 'pattern.declaration.variable'>
+	| TailInput<PythonMap, 'pattern.declaration.variable', 'variable'>
+	| PythonMap['nodes']['pattern.declaration.variable']
 	| BuildInput<PythonMap, 'pattern.element.struct.field'>
 	| TailInput<PythonMap, 'pattern.element.struct.field', 'field'>
 	| PythonMap['nodes']['pattern.element.struct.field']
@@ -63757,13 +63757,13 @@ type pattern_as$190_pattern$Item =
 	| BuildInput<PythonMap, 'pattern.or'>
 	| TailInput<PythonMap, 'pattern.or', 'or'>
 	| PythonMap['nodes']['pattern.or'];
-const pattern_as$190_pattern = (value: pattern_as$190_pattern$Item) => {
+const pattern_declaration_variable$190_pattern = (value: pattern_declaration_variable$190_pattern$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case '_':
 				return b.casePattern(b.simplePattern(290));
 			default:
-				return untexted('pattern.as.pattern', value);
+				return untexted('pattern.declaration.variable.pattern', value);
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -63799,7 +63799,7 @@ const pattern_as$190_pattern = (value: pattern_as$190_pattern$Item) => {
 			)
 		)
 			return b.casePattern(b.simplePattern(value));
-		return unseated('pattern.as.pattern', value);
+		return unseated('pattern.declaration.variable.pattern', value);
 	}
 	switch (value.$path) {
 		case 'qualified':
@@ -63846,7 +63846,7 @@ const pattern_as$190_pattern = (value: pattern_as$190_pattern$Item) => {
 			return b.casePattern(b.simplePattern(literal_number_integer_hex$91(value)));
 		case 'imaginary':
 		case 'literal.number.integer.imaginary':
-			return unbuilt('pattern.as.pattern', value);
+			return unbuilt('pattern.declaration.variable.pattern', value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
 			return b.casePattern(b.simplePattern(literal_number_integer_octal$93(value)));
@@ -63861,13 +63861,13 @@ const pattern_as$190_pattern = (value: pattern_as$190_pattern$Item) => {
 			return b.casePattern(b.simplePattern(literal_string_bytes$252(value)));
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
-			return unbuilt('pattern.as.pattern', value);
+			return unbuilt('pattern.declaration.variable.pattern', value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('pattern.as.pattern', value);
+			return unbuilt('pattern.declaration.variable.pattern', value);
 		case 'bytes.raw.multiline':
 		case 'literal.string.bytes.raw.multiline':
-			return unbuilt('pattern.as.pattern', value);
+			return unbuilt('pattern.declaration.variable.pattern', value);
 		case 'concatenated':
 		case 'literal.string.concatenated':
 			return b.casePattern(b.simplePattern(literal_string_concatenated$251(value)));
@@ -63879,37 +63879,37 @@ const pattern_as$190_pattern = (value: pattern_as$190_pattern$Item) => {
 			return b.casePattern(b.simplePattern(literal_string_interpolated_deferred$252(value)));
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
-			return unbuilt('pattern.as.pattern', value);
+			return unbuilt('pattern.declaration.variable.pattern', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
 			return b.casePattern(b.simplePattern(literal_string_interpolated_deferred_raw$252(value)));
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
-			return unbuilt('pattern.as.pattern', value);
+			return unbuilt('pattern.declaration.variable.pattern', value);
 		case 'interpolated.multiline':
 		case 'literal.string.interpolated.multiline':
-			return unbuilt('pattern.as.pattern', value);
+			return unbuilt('pattern.declaration.variable.pattern', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
 			return b.casePattern(b.simplePattern(literal_string_interpolated_raw$252(value)));
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
-			return unbuilt('pattern.as.pattern', value);
+			return unbuilt('pattern.declaration.variable.pattern', value);
 		case 'string.multiline':
 		case 'literal.string.multiline':
-			return unbuilt('pattern.as.pattern', value);
+			return unbuilt('pattern.declaration.variable.pattern', value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('pattern.as.pattern', value);
+			return unbuilt('pattern.declaration.variable.pattern', value);
 		case 'string.raw.multiline':
 		case 'literal.string.raw.multiline':
-			return unbuilt('pattern.as.pattern', value);
+			return unbuilt('pattern.declaration.variable.pattern', value);
 		case 'unicode':
 		case 'literal.string.unicode':
 			return b.casePattern(b.simplePattern(literal_string_unicode$252(value)));
-		case 'as':
-		case 'pattern.as':
-			return b.casePattern(pattern_as$190(value));
+		case 'variable':
+		case 'pattern.declaration.variable':
+			return b.casePattern(pattern_declaration_variable$190(value));
 		case 'field':
 		case 'pattern.element.struct.field':
 			return b.casePattern(pattern_element_struct_field$194(value));
@@ -63921,7 +63921,7 @@ const pattern_as$190_pattern = (value: pattern_as$190_pattern$Item) => {
 			return b.casePattern(b.simplePattern(pattern_expression_binary_arithmetic_subtract$196(value)));
 		case 'construct':
 		case 'pattern.expression.call.construct':
-			return unbuilt('pattern.as.pattern', value);
+			return unbuilt('pattern.declaration.variable.pattern', value);
 		case 'list':
 		case 'pattern.expression.collection.list':
 			return b.casePattern(b.simplePattern(pattern_expression_collection_list$285(value)));
@@ -63935,7 +63935,7 @@ const pattern_as$190_pattern = (value: pattern_as$190_pattern$Item) => {
 		case 'pattern.or':
 			return b.casePattern(b.simplePattern(pattern_or$191(value)));
 		default:
-			return unbuilt('pattern.as.pattern', value);
+			return unbuilt('pattern.declaration.variable.pattern', value);
 	}
 };
 type pattern_element_pair$193_key$Item =
@@ -64353,9 +64353,9 @@ type pattern_element_pair$193_value$Item =
 	| BuildInput<PythonMap, 'literal.string.unicode'>
 	| TailInput<PythonMap, 'literal.string.unicode', 'unicode'>
 	| PythonMap['nodes']['literal.string.unicode']
-	| BuildInput<PythonMap, 'pattern.as'>
-	| TailInput<PythonMap, 'pattern.as', 'as'>
-	| PythonMap['nodes']['pattern.as']
+	| BuildInput<PythonMap, 'pattern.declaration.variable'>
+	| TailInput<PythonMap, 'pattern.declaration.variable', 'variable'>
+	| PythonMap['nodes']['pattern.declaration.variable']
 	| BuildInput<PythonMap, 'pattern.element.struct.field'>
 	| TailInput<PythonMap, 'pattern.element.struct.field', 'field'>
 	| PythonMap['nodes']['pattern.element.struct.field']
@@ -64530,9 +64530,9 @@ const pattern_element_pair$193_value = (value: pattern_element_pair$193_value$It
 		case 'unicode':
 		case 'literal.string.unicode':
 			return b.casePattern(b.simplePattern(literal_string_unicode$252(value)));
-		case 'as':
-		case 'pattern.as':
-			return b.casePattern(pattern_as$190(value));
+		case 'variable':
+		case 'pattern.declaration.variable':
+			return b.casePattern(pattern_declaration_variable$190(value));
 		case 'field':
 		case 'pattern.element.struct.field':
 			return b.casePattern(pattern_element_struct_field$194(value));
@@ -65563,9 +65563,9 @@ type pattern_expression_collection_list$202_elements$item$Item =
 	| BuildInput<PythonMap, 'literal.string.unicode'>
 	| TailInput<PythonMap, 'literal.string.unicode', 'unicode'>
 	| PythonMap['nodes']['literal.string.unicode']
-	| BuildInput<PythonMap, 'pattern.as'>
-	| TailInput<PythonMap, 'pattern.as', 'as'>
-	| PythonMap['nodes']['pattern.as']
+	| BuildInput<PythonMap, 'pattern.declaration.variable'>
+	| TailInput<PythonMap, 'pattern.declaration.variable', 'variable'>
+	| PythonMap['nodes']['pattern.declaration.variable']
 	| BuildInput<PythonMap, 'pattern.element.spread'>
 	| TailInput<PythonMap, 'pattern.element.spread', 'spread'>
 	| PythonMap['narrowings']['pattern.expression.collection.list']['elements']['pattern.element.spread']
@@ -65727,8 +65727,8 @@ const pattern_expression_collection_list$202_elements$item = (
 		case 'unicode':
 		case 'literal.string.unicode':
 			return unbuilt('pattern.expression.collection.list.elements', value);
-		case 'as':
-		case 'pattern.as':
+		case 'variable':
+		case 'pattern.declaration.variable':
 			return unbuilt('pattern.expression.collection.list.elements', value);
 		case 'spread':
 		case 'pattern.element.spread':
@@ -65884,9 +65884,9 @@ type pattern_expression_collection_list$285_elements$item$Item =
 	| BuildInput<PythonMap, 'literal.string.unicode'>
 	| TailInput<PythonMap, 'literal.string.unicode', 'unicode'>
 	| PythonMap['nodes']['literal.string.unicode']
-	| BuildInput<PythonMap, 'pattern.as'>
-	| TailInput<PythonMap, 'pattern.as', 'as'>
-	| PythonMap['nodes']['pattern.as']
+	| BuildInput<PythonMap, 'pattern.declaration.variable'>
+	| TailInput<PythonMap, 'pattern.declaration.variable', 'variable'>
+	| PythonMap['nodes']['pattern.declaration.variable']
 	| BuildInput<PythonMap, 'pattern.element.spread'>
 	| TailInput<PythonMap, 'pattern.element.spread', 'spread'>
 	| PythonMap['narrowings']['pattern.expression.collection.list']['elements']['pattern.element.spread']
@@ -66075,9 +66075,9 @@ const pattern_expression_collection_list$285_elements$item = (
 		case 'unicode':
 		case 'literal.string.unicode':
 			return b.casePattern(b.simplePattern(literal_string_unicode$252(value)));
-		case 'as':
-		case 'pattern.as':
-			return b.casePattern(pattern_as$190(value));
+		case 'variable':
+		case 'pattern.declaration.variable':
+			return b.casePattern(pattern_declaration_variable$190(value));
 		case 'spread':
 		case 'pattern.element.spread':
 			return pattern_element_spread$302(value);
@@ -66263,9 +66263,9 @@ type pattern_expression_collection_tuple$201_elements$item$Item =
 	| BuildInput<PythonMap, 'literal.string.unicode'>
 	| TailInput<PythonMap, 'literal.string.unicode', 'unicode'>
 	| PythonMap['nodes']['literal.string.unicode']
-	| BuildInput<PythonMap, 'pattern.as'>
-	| TailInput<PythonMap, 'pattern.as', 'as'>
-	| PythonMap['nodes']['pattern.as']
+	| BuildInput<PythonMap, 'pattern.declaration.variable'>
+	| TailInput<PythonMap, 'pattern.declaration.variable', 'variable'>
+	| PythonMap['nodes']['pattern.declaration.variable']
 	| BuildInput<PythonMap, 'pattern.element.spread'>
 	| TailInput<PythonMap, 'pattern.element.spread', 'spread'>
 	| PythonMap['narrowings']['pattern.expression.collection.tuple']['elements']['pattern.element.spread']
@@ -66430,8 +66430,8 @@ const pattern_expression_collection_tuple$201_elements$item = (
 		case 'unicode':
 		case 'literal.string.unicode':
 			return unbuilt('pattern.expression.collection.tuple.elements', value);
-		case 'as':
-		case 'pattern.as':
+		case 'variable':
+		case 'pattern.declaration.variable':
 			return unbuilt('pattern.expression.collection.tuple.elements', value);
 		case 'spread':
 		case 'pattern.element.spread':
@@ -66587,9 +66587,9 @@ type pattern_expression_collection_tuple$284_elements$item$Item =
 	| BuildInput<PythonMap, 'literal.string.unicode'>
 	| TailInput<PythonMap, 'literal.string.unicode', 'unicode'>
 	| PythonMap['nodes']['literal.string.unicode']
-	| BuildInput<PythonMap, 'pattern.as'>
-	| TailInput<PythonMap, 'pattern.as', 'as'>
-	| PythonMap['nodes']['pattern.as']
+	| BuildInput<PythonMap, 'pattern.declaration.variable'>
+	| TailInput<PythonMap, 'pattern.declaration.variable', 'variable'>
+	| PythonMap['nodes']['pattern.declaration.variable']
 	| BuildInput<PythonMap, 'pattern.element.spread'>
 	| TailInput<PythonMap, 'pattern.element.spread', 'spread'>
 	| PythonMap['narrowings']['pattern.expression.collection.tuple']['elements']['pattern.element.spread']
@@ -66778,9 +66778,9 @@ const pattern_expression_collection_tuple$284_elements$item = (
 		case 'unicode':
 		case 'literal.string.unicode':
 			return b.casePattern(b.simplePattern(literal_string_unicode$252(value)));
-		case 'as':
-		case 'pattern.as':
-			return b.casePattern(pattern_as$190(value));
+		case 'variable':
+		case 'pattern.declaration.variable':
+			return b.casePattern(pattern_declaration_variable$190(value));
 		case 'spread':
 		case 'pattern.element.spread':
 			return pattern_element_spread$302(value);
@@ -66935,9 +66935,9 @@ type pattern_expression_collection_tuple_bare$222_elements$Item =
 	| BuildInput<PythonMap, 'literal.string.unicode'>
 	| TailInput<PythonMap, 'literal.string.unicode', 'unicode'>
 	| PythonMap['nodes']['literal.string.unicode']
-	| BuildInput<PythonMap, 'pattern.as'>
-	| TailInput<PythonMap, 'pattern.as', 'as'>
-	| PythonMap['nodes']['pattern.as']
+	| BuildInput<PythonMap, 'pattern.declaration.variable'>
+	| TailInput<PythonMap, 'pattern.declaration.variable', 'variable'>
+	| PythonMap['nodes']['pattern.declaration.variable']
 	| BuildInput<PythonMap, 'pattern.element.spread'>
 	| TailInput<PythonMap, 'pattern.element.spread', 'spread'>
 	| PythonMap['narrowings']['pattern.expression.collection.tuple.bare']['elements']['pattern.element.spread']
@@ -67102,8 +67102,8 @@ const pattern_expression_collection_tuple_bare$222_elements = (
 		case 'unicode':
 		case 'literal.string.unicode':
 			return unbuilt('pattern.expression.collection.tuple.bare.elements', value);
-		case 'as':
-		case 'pattern.as':
+		case 'variable':
+		case 'pattern.declaration.variable':
 			return unbuilt('pattern.expression.collection.tuple.bare.elements', value);
 		case 'spread':
 		case 'pattern.element.spread':
@@ -67259,9 +67259,9 @@ type pattern_expression_collection_tuple_bare$281_elements$Item =
 	| BuildInput<PythonMap, 'literal.string.unicode'>
 	| TailInput<PythonMap, 'literal.string.unicode', 'unicode'>
 	| PythonMap['nodes']['literal.string.unicode']
-	| BuildInput<PythonMap, 'pattern.as'>
-	| TailInput<PythonMap, 'pattern.as', 'as'>
-	| PythonMap['nodes']['pattern.as']
+	| BuildInput<PythonMap, 'pattern.declaration.variable'>
+	| TailInput<PythonMap, 'pattern.declaration.variable', 'variable'>
+	| PythonMap['nodes']['pattern.declaration.variable']
 	| BuildInput<PythonMap, 'pattern.element.spread'>
 	| TailInput<PythonMap, 'pattern.element.spread', 'spread'>
 	| PythonMap['narrowings']['pattern.expression.collection.tuple.bare']['elements']['pattern.element.spread']
@@ -67450,9 +67450,9 @@ const pattern_expression_collection_tuple_bare$281_elements = (
 		case 'unicode':
 		case 'literal.string.unicode':
 			return b.casePattern(b.simplePattern(literal_string_unicode$252(value)));
-		case 'as':
-		case 'pattern.as':
-			return b.casePattern(pattern_as$190(value));
+		case 'variable':
+		case 'pattern.declaration.variable':
+			return b.casePattern(pattern_declaration_variable$190(value));
 		case 'spread':
 		case 'pattern.element.spread':
 			return pattern_element_spread$302(value);
@@ -90547,12 +90547,17 @@ const literal_string_unicode$252 = (
 	if (unroutedSlot !== undefined) return unrouted('literal.string.unicode', unroutedSlot);
 	return b.string({ contents: (input.elements ?? []).map(literal_string_unicode$252_elements), prefix: 'u' });
 };
-const pattern_as$190 = (input: PathInput<PythonMap, 'pattern.as', 'as'>): ReturnType<typeof b.caseAsPattern> => {
+const pattern_declaration_variable$190 = (
+	input: PathInput<PythonMap, 'pattern.declaration.variable', 'variable'>
+): ReturnType<typeof b.caseAsPattern> => {
 	const unroutedSlot = unroutedIn(input, ['name', 'pattern']);
-	if (unroutedSlot !== undefined) return unrouted('pattern.as', unroutedSlot);
+	if (unroutedSlot !== undefined) return unrouted('pattern.declaration.variable', unroutedSlot);
 	return b.caseAsPattern({
-		casePattern: pattern_as$190_pattern(input.pattern),
-		identifier: pattern_as$190_name(input.name)
+		casePattern:
+			input.pattern === undefined
+				? missing('pattern.declaration.variable.pattern')
+				: pattern_declaration_variable$190_pattern(input.pattern),
+		identifier: pattern_declaration_variable$190_name(input.name)
 	});
 };
 const pattern_element_pair$193 = (
@@ -91622,8 +91627,8 @@ const literal_string_text = (input: PathInput<PythonMap, 'literal.string.text'>)
 const literal_string_unicode = (input: PathInput<PythonMap, 'literal.string.unicode'>) => {
 	return literal_string_unicode$252(input);
 };
-const pattern_as = (input: PathInput<PythonMap, 'pattern.as'>) => {
-	return pattern_as$190(input);
+const pattern_declaration_variable = (input: PathInput<PythonMap, 'pattern.declaration.variable'>) => {
+	return pattern_declaration_variable$190(input);
 };
 const pattern_element_pair = (input: PathInput<PythonMap, 'pattern.element.pair'>) => {
 	return pattern_element_pair$193(input);
@@ -91848,7 +91853,7 @@ export const portableBuild = {
 		})
 	},
 	pattern: {
-		as: pattern_as,
+		declaration: { variable: pattern_declaration_variable },
 		element: {
 			pair: pattern_element_pair,
 			spread: { map: pattern_element_spread_map },

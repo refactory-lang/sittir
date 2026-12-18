@@ -3,7 +3,7 @@
 import sittir from './grammar.sittir.ts';
 import { alias, enrich, field, merge, lead, match, wire } from '../codegen/src/dsl/dsl-authoring.ts';
 
-export const hash = "65bc035c137b63c5163d7a789c9de6de0353398bae61cdd6c9e6df2a83d96448";
+export const hash = "65b4909fb63013b5c8cb04b5dd7681c60c283223090094c6b6d3d5d1ba78c987";
 
 export const renames = {
 	source_file: "file",
@@ -94,10 +94,7 @@ export const renames = {
 	field_pattern: "field_struct_pattern",
 	remaining_field_pattern: "base_struct_pattern",
 	slice_pattern: "list_pattern",
-	ref_pattern: "reference_pattern",
-	reference_pattern: "value_reference_pattern",
-	mut_pattern: "mutable_pattern",
-	captured_pattern: "as_pattern",
+	ref_pattern: "variable_pattern",
 	generic_pattern: "instantiation_pattern",
 	generic_type: "instantiation_expression_type",
 	generic_type_with_turbofish: "turbofish_instantiation_expression_type",
@@ -148,7 +145,9 @@ export default grammar(
 			match_arm_block_ending: { "3": field("body") },
 			match_arm_with_comma: { "3/0": field("body") },
 			match_expression: { "1": field("subject") },
+			mut_pattern: { "0": field("mutable") },
 			pointer_type_mut: { "1": field("writable") },
+			ref_pattern: { "0": field("by_reference"), "1/0/0": field("exclusive") },
 			reference_expression_bare: { "1": field("argument") },
 			reference_expression_mut: { "1": field("exclusive"), "2": field("argument") },
 			reference_expression_raw_const: { "1/0": field("raw"), "2": field("argument") },

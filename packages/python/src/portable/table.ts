@@ -15595,7 +15595,7 @@ export const build: PortableBuildTable = {
 				}
 			]
 		},
-		'pattern.as': {
+		'pattern.declaration.variable': {
 			root: true,
 			arms: [
 				{
