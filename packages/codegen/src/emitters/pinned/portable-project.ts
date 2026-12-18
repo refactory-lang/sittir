@@ -36,8 +36,62 @@ interface RouteMember {
 
 const isDecimalParts = (numeric: readonly string[] | PortableDecimalParts): numeric is PortableDecimalParts => !Array.isArray(numeric);
 
+const NO_NAMES: ReadonlySet<string> = new Set();
+
 export function emitPortableProjection(builders: B, input: ProjectionEmitInput, pin: string): EmitBuilt {
-	const t = pinnedGapsOf(builders, pin);
+	const references = new WeakMap<object, ReadonlySet<string>>();
+	const declares = new WeakMap<object, readonly string[]>();
+	const namesIn = (...parts: readonly unknown[]): Set<string> => {
+		const found = new Set<string>();
+		const visit = (part: unknown): void => {
+			if (typeof part !== 'object' || part === null) return;
+			const own = references.get(part);
+			if (own !== undefined) return void own.forEach((name) => found.add(name));
+			if (Array.isArray(part)) part.forEach(visit);
+			else if (Object.getPrototypeOf(part) === Object.prototype && !('$type' in part)) Object.values(part).forEach(visit);
+		};
+		parts.forEach(visit);
+		return found;
+	};
+	const tracked = (value: object, name: string): object =>
+		new Proxy(value, {
+			get: (target, key, receiver) => {
+				const held: unknown = Reflect.get(target, key, receiver);
+				const fixed = Object.getOwnPropertyDescriptor(target, key);
+				const namespace = typeof held === 'object' && held !== null && Object.getPrototypeOf(held) === Object.prototype && !('$type' in held);
+				if (typeof key !== 'string' || (typeof held !== 'function' && !namespace) || (fixed !== undefined && !fixed.configurable && !fixed.writable)) return held;
+				return tracked(held as object, name === '' ? key : `${name}.${key}`);
+			},
+			apply: (target, self, args) => {
+				const built: unknown = Reflect.apply(target as (...args: unknown[]) => unknown, self, args);
+				if (typeof built !== 'object' || built === null) return built;
+				const names = namesIn(args);
+				if (name === 'identifier' && typeof args[0] === 'string') names.add(args[0]);
+				references.set(built, names);
+				if (name === 'variableDeclaratorPlain') declares.set(built, [(args[0] as { readonly name: string }).name]);
+				if (name === 'lexicalDeclaration') declares.set(built, (args[0] as { readonly declarators: readonly object[] }).declarators.flatMap((declarator) => declares.get(declarator) ?? []));
+				return built;
+			}
+		});
+	const pruned = <S extends object>(statements: readonly S[], retain: ReadonlySet<string> = NO_NAMES): { readonly kept: S[]; readonly live: ReadonlySet<string> } => {
+		const declaring = new Map<string, S[]>();
+		for (const statement of statements) for (const name of declares.get(statement) ?? []) declaring.set(name, [...(declaring.get(name) ?? []), statement]);
+		const kept = new Set<S>();
+		const live = new Set<string>(retain);
+		const take = (statement: S): void => {
+			if (kept.has(statement)) return;
+			kept.add(statement);
+			for (const name of namesIn(statement)) {
+				if (live.has(name)) continue;
+				live.add(name);
+				(declaring.get(name) ?? []).forEach(take);
+			}
+		};
+		for (const name of retain) (declaring.get(name) ?? []).forEach(take);
+		for (const statement of statements) if ((declares.get(statement) ?? []).length === 0) take(statement);
+		return { kept: statements.filter((statement) => kept.has(statement)), live };
+	};
+	const t = tracked(pinnedGapsOf(builders, pin), '') as B;
 	const { id, dot, call, str, num, binary, paren: parenthesized, ternary: conditional, ret, block: plainBlock, when, constant, union } = codeKit(t);
 	const constantOf = (operand: unknown): boolean | undefined => (operand === t.true ? true : operand === t.false ? false : undefined);
 	const paren = (value: Expression) => (constantOf(value) === undefined ? parenthesized(value) : value);
@@ -47,7 +101,7 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 	};
 	const blocks = new WeakSet<object>();
 	const block = (...statements: Statement[]) => {
-		const built = plainBlock(...statements);
+		const built = plainBlock(...pruned(statements).kept);
 		blocks.add(built);
 		return built;
 	};
@@ -66,16 +120,22 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 		fold: () => orUndefined(functionOf([typed('kind', 'number')], orUndefined('number')))
 	};
 	const OPTIONAL_PARAMETERS = new Set(['fold', 'extra']);
-	const parameterOf = (name: string, last = false) => {
+	const parameterOf = (name: string, last = false, read = true) => {
 		const type = t.typeAnnotation(PARAMETER_TYPES[name]?.() ?? 'any');
-		return OPTIONAL_PARAMETERS.has(name) || (last && name === 'carried') ? t.optionalParameter({ name, type }) : t.requiredParameter({ name, type });
+		const shown = read ? name : `_${name}`;
+		return OPTIONAL_PARAMETERS.has(name) || (last && name === 'carried') ? t.optionalParameter({ name: shown, type }) : t.requiredParameter({ name: shown, type });
 	};
-	const lambda = (body: Expression | Built<B['statementBlock']>, first: string, ...rest: readonly string[]) =>
-		t.arrowFunction.callSignature({
-			parameters: t.formalParameters(t.formalParametersElements(parameterOf(first, rest.length === 0), ...rest.map((name, i) => parameterOf(name, i === rest.length - 1)))),
+	const lambda = (body: Expression | Built<B['statementBlock']>, first: string, ...rest: readonly string[]) => {
+		const names = [first, ...rest];
+		const read = namesIn(body);
+		const built = t.arrowFunction.callSignature({
+			parameters: t.formalParameters(t.formalParametersElements(parameterOf(first, rest.length === 0, read.has(first)), ...rest.map((name, i) => parameterOf(name, i === rest.length - 1, read.has(name))))),
 			...((typeof body === 'object' && blocks.has(body)) || rest.includes('fold') ? { returnType: t.typeAnnotation('any') } : {}),
 			body
 		});
+		references.set(built, new Set([...read].filter((name) => !names.includes(name))));
+		return built;
+	};
 	const not = (value: Operand): Operand => {
 		const known = constantOf(value);
 		return known === undefined ? t.unaryExpression({ operator: '!', argument: value }) : known ? t.false : t.true;
@@ -1280,11 +1340,15 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 		lambda(block(t.switchStatement({ value: paren(dot(id('node'), '$type')), body: t.switchBody(...cases, t.switchDefault({ statements: [ret(id('undefined'))] })) })), 'node')
 	);
 	const header = t.comment.line(` ${GENERATED_HEADER_TEXT}`);
-	const names = [...used].sort();
+	const { kept, live } = pruned(
+		[fixedTextFunction, ...kindSetFunctions, ...foldFunctions, readOnlyTokens, meaningFacets, ...setsStatements, ...routeStatements, ...readerFunctions, ...openerFunctions, ...seatStatements, ...pathFunctions, pathOf, ...placedFunctions, ...armFunctions, ...kindFunctions, ...containerFunctions, readNode, readId, readAny, project],
+		new Set(input.retain ?? [])
+	);
+	const names = [...used].filter((name) => live.has(name)).sort();
 	const importValues = t.importStatement.clauseFrom({
 		importClause: t.importClause(t.namedImports(...names.map((name) => t.importSpecifier.name({ name })) as [never, ...never[]])),
 		source: str(input.imports.values)
 	});
-	const importNatives = natives ? [t.importStatement.clauseFrom({ importClause: t.importClause(t.namedImports(t.importSpecifier.name({ name: 'nativeSlots' }))), source: str(input.imports.natives) })] : [];
-	return { root: t.program({ statements: [importValues.$trivia.leading(header), ...importNatives, fixedTextFunction, ...kindSetFunctions, ...foldFunctions, readOnlyTokens, meaningFacets, ...setsStatements, ...routeStatements, ...readerFunctions, ...openerFunctions, ...seatStatements, ...pathFunctions, pathOf, ...placedFunctions, ...armFunctions, ...kindFunctions, ...containerFunctions, readNode, readId, readAny, project] }), diagnostics };
+	const importNatives = natives && live.has('nativeSlots') ? [t.importStatement.clauseFrom({ importClause: t.importClause(t.namedImports(t.importSpecifier.name({ name: 'nativeSlots' }))), source: str(input.imports.natives) })] : [];
+	return { root: t.program({ statements: [importValues.$trivia.leading(header), ...importNatives, ...kept] }), diagnostics };
 }
