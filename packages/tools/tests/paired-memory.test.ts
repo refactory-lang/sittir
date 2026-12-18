@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ARENA_CLASSES, CHUNK_ALLOWANCE_BYTES, arenaClassValues, arenaReadings, arenaSection, type ArenaClass } from '../src/profile/paired-memory.ts';
+import { ARENA_CLASSES, CHUNK_ALLOWANCE_BYTES, REBUILT_CEILINGS, arenaClassValues, arenaReadings, arenaSection, rebuiltReadings, rebuiltSection, type ArenaClass } from '../src/profile/paired-memory.ts';
 
 const measured = (rows: Record<string, number[]>, version = 'feature') => ({
 	kind: 'held-read' as const,
@@ -31,5 +31,28 @@ describe('arena memory by class', () => {
 
 	it('sets no ceiling before the first measurement of the class counters', () => {
 		expect(ARENA_CLASSES.map((entry) => entry.ceiling)).toEqual([null, null, null, null, null]);
+	});
+});
+
+describe('the rebuilt rows\' absolute ceilings', () => {
+	const rebuilt = (kind: 'rebuilt-flat' | 'rebuilt-nested', values: number[], version = 'feature') => ({ kind, grammar: 'rust', version, rows: { [`${kind}.arenaChunkBytes`]: values } });
+
+	it('are the first measurement on master with the long-run rule, rounded up to a whole chunk allowance', () => {
+		expect(REBUILT_CEILINGS).toEqual({ 'rebuilt-flat': 1_048_576, 'rebuilt-nested': 1_572_864 });
+		for (const bytes of Object.values(REBUILT_CEILINGS)) expect(bytes % CHUNK_ALLOWANCE_BYTES).toBe(0);
+	});
+
+	it('hold a row to its ceiling, taking the largest figure a version\'s workers read', () => {
+		const [within] = rebuiltReadings([rebuilt('rebuilt-flat', [1_031_132, REBUILT_CEILINGS['rebuilt-flat']])]);
+		const [over] = rebuiltReadings([rebuilt('rebuilt-flat', [1_031_132, REBUILT_CEILINGS['rebuilt-flat'] + 1])]);
+		expect([within!.overCeiling, over!.overCeiling]).toEqual([false, true]);
+		expect(over!.bytes).toBe(REBUILT_CEILINGS['rebuilt-flat'] + 1);
+	});
+
+	it('read nothing from a kind that has no ceiling or no arena figure, and name a row over its ceiling in the summary', () => {
+		expect(rebuiltReadings([{ kind: 'held-read', grammar: 'rust', version: 'feature', rows: {} }])).toEqual([]);
+		expect(rebuiltReadings([rebuilt('rebuilt-nested', [])])).toEqual([]);
+		const text = rebuiltSection(rebuiltReadings([rebuilt('rebuilt-nested', [2_000_000])])).join('\n');
+		expect(text).toContain('| rust | rebuilt-nested | feature | 1.907 | 1.500 | over its ceiling |');
 	});
 });

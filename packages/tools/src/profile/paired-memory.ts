@@ -85,3 +85,50 @@ export function arenaSection(readings: readonly ArenaReading[]): string[] {
 		''
 	];
 }
+
+export const REBUILT_CEILINGS = { 'rebuilt-flat': 1_048_576, 'rebuilt-nested': 1_572_864 } as const;
+
+export interface RebuiltReading {
+	readonly kind: keyof typeof REBUILT_CEILINGS;
+	readonly grammar: string;
+	readonly version: string;
+	readonly bytes: number;
+	readonly ceiling: number;
+	readonly overCeiling: boolean;
+}
+
+export interface RebuiltMeasurement {
+	readonly kind: WorkerKind;
+	readonly grammar: string;
+	readonly version: string;
+	readonly rows: Readonly<Record<string, readonly number[]>>;
+}
+
+const hasCeiling = (kind: WorkerKind): kind is keyof typeof REBUILT_CEILINGS => Object.hasOwn(REBUILT_CEILINGS, kind);
+
+export function rebuiltReadings(measurements: readonly RebuiltMeasurement[]): RebuiltReading[] {
+	const largest = new Map<string, RebuiltReading>();
+	for (const { kind, grammar, version, rows } of measurements) {
+		const values = rows[`${kind}.arenaChunkBytes`];
+		if (!hasCeiling(kind) || values === undefined || values.length === 0) continue;
+		const bytes = Math.max(...values);
+		const key = `${kind} ${grammar} ${version}`;
+		if ((largest.get(key)?.bytes ?? -1) >= bytes) continue;
+		largest.set(key, { kind, grammar, version, bytes, ceiling: REBUILT_CEILINGS[kind], overCeiling: bytes > REBUILT_CEILINGS[kind] });
+	}
+	return [...largest.values()];
+}
+
+export function rebuiltSection(readings: readonly RebuiltReading[]): string[] {
+	if (!readings.length) return [];
+	return [
+		'## Arena chunk bytes of the rebuilt rows',
+		'',
+		'A rebuilt row has no corpus, so its ceiling is an absolute amount. A row over its ceiling fails the run. Each figure is the largest a version\'s workers read.',
+		'',
+		'| grammar | kind | version | MiB | ceiling MiB | verdict |',
+		'|---|---|---|---|---|---|',
+		...readings.map((r) => `| ${r.grammar} | ${r.kind} | ${r.version} | ${(r.bytes / 2 ** 20).toFixed(3)} | ${(r.ceiling / 2 ** 20).toFixed(3)} | ${r.overCeiling ? 'over its ceiling' : 'within'} |`),
+		''
+	];
+}
