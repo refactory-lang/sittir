@@ -28,7 +28,7 @@ import { judgeIdentity, type IdentityRun, type IdentityVerdict } from './paired-
 import { parsePerf, pinnedCpus, runCapped, thisHost, workerCommand, type Counters, type Host, type Launch } from './paired-launch.ts';
 import { hostAddonStamp, hostInstallSize } from '../native-pack.ts';
 import { arenaReadings, arenaSection, type ArenaMeasurement, type ArenaReading } from './paired-memory.ts';
-import { KINDS, grammarsOf, rowName, selectedKinds, type WorkerKind } from './paired-kinds.ts';
+import { KINDS, grammarsOf, minimumBatches, rowName, selectedKinds, type WorkerKind } from './paired-kinds.ts';
 import { TRAJECTORY_BATCHES, WARMUP_MS, type BatchReading, type WorkerRequest, type WorkerResult } from './paired-worker.ts';
 import { kindsOfRows } from './paired-workloads.ts';
 import { median } from './storage-common.ts';
@@ -428,7 +428,7 @@ export async function run(options: PairedOptions, seams: PairedSeams = {}): Prom
 			for (const { kind, grammar } of planned)
 				if (KINDS[kind].calibrated) {
 					const { measured } = await work(calibrated, calibrated.name, { kind, grammar, count: null, pair: -1, aa: false, versus: null }, 0);
-					counts.set(`${calibrated.name} ${kind} ${grammar}`, measured.count);
+					counts.set(`${calibrated.name} ${kind} ${grammar}`, Math.max(measured.count, minimumBatches(kind, grammar)));
 					for (const row of Object.keys(measured.rows)) reported.add(rowName(kind, row));
 				}
 		for (const { kind } of planned) if (!KINDS[kind].calibrated) for (const row of KINDS[kind].rows ?? []) reported.add(row);

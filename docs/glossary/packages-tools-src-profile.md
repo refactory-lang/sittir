@@ -474,6 +474,14 @@ Which of `list-rebuild.mjs`'s shapes a rebuilt kind rebuilds.
 
 What the run loop needs to know of a kind: the one grammar it measures if it measures only one, whether it times a calibrated window of batches or takes one measurement, whether it forces collection (and so stays out of a run unless asked for), the unit of its rows, for a held-tree kind its mode, for a rebuilt kind its shape, whether it runs only when named, whether its rows are steps named `<kind>:<step>`, the fixed rows it reports, and, for a kind measured by each version's own sampler, the label its rows carry.
 
+### `packages/tools/src/profile/paired-kinds.ts::MINIMUM_BATCHES`
+
+The fewest batches a calibrated worker of a kind runs on a grammar, whatever the calibration gave: typescript's built workers run 18. In arena storage a collector pass that finalizes dead arena handles lands in every sixth batch of those rows, so a window of five to seven batches puts its median on whether the pass fell inside; eighteen batches hold three passes, which keeps the pass in every sample.
+
+### `packages/tools/src/profile/paired-kinds.ts::minimumBatches`
+
+The count a calibrated worker of a kind on a grammar is held to at least: its `MINIMUM_BATCHES` entry, or 1.
+
 ### `packages/tools/src/profile/paired-kinds.ts::KINDS`
 
 Every worker kind's traits, in the order a run takes them.

@@ -856,3 +856,22 @@ describe('a finished run decided again', () => {
 		expect(again.markdown).toContain('| rust | corpus.parseMs | feature/master | slower | 9 | inconclusive | 3 |');
 	});
 });
+
+describe("a paired run's batch counts", () => {
+	const countsOf = (h: ReturnType<typeof harness>, grammar: string) => [...new Set(h.receipts().filter((r) => r.kind === 'built' && r.grammar === grammar && r.pair >= 0).map((r) => r.count))];
+	const builtOptions = (out: string) => options(out, { kinds: ['built' as const], grammars: ['typescript', 'regex'] });
+
+	it('run a typescript built worker at least 18 batches, and leave every other grammar at its calibrated count', async () => {
+		const h = harness({ time: () => 100, count: () => 5 });
+		expect(await run(builtOptions(h.out), h.seams)).toBe(0);
+		expect(countsOf(h, 'typescript')).toEqual([18]);
+		expect(countsOf(h, 'regex')).toEqual([5]);
+	});
+
+	it('keep a typescript built count the calibration gave above 18', async () => {
+		const h = harness({ time: () => 100, count: () => 30 });
+		expect(await run(builtOptions(h.out), h.seams)).toBe(0);
+		expect(countsOf(h, 'typescript')).toEqual([30]);
+	});
+});
+
