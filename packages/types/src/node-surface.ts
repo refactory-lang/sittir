@@ -176,20 +176,20 @@ type AfterOptions<A, Options extends boolean> = Options extends false
 			? A
 			: Rest
 		: A;
-type InConfigHead<A, Key extends PropertyKey> = [Key] extends [never]
-	? A
-	: A extends readonly [infer Only]
-		? Only extends readonly unknown[]
+type InConfigHead<A, Key extends PropertyKey> = A extends readonly [infer Only]
+	? Only extends { readonly $type: unknown } | string
+		? A
+		: Only extends readonly unknown[]
 			? Only
-			: Only extends { readonly $type: unknown } | string
+			: [Key] extends [never]
 				? A
 				: Only extends { readonly [P in Key]: infer Items }
 					? Items extends readonly unknown[]
 						? Items
 						: readonly [Items]
 					: A
-		: A;
-/** A fold builder's read of its list from the arguments it was given: past a leading options object when `Options`, out of a lone config holding them under `Key`, each item read as `FoldRead` reads a value. */
+	: A;
+/** A fold builder's read of its list from the arguments it was given: past a leading options object when `Options`, out of one array of them or a lone config holding them under `Key`, each item read as `FoldRead` reads a value. */
 export type FoldItems<A, Texts, Leaf, Options extends boolean = false, Key extends PropertyKey = never> = FoldRead<InConfigHead<AfterOptions<A, Options>, Key>, Texts, Leaf>;
 /** The one value a fold builder was given for its list, past a leading options object when `Options`; the arguments as given when there are more. */
 export type FoldGiven<A, Options extends boolean = false> = AfterOptions<A, Options> extends readonly [infer Only] ? Only : A;

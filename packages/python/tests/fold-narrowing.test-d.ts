@@ -44,3 +44,17 @@ export function aStrictlyBuiltTuplesElementsAreNotWrittenTo(name: T.Identifier.B
 	// @ts-expect-error the list is the node's own
 	buildBareTuplePattern(name).elements().push(name);
 }
+
+type Equals<A, B> = (<X>() => X extends A ? 1 : 2) extends <X>() => X extends B ? 1 : 2 ? true : false;
+function expectTrue<_T extends true>(): void {}
+
+export function aTupleBuiltFromOneArrayReadsAsItsItemsGivenApart(): void {
+	const a = py.build.identifier('a');
+	const b = py.build.identifier('b');
+	const apart = py.build.bareTuplePattern(a, b).elements();
+	expectTrue<Equals<ReturnType<ReturnType<typeof py.build.bareTuplePattern<[typeof a, typeof b]>>['elements']>, typeof apart>>();
+	const array = py.build.bareTuplePattern([a, b]).elements();
+	expectTrue<Equals<typeof array, typeof apart>>();
+	const optioned = py.build.bareTuplePattern({ delimiter: undefined }, [a, b]).elements();
+	expectTrue<Equals<typeof optioned, typeof apart>>();
+}

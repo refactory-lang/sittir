@@ -1036,7 +1036,7 @@ The items of a loose list builder's arguments when they come as one config holdi
 
 ### `packages/types/src/node-surface.ts::FoldItems`
 
-A loose fold list builder's read of its list: the items it was given, past a leading options object (`AfterOptions`) and out of a lone config head (`InConfigHead`) as the generated builder finds them at run time, each read as `FoldRead` reads a value. The loose builder of a list fold (python's `bare_tuple_pattern`) returns its elements through it, so a tuple rebuilt from a parsed case tuple's case patterns is still a case tuple where a `case_clause` takes one, and a tuple of plain patterns is refused there.
+A loose fold list builder's read of its list: the items it was given, past a leading options object (`AfterOptions`), then out of one array of them or a lone config holding them under the builder's key (`InConfigHead`) as the generated builder finds them at run time, each read as `FoldRead` reads a value. A node given alone is never read as its items. The loose builder of a list fold (python's `bare_tuple_pattern`) returns its elements through it, so a tuple rebuilt from a parsed case tuple's case patterns is still a case tuple where a `case_clause` takes one, and a tuple of plain patterns is refused there.
 
 ### `packages/types/src/node-surface.ts::FoldBuilt`
 
