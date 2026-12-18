@@ -44,6 +44,7 @@ const LIBRARIES = ['types', 'model', 'common'] as const;
 const MODEL_FORWARDS = forwardedSubpaths('@sittir/model', join(PACKAGES_DIR, 'common', 'src'));
 const WORKSPACE_ONLY_EXPORTS: Partial<Record<(typeof LIBRARIES)[number], readonly string[]>> = {
 	common: ['./testing'],
+	types: ['./portable-build'],
 	model: Object.keys(readManifest<{ exports: ExportMap }>(join(PACKAGES_DIR, 'model')).exports).filter((subpath) => !MODEL_FORWARDS.includes(subpath))
 };
 

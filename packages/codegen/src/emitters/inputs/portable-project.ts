@@ -1,5 +1,4 @@
-import type { PortableBuildArm, PortableFact, PortableSeat, PortableSlotRoute, QueryPlan, QuerySlotEntry, QuerySubject, StepAnchor } from '@sittir/types';
-import type { PortableStep } from '@sittir/types';
+import type { PortableBuildArm, PortableFact, PortableSeat, PortableSlotRoute, PortableStep, QueryPlan, QuerySlotEntry, QuerySubject } from '@sittir/types/portable-build';
 
 export interface ProjectionEntry {
 	readonly path: string;
@@ -52,17 +51,4 @@ export interface ProjectionEmitInput {
 	readonly folds: Readonly<Record<number, readonly number[]>>;
 	readonly contentTokens: Readonly<Record<number, { readonly facet: string; readonly reads: number }>>;
 	readonly entries: Readonly<Record<number, readonly ProjectionEntry[]>>;
-}
-
-declare module '@sittir/types' {
-	interface PortableSeat {
-		readonly part?: string;
-	}
-	interface PortableSlotStep {
-		readonly anchor?: StepAnchor;
-	}
-	interface PortableSlotRoute {
-		readonly anchored?: string;
-		readonly split?: string;
-	}
 }

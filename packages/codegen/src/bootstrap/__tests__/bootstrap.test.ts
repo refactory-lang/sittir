@@ -156,10 +156,26 @@ function pinnedPackages(dir: string = realpathSync(mkdtempSync(join(tmpdir(), 's
 describe('the pinned build\'s declarations', () => {
 	it('map every @sittir export to the declaration file its types condition names, when the pin built it', () => {
 		const dir = pinnedPackages();
-		expect(pinnedTypePaths(dir)).toEqual({
+		expect(pinnedTypePaths(dir, checkout())).toEqual({
 			'@sittir/typescript': [join(dir, 'packages/typescript/dist/index.d.ts')],
 			'@sittir/typescript/api': [join(dir, 'packages/typescript/dist/api.d.ts')],
 			'@sittir/types': [join(dir, 'packages/types/src/index.ts')]
+		});
+	});
+
+	it('map an admitted input\'s subpath to the checkout\'s file, whatever the pin holds', () => {
+		const dir = pinnedPackages();
+		const root = checkout();
+		mkdirSync(join(root, 'packages', 'types', 'src'), { recursive: true });
+		writeFileSync(join(root, 'packages', 'types', 'package.json'), JSON.stringify({ name: '@sittir/types', exports: { '.': { types: './src/index.ts' }, './portable-build': { types: './src/portable-build.ts' } } }));
+		writeFileSync(join(root, 'packages', 'types', 'src', 'index.ts'), '');
+		writeFileSync(join(root, 'packages', 'types', 'src', 'portable-build.ts'), '');
+		mkdirSync(join(dir, 'packages', 'types', 'src'), { recursive: true });
+		writeFileSync(join(dir, 'packages', 'types', 'package.json'), JSON.stringify({ name: '@sittir/types', exports: { '.': { types: './src/index.ts' }, './portable-build': { types: './src/portable-build.ts' } } }));
+		writeFileSync(join(dir, 'packages', 'types', 'src', 'portable-build.ts'), '');
+		expect(pinnedTypePaths(dir, root)).toMatchObject({
+			'@sittir/types': [join(dir, 'packages/types/src/index.ts')],
+			'@sittir/types/portable-build': [join(root, 'packages/types/src/portable-build.ts')]
 		});
 	});
 
@@ -172,7 +188,7 @@ describe('the pinned build\'s declarations', () => {
 		expect(bootstrap(root)).toBe(dir);
 		expect(JSON.parse(readFileSync(join(root, PINNED_TYPES_CONFIG), 'utf8'))).toEqual({
 			extends: join(root, 'packages', 'codegen', 'tsconfig.json'),
-			compilerOptions: { paths: pinnedTypePaths(dir) }
+			compilerOptions: { paths: pinnedTypePaths(dir, root) }
 		});
 	});
 });

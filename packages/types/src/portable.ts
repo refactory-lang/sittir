@@ -1,5 +1,5 @@
-import type { QueryFlags, QueryPlan, QuerySlots, QuerySubject, SlotSubject } from './query.ts';
-import type { StepAnchor } from './portable-build.ts';
+import type { QueryFlags, QueryPlan, QuerySlots, QuerySubject } from './query.ts';
+import type { PortableFact, PortableStep } from './portable-build.ts';
 
 export type * from './portable-build.ts';
 
@@ -8,11 +8,6 @@ export type PortableKind<Path extends string = string> = { readonly $path: Path 
 
 /** A portable namespace: a prefix of vocabulary paths that is no path itself, the same object for every language; it names the kinds beneath it, with no `$path` of its own. */
 export type PortableNamespace<Path extends string = string> = { readonly $namespace: Path };
-
-/** One step of a condition: a slot by its numbers, narrowed to its first or last node when `anchor` is set, or reaching its node only when it holds exactly one (`only`). */
-export interface PortableStep extends SlotSubject {
-	readonly anchor?: StepAnchor;
-}
 
 /** One condition of a read entry's test: `plan` holds over the nodes the `via` steps reach, together, from the tested node (`up` 0) or its `up`-th enclosing context node. */
 export interface PortableCondition {
@@ -57,19 +52,6 @@ export interface PortableTable {
  * sets `flag`; the read leaves its item out of the container's `slot` and records where it sat under `name` in `$at`, with the text of
  * the item's `spelled` slot as its spelling.
  */
-export interface PortableFact {
-	readonly name: string;
-	readonly path?: string;
-	readonly flag?: string;
-	readonly container: number;
-	readonly slot: string;
-	readonly items: SlotSubject;
-	readonly test: QueryPlan<QuerySubject>;
-	readonly own?: QueryPlan<QuerySubject>;
-	readonly spelled?: SlotSubject;
-	readonly same?: { readonly item: readonly PortableStep[]; readonly node: readonly PortableStep[] };
-}
-
 /** What a bound grammar's engine reads portable classifications from: its {@link PortableTable}, the slots its conditions name, and each kind's flag plans. */
 export interface PortableRows {
 	readonly table: PortableTable;

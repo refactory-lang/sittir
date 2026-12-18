@@ -9,7 +9,7 @@ import type {
 	PortablePickTest,
 	PortableSeat,
 	PortableSpelledFact
-} from '../../../../types/src/portable-build.ts';
+} from '@sittir/types/portable-build';
 import { PinnedGap, Unfit, codeKit, pinnedGapsOf, regexOf, type B, type Built, type Expression, type Primary, type Argument, type Operand, type Statement, type Consequence, type TypeNode } from './code.ts';
 import { flagFormOf } from '@sittir/model/portable-forms';
 import { buildsOnlyItem, flagContainersOf, readsWhole, setsOn } from '@sittir/model/portable-seats';
