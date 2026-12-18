@@ -29,6 +29,10 @@ See [AGENTS.md § Wave-style decomposition before commits](../../AGENTS.md).
 
 One wasm binding per web-tree-sitter instance, shared by every loader. `Parser.init()` is not safe to call concurrently: its binding check runs before its await, so two first calls in flight build two bindings, and the second replaces the module-global one that `Language.load` and `setLanguage` use. A Language loaded between the two then reads as ABI version 0. The init promise is therefore stored once, synchronously, on the `Parser` class under `Symbol.for('sittir.web-tree-sitter.init')`, and every caller awaits that one promise. Keying on the class rather than this module's scope keeps the rule when two copies of this module share one web-tree-sitter instance (tools reaches it through the dynamic codegen surface, `generated-metadata` imports it statically), and the slot dies with the instance.
 
+### `packages/codegen/src/engine-loader.ts::errorNodesOf`
+
+The ERROR and MISSING nodes of a parse, found by descending only into nodes that hold an error (`hasError`). It is the one derivation of upstream's errors for a rejected-syntax witness: the judge asks whether there are any (`compiler/diagnostics/rule-causes.ts::upstreamRejects`), and the witness test asks whether one overlaps a node of the claimed kind in the grammar's own parse.
+
 ### `packages/codegen/src/polymorph-variant.ts::assertNever`
 
 ```text
@@ -780,6 +784,10 @@ The files, relative to a grammar package, that may hold the package's patched co
 ### `packages/codegen/src/grammars.ts::PORTABLE_FITS_TEST`
 
 The generated type test asserting that a grammar's portable map fits the vocabulary (`V.Assert<V.Fits<Map>>`), relative to the grammar package. It is one of the portable type tests (`PORTABLE_TYPE_TESTS`), so the package type-check leaves it out: a grammar whose map still has misfits type-checks, and the misfit ratchet counts them instead (`portableMisfits`). The conformance mirror checks it with the other portable type tests.
+
+### `packages/codegen/src/grammars.ts::upstreamWasmOf`
+
+Where a grammar package keeps its upstream parser: `.sittir/upstream.wasm`, the unmodified upstream grammar built with the same CLI as the package's own parser. `transpile/compile-parser.ts::ensureUpstreamWasm` writes it there; a reader goes through `compiler/generated-metadata.ts::upstreamLanguageOf`, which loads it only when its bytes are the ones its record names.
 
 ### `packages/codegen/src/corpus.ts::CORPUS_ROOT`
 

@@ -14,4 +14,9 @@ describe('rule-cause diagnostics on the gen path (with generated id tables)', ()
 			expect(blockedRecords(ruleCauses, compilation.raw.expectDiagnostics)).toEqual([]);
 		}, 120_000);
 	}
+
+	it("typescript: every rejected-syntax witness holds by upstream's parser, with no expectDiagnostics entry for one", async () => {
+		const compilation = await compileGrammar({ package: grammarPackage('typescript') });
+		expect(compilation.grammarDiagnostics.filter((d) => d.code.startsWith('rule-cause-')).map((d) => `${d.code}:${d.ownerKind}`)).toEqual([]);
+	}, 120_000);
 });

@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { languageAt, loadLanguageForGrammar, treeParser, upstreamWasmPath, type ParserLanguage } from '../validate/common.ts';
+import { loadLanguageForGrammar, treeParser, upstreamLanguageOf, type ParserLanguage } from '../validate/common.ts';
 
 function read(language: ParserLanguage, text: string): { hasError: boolean; tree: string } {
 	using parser = treeParser(language);
@@ -8,9 +8,7 @@ function read(language: ParserLanguage, text: string): { hasError: boolean; tree
 	return { hasError: tree.root.hasError, tree: tree.root.toString() };
 }
 
-const upstreamPath = upstreamWasmPath('typescript');
-if (upstreamPath === undefined) throw new Error('no upstream parser for typescript');
-const upstream = await languageAt(upstreamPath);
+const upstream = await upstreamLanguageOf('typescript');
 const ours = await loadLanguageForGrammar('typescript');
 
 describe('a line break after `let` starts its binding, not an automatic semicolon', () => {
