@@ -1,7 +1,8 @@
-import { mkdirSync, mkdtempSync, realpathSync, symlinkSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, readdirSync, realpathSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { REPO_ROOT } from '../../grammars.ts';
 import { explainFiles, pinnedTypeEscapes } from '../pinned-types.ts';
 
 function project(admitted = 'export type Table = { readonly paths: number };\n', pinnedSource = 'export declare const pinned: number;\n'): { readonly checkout: string; readonly sibling: string; readonly pinned: string } {
@@ -135,5 +136,17 @@ describe('the pinned build\'s type boundary', () => {
 		const escapes = pinnedTypeEscapes(explainFiles(join(checkout, 'tsconfig.json'), cwd), { cwd, checkout, pinned });
 		const input = escapes.find(({ file }) => file === join(checkout, 'packages', 'types', 'src', 'portable-build.ts'));
 		expect(input?.reason).toMatch(/imports nothing/);
+	});
+
+	it('types no emitter input from the pinned build: a name the admitted declarations hold is imported by their subpath', () => {
+		const declared = new Set([...readFileSync(join(REPO_ROOT, 'packages', 'types', 'src', 'portable-build.ts'), 'utf8').matchAll(/^export (?:interface|type) (\w+)/gm)].map((match) => match[1]!));
+		const emitters = join(REPO_ROOT, 'packages', 'codegen', 'src', 'emitters');
+		const files = ['inputs', 'pinned'].flatMap((dir) => readdirSync(join(emitters, dir)).filter((name) => name.endsWith('.ts')).map((name) => join(emitters, dir, name)));
+		const fromPin = files.flatMap((file) =>
+			[...readFileSync(file, 'utf8').matchAll(/import (?:type )?\{([^}]*)\} from '@sittir\/types';/g)].flatMap((match) =>
+				match[1]!.split(',').map((name) => name.trim().split(/\s+as\s+/)[0]!).filter((name) => declared.has(name)).map((name) => `${file}: ${name}`)
+			)
+		);
+		expect(fromPin).toEqual([]);
 	});
 });
