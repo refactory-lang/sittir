@@ -11287,6 +11287,1946 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly typeParameters: V.Read<TypeScriptMap, 'declaration.type_parameter'>;
 			readonly $forms: V.Form<'name'>;
 		};
+		readonly 'declaration.member.method.signature.static': {
+			readonly attributes: never;
+			readonly name:
+				| V.Read<TypeScriptMap, 'expression.assignment'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.and'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.bitwise_and'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.bitwise_or'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.bitwise_xor'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.coalesce'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.divide'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.exponent'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.modulo'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.multiply'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.or'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.shift_left'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.shift_right'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.shift_right_unsigned'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.subtract'>
+				| V.Read<TypeScriptMap, 'expression.await'>
+				| V.Read<TypeScriptMap, 'expression.binary.arithmetic.add'>
+				| V.Read<TypeScriptMap, 'expression.binary.arithmetic.divide'>
+				| V.Read<TypeScriptMap, 'expression.binary.arithmetic.exponent'>
+				| V.Read<TypeScriptMap, 'expression.binary.arithmetic.modulo'>
+				| V.Read<TypeScriptMap, 'expression.binary.arithmetic.multiply'>
+				| V.Read<TypeScriptMap, 'expression.binary.arithmetic.subtract'>
+				| V.Read<TypeScriptMap, 'expression.binary.bitwise.and'>
+				| V.Read<TypeScriptMap, 'expression.binary.bitwise.or'>
+				| V.Read<TypeScriptMap, 'expression.binary.bitwise.xor'>
+				| V.Read<TypeScriptMap, 'expression.binary.coalesce'>
+				| V.Read<TypeScriptMap, 'expression.binary.comparison.equal'>
+				| V.Read<TypeScriptMap, 'expression.binary.comparison.greater'>
+				| V.Read<TypeScriptMap, 'expression.binary.comparison.greater_equal'>
+				| V.Read<TypeScriptMap, 'expression.binary.comparison.less'>
+				| V.Read<TypeScriptMap, 'expression.binary.comparison.less_equal'>
+				| V.Read<TypeScriptMap, 'expression.binary.comparison.loose_equal'>
+				| V.Read<TypeScriptMap, 'expression.binary.comparison.loose_not_equal'>
+				| V.Read<TypeScriptMap, 'expression.binary.comparison.not_equal'>
+				| V.Read<TypeScriptMap, 'expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'expression.binary.logical.or'>
+				| V.Read<TypeScriptMap, 'expression.binary.membership.in'>
+				| V.Read<TypeScriptMap, 'expression.binary.membership.instanceof'>
+				| V.Read<TypeScriptMap, 'expression.binary.shift.left'>
+				| V.Read<TypeScriptMap, 'expression.binary.shift.right'>
+				| V.Read<TypeScriptMap, 'expression.binary.shift.right_unsigned'>
+				| V.Read<TypeScriptMap, 'expression.call'>
+				| V.Read<TypeScriptMap, 'expression.call.construct'>
+				| V.Read<TypeScriptMap, 'expression.call.construct.bare'>
+				| V.Read<TypeScriptMap, 'expression.call.member'>
+				| V.Read<TypeScriptMap, 'expression.call.template'>
+				| V.Read<TypeScriptMap, 'expression.cast.assertion'>
+				| V.Read<TypeScriptMap, 'expression.cast.assertion.angle_bracket'>
+				| V.Read<TypeScriptMap, 'expression.cast.non_null'>
+				| V.Read<TypeScriptMap, 'expression.cast.satisfies'>
+				| V.Read<TypeScriptMap, 'expression.class'>
+				| V.Read<TypeScriptMap, 'expression.collection.list'>
+				| V.Read<TypeScriptMap, 'expression.collection.object'>
+				| V.Read<TypeScriptMap, 'expression.conditional'>
+				| V.Read<TypeScriptMap, 'expression.function'>
+				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.lambda'>
+				| V.Read<TypeScriptMap, 'expression.member'>
+				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Read<TypeScriptMap, 'expression.parenthesized'>
+				| V.Read<TypeScriptMap, 'expression.subscript'>
+				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
+				| V.Read<TypeScriptMap, 'expression.unary.delete'>
+				| V.Read<TypeScriptMap, 'expression.unary.negation'>
+				| V.Read<TypeScriptMap, 'expression.unary.not'>
+				| V.Read<TypeScriptMap, 'expression.unary.plus'>
+				| V.Read<TypeScriptMap, 'expression.unary.typeof'>
+				| V.Read<TypeScriptMap, 'expression.unary.void'>
+				| V.Read<TypeScriptMap, 'expression.update.decrement'>
+				| V.Read<TypeScriptMap, 'expression.update.increment'>
+				| V.Read<TypeScriptMap, 'expression.yield'>
+				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
+				| V.Read<TypeScriptMap, 'identifier'>
+				| V.Text<TypeScriptMap, 'identifier'>
+				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.regex'>
+				| V.Read<TypeScriptMap, 'literal.string'>
+				| V.Read<TypeScriptMap, 'literal.string.interpolated'>
+				| 'import.meta'
+				| 'new.target'
+				| 'super'
+				| 'this'
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed;
+			readonly parameters:
+				| V.Read<TypeScriptMap, 'declaration.parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.public'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
+			readonly receiver: V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
+			readonly returnType:
+				| V.Read<TypeScriptMap, 'identifier'>
+				| V.Text<TypeScriptMap, 'identifier'>
+				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'type.array'>
+				| V.Read<TypeScriptMap, 'type.conditional'>
+				| V.Read<TypeScriptMap, 'type.function'>
+				| V.Read<TypeScriptMap, 'type.function.constructor'>
+				| V.Read<TypeScriptMap, 'type.generic'>
+				| V.Read<TypeScriptMap, 'type.import'>
+				| V.Read<TypeScriptMap, 'type.indexed_access'>
+				| V.Read<TypeScriptMap, 'type.infer'>
+				| V.Read<TypeScriptMap, 'type.intersection'>
+				| V.Read<TypeScriptMap, 'type.literal'>
+				| V.Read<TypeScriptMap, 'type.mapped'>
+				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
+				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
+				| V.Read<TypeScriptMap, 'type.mapped.mutable.required'>
+				| V.Read<TypeScriptMap, 'type.mapped.optional'>
+				| V.Read<TypeScriptMap, 'type.mapped.readonly'>
+				| V.Read<TypeScriptMap, 'type.mapped.readonly.optional'>
+				| V.Read<TypeScriptMap, 'type.mapped.readonly.required'>
+				| V.Read<TypeScriptMap, 'type.mapped.required'>
+				| V.Read<TypeScriptMap, 'type.object'>
+				| V.Read<TypeScriptMap, 'type.operator.keyof'>
+				| V.Read<TypeScriptMap, 'type.operator.readonly'>
+				| V.Text<TypeScriptMap, 'type.operator.unique'>
+				| V.Read<TypeScriptMap, 'type.parenthesized'>
+				| V.Read<TypeScriptMap, 'type.predicate'>
+				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
+				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.never'>
+				| V.Text<TypeScriptMap, 'type.primitive.object'>
+				| V.Text<TypeScriptMap, 'type.primitive.string'>
+				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
+				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
+				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
+				| V.Text<TypeScriptMap, 'type.primitive.void'>
+				| V.Read<TypeScriptMap, 'type.query'>
+				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Read<TypeScriptMap, 'type.template'>
+				| V.Read<TypeScriptMap, 'type.tuple'>
+				| V.Read<TypeScriptMap, 'type.union'>
+				| 'any'
+				| 'boolean'
+				| 'const'
+				| 'never'
+				| 'number'
+				| 'object'
+				| 'string'
+				| 'symbol'
+				| 'this'
+				| 'unique symbol'
+				| 'unknown'
+				| 'void'
+				| T.MappedType.Parsed;
+			readonly statements: never;
+			readonly typeParameters: V.Read<TypeScriptMap, 'declaration.type_parameter'>;
+			readonly $forms: V.Form<'name'>;
+		};
+		readonly 'declaration.member.method.signature.static.private': {
+			readonly attributes: never;
+			readonly name:
+				| V.Read<TypeScriptMap, 'expression.assignment'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.and'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.bitwise_and'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.bitwise_or'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.bitwise_xor'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.coalesce'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.divide'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.exponent'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.modulo'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.multiply'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.or'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.shift_left'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.shift_right'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.shift_right_unsigned'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.subtract'>
+				| V.Read<TypeScriptMap, 'expression.await'>
+				| V.Read<TypeScriptMap, 'expression.binary.arithmetic.add'>
+				| V.Read<TypeScriptMap, 'expression.binary.arithmetic.divide'>
+				| V.Read<TypeScriptMap, 'expression.binary.arithmetic.exponent'>
+				| V.Read<TypeScriptMap, 'expression.binary.arithmetic.modulo'>
+				| V.Read<TypeScriptMap, 'expression.binary.arithmetic.multiply'>
+				| V.Read<TypeScriptMap, 'expression.binary.arithmetic.subtract'>
+				| V.Read<TypeScriptMap, 'expression.binary.bitwise.and'>
+				| V.Read<TypeScriptMap, 'expression.binary.bitwise.or'>
+				| V.Read<TypeScriptMap, 'expression.binary.bitwise.xor'>
+				| V.Read<TypeScriptMap, 'expression.binary.coalesce'>
+				| V.Read<TypeScriptMap, 'expression.binary.comparison.equal'>
+				| V.Read<TypeScriptMap, 'expression.binary.comparison.greater'>
+				| V.Read<TypeScriptMap, 'expression.binary.comparison.greater_equal'>
+				| V.Read<TypeScriptMap, 'expression.binary.comparison.less'>
+				| V.Read<TypeScriptMap, 'expression.binary.comparison.less_equal'>
+				| V.Read<TypeScriptMap, 'expression.binary.comparison.loose_equal'>
+				| V.Read<TypeScriptMap, 'expression.binary.comparison.loose_not_equal'>
+				| V.Read<TypeScriptMap, 'expression.binary.comparison.not_equal'>
+				| V.Read<TypeScriptMap, 'expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'expression.binary.logical.or'>
+				| V.Read<TypeScriptMap, 'expression.binary.membership.in'>
+				| V.Read<TypeScriptMap, 'expression.binary.membership.instanceof'>
+				| V.Read<TypeScriptMap, 'expression.binary.shift.left'>
+				| V.Read<TypeScriptMap, 'expression.binary.shift.right'>
+				| V.Read<TypeScriptMap, 'expression.binary.shift.right_unsigned'>
+				| V.Read<TypeScriptMap, 'expression.call'>
+				| V.Read<TypeScriptMap, 'expression.call.construct'>
+				| V.Read<TypeScriptMap, 'expression.call.construct.bare'>
+				| V.Read<TypeScriptMap, 'expression.call.member'>
+				| V.Read<TypeScriptMap, 'expression.call.template'>
+				| V.Read<TypeScriptMap, 'expression.cast.assertion'>
+				| V.Read<TypeScriptMap, 'expression.cast.assertion.angle_bracket'>
+				| V.Read<TypeScriptMap, 'expression.cast.non_null'>
+				| V.Read<TypeScriptMap, 'expression.cast.satisfies'>
+				| V.Read<TypeScriptMap, 'expression.class'>
+				| V.Read<TypeScriptMap, 'expression.collection.list'>
+				| V.Read<TypeScriptMap, 'expression.collection.object'>
+				| V.Read<TypeScriptMap, 'expression.conditional'>
+				| V.Read<TypeScriptMap, 'expression.function'>
+				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.lambda'>
+				| V.Read<TypeScriptMap, 'expression.member'>
+				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Read<TypeScriptMap, 'expression.parenthesized'>
+				| V.Read<TypeScriptMap, 'expression.subscript'>
+				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
+				| V.Read<TypeScriptMap, 'expression.unary.delete'>
+				| V.Read<TypeScriptMap, 'expression.unary.negation'>
+				| V.Read<TypeScriptMap, 'expression.unary.not'>
+				| V.Read<TypeScriptMap, 'expression.unary.plus'>
+				| V.Read<TypeScriptMap, 'expression.unary.typeof'>
+				| V.Read<TypeScriptMap, 'expression.unary.void'>
+				| V.Read<TypeScriptMap, 'expression.update.decrement'>
+				| V.Read<TypeScriptMap, 'expression.update.increment'>
+				| V.Read<TypeScriptMap, 'expression.yield'>
+				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
+				| V.Read<TypeScriptMap, 'identifier'>
+				| V.Text<TypeScriptMap, 'identifier'>
+				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.regex'>
+				| V.Read<TypeScriptMap, 'literal.string'>
+				| V.Read<TypeScriptMap, 'literal.string.interpolated'>
+				| 'import.meta'
+				| 'new.target'
+				| 'super'
+				| 'this'
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed;
+			readonly parameters:
+				| V.Read<TypeScriptMap, 'declaration.parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.public'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
+			readonly receiver: V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
+			readonly returnType:
+				| V.Read<TypeScriptMap, 'identifier'>
+				| V.Text<TypeScriptMap, 'identifier'>
+				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'type.array'>
+				| V.Read<TypeScriptMap, 'type.conditional'>
+				| V.Read<TypeScriptMap, 'type.function'>
+				| V.Read<TypeScriptMap, 'type.function.constructor'>
+				| V.Read<TypeScriptMap, 'type.generic'>
+				| V.Read<TypeScriptMap, 'type.import'>
+				| V.Read<TypeScriptMap, 'type.indexed_access'>
+				| V.Read<TypeScriptMap, 'type.infer'>
+				| V.Read<TypeScriptMap, 'type.intersection'>
+				| V.Read<TypeScriptMap, 'type.literal'>
+				| V.Read<TypeScriptMap, 'type.mapped'>
+				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
+				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
+				| V.Read<TypeScriptMap, 'type.mapped.mutable.required'>
+				| V.Read<TypeScriptMap, 'type.mapped.optional'>
+				| V.Read<TypeScriptMap, 'type.mapped.readonly'>
+				| V.Read<TypeScriptMap, 'type.mapped.readonly.optional'>
+				| V.Read<TypeScriptMap, 'type.mapped.readonly.required'>
+				| V.Read<TypeScriptMap, 'type.mapped.required'>
+				| V.Read<TypeScriptMap, 'type.object'>
+				| V.Read<TypeScriptMap, 'type.operator.keyof'>
+				| V.Read<TypeScriptMap, 'type.operator.readonly'>
+				| V.Text<TypeScriptMap, 'type.operator.unique'>
+				| V.Read<TypeScriptMap, 'type.parenthesized'>
+				| V.Read<TypeScriptMap, 'type.predicate'>
+				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
+				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.never'>
+				| V.Text<TypeScriptMap, 'type.primitive.object'>
+				| V.Text<TypeScriptMap, 'type.primitive.string'>
+				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
+				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
+				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
+				| V.Text<TypeScriptMap, 'type.primitive.void'>
+				| V.Read<TypeScriptMap, 'type.query'>
+				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Read<TypeScriptMap, 'type.template'>
+				| V.Read<TypeScriptMap, 'type.tuple'>
+				| V.Read<TypeScriptMap, 'type.union'>
+				| 'any'
+				| 'boolean'
+				| 'const'
+				| 'never'
+				| 'number'
+				| 'object'
+				| 'string'
+				| 'symbol'
+				| 'this'
+				| 'unique symbol'
+				| 'unknown'
+				| 'void'
+				| T.MappedType.Parsed;
+			readonly statements: never;
+			readonly typeParameters: V.Read<TypeScriptMap, 'declaration.type_parameter'>;
+			readonly $forms: V.Form<'name'>;
+		};
+		readonly 'declaration.member.method.signature.static.protected': {
+			readonly attributes: never;
+			readonly name:
+				| V.Read<TypeScriptMap, 'expression.assignment'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.and'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.bitwise_and'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.bitwise_or'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.bitwise_xor'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.coalesce'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.divide'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.exponent'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.modulo'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.multiply'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.or'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.shift_left'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.shift_right'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.shift_right_unsigned'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.subtract'>
+				| V.Read<TypeScriptMap, 'expression.await'>
+				| V.Read<TypeScriptMap, 'expression.binary.arithmetic.add'>
+				| V.Read<TypeScriptMap, 'expression.binary.arithmetic.divide'>
+				| V.Read<TypeScriptMap, 'expression.binary.arithmetic.exponent'>
+				| V.Read<TypeScriptMap, 'expression.binary.arithmetic.modulo'>
+				| V.Read<TypeScriptMap, 'expression.binary.arithmetic.multiply'>
+				| V.Read<TypeScriptMap, 'expression.binary.arithmetic.subtract'>
+				| V.Read<TypeScriptMap, 'expression.binary.bitwise.and'>
+				| V.Read<TypeScriptMap, 'expression.binary.bitwise.or'>
+				| V.Read<TypeScriptMap, 'expression.binary.bitwise.xor'>
+				| V.Read<TypeScriptMap, 'expression.binary.coalesce'>
+				| V.Read<TypeScriptMap, 'expression.binary.comparison.equal'>
+				| V.Read<TypeScriptMap, 'expression.binary.comparison.greater'>
+				| V.Read<TypeScriptMap, 'expression.binary.comparison.greater_equal'>
+				| V.Read<TypeScriptMap, 'expression.binary.comparison.less'>
+				| V.Read<TypeScriptMap, 'expression.binary.comparison.less_equal'>
+				| V.Read<TypeScriptMap, 'expression.binary.comparison.loose_equal'>
+				| V.Read<TypeScriptMap, 'expression.binary.comparison.loose_not_equal'>
+				| V.Read<TypeScriptMap, 'expression.binary.comparison.not_equal'>
+				| V.Read<TypeScriptMap, 'expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'expression.binary.logical.or'>
+				| V.Read<TypeScriptMap, 'expression.binary.membership.in'>
+				| V.Read<TypeScriptMap, 'expression.binary.membership.instanceof'>
+				| V.Read<TypeScriptMap, 'expression.binary.shift.left'>
+				| V.Read<TypeScriptMap, 'expression.binary.shift.right'>
+				| V.Read<TypeScriptMap, 'expression.binary.shift.right_unsigned'>
+				| V.Read<TypeScriptMap, 'expression.call'>
+				| V.Read<TypeScriptMap, 'expression.call.construct'>
+				| V.Read<TypeScriptMap, 'expression.call.construct.bare'>
+				| V.Read<TypeScriptMap, 'expression.call.member'>
+				| V.Read<TypeScriptMap, 'expression.call.template'>
+				| V.Read<TypeScriptMap, 'expression.cast.assertion'>
+				| V.Read<TypeScriptMap, 'expression.cast.assertion.angle_bracket'>
+				| V.Read<TypeScriptMap, 'expression.cast.non_null'>
+				| V.Read<TypeScriptMap, 'expression.cast.satisfies'>
+				| V.Read<TypeScriptMap, 'expression.class'>
+				| V.Read<TypeScriptMap, 'expression.collection.list'>
+				| V.Read<TypeScriptMap, 'expression.collection.object'>
+				| V.Read<TypeScriptMap, 'expression.conditional'>
+				| V.Read<TypeScriptMap, 'expression.function'>
+				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.lambda'>
+				| V.Read<TypeScriptMap, 'expression.member'>
+				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Read<TypeScriptMap, 'expression.parenthesized'>
+				| V.Read<TypeScriptMap, 'expression.subscript'>
+				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
+				| V.Read<TypeScriptMap, 'expression.unary.delete'>
+				| V.Read<TypeScriptMap, 'expression.unary.negation'>
+				| V.Read<TypeScriptMap, 'expression.unary.not'>
+				| V.Read<TypeScriptMap, 'expression.unary.plus'>
+				| V.Read<TypeScriptMap, 'expression.unary.typeof'>
+				| V.Read<TypeScriptMap, 'expression.unary.void'>
+				| V.Read<TypeScriptMap, 'expression.update.decrement'>
+				| V.Read<TypeScriptMap, 'expression.update.increment'>
+				| V.Read<TypeScriptMap, 'expression.yield'>
+				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
+				| V.Read<TypeScriptMap, 'identifier'>
+				| V.Text<TypeScriptMap, 'identifier'>
+				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.regex'>
+				| V.Read<TypeScriptMap, 'literal.string'>
+				| V.Read<TypeScriptMap, 'literal.string.interpolated'>
+				| 'import.meta'
+				| 'new.target'
+				| 'super'
+				| 'this'
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed;
+			readonly parameters:
+				| V.Read<TypeScriptMap, 'declaration.parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.public'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
+			readonly receiver: V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
+			readonly returnType:
+				| V.Read<TypeScriptMap, 'identifier'>
+				| V.Text<TypeScriptMap, 'identifier'>
+				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'type.array'>
+				| V.Read<TypeScriptMap, 'type.conditional'>
+				| V.Read<TypeScriptMap, 'type.function'>
+				| V.Read<TypeScriptMap, 'type.function.constructor'>
+				| V.Read<TypeScriptMap, 'type.generic'>
+				| V.Read<TypeScriptMap, 'type.import'>
+				| V.Read<TypeScriptMap, 'type.indexed_access'>
+				| V.Read<TypeScriptMap, 'type.infer'>
+				| V.Read<TypeScriptMap, 'type.intersection'>
+				| V.Read<TypeScriptMap, 'type.literal'>
+				| V.Read<TypeScriptMap, 'type.mapped'>
+				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
+				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
+				| V.Read<TypeScriptMap, 'type.mapped.mutable.required'>
+				| V.Read<TypeScriptMap, 'type.mapped.optional'>
+				| V.Read<TypeScriptMap, 'type.mapped.readonly'>
+				| V.Read<TypeScriptMap, 'type.mapped.readonly.optional'>
+				| V.Read<TypeScriptMap, 'type.mapped.readonly.required'>
+				| V.Read<TypeScriptMap, 'type.mapped.required'>
+				| V.Read<TypeScriptMap, 'type.object'>
+				| V.Read<TypeScriptMap, 'type.operator.keyof'>
+				| V.Read<TypeScriptMap, 'type.operator.readonly'>
+				| V.Text<TypeScriptMap, 'type.operator.unique'>
+				| V.Read<TypeScriptMap, 'type.parenthesized'>
+				| V.Read<TypeScriptMap, 'type.predicate'>
+				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
+				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.never'>
+				| V.Text<TypeScriptMap, 'type.primitive.object'>
+				| V.Text<TypeScriptMap, 'type.primitive.string'>
+				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
+				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
+				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
+				| V.Text<TypeScriptMap, 'type.primitive.void'>
+				| V.Read<TypeScriptMap, 'type.query'>
+				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Read<TypeScriptMap, 'type.template'>
+				| V.Read<TypeScriptMap, 'type.tuple'>
+				| V.Read<TypeScriptMap, 'type.union'>
+				| 'any'
+				| 'boolean'
+				| 'const'
+				| 'never'
+				| 'number'
+				| 'object'
+				| 'string'
+				| 'symbol'
+				| 'this'
+				| 'unique symbol'
+				| 'unknown'
+				| 'void'
+				| T.MappedType.Parsed;
+			readonly statements: never;
+			readonly typeParameters: V.Read<TypeScriptMap, 'declaration.type_parameter'>;
+			readonly $forms: V.Form<'name'>;
+		};
+		readonly 'declaration.member.method.signature.static.public': {
+			readonly attributes: never;
+			readonly name:
+				| V.Read<TypeScriptMap, 'expression.assignment'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.and'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.bitwise_and'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.bitwise_or'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.bitwise_xor'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.coalesce'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.divide'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.exponent'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.modulo'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.multiply'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.or'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.shift_left'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.shift_right'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.shift_right_unsigned'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.subtract'>
+				| V.Read<TypeScriptMap, 'expression.await'>
+				| V.Read<TypeScriptMap, 'expression.binary.arithmetic.add'>
+				| V.Read<TypeScriptMap, 'expression.binary.arithmetic.divide'>
+				| V.Read<TypeScriptMap, 'expression.binary.arithmetic.exponent'>
+				| V.Read<TypeScriptMap, 'expression.binary.arithmetic.modulo'>
+				| V.Read<TypeScriptMap, 'expression.binary.arithmetic.multiply'>
+				| V.Read<TypeScriptMap, 'expression.binary.arithmetic.subtract'>
+				| V.Read<TypeScriptMap, 'expression.binary.bitwise.and'>
+				| V.Read<TypeScriptMap, 'expression.binary.bitwise.or'>
+				| V.Read<TypeScriptMap, 'expression.binary.bitwise.xor'>
+				| V.Read<TypeScriptMap, 'expression.binary.coalesce'>
+				| V.Read<TypeScriptMap, 'expression.binary.comparison.equal'>
+				| V.Read<TypeScriptMap, 'expression.binary.comparison.greater'>
+				| V.Read<TypeScriptMap, 'expression.binary.comparison.greater_equal'>
+				| V.Read<TypeScriptMap, 'expression.binary.comparison.less'>
+				| V.Read<TypeScriptMap, 'expression.binary.comparison.less_equal'>
+				| V.Read<TypeScriptMap, 'expression.binary.comparison.loose_equal'>
+				| V.Read<TypeScriptMap, 'expression.binary.comparison.loose_not_equal'>
+				| V.Read<TypeScriptMap, 'expression.binary.comparison.not_equal'>
+				| V.Read<TypeScriptMap, 'expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'expression.binary.logical.or'>
+				| V.Read<TypeScriptMap, 'expression.binary.membership.in'>
+				| V.Read<TypeScriptMap, 'expression.binary.membership.instanceof'>
+				| V.Read<TypeScriptMap, 'expression.binary.shift.left'>
+				| V.Read<TypeScriptMap, 'expression.binary.shift.right'>
+				| V.Read<TypeScriptMap, 'expression.binary.shift.right_unsigned'>
+				| V.Read<TypeScriptMap, 'expression.call'>
+				| V.Read<TypeScriptMap, 'expression.call.construct'>
+				| V.Read<TypeScriptMap, 'expression.call.construct.bare'>
+				| V.Read<TypeScriptMap, 'expression.call.member'>
+				| V.Read<TypeScriptMap, 'expression.call.template'>
+				| V.Read<TypeScriptMap, 'expression.cast.assertion'>
+				| V.Read<TypeScriptMap, 'expression.cast.assertion.angle_bracket'>
+				| V.Read<TypeScriptMap, 'expression.cast.non_null'>
+				| V.Read<TypeScriptMap, 'expression.cast.satisfies'>
+				| V.Read<TypeScriptMap, 'expression.class'>
+				| V.Read<TypeScriptMap, 'expression.collection.list'>
+				| V.Read<TypeScriptMap, 'expression.collection.object'>
+				| V.Read<TypeScriptMap, 'expression.conditional'>
+				| V.Read<TypeScriptMap, 'expression.function'>
+				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.lambda'>
+				| V.Read<TypeScriptMap, 'expression.member'>
+				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Read<TypeScriptMap, 'expression.parenthesized'>
+				| V.Read<TypeScriptMap, 'expression.subscript'>
+				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
+				| V.Read<TypeScriptMap, 'expression.unary.delete'>
+				| V.Read<TypeScriptMap, 'expression.unary.negation'>
+				| V.Read<TypeScriptMap, 'expression.unary.not'>
+				| V.Read<TypeScriptMap, 'expression.unary.plus'>
+				| V.Read<TypeScriptMap, 'expression.unary.typeof'>
+				| V.Read<TypeScriptMap, 'expression.unary.void'>
+				| V.Read<TypeScriptMap, 'expression.update.decrement'>
+				| V.Read<TypeScriptMap, 'expression.update.increment'>
+				| V.Read<TypeScriptMap, 'expression.yield'>
+				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
+				| V.Read<TypeScriptMap, 'identifier'>
+				| V.Text<TypeScriptMap, 'identifier'>
+				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.regex'>
+				| V.Read<TypeScriptMap, 'literal.string'>
+				| V.Read<TypeScriptMap, 'literal.string.interpolated'>
+				| 'import.meta'
+				| 'new.target'
+				| 'super'
+				| 'this'
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed;
+			readonly parameters:
+				| V.Read<TypeScriptMap, 'declaration.parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.public'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
+			readonly receiver: V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
+			readonly returnType:
+				| V.Read<TypeScriptMap, 'identifier'>
+				| V.Text<TypeScriptMap, 'identifier'>
+				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'type.array'>
+				| V.Read<TypeScriptMap, 'type.conditional'>
+				| V.Read<TypeScriptMap, 'type.function'>
+				| V.Read<TypeScriptMap, 'type.function.constructor'>
+				| V.Read<TypeScriptMap, 'type.generic'>
+				| V.Read<TypeScriptMap, 'type.import'>
+				| V.Read<TypeScriptMap, 'type.indexed_access'>
+				| V.Read<TypeScriptMap, 'type.infer'>
+				| V.Read<TypeScriptMap, 'type.intersection'>
+				| V.Read<TypeScriptMap, 'type.literal'>
+				| V.Read<TypeScriptMap, 'type.mapped'>
+				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
+				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
+				| V.Read<TypeScriptMap, 'type.mapped.mutable.required'>
+				| V.Read<TypeScriptMap, 'type.mapped.optional'>
+				| V.Read<TypeScriptMap, 'type.mapped.readonly'>
+				| V.Read<TypeScriptMap, 'type.mapped.readonly.optional'>
+				| V.Read<TypeScriptMap, 'type.mapped.readonly.required'>
+				| V.Read<TypeScriptMap, 'type.mapped.required'>
+				| V.Read<TypeScriptMap, 'type.object'>
+				| V.Read<TypeScriptMap, 'type.operator.keyof'>
+				| V.Read<TypeScriptMap, 'type.operator.readonly'>
+				| V.Text<TypeScriptMap, 'type.operator.unique'>
+				| V.Read<TypeScriptMap, 'type.parenthesized'>
+				| V.Read<TypeScriptMap, 'type.predicate'>
+				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
+				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.never'>
+				| V.Text<TypeScriptMap, 'type.primitive.object'>
+				| V.Text<TypeScriptMap, 'type.primitive.string'>
+				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
+				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
+				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
+				| V.Text<TypeScriptMap, 'type.primitive.void'>
+				| V.Read<TypeScriptMap, 'type.query'>
+				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Read<TypeScriptMap, 'type.template'>
+				| V.Read<TypeScriptMap, 'type.tuple'>
+				| V.Read<TypeScriptMap, 'type.union'>
+				| 'any'
+				| 'boolean'
+				| 'const'
+				| 'never'
+				| 'number'
+				| 'object'
+				| 'string'
+				| 'symbol'
+				| 'this'
+				| 'unique symbol'
+				| 'unknown'
+				| 'void'
+				| T.MappedType.Parsed;
+			readonly statements: never;
+			readonly typeParameters: V.Read<TypeScriptMap, 'declaration.type_parameter'>;
+			readonly $forms: V.Form<'name'>;
+		};
+		readonly 'declaration.member.method.static': {
+			readonly attributes: V.Read<TypeScriptMap, 'attribute'>;
+			readonly name:
+				| V.Read<TypeScriptMap, 'expression.assignment'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.and'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.bitwise_and'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.bitwise_or'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.bitwise_xor'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.coalesce'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.divide'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.exponent'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.modulo'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.multiply'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.or'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.shift_left'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.shift_right'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.shift_right_unsigned'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.subtract'>
+				| V.Read<TypeScriptMap, 'expression.await'>
+				| V.Read<TypeScriptMap, 'expression.binary.arithmetic.add'>
+				| V.Read<TypeScriptMap, 'expression.binary.arithmetic.divide'>
+				| V.Read<TypeScriptMap, 'expression.binary.arithmetic.exponent'>
+				| V.Read<TypeScriptMap, 'expression.binary.arithmetic.modulo'>
+				| V.Read<TypeScriptMap, 'expression.binary.arithmetic.multiply'>
+				| V.Read<TypeScriptMap, 'expression.binary.arithmetic.subtract'>
+				| V.Read<TypeScriptMap, 'expression.binary.bitwise.and'>
+				| V.Read<TypeScriptMap, 'expression.binary.bitwise.or'>
+				| V.Read<TypeScriptMap, 'expression.binary.bitwise.xor'>
+				| V.Read<TypeScriptMap, 'expression.binary.coalesce'>
+				| V.Read<TypeScriptMap, 'expression.binary.comparison.equal'>
+				| V.Read<TypeScriptMap, 'expression.binary.comparison.greater'>
+				| V.Read<TypeScriptMap, 'expression.binary.comparison.greater_equal'>
+				| V.Read<TypeScriptMap, 'expression.binary.comparison.less'>
+				| V.Read<TypeScriptMap, 'expression.binary.comparison.less_equal'>
+				| V.Read<TypeScriptMap, 'expression.binary.comparison.loose_equal'>
+				| V.Read<TypeScriptMap, 'expression.binary.comparison.loose_not_equal'>
+				| V.Read<TypeScriptMap, 'expression.binary.comparison.not_equal'>
+				| V.Read<TypeScriptMap, 'expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'expression.binary.logical.or'>
+				| V.Read<TypeScriptMap, 'expression.binary.membership.in'>
+				| V.Read<TypeScriptMap, 'expression.binary.membership.instanceof'>
+				| V.Read<TypeScriptMap, 'expression.binary.shift.left'>
+				| V.Read<TypeScriptMap, 'expression.binary.shift.right'>
+				| V.Read<TypeScriptMap, 'expression.binary.shift.right_unsigned'>
+				| V.Read<TypeScriptMap, 'expression.call'>
+				| V.Read<TypeScriptMap, 'expression.call.construct'>
+				| V.Read<TypeScriptMap, 'expression.call.construct.bare'>
+				| V.Read<TypeScriptMap, 'expression.call.member'>
+				| V.Read<TypeScriptMap, 'expression.call.template'>
+				| V.Read<TypeScriptMap, 'expression.cast.assertion'>
+				| V.Read<TypeScriptMap, 'expression.cast.assertion.angle_bracket'>
+				| V.Read<TypeScriptMap, 'expression.cast.non_null'>
+				| V.Read<TypeScriptMap, 'expression.cast.satisfies'>
+				| V.Read<TypeScriptMap, 'expression.class'>
+				| V.Read<TypeScriptMap, 'expression.collection.list'>
+				| V.Read<TypeScriptMap, 'expression.collection.object'>
+				| V.Read<TypeScriptMap, 'expression.conditional'>
+				| V.Read<TypeScriptMap, 'expression.function'>
+				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.lambda'>
+				| V.Read<TypeScriptMap, 'expression.member'>
+				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Read<TypeScriptMap, 'expression.parenthesized'>
+				| V.Read<TypeScriptMap, 'expression.subscript'>
+				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
+				| V.Read<TypeScriptMap, 'expression.unary.delete'>
+				| V.Read<TypeScriptMap, 'expression.unary.negation'>
+				| V.Read<TypeScriptMap, 'expression.unary.not'>
+				| V.Read<TypeScriptMap, 'expression.unary.plus'>
+				| V.Read<TypeScriptMap, 'expression.unary.typeof'>
+				| V.Read<TypeScriptMap, 'expression.unary.void'>
+				| V.Read<TypeScriptMap, 'expression.update.decrement'>
+				| V.Read<TypeScriptMap, 'expression.update.increment'>
+				| V.Read<TypeScriptMap, 'expression.yield'>
+				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
+				| V.Read<TypeScriptMap, 'identifier'>
+				| V.Text<TypeScriptMap, 'identifier'>
+				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.regex'>
+				| V.Read<TypeScriptMap, 'literal.string'>
+				| V.Read<TypeScriptMap, 'literal.string.interpolated'>
+				| 'import.meta'
+				| 'new.target'
+				| 'super'
+				| 'this'
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed;
+			readonly parameters:
+				| V.Read<TypeScriptMap, 'declaration.parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.public'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
+			readonly receiver: V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
+			readonly returnType:
+				| V.Read<TypeScriptMap, 'identifier'>
+				| V.Text<TypeScriptMap, 'identifier'>
+				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'type.array'>
+				| V.Read<TypeScriptMap, 'type.conditional'>
+				| V.Read<TypeScriptMap, 'type.function'>
+				| V.Read<TypeScriptMap, 'type.function.constructor'>
+				| V.Read<TypeScriptMap, 'type.generic'>
+				| V.Read<TypeScriptMap, 'type.import'>
+				| V.Read<TypeScriptMap, 'type.indexed_access'>
+				| V.Read<TypeScriptMap, 'type.infer'>
+				| V.Read<TypeScriptMap, 'type.intersection'>
+				| V.Read<TypeScriptMap, 'type.literal'>
+				| V.Read<TypeScriptMap, 'type.mapped'>
+				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
+				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
+				| V.Read<TypeScriptMap, 'type.mapped.mutable.required'>
+				| V.Read<TypeScriptMap, 'type.mapped.optional'>
+				| V.Read<TypeScriptMap, 'type.mapped.readonly'>
+				| V.Read<TypeScriptMap, 'type.mapped.readonly.optional'>
+				| V.Read<TypeScriptMap, 'type.mapped.readonly.required'>
+				| V.Read<TypeScriptMap, 'type.mapped.required'>
+				| V.Read<TypeScriptMap, 'type.object'>
+				| V.Read<TypeScriptMap, 'type.operator.keyof'>
+				| V.Read<TypeScriptMap, 'type.operator.readonly'>
+				| V.Text<TypeScriptMap, 'type.operator.unique'>
+				| V.Read<TypeScriptMap, 'type.parenthesized'>
+				| V.Read<TypeScriptMap, 'type.predicate'>
+				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
+				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.never'>
+				| V.Text<TypeScriptMap, 'type.primitive.object'>
+				| V.Text<TypeScriptMap, 'type.primitive.string'>
+				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
+				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
+				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
+				| V.Text<TypeScriptMap, 'type.primitive.void'>
+				| V.Read<TypeScriptMap, 'type.query'>
+				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Read<TypeScriptMap, 'type.template'>
+				| V.Read<TypeScriptMap, 'type.tuple'>
+				| V.Read<TypeScriptMap, 'type.union'>
+				| 'any'
+				| 'boolean'
+				| 'const'
+				| 'never'
+				| 'number'
+				| 'object'
+				| 'string'
+				| 'symbol'
+				| 'this'
+				| 'unique symbol'
+				| 'unknown'
+				| 'void'
+				| T.MappedType.Parsed;
+			readonly statements:
+				| V.Read<TypeScriptMap, 'declaration.function'>
+				| V.Read<TypeScriptMap, 'declaration.function.signature'>
+				| V.Read<TypeScriptMap, 'declaration.import.alias'>
+				| V.Read<TypeScriptMap, 'declaration.module'>
+				| V.Read<TypeScriptMap, 'declaration.module.external'>
+				| V.Read<TypeScriptMap, 'declaration.module.global'>
+				| V.Read<TypeScriptMap, 'declaration.module_property'>
+				| V.Read<TypeScriptMap, 'declaration.type.class'>
+				| V.Read<TypeScriptMap, 'declaration.type.enum'>
+				| V.Read<TypeScriptMap, 'declaration.type.interface'>
+				| V.Read<TypeScriptMap, 'declaration.type.type_alias'>
+				| V.Read<TypeScriptMap, 'declaration.variable'>
+				| V.Read<TypeScriptMap, 'declaration.variable.constant'>
+				| V.Read<TypeScriptMap, 'declaration.variable.reassignable'>
+				| V.Read<TypeScriptMap, 'declaration.variable.reassignable.function_scoped'>
+				| V.Read<TypeScriptMap, 'expression.assignment'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.and'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.bitwise_and'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.bitwise_or'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.bitwise_xor'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.coalesce'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.divide'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.exponent'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.modulo'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.multiply'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.or'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.shift_left'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.shift_right'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.shift_right_unsigned'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.subtract'>
+				| V.Read<TypeScriptMap, 'expression.await'>
+				| V.Read<TypeScriptMap, 'expression.binary.arithmetic.add'>
+				| V.Read<TypeScriptMap, 'expression.binary.arithmetic.divide'>
+				| V.Read<TypeScriptMap, 'expression.binary.arithmetic.exponent'>
+				| V.Read<TypeScriptMap, 'expression.binary.arithmetic.modulo'>
+				| V.Read<TypeScriptMap, 'expression.binary.arithmetic.multiply'>
+				| V.Read<TypeScriptMap, 'expression.binary.arithmetic.subtract'>
+				| V.Read<TypeScriptMap, 'expression.binary.bitwise.and'>
+				| V.Read<TypeScriptMap, 'expression.binary.bitwise.or'>
+				| V.Read<TypeScriptMap, 'expression.binary.bitwise.xor'>
+				| V.Read<TypeScriptMap, 'expression.binary.coalesce'>
+				| V.Read<TypeScriptMap, 'expression.binary.comparison.equal'>
+				| V.Read<TypeScriptMap, 'expression.binary.comparison.greater'>
+				| V.Read<TypeScriptMap, 'expression.binary.comparison.greater_equal'>
+				| V.Read<TypeScriptMap, 'expression.binary.comparison.less'>
+				| V.Read<TypeScriptMap, 'expression.binary.comparison.less_equal'>
+				| V.Read<TypeScriptMap, 'expression.binary.comparison.loose_equal'>
+				| V.Read<TypeScriptMap, 'expression.binary.comparison.loose_not_equal'>
+				| V.Read<TypeScriptMap, 'expression.binary.comparison.not_equal'>
+				| V.Read<TypeScriptMap, 'expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'expression.binary.logical.or'>
+				| V.Read<TypeScriptMap, 'expression.binary.membership.in'>
+				| V.Read<TypeScriptMap, 'expression.binary.membership.instanceof'>
+				| V.Read<TypeScriptMap, 'expression.binary.shift.left'>
+				| V.Read<TypeScriptMap, 'expression.binary.shift.right'>
+				| V.Read<TypeScriptMap, 'expression.binary.shift.right_unsigned'>
+				| V.Read<TypeScriptMap, 'expression.call'>
+				| V.Read<TypeScriptMap, 'expression.call.construct'>
+				| V.Read<TypeScriptMap, 'expression.call.construct.bare'>
+				| V.Read<TypeScriptMap, 'expression.call.member'>
+				| V.Read<TypeScriptMap, 'expression.call.template'>
+				| V.Read<TypeScriptMap, 'expression.cast.assertion'>
+				| V.Read<TypeScriptMap, 'expression.cast.assertion.angle_bracket'>
+				| V.Read<TypeScriptMap, 'expression.cast.non_null'>
+				| V.Read<TypeScriptMap, 'expression.cast.satisfies'>
+				| V.Read<TypeScriptMap, 'expression.class'>
+				| V.Read<TypeScriptMap, 'expression.collection.list'>
+				| V.Read<TypeScriptMap, 'expression.collection.object'>
+				| V.Read<TypeScriptMap, 'expression.conditional'>
+				| V.Read<TypeScriptMap, 'expression.function'>
+				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.lambda'>
+				| V.Read<TypeScriptMap, 'expression.member'>
+				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Read<TypeScriptMap, 'expression.parenthesized'>
+				| V.Read<TypeScriptMap, 'expression.sequence'>
+				| V.Read<TypeScriptMap, 'expression.subscript'>
+				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
+				| V.Read<TypeScriptMap, 'expression.unary.delete'>
+				| V.Read<TypeScriptMap, 'expression.unary.negation'>
+				| V.Read<TypeScriptMap, 'expression.unary.not'>
+				| V.Read<TypeScriptMap, 'expression.unary.plus'>
+				| V.Read<TypeScriptMap, 'expression.unary.typeof'>
+				| V.Read<TypeScriptMap, 'expression.unary.void'>
+				| V.Read<TypeScriptMap, 'expression.update.decrement'>
+				| V.Read<TypeScriptMap, 'expression.update.increment'>
+				| V.Read<TypeScriptMap, 'expression.yield'>
+				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
+				| V.Read<TypeScriptMap, 'identifier'>
+				| V.Text<TypeScriptMap, 'identifier'>
+				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.regex'>
+				| V.Read<TypeScriptMap, 'literal.string'>
+				| V.Read<TypeScriptMap, 'literal.string.interpolated'>
+				| V.Read<TypeScriptMap, 'statement.block'>
+				| V.Read<TypeScriptMap, 'statement.break'>
+				| V.Read<TypeScriptMap, 'statement.continue'>
+				| V.Read<TypeScriptMap, 'statement.debugger'>
+				| V.Text<TypeScriptMap, 'statement.empty'>
+				| V.Read<TypeScriptMap, 'statement.export'>
+				| V.Read<TypeScriptMap, 'statement.export.all'>
+				| V.Read<TypeScriptMap, 'statement.export.default'>
+				| V.Read<TypeScriptMap, 'statement.if'>
+				| V.Read<TypeScriptMap, 'statement.import'>
+				| V.Read<TypeScriptMap, 'statement.import.alias'>
+				| V.Read<TypeScriptMap, 'statement.labeled'>
+				| V.Read<TypeScriptMap, 'statement.loop.counted'>
+				| V.Read<TypeScriptMap, 'statement.loop.do_while'>
+				| V.Read<TypeScriptMap, 'statement.loop.for_each'>
+				| V.Read<TypeScriptMap, 'statement.loop.for_each.enumerate'>
+				| V.Read<TypeScriptMap, 'statement.loop.while'>
+				| V.Read<TypeScriptMap, 'statement.return'>
+				| V.Read<TypeScriptMap, 'statement.scope'>
+				| V.Read<TypeScriptMap, 'statement.switch'>
+				| V.Read<TypeScriptMap, 'statement.throw'>
+				| V.Read<TypeScriptMap, 'statement.try'>
+				| ';'
+				| 'import.meta'
+				| 'new.target'
+				| 'super'
+				| 'this'
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed;
+			readonly typeParameters: V.Read<TypeScriptMap, 'declaration.type_parameter'>;
+			readonly $forms: V.Form<'name'>;
+		};
+		readonly 'declaration.member.method.static.private': {
+			readonly attributes: V.Read<TypeScriptMap, 'attribute'>;
+			readonly name:
+				| V.Read<TypeScriptMap, 'expression.assignment'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.and'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.bitwise_and'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.bitwise_or'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.bitwise_xor'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.coalesce'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.divide'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.exponent'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.modulo'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.multiply'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.or'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.shift_left'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.shift_right'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.shift_right_unsigned'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.subtract'>
+				| V.Read<TypeScriptMap, 'expression.await'>
+				| V.Read<TypeScriptMap, 'expression.binary.arithmetic.add'>
+				| V.Read<TypeScriptMap, 'expression.binary.arithmetic.divide'>
+				| V.Read<TypeScriptMap, 'expression.binary.arithmetic.exponent'>
+				| V.Read<TypeScriptMap, 'expression.binary.arithmetic.modulo'>
+				| V.Read<TypeScriptMap, 'expression.binary.arithmetic.multiply'>
+				| V.Read<TypeScriptMap, 'expression.binary.arithmetic.subtract'>
+				| V.Read<TypeScriptMap, 'expression.binary.bitwise.and'>
+				| V.Read<TypeScriptMap, 'expression.binary.bitwise.or'>
+				| V.Read<TypeScriptMap, 'expression.binary.bitwise.xor'>
+				| V.Read<TypeScriptMap, 'expression.binary.coalesce'>
+				| V.Read<TypeScriptMap, 'expression.binary.comparison.equal'>
+				| V.Read<TypeScriptMap, 'expression.binary.comparison.greater'>
+				| V.Read<TypeScriptMap, 'expression.binary.comparison.greater_equal'>
+				| V.Read<TypeScriptMap, 'expression.binary.comparison.less'>
+				| V.Read<TypeScriptMap, 'expression.binary.comparison.less_equal'>
+				| V.Read<TypeScriptMap, 'expression.binary.comparison.loose_equal'>
+				| V.Read<TypeScriptMap, 'expression.binary.comparison.loose_not_equal'>
+				| V.Read<TypeScriptMap, 'expression.binary.comparison.not_equal'>
+				| V.Read<TypeScriptMap, 'expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'expression.binary.logical.or'>
+				| V.Read<TypeScriptMap, 'expression.binary.membership.in'>
+				| V.Read<TypeScriptMap, 'expression.binary.membership.instanceof'>
+				| V.Read<TypeScriptMap, 'expression.binary.shift.left'>
+				| V.Read<TypeScriptMap, 'expression.binary.shift.right'>
+				| V.Read<TypeScriptMap, 'expression.binary.shift.right_unsigned'>
+				| V.Read<TypeScriptMap, 'expression.call'>
+				| V.Read<TypeScriptMap, 'expression.call.construct'>
+				| V.Read<TypeScriptMap, 'expression.call.construct.bare'>
+				| V.Read<TypeScriptMap, 'expression.call.member'>
+				| V.Read<TypeScriptMap, 'expression.call.template'>
+				| V.Read<TypeScriptMap, 'expression.cast.assertion'>
+				| V.Read<TypeScriptMap, 'expression.cast.assertion.angle_bracket'>
+				| V.Read<TypeScriptMap, 'expression.cast.non_null'>
+				| V.Read<TypeScriptMap, 'expression.cast.satisfies'>
+				| V.Read<TypeScriptMap, 'expression.class'>
+				| V.Read<TypeScriptMap, 'expression.collection.list'>
+				| V.Read<TypeScriptMap, 'expression.collection.object'>
+				| V.Read<TypeScriptMap, 'expression.conditional'>
+				| V.Read<TypeScriptMap, 'expression.function'>
+				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.lambda'>
+				| V.Read<TypeScriptMap, 'expression.member'>
+				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Read<TypeScriptMap, 'expression.parenthesized'>
+				| V.Read<TypeScriptMap, 'expression.subscript'>
+				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
+				| V.Read<TypeScriptMap, 'expression.unary.delete'>
+				| V.Read<TypeScriptMap, 'expression.unary.negation'>
+				| V.Read<TypeScriptMap, 'expression.unary.not'>
+				| V.Read<TypeScriptMap, 'expression.unary.plus'>
+				| V.Read<TypeScriptMap, 'expression.unary.typeof'>
+				| V.Read<TypeScriptMap, 'expression.unary.void'>
+				| V.Read<TypeScriptMap, 'expression.update.decrement'>
+				| V.Read<TypeScriptMap, 'expression.update.increment'>
+				| V.Read<TypeScriptMap, 'expression.yield'>
+				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
+				| V.Read<TypeScriptMap, 'identifier'>
+				| V.Text<TypeScriptMap, 'identifier'>
+				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.regex'>
+				| V.Read<TypeScriptMap, 'literal.string'>
+				| V.Read<TypeScriptMap, 'literal.string.interpolated'>
+				| 'import.meta'
+				| 'new.target'
+				| 'super'
+				| 'this'
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed;
+			readonly parameters:
+				| V.Read<TypeScriptMap, 'declaration.parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.public'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
+			readonly receiver: V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
+			readonly returnType:
+				| V.Read<TypeScriptMap, 'identifier'>
+				| V.Text<TypeScriptMap, 'identifier'>
+				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'type.array'>
+				| V.Read<TypeScriptMap, 'type.conditional'>
+				| V.Read<TypeScriptMap, 'type.function'>
+				| V.Read<TypeScriptMap, 'type.function.constructor'>
+				| V.Read<TypeScriptMap, 'type.generic'>
+				| V.Read<TypeScriptMap, 'type.import'>
+				| V.Read<TypeScriptMap, 'type.indexed_access'>
+				| V.Read<TypeScriptMap, 'type.infer'>
+				| V.Read<TypeScriptMap, 'type.intersection'>
+				| V.Read<TypeScriptMap, 'type.literal'>
+				| V.Read<TypeScriptMap, 'type.mapped'>
+				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
+				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
+				| V.Read<TypeScriptMap, 'type.mapped.mutable.required'>
+				| V.Read<TypeScriptMap, 'type.mapped.optional'>
+				| V.Read<TypeScriptMap, 'type.mapped.readonly'>
+				| V.Read<TypeScriptMap, 'type.mapped.readonly.optional'>
+				| V.Read<TypeScriptMap, 'type.mapped.readonly.required'>
+				| V.Read<TypeScriptMap, 'type.mapped.required'>
+				| V.Read<TypeScriptMap, 'type.object'>
+				| V.Read<TypeScriptMap, 'type.operator.keyof'>
+				| V.Read<TypeScriptMap, 'type.operator.readonly'>
+				| V.Text<TypeScriptMap, 'type.operator.unique'>
+				| V.Read<TypeScriptMap, 'type.parenthesized'>
+				| V.Read<TypeScriptMap, 'type.predicate'>
+				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
+				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.never'>
+				| V.Text<TypeScriptMap, 'type.primitive.object'>
+				| V.Text<TypeScriptMap, 'type.primitive.string'>
+				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
+				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
+				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
+				| V.Text<TypeScriptMap, 'type.primitive.void'>
+				| V.Read<TypeScriptMap, 'type.query'>
+				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Read<TypeScriptMap, 'type.template'>
+				| V.Read<TypeScriptMap, 'type.tuple'>
+				| V.Read<TypeScriptMap, 'type.union'>
+				| 'any'
+				| 'boolean'
+				| 'const'
+				| 'never'
+				| 'number'
+				| 'object'
+				| 'string'
+				| 'symbol'
+				| 'this'
+				| 'unique symbol'
+				| 'unknown'
+				| 'void'
+				| T.MappedType.Parsed;
+			readonly statements:
+				| V.Read<TypeScriptMap, 'declaration.function'>
+				| V.Read<TypeScriptMap, 'declaration.function.signature'>
+				| V.Read<TypeScriptMap, 'declaration.import.alias'>
+				| V.Read<TypeScriptMap, 'declaration.module'>
+				| V.Read<TypeScriptMap, 'declaration.module.external'>
+				| V.Read<TypeScriptMap, 'declaration.module.global'>
+				| V.Read<TypeScriptMap, 'declaration.module_property'>
+				| V.Read<TypeScriptMap, 'declaration.type.class'>
+				| V.Read<TypeScriptMap, 'declaration.type.enum'>
+				| V.Read<TypeScriptMap, 'declaration.type.interface'>
+				| V.Read<TypeScriptMap, 'declaration.type.type_alias'>
+				| V.Read<TypeScriptMap, 'declaration.variable'>
+				| V.Read<TypeScriptMap, 'declaration.variable.constant'>
+				| V.Read<TypeScriptMap, 'declaration.variable.reassignable'>
+				| V.Read<TypeScriptMap, 'declaration.variable.reassignable.function_scoped'>
+				| V.Read<TypeScriptMap, 'expression.assignment'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.and'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.bitwise_and'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.bitwise_or'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.bitwise_xor'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.coalesce'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.divide'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.exponent'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.modulo'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.multiply'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.or'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.shift_left'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.shift_right'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.shift_right_unsigned'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.subtract'>
+				| V.Read<TypeScriptMap, 'expression.await'>
+				| V.Read<TypeScriptMap, 'expression.binary.arithmetic.add'>
+				| V.Read<TypeScriptMap, 'expression.binary.arithmetic.divide'>
+				| V.Read<TypeScriptMap, 'expression.binary.arithmetic.exponent'>
+				| V.Read<TypeScriptMap, 'expression.binary.arithmetic.modulo'>
+				| V.Read<TypeScriptMap, 'expression.binary.arithmetic.multiply'>
+				| V.Read<TypeScriptMap, 'expression.binary.arithmetic.subtract'>
+				| V.Read<TypeScriptMap, 'expression.binary.bitwise.and'>
+				| V.Read<TypeScriptMap, 'expression.binary.bitwise.or'>
+				| V.Read<TypeScriptMap, 'expression.binary.bitwise.xor'>
+				| V.Read<TypeScriptMap, 'expression.binary.coalesce'>
+				| V.Read<TypeScriptMap, 'expression.binary.comparison.equal'>
+				| V.Read<TypeScriptMap, 'expression.binary.comparison.greater'>
+				| V.Read<TypeScriptMap, 'expression.binary.comparison.greater_equal'>
+				| V.Read<TypeScriptMap, 'expression.binary.comparison.less'>
+				| V.Read<TypeScriptMap, 'expression.binary.comparison.less_equal'>
+				| V.Read<TypeScriptMap, 'expression.binary.comparison.loose_equal'>
+				| V.Read<TypeScriptMap, 'expression.binary.comparison.loose_not_equal'>
+				| V.Read<TypeScriptMap, 'expression.binary.comparison.not_equal'>
+				| V.Read<TypeScriptMap, 'expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'expression.binary.logical.or'>
+				| V.Read<TypeScriptMap, 'expression.binary.membership.in'>
+				| V.Read<TypeScriptMap, 'expression.binary.membership.instanceof'>
+				| V.Read<TypeScriptMap, 'expression.binary.shift.left'>
+				| V.Read<TypeScriptMap, 'expression.binary.shift.right'>
+				| V.Read<TypeScriptMap, 'expression.binary.shift.right_unsigned'>
+				| V.Read<TypeScriptMap, 'expression.call'>
+				| V.Read<TypeScriptMap, 'expression.call.construct'>
+				| V.Read<TypeScriptMap, 'expression.call.construct.bare'>
+				| V.Read<TypeScriptMap, 'expression.call.member'>
+				| V.Read<TypeScriptMap, 'expression.call.template'>
+				| V.Read<TypeScriptMap, 'expression.cast.assertion'>
+				| V.Read<TypeScriptMap, 'expression.cast.assertion.angle_bracket'>
+				| V.Read<TypeScriptMap, 'expression.cast.non_null'>
+				| V.Read<TypeScriptMap, 'expression.cast.satisfies'>
+				| V.Read<TypeScriptMap, 'expression.class'>
+				| V.Read<TypeScriptMap, 'expression.collection.list'>
+				| V.Read<TypeScriptMap, 'expression.collection.object'>
+				| V.Read<TypeScriptMap, 'expression.conditional'>
+				| V.Read<TypeScriptMap, 'expression.function'>
+				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.lambda'>
+				| V.Read<TypeScriptMap, 'expression.member'>
+				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Read<TypeScriptMap, 'expression.parenthesized'>
+				| V.Read<TypeScriptMap, 'expression.sequence'>
+				| V.Read<TypeScriptMap, 'expression.subscript'>
+				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
+				| V.Read<TypeScriptMap, 'expression.unary.delete'>
+				| V.Read<TypeScriptMap, 'expression.unary.negation'>
+				| V.Read<TypeScriptMap, 'expression.unary.not'>
+				| V.Read<TypeScriptMap, 'expression.unary.plus'>
+				| V.Read<TypeScriptMap, 'expression.unary.typeof'>
+				| V.Read<TypeScriptMap, 'expression.unary.void'>
+				| V.Read<TypeScriptMap, 'expression.update.decrement'>
+				| V.Read<TypeScriptMap, 'expression.update.increment'>
+				| V.Read<TypeScriptMap, 'expression.yield'>
+				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
+				| V.Read<TypeScriptMap, 'identifier'>
+				| V.Text<TypeScriptMap, 'identifier'>
+				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.regex'>
+				| V.Read<TypeScriptMap, 'literal.string'>
+				| V.Read<TypeScriptMap, 'literal.string.interpolated'>
+				| V.Read<TypeScriptMap, 'statement.block'>
+				| V.Read<TypeScriptMap, 'statement.break'>
+				| V.Read<TypeScriptMap, 'statement.continue'>
+				| V.Read<TypeScriptMap, 'statement.debugger'>
+				| V.Text<TypeScriptMap, 'statement.empty'>
+				| V.Read<TypeScriptMap, 'statement.export'>
+				| V.Read<TypeScriptMap, 'statement.export.all'>
+				| V.Read<TypeScriptMap, 'statement.export.default'>
+				| V.Read<TypeScriptMap, 'statement.if'>
+				| V.Read<TypeScriptMap, 'statement.import'>
+				| V.Read<TypeScriptMap, 'statement.import.alias'>
+				| V.Read<TypeScriptMap, 'statement.labeled'>
+				| V.Read<TypeScriptMap, 'statement.loop.counted'>
+				| V.Read<TypeScriptMap, 'statement.loop.do_while'>
+				| V.Read<TypeScriptMap, 'statement.loop.for_each'>
+				| V.Read<TypeScriptMap, 'statement.loop.for_each.enumerate'>
+				| V.Read<TypeScriptMap, 'statement.loop.while'>
+				| V.Read<TypeScriptMap, 'statement.return'>
+				| V.Read<TypeScriptMap, 'statement.scope'>
+				| V.Read<TypeScriptMap, 'statement.switch'>
+				| V.Read<TypeScriptMap, 'statement.throw'>
+				| V.Read<TypeScriptMap, 'statement.try'>
+				| ';'
+				| 'import.meta'
+				| 'new.target'
+				| 'super'
+				| 'this'
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed;
+			readonly typeParameters: V.Read<TypeScriptMap, 'declaration.type_parameter'>;
+			readonly $forms: V.Form<'name'>;
+		};
+		readonly 'declaration.member.method.static.protected': {
+			readonly attributes: V.Read<TypeScriptMap, 'attribute'>;
+			readonly name:
+				| V.Read<TypeScriptMap, 'expression.assignment'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.and'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.bitwise_and'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.bitwise_or'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.bitwise_xor'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.coalesce'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.divide'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.exponent'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.modulo'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.multiply'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.or'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.shift_left'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.shift_right'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.shift_right_unsigned'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.subtract'>
+				| V.Read<TypeScriptMap, 'expression.await'>
+				| V.Read<TypeScriptMap, 'expression.binary.arithmetic.add'>
+				| V.Read<TypeScriptMap, 'expression.binary.arithmetic.divide'>
+				| V.Read<TypeScriptMap, 'expression.binary.arithmetic.exponent'>
+				| V.Read<TypeScriptMap, 'expression.binary.arithmetic.modulo'>
+				| V.Read<TypeScriptMap, 'expression.binary.arithmetic.multiply'>
+				| V.Read<TypeScriptMap, 'expression.binary.arithmetic.subtract'>
+				| V.Read<TypeScriptMap, 'expression.binary.bitwise.and'>
+				| V.Read<TypeScriptMap, 'expression.binary.bitwise.or'>
+				| V.Read<TypeScriptMap, 'expression.binary.bitwise.xor'>
+				| V.Read<TypeScriptMap, 'expression.binary.coalesce'>
+				| V.Read<TypeScriptMap, 'expression.binary.comparison.equal'>
+				| V.Read<TypeScriptMap, 'expression.binary.comparison.greater'>
+				| V.Read<TypeScriptMap, 'expression.binary.comparison.greater_equal'>
+				| V.Read<TypeScriptMap, 'expression.binary.comparison.less'>
+				| V.Read<TypeScriptMap, 'expression.binary.comparison.less_equal'>
+				| V.Read<TypeScriptMap, 'expression.binary.comparison.loose_equal'>
+				| V.Read<TypeScriptMap, 'expression.binary.comparison.loose_not_equal'>
+				| V.Read<TypeScriptMap, 'expression.binary.comparison.not_equal'>
+				| V.Read<TypeScriptMap, 'expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'expression.binary.logical.or'>
+				| V.Read<TypeScriptMap, 'expression.binary.membership.in'>
+				| V.Read<TypeScriptMap, 'expression.binary.membership.instanceof'>
+				| V.Read<TypeScriptMap, 'expression.binary.shift.left'>
+				| V.Read<TypeScriptMap, 'expression.binary.shift.right'>
+				| V.Read<TypeScriptMap, 'expression.binary.shift.right_unsigned'>
+				| V.Read<TypeScriptMap, 'expression.call'>
+				| V.Read<TypeScriptMap, 'expression.call.construct'>
+				| V.Read<TypeScriptMap, 'expression.call.construct.bare'>
+				| V.Read<TypeScriptMap, 'expression.call.member'>
+				| V.Read<TypeScriptMap, 'expression.call.template'>
+				| V.Read<TypeScriptMap, 'expression.cast.assertion'>
+				| V.Read<TypeScriptMap, 'expression.cast.assertion.angle_bracket'>
+				| V.Read<TypeScriptMap, 'expression.cast.non_null'>
+				| V.Read<TypeScriptMap, 'expression.cast.satisfies'>
+				| V.Read<TypeScriptMap, 'expression.class'>
+				| V.Read<TypeScriptMap, 'expression.collection.list'>
+				| V.Read<TypeScriptMap, 'expression.collection.object'>
+				| V.Read<TypeScriptMap, 'expression.conditional'>
+				| V.Read<TypeScriptMap, 'expression.function'>
+				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.lambda'>
+				| V.Read<TypeScriptMap, 'expression.member'>
+				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Read<TypeScriptMap, 'expression.parenthesized'>
+				| V.Read<TypeScriptMap, 'expression.subscript'>
+				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
+				| V.Read<TypeScriptMap, 'expression.unary.delete'>
+				| V.Read<TypeScriptMap, 'expression.unary.negation'>
+				| V.Read<TypeScriptMap, 'expression.unary.not'>
+				| V.Read<TypeScriptMap, 'expression.unary.plus'>
+				| V.Read<TypeScriptMap, 'expression.unary.typeof'>
+				| V.Read<TypeScriptMap, 'expression.unary.void'>
+				| V.Read<TypeScriptMap, 'expression.update.decrement'>
+				| V.Read<TypeScriptMap, 'expression.update.increment'>
+				| V.Read<TypeScriptMap, 'expression.yield'>
+				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
+				| V.Read<TypeScriptMap, 'identifier'>
+				| V.Text<TypeScriptMap, 'identifier'>
+				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.regex'>
+				| V.Read<TypeScriptMap, 'literal.string'>
+				| V.Read<TypeScriptMap, 'literal.string.interpolated'>
+				| 'import.meta'
+				| 'new.target'
+				| 'super'
+				| 'this'
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed;
+			readonly parameters:
+				| V.Read<TypeScriptMap, 'declaration.parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.public'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
+			readonly receiver: V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
+			readonly returnType:
+				| V.Read<TypeScriptMap, 'identifier'>
+				| V.Text<TypeScriptMap, 'identifier'>
+				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'type.array'>
+				| V.Read<TypeScriptMap, 'type.conditional'>
+				| V.Read<TypeScriptMap, 'type.function'>
+				| V.Read<TypeScriptMap, 'type.function.constructor'>
+				| V.Read<TypeScriptMap, 'type.generic'>
+				| V.Read<TypeScriptMap, 'type.import'>
+				| V.Read<TypeScriptMap, 'type.indexed_access'>
+				| V.Read<TypeScriptMap, 'type.infer'>
+				| V.Read<TypeScriptMap, 'type.intersection'>
+				| V.Read<TypeScriptMap, 'type.literal'>
+				| V.Read<TypeScriptMap, 'type.mapped'>
+				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
+				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
+				| V.Read<TypeScriptMap, 'type.mapped.mutable.required'>
+				| V.Read<TypeScriptMap, 'type.mapped.optional'>
+				| V.Read<TypeScriptMap, 'type.mapped.readonly'>
+				| V.Read<TypeScriptMap, 'type.mapped.readonly.optional'>
+				| V.Read<TypeScriptMap, 'type.mapped.readonly.required'>
+				| V.Read<TypeScriptMap, 'type.mapped.required'>
+				| V.Read<TypeScriptMap, 'type.object'>
+				| V.Read<TypeScriptMap, 'type.operator.keyof'>
+				| V.Read<TypeScriptMap, 'type.operator.readonly'>
+				| V.Text<TypeScriptMap, 'type.operator.unique'>
+				| V.Read<TypeScriptMap, 'type.parenthesized'>
+				| V.Read<TypeScriptMap, 'type.predicate'>
+				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
+				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.never'>
+				| V.Text<TypeScriptMap, 'type.primitive.object'>
+				| V.Text<TypeScriptMap, 'type.primitive.string'>
+				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
+				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
+				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
+				| V.Text<TypeScriptMap, 'type.primitive.void'>
+				| V.Read<TypeScriptMap, 'type.query'>
+				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Read<TypeScriptMap, 'type.template'>
+				| V.Read<TypeScriptMap, 'type.tuple'>
+				| V.Read<TypeScriptMap, 'type.union'>
+				| 'any'
+				| 'boolean'
+				| 'const'
+				| 'never'
+				| 'number'
+				| 'object'
+				| 'string'
+				| 'symbol'
+				| 'this'
+				| 'unique symbol'
+				| 'unknown'
+				| 'void'
+				| T.MappedType.Parsed;
+			readonly statements:
+				| V.Read<TypeScriptMap, 'declaration.function'>
+				| V.Read<TypeScriptMap, 'declaration.function.signature'>
+				| V.Read<TypeScriptMap, 'declaration.import.alias'>
+				| V.Read<TypeScriptMap, 'declaration.module'>
+				| V.Read<TypeScriptMap, 'declaration.module.external'>
+				| V.Read<TypeScriptMap, 'declaration.module.global'>
+				| V.Read<TypeScriptMap, 'declaration.module_property'>
+				| V.Read<TypeScriptMap, 'declaration.type.class'>
+				| V.Read<TypeScriptMap, 'declaration.type.enum'>
+				| V.Read<TypeScriptMap, 'declaration.type.interface'>
+				| V.Read<TypeScriptMap, 'declaration.type.type_alias'>
+				| V.Read<TypeScriptMap, 'declaration.variable'>
+				| V.Read<TypeScriptMap, 'declaration.variable.constant'>
+				| V.Read<TypeScriptMap, 'declaration.variable.reassignable'>
+				| V.Read<TypeScriptMap, 'declaration.variable.reassignable.function_scoped'>
+				| V.Read<TypeScriptMap, 'expression.assignment'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.and'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.bitwise_and'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.bitwise_or'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.bitwise_xor'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.coalesce'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.divide'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.exponent'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.modulo'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.multiply'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.or'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.shift_left'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.shift_right'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.shift_right_unsigned'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.subtract'>
+				| V.Read<TypeScriptMap, 'expression.await'>
+				| V.Read<TypeScriptMap, 'expression.binary.arithmetic.add'>
+				| V.Read<TypeScriptMap, 'expression.binary.arithmetic.divide'>
+				| V.Read<TypeScriptMap, 'expression.binary.arithmetic.exponent'>
+				| V.Read<TypeScriptMap, 'expression.binary.arithmetic.modulo'>
+				| V.Read<TypeScriptMap, 'expression.binary.arithmetic.multiply'>
+				| V.Read<TypeScriptMap, 'expression.binary.arithmetic.subtract'>
+				| V.Read<TypeScriptMap, 'expression.binary.bitwise.and'>
+				| V.Read<TypeScriptMap, 'expression.binary.bitwise.or'>
+				| V.Read<TypeScriptMap, 'expression.binary.bitwise.xor'>
+				| V.Read<TypeScriptMap, 'expression.binary.coalesce'>
+				| V.Read<TypeScriptMap, 'expression.binary.comparison.equal'>
+				| V.Read<TypeScriptMap, 'expression.binary.comparison.greater'>
+				| V.Read<TypeScriptMap, 'expression.binary.comparison.greater_equal'>
+				| V.Read<TypeScriptMap, 'expression.binary.comparison.less'>
+				| V.Read<TypeScriptMap, 'expression.binary.comparison.less_equal'>
+				| V.Read<TypeScriptMap, 'expression.binary.comparison.loose_equal'>
+				| V.Read<TypeScriptMap, 'expression.binary.comparison.loose_not_equal'>
+				| V.Read<TypeScriptMap, 'expression.binary.comparison.not_equal'>
+				| V.Read<TypeScriptMap, 'expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'expression.binary.logical.or'>
+				| V.Read<TypeScriptMap, 'expression.binary.membership.in'>
+				| V.Read<TypeScriptMap, 'expression.binary.membership.instanceof'>
+				| V.Read<TypeScriptMap, 'expression.binary.shift.left'>
+				| V.Read<TypeScriptMap, 'expression.binary.shift.right'>
+				| V.Read<TypeScriptMap, 'expression.binary.shift.right_unsigned'>
+				| V.Read<TypeScriptMap, 'expression.call'>
+				| V.Read<TypeScriptMap, 'expression.call.construct'>
+				| V.Read<TypeScriptMap, 'expression.call.construct.bare'>
+				| V.Read<TypeScriptMap, 'expression.call.member'>
+				| V.Read<TypeScriptMap, 'expression.call.template'>
+				| V.Read<TypeScriptMap, 'expression.cast.assertion'>
+				| V.Read<TypeScriptMap, 'expression.cast.assertion.angle_bracket'>
+				| V.Read<TypeScriptMap, 'expression.cast.non_null'>
+				| V.Read<TypeScriptMap, 'expression.cast.satisfies'>
+				| V.Read<TypeScriptMap, 'expression.class'>
+				| V.Read<TypeScriptMap, 'expression.collection.list'>
+				| V.Read<TypeScriptMap, 'expression.collection.object'>
+				| V.Read<TypeScriptMap, 'expression.conditional'>
+				| V.Read<TypeScriptMap, 'expression.function'>
+				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.lambda'>
+				| V.Read<TypeScriptMap, 'expression.member'>
+				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Read<TypeScriptMap, 'expression.parenthesized'>
+				| V.Read<TypeScriptMap, 'expression.sequence'>
+				| V.Read<TypeScriptMap, 'expression.subscript'>
+				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
+				| V.Read<TypeScriptMap, 'expression.unary.delete'>
+				| V.Read<TypeScriptMap, 'expression.unary.negation'>
+				| V.Read<TypeScriptMap, 'expression.unary.not'>
+				| V.Read<TypeScriptMap, 'expression.unary.plus'>
+				| V.Read<TypeScriptMap, 'expression.unary.typeof'>
+				| V.Read<TypeScriptMap, 'expression.unary.void'>
+				| V.Read<TypeScriptMap, 'expression.update.decrement'>
+				| V.Read<TypeScriptMap, 'expression.update.increment'>
+				| V.Read<TypeScriptMap, 'expression.yield'>
+				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
+				| V.Read<TypeScriptMap, 'identifier'>
+				| V.Text<TypeScriptMap, 'identifier'>
+				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.regex'>
+				| V.Read<TypeScriptMap, 'literal.string'>
+				| V.Read<TypeScriptMap, 'literal.string.interpolated'>
+				| V.Read<TypeScriptMap, 'statement.block'>
+				| V.Read<TypeScriptMap, 'statement.break'>
+				| V.Read<TypeScriptMap, 'statement.continue'>
+				| V.Read<TypeScriptMap, 'statement.debugger'>
+				| V.Text<TypeScriptMap, 'statement.empty'>
+				| V.Read<TypeScriptMap, 'statement.export'>
+				| V.Read<TypeScriptMap, 'statement.export.all'>
+				| V.Read<TypeScriptMap, 'statement.export.default'>
+				| V.Read<TypeScriptMap, 'statement.if'>
+				| V.Read<TypeScriptMap, 'statement.import'>
+				| V.Read<TypeScriptMap, 'statement.import.alias'>
+				| V.Read<TypeScriptMap, 'statement.labeled'>
+				| V.Read<TypeScriptMap, 'statement.loop.counted'>
+				| V.Read<TypeScriptMap, 'statement.loop.do_while'>
+				| V.Read<TypeScriptMap, 'statement.loop.for_each'>
+				| V.Read<TypeScriptMap, 'statement.loop.for_each.enumerate'>
+				| V.Read<TypeScriptMap, 'statement.loop.while'>
+				| V.Read<TypeScriptMap, 'statement.return'>
+				| V.Read<TypeScriptMap, 'statement.scope'>
+				| V.Read<TypeScriptMap, 'statement.switch'>
+				| V.Read<TypeScriptMap, 'statement.throw'>
+				| V.Read<TypeScriptMap, 'statement.try'>
+				| ';'
+				| 'import.meta'
+				| 'new.target'
+				| 'super'
+				| 'this'
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed;
+			readonly typeParameters: V.Read<TypeScriptMap, 'declaration.type_parameter'>;
+			readonly $forms: V.Form<'name'>;
+		};
+		readonly 'declaration.member.method.static.public': {
+			readonly attributes: V.Read<TypeScriptMap, 'attribute'>;
+			readonly name:
+				| V.Read<TypeScriptMap, 'expression.assignment'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.and'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.bitwise_and'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.bitwise_or'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.bitwise_xor'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.coalesce'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.divide'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.exponent'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.modulo'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.multiply'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.or'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.shift_left'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.shift_right'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.shift_right_unsigned'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.subtract'>
+				| V.Read<TypeScriptMap, 'expression.await'>
+				| V.Read<TypeScriptMap, 'expression.binary.arithmetic.add'>
+				| V.Read<TypeScriptMap, 'expression.binary.arithmetic.divide'>
+				| V.Read<TypeScriptMap, 'expression.binary.arithmetic.exponent'>
+				| V.Read<TypeScriptMap, 'expression.binary.arithmetic.modulo'>
+				| V.Read<TypeScriptMap, 'expression.binary.arithmetic.multiply'>
+				| V.Read<TypeScriptMap, 'expression.binary.arithmetic.subtract'>
+				| V.Read<TypeScriptMap, 'expression.binary.bitwise.and'>
+				| V.Read<TypeScriptMap, 'expression.binary.bitwise.or'>
+				| V.Read<TypeScriptMap, 'expression.binary.bitwise.xor'>
+				| V.Read<TypeScriptMap, 'expression.binary.coalesce'>
+				| V.Read<TypeScriptMap, 'expression.binary.comparison.equal'>
+				| V.Read<TypeScriptMap, 'expression.binary.comparison.greater'>
+				| V.Read<TypeScriptMap, 'expression.binary.comparison.greater_equal'>
+				| V.Read<TypeScriptMap, 'expression.binary.comparison.less'>
+				| V.Read<TypeScriptMap, 'expression.binary.comparison.less_equal'>
+				| V.Read<TypeScriptMap, 'expression.binary.comparison.loose_equal'>
+				| V.Read<TypeScriptMap, 'expression.binary.comparison.loose_not_equal'>
+				| V.Read<TypeScriptMap, 'expression.binary.comparison.not_equal'>
+				| V.Read<TypeScriptMap, 'expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'expression.binary.logical.or'>
+				| V.Read<TypeScriptMap, 'expression.binary.membership.in'>
+				| V.Read<TypeScriptMap, 'expression.binary.membership.instanceof'>
+				| V.Read<TypeScriptMap, 'expression.binary.shift.left'>
+				| V.Read<TypeScriptMap, 'expression.binary.shift.right'>
+				| V.Read<TypeScriptMap, 'expression.binary.shift.right_unsigned'>
+				| V.Read<TypeScriptMap, 'expression.call'>
+				| V.Read<TypeScriptMap, 'expression.call.construct'>
+				| V.Read<TypeScriptMap, 'expression.call.construct.bare'>
+				| V.Read<TypeScriptMap, 'expression.call.member'>
+				| V.Read<TypeScriptMap, 'expression.call.template'>
+				| V.Read<TypeScriptMap, 'expression.cast.assertion'>
+				| V.Read<TypeScriptMap, 'expression.cast.assertion.angle_bracket'>
+				| V.Read<TypeScriptMap, 'expression.cast.non_null'>
+				| V.Read<TypeScriptMap, 'expression.cast.satisfies'>
+				| V.Read<TypeScriptMap, 'expression.class'>
+				| V.Read<TypeScriptMap, 'expression.collection.list'>
+				| V.Read<TypeScriptMap, 'expression.collection.object'>
+				| V.Read<TypeScriptMap, 'expression.conditional'>
+				| V.Read<TypeScriptMap, 'expression.function'>
+				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.lambda'>
+				| V.Read<TypeScriptMap, 'expression.member'>
+				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Read<TypeScriptMap, 'expression.parenthesized'>
+				| V.Read<TypeScriptMap, 'expression.subscript'>
+				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
+				| V.Read<TypeScriptMap, 'expression.unary.delete'>
+				| V.Read<TypeScriptMap, 'expression.unary.negation'>
+				| V.Read<TypeScriptMap, 'expression.unary.not'>
+				| V.Read<TypeScriptMap, 'expression.unary.plus'>
+				| V.Read<TypeScriptMap, 'expression.unary.typeof'>
+				| V.Read<TypeScriptMap, 'expression.unary.void'>
+				| V.Read<TypeScriptMap, 'expression.update.decrement'>
+				| V.Read<TypeScriptMap, 'expression.update.increment'>
+				| V.Read<TypeScriptMap, 'expression.yield'>
+				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
+				| V.Read<TypeScriptMap, 'identifier'>
+				| V.Text<TypeScriptMap, 'identifier'>
+				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.regex'>
+				| V.Read<TypeScriptMap, 'literal.string'>
+				| V.Read<TypeScriptMap, 'literal.string.interpolated'>
+				| 'import.meta'
+				| 'new.target'
+				| 'super'
+				| 'this'
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed;
+			readonly parameters:
+				| V.Read<TypeScriptMap, 'declaration.parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.public'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
+			readonly receiver: V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
+			readonly returnType:
+				| V.Read<TypeScriptMap, 'identifier'>
+				| V.Text<TypeScriptMap, 'identifier'>
+				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'type.array'>
+				| V.Read<TypeScriptMap, 'type.conditional'>
+				| V.Read<TypeScriptMap, 'type.function'>
+				| V.Read<TypeScriptMap, 'type.function.constructor'>
+				| V.Read<TypeScriptMap, 'type.generic'>
+				| V.Read<TypeScriptMap, 'type.import'>
+				| V.Read<TypeScriptMap, 'type.indexed_access'>
+				| V.Read<TypeScriptMap, 'type.infer'>
+				| V.Read<TypeScriptMap, 'type.intersection'>
+				| V.Read<TypeScriptMap, 'type.literal'>
+				| V.Read<TypeScriptMap, 'type.mapped'>
+				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
+				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
+				| V.Read<TypeScriptMap, 'type.mapped.mutable.required'>
+				| V.Read<TypeScriptMap, 'type.mapped.optional'>
+				| V.Read<TypeScriptMap, 'type.mapped.readonly'>
+				| V.Read<TypeScriptMap, 'type.mapped.readonly.optional'>
+				| V.Read<TypeScriptMap, 'type.mapped.readonly.required'>
+				| V.Read<TypeScriptMap, 'type.mapped.required'>
+				| V.Read<TypeScriptMap, 'type.object'>
+				| V.Read<TypeScriptMap, 'type.operator.keyof'>
+				| V.Read<TypeScriptMap, 'type.operator.readonly'>
+				| V.Text<TypeScriptMap, 'type.operator.unique'>
+				| V.Read<TypeScriptMap, 'type.parenthesized'>
+				| V.Read<TypeScriptMap, 'type.predicate'>
+				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
+				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.never'>
+				| V.Text<TypeScriptMap, 'type.primitive.object'>
+				| V.Text<TypeScriptMap, 'type.primitive.string'>
+				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
+				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
+				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
+				| V.Text<TypeScriptMap, 'type.primitive.void'>
+				| V.Read<TypeScriptMap, 'type.query'>
+				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Read<TypeScriptMap, 'type.template'>
+				| V.Read<TypeScriptMap, 'type.tuple'>
+				| V.Read<TypeScriptMap, 'type.union'>
+				| 'any'
+				| 'boolean'
+				| 'const'
+				| 'never'
+				| 'number'
+				| 'object'
+				| 'string'
+				| 'symbol'
+				| 'this'
+				| 'unique symbol'
+				| 'unknown'
+				| 'void'
+				| T.MappedType.Parsed;
+			readonly statements:
+				| V.Read<TypeScriptMap, 'declaration.function'>
+				| V.Read<TypeScriptMap, 'declaration.function.signature'>
+				| V.Read<TypeScriptMap, 'declaration.import.alias'>
+				| V.Read<TypeScriptMap, 'declaration.module'>
+				| V.Read<TypeScriptMap, 'declaration.module.external'>
+				| V.Read<TypeScriptMap, 'declaration.module.global'>
+				| V.Read<TypeScriptMap, 'declaration.module_property'>
+				| V.Read<TypeScriptMap, 'declaration.type.class'>
+				| V.Read<TypeScriptMap, 'declaration.type.enum'>
+				| V.Read<TypeScriptMap, 'declaration.type.interface'>
+				| V.Read<TypeScriptMap, 'declaration.type.type_alias'>
+				| V.Read<TypeScriptMap, 'declaration.variable'>
+				| V.Read<TypeScriptMap, 'declaration.variable.constant'>
+				| V.Read<TypeScriptMap, 'declaration.variable.reassignable'>
+				| V.Read<TypeScriptMap, 'declaration.variable.reassignable.function_scoped'>
+				| V.Read<TypeScriptMap, 'expression.assignment'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.and'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.bitwise_and'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.bitwise_or'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.bitwise_xor'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.coalesce'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.divide'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.exponent'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.modulo'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.multiply'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.or'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.shift_left'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.shift_right'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.shift_right_unsigned'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.subtract'>
+				| V.Read<TypeScriptMap, 'expression.await'>
+				| V.Read<TypeScriptMap, 'expression.binary.arithmetic.add'>
+				| V.Read<TypeScriptMap, 'expression.binary.arithmetic.divide'>
+				| V.Read<TypeScriptMap, 'expression.binary.arithmetic.exponent'>
+				| V.Read<TypeScriptMap, 'expression.binary.arithmetic.modulo'>
+				| V.Read<TypeScriptMap, 'expression.binary.arithmetic.multiply'>
+				| V.Read<TypeScriptMap, 'expression.binary.arithmetic.subtract'>
+				| V.Read<TypeScriptMap, 'expression.binary.bitwise.and'>
+				| V.Read<TypeScriptMap, 'expression.binary.bitwise.or'>
+				| V.Read<TypeScriptMap, 'expression.binary.bitwise.xor'>
+				| V.Read<TypeScriptMap, 'expression.binary.coalesce'>
+				| V.Read<TypeScriptMap, 'expression.binary.comparison.equal'>
+				| V.Read<TypeScriptMap, 'expression.binary.comparison.greater'>
+				| V.Read<TypeScriptMap, 'expression.binary.comparison.greater_equal'>
+				| V.Read<TypeScriptMap, 'expression.binary.comparison.less'>
+				| V.Read<TypeScriptMap, 'expression.binary.comparison.less_equal'>
+				| V.Read<TypeScriptMap, 'expression.binary.comparison.loose_equal'>
+				| V.Read<TypeScriptMap, 'expression.binary.comparison.loose_not_equal'>
+				| V.Read<TypeScriptMap, 'expression.binary.comparison.not_equal'>
+				| V.Read<TypeScriptMap, 'expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'expression.binary.logical.or'>
+				| V.Read<TypeScriptMap, 'expression.binary.membership.in'>
+				| V.Read<TypeScriptMap, 'expression.binary.membership.instanceof'>
+				| V.Read<TypeScriptMap, 'expression.binary.shift.left'>
+				| V.Read<TypeScriptMap, 'expression.binary.shift.right'>
+				| V.Read<TypeScriptMap, 'expression.binary.shift.right_unsigned'>
+				| V.Read<TypeScriptMap, 'expression.call'>
+				| V.Read<TypeScriptMap, 'expression.call.construct'>
+				| V.Read<TypeScriptMap, 'expression.call.construct.bare'>
+				| V.Read<TypeScriptMap, 'expression.call.member'>
+				| V.Read<TypeScriptMap, 'expression.call.template'>
+				| V.Read<TypeScriptMap, 'expression.cast.assertion'>
+				| V.Read<TypeScriptMap, 'expression.cast.assertion.angle_bracket'>
+				| V.Read<TypeScriptMap, 'expression.cast.non_null'>
+				| V.Read<TypeScriptMap, 'expression.cast.satisfies'>
+				| V.Read<TypeScriptMap, 'expression.class'>
+				| V.Read<TypeScriptMap, 'expression.collection.list'>
+				| V.Read<TypeScriptMap, 'expression.collection.object'>
+				| V.Read<TypeScriptMap, 'expression.conditional'>
+				| V.Read<TypeScriptMap, 'expression.function'>
+				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.lambda'>
+				| V.Read<TypeScriptMap, 'expression.member'>
+				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Read<TypeScriptMap, 'expression.parenthesized'>
+				| V.Read<TypeScriptMap, 'expression.sequence'>
+				| V.Read<TypeScriptMap, 'expression.subscript'>
+				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
+				| V.Read<TypeScriptMap, 'expression.unary.delete'>
+				| V.Read<TypeScriptMap, 'expression.unary.negation'>
+				| V.Read<TypeScriptMap, 'expression.unary.not'>
+				| V.Read<TypeScriptMap, 'expression.unary.plus'>
+				| V.Read<TypeScriptMap, 'expression.unary.typeof'>
+				| V.Read<TypeScriptMap, 'expression.unary.void'>
+				| V.Read<TypeScriptMap, 'expression.update.decrement'>
+				| V.Read<TypeScriptMap, 'expression.update.increment'>
+				| V.Read<TypeScriptMap, 'expression.yield'>
+				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
+				| V.Read<TypeScriptMap, 'identifier'>
+				| V.Text<TypeScriptMap, 'identifier'>
+				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.regex'>
+				| V.Read<TypeScriptMap, 'literal.string'>
+				| V.Read<TypeScriptMap, 'literal.string.interpolated'>
+				| V.Read<TypeScriptMap, 'statement.block'>
+				| V.Read<TypeScriptMap, 'statement.break'>
+				| V.Read<TypeScriptMap, 'statement.continue'>
+				| V.Read<TypeScriptMap, 'statement.debugger'>
+				| V.Text<TypeScriptMap, 'statement.empty'>
+				| V.Read<TypeScriptMap, 'statement.export'>
+				| V.Read<TypeScriptMap, 'statement.export.all'>
+				| V.Read<TypeScriptMap, 'statement.export.default'>
+				| V.Read<TypeScriptMap, 'statement.if'>
+				| V.Read<TypeScriptMap, 'statement.import'>
+				| V.Read<TypeScriptMap, 'statement.import.alias'>
+				| V.Read<TypeScriptMap, 'statement.labeled'>
+				| V.Read<TypeScriptMap, 'statement.loop.counted'>
+				| V.Read<TypeScriptMap, 'statement.loop.do_while'>
+				| V.Read<TypeScriptMap, 'statement.loop.for_each'>
+				| V.Read<TypeScriptMap, 'statement.loop.for_each.enumerate'>
+				| V.Read<TypeScriptMap, 'statement.loop.while'>
+				| V.Read<TypeScriptMap, 'statement.return'>
+				| V.Read<TypeScriptMap, 'statement.scope'>
+				| V.Read<TypeScriptMap, 'statement.switch'>
+				| V.Read<TypeScriptMap, 'statement.throw'>
+				| V.Read<TypeScriptMap, 'statement.try'>
+				| ';'
+				| 'import.meta'
+				| 'new.target'
+				| 'super'
+				| 'this'
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed;
+			readonly typeParameters: V.Read<TypeScriptMap, 'declaration.type_parameter'>;
+			readonly $forms: V.Form<'name'>;
+		};
 		readonly 'declaration.member.property': {
 			readonly attributes: V.Read<TypeScriptMap, 'attribute'>;
 			readonly name:
@@ -14466,6 +16406,14 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.member.method.signature.private'>
 				| V.Read<TypeScriptMap, 'declaration.member.method.signature.protected'>
 				| V.Read<TypeScriptMap, 'declaration.member.method.signature.public'>
+				| V.Read<TypeScriptMap, 'declaration.member.method.signature.static'>
+				| V.Read<TypeScriptMap, 'declaration.member.method.signature.static.private'>
+				| V.Read<TypeScriptMap, 'declaration.member.method.signature.static.protected'>
+				| V.Read<TypeScriptMap, 'declaration.member.method.signature.static.public'>
+				| V.Read<TypeScriptMap, 'declaration.member.method.static'>
+				| V.Read<TypeScriptMap, 'declaration.member.method.static.private'>
+				| V.Read<TypeScriptMap, 'declaration.member.method.static.protected'>
+				| V.Read<TypeScriptMap, 'declaration.member.method.static.public'>
 				| V.Read<TypeScriptMap, 'declaration.member.property'>
 				| V.Read<TypeScriptMap, 'declaration.member.property.private'>
 				| V.Read<TypeScriptMap, 'declaration.member.property.protected'>
@@ -14506,6 +16454,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.member.method.signature.private'>
 				| V.Read<TypeScriptMap, 'declaration.member.method.signature.protected'>
 				| V.Read<TypeScriptMap, 'declaration.member.method.signature.public'>
+				| V.Read<TypeScriptMap, 'declaration.member.method.signature.static'>
+				| V.Read<TypeScriptMap, 'declaration.member.method.signature.static.private'>
+				| V.Read<TypeScriptMap, 'declaration.member.method.signature.static.protected'>
+				| V.Read<TypeScriptMap, 'declaration.member.method.signature.static.public'>
 				| V.Read<TypeScriptMap, 'declaration.member.signature.call'>
 				| V.Read<TypeScriptMap, 'declaration.member.signature.construct'>
 				| V.Read<TypeScriptMap, 'declaration.member.signature.index'>
@@ -24525,6 +26477,14 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.member.method.signature.private'>
 				| V.Read<TypeScriptMap, 'declaration.member.method.signature.protected'>
 				| V.Read<TypeScriptMap, 'declaration.member.method.signature.public'>
+				| V.Read<TypeScriptMap, 'declaration.member.method.signature.static'>
+				| V.Read<TypeScriptMap, 'declaration.member.method.signature.static.private'>
+				| V.Read<TypeScriptMap, 'declaration.member.method.signature.static.protected'>
+				| V.Read<TypeScriptMap, 'declaration.member.method.signature.static.public'>
+				| V.Read<TypeScriptMap, 'declaration.member.method.static'>
+				| V.Read<TypeScriptMap, 'declaration.member.method.static.private'>
+				| V.Read<TypeScriptMap, 'declaration.member.method.static.protected'>
+				| V.Read<TypeScriptMap, 'declaration.member.method.static.public'>
 				| V.Read<TypeScriptMap, 'declaration.member.property'>
 				| V.Read<TypeScriptMap, 'declaration.member.property.private'>
 				| V.Read<TypeScriptMap, 'declaration.member.property.protected'>
@@ -24657,6 +26617,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.member.method.private'>
 				| V.Read<TypeScriptMap, 'declaration.member.method.protected'>
 				| V.Read<TypeScriptMap, 'declaration.member.method.public'>
+				| V.Read<TypeScriptMap, 'declaration.member.method.static'>
+				| V.Read<TypeScriptMap, 'declaration.member.method.static.private'>
+				| V.Read<TypeScriptMap, 'declaration.member.method.static.protected'>
+				| V.Read<TypeScriptMap, 'declaration.member.method.static.public'>
 				| V.Read<TypeScriptMap, 'element.pair'>
 				| V.Read<TypeScriptMap, 'element.spread'>
 				| V.Read<TypeScriptMap, 'identifier'>
@@ -33130,6 +35094,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.member.method.signature.private'>
 				| V.Read<TypeScriptMap, 'declaration.member.method.signature.protected'>
 				| V.Read<TypeScriptMap, 'declaration.member.method.signature.public'>
+				| V.Read<TypeScriptMap, 'declaration.member.method.signature.static'>
+				| V.Read<TypeScriptMap, 'declaration.member.method.signature.static.private'>
+				| V.Read<TypeScriptMap, 'declaration.member.method.signature.static.protected'>
+				| V.Read<TypeScriptMap, 'declaration.member.method.signature.static.public'>
 				| V.Read<TypeScriptMap, 'declaration.member.signature.call'>
 				| V.Read<TypeScriptMap, 'declaration.member.signature.construct'>
 				| V.Read<TypeScriptMap, 'declaration.member.signature.index'>
@@ -33780,6 +35748,14 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly 'declaration.member.method.signature.private': TSKindId.MethodSignaturePlain;
 			readonly 'declaration.member.method.signature.protected': TSKindId.MethodSignaturePlain;
 			readonly 'declaration.member.method.signature.public': TSKindId.MethodSignaturePlain;
+			readonly 'declaration.member.method.signature.static': TSKindId.MethodSignaturePlain;
+			readonly 'declaration.member.method.signature.static.private': TSKindId.MethodSignaturePlain;
+			readonly 'declaration.member.method.signature.static.protected': TSKindId.MethodSignaturePlain;
+			readonly 'declaration.member.method.signature.static.public': TSKindId.MethodSignaturePlain;
+			readonly 'declaration.member.method.static': TSKindId.MethodDefinitionPlain;
+			readonly 'declaration.member.method.static.private': TSKindId.MethodDefinitionPlain;
+			readonly 'declaration.member.method.static.protected': TSKindId.MethodDefinitionPlain;
+			readonly 'declaration.member.method.static.public': TSKindId.MethodDefinitionPlain;
 			readonly 'declaration.member.property': TSKindId.PublicFieldDefinitionAccessor;
 			readonly 'declaration.member.property.private': TSKindId.PublicFieldDefinitionAccessor;
 			readonly 'declaration.member.property.protected': TSKindId.PublicFieldDefinitionAccessor;
@@ -34176,8 +36152,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			| 'optional'
 			| 'override'
 			| 'privateName'
-			| 'readonly'
-			| 'static';
+			| 'readonly';
 		readonly 'declaration.member.method.private':
 			| 'async'
 			| 'computed'
@@ -34185,8 +36160,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			| 'optional'
 			| 'override'
 			| 'privateName'
-			| 'readonly'
-			| 'static';
+			| 'readonly';
 		readonly 'declaration.member.method.protected':
 			| 'async'
 			| 'computed'
@@ -34194,8 +36168,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			| 'optional'
 			| 'override'
 			| 'privateName'
-			| 'readonly'
-			| 'static';
+			| 'readonly';
 		readonly 'declaration.member.method.public':
 			| 'async'
 			| 'computed'
@@ -34203,8 +36176,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			| 'optional'
 			| 'override'
 			| 'privateName'
-			| 'readonly'
-			| 'static';
+			| 'readonly';
 		readonly 'declaration.member.method.signature':
 			| 'async'
 			| 'computed'
@@ -34212,8 +36184,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			| 'optional'
 			| 'override'
 			| 'privateName'
-			| 'readonly'
-			| 'static';
+			| 'readonly';
 		readonly 'declaration.member.method.signature.abstract':
 			| 'computed'
 			| 'generator'
@@ -34245,8 +36216,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			| 'optional'
 			| 'override'
 			| 'privateName'
-			| 'readonly'
-			| 'static';
+			| 'readonly';
 		readonly 'declaration.member.method.signature.protected':
 			| 'async'
 			| 'computed'
@@ -34254,8 +36224,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			| 'optional'
 			| 'override'
 			| 'privateName'
-			| 'readonly'
-			| 'static';
+			| 'readonly';
 		readonly 'declaration.member.method.signature.public':
 			| 'async'
 			| 'computed'
@@ -34263,8 +36232,71 @@ export interface TypeScriptMap extends V.GrammarMap {
 			| 'optional'
 			| 'override'
 			| 'privateName'
-			| 'readonly'
-			| 'static';
+			| 'readonly';
+		readonly 'declaration.member.method.signature.static':
+			| 'async'
+			| 'computed'
+			| 'generator'
+			| 'optional'
+			| 'override'
+			| 'privateName'
+			| 'readonly';
+		readonly 'declaration.member.method.signature.static.private':
+			| 'async'
+			| 'computed'
+			| 'generator'
+			| 'optional'
+			| 'override'
+			| 'privateName'
+			| 'readonly';
+		readonly 'declaration.member.method.signature.static.protected':
+			| 'async'
+			| 'computed'
+			| 'generator'
+			| 'optional'
+			| 'override'
+			| 'privateName'
+			| 'readonly';
+		readonly 'declaration.member.method.signature.static.public':
+			| 'async'
+			| 'computed'
+			| 'generator'
+			| 'optional'
+			| 'override'
+			| 'privateName'
+			| 'readonly';
+		readonly 'declaration.member.method.static':
+			| 'async'
+			| 'computed'
+			| 'generator'
+			| 'optional'
+			| 'override'
+			| 'privateName'
+			| 'readonly';
+		readonly 'declaration.member.method.static.private':
+			| 'async'
+			| 'computed'
+			| 'generator'
+			| 'optional'
+			| 'override'
+			| 'privateName'
+			| 'readonly';
+		readonly 'declaration.member.method.static.protected':
+			| 'async'
+			| 'computed'
+			| 'generator'
+			| 'optional'
+			| 'override'
+			| 'privateName'
+			| 'readonly';
+		readonly 'declaration.member.method.static.public':
+			| 'async'
+			| 'computed'
+			| 'generator'
+			| 'optional'
+			| 'override'
+			| 'privateName'
+			| 'readonly';
 		readonly 'declaration.member.property': 'computed' | 'override' | 'privateName' | 'static';
 		readonly 'declaration.member.property.private': 'computed' | 'override' | 'privateName' | 'static';
 		readonly 'declaration.member.property.protected': 'computed' | 'override' | 'privateName' | 'static';
@@ -34568,6 +36600,42 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly typeParameters: 'declaration.type_parameter';
 		};
 		readonly 'declaration.member.method.signature.public': {
+			readonly receiver: 'declaration.parameter.receiver';
+			readonly typeParameters: 'declaration.type_parameter';
+		};
+		readonly 'declaration.member.method.signature.static': {
+			readonly receiver: 'declaration.parameter.receiver';
+			readonly typeParameters: 'declaration.type_parameter';
+		};
+		readonly 'declaration.member.method.signature.static.private': {
+			readonly receiver: 'declaration.parameter.receiver';
+			readonly typeParameters: 'declaration.type_parameter';
+		};
+		readonly 'declaration.member.method.signature.static.protected': {
+			readonly receiver: 'declaration.parameter.receiver';
+			readonly typeParameters: 'declaration.type_parameter';
+		};
+		readonly 'declaration.member.method.signature.static.public': {
+			readonly receiver: 'declaration.parameter.receiver';
+			readonly typeParameters: 'declaration.type_parameter';
+		};
+		readonly 'declaration.member.method.static': {
+			readonly attributes: 'attribute';
+			readonly receiver: 'declaration.parameter.receiver';
+			readonly typeParameters: 'declaration.type_parameter';
+		};
+		readonly 'declaration.member.method.static.private': {
+			readonly attributes: 'attribute';
+			readonly receiver: 'declaration.parameter.receiver';
+			readonly typeParameters: 'declaration.type_parameter';
+		};
+		readonly 'declaration.member.method.static.protected': {
+			readonly attributes: 'attribute';
+			readonly receiver: 'declaration.parameter.receiver';
+			readonly typeParameters: 'declaration.type_parameter';
+		};
+		readonly 'declaration.member.method.static.public': {
+			readonly attributes: 'attribute';
 			readonly receiver: 'declaration.parameter.receiver';
 			readonly typeParameters: 'declaration.type_parameter';
 		};
@@ -44337,6 +46405,1666 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.union': 'union';
 			};
 		};
+		readonly 'declaration.member.method.signature.static': {
+			readonly name: {
+				readonly 'expression.assignment': 'assignment';
+				readonly 'expression.assignment.compound.add': 'compound.add';
+				readonly 'expression.assignment.compound.and': 'compound.and';
+				readonly 'expression.assignment.compound.bitwise_and': 'bitwise_and';
+				readonly 'expression.assignment.compound.bitwise_or': 'bitwise_or';
+				readonly 'expression.assignment.compound.bitwise_xor': 'bitwise_xor';
+				readonly 'expression.assignment.compound.coalesce': 'compound.coalesce';
+				readonly 'expression.assignment.compound.divide': 'compound.divide';
+				readonly 'expression.assignment.compound.exponent': 'compound.exponent';
+				readonly 'expression.assignment.compound.modulo': 'compound.modulo';
+				readonly 'expression.assignment.compound.multiply': 'compound.multiply';
+				readonly 'expression.assignment.compound.or': 'compound.or';
+				readonly 'expression.assignment.compound.shift_left': 'shift_left';
+				readonly 'expression.assignment.compound.shift_right': 'shift_right';
+				readonly 'expression.assignment.compound.shift_right_unsigned': 'shift_right_unsigned';
+				readonly 'expression.assignment.compound.subtract': 'compound.subtract';
+				readonly 'expression.await': 'await';
+				readonly 'expression.binary.arithmetic.add': 'arithmetic.add';
+				readonly 'expression.binary.arithmetic.divide': 'arithmetic.divide';
+				readonly 'expression.binary.arithmetic.exponent': 'arithmetic.exponent';
+				readonly 'expression.binary.arithmetic.modulo': 'arithmetic.modulo';
+				readonly 'expression.binary.arithmetic.multiply': 'arithmetic.multiply';
+				readonly 'expression.binary.arithmetic.subtract': 'arithmetic.subtract';
+				readonly 'expression.binary.bitwise.and': 'bitwise.and';
+				readonly 'expression.binary.bitwise.or': 'bitwise.or';
+				readonly 'expression.binary.bitwise.xor': 'xor';
+				readonly 'expression.binary.coalesce': 'binary.coalesce';
+				readonly 'expression.binary.comparison.equal': 'equal';
+				readonly 'expression.binary.comparison.greater': 'greater';
+				readonly 'expression.binary.comparison.greater_equal': 'greater_equal';
+				readonly 'expression.binary.comparison.less': 'less';
+				readonly 'expression.binary.comparison.less_equal': 'less_equal';
+				readonly 'expression.binary.comparison.loose_equal': 'loose_equal';
+				readonly 'expression.binary.comparison.loose_not_equal': 'loose_not_equal';
+				readonly 'expression.binary.comparison.not_equal': 'not_equal';
+				readonly 'expression.binary.logical.and': 'logical.and';
+				readonly 'expression.binary.logical.or': 'logical.or';
+				readonly 'expression.binary.membership.in': 'in';
+				readonly 'expression.binary.membership.instanceof': 'instanceof';
+				readonly 'expression.binary.shift.left': 'left';
+				readonly 'expression.binary.shift.right': 'right';
+				readonly 'expression.binary.shift.right_unsigned': 'right_unsigned';
+				readonly 'expression.call': 'call';
+				readonly 'expression.call.construct': 'construct';
+				readonly 'expression.call.construct.bare': 'bare';
+				readonly 'expression.call.member': 'call.member';
+				readonly 'expression.call.template': 'template';
+				readonly 'expression.cast.assertion': 'assertion';
+				readonly 'expression.cast.assertion.angle_bracket': 'angle_bracket';
+				readonly 'expression.cast.non_null': 'non_null';
+				readonly 'expression.cast.satisfies': 'satisfies';
+				readonly 'expression.class': 'class';
+				readonly 'expression.collection.list': 'list';
+				readonly 'expression.collection.object': 'object';
+				readonly 'expression.conditional': 'conditional';
+				readonly 'expression.function': 'function';
+				readonly 'expression.instantiation': 'instantiation';
+				readonly 'expression.lambda': 'lambda';
+				readonly 'expression.meta': 'meta';
+				readonly 'expression.parenthesized': 'parenthesized';
+				readonly 'expression.subscript': 'subscript';
+				readonly 'expression.unary.bitwise_not': 'bitwise_not';
+				readonly 'expression.unary.delete': 'delete';
+				readonly 'expression.unary.negation': 'negation';
+				readonly 'expression.unary.not': 'not';
+				readonly 'expression.unary.plus': 'plus';
+				readonly 'expression.unary.typeof': 'typeof';
+				readonly 'expression.unary.void': 'void';
+				readonly 'expression.update.decrement': 'decrement';
+				readonly 'expression.update.increment': 'increment';
+				readonly 'expression.yield': 'yield';
+				readonly 'expression.yield.delegate': 'delegate';
+				readonly 'identifier.receiver': 'receiver';
+				readonly 'identifier.super': 'super';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.regex': 'regex';
+				readonly 'literal.string': 'string';
+				readonly 'literal.string.interpolated': 'interpolated';
+			};
+			readonly parameters: {
+				readonly 'declaration.parameter': 'parameter';
+				readonly 'declaration.parameter.private': 'private';
+				readonly 'declaration.parameter.protected': 'protected';
+				readonly 'declaration.parameter.public': 'public';
+				readonly 'declaration.parameter.receiver': 'receiver';
+			};
+			readonly returnType: {
+				readonly 'identifier.qualified': 'qualified';
+				readonly 'type.array': 'array';
+				readonly 'type.conditional': 'conditional';
+				readonly 'type.function': 'function';
+				readonly 'type.function.constructor': 'constructor';
+				readonly 'type.generic': 'generic';
+				readonly 'type.import': 'import';
+				readonly 'type.indexed_access': 'indexed_access';
+				readonly 'type.infer': 'infer';
+				readonly 'type.intersection': 'intersection';
+				readonly 'type.literal': 'literal';
+				readonly 'type.mapped': 'mapped';
+				readonly 'type.mapped.mutable': 'mutable';
+				readonly 'type.mapped.mutable.optional': 'mutable.optional';
+				readonly 'type.mapped.mutable.required': 'mutable.required';
+				readonly 'type.mapped.optional': 'mapped.optional';
+				readonly 'type.mapped.readonly': 'mapped.readonly';
+				readonly 'type.mapped.readonly.optional': 'readonly.optional';
+				readonly 'type.mapped.readonly.required': 'readonly.required';
+				readonly 'type.mapped.required': 'mapped.required';
+				readonly 'type.operator.keyof': 'keyof';
+				readonly 'type.operator.readonly': 'operator.readonly';
+				readonly 'type.operator.unique': 'unique';
+				readonly 'type.parenthesized': 'parenthesized';
+				readonly 'type.predicate': 'predicate';
+				readonly 'type.primitive.boolean': 'boolean';
+				readonly 'type.primitive.floating.float64': 'float64';
+				readonly 'type.primitive.never': 'never';
+				readonly 'type.primitive.object': 'primitive.object';
+				readonly 'type.primitive.string': 'string';
+				readonly 'type.primitive.symbol': 'symbol';
+				readonly 'type.primitive.unchecked': 'unchecked';
+				readonly 'type.primitive.unknown': 'unknown';
+				readonly 'type.primitive.void': 'void';
+				readonly 'type.query': 'query';
+				readonly 'type.receiver': 'receiver';
+				readonly 'type.template': 'template';
+				readonly 'type.tuple': 'tuple';
+				readonly 'type.union': 'union';
+			};
+		};
+		readonly 'declaration.member.method.signature.static.private': {
+			readonly name: {
+				readonly 'expression.assignment': 'assignment';
+				readonly 'expression.assignment.compound.add': 'compound.add';
+				readonly 'expression.assignment.compound.and': 'compound.and';
+				readonly 'expression.assignment.compound.bitwise_and': 'bitwise_and';
+				readonly 'expression.assignment.compound.bitwise_or': 'bitwise_or';
+				readonly 'expression.assignment.compound.bitwise_xor': 'bitwise_xor';
+				readonly 'expression.assignment.compound.coalesce': 'compound.coalesce';
+				readonly 'expression.assignment.compound.divide': 'compound.divide';
+				readonly 'expression.assignment.compound.exponent': 'compound.exponent';
+				readonly 'expression.assignment.compound.modulo': 'compound.modulo';
+				readonly 'expression.assignment.compound.multiply': 'compound.multiply';
+				readonly 'expression.assignment.compound.or': 'compound.or';
+				readonly 'expression.assignment.compound.shift_left': 'shift_left';
+				readonly 'expression.assignment.compound.shift_right': 'shift_right';
+				readonly 'expression.assignment.compound.shift_right_unsigned': 'shift_right_unsigned';
+				readonly 'expression.assignment.compound.subtract': 'compound.subtract';
+				readonly 'expression.await': 'await';
+				readonly 'expression.binary.arithmetic.add': 'arithmetic.add';
+				readonly 'expression.binary.arithmetic.divide': 'arithmetic.divide';
+				readonly 'expression.binary.arithmetic.exponent': 'arithmetic.exponent';
+				readonly 'expression.binary.arithmetic.modulo': 'arithmetic.modulo';
+				readonly 'expression.binary.arithmetic.multiply': 'arithmetic.multiply';
+				readonly 'expression.binary.arithmetic.subtract': 'arithmetic.subtract';
+				readonly 'expression.binary.bitwise.and': 'bitwise.and';
+				readonly 'expression.binary.bitwise.or': 'bitwise.or';
+				readonly 'expression.binary.bitwise.xor': 'xor';
+				readonly 'expression.binary.coalesce': 'binary.coalesce';
+				readonly 'expression.binary.comparison.equal': 'equal';
+				readonly 'expression.binary.comparison.greater': 'greater';
+				readonly 'expression.binary.comparison.greater_equal': 'greater_equal';
+				readonly 'expression.binary.comparison.less': 'less';
+				readonly 'expression.binary.comparison.less_equal': 'less_equal';
+				readonly 'expression.binary.comparison.loose_equal': 'loose_equal';
+				readonly 'expression.binary.comparison.loose_not_equal': 'loose_not_equal';
+				readonly 'expression.binary.comparison.not_equal': 'not_equal';
+				readonly 'expression.binary.logical.and': 'logical.and';
+				readonly 'expression.binary.logical.or': 'logical.or';
+				readonly 'expression.binary.membership.in': 'in';
+				readonly 'expression.binary.membership.instanceof': 'instanceof';
+				readonly 'expression.binary.shift.left': 'left';
+				readonly 'expression.binary.shift.right': 'right';
+				readonly 'expression.binary.shift.right_unsigned': 'right_unsigned';
+				readonly 'expression.call': 'call';
+				readonly 'expression.call.construct': 'construct';
+				readonly 'expression.call.construct.bare': 'bare';
+				readonly 'expression.call.member': 'call.member';
+				readonly 'expression.call.template': 'template';
+				readonly 'expression.cast.assertion': 'assertion';
+				readonly 'expression.cast.assertion.angle_bracket': 'angle_bracket';
+				readonly 'expression.cast.non_null': 'non_null';
+				readonly 'expression.cast.satisfies': 'satisfies';
+				readonly 'expression.class': 'class';
+				readonly 'expression.collection.list': 'list';
+				readonly 'expression.collection.object': 'object';
+				readonly 'expression.conditional': 'conditional';
+				readonly 'expression.function': 'function';
+				readonly 'expression.instantiation': 'instantiation';
+				readonly 'expression.lambda': 'lambda';
+				readonly 'expression.meta': 'meta';
+				readonly 'expression.parenthesized': 'parenthesized';
+				readonly 'expression.subscript': 'subscript';
+				readonly 'expression.unary.bitwise_not': 'bitwise_not';
+				readonly 'expression.unary.delete': 'delete';
+				readonly 'expression.unary.negation': 'negation';
+				readonly 'expression.unary.not': 'not';
+				readonly 'expression.unary.plus': 'plus';
+				readonly 'expression.unary.typeof': 'typeof';
+				readonly 'expression.unary.void': 'void';
+				readonly 'expression.update.decrement': 'decrement';
+				readonly 'expression.update.increment': 'increment';
+				readonly 'expression.yield': 'yield';
+				readonly 'expression.yield.delegate': 'delegate';
+				readonly 'identifier.receiver': 'receiver';
+				readonly 'identifier.super': 'super';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.regex': 'regex';
+				readonly 'literal.string': 'string';
+				readonly 'literal.string.interpolated': 'interpolated';
+			};
+			readonly parameters: {
+				readonly 'declaration.parameter': 'parameter';
+				readonly 'declaration.parameter.private': 'private';
+				readonly 'declaration.parameter.protected': 'protected';
+				readonly 'declaration.parameter.public': 'public';
+				readonly 'declaration.parameter.receiver': 'receiver';
+			};
+			readonly returnType: {
+				readonly 'identifier.qualified': 'qualified';
+				readonly 'type.array': 'array';
+				readonly 'type.conditional': 'conditional';
+				readonly 'type.function': 'function';
+				readonly 'type.function.constructor': 'constructor';
+				readonly 'type.generic': 'generic';
+				readonly 'type.import': 'import';
+				readonly 'type.indexed_access': 'indexed_access';
+				readonly 'type.infer': 'infer';
+				readonly 'type.intersection': 'intersection';
+				readonly 'type.literal': 'literal';
+				readonly 'type.mapped': 'mapped';
+				readonly 'type.mapped.mutable': 'mutable';
+				readonly 'type.mapped.mutable.optional': 'mutable.optional';
+				readonly 'type.mapped.mutable.required': 'mutable.required';
+				readonly 'type.mapped.optional': 'mapped.optional';
+				readonly 'type.mapped.readonly': 'mapped.readonly';
+				readonly 'type.mapped.readonly.optional': 'readonly.optional';
+				readonly 'type.mapped.readonly.required': 'readonly.required';
+				readonly 'type.mapped.required': 'mapped.required';
+				readonly 'type.operator.keyof': 'keyof';
+				readonly 'type.operator.readonly': 'operator.readonly';
+				readonly 'type.operator.unique': 'unique';
+				readonly 'type.parenthesized': 'parenthesized';
+				readonly 'type.predicate': 'predicate';
+				readonly 'type.primitive.boolean': 'boolean';
+				readonly 'type.primitive.floating.float64': 'float64';
+				readonly 'type.primitive.never': 'never';
+				readonly 'type.primitive.object': 'primitive.object';
+				readonly 'type.primitive.string': 'string';
+				readonly 'type.primitive.symbol': 'symbol';
+				readonly 'type.primitive.unchecked': 'unchecked';
+				readonly 'type.primitive.unknown': 'unknown';
+				readonly 'type.primitive.void': 'void';
+				readonly 'type.query': 'query';
+				readonly 'type.receiver': 'receiver';
+				readonly 'type.template': 'template';
+				readonly 'type.tuple': 'tuple';
+				readonly 'type.union': 'union';
+			};
+		};
+		readonly 'declaration.member.method.signature.static.protected': {
+			readonly name: {
+				readonly 'expression.assignment': 'assignment';
+				readonly 'expression.assignment.compound.add': 'compound.add';
+				readonly 'expression.assignment.compound.and': 'compound.and';
+				readonly 'expression.assignment.compound.bitwise_and': 'bitwise_and';
+				readonly 'expression.assignment.compound.bitwise_or': 'bitwise_or';
+				readonly 'expression.assignment.compound.bitwise_xor': 'bitwise_xor';
+				readonly 'expression.assignment.compound.coalesce': 'compound.coalesce';
+				readonly 'expression.assignment.compound.divide': 'compound.divide';
+				readonly 'expression.assignment.compound.exponent': 'compound.exponent';
+				readonly 'expression.assignment.compound.modulo': 'compound.modulo';
+				readonly 'expression.assignment.compound.multiply': 'compound.multiply';
+				readonly 'expression.assignment.compound.or': 'compound.or';
+				readonly 'expression.assignment.compound.shift_left': 'shift_left';
+				readonly 'expression.assignment.compound.shift_right': 'shift_right';
+				readonly 'expression.assignment.compound.shift_right_unsigned': 'shift_right_unsigned';
+				readonly 'expression.assignment.compound.subtract': 'compound.subtract';
+				readonly 'expression.await': 'await';
+				readonly 'expression.binary.arithmetic.add': 'arithmetic.add';
+				readonly 'expression.binary.arithmetic.divide': 'arithmetic.divide';
+				readonly 'expression.binary.arithmetic.exponent': 'arithmetic.exponent';
+				readonly 'expression.binary.arithmetic.modulo': 'arithmetic.modulo';
+				readonly 'expression.binary.arithmetic.multiply': 'arithmetic.multiply';
+				readonly 'expression.binary.arithmetic.subtract': 'arithmetic.subtract';
+				readonly 'expression.binary.bitwise.and': 'bitwise.and';
+				readonly 'expression.binary.bitwise.or': 'bitwise.or';
+				readonly 'expression.binary.bitwise.xor': 'xor';
+				readonly 'expression.binary.coalesce': 'binary.coalesce';
+				readonly 'expression.binary.comparison.equal': 'equal';
+				readonly 'expression.binary.comparison.greater': 'greater';
+				readonly 'expression.binary.comparison.greater_equal': 'greater_equal';
+				readonly 'expression.binary.comparison.less': 'less';
+				readonly 'expression.binary.comparison.less_equal': 'less_equal';
+				readonly 'expression.binary.comparison.loose_equal': 'loose_equal';
+				readonly 'expression.binary.comparison.loose_not_equal': 'loose_not_equal';
+				readonly 'expression.binary.comparison.not_equal': 'not_equal';
+				readonly 'expression.binary.logical.and': 'logical.and';
+				readonly 'expression.binary.logical.or': 'logical.or';
+				readonly 'expression.binary.membership.in': 'in';
+				readonly 'expression.binary.membership.instanceof': 'instanceof';
+				readonly 'expression.binary.shift.left': 'left';
+				readonly 'expression.binary.shift.right': 'right';
+				readonly 'expression.binary.shift.right_unsigned': 'right_unsigned';
+				readonly 'expression.call': 'call';
+				readonly 'expression.call.construct': 'construct';
+				readonly 'expression.call.construct.bare': 'bare';
+				readonly 'expression.call.member': 'call.member';
+				readonly 'expression.call.template': 'template';
+				readonly 'expression.cast.assertion': 'assertion';
+				readonly 'expression.cast.assertion.angle_bracket': 'angle_bracket';
+				readonly 'expression.cast.non_null': 'non_null';
+				readonly 'expression.cast.satisfies': 'satisfies';
+				readonly 'expression.class': 'class';
+				readonly 'expression.collection.list': 'list';
+				readonly 'expression.collection.object': 'object';
+				readonly 'expression.conditional': 'conditional';
+				readonly 'expression.function': 'function';
+				readonly 'expression.instantiation': 'instantiation';
+				readonly 'expression.lambda': 'lambda';
+				readonly 'expression.meta': 'meta';
+				readonly 'expression.parenthesized': 'parenthesized';
+				readonly 'expression.subscript': 'subscript';
+				readonly 'expression.unary.bitwise_not': 'bitwise_not';
+				readonly 'expression.unary.delete': 'delete';
+				readonly 'expression.unary.negation': 'negation';
+				readonly 'expression.unary.not': 'not';
+				readonly 'expression.unary.plus': 'plus';
+				readonly 'expression.unary.typeof': 'typeof';
+				readonly 'expression.unary.void': 'void';
+				readonly 'expression.update.decrement': 'decrement';
+				readonly 'expression.update.increment': 'increment';
+				readonly 'expression.yield': 'yield';
+				readonly 'expression.yield.delegate': 'delegate';
+				readonly 'identifier.receiver': 'receiver';
+				readonly 'identifier.super': 'super';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.regex': 'regex';
+				readonly 'literal.string': 'string';
+				readonly 'literal.string.interpolated': 'interpolated';
+			};
+			readonly parameters: {
+				readonly 'declaration.parameter': 'parameter';
+				readonly 'declaration.parameter.private': 'private';
+				readonly 'declaration.parameter.protected': 'protected';
+				readonly 'declaration.parameter.public': 'public';
+				readonly 'declaration.parameter.receiver': 'receiver';
+			};
+			readonly returnType: {
+				readonly 'identifier.qualified': 'qualified';
+				readonly 'type.array': 'array';
+				readonly 'type.conditional': 'conditional';
+				readonly 'type.function': 'function';
+				readonly 'type.function.constructor': 'constructor';
+				readonly 'type.generic': 'generic';
+				readonly 'type.import': 'import';
+				readonly 'type.indexed_access': 'indexed_access';
+				readonly 'type.infer': 'infer';
+				readonly 'type.intersection': 'intersection';
+				readonly 'type.literal': 'literal';
+				readonly 'type.mapped': 'mapped';
+				readonly 'type.mapped.mutable': 'mutable';
+				readonly 'type.mapped.mutable.optional': 'mutable.optional';
+				readonly 'type.mapped.mutable.required': 'mutable.required';
+				readonly 'type.mapped.optional': 'mapped.optional';
+				readonly 'type.mapped.readonly': 'mapped.readonly';
+				readonly 'type.mapped.readonly.optional': 'readonly.optional';
+				readonly 'type.mapped.readonly.required': 'readonly.required';
+				readonly 'type.mapped.required': 'mapped.required';
+				readonly 'type.operator.keyof': 'keyof';
+				readonly 'type.operator.readonly': 'operator.readonly';
+				readonly 'type.operator.unique': 'unique';
+				readonly 'type.parenthesized': 'parenthesized';
+				readonly 'type.predicate': 'predicate';
+				readonly 'type.primitive.boolean': 'boolean';
+				readonly 'type.primitive.floating.float64': 'float64';
+				readonly 'type.primitive.never': 'never';
+				readonly 'type.primitive.object': 'primitive.object';
+				readonly 'type.primitive.string': 'string';
+				readonly 'type.primitive.symbol': 'symbol';
+				readonly 'type.primitive.unchecked': 'unchecked';
+				readonly 'type.primitive.unknown': 'unknown';
+				readonly 'type.primitive.void': 'void';
+				readonly 'type.query': 'query';
+				readonly 'type.receiver': 'receiver';
+				readonly 'type.template': 'template';
+				readonly 'type.tuple': 'tuple';
+				readonly 'type.union': 'union';
+			};
+		};
+		readonly 'declaration.member.method.signature.static.public': {
+			readonly name: {
+				readonly 'expression.assignment': 'assignment';
+				readonly 'expression.assignment.compound.add': 'compound.add';
+				readonly 'expression.assignment.compound.and': 'compound.and';
+				readonly 'expression.assignment.compound.bitwise_and': 'bitwise_and';
+				readonly 'expression.assignment.compound.bitwise_or': 'bitwise_or';
+				readonly 'expression.assignment.compound.bitwise_xor': 'bitwise_xor';
+				readonly 'expression.assignment.compound.coalesce': 'compound.coalesce';
+				readonly 'expression.assignment.compound.divide': 'compound.divide';
+				readonly 'expression.assignment.compound.exponent': 'compound.exponent';
+				readonly 'expression.assignment.compound.modulo': 'compound.modulo';
+				readonly 'expression.assignment.compound.multiply': 'compound.multiply';
+				readonly 'expression.assignment.compound.or': 'compound.or';
+				readonly 'expression.assignment.compound.shift_left': 'shift_left';
+				readonly 'expression.assignment.compound.shift_right': 'shift_right';
+				readonly 'expression.assignment.compound.shift_right_unsigned': 'shift_right_unsigned';
+				readonly 'expression.assignment.compound.subtract': 'compound.subtract';
+				readonly 'expression.await': 'await';
+				readonly 'expression.binary.arithmetic.add': 'arithmetic.add';
+				readonly 'expression.binary.arithmetic.divide': 'arithmetic.divide';
+				readonly 'expression.binary.arithmetic.exponent': 'arithmetic.exponent';
+				readonly 'expression.binary.arithmetic.modulo': 'arithmetic.modulo';
+				readonly 'expression.binary.arithmetic.multiply': 'arithmetic.multiply';
+				readonly 'expression.binary.arithmetic.subtract': 'arithmetic.subtract';
+				readonly 'expression.binary.bitwise.and': 'bitwise.and';
+				readonly 'expression.binary.bitwise.or': 'bitwise.or';
+				readonly 'expression.binary.bitwise.xor': 'xor';
+				readonly 'expression.binary.coalesce': 'binary.coalesce';
+				readonly 'expression.binary.comparison.equal': 'equal';
+				readonly 'expression.binary.comparison.greater': 'greater';
+				readonly 'expression.binary.comparison.greater_equal': 'greater_equal';
+				readonly 'expression.binary.comparison.less': 'less';
+				readonly 'expression.binary.comparison.less_equal': 'less_equal';
+				readonly 'expression.binary.comparison.loose_equal': 'loose_equal';
+				readonly 'expression.binary.comparison.loose_not_equal': 'loose_not_equal';
+				readonly 'expression.binary.comparison.not_equal': 'not_equal';
+				readonly 'expression.binary.logical.and': 'logical.and';
+				readonly 'expression.binary.logical.or': 'logical.or';
+				readonly 'expression.binary.membership.in': 'in';
+				readonly 'expression.binary.membership.instanceof': 'instanceof';
+				readonly 'expression.binary.shift.left': 'left';
+				readonly 'expression.binary.shift.right': 'right';
+				readonly 'expression.binary.shift.right_unsigned': 'right_unsigned';
+				readonly 'expression.call': 'call';
+				readonly 'expression.call.construct': 'construct';
+				readonly 'expression.call.construct.bare': 'bare';
+				readonly 'expression.call.member': 'call.member';
+				readonly 'expression.call.template': 'template';
+				readonly 'expression.cast.assertion': 'assertion';
+				readonly 'expression.cast.assertion.angle_bracket': 'angle_bracket';
+				readonly 'expression.cast.non_null': 'non_null';
+				readonly 'expression.cast.satisfies': 'satisfies';
+				readonly 'expression.class': 'class';
+				readonly 'expression.collection.list': 'list';
+				readonly 'expression.collection.object': 'object';
+				readonly 'expression.conditional': 'conditional';
+				readonly 'expression.function': 'function';
+				readonly 'expression.instantiation': 'instantiation';
+				readonly 'expression.lambda': 'lambda';
+				readonly 'expression.meta': 'meta';
+				readonly 'expression.parenthesized': 'parenthesized';
+				readonly 'expression.subscript': 'subscript';
+				readonly 'expression.unary.bitwise_not': 'bitwise_not';
+				readonly 'expression.unary.delete': 'delete';
+				readonly 'expression.unary.negation': 'negation';
+				readonly 'expression.unary.not': 'not';
+				readonly 'expression.unary.plus': 'plus';
+				readonly 'expression.unary.typeof': 'typeof';
+				readonly 'expression.unary.void': 'void';
+				readonly 'expression.update.decrement': 'decrement';
+				readonly 'expression.update.increment': 'increment';
+				readonly 'expression.yield': 'yield';
+				readonly 'expression.yield.delegate': 'delegate';
+				readonly 'identifier.receiver': 'receiver';
+				readonly 'identifier.super': 'super';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.regex': 'regex';
+				readonly 'literal.string': 'string';
+				readonly 'literal.string.interpolated': 'interpolated';
+			};
+			readonly parameters: {
+				readonly 'declaration.parameter': 'parameter';
+				readonly 'declaration.parameter.private': 'private';
+				readonly 'declaration.parameter.protected': 'protected';
+				readonly 'declaration.parameter.public': 'public';
+				readonly 'declaration.parameter.receiver': 'receiver';
+			};
+			readonly returnType: {
+				readonly 'identifier.qualified': 'qualified';
+				readonly 'type.array': 'array';
+				readonly 'type.conditional': 'conditional';
+				readonly 'type.function': 'function';
+				readonly 'type.function.constructor': 'constructor';
+				readonly 'type.generic': 'generic';
+				readonly 'type.import': 'import';
+				readonly 'type.indexed_access': 'indexed_access';
+				readonly 'type.infer': 'infer';
+				readonly 'type.intersection': 'intersection';
+				readonly 'type.literal': 'literal';
+				readonly 'type.mapped': 'mapped';
+				readonly 'type.mapped.mutable': 'mutable';
+				readonly 'type.mapped.mutable.optional': 'mutable.optional';
+				readonly 'type.mapped.mutable.required': 'mutable.required';
+				readonly 'type.mapped.optional': 'mapped.optional';
+				readonly 'type.mapped.readonly': 'mapped.readonly';
+				readonly 'type.mapped.readonly.optional': 'readonly.optional';
+				readonly 'type.mapped.readonly.required': 'readonly.required';
+				readonly 'type.mapped.required': 'mapped.required';
+				readonly 'type.operator.keyof': 'keyof';
+				readonly 'type.operator.readonly': 'operator.readonly';
+				readonly 'type.operator.unique': 'unique';
+				readonly 'type.parenthesized': 'parenthesized';
+				readonly 'type.predicate': 'predicate';
+				readonly 'type.primitive.boolean': 'boolean';
+				readonly 'type.primitive.floating.float64': 'float64';
+				readonly 'type.primitive.never': 'never';
+				readonly 'type.primitive.object': 'primitive.object';
+				readonly 'type.primitive.string': 'string';
+				readonly 'type.primitive.symbol': 'symbol';
+				readonly 'type.primitive.unchecked': 'unchecked';
+				readonly 'type.primitive.unknown': 'unknown';
+				readonly 'type.primitive.void': 'void';
+				readonly 'type.query': 'query';
+				readonly 'type.receiver': 'receiver';
+				readonly 'type.template': 'template';
+				readonly 'type.tuple': 'tuple';
+				readonly 'type.union': 'union';
+			};
+		};
+		readonly 'declaration.member.method.static': {
+			readonly name: {
+				readonly 'expression.assignment': 'assignment';
+				readonly 'expression.assignment.compound.add': 'compound.add';
+				readonly 'expression.assignment.compound.and': 'compound.and';
+				readonly 'expression.assignment.compound.bitwise_and': 'bitwise_and';
+				readonly 'expression.assignment.compound.bitwise_or': 'bitwise_or';
+				readonly 'expression.assignment.compound.bitwise_xor': 'bitwise_xor';
+				readonly 'expression.assignment.compound.coalesce': 'compound.coalesce';
+				readonly 'expression.assignment.compound.divide': 'compound.divide';
+				readonly 'expression.assignment.compound.exponent': 'compound.exponent';
+				readonly 'expression.assignment.compound.modulo': 'compound.modulo';
+				readonly 'expression.assignment.compound.multiply': 'compound.multiply';
+				readonly 'expression.assignment.compound.or': 'compound.or';
+				readonly 'expression.assignment.compound.shift_left': 'shift_left';
+				readonly 'expression.assignment.compound.shift_right': 'shift_right';
+				readonly 'expression.assignment.compound.shift_right_unsigned': 'shift_right_unsigned';
+				readonly 'expression.assignment.compound.subtract': 'compound.subtract';
+				readonly 'expression.await': 'await';
+				readonly 'expression.binary.arithmetic.add': 'arithmetic.add';
+				readonly 'expression.binary.arithmetic.divide': 'arithmetic.divide';
+				readonly 'expression.binary.arithmetic.exponent': 'arithmetic.exponent';
+				readonly 'expression.binary.arithmetic.modulo': 'arithmetic.modulo';
+				readonly 'expression.binary.arithmetic.multiply': 'arithmetic.multiply';
+				readonly 'expression.binary.arithmetic.subtract': 'arithmetic.subtract';
+				readonly 'expression.binary.bitwise.and': 'bitwise.and';
+				readonly 'expression.binary.bitwise.or': 'bitwise.or';
+				readonly 'expression.binary.bitwise.xor': 'xor';
+				readonly 'expression.binary.coalesce': 'binary.coalesce';
+				readonly 'expression.binary.comparison.equal': 'equal';
+				readonly 'expression.binary.comparison.greater': 'greater';
+				readonly 'expression.binary.comparison.greater_equal': 'greater_equal';
+				readonly 'expression.binary.comparison.less': 'less';
+				readonly 'expression.binary.comparison.less_equal': 'less_equal';
+				readonly 'expression.binary.comparison.loose_equal': 'loose_equal';
+				readonly 'expression.binary.comparison.loose_not_equal': 'loose_not_equal';
+				readonly 'expression.binary.comparison.not_equal': 'not_equal';
+				readonly 'expression.binary.logical.and': 'logical.and';
+				readonly 'expression.binary.logical.or': 'logical.or';
+				readonly 'expression.binary.membership.in': 'in';
+				readonly 'expression.binary.membership.instanceof': 'instanceof';
+				readonly 'expression.binary.shift.left': 'left';
+				readonly 'expression.binary.shift.right': 'right';
+				readonly 'expression.binary.shift.right_unsigned': 'right_unsigned';
+				readonly 'expression.call': 'call';
+				readonly 'expression.call.construct': 'construct';
+				readonly 'expression.call.construct.bare': 'bare';
+				readonly 'expression.call.member': 'call.member';
+				readonly 'expression.call.template': 'template';
+				readonly 'expression.cast.assertion': 'assertion';
+				readonly 'expression.cast.assertion.angle_bracket': 'angle_bracket';
+				readonly 'expression.cast.non_null': 'non_null';
+				readonly 'expression.cast.satisfies': 'satisfies';
+				readonly 'expression.class': 'class';
+				readonly 'expression.collection.list': 'list';
+				readonly 'expression.collection.object': 'object';
+				readonly 'expression.conditional': 'conditional';
+				readonly 'expression.function': 'function';
+				readonly 'expression.instantiation': 'instantiation';
+				readonly 'expression.lambda': 'lambda';
+				readonly 'expression.meta': 'meta';
+				readonly 'expression.parenthesized': 'parenthesized';
+				readonly 'expression.subscript': 'subscript';
+				readonly 'expression.unary.bitwise_not': 'bitwise_not';
+				readonly 'expression.unary.delete': 'delete';
+				readonly 'expression.unary.negation': 'negation';
+				readonly 'expression.unary.not': 'not';
+				readonly 'expression.unary.plus': 'plus';
+				readonly 'expression.unary.typeof': 'typeof';
+				readonly 'expression.unary.void': 'void';
+				readonly 'expression.update.decrement': 'decrement';
+				readonly 'expression.update.increment': 'increment';
+				readonly 'expression.yield': 'yield';
+				readonly 'expression.yield.delegate': 'delegate';
+				readonly 'identifier.receiver': 'receiver';
+				readonly 'identifier.super': 'super';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.regex': 'regex';
+				readonly 'literal.string': 'string';
+				readonly 'literal.string.interpolated': 'interpolated';
+			};
+			readonly parameters: {
+				readonly 'declaration.parameter': 'parameter';
+				readonly 'declaration.parameter.private': 'private';
+				readonly 'declaration.parameter.protected': 'protected';
+				readonly 'declaration.parameter.public': 'public';
+				readonly 'declaration.parameter.receiver': 'receiver';
+			};
+			readonly returnType: {
+				readonly 'identifier.qualified': 'qualified';
+				readonly 'type.array': 'array';
+				readonly 'type.conditional': 'conditional';
+				readonly 'type.function': 'function';
+				readonly 'type.function.constructor': 'constructor';
+				readonly 'type.generic': 'generic';
+				readonly 'type.import': 'import';
+				readonly 'type.indexed_access': 'indexed_access';
+				readonly 'type.infer': 'infer';
+				readonly 'type.intersection': 'intersection';
+				readonly 'type.literal': 'literal';
+				readonly 'type.mapped': 'mapped';
+				readonly 'type.mapped.mutable': 'mutable';
+				readonly 'type.mapped.mutable.optional': 'mutable.optional';
+				readonly 'type.mapped.mutable.required': 'mutable.required';
+				readonly 'type.mapped.optional': 'mapped.optional';
+				readonly 'type.mapped.readonly': 'mapped.readonly';
+				readonly 'type.mapped.readonly.optional': 'readonly.optional';
+				readonly 'type.mapped.readonly.required': 'readonly.required';
+				readonly 'type.mapped.required': 'mapped.required';
+				readonly 'type.operator.keyof': 'keyof';
+				readonly 'type.operator.readonly': 'operator.readonly';
+				readonly 'type.operator.unique': 'unique';
+				readonly 'type.parenthesized': 'parenthesized';
+				readonly 'type.predicate': 'predicate';
+				readonly 'type.primitive.boolean': 'boolean';
+				readonly 'type.primitive.floating.float64': 'float64';
+				readonly 'type.primitive.never': 'never';
+				readonly 'type.primitive.object': 'primitive.object';
+				readonly 'type.primitive.string': 'string';
+				readonly 'type.primitive.symbol': 'symbol';
+				readonly 'type.primitive.unchecked': 'unchecked';
+				readonly 'type.primitive.unknown': 'unknown';
+				readonly 'type.primitive.void': 'void';
+				readonly 'type.query': 'query';
+				readonly 'type.receiver': 'receiver';
+				readonly 'type.template': 'template';
+				readonly 'type.tuple': 'tuple';
+				readonly 'type.union': 'union';
+			};
+			readonly statements: {
+				readonly 'declaration.function.signature': 'signature';
+				readonly 'declaration.module': 'module';
+				readonly 'declaration.module.external': 'external';
+				readonly 'declaration.module.global': 'global';
+				readonly 'declaration.module_property': 'module_property';
+				readonly 'declaration.type.class': 'type.class';
+				readonly 'declaration.type.enum': 'enum';
+				readonly 'declaration.type.interface': 'interface';
+				readonly 'declaration.type.type_alias': 'type_alias';
+				readonly 'declaration.variable': 'variable';
+				readonly 'declaration.variable.constant': 'constant';
+				readonly 'declaration.variable.reassignable': 'reassignable';
+				readonly 'declaration.variable.reassignable.function_scoped': 'function_scoped';
+				readonly 'expression.assignment': 'assignment';
+				readonly 'expression.assignment.compound.add': 'compound.add';
+				readonly 'expression.assignment.compound.and': 'compound.and';
+				readonly 'expression.assignment.compound.bitwise_and': 'bitwise_and';
+				readonly 'expression.assignment.compound.bitwise_or': 'bitwise_or';
+				readonly 'expression.assignment.compound.bitwise_xor': 'bitwise_xor';
+				readonly 'expression.assignment.compound.coalesce': 'compound.coalesce';
+				readonly 'expression.assignment.compound.divide': 'compound.divide';
+				readonly 'expression.assignment.compound.exponent': 'compound.exponent';
+				readonly 'expression.assignment.compound.modulo': 'compound.modulo';
+				readonly 'expression.assignment.compound.multiply': 'compound.multiply';
+				readonly 'expression.assignment.compound.or': 'compound.or';
+				readonly 'expression.assignment.compound.shift_left': 'shift_left';
+				readonly 'expression.assignment.compound.shift_right': 'shift_right';
+				readonly 'expression.assignment.compound.shift_right_unsigned': 'shift_right_unsigned';
+				readonly 'expression.assignment.compound.subtract': 'compound.subtract';
+				readonly 'expression.await': 'await';
+				readonly 'expression.binary.arithmetic.add': 'arithmetic.add';
+				readonly 'expression.binary.arithmetic.divide': 'arithmetic.divide';
+				readonly 'expression.binary.arithmetic.exponent': 'arithmetic.exponent';
+				readonly 'expression.binary.arithmetic.modulo': 'arithmetic.modulo';
+				readonly 'expression.binary.arithmetic.multiply': 'arithmetic.multiply';
+				readonly 'expression.binary.arithmetic.subtract': 'arithmetic.subtract';
+				readonly 'expression.binary.bitwise.and': 'bitwise.and';
+				readonly 'expression.binary.bitwise.or': 'bitwise.or';
+				readonly 'expression.binary.bitwise.xor': 'xor';
+				readonly 'expression.binary.coalesce': 'binary.coalesce';
+				readonly 'expression.binary.comparison.equal': 'equal';
+				readonly 'expression.binary.comparison.greater': 'greater';
+				readonly 'expression.binary.comparison.greater_equal': 'greater_equal';
+				readonly 'expression.binary.comparison.less': 'less';
+				readonly 'expression.binary.comparison.less_equal': 'less_equal';
+				readonly 'expression.binary.comparison.loose_equal': 'loose_equal';
+				readonly 'expression.binary.comparison.loose_not_equal': 'loose_not_equal';
+				readonly 'expression.binary.comparison.not_equal': 'not_equal';
+				readonly 'expression.binary.logical.and': 'logical.and';
+				readonly 'expression.binary.logical.or': 'logical.or';
+				readonly 'expression.binary.membership.in': 'in';
+				readonly 'expression.binary.membership.instanceof': 'instanceof';
+				readonly 'expression.binary.shift.left': 'left';
+				readonly 'expression.binary.shift.right': 'right';
+				readonly 'expression.binary.shift.right_unsigned': 'right_unsigned';
+				readonly 'expression.call': 'call';
+				readonly 'expression.call.construct': 'construct';
+				readonly 'expression.call.construct.bare': 'bare';
+				readonly 'expression.call.member': 'call.member';
+				readonly 'expression.call.template': 'template';
+				readonly 'expression.cast.assertion': 'assertion';
+				readonly 'expression.cast.assertion.angle_bracket': 'angle_bracket';
+				readonly 'expression.cast.non_null': 'non_null';
+				readonly 'expression.cast.satisfies': 'satisfies';
+				readonly 'expression.collection.list': 'list';
+				readonly 'expression.collection.object': 'object';
+				readonly 'expression.conditional': 'conditional';
+				readonly 'expression.instantiation': 'instantiation';
+				readonly 'expression.lambda': 'lambda';
+				readonly 'expression.meta': 'meta';
+				readonly 'expression.parenthesized': 'parenthesized';
+				readonly 'expression.sequence': 'sequence';
+				readonly 'expression.subscript': 'subscript';
+				readonly 'expression.unary.bitwise_not': 'bitwise_not';
+				readonly 'expression.unary.delete': 'delete';
+				readonly 'expression.unary.negation': 'negation';
+				readonly 'expression.unary.not': 'not';
+				readonly 'expression.unary.plus': 'plus';
+				readonly 'expression.unary.typeof': 'typeof';
+				readonly 'expression.unary.void': 'void';
+				readonly 'expression.update.decrement': 'decrement';
+				readonly 'expression.update.increment': 'increment';
+				readonly 'expression.yield': 'yield';
+				readonly 'expression.yield.delegate': 'delegate';
+				readonly 'identifier.receiver': 'receiver';
+				readonly 'identifier.super': 'super';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.regex': 'regex';
+				readonly 'literal.string': 'string';
+				readonly 'literal.string.interpolated': 'interpolated';
+				readonly 'statement.block': 'block';
+				readonly 'statement.break': 'break';
+				readonly 'statement.continue': 'continue';
+				readonly 'statement.debugger': 'debugger';
+				readonly 'statement.empty': 'empty';
+				readonly 'statement.export': 'export';
+				readonly 'statement.export.all': 'all';
+				readonly 'statement.export.default': 'default';
+				readonly 'statement.if': 'if';
+				readonly 'statement.import': 'import';
+				readonly 'statement.labeled': 'labeled';
+				readonly 'statement.loop.counted': 'counted';
+				readonly 'statement.loop.do_while': 'do_while';
+				readonly 'statement.loop.for_each': 'for_each';
+				readonly 'statement.loop.for_each.enumerate': 'enumerate';
+				readonly 'statement.loop.while': 'while';
+				readonly 'statement.return': 'return';
+				readonly 'statement.scope': 'scope';
+				readonly 'statement.switch': 'switch';
+				readonly 'statement.throw': 'throw';
+				readonly 'statement.try': 'try';
+			};
+		};
+		readonly 'declaration.member.method.static.private': {
+			readonly name: {
+				readonly 'expression.assignment': 'assignment';
+				readonly 'expression.assignment.compound.add': 'compound.add';
+				readonly 'expression.assignment.compound.and': 'compound.and';
+				readonly 'expression.assignment.compound.bitwise_and': 'bitwise_and';
+				readonly 'expression.assignment.compound.bitwise_or': 'bitwise_or';
+				readonly 'expression.assignment.compound.bitwise_xor': 'bitwise_xor';
+				readonly 'expression.assignment.compound.coalesce': 'compound.coalesce';
+				readonly 'expression.assignment.compound.divide': 'compound.divide';
+				readonly 'expression.assignment.compound.exponent': 'compound.exponent';
+				readonly 'expression.assignment.compound.modulo': 'compound.modulo';
+				readonly 'expression.assignment.compound.multiply': 'compound.multiply';
+				readonly 'expression.assignment.compound.or': 'compound.or';
+				readonly 'expression.assignment.compound.shift_left': 'shift_left';
+				readonly 'expression.assignment.compound.shift_right': 'shift_right';
+				readonly 'expression.assignment.compound.shift_right_unsigned': 'shift_right_unsigned';
+				readonly 'expression.assignment.compound.subtract': 'compound.subtract';
+				readonly 'expression.await': 'await';
+				readonly 'expression.binary.arithmetic.add': 'arithmetic.add';
+				readonly 'expression.binary.arithmetic.divide': 'arithmetic.divide';
+				readonly 'expression.binary.arithmetic.exponent': 'arithmetic.exponent';
+				readonly 'expression.binary.arithmetic.modulo': 'arithmetic.modulo';
+				readonly 'expression.binary.arithmetic.multiply': 'arithmetic.multiply';
+				readonly 'expression.binary.arithmetic.subtract': 'arithmetic.subtract';
+				readonly 'expression.binary.bitwise.and': 'bitwise.and';
+				readonly 'expression.binary.bitwise.or': 'bitwise.or';
+				readonly 'expression.binary.bitwise.xor': 'xor';
+				readonly 'expression.binary.coalesce': 'binary.coalesce';
+				readonly 'expression.binary.comparison.equal': 'equal';
+				readonly 'expression.binary.comparison.greater': 'greater';
+				readonly 'expression.binary.comparison.greater_equal': 'greater_equal';
+				readonly 'expression.binary.comparison.less': 'less';
+				readonly 'expression.binary.comparison.less_equal': 'less_equal';
+				readonly 'expression.binary.comparison.loose_equal': 'loose_equal';
+				readonly 'expression.binary.comparison.loose_not_equal': 'loose_not_equal';
+				readonly 'expression.binary.comparison.not_equal': 'not_equal';
+				readonly 'expression.binary.logical.and': 'logical.and';
+				readonly 'expression.binary.logical.or': 'logical.or';
+				readonly 'expression.binary.membership.in': 'in';
+				readonly 'expression.binary.membership.instanceof': 'instanceof';
+				readonly 'expression.binary.shift.left': 'left';
+				readonly 'expression.binary.shift.right': 'right';
+				readonly 'expression.binary.shift.right_unsigned': 'right_unsigned';
+				readonly 'expression.call': 'call';
+				readonly 'expression.call.construct': 'construct';
+				readonly 'expression.call.construct.bare': 'bare';
+				readonly 'expression.call.member': 'call.member';
+				readonly 'expression.call.template': 'template';
+				readonly 'expression.cast.assertion': 'assertion';
+				readonly 'expression.cast.assertion.angle_bracket': 'angle_bracket';
+				readonly 'expression.cast.non_null': 'non_null';
+				readonly 'expression.cast.satisfies': 'satisfies';
+				readonly 'expression.class': 'class';
+				readonly 'expression.collection.list': 'list';
+				readonly 'expression.collection.object': 'object';
+				readonly 'expression.conditional': 'conditional';
+				readonly 'expression.function': 'function';
+				readonly 'expression.instantiation': 'instantiation';
+				readonly 'expression.lambda': 'lambda';
+				readonly 'expression.meta': 'meta';
+				readonly 'expression.parenthesized': 'parenthesized';
+				readonly 'expression.subscript': 'subscript';
+				readonly 'expression.unary.bitwise_not': 'bitwise_not';
+				readonly 'expression.unary.delete': 'delete';
+				readonly 'expression.unary.negation': 'negation';
+				readonly 'expression.unary.not': 'not';
+				readonly 'expression.unary.plus': 'plus';
+				readonly 'expression.unary.typeof': 'typeof';
+				readonly 'expression.unary.void': 'void';
+				readonly 'expression.update.decrement': 'decrement';
+				readonly 'expression.update.increment': 'increment';
+				readonly 'expression.yield': 'yield';
+				readonly 'expression.yield.delegate': 'delegate';
+				readonly 'identifier.receiver': 'receiver';
+				readonly 'identifier.super': 'super';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.regex': 'regex';
+				readonly 'literal.string': 'string';
+				readonly 'literal.string.interpolated': 'interpolated';
+			};
+			readonly parameters: {
+				readonly 'declaration.parameter': 'parameter';
+				readonly 'declaration.parameter.private': 'private';
+				readonly 'declaration.parameter.protected': 'protected';
+				readonly 'declaration.parameter.public': 'public';
+				readonly 'declaration.parameter.receiver': 'receiver';
+			};
+			readonly returnType: {
+				readonly 'identifier.qualified': 'qualified';
+				readonly 'type.array': 'array';
+				readonly 'type.conditional': 'conditional';
+				readonly 'type.function': 'function';
+				readonly 'type.function.constructor': 'constructor';
+				readonly 'type.generic': 'generic';
+				readonly 'type.import': 'import';
+				readonly 'type.indexed_access': 'indexed_access';
+				readonly 'type.infer': 'infer';
+				readonly 'type.intersection': 'intersection';
+				readonly 'type.literal': 'literal';
+				readonly 'type.mapped': 'mapped';
+				readonly 'type.mapped.mutable': 'mutable';
+				readonly 'type.mapped.mutable.optional': 'mutable.optional';
+				readonly 'type.mapped.mutable.required': 'mutable.required';
+				readonly 'type.mapped.optional': 'mapped.optional';
+				readonly 'type.mapped.readonly': 'mapped.readonly';
+				readonly 'type.mapped.readonly.optional': 'readonly.optional';
+				readonly 'type.mapped.readonly.required': 'readonly.required';
+				readonly 'type.mapped.required': 'mapped.required';
+				readonly 'type.operator.keyof': 'keyof';
+				readonly 'type.operator.readonly': 'operator.readonly';
+				readonly 'type.operator.unique': 'unique';
+				readonly 'type.parenthesized': 'parenthesized';
+				readonly 'type.predicate': 'predicate';
+				readonly 'type.primitive.boolean': 'boolean';
+				readonly 'type.primitive.floating.float64': 'float64';
+				readonly 'type.primitive.never': 'never';
+				readonly 'type.primitive.object': 'primitive.object';
+				readonly 'type.primitive.string': 'string';
+				readonly 'type.primitive.symbol': 'symbol';
+				readonly 'type.primitive.unchecked': 'unchecked';
+				readonly 'type.primitive.unknown': 'unknown';
+				readonly 'type.primitive.void': 'void';
+				readonly 'type.query': 'query';
+				readonly 'type.receiver': 'receiver';
+				readonly 'type.template': 'template';
+				readonly 'type.tuple': 'tuple';
+				readonly 'type.union': 'union';
+			};
+			readonly statements: {
+				readonly 'declaration.function.signature': 'signature';
+				readonly 'declaration.module': 'module';
+				readonly 'declaration.module.external': 'external';
+				readonly 'declaration.module.global': 'global';
+				readonly 'declaration.module_property': 'module_property';
+				readonly 'declaration.type.class': 'type.class';
+				readonly 'declaration.type.enum': 'enum';
+				readonly 'declaration.type.interface': 'interface';
+				readonly 'declaration.type.type_alias': 'type_alias';
+				readonly 'declaration.variable': 'variable';
+				readonly 'declaration.variable.constant': 'constant';
+				readonly 'declaration.variable.reassignable': 'reassignable';
+				readonly 'declaration.variable.reassignable.function_scoped': 'function_scoped';
+				readonly 'expression.assignment': 'assignment';
+				readonly 'expression.assignment.compound.add': 'compound.add';
+				readonly 'expression.assignment.compound.and': 'compound.and';
+				readonly 'expression.assignment.compound.bitwise_and': 'bitwise_and';
+				readonly 'expression.assignment.compound.bitwise_or': 'bitwise_or';
+				readonly 'expression.assignment.compound.bitwise_xor': 'bitwise_xor';
+				readonly 'expression.assignment.compound.coalesce': 'compound.coalesce';
+				readonly 'expression.assignment.compound.divide': 'compound.divide';
+				readonly 'expression.assignment.compound.exponent': 'compound.exponent';
+				readonly 'expression.assignment.compound.modulo': 'compound.modulo';
+				readonly 'expression.assignment.compound.multiply': 'compound.multiply';
+				readonly 'expression.assignment.compound.or': 'compound.or';
+				readonly 'expression.assignment.compound.shift_left': 'shift_left';
+				readonly 'expression.assignment.compound.shift_right': 'shift_right';
+				readonly 'expression.assignment.compound.shift_right_unsigned': 'shift_right_unsigned';
+				readonly 'expression.assignment.compound.subtract': 'compound.subtract';
+				readonly 'expression.await': 'await';
+				readonly 'expression.binary.arithmetic.add': 'arithmetic.add';
+				readonly 'expression.binary.arithmetic.divide': 'arithmetic.divide';
+				readonly 'expression.binary.arithmetic.exponent': 'arithmetic.exponent';
+				readonly 'expression.binary.arithmetic.modulo': 'arithmetic.modulo';
+				readonly 'expression.binary.arithmetic.multiply': 'arithmetic.multiply';
+				readonly 'expression.binary.arithmetic.subtract': 'arithmetic.subtract';
+				readonly 'expression.binary.bitwise.and': 'bitwise.and';
+				readonly 'expression.binary.bitwise.or': 'bitwise.or';
+				readonly 'expression.binary.bitwise.xor': 'xor';
+				readonly 'expression.binary.coalesce': 'binary.coalesce';
+				readonly 'expression.binary.comparison.equal': 'equal';
+				readonly 'expression.binary.comparison.greater': 'greater';
+				readonly 'expression.binary.comparison.greater_equal': 'greater_equal';
+				readonly 'expression.binary.comparison.less': 'less';
+				readonly 'expression.binary.comparison.less_equal': 'less_equal';
+				readonly 'expression.binary.comparison.loose_equal': 'loose_equal';
+				readonly 'expression.binary.comparison.loose_not_equal': 'loose_not_equal';
+				readonly 'expression.binary.comparison.not_equal': 'not_equal';
+				readonly 'expression.binary.logical.and': 'logical.and';
+				readonly 'expression.binary.logical.or': 'logical.or';
+				readonly 'expression.binary.membership.in': 'in';
+				readonly 'expression.binary.membership.instanceof': 'instanceof';
+				readonly 'expression.binary.shift.left': 'left';
+				readonly 'expression.binary.shift.right': 'right';
+				readonly 'expression.binary.shift.right_unsigned': 'right_unsigned';
+				readonly 'expression.call': 'call';
+				readonly 'expression.call.construct': 'construct';
+				readonly 'expression.call.construct.bare': 'bare';
+				readonly 'expression.call.member': 'call.member';
+				readonly 'expression.call.template': 'template';
+				readonly 'expression.cast.assertion': 'assertion';
+				readonly 'expression.cast.assertion.angle_bracket': 'angle_bracket';
+				readonly 'expression.cast.non_null': 'non_null';
+				readonly 'expression.cast.satisfies': 'satisfies';
+				readonly 'expression.collection.list': 'list';
+				readonly 'expression.collection.object': 'object';
+				readonly 'expression.conditional': 'conditional';
+				readonly 'expression.instantiation': 'instantiation';
+				readonly 'expression.lambda': 'lambda';
+				readonly 'expression.meta': 'meta';
+				readonly 'expression.parenthesized': 'parenthesized';
+				readonly 'expression.sequence': 'sequence';
+				readonly 'expression.subscript': 'subscript';
+				readonly 'expression.unary.bitwise_not': 'bitwise_not';
+				readonly 'expression.unary.delete': 'delete';
+				readonly 'expression.unary.negation': 'negation';
+				readonly 'expression.unary.not': 'not';
+				readonly 'expression.unary.plus': 'plus';
+				readonly 'expression.unary.typeof': 'typeof';
+				readonly 'expression.unary.void': 'void';
+				readonly 'expression.update.decrement': 'decrement';
+				readonly 'expression.update.increment': 'increment';
+				readonly 'expression.yield': 'yield';
+				readonly 'expression.yield.delegate': 'delegate';
+				readonly 'identifier.receiver': 'receiver';
+				readonly 'identifier.super': 'super';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.regex': 'regex';
+				readonly 'literal.string': 'string';
+				readonly 'literal.string.interpolated': 'interpolated';
+				readonly 'statement.block': 'block';
+				readonly 'statement.break': 'break';
+				readonly 'statement.continue': 'continue';
+				readonly 'statement.debugger': 'debugger';
+				readonly 'statement.empty': 'empty';
+				readonly 'statement.export': 'export';
+				readonly 'statement.export.all': 'all';
+				readonly 'statement.export.default': 'default';
+				readonly 'statement.if': 'if';
+				readonly 'statement.import': 'import';
+				readonly 'statement.labeled': 'labeled';
+				readonly 'statement.loop.counted': 'counted';
+				readonly 'statement.loop.do_while': 'do_while';
+				readonly 'statement.loop.for_each': 'for_each';
+				readonly 'statement.loop.for_each.enumerate': 'enumerate';
+				readonly 'statement.loop.while': 'while';
+				readonly 'statement.return': 'return';
+				readonly 'statement.scope': 'scope';
+				readonly 'statement.switch': 'switch';
+				readonly 'statement.throw': 'throw';
+				readonly 'statement.try': 'try';
+			};
+		};
+		readonly 'declaration.member.method.static.protected': {
+			readonly name: {
+				readonly 'expression.assignment': 'assignment';
+				readonly 'expression.assignment.compound.add': 'compound.add';
+				readonly 'expression.assignment.compound.and': 'compound.and';
+				readonly 'expression.assignment.compound.bitwise_and': 'bitwise_and';
+				readonly 'expression.assignment.compound.bitwise_or': 'bitwise_or';
+				readonly 'expression.assignment.compound.bitwise_xor': 'bitwise_xor';
+				readonly 'expression.assignment.compound.coalesce': 'compound.coalesce';
+				readonly 'expression.assignment.compound.divide': 'compound.divide';
+				readonly 'expression.assignment.compound.exponent': 'compound.exponent';
+				readonly 'expression.assignment.compound.modulo': 'compound.modulo';
+				readonly 'expression.assignment.compound.multiply': 'compound.multiply';
+				readonly 'expression.assignment.compound.or': 'compound.or';
+				readonly 'expression.assignment.compound.shift_left': 'shift_left';
+				readonly 'expression.assignment.compound.shift_right': 'shift_right';
+				readonly 'expression.assignment.compound.shift_right_unsigned': 'shift_right_unsigned';
+				readonly 'expression.assignment.compound.subtract': 'compound.subtract';
+				readonly 'expression.await': 'await';
+				readonly 'expression.binary.arithmetic.add': 'arithmetic.add';
+				readonly 'expression.binary.arithmetic.divide': 'arithmetic.divide';
+				readonly 'expression.binary.arithmetic.exponent': 'arithmetic.exponent';
+				readonly 'expression.binary.arithmetic.modulo': 'arithmetic.modulo';
+				readonly 'expression.binary.arithmetic.multiply': 'arithmetic.multiply';
+				readonly 'expression.binary.arithmetic.subtract': 'arithmetic.subtract';
+				readonly 'expression.binary.bitwise.and': 'bitwise.and';
+				readonly 'expression.binary.bitwise.or': 'bitwise.or';
+				readonly 'expression.binary.bitwise.xor': 'xor';
+				readonly 'expression.binary.coalesce': 'binary.coalesce';
+				readonly 'expression.binary.comparison.equal': 'equal';
+				readonly 'expression.binary.comparison.greater': 'greater';
+				readonly 'expression.binary.comparison.greater_equal': 'greater_equal';
+				readonly 'expression.binary.comparison.less': 'less';
+				readonly 'expression.binary.comparison.less_equal': 'less_equal';
+				readonly 'expression.binary.comparison.loose_equal': 'loose_equal';
+				readonly 'expression.binary.comparison.loose_not_equal': 'loose_not_equal';
+				readonly 'expression.binary.comparison.not_equal': 'not_equal';
+				readonly 'expression.binary.logical.and': 'logical.and';
+				readonly 'expression.binary.logical.or': 'logical.or';
+				readonly 'expression.binary.membership.in': 'in';
+				readonly 'expression.binary.membership.instanceof': 'instanceof';
+				readonly 'expression.binary.shift.left': 'left';
+				readonly 'expression.binary.shift.right': 'right';
+				readonly 'expression.binary.shift.right_unsigned': 'right_unsigned';
+				readonly 'expression.call': 'call';
+				readonly 'expression.call.construct': 'construct';
+				readonly 'expression.call.construct.bare': 'bare';
+				readonly 'expression.call.member': 'call.member';
+				readonly 'expression.call.template': 'template';
+				readonly 'expression.cast.assertion': 'assertion';
+				readonly 'expression.cast.assertion.angle_bracket': 'angle_bracket';
+				readonly 'expression.cast.non_null': 'non_null';
+				readonly 'expression.cast.satisfies': 'satisfies';
+				readonly 'expression.class': 'class';
+				readonly 'expression.collection.list': 'list';
+				readonly 'expression.collection.object': 'object';
+				readonly 'expression.conditional': 'conditional';
+				readonly 'expression.function': 'function';
+				readonly 'expression.instantiation': 'instantiation';
+				readonly 'expression.lambda': 'lambda';
+				readonly 'expression.meta': 'meta';
+				readonly 'expression.parenthesized': 'parenthesized';
+				readonly 'expression.subscript': 'subscript';
+				readonly 'expression.unary.bitwise_not': 'bitwise_not';
+				readonly 'expression.unary.delete': 'delete';
+				readonly 'expression.unary.negation': 'negation';
+				readonly 'expression.unary.not': 'not';
+				readonly 'expression.unary.plus': 'plus';
+				readonly 'expression.unary.typeof': 'typeof';
+				readonly 'expression.unary.void': 'void';
+				readonly 'expression.update.decrement': 'decrement';
+				readonly 'expression.update.increment': 'increment';
+				readonly 'expression.yield': 'yield';
+				readonly 'expression.yield.delegate': 'delegate';
+				readonly 'identifier.receiver': 'receiver';
+				readonly 'identifier.super': 'super';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.regex': 'regex';
+				readonly 'literal.string': 'string';
+				readonly 'literal.string.interpolated': 'interpolated';
+			};
+			readonly parameters: {
+				readonly 'declaration.parameter': 'parameter';
+				readonly 'declaration.parameter.private': 'private';
+				readonly 'declaration.parameter.protected': 'protected';
+				readonly 'declaration.parameter.public': 'public';
+				readonly 'declaration.parameter.receiver': 'receiver';
+			};
+			readonly returnType: {
+				readonly 'identifier.qualified': 'qualified';
+				readonly 'type.array': 'array';
+				readonly 'type.conditional': 'conditional';
+				readonly 'type.function': 'function';
+				readonly 'type.function.constructor': 'constructor';
+				readonly 'type.generic': 'generic';
+				readonly 'type.import': 'import';
+				readonly 'type.indexed_access': 'indexed_access';
+				readonly 'type.infer': 'infer';
+				readonly 'type.intersection': 'intersection';
+				readonly 'type.literal': 'literal';
+				readonly 'type.mapped': 'mapped';
+				readonly 'type.mapped.mutable': 'mutable';
+				readonly 'type.mapped.mutable.optional': 'mutable.optional';
+				readonly 'type.mapped.mutable.required': 'mutable.required';
+				readonly 'type.mapped.optional': 'mapped.optional';
+				readonly 'type.mapped.readonly': 'mapped.readonly';
+				readonly 'type.mapped.readonly.optional': 'readonly.optional';
+				readonly 'type.mapped.readonly.required': 'readonly.required';
+				readonly 'type.mapped.required': 'mapped.required';
+				readonly 'type.operator.keyof': 'keyof';
+				readonly 'type.operator.readonly': 'operator.readonly';
+				readonly 'type.operator.unique': 'unique';
+				readonly 'type.parenthesized': 'parenthesized';
+				readonly 'type.predicate': 'predicate';
+				readonly 'type.primitive.boolean': 'boolean';
+				readonly 'type.primitive.floating.float64': 'float64';
+				readonly 'type.primitive.never': 'never';
+				readonly 'type.primitive.object': 'primitive.object';
+				readonly 'type.primitive.string': 'string';
+				readonly 'type.primitive.symbol': 'symbol';
+				readonly 'type.primitive.unchecked': 'unchecked';
+				readonly 'type.primitive.unknown': 'unknown';
+				readonly 'type.primitive.void': 'void';
+				readonly 'type.query': 'query';
+				readonly 'type.receiver': 'receiver';
+				readonly 'type.template': 'template';
+				readonly 'type.tuple': 'tuple';
+				readonly 'type.union': 'union';
+			};
+			readonly statements: {
+				readonly 'declaration.function.signature': 'signature';
+				readonly 'declaration.module': 'module';
+				readonly 'declaration.module.external': 'external';
+				readonly 'declaration.module.global': 'global';
+				readonly 'declaration.module_property': 'module_property';
+				readonly 'declaration.type.class': 'type.class';
+				readonly 'declaration.type.enum': 'enum';
+				readonly 'declaration.type.interface': 'interface';
+				readonly 'declaration.type.type_alias': 'type_alias';
+				readonly 'declaration.variable': 'variable';
+				readonly 'declaration.variable.constant': 'constant';
+				readonly 'declaration.variable.reassignable': 'reassignable';
+				readonly 'declaration.variable.reassignable.function_scoped': 'function_scoped';
+				readonly 'expression.assignment': 'assignment';
+				readonly 'expression.assignment.compound.add': 'compound.add';
+				readonly 'expression.assignment.compound.and': 'compound.and';
+				readonly 'expression.assignment.compound.bitwise_and': 'bitwise_and';
+				readonly 'expression.assignment.compound.bitwise_or': 'bitwise_or';
+				readonly 'expression.assignment.compound.bitwise_xor': 'bitwise_xor';
+				readonly 'expression.assignment.compound.coalesce': 'compound.coalesce';
+				readonly 'expression.assignment.compound.divide': 'compound.divide';
+				readonly 'expression.assignment.compound.exponent': 'compound.exponent';
+				readonly 'expression.assignment.compound.modulo': 'compound.modulo';
+				readonly 'expression.assignment.compound.multiply': 'compound.multiply';
+				readonly 'expression.assignment.compound.or': 'compound.or';
+				readonly 'expression.assignment.compound.shift_left': 'shift_left';
+				readonly 'expression.assignment.compound.shift_right': 'shift_right';
+				readonly 'expression.assignment.compound.shift_right_unsigned': 'shift_right_unsigned';
+				readonly 'expression.assignment.compound.subtract': 'compound.subtract';
+				readonly 'expression.await': 'await';
+				readonly 'expression.binary.arithmetic.add': 'arithmetic.add';
+				readonly 'expression.binary.arithmetic.divide': 'arithmetic.divide';
+				readonly 'expression.binary.arithmetic.exponent': 'arithmetic.exponent';
+				readonly 'expression.binary.arithmetic.modulo': 'arithmetic.modulo';
+				readonly 'expression.binary.arithmetic.multiply': 'arithmetic.multiply';
+				readonly 'expression.binary.arithmetic.subtract': 'arithmetic.subtract';
+				readonly 'expression.binary.bitwise.and': 'bitwise.and';
+				readonly 'expression.binary.bitwise.or': 'bitwise.or';
+				readonly 'expression.binary.bitwise.xor': 'xor';
+				readonly 'expression.binary.coalesce': 'binary.coalesce';
+				readonly 'expression.binary.comparison.equal': 'equal';
+				readonly 'expression.binary.comparison.greater': 'greater';
+				readonly 'expression.binary.comparison.greater_equal': 'greater_equal';
+				readonly 'expression.binary.comparison.less': 'less';
+				readonly 'expression.binary.comparison.less_equal': 'less_equal';
+				readonly 'expression.binary.comparison.loose_equal': 'loose_equal';
+				readonly 'expression.binary.comparison.loose_not_equal': 'loose_not_equal';
+				readonly 'expression.binary.comparison.not_equal': 'not_equal';
+				readonly 'expression.binary.logical.and': 'logical.and';
+				readonly 'expression.binary.logical.or': 'logical.or';
+				readonly 'expression.binary.membership.in': 'in';
+				readonly 'expression.binary.membership.instanceof': 'instanceof';
+				readonly 'expression.binary.shift.left': 'left';
+				readonly 'expression.binary.shift.right': 'right';
+				readonly 'expression.binary.shift.right_unsigned': 'right_unsigned';
+				readonly 'expression.call': 'call';
+				readonly 'expression.call.construct': 'construct';
+				readonly 'expression.call.construct.bare': 'bare';
+				readonly 'expression.call.member': 'call.member';
+				readonly 'expression.call.template': 'template';
+				readonly 'expression.cast.assertion': 'assertion';
+				readonly 'expression.cast.assertion.angle_bracket': 'angle_bracket';
+				readonly 'expression.cast.non_null': 'non_null';
+				readonly 'expression.cast.satisfies': 'satisfies';
+				readonly 'expression.collection.list': 'list';
+				readonly 'expression.collection.object': 'object';
+				readonly 'expression.conditional': 'conditional';
+				readonly 'expression.instantiation': 'instantiation';
+				readonly 'expression.lambda': 'lambda';
+				readonly 'expression.meta': 'meta';
+				readonly 'expression.parenthesized': 'parenthesized';
+				readonly 'expression.sequence': 'sequence';
+				readonly 'expression.subscript': 'subscript';
+				readonly 'expression.unary.bitwise_not': 'bitwise_not';
+				readonly 'expression.unary.delete': 'delete';
+				readonly 'expression.unary.negation': 'negation';
+				readonly 'expression.unary.not': 'not';
+				readonly 'expression.unary.plus': 'plus';
+				readonly 'expression.unary.typeof': 'typeof';
+				readonly 'expression.unary.void': 'void';
+				readonly 'expression.update.decrement': 'decrement';
+				readonly 'expression.update.increment': 'increment';
+				readonly 'expression.yield': 'yield';
+				readonly 'expression.yield.delegate': 'delegate';
+				readonly 'identifier.receiver': 'receiver';
+				readonly 'identifier.super': 'super';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.regex': 'regex';
+				readonly 'literal.string': 'string';
+				readonly 'literal.string.interpolated': 'interpolated';
+				readonly 'statement.block': 'block';
+				readonly 'statement.break': 'break';
+				readonly 'statement.continue': 'continue';
+				readonly 'statement.debugger': 'debugger';
+				readonly 'statement.empty': 'empty';
+				readonly 'statement.export': 'export';
+				readonly 'statement.export.all': 'all';
+				readonly 'statement.export.default': 'default';
+				readonly 'statement.if': 'if';
+				readonly 'statement.import': 'import';
+				readonly 'statement.labeled': 'labeled';
+				readonly 'statement.loop.counted': 'counted';
+				readonly 'statement.loop.do_while': 'do_while';
+				readonly 'statement.loop.for_each': 'for_each';
+				readonly 'statement.loop.for_each.enumerate': 'enumerate';
+				readonly 'statement.loop.while': 'while';
+				readonly 'statement.return': 'return';
+				readonly 'statement.scope': 'scope';
+				readonly 'statement.switch': 'switch';
+				readonly 'statement.throw': 'throw';
+				readonly 'statement.try': 'try';
+			};
+		};
+		readonly 'declaration.member.method.static.public': {
+			readonly name: {
+				readonly 'expression.assignment': 'assignment';
+				readonly 'expression.assignment.compound.add': 'compound.add';
+				readonly 'expression.assignment.compound.and': 'compound.and';
+				readonly 'expression.assignment.compound.bitwise_and': 'bitwise_and';
+				readonly 'expression.assignment.compound.bitwise_or': 'bitwise_or';
+				readonly 'expression.assignment.compound.bitwise_xor': 'bitwise_xor';
+				readonly 'expression.assignment.compound.coalesce': 'compound.coalesce';
+				readonly 'expression.assignment.compound.divide': 'compound.divide';
+				readonly 'expression.assignment.compound.exponent': 'compound.exponent';
+				readonly 'expression.assignment.compound.modulo': 'compound.modulo';
+				readonly 'expression.assignment.compound.multiply': 'compound.multiply';
+				readonly 'expression.assignment.compound.or': 'compound.or';
+				readonly 'expression.assignment.compound.shift_left': 'shift_left';
+				readonly 'expression.assignment.compound.shift_right': 'shift_right';
+				readonly 'expression.assignment.compound.shift_right_unsigned': 'shift_right_unsigned';
+				readonly 'expression.assignment.compound.subtract': 'compound.subtract';
+				readonly 'expression.await': 'await';
+				readonly 'expression.binary.arithmetic.add': 'arithmetic.add';
+				readonly 'expression.binary.arithmetic.divide': 'arithmetic.divide';
+				readonly 'expression.binary.arithmetic.exponent': 'arithmetic.exponent';
+				readonly 'expression.binary.arithmetic.modulo': 'arithmetic.modulo';
+				readonly 'expression.binary.arithmetic.multiply': 'arithmetic.multiply';
+				readonly 'expression.binary.arithmetic.subtract': 'arithmetic.subtract';
+				readonly 'expression.binary.bitwise.and': 'bitwise.and';
+				readonly 'expression.binary.bitwise.or': 'bitwise.or';
+				readonly 'expression.binary.bitwise.xor': 'xor';
+				readonly 'expression.binary.coalesce': 'binary.coalesce';
+				readonly 'expression.binary.comparison.equal': 'equal';
+				readonly 'expression.binary.comparison.greater': 'greater';
+				readonly 'expression.binary.comparison.greater_equal': 'greater_equal';
+				readonly 'expression.binary.comparison.less': 'less';
+				readonly 'expression.binary.comparison.less_equal': 'less_equal';
+				readonly 'expression.binary.comparison.loose_equal': 'loose_equal';
+				readonly 'expression.binary.comparison.loose_not_equal': 'loose_not_equal';
+				readonly 'expression.binary.comparison.not_equal': 'not_equal';
+				readonly 'expression.binary.logical.and': 'logical.and';
+				readonly 'expression.binary.logical.or': 'logical.or';
+				readonly 'expression.binary.membership.in': 'in';
+				readonly 'expression.binary.membership.instanceof': 'instanceof';
+				readonly 'expression.binary.shift.left': 'left';
+				readonly 'expression.binary.shift.right': 'right';
+				readonly 'expression.binary.shift.right_unsigned': 'right_unsigned';
+				readonly 'expression.call': 'call';
+				readonly 'expression.call.construct': 'construct';
+				readonly 'expression.call.construct.bare': 'bare';
+				readonly 'expression.call.member': 'call.member';
+				readonly 'expression.call.template': 'template';
+				readonly 'expression.cast.assertion': 'assertion';
+				readonly 'expression.cast.assertion.angle_bracket': 'angle_bracket';
+				readonly 'expression.cast.non_null': 'non_null';
+				readonly 'expression.cast.satisfies': 'satisfies';
+				readonly 'expression.class': 'class';
+				readonly 'expression.collection.list': 'list';
+				readonly 'expression.collection.object': 'object';
+				readonly 'expression.conditional': 'conditional';
+				readonly 'expression.function': 'function';
+				readonly 'expression.instantiation': 'instantiation';
+				readonly 'expression.lambda': 'lambda';
+				readonly 'expression.meta': 'meta';
+				readonly 'expression.parenthesized': 'parenthesized';
+				readonly 'expression.subscript': 'subscript';
+				readonly 'expression.unary.bitwise_not': 'bitwise_not';
+				readonly 'expression.unary.delete': 'delete';
+				readonly 'expression.unary.negation': 'negation';
+				readonly 'expression.unary.not': 'not';
+				readonly 'expression.unary.plus': 'plus';
+				readonly 'expression.unary.typeof': 'typeof';
+				readonly 'expression.unary.void': 'void';
+				readonly 'expression.update.decrement': 'decrement';
+				readonly 'expression.update.increment': 'increment';
+				readonly 'expression.yield': 'yield';
+				readonly 'expression.yield.delegate': 'delegate';
+				readonly 'identifier.receiver': 'receiver';
+				readonly 'identifier.super': 'super';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.regex': 'regex';
+				readonly 'literal.string': 'string';
+				readonly 'literal.string.interpolated': 'interpolated';
+			};
+			readonly parameters: {
+				readonly 'declaration.parameter': 'parameter';
+				readonly 'declaration.parameter.private': 'private';
+				readonly 'declaration.parameter.protected': 'protected';
+				readonly 'declaration.parameter.public': 'public';
+				readonly 'declaration.parameter.receiver': 'receiver';
+			};
+			readonly returnType: {
+				readonly 'identifier.qualified': 'qualified';
+				readonly 'type.array': 'array';
+				readonly 'type.conditional': 'conditional';
+				readonly 'type.function': 'function';
+				readonly 'type.function.constructor': 'constructor';
+				readonly 'type.generic': 'generic';
+				readonly 'type.import': 'import';
+				readonly 'type.indexed_access': 'indexed_access';
+				readonly 'type.infer': 'infer';
+				readonly 'type.intersection': 'intersection';
+				readonly 'type.literal': 'literal';
+				readonly 'type.mapped': 'mapped';
+				readonly 'type.mapped.mutable': 'mutable';
+				readonly 'type.mapped.mutable.optional': 'mutable.optional';
+				readonly 'type.mapped.mutable.required': 'mutable.required';
+				readonly 'type.mapped.optional': 'mapped.optional';
+				readonly 'type.mapped.readonly': 'mapped.readonly';
+				readonly 'type.mapped.readonly.optional': 'readonly.optional';
+				readonly 'type.mapped.readonly.required': 'readonly.required';
+				readonly 'type.mapped.required': 'mapped.required';
+				readonly 'type.operator.keyof': 'keyof';
+				readonly 'type.operator.readonly': 'operator.readonly';
+				readonly 'type.operator.unique': 'unique';
+				readonly 'type.parenthesized': 'parenthesized';
+				readonly 'type.predicate': 'predicate';
+				readonly 'type.primitive.boolean': 'boolean';
+				readonly 'type.primitive.floating.float64': 'float64';
+				readonly 'type.primitive.never': 'never';
+				readonly 'type.primitive.object': 'primitive.object';
+				readonly 'type.primitive.string': 'string';
+				readonly 'type.primitive.symbol': 'symbol';
+				readonly 'type.primitive.unchecked': 'unchecked';
+				readonly 'type.primitive.unknown': 'unknown';
+				readonly 'type.primitive.void': 'void';
+				readonly 'type.query': 'query';
+				readonly 'type.receiver': 'receiver';
+				readonly 'type.template': 'template';
+				readonly 'type.tuple': 'tuple';
+				readonly 'type.union': 'union';
+			};
+			readonly statements: {
+				readonly 'declaration.function.signature': 'signature';
+				readonly 'declaration.module': 'module';
+				readonly 'declaration.module.external': 'external';
+				readonly 'declaration.module.global': 'global';
+				readonly 'declaration.module_property': 'module_property';
+				readonly 'declaration.type.class': 'type.class';
+				readonly 'declaration.type.enum': 'enum';
+				readonly 'declaration.type.interface': 'interface';
+				readonly 'declaration.type.type_alias': 'type_alias';
+				readonly 'declaration.variable': 'variable';
+				readonly 'declaration.variable.constant': 'constant';
+				readonly 'declaration.variable.reassignable': 'reassignable';
+				readonly 'declaration.variable.reassignable.function_scoped': 'function_scoped';
+				readonly 'expression.assignment': 'assignment';
+				readonly 'expression.assignment.compound.add': 'compound.add';
+				readonly 'expression.assignment.compound.and': 'compound.and';
+				readonly 'expression.assignment.compound.bitwise_and': 'bitwise_and';
+				readonly 'expression.assignment.compound.bitwise_or': 'bitwise_or';
+				readonly 'expression.assignment.compound.bitwise_xor': 'bitwise_xor';
+				readonly 'expression.assignment.compound.coalesce': 'compound.coalesce';
+				readonly 'expression.assignment.compound.divide': 'compound.divide';
+				readonly 'expression.assignment.compound.exponent': 'compound.exponent';
+				readonly 'expression.assignment.compound.modulo': 'compound.modulo';
+				readonly 'expression.assignment.compound.multiply': 'compound.multiply';
+				readonly 'expression.assignment.compound.or': 'compound.or';
+				readonly 'expression.assignment.compound.shift_left': 'shift_left';
+				readonly 'expression.assignment.compound.shift_right': 'shift_right';
+				readonly 'expression.assignment.compound.shift_right_unsigned': 'shift_right_unsigned';
+				readonly 'expression.assignment.compound.subtract': 'compound.subtract';
+				readonly 'expression.await': 'await';
+				readonly 'expression.binary.arithmetic.add': 'arithmetic.add';
+				readonly 'expression.binary.arithmetic.divide': 'arithmetic.divide';
+				readonly 'expression.binary.arithmetic.exponent': 'arithmetic.exponent';
+				readonly 'expression.binary.arithmetic.modulo': 'arithmetic.modulo';
+				readonly 'expression.binary.arithmetic.multiply': 'arithmetic.multiply';
+				readonly 'expression.binary.arithmetic.subtract': 'arithmetic.subtract';
+				readonly 'expression.binary.bitwise.and': 'bitwise.and';
+				readonly 'expression.binary.bitwise.or': 'bitwise.or';
+				readonly 'expression.binary.bitwise.xor': 'xor';
+				readonly 'expression.binary.coalesce': 'binary.coalesce';
+				readonly 'expression.binary.comparison.equal': 'equal';
+				readonly 'expression.binary.comparison.greater': 'greater';
+				readonly 'expression.binary.comparison.greater_equal': 'greater_equal';
+				readonly 'expression.binary.comparison.less': 'less';
+				readonly 'expression.binary.comparison.less_equal': 'less_equal';
+				readonly 'expression.binary.comparison.loose_equal': 'loose_equal';
+				readonly 'expression.binary.comparison.loose_not_equal': 'loose_not_equal';
+				readonly 'expression.binary.comparison.not_equal': 'not_equal';
+				readonly 'expression.binary.logical.and': 'logical.and';
+				readonly 'expression.binary.logical.or': 'logical.or';
+				readonly 'expression.binary.membership.in': 'in';
+				readonly 'expression.binary.membership.instanceof': 'instanceof';
+				readonly 'expression.binary.shift.left': 'left';
+				readonly 'expression.binary.shift.right': 'right';
+				readonly 'expression.binary.shift.right_unsigned': 'right_unsigned';
+				readonly 'expression.call': 'call';
+				readonly 'expression.call.construct': 'construct';
+				readonly 'expression.call.construct.bare': 'bare';
+				readonly 'expression.call.member': 'call.member';
+				readonly 'expression.call.template': 'template';
+				readonly 'expression.cast.assertion': 'assertion';
+				readonly 'expression.cast.assertion.angle_bracket': 'angle_bracket';
+				readonly 'expression.cast.non_null': 'non_null';
+				readonly 'expression.cast.satisfies': 'satisfies';
+				readonly 'expression.collection.list': 'list';
+				readonly 'expression.collection.object': 'object';
+				readonly 'expression.conditional': 'conditional';
+				readonly 'expression.instantiation': 'instantiation';
+				readonly 'expression.lambda': 'lambda';
+				readonly 'expression.meta': 'meta';
+				readonly 'expression.parenthesized': 'parenthesized';
+				readonly 'expression.sequence': 'sequence';
+				readonly 'expression.subscript': 'subscript';
+				readonly 'expression.unary.bitwise_not': 'bitwise_not';
+				readonly 'expression.unary.delete': 'delete';
+				readonly 'expression.unary.negation': 'negation';
+				readonly 'expression.unary.not': 'not';
+				readonly 'expression.unary.plus': 'plus';
+				readonly 'expression.unary.typeof': 'typeof';
+				readonly 'expression.unary.void': 'void';
+				readonly 'expression.update.decrement': 'decrement';
+				readonly 'expression.update.increment': 'increment';
+				readonly 'expression.yield': 'yield';
+				readonly 'expression.yield.delegate': 'delegate';
+				readonly 'identifier.receiver': 'receiver';
+				readonly 'identifier.super': 'super';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.regex': 'regex';
+				readonly 'literal.string': 'string';
+				readonly 'literal.string.interpolated': 'interpolated';
+				readonly 'statement.block': 'block';
+				readonly 'statement.break': 'break';
+				readonly 'statement.continue': 'continue';
+				readonly 'statement.debugger': 'debugger';
+				readonly 'statement.empty': 'empty';
+				readonly 'statement.export': 'export';
+				readonly 'statement.export.all': 'all';
+				readonly 'statement.export.default': 'default';
+				readonly 'statement.if': 'if';
+				readonly 'statement.import': 'import';
+				readonly 'statement.labeled': 'labeled';
+				readonly 'statement.loop.counted': 'counted';
+				readonly 'statement.loop.do_while': 'do_while';
+				readonly 'statement.loop.for_each': 'for_each';
+				readonly 'statement.loop.for_each.enumerate': 'enumerate';
+				readonly 'statement.loop.while': 'while';
+				readonly 'statement.return': 'return';
+				readonly 'statement.scope': 'scope';
+				readonly 'statement.switch': 'switch';
+				readonly 'statement.throw': 'throw';
+				readonly 'statement.try': 'try';
+			};
+		};
 		readonly 'declaration.member.property': {
 			readonly name: {
 				readonly 'expression.assignment': 'assignment';
@@ -47036,6 +50764,14 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'declaration.member.method.signature.private': 'method.signature.private';
 				readonly 'declaration.member.method.signature.protected': 'method.signature.protected';
 				readonly 'declaration.member.method.signature.public': 'method.signature.public';
+				readonly 'declaration.member.method.signature.static': 'signature.static';
+				readonly 'declaration.member.method.signature.static.private': 'signature.static.private';
+				readonly 'declaration.member.method.signature.static.protected': 'signature.static.protected';
+				readonly 'declaration.member.method.signature.static.public': 'signature.static.public';
+				readonly 'declaration.member.method.static': 'method.static';
+				readonly 'declaration.member.method.static.private': 'method.static.private';
+				readonly 'declaration.member.method.static.protected': 'method.static.protected';
+				readonly 'declaration.member.method.static.public': 'method.static.public';
 				readonly 'declaration.member.property': 'property';
 				readonly 'declaration.member.property.private': 'property.private';
 				readonly 'declaration.member.property.protected': 'property.protected';
@@ -47064,6 +50800,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'declaration.member.method.signature.private': 'method.signature.private';
 				readonly 'declaration.member.method.signature.protected': 'method.signature.protected';
 				readonly 'declaration.member.method.signature.public': 'method.signature.public';
+				readonly 'declaration.member.method.signature.static': 'static';
+				readonly 'declaration.member.method.signature.static.private': 'static.private';
+				readonly 'declaration.member.method.signature.static.protected': 'static.protected';
+				readonly 'declaration.member.method.signature.static.public': 'static.public';
 				readonly 'declaration.member.signature.call': 'call';
 				readonly 'declaration.member.signature.construct': 'construct';
 				readonly 'declaration.member.signature.index': 'index';
@@ -55920,6 +59660,14 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'declaration.member.method.signature.private': 'method.signature.private';
 				readonly 'declaration.member.method.signature.protected': 'method.signature.protected';
 				readonly 'declaration.member.method.signature.public': 'method.signature.public';
+				readonly 'declaration.member.method.signature.static': 'signature.static';
+				readonly 'declaration.member.method.signature.static.private': 'signature.static.private';
+				readonly 'declaration.member.method.signature.static.protected': 'signature.static.protected';
+				readonly 'declaration.member.method.signature.static.public': 'signature.static.public';
+				readonly 'declaration.member.method.static': 'method.static';
+				readonly 'declaration.member.method.static.private': 'method.static.private';
+				readonly 'declaration.member.method.static.protected': 'method.static.protected';
+				readonly 'declaration.member.method.static.public': 'method.static.public';
 				readonly 'declaration.member.property': 'property';
 				readonly 'declaration.member.property.private': 'property.private';
 				readonly 'declaration.member.property.protected': 'property.protected';
@@ -56040,6 +59788,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'declaration.member.method.private': 'method.private';
 				readonly 'declaration.member.method.protected': 'method.protected';
 				readonly 'declaration.member.method.public': 'method.public';
+				readonly 'declaration.member.method.static': 'static';
+				readonly 'declaration.member.method.static.private': 'static.private';
+				readonly 'declaration.member.method.static.protected': 'static.protected';
+				readonly 'declaration.member.method.static.public': 'static.public';
 				readonly 'element.pair': 'pair';
 				readonly 'element.spread': 'spread';
 			};
@@ -63086,6 +66838,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'declaration.member.method.signature.private': 'method.signature.private';
 				readonly 'declaration.member.method.signature.protected': 'method.signature.protected';
 				readonly 'declaration.member.method.signature.public': 'method.signature.public';
+				readonly 'declaration.member.method.signature.static': 'static';
+				readonly 'declaration.member.method.signature.static.private': 'static.private';
+				readonly 'declaration.member.method.signature.static.protected': 'static.protected';
+				readonly 'declaration.member.method.signature.static.public': 'static.public';
 				readonly 'declaration.member.signature.call': 'call';
 				readonly 'declaration.member.signature.construct': 'construct';
 				readonly 'declaration.member.signature.index': 'index';

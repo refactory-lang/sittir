@@ -60,13 +60,13 @@ describe('c.<slot>.is(modifier) in a where condition', () => {
 		expect([...modules().where((c) => c.declarations.is('static'))].map(spelled)).toEqual(['{ static X: u8 = 0; }']);
 	});
 
-	it('selects the impl bodies declaring a static method, by the method\'s own modifier', () => {
-		const IMPLS = 'struct S;\nimpl S { fn a() {} }\nimpl S { fn b(&self) {} }\n';
+	it('selects the impl bodies declaring an async method, by the method\'s own modifier', () => {
+		const IMPLS = 'struct S;\nimpl S { async fn a(&self) {} }\nimpl S { fn b(&self) {} }\n';
 		const bodies = () => rs.parse(IMPLS).$query().$descendants.ofType(rs.kinds.ExtensionDeclarationBody);
 		const spelled = (node: unknown): string => {
 			const { start, end } = (node as Node).$_layout.at.$span;
 			return IMPLS.slice(start, end);
 		};
-		expect([...bodies().where((c) => c.declarations.is('static'))].map(spelled)).toEqual(['{ fn a() {} }']);
+		expect([...bodies().where((c) => c.declarations.is('async'))].map(spelled)).toEqual(['{ async fn a(&self) {} }']);
 	});
 });

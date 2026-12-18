@@ -66,6 +66,7 @@ export interface PortableIds {
 	'declaration.member.constructor': TSKindId.ConstructorDeclaration | TSKindId.MethodDeclaration;
 	'declaration.member.method': TSKindId.MethodDeclaration;
 	'declaration.member.method.special': TSKindId.MethodDeclaration;
+	'declaration.member.method.static': TSKindId.MethodDeclaration;
 	'declaration.member.type': TSKindId.ClassDefinition | TSKindId.TypeAliasStatement;
 	'declaration.parameter':
 		| TSKindId.DefaultParameter
@@ -840,6 +841,7 @@ export interface PortableTexts {
 	'declaration.member.constructor': never;
 	'declaration.member.method': never;
 	'declaration.member.method.special': never;
+	'declaration.member.method.static': never;
 	'declaration.member.type': never;
 	'declaration.parameter': never;
 	'declaration.parameter.identifier': never;
@@ -1116,8 +1118,10 @@ export interface PortableKindsAt {
 	'declaration.member.method': {
 		readonly $path: 'declaration.member.method';
 		readonly special: PortableKindsAt['declaration.member.method.special'];
+		readonly static: PortableKindsAt['declaration.member.method.static'];
 	};
 	'declaration.member.method.special': { readonly $path: 'declaration.member.method.special' };
+	'declaration.member.method.static': { readonly $path: 'declaration.member.method.static' };
 	'declaration.member.type': { readonly $namespace: 'declaration.member.type' };
 	'declaration.parameter': {
 		readonly $path: 'declaration.parameter';
@@ -1768,12 +1772,21 @@ export interface PortableIsAt {
 		PythonNode,
 		TSKindId,
 		PortableTexts['declaration.member.method']
-	> & { readonly special: PortableIsAt['declaration.member.method.special'] };
+	> & {
+		readonly special: PortableIsAt['declaration.member.method.special'];
+		readonly static: PortableIsAt['declaration.member.method.static'];
+	};
 	'declaration.member.method.special': PortableGuard<
 		PortableIds['declaration.member.method.special'],
 		PythonNode,
 		TSKindId,
 		PortableTexts['declaration.member.method.special']
+	> & {};
+	'declaration.member.method.static': PortableGuard<
+		PortableIds['declaration.member.method.static'],
+		PythonNode,
+		TSKindId,
+		PortableTexts['declaration.member.method.static']
 	> & {};
 	'declaration.member.type': PortableGuard<
 		PortableIds['declaration.member.type'],
@@ -3296,6 +3309,7 @@ const table: PortableTable = {
 		},
 		'declaration.member.method': { ids: [TSKindId.MethodDeclaration], exact: false },
 		'declaration.member.method.special': { ids: [TSKindId.MethodDeclaration], exact: false },
+		'declaration.member.method.static': { ids: [TSKindId.MethodDeclaration], exact: false },
 		'declaration.member.type': {
 			ids: [TSKindId.ClassDefinition, TSKindId.TypeAliasStatement],
 			exact: true,
@@ -4942,7 +4956,7 @@ const table: PortableTable = {
 			{
 				container: TSKindId.DecoratedDefinitionClassDeclaration,
 				name: 'static',
-				modifier: 'static',
+				path: 'declaration.member.method.static',
 				slot: 'decorators',
 				items: { slots: { '323': 0 } },
 				test: { op: 'eq', text: 'staticmethod', slots: { '184': 0 } },
@@ -5129,8 +5143,7 @@ export const queryModifiers: QueryModifiers = Object.freeze({
 	[TSKindId.MethodDeclaration]: {
 		async: { op: 'present', slots: { '363': 0 } },
 		privateName: { op: 'match', pattern: '^__(?<name>.*[^_]_?)$', slots: { '363': 1 } },
-		override: null,
-		static: null
+		override: null
 	},
 	[TSKindId.BareTuplePattern]: {
 		trailingComma: {
@@ -5279,16 +5292,14 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 		statements: {
 			async: { types: [], kinds: [162, 167, 319, 363] },
 			override: { kind: 363 },
-			privateName: { types: [], kinds: [363] },
-			static: { kind: 363 }
+			privateName: { types: [], kinds: [363] }
 		}
 	},
 	323: {
 		definition: {
 			async: { types: [], kinds: [319, 363] },
 			override: { kind: 363 },
-			privateName: { types: [], kinds: [363] },
-			static: { kind: 363 }
+			privateName: { types: [], kinds: [363] }
 		}
 	},
 	361: { content: { privateName: { types: [], kinds: [225] } } },

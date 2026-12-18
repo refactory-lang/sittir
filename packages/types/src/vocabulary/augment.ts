@@ -1871,6 +1871,58 @@ declare module './declaration.ts' {
 							| V.Declaration.Member.Method.Signature.Public.Parent<G>
 							| V.Declaration.Member.Method.Signature.Public.Restricted<G>;
 					}
+					interface Static<
+						G extends GrammarMap,
+						K extends gate.Under<'declaration.member.method.signature.static'> =
+							'declaration.member.method.signature.static'
+					> extends methodSignatures.Declaration.Member.Method.Signature.Static<G, K> {}
+					namespace Static {
+						interface Private<
+							G extends GrammarMap,
+							K extends gate.Under<'declaration.member.method.signature.static.private'> =
+								'declaration.member.method.signature.static.private'
+						> extends visibility.Declaration.Member.Method.Signature.Static.Private<G, K> {}
+						interface Protected<
+							G extends GrammarMap,
+							K extends gate.Under<'declaration.member.method.signature.static.protected'> =
+								'declaration.member.method.signature.static.protected'
+						> extends classVisibility.Declaration.Member.Method.Signature.Static.Protected<G, K> {}
+						interface Public<
+							G extends GrammarMap,
+							K extends gate.Under<'declaration.member.method.signature.static.public'> =
+								'declaration.member.method.signature.static.public'
+						> extends visibility.Declaration.Member.Method.Signature.Static.Public<G, K> {}
+						namespace Public {
+							interface Internal<
+								G extends GrammarMap,
+								K extends gate.Under<'declaration.member.method.signature.static.public.internal'> =
+									'declaration.member.method.signature.static.public.internal'
+							> extends moduleVisibility.Declaration.Member.Method.Signature.Static.Public.Internal<G, K> {}
+							interface Parent<
+								G extends GrammarMap,
+								K extends gate.Under<'declaration.member.method.signature.static.public.parent'> =
+									'declaration.member.method.signature.static.public.parent'
+							> extends moduleVisibility.Declaration.Member.Method.Signature.Static.Public.Parent<G, K> {}
+							interface Restricted<
+								G extends GrammarMap,
+								K extends gate.Under<'declaration.member.method.signature.static.public.restricted'> =
+									'declaration.member.method.signature.static.public.restricted'
+							> extends moduleVisibility.Declaration.Member.Method.Signature.Static.Public.Restricted<G, K> {}
+							type Any<G extends GrammarMap> =
+								| V.Declaration.Member.Method.Signature.Static.Public<G>
+								| V.Declaration.Member.Method.Signature.Static.Public.Internal<G>
+								| V.Declaration.Member.Method.Signature.Static.Public.Parent<G>
+								| V.Declaration.Member.Method.Signature.Static.Public.Restricted<G>;
+						}
+						type Any<G extends GrammarMap> =
+							| V.Declaration.Member.Method.Signature.Static<G>
+							| V.Declaration.Member.Method.Signature.Static.Private<G>
+							| V.Declaration.Member.Method.Signature.Static.Protected<G>
+							| V.Declaration.Member.Method.Signature.Static.Public<G>
+							| V.Declaration.Member.Method.Signature.Static.Public.Internal<G>
+							| V.Declaration.Member.Method.Signature.Static.Public.Parent<G>
+							| V.Declaration.Member.Method.Signature.Static.Public.Restricted<G>;
+					}
 					type Any<G extends GrammarMap> =
 						| V.Declaration.Member.Method.Signature<G>
 						| V.Declaration.Member.Method.Signature.Abstract<G>
@@ -1882,12 +1934,69 @@ declare module './declaration.ts' {
 						| V.Declaration.Member.Method.Signature.Public<G>
 						| V.Declaration.Member.Method.Signature.Public.Internal<G>
 						| V.Declaration.Member.Method.Signature.Public.Parent<G>
-						| V.Declaration.Member.Method.Signature.Public.Restricted<G>;
+						| V.Declaration.Member.Method.Signature.Public.Restricted<G>
+						| V.Declaration.Member.Method.Signature.Static<G>
+						| V.Declaration.Member.Method.Signature.Static.Private<G>
+						| V.Declaration.Member.Method.Signature.Static.Protected<G>
+						| V.Declaration.Member.Method.Signature.Static.Public<G>
+						| V.Declaration.Member.Method.Signature.Static.Public.Internal<G>
+						| V.Declaration.Member.Method.Signature.Static.Public.Parent<G>
+						| V.Declaration.Member.Method.Signature.Static.Public.Restricted<G>;
 				}
 				interface Special<
 					G extends GrammarMap,
 					K extends gate.Under<'declaration.member.method.special'> = 'declaration.member.method.special'
 				> extends specialMethods.Declaration.Member.Method.Special<G, K> {}
+				interface Static<
+					G extends GrammarMap,
+					K extends gate.Under<'declaration.member.method.static'> = 'declaration.member.method.static'
+				> extends methods.Declaration.Member.Method.Static<G, K> {}
+				namespace Static {
+					interface Private<
+						G extends GrammarMap,
+						K extends gate.Under<'declaration.member.method.static.private'> =
+							'declaration.member.method.static.private'
+					> extends visibility.Declaration.Member.Method.Static.Private<G, K> {}
+					interface Protected<
+						G extends GrammarMap,
+						K extends gate.Under<'declaration.member.method.static.protected'> =
+							'declaration.member.method.static.protected'
+					> extends classVisibility.Declaration.Member.Method.Static.Protected<G, K> {}
+					interface Public<
+						G extends GrammarMap,
+						K extends gate.Under<'declaration.member.method.static.public'> = 'declaration.member.method.static.public'
+					> extends visibility.Declaration.Member.Method.Static.Public<G, K> {}
+					namespace Public {
+						interface Internal<
+							G extends GrammarMap,
+							K extends gate.Under<'declaration.member.method.static.public.internal'> =
+								'declaration.member.method.static.public.internal'
+						> extends moduleVisibility.Declaration.Member.Method.Static.Public.Internal<G, K> {}
+						interface Parent<
+							G extends GrammarMap,
+							K extends gate.Under<'declaration.member.method.static.public.parent'> =
+								'declaration.member.method.static.public.parent'
+						> extends moduleVisibility.Declaration.Member.Method.Static.Public.Parent<G, K> {}
+						interface Restricted<
+							G extends GrammarMap,
+							K extends gate.Under<'declaration.member.method.static.public.restricted'> =
+								'declaration.member.method.static.public.restricted'
+						> extends moduleVisibility.Declaration.Member.Method.Static.Public.Restricted<G, K> {}
+						type Any<G extends GrammarMap> =
+							| V.Declaration.Member.Method.Static.Public<G>
+							| V.Declaration.Member.Method.Static.Public.Internal<G>
+							| V.Declaration.Member.Method.Static.Public.Parent<G>
+							| V.Declaration.Member.Method.Static.Public.Restricted<G>;
+					}
+					type Any<G extends GrammarMap> =
+						| V.Declaration.Member.Method.Static<G>
+						| V.Declaration.Member.Method.Static.Private<G>
+						| V.Declaration.Member.Method.Static.Protected<G>
+						| V.Declaration.Member.Method.Static.Public<G>
+						| V.Declaration.Member.Method.Static.Public.Internal<G>
+						| V.Declaration.Member.Method.Static.Public.Parent<G>
+						| V.Declaration.Member.Method.Static.Public.Restricted<G>;
+				}
 				type Any<G extends GrammarMap> =
 					| V.Declaration.Member.Method<G>
 					| V.Declaration.Member.Method.Private<G>
@@ -1907,7 +2016,21 @@ declare module './declaration.ts' {
 					| V.Declaration.Member.Method.Signature.Public.Internal<G>
 					| V.Declaration.Member.Method.Signature.Public.Parent<G>
 					| V.Declaration.Member.Method.Signature.Public.Restricted<G>
-					| V.Declaration.Member.Method.Special<G>;
+					| V.Declaration.Member.Method.Signature.Static<G>
+					| V.Declaration.Member.Method.Signature.Static.Private<G>
+					| V.Declaration.Member.Method.Signature.Static.Protected<G>
+					| V.Declaration.Member.Method.Signature.Static.Public<G>
+					| V.Declaration.Member.Method.Signature.Static.Public.Internal<G>
+					| V.Declaration.Member.Method.Signature.Static.Public.Parent<G>
+					| V.Declaration.Member.Method.Signature.Static.Public.Restricted<G>
+					| V.Declaration.Member.Method.Special<G>
+					| V.Declaration.Member.Method.Static<G>
+					| V.Declaration.Member.Method.Static.Private<G>
+					| V.Declaration.Member.Method.Static.Protected<G>
+					| V.Declaration.Member.Method.Static.Public<G>
+					| V.Declaration.Member.Method.Static.Public.Internal<G>
+					| V.Declaration.Member.Method.Static.Public.Parent<G>
+					| V.Declaration.Member.Method.Static.Public.Restricted<G>;
 			}
 			interface Property<
 				G extends GrammarMap,
@@ -2117,7 +2240,21 @@ declare module './declaration.ts' {
 				| V.Declaration.Member.Method.Signature.Public.Internal<G>
 				| V.Declaration.Member.Method.Signature.Public.Parent<G>
 				| V.Declaration.Member.Method.Signature.Public.Restricted<G>
+				| V.Declaration.Member.Method.Signature.Static<G>
+				| V.Declaration.Member.Method.Signature.Static.Private<G>
+				| V.Declaration.Member.Method.Signature.Static.Protected<G>
+				| V.Declaration.Member.Method.Signature.Static.Public<G>
+				| V.Declaration.Member.Method.Signature.Static.Public.Internal<G>
+				| V.Declaration.Member.Method.Signature.Static.Public.Parent<G>
+				| V.Declaration.Member.Method.Signature.Static.Public.Restricted<G>
 				| V.Declaration.Member.Method.Special<G>
+				| V.Declaration.Member.Method.Static<G>
+				| V.Declaration.Member.Method.Static.Private<G>
+				| V.Declaration.Member.Method.Static.Protected<G>
+				| V.Declaration.Member.Method.Static.Public<G>
+				| V.Declaration.Member.Method.Static.Public.Internal<G>
+				| V.Declaration.Member.Method.Static.Public.Parent<G>
+				| V.Declaration.Member.Method.Static.Public.Restricted<G>
 				| V.Declaration.Member.Property<G>
 				| V.Declaration.Member.Property.Private<G>
 				| V.Declaration.Member.Property.Protected<G>
@@ -3116,7 +3253,21 @@ declare module './declaration.ts' {
 			| V.Declaration.Member.Method.Signature.Public.Internal<G>
 			| V.Declaration.Member.Method.Signature.Public.Parent<G>
 			| V.Declaration.Member.Method.Signature.Public.Restricted<G>
+			| V.Declaration.Member.Method.Signature.Static<G>
+			| V.Declaration.Member.Method.Signature.Static.Private<G>
+			| V.Declaration.Member.Method.Signature.Static.Protected<G>
+			| V.Declaration.Member.Method.Signature.Static.Public<G>
+			| V.Declaration.Member.Method.Signature.Static.Public.Internal<G>
+			| V.Declaration.Member.Method.Signature.Static.Public.Parent<G>
+			| V.Declaration.Member.Method.Signature.Static.Public.Restricted<G>
 			| V.Declaration.Member.Method.Special<G>
+			| V.Declaration.Member.Method.Static<G>
+			| V.Declaration.Member.Method.Static.Private<G>
+			| V.Declaration.Member.Method.Static.Protected<G>
+			| V.Declaration.Member.Method.Static.Public<G>
+			| V.Declaration.Member.Method.Static.Public.Internal<G>
+			| V.Declaration.Member.Method.Static.Public.Parent<G>
+			| V.Declaration.Member.Method.Static.Public.Restricted<G>
 			| V.Declaration.Member.Property<G>
 			| V.Declaration.Member.Property.Private<G>
 			| V.Declaration.Member.Property.Protected<G>
@@ -6415,10 +6566,76 @@ declare module './map.ts' {
 			features.ModuleVisibility,
 			V.Declaration.Member.Method.Signature.Public.Restricted<G>
 		>;
+		readonly 'declaration.member.method.signature.static': gate.In<
+			G,
+			features.MethodSignatures,
+			V.Declaration.Member.Method.Signature.Static<G>
+		>;
+		readonly 'declaration.member.method.signature.static.private': gate.In<
+			G,
+			features.Visibility,
+			V.Declaration.Member.Method.Signature.Static.Private<G>
+		>;
+		readonly 'declaration.member.method.signature.static.protected': gate.In<
+			G,
+			features.ClassVisibility,
+			V.Declaration.Member.Method.Signature.Static.Protected<G>
+		>;
+		readonly 'declaration.member.method.signature.static.public': gate.In<
+			G,
+			features.Visibility,
+			V.Declaration.Member.Method.Signature.Static.Public<G>
+		>;
+		readonly 'declaration.member.method.signature.static.public.internal': gate.In<
+			G,
+			features.ModuleVisibility,
+			V.Declaration.Member.Method.Signature.Static.Public.Internal<G>
+		>;
+		readonly 'declaration.member.method.signature.static.public.parent': gate.In<
+			G,
+			features.ModuleVisibility,
+			V.Declaration.Member.Method.Signature.Static.Public.Parent<G>
+		>;
+		readonly 'declaration.member.method.signature.static.public.restricted': gate.In<
+			G,
+			features.ModuleVisibility,
+			V.Declaration.Member.Method.Signature.Static.Public.Restricted<G>
+		>;
 		readonly 'declaration.member.method.special': gate.In<
 			G,
 			features.SpecialMethods,
 			V.Declaration.Member.Method.Special<G>
+		>;
+		readonly 'declaration.member.method.static': gate.In<G, features.Methods, V.Declaration.Member.Method.Static<G>>;
+		readonly 'declaration.member.method.static.private': gate.In<
+			G,
+			features.Visibility,
+			V.Declaration.Member.Method.Static.Private<G>
+		>;
+		readonly 'declaration.member.method.static.protected': gate.In<
+			G,
+			features.ClassVisibility,
+			V.Declaration.Member.Method.Static.Protected<G>
+		>;
+		readonly 'declaration.member.method.static.public': gate.In<
+			G,
+			features.Visibility,
+			V.Declaration.Member.Method.Static.Public<G>
+		>;
+		readonly 'declaration.member.method.static.public.internal': gate.In<
+			G,
+			features.ModuleVisibility,
+			V.Declaration.Member.Method.Static.Public.Internal<G>
+		>;
+		readonly 'declaration.member.method.static.public.parent': gate.In<
+			G,
+			features.ModuleVisibility,
+			V.Declaration.Member.Method.Static.Public.Parent<G>
+		>;
+		readonly 'declaration.member.method.static.public.restricted': gate.In<
+			G,
+			features.ModuleVisibility,
+			V.Declaration.Member.Method.Static.Public.Restricted<G>
 		>;
 		readonly 'declaration.member.property': gate.In<G, features.Accessors, V.Declaration.Member.Property<G>>;
 		readonly 'declaration.member.property.private': gate.In<
@@ -7912,7 +8129,6 @@ declare module './utils.ts' {
 			readonly override: features.ExplicitOverrides;
 			readonly privateName: features.Encapsulation;
 			readonly readonly: features.ReadonlyMembers;
-			readonly static: object;
 			readonly strictfp: features.JavaDeclarations;
 			readonly synchronized: features.JavaDeclarations;
 			readonly unsafe: features.UnsafeCode;
@@ -7928,7 +8144,6 @@ declare module './utils.ts' {
 			readonly override: features.ExplicitOverrides;
 			readonly privateName: features.Encapsulation;
 			readonly readonly: features.ReadonlyMembers;
-			readonly static: object;
 			readonly strictfp: features.JavaDeclarations;
 			readonly synchronized: features.JavaDeclarations;
 			readonly unsafe: features.UnsafeCode;
@@ -7944,7 +8159,6 @@ declare module './utils.ts' {
 			readonly override: features.ExplicitOverrides;
 			readonly privateName: features.Encapsulation;
 			readonly readonly: features.ReadonlyMembers;
-			readonly static: object;
 			readonly strictfp: features.JavaDeclarations;
 			readonly synchronized: features.JavaDeclarations;
 			readonly unsafe: features.UnsafeCode;
@@ -7960,7 +8174,6 @@ declare module './utils.ts' {
 			readonly override: features.ExplicitOverrides;
 			readonly privateName: features.Encapsulation;
 			readonly readonly: features.ReadonlyMembers;
-			readonly static: object;
 			readonly strictfp: features.JavaDeclarations;
 			readonly synchronized: features.JavaDeclarations;
 			readonly unsafe: features.UnsafeCode;
@@ -7976,7 +8189,6 @@ declare module './utils.ts' {
 			readonly override: features.ExplicitOverrides;
 			readonly privateName: features.Encapsulation;
 			readonly readonly: features.ReadonlyMembers;
-			readonly static: object;
 			readonly strictfp: features.JavaDeclarations;
 			readonly synchronized: features.JavaDeclarations;
 			readonly unsafe: features.UnsafeCode;
@@ -7992,7 +8204,6 @@ declare module './utils.ts' {
 			readonly override: features.ExplicitOverrides;
 			readonly privateName: features.Encapsulation;
 			readonly readonly: features.ReadonlyMembers;
-			readonly static: object;
 			readonly strictfp: features.JavaDeclarations;
 			readonly synchronized: features.JavaDeclarations;
 			readonly unsafe: features.UnsafeCode;
@@ -8008,7 +8219,6 @@ declare module './utils.ts' {
 			readonly override: features.ExplicitOverrides;
 			readonly privateName: features.Encapsulation;
 			readonly readonly: features.ReadonlyMembers;
-			readonly static: object;
 			readonly strictfp: features.JavaDeclarations;
 			readonly synchronized: features.JavaDeclarations;
 			readonly unsafe: features.UnsafeCode;
@@ -8024,7 +8234,6 @@ declare module './utils.ts' {
 			readonly override: features.MemberOverrides;
 			readonly privateName: features.Encapsulation;
 			readonly readonly: features.ReadonlyMembers;
-			readonly static: object;
 			readonly strictfp: features.JavaDeclarations;
 			readonly synchronized: features.JavaDeclarations;
 			readonly unsafe: features.UnsafeCode;
@@ -8040,7 +8249,6 @@ declare module './utils.ts' {
 			readonly override: features.MemberOverrides;
 			readonly privateName: features.Encapsulation;
 			readonly readonly: features.ReadonlyMembers;
-			readonly static: object;
 			readonly strictfp: features.JavaDeclarations;
 			readonly synchronized: features.JavaDeclarations;
 			readonly unsafe: features.UnsafeCode;
@@ -8056,7 +8264,6 @@ declare module './utils.ts' {
 			readonly override: features.MemberOverrides;
 			readonly privateName: features.Encapsulation;
 			readonly readonly: features.ReadonlyMembers;
-			readonly static: object;
 			readonly strictfp: features.JavaDeclarations;
 			readonly synchronized: features.JavaDeclarations;
 			readonly unsafe: features.UnsafeCode;
@@ -8072,7 +8279,6 @@ declare module './utils.ts' {
 			readonly override: features.MemberOverrides;
 			readonly privateName: features.Encapsulation;
 			readonly readonly: features.ReadonlyMembers;
-			readonly static: object;
 			readonly strictfp: features.JavaDeclarations;
 			readonly synchronized: features.JavaDeclarations;
 			readonly unsafe: features.UnsafeCode;
@@ -8088,7 +8294,6 @@ declare module './utils.ts' {
 			readonly override: features.MemberOverrides;
 			readonly privateName: features.Encapsulation;
 			readonly readonly: features.ReadonlyMembers;
-			readonly static: object;
 			readonly strictfp: features.JavaDeclarations;
 			readonly synchronized: features.JavaDeclarations;
 			readonly unsafe: features.UnsafeCode;
@@ -8104,7 +8309,6 @@ declare module './utils.ts' {
 			readonly override: features.MemberOverrides;
 			readonly privateName: features.Encapsulation;
 			readonly readonly: features.ReadonlyMembers;
-			readonly static: object;
 			readonly strictfp: features.JavaDeclarations;
 			readonly synchronized: features.JavaDeclarations;
 			readonly unsafe: features.UnsafeCode;
@@ -8120,7 +8324,6 @@ declare module './utils.ts' {
 			readonly override: features.MemberOverrides;
 			readonly privateName: features.Encapsulation;
 			readonly readonly: features.ReadonlyMembers;
-			readonly static: object;
 			readonly strictfp: features.JavaDeclarations;
 			readonly synchronized: features.JavaDeclarations;
 			readonly unsafe: features.UnsafeCode;
@@ -8136,7 +8339,6 @@ declare module './utils.ts' {
 			readonly override: features.MemberOverrides;
 			readonly privateName: features.Encapsulation;
 			readonly readonly: features.ReadonlyMembers;
-			readonly static: object;
 			readonly strictfp: features.JavaDeclarations;
 			readonly synchronized: features.JavaDeclarations;
 			readonly unsafe: features.UnsafeCode;
@@ -8152,7 +8354,6 @@ declare module './utils.ts' {
 			readonly override: features.MemberOverrides;
 			readonly privateName: features.Encapsulation;
 			readonly readonly: features.ReadonlyMembers;
-			readonly static: object;
 			readonly strictfp: features.JavaDeclarations;
 			readonly synchronized: features.JavaDeclarations;
 			readonly unsafe: features.UnsafeCode;
@@ -8168,7 +8369,6 @@ declare module './utils.ts' {
 			readonly override: features.MemberOverrides;
 			readonly privateName: features.Encapsulation;
 			readonly readonly: features.ReadonlyMembers;
-			readonly static: object;
 			readonly strictfp: features.JavaDeclarations;
 			readonly synchronized: features.JavaDeclarations;
 			readonly unsafe: features.UnsafeCode;
@@ -8184,7 +8384,111 @@ declare module './utils.ts' {
 			readonly override: features.MemberOverrides;
 			readonly privateName: features.Encapsulation;
 			readonly readonly: features.ReadonlyMembers;
-			readonly static: object;
+			readonly strictfp: features.JavaDeclarations;
+			readonly synchronized: features.JavaDeclarations;
+			readonly unsafe: features.UnsafeCode;
+		};
+		readonly 'declaration.member.method.signature.static': {
+			readonly async: features.AsyncLambdas;
+			readonly computed: features.ComputedKeys;
+			readonly const: features.CompileTimeEvaluation;
+			readonly default: object;
+			readonly final: features.FinalClasses;
+			readonly generator: features.GeneratorFunctions;
+			readonly optional: features.OptionalMembers;
+			readonly override: features.MemberOverrides;
+			readonly privateName: features.Encapsulation;
+			readonly readonly: features.ReadonlyMembers;
+			readonly strictfp: features.JavaDeclarations;
+			readonly synchronized: features.JavaDeclarations;
+			readonly unsafe: features.UnsafeCode;
+		};
+		readonly 'declaration.member.method.signature.static.private': {
+			readonly async: features.AsyncLambdas;
+			readonly computed: features.ComputedKeys;
+			readonly const: features.CompileTimeEvaluation;
+			readonly default: object;
+			readonly final: features.FinalClasses;
+			readonly generator: features.GeneratorFunctions;
+			readonly optional: features.OptionalMembers;
+			readonly override: features.MemberOverrides;
+			readonly privateName: features.Encapsulation;
+			readonly readonly: features.ReadonlyMembers;
+			readonly strictfp: features.JavaDeclarations;
+			readonly synchronized: features.JavaDeclarations;
+			readonly unsafe: features.UnsafeCode;
+		};
+		readonly 'declaration.member.method.signature.static.protected': {
+			readonly async: features.AsyncLambdas;
+			readonly computed: features.ComputedKeys;
+			readonly const: features.CompileTimeEvaluation;
+			readonly default: object;
+			readonly final: features.FinalClasses;
+			readonly generator: features.GeneratorFunctions;
+			readonly optional: features.OptionalMembers;
+			readonly override: features.MemberOverrides;
+			readonly privateName: features.Encapsulation;
+			readonly readonly: features.ReadonlyMembers;
+			readonly strictfp: features.JavaDeclarations;
+			readonly synchronized: features.JavaDeclarations;
+			readonly unsafe: features.UnsafeCode;
+		};
+		readonly 'declaration.member.method.signature.static.public': {
+			readonly async: features.AsyncLambdas;
+			readonly computed: features.ComputedKeys;
+			readonly const: features.CompileTimeEvaluation;
+			readonly default: object;
+			readonly final: features.FinalClasses;
+			readonly generator: features.GeneratorFunctions;
+			readonly optional: features.OptionalMembers;
+			readonly override: features.MemberOverrides;
+			readonly privateName: features.Encapsulation;
+			readonly readonly: features.ReadonlyMembers;
+			readonly strictfp: features.JavaDeclarations;
+			readonly synchronized: features.JavaDeclarations;
+			readonly unsafe: features.UnsafeCode;
+		};
+		readonly 'declaration.member.method.signature.static.public.internal': {
+			readonly async: features.AsyncLambdas;
+			readonly computed: features.ComputedKeys;
+			readonly const: features.CompileTimeEvaluation;
+			readonly default: object;
+			readonly final: features.FinalClasses;
+			readonly generator: features.GeneratorFunctions;
+			readonly optional: features.OptionalMembers;
+			readonly override: features.MemberOverrides;
+			readonly privateName: features.Encapsulation;
+			readonly readonly: features.ReadonlyMembers;
+			readonly strictfp: features.JavaDeclarations;
+			readonly synchronized: features.JavaDeclarations;
+			readonly unsafe: features.UnsafeCode;
+		};
+		readonly 'declaration.member.method.signature.static.public.parent': {
+			readonly async: features.AsyncLambdas;
+			readonly computed: features.ComputedKeys;
+			readonly const: features.CompileTimeEvaluation;
+			readonly default: object;
+			readonly final: features.FinalClasses;
+			readonly generator: features.GeneratorFunctions;
+			readonly optional: features.OptionalMembers;
+			readonly override: features.MemberOverrides;
+			readonly privateName: features.Encapsulation;
+			readonly readonly: features.ReadonlyMembers;
+			readonly strictfp: features.JavaDeclarations;
+			readonly synchronized: features.JavaDeclarations;
+			readonly unsafe: features.UnsafeCode;
+		};
+		readonly 'declaration.member.method.signature.static.public.restricted': {
+			readonly async: features.AsyncLambdas;
+			readonly computed: features.ComputedKeys;
+			readonly const: features.CompileTimeEvaluation;
+			readonly default: object;
+			readonly final: features.FinalClasses;
+			readonly generator: features.GeneratorFunctions;
+			readonly optional: features.OptionalMembers;
+			readonly override: features.MemberOverrides;
+			readonly privateName: features.Encapsulation;
+			readonly readonly: features.ReadonlyMembers;
 			readonly strictfp: features.JavaDeclarations;
 			readonly synchronized: features.JavaDeclarations;
 			readonly unsafe: features.UnsafeCode;
@@ -8200,7 +8504,111 @@ declare module './utils.ts' {
 			readonly override: features.ExplicitOverrides;
 			readonly privateName: features.Encapsulation;
 			readonly readonly: features.ReadonlyMembers;
-			readonly static: object;
+			readonly strictfp: features.JavaDeclarations;
+			readonly synchronized: features.JavaDeclarations;
+			readonly unsafe: features.UnsafeCode;
+		};
+		readonly 'declaration.member.method.static': {
+			readonly async: features.AsyncAwait;
+			readonly computed: features.ComputedKeys;
+			readonly const: features.CompileTimeEvaluation;
+			readonly default: object;
+			readonly final: features.FinalClasses;
+			readonly generator: features.GeneratorFunctions;
+			readonly optional: features.OptionalMembers;
+			readonly override: features.ExplicitOverrides;
+			readonly privateName: features.Encapsulation;
+			readonly readonly: features.ReadonlyMembers;
+			readonly strictfp: features.JavaDeclarations;
+			readonly synchronized: features.JavaDeclarations;
+			readonly unsafe: features.UnsafeCode;
+		};
+		readonly 'declaration.member.method.static.private': {
+			readonly async: features.AsyncAwait;
+			readonly computed: features.ComputedKeys;
+			readonly const: features.CompileTimeEvaluation;
+			readonly default: object;
+			readonly final: features.FinalClasses;
+			readonly generator: features.GeneratorFunctions;
+			readonly optional: features.OptionalMembers;
+			readonly override: features.ExplicitOverrides;
+			readonly privateName: features.Encapsulation;
+			readonly readonly: features.ReadonlyMembers;
+			readonly strictfp: features.JavaDeclarations;
+			readonly synchronized: features.JavaDeclarations;
+			readonly unsafe: features.UnsafeCode;
+		};
+		readonly 'declaration.member.method.static.protected': {
+			readonly async: features.AsyncAwait;
+			readonly computed: features.ComputedKeys;
+			readonly const: features.CompileTimeEvaluation;
+			readonly default: object;
+			readonly final: features.FinalClasses;
+			readonly generator: features.GeneratorFunctions;
+			readonly optional: features.OptionalMembers;
+			readonly override: features.ExplicitOverrides;
+			readonly privateName: features.Encapsulation;
+			readonly readonly: features.ReadonlyMembers;
+			readonly strictfp: features.JavaDeclarations;
+			readonly synchronized: features.JavaDeclarations;
+			readonly unsafe: features.UnsafeCode;
+		};
+		readonly 'declaration.member.method.static.public': {
+			readonly async: features.AsyncAwait;
+			readonly computed: features.ComputedKeys;
+			readonly const: features.CompileTimeEvaluation;
+			readonly default: object;
+			readonly final: features.FinalClasses;
+			readonly generator: features.GeneratorFunctions;
+			readonly optional: features.OptionalMembers;
+			readonly override: features.ExplicitOverrides;
+			readonly privateName: features.Encapsulation;
+			readonly readonly: features.ReadonlyMembers;
+			readonly strictfp: features.JavaDeclarations;
+			readonly synchronized: features.JavaDeclarations;
+			readonly unsafe: features.UnsafeCode;
+		};
+		readonly 'declaration.member.method.static.public.internal': {
+			readonly async: features.AsyncAwait;
+			readonly computed: features.ComputedKeys;
+			readonly const: features.CompileTimeEvaluation;
+			readonly default: object;
+			readonly final: features.FinalClasses;
+			readonly generator: features.GeneratorFunctions;
+			readonly optional: features.OptionalMembers;
+			readonly override: features.ExplicitOverrides;
+			readonly privateName: features.Encapsulation;
+			readonly readonly: features.ReadonlyMembers;
+			readonly strictfp: features.JavaDeclarations;
+			readonly synchronized: features.JavaDeclarations;
+			readonly unsafe: features.UnsafeCode;
+		};
+		readonly 'declaration.member.method.static.public.parent': {
+			readonly async: features.AsyncAwait;
+			readonly computed: features.ComputedKeys;
+			readonly const: features.CompileTimeEvaluation;
+			readonly default: object;
+			readonly final: features.FinalClasses;
+			readonly generator: features.GeneratorFunctions;
+			readonly optional: features.OptionalMembers;
+			readonly override: features.ExplicitOverrides;
+			readonly privateName: features.Encapsulation;
+			readonly readonly: features.ReadonlyMembers;
+			readonly strictfp: features.JavaDeclarations;
+			readonly synchronized: features.JavaDeclarations;
+			readonly unsafe: features.UnsafeCode;
+		};
+		readonly 'declaration.member.method.static.public.restricted': {
+			readonly async: features.AsyncAwait;
+			readonly computed: features.ComputedKeys;
+			readonly const: features.CompileTimeEvaluation;
+			readonly default: object;
+			readonly final: features.FinalClasses;
+			readonly generator: features.GeneratorFunctions;
+			readonly optional: features.OptionalMembers;
+			readonly override: features.ExplicitOverrides;
+			readonly privateName: features.Encapsulation;
+			readonly readonly: features.ReadonlyMembers;
 			readonly strictfp: features.JavaDeclarations;
 			readonly synchronized: features.JavaDeclarations;
 			readonly unsafe: features.UnsafeCode;

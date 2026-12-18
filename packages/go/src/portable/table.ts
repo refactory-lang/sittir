@@ -35564,7 +35564,7 @@ export const build: PortableBuildTable = {
 					]
 				}
 			],
-			modifiers: ['default', 'static']
+			modifiers: ['default']
 		},
 		'declaration.member.method.private': {
 			root: true,
@@ -38778,7 +38778,7 @@ export const build: PortableBuildTable = {
 					]
 				}
 			],
-			modifiers: ['default', 'static']
+			modifiers: ['default']
 		},
 		'declaration.member.method.public': {
 			root: true,
@@ -41992,7 +41992,7 @@ export const build: PortableBuildTable = {
 					]
 				}
 			],
-			modifiers: ['default', 'static']
+			modifiers: ['default']
 		},
 		'declaration.member.method.signature': {
 			root: true,
@@ -45157,7 +45157,7 @@ export const build: PortableBuildTable = {
 					]
 				}
 			],
-			modifiers: ['static', 'default']
+			modifiers: ['default']
 		},
 		'declaration.parameter': {
 			root: true,

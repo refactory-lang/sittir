@@ -1128,6 +1128,102 @@
     "code": "vocabulary-disagreement",
     "severity": "warning",
     "canProceed": true,
+    "message": "declaration.member.method.static.annotations: routed, but its interface does not declare it"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "java",
+    "code": "vocabulary-disagreement",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "declaration.member.method.static.body: routed, but its interface does not declare it"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "java",
+    "code": "vocabulary-disagreement",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "declaration.member.method.static.private.annotations: routed, but its interface does not declare it"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "java",
+    "code": "vocabulary-disagreement",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "declaration.member.method.static.private.body: routed, but its interface does not declare it"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "java",
+    "code": "vocabulary-disagreement",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "declaration.member.method.static.private.throws: routed, but its interface does not declare it"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "java",
+    "code": "vocabulary-disagreement",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "declaration.member.method.static.protected.annotations: routed, but its interface does not declare it"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "java",
+    "code": "vocabulary-disagreement",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "declaration.member.method.static.protected.body: routed, but its interface does not declare it"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "java",
+    "code": "vocabulary-disagreement",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "declaration.member.method.static.protected.throws: routed, but its interface does not declare it"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "java",
+    "code": "vocabulary-disagreement",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "declaration.member.method.static.public.annotations: routed, but its interface does not declare it"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "java",
+    "code": "vocabulary-disagreement",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "declaration.member.method.static.public.body: routed, but its interface does not declare it"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "java",
+    "code": "vocabulary-disagreement",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "declaration.member.method.static.public.throws: routed, but its interface does not declare it"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "java",
+    "code": "vocabulary-disagreement",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "declaration.member.method.static.throws: routed, but its interface does not declare it"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "java",
+    "code": "vocabulary-disagreement",
+    "severity": "warning",
+    "canProceed": true,
     "message": "declaration.member.method.throws: routed, but its interface does not declare it"
   },
   {
@@ -1921,7 +2017,7 @@
     "canProceed": false,
     "ownerKind": "annotated_type",
     "slotName": "types",
-    "message": "clause.bounds.types: annotated_type is seated here and at 27 other routes, and no claim or container reads it, so a read of it carries the node"
+    "message": "clause.bounds.types: annotated_type is seated here and at 31 other routes, and no claim or container reads it, so a read of it carries the node"
   },
   {
     "scope": "grammar",
@@ -2021,7 +2117,7 @@
     "canProceed": false,
     "ownerKind": "formal_parameters_list",
     "slotName": "parameters",
-    "message": "declaration.member.constructor.parameters: formal_parameters_list is seated here and at 11 other routes, and no claim or container reads it, so a read of it carries the node"
+    "message": "declaration.member.constructor.parameters: formal_parameters_list is seated here and at 15 other routes, and no claim or container reads it, so a read of it carries the node"
   },
   {
     "scope": "grammar",
@@ -2696,6 +2792,38 @@
     "severity": "warning",
     "canProceed": true,
     "message": "declaration.member.method.signature.abstract: annotations has no exact set"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "java",
+    "code": "portable-emit-unfit-slot",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "declaration.member.method.static: annotations has no exact set"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "java",
+    "code": "portable-emit-unfit-slot",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "declaration.member.method.static.private: annotations has no exact set"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "java",
+    "code": "portable-emit-unfit-slot",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "declaration.member.method.static.protected: annotations has no exact set"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "java",
+    "code": "portable-emit-unfit-slot",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "declaration.member.method.static.public: annotations has no exact set"
   },
   {
     "scope": "grammar",

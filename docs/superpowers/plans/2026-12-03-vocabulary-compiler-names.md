@@ -1144,6 +1144,11 @@ A ceiling rises only with the user's grant, and only once this section names its
 - **The hoist census** is a pin of the designed surface, reviewed in the PR (the user, 2026-12-12, "A pin, reviewed in the PR"): no grant and no retirement. A ruled change that moves it updates the count in its own commit and names the holders added and removed.
 - **Rust's interpreter-only ceiling, 607** (the user's grant to engine-api): item 28 returns it to 603.
 - **Admission, rust per-value raw arms 66 → 67** (the user, 2026-12-13, "Count by the raw arm's kind"). The new arm is `parenthesized_pattern`'s own, `T.ParenthesizedPattern.Parsed` at all 14 pattern positions, read raw as `opaque` (engine-api diffed rust's map across Y23). Y23's commit message named `raw_string_literal`'s arm at a new holder; that was wrong. Retirement: item 47, owner sittir-design, by item 29 at the master merge (not checked); item 29's lowered ceilings make the grant moot.
+- **R3's four** (the user, 2026-12-17, "Grant all four"). Each new `.static` path copies the diagnostic its method sibling already carries.
+  - Rust `portable-emit-unfit-slot`, 132 → 144: the twelve `.static` and `.signature.static` paths carry "a container at content with no builder of its own", as every rust method and signature path does. Retirement: the builders plan's Task 6, owner engine-api. Returns to 0.
+  - Rust's build-table allowlist gains `portable-owner-undecided declaration.member.method`: with `static` gone from it, the method path requires `receiver`, and its two list forms both take one. Retirement: item 80, inside Task 6, owner engine-api: the method path's list form is decided by its receiver. Returns to today's entries.
+  - Typescript `portable-emit-unfit-slot` ceiling, 74 → 88: the eight `.static` paths carry "a seat at name with modifier-built contents", as their method siblings do. Retirement: Task 6, owner engine-api. Returns to 0.
+  - Java's conformance ceiling, 86 → 93: the `.static` paths carry J13's undeclared `annotations`, `body` and `throws`. Retirement: the go/java plan's J13, owner design. Returns to 86.
 
 ## Expected generated diff
 

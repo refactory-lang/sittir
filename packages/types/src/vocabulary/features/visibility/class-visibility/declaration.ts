@@ -42,6 +42,12 @@ export namespace Declaration {
 				// claimed by t
 				readonly $path: K;
 			}
+			export namespace Static {
+				export interface Protected<G extends GrammarMap, K extends Under<'declaration.member.method.static.protected'> = 'declaration.member.method.static.protected'> extends RefinedBy<V.Declaration.Member.Method.Static<G, K>, V.Modifier.Visibility.Protected<G>> {
+					// claimed by t
+					readonly $path: K;
+				}
+			}
 			export namespace Signature {
 				export namespace Abstract {
 					export interface Private<G extends GrammarMap, K extends Under<'declaration.member.method.signature.abstract.private'> = 'declaration.member.method.signature.abstract.private'> extends RefinedBy<V.Declaration.Member.Method.Signature.Abstract<G, K>, V.Modifier.Visibility.Private<G>> {
@@ -60,6 +66,12 @@ export namespace Declaration {
 				export interface Protected<G extends GrammarMap, K extends Under<'declaration.member.method.signature.protected'> = 'declaration.member.method.signature.protected'> extends RefinedBy<V.Declaration.Member.Method.Signature<G, K>, V.Modifier.Visibility.Protected<G>> {
 					// claimed by t
 					readonly $path: K;
+				}
+				export namespace Static {
+					export interface Protected<G extends GrammarMap, K extends Under<'declaration.member.method.signature.static.protected'> = 'declaration.member.method.signature.static.protected'> extends RefinedBy<V.Declaration.Member.Method.Signature.Static<G, K>, V.Modifier.Visibility.Protected<G>> {
+						// claimed by t
+						readonly $path: K;
+					}
 				}
 			}
 		}

@@ -85560,6 +85560,18 @@ type expression_collection_object$236_properties$Item =
 	| BuildInput<TypeScriptMap, 'declaration.member.method.public'>
 	| TailInput<TypeScriptMap, 'declaration.member.method.public', 'method.public'>
 	| TypeScriptMap['nodes']['declaration.member.method.public']
+	| BuildInput<TypeScriptMap, 'declaration.member.method.static'>
+	| TailInput<TypeScriptMap, 'declaration.member.method.static', 'static'>
+	| TypeScriptMap['nodes']['declaration.member.method.static']
+	| BuildInput<TypeScriptMap, 'declaration.member.method.static.private'>
+	| TailInput<TypeScriptMap, 'declaration.member.method.static.private', 'static.private'>
+	| TypeScriptMap['nodes']['declaration.member.method.static.private']
+	| BuildInput<TypeScriptMap, 'declaration.member.method.static.protected'>
+	| TailInput<TypeScriptMap, 'declaration.member.method.static.protected', 'static.protected'>
+	| TypeScriptMap['nodes']['declaration.member.method.static.protected']
+	| BuildInput<TypeScriptMap, 'declaration.member.method.static.public'>
+	| TailInput<TypeScriptMap, 'declaration.member.method.static.public', 'static.public'>
+	| TypeScriptMap['nodes']['declaration.member.method.static.public']
 	| BuildInput<TypeScriptMap, 'element.pair'>
 	| TailInput<TypeScriptMap, 'element.pair', 'pair'>
 	| TypeScriptMap['nodes']['element.pair']
@@ -85622,6 +85634,18 @@ const expression_collection_object$236_properties = (value: expression_collectio
 			return unbuilt('expression.collection.object.properties', value);
 		case 'method.public':
 		case 'declaration.member.method.public':
+			return unbuilt('expression.collection.object.properties', value);
+		case 'static':
+		case 'declaration.member.method.static':
+			return unbuilt('expression.collection.object.properties', value);
+		case 'static.private':
+		case 'declaration.member.method.static.private':
+			return unbuilt('expression.collection.object.properties', value);
+		case 'static.protected':
+		case 'declaration.member.method.static.protected':
+			return unbuilt('expression.collection.object.properties', value);
+		case 'static.public':
+		case 'declaration.member.method.static.public':
 			return unbuilt('expression.collection.object.properties', value);
 		case 'pair':
 		case 'element.pair':
@@ -127857,6 +127881,18 @@ type type_object$357_members$item$Item =
 	| BuildInput<TypeScriptMap, 'declaration.member.method.signature.public'>
 	| TailInput<TypeScriptMap, 'declaration.member.method.signature.public', 'method.signature.public'>
 	| TypeScriptMap['nodes']['declaration.member.method.signature.public']
+	| BuildInput<TypeScriptMap, 'declaration.member.method.signature.static'>
+	| TailInput<TypeScriptMap, 'declaration.member.method.signature.static', 'static'>
+	| TypeScriptMap['nodes']['declaration.member.method.signature.static']
+	| BuildInput<TypeScriptMap, 'declaration.member.method.signature.static.private'>
+	| TailInput<TypeScriptMap, 'declaration.member.method.signature.static.private', 'static.private'>
+	| TypeScriptMap['nodes']['declaration.member.method.signature.static.private']
+	| BuildInput<TypeScriptMap, 'declaration.member.method.signature.static.protected'>
+	| TailInput<TypeScriptMap, 'declaration.member.method.signature.static.protected', 'static.protected'>
+	| TypeScriptMap['nodes']['declaration.member.method.signature.static.protected']
+	| BuildInput<TypeScriptMap, 'declaration.member.method.signature.static.public'>
+	| TailInput<TypeScriptMap, 'declaration.member.method.signature.static.public', 'static.public'>
+	| TypeScriptMap['nodes']['declaration.member.method.signature.static.public']
 	| BuildInput<TypeScriptMap, 'declaration.member.signature.call'>
 	| TailInput<TypeScriptMap, 'declaration.member.signature.call', 'call'>
 	| TypeScriptMap['nodes']['declaration.member.signature.call']
@@ -127934,6 +127970,18 @@ const type_object$357_members$item = (value: type_object$357_members$item$Item) 
 			return unbuilt('type.object.members', value);
 		case 'method.signature.public':
 		case 'declaration.member.method.signature.public':
+			return unbuilt('type.object.members', value);
+		case 'static':
+		case 'declaration.member.method.signature.static':
+			return unbuilt('type.object.members', value);
+		case 'static.private':
+		case 'declaration.member.method.signature.static.private':
+			return unbuilt('type.object.members', value);
+		case 'static.protected':
+		case 'declaration.member.method.signature.static.protected':
+			return unbuilt('type.object.members', value);
+		case 'static.public':
+		case 'declaration.member.method.signature.static.public':
 			return unbuilt('type.object.members', value);
 		case 'call':
 		case 'declaration.member.signature.call':

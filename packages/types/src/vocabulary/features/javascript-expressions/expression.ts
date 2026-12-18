@@ -19,6 +19,10 @@ export namespace Expression {
 				| V.Declaration.Member.Method.Private<G>
 				| V.Declaration.Member.Method.Protected<G>
 				| V.Declaration.Member.Method.Public<G>
+				| V.Declaration.Member.Method.Static<G>
+				| V.Declaration.Member.Method.Static.Private<G>
+				| V.Declaration.Member.Method.Static.Protected<G>
+				| V.Declaration.Member.Method.Static.Public<G>
 				| V.Declaration.Member.Accessor.Getter.Private<G>
 				| V.Declaration.Member.Accessor.Getter.Protected<G>
 				| V.Declaration.Member.Accessor.Getter.Public<G>

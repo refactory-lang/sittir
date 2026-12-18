@@ -6164,33 +6164,6 @@
               ],
               "plan": {
                 "op": "eq",
-                "text": "staticmethod",
-                "slots": {
-                  "184": 0
-                }
-              }
-            }
-          ]
-        },
-        {
-          "vocab": "declaration.member.method",
-          "toplevel": false,
-          "within": [
-            "decorated_definition_class_declaration"
-          ],
-          "pins": [],
-          "test": [
-            {
-              "up": 1,
-              "via": [
-                {
-                  "slots": {
-                    "323": 0
-                  }
-                }
-              ],
-              "plan": {
-                "op": "eq",
                 "text": "override",
                 "slots": {
                   "184": 0
@@ -6295,6 +6268,33 @@
                   1
                 ],
                 "self": true
+              }
+            }
+          ]
+        },
+        {
+          "vocab": "declaration.member.method.static",
+          "toplevel": false,
+          "within": [
+            "decorated_definition_class_declaration"
+          ],
+          "pins": [],
+          "test": [
+            {
+              "up": 1,
+              "via": [
+                {
+                  "slots": {
+                    "323": 0
+                  }
+                }
+              ],
+              "plan": {
+                "op": "eq",
+                "text": "staticmethod",
+                "slots": {
+                  "184": 0
+                }
               }
             }
           ]
@@ -9503,9 +9503,9 @@
       },
       {
         "depth": 4,
-        "paths": 65,
+        "paths": 66,
         "kinds": 20,
-        "refinements": 30
+        "refinements": 31
       },
       {
         "depth": 5,

@@ -8,7 +8,7 @@ import { TSKindId } from '../src/types.ts';
 const ts = await createEngine(typescript);
 
 describe('a modifier a boolean slot holds', () => {
-	const SOURCE = 'class C {\n  static a() {}\n  b() {}\n  static async c() {}\n}\n';
+	const SOURCE = 'class C {\n  async a() {}\n  b() {}\n  static async c() {}\n}\n';
 
 	it('lowers to the plan the slot\'s own eq(true) sends', () => {
 		const { root: data, tree: native } = ts.diagnostics.parseAndRead(SOURCE);
@@ -24,16 +24,15 @@ describe('a modifier a boolean slot holds', () => {
 				.wrap(data, native)
 				.$query()
 				.$descendants.ofType(ts.kinds.MethodDefinitionPlain)
-				.where((c) => c.static.eq(true))
+				.where((c) => c.async.eq(true))
 		];
 		expect(found).toHaveLength(2);
-		expect(plans).toContainEqual(queryModifiers[TSKindId.MethodDefinitionPlain]!['static']);
+		expect(plans).toContainEqual(queryModifiers[TSKindId.MethodDefinitionPlain]!['async']);
 	});
 
 	it('is marked on every keyword slot of a member that claims the modifier', () => {
-		expect(Object.keys(queryModifiers[TSKindId.MethodDefinitionPlain]!)).toEqual(
-			expect.arrayContaining(['static', 'override', 'readonly', 'async'])
-		);
+		expect(Object.keys(queryModifiers[TSKindId.MethodDefinitionPlain]!)).toEqual(expect.arrayContaining(['override', 'readonly', 'async']));
+		expect(Object.keys(queryModifiers[TSKindId.MethodDefinitionPlain]!)).not.toContain('static');
 		const asyncSlot = hooks.querySlots[TSKindId.ArrowFunction]!.find(([name]) => name === 'async')![1];
 		expect(queryModifiers[TSKindId.ArrowFunction]!['async']).toEqual({ op: 'present', slots: { [TSKindId.ArrowFunction]: asyncSlot } });
 	});
@@ -45,15 +44,15 @@ describe('a modifier a boolean slot holds', () => {
 });
 
 describe('c.is(modifier) with slot comparisons', () => {
-	const SOURCE = 'class C {\n  static m() {}\n  m() {}\n  static n() {}\n}\n';
+	const SOURCE = 'class C {\n  async m() {}\n  m() {}\n  async n() {}\n}\n';
 	const methods = () => ts.parse(SOURCE).$query().$descendants.ofType(ts.kinds.MethodDefinitionPlain);
 	const spanOf = (node: unknown) => (node as { $_layout: { at: { $span: { start: number; end: number } } } }).$_layout.at.$span;
 	const text = (node: unknown) => SOURCE.slice(spanOf(node).start, spanOf(node).end);
 
 	it('pushes the modifier and the slot comparison down as one plan, selecting what the read holds', () => {
-		const native = [...methods().where((c) => c.is('static').and(c.name.eq('m')))].map(text);
-		const reference = [...methods()].filter((m) => m.static() && text(m.name()) === 'm').map(text);
-		expect(native).toEqual(['static m() {}']);
+		const native = [...methods().where((c) => c.is('async').and(c.name.eq('m')))].map(text);
+		const reference = [...methods()].filter((m) => m.async() && text(m.name()) === 'm').map(text);
+		expect(native).toEqual(['async m() {}']);
 		expect(native).toEqual(reference);
 	});
 });

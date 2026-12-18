@@ -350,7 +350,7 @@ describe.each(Object.entries(engines))('a modifier beside a flag the read sets i
 		return withoutSpace(String(engine.render(runtime.build(runtime.read(value as never) as never) as never)));
 	};
 
-	it.each(['public abstract class A {}', 'class C { @A public static void f() {} }', 'class C { final static void f() {} }', 'class C { transient static int x; }'])(
+	it.each(['public abstract class A {}', 'class C { @A public final void f() {} }', 'class C { final synchronized void f() {} }', 'class C { static final void f() {} }', 'class C { transient static int x; }'])(
 		'%s builds back with every modifier',
 		async (source) => {
 			const parsed = engine.parse(source);
@@ -361,13 +361,25 @@ describe.each(Object.entries(engines))('a modifier beside a flag the read sets i
 
 	it.each([
 		['abstract class A {}', 'ClassDeclaration', 'abstract'],
-		['class C { static void f() {} }', 'MethodDeclaration', 'static'],
 		['class C { static int x; }', 'FieldDeclaration', 'static']
 	])('%s still reads its only modifier as the flag', async (source, kind, flag) => {
 		const runtime = await portableRuntime(engine);
 		const parsed = engine.parse(source);
 		const node = [...parsed.$query().$descendants.ofType(kinds[kind] as never)][0];
 		expect(runtime.read(node as never)).toMatchObject({ $modifiers: [flag] });
+		expect(await rebuilt(parsed)).toBe(withoutSpace(source));
+	});
+
+	it.each([
+		['class C { static void f() {} }', 'declaration.member.method.static'],
+		['class C { final synchronized void f() {} }', 'declaration.member.method']
+	])('%s reads a method that takes no receiver as static in its path, and its yes/no modifiers as modifiers', async (source, path) => {
+		const runtime = await portableRuntime(engine);
+		const parsed = engine.parse(source);
+		const node = [...parsed.$query().$descendants.ofType(kinds.MethodDeclaration as never)][0];
+		const read = runtime.read(node as never) as { readonly $path: string; readonly $modifiers?: readonly string[] };
+		expect(read.$path).toBe(path);
+		expect(read.$modifiers ?? []).not.toContain('static');
 		expect(await rebuilt(parsed)).toBe(withoutSpace(source));
 	});
 });

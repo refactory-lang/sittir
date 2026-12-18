@@ -15,8 +15,13 @@ export namespace Declaration {
 			readonly name: Slot<G, K, 'name', V.Expression.Any<G> | string>;
 			readonly parameters: Slot<G, K, 'parameters', V.Declaration.Parameter.AnyWithPattern<G> | V.Declaration.Parameter.AnyWithType<G> | string>[];
 			readonly statements?: Slot<G, K, 'statements', V.Statement.Any<G>>[];
-			readonly static?: Flag;
 			// pt only
+		}
+		export namespace Method {
+			export interface Static<G extends GrammarMap, K extends Under<'declaration.member.method.static'> = 'declaration.member.method.static'> extends SubKindOf<V.Declaration.Member.Method<G, K>> {
+				// claimed by prt
+				readonly $path: K;
+			}
 		}
 	}
 }

@@ -28,7 +28,7 @@ describe.each(STORAGES)('a decorator that states a fact is that fact, in %s', (n
 	it.each([
 		[classOf('@property', 'def x(self) -> int:', '    return 1'), 'declaration.member.accessor.getter', {}, { getter: { index: 0, spelling: 'property' } }],
 		[classOf('@x.setter', 'def x(self, v):', '    pass'), 'declaration.member.accessor.setter', {}, { setter: { index: 0 } }],
-		[classOf('@staticmethod', 'def f():', '    pass'), 'declaration.member.method', { $modifiers: ['static'] }, { static: { index: 0, spelling: 'staticmethod' } }],
+		[classOf('@staticmethod', 'def f():', '    pass'), 'declaration.member.method.static', {}, { static: { index: 0, spelling: 'staticmethod' } }],
 		[classOf('@override', 'def f(self):', '    pass'), 'declaration.member.method', { $modifiers: ['override'] }, { override: { index: 0, spelling: 'override' } }],
 		[classOf('@typing.override', 'def f(self):', '    pass'), 'declaration.member.method', { $modifiers: ['override'] }, { override: { index: 0, spelling: 'typing.override' } }]
 	])('reads %j with its decorator consumed, where it sat and how it was spelled recorded, and builds it back', (source, path, flags, at) => {
@@ -95,7 +95,7 @@ describe.each(STORAGES)('a decorator that states a fact is that fact, in %s', (n
 		const getter = { $path: 'declaration.member.accessor.getter', $modifiers: ['override'], name: 'x', statements: ['pass'] };
 		expect(inClass(getter)).toBe(classOf('@property', '@override', 'def x(self):', '    pass'));
 		expect(inClass({ ...getter, decorators: [cache] })).toBe(classOf('@property', '@override', '@functools.cache', 'def x(self):', '    pass'));
-		expect(inClass({ $path: 'declaration.member.method', $modifiers: ['static'], name: 'f', parameters: [], statements: ['pass'] })).toBe(classOf('@staticmethod', 'def f():', '    pass'));
+		expect(inClass({ $path: 'declaration.member.method.static', name: 'f', parameters: [], statements: ['pass'] })).toBe(classOf('@staticmethod', 'def f():', '    pass'));
 		expect(inClass({ $path: 'declaration.member.accessor.setter', name: 'x', parameter: 'v', statements: ['pass'] })).toBe(classOf('@x.setter', 'def x(self, v):', '    pass'));
 	});
 

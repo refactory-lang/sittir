@@ -35,6 +35,10 @@
 (method_definition_plain (accessibility_modifier "private")) @declaration.member.method.private
 (method_definition_plain (accessibility_modifier "protected")) @declaration.member.method.protected
 (method_definition_plain (accessibility_modifier "public")) @declaration.member.method.public
+(method_definition_plain static: "static") @declaration.member.method.static
+(method_definition_plain (accessibility_modifier "private") static: "static") @declaration.member.method.static.private
+(method_definition_plain (accessibility_modifier "protected") static: "static") @declaration.member.method.static.protected
+(method_definition_plain (accessibility_modifier "public") static: "static") @declaration.member.method.static.public
 (method_definition_getter) @declaration.member.accessor.getter
 (method_definition_getter return_type: (_)? @type)
 (method_definition_getter name: (private_property_identifier) @name @privateName)
@@ -60,6 +64,10 @@
 (method_signature_plain (accessibility_modifier "private")) @declaration.member.method.signature.private
 (method_signature_plain (accessibility_modifier "protected")) @declaration.member.method.signature.protected
 (method_signature_plain (accessibility_modifier "public")) @declaration.member.method.signature.public
+(method_signature_plain static: "static") @declaration.member.method.signature.static
+(method_signature_plain (accessibility_modifier "private") static: "static") @declaration.member.method.signature.static.private
+(method_signature_plain (accessibility_modifier "protected") static: "static") @declaration.member.method.signature.static.protected
+(method_signature_plain (accessibility_modifier "public") static: "static") @declaration.member.method.signature.static.public
 (method_signature_getter) @declaration.member.accessor.getter.signature
 (method_signature_getter return_type: (_)? @type)
 (method_signature_getter name: (private_property_identifier) @name @privateName)

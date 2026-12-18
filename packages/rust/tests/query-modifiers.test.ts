@@ -19,10 +19,8 @@ describe('the query modifier table', () => {
 		expect(queryModifiers[TSKindId.FunctionTypeFnForm]!['unsafe']).toEqual({ op: 'present', ...slotOf(TSKindId.FunctionTypeFnForm, 'unsafe') });
 	});
 
-	it('lowers a method\'s static on the method itself, and a function declares none', () => {
-		expect(queryModifiers[TSKindId.FunctionItem]!['static']).toBeUndefined();
-		expect(queryModifiers[TSKindId.MethodDeclaration]!['static']).toEqual(expect.objectContaining({ op: 'child' }));
-		expect(queryModifiers[TSKindId.SignatureMethodDeclaration]!['static']).toEqual(expect.objectContaining({ op: 'child' }));
+	it('declares no static on a function, a method or a method signature: a method\'s receiver is kept in its path', () => {
+		for (const kind of [TSKindId.FunctionItem, TSKindId.MethodDeclaration, TSKindId.SignatureMethodDeclaration]) expect(queryModifiers[kind]?.['static']).toBeUndefined();
 	});
 
 	it('holds always for a modifier a variant form spells, whether captured as a token or a node', () => {

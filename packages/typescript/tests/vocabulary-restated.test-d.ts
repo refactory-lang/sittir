@@ -76,7 +76,6 @@ export declare namespace Declaration.Member.Method.Signature {
 		readonly readonly: Fit<Child['readonly'], Parent['readonly']>;
 		readonly receiver: Fit<Child['receiver'], Parent['receiver']>;
 		readonly returnType: Fit<Child['returnType'], Parent['returnType']>;
-		readonly static: Fit<Child['static'], Parent['static']>;
 		readonly typeParameters: Fit<Child['typeParameters'], Parent['typeParameters']>;
 	}
 }

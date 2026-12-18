@@ -108,8 +108,8 @@ describe('the portable build table', () => {
 	it('sets a modifier by its token through the intermediate kind that holds it', async () => {
 		const table = await (await java.load()).portableBuild!();
 		const method = table.paths['declaration.member.method']!.arms.find((arm) => arm.kind === java.kinds.MethodDeclaration)!;
-		expect(method.modifiers.static).toEqual({
-			presets: [{ steps: [{ key: 'modifiers', builder: 'modifiers', optional: true }, { key: 'elements' }], kind: java.kinds.StaticKeyword }]
+		expect(method.modifiers.final).toEqual({
+			presets: [{ steps: [{ key: 'modifiers', builder: 'modifiers', optional: true }, { key: 'elements' }], kind: java.kinds.FinalKeyword }]
 		});
 	});
 
@@ -395,7 +395,8 @@ describe('the portable build table', () => {
 			'portable-integer-partial literal.number.integer.binary',
 			'portable-integer-partial literal.number.integer.hex',
 			'portable-integer-partial literal.number.integer.octal',
-			'portable-narrowing-intersected pattern.expression.call.construct.type'
+			'portable-narrowing-intersected pattern.expression.call.construct.type',
+			'portable-owner-undecided declaration.member.method'
 		],
 		typescript: ['portable-kind-unclaimed clause.extends.types', 'portable-kind-unclaimed expression.instantiation.function']
 	};

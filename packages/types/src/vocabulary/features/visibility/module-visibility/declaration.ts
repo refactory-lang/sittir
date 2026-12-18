@@ -234,6 +234,22 @@ export namespace Declaration {
 					readonly $path: K;
 				}
 			}
+			export namespace Static {
+				export namespace Public {
+					export interface Internal<G extends GrammarMap, K extends Under<'declaration.member.method.static.public.internal'> = 'declaration.member.method.static.public.internal'> extends RefinedBy<V.Declaration.Member.Method.Static.Public<G, K>, V.Modifier.Visibility.Public.Internal<G>> {
+						// claimed by r
+						readonly $path: K;
+					}
+					export interface Parent<G extends GrammarMap, K extends Under<'declaration.member.method.static.public.parent'> = 'declaration.member.method.static.public.parent'> extends RefinedBy<V.Declaration.Member.Method.Static.Public<G, K>, V.Modifier.Visibility.Public.Parent<G>> {
+						// claimed by r
+						readonly $path: K;
+					}
+					export interface Restricted<G extends GrammarMap, K extends Under<'declaration.member.method.static.public.restricted'> = 'declaration.member.method.static.public.restricted'> extends RefinedBy<V.Declaration.Member.Method.Static.Public<G, K>, V.Modifier.Visibility.Public.Restricted<G>> {
+						// claimed by r
+						readonly $path: K;
+					}
+				}
+			}
 			export namespace Signature {
 				export namespace Public {
 					export interface Internal<G extends GrammarMap, K extends Under<'declaration.member.method.signature.public.internal'> = 'declaration.member.method.signature.public.internal'> extends RefinedBy<V.Declaration.Member.Method.Signature.Public<G, K>, V.Modifier.Visibility.Public.Internal<G>> {
@@ -247,6 +263,22 @@ export namespace Declaration {
 					export interface Restricted<G extends GrammarMap, K extends Under<'declaration.member.method.signature.public.restricted'> = 'declaration.member.method.signature.public.restricted'> extends RefinedBy<V.Declaration.Member.Method.Signature.Public<G, K>, V.Modifier.Visibility.Public.Restricted<G>> {
 						// claimed by r
 						readonly $path: K;
+					}
+				}
+				export namespace Static {
+					export namespace Public {
+						export interface Internal<G extends GrammarMap, K extends Under<'declaration.member.method.signature.static.public.internal'> = 'declaration.member.method.signature.static.public.internal'> extends RefinedBy<V.Declaration.Member.Method.Signature.Static.Public<G, K>, V.Modifier.Visibility.Public.Internal<G>> {
+							// claimed by r
+							readonly $path: K;
+						}
+						export interface Parent<G extends GrammarMap, K extends Under<'declaration.member.method.signature.static.public.parent'> = 'declaration.member.method.signature.static.public.parent'> extends RefinedBy<V.Declaration.Member.Method.Signature.Static.Public<G, K>, V.Modifier.Visibility.Public.Parent<G>> {
+							// claimed by r
+							readonly $path: K;
+						}
+						export interface Restricted<G extends GrammarMap, K extends Under<'declaration.member.method.signature.static.public.restricted'> = 'declaration.member.method.signature.static.public.restricted'> extends RefinedBy<V.Declaration.Member.Method.Signature.Static.Public<G, K>, V.Modifier.Visibility.Public.Restricted<G>> {
+							// claimed by r
+							readonly $path: K;
+						}
 					}
 				}
 			}

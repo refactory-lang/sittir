@@ -175,6 +175,20 @@ export interface PortableIds {
 	'declaration.member.method.signature.public.internal': TSKindId.SignatureMethodDeclaration;
 	'declaration.member.method.signature.public.parent': TSKindId.SignatureMethodDeclaration;
 	'declaration.member.method.signature.public.restricted': TSKindId.SignatureMethodDeclaration;
+	'declaration.member.method.signature.static': TSKindId.SignatureMethodDeclaration;
+	'declaration.member.method.signature.static.private': TSKindId.SignatureMethodDeclaration;
+	'declaration.member.method.signature.static.public': TSKindId.SignatureMethodDeclaration;
+	'declaration.member.method.signature.static.public.internal': TSKindId.SignatureMethodDeclaration;
+	'declaration.member.method.signature.static.public.parent': TSKindId.SignatureMethodDeclaration;
+	'declaration.member.method.signature.static.public.restricted': TSKindId.SignatureMethodDeclaration;
+	'declaration.member.method.static': TSKindId.MethodDeclaration | TSKindId.SignatureMethodDeclaration;
+	'declaration.member.method.static.private': TSKindId.MethodDeclaration | TSKindId.SignatureMethodDeclaration;
+	'declaration.member.method.static.public': TSKindId.MethodDeclaration | TSKindId.SignatureMethodDeclaration;
+	'declaration.member.method.static.public.internal': TSKindId.MethodDeclaration | TSKindId.SignatureMethodDeclaration;
+	'declaration.member.method.static.public.parent': TSKindId.MethodDeclaration | TSKindId.SignatureMethodDeclaration;
+	'declaration.member.method.static.public.restricted':
+		| TSKindId.MethodDeclaration
+		| TSKindId.SignatureMethodDeclaration;
 	'declaration.member.type_alias': TSKindId.AssociatedType | TSKindId.TypeItem;
 	'declaration.module':
 		| TSKindId.ForeignModItemBody
@@ -1288,6 +1302,18 @@ export interface PortableTexts {
 	'declaration.member.method.signature.public.internal': never;
 	'declaration.member.method.signature.public.parent': never;
 	'declaration.member.method.signature.public.restricted': never;
+	'declaration.member.method.signature.static': never;
+	'declaration.member.method.signature.static.private': never;
+	'declaration.member.method.signature.static.public': never;
+	'declaration.member.method.signature.static.public.internal': never;
+	'declaration.member.method.signature.static.public.parent': never;
+	'declaration.member.method.signature.static.public.restricted': never;
+	'declaration.member.method.static': never;
+	'declaration.member.method.static.private': never;
+	'declaration.member.method.static.public': never;
+	'declaration.member.method.static.public.internal': never;
+	'declaration.member.method.static.public.parent': never;
+	'declaration.member.method.static.public.restricted': never;
 	'declaration.member.type_alias': never;
 	'declaration.module': never;
 	'declaration.module.foreign': never;
@@ -1913,6 +1939,7 @@ export interface PortableKindsAt {
 		readonly private: PortableKindsAt['declaration.member.method.private'];
 		readonly public: PortableKindsAt['declaration.member.method.public'];
 		readonly signature: PortableKindsAt['declaration.member.method.signature'];
+		readonly static: PortableKindsAt['declaration.member.method.static'];
 	};
 	'declaration.member.method.private': { readonly $path: 'declaration.member.method.private' };
 	'declaration.member.method.public': {
@@ -1928,6 +1955,7 @@ export interface PortableKindsAt {
 		readonly $path: 'declaration.member.method.signature';
 		readonly private: PortableKindsAt['declaration.member.method.signature.private'];
 		readonly public: PortableKindsAt['declaration.member.method.signature.public'];
+		readonly static: PortableKindsAt['declaration.member.method.signature.static'];
 	};
 	'declaration.member.method.signature.private': { readonly $path: 'declaration.member.method.signature.private' };
 	'declaration.member.method.signature.public': {
@@ -1944,6 +1972,50 @@ export interface PortableKindsAt {
 	};
 	'declaration.member.method.signature.public.restricted': {
 		readonly $path: 'declaration.member.method.signature.public.restricted';
+	};
+	'declaration.member.method.signature.static': {
+		readonly $path: 'declaration.member.method.signature.static';
+		readonly private: PortableKindsAt['declaration.member.method.signature.static.private'];
+		readonly public: PortableKindsAt['declaration.member.method.signature.static.public'];
+	};
+	'declaration.member.method.signature.static.private': {
+		readonly $path: 'declaration.member.method.signature.static.private';
+	};
+	'declaration.member.method.signature.static.public': {
+		readonly $path: 'declaration.member.method.signature.static.public';
+		readonly internal: PortableKindsAt['declaration.member.method.signature.static.public.internal'];
+		readonly parent: PortableKindsAt['declaration.member.method.signature.static.public.parent'];
+		readonly restricted: PortableKindsAt['declaration.member.method.signature.static.public.restricted'];
+	};
+	'declaration.member.method.signature.static.public.internal': {
+		readonly $path: 'declaration.member.method.signature.static.public.internal';
+	};
+	'declaration.member.method.signature.static.public.parent': {
+		readonly $path: 'declaration.member.method.signature.static.public.parent';
+	};
+	'declaration.member.method.signature.static.public.restricted': {
+		readonly $path: 'declaration.member.method.signature.static.public.restricted';
+	};
+	'declaration.member.method.static': {
+		readonly $path: 'declaration.member.method.static';
+		readonly private: PortableKindsAt['declaration.member.method.static.private'];
+		readonly public: PortableKindsAt['declaration.member.method.static.public'];
+	};
+	'declaration.member.method.static.private': { readonly $path: 'declaration.member.method.static.private' };
+	'declaration.member.method.static.public': {
+		readonly $path: 'declaration.member.method.static.public';
+		readonly internal: PortableKindsAt['declaration.member.method.static.public.internal'];
+		readonly parent: PortableKindsAt['declaration.member.method.static.public.parent'];
+		readonly restricted: PortableKindsAt['declaration.member.method.static.public.restricted'];
+	};
+	'declaration.member.method.static.public.internal': {
+		readonly $path: 'declaration.member.method.static.public.internal';
+	};
+	'declaration.member.method.static.public.parent': {
+		readonly $path: 'declaration.member.method.static.public.parent';
+	};
+	'declaration.member.method.static.public.restricted': {
+		readonly $path: 'declaration.member.method.static.public.restricted';
 	};
 	'declaration.member.type_alias': { readonly $namespace: 'declaration.member.type_alias' };
 	'declaration.module': {
@@ -3213,6 +3285,7 @@ export interface PortableIsAt {
 		readonly private: PortableIsAt['declaration.member.method.private'];
 		readonly public: PortableIsAt['declaration.member.method.public'];
 		readonly signature: PortableIsAt['declaration.member.method.signature'];
+		readonly static: PortableIsAt['declaration.member.method.static'];
 	};
 	'declaration.member.method.private': PortableGuard<
 		PortableIds['declaration.member.method.private'],
@@ -3256,6 +3329,7 @@ export interface PortableIsAt {
 	> & {
 		readonly private: PortableIsAt['declaration.member.method.signature.private'];
 		readonly public: PortableIsAt['declaration.member.method.signature.public'];
+		readonly static: PortableIsAt['declaration.member.method.signature.static'];
 	};
 	'declaration.member.method.signature.private': PortableGuard<
 		PortableIds['declaration.member.method.signature.private'],
@@ -3290,6 +3364,92 @@ export interface PortableIsAt {
 		RustNode,
 		TSKindId,
 		PortableTexts['declaration.member.method.signature.public.restricted']
+	> & {};
+	'declaration.member.method.signature.static': PortableGuard<
+		PortableIds['declaration.member.method.signature.static'],
+		RustNode,
+		TSKindId,
+		PortableTexts['declaration.member.method.signature.static']
+	> & {
+		readonly private: PortableIsAt['declaration.member.method.signature.static.private'];
+		readonly public: PortableIsAt['declaration.member.method.signature.static.public'];
+	};
+	'declaration.member.method.signature.static.private': PortableGuard<
+		PortableIds['declaration.member.method.signature.static.private'],
+		RustNode,
+		TSKindId,
+		PortableTexts['declaration.member.method.signature.static.private']
+	> & {};
+	'declaration.member.method.signature.static.public': PortableGuard<
+		PortableIds['declaration.member.method.signature.static.public'],
+		RustNode,
+		TSKindId,
+		PortableTexts['declaration.member.method.signature.static.public']
+	> & {
+		readonly internal: PortableIsAt['declaration.member.method.signature.static.public.internal'];
+		readonly parent: PortableIsAt['declaration.member.method.signature.static.public.parent'];
+		readonly restricted: PortableIsAt['declaration.member.method.signature.static.public.restricted'];
+	};
+	'declaration.member.method.signature.static.public.internal': PortableGuard<
+		PortableIds['declaration.member.method.signature.static.public.internal'],
+		RustNode,
+		TSKindId,
+		PortableTexts['declaration.member.method.signature.static.public.internal']
+	> & {};
+	'declaration.member.method.signature.static.public.parent': PortableGuard<
+		PortableIds['declaration.member.method.signature.static.public.parent'],
+		RustNode,
+		TSKindId,
+		PortableTexts['declaration.member.method.signature.static.public.parent']
+	> & {};
+	'declaration.member.method.signature.static.public.restricted': PortableGuard<
+		PortableIds['declaration.member.method.signature.static.public.restricted'],
+		RustNode,
+		TSKindId,
+		PortableTexts['declaration.member.method.signature.static.public.restricted']
+	> & {};
+	'declaration.member.method.static': PortableGuard<
+		PortableIds['declaration.member.method.static'],
+		RustNode,
+		TSKindId,
+		PortableTexts['declaration.member.method.static']
+	> & {
+		readonly private: PortableIsAt['declaration.member.method.static.private'];
+		readonly public: PortableIsAt['declaration.member.method.static.public'];
+	};
+	'declaration.member.method.static.private': PortableGuard<
+		PortableIds['declaration.member.method.static.private'],
+		RustNode,
+		TSKindId,
+		PortableTexts['declaration.member.method.static.private']
+	> & {};
+	'declaration.member.method.static.public': PortableGuard<
+		PortableIds['declaration.member.method.static.public'],
+		RustNode,
+		TSKindId,
+		PortableTexts['declaration.member.method.static.public']
+	> & {
+		readonly internal: PortableIsAt['declaration.member.method.static.public.internal'];
+		readonly parent: PortableIsAt['declaration.member.method.static.public.parent'];
+		readonly restricted: PortableIsAt['declaration.member.method.static.public.restricted'];
+	};
+	'declaration.member.method.static.public.internal': PortableGuard<
+		PortableIds['declaration.member.method.static.public.internal'],
+		RustNode,
+		TSKindId,
+		PortableTexts['declaration.member.method.static.public.internal']
+	> & {};
+	'declaration.member.method.static.public.parent': PortableGuard<
+		PortableIds['declaration.member.method.static.public.parent'],
+		RustNode,
+		TSKindId,
+		PortableTexts['declaration.member.method.static.public.parent']
+	> & {};
+	'declaration.member.method.static.public.restricted': PortableGuard<
+		PortableIds['declaration.member.method.static.public.restricted'],
+		RustNode,
+		TSKindId,
+		PortableTexts['declaration.member.method.static.public.restricted']
 	> & {};
 	'declaration.member.type_alias': PortableGuard<
 		PortableIds['declaration.member.type_alias'],
@@ -5437,6 +5597,45 @@ const table: PortableTable = {
 		'declaration.member.method.signature.public.parent': { ids: [TSKindId.SignatureMethodDeclaration], exact: false },
 		'declaration.member.method.signature.public.restricted': {
 			ids: [TSKindId.SignatureMethodDeclaration],
+			exact: false
+		},
+		'declaration.member.method.signature.static': { ids: [TSKindId.SignatureMethodDeclaration], exact: false },
+		'declaration.member.method.signature.static.private': { ids: [TSKindId.SignatureMethodDeclaration], exact: false },
+		'declaration.member.method.signature.static.public': { ids: [TSKindId.SignatureMethodDeclaration], exact: false },
+		'declaration.member.method.signature.static.public.internal': {
+			ids: [TSKindId.SignatureMethodDeclaration],
+			exact: false
+		},
+		'declaration.member.method.signature.static.public.parent': {
+			ids: [TSKindId.SignatureMethodDeclaration],
+			exact: false
+		},
+		'declaration.member.method.signature.static.public.restricted': {
+			ids: [TSKindId.SignatureMethodDeclaration],
+			exact: false
+		},
+		'declaration.member.method.static': {
+			ids: [TSKindId.MethodDeclaration, TSKindId.SignatureMethodDeclaration],
+			exact: false
+		},
+		'declaration.member.method.static.private': {
+			ids: [TSKindId.MethodDeclaration, TSKindId.SignatureMethodDeclaration],
+			exact: false
+		},
+		'declaration.member.method.static.public': {
+			ids: [TSKindId.MethodDeclaration, TSKindId.SignatureMethodDeclaration],
+			exact: false
+		},
+		'declaration.member.method.static.public.internal': {
+			ids: [TSKindId.MethodDeclaration, TSKindId.SignatureMethodDeclaration],
+			exact: false
+		},
+		'declaration.member.method.static.public.parent': {
+			ids: [TSKindId.MethodDeclaration, TSKindId.SignatureMethodDeclaration],
+			exact: false
+		},
+		'declaration.member.method.static.public.restricted': {
+			ids: [TSKindId.MethodDeclaration, TSKindId.SignatureMethodDeclaration],
 			exact: false
 		},
 		'declaration.member.type_alias': {
@@ -7979,7 +8178,125 @@ const table: PortableTable = {
 		[TSKindId.Metavariable]: [{ path: 'identifier.metavariable', within: [], test: [] }],
 		[TSKindId.MethodDeclaration]: [
 			{
-				path: 'declaration.member.method',
+				path: 'declaration.member.method.static.private',
+				within: [],
+				test: [
+					{
+						up: 0,
+						via: [{ slots: { '490': 8 } }],
+						plan: { op: 'not', of: { op: 'is', types: [449], slots: { '229': 0 } } }
+					},
+					{ up: 0, via: [], plan: { op: 'is', types: [234], slots: { '490': 0 } } },
+					{ up: 0, via: [{ slots: { '490': 0 } }], plan: { op: 'is', types: [383], slots: { '234': 0 } } },
+					{
+						up: 0,
+						via: [{ slots: { '490': 0 } }, { slots: { '234': 0 } }],
+						plan: { op: 'is', types: [382], slots: { '383': 0 } }
+					},
+					{
+						up: 0,
+						via: [{ slots: { '490': 0 } }, { slots: { '234': 0 } }, { slots: { '383': 0 } }],
+						plan: { op: 'is', types: [491], slots: { '382': 0 } }
+					}
+				]
+			},
+			{
+				path: 'declaration.member.method.static.public.internal',
+				within: [],
+				test: [
+					{
+						up: 0,
+						via: [{ slots: { '490': 8 } }],
+						plan: { op: 'not', of: { op: 'is', types: [449], slots: { '229': 0 } } }
+					},
+					{ up: 0, via: [], plan: { op: 'is', types: [234], slots: { '490': 0 } } },
+					{ up: 0, via: [{ slots: { '490': 0 } }], plan: { op: 'is', types: [383], slots: { '234': 0 } } },
+					{
+						up: 0,
+						via: [{ slots: { '490': 0 } }, { slots: { '234': 0 } }],
+						plan: { op: 'is', types: [382], slots: { '383': 0 } }
+					},
+					{
+						up: 0,
+						via: [{ slots: { '490': 0 } }, { slots: { '234': 0 } }, { slots: { '383': 0 } }],
+						plan: { op: 'is', types: [131], slots: { '382': 0 } }
+					}
+				]
+			},
+			{
+				path: 'declaration.member.method.static.public.parent',
+				within: [],
+				test: [
+					{
+						up: 0,
+						via: [{ slots: { '490': 8 } }],
+						plan: { op: 'not', of: { op: 'is', types: [449], slots: { '229': 0 } } }
+					},
+					{ up: 0, via: [], plan: { op: 'is', types: [234], slots: { '490': 0 } } },
+					{ up: 0, via: [{ slots: { '490': 0 } }], plan: { op: 'is', types: [383], slots: { '234': 0 } } },
+					{
+						up: 0,
+						via: [{ slots: { '490': 0 } }, { slots: { '234': 0 } }],
+						plan: { op: 'is', types: [382], slots: { '383': 0 } }
+					},
+					{
+						up: 0,
+						via: [{ slots: { '490': 0 } }, { slots: { '234': 0 } }, { slots: { '383': 0 } }],
+						plan: { op: 'is', types: [130], slots: { '382': 0 } }
+					}
+				]
+			},
+			{
+				path: 'declaration.member.method.static.public.restricted',
+				within: [],
+				test: [
+					{
+						up: 0,
+						via: [{ slots: { '490': 8 } }],
+						plan: { op: 'not', of: { op: 'is', types: [449], slots: { '229': 0 } } }
+					},
+					{ up: 0, via: [], plan: { op: 'is', types: [234], slots: { '490': 0 } } },
+					{ up: 0, via: [{ slots: { '490': 0 } }], plan: { op: 'is', types: [383], slots: { '234': 0 } } },
+					{
+						up: 0,
+						via: [{ slots: { '490': 0 } }, { slots: { '234': 0 } }],
+						plan: { op: 'is', types: [382], slots: { '383': 0 } }
+					},
+					{
+						up: 0,
+						via: [{ slots: { '490': 0 } }, { slots: { '234': 0 } }, { slots: { '383': 0 } }],
+						plan: { op: 'is', types: [381], slots: { '382': 0 } }
+					}
+				]
+			},
+			{
+				path: 'declaration.member.method.static.public',
+				within: [],
+				test: [
+					{
+						up: 0,
+						via: [{ slots: { '490': 8 } }],
+						plan: { op: 'not', of: { op: 'is', types: [449], slots: { '229': 0 } } }
+					},
+					{ up: 0, via: [], plan: { op: 'is', types: [234], slots: { '490': 0 } } },
+					{ up: 0, via: [{ slots: { '490': 0 } }], plan: { op: 'is', types: [383], slots: { '234': 0 } } }
+				]
+			},
+			{
+				path: 'declaration.member.method.static.public.internal',
+				within: [],
+				test: [
+					{
+						up: 0,
+						via: [{ slots: { '490': 8 } }],
+						plan: { op: 'not', of: { op: 'is', types: [449], slots: { '229': 0 } } }
+					},
+					{ up: 0, via: [], plan: { op: 'is', types: [234], slots: { '490': 0 } } },
+					{ up: 0, via: [{ slots: { '490': 0 } }], plan: { op: 'is', types: [486], slots: { '234': 0 } } }
+				]
+			},
+			{
+				path: 'declaration.member.method.static',
 				within: [],
 				test: [
 					{
@@ -8397,7 +8714,125 @@ const table: PortableTable = {
 		[TSKindId.ShorthandFieldInitializer]: [{ path: 'element.struct.field', within: [], test: [] }],
 		[TSKindId.SignatureMethodDeclaration]: [
 			{
-				path: 'declaration.member.method.signature',
+				path: 'declaration.member.method.signature.static.private',
+				within: [],
+				test: [
+					{
+						up: 0,
+						via: [{ slots: { '492': 8 } }],
+						plan: { op: 'not', of: { op: 'is', types: [449], slots: { '229': 0 } } }
+					},
+					{ up: 0, via: [], plan: { op: 'is', types: [234], slots: { '492': 0 } } },
+					{ up: 0, via: [{ slots: { '492': 0 } }], plan: { op: 'is', types: [383], slots: { '234': 0 } } },
+					{
+						up: 0,
+						via: [{ slots: { '492': 0 } }, { slots: { '234': 0 } }],
+						plan: { op: 'is', types: [382], slots: { '383': 0 } }
+					},
+					{
+						up: 0,
+						via: [{ slots: { '492': 0 } }, { slots: { '234': 0 } }, { slots: { '383': 0 } }],
+						plan: { op: 'is', types: [491], slots: { '382': 0 } }
+					}
+				]
+			},
+			{
+				path: 'declaration.member.method.signature.static.public.internal',
+				within: [],
+				test: [
+					{
+						up: 0,
+						via: [{ slots: { '492': 8 } }],
+						plan: { op: 'not', of: { op: 'is', types: [449], slots: { '229': 0 } } }
+					},
+					{ up: 0, via: [], plan: { op: 'is', types: [234], slots: { '492': 0 } } },
+					{ up: 0, via: [{ slots: { '492': 0 } }], plan: { op: 'is', types: [383], slots: { '234': 0 } } },
+					{
+						up: 0,
+						via: [{ slots: { '492': 0 } }, { slots: { '234': 0 } }],
+						plan: { op: 'is', types: [382], slots: { '383': 0 } }
+					},
+					{
+						up: 0,
+						via: [{ slots: { '492': 0 } }, { slots: { '234': 0 } }, { slots: { '383': 0 } }],
+						plan: { op: 'is', types: [131], slots: { '382': 0 } }
+					}
+				]
+			},
+			{
+				path: 'declaration.member.method.signature.static.public.parent',
+				within: [],
+				test: [
+					{
+						up: 0,
+						via: [{ slots: { '492': 8 } }],
+						plan: { op: 'not', of: { op: 'is', types: [449], slots: { '229': 0 } } }
+					},
+					{ up: 0, via: [], plan: { op: 'is', types: [234], slots: { '492': 0 } } },
+					{ up: 0, via: [{ slots: { '492': 0 } }], plan: { op: 'is', types: [383], slots: { '234': 0 } } },
+					{
+						up: 0,
+						via: [{ slots: { '492': 0 } }, { slots: { '234': 0 } }],
+						plan: { op: 'is', types: [382], slots: { '383': 0 } }
+					},
+					{
+						up: 0,
+						via: [{ slots: { '492': 0 } }, { slots: { '234': 0 } }, { slots: { '383': 0 } }],
+						plan: { op: 'is', types: [130], slots: { '382': 0 } }
+					}
+				]
+			},
+			{
+				path: 'declaration.member.method.signature.static.public.restricted',
+				within: [],
+				test: [
+					{
+						up: 0,
+						via: [{ slots: { '492': 8 } }],
+						plan: { op: 'not', of: { op: 'is', types: [449], slots: { '229': 0 } } }
+					},
+					{ up: 0, via: [], plan: { op: 'is', types: [234], slots: { '492': 0 } } },
+					{ up: 0, via: [{ slots: { '492': 0 } }], plan: { op: 'is', types: [383], slots: { '234': 0 } } },
+					{
+						up: 0,
+						via: [{ slots: { '492': 0 } }, { slots: { '234': 0 } }],
+						plan: { op: 'is', types: [382], slots: { '383': 0 } }
+					},
+					{
+						up: 0,
+						via: [{ slots: { '492': 0 } }, { slots: { '234': 0 } }, { slots: { '383': 0 } }],
+						plan: { op: 'is', types: [381], slots: { '382': 0 } }
+					}
+				]
+			},
+			{
+				path: 'declaration.member.method.signature.static.public',
+				within: [],
+				test: [
+					{
+						up: 0,
+						via: [{ slots: { '492': 8 } }],
+						plan: { op: 'not', of: { op: 'is', types: [449], slots: { '229': 0 } } }
+					},
+					{ up: 0, via: [], plan: { op: 'is', types: [234], slots: { '492': 0 } } },
+					{ up: 0, via: [{ slots: { '492': 0 } }], plan: { op: 'is', types: [383], slots: { '234': 0 } } }
+				]
+			},
+			{
+				path: 'declaration.member.method.signature.static.public.internal',
+				within: [],
+				test: [
+					{
+						up: 0,
+						via: [{ slots: { '492': 8 } }],
+						plan: { op: 'not', of: { op: 'is', types: [449], slots: { '229': 0 } } }
+					},
+					{ up: 0, via: [], plan: { op: 'is', types: [234], slots: { '492': 0 } } },
+					{ up: 0, via: [{ slots: { '492': 0 } }], plan: { op: 'is', types: [486], slots: { '234': 0 } } }
+				]
+			},
+			{
+				path: 'declaration.member.method.signature.static',
 				within: [],
 				test: [
 					{
@@ -9597,8 +10032,7 @@ export const queryModifiers: QueryModifiers = Object.freeze({
 		default: { op: 'present', slots: { '490': 1 } },
 		const: { op: 'present', slots: { '490': 2 } },
 		async: { op: 'present', slots: { '490': 3 } },
-		unsafe: { op: 'present', slots: { '490': 4 } },
-		static: { op: 'child', slots: { '490': 8 }, of: { op: 'not', of: { op: 'is', types: [449], slots: { '229': 0 } } } }
+		unsafe: { op: 'present', slots: { '490': 4 } }
 	},
 	[TSKindId.Parameter]: { mutable: { op: 'is', types: [59], slots: { '232': 0 } } },
 	[TSKindId.PointerTypeMut]: { writable: { op: 'and', of: [] } },
@@ -9616,8 +10050,7 @@ export const queryModifiers: QueryModifiers = Object.freeze({
 		default: { op: 'present', slots: { '492': 1 } },
 		const: { op: 'present', slots: { '492': 2 } },
 		async: { op: 'present', slots: { '492': 3 } },
-		unsafe: { op: 'present', slots: { '492': 4 } },
-		static: { op: 'child', slots: { '492': 8 }, of: { op: 'not', of: { op: 'is', types: [449], slots: { '229': 0 } } } }
+		unsafe: { op: 'present', slots: { '492': 4 } }
 	},
 	[TSKindId.StaticItem]: {
 		mutable: { op: 'present', slots: { '206': 2 } },
@@ -10508,7 +10941,7 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 			default: { types: [], kinds: [490, 492] },
 			mutable: { types: [], kinds: [206, 222] },
 			negative: { types: [], kinds: [212] },
-			static: { types: [206], kinds: [490, 492] },
+			static: { types: [206], kinds: [] },
 			unsafe: { types: [], kinds: [212, 213, 397, 398, 490, 492] }
 		}
 	},
@@ -10520,7 +10953,7 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 			default: { types: [], kinds: [209, 490] },
 			mutable: { types: [], kinds: [206, 222] },
 			negative: { types: [], kinds: [212] },
-			static: { types: [206], kinds: [490] },
+			static: { types: [206], kinds: [] },
 			unsafe: { types: [], kinds: [209, 212, 213, 397, 398, 490] }
 		}
 	},
@@ -10609,7 +11042,7 @@ declare module '../types.js' {
 		readonly __modifiers__?: 'mutable';
 	}
 	interface MethodDeclaration {
-		readonly __modifiers__?: 'default' | 'const' | 'async' | 'unsafe' | 'static';
+		readonly __modifiers__?: 'default' | 'const' | 'async' | 'unsafe';
 	}
 	interface Parameter {
 		readonly __modifiers__?: 'mutable';
@@ -10639,7 +11072,7 @@ declare module '../types.js' {
 		readonly __modifiers__?: 'reference' | 'mutable';
 	}
 	interface SignatureMethodDeclaration {
-		readonly __modifiers__?: 'default' | 'const' | 'async' | 'unsafe' | 'static';
+		readonly __modifiers__?: 'default' | 'const' | 'async' | 'unsafe';
 	}
 	interface StaticItem {
 		readonly __modifiers__?: 'mutable' | 'byReference' | 'static';

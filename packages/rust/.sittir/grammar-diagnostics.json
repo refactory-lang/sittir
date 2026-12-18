@@ -976,6 +976,14 @@
   {
     "scope": "grammar",
     "grammar": "rust",
+    "code": "portable-owner-undecided",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "declaration.member.method: method_declaration takes extern, name, typeParameters, returnType, parameters, statements, trailingExpression, bounds through two forms with the same slots and kinds; nothing in the input tells them apart"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "rust",
     "code": "portable-integer-partial",
     "severity": "warning",
     "canProceed": true,
@@ -1716,7 +1724,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method: a container at content with no builder of its own"
+    "message": "declaration.member.method: arm 490 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -1805,6 +1813,102 @@
     "severity": "warning",
     "canProceed": true,
     "message": "declaration.member.method.signature.public.restricted: a container at content with no builder of its own"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "rust",
+    "code": "portable-emit-unfit-slot",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "declaration.member.method.signature.static: a container at content with no builder of its own"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "rust",
+    "code": "portable-emit-unfit-slot",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "declaration.member.method.signature.static.private: a container at content with no builder of its own"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "rust",
+    "code": "portable-emit-unfit-slot",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "declaration.member.method.signature.static.public: a container at content with no builder of its own"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "rust",
+    "code": "portable-emit-unfit-slot",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "declaration.member.method.signature.static.public.internal: a container at content with no builder of its own"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "rust",
+    "code": "portable-emit-unfit-slot",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "declaration.member.method.signature.static.public.parent: a container at content with no builder of its own"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "rust",
+    "code": "portable-emit-unfit-slot",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "declaration.member.method.signature.static.public.restricted: a container at content with no builder of its own"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "rust",
+    "code": "portable-emit-unfit-slot",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "declaration.member.method.static: a container at content with no builder of its own"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "rust",
+    "code": "portable-emit-unfit-slot",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "declaration.member.method.static.private: a container at content with no builder of its own"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "rust",
+    "code": "portable-emit-unfit-slot",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "declaration.member.method.static.public: a container at content with no builder of its own"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "rust",
+    "code": "portable-emit-unfit-slot",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "declaration.member.method.static.public.internal: a container at content with no builder of its own"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "rust",
+    "code": "portable-emit-unfit-slot",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "declaration.member.method.static.public.parent: a container at content with no builder of its own"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "rust",
+    "code": "portable-emit-unfit-slot",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "declaration.member.method.static.public.restricted: a container at content with no builder of its own"
   },
   {
     "scope": "grammar",

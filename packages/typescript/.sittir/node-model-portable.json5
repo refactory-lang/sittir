@@ -9675,6 +9675,159 @@
       "vocab": "declaration.member.method",
       "read": [
         {
+          "vocab": "declaration.member.method.static.private",
+          "toplevel": true,
+          "within": [],
+          "pins": [
+            {
+              "name": "static",
+              "slot": "static",
+              "text": "static"
+            }
+          ],
+          "test": [
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "present",
+                "slots": {
+                  "469": 1
+                }
+              }
+            },
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "is",
+                "types": [
+                  323,
+                  32,
+                  33,
+                  34
+                ],
+                "slots": {
+                  "469": 0
+                }
+              }
+            },
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "eq",
+                "text": "private",
+                "slots": {
+                  "469": 0
+                }
+              }
+            }
+          ]
+        },
+        {
+          "vocab": "declaration.member.method.static.protected",
+          "toplevel": true,
+          "within": [],
+          "pins": [
+            {
+              "name": "static",
+              "slot": "static",
+              "text": "static"
+            }
+          ],
+          "test": [
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "present",
+                "slots": {
+                  "469": 1
+                }
+              }
+            },
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "is",
+                "types": [
+                  323,
+                  32,
+                  33,
+                  34
+                ],
+                "slots": {
+                  "469": 0
+                }
+              }
+            },
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "eq",
+                "text": "protected",
+                "slots": {
+                  "469": 0
+                }
+              }
+            }
+          ]
+        },
+        {
+          "vocab": "declaration.member.method.static.public",
+          "toplevel": true,
+          "within": [],
+          "pins": [
+            {
+              "name": "static",
+              "slot": "static",
+              "text": "static"
+            }
+          ],
+          "test": [
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "present",
+                "slots": {
+                  "469": 1
+                }
+              }
+            },
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "is",
+                "types": [
+                  323,
+                  32,
+                  33,
+                  34
+                ],
+                "slots": {
+                  "469": 0
+                }
+              }
+            },
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "eq",
+                "text": "public",
+                "slots": {
+                  "469": 0
+                }
+              }
+            }
+          ]
+        },
+        {
           "vocab": "declaration.member.method.private",
           "toplevel": true,
           "within": [],
@@ -9780,6 +9933,30 @@
           ]
         },
         {
+          "vocab": "declaration.member.method.static",
+          "toplevel": true,
+          "within": [],
+          "pins": [
+            {
+              "name": "static",
+              "slot": "static",
+              "text": "static"
+            }
+          ],
+          "test": [
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "present",
+                "slots": {
+                  "469": 1
+                }
+              }
+            }
+          ]
+        },
+        {
           "vocab": "declaration.member.method",
           "toplevel": true,
           "within": [],
@@ -9788,18 +9965,6 @@
         }
       ],
       "slots": [
-        {
-          "name": "static",
-          "route": "slot",
-          "slot": "static",
-          "path": [
-            {
-              "owner": "method_definition_plain",
-              "slot": "static"
-            }
-          ],
-          "modifier": true
-        },
         {
           "name": "override",
           "route": "slot",
@@ -10492,6 +10657,159 @@
       "vocab": "declaration.member.method.signature",
       "read": [
         {
+          "vocab": "declaration.member.method.signature.static.private",
+          "toplevel": true,
+          "within": [],
+          "pins": [
+            {
+              "name": "static",
+              "slot": "static",
+              "text": "static"
+            }
+          ],
+          "test": [
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "present",
+                "slots": {
+                  "472": 1
+                }
+              }
+            },
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "is",
+                "types": [
+                  323,
+                  32,
+                  33,
+                  34
+                ],
+                "slots": {
+                  "472": 0
+                }
+              }
+            },
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "eq",
+                "text": "private",
+                "slots": {
+                  "472": 0
+                }
+              }
+            }
+          ]
+        },
+        {
+          "vocab": "declaration.member.method.signature.static.protected",
+          "toplevel": true,
+          "within": [],
+          "pins": [
+            {
+              "name": "static",
+              "slot": "static",
+              "text": "static"
+            }
+          ],
+          "test": [
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "present",
+                "slots": {
+                  "472": 1
+                }
+              }
+            },
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "is",
+                "types": [
+                  323,
+                  32,
+                  33,
+                  34
+                ],
+                "slots": {
+                  "472": 0
+                }
+              }
+            },
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "eq",
+                "text": "protected",
+                "slots": {
+                  "472": 0
+                }
+              }
+            }
+          ]
+        },
+        {
+          "vocab": "declaration.member.method.signature.static.public",
+          "toplevel": true,
+          "within": [],
+          "pins": [
+            {
+              "name": "static",
+              "slot": "static",
+              "text": "static"
+            }
+          ],
+          "test": [
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "present",
+                "slots": {
+                  "472": 1
+                }
+              }
+            },
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "is",
+                "types": [
+                  323,
+                  32,
+                  33,
+                  34
+                ],
+                "slots": {
+                  "472": 0
+                }
+              }
+            },
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "eq",
+                "text": "public",
+                "slots": {
+                  "472": 0
+                }
+              }
+            }
+          ]
+        },
+        {
           "vocab": "declaration.member.method.signature.private",
           "toplevel": true,
           "within": [],
@@ -10597,6 +10915,30 @@
           ]
         },
         {
+          "vocab": "declaration.member.method.signature.static",
+          "toplevel": true,
+          "within": [],
+          "pins": [
+            {
+              "name": "static",
+              "slot": "static",
+              "text": "static"
+            }
+          ],
+          "test": [
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "present",
+                "slots": {
+                  "472": 1
+                }
+              }
+            }
+          ]
+        },
+        {
           "vocab": "declaration.member.method.signature",
           "toplevel": true,
           "within": [],
@@ -10605,18 +10947,6 @@
         }
       ],
       "slots": [
-        {
-          "name": "static",
-          "route": "slot",
-          "slot": "static",
-          "path": [
-            {
-              "owner": "method_signature_plain",
-              "slot": "static"
-            }
-          ],
-          "modifier": true
-        },
         {
           "name": "override",
           "route": "slot",
@@ -16091,21 +16421,21 @@
       },
       {
         "depth": 4,
-        "paths": 79,
+        "paths": 80,
         "kinds": 32,
-        "refinements": 48
+        "refinements": 49
       },
       {
         "depth": 5,
-        "paths": 19,
-        "kinds": 11,
-        "refinements": 18
+        "paths": 23,
+        "kinds": 12,
+        "refinements": 22
       },
       {
         "depth": 6,
-        "paths": 11,
-        "kinds": 5,
-        "refinements": 11
+        "paths": 14,
+        "kinds": 6,
+        "refinements": 14
       },
       {
         "depth": 7,

@@ -53,21 +53,11 @@ describe('c.is(modifier) in a where condition', () => {
 		expect(() => [...fns().where((c) => loose(c).is('mutable'))]).toThrow(/function_item declares no modifier mutable/);
 	});
 
-	it('reads a method\'s static from its own parameter list: neither a self nor a typed self receiver', () => {
-		const METHODS = 'struct S;\nimpl S {\n    fn a() {}\n    fn b(&self) {}\n    fn c(self: Box<Self>) {}\n}\ntrait T {\n    fn d();\n    fn e(&self);\n}\n';
-		const nodes = () => rs.parse(METHODS).$query().$descendants;
-		const spelled = (node: unknown): string => {
-			const { start, end } = (node as Node).$_layout.at.$span;
-			return METHODS.slice(start, end);
-		};
-		expect([...nodes().ofType(rs.kinds.MethodDeclaration).where((c) => c.is('static'))].map(spelled)).toEqual(['fn a() {}']);
-		expect([...nodes().ofType(rs.kinds.MethodDeclaration).where((c) => c.is('static').not())].map(spelled)).toEqual(['fn b(&self) {}', 'fn c(self: Box<Self>) {}']);
-		expect([...nodes().ofType(rs.kinds.SignatureMethodDeclaration).where((c) => c.is('static'))].map(spelled)).toEqual(['fn d();']);
-	});
-
-	it('refuses static on a function, which declares no such modifier', () => {
+	it('refuses static on a function and on a method, whose receiver is kept in its path', () => {
 		const loose = (c: unknown) => c as { is(flag: string): never };
 		expect(() => [...fns().where((c) => loose(c).is('static'))]).toThrow(/function_item declares no modifier static/);
+		const methods = () => rs.parse('struct S;\nimpl S {\n    fn a() {}\n}\n').$query().$descendants.ofType(rs.kinds.MethodDeclaration);
+		expect(() => [...methods().where((c) => loose(c).is('static'))]).toThrow(/method_declaration declares no modifier static/);
 	});
 
 	it('checks a modifier before the view\'s kinds are known by the modifiers the grammar declares, and runs it per kind', () => {

@@ -54,7 +54,7 @@ declare const flag: Flag;
 declare const fnName: At<'declaration.function'>['name'];
 export const asyncFunction: In<'declaration.function'> = { $path: 'declaration.function', name: fnName, parameters: [], statements: [], $modifiers: ['async', 'unsafe'] };
 export const asyncPublic: In<'declaration.function.public'> = { $path: 'declaration.function.public', name: fnName, parameters: [], statements: [], $modifiers: ['async'] };
-// @ts-expect-error a function declares no static; a method does
+// @ts-expect-error static is no modifier: a method that takes no receiver is declaration.member.method.static
 export const staticFunction: In<'declaration.function'> = { $path: 'declaration.function', name: fnName, parameters: [], statements: [], $modifiers: ['static'] };
 // @ts-expect-error generator functions are a feature rust lacks
 export const generatorFunction: In<'declaration.function'> = { $path: 'declaration.function', name: fnName, parameters: [], statements: [], $modifiers: ['generator'] };

@@ -801,6 +801,130 @@ export interface JavaMap extends V.GrammarMap {
 			readonly typeParameters: V.Read<JavaMap, 'declaration.type_parameter'>;
 			readonly $forms: V.Form<'name' | 'returnType', never, {}, 'parameters'>;
 		};
+		readonly 'declaration.member.method.static': {
+			readonly name: V.Read<JavaMap, 'identifier'>;
+			readonly parameters:
+				| V.Read<JavaMap, 'declaration.parameter.receiver'>
+				| V.Unmapped<'java:formal_parameters_list'>;
+			readonly returnType:
+				| V.Read<JavaMap, 'identifier'>
+				| V.Read<JavaMap, 'identifier.qualified'>
+				| V.Read<JavaMap, 'type.array'>
+				| V.Read<JavaMap, 'type.generic'>
+				| V.Text<JavaMap, 'type.primitive.boolean'>
+				| V.Text<JavaMap, 'type.primitive.character'>
+				| V.Text<JavaMap, 'type.primitive.floating.float32'>
+				| V.Text<JavaMap, 'type.primitive.floating.float64'>
+				| V.Text<JavaMap, 'type.primitive.integral.int16'>
+				| V.Text<JavaMap, 'type.primitive.integral.int32'>
+				| V.Text<JavaMap, 'type.primitive.integral.int64'>
+				| V.Text<JavaMap, 'type.primitive.integral.int8'>
+				| V.Text<JavaMap, 'type.primitive.void'>
+				| 'boolean'
+				| 'byte'
+				| 'char'
+				| 'double'
+				| 'float'
+				| 'int'
+				| 'long'
+				| 'short'
+				| 'void';
+			readonly typeParameters: V.Read<JavaMap, 'declaration.type_parameter'>;
+			readonly $forms: V.Form<'name' | 'returnType', never, {}, 'parameters'>;
+		};
+		readonly 'declaration.member.method.static.private': {
+			readonly name: V.Read<JavaMap, 'identifier'>;
+			readonly parameters:
+				| V.Read<JavaMap, 'declaration.parameter.receiver'>
+				| V.Unmapped<'java:formal_parameters_list'>;
+			readonly returnType:
+				| V.Read<JavaMap, 'identifier'>
+				| V.Read<JavaMap, 'identifier.qualified'>
+				| V.Read<JavaMap, 'type.array'>
+				| V.Read<JavaMap, 'type.generic'>
+				| V.Text<JavaMap, 'type.primitive.boolean'>
+				| V.Text<JavaMap, 'type.primitive.character'>
+				| V.Text<JavaMap, 'type.primitive.floating.float32'>
+				| V.Text<JavaMap, 'type.primitive.floating.float64'>
+				| V.Text<JavaMap, 'type.primitive.integral.int16'>
+				| V.Text<JavaMap, 'type.primitive.integral.int32'>
+				| V.Text<JavaMap, 'type.primitive.integral.int64'>
+				| V.Text<JavaMap, 'type.primitive.integral.int8'>
+				| V.Text<JavaMap, 'type.primitive.void'>
+				| 'boolean'
+				| 'byte'
+				| 'char'
+				| 'double'
+				| 'float'
+				| 'int'
+				| 'long'
+				| 'short'
+				| 'void';
+			readonly typeParameters: V.Read<JavaMap, 'declaration.type_parameter'>;
+			readonly $forms: V.Form<'name' | 'returnType', never, {}, 'parameters'>;
+		};
+		readonly 'declaration.member.method.static.protected': {
+			readonly name: V.Read<JavaMap, 'identifier'>;
+			readonly parameters:
+				| V.Read<JavaMap, 'declaration.parameter.receiver'>
+				| V.Unmapped<'java:formal_parameters_list'>;
+			readonly returnType:
+				| V.Read<JavaMap, 'identifier'>
+				| V.Read<JavaMap, 'identifier.qualified'>
+				| V.Read<JavaMap, 'type.array'>
+				| V.Read<JavaMap, 'type.generic'>
+				| V.Text<JavaMap, 'type.primitive.boolean'>
+				| V.Text<JavaMap, 'type.primitive.character'>
+				| V.Text<JavaMap, 'type.primitive.floating.float32'>
+				| V.Text<JavaMap, 'type.primitive.floating.float64'>
+				| V.Text<JavaMap, 'type.primitive.integral.int16'>
+				| V.Text<JavaMap, 'type.primitive.integral.int32'>
+				| V.Text<JavaMap, 'type.primitive.integral.int64'>
+				| V.Text<JavaMap, 'type.primitive.integral.int8'>
+				| V.Text<JavaMap, 'type.primitive.void'>
+				| 'boolean'
+				| 'byte'
+				| 'char'
+				| 'double'
+				| 'float'
+				| 'int'
+				| 'long'
+				| 'short'
+				| 'void';
+			readonly typeParameters: V.Read<JavaMap, 'declaration.type_parameter'>;
+			readonly $forms: V.Form<'name' | 'returnType', never, {}, 'parameters'>;
+		};
+		readonly 'declaration.member.method.static.public': {
+			readonly name: V.Read<JavaMap, 'identifier'>;
+			readonly parameters:
+				| V.Read<JavaMap, 'declaration.parameter.receiver'>
+				| V.Unmapped<'java:formal_parameters_list'>;
+			readonly returnType:
+				| V.Read<JavaMap, 'identifier'>
+				| V.Read<JavaMap, 'identifier.qualified'>
+				| V.Read<JavaMap, 'type.array'>
+				| V.Read<JavaMap, 'type.generic'>
+				| V.Text<JavaMap, 'type.primitive.boolean'>
+				| V.Text<JavaMap, 'type.primitive.character'>
+				| V.Text<JavaMap, 'type.primitive.floating.float32'>
+				| V.Text<JavaMap, 'type.primitive.floating.float64'>
+				| V.Text<JavaMap, 'type.primitive.integral.int16'>
+				| V.Text<JavaMap, 'type.primitive.integral.int32'>
+				| V.Text<JavaMap, 'type.primitive.integral.int64'>
+				| V.Text<JavaMap, 'type.primitive.integral.int8'>
+				| V.Text<JavaMap, 'type.primitive.void'>
+				| 'boolean'
+				| 'byte'
+				| 'char'
+				| 'double'
+				| 'float'
+				| 'int'
+				| 'long'
+				| 'short'
+				| 'void';
+			readonly typeParameters: V.Read<JavaMap, 'declaration.type_parameter'>;
+			readonly $forms: V.Form<'name' | 'returnType', never, {}, 'parameters'>;
+		};
 		readonly 'declaration.member.static_block': {
 			readonly $forms: V.Form<'block'>;
 		};
@@ -6859,6 +6983,10 @@ export interface JavaMap extends V.GrammarMap {
 			readonly 'declaration.member.method.protected': TSKindId.MethodDeclaration;
 			readonly 'declaration.member.method.public': TSKindId.MethodDeclaration;
 			readonly 'declaration.member.method.signature.abstract': TSKindId.MethodDeclaration;
+			readonly 'declaration.member.method.static': TSKindId.MethodDeclaration;
+			readonly 'declaration.member.method.static.private': TSKindId.MethodDeclaration;
+			readonly 'declaration.member.method.static.protected': TSKindId.MethodDeclaration;
+			readonly 'declaration.member.method.static.public': TSKindId.MethodDeclaration;
 			readonly 'declaration.member.static_block': TSKindId.StaticInitializer;
 			readonly 'declaration.module': TSKindId.ModuleDeclaration;
 			readonly 'declaration.parameter': TSKindId.FormalParameter;
@@ -7025,12 +7153,16 @@ export interface JavaMap extends V.GrammarMap {
 		readonly 'declaration.member.field.private': 'readonly' | 'static';
 		readonly 'declaration.member.field.protected': 'readonly' | 'static';
 		readonly 'declaration.member.field.public': 'readonly' | 'static';
-		readonly 'declaration.member.method': 'static';
-		readonly 'declaration.member.method.private': 'static';
-		readonly 'declaration.member.method.protected': 'static';
-		readonly 'declaration.member.method.public': 'static';
-		readonly 'declaration.member.method.signature': 'static';
-		readonly 'declaration.member.method.signature.abstract': 'static';
+		readonly 'declaration.member.method': 'final' | 'strictfp' | 'synchronized';
+		readonly 'declaration.member.method.private': 'final' | 'strictfp' | 'synchronized';
+		readonly 'declaration.member.method.protected': 'final' | 'strictfp' | 'synchronized';
+		readonly 'declaration.member.method.public': 'final' | 'strictfp' | 'synchronized';
+		readonly 'declaration.member.method.signature': 'final' | 'strictfp' | 'synchronized';
+		readonly 'declaration.member.method.signature.abstract': 'final' | 'strictfp' | 'synchronized';
+		readonly 'declaration.member.method.static': 'final' | 'strictfp' | 'synchronized';
+		readonly 'declaration.member.method.static.private': 'final' | 'strictfp' | 'synchronized';
+		readonly 'declaration.member.method.static.protected': 'final' | 'strictfp' | 'synchronized';
+		readonly 'declaration.member.method.static.public': 'final' | 'strictfp' | 'synchronized';
 		readonly 'declaration.member.static_block': never;
 		readonly 'declaration.module': 'reflective';
 		readonly 'declaration.parameter': never;
@@ -7193,6 +7325,22 @@ export interface JavaMap extends V.GrammarMap {
 			readonly typeParameters: 'declaration.type_parameter';
 		};
 		readonly 'declaration.member.method.signature.abstract': {
+			readonly parameters: 'declaration.parameter.receiver';
+			readonly typeParameters: 'declaration.type_parameter';
+		};
+		readonly 'declaration.member.method.static': {
+			readonly parameters: 'declaration.parameter.receiver';
+			readonly typeParameters: 'declaration.type_parameter';
+		};
+		readonly 'declaration.member.method.static.private': {
+			readonly parameters: 'declaration.parameter.receiver';
+			readonly typeParameters: 'declaration.type_parameter';
+		};
+		readonly 'declaration.member.method.static.protected': {
+			readonly parameters: 'declaration.parameter.receiver';
+			readonly typeParameters: 'declaration.type_parameter';
+		};
+		readonly 'declaration.member.method.static.public': {
 			readonly parameters: 'declaration.parameter.receiver';
 			readonly typeParameters: 'declaration.type_parameter';
 		};
@@ -7694,6 +7842,70 @@ export interface JavaMap extends V.GrammarMap {
 			};
 		};
 		readonly 'declaration.member.method.signature.abstract': {
+			readonly returnType: {
+				readonly 'identifier.qualified': 'qualified';
+				readonly 'type.array': 'array';
+				readonly 'type.generic': 'generic';
+				readonly 'type.primitive.boolean': 'boolean';
+				readonly 'type.primitive.character': 'character';
+				readonly 'type.primitive.floating.float32': 'float32';
+				readonly 'type.primitive.floating.float64': 'float64';
+				readonly 'type.primitive.integral.int16': 'int16';
+				readonly 'type.primitive.integral.int32': 'int32';
+				readonly 'type.primitive.integral.int64': 'int64';
+				readonly 'type.primitive.integral.int8': 'int8';
+				readonly 'type.primitive.void': 'void';
+			};
+		};
+		readonly 'declaration.member.method.static': {
+			readonly returnType: {
+				readonly 'identifier.qualified': 'qualified';
+				readonly 'type.array': 'array';
+				readonly 'type.generic': 'generic';
+				readonly 'type.primitive.boolean': 'boolean';
+				readonly 'type.primitive.character': 'character';
+				readonly 'type.primitive.floating.float32': 'float32';
+				readonly 'type.primitive.floating.float64': 'float64';
+				readonly 'type.primitive.integral.int16': 'int16';
+				readonly 'type.primitive.integral.int32': 'int32';
+				readonly 'type.primitive.integral.int64': 'int64';
+				readonly 'type.primitive.integral.int8': 'int8';
+				readonly 'type.primitive.void': 'void';
+			};
+		};
+		readonly 'declaration.member.method.static.private': {
+			readonly returnType: {
+				readonly 'identifier.qualified': 'qualified';
+				readonly 'type.array': 'array';
+				readonly 'type.generic': 'generic';
+				readonly 'type.primitive.boolean': 'boolean';
+				readonly 'type.primitive.character': 'character';
+				readonly 'type.primitive.floating.float32': 'float32';
+				readonly 'type.primitive.floating.float64': 'float64';
+				readonly 'type.primitive.integral.int16': 'int16';
+				readonly 'type.primitive.integral.int32': 'int32';
+				readonly 'type.primitive.integral.int64': 'int64';
+				readonly 'type.primitive.integral.int8': 'int8';
+				readonly 'type.primitive.void': 'void';
+			};
+		};
+		readonly 'declaration.member.method.static.protected': {
+			readonly returnType: {
+				readonly 'identifier.qualified': 'qualified';
+				readonly 'type.array': 'array';
+				readonly 'type.generic': 'generic';
+				readonly 'type.primitive.boolean': 'boolean';
+				readonly 'type.primitive.character': 'character';
+				readonly 'type.primitive.floating.float32': 'float32';
+				readonly 'type.primitive.floating.float64': 'float64';
+				readonly 'type.primitive.integral.int16': 'int16';
+				readonly 'type.primitive.integral.int32': 'int32';
+				readonly 'type.primitive.integral.int64': 'int64';
+				readonly 'type.primitive.integral.int8': 'int8';
+				readonly 'type.primitive.void': 'void';
+			};
+		};
+		readonly 'declaration.member.method.static.public': {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.array': 'array';

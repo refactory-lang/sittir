@@ -246,6 +246,14 @@ export interface PortableIds {
 		| TSKindId.AbstractMethodSignaturePlain
 		| TSKindId.MethodSignaturePlain;
 	'declaration.member.method.signature.public': TSKindId.AbstractMethodSignaturePlain | TSKindId.MethodSignaturePlain;
+	'declaration.member.method.signature.static': TSKindId.MethodSignaturePlain;
+	'declaration.member.method.signature.static.private': TSKindId.MethodSignaturePlain;
+	'declaration.member.method.signature.static.protected': TSKindId.MethodSignaturePlain;
+	'declaration.member.method.signature.static.public': TSKindId.MethodSignaturePlain;
+	'declaration.member.method.static': TSKindId.MethodDefinitionPlain | TSKindId.MethodSignaturePlain;
+	'declaration.member.method.static.private': TSKindId.MethodDefinitionPlain | TSKindId.MethodSignaturePlain;
+	'declaration.member.method.static.protected': TSKindId.MethodDefinitionPlain | TSKindId.MethodSignaturePlain;
+	'declaration.member.method.static.public': TSKindId.MethodDefinitionPlain | TSKindId.MethodSignaturePlain;
 	'declaration.member.property': TSKindId.PublicFieldDefinitionAccessor;
 	'declaration.member.property.private': TSKindId.PublicFieldDefinitionAccessor;
 	'declaration.member.property.protected': TSKindId.PublicFieldDefinitionAccessor;
@@ -1225,6 +1233,14 @@ export interface PortableTexts {
 	'declaration.member.method.signature.private': never;
 	'declaration.member.method.signature.protected': never;
 	'declaration.member.method.signature.public': never;
+	'declaration.member.method.signature.static': never;
+	'declaration.member.method.signature.static.private': never;
+	'declaration.member.method.signature.static.protected': never;
+	'declaration.member.method.signature.static.public': never;
+	'declaration.member.method.static': never;
+	'declaration.member.method.static.private': never;
+	'declaration.member.method.static.protected': never;
+	'declaration.member.method.static.public': never;
 	'declaration.member.property': never;
 	'declaration.member.property.private': never;
 	'declaration.member.property.protected': never;
@@ -1720,6 +1736,7 @@ export interface PortableKindsAt {
 		readonly protected: PortableKindsAt['declaration.member.method.protected'];
 		readonly public: PortableKindsAt['declaration.member.method.public'];
 		readonly signature: PortableKindsAt['declaration.member.method.signature'];
+		readonly static: PortableKindsAt['declaration.member.method.static'];
 	};
 	'declaration.member.method.private': { readonly $path: 'declaration.member.method.private' };
 	'declaration.member.method.protected': { readonly $path: 'declaration.member.method.protected' };
@@ -1730,6 +1747,7 @@ export interface PortableKindsAt {
 		readonly private: PortableKindsAt['declaration.member.method.signature.private'];
 		readonly protected: PortableKindsAt['declaration.member.method.signature.protected'];
 		readonly public: PortableKindsAt['declaration.member.method.signature.public'];
+		readonly static: PortableKindsAt['declaration.member.method.signature.static'];
 	};
 	'declaration.member.method.signature.abstract': {
 		readonly $path: 'declaration.member.method.signature.abstract';
@@ -1749,6 +1767,30 @@ export interface PortableKindsAt {
 	'declaration.member.method.signature.private': { readonly $path: 'declaration.member.method.signature.private' };
 	'declaration.member.method.signature.protected': { readonly $path: 'declaration.member.method.signature.protected' };
 	'declaration.member.method.signature.public': { readonly $path: 'declaration.member.method.signature.public' };
+	'declaration.member.method.signature.static': {
+		readonly $path: 'declaration.member.method.signature.static';
+		readonly private: PortableKindsAt['declaration.member.method.signature.static.private'];
+		readonly protected: PortableKindsAt['declaration.member.method.signature.static.protected'];
+		readonly public: PortableKindsAt['declaration.member.method.signature.static.public'];
+	};
+	'declaration.member.method.signature.static.private': {
+		readonly $path: 'declaration.member.method.signature.static.private';
+	};
+	'declaration.member.method.signature.static.protected': {
+		readonly $path: 'declaration.member.method.signature.static.protected';
+	};
+	'declaration.member.method.signature.static.public': {
+		readonly $path: 'declaration.member.method.signature.static.public';
+	};
+	'declaration.member.method.static': {
+		readonly $path: 'declaration.member.method.static';
+		readonly private: PortableKindsAt['declaration.member.method.static.private'];
+		readonly protected: PortableKindsAt['declaration.member.method.static.protected'];
+		readonly public: PortableKindsAt['declaration.member.method.static.public'];
+	};
+	'declaration.member.method.static.private': { readonly $path: 'declaration.member.method.static.private' };
+	'declaration.member.method.static.protected': { readonly $path: 'declaration.member.method.static.protected' };
+	'declaration.member.method.static.public': { readonly $path: 'declaration.member.method.static.public' };
 	'declaration.member.property': {
 		readonly $path: 'declaration.member.property';
 		readonly private: PortableKindsAt['declaration.member.property.private'];
@@ -2848,6 +2890,7 @@ export interface PortableIsAt {
 		readonly protected: PortableIsAt['declaration.member.method.protected'];
 		readonly public: PortableIsAt['declaration.member.method.public'];
 		readonly signature: PortableIsAt['declaration.member.method.signature'];
+		readonly static: PortableIsAt['declaration.member.method.static'];
 	};
 	'declaration.member.method.private': PortableGuard<
 		PortableIds['declaration.member.method.private'],
@@ -2877,6 +2920,7 @@ export interface PortableIsAt {
 		readonly private: PortableIsAt['declaration.member.method.signature.private'];
 		readonly protected: PortableIsAt['declaration.member.method.signature.protected'];
 		readonly public: PortableIsAt['declaration.member.method.signature.public'];
+		readonly static: PortableIsAt['declaration.member.method.signature.static'];
 	};
 	'declaration.member.method.signature.abstract': PortableGuard<
 		PortableIds['declaration.member.method.signature.abstract'],
@@ -2923,6 +2967,62 @@ export interface PortableIsAt {
 		TypescriptNode,
 		TSKindId,
 		PortableTexts['declaration.member.method.signature.public']
+	> & {};
+	'declaration.member.method.signature.static': PortableGuard<
+		PortableIds['declaration.member.method.signature.static'],
+		TypescriptNode,
+		TSKindId,
+		PortableTexts['declaration.member.method.signature.static']
+	> & {
+		readonly private: PortableIsAt['declaration.member.method.signature.static.private'];
+		readonly protected: PortableIsAt['declaration.member.method.signature.static.protected'];
+		readonly public: PortableIsAt['declaration.member.method.signature.static.public'];
+	};
+	'declaration.member.method.signature.static.private': PortableGuard<
+		PortableIds['declaration.member.method.signature.static.private'],
+		TypescriptNode,
+		TSKindId,
+		PortableTexts['declaration.member.method.signature.static.private']
+	> & {};
+	'declaration.member.method.signature.static.protected': PortableGuard<
+		PortableIds['declaration.member.method.signature.static.protected'],
+		TypescriptNode,
+		TSKindId,
+		PortableTexts['declaration.member.method.signature.static.protected']
+	> & {};
+	'declaration.member.method.signature.static.public': PortableGuard<
+		PortableIds['declaration.member.method.signature.static.public'],
+		TypescriptNode,
+		TSKindId,
+		PortableTexts['declaration.member.method.signature.static.public']
+	> & {};
+	'declaration.member.method.static': PortableGuard<
+		PortableIds['declaration.member.method.static'],
+		TypescriptNode,
+		TSKindId,
+		PortableTexts['declaration.member.method.static']
+	> & {
+		readonly private: PortableIsAt['declaration.member.method.static.private'];
+		readonly protected: PortableIsAt['declaration.member.method.static.protected'];
+		readonly public: PortableIsAt['declaration.member.method.static.public'];
+	};
+	'declaration.member.method.static.private': PortableGuard<
+		PortableIds['declaration.member.method.static.private'],
+		TypescriptNode,
+		TSKindId,
+		PortableTexts['declaration.member.method.static.private']
+	> & {};
+	'declaration.member.method.static.protected': PortableGuard<
+		PortableIds['declaration.member.method.static.protected'],
+		TypescriptNode,
+		TSKindId,
+		PortableTexts['declaration.member.method.static.protected']
+	> & {};
+	'declaration.member.method.static.public': PortableGuard<
+		PortableIds['declaration.member.method.static.public'],
+		TypescriptNode,
+		TSKindId,
+		PortableTexts['declaration.member.method.static.public']
 	> & {};
 	'declaration.member.property': PortableGuard<
 		PortableIds['declaration.member.property'],
@@ -4942,6 +5042,26 @@ const table: PortableTable = {
 			ids: [TSKindId.AbstractMethodSignaturePlain, TSKindId.MethodSignaturePlain],
 			exact: false
 		},
+		'declaration.member.method.signature.static': { ids: [TSKindId.MethodSignaturePlain], exact: false },
+		'declaration.member.method.signature.static.private': { ids: [TSKindId.MethodSignaturePlain], exact: false },
+		'declaration.member.method.signature.static.protected': { ids: [TSKindId.MethodSignaturePlain], exact: false },
+		'declaration.member.method.signature.static.public': { ids: [TSKindId.MethodSignaturePlain], exact: false },
+		'declaration.member.method.static': {
+			ids: [TSKindId.MethodDefinitionPlain, TSKindId.MethodSignaturePlain],
+			exact: false
+		},
+		'declaration.member.method.static.private': {
+			ids: [TSKindId.MethodDefinitionPlain, TSKindId.MethodSignaturePlain],
+			exact: false
+		},
+		'declaration.member.method.static.protected': {
+			ids: [TSKindId.MethodDefinitionPlain, TSKindId.MethodSignaturePlain],
+			exact: false
+		},
+		'declaration.member.method.static.public': {
+			ids: [TSKindId.MethodDefinitionPlain, TSKindId.MethodSignaturePlain],
+			exact: false
+		},
 		'declaration.member.property': { ids: [TSKindId.PublicFieldDefinitionAccessor], exact: true },
 		'declaration.member.property.private': { ids: [TSKindId.PublicFieldDefinitionAccessor], exact: false },
 		'declaration.member.property.protected': { ids: [TSKindId.PublicFieldDefinitionAccessor], exact: false },
@@ -6650,6 +6770,33 @@ const table: PortableTable = {
 		],
 		[TSKindId.MethodDefinitionPlain]: [
 			{
+				path: 'declaration.member.method.static.private',
+				within: [],
+				test: [
+					{ up: 0, via: [], plan: { op: 'present', slots: { '469': 1 } } },
+					{ up: 0, via: [], plan: { op: 'is', types: [323, 32, 33, 34], slots: { '469': 0 } } },
+					{ up: 0, via: [], plan: { op: 'eq', text: 'private', slots: { '469': 0 } } }
+				]
+			},
+			{
+				path: 'declaration.member.method.static.protected',
+				within: [],
+				test: [
+					{ up: 0, via: [], plan: { op: 'present', slots: { '469': 1 } } },
+					{ up: 0, via: [], plan: { op: 'is', types: [323, 32, 33, 34], slots: { '469': 0 } } },
+					{ up: 0, via: [], plan: { op: 'eq', text: 'protected', slots: { '469': 0 } } }
+				]
+			},
+			{
+				path: 'declaration.member.method.static.public',
+				within: [],
+				test: [
+					{ up: 0, via: [], plan: { op: 'present', slots: { '469': 1 } } },
+					{ up: 0, via: [], plan: { op: 'is', types: [323, 32, 33, 34], slots: { '469': 0 } } },
+					{ up: 0, via: [], plan: { op: 'eq', text: 'public', slots: { '469': 0 } } }
+				]
+			},
+			{
 				path: 'declaration.member.method.private',
 				within: [],
 				test: [
@@ -6672,6 +6819,11 @@ const table: PortableTable = {
 					{ up: 0, via: [], plan: { op: 'is', types: [323, 32, 33, 34], slots: { '469': 0 } } },
 					{ up: 0, via: [], plan: { op: 'eq', text: 'public', slots: { '469': 0 } } }
 				]
+			},
+			{
+				path: 'declaration.member.method.static',
+				within: [],
+				test: [{ up: 0, via: [], plan: { op: 'present', slots: { '469': 1 } } }]
 			},
 			{ path: 'declaration.member.method', within: [], test: [] }
 		],
@@ -6731,6 +6883,33 @@ const table: PortableTable = {
 		],
 		[TSKindId.MethodSignaturePlain]: [
 			{
+				path: 'declaration.member.method.signature.static.private',
+				within: [],
+				test: [
+					{ up: 0, via: [], plan: { op: 'present', slots: { '472': 1 } } },
+					{ up: 0, via: [], plan: { op: 'is', types: [323, 32, 33, 34], slots: { '472': 0 } } },
+					{ up: 0, via: [], plan: { op: 'eq', text: 'private', slots: { '472': 0 } } }
+				]
+			},
+			{
+				path: 'declaration.member.method.signature.static.protected',
+				within: [],
+				test: [
+					{ up: 0, via: [], plan: { op: 'present', slots: { '472': 1 } } },
+					{ up: 0, via: [], plan: { op: 'is', types: [323, 32, 33, 34], slots: { '472': 0 } } },
+					{ up: 0, via: [], plan: { op: 'eq', text: 'protected', slots: { '472': 0 } } }
+				]
+			},
+			{
+				path: 'declaration.member.method.signature.static.public',
+				within: [],
+				test: [
+					{ up: 0, via: [], plan: { op: 'present', slots: { '472': 1 } } },
+					{ up: 0, via: [], plan: { op: 'is', types: [323, 32, 33, 34], slots: { '472': 0 } } },
+					{ up: 0, via: [], plan: { op: 'eq', text: 'public', slots: { '472': 0 } } }
+				]
+			},
+			{
 				path: 'declaration.member.method.signature.private',
 				within: [],
 				test: [
@@ -6753,6 +6932,11 @@ const table: PortableTable = {
 					{ up: 0, via: [], plan: { op: 'is', types: [323, 32, 33, 34], slots: { '472': 0 } } },
 					{ up: 0, via: [], plan: { op: 'eq', text: 'public', slots: { '472': 0 } } }
 				]
+			},
+			{
+				path: 'declaration.member.method.signature.static',
+				within: [],
+				test: [{ up: 0, via: [], plan: { op: 'present', slots: { '472': 1 } } }]
 			},
 			{ path: 'declaration.member.method.signature', within: [], test: [] }
 		],
@@ -7481,7 +7665,6 @@ export const queryModifiers: QueryModifiers = Object.freeze({
 		computed: { op: 'is', types: [294], slots: { '470': 3 } }
 	},
 	[TSKindId.MethodDefinitionPlain]: {
-		static: { op: 'present', slots: { '469': 1 } },
 		override: { op: 'present', slots: { '469': 2 } },
 		readonly: { op: 'present', slots: { '469': 3 } },
 		async: { op: 'present', slots: { '469': 4 } },
@@ -7503,7 +7686,6 @@ export const queryModifiers: QueryModifiers = Object.freeze({
 		computed: { op: 'is', types: [294], slots: { '473': 3 } }
 	},
 	[TSKindId.MethodSignaturePlain]: {
-		static: { op: 'present', slots: { '472': 1 } },
 		override: { op: 'present', slots: { '472': 2 } },
 		readonly: { op: 'present', slots: { '472': 3 } },
 		async: { op: 'present', slots: { '472': 4 } },
@@ -7748,7 +7930,7 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 			override: { types: [], kinds: [469, 470, 471] },
 			privateName: { types: [], kinds: [469, 470, 471] },
 			readonly: { types: [], kinds: [469] },
-			static: { types: [], kinds: [469, 470, 471] }
+			static: { types: [], kinds: [470, 471] }
 		}
 	},
 	237: { properties: { computed: { types: [], kinds: [292] } } },
@@ -8086,7 +8268,7 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 			override: { types: [], kinds: [359, 472, 473, 474] },
 			privateName: { types: [], kinds: [359, 472, 473, 474] },
 			readonly: { types: [], kinds: [359, 365, 472] },
-			static: { types: [], kinds: [359, 472, 473, 474] },
+			static: { types: [], kinds: [359, 473, 474] },
 			typeOnly: { types: [], kinds: [433] }
 		}
 	},
@@ -8131,7 +8313,7 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 			override: { types: [], kinds: [469, 470, 471] },
 			privateName: { types: [], kinds: [469, 470, 471] },
 			readonly: { types: [], kinds: [469] },
-			static: { types: [], kinds: [469, 470, 471] }
+			static: { types: [], kinds: [470, 471] }
 		}
 	},
 	411: {
@@ -8143,7 +8325,7 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 			override: { types: [], kinds: [472, 473, 474] },
 			privateName: { types: [], kinds: [472, 473, 474] },
 			readonly: { types: [], kinds: [472] },
-			static: { types: [], kinds: [472, 473, 474] }
+			static: { types: [], kinds: [473, 474] }
 		}
 	},
 	412: {
@@ -8157,7 +8339,7 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 			override: { types: [], kinds: [472, 473, 474, 475, 476, 477, 478, 479] },
 			privateName: { types: [], kinds: [472, 473, 474, 475, 476, 477, 478, 479] },
 			readonly: { types: [], kinds: [365, 472, 478] },
-			static: { types: [], kinds: [472, 473, 474, 478, 479] }
+			static: { types: [], kinds: [473, 474, 478, 479] }
 		}
 	},
 	414: {
@@ -8382,15 +8564,7 @@ declare module '../types.js' {
 		readonly __modifiers__?: 'static' | 'override' | 'privateName' | 'computed';
 	}
 	interface MethodDefinitionPlain {
-		readonly __modifiers__?:
-			| 'static'
-			| 'override'
-			| 'readonly'
-			| 'async'
-			| 'optional'
-			| 'generator'
-			| 'privateName'
-			| 'computed';
+		readonly __modifiers__?: 'override' | 'readonly' | 'async' | 'optional' | 'generator' | 'privateName' | 'computed';
 	}
 	interface MethodDefinitionSetter {
 		readonly __modifiers__?: 'static' | 'override' | 'privateName' | 'computed';
@@ -8399,15 +8573,7 @@ declare module '../types.js' {
 		readonly __modifiers__?: 'static' | 'override' | 'privateName' | 'computed';
 	}
 	interface MethodSignaturePlain {
-		readonly __modifiers__?:
-			| 'static'
-			| 'override'
-			| 'readonly'
-			| 'async'
-			| 'optional'
-			| 'generator'
-			| 'privateName'
-			| 'computed';
+		readonly __modifiers__?: 'override' | 'readonly' | 'async' | 'optional' | 'generator' | 'privateName' | 'computed';
 	}
 	interface MethodSignatureSetter {
 		readonly __modifiers__?: 'static' | 'override' | 'privateName' | 'computed';

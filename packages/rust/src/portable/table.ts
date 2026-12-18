@@ -17001,7 +17001,6 @@ export const build: PortableBuildTable = {
 								{
 									key: 'elements',
 									builder: 'parametersElementsReceiver',
-									optional: true,
 									kinds: [449]
 								},
 								{
@@ -17068,7 +17067,6 @@ export const build: PortableBuildTable = {
 								{
 									key: 'elements',
 									builder: 'parametersElements',
-									optional: true,
 									kinds: [346]
 								},
 								{
@@ -17166,7 +17164,6 @@ export const build: PortableBuildTable = {
 								{
 									key: 'elements',
 									builder: 'parametersElementsReceiver',
-									optional: true,
 									kinds: [449]
 								},
 								{
@@ -17262,8 +17259,7 @@ export const build: PortableBuildTable = {
 										}
 									]
 								}
-							],
-							requires: [['receiver']]
+							]
 						},
 						{
 							name: 'statements',
@@ -17439,7 +17435,31 @@ export const build: PortableBuildTable = {
 						[0, 1, 2, 3, 4, 6, 7, 8, 9],
 						[0, 1, 2, 3, 5, 7, 8, 9]
 					],
-					presets: [],
+					presets: [
+						{
+							steps: [
+								{
+									key: 'parameters',
+									stored: '_parameters',
+									builder: 'parameters'
+								},
+								{
+									key: 'elements',
+									builder: 'parametersElementsReceiver',
+									optional: true,
+									kinds: [449]
+								},
+								{
+									key: 'receiver',
+									flatten: true
+								},
+								{
+									key: 'content'
+								}
+							],
+							builder: 'selfParameter'
+						}
+					],
 					modifiers: {
 						default: {
 							presets: [
@@ -17501,12 +17521,12 @@ export const build: PortableBuildTable = {
 					when: [
 						{
 							absent: [],
-							required: ['name']
+							required: ['name', 'receiver']
 						}
 					]
 				}
 			],
-			modifiers: ['default', 'static', 'async', 'const', 'unsafe']
+			modifiers: ['default', 'async', 'const', 'unsafe']
 		},
 		'declaration.member.method.private': {
 			root: true,
@@ -18230,7 +18250,7 @@ export const build: PortableBuildTable = {
 					]
 				}
 			],
-			modifiers: ['default', 'static', 'async', 'const', 'unsafe']
+			modifiers: ['default', 'async', 'const', 'unsafe']
 		},
 		'declaration.member.method.public': {
 			root: true,
@@ -18939,7 +18959,7 @@ export const build: PortableBuildTable = {
 					]
 				}
 			],
-			modifiers: ['default', 'static', 'async', 'const', 'unsafe']
+			modifiers: ['default', 'async', 'const', 'unsafe']
 		},
 		'declaration.member.method.public.internal': {
 			root: true,
@@ -19663,7 +19683,7 @@ export const build: PortableBuildTable = {
 					]
 				}
 			],
-			modifiers: ['default', 'static', 'async', 'const', 'unsafe']
+			modifiers: ['default', 'async', 'const', 'unsafe']
 		},
 		'declaration.member.method.public.parent': {
 			root: true,
@@ -20387,7 +20407,7 @@ export const build: PortableBuildTable = {
 					]
 				}
 			],
-			modifiers: ['default', 'static', 'async', 'const', 'unsafe']
+			modifiers: ['default', 'async', 'const', 'unsafe']
 		},
 		'declaration.member.method.public.restricted': {
 			root: true,
@@ -21174,7 +21194,7 @@ export const build: PortableBuildTable = {
 					]
 				}
 			],
-			modifiers: ['default', 'static', 'async', 'const', 'unsafe']
+			modifiers: ['default', 'async', 'const', 'unsafe']
 		},
 		'declaration.member.method.signature': {
 			root: true,
@@ -21724,7 +21744,7 @@ export const build: PortableBuildTable = {
 					]
 				}
 			],
-			modifiers: ['static', 'async', 'default', 'const', 'unsafe']
+			modifiers: ['async', 'default', 'const', 'unsafe']
 		},
 		'declaration.member.method.signature.private': {
 			root: true,
@@ -22308,7 +22328,7 @@ export const build: PortableBuildTable = {
 					]
 				}
 			],
-			modifiers: ['static', 'async', 'default', 'const', 'unsafe']
+			modifiers: ['async', 'default', 'const', 'unsafe']
 		},
 		'declaration.member.method.signature.public': {
 			root: true,
@@ -22877,7 +22897,7 @@ export const build: PortableBuildTable = {
 					]
 				}
 			],
-			modifiers: ['static', 'async', 'default', 'const', 'unsafe']
+			modifiers: ['async', 'default', 'const', 'unsafe']
 		},
 		'declaration.member.method.signature.public.internal': {
 			root: true,
@@ -23461,7 +23481,7 @@ export const build: PortableBuildTable = {
 					]
 				}
 			],
-			modifiers: ['static', 'async', 'default', 'const', 'unsafe']
+			modifiers: ['async', 'default', 'const', 'unsafe']
 		},
 		'declaration.member.method.signature.public.parent': {
 			root: true,
@@ -24045,7 +24065,7 @@ export const build: PortableBuildTable = {
 					]
 				}
 			],
-			modifiers: ['static', 'async', 'default', 'const', 'unsafe']
+			modifiers: ['async', 'default', 'const', 'unsafe']
 		},
 		'declaration.member.method.signature.public.restricted': {
 			root: true,
@@ -24692,7 +24712,7883 @@ export const build: PortableBuildTable = {
 					]
 				}
 			],
-			modifiers: ['static', 'async', 'default', 'const', 'unsafe']
+			modifiers: ['async', 'default', 'const', 'unsafe']
+		},
+		'declaration.member.method.signature.static': {
+			root: true,
+			arms: [
+				{
+					kind: 492,
+					builder: 'signatureMethodDeclaration',
+					slots: [
+						{
+							name: 'extern',
+							steps: [
+								{
+									key: 'extern',
+									optional: true
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [492, 'extern'],
+									kinds: [233]
+								}
+							]
+						},
+						{
+							name: 'name',
+							steps: [
+								{
+									key: 'name'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [492, 'name'],
+									kinds: [1],
+									leaf: 'identifier',
+									texts: [1],
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									}
+								}
+							]
+						},
+						{
+							name: 'typeParameters',
+							steps: [
+								{
+									key: 'typeParameters',
+									stored: '_type_parameters',
+									optional: true
+								}
+							],
+							multiple: false,
+							list: true,
+							seats: [
+								{
+									at: [492, 'typeParameters'],
+									kinds: []
+								},
+								{
+									at: [344, 'items'],
+									kinds: [],
+									within: [
+										{
+											builder: 'typeParameters',
+											key: 'elements'
+										},
+										{
+											builder: 'typeParametersElements',
+											key: 'items'
+										}
+									],
+									many: true
+								},
+								{
+									at: [444, 'content'],
+									kinds: [219, 220, 221],
+									within: [
+										{
+											builder: 'typeParameters',
+											key: 'elements'
+										},
+										{
+											builder: 'typeParametersElements',
+											key: 'items'
+										},
+										{
+											key: 'content',
+											slots: [
+												{
+													name: 'attributes',
+													steps: [
+														{
+															key: 'attributeItems',
+															optional: true
+														}
+													],
+													multiple: true,
+													list: true,
+													seats: [
+														{
+															at: [444, 'attributeItems'],
+															kinds: [],
+															many: true
+														},
+														{
+															at: [190, 'attribute'],
+															kinds: [192],
+															within: [
+																{
+																	builder: 'attributeItem',
+																	key: 'attribute'
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									]
+								}
+							]
+						},
+						{
+							name: 'returnType',
+							steps: [
+								{
+									key: 'returnType',
+									optional: true
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [492, 'returnType'],
+									kinds: [
+										1, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 235, 238, 239, 240, 241, 243,
+										245, 249, 250, 251, 252, 253, 262, 338, 361, 384, 385, 390, 391, 489
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										'!': 251,
+										'()': 241,
+										bool: 74,
+										char: 76,
+										f32: 72,
+										f64: 73,
+										i128: 69,
+										i16: 63,
+										i32: 65,
+										i64: 67,
+										i8: 61,
+										isize: 70,
+										str: 75,
+										u128: 68,
+										u16: 62,
+										u32: 64,
+										u64: 66,
+										u8: 60,
+										usize: 71
+									},
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									}
+								}
+							]
+						},
+						{
+							name: 'parameters',
+							steps: [
+								{
+									key: 'parameters',
+									stored: '_parameters',
+									builder: 'parameters'
+								},
+								{
+									key: 'elements',
+									builder: 'parametersElements',
+									optional: true,
+									kinds: [346]
+								},
+								{
+									key: 'items'
+								}
+							],
+							multiple: true,
+							list: true,
+							seats: [
+								{
+									at: [346, 'items'],
+									kinds: [],
+									many: true
+								},
+								{
+									at: [429, 'content'],
+									kinds: [
+										1, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 136, 231, 232, 235, 238, 239,
+										240, 241, 243, 245, 249, 250, 251, 252, 253, 262, 338, 361, 384, 385, 390, 391, 489
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										'!': 251,
+										'()': 241,
+										_: 136,
+										bool: 74,
+										char: 76,
+										f32: 72,
+										f64: 73,
+										i128: 69,
+										i16: 63,
+										i32: 65,
+										i64: 67,
+										i8: 61,
+										isize: 70,
+										str: 75,
+										u128: 68,
+										u16: 62,
+										u32: 64,
+										u64: 66,
+										u8: 60,
+										usize: 71
+									},
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											key: 'content',
+											slots: [
+												{
+													name: 'attributes',
+													steps: [
+														{
+															key: 'attributeItem',
+															stored: '_attribute_item',
+															optional: true
+														}
+													],
+													multiple: false,
+													list: true,
+													seats: [
+														{
+															at: [429, 'attributeItem'],
+															kinds: []
+														},
+														{
+															at: [190, 'attribute'],
+															kinds: [192],
+															within: [
+																{
+																	builder: 'attributeItem',
+																	key: 'attribute'
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									]
+								}
+							]
+						},
+						{
+							name: 'parameters',
+							steps: [
+								{
+									key: 'parameters',
+									stored: '_parameters',
+									builder: 'parameters'
+								},
+								{
+									key: 'elements',
+									builder: 'parametersElementsReceiver',
+									optional: true,
+									kinds: [449]
+								},
+								{
+									key: 'parametersElementsReceiverGroup',
+									optional: true,
+									seated: 'forwarded'
+								},
+								{
+									key: 'elements',
+									stored: '_elements',
+									builder: 'parametersElements',
+									optional: true
+								},
+								{
+									key: 'items'
+								}
+							],
+							multiple: true,
+							list: true,
+							seats: [
+								{
+									at: [346, 'items'],
+									kinds: [],
+									many: true
+								},
+								{
+									at: [429, 'content'],
+									kinds: [
+										1, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 136, 231, 232, 235, 238, 239,
+										240, 241, 243, 245, 249, 250, 251, 252, 253, 262, 338, 361, 384, 385, 390, 391, 489
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										'!': 251,
+										'()': 241,
+										_: 136,
+										bool: 74,
+										char: 76,
+										f32: 72,
+										f64: 73,
+										i128: 69,
+										i16: 63,
+										i32: 65,
+										i64: 67,
+										i8: 61,
+										isize: 70,
+										str: 75,
+										u128: 68,
+										u16: 62,
+										u32: 64,
+										u64: 66,
+										u8: 60,
+										usize: 71
+									},
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											key: 'content',
+											slots: [
+												{
+													name: 'attributes',
+													steps: [
+														{
+															key: 'attributeItem',
+															stored: '_attribute_item',
+															optional: true
+														}
+													],
+													multiple: false,
+													list: true,
+													seats: [
+														{
+															at: [429, 'attributeItem'],
+															kinds: []
+														},
+														{
+															at: [190, 'attribute'],
+															kinds: [192],
+															within: [
+																{
+																	builder: 'attributeItem',
+																	key: 'attribute'
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									]
+								}
+							],
+							requires: [['receiver']]
+						},
+						{
+							name: 'receiver',
+							steps: [
+								{
+									key: 'parameters',
+									stored: '_parameters',
+									builder: 'parameters'
+								},
+								{
+									key: 'elements',
+									builder: 'parametersElementsReceiver',
+									optional: true,
+									kinds: [449]
+								},
+								{
+									key: 'receiver'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [449, 'receiver'],
+									kinds: []
+								},
+								{
+									at: [448, 'content'],
+									kinds: [230, 447],
+									within: [
+										{
+											key: 'content',
+											flatten: true,
+											slots: [
+												{
+													name: 'attributes',
+													steps: [
+														{
+															key: 'attributeItem',
+															stored: '_attribute_item',
+															optional: true
+														}
+													],
+													multiple: false,
+													list: true,
+													seats: [
+														{
+															at: [448, 'attributeItem'],
+															kinds: []
+														},
+														{
+															at: [190, 'attribute'],
+															kinds: [192],
+															within: [
+																{
+																	builder: 'attributeItem',
+																	key: 'attribute'
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									]
+								}
+							]
+						},
+						{
+							name: 'bounds',
+							steps: [
+								{
+									key: 'whereClause',
+									builder: 'whereClause',
+									optional: true
+								},
+								{
+									key: 'wherePredicates',
+									stored: '_where_predicates',
+									builder: 'wherePredicates',
+									optional: true
+								},
+								{
+									key: 'items'
+								}
+							],
+							multiple: false,
+							list: true,
+							seats: [
+								{
+									at: [343, 'items'],
+									kinds: [211, 386, 387],
+									many: true
+								}
+							]
+						}
+					],
+					owners: [
+						[0, 1, 2, 3, 4, 7],
+						[0, 1, 2, 3, 5, 6, 7]
+					],
+					presets: [],
+					modifiers: {
+						default: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'defaultness',
+											optional: true
+										}
+									],
+									kind: 53,
+									presence: true
+								}
+							]
+						},
+						const: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'const',
+											optional: true
+										}
+									],
+									kind: 36,
+									presence: true
+								}
+							]
+						},
+						async: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'async',
+											optional: true
+										}
+									],
+									kind: 114,
+									presence: true
+								}
+							]
+						},
+						unsafe: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'unsafe',
+											optional: true
+										}
+									],
+									kind: 113,
+									presence: true
+								}
+							]
+						}
+					},
+					when: [
+						{
+							absent: [],
+							required: ['name']
+						}
+					]
+				}
+			],
+			modifiers: ['async', 'default', 'const', 'unsafe']
+		},
+		'declaration.member.method.signature.static.private': {
+			root: true,
+			arms: [
+				{
+					kind: 492,
+					builder: 'signatureMethodDeclaration',
+					slots: [
+						{
+							name: 'extern',
+							steps: [
+								{
+									key: 'extern',
+									optional: true
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [492, 'extern'],
+									kinds: [233]
+								}
+							]
+						},
+						{
+							name: 'name',
+							steps: [
+								{
+									key: 'name'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [492, 'name'],
+									kinds: [1],
+									leaf: 'identifier',
+									texts: [1],
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									}
+								}
+							]
+						},
+						{
+							name: 'typeParameters',
+							steps: [
+								{
+									key: 'typeParameters',
+									stored: '_type_parameters',
+									optional: true
+								}
+							],
+							multiple: false,
+							list: true,
+							seats: [
+								{
+									at: [492, 'typeParameters'],
+									kinds: []
+								},
+								{
+									at: [344, 'items'],
+									kinds: [],
+									within: [
+										{
+											builder: 'typeParameters',
+											key: 'elements'
+										},
+										{
+											builder: 'typeParametersElements',
+											key: 'items'
+										}
+									],
+									many: true
+								},
+								{
+									at: [444, 'content'],
+									kinds: [219, 220, 221],
+									within: [
+										{
+											builder: 'typeParameters',
+											key: 'elements'
+										},
+										{
+											builder: 'typeParametersElements',
+											key: 'items'
+										},
+										{
+											key: 'content',
+											slots: [
+												{
+													name: 'attributes',
+													steps: [
+														{
+															key: 'attributeItems',
+															optional: true
+														}
+													],
+													multiple: true,
+													list: true,
+													seats: [
+														{
+															at: [444, 'attributeItems'],
+															kinds: [],
+															many: true
+														},
+														{
+															at: [190, 'attribute'],
+															kinds: [192],
+															within: [
+																{
+																	builder: 'attributeItem',
+																	key: 'attribute'
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									]
+								}
+							]
+						},
+						{
+							name: 'returnType',
+							steps: [
+								{
+									key: 'returnType',
+									optional: true
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [492, 'returnType'],
+									kinds: [
+										1, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 235, 238, 239, 240, 241, 243,
+										245, 249, 250, 251, 252, 253, 262, 338, 361, 384, 385, 390, 391, 489
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										'!': 251,
+										'()': 241,
+										bool: 74,
+										char: 76,
+										f32: 72,
+										f64: 73,
+										i128: 69,
+										i16: 63,
+										i32: 65,
+										i64: 67,
+										i8: 61,
+										isize: 70,
+										str: 75,
+										u128: 68,
+										u16: 62,
+										u32: 64,
+										u64: 66,
+										u8: 60,
+										usize: 71
+									},
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									}
+								}
+							]
+						},
+						{
+							name: 'parameters',
+							steps: [
+								{
+									key: 'parameters',
+									stored: '_parameters',
+									builder: 'parameters'
+								},
+								{
+									key: 'elements',
+									builder: 'parametersElements',
+									optional: true,
+									kinds: [346]
+								},
+								{
+									key: 'items'
+								}
+							],
+							multiple: true,
+							list: true,
+							seats: [
+								{
+									at: [346, 'items'],
+									kinds: [],
+									many: true
+								},
+								{
+									at: [429, 'content'],
+									kinds: [
+										1, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 136, 231, 232, 235, 238, 239,
+										240, 241, 243, 245, 249, 250, 251, 252, 253, 262, 338, 361, 384, 385, 390, 391, 489
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										'!': 251,
+										'()': 241,
+										_: 136,
+										bool: 74,
+										char: 76,
+										f32: 72,
+										f64: 73,
+										i128: 69,
+										i16: 63,
+										i32: 65,
+										i64: 67,
+										i8: 61,
+										isize: 70,
+										str: 75,
+										u128: 68,
+										u16: 62,
+										u32: 64,
+										u64: 66,
+										u8: 60,
+										usize: 71
+									},
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											key: 'content',
+											slots: [
+												{
+													name: 'attributes',
+													steps: [
+														{
+															key: 'attributeItem',
+															stored: '_attribute_item',
+															optional: true
+														}
+													],
+													multiple: false,
+													list: true,
+													seats: [
+														{
+															at: [429, 'attributeItem'],
+															kinds: []
+														},
+														{
+															at: [190, 'attribute'],
+															kinds: [192],
+															within: [
+																{
+																	builder: 'attributeItem',
+																	key: 'attribute'
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									]
+								}
+							]
+						},
+						{
+							name: 'parameters',
+							steps: [
+								{
+									key: 'parameters',
+									stored: '_parameters',
+									builder: 'parameters'
+								},
+								{
+									key: 'elements',
+									builder: 'parametersElementsReceiver',
+									optional: true,
+									kinds: [449]
+								},
+								{
+									key: 'parametersElementsReceiverGroup',
+									optional: true,
+									seated: 'forwarded'
+								},
+								{
+									key: 'elements',
+									stored: '_elements',
+									builder: 'parametersElements',
+									optional: true
+								},
+								{
+									key: 'items'
+								}
+							],
+							multiple: true,
+							list: true,
+							seats: [
+								{
+									at: [346, 'items'],
+									kinds: [],
+									many: true
+								},
+								{
+									at: [429, 'content'],
+									kinds: [
+										1, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 136, 231, 232, 235, 238, 239,
+										240, 241, 243, 245, 249, 250, 251, 252, 253, 262, 338, 361, 384, 385, 390, 391, 489
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										'!': 251,
+										'()': 241,
+										_: 136,
+										bool: 74,
+										char: 76,
+										f32: 72,
+										f64: 73,
+										i128: 69,
+										i16: 63,
+										i32: 65,
+										i64: 67,
+										i8: 61,
+										isize: 70,
+										str: 75,
+										u128: 68,
+										u16: 62,
+										u32: 64,
+										u64: 66,
+										u8: 60,
+										usize: 71
+									},
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											key: 'content',
+											slots: [
+												{
+													name: 'attributes',
+													steps: [
+														{
+															key: 'attributeItem',
+															stored: '_attribute_item',
+															optional: true
+														}
+													],
+													multiple: false,
+													list: true,
+													seats: [
+														{
+															at: [429, 'attributeItem'],
+															kinds: []
+														},
+														{
+															at: [190, 'attribute'],
+															kinds: [192],
+															within: [
+																{
+																	builder: 'attributeItem',
+																	key: 'attribute'
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									]
+								}
+							],
+							requires: [['receiver']]
+						},
+						{
+							name: 'receiver',
+							steps: [
+								{
+									key: 'parameters',
+									stored: '_parameters',
+									builder: 'parameters'
+								},
+								{
+									key: 'elements',
+									builder: 'parametersElementsReceiver',
+									optional: true,
+									kinds: [449]
+								},
+								{
+									key: 'receiver'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [449, 'receiver'],
+									kinds: []
+								},
+								{
+									at: [448, 'content'],
+									kinds: [230, 447],
+									within: [
+										{
+											key: 'content',
+											flatten: true,
+											slots: [
+												{
+													name: 'attributes',
+													steps: [
+														{
+															key: 'attributeItem',
+															stored: '_attribute_item',
+															optional: true
+														}
+													],
+													multiple: false,
+													list: true,
+													seats: [
+														{
+															at: [448, 'attributeItem'],
+															kinds: []
+														},
+														{
+															at: [190, 'attribute'],
+															kinds: [192],
+															within: [
+																{
+																	builder: 'attributeItem',
+																	key: 'attribute'
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									]
+								}
+							]
+						},
+						{
+							name: 'bounds',
+							steps: [
+								{
+									key: 'whereClause',
+									builder: 'whereClause',
+									optional: true
+								},
+								{
+									key: 'wherePredicates',
+									stored: '_where_predicates',
+									builder: 'wherePredicates',
+									optional: true
+								},
+								{
+									key: 'items'
+								}
+							],
+							multiple: false,
+							list: true,
+							seats: [
+								{
+									at: [343, 'items'],
+									kinds: [211, 386, 387],
+									many: true
+								}
+							]
+						}
+					],
+					owners: [
+						[0, 1, 2, 3, 4, 7],
+						[0, 1, 2, 3, 5, 6, 7]
+					],
+					presets: [
+						{
+							steps: [
+								{
+									key: 'visibilityModifier',
+									stored: '_visibility_modifier',
+									builder: 'visibilityModifier',
+									optional: true
+								},
+								{
+									key: 'content',
+									builder: 'visibilityModifier.pub',
+									mounted: {
+										call: 'child',
+										key: 'content'
+									},
+									kinds: [383]
+								},
+								{
+									key: 'visibilityModifierPubScope',
+									stored: '_visibility_modifier_pub_scope',
+									builder: 'visibilityModifier.pub.scope',
+									optional: true,
+									mounted: {
+										call: 'child',
+										key: 'visibilityModifierPubScope'
+									}
+								},
+								{
+									key: 'content'
+								}
+							],
+							kind: 491
+						}
+					],
+					modifiers: {
+						default: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'defaultness',
+											optional: true
+										}
+									],
+									kind: 53,
+									presence: true
+								}
+							]
+						},
+						const: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'const',
+											optional: true
+										}
+									],
+									kind: 36,
+									presence: true
+								}
+							]
+						},
+						async: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'async',
+											optional: true
+										}
+									],
+									kind: 114,
+									presence: true
+								}
+							]
+						},
+						unsafe: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'unsafe',
+											optional: true
+										}
+									],
+									kind: 113,
+									presence: true
+								}
+							]
+						}
+					},
+					when: [
+						{
+							absent: [],
+							required: ['name']
+						}
+					]
+				}
+			],
+			modifiers: ['async', 'default', 'const', 'unsafe']
+		},
+		'declaration.member.method.signature.static.public': {
+			root: true,
+			arms: [
+				{
+					kind: 492,
+					builder: 'signatureMethodDeclaration',
+					slots: [
+						{
+							name: 'extern',
+							steps: [
+								{
+									key: 'extern',
+									optional: true
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [492, 'extern'],
+									kinds: [233]
+								}
+							]
+						},
+						{
+							name: 'name',
+							steps: [
+								{
+									key: 'name'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [492, 'name'],
+									kinds: [1],
+									leaf: 'identifier',
+									texts: [1],
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									}
+								}
+							]
+						},
+						{
+							name: 'typeParameters',
+							steps: [
+								{
+									key: 'typeParameters',
+									stored: '_type_parameters',
+									optional: true
+								}
+							],
+							multiple: false,
+							list: true,
+							seats: [
+								{
+									at: [492, 'typeParameters'],
+									kinds: []
+								},
+								{
+									at: [344, 'items'],
+									kinds: [],
+									within: [
+										{
+											builder: 'typeParameters',
+											key: 'elements'
+										},
+										{
+											builder: 'typeParametersElements',
+											key: 'items'
+										}
+									],
+									many: true
+								},
+								{
+									at: [444, 'content'],
+									kinds: [219, 220, 221],
+									within: [
+										{
+											builder: 'typeParameters',
+											key: 'elements'
+										},
+										{
+											builder: 'typeParametersElements',
+											key: 'items'
+										},
+										{
+											key: 'content',
+											slots: [
+												{
+													name: 'attributes',
+													steps: [
+														{
+															key: 'attributeItems',
+															optional: true
+														}
+													],
+													multiple: true,
+													list: true,
+													seats: [
+														{
+															at: [444, 'attributeItems'],
+															kinds: [],
+															many: true
+														},
+														{
+															at: [190, 'attribute'],
+															kinds: [192],
+															within: [
+																{
+																	builder: 'attributeItem',
+																	key: 'attribute'
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									]
+								}
+							]
+						},
+						{
+							name: 'returnType',
+							steps: [
+								{
+									key: 'returnType',
+									optional: true
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [492, 'returnType'],
+									kinds: [
+										1, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 235, 238, 239, 240, 241, 243,
+										245, 249, 250, 251, 252, 253, 262, 338, 361, 384, 385, 390, 391, 489
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										'!': 251,
+										'()': 241,
+										bool: 74,
+										char: 76,
+										f32: 72,
+										f64: 73,
+										i128: 69,
+										i16: 63,
+										i32: 65,
+										i64: 67,
+										i8: 61,
+										isize: 70,
+										str: 75,
+										u128: 68,
+										u16: 62,
+										u32: 64,
+										u64: 66,
+										u8: 60,
+										usize: 71
+									},
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									}
+								}
+							]
+						},
+						{
+							name: 'parameters',
+							steps: [
+								{
+									key: 'parameters',
+									stored: '_parameters',
+									builder: 'parameters'
+								},
+								{
+									key: 'elements',
+									builder: 'parametersElements',
+									optional: true,
+									kinds: [346]
+								},
+								{
+									key: 'items'
+								}
+							],
+							multiple: true,
+							list: true,
+							seats: [
+								{
+									at: [346, 'items'],
+									kinds: [],
+									many: true
+								},
+								{
+									at: [429, 'content'],
+									kinds: [
+										1, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 136, 231, 232, 235, 238, 239,
+										240, 241, 243, 245, 249, 250, 251, 252, 253, 262, 338, 361, 384, 385, 390, 391, 489
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										'!': 251,
+										'()': 241,
+										_: 136,
+										bool: 74,
+										char: 76,
+										f32: 72,
+										f64: 73,
+										i128: 69,
+										i16: 63,
+										i32: 65,
+										i64: 67,
+										i8: 61,
+										isize: 70,
+										str: 75,
+										u128: 68,
+										u16: 62,
+										u32: 64,
+										u64: 66,
+										u8: 60,
+										usize: 71
+									},
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											key: 'content',
+											slots: [
+												{
+													name: 'attributes',
+													steps: [
+														{
+															key: 'attributeItem',
+															stored: '_attribute_item',
+															optional: true
+														}
+													],
+													multiple: false,
+													list: true,
+													seats: [
+														{
+															at: [429, 'attributeItem'],
+															kinds: []
+														},
+														{
+															at: [190, 'attribute'],
+															kinds: [192],
+															within: [
+																{
+																	builder: 'attributeItem',
+																	key: 'attribute'
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									]
+								}
+							]
+						},
+						{
+							name: 'parameters',
+							steps: [
+								{
+									key: 'parameters',
+									stored: '_parameters',
+									builder: 'parameters'
+								},
+								{
+									key: 'elements',
+									builder: 'parametersElementsReceiver',
+									optional: true,
+									kinds: [449]
+								},
+								{
+									key: 'parametersElementsReceiverGroup',
+									optional: true,
+									seated: 'forwarded'
+								},
+								{
+									key: 'elements',
+									stored: '_elements',
+									builder: 'parametersElements',
+									optional: true
+								},
+								{
+									key: 'items'
+								}
+							],
+							multiple: true,
+							list: true,
+							seats: [
+								{
+									at: [346, 'items'],
+									kinds: [],
+									many: true
+								},
+								{
+									at: [429, 'content'],
+									kinds: [
+										1, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 136, 231, 232, 235, 238, 239,
+										240, 241, 243, 245, 249, 250, 251, 252, 253, 262, 338, 361, 384, 385, 390, 391, 489
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										'!': 251,
+										'()': 241,
+										_: 136,
+										bool: 74,
+										char: 76,
+										f32: 72,
+										f64: 73,
+										i128: 69,
+										i16: 63,
+										i32: 65,
+										i64: 67,
+										i8: 61,
+										isize: 70,
+										str: 75,
+										u128: 68,
+										u16: 62,
+										u32: 64,
+										u64: 66,
+										u8: 60,
+										usize: 71
+									},
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											key: 'content',
+											slots: [
+												{
+													name: 'attributes',
+													steps: [
+														{
+															key: 'attributeItem',
+															stored: '_attribute_item',
+															optional: true
+														}
+													],
+													multiple: false,
+													list: true,
+													seats: [
+														{
+															at: [429, 'attributeItem'],
+															kinds: []
+														},
+														{
+															at: [190, 'attribute'],
+															kinds: [192],
+															within: [
+																{
+																	builder: 'attributeItem',
+																	key: 'attribute'
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									]
+								}
+							],
+							requires: [['receiver']]
+						},
+						{
+							name: 'receiver',
+							steps: [
+								{
+									key: 'parameters',
+									stored: '_parameters',
+									builder: 'parameters'
+								},
+								{
+									key: 'elements',
+									builder: 'parametersElementsReceiver',
+									optional: true,
+									kinds: [449]
+								},
+								{
+									key: 'receiver'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [449, 'receiver'],
+									kinds: []
+								},
+								{
+									at: [448, 'content'],
+									kinds: [230, 447],
+									within: [
+										{
+											key: 'content',
+											flatten: true,
+											slots: [
+												{
+													name: 'attributes',
+													steps: [
+														{
+															key: 'attributeItem',
+															stored: '_attribute_item',
+															optional: true
+														}
+													],
+													multiple: false,
+													list: true,
+													seats: [
+														{
+															at: [448, 'attributeItem'],
+															kinds: []
+														},
+														{
+															at: [190, 'attribute'],
+															kinds: [192],
+															within: [
+																{
+																	builder: 'attributeItem',
+																	key: 'attribute'
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									]
+								}
+							]
+						},
+						{
+							name: 'bounds',
+							steps: [
+								{
+									key: 'whereClause',
+									builder: 'whereClause',
+									optional: true
+								},
+								{
+									key: 'wherePredicates',
+									stored: '_where_predicates',
+									builder: 'wherePredicates',
+									optional: true
+								},
+								{
+									key: 'items'
+								}
+							],
+							multiple: false,
+							list: true,
+							seats: [
+								{
+									at: [343, 'items'],
+									kinds: [211, 386, 387],
+									many: true
+								}
+							]
+						}
+					],
+					owners: [
+						[0, 1, 2, 3, 4, 7],
+						[0, 1, 2, 3, 5, 6, 7]
+					],
+					presets: [
+						{
+							steps: [
+								{
+									key: 'visibilityModifier',
+									stored: '_visibility_modifier',
+									builder: 'visibilityModifier',
+									optional: true
+								},
+								{
+									key: 'content',
+									builder: 'visibilityModifier.pub',
+									mounted: {
+										call: 'child',
+										key: 'content'
+									}
+								}
+							]
+						}
+					],
+					modifiers: {
+						default: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'defaultness',
+											optional: true
+										}
+									],
+									kind: 53,
+									presence: true
+								}
+							]
+						},
+						const: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'const',
+											optional: true
+										}
+									],
+									kind: 36,
+									presence: true
+								}
+							]
+						},
+						async: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'async',
+											optional: true
+										}
+									],
+									kind: 114,
+									presence: true
+								}
+							]
+						},
+						unsafe: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'unsafe',
+											optional: true
+										}
+									],
+									kind: 113,
+									presence: true
+								}
+							]
+						}
+					},
+					when: [
+						{
+							absent: [],
+							required: ['name']
+						}
+					]
+				}
+			],
+			modifiers: ['async', 'default', 'const', 'unsafe']
+		},
+		'declaration.member.method.signature.static.public.internal': {
+			root: true,
+			arms: [
+				{
+					kind: 492,
+					builder: 'signatureMethodDeclaration',
+					slots: [
+						{
+							name: 'extern',
+							steps: [
+								{
+									key: 'extern',
+									optional: true
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [492, 'extern'],
+									kinds: [233]
+								}
+							]
+						},
+						{
+							name: 'name',
+							steps: [
+								{
+									key: 'name'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [492, 'name'],
+									kinds: [1],
+									leaf: 'identifier',
+									texts: [1],
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									}
+								}
+							]
+						},
+						{
+							name: 'typeParameters',
+							steps: [
+								{
+									key: 'typeParameters',
+									stored: '_type_parameters',
+									optional: true
+								}
+							],
+							multiple: false,
+							list: true,
+							seats: [
+								{
+									at: [492, 'typeParameters'],
+									kinds: []
+								},
+								{
+									at: [344, 'items'],
+									kinds: [],
+									within: [
+										{
+											builder: 'typeParameters',
+											key: 'elements'
+										},
+										{
+											builder: 'typeParametersElements',
+											key: 'items'
+										}
+									],
+									many: true
+								},
+								{
+									at: [444, 'content'],
+									kinds: [219, 220, 221],
+									within: [
+										{
+											builder: 'typeParameters',
+											key: 'elements'
+										},
+										{
+											builder: 'typeParametersElements',
+											key: 'items'
+										},
+										{
+											key: 'content',
+											slots: [
+												{
+													name: 'attributes',
+													steps: [
+														{
+															key: 'attributeItems',
+															optional: true
+														}
+													],
+													multiple: true,
+													list: true,
+													seats: [
+														{
+															at: [444, 'attributeItems'],
+															kinds: [],
+															many: true
+														},
+														{
+															at: [190, 'attribute'],
+															kinds: [192],
+															within: [
+																{
+																	builder: 'attributeItem',
+																	key: 'attribute'
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									]
+								}
+							]
+						},
+						{
+							name: 'returnType',
+							steps: [
+								{
+									key: 'returnType',
+									optional: true
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [492, 'returnType'],
+									kinds: [
+										1, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 235, 238, 239, 240, 241, 243,
+										245, 249, 250, 251, 252, 253, 262, 338, 361, 384, 385, 390, 391, 489
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										'!': 251,
+										'()': 241,
+										bool: 74,
+										char: 76,
+										f32: 72,
+										f64: 73,
+										i128: 69,
+										i16: 63,
+										i32: 65,
+										i64: 67,
+										i8: 61,
+										isize: 70,
+										str: 75,
+										u128: 68,
+										u16: 62,
+										u32: 64,
+										u64: 66,
+										u8: 60,
+										usize: 71
+									},
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									}
+								}
+							]
+						},
+						{
+							name: 'parameters',
+							steps: [
+								{
+									key: 'parameters',
+									stored: '_parameters',
+									builder: 'parameters'
+								},
+								{
+									key: 'elements',
+									builder: 'parametersElements',
+									optional: true,
+									kinds: [346]
+								},
+								{
+									key: 'items'
+								}
+							],
+							multiple: true,
+							list: true,
+							seats: [
+								{
+									at: [346, 'items'],
+									kinds: [],
+									many: true
+								},
+								{
+									at: [429, 'content'],
+									kinds: [
+										1, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 136, 231, 232, 235, 238, 239,
+										240, 241, 243, 245, 249, 250, 251, 252, 253, 262, 338, 361, 384, 385, 390, 391, 489
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										'!': 251,
+										'()': 241,
+										_: 136,
+										bool: 74,
+										char: 76,
+										f32: 72,
+										f64: 73,
+										i128: 69,
+										i16: 63,
+										i32: 65,
+										i64: 67,
+										i8: 61,
+										isize: 70,
+										str: 75,
+										u128: 68,
+										u16: 62,
+										u32: 64,
+										u64: 66,
+										u8: 60,
+										usize: 71
+									},
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											key: 'content',
+											slots: [
+												{
+													name: 'attributes',
+													steps: [
+														{
+															key: 'attributeItem',
+															stored: '_attribute_item',
+															optional: true
+														}
+													],
+													multiple: false,
+													list: true,
+													seats: [
+														{
+															at: [429, 'attributeItem'],
+															kinds: []
+														},
+														{
+															at: [190, 'attribute'],
+															kinds: [192],
+															within: [
+																{
+																	builder: 'attributeItem',
+																	key: 'attribute'
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									]
+								}
+							]
+						},
+						{
+							name: 'parameters',
+							steps: [
+								{
+									key: 'parameters',
+									stored: '_parameters',
+									builder: 'parameters'
+								},
+								{
+									key: 'elements',
+									builder: 'parametersElementsReceiver',
+									optional: true,
+									kinds: [449]
+								},
+								{
+									key: 'parametersElementsReceiverGroup',
+									optional: true,
+									seated: 'forwarded'
+								},
+								{
+									key: 'elements',
+									stored: '_elements',
+									builder: 'parametersElements',
+									optional: true
+								},
+								{
+									key: 'items'
+								}
+							],
+							multiple: true,
+							list: true,
+							seats: [
+								{
+									at: [346, 'items'],
+									kinds: [],
+									many: true
+								},
+								{
+									at: [429, 'content'],
+									kinds: [
+										1, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 136, 231, 232, 235, 238, 239,
+										240, 241, 243, 245, 249, 250, 251, 252, 253, 262, 338, 361, 384, 385, 390, 391, 489
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										'!': 251,
+										'()': 241,
+										_: 136,
+										bool: 74,
+										char: 76,
+										f32: 72,
+										f64: 73,
+										i128: 69,
+										i16: 63,
+										i32: 65,
+										i64: 67,
+										i8: 61,
+										isize: 70,
+										str: 75,
+										u128: 68,
+										u16: 62,
+										u32: 64,
+										u64: 66,
+										u8: 60,
+										usize: 71
+									},
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											key: 'content',
+											slots: [
+												{
+													name: 'attributes',
+													steps: [
+														{
+															key: 'attributeItem',
+															stored: '_attribute_item',
+															optional: true
+														}
+													],
+													multiple: false,
+													list: true,
+													seats: [
+														{
+															at: [429, 'attributeItem'],
+															kinds: []
+														},
+														{
+															at: [190, 'attribute'],
+															kinds: [192],
+															within: [
+																{
+																	builder: 'attributeItem',
+																	key: 'attribute'
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									]
+								}
+							],
+							requires: [['receiver']]
+						},
+						{
+							name: 'receiver',
+							steps: [
+								{
+									key: 'parameters',
+									stored: '_parameters',
+									builder: 'parameters'
+								},
+								{
+									key: 'elements',
+									builder: 'parametersElementsReceiver',
+									optional: true,
+									kinds: [449]
+								},
+								{
+									key: 'receiver'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [449, 'receiver'],
+									kinds: []
+								},
+								{
+									at: [448, 'content'],
+									kinds: [230, 447],
+									within: [
+										{
+											key: 'content',
+											flatten: true,
+											slots: [
+												{
+													name: 'attributes',
+													steps: [
+														{
+															key: 'attributeItem',
+															stored: '_attribute_item',
+															optional: true
+														}
+													],
+													multiple: false,
+													list: true,
+													seats: [
+														{
+															at: [448, 'attributeItem'],
+															kinds: []
+														},
+														{
+															at: [190, 'attribute'],
+															kinds: [192],
+															within: [
+																{
+																	builder: 'attributeItem',
+																	key: 'attribute'
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									]
+								}
+							]
+						},
+						{
+							name: 'bounds',
+							steps: [
+								{
+									key: 'whereClause',
+									builder: 'whereClause',
+									optional: true
+								},
+								{
+									key: 'wherePredicates',
+									stored: '_where_predicates',
+									builder: 'wherePredicates',
+									optional: true
+								},
+								{
+									key: 'items'
+								}
+							],
+							multiple: false,
+							list: true,
+							seats: [
+								{
+									at: [343, 'items'],
+									kinds: [211, 386, 387],
+									many: true
+								}
+							]
+						}
+					],
+					owners: [
+						[0, 1, 2, 3, 4, 7],
+						[0, 1, 2, 3, 5, 6, 7]
+					],
+					presets: [
+						{
+							steps: [
+								{
+									key: 'visibilityModifier',
+									stored: '_visibility_modifier',
+									builder: 'visibilityModifier',
+									optional: true
+								},
+								{
+									key: 'content',
+									builder: 'visibilityModifier.pub',
+									mounted: {
+										call: 'child',
+										key: 'content'
+									},
+									kinds: [383]
+								},
+								{
+									key: 'visibilityModifierPubScope',
+									stored: '_visibility_modifier_pub_scope',
+									builder: 'visibilityModifier.pub.scope',
+									optional: true,
+									mounted: {
+										call: 'child',
+										key: 'visibilityModifierPubScope'
+									}
+								},
+								{
+									key: 'content'
+								}
+							],
+							kind: 131
+						}
+					],
+					modifiers: {
+						default: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'defaultness',
+											optional: true
+										}
+									],
+									kind: 53,
+									presence: true
+								}
+							]
+						},
+						const: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'const',
+											optional: true
+										}
+									],
+									kind: 36,
+									presence: true
+								}
+							]
+						},
+						async: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'async',
+											optional: true
+										}
+									],
+									kind: 114,
+									presence: true
+								}
+							]
+						},
+						unsafe: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'unsafe',
+											optional: true
+										}
+									],
+									kind: 113,
+									presence: true
+								}
+							]
+						}
+					},
+					when: [
+						{
+							absent: [],
+							required: ['name']
+						}
+					]
+				}
+			],
+			modifiers: ['async', 'default', 'const', 'unsafe']
+		},
+		'declaration.member.method.signature.static.public.parent': {
+			root: true,
+			arms: [
+				{
+					kind: 492,
+					builder: 'signatureMethodDeclaration',
+					slots: [
+						{
+							name: 'extern',
+							steps: [
+								{
+									key: 'extern',
+									optional: true
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [492, 'extern'],
+									kinds: [233]
+								}
+							]
+						},
+						{
+							name: 'name',
+							steps: [
+								{
+									key: 'name'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [492, 'name'],
+									kinds: [1],
+									leaf: 'identifier',
+									texts: [1],
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									}
+								}
+							]
+						},
+						{
+							name: 'typeParameters',
+							steps: [
+								{
+									key: 'typeParameters',
+									stored: '_type_parameters',
+									optional: true
+								}
+							],
+							multiple: false,
+							list: true,
+							seats: [
+								{
+									at: [492, 'typeParameters'],
+									kinds: []
+								},
+								{
+									at: [344, 'items'],
+									kinds: [],
+									within: [
+										{
+											builder: 'typeParameters',
+											key: 'elements'
+										},
+										{
+											builder: 'typeParametersElements',
+											key: 'items'
+										}
+									],
+									many: true
+								},
+								{
+									at: [444, 'content'],
+									kinds: [219, 220, 221],
+									within: [
+										{
+											builder: 'typeParameters',
+											key: 'elements'
+										},
+										{
+											builder: 'typeParametersElements',
+											key: 'items'
+										},
+										{
+											key: 'content',
+											slots: [
+												{
+													name: 'attributes',
+													steps: [
+														{
+															key: 'attributeItems',
+															optional: true
+														}
+													],
+													multiple: true,
+													list: true,
+													seats: [
+														{
+															at: [444, 'attributeItems'],
+															kinds: [],
+															many: true
+														},
+														{
+															at: [190, 'attribute'],
+															kinds: [192],
+															within: [
+																{
+																	builder: 'attributeItem',
+																	key: 'attribute'
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									]
+								}
+							]
+						},
+						{
+							name: 'returnType',
+							steps: [
+								{
+									key: 'returnType',
+									optional: true
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [492, 'returnType'],
+									kinds: [
+										1, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 235, 238, 239, 240, 241, 243,
+										245, 249, 250, 251, 252, 253, 262, 338, 361, 384, 385, 390, 391, 489
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										'!': 251,
+										'()': 241,
+										bool: 74,
+										char: 76,
+										f32: 72,
+										f64: 73,
+										i128: 69,
+										i16: 63,
+										i32: 65,
+										i64: 67,
+										i8: 61,
+										isize: 70,
+										str: 75,
+										u128: 68,
+										u16: 62,
+										u32: 64,
+										u64: 66,
+										u8: 60,
+										usize: 71
+									},
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									}
+								}
+							]
+						},
+						{
+							name: 'parameters',
+							steps: [
+								{
+									key: 'parameters',
+									stored: '_parameters',
+									builder: 'parameters'
+								},
+								{
+									key: 'elements',
+									builder: 'parametersElements',
+									optional: true,
+									kinds: [346]
+								},
+								{
+									key: 'items'
+								}
+							],
+							multiple: true,
+							list: true,
+							seats: [
+								{
+									at: [346, 'items'],
+									kinds: [],
+									many: true
+								},
+								{
+									at: [429, 'content'],
+									kinds: [
+										1, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 136, 231, 232, 235, 238, 239,
+										240, 241, 243, 245, 249, 250, 251, 252, 253, 262, 338, 361, 384, 385, 390, 391, 489
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										'!': 251,
+										'()': 241,
+										_: 136,
+										bool: 74,
+										char: 76,
+										f32: 72,
+										f64: 73,
+										i128: 69,
+										i16: 63,
+										i32: 65,
+										i64: 67,
+										i8: 61,
+										isize: 70,
+										str: 75,
+										u128: 68,
+										u16: 62,
+										u32: 64,
+										u64: 66,
+										u8: 60,
+										usize: 71
+									},
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											key: 'content',
+											slots: [
+												{
+													name: 'attributes',
+													steps: [
+														{
+															key: 'attributeItem',
+															stored: '_attribute_item',
+															optional: true
+														}
+													],
+													multiple: false,
+													list: true,
+													seats: [
+														{
+															at: [429, 'attributeItem'],
+															kinds: []
+														},
+														{
+															at: [190, 'attribute'],
+															kinds: [192],
+															within: [
+																{
+																	builder: 'attributeItem',
+																	key: 'attribute'
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									]
+								}
+							]
+						},
+						{
+							name: 'parameters',
+							steps: [
+								{
+									key: 'parameters',
+									stored: '_parameters',
+									builder: 'parameters'
+								},
+								{
+									key: 'elements',
+									builder: 'parametersElementsReceiver',
+									optional: true,
+									kinds: [449]
+								},
+								{
+									key: 'parametersElementsReceiverGroup',
+									optional: true,
+									seated: 'forwarded'
+								},
+								{
+									key: 'elements',
+									stored: '_elements',
+									builder: 'parametersElements',
+									optional: true
+								},
+								{
+									key: 'items'
+								}
+							],
+							multiple: true,
+							list: true,
+							seats: [
+								{
+									at: [346, 'items'],
+									kinds: [],
+									many: true
+								},
+								{
+									at: [429, 'content'],
+									kinds: [
+										1, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 136, 231, 232, 235, 238, 239,
+										240, 241, 243, 245, 249, 250, 251, 252, 253, 262, 338, 361, 384, 385, 390, 391, 489
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										'!': 251,
+										'()': 241,
+										_: 136,
+										bool: 74,
+										char: 76,
+										f32: 72,
+										f64: 73,
+										i128: 69,
+										i16: 63,
+										i32: 65,
+										i64: 67,
+										i8: 61,
+										isize: 70,
+										str: 75,
+										u128: 68,
+										u16: 62,
+										u32: 64,
+										u64: 66,
+										u8: 60,
+										usize: 71
+									},
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											key: 'content',
+											slots: [
+												{
+													name: 'attributes',
+													steps: [
+														{
+															key: 'attributeItem',
+															stored: '_attribute_item',
+															optional: true
+														}
+													],
+													multiple: false,
+													list: true,
+													seats: [
+														{
+															at: [429, 'attributeItem'],
+															kinds: []
+														},
+														{
+															at: [190, 'attribute'],
+															kinds: [192],
+															within: [
+																{
+																	builder: 'attributeItem',
+																	key: 'attribute'
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									]
+								}
+							],
+							requires: [['receiver']]
+						},
+						{
+							name: 'receiver',
+							steps: [
+								{
+									key: 'parameters',
+									stored: '_parameters',
+									builder: 'parameters'
+								},
+								{
+									key: 'elements',
+									builder: 'parametersElementsReceiver',
+									optional: true,
+									kinds: [449]
+								},
+								{
+									key: 'receiver'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [449, 'receiver'],
+									kinds: []
+								},
+								{
+									at: [448, 'content'],
+									kinds: [230, 447],
+									within: [
+										{
+											key: 'content',
+											flatten: true,
+											slots: [
+												{
+													name: 'attributes',
+													steps: [
+														{
+															key: 'attributeItem',
+															stored: '_attribute_item',
+															optional: true
+														}
+													],
+													multiple: false,
+													list: true,
+													seats: [
+														{
+															at: [448, 'attributeItem'],
+															kinds: []
+														},
+														{
+															at: [190, 'attribute'],
+															kinds: [192],
+															within: [
+																{
+																	builder: 'attributeItem',
+																	key: 'attribute'
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									]
+								}
+							]
+						},
+						{
+							name: 'bounds',
+							steps: [
+								{
+									key: 'whereClause',
+									builder: 'whereClause',
+									optional: true
+								},
+								{
+									key: 'wherePredicates',
+									stored: '_where_predicates',
+									builder: 'wherePredicates',
+									optional: true
+								},
+								{
+									key: 'items'
+								}
+							],
+							multiple: false,
+							list: true,
+							seats: [
+								{
+									at: [343, 'items'],
+									kinds: [211, 386, 387],
+									many: true
+								}
+							]
+						}
+					],
+					owners: [
+						[0, 1, 2, 3, 4, 7],
+						[0, 1, 2, 3, 5, 6, 7]
+					],
+					presets: [
+						{
+							steps: [
+								{
+									key: 'visibilityModifier',
+									stored: '_visibility_modifier',
+									builder: 'visibilityModifier',
+									optional: true
+								},
+								{
+									key: 'content',
+									builder: 'visibilityModifier.pub',
+									mounted: {
+										call: 'child',
+										key: 'content'
+									},
+									kinds: [383]
+								},
+								{
+									key: 'visibilityModifierPubScope',
+									stored: '_visibility_modifier_pub_scope',
+									builder: 'visibilityModifier.pub.scope',
+									optional: true,
+									mounted: {
+										call: 'child',
+										key: 'visibilityModifierPubScope'
+									}
+								},
+								{
+									key: 'content'
+								}
+							],
+							kind: 130
+						}
+					],
+					modifiers: {
+						default: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'defaultness',
+											optional: true
+										}
+									],
+									kind: 53,
+									presence: true
+								}
+							]
+						},
+						const: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'const',
+											optional: true
+										}
+									],
+									kind: 36,
+									presence: true
+								}
+							]
+						},
+						async: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'async',
+											optional: true
+										}
+									],
+									kind: 114,
+									presence: true
+								}
+							]
+						},
+						unsafe: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'unsafe',
+											optional: true
+										}
+									],
+									kind: 113,
+									presence: true
+								}
+							]
+						}
+					},
+					when: [
+						{
+							absent: [],
+							required: ['name']
+						}
+					]
+				}
+			],
+			modifiers: ['async', 'default', 'const', 'unsafe']
+		},
+		'declaration.member.method.signature.static.public.restricted': {
+			root: true,
+			arms: [
+				{
+					kind: 492,
+					builder: 'signatureMethodDeclaration',
+					slots: [
+						{
+							name: 'extern',
+							steps: [
+								{
+									key: 'extern',
+									optional: true
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [492, 'extern'],
+									kinds: [233]
+								}
+							]
+						},
+						{
+							name: 'name',
+							steps: [
+								{
+									key: 'name'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [492, 'name'],
+									kinds: [1],
+									leaf: 'identifier',
+									texts: [1],
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									}
+								}
+							]
+						},
+						{
+							name: 'typeParameters',
+							steps: [
+								{
+									key: 'typeParameters',
+									stored: '_type_parameters',
+									optional: true
+								}
+							],
+							multiple: false,
+							list: true,
+							seats: [
+								{
+									at: [492, 'typeParameters'],
+									kinds: []
+								},
+								{
+									at: [344, 'items'],
+									kinds: [],
+									within: [
+										{
+											builder: 'typeParameters',
+											key: 'elements'
+										},
+										{
+											builder: 'typeParametersElements',
+											key: 'items'
+										}
+									],
+									many: true
+								},
+								{
+									at: [444, 'content'],
+									kinds: [219, 220, 221],
+									within: [
+										{
+											builder: 'typeParameters',
+											key: 'elements'
+										},
+										{
+											builder: 'typeParametersElements',
+											key: 'items'
+										},
+										{
+											key: 'content',
+											slots: [
+												{
+													name: 'attributes',
+													steps: [
+														{
+															key: 'attributeItems',
+															optional: true
+														}
+													],
+													multiple: true,
+													list: true,
+													seats: [
+														{
+															at: [444, 'attributeItems'],
+															kinds: [],
+															many: true
+														},
+														{
+															at: [190, 'attribute'],
+															kinds: [192],
+															within: [
+																{
+																	builder: 'attributeItem',
+																	key: 'attribute'
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									]
+								}
+							]
+						},
+						{
+							name: 'returnType',
+							steps: [
+								{
+									key: 'returnType',
+									optional: true
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [492, 'returnType'],
+									kinds: [
+										1, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 235, 238, 239, 240, 241, 243,
+										245, 249, 250, 251, 252, 253, 262, 338, 361, 384, 385, 390, 391, 489
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										'!': 251,
+										'()': 241,
+										bool: 74,
+										char: 76,
+										f32: 72,
+										f64: 73,
+										i128: 69,
+										i16: 63,
+										i32: 65,
+										i64: 67,
+										i8: 61,
+										isize: 70,
+										str: 75,
+										u128: 68,
+										u16: 62,
+										u32: 64,
+										u64: 66,
+										u8: 60,
+										usize: 71
+									},
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									}
+								}
+							]
+						},
+						{
+							name: 'path',
+							steps: [
+								{
+									key: 'visibilityModifier',
+									stored: '_visibility_modifier',
+									builder: 'visibilityModifier'
+								},
+								{
+									key: 'content',
+									builder: 'visibilityModifier.pub',
+									mounted: {
+										call: 'child',
+										key: 'content'
+									},
+									kinds: [383]
+								},
+								{
+									key: 'visibilityModifierPubScope',
+									stored: '_visibility_modifier_pub_scope',
+									builder: 'visibilityModifier.pub.scope',
+									mounted: {
+										call: 'child',
+										key: 'visibilityModifierPubScope'
+									}
+								},
+								{
+									key: 'content',
+									builder: 'visibilityModifier.pub.scope.inPath',
+									mounted: {
+										call: 'child',
+										key: 'content'
+									},
+									kinds: [381]
+								},
+								{
+									key: 'path'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [381, 'path'],
+									kinds: [1, 130, 131, 260, 491],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										crate: 131,
+										self: 491,
+										super: 130
+									},
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									}
+								}
+							]
+						},
+						{
+							name: 'parameters',
+							steps: [
+								{
+									key: 'parameters',
+									stored: '_parameters',
+									builder: 'parameters'
+								},
+								{
+									key: 'elements',
+									builder: 'parametersElements',
+									optional: true,
+									kinds: [346]
+								},
+								{
+									key: 'items'
+								}
+							],
+							multiple: true,
+							list: true,
+							seats: [
+								{
+									at: [346, 'items'],
+									kinds: [],
+									many: true
+								},
+								{
+									at: [429, 'content'],
+									kinds: [
+										1, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 136, 231, 232, 235, 238, 239,
+										240, 241, 243, 245, 249, 250, 251, 252, 253, 262, 338, 361, 384, 385, 390, 391, 489
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										'!': 251,
+										'()': 241,
+										_: 136,
+										bool: 74,
+										char: 76,
+										f32: 72,
+										f64: 73,
+										i128: 69,
+										i16: 63,
+										i32: 65,
+										i64: 67,
+										i8: 61,
+										isize: 70,
+										str: 75,
+										u128: 68,
+										u16: 62,
+										u32: 64,
+										u64: 66,
+										u8: 60,
+										usize: 71
+									},
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											key: 'content',
+											slots: [
+												{
+													name: 'attributes',
+													steps: [
+														{
+															key: 'attributeItem',
+															stored: '_attribute_item',
+															optional: true
+														}
+													],
+													multiple: false,
+													list: true,
+													seats: [
+														{
+															at: [429, 'attributeItem'],
+															kinds: []
+														},
+														{
+															at: [190, 'attribute'],
+															kinds: [192],
+															within: [
+																{
+																	builder: 'attributeItem',
+																	key: 'attribute'
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									]
+								}
+							]
+						},
+						{
+							name: 'parameters',
+							steps: [
+								{
+									key: 'parameters',
+									stored: '_parameters',
+									builder: 'parameters'
+								},
+								{
+									key: 'elements',
+									builder: 'parametersElementsReceiver',
+									optional: true,
+									kinds: [449]
+								},
+								{
+									key: 'parametersElementsReceiverGroup',
+									optional: true,
+									seated: 'forwarded'
+								},
+								{
+									key: 'elements',
+									stored: '_elements',
+									builder: 'parametersElements',
+									optional: true
+								},
+								{
+									key: 'items'
+								}
+							],
+							multiple: true,
+							list: true,
+							seats: [
+								{
+									at: [346, 'items'],
+									kinds: [],
+									many: true
+								},
+								{
+									at: [429, 'content'],
+									kinds: [
+										1, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 136, 231, 232, 235, 238, 239,
+										240, 241, 243, 245, 249, 250, 251, 252, 253, 262, 338, 361, 384, 385, 390, 391, 489
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										'!': 251,
+										'()': 241,
+										_: 136,
+										bool: 74,
+										char: 76,
+										f32: 72,
+										f64: 73,
+										i128: 69,
+										i16: 63,
+										i32: 65,
+										i64: 67,
+										i8: 61,
+										isize: 70,
+										str: 75,
+										u128: 68,
+										u16: 62,
+										u32: 64,
+										u64: 66,
+										u8: 60,
+										usize: 71
+									},
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											key: 'content',
+											slots: [
+												{
+													name: 'attributes',
+													steps: [
+														{
+															key: 'attributeItem',
+															stored: '_attribute_item',
+															optional: true
+														}
+													],
+													multiple: false,
+													list: true,
+													seats: [
+														{
+															at: [429, 'attributeItem'],
+															kinds: []
+														},
+														{
+															at: [190, 'attribute'],
+															kinds: [192],
+															within: [
+																{
+																	builder: 'attributeItem',
+																	key: 'attribute'
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									]
+								}
+							],
+							requires: [['receiver']]
+						},
+						{
+							name: 'receiver',
+							steps: [
+								{
+									key: 'parameters',
+									stored: '_parameters',
+									builder: 'parameters'
+								},
+								{
+									key: 'elements',
+									builder: 'parametersElementsReceiver',
+									optional: true,
+									kinds: [449]
+								},
+								{
+									key: 'receiver'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [449, 'receiver'],
+									kinds: []
+								},
+								{
+									at: [448, 'content'],
+									kinds: [230, 447],
+									within: [
+										{
+											key: 'content',
+											flatten: true,
+											slots: [
+												{
+													name: 'attributes',
+													steps: [
+														{
+															key: 'attributeItem',
+															stored: '_attribute_item',
+															optional: true
+														}
+													],
+													multiple: false,
+													list: true,
+													seats: [
+														{
+															at: [448, 'attributeItem'],
+															kinds: []
+														},
+														{
+															at: [190, 'attribute'],
+															kinds: [192],
+															within: [
+																{
+																	builder: 'attributeItem',
+																	key: 'attribute'
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									]
+								}
+							]
+						},
+						{
+							name: 'bounds',
+							steps: [
+								{
+									key: 'whereClause',
+									builder: 'whereClause',
+									optional: true
+								},
+								{
+									key: 'wherePredicates',
+									stored: '_where_predicates',
+									builder: 'wherePredicates',
+									optional: true
+								},
+								{
+									key: 'items'
+								}
+							],
+							multiple: false,
+							list: true,
+							seats: [
+								{
+									at: [343, 'items'],
+									kinds: [211, 386, 387],
+									many: true
+								}
+							]
+						}
+					],
+					owners: [
+						[0, 1, 2, 3, 4, 5, 8],
+						[0, 1, 2, 3, 4, 6, 7, 8]
+					],
+					presets: [
+						{
+							steps: [
+								{
+									key: 'visibilityModifier',
+									stored: '_visibility_modifier',
+									builder: 'visibilityModifier',
+									optional: true
+								},
+								{
+									key: 'content',
+									builder: 'visibilityModifier.pub',
+									mounted: {
+										call: 'child',
+										key: 'content'
+									},
+									kinds: [383]
+								},
+								{
+									key: 'visibilityModifierPubScope',
+									stored: '_visibility_modifier_pub_scope',
+									builder: 'visibilityModifier.pub.scope',
+									optional: true,
+									mounted: {
+										call: 'child',
+										key: 'visibilityModifierPubScope'
+									}
+								},
+								{
+									key: 'content',
+									builder: 'visibilityModifier.pub.scope.inPath',
+									mounted: {
+										call: 'child',
+										key: 'content'
+									}
+								}
+							]
+						}
+					],
+					modifiers: {
+						default: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'defaultness',
+											optional: true
+										}
+									],
+									kind: 53,
+									presence: true
+								}
+							]
+						},
+						const: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'const',
+											optional: true
+										}
+									],
+									kind: 36,
+									presence: true
+								}
+							]
+						},
+						async: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'async',
+											optional: true
+										}
+									],
+									kind: 114,
+									presence: true
+								}
+							]
+						},
+						unsafe: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'unsafe',
+											optional: true
+										}
+									],
+									kind: 113,
+									presence: true
+								}
+							]
+						}
+					},
+					when: [
+						{
+							absent: [],
+							required: ['name', 'path']
+						}
+					]
+				}
+			],
+			modifiers: ['async', 'default', 'const', 'unsafe']
+		},
+		'declaration.member.method.static': {
+			root: true,
+			arms: [
+				{
+					kind: 490,
+					builder: 'methodDeclaration',
+					slots: [
+						{
+							name: 'extern',
+							steps: [
+								{
+									key: 'extern',
+									optional: true
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [490, 'extern'],
+									kinds: [233]
+								}
+							]
+						},
+						{
+							name: 'name',
+							steps: [
+								{
+									key: 'name'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [490, 'name'],
+									kinds: [1],
+									leaf: 'identifier',
+									texts: [1],
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									}
+								}
+							]
+						},
+						{
+							name: 'typeParameters',
+							steps: [
+								{
+									key: 'typeParameters',
+									stored: '_type_parameters',
+									optional: true
+								}
+							],
+							multiple: false,
+							seats: [
+								{
+									at: [490, 'typeParameters'],
+									kinds: []
+								},
+								{
+									at: [344, 'items'],
+									kinds: [],
+									within: [
+										{
+											builder: 'typeParameters',
+											key: 'elements'
+										},
+										{
+											builder: 'typeParametersElements',
+											key: 'items'
+										}
+									],
+									many: true
+								},
+								{
+									at: [444, 'content'],
+									kinds: [219, 220, 221],
+									within: [
+										{
+											builder: 'typeParameters',
+											key: 'elements'
+										},
+										{
+											builder: 'typeParametersElements',
+											key: 'items'
+										},
+										{
+											key: 'content',
+											slots: [
+												{
+													name: 'attributes',
+													steps: [
+														{
+															key: 'attributeItems',
+															optional: true
+														}
+													],
+													multiple: true,
+													list: true,
+													seats: [
+														{
+															at: [444, 'attributeItems'],
+															kinds: [],
+															many: true
+														},
+														{
+															at: [190, 'attribute'],
+															kinds: [192],
+															within: [
+																{
+																	builder: 'attributeItem',
+																	key: 'attribute'
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									]
+								}
+							]
+						},
+						{
+							name: 'returnType',
+							steps: [
+								{
+									key: 'returnType',
+									optional: true
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [490, 'returnType'],
+									kinds: [
+										1, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 235, 238, 239, 240, 241, 243,
+										245, 249, 250, 251, 252, 253, 262, 338, 361, 384, 385, 390, 391, 489
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										'!': 251,
+										'()': 241,
+										bool: 74,
+										char: 76,
+										f32: 72,
+										f64: 73,
+										i128: 69,
+										i16: 63,
+										i32: 65,
+										i64: 67,
+										i8: 61,
+										isize: 70,
+										str: 75,
+										u128: 68,
+										u16: 62,
+										u32: 64,
+										u64: 66,
+										u8: 60,
+										usize: 71
+									},
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									}
+								}
+							]
+						},
+						{
+							name: 'receiver',
+							steps: [
+								{
+									key: 'parameters',
+									stored: '_parameters',
+									builder: 'parameters'
+								},
+								{
+									key: 'elements',
+									builder: 'parametersElementsReceiver',
+									optional: true,
+									kinds: [449]
+								},
+								{
+									key: 'receiver'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [449, 'receiver'],
+									kinds: []
+								},
+								{
+									at: [448, 'content'],
+									kinds: [230, 447],
+									within: [
+										{
+											key: 'content',
+											flatten: true,
+											slots: [
+												{
+													name: 'attributes',
+													steps: [
+														{
+															key: 'attributeItem',
+															stored: '_attribute_item',
+															optional: true
+														}
+													],
+													multiple: false,
+													list: true,
+													seats: [
+														{
+															at: [448, 'attributeItem'],
+															kinds: []
+														},
+														{
+															at: [190, 'attribute'],
+															kinds: [192],
+															within: [
+																{
+																	builder: 'attributeItem',
+																	key: 'attribute'
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									]
+								}
+							]
+						},
+						{
+							name: 'parameters',
+							steps: [
+								{
+									key: 'parameters',
+									stored: '_parameters',
+									builder: 'parameters'
+								},
+								{
+									key: 'elements',
+									builder: 'parametersElements',
+									optional: true,
+									kinds: [346]
+								},
+								{
+									key: 'items'
+								}
+							],
+							multiple: true,
+							list: true,
+							seats: [
+								{
+									at: [346, 'items'],
+									kinds: [],
+									many: true
+								},
+								{
+									at: [429, 'content'],
+									kinds: [
+										1, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 136, 231, 232, 235, 238, 239,
+										240, 241, 243, 245, 249, 250, 251, 252, 253, 262, 338, 361, 384, 385, 390, 391, 489
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										'!': 251,
+										'()': 241,
+										_: 136,
+										bool: 74,
+										char: 76,
+										f32: 72,
+										f64: 73,
+										i128: 69,
+										i16: 63,
+										i32: 65,
+										i64: 67,
+										i8: 61,
+										isize: 70,
+										str: 75,
+										u128: 68,
+										u16: 62,
+										u32: 64,
+										u64: 66,
+										u8: 60,
+										usize: 71
+									},
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											key: 'content',
+											slots: [
+												{
+													name: 'attributes',
+													steps: [
+														{
+															key: 'attributeItem',
+															stored: '_attribute_item',
+															optional: true
+														}
+													],
+													multiple: false,
+													list: true,
+													seats: [
+														{
+															at: [429, 'attributeItem'],
+															kinds: []
+														},
+														{
+															at: [190, 'attribute'],
+															kinds: [192],
+															within: [
+																{
+																	builder: 'attributeItem',
+																	key: 'attribute'
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									]
+								}
+							]
+						},
+						{
+							name: 'parameters',
+							steps: [
+								{
+									key: 'parameters',
+									stored: '_parameters',
+									builder: 'parameters'
+								},
+								{
+									key: 'elements',
+									builder: 'parametersElementsReceiver',
+									optional: true,
+									kinds: [449]
+								},
+								{
+									key: 'parametersElementsReceiverGroup',
+									optional: true,
+									seated: 'forwarded'
+								},
+								{
+									key: 'elements',
+									stored: '_elements',
+									builder: 'parametersElements',
+									optional: true
+								},
+								{
+									key: 'items'
+								}
+							],
+							multiple: true,
+							list: true,
+							seats: [
+								{
+									at: [346, 'items'],
+									kinds: [],
+									many: true
+								},
+								{
+									at: [429, 'content'],
+									kinds: [
+										1, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 136, 231, 232, 235, 238, 239,
+										240, 241, 243, 245, 249, 250, 251, 252, 253, 262, 338, 361, 384, 385, 390, 391, 489
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										'!': 251,
+										'()': 241,
+										_: 136,
+										bool: 74,
+										char: 76,
+										f32: 72,
+										f64: 73,
+										i128: 69,
+										i16: 63,
+										i32: 65,
+										i64: 67,
+										i8: 61,
+										isize: 70,
+										str: 75,
+										u128: 68,
+										u16: 62,
+										u32: 64,
+										u64: 66,
+										u8: 60,
+										usize: 71
+									},
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											key: 'content',
+											slots: [
+												{
+													name: 'attributes',
+													steps: [
+														{
+															key: 'attributeItem',
+															stored: '_attribute_item',
+															optional: true
+														}
+													],
+													multiple: false,
+													list: true,
+													seats: [
+														{
+															at: [429, 'attributeItem'],
+															kinds: []
+														},
+														{
+															at: [190, 'attribute'],
+															kinds: [192],
+															within: [
+																{
+																	builder: 'attributeItem',
+																	key: 'attribute'
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									]
+								}
+							],
+							requires: [['receiver']]
+						},
+						{
+							name: 'statements',
+							steps: [
+								{
+									key: 'body',
+									builder: 'block'
+								},
+								{
+									key: 'statements',
+									optional: true
+								}
+							],
+							multiple: false,
+							list: true,
+							seats: [
+								{
+									at: [310, 'statements'],
+									kinds: [
+										177, 178, 180, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256,
+										388, 389, 397, 398, 418, 419, 420, 424, 425, 426
+									],
+									tokens: {
+										';': 178
+									},
+									many: true
+								},
+								{
+									at: [179, 'content'],
+									kinds: [284, 289, 294, 295, 296, 297, 306, 307, 308, 309, 310],
+									within: [
+										{
+											builder: 'expressionStatement',
+											key: 'content'
+										}
+									]
+								},
+								{
+									at: [396, 'expression'],
+									kinds: [
+										1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263,
+										264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296,
+										297, 298, 301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373,
+										374, 375, 376, 377, 378, 392, 393, 394, 395, 442, 443
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										'()': 278,
+										self: 129
+									},
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'expressionStatement.withSemi',
+											key: 'expression',
+											through: ['content'],
+											sets: {
+												kind: 396,
+												modifiers: ['terminated'],
+												elements: [256]
+											}
+										}
+									]
+								},
+								{
+									at: [190, 'attribute'],
+									kinds: [192],
+									within: [
+										{
+											builder: 'attributeItem',
+											key: 'attribute'
+										}
+									]
+								},
+								{
+									at: [191, 'attribute'],
+									kinds: [192],
+									within: [
+										{
+											builder: 'innerAttributeItem',
+											key: 'attribute',
+											sets: {
+												kind: 191,
+												modifiers: ['inner']
+											}
+										}
+									]
+								}
+							],
+							takers: {
+								integer: 'literal.number.integer',
+								float: 'literal.number.float',
+								true: 'literal.boolean.true',
+								false: 'literal.boolean.false'
+							}
+						},
+						{
+							name: 'trailingExpression',
+							steps: [
+								{
+									key: 'body',
+									builder: 'block'
+								},
+								{
+									key: 'trailingExpression',
+									optional: true
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [310, 'trailingExpression'],
+									kinds: [
+										1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263,
+										264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296,
+										297, 298, 301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373,
+										374, 375, 376, 377, 378, 392, 393, 394, 395, 442, 443
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										'()': 278,
+										self: 129
+									},
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									}
+								}
+							],
+							takers: {
+								integer: 'literal.number.integer',
+								float: 'literal.number.float',
+								true: 'literal.boolean.true',
+								false: 'literal.boolean.false'
+							}
+						},
+						{
+							name: 'bounds',
+							steps: [
+								{
+									key: 'whereClause',
+									builder: 'whereClause',
+									optional: true
+								},
+								{
+									key: 'wherePredicates',
+									stored: '_where_predicates',
+									builder: 'wherePredicates',
+									optional: true
+								},
+								{
+									key: 'items'
+								}
+							],
+							multiple: false,
+							list: true,
+							seats: [
+								{
+									at: [343, 'items'],
+									kinds: [211, 386, 387],
+									many: true
+								}
+							]
+						}
+					],
+					owners: [
+						[0, 1, 2, 3, 4, 6, 7, 8, 9],
+						[0, 1, 2, 3, 5, 7, 8, 9]
+					],
+					presets: [],
+					modifiers: {
+						default: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'defaultness',
+											optional: true
+										}
+									],
+									kind: 53,
+									presence: true
+								}
+							]
+						},
+						const: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'const',
+											optional: true
+										}
+									],
+									kind: 36,
+									presence: true
+								}
+							]
+						},
+						async: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'async',
+											optional: true
+										}
+									],
+									kind: 114,
+									presence: true
+								}
+							]
+						},
+						unsafe: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'unsafe',
+											optional: true
+										}
+									],
+									kind: 113,
+									presence: true
+								}
+							]
+						}
+					},
+					when: [
+						{
+							absent: [],
+							required: ['name']
+						}
+					]
+				}
+			],
+			modifiers: ['default', 'async', 'const', 'unsafe']
+		},
+		'declaration.member.method.static.private': {
+			root: true,
+			arms: [
+				{
+					kind: 490,
+					builder: 'methodDeclaration',
+					slots: [
+						{
+							name: 'extern',
+							steps: [
+								{
+									key: 'extern',
+									optional: true
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [490, 'extern'],
+									kinds: [233]
+								}
+							]
+						},
+						{
+							name: 'name',
+							steps: [
+								{
+									key: 'name'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [490, 'name'],
+									kinds: [1],
+									leaf: 'identifier',
+									texts: [1],
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									}
+								}
+							]
+						},
+						{
+							name: 'typeParameters',
+							steps: [
+								{
+									key: 'typeParameters',
+									stored: '_type_parameters',
+									optional: true
+								}
+							],
+							multiple: false,
+							seats: [
+								{
+									at: [490, 'typeParameters'],
+									kinds: []
+								},
+								{
+									at: [344, 'items'],
+									kinds: [],
+									within: [
+										{
+											builder: 'typeParameters',
+											key: 'elements'
+										},
+										{
+											builder: 'typeParametersElements',
+											key: 'items'
+										}
+									],
+									many: true
+								},
+								{
+									at: [444, 'content'],
+									kinds: [219, 220, 221],
+									within: [
+										{
+											builder: 'typeParameters',
+											key: 'elements'
+										},
+										{
+											builder: 'typeParametersElements',
+											key: 'items'
+										},
+										{
+											key: 'content',
+											slots: [
+												{
+													name: 'attributes',
+													steps: [
+														{
+															key: 'attributeItems',
+															optional: true
+														}
+													],
+													multiple: true,
+													list: true,
+													seats: [
+														{
+															at: [444, 'attributeItems'],
+															kinds: [],
+															many: true
+														},
+														{
+															at: [190, 'attribute'],
+															kinds: [192],
+															within: [
+																{
+																	builder: 'attributeItem',
+																	key: 'attribute'
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									]
+								}
+							]
+						},
+						{
+							name: 'returnType',
+							steps: [
+								{
+									key: 'returnType',
+									optional: true
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [490, 'returnType'],
+									kinds: [
+										1, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 235, 238, 239, 240, 241, 243,
+										245, 249, 250, 251, 252, 253, 262, 338, 361, 384, 385, 390, 391, 489
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										'!': 251,
+										'()': 241,
+										bool: 74,
+										char: 76,
+										f32: 72,
+										f64: 73,
+										i128: 69,
+										i16: 63,
+										i32: 65,
+										i64: 67,
+										i8: 61,
+										isize: 70,
+										str: 75,
+										u128: 68,
+										u16: 62,
+										u32: 64,
+										u64: 66,
+										u8: 60,
+										usize: 71
+									},
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									}
+								}
+							]
+						},
+						{
+							name: 'receiver',
+							steps: [
+								{
+									key: 'parameters',
+									stored: '_parameters',
+									builder: 'parameters'
+								},
+								{
+									key: 'elements',
+									builder: 'parametersElementsReceiver',
+									optional: true,
+									kinds: [449]
+								},
+								{
+									key: 'receiver'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [449, 'receiver'],
+									kinds: []
+								},
+								{
+									at: [448, 'content'],
+									kinds: [230, 447],
+									within: [
+										{
+											key: 'content',
+											flatten: true,
+											slots: [
+												{
+													name: 'attributes',
+													steps: [
+														{
+															key: 'attributeItem',
+															stored: '_attribute_item',
+															optional: true
+														}
+													],
+													multiple: false,
+													list: true,
+													seats: [
+														{
+															at: [448, 'attributeItem'],
+															kinds: []
+														},
+														{
+															at: [190, 'attribute'],
+															kinds: [192],
+															within: [
+																{
+																	builder: 'attributeItem',
+																	key: 'attribute'
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									]
+								}
+							]
+						},
+						{
+							name: 'parameters',
+							steps: [
+								{
+									key: 'parameters',
+									stored: '_parameters',
+									builder: 'parameters'
+								},
+								{
+									key: 'elements',
+									builder: 'parametersElements',
+									optional: true,
+									kinds: [346]
+								},
+								{
+									key: 'items'
+								}
+							],
+							multiple: true,
+							list: true,
+							seats: [
+								{
+									at: [346, 'items'],
+									kinds: [],
+									many: true
+								},
+								{
+									at: [429, 'content'],
+									kinds: [
+										1, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 136, 231, 232, 235, 238, 239,
+										240, 241, 243, 245, 249, 250, 251, 252, 253, 262, 338, 361, 384, 385, 390, 391, 489
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										'!': 251,
+										'()': 241,
+										_: 136,
+										bool: 74,
+										char: 76,
+										f32: 72,
+										f64: 73,
+										i128: 69,
+										i16: 63,
+										i32: 65,
+										i64: 67,
+										i8: 61,
+										isize: 70,
+										str: 75,
+										u128: 68,
+										u16: 62,
+										u32: 64,
+										u64: 66,
+										u8: 60,
+										usize: 71
+									},
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											key: 'content',
+											slots: [
+												{
+													name: 'attributes',
+													steps: [
+														{
+															key: 'attributeItem',
+															stored: '_attribute_item',
+															optional: true
+														}
+													],
+													multiple: false,
+													list: true,
+													seats: [
+														{
+															at: [429, 'attributeItem'],
+															kinds: []
+														},
+														{
+															at: [190, 'attribute'],
+															kinds: [192],
+															within: [
+																{
+																	builder: 'attributeItem',
+																	key: 'attribute'
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									]
+								}
+							]
+						},
+						{
+							name: 'parameters',
+							steps: [
+								{
+									key: 'parameters',
+									stored: '_parameters',
+									builder: 'parameters'
+								},
+								{
+									key: 'elements',
+									builder: 'parametersElementsReceiver',
+									optional: true,
+									kinds: [449]
+								},
+								{
+									key: 'parametersElementsReceiverGroup',
+									optional: true,
+									seated: 'forwarded'
+								},
+								{
+									key: 'elements',
+									stored: '_elements',
+									builder: 'parametersElements',
+									optional: true
+								},
+								{
+									key: 'items'
+								}
+							],
+							multiple: true,
+							list: true,
+							seats: [
+								{
+									at: [346, 'items'],
+									kinds: [],
+									many: true
+								},
+								{
+									at: [429, 'content'],
+									kinds: [
+										1, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 136, 231, 232, 235, 238, 239,
+										240, 241, 243, 245, 249, 250, 251, 252, 253, 262, 338, 361, 384, 385, 390, 391, 489
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										'!': 251,
+										'()': 241,
+										_: 136,
+										bool: 74,
+										char: 76,
+										f32: 72,
+										f64: 73,
+										i128: 69,
+										i16: 63,
+										i32: 65,
+										i64: 67,
+										i8: 61,
+										isize: 70,
+										str: 75,
+										u128: 68,
+										u16: 62,
+										u32: 64,
+										u64: 66,
+										u8: 60,
+										usize: 71
+									},
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											key: 'content',
+											slots: [
+												{
+													name: 'attributes',
+													steps: [
+														{
+															key: 'attributeItem',
+															stored: '_attribute_item',
+															optional: true
+														}
+													],
+													multiple: false,
+													list: true,
+													seats: [
+														{
+															at: [429, 'attributeItem'],
+															kinds: []
+														},
+														{
+															at: [190, 'attribute'],
+															kinds: [192],
+															within: [
+																{
+																	builder: 'attributeItem',
+																	key: 'attribute'
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									]
+								}
+							],
+							requires: [['receiver']]
+						},
+						{
+							name: 'statements',
+							steps: [
+								{
+									key: 'body',
+									builder: 'block'
+								},
+								{
+									key: 'statements',
+									optional: true
+								}
+							],
+							multiple: false,
+							list: true,
+							seats: [
+								{
+									at: [310, 'statements'],
+									kinds: [
+										177, 178, 180, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256,
+										388, 389, 397, 398, 418, 419, 420, 424, 425, 426
+									],
+									tokens: {
+										';': 178
+									},
+									many: true
+								},
+								{
+									at: [179, 'content'],
+									kinds: [284, 289, 294, 295, 296, 297, 306, 307, 308, 309, 310],
+									within: [
+										{
+											builder: 'expressionStatement',
+											key: 'content'
+										}
+									]
+								},
+								{
+									at: [396, 'expression'],
+									kinds: [
+										1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263,
+										264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296,
+										297, 298, 301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373,
+										374, 375, 376, 377, 378, 392, 393, 394, 395, 442, 443
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										'()': 278,
+										self: 129
+									},
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'expressionStatement.withSemi',
+											key: 'expression',
+											through: ['content'],
+											sets: {
+												kind: 396,
+												modifiers: ['terminated'],
+												elements: [256]
+											}
+										}
+									]
+								},
+								{
+									at: [190, 'attribute'],
+									kinds: [192],
+									within: [
+										{
+											builder: 'attributeItem',
+											key: 'attribute'
+										}
+									]
+								},
+								{
+									at: [191, 'attribute'],
+									kinds: [192],
+									within: [
+										{
+											builder: 'innerAttributeItem',
+											key: 'attribute',
+											sets: {
+												kind: 191,
+												modifiers: ['inner']
+											}
+										}
+									]
+								}
+							],
+							takers: {
+								integer: 'literal.number.integer',
+								float: 'literal.number.float',
+								true: 'literal.boolean.true',
+								false: 'literal.boolean.false'
+							}
+						},
+						{
+							name: 'trailingExpression',
+							steps: [
+								{
+									key: 'body',
+									builder: 'block'
+								},
+								{
+									key: 'trailingExpression',
+									optional: true
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [310, 'trailingExpression'],
+									kinds: [
+										1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263,
+										264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296,
+										297, 298, 301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373,
+										374, 375, 376, 377, 378, 392, 393, 394, 395, 442, 443
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										'()': 278,
+										self: 129
+									},
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									}
+								}
+							],
+							takers: {
+								integer: 'literal.number.integer',
+								float: 'literal.number.float',
+								true: 'literal.boolean.true',
+								false: 'literal.boolean.false'
+							}
+						},
+						{
+							name: 'bounds',
+							steps: [
+								{
+									key: 'whereClause',
+									builder: 'whereClause',
+									optional: true
+								},
+								{
+									key: 'wherePredicates',
+									stored: '_where_predicates',
+									builder: 'wherePredicates',
+									optional: true
+								},
+								{
+									key: 'items'
+								}
+							],
+							multiple: false,
+							list: true,
+							seats: [
+								{
+									at: [343, 'items'],
+									kinds: [211, 386, 387],
+									many: true
+								}
+							]
+						}
+					],
+					owners: [
+						[0, 1, 2, 3, 4, 6, 7, 8, 9],
+						[0, 1, 2, 3, 5, 7, 8, 9]
+					],
+					presets: [
+						{
+							steps: [
+								{
+									key: 'visibilityModifier',
+									stored: '_visibility_modifier',
+									builder: 'visibilityModifier',
+									optional: true
+								},
+								{
+									key: 'content',
+									builder: 'visibilityModifier.pub',
+									mounted: {
+										call: 'child',
+										key: 'content'
+									},
+									kinds: [383]
+								},
+								{
+									key: 'visibilityModifierPubScope',
+									stored: '_visibility_modifier_pub_scope',
+									builder: 'visibilityModifier.pub.scope',
+									optional: true,
+									mounted: {
+										call: 'child',
+										key: 'visibilityModifierPubScope'
+									}
+								},
+								{
+									key: 'content'
+								}
+							],
+							kind: 491
+						}
+					],
+					modifiers: {
+						default: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'defaultness',
+											optional: true
+										}
+									],
+									kind: 53,
+									presence: true
+								}
+							]
+						},
+						const: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'const',
+											optional: true
+										}
+									],
+									kind: 36,
+									presence: true
+								}
+							]
+						},
+						async: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'async',
+											optional: true
+										}
+									],
+									kind: 114,
+									presence: true
+								}
+							]
+						},
+						unsafe: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'unsafe',
+											optional: true
+										}
+									],
+									kind: 113,
+									presence: true
+								}
+							]
+						}
+					},
+					when: [
+						{
+							absent: [],
+							required: ['name']
+						}
+					]
+				}
+			],
+			modifiers: ['default', 'async', 'const', 'unsafe']
+		},
+		'declaration.member.method.static.public': {
+			root: true,
+			arms: [
+				{
+					kind: 490,
+					builder: 'methodDeclaration',
+					slots: [
+						{
+							name: 'extern',
+							steps: [
+								{
+									key: 'extern',
+									optional: true
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [490, 'extern'],
+									kinds: [233]
+								}
+							]
+						},
+						{
+							name: 'name',
+							steps: [
+								{
+									key: 'name'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [490, 'name'],
+									kinds: [1],
+									leaf: 'identifier',
+									texts: [1],
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									}
+								}
+							]
+						},
+						{
+							name: 'typeParameters',
+							steps: [
+								{
+									key: 'typeParameters',
+									stored: '_type_parameters',
+									optional: true
+								}
+							],
+							multiple: false,
+							seats: [
+								{
+									at: [490, 'typeParameters'],
+									kinds: []
+								},
+								{
+									at: [344, 'items'],
+									kinds: [],
+									within: [
+										{
+											builder: 'typeParameters',
+											key: 'elements'
+										},
+										{
+											builder: 'typeParametersElements',
+											key: 'items'
+										}
+									],
+									many: true
+								},
+								{
+									at: [444, 'content'],
+									kinds: [219, 220, 221],
+									within: [
+										{
+											builder: 'typeParameters',
+											key: 'elements'
+										},
+										{
+											builder: 'typeParametersElements',
+											key: 'items'
+										},
+										{
+											key: 'content',
+											slots: [
+												{
+													name: 'attributes',
+													steps: [
+														{
+															key: 'attributeItems',
+															optional: true
+														}
+													],
+													multiple: true,
+													list: true,
+													seats: [
+														{
+															at: [444, 'attributeItems'],
+															kinds: [],
+															many: true
+														},
+														{
+															at: [190, 'attribute'],
+															kinds: [192],
+															within: [
+																{
+																	builder: 'attributeItem',
+																	key: 'attribute'
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									]
+								}
+							]
+						},
+						{
+							name: 'returnType',
+							steps: [
+								{
+									key: 'returnType',
+									optional: true
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [490, 'returnType'],
+									kinds: [
+										1, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 235, 238, 239, 240, 241, 243,
+										245, 249, 250, 251, 252, 253, 262, 338, 361, 384, 385, 390, 391, 489
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										'!': 251,
+										'()': 241,
+										bool: 74,
+										char: 76,
+										f32: 72,
+										f64: 73,
+										i128: 69,
+										i16: 63,
+										i32: 65,
+										i64: 67,
+										i8: 61,
+										isize: 70,
+										str: 75,
+										u128: 68,
+										u16: 62,
+										u32: 64,
+										u64: 66,
+										u8: 60,
+										usize: 71
+									},
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									}
+								}
+							]
+						},
+						{
+							name: 'receiver',
+							steps: [
+								{
+									key: 'parameters',
+									stored: '_parameters',
+									builder: 'parameters'
+								},
+								{
+									key: 'elements',
+									builder: 'parametersElementsReceiver',
+									optional: true,
+									kinds: [449]
+								},
+								{
+									key: 'receiver'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [449, 'receiver'],
+									kinds: []
+								},
+								{
+									at: [448, 'content'],
+									kinds: [230, 447],
+									within: [
+										{
+											key: 'content',
+											flatten: true,
+											slots: [
+												{
+													name: 'attributes',
+													steps: [
+														{
+															key: 'attributeItem',
+															stored: '_attribute_item',
+															optional: true
+														}
+													],
+													multiple: false,
+													list: true,
+													seats: [
+														{
+															at: [448, 'attributeItem'],
+															kinds: []
+														},
+														{
+															at: [190, 'attribute'],
+															kinds: [192],
+															within: [
+																{
+																	builder: 'attributeItem',
+																	key: 'attribute'
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									]
+								}
+							]
+						},
+						{
+							name: 'parameters',
+							steps: [
+								{
+									key: 'parameters',
+									stored: '_parameters',
+									builder: 'parameters'
+								},
+								{
+									key: 'elements',
+									builder: 'parametersElements',
+									optional: true,
+									kinds: [346]
+								},
+								{
+									key: 'items'
+								}
+							],
+							multiple: true,
+							list: true,
+							seats: [
+								{
+									at: [346, 'items'],
+									kinds: [],
+									many: true
+								},
+								{
+									at: [429, 'content'],
+									kinds: [
+										1, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 136, 231, 232, 235, 238, 239,
+										240, 241, 243, 245, 249, 250, 251, 252, 253, 262, 338, 361, 384, 385, 390, 391, 489
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										'!': 251,
+										'()': 241,
+										_: 136,
+										bool: 74,
+										char: 76,
+										f32: 72,
+										f64: 73,
+										i128: 69,
+										i16: 63,
+										i32: 65,
+										i64: 67,
+										i8: 61,
+										isize: 70,
+										str: 75,
+										u128: 68,
+										u16: 62,
+										u32: 64,
+										u64: 66,
+										u8: 60,
+										usize: 71
+									},
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											key: 'content',
+											slots: [
+												{
+													name: 'attributes',
+													steps: [
+														{
+															key: 'attributeItem',
+															stored: '_attribute_item',
+															optional: true
+														}
+													],
+													multiple: false,
+													list: true,
+													seats: [
+														{
+															at: [429, 'attributeItem'],
+															kinds: []
+														},
+														{
+															at: [190, 'attribute'],
+															kinds: [192],
+															within: [
+																{
+																	builder: 'attributeItem',
+																	key: 'attribute'
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									]
+								}
+							]
+						},
+						{
+							name: 'parameters',
+							steps: [
+								{
+									key: 'parameters',
+									stored: '_parameters',
+									builder: 'parameters'
+								},
+								{
+									key: 'elements',
+									builder: 'parametersElementsReceiver',
+									optional: true,
+									kinds: [449]
+								},
+								{
+									key: 'parametersElementsReceiverGroup',
+									optional: true,
+									seated: 'forwarded'
+								},
+								{
+									key: 'elements',
+									stored: '_elements',
+									builder: 'parametersElements',
+									optional: true
+								},
+								{
+									key: 'items'
+								}
+							],
+							multiple: true,
+							list: true,
+							seats: [
+								{
+									at: [346, 'items'],
+									kinds: [],
+									many: true
+								},
+								{
+									at: [429, 'content'],
+									kinds: [
+										1, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 136, 231, 232, 235, 238, 239,
+										240, 241, 243, 245, 249, 250, 251, 252, 253, 262, 338, 361, 384, 385, 390, 391, 489
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										'!': 251,
+										'()': 241,
+										_: 136,
+										bool: 74,
+										char: 76,
+										f32: 72,
+										f64: 73,
+										i128: 69,
+										i16: 63,
+										i32: 65,
+										i64: 67,
+										i8: 61,
+										isize: 70,
+										str: 75,
+										u128: 68,
+										u16: 62,
+										u32: 64,
+										u64: 66,
+										u8: 60,
+										usize: 71
+									},
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											key: 'content',
+											slots: [
+												{
+													name: 'attributes',
+													steps: [
+														{
+															key: 'attributeItem',
+															stored: '_attribute_item',
+															optional: true
+														}
+													],
+													multiple: false,
+													list: true,
+													seats: [
+														{
+															at: [429, 'attributeItem'],
+															kinds: []
+														},
+														{
+															at: [190, 'attribute'],
+															kinds: [192],
+															within: [
+																{
+																	builder: 'attributeItem',
+																	key: 'attribute'
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									]
+								}
+							],
+							requires: [['receiver']]
+						},
+						{
+							name: 'statements',
+							steps: [
+								{
+									key: 'body',
+									builder: 'block'
+								},
+								{
+									key: 'statements',
+									optional: true
+								}
+							],
+							multiple: false,
+							list: true,
+							seats: [
+								{
+									at: [310, 'statements'],
+									kinds: [
+										177, 178, 180, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256,
+										388, 389, 397, 398, 418, 419, 420, 424, 425, 426
+									],
+									tokens: {
+										';': 178
+									},
+									many: true
+								},
+								{
+									at: [179, 'content'],
+									kinds: [284, 289, 294, 295, 296, 297, 306, 307, 308, 309, 310],
+									within: [
+										{
+											builder: 'expressionStatement',
+											key: 'content'
+										}
+									]
+								},
+								{
+									at: [396, 'expression'],
+									kinds: [
+										1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263,
+										264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296,
+										297, 298, 301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373,
+										374, 375, 376, 377, 378, 392, 393, 394, 395, 442, 443
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										'()': 278,
+										self: 129
+									},
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'expressionStatement.withSemi',
+											key: 'expression',
+											through: ['content'],
+											sets: {
+												kind: 396,
+												modifiers: ['terminated'],
+												elements: [256]
+											}
+										}
+									]
+								},
+								{
+									at: [190, 'attribute'],
+									kinds: [192],
+									within: [
+										{
+											builder: 'attributeItem',
+											key: 'attribute'
+										}
+									]
+								},
+								{
+									at: [191, 'attribute'],
+									kinds: [192],
+									within: [
+										{
+											builder: 'innerAttributeItem',
+											key: 'attribute',
+											sets: {
+												kind: 191,
+												modifiers: ['inner']
+											}
+										}
+									]
+								}
+							],
+							takers: {
+								integer: 'literal.number.integer',
+								float: 'literal.number.float',
+								true: 'literal.boolean.true',
+								false: 'literal.boolean.false'
+							}
+						},
+						{
+							name: 'trailingExpression',
+							steps: [
+								{
+									key: 'body',
+									builder: 'block'
+								},
+								{
+									key: 'trailingExpression',
+									optional: true
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [310, 'trailingExpression'],
+									kinds: [
+										1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263,
+										264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296,
+										297, 298, 301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373,
+										374, 375, 376, 377, 378, 392, 393, 394, 395, 442, 443
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										'()': 278,
+										self: 129
+									},
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									}
+								}
+							],
+							takers: {
+								integer: 'literal.number.integer',
+								float: 'literal.number.float',
+								true: 'literal.boolean.true',
+								false: 'literal.boolean.false'
+							}
+						},
+						{
+							name: 'bounds',
+							steps: [
+								{
+									key: 'whereClause',
+									builder: 'whereClause',
+									optional: true
+								},
+								{
+									key: 'wherePredicates',
+									stored: '_where_predicates',
+									builder: 'wherePredicates',
+									optional: true
+								},
+								{
+									key: 'items'
+								}
+							],
+							multiple: false,
+							list: true,
+							seats: [
+								{
+									at: [343, 'items'],
+									kinds: [211, 386, 387],
+									many: true
+								}
+							]
+						}
+					],
+					owners: [
+						[0, 1, 2, 3, 4, 6, 7, 8, 9],
+						[0, 1, 2, 3, 5, 7, 8, 9]
+					],
+					presets: [
+						{
+							steps: [
+								{
+									key: 'visibilityModifier',
+									stored: '_visibility_modifier',
+									builder: 'visibilityModifier',
+									optional: true
+								},
+								{
+									key: 'content',
+									builder: 'visibilityModifier.pub',
+									mounted: {
+										call: 'child',
+										key: 'content'
+									}
+								}
+							]
+						}
+					],
+					modifiers: {
+						default: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'defaultness',
+											optional: true
+										}
+									],
+									kind: 53,
+									presence: true
+								}
+							]
+						},
+						const: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'const',
+											optional: true
+										}
+									],
+									kind: 36,
+									presence: true
+								}
+							]
+						},
+						async: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'async',
+											optional: true
+										}
+									],
+									kind: 114,
+									presence: true
+								}
+							]
+						},
+						unsafe: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'unsafe',
+											optional: true
+										}
+									],
+									kind: 113,
+									presence: true
+								}
+							]
+						}
+					},
+					when: [
+						{
+							absent: [],
+							required: ['name']
+						}
+					]
+				}
+			],
+			modifiers: ['default', 'async', 'const', 'unsafe']
+		},
+		'declaration.member.method.static.public.internal': {
+			root: true,
+			arms: [
+				{
+					kind: 490,
+					builder: 'methodDeclaration',
+					slots: [
+						{
+							name: 'extern',
+							steps: [
+								{
+									key: 'extern',
+									optional: true
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [490, 'extern'],
+									kinds: [233]
+								}
+							]
+						},
+						{
+							name: 'name',
+							steps: [
+								{
+									key: 'name'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [490, 'name'],
+									kinds: [1],
+									leaf: 'identifier',
+									texts: [1],
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									}
+								}
+							]
+						},
+						{
+							name: 'typeParameters',
+							steps: [
+								{
+									key: 'typeParameters',
+									stored: '_type_parameters',
+									optional: true
+								}
+							],
+							multiple: false,
+							seats: [
+								{
+									at: [490, 'typeParameters'],
+									kinds: []
+								},
+								{
+									at: [344, 'items'],
+									kinds: [],
+									within: [
+										{
+											builder: 'typeParameters',
+											key: 'elements'
+										},
+										{
+											builder: 'typeParametersElements',
+											key: 'items'
+										}
+									],
+									many: true
+								},
+								{
+									at: [444, 'content'],
+									kinds: [219, 220, 221],
+									within: [
+										{
+											builder: 'typeParameters',
+											key: 'elements'
+										},
+										{
+											builder: 'typeParametersElements',
+											key: 'items'
+										},
+										{
+											key: 'content',
+											slots: [
+												{
+													name: 'attributes',
+													steps: [
+														{
+															key: 'attributeItems',
+															optional: true
+														}
+													],
+													multiple: true,
+													list: true,
+													seats: [
+														{
+															at: [444, 'attributeItems'],
+															kinds: [],
+															many: true
+														},
+														{
+															at: [190, 'attribute'],
+															kinds: [192],
+															within: [
+																{
+																	builder: 'attributeItem',
+																	key: 'attribute'
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									]
+								}
+							]
+						},
+						{
+							name: 'returnType',
+							steps: [
+								{
+									key: 'returnType',
+									optional: true
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [490, 'returnType'],
+									kinds: [
+										1, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 235, 238, 239, 240, 241, 243,
+										245, 249, 250, 251, 252, 253, 262, 338, 361, 384, 385, 390, 391, 489
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										'!': 251,
+										'()': 241,
+										bool: 74,
+										char: 76,
+										f32: 72,
+										f64: 73,
+										i128: 69,
+										i16: 63,
+										i32: 65,
+										i64: 67,
+										i8: 61,
+										isize: 70,
+										str: 75,
+										u128: 68,
+										u16: 62,
+										u32: 64,
+										u64: 66,
+										u8: 60,
+										usize: 71
+									},
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									}
+								}
+							]
+						},
+						{
+							name: 'receiver',
+							steps: [
+								{
+									key: 'parameters',
+									stored: '_parameters',
+									builder: 'parameters'
+								},
+								{
+									key: 'elements',
+									builder: 'parametersElementsReceiver',
+									optional: true,
+									kinds: [449]
+								},
+								{
+									key: 'receiver'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [449, 'receiver'],
+									kinds: []
+								},
+								{
+									at: [448, 'content'],
+									kinds: [230, 447],
+									within: [
+										{
+											key: 'content',
+											flatten: true,
+											slots: [
+												{
+													name: 'attributes',
+													steps: [
+														{
+															key: 'attributeItem',
+															stored: '_attribute_item',
+															optional: true
+														}
+													],
+													multiple: false,
+													list: true,
+													seats: [
+														{
+															at: [448, 'attributeItem'],
+															kinds: []
+														},
+														{
+															at: [190, 'attribute'],
+															kinds: [192],
+															within: [
+																{
+																	builder: 'attributeItem',
+																	key: 'attribute'
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									]
+								}
+							]
+						},
+						{
+							name: 'parameters',
+							steps: [
+								{
+									key: 'parameters',
+									stored: '_parameters',
+									builder: 'parameters'
+								},
+								{
+									key: 'elements',
+									builder: 'parametersElements',
+									optional: true,
+									kinds: [346]
+								},
+								{
+									key: 'items'
+								}
+							],
+							multiple: true,
+							list: true,
+							seats: [
+								{
+									at: [346, 'items'],
+									kinds: [],
+									many: true
+								},
+								{
+									at: [429, 'content'],
+									kinds: [
+										1, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 136, 231, 232, 235, 238, 239,
+										240, 241, 243, 245, 249, 250, 251, 252, 253, 262, 338, 361, 384, 385, 390, 391, 489
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										'!': 251,
+										'()': 241,
+										_: 136,
+										bool: 74,
+										char: 76,
+										f32: 72,
+										f64: 73,
+										i128: 69,
+										i16: 63,
+										i32: 65,
+										i64: 67,
+										i8: 61,
+										isize: 70,
+										str: 75,
+										u128: 68,
+										u16: 62,
+										u32: 64,
+										u64: 66,
+										u8: 60,
+										usize: 71
+									},
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											key: 'content',
+											slots: [
+												{
+													name: 'attributes',
+													steps: [
+														{
+															key: 'attributeItem',
+															stored: '_attribute_item',
+															optional: true
+														}
+													],
+													multiple: false,
+													list: true,
+													seats: [
+														{
+															at: [429, 'attributeItem'],
+															kinds: []
+														},
+														{
+															at: [190, 'attribute'],
+															kinds: [192],
+															within: [
+																{
+																	builder: 'attributeItem',
+																	key: 'attribute'
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									]
+								}
+							]
+						},
+						{
+							name: 'parameters',
+							steps: [
+								{
+									key: 'parameters',
+									stored: '_parameters',
+									builder: 'parameters'
+								},
+								{
+									key: 'elements',
+									builder: 'parametersElementsReceiver',
+									optional: true,
+									kinds: [449]
+								},
+								{
+									key: 'parametersElementsReceiverGroup',
+									optional: true,
+									seated: 'forwarded'
+								},
+								{
+									key: 'elements',
+									stored: '_elements',
+									builder: 'parametersElements',
+									optional: true
+								},
+								{
+									key: 'items'
+								}
+							],
+							multiple: true,
+							list: true,
+							seats: [
+								{
+									at: [346, 'items'],
+									kinds: [],
+									many: true
+								},
+								{
+									at: [429, 'content'],
+									kinds: [
+										1, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 136, 231, 232, 235, 238, 239,
+										240, 241, 243, 245, 249, 250, 251, 252, 253, 262, 338, 361, 384, 385, 390, 391, 489
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										'!': 251,
+										'()': 241,
+										_: 136,
+										bool: 74,
+										char: 76,
+										f32: 72,
+										f64: 73,
+										i128: 69,
+										i16: 63,
+										i32: 65,
+										i64: 67,
+										i8: 61,
+										isize: 70,
+										str: 75,
+										u128: 68,
+										u16: 62,
+										u32: 64,
+										u64: 66,
+										u8: 60,
+										usize: 71
+									},
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											key: 'content',
+											slots: [
+												{
+													name: 'attributes',
+													steps: [
+														{
+															key: 'attributeItem',
+															stored: '_attribute_item',
+															optional: true
+														}
+													],
+													multiple: false,
+													list: true,
+													seats: [
+														{
+															at: [429, 'attributeItem'],
+															kinds: []
+														},
+														{
+															at: [190, 'attribute'],
+															kinds: [192],
+															within: [
+																{
+																	builder: 'attributeItem',
+																	key: 'attribute'
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									]
+								}
+							],
+							requires: [['receiver']]
+						},
+						{
+							name: 'statements',
+							steps: [
+								{
+									key: 'body',
+									builder: 'block'
+								},
+								{
+									key: 'statements',
+									optional: true
+								}
+							],
+							multiple: false,
+							list: true,
+							seats: [
+								{
+									at: [310, 'statements'],
+									kinds: [
+										177, 178, 180, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256,
+										388, 389, 397, 398, 418, 419, 420, 424, 425, 426
+									],
+									tokens: {
+										';': 178
+									},
+									many: true
+								},
+								{
+									at: [179, 'content'],
+									kinds: [284, 289, 294, 295, 296, 297, 306, 307, 308, 309, 310],
+									within: [
+										{
+											builder: 'expressionStatement',
+											key: 'content'
+										}
+									]
+								},
+								{
+									at: [396, 'expression'],
+									kinds: [
+										1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263,
+										264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296,
+										297, 298, 301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373,
+										374, 375, 376, 377, 378, 392, 393, 394, 395, 442, 443
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										'()': 278,
+										self: 129
+									},
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'expressionStatement.withSemi',
+											key: 'expression',
+											through: ['content'],
+											sets: {
+												kind: 396,
+												modifiers: ['terminated'],
+												elements: [256]
+											}
+										}
+									]
+								},
+								{
+									at: [190, 'attribute'],
+									kinds: [192],
+									within: [
+										{
+											builder: 'attributeItem',
+											key: 'attribute'
+										}
+									]
+								},
+								{
+									at: [191, 'attribute'],
+									kinds: [192],
+									within: [
+										{
+											builder: 'innerAttributeItem',
+											key: 'attribute',
+											sets: {
+												kind: 191,
+												modifiers: ['inner']
+											}
+										}
+									]
+								}
+							],
+							takers: {
+								integer: 'literal.number.integer',
+								float: 'literal.number.float',
+								true: 'literal.boolean.true',
+								false: 'literal.boolean.false'
+							}
+						},
+						{
+							name: 'trailingExpression',
+							steps: [
+								{
+									key: 'body',
+									builder: 'block'
+								},
+								{
+									key: 'trailingExpression',
+									optional: true
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [310, 'trailingExpression'],
+									kinds: [
+										1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263,
+										264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296,
+										297, 298, 301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373,
+										374, 375, 376, 377, 378, 392, 393, 394, 395, 442, 443
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										'()': 278,
+										self: 129
+									},
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									}
+								}
+							],
+							takers: {
+								integer: 'literal.number.integer',
+								float: 'literal.number.float',
+								true: 'literal.boolean.true',
+								false: 'literal.boolean.false'
+							}
+						},
+						{
+							name: 'bounds',
+							steps: [
+								{
+									key: 'whereClause',
+									builder: 'whereClause',
+									optional: true
+								},
+								{
+									key: 'wherePredicates',
+									stored: '_where_predicates',
+									builder: 'wherePredicates',
+									optional: true
+								},
+								{
+									key: 'items'
+								}
+							],
+							multiple: false,
+							list: true,
+							seats: [
+								{
+									at: [343, 'items'],
+									kinds: [211, 386, 387],
+									many: true
+								}
+							]
+						}
+					],
+					owners: [
+						[0, 1, 2, 3, 4, 6, 7, 8, 9],
+						[0, 1, 2, 3, 5, 7, 8, 9]
+					],
+					presets: [
+						{
+							steps: [
+								{
+									key: 'visibilityModifier',
+									stored: '_visibility_modifier',
+									builder: 'visibilityModifier',
+									optional: true
+								},
+								{
+									key: 'content',
+									builder: 'visibilityModifier.pub',
+									mounted: {
+										call: 'child',
+										key: 'content'
+									},
+									kinds: [383]
+								},
+								{
+									key: 'visibilityModifierPubScope',
+									stored: '_visibility_modifier_pub_scope',
+									builder: 'visibilityModifier.pub.scope',
+									optional: true,
+									mounted: {
+										call: 'child',
+										key: 'visibilityModifierPubScope'
+									}
+								},
+								{
+									key: 'content'
+								}
+							],
+							kind: 131
+						}
+					],
+					modifiers: {
+						default: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'defaultness',
+											optional: true
+										}
+									],
+									kind: 53,
+									presence: true
+								}
+							]
+						},
+						const: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'const',
+											optional: true
+										}
+									],
+									kind: 36,
+									presence: true
+								}
+							]
+						},
+						async: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'async',
+											optional: true
+										}
+									],
+									kind: 114,
+									presence: true
+								}
+							]
+						},
+						unsafe: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'unsafe',
+											optional: true
+										}
+									],
+									kind: 113,
+									presence: true
+								}
+							]
+						}
+					},
+					when: [
+						{
+							absent: [],
+							required: ['name']
+						}
+					]
+				}
+			],
+			modifiers: ['default', 'async', 'const', 'unsafe']
+		},
+		'declaration.member.method.static.public.parent': {
+			root: true,
+			arms: [
+				{
+					kind: 490,
+					builder: 'methodDeclaration',
+					slots: [
+						{
+							name: 'extern',
+							steps: [
+								{
+									key: 'extern',
+									optional: true
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [490, 'extern'],
+									kinds: [233]
+								}
+							]
+						},
+						{
+							name: 'name',
+							steps: [
+								{
+									key: 'name'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [490, 'name'],
+									kinds: [1],
+									leaf: 'identifier',
+									texts: [1],
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									}
+								}
+							]
+						},
+						{
+							name: 'typeParameters',
+							steps: [
+								{
+									key: 'typeParameters',
+									stored: '_type_parameters',
+									optional: true
+								}
+							],
+							multiple: false,
+							seats: [
+								{
+									at: [490, 'typeParameters'],
+									kinds: []
+								},
+								{
+									at: [344, 'items'],
+									kinds: [],
+									within: [
+										{
+											builder: 'typeParameters',
+											key: 'elements'
+										},
+										{
+											builder: 'typeParametersElements',
+											key: 'items'
+										}
+									],
+									many: true
+								},
+								{
+									at: [444, 'content'],
+									kinds: [219, 220, 221],
+									within: [
+										{
+											builder: 'typeParameters',
+											key: 'elements'
+										},
+										{
+											builder: 'typeParametersElements',
+											key: 'items'
+										},
+										{
+											key: 'content',
+											slots: [
+												{
+													name: 'attributes',
+													steps: [
+														{
+															key: 'attributeItems',
+															optional: true
+														}
+													],
+													multiple: true,
+													list: true,
+													seats: [
+														{
+															at: [444, 'attributeItems'],
+															kinds: [],
+															many: true
+														},
+														{
+															at: [190, 'attribute'],
+															kinds: [192],
+															within: [
+																{
+																	builder: 'attributeItem',
+																	key: 'attribute'
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									]
+								}
+							]
+						},
+						{
+							name: 'returnType',
+							steps: [
+								{
+									key: 'returnType',
+									optional: true
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [490, 'returnType'],
+									kinds: [
+										1, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 235, 238, 239, 240, 241, 243,
+										245, 249, 250, 251, 252, 253, 262, 338, 361, 384, 385, 390, 391, 489
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										'!': 251,
+										'()': 241,
+										bool: 74,
+										char: 76,
+										f32: 72,
+										f64: 73,
+										i128: 69,
+										i16: 63,
+										i32: 65,
+										i64: 67,
+										i8: 61,
+										isize: 70,
+										str: 75,
+										u128: 68,
+										u16: 62,
+										u32: 64,
+										u64: 66,
+										u8: 60,
+										usize: 71
+									},
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									}
+								}
+							]
+						},
+						{
+							name: 'receiver',
+							steps: [
+								{
+									key: 'parameters',
+									stored: '_parameters',
+									builder: 'parameters'
+								},
+								{
+									key: 'elements',
+									builder: 'parametersElementsReceiver',
+									optional: true,
+									kinds: [449]
+								},
+								{
+									key: 'receiver'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [449, 'receiver'],
+									kinds: []
+								},
+								{
+									at: [448, 'content'],
+									kinds: [230, 447],
+									within: [
+										{
+											key: 'content',
+											flatten: true,
+											slots: [
+												{
+													name: 'attributes',
+													steps: [
+														{
+															key: 'attributeItem',
+															stored: '_attribute_item',
+															optional: true
+														}
+													],
+													multiple: false,
+													list: true,
+													seats: [
+														{
+															at: [448, 'attributeItem'],
+															kinds: []
+														},
+														{
+															at: [190, 'attribute'],
+															kinds: [192],
+															within: [
+																{
+																	builder: 'attributeItem',
+																	key: 'attribute'
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									]
+								}
+							]
+						},
+						{
+							name: 'parameters',
+							steps: [
+								{
+									key: 'parameters',
+									stored: '_parameters',
+									builder: 'parameters'
+								},
+								{
+									key: 'elements',
+									builder: 'parametersElements',
+									optional: true,
+									kinds: [346]
+								},
+								{
+									key: 'items'
+								}
+							],
+							multiple: true,
+							list: true,
+							seats: [
+								{
+									at: [346, 'items'],
+									kinds: [],
+									many: true
+								},
+								{
+									at: [429, 'content'],
+									kinds: [
+										1, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 136, 231, 232, 235, 238, 239,
+										240, 241, 243, 245, 249, 250, 251, 252, 253, 262, 338, 361, 384, 385, 390, 391, 489
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										'!': 251,
+										'()': 241,
+										_: 136,
+										bool: 74,
+										char: 76,
+										f32: 72,
+										f64: 73,
+										i128: 69,
+										i16: 63,
+										i32: 65,
+										i64: 67,
+										i8: 61,
+										isize: 70,
+										str: 75,
+										u128: 68,
+										u16: 62,
+										u32: 64,
+										u64: 66,
+										u8: 60,
+										usize: 71
+									},
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											key: 'content',
+											slots: [
+												{
+													name: 'attributes',
+													steps: [
+														{
+															key: 'attributeItem',
+															stored: '_attribute_item',
+															optional: true
+														}
+													],
+													multiple: false,
+													list: true,
+													seats: [
+														{
+															at: [429, 'attributeItem'],
+															kinds: []
+														},
+														{
+															at: [190, 'attribute'],
+															kinds: [192],
+															within: [
+																{
+																	builder: 'attributeItem',
+																	key: 'attribute'
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									]
+								}
+							]
+						},
+						{
+							name: 'parameters',
+							steps: [
+								{
+									key: 'parameters',
+									stored: '_parameters',
+									builder: 'parameters'
+								},
+								{
+									key: 'elements',
+									builder: 'parametersElementsReceiver',
+									optional: true,
+									kinds: [449]
+								},
+								{
+									key: 'parametersElementsReceiverGroup',
+									optional: true,
+									seated: 'forwarded'
+								},
+								{
+									key: 'elements',
+									stored: '_elements',
+									builder: 'parametersElements',
+									optional: true
+								},
+								{
+									key: 'items'
+								}
+							],
+							multiple: true,
+							list: true,
+							seats: [
+								{
+									at: [346, 'items'],
+									kinds: [],
+									many: true
+								},
+								{
+									at: [429, 'content'],
+									kinds: [
+										1, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 136, 231, 232, 235, 238, 239,
+										240, 241, 243, 245, 249, 250, 251, 252, 253, 262, 338, 361, 384, 385, 390, 391, 489
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										'!': 251,
+										'()': 241,
+										_: 136,
+										bool: 74,
+										char: 76,
+										f32: 72,
+										f64: 73,
+										i128: 69,
+										i16: 63,
+										i32: 65,
+										i64: 67,
+										i8: 61,
+										isize: 70,
+										str: 75,
+										u128: 68,
+										u16: 62,
+										u32: 64,
+										u64: 66,
+										u8: 60,
+										usize: 71
+									},
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											key: 'content',
+											slots: [
+												{
+													name: 'attributes',
+													steps: [
+														{
+															key: 'attributeItem',
+															stored: '_attribute_item',
+															optional: true
+														}
+													],
+													multiple: false,
+													list: true,
+													seats: [
+														{
+															at: [429, 'attributeItem'],
+															kinds: []
+														},
+														{
+															at: [190, 'attribute'],
+															kinds: [192],
+															within: [
+																{
+																	builder: 'attributeItem',
+																	key: 'attribute'
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									]
+								}
+							],
+							requires: [['receiver']]
+						},
+						{
+							name: 'statements',
+							steps: [
+								{
+									key: 'body',
+									builder: 'block'
+								},
+								{
+									key: 'statements',
+									optional: true
+								}
+							],
+							multiple: false,
+							list: true,
+							seats: [
+								{
+									at: [310, 'statements'],
+									kinds: [
+										177, 178, 180, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256,
+										388, 389, 397, 398, 418, 419, 420, 424, 425, 426
+									],
+									tokens: {
+										';': 178
+									},
+									many: true
+								},
+								{
+									at: [179, 'content'],
+									kinds: [284, 289, 294, 295, 296, 297, 306, 307, 308, 309, 310],
+									within: [
+										{
+											builder: 'expressionStatement',
+											key: 'content'
+										}
+									]
+								},
+								{
+									at: [396, 'expression'],
+									kinds: [
+										1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263,
+										264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296,
+										297, 298, 301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373,
+										374, 375, 376, 377, 378, 392, 393, 394, 395, 442, 443
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										'()': 278,
+										self: 129
+									},
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'expressionStatement.withSemi',
+											key: 'expression',
+											through: ['content'],
+											sets: {
+												kind: 396,
+												modifiers: ['terminated'],
+												elements: [256]
+											}
+										}
+									]
+								},
+								{
+									at: [190, 'attribute'],
+									kinds: [192],
+									within: [
+										{
+											builder: 'attributeItem',
+											key: 'attribute'
+										}
+									]
+								},
+								{
+									at: [191, 'attribute'],
+									kinds: [192],
+									within: [
+										{
+											builder: 'innerAttributeItem',
+											key: 'attribute',
+											sets: {
+												kind: 191,
+												modifiers: ['inner']
+											}
+										}
+									]
+								}
+							],
+							takers: {
+								integer: 'literal.number.integer',
+								float: 'literal.number.float',
+								true: 'literal.boolean.true',
+								false: 'literal.boolean.false'
+							}
+						},
+						{
+							name: 'trailingExpression',
+							steps: [
+								{
+									key: 'body',
+									builder: 'block'
+								},
+								{
+									key: 'trailingExpression',
+									optional: true
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [310, 'trailingExpression'],
+									kinds: [
+										1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263,
+										264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296,
+										297, 298, 301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373,
+										374, 375, 376, 377, 378, 392, 393, 394, 395, 442, 443
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										'()': 278,
+										self: 129
+									},
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									}
+								}
+							],
+							takers: {
+								integer: 'literal.number.integer',
+								float: 'literal.number.float',
+								true: 'literal.boolean.true',
+								false: 'literal.boolean.false'
+							}
+						},
+						{
+							name: 'bounds',
+							steps: [
+								{
+									key: 'whereClause',
+									builder: 'whereClause',
+									optional: true
+								},
+								{
+									key: 'wherePredicates',
+									stored: '_where_predicates',
+									builder: 'wherePredicates',
+									optional: true
+								},
+								{
+									key: 'items'
+								}
+							],
+							multiple: false,
+							list: true,
+							seats: [
+								{
+									at: [343, 'items'],
+									kinds: [211, 386, 387],
+									many: true
+								}
+							]
+						}
+					],
+					owners: [
+						[0, 1, 2, 3, 4, 6, 7, 8, 9],
+						[0, 1, 2, 3, 5, 7, 8, 9]
+					],
+					presets: [
+						{
+							steps: [
+								{
+									key: 'visibilityModifier',
+									stored: '_visibility_modifier',
+									builder: 'visibilityModifier',
+									optional: true
+								},
+								{
+									key: 'content',
+									builder: 'visibilityModifier.pub',
+									mounted: {
+										call: 'child',
+										key: 'content'
+									},
+									kinds: [383]
+								},
+								{
+									key: 'visibilityModifierPubScope',
+									stored: '_visibility_modifier_pub_scope',
+									builder: 'visibilityModifier.pub.scope',
+									optional: true,
+									mounted: {
+										call: 'child',
+										key: 'visibilityModifierPubScope'
+									}
+								},
+								{
+									key: 'content'
+								}
+							],
+							kind: 130
+						}
+					],
+					modifiers: {
+						default: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'defaultness',
+											optional: true
+										}
+									],
+									kind: 53,
+									presence: true
+								}
+							]
+						},
+						const: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'const',
+											optional: true
+										}
+									],
+									kind: 36,
+									presence: true
+								}
+							]
+						},
+						async: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'async',
+											optional: true
+										}
+									],
+									kind: 114,
+									presence: true
+								}
+							]
+						},
+						unsafe: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'unsafe',
+											optional: true
+										}
+									],
+									kind: 113,
+									presence: true
+								}
+							]
+						}
+					},
+					when: [
+						{
+							absent: [],
+							required: ['name']
+						}
+					]
+				}
+			],
+			modifiers: ['default', 'async', 'const', 'unsafe']
+		},
+		'declaration.member.method.static.public.restricted': {
+			root: true,
+			arms: [
+				{
+					kind: 490,
+					builder: 'methodDeclaration',
+					slots: [
+						{
+							name: 'extern',
+							steps: [
+								{
+									key: 'extern',
+									optional: true
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [490, 'extern'],
+									kinds: [233]
+								}
+							]
+						},
+						{
+							name: 'name',
+							steps: [
+								{
+									key: 'name'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [490, 'name'],
+									kinds: [1],
+									leaf: 'identifier',
+									texts: [1],
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									}
+								}
+							]
+						},
+						{
+							name: 'typeParameters',
+							steps: [
+								{
+									key: 'typeParameters',
+									stored: '_type_parameters',
+									optional: true
+								}
+							],
+							multiple: false,
+							seats: [
+								{
+									at: [490, 'typeParameters'],
+									kinds: []
+								},
+								{
+									at: [344, 'items'],
+									kinds: [],
+									within: [
+										{
+											builder: 'typeParameters',
+											key: 'elements'
+										},
+										{
+											builder: 'typeParametersElements',
+											key: 'items'
+										}
+									],
+									many: true
+								},
+								{
+									at: [444, 'content'],
+									kinds: [219, 220, 221],
+									within: [
+										{
+											builder: 'typeParameters',
+											key: 'elements'
+										},
+										{
+											builder: 'typeParametersElements',
+											key: 'items'
+										},
+										{
+											key: 'content',
+											slots: [
+												{
+													name: 'attributes',
+													steps: [
+														{
+															key: 'attributeItems',
+															optional: true
+														}
+													],
+													multiple: true,
+													list: true,
+													seats: [
+														{
+															at: [444, 'attributeItems'],
+															kinds: [],
+															many: true
+														},
+														{
+															at: [190, 'attribute'],
+															kinds: [192],
+															within: [
+																{
+																	builder: 'attributeItem',
+																	key: 'attribute'
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									]
+								}
+							]
+						},
+						{
+							name: 'returnType',
+							steps: [
+								{
+									key: 'returnType',
+									optional: true
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [490, 'returnType'],
+									kinds: [
+										1, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 235, 238, 239, 240, 241, 243,
+										245, 249, 250, 251, 252, 253, 262, 338, 361, 384, 385, 390, 391, 489
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										'!': 251,
+										'()': 241,
+										bool: 74,
+										char: 76,
+										f32: 72,
+										f64: 73,
+										i128: 69,
+										i16: 63,
+										i32: 65,
+										i64: 67,
+										i8: 61,
+										isize: 70,
+										str: 75,
+										u128: 68,
+										u16: 62,
+										u32: 64,
+										u64: 66,
+										u8: 60,
+										usize: 71
+									},
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									}
+								}
+							]
+						},
+						{
+							name: 'receiver',
+							steps: [
+								{
+									key: 'parameters',
+									stored: '_parameters',
+									builder: 'parameters'
+								},
+								{
+									key: 'elements',
+									builder: 'parametersElementsReceiver',
+									optional: true,
+									kinds: [449]
+								},
+								{
+									key: 'receiver'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [449, 'receiver'],
+									kinds: []
+								},
+								{
+									at: [448, 'content'],
+									kinds: [230, 447],
+									within: [
+										{
+											key: 'content',
+											flatten: true,
+											slots: [
+												{
+													name: 'attributes',
+													steps: [
+														{
+															key: 'attributeItem',
+															stored: '_attribute_item',
+															optional: true
+														}
+													],
+													multiple: false,
+													list: true,
+													seats: [
+														{
+															at: [448, 'attributeItem'],
+															kinds: []
+														},
+														{
+															at: [190, 'attribute'],
+															kinds: [192],
+															within: [
+																{
+																	builder: 'attributeItem',
+																	key: 'attribute'
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									]
+								}
+							]
+						},
+						{
+							name: 'path',
+							steps: [
+								{
+									key: 'visibilityModifier',
+									stored: '_visibility_modifier',
+									builder: 'visibilityModifier'
+								},
+								{
+									key: 'content',
+									builder: 'visibilityModifier.pub',
+									mounted: {
+										call: 'child',
+										key: 'content'
+									},
+									kinds: [383]
+								},
+								{
+									key: 'visibilityModifierPubScope',
+									stored: '_visibility_modifier_pub_scope',
+									builder: 'visibilityModifier.pub.scope',
+									mounted: {
+										call: 'child',
+										key: 'visibilityModifierPubScope'
+									}
+								},
+								{
+									key: 'content',
+									builder: 'visibilityModifier.pub.scope.inPath',
+									mounted: {
+										call: 'child',
+										key: 'content'
+									},
+									kinds: [381]
+								},
+								{
+									key: 'path'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [381, 'path'],
+									kinds: [1, 130, 131, 260, 491],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										crate: 131,
+										self: 491,
+										super: 130
+									},
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									}
+								}
+							]
+						},
+						{
+							name: 'parameters',
+							steps: [
+								{
+									key: 'parameters',
+									stored: '_parameters',
+									builder: 'parameters'
+								},
+								{
+									key: 'elements',
+									builder: 'parametersElements',
+									optional: true,
+									kinds: [346]
+								},
+								{
+									key: 'items'
+								}
+							],
+							multiple: true,
+							list: true,
+							seats: [
+								{
+									at: [346, 'items'],
+									kinds: [],
+									many: true
+								},
+								{
+									at: [429, 'content'],
+									kinds: [
+										1, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 136, 231, 232, 235, 238, 239,
+										240, 241, 243, 245, 249, 250, 251, 252, 253, 262, 338, 361, 384, 385, 390, 391, 489
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										'!': 251,
+										'()': 241,
+										_: 136,
+										bool: 74,
+										char: 76,
+										f32: 72,
+										f64: 73,
+										i128: 69,
+										i16: 63,
+										i32: 65,
+										i64: 67,
+										i8: 61,
+										isize: 70,
+										str: 75,
+										u128: 68,
+										u16: 62,
+										u32: 64,
+										u64: 66,
+										u8: 60,
+										usize: 71
+									},
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											key: 'content',
+											slots: [
+												{
+													name: 'attributes',
+													steps: [
+														{
+															key: 'attributeItem',
+															stored: '_attribute_item',
+															optional: true
+														}
+													],
+													multiple: false,
+													list: true,
+													seats: [
+														{
+															at: [429, 'attributeItem'],
+															kinds: []
+														},
+														{
+															at: [190, 'attribute'],
+															kinds: [192],
+															within: [
+																{
+																	builder: 'attributeItem',
+																	key: 'attribute'
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									]
+								}
+							]
+						},
+						{
+							name: 'parameters',
+							steps: [
+								{
+									key: 'parameters',
+									stored: '_parameters',
+									builder: 'parameters'
+								},
+								{
+									key: 'elements',
+									builder: 'parametersElementsReceiver',
+									optional: true,
+									kinds: [449]
+								},
+								{
+									key: 'parametersElementsReceiverGroup',
+									optional: true,
+									seated: 'forwarded'
+								},
+								{
+									key: 'elements',
+									stored: '_elements',
+									builder: 'parametersElements',
+									optional: true
+								},
+								{
+									key: 'items'
+								}
+							],
+							multiple: true,
+							list: true,
+							seats: [
+								{
+									at: [346, 'items'],
+									kinds: [],
+									many: true
+								},
+								{
+									at: [429, 'content'],
+									kinds: [
+										1, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 136, 231, 232, 235, 238, 239,
+										240, 241, 243, 245, 249, 250, 251, 252, 253, 262, 338, 361, 384, 385, 390, 391, 489
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										'!': 251,
+										'()': 241,
+										_: 136,
+										bool: 74,
+										char: 76,
+										f32: 72,
+										f64: 73,
+										i128: 69,
+										i16: 63,
+										i32: 65,
+										i64: 67,
+										i8: 61,
+										isize: 70,
+										str: 75,
+										u128: 68,
+										u16: 62,
+										u32: 64,
+										u64: 66,
+										u8: 60,
+										usize: 71
+									},
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											key: 'content',
+											slots: [
+												{
+													name: 'attributes',
+													steps: [
+														{
+															key: 'attributeItem',
+															stored: '_attribute_item',
+															optional: true
+														}
+													],
+													multiple: false,
+													list: true,
+													seats: [
+														{
+															at: [429, 'attributeItem'],
+															kinds: []
+														},
+														{
+															at: [190, 'attribute'],
+															kinds: [192],
+															within: [
+																{
+																	builder: 'attributeItem',
+																	key: 'attribute'
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									]
+								}
+							],
+							requires: [['receiver']]
+						},
+						{
+							name: 'statements',
+							steps: [
+								{
+									key: 'body',
+									builder: 'block'
+								},
+								{
+									key: 'statements',
+									optional: true
+								}
+							],
+							multiple: false,
+							list: true,
+							seats: [
+								{
+									at: [310, 'statements'],
+									kinds: [
+										177, 178, 180, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256,
+										388, 389, 397, 398, 418, 419, 420, 424, 425, 426
+									],
+									tokens: {
+										';': 178
+									},
+									many: true
+								},
+								{
+									at: [179, 'content'],
+									kinds: [284, 289, 294, 295, 296, 297, 306, 307, 308, 309, 310],
+									within: [
+										{
+											builder: 'expressionStatement',
+											key: 'content'
+										}
+									]
+								},
+								{
+									at: [396, 'expression'],
+									kinds: [
+										1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263,
+										264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296,
+										297, 298, 301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373,
+										374, 375, 376, 377, 378, 392, 393, 394, 395, 442, 443
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										'()': 278,
+										self: 129
+									},
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'expressionStatement.withSemi',
+											key: 'expression',
+											through: ['content'],
+											sets: {
+												kind: 396,
+												modifiers: ['terminated'],
+												elements: [256]
+											}
+										}
+									]
+								},
+								{
+									at: [190, 'attribute'],
+									kinds: [192],
+									within: [
+										{
+											builder: 'attributeItem',
+											key: 'attribute'
+										}
+									]
+								},
+								{
+									at: [191, 'attribute'],
+									kinds: [192],
+									within: [
+										{
+											builder: 'innerAttributeItem',
+											key: 'attribute',
+											sets: {
+												kind: 191,
+												modifiers: ['inner']
+											}
+										}
+									]
+								}
+							],
+							takers: {
+								integer: 'literal.number.integer',
+								float: 'literal.number.float',
+								true: 'literal.boolean.true',
+								false: 'literal.boolean.false'
+							}
+						},
+						{
+							name: 'trailingExpression',
+							steps: [
+								{
+									key: 'body',
+									builder: 'block'
+								},
+								{
+									key: 'trailingExpression',
+									optional: true
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [310, 'trailingExpression'],
+									kinds: [
+										1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263,
+										264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296,
+										297, 298, 301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373,
+										374, 375, 376, 377, 378, 392, 393, 394, 395, 442, 443
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										'()': 278,
+										self: 129
+									},
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									}
+								}
+							],
+							takers: {
+								integer: 'literal.number.integer',
+								float: 'literal.number.float',
+								true: 'literal.boolean.true',
+								false: 'literal.boolean.false'
+							}
+						},
+						{
+							name: 'bounds',
+							steps: [
+								{
+									key: 'whereClause',
+									builder: 'whereClause',
+									optional: true
+								},
+								{
+									key: 'wherePredicates',
+									stored: '_where_predicates',
+									builder: 'wherePredicates',
+									optional: true
+								},
+								{
+									key: 'items'
+								}
+							],
+							multiple: false,
+							list: true,
+							seats: [
+								{
+									at: [343, 'items'],
+									kinds: [211, 386, 387],
+									many: true
+								}
+							]
+						}
+					],
+					owners: [
+						[0, 1, 2, 3, 4, 5, 7, 8, 9, 10],
+						[0, 1, 2, 3, 5, 6, 8, 9, 10]
+					],
+					presets: [
+						{
+							steps: [
+								{
+									key: 'visibilityModifier',
+									stored: '_visibility_modifier',
+									builder: 'visibilityModifier',
+									optional: true
+								},
+								{
+									key: 'content',
+									builder: 'visibilityModifier.pub',
+									mounted: {
+										call: 'child',
+										key: 'content'
+									},
+									kinds: [383]
+								},
+								{
+									key: 'visibilityModifierPubScope',
+									stored: '_visibility_modifier_pub_scope',
+									builder: 'visibilityModifier.pub.scope',
+									optional: true,
+									mounted: {
+										call: 'child',
+										key: 'visibilityModifierPubScope'
+									}
+								},
+								{
+									key: 'content',
+									builder: 'visibilityModifier.pub.scope.inPath',
+									mounted: {
+										call: 'child',
+										key: 'content'
+									}
+								}
+							]
+						}
+					],
+					modifiers: {
+						default: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'defaultness',
+											optional: true
+										}
+									],
+									kind: 53,
+									presence: true
+								}
+							]
+						},
+						const: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'const',
+											optional: true
+										}
+									],
+									kind: 36,
+									presence: true
+								}
+							]
+						},
+						async: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'async',
+											optional: true
+										}
+									],
+									kind: 114,
+									presence: true
+								}
+							]
+						},
+						unsafe: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'unsafe',
+											optional: true
+										}
+									],
+									kind: 113,
+									presence: true
+								}
+							]
+						}
+					},
+					when: [
+						{
+							absent: [],
+							required: ['name', 'path']
+						}
+					]
+				}
+			],
+			modifiers: ['default', 'async', 'const', 'unsafe']
 		},
 		'declaration.module': {
 			root: true,

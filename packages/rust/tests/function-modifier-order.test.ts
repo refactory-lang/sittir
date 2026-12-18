@@ -12,7 +12,7 @@ const runtimes = {
 };
 const extern = { $path: 'modifier.extern', abi: { $path: 'literal.string', elements: ['C'] } };
 const fn = { $path: 'declaration.function', name: 'f', parameters: [], statements: [] };
-const method = { $path: 'declaration.member.method', name: 'f', parameters: [], statements: [] };
+const method = { $path: 'declaration.member.method.static', name: 'f', parameters: [], statements: [] };
 
 const builds: readonly (readonly [string, Read, string])[] = [
 	['a function, unsafe before async', { ...fn, $modifiers: ['unsafe', 'async'] }, 'async unsafe fn f() {}'],

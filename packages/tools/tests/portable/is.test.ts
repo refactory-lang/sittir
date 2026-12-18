@@ -75,7 +75,7 @@ describe('portable is: python', async () => {
 		expect(at('declaration.function')(init)).toBe(false);
 	});
 
-	it.skip('reads a decorated method as static by its decorator (pending: `static` is a flag of declaration.method, and the runtime flag is-guards come with the runtime-bindings stage)', () => {
+	it.skip('reads a method decorated @staticmethod as static, and a @classmethod not (pending: the decorator sits on the method\'s container, which a guard on the method does not read, as for the getter)', () => {
 		const s = find(SOURCE, 'method_declaration');
 		const c = find(SOURCE, 'method_declaration', undefined, 1);
 		expect(at('declaration.member.method.static')(s)).toBe(true);
@@ -319,9 +319,9 @@ describe('portable is: rust', async () => {
 		for (const method of methods) expect(at('declaration.function')(method)).toBe(false);
 	});
 
-	it.skip('tells a method with a receiver from an associated function, whatever order the impl lists them in (pending: `static` is a flag of declaration.method, and the runtime flag is-guards come with the runtime-bindings stage)', () => {
+	it('tells a method with a receiver from an associated function, whatever order the impl lists them in', () => {
 		const SOURCE = 'struct S;\nimpl S {\n    fn a(x: u8) {}\n    fn m(&self) {}\n    fn z() {}\n    fn n(&mut self, x: u8) {}\n}\n';
-		const [a, m, z, n] = [0, 1, 2, 3].map((nth) => find(SOURCE, 'function_item', undefined, nth));
+		const [a, m, z, n] = [0, 1, 2, 3].map((nth) => find(SOURCE, 'method_declaration', undefined, nth));
 		for (const fn of [m!, n!]) expect(at('declaration.member.method.static')(fn)).toBe(false);
 		for (const fn of [a!, z!]) expect(at('declaration.member.method.static')(fn)).toBe(true);
 	});
@@ -707,6 +707,18 @@ describe('portable is: typescript', async () => {
 		expect(at('declaration.member.accessor.setter.signature')(setter)).toBe(true);
 		expect(at('declaration.member.method.signature.abstract')(setter)).toBe(false);
 		expect(at('declaration.member.method.signature.abstract')(abstractMethod)).toBe(true);
+	});
+
+	it('reads a static method and a static overload signature as static, the access level written after the receiver', () => {
+		const SOURCE = 'class C { static m() {} private static p() {} n() {} static s(): void; }\n';
+		const [m, p, n] = [0, 1, 2].map((nth) => find(SOURCE, 'method_definition_plain', undefined, nth));
+		const s = find(SOURCE, 'method_signature_plain');
+		expect(at('declaration.member.method.static')(m)).toBe(true);
+		expect(at('declaration.member.method.static.private')(m)).toBe(false);
+		expect(at('declaration.member.method.static.private')(p)).toBe(true);
+		expect(at('declaration.member.method.static')(n)).toBe(false);
+		expect(at('declaration.member.method')(n)).toBe(true);
+		expect(at('declaration.member.method.signature.static')(s)).toBe(true);
 	});
 
 	it('reads a negative literal type as a negative number', () => {

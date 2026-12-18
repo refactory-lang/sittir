@@ -2810,7 +2810,7 @@ export const build: PortableBuildTable = {
 					],
 					presets: [],
 					modifiers: {
-						static: {
+						final: {
 							presets: [
 								{
 									steps: [
@@ -2823,7 +2823,41 @@ export const build: PortableBuildTable = {
 											key: 'elements'
 										}
 									],
-									kind: 88
+									kind: 119
+								}
+							]
+						},
+						synchronized: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'modifiers',
+											builder: 'modifiers',
+											optional: true
+										},
+										{
+											key: 'elements'
+										}
+									],
+									kind: 77
+								}
+							]
+						},
+						strictfp: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'modifiers',
+											builder: 'modifiers',
+											optional: true
+										},
+										{
+											key: 'elements'
+										}
+									],
+									kind: 142
 								}
 							]
 						}
@@ -2836,7 +2870,7 @@ export const build: PortableBuildTable = {
 					]
 				}
 			],
-			modifiers: ['default', 'static', 'strictfp', 'synchronized', 'final', 'readonly']
+			modifiers: ['default', 'strictfp', 'synchronized', 'final', 'readonly']
 		},
 		'declaration.member.method.private': {
 			root: true,
@@ -3079,7 +3113,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					modifiers: {
-						static: {
+						final: {
 							presets: [
 								{
 									steps: [
@@ -3092,7 +3126,41 @@ export const build: PortableBuildTable = {
 											key: 'elements'
 										}
 									],
-									kind: 88
+									kind: 119
+								}
+							]
+						},
+						synchronized: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'modifiers',
+											builder: 'modifiers',
+											optional: true
+										},
+										{
+											key: 'elements'
+										}
+									],
+									kind: 77
+								}
+							]
+						},
+						strictfp: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'modifiers',
+											builder: 'modifiers',
+											optional: true
+										},
+										{
+											key: 'elements'
+										}
+									],
+									kind: 142
 								}
 							]
 						}
@@ -3105,7 +3173,7 @@ export const build: PortableBuildTable = {
 					]
 				}
 			],
-			modifiers: ['default', 'static', 'strictfp', 'synchronized', 'final', 'readonly']
+			modifiers: ['default', 'strictfp', 'synchronized', 'final', 'readonly']
 		},
 		'declaration.member.method.protected': {
 			root: true,
@@ -3348,7 +3416,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					modifiers: {
-						static: {
+						final: {
 							presets: [
 								{
 									steps: [
@@ -3361,7 +3429,41 @@ export const build: PortableBuildTable = {
 											key: 'elements'
 										}
 									],
-									kind: 88
+									kind: 119
+								}
+							]
+						},
+						synchronized: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'modifiers',
+											builder: 'modifiers',
+											optional: true
+										},
+										{
+											key: 'elements'
+										}
+									],
+									kind: 77
+								}
+							]
+						},
+						strictfp: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'modifiers',
+											builder: 'modifiers',
+											optional: true
+										},
+										{
+											key: 'elements'
+										}
+									],
+									kind: 142
 								}
 							]
 						}
@@ -3374,7 +3476,7 @@ export const build: PortableBuildTable = {
 					]
 				}
 			],
-			modifiers: ['default', 'static', 'strictfp', 'synchronized', 'final', 'readonly']
+			modifiers: ['default', 'strictfp', 'synchronized', 'final', 'readonly']
 		},
 		'declaration.member.method.public': {
 			root: true,
@@ -3617,7 +3719,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					modifiers: {
-						static: {
+						final: {
 							presets: [
 								{
 									steps: [
@@ -3630,7 +3732,41 @@ export const build: PortableBuildTable = {
 											key: 'elements'
 										}
 									],
-									kind: 88
+									kind: 119
+								}
+							]
+						},
+						synchronized: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'modifiers',
+											builder: 'modifiers',
+											optional: true
+										},
+										{
+											key: 'elements'
+										}
+									],
+									kind: 77
+								}
+							]
+						},
+						strictfp: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'modifiers',
+											builder: 'modifiers',
+											optional: true
+										},
+										{
+											key: 'elements'
+										}
+									],
+									kind: 142
 								}
 							]
 						}
@@ -3643,7 +3779,7 @@ export const build: PortableBuildTable = {
 					]
 				}
 			],
-			modifiers: ['default', 'static', 'strictfp', 'synchronized', 'final', 'readonly']
+			modifiers: ['default', 'strictfp', 'synchronized', 'final', 'readonly']
 		},
 		'declaration.member.method.signature': {
 			root: true,
@@ -3857,7 +3993,7 @@ export const build: PortableBuildTable = {
 					],
 					presets: [],
 					modifiers: {
-						static: {
+						final: {
 							presets: [
 								{
 									steps: [
@@ -3870,7 +4006,41 @@ export const build: PortableBuildTable = {
 											key: 'elements'
 										}
 									],
-									kind: 88
+									kind: 119
+								}
+							]
+						},
+						synchronized: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'modifiers',
+											builder: 'modifiers',
+											optional: true
+										},
+										{
+											key: 'elements'
+										}
+									],
+									kind: 77
+								}
+							]
+						},
+						strictfp: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'modifiers',
+											builder: 'modifiers',
+											optional: true
+										},
+										{
+											key: 'elements'
+										}
+									],
+									kind: 142
 								}
 							]
 						}
@@ -3883,7 +4053,7 @@ export const build: PortableBuildTable = {
 					]
 				}
 			],
-			modifiers: ['static', 'readonly', 'default', 'strictfp', 'synchronized', 'final']
+			modifiers: ['readonly', 'default', 'strictfp', 'synchronized', 'final']
 		},
 		'declaration.member.method.signature.abstract': {
 			root: true,
@@ -4111,7 +4281,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					modifiers: {
-						static: {
+						final: {
 							presets: [
 								{
 									steps: [
@@ -4124,7 +4294,41 @@ export const build: PortableBuildTable = {
 											key: 'elements'
 										}
 									],
-									kind: 88
+									kind: 119
+								}
+							]
+						},
+						synchronized: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'modifiers',
+											builder: 'modifiers',
+											optional: true
+										},
+										{
+											key: 'elements'
+										}
+									],
+									kind: 77
+								}
+							]
+						},
+						strictfp: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'modifiers',
+											builder: 'modifiers',
+											optional: true
+										},
+										{
+											key: 'elements'
+										}
+									],
+									kind: 142
 								}
 							]
 						}
@@ -4137,7 +4341,1258 @@ export const build: PortableBuildTable = {
 					]
 				}
 			],
-			modifiers: ['static', 'readonly', 'default', 'strictfp', 'synchronized', 'final']
+			modifiers: ['readonly', 'default', 'strictfp', 'synchronized', 'final']
+		},
+		'declaration.member.method.static': {
+			root: true,
+			arms: [
+				{
+					kind: 304,
+					builder: 'methodDeclaration',
+					slots: [
+						{
+							name: 'typeParameters',
+							steps: [
+								{
+									key: 'typeParameters',
+									stored: '_type_parameters',
+									optional: true
+								}
+							],
+							multiple: false,
+							seats: [
+								{
+									at: [304, 'typeParameters'],
+									kinds: []
+								},
+								{
+									at: [260, 'typeParameters'],
+									kinds: [261],
+									within: [
+										{
+											builder: 'typeParameters',
+											key: 'typeParameters'
+										}
+									],
+									many: true
+								}
+							]
+						},
+						{
+							name: 'annotations',
+							steps: [
+								{
+									key: 'annotations',
+									optional: true
+								}
+							],
+							multiple: true,
+							seats: [
+								{
+									at: [304, 'annotations'],
+									kinds: [235, 236],
+									many: true
+								}
+							]
+						},
+						{
+							name: 'returnType',
+							steps: [
+								{
+									key: 'returnType'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [304, 'returnType'],
+									kinds: [1, 102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										boolean: 109,
+										byte: 102,
+										char: 106,
+										double: 108,
+										float: 107,
+										int: 104,
+										long: 105,
+										short: 103,
+										void: 110
+									},
+									pattern: {
+										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
+										flags: 'u'
+									}
+								}
+							]
+						},
+						{
+							name: 'name',
+							steps: [
+								{
+									key: 'name'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [304, 'name'],
+									kinds: [1],
+									leaf: 'identifier',
+									texts: [1],
+									pattern: {
+										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
+										flags: 'u'
+									}
+								}
+							]
+						},
+						{
+							name: 'parameters',
+							steps: [
+								{
+									key: 'parameters'
+								}
+							],
+							multiple: false,
+							nonEmpty: true,
+							list: true,
+							seats: [
+								{
+									at: [304, 'parameters'],
+									kinds: [298, 329]
+								},
+								{
+									at: [328, 'receiverParameter'],
+									kinds: [300],
+									within: [
+										{
+											builder: 'formalParametersReceiver',
+											key: 'receiverParameter'
+										}
+									]
+								}
+							]
+						},
+						{
+							name: 'dimensions',
+							steps: [
+								{
+									key: 'dimensions',
+									optional: true
+								}
+							],
+							multiple: false,
+							emptyContainer: true,
+							list: false,
+							seats: [
+								{
+									at: [304, 'dimensions'],
+									kinds: []
+								},
+								{
+									at: [198, 'annotations'],
+									kinds: [235, 236],
+									within: [
+										{
+											builder: 'dimensions',
+											key: 'annotations',
+											optional: true
+										}
+									],
+									many: true
+								}
+							]
+						},
+						{
+							name: 'throws',
+							steps: [
+								{
+									key: 'throws',
+									stored: '_throws',
+									optional: true
+								}
+							],
+							multiple: false,
+							seats: [
+								{
+									at: [304, 'throws'],
+									kinds: []
+								},
+								{
+									at: [302, 'types'],
+									kinds: [1, 102, 103, 104, 105, 106, 107, 108, 109, 288, 289, 290, 291, 292, 293, 294, 295],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										boolean: 109,
+										byte: 102,
+										char: 106,
+										double: 108,
+										float: 107,
+										int: 104,
+										long: 105,
+										short: 103
+									},
+									pattern: {
+										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'throws',
+											key: 'types'
+										}
+									],
+									many: true
+								}
+							]
+						},
+						{
+							name: 'body',
+							steps: [
+								{
+									key: 'body',
+									optional: true
+								}
+							],
+							multiple: false,
+							seats: [
+								{
+									at: [304, 'body'],
+									kinds: [211]
+								}
+							]
+						}
+					],
+					presets: [
+						{
+							steps: [
+								{
+									key: 'modifiers',
+									builder: 'modifiers',
+									optional: true
+								},
+								{
+									key: 'elements'
+								}
+							],
+							kind: 88
+						}
+					],
+					modifiers: {
+						final: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'modifiers',
+											builder: 'modifiers',
+											optional: true
+										},
+										{
+											key: 'elements'
+										}
+									],
+									kind: 119
+								}
+							]
+						},
+						synchronized: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'modifiers',
+											builder: 'modifiers',
+											optional: true
+										},
+										{
+											key: 'elements'
+										}
+									],
+									kind: 77
+								}
+							]
+						},
+						strictfp: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'modifiers',
+											builder: 'modifiers',
+											optional: true
+										},
+										{
+											key: 'elements'
+										}
+									],
+									kind: 142
+								}
+							]
+						}
+					},
+					when: [
+						{
+							absent: [],
+							required: ['name', 'parameters', 'returnType']
+						}
+					]
+				}
+			],
+			modifiers: ['default', 'strictfp', 'synchronized', 'final', 'readonly']
+		},
+		'declaration.member.method.static.private': {
+			root: true,
+			arms: [
+				{
+					kind: 304,
+					builder: 'methodDeclaration',
+					slots: [
+						{
+							name: 'typeParameters',
+							steps: [
+								{
+									key: 'typeParameters',
+									stored: '_type_parameters',
+									optional: true
+								}
+							],
+							multiple: false,
+							seats: [
+								{
+									at: [304, 'typeParameters'],
+									kinds: []
+								},
+								{
+									at: [260, 'typeParameters'],
+									kinds: [261],
+									within: [
+										{
+											builder: 'typeParameters',
+											key: 'typeParameters'
+										}
+									],
+									many: true
+								}
+							]
+						},
+						{
+							name: 'annotations',
+							steps: [
+								{
+									key: 'annotations',
+									optional: true
+								}
+							],
+							multiple: true,
+							seats: [
+								{
+									at: [304, 'annotations'],
+									kinds: [235, 236],
+									many: true
+								}
+							]
+						},
+						{
+							name: 'returnType',
+							steps: [
+								{
+									key: 'returnType'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [304, 'returnType'],
+									kinds: [1, 102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										boolean: 109,
+										byte: 102,
+										char: 106,
+										double: 108,
+										float: 107,
+										int: 104,
+										long: 105,
+										short: 103,
+										void: 110
+									},
+									pattern: {
+										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
+										flags: 'u'
+									}
+								}
+							]
+						},
+						{
+							name: 'name',
+							steps: [
+								{
+									key: 'name'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [304, 'name'],
+									kinds: [1],
+									leaf: 'identifier',
+									texts: [1],
+									pattern: {
+										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
+										flags: 'u'
+									}
+								}
+							]
+						},
+						{
+							name: 'parameters',
+							steps: [
+								{
+									key: 'parameters'
+								}
+							],
+							multiple: false,
+							nonEmpty: true,
+							list: true,
+							seats: [
+								{
+									at: [304, 'parameters'],
+									kinds: [298, 329]
+								},
+								{
+									at: [328, 'receiverParameter'],
+									kinds: [300],
+									within: [
+										{
+											builder: 'formalParametersReceiver',
+											key: 'receiverParameter'
+										}
+									]
+								}
+							]
+						},
+						{
+							name: 'dimensions',
+							steps: [
+								{
+									key: 'dimensions',
+									optional: true
+								}
+							],
+							multiple: false,
+							emptyContainer: true,
+							list: false,
+							seats: [
+								{
+									at: [304, 'dimensions'],
+									kinds: []
+								},
+								{
+									at: [198, 'annotations'],
+									kinds: [235, 236],
+									within: [
+										{
+											builder: 'dimensions',
+											key: 'annotations',
+											optional: true
+										}
+									],
+									many: true
+								}
+							]
+						},
+						{
+							name: 'throws',
+							steps: [
+								{
+									key: 'throws',
+									stored: '_throws',
+									optional: true
+								}
+							],
+							multiple: false,
+							seats: [
+								{
+									at: [304, 'throws'],
+									kinds: []
+								},
+								{
+									at: [302, 'types'],
+									kinds: [1, 102, 103, 104, 105, 106, 107, 108, 109, 288, 289, 290, 291, 292, 293, 294, 295],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										boolean: 109,
+										byte: 102,
+										char: 106,
+										double: 108,
+										float: 107,
+										int: 104,
+										long: 105,
+										short: 103
+									},
+									pattern: {
+										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'throws',
+											key: 'types'
+										}
+									],
+									many: true
+								}
+							]
+						},
+						{
+							name: 'body',
+							steps: [
+								{
+									key: 'body',
+									optional: true
+								}
+							],
+							multiple: false,
+							seats: [
+								{
+									at: [304, 'body'],
+									kinds: [211]
+								}
+							]
+						}
+					],
+					presets: [
+						{
+							steps: [
+								{
+									key: 'modifiers',
+									builder: 'modifiers',
+									optional: true
+								},
+								{
+									key: 'elements'
+								}
+							],
+							kind: 140
+						},
+						{
+							steps: [
+								{
+									key: 'modifiers',
+									builder: 'modifiers',
+									optional: true
+								},
+								{
+									key: 'elements'
+								}
+							],
+							kind: 88
+						}
+					],
+					modifiers: {
+						final: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'modifiers',
+											builder: 'modifiers',
+											optional: true
+										},
+										{
+											key: 'elements'
+										}
+									],
+									kind: 119
+								}
+							]
+						},
+						synchronized: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'modifiers',
+											builder: 'modifiers',
+											optional: true
+										},
+										{
+											key: 'elements'
+										}
+									],
+									kind: 77
+								}
+							]
+						},
+						strictfp: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'modifiers',
+											builder: 'modifiers',
+											optional: true
+										},
+										{
+											key: 'elements'
+										}
+									],
+									kind: 142
+								}
+							]
+						}
+					},
+					when: [
+						{
+							absent: [],
+							required: ['name', 'parameters', 'returnType']
+						}
+					]
+				}
+			],
+			modifiers: ['default', 'strictfp', 'synchronized', 'final', 'readonly']
+		},
+		'declaration.member.method.static.protected': {
+			root: true,
+			arms: [
+				{
+					kind: 304,
+					builder: 'methodDeclaration',
+					slots: [
+						{
+							name: 'typeParameters',
+							steps: [
+								{
+									key: 'typeParameters',
+									stored: '_type_parameters',
+									optional: true
+								}
+							],
+							multiple: false,
+							seats: [
+								{
+									at: [304, 'typeParameters'],
+									kinds: []
+								},
+								{
+									at: [260, 'typeParameters'],
+									kinds: [261],
+									within: [
+										{
+											builder: 'typeParameters',
+											key: 'typeParameters'
+										}
+									],
+									many: true
+								}
+							]
+						},
+						{
+							name: 'annotations',
+							steps: [
+								{
+									key: 'annotations',
+									optional: true
+								}
+							],
+							multiple: true,
+							seats: [
+								{
+									at: [304, 'annotations'],
+									kinds: [235, 236],
+									many: true
+								}
+							]
+						},
+						{
+							name: 'returnType',
+							steps: [
+								{
+									key: 'returnType'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [304, 'returnType'],
+									kinds: [1, 102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										boolean: 109,
+										byte: 102,
+										char: 106,
+										double: 108,
+										float: 107,
+										int: 104,
+										long: 105,
+										short: 103,
+										void: 110
+									},
+									pattern: {
+										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
+										flags: 'u'
+									}
+								}
+							]
+						},
+						{
+							name: 'name',
+							steps: [
+								{
+									key: 'name'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [304, 'name'],
+									kinds: [1],
+									leaf: 'identifier',
+									texts: [1],
+									pattern: {
+										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
+										flags: 'u'
+									}
+								}
+							]
+						},
+						{
+							name: 'parameters',
+							steps: [
+								{
+									key: 'parameters'
+								}
+							],
+							multiple: false,
+							nonEmpty: true,
+							list: true,
+							seats: [
+								{
+									at: [304, 'parameters'],
+									kinds: [298, 329]
+								},
+								{
+									at: [328, 'receiverParameter'],
+									kinds: [300],
+									within: [
+										{
+											builder: 'formalParametersReceiver',
+											key: 'receiverParameter'
+										}
+									]
+								}
+							]
+						},
+						{
+							name: 'dimensions',
+							steps: [
+								{
+									key: 'dimensions',
+									optional: true
+								}
+							],
+							multiple: false,
+							emptyContainer: true,
+							list: false,
+							seats: [
+								{
+									at: [304, 'dimensions'],
+									kinds: []
+								},
+								{
+									at: [198, 'annotations'],
+									kinds: [235, 236],
+									within: [
+										{
+											builder: 'dimensions',
+											key: 'annotations',
+											optional: true
+										}
+									],
+									many: true
+								}
+							]
+						},
+						{
+							name: 'throws',
+							steps: [
+								{
+									key: 'throws',
+									stored: '_throws',
+									optional: true
+								}
+							],
+							multiple: false,
+							seats: [
+								{
+									at: [304, 'throws'],
+									kinds: []
+								},
+								{
+									at: [302, 'types'],
+									kinds: [1, 102, 103, 104, 105, 106, 107, 108, 109, 288, 289, 290, 291, 292, 293, 294, 295],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										boolean: 109,
+										byte: 102,
+										char: 106,
+										double: 108,
+										float: 107,
+										int: 104,
+										long: 105,
+										short: 103
+									},
+									pattern: {
+										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'throws',
+											key: 'types'
+										}
+									],
+									many: true
+								}
+							]
+						},
+						{
+							name: 'body',
+							steps: [
+								{
+									key: 'body',
+									optional: true
+								}
+							],
+							multiple: false,
+							seats: [
+								{
+									at: [304, 'body'],
+									kinds: [211]
+								}
+							]
+						}
+					],
+					presets: [
+						{
+							steps: [
+								{
+									key: 'modifiers',
+									builder: 'modifiers',
+									optional: true
+								},
+								{
+									key: 'elements'
+								}
+							],
+							kind: 139
+						},
+						{
+							steps: [
+								{
+									key: 'modifiers',
+									builder: 'modifiers',
+									optional: true
+								},
+								{
+									key: 'elements'
+								}
+							],
+							kind: 88
+						}
+					],
+					modifiers: {
+						final: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'modifiers',
+											builder: 'modifiers',
+											optional: true
+										},
+										{
+											key: 'elements'
+										}
+									],
+									kind: 119
+								}
+							]
+						},
+						synchronized: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'modifiers',
+											builder: 'modifiers',
+											optional: true
+										},
+										{
+											key: 'elements'
+										}
+									],
+									kind: 77
+								}
+							]
+						},
+						strictfp: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'modifiers',
+											builder: 'modifiers',
+											optional: true
+										},
+										{
+											key: 'elements'
+										}
+									],
+									kind: 142
+								}
+							]
+						}
+					},
+					when: [
+						{
+							absent: [],
+							required: ['name', 'parameters', 'returnType']
+						}
+					]
+				}
+			],
+			modifiers: ['default', 'strictfp', 'synchronized', 'final', 'readonly']
+		},
+		'declaration.member.method.static.public': {
+			root: true,
+			arms: [
+				{
+					kind: 304,
+					builder: 'methodDeclaration',
+					slots: [
+						{
+							name: 'typeParameters',
+							steps: [
+								{
+									key: 'typeParameters',
+									stored: '_type_parameters',
+									optional: true
+								}
+							],
+							multiple: false,
+							seats: [
+								{
+									at: [304, 'typeParameters'],
+									kinds: []
+								},
+								{
+									at: [260, 'typeParameters'],
+									kinds: [261],
+									within: [
+										{
+											builder: 'typeParameters',
+											key: 'typeParameters'
+										}
+									],
+									many: true
+								}
+							]
+						},
+						{
+							name: 'annotations',
+							steps: [
+								{
+									key: 'annotations',
+									optional: true
+								}
+							],
+							multiple: true,
+							seats: [
+								{
+									at: [304, 'annotations'],
+									kinds: [235, 236],
+									many: true
+								}
+							]
+						},
+						{
+							name: 'returnType',
+							steps: [
+								{
+									key: 'returnType'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [304, 'returnType'],
+									kinds: [1, 102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										boolean: 109,
+										byte: 102,
+										char: 106,
+										double: 108,
+										float: 107,
+										int: 104,
+										long: 105,
+										short: 103,
+										void: 110
+									},
+									pattern: {
+										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
+										flags: 'u'
+									}
+								}
+							]
+						},
+						{
+							name: 'name',
+							steps: [
+								{
+									key: 'name'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [304, 'name'],
+									kinds: [1],
+									leaf: 'identifier',
+									texts: [1],
+									pattern: {
+										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
+										flags: 'u'
+									}
+								}
+							]
+						},
+						{
+							name: 'parameters',
+							steps: [
+								{
+									key: 'parameters'
+								}
+							],
+							multiple: false,
+							nonEmpty: true,
+							list: true,
+							seats: [
+								{
+									at: [304, 'parameters'],
+									kinds: [298, 329]
+								},
+								{
+									at: [328, 'receiverParameter'],
+									kinds: [300],
+									within: [
+										{
+											builder: 'formalParametersReceiver',
+											key: 'receiverParameter'
+										}
+									]
+								}
+							]
+						},
+						{
+							name: 'dimensions',
+							steps: [
+								{
+									key: 'dimensions',
+									optional: true
+								}
+							],
+							multiple: false,
+							emptyContainer: true,
+							list: false,
+							seats: [
+								{
+									at: [304, 'dimensions'],
+									kinds: []
+								},
+								{
+									at: [198, 'annotations'],
+									kinds: [235, 236],
+									within: [
+										{
+											builder: 'dimensions',
+											key: 'annotations',
+											optional: true
+										}
+									],
+									many: true
+								}
+							]
+						},
+						{
+							name: 'throws',
+							steps: [
+								{
+									key: 'throws',
+									stored: '_throws',
+									optional: true
+								}
+							],
+							multiple: false,
+							seats: [
+								{
+									at: [304, 'throws'],
+									kinds: []
+								},
+								{
+									at: [302, 'types'],
+									kinds: [1, 102, 103, 104, 105, 106, 107, 108, 109, 288, 289, 290, 291, 292, 293, 294, 295],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										boolean: 109,
+										byte: 102,
+										char: 106,
+										double: 108,
+										float: 107,
+										int: 104,
+										long: 105,
+										short: 103
+									},
+									pattern: {
+										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'throws',
+											key: 'types'
+										}
+									],
+									many: true
+								}
+							]
+						},
+						{
+							name: 'body',
+							steps: [
+								{
+									key: 'body',
+									optional: true
+								}
+							],
+							multiple: false,
+							seats: [
+								{
+									at: [304, 'body'],
+									kinds: [211]
+								}
+							]
+						}
+					],
+					presets: [
+						{
+							steps: [
+								{
+									key: 'modifiers',
+									builder: 'modifiers',
+									optional: true
+								},
+								{
+									key: 'elements'
+								}
+							],
+							kind: 138
+						},
+						{
+							steps: [
+								{
+									key: 'modifiers',
+									builder: 'modifiers',
+									optional: true
+								},
+								{
+									key: 'elements'
+								}
+							],
+							kind: 88
+						}
+					],
+					modifiers: {
+						final: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'modifiers',
+											builder: 'modifiers',
+											optional: true
+										},
+										{
+											key: 'elements'
+										}
+									],
+									kind: 119
+								}
+							]
+						},
+						synchronized: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'modifiers',
+											builder: 'modifiers',
+											optional: true
+										},
+										{
+											key: 'elements'
+										}
+									],
+									kind: 77
+								}
+							]
+						},
+						strictfp: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'modifiers',
+											builder: 'modifiers',
+											optional: true
+										},
+										{
+											key: 'elements'
+										}
+									],
+									kind: 142
+								}
+							]
+						}
+					},
+					when: [
+						{
+							absent: [],
+							required: ['name', 'parameters', 'returnType']
+						}
+					]
+				}
+			],
+			modifiers: ['default', 'strictfp', 'synchronized', 'final', 'readonly']
 		},
 		'declaration.member.static_block': {
 			root: true,

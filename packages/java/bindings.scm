@@ -20,7 +20,16 @@
 (method_declaration) @declaration.member.method
 (method_declaration type_parameters: (_) @typeParameters)
 (method_declaration type: (_) @returnType)
-(method_declaration (modifiers "static" @static))
+(method_declaration (modifiers "final" @final))
+(method_declaration (modifiers "synchronized" @synchronized))
+(method_declaration (modifiers "strictfp" @strictfp))
+((method_declaration (modifiers "static")) @declaration.member.method.static)
+((method_declaration (modifiers "public" "static")) @declaration.member.method.static.public)
+((method_declaration (modifiers "static" "public")) @declaration.member.method.static.public)
+((method_declaration (modifiers "private" "static")) @declaration.member.method.static.private)
+((method_declaration (modifiers "static" "private")) @declaration.member.method.static.private)
+((method_declaration (modifiers "protected" "static")) @declaration.member.method.static.protected)
+((method_declaration (modifiers "static" "protected")) @declaration.member.method.static.protected)
 ((method_declaration (modifiers "abstract") !body) @declaration.member.method.signature.abstract)
 (interface_body (method_declaration !body) @declaration.member.method.signature)
 (constructor_declaration) @declaration.member.constructor
