@@ -1,6 +1,5 @@
 import { GENERATED_HEADER_TEXT } from '../../util/generated-source.ts';
-import type { QueryPlan, QuerySubject, SlotSubject, StepAnchor } from '@sittir/types';
-import type { PortableContainer, PortableDecimalParts, PortableSeat, PortableSlotRoute, PortableStep } from '@sittir/types';
+import type { PortableContainer, PortableDecimalParts, PortableSeat, PortableSlotRoute, PortableStep, QueryPlan, QuerySubject, SlotSubject, StepAnchor } from '@sittir/types/portable-build';
 import type { ProjectionArm, ProjectionContainer, ProjectionEmitInput, ProjectionEntry, ProjectionUnwrap } from '../inputs/portable-project.ts';
 import type { EmitBuilt } from './index.ts';
 import type { EmitDiagnostic } from '../inputs/index.ts';
