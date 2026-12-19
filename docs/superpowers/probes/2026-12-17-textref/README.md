@@ -2,7 +2,7 @@
 
 **Review record · 2026-12-18** · [Design and decision register](../../specs/2026-12-16-textref-rendered-text-design.md#decision-register)
 
-The experimental baseline is [`ef805f1`](https://github.com/refactory-lang/sittir/commit/ef805f1d2397d0c8b0bff5f84bd557f7c7509ee3). These probes live outside the runtime. The baseline checks call existing explicit `$with.slot` methods. The draft experiment adds an adapter for the proposed callback and scoped builder. The native replacement-table renderer remains design work.
+The experimental baseline is [`ef805f1`](https://github.com/refactory-lang/sittir/commit/ef805f1d2397d0c8b0bff5f84bd557f7c7509ee3). These probes live outside the runtime. The baseline checks call existing explicit `$with.slot` methods. The draft experiment passes `(draft, build)` to the proposed `$with` callback and keeps scope binding internal. The native replacement-table renderer remains design work.
 
 | Question | Observed result | Consequence |
 | --- | --- | --- |

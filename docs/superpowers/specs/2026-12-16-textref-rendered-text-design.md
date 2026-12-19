@@ -22,12 +22,11 @@ Keep `$query`, `$snapshot`, original coordinates and diagnostics on the live rea
 ```ts
 const renamed = fn.$with.name(engine.build.identifier('renamed'))
 
-const edited = fn.$with(draft => {
+const edited = fn.$with((draft, build) => {
   draft.name = 'renamed'
-  const b = engine.build.scope(draft)
-  draft.parameters.splice(0, 0, b.parameter({
+  draft.parameters.splice(0, 0, build.parameter({
     name: 'count',
-    type: b.identifier('Count')
+    type: build.identifier('Count')
   }))
 })
 ```
@@ -43,20 +42,37 @@ Editing a function returns a function. To get a changed file, start at the file 
 
 ### Scoped builders
 
-`engine.build.scope(draft)` binds the grammar's builders to that draft invocation. Require a live draft from the same engine. Reuse the binding throughout the invocation, including when reached through a child. Keep `engine.scope()` for ownership. Calls through the ordinary `engine.build` keep their ordinary results, even inside a callback. No ambient switch, public trailing parameter or third `nodeStorage` mode is needed.
+`$with` always calls the callback with `(draft, build)`. Type the second argument as the receiver grammar's bound draft builders. A callback can ignore it for a simple edit or destructure it as `(draft, { parameter, identifier })`. Pass both arguments regardless of the callback's declared arity. A default parameter or a rest parameter can hide use of the second argument.
+
+Keep scope binding internal. Each invocation supplies one namespace for the entire draft, including child edits. Nested callbacks get independent bindings, even on the same engine. Neither the draft nor the public builder namespace gains a scope accessor. Keep `engine.scope()` for ownership. Calls through the ordinary `engine.build` keep their ordinary results, even inside a callback.
 
 | Expression | Value before publication |
 | --- | --- |
 | `draft.name = 'renamed'` | Validated string in one override |
-| `b.identifier('renamed')` | Opaque scoped value containing a validated spelling |
-| `b.parameter({ name: 'x', type: b.identifier('T') })` | Scoped construction referencing normalized inputs |
+| `build.identifier('renamed')` | Opaque scoped value containing a validated spelling |
+| `build.parameter({ name: 'x', type: build.identifier('T') })` | Scoped construction referencing normalized inputs |
 | `engine.build.identifier('renamed')` | Ordinary engine-bound JS leaf with its usual lifetime |
 
-Extend `scopedBuild(table, handle)` in `packages/common/src/create-engine.ts` with an optional private construction target. Resolve `scope` on the unscoped builder namespace and reserve that root member during builder naming. Check all generated namespaces for collisions. Bind the target once and propagate it through nested namespaces, extracted methods, aliases, defaults, child coercions and wrapper construction. Keep public builder arguments unchanged, including variadic forms. Never put the target on the shared handle.
+### Generated builders and internal binding
 
-In the existing factory emitter, share the spelling checks, config normalization, slot admission and form selection. Pass the bound target to those routines internally. After validation, route the normalized inputs either to ordinary materialization or to a callback-local store. Make this choice **before** `leafLiteral`, an object node constructor or an arena write. Calling a finished regular builder and wrapping its result loses the allocation benefit. Keep the usual object and arena writers. The scoped route needs a small JS store and a way to consume normalized inputs at publication. It needs no separate grammar generator. In particular, an ordinary object-mode node has public methods and fails the arena engine's storage check.
+Reuse the object builder's data before it attaches the public node API. Today the Rust [object parameter builder](https://github.com/refactory-lang/sittir/blob/ef805f1d2397d0c8b0bff5f84bd557f7c7509ee3/packages/rust/src/factories/objects.ts#L6112) computes the stored fields and assembles a complete node in the same function. Extract the generated data construction so ordinary objects and drafts share one definition. For a parameter the structural part is `{ $type, _mutable, _name, _type }`. Preserve the chosen form, list options and explicit layout or sides wherever applicable. Public getters map those storage keys to names such as `draft.name`.
+
+Emit the parallel draft entry points in a private `factories/draft.ts` from the existing `FactoryEmitter` pass in `packages/codegen/src/emitters/factories.ts`. Keep this module thin. Reuse the object data constructors and the grammar's validation and coercion rules. Give ordinary and draft calls distinct endings at generation time so ordinary calls incur no draft test.
+
+| Generated module | End of a builder call |
+| --- | --- |
+| `factories/objects.ts` | Attach the ordinary node API, engine and rebuild inputs to newly constructed object data. |
+| `factories/records.ts` | Produce an ordinary leaf literal or write an arena record and return its view. |
+| `factories/draft.ts` | Stage the validated spelling or bare object data in the callback's JS store and return a typed pending value. |
+
+1. **Share data construction.** Generate one routine per object shape to normalize its slots. Use a private leading session argument on the draft entry points and preserve the public argument list after binding, including overloads and variadic lists. Keep constant kind IDs as constants. For a leaf, share the spelling check and stage kind and text before `leafLiteral`. For a compound, stage the normalized slots before creating any node methods, handle, rebuild config, cached views or arena allocation. The draft supplies its own session-aware child admission, resolving the kind and form of pending children and checking actual ownership of ordinary inputs. A bare string assignment uses the same spelling and destination checks directly.
+2. **Generate the matching namespace and types.** Use the existing builder paths and overlay routes in `overlays/builder-namespace.ts` and `ir.ts` to produce the private draft table and the type of the callback's second parameter. Follow the engine's selected strict or coercing surface. Accept compatible pending children alongside admitted ordinary inputs and return kind-specific pending values. Wire aliases, variants, defaults, implicit child coercions, list items and wrappers to the draft functions with the same session. A nested call through the ordinary `factories/raw.ts` dispatch could allocate an intermediate node. Leave that dispatch and the public `nodeStorage` options unchanged.
+3. **Bind once at callback entry.** Make the private table available through the generated language hooks. Share the namespace traversal of `scopedBuild` in `packages/common/src/create-engine.ts`. Lazily bind each reached function to the invocation's session, cache it within that invocation and allocate the pending store on first construction. Destructuring keeps the binding. Never put the session on the shared engine handle. The runtime needs no list of grammar-specific function names.
+4. **Settle only completed values.** Pending values bypass ordinary build middleware and per-call `handle.settle`, which expect completed nodes. Continue to validate inputs. Use the engine's existing object or arena writer for surviving constructions and apply the normal rebuild checks to the completed result once. Preserve middleware and settlement for calls through `engine.build`.
 
 Capture configs and list membership by value. A scoped construction has no public node methods, arena address or release obligation of its own. Check ownership and the destination before replacing a slot. Each placement gets its own editable occurrence. Retaining the token after exit gives no access to the engine. Reject ordinary nodes from incompatible engines or storage modes under the existing placement rules. Never pass a scoped value to an ordinary builder as a live node.
+
+Keep staged data private and immutable. An ordinary object accessor can cache a holder-specific leaf view in its slot. A draft keeps occurrence views and edits separately, so it can use the same pending value twice. At publication, give each changed occurrence its own final slots. Only the object writer attaches the ordinary API. The arena writer consumes the slots directly. Existing subtrees retain their lazy views throughout the callback.
 
 ### Publication and lifetime
 
@@ -429,7 +445,7 @@ On `ef805f1` with the Rust grammar, arena storage and Node 26.15.0 on macOS arm6
 - Replace the [historical origin assertions](https://github.com/refactory-lang/sittir/blob/ef805f1d2397d0c8b0bff5f84bd557f7c7509ee3/packages/rust/tests/is-guards.test.ts#L36) in common, generated language, tool and type tests. Reject both removed guards and the provenance exports in consumer tests. Check node recognition, invalid config objects, language and engine checks, error values, empty forms and immutable updates in both storage modes.
 - Keep a live read handle and reach the same unchanged child through a rebuilt root. Acquire the handles in both orders. Only the former may query or snapshot the input. Release it and the original root, then render and edit the surviving value after address reuse. Reverse release order in a second trial. Check identity, original input positions and reference counts. With 6,400 items, separately count run allocations, item visits and holds for a side-only edit, a one-item replacement and an unrelated sibling edit. Require no item-run copy for the side-only or sibling case when that run is unchanged.
 - Type-check direct and callback `$with` on ordinary and read-capable handles in both storage modes. Edit just the second of two identical named units. Direct reads still yield primitive IDs. The original stays unchanged and only a no-write result preserves its read capabilities. Exercise multiple edits, later indexed reads, a saved item across splice, a removed occurrence, missing fields, callbacks that throw or return values, expired and foreign views, and nested invocations. Check one publication per affected occurrence and run.
-- Verify builder binding across every grammar, including aliases and nested coercions. Compare direct, string and scoped renames for accepted and rejected spellings, including destination-only rejection. No draft allocation may reach the arena before commit. Unused, overwritten and aborted constructions must publish nothing. Confirm ordinary builders still work inside the callback. Verify direct and scoped construction agree on the final form, sides, wrapper placement, rendering and release counts.
+- Compare generated draft builder paths, variants, argument forms and slot admission with the corresponding ordinary surface in every grammar. Type-check one-argument callbacks, destructuring, default parameters, aliases and nested coercions. Reject pending values used as live nodes. Compare direct, string and scoped renames for accepted and rejected spellings, including destination-only rejection. Instrument both ordinary construction paths to catch a nested coercion escaping the draft. Unused, overwritten and aborted constructions must publish nothing. Confirm ordinary builders still run their hooks inside the callback and pending values never reach those hooks. Verify direct and scoped construction agree on the final form, sides, wrapper placement, rendering and release counts.
 - Round-trip both target tags and deletion. Test a shared target on failure and final drop. Reject unknown tags and crossing byte ranges. Exercise a change in adopted writer options and an override followed by an ordinary render.
 - Repeat `[x, f(y)]` to `$with.elements(z)` with both comments and the 4 MiB pad through public calls. Release the original, render, drain, force address reuse, read the leading side and edit the elements again. Require both comments and no residual dependency through either wrapper. No hook, manual settle or retained source handle may assist. A fresh-only value without an eligible template must release the input even before rendering. Run the separate legitimate-reader control.
 - Exercise each count path on success and rollback. Retain another kind with the same spelling, a different spelling in the same chunk, a pooled nested comment, a shared target and a skipped sibling in separate trials. Require each old dependency to end exactly at its own last use.
@@ -481,7 +497,7 @@ The rules here define the implementation contract. They supersede the alternativ
 | --- | --- | --- |
 | Node identity | One value model. Read-only input operations require a live occurrence. Delete both origin guards and both stamps. | The same record can be reached through handles with different read capabilities. Its identity, effective sides and ownership rules agree. |
 | Deep edits | `$with` accepts a synchronous callback with zero or more writes. Return the original on a read-only call or publish the changed receiver once. Keep direct setters, list `$edit` and immutable side edits. | Editing the second of two equal children leaves the first, the original and another root unchanged in both storage modes. |
-| Construction | Bind `engine.build.scope(draft)` to a private construction target. Share generated grammar checks. Coerce eligible string names in the setter. | A scoped value can be placed twice and edited independently. A saved token cannot cross calls. Bare renames need no intermediate leaf. |
+| Construction | Generate `factories/draft.ts` in the existing factory pass. Bind its builders internally and pass them as the second callback argument. Coerce eligible string names in the setter. | A scoped value can be placed twice and edited independently. Extracted builders expire on exit. A saved token cannot cross calls. Bare renames need no intermediate leaf. |
 | Span placement | Keep the blank-kind inline compound span and one-word addressed leaf. Limit optional side layering to one. | Round-trip both codecs at 65,533 and 65,534 bytes and after repeated edits. No historical side chain. |
 | Spelling lifetime | Retire per spelling across kinds. Intern comment captures at read time. | Keeping a neighbor alive cannot retain an unrelated 4 MiB entry. Verify all six Rust comment forms and typed content after input release. |
 | Slot order | Both storage modes use the selected grammar form's slot order and each list's item order. | Reverse a list with comments attached, repeat with a fresh build and compare structural traversal and output. |

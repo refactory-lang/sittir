@@ -5,16 +5,15 @@ The [design](../../../specs/2026-12-16-textref-rendered-text-design.md#immutable
 ```ts
 const renamed = fn.$with.name(engine.build.identifier('renamed'))
 
-const edited = fn.$with(draft => {
+const edited = fn.$with((draft, build) => {
   draft.name = 'renamed'
-  const b = engine.build.scope(draft)
-  draft.parameters.splice(0, 0, b.parameter({ name: 'count', type: b.identifier('Count') }))
+  draft.parameters.splice(0, 0, build.parameter({ name: 'count', type: build.identifier('Count') }))
 })
 ```
 
 ## Try it
 
-Only the direct setter above ships on the experimental baseline. The standalone adapter below supplies the proposed callback and builder scope as `edit.$with` and `edit.build.scope`. The adapter `editable` belongs only to this experiment. It leaves the engine, generated nodes and native binding untouched.
+Only the direct setter above ships on the experimental baseline. The standalone adapter `editable(fn)` supplies the proposed callback through `edit.$with`. Its second argument is already bound to this invocation. You can ignore it for a rename or destructure the builders you need, as in the example below. The adapter leaves the engine, generated nodes and native binding untouched.
 
 With the Rust grammar built, run this example from this directory as an ES module.
 
@@ -27,10 +26,9 @@ try {
   const file = await engine.parse('fn foo(a: i32, b: i32) {}')
   const fn = file.statements()[0]
   const edit = editable(fn)
-  const result = edit.$with(draft => {
-    const b = edit.build.scope(draft)
+  const result = edit.$with((draft, { parameter, identifier }) => {
     const second = draft.parameters[1]
-    draft.parameters.splice(0, 1, b.parameter({ name: 'count', type: b.identifier('Count') }))
+    draft.parameters.splice(0, 1, parameter({ name: 'count', type: identifier('Count') }))
     second.name = 'value'
     draft.name = 'renamed'
   })
@@ -49,7 +47,11 @@ The callback returns nothing. A read-only call returns the receiver itself. A ch
 - Assigning a string to an eligible `name` validates it and stores the spelling. Reading `draft.name.text` then creates a temporary leaf view. A write alone needs no leaf. The destination check matters. TypeScript's identifier builder accepts `class`, while the function name setter rejects it.
 - A scoped builder returns a symbol backed by invocation-local data. A symbol can be placed more than once. Each occurrence has its own changes. Unplaced or discarded values never reach the arena. The scoped builder, extracted methods and tokens expire on exit.
 - `engine.build.identifier('x')` still creates a real, engine-bound JS leaf. The baseline allocates its text in the arena on placement. A regular object-mode parameter has node methods and cannot be inserted directly into an arena-engine list.
-- The probe uses the generated slot layout and reads the tracked grammar model once per language in [rules.mjs](rules.mjs). It covers identifiers in Rust, TypeScript and Python plus Rust parameter and let-declaration construction. It snapshots those flat configs and checks required fields on construction and child placement on insertion. Production should share the existing generated validation and normalization code, bind the optional target once and stage the normalized inputs before allocating. The experiment does not change codegen or add an engine storage mode.
+- The probe uses the generated slot layout and reads the tracked grammar model once per language in [rules.mjs](rules.mjs). It covers identifiers in Rust, TypeScript and Python plus Rust parameter and let-declaration construction. It snapshots those flat configs and checks required fields on construction and child placement on insertion.
+
+The probe handwrites this small set of builders. The [production design](../../../specs/2026-12-16-textref-rendered-text-design.md#generated-builders-and-internal-binding) shares object data construction and emits thin `factories/draft.ts` entry points in the existing factory pass. The runtime binds those functions internally and publishes the surviving values through the selected storage. The experiment leaves codegen and the engine's storage options unchanged.
+
+The [builder checks](builder.test.mjs) compare the stored fields of Rust object parameters with the draft's values for both `arg: Count` and `mut arg: Count`. They also verify the attributed wrapper and the rendered result. An ordinary object's first `name()` read replaces its stored literal with a view. The draft keeps views separate from the staged data. These checks establish equivalent values for the example. The shared generated constructor remains implementation work.
 
 ## What gets copied
 
