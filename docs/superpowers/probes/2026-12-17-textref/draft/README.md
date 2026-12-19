@@ -1,6 +1,6 @@
 # Lazy JS drafts
 
-The [design](../../../specs/2026-12-16-textref-rendered-text-design.md#immutable-edits) proposes a callable `$with` on every editable receiver. A callback can make multiple changes. The ordinary setter remains available for one direct change.
+This historical prototype explores callback syntax, staged builders and lazy reads. Its adapter returns a separate result and keeps the original usable. The [current design](../../../specs/2026-12-16-textref-rendered-text-design.md#updating-an-existing-owner) commits changes to one existing owner. The examples below exercise the earlier behavior.
 
 ```ts
 const renamed = fn.$with.name(engine.build.identifier('renamed'))
@@ -13,7 +13,7 @@ const edited = fn.$with((draft, build) => {
 
 ## Try it
 
-Only the direct setter above ships on the experimental baseline. The standalone adapter `editable(fn)` supplies the proposed callback through `edit.$with`. Its second argument is already bound to this invocation. You can ignore it for a rename or destructure the builders you need, as in the example below. The adapter leaves the engine, generated nodes and native binding untouched.
+Only the direct setter above ships on the experimental baseline. The standalone adapter `editable(fn)` supplies the experimental callback through `edit.$with`. Its second argument is already bound to this invocation. You can ignore it for a rename or destructure the builders you need, as in the example below. The adapter leaves the engine, generated nodes and native binding untouched.
 
 With the Rust grammar built, run this example from this directory as an ES module.
 
@@ -40,7 +40,7 @@ try {
 }
 ```
 
-The callback returns nothing. A read-only call returns the receiver itself. A changed call returns a regular handle of the receiver's kind. Getters expose properties inside the callback. A view follows its occurrence across index changes. Replacing or removing that occurrence invalidates the view and its descendants. All views expire on exit, including when the callback throws. Lists expose length, indexed reads, indexed replacement and `splice(start, count, ...items)` with integer bounds. Splice returns nothing so deleting a range never has to hydrate the removed items.
+**Adapter behavior.** The callback returns nothing. A read-only call returns the receiver itself. A changed call returns a regular handle of the receiver's kind. Getters expose properties inside the callback. A view follows its occurrence across index changes. Replacing or removing that occurrence invalidates the view and its descendants. All views expire on exit, including when the callback throws. Lists expose length, indexed reads, indexed replacement and `splice(start, count, ...items)` with integer bounds. Splice returns nothing so deleting a range never has to hydrate the removed items.
 
 ## When nodes are created
 
@@ -62,13 +62,13 @@ The 21 prototype tests cover the existing arena writer. The steps below describe
 3. After successful return, check edited paths, then use the existing JS arena scope, record and run allocators, ownership operations and list options. Write reachable changed holders once, reuse unchanged cells with holds, and create the ordinary result view at the root. The native renderer sees a regular arena record. No JS draft crosses the binding.
 4. A changed flat run still costs a linear pass over its final items. The result's public wrappers can also materialize data. The counters cover the prototype's own reads, views and structural writes. Factory calls inside user code, runtime wrappers, text allocations and memory retained by existing backing rules are outside those counters.
 
-### Proposed ownership rules
+### Current ownership rules
 
-- Keep draft reads lazy. A callback without writes returns the identical receiver, including any borrowed lifetime. A changed call publishes the entire surviving receiver once, including untouched records, runs, sides and comment structures. Repeating one input creates distinct placements. Only immutable text and context-free TextRef descriptors can be shared.
-- Validate a replacement before changing the slot. On success release the displaced binding and invalidate its stale views before the setter or splice returns. Removing a borrow leaves the donor intact. Dropping a pending JS value requires no arena record. Free an owned unpublished record and its displaced descendants before returning. Whole-root disposal can still run in batches. A rejected write preserves the old binding.
-- Child views expire when their owner is released. Public scopes lose `scope.keep()`. Editing a child returns a new subtree only when the callback writes. The original tree remains usable. No consuming edit or public copy operation is required.
+- Stage edits lazily in JS. A successful draft assignment drops its previous binding and invalidates displaced draft views immediately. Replacing a borrow leaves the donor intact. Discarding a pending value requires no arena record. An invalid assignment preserves its previous binding.
+- Commit the validated changes once to the current owner. A successful commit replaces live slots and frees the removed records and their displaced descendants before returning. Unchanged items can stay in the same run for a fixed-width replacement. When resizing a list, transfer surviving edges exactly once. A throw or failed commit leaves the tree intact.
+- A successful commit preserves no previous tree. Child views borrow from their owner. There is no public `$copy()` or `scope.keep()`. Only immutable text and context-free TextRef descriptors can be shared.
 
-The [exclusive copy model](../ownership-replay/exclusive.md) estimates how much structure the changed receiver contains. The following prototype checks and timings use the earlier ownership rules.
+The [full-copy model](../ownership-replay/exclusive.md) estimates an alternative that preserved the original. The checks and timings below use the earlier adapter with shared structure.
 
 ## Checks
 
@@ -96,11 +96,11 @@ The following measurements predate scoped construction and use ordinary built in
 | 6,400 | 1 | 1.350 | 0.942 |
 | 6,400 | 8 | 1.322 | 0.967 |
 
-This microbenchmark uses repeated built identifiers. It measures two JS publication paths on the experimental baseline. Measure draft access, complete receiver publication and release separately on the exclusive implementation before drawing conclusions about speed.
+This microbenchmark uses repeated built identifiers. It measures two JS publication paths on the experimental baseline. Measure staging, owner commit and synchronous slot release separately before drawing conclusions about speed.
 
 ## Limits
 
 - This exercise uses the private arena codec and trusted grammar values. It covers materialized records with generated slot metadata. Object storage, independent root leaves, count slots, unit edits and a complete set of grammar-specific projections and admission checks are outside its scope. Do not use it as a public validator.
 - The Rust parameter example preserves the attributed wrapper on reads and recreates it for inserted plain parameters. The probe handles optional separated lists with an unambiguous item layout. It does not generate adapters for every possible wrapper or form.
-- It rejects changed holders with trivia rows or replacement metadata it cannot preserve. Existing unchanged subtrees retain their bytes. The existing renderer formats rebuilt regions. This experiment does not implement immutable trivia editing, replacement tables, source rebasing or asynchronous release.
+- It rejects changed holders with trivia rows or replacement metadata it cannot preserve. Existing unchanged subtrees retain their bytes. The existing renderer formats rebuilt regions. This experiment does not implement single-owner commits, trivia editing, replacement tables, source rebasing or asynchronous release.
 - The proxy is a small indexed view. It is not an Array. Callbacks must be synchronous and must not manually dispose the engine or release handles during editing. Intermediate node construction by explicit factory calls follows the engine's ordinary lifetime rules.

@@ -96,12 +96,12 @@ renamed.$render(); // "fn handle( x: u8 ) {\n    // keep me\n    run(x);\n}"
 
 ### Draft edits under review
 
-The [immutable edit design](docs/superpowers/specs/2026-12-16-textref-rendered-text-design.md#immutable-edits)
+The [owner edit design](docs/superpowers/specs/2026-12-16-textref-rendered-text-design.md#owner-edits)
 proposes this syntax for editing several fields in one call.
 
 <!-- snippet: illustrative -->
 ```ts
-const edited = fn.$with((draft, build) => {
+fn.$with((draft, build) => {
   draft.name = 'renamed'
   draft.parameters.splice(0, 0, build.parameter({ name: 'count', type: build.identifier('Count') }))
 })
@@ -113,14 +113,15 @@ rename. Ordinary `rs.build` calls keep their usual behavior. Callable `$with` is
 only through the [standalone JS experiment](docs/superpowers/probes/2026-12-17-textref/draft/README.md)
 on this branch. Its `editable` adapter is private to the experiment.
 
-In the [proposed ownership model](docs/superpowers/specs/2026-12-16-textref-rendered-text-design.md#exclusive-structural-ownership),
-reading a child borrows it from its parent. A read-only callback returns the same
-view. Each structural allocation has one owner. A changed `$with` publishes a
-separate tree because the original stays usable. Only text can be shared.
-The [single-owner case](docs/superpowers/specs/2026-12-16-textref-rendered-text-design.md#updating-an-existing-owner)
-can reuse untouched records in place and is under design review.
-Batch file edits in one `$with` call to copy the file structure once. A successful
-draft write releases the previous binding immediately.
+In the [proposed ownership model](docs/superpowers/specs/2026-12-16-textref-rendered-text-design.md#updating-an-existing-owner),
+the owner commits the changes once. Aliases of the root see the current tree.
+Editing a borrowed function updates its file and returns a fresh view of the
+function. Reacquire other child views after a successful edit. Failed edits
+and read-only calls leave the tree and its views unchanged.
+
+The owner releases removed records at commit and keeps untouched records in
+place. It may still use old source bytes to speed up rendering. The standalone
+experiment demonstrates draft syntax and retains its earlier copying behavior.
 
 The [implementation plan](docs/superpowers/plans/2026-12-18-textref-rendered-text.md) covers
 the public API, storage migration, rendering and release checks.
