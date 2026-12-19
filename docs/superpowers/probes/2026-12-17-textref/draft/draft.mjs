@@ -514,7 +514,7 @@ function update(receiver, callback, stats) {
 	const session = { handle, arena, engine: handle.current, stats, views: [], revoke: [], pins: new Set() };
 	try {
 		const root = record(session, null, pin(session, receiver));
-		const result = callback(expose(root));
+		const result = callback(expose(root), builders(session));
 		check(result === undefined, 'A draft callback must be synchronous and return nothing');
 		active(root);
 		if (root.dirty) {
@@ -538,14 +538,6 @@ function update(receiver, callback, stats) {
 export function editable(receiver) {
 	let last;
 	return Object.freeze({
-		// Stand-in for the scoped member of the engine's builder namespace.
-		build: Object.freeze({
-			scope(draft) {
-				const { session } = active(states.get(draft));
-				check(session.handle === handleOf(receiver), 'Foreign draft engine');
-				return (session.builders ??= builders(session));
-			}
-		}),
 		get stats() {
 			return last;
 		},

@@ -32,8 +32,7 @@ for (const [language, source] of [
 			}
 			if (!ordinary) {
 				assert.equal(
-					edit.$with((draft) => {
-						const build = edit.build.scope(draft);
+					edit.$with((draft, build) => {
 						assert.throws(() => {
 							draft.name = text;
 						}, /identifier/);
@@ -50,8 +49,7 @@ for (const [language, source] of [
 			} catch (error) {
 				assert.match(error.message, /reserved word/);
 				assert.equal(
-					edit.$with((d) => {
-						const build = edit.build.scope(d);
+					edit.$with((d, build) => {
 						const value = build.identifier(text);
 						assert.throws(() => {
 							d.name = text;
@@ -73,8 +71,7 @@ for (const [language, source] of [
 			});
 			assert.equal(edit.stats.views, 1);
 			assert.equal(edit.stats.slotReads, 0);
-			const viaBuilder = edit.$with((draft) => {
-				const build = edit.build.scope(draft);
+			const viaBuilder = edit.$with((draft, build) => {
 				draft.name = build.identifier(text);
 			});
 			for (const result of [changed, viaBuilder]) {
@@ -97,8 +94,7 @@ test('scoped construction is deferred, including composites inserted more than o
 	const edit = editable(fn);
 	const before = engine.diagnostics.arenaMemory();
 	let escaped, saved;
-	const next = edit.$with((d) => {
-		const build = edit.build.scope(d);
+	const next = edit.$with((d, build) => {
 		saved = build.identifier;
 		escaped = build.identifier('Count');
 		const config = { name: 'arg', type: escaped };
@@ -139,8 +135,7 @@ test('unused, overwritten, foreign and aborted builds never publish', async (t) 
 	const file = await engine.parse('fn foo() {}');
 	const edit = editable(file.statements()[0]);
 	const before = engine.diagnostics.arenaMemory();
-	edit.$with((d) => {
-		const build = edit.build.scope(d);
+	edit.$with((d, build) => {
 		const value = build.identifier('old');
 		build.parameter({ name: 'unused', type: value });
 		assert.throws(() => build.parameter({ name: 'oops' }), /type/);
@@ -161,8 +156,7 @@ test('unused, overwritten, foreign and aborted builds never publish', async (t) 
 	assert.equal(edit.stats.records, 0);
 	assert.throws(
 		() =>
-			edit.$with((d) => {
-				const build = edit.build.scope(d);
+			edit.$with((d, build) => {
 				d.name = build.identifier('discarded');
 				d.parameters.splice(0, 0, build.parameter({ name: 'arg', type: build.identifier('T') }));
 				throw new Error('abort');
@@ -171,8 +165,7 @@ test('unused, overwritten, foreign and aborted builds never publish', async (t) 
 	);
 	assert.equal(edit.stats.records, 0);
 	assert.deepEqual(engine.diagnostics.arenaMemory(), before);
-	const result = edit.$with((d) => {
-		const build = edit.build.scope(d);
+	const result = edit.$with((d, build) => {
 		d.parameters.splice(0, 0, build.parameter({ name: 'a', type: build.identifier('T') }));
 		d.parameters.splice(0, 1);
 		d.name = 'finalName';
@@ -186,7 +179,7 @@ test('unused, overwritten, foreign and aborted builds never publish', async (t) 
 	assert.equal(file.$render(), 'fn foo() {}');
 });
 
-test('scope binds one invocation and leaves the ordinary engine builder unchanged', async (t) => {
+test('each callback has its own builders and leaves ordinary engine builders unchanged', async (t) => {
 	const engine = await rust.createEngine({ nodeStorage: 'arena' });
 	const other = await rust.createEngine({ nodeStorage: 'arena' });
 	const objects = await rust.createEngine({ nodeStorage: 'object' });
@@ -198,39 +191,104 @@ test('scope binds one invocation and leaves the ordinary engine builder unchange
 	const file = await engine.parse('fn foo() {}');
 	const fn = file.statements()[0];
 	const edit = editable(fn);
-	const foreign = editable(await other.parse('fn other() {}'));
+	const foreign = editable((await other.parse('fn other() {}')).statements()[0]);
 	const make = objects.build;
 	const param = make.parameter({ name: make.identifier('arg'), type: make.identifier('Count') });
 	assert.equal(typeof param.$render, 'function');
 	assert.equal(typeof param.$with.name, 'function');
 	assert.equal(typeof param.$trivia, 'object');
 	assert.throws(() => engine.build.parameters([param]), /storing nodes as object/);
-	assert.throws(() => edit.build.scope(fn), /Expired/);
+	assert.equal('build' in edit, false);
 	let saved;
-	const next = edit.$with((d) => {
-		saved = d;
-		const b = edit.build.scope(d);
-		assert.equal(edit.build.scope(d.body), b);
-		assert.throws(() => foreign.build.scope(d), /Foreign/);
+	const next = edit.$with((d, build) => {
+		saved = build;
+		assert.equal('$build' in d, false);
+		assert.equal('scope' in build, false);
 		const old = engine.build.identifier('foo');
 		assert.equal(old.$engine(), engine);
 		assert.equal(old.$text(), 'foo');
-		const { identifier } = b;
+		const { identifier } = build;
 		const name = identifier('nested');
 		assert.equal(name.$render, undefined);
-		edit.$with((inner) => {
-			const local = edit.build.scope(inner);
-			assert.notEqual(local, b);
-			assert.throws(() => {
-				inner.name = name;
-			}, /Foreign/);
-			assert.throws(() => {
-				d.name = local.identifier('wrong');
-			}, /Foreign/);
-		});
+		for (const target of [edit, foreign]) {
+			let innerBuilder;
+			target.$with((inner, local) => {
+				innerBuilder = local;
+				assert.notEqual(local, build);
+				assert.throws(() => {
+					inner.name = name;
+				}, /Foreign/);
+				assert.throws(() => {
+					d.name = local.identifier('wrong');
+				}, /Foreign/);
+			});
+			assert.throws(() => innerBuilder.identifier('late'), /Expired/);
+		}
 		d.name = name;
 	});
-	assert.throws(() => edit.build.scope(saved), /Expired/);
+	assert.throws(() => saved.identifier('late'), /Expired/);
 	assert.equal(next.$render().trim(), 'fn nested() {}');
 	assert.equal(fn.$render().trim(), 'fn foo() {}');
+});
+
+test('destructured builders work with a default parameter and expire on either exit', async (t) => {
+	const engine = await rust.createEngine({ nodeStorage: 'arena' });
+	t.after(() => engine.dispose());
+	const file = await engine.parse('fn foo() {}');
+	const edit = editable(file.statements()[0]);
+	let saved;
+	const next = edit.$with((draft, { parameter, identifier } = {}) => {
+		saved = identifier;
+		draft.parameters.splice(0, 0, parameter({ name: 'count', type: identifier('Count') }));
+		draft.name = 'renamed';
+	});
+	assert.equal(next.$render().trim(), 'fn renamed(count: Count) {}');
+	assert.throws(() => saved('late'), /Expired/);
+	assert.throws(() => {
+		edit.$with((draft, { identifier }) => {
+			saved = identifier;
+			draft.name = identifier('aborted');
+			throw new Error('abort');
+		});
+	}, /abort/);
+	assert.throws(() => saved('late'), /Expired/);
+	assert.equal(file.$render(), 'fn foo() {}');
+});
+
+test('object parameter slots and staged parameters agree before and after publication', async (t) => {
+	const objects = await rust.createEngine({ nodeStorage: 'object' });
+	const arena = await rust.createEngine({ nodeStorage: 'arena' });
+	t.after(() => {
+		objects.dispose();
+		arena.dispose();
+	});
+	const file = await arena.parse('fn foo() {}');
+	const edit = editable(file.statements()[0]);
+	for (const mutable of [false, true]) {
+		const name = objects.build.identifier('arg');
+		const type = objects.build.identifier('Count');
+		const ordinary = objects.build.parameter({ mutable, name, type });
+		const list = objects.build.parameters([ordinary]);
+		assert.equal(ordinary._mutable, mutable);
+		assert.equal(ordinary._name, name);
+		assert.equal(ordinary._type, type);
+		assert.equal(list._elements._item[0]._content, ordinary);
+
+		const before = arena.diagnostics.arenaMemory();
+		const next = edit.$with((draft, { identifier, parameter }) => {
+			draft.parameters.splice(0, 0, parameter({ mutable, name: identifier('arg'), type: identifier('Count') }));
+			const item = draft.parameters[0];
+			assert.equal(item.mutable, ordinary._mutable);
+			assert.equal(item.name.text, ordinary._name.$text());
+			assert.equal(item.type.text, ordinary._type.$text());
+			assert.deepEqual(arena.diagnostics.arenaMemory(), before);
+		});
+		assert.equal(next.$render().trim(), 'fn foo' + list.$render() + ' {}');
+		arena.release(next);
+
+		// Ordinary accessors cache a holder-specific view in the object slot.
+		const view = ordinary.name();
+		assert.notEqual(view, name);
+		assert.equal(ordinary._name, view);
+	}
 });
