@@ -55,10 +55,20 @@ The [builder checks](builder.test.mjs) compare the stored fields of Rust object 
 
 ## What gets copied
 
+The 21 prototype tests cover the existing arena writer. The steps below describe that experiment. It still retains unchanged structure through counts.
+
 1. Pin the receiver once. Derive shared accessor prototypes from the grammar's query slots and builder places. A field read uses the original word or a local override. A child view is keyed by its parent and slot or original item position. Two cells pointing to the same record can change independently.
 2. Indexing into an unchanged list reads one cell. Point replacements use a sparse map. The first structural change creates an ordering of original ranges and inserted tokens. Later reads resolve against this order. Lookup is linear in the number of pieces. Removing items also invalidates any cached occurrences.
 3. After successful return, check edited paths, then use the existing JS arena scope, record and run allocators, ownership operations and list options. Write reachable changed holders once, reuse unchanged cells with holds, and create the ordinary result view at the root. The native renderer sees a regular arena record. No JS draft crosses the binding.
 4. A changed flat run still costs a linear pass over its final items. The result's public wrappers can also materialize data. The counters cover the prototype's own reads, views and structural writes. Factory calls inside user code, runtime wrappers, text allocations and memory retained by existing backing rules are outside those counters.
+
+### Proposed ownership rules
+
+- Keep draft reads lazy. A callback without writes returns the identical receiver, including any borrowed lifetime. A changed call publishes the entire surviving receiver once, including untouched records, runs, sides and comment structures. Repeating one input creates distinct placements. Only immutable text and context-free TextRef descriptors can be shared.
+- Validate a replacement before changing the slot. On success release the displaced binding and invalidate its stale views before the setter or splice returns. Removing a borrow leaves the donor intact. Dropping a pending JS value requires no arena record. Free an owned unpublished record and its displaced descendants before returning. Whole-root disposal can still run in batches. A rejected write preserves the old binding.
+- Child views expire when their owner is released. Public scopes lose `scope.keep()`. Editing a child returns a new subtree only when the callback writes. The original tree remains usable. No consuming edit or public copy operation is required.
+
+The [exclusive copy model](../ownership-replay/exclusive.md) estimates how much structure the changed receiver contains. The following prototype checks and timings use the earlier ownership rules.
 
 ## Checks
 
@@ -86,7 +96,7 @@ The following measurements predate scoped construction and use ordinary built in
 | 6,400 | 1 | 1.350 | 0.942 |
 | 6,400 | 8 | 1.322 | 0.967 |
 
-This microbenchmark uses repeated built identifiers. It measures two JS publication paths. It cannot estimate a native speedup. If wide runs dominate a representative workload, measure a bulk copy-and-retain operation on unchanged spans before considering any transport for draft objects.
+This microbenchmark uses repeated built identifiers. It measures two JS publication paths on the experimental baseline. Measure draft access, complete receiver publication and release separately on the exclusive implementation before drawing conclusions about speed.
 
 ## Limits
 

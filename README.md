@@ -99,6 +99,7 @@ renamed.$render(); // "fn handle( x: u8 ) {\n    // keep me\n    run(x);\n}"
 The [immutable edit design](docs/superpowers/specs/2026-12-16-textref-rendered-text-design.md#immutable-edits)
 proposes this syntax for editing several fields in one call.
 
+<!-- snippet: illustrative -->
 ```ts
 const edited = fn.$with((draft, build) => {
   draft.name = 'renamed'
@@ -111,6 +112,16 @@ The second argument stages new values for this callback. Omit it for a simple
 rename. Ordinary `rs.build` calls keep their usual behavior. Callable `$with` is available
 only through the [standalone JS experiment](docs/superpowers/probes/2026-12-17-textref/draft/README.md)
 on this branch. Its `editable` adapter is private to the experiment.
+
+In the [proposed ownership model](docs/superpowers/specs/2026-12-16-textref-rendered-text-design.md#exclusive-structural-ownership),
+reading a child borrows it from its parent. A read-only callback returns the same
+view. A changed call publishes a separate tree for the receiver and shares only
+text. Editing a function preserves its file and returns just the new function.
+Batch file edits in one callback to copy the file structure once. A successful
+draft write releases the previous binding immediately.
+
+The [implementation plan](docs/superpowers/plans/2026-12-18-textref-rendered-text.md) covers
+the public API, storage migration, rendering and release checks.
 
 ### Query
 
