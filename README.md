@@ -115,9 +115,11 @@ on this branch. Its `editable` adapter is private to the experiment.
 
 In the [proposed ownership model](docs/superpowers/specs/2026-12-16-textref-rendered-text-design.md#exclusive-structural-ownership),
 reading a child borrows it from its parent. A read-only callback returns the same
-view. A changed call publishes a separate tree for the receiver and shares only
-text. Editing a function preserves its file and returns just the new function.
-Batch file edits in one callback to copy the file structure once. A successful
+view. Each structural allocation has one owner. A changed `$with` publishes a
+separate tree because the original stays usable. Only text can be shared.
+The [single-owner case](docs/superpowers/specs/2026-12-16-textref-rendered-text-design.md#updating-an-existing-owner)
+can reuse untouched records in place and is under design review.
+Batch file edits in one `$with` call to copy the file structure once. A successful
 draft write releases the previous binding immediately.
 
 The [implementation plan](docs/superpowers/plans/2026-12-18-textref-rendered-text.md) covers
