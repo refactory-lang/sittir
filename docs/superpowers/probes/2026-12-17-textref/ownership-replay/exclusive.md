@@ -1,6 +1,6 @@
-# What would preserving a second tree cost?
+# Structural payload of an independent `$with` result
 
-**Counterfactual only.** The earlier design supported returning an independent copy and preserving the original. The [current design](../../../specs/2026-12-16-textref-rendered-text-design.md#updating-an-existing-owner) commits to one live owner and releases displaced records at commit. Its cost cannot be inferred from this model.
+The [exclusive ownership design](../../../specs/2026-12-16-textref-rendered-text-design.md#exclusive-structural-ownership) gives a changed `$with(callback)` or `$with.slot(value)` result its own copy of the complete surviving receiver. The original and its read capabilities stay intact. A callback without writes keeps the same receiver and needs no new structure. The estimates below apply to a changed result. [`$update`](../../../specs/2026-12-16-textref-rendered-text-design.md#updating-an-existing-owner) changes slots in the existing tree and immediately releases displaced records on successful commit. This model does not measure its cost.
 
 On the [ownership replay corpus](README.md#inputs-and-assumptions), copying a complete file would require **143,614 bytes** of record and list payload on average. Copying only the nearest enclosing compound list item would require **240 bytes** on average. These operations produce different results.
 
@@ -30,10 +30,10 @@ Each percentile is the nearest rank for that measure. Individual component perce
 ## Implications for the design
 
 - The earlier replay copied the path to the file root and shared unchanged structure, averaging 858.77 payload bytes. A full copy would require **167.23 times** that mean payload. Record bodies account for 83.56% of the exclusive file average. Optimizing list allocation alone cannot remove most of this cost.
-- In the current design, a fixed-width slot change can reuse the list run and leave its siblings untouched. A resize can transfer surviving item records into a new run. Neither operation requires a second file.
+- A fixed-width `$update` can reuse the list run and leave its siblings untouched. A resize can transfer surviving item records into a new run. Neither operation requires a second file.
 - A small item can be inexpensive to copy out of a large list. A single item can also contain most of the file. The largest selected item required 321,364 bytes.
 
-These figures exclude backing bytes, side payloads, replacement tables, ownership metadata, allocation rounding, scratch space and JavaScript objects. They measure the additional logical payload of a second result. Actual peak memory, edit time and release time require separate measurements of the single-owner implementation.
+These figures exclude backing bytes, side payloads, replacement tables, ownership metadata, allocation rounding, scratch space and JavaScript objects. They measure the additional logical payload of a second result. Actual peak memory, edit time and release time require separate measurements for `$with` and `$update` on an integrated implementation.
 
 ## Reproduce
 

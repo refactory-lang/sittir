@@ -2,9 +2,9 @@
 
 **Historical controls · 2026-12-18** · [Design and decision register](../../specs/2026-12-16-textref-rendered-text-design.md#decision-register)
 
-The current design [updates one existing owner](../../specs/2026-12-16-textref-rendered-text-design.md#updating-an-existing-owner). A draft changes JS bindings during staging. A successful commit replaces affected slots and immediately releases their displaced records. There is one current tree. A failed edit leaves it intact. Text can remain live for rendering without preserving a prior tree. The [implementation plan](../../plans/2026-12-18-textref-rendered-text.md) specifies the integrated checks.
+The [editing API](../../specs/2026-12-16-textref-rendered-text-design.md#owner-edits) offers two operations with the same draft fields and scoped builders. A changed `$with(callback)` or `$with.slot(value)` produces an [independently owned result](../../specs/2026-12-16-textref-rendered-text-design.md#exclusive-structural-ownership) for the selected receiver. The original and its read capabilities stay intact. A callback without writes keeps the identical receiver. `$update(callback)` [changes the existing owner](../../specs/2026-12-16-textref-rendered-text-design.md#updating-an-existing-owner). Only a successful callback commits its changes. The owner immediately releases displaced records at commit. A throw or failed validation leaves the tree unchanged. Compatible text may still supply render spans. The [implementation plan](../../plans/2026-12-18-textref-rendered-text.md) specifies the integrated checks.
 
-The experimental baseline is [`ef805f1`](https://github.com/refactory-lang/sittir/commit/ef805f1d2397d0c8b0bff5f84bd557f7c7509ee3). The tests below describe historical versions of the API and standalone models. Keeping an original and its edited result alive together was part of those controls. The native replacement-table renderer and single-owner commit remain design work.
+The experimental baseline is [`ef805f1`](https://github.com/refactory-lang/sittir/commit/ef805f1d2397d0c8b0bff5f84bd557f7c7509ee3). The tests below describe historical versions of the API and standalone models. The two publication paths under exclusive ownership and the native replacement-table renderer remain design work.
 
 | Question | Observed result | Consequence |
 | --- | --- | --- |
@@ -14,9 +14,9 @@ The experimental baseline is [`ef805f1`](https://github.com/refactory-lang/sitti
 | Does a fresh leaf release its old file? | The list and its elements wrapper each retained the parsed holder. Either one held the extra 4 MiB. | Detach both and replace every lookup through the old read. |
 | Can copied and generated formatting coexist? | The existing writer respaced `x  +=  1` and changed the block. A token splice preserves the gaps. | Copy compatible runs and format only the generated region. |
 
-The [JS draft experiment](draft/README.md) tests multiple edits, string coercion and scoped construction with the old JS arena writer. The [earlier replay](ownership-replay/README.md) compares two ways of counting shared records. Both experiments preserve prior state. In the current design only immutable text and context-free TextRef descriptors can be shared.
+The [JS draft experiment](draft/README.md) tests multiple edits, string coercion and scoped construction with the old JS arena writer. Its callback preserves the receiver as `$with` requires, but the prototype retains unchanged records through counts. The [earlier replay](ownership-replay/README.md) compares two ways of counting shared records. In the proposed design only immutable text and context-free TextRef descriptors can be shared.
 
-The [full-copy model](ownership-replay/exclusive.md) asks what preserving two independent results would cost. Over 1,216,780 edit positions in 1,411 accepted Rust, TypeScript and Python files, duplicating a file averaged **143,614 bytes** of record and run payload. Duplicating only the nearest compound list item averaged **240 bytes**. Neither estimate predicts the cost of changing an existing owner. Measure memory use, edit time and release time on an integrated implementation.
+The [full-copy model](ownership-replay/exclusive.md) estimates the structural payload of a changed `$with` result. Over 1,216,780 edit positions in 1,411 accepted Rust, TypeScript and Python files, duplicating a file averaged **143,614 bytes** of record and run payload. Duplicating only the nearest compound list item averaged **240 bytes**. Neither estimate predicts the cost of `$update`. Measure memory use, edit time and release time separately for both operations on an integrated implementation.
 
 ## What was exercised
 
@@ -67,7 +67,7 @@ The UTF-8 span of `東京` in the parsed input was `[24, 30)`. Its start in the 
 
 **Design expectation.** Byte 9 is the changed `x`. Replacing only `[9,10)` with `long` leaves both original gaps, the one-line block and the single newline before the second function intact. The new start of `東京` is 27. A whole-expression replacement lets the writer supply `long += 1` while copying the surrounding block. The function's own text was unchanged even in the baseline. Its preceding gap was regenerated. These exact and mixed outputs are design witnesses, separate from the observed baseline output at byte 30.
 
-**Trivia regression case.** In both modes the donor leaf renders `/* note */ x`. Moving a parsed donor into the second position of `[a, x]` via `$with.elements` yields `[a, /* note */ x]`. Using a built donor with a written leading side yields `[a, x]`. The script reports this difference as baseline behavior. The owner should commit the chosen effective side consistently. A caller must still be able to clear it explicitly.
+**Trivia regression case.** In both modes the donor leaf renders `/* note */ x`. Moving a parsed donor into the second position of `[a, x]` via `$with.elements` yields `[a, /* note */ x]`. Using a built donor with a written leading side yields `[a, x]`. The script reports this difference as baseline behavior. Both operations should place the chosen effective side consistently. A caller must still be able to clear it explicitly.
 
 ## Storage and lifetime
 
@@ -159,7 +159,7 @@ Median milliseconds across eleven measured runs after four warmups, alternating 
 | 1,024 | 0.396 | 3.999 | 0.456 | 4.448 |
 | 6,400 | 1.843 | 24.475 | 2.059 | 27.334 |
 
-The baseline rebuilt a list run before rendering. In the current design a fixed-width replacement can reuse that run and keep untouched items in place. Resizing can move surviving edges to a new run. Measure both cases separately from rendering. The lookup and list probes use different builds and workloads.
+The baseline rebuilt a list run before rendering. With `$with`, a changed list receiver needs an independent run and all surviving item structure. With `$update`, a fixed-width replacement can reuse the run and leave untouched items in place. Resizing can move surviving edges to a new run. Measure these cases separately from rendering. The lookup and list probes use different builds and workloads.
 
 ## Baseline test record
 

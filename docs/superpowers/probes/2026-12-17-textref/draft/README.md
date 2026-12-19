@@ -1,6 +1,6 @@
 # Lazy JS drafts
 
-This historical prototype explores callback syntax, staged builders and lazy reads. Its adapter returns a separate result and keeps the original usable. The [current design](../../../specs/2026-12-16-textref-rendered-text-design.md#updating-an-existing-owner) commits changes to one existing owner. The examples below exercise the earlier behavior.
+This historical prototype explores callback syntax, staged builders and lazy reads. Its adapter demonstrates the [copy-returning `$with` contract](../../../specs/2026-12-16-textref-rendered-text-design.md#owner-edits). It retains unchanged structure through counts. The proposed result owns its structure exclusively. The adapter does not implement `$update`.
 
 ```ts
 const renamed = fn.$with.name(engine.build.identifier('renamed'))
@@ -64,11 +64,12 @@ The 21 prototype tests cover the existing arena writer. The steps below describe
 
 ### Current ownership rules
 
-- Stage edits lazily in JS. A successful draft assignment drops its previous binding and invalidates displaced draft views immediately. Replacing a borrow leaves the donor intact. Discarding a pending value requires no arena record. An invalid assignment preserves its previous binding.
-- Commit the validated changes once to the current owner. A successful commit replaces live slots and frees the removed records and their displaced descendants before returning. Unchanged items can stay in the same run for a fixed-width replacement. When resizing a list, transfer surviving edges exactly once. A throw or failed commit leaves the tree intact.
-- A successful commit preserves no previous tree. Child views borrow from their owner. There is no public `$copy()` or `scope.keep()`. Only immutable text and context-free TextRef descriptors can be shared.
+- Both callbacks use the same lazy draft fields, coercion rules and scoped builders. The target list API uses indexed writes, `splice` and an occurrence-preserving `move`. The experiment covers only indexing and `splice`. Replacing a draft binding immediately drops the previous binding and invalidates displaced draft views. Replacing a borrow leaves the donor intact. Discarding a pending JS value requires no arena record.
+- A changed `$with(callback)` or `$with.slot(value)` creates an [independently owned result](../../../specs/2026-12-16-textref-rendered-text-design.md#exclusive-structural-ownership). Copy the surviving receiver, including untouched records, runs and sides inside it. Editing a function copies that function and its descendants. Its enclosing file and the original function remain usable with their existing capabilities. A callback without writes keeps the identical receiver and lifetime.
+- `$update(callback)` [changes the existing owner](../../../specs/2026-12-16-textref-rendered-text-design.md#updating-an-existing-owner). A successful batch with writes commits once and immediately frees the removed records and their displaced descendants. A throw or validation failure leaves the live tree intact. A fixed-width replacement can keep the run and unaffected items in place. A resize can transfer each surviving edge once.
+- Both operations allow sharing only immutable text and context-free TextRef descriptors. Child views borrow from their owner. There is no public `$copy()` or `scope.keep()`.
 
-The [full-copy model](../ownership-replay/exclusive.md) estimates an alternative that preserved the original. The checks and timings below use the earlier adapter with shared structure.
+The [full-copy model](../ownership-replay/exclusive.md) estimates the record and list payload for a changed `$with` result. The checks and timings below use the earlier adapter with shared structure.
 
 ## Checks
 
@@ -96,11 +97,11 @@ The following measurements predate scoped construction and use ordinary built in
 | 6,400 | 1 | 1.350 | 0.942 |
 | 6,400 | 8 | 1.322 | 0.967 |
 
-This microbenchmark uses repeated built identifiers. It measures two JS publication paths on the experimental baseline. Measure staging, owner commit and synchronous slot release separately before drawing conclusions about speed.
+This microbenchmark uses repeated built identifiers. It measures two JS publication paths on the experimental baseline. Measure callback work, independent publication for `$with`, live slot replacement for `$update` and release time separately before drawing conclusions about speed.
 
 ## Limits
 
 - This exercise uses the private arena codec and trusted grammar values. It covers materialized records with generated slot metadata. Object storage, independent root leaves, count slots, unit edits and a complete set of grammar-specific projections and admission checks are outside its scope. Do not use it as a public validator.
 - The Rust parameter example preserves the attributed wrapper on reads and recreates it for inserted plain parameters. The probe handles optional separated lists with an unambiguous item layout. It does not generate adapters for every possible wrapper or form.
-- It rejects changed holders with trivia rows or replacement metadata it cannot preserve. Existing unchanged subtrees retain their bytes. The existing renderer formats rebuilt regions. This experiment does not implement single-owner commits, trivia editing, replacement tables, source rebasing or asynchronous release.
+- It rejects changed holders with trivia rows or replacement metadata it cannot preserve. Existing unchanged subtrees retain their bytes. The existing renderer formats rebuilt regions. This experiment does not implement exclusive structural copying, live owner updates, trivia editing, replacement tables, source rebasing or asynchronous release.
 - The proxy is a small indexed view. It is not an Array. Callbacks must be synchronous and must not manually dispose the engine or release handles during editing. Intermediate node construction by explicit factory calls follows the engine's ordinary lifetime rules.

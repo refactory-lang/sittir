@@ -96,35 +96,44 @@ renamed.$render(); // "fn handle( x: u8 ) {\n    // keep me\n    run(x);\n}"
 
 ### Draft edits under review
 
-The [owner edit design](docs/superpowers/specs/2026-12-16-textref-rendered-text-design.md#owner-edits)
-proposes this syntax for editing several fields in one call.
+The [editing design](docs/superpowers/specs/2026-12-16-textref-rendered-text-design.md#owner-edits)
+uses one synchronous draft for two operations.
 
 <!-- snippet: illustrative -->
 ```ts
-fn.$with((draft, build) => {
-  draft.name = 'renamed'
+const renamed = fn.$with.name(rs.build.identifier('renamed'))
+
+const extended = fn.$with((draft, build) => {
   draft.parameters.splice(0, 0, build.parameter({ name: 'count', type: build.identifier('Count') }))
+})
+
+fn.$update(draft => {
+  draft.name = 'current'
 })
 ```
 
-The proposed setter validates the name and keeps its spelling until publication.
-The second argument stages new values for this callback. Omit it for a simple
-rename. Ordinary `rs.build` calls keep their usual behavior. Callable `$with` is available
-only through the [standalone JS experiment](docs/superpowers/probes/2026-12-17-textref/draft/README.md)
-on this branch. Its `editable` adapter is private to the experiment.
+`$with.slot` and a changed `$with(callback)` return independent results.
+Here `renamed` and `extended` keep their values when `fn` changes. Without
+writes, `$with` returns the same receiver. Both callbacks accept a validated
+name string and optional use of the second argument for scoped construction.
+Ordinary engine builders still create real values. Edit lists directly on
+either draft with indexing, `splice` or `move(from, to)`. The proposed `$edit`
+namespace is redundant.
 
-In the [proposed ownership model](docs/superpowers/specs/2026-12-16-textref-rendered-text-design.md#updating-an-existing-owner),
-the owner commits the changes once. Aliases of the root see the current tree.
-Editing a borrowed function updates its file and returns a fresh view of the
-function. Reacquire other child views after a successful edit. Failed edits
-and read-only calls leave the tree and its views unchanged.
+A changed [`$update`](docs/superpowers/specs/2026-12-16-textref-rendered-text-design.md#updating-an-existing-owner)
+commits once and returns `void`. If `fn` came from a file, the file changes.
+[Accessors and queries](docs/superpowers/specs/2026-12-16-textref-rendered-text-design.md#paths-on-borrowed-views)
+save the path as they walk, so commit can update enclosing slots directly.
+Reacquire borrowed views from the root after a successful change. A throw or
+no-write callback leaves the tree and its views unchanged.
 
-The owner releases removed records at commit and keeps untouched records in
-place. It may still use old source bytes to speed up rendering. The standalone
-experiment demonstrates draft syntax and retains its earlier copying behavior.
+Removed records are released before `$update` returns. Unchanged records
+stay in place where possible. Both results can reuse compatible text.
 
-The [implementation plan](docs/superpowers/plans/2026-12-18-textref-rendered-text.md) covers
-the public API, storage migration, rendering and release checks.
+The [standalone JS experiment](docs/superpowers/probes/2026-12-17-textref/draft/README.md)
+demonstrates callable `$with` through its private `editable` adapter. It still
+uses the earlier storage model. The [implementation plan](docs/superpowers/plans/2026-12-18-textref-rendered-text.md)
+covers exclusive ownership, `$update` and the checks required before release.
 
 ### Query
 
