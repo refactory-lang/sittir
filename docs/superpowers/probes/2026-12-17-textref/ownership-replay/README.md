@@ -1,6 +1,6 @@
 # Record ownership and list copying
 
-The [exclusive copy model](exclusive.md) evaluates the current design on this corpus. Each changed receiver owns every surviving record, list run and side. Only immutable text and context-free TextRef descriptors can be shared. Batch several changes in one immutable `$with` call to publish that structure once.
+The [current design](../../../specs/2026-12-16-textref-rendered-text-design.md#updating-an-existing-owner) keeps one tree. A successful commit replaces changed slots and immediately releases their displaced records. Fixed-width item replacement can preserve the run and all unaffected items. Resizing can transfer surviving items. The [full-copy model](exclusive.md) separately estimates the cost of retaining a second independent result. Both that model and the replay below are historical controls.
 
 **Historical comparison.** Both policies below share structure. The earlier recommendation to count every record is withdrawn. Relative to counting every record, counting only file roots and compound list items saved 6.88 counter bytes per edit and added 133.79 payload bytes. The extra copying also increased edit and release time in a standalone Rust replay. Neither policy measures the time or peak memory of exclusive ownership.
 

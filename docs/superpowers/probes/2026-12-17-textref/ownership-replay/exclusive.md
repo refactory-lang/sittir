@@ -1,6 +1,8 @@
-# Publishing an independently owned receiver
+# What would preserving a second tree cost?
 
-A changed `$with` that leaves its input usable must put every surviving structural occurrence in the new result. On the [ownership replay corpus](README.md#inputs-and-assumptions), that costs **143,614 bytes** of record and list payload on average for a file and **240 bytes** for the nearest enclosing compound list item. These operations return different results. Inserting the changed item into a new independently owned file still requires publishing that file. The estimates apply only when creating a separate result. Updating a slot within its existing owner can preserve every untouched record in place.
+**Counterfactual only.** The earlier design supported returning an independent copy and preserving the original. The [current design](../../../specs/2026-12-16-textref-rendered-text-design.md#updating-an-existing-owner) commits to one live owner and releases displaced records at commit. Its cost cannot be inferred from this model.
+
+On the [ownership replay corpus](README.md#inputs-and-assumptions), copying a complete file would require **143,614 bytes** of record and list payload on average. Copying only the nearest enclosing compound list item would require **240 bytes** on average. These operations produce different results.
 
 ## What the model counts
 
@@ -27,11 +29,11 @@ Each percentile is the nearest rank for that measure. Individual component perce
 
 ## Implications for the design
 
-- The earlier replay copied the path to the file root and shared unchanged structure, averaging 858.77 payload bytes. Publishing an exclusive file takes **167.23 times** that mean payload. Record bodies account for 83.56% of the exclusive file average. Optimizing list allocation alone cannot remove most of this cost.
-- Lazily reading a draft saves work before publication. Batching several shape-preserving edits to the same file publishes one file. A read-only callback that returns its receiver needs no new structural payload.
+- The earlier replay copied the path to the file root and shared unchanged structure, averaging 858.77 payload bytes. A full copy would require **167.23 times** that mean payload. Record bodies account for 83.56% of the exclusive file average. Optimizing list allocation alone cannot remove most of this cost.
+- In the current design, a fixed-width slot change can reuse the list run and leave its siblings untouched. A resize can transfer surviving item records into a new run. Neither operation requires a second file.
 - A small item can be inexpensive to copy out of a large list. A single item can also contain most of the file. The largest selected item required 321,364 bytes.
 
-These figures exclude backing bytes, side payloads, replacement tables, ownership metadata, allocation rounding, scratch space and JavaScript objects. They measure additional logical payload. Actual peak memory, edit time and release time require separate measurements on an implementation with exclusive ownership.
+These figures exclude backing bytes, side payloads, replacement tables, ownership metadata, allocation rounding, scratch space and JavaScript objects. They measure the additional logical payload of a second result. Actual peak memory, edit time and release time require separate measurements of the single-owner implementation.
 
 ## Reproduce
 

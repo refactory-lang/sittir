@@ -1,22 +1,22 @@
-# Rendered text and immutable replacements
+# Rendered text and ownership experiments
 
-**Review record · 2026-12-18** · [Design and decision register](../../specs/2026-12-16-textref-rendered-text-design.md#decision-register)
+**Historical controls · 2026-12-18** · [Design and decision register](../../specs/2026-12-16-textref-rendered-text-design.md#decision-register)
 
-The [implementation plan](../../plans/2026-12-18-textref-rendered-text.md) identifies which controls to repeat against the baseline and which behaviors to exercise through the finished public API.
+The current design [updates one existing owner](../../specs/2026-12-16-textref-rendered-text-design.md#updating-an-existing-owner). A draft changes JS bindings during staging. A successful commit replaces affected slots and immediately releases their displaced records. There is one current tree. A failed edit leaves it intact. Text can remain live for rendering without preserving a prior tree. The [implementation plan](../../plans/2026-12-18-textref-rendered-text.md) specifies the integrated checks.
 
-The experimental baseline is [`ef805f1`](https://github.com/refactory-lang/sittir/commit/ef805f1d2397d0c8b0bff5f84bd557f7c7509ee3). These probes live outside the runtime. The baseline checks call existing explicit `$with.slot` methods. The draft experiment passes `(draft, build)` to the proposed `$with` callback and keeps scope binding internal. The native replacement-table renderer remains design work.
+The experimental baseline is [`ef805f1`](https://github.com/refactory-lang/sittir/commit/ef805f1d2397d0c8b0bff5f84bd557f7c7509ee3). The tests below describe historical versions of the API and standalone models. Keeping an original and its edited result alive together was part of those controls. The native replacement-table renderer and single-owner commit remain design work.
 
 | Question | Observed result | Consequence |
 | --- | --- | --- |
-| Can one table serve a rebuilt call and its parent? | The compatible projections matched whole and standalone renders. Independent edits produced independent outputs. | Each result owns its tables. Only holders in that result with matching coordinates and edits can project the same rows. |
+| Can one table serve a rebuilt call and its parent? | The compatible projections matched whole and standalone renders. Independent edits produced independent outputs in the model. | The current owner may project the same rows for matching coordinates and edits. Remove references to displaced records before recycling storage. |
 | Are byte bounds sufficient for every edit? | No. An insertion at a boundary can belong to either neighbor. | Widen to an owned interval with complete output or decline the splice. |
 | Is lookup likely to dominate? | A 6,400-row hit or miss took about 34 ns in isolation. Building that table one edit at a time took about 3.76 ms. | Focus measurements on composition, list construction and first render. |
 | Does a fresh leaf release its old file? | The list and its elements wrapper each retained the parsed holder. Either one held the extra 4 MiB. | Detach both and replace every lookup through the old read. |
 | Can copied and generated formatting coexist? | The existing writer respaced `x  +=  1` and changed the block. A token splice preserves the gaps. | Copy compatible runs and format only the generated region. |
 
-The [JS draft experiment](draft/README.md) tests multiple edits, string coercion, scoped construction and publication through the existing JS arena writer. The [earlier replay](ownership-replay/README.md) compares two ways of counting shared records. The design now gives each result exclusive ownership of all its structure, including untouched lists and sides. Only immutable text and context-free TextRef descriptors can be shared.
+The [JS draft experiment](draft/README.md) tests multiple edits, string coercion and scoped construction with the old JS arena writer. The [earlier replay](ownership-replay/README.md) compares two ways of counting shared records. Both experiments preserve prior state. In the current design only immutable text and context-free TextRef descriptors can be shared.
 
-The [exclusive copy model](ownership-replay/exclusive.md) covers the same 1,216,780 edit positions in 1,411 accepted Rust, TypeScript and Python files. Publishing an independent file while preserving the original copies **143,614 bytes** of record and run payload on average. Editing just the nearest compound list item copies **240 bytes** on average and returns only that item. Batching changes in one immutable `$with` call publishes the selected receiver once. Actual memory use and edit and release times still require an integrated implementation.
+The [full-copy model](ownership-replay/exclusive.md) asks what preserving two independent results would cost. Over 1,216,780 edit positions in 1,411 accepted Rust, TypeScript and Python files, duplicating a file averaged **143,614 bytes** of record and run payload. Duplicating only the nearest compound list item averaged **240 bytes**. Neither estimate predicts the cost of changing an existing owner. Measure memory use, edit time and release time on an integrated implementation.
 
 ## What was exercised
 
@@ -41,7 +41,7 @@ for i in 1 2 3; do "$D/lookup"; done
 
 ## Projection and repeated edits
 
-The model enumerated 1,884 histories of one to three edits across three leaves with 12 choices per step. Each edit selects a leaf and substitutes one of four spellings, including a deletion and a comment. The test alphabet includes different UTF-8 widths. Each line ends in CRLF. It compared 9,424 projections of whole inputs, enclosed slices and previous versions to freshly constructed bytes. It also checked 5,655 translated slices in the materialized output. All passed. These checks exercise byte arithmetic. A deletion in the model need not form a valid program.
+**Historical byte model.** The model enumerated 1,884 histories of one to three edits across three leaves with 12 choices per step. Each edit selects a leaf and substitutes one of four spellings, including a deletion and a comment. The test alphabet includes different UTF-8 widths. Each line ends in CRLF. It compared 9,424 projections of whole inputs, enclosed slices and previous versions to freshly constructed bytes. It also checked 5,655 translated slices in the materialized output. All passed. These checks exercise byte arithmetic. A deletion in the model need not form a valid program.
 
 | Case | Check |
 | --- | --- |
@@ -56,7 +56,7 @@ The model enumerated 1,884 histories of one to three edits across three leaves w
 
 ## Spacing and positions
 
-In both storages a rename of `x` to `long` in the following input rendered the expression as `long += 1`. An exact token splice gives `long  +=  1`. The complete rebuild also expanded the block and added an empty line. The original render remained byte-identical.
+**Baseline.** In both storages a rename of `x` to `long` in the following input rendered the expression as `long += 1`. An exact token splice gives `long  +=  1`. The complete rebuild also expanded the block and added an empty line. The original render remained byte-identical.
 
 ```rust
 fn f() { x  +=  1; }
@@ -67,7 +67,7 @@ The UTF-8 span of `東京` in the parsed input was `[24, 30)`. Its start in the 
 
 **Design expectation.** Byte 9 is the changed `x`. Replacing only `[9,10)` with `long` leaves both original gaps, the one-line block and the single newline before the second function intact. The new start of `東京` is 27. A whole-expression replacement lets the writer supply `long += 1` while copying the surrounding block. The function's own text was unchanged even in the baseline. Its preceding gap was regenerated. These exact and mixed outputs are design witnesses, separate from the observed baseline output at byte 30.
 
-**Trivia regression case.** In both modes the donor leaf renders `/* note */ x`. Moving a parsed donor into the second position of `[a, x]` via `$with.elements` yields `[a, /* note */ x]`. Using a built donor with a written leading side yields `[a, x]`. The script reports this difference as baseline behavior. An immutable edit should carry the chosen effective side consistently. A caller must still be able to clear it explicitly.
+**Trivia regression case.** In both modes the donor leaf renders `/* note */ x`. Moving a parsed donor into the second position of `[a, x]` via `$with.elements` yields `[a, /* note */ x]`. Using a built donor with a written leading side yields `[a, x]`. The script reports this difference as baseline behavior. The owner should commit the chosen effective side consistently. A caller must still be able to clear it explicitly.
 
 ## Storage and lifetime
 
@@ -107,7 +107,7 @@ The old outer record owns the inner record structurally. The inner alone can kee
 
 **Independent ownership control.** With the existing builders, give the result its own array and elements records, use the parsed comment content to build both effective sides, and give it either a fresh identifier or a separately placed parsed leaf. Do not attach the original place. Vary padding, the leaf, whether a second list keeps the parsed call, and whether the result renders before input release. All 16 combinations settled at 9,912 chunk bytes after the last source owner released. The separate call kept the read live until released. In every combination, the read retired, both JS source fields cleared, a new parse could coexist, both comments remained readable and a second edit produced `/* prefix */ [again] /* suffix */` after releasing the earlier result. All ended with zero live entries. This establishes a working ownership shape for this fixture. It does not exercise an integrated immutable editor or native rebase.
 
-**Release order model.** Across 630 legal orders of seven events, 4,410 intermediate states satisfied the counter checks. The model cancels jobs and disposes all owners at each prefix. It checks a failed publication, two successful publications, an independently retained version, a retained child, read release, separate spelling lifetime and 504 cleanups that cannot write to a released or superseded child. The second publication visits the child synchronously. This finite model predates exclusive ownership. Repeat the cases with borrowed children expiring when their owner is released, including a late cleanup after address reuse.
+**Release order model.** Across 630 legal orders of seven events, 4,410 intermediate states satisfied the counter checks. The model cancels jobs and disposes all owners at each prefix. It checks a failed publication, two successful publications, an independently retained version, a retained child, read release, separate spelling lifetime and 504 cleanups that cannot write to a released or superseded child. The second publication visits the child synchronously. This finite model predates exclusive ownership. Test successful commits, rejected writes and late cleanup after address reuse separately. No stale view or pending job may follow a displaced record.
 
 ### Neighboring pooled spellings
 
@@ -159,7 +159,7 @@ Median milliseconds across eleven measured runs after four warmups, alternating 
 | 1,024 | 0.396 | 3.999 | 0.456 | 4.448 |
 | 6,400 | 1.843 | 24.475 | 2.059 | 27.334 |
 
-A table can help the first render when the old layout is reusable. It cannot remove the cost of constructing the list run. Measure these stages independently. The lookup and list probes use different builds and workloads.
+The baseline rebuilt a list run before rendering. In the current design a fixed-width replacement can reuse that run and keep untouched items in place. Resizing can move surviving edges to a new run. Measure both cases separately from rendering. The lookup and list probes use different builds and workloads.
 
 ## Baseline test record
 
