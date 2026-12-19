@@ -3282,7 +3282,6 @@ const route211 = (node: any): any => {
 				valueKinds(seat255(at)).some((kind: number) => kinds17(kind))
 		)
 	);
-	const statements_has0 = statements_c0 !== undefined || statements_c1 !== undefined;
 	const statements_f0 =
 		statements_c0 !== undefined &&
 		(Array.isArray(statements_c0) ||
@@ -3397,7 +3396,6 @@ const route212 = (node: any): any => {
 				valueKinds(seat257(at)).some((kind: number) => kinds22(kind))
 		)
 	);
-	const alternative_has0 = alternative_c0 !== undefined || alternative_c1 !== undefined || alternative_c2 !== undefined;
 	const alternative_f0 =
 		alternative_c0 !== undefined &&
 		(Array.isArray(alternative_c0) ||
@@ -3586,7 +3584,6 @@ const route220 = (node: any): any => {
 				valueKinds(seat269(at)).some((kind: number) => kinds24(kind))
 		)
 	);
-	const statements_has0 = statements_c0 !== undefined || statements_c1 !== undefined;
 	const statements_f0 =
 		statements_c0 !== undefined &&
 		(Array.isArray(statements_c0) ||
@@ -3697,7 +3694,6 @@ const route222 = (node: any): any => {
 				valueKinds(seat271(at)).some((kind: number) => kinds24(kind))
 		)
 	);
-	const statements_has0 = statements_c0 !== undefined || statements_c1 !== undefined;
 	const statements_f0 =
 		statements_c0 !== undefined &&
 		(Array.isArray(statements_c0) ||
@@ -3817,7 +3813,6 @@ const route225 = (node: any): any => {
 				valueKinds(seat274(at)).some((kind: number) => kinds24(kind))
 		)
 	);
-	const statements_has0 = statements_c0 !== undefined || statements_c1 !== undefined;
 	const statements_f0 =
 		statements_c0 !== undefined &&
 		(Array.isArray(statements_c0) ||
@@ -3928,7 +3923,6 @@ const route227 = (node: any): any => {
 				valueKinds(seat276(at)).some((kind: number) => kinds24(kind))
 		)
 	);
-	const statements_has0 = statements_c0 !== undefined || statements_c1 !== undefined;
 	const statements_f0 =
 		statements_c0 !== undefined &&
 		(Array.isArray(statements_c0) ||
@@ -10525,232 +10519,117 @@ const seat320 = (item: any) =>
 		)
 	);
 const seat321 = (item: any) => mapped(open12(item), (held: any) => leafText(held, [1]));
-const pathOf1 = (node: any): any => {
+const pathOf1 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'identifier';
 	return undefined;
 };
-const pathOfId1 = (node: any): any => {
+const pathOf9 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'identifier';
 	return undefined;
 };
-const pathOf9 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'identifier';
-	return undefined;
-};
-const pathOfId9 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'identifier';
-	return undefined;
-};
-const pathOf33 = (node: any): any => {
+const pathOf33 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'modifier.visibility.public';
 	return undefined;
 };
-const pathOfId33 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'modifier.visibility.public';
-	return undefined;
-};
-const pathOf34 = (node: any): any => {
+const pathOf34 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'modifier.visibility.private';
 	return undefined;
 };
-const pathOfId34 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'modifier.visibility.private';
-	return undefined;
-};
-const pathOf35 = (node: any): any => {
+const pathOf35 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'modifier.visibility.protected';
 	return undefined;
 };
-const pathOfId35 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'modifier.visibility.protected';
-	return undefined;
-};
-const pathOf39 = (node: any): any => {
+const pathOf39 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'type.primitive.unchecked';
 	return undefined;
 };
-const pathOfId39 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'type.primitive.unchecked';
-	return undefined;
-};
-const pathOf40 = (node: any): any => {
+const pathOf40 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'type.primitive.floating.float64';
 	return undefined;
 };
-const pathOfId40 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'type.primitive.floating.float64';
-	return undefined;
-};
-const pathOf41 = (node: any): any => {
+const pathOf41 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'type.primitive.boolean';
 	return undefined;
 };
-const pathOfId41 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'type.primitive.boolean';
-	return undefined;
-};
-const pathOf42 = (node: any): any => {
+const pathOf42 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'type.primitive.string';
 	return undefined;
 };
-const pathOfId42 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'type.primitive.string';
-	return undefined;
-};
-const pathOf43 = (node: any): any => {
+const pathOf43 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'type.primitive.symbol';
 	return undefined;
 };
-const pathOfId43 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'type.primitive.symbol';
-	return undefined;
-};
-const pathOf45 = (node: any): any => {
+const pathOf45 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'type.primitive.object';
 	return undefined;
 };
-const pathOfId45 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'type.primitive.object';
-	return undefined;
-};
-const pathOf78 = (node: any): any => {
+const pathOf78 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'type.primitive.void';
 	return undefined;
 };
-const pathOfId78 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'type.primitive.void';
-	return undefined;
-};
-const pathOf99 = (node: any): any => {
+const pathOf99 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'literal.string.text';
 	return undefined;
 };
-const pathOfId99 = (node: any): any => {
+const pathOf100 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'literal.string.text';
 	return undefined;
 };
-const pathOf100 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'literal.string.text';
-	return undefined;
-};
-const pathOfId100 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'literal.string.text';
-	return undefined;
-};
-const pathOf101 = (node: any): any => {
+const pathOf101 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'literal.string.escape';
 	return undefined;
 };
-const pathOfId101 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'literal.string.escape';
-	return undefined;
-};
-const pathOf106 = (node: any): any => {
+const pathOf106 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'literal.regex.pattern';
 	return undefined;
 };
-const pathOfId106 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'literal.regex.pattern';
-	return undefined;
-};
-const pathOf107 = (node: any): any => {
+const pathOf107 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'literal.regex.flags';
 	return undefined;
 };
-const pathOfId107 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'literal.regex.flags';
-	return undefined;
-};
-const pathOf108 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'identifier';
-	return undefined;
-};
-const pathOfId108 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'identifier';
-	return undefined;
-};
-const pathOf109 = (node: any): any => {
+const pathOf109 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'literal.null.undefined';
 	return undefined;
 };
-const pathOfId109 = (node: any): any => {
+const pathOfId109 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'literal.null.undefined';
 	return undefined;
 };
-const pathOf124 = (node: any): any => {
+const pathOf124 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'type.primitive.symbol';
 	return undefined;
 };
-const pathOfId124 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'type.primitive.symbol';
-	return undefined;
-};
-const pathOf125 = (node: any): any => {
+const pathOf125 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'type.primitive.unknown';
 	return undefined;
 };
-const pathOfId125 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'type.primitive.unknown';
-	return undefined;
-};
-const pathOf126 = (node: any): any => {
+const pathOf126 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'type.primitive.never';
 	return undefined;
 };
-const pathOfId126 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'type.primitive.never';
-	return undefined;
-};
-const pathOf137 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'comment.line';
-	return undefined;
-};
-const pathOfId137 = (node: any): any => {
+const pathOf137 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'comment.line';
 	return undefined;
@@ -10765,182 +10644,87 @@ const pathOf138 = (node: any): any => {
 	if (held1 && !held0) return 'comment.block';
 	return undefined;
 };
-const pathOfId138 = (node: any): any => {
-	const held0 = [node].some((item0: any): any => {
-		const text0 = valueText(item0, fixedText);
-		return text0 !== undefined && text0.startsWith('/**');
-	});
-	const held1 = true;
-	if (held0) return 'comment.block.doc';
-	if (held1 && !held0) return 'comment.block';
-	return undefined;
-};
-const pathOf139 = (node: any): any => {
+const pathOf139 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'literal.number.integer.hex';
 	return undefined;
 };
-const pathOfId139 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'literal.number.integer.hex';
-	return undefined;
-};
-const pathOf140 = (node: any): any => {
+const pathOf140 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'literal.number.float';
 	return undefined;
 };
-const pathOfId140 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'literal.number.float';
-	return undefined;
-};
-const pathOf141 = (node: any): any => {
+const pathOf141 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'literal.number.float.leading_point';
 	return undefined;
 };
-const pathOfId141 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'literal.number.float.leading_point';
-	return undefined;
-};
-const pathOf142 = (node: any): any => {
+const pathOf142 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'literal.number.float.scientific';
 	return undefined;
 };
-const pathOfId142 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'literal.number.float.scientific';
-	return undefined;
-};
-const pathOf143 = (node: any): any => {
+const pathOf143 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'literal.number.integer.octal';
 	return undefined;
 };
-const pathOfId143 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'literal.number.integer.octal';
-	return undefined;
-};
-const pathOf144 = (node: any): any => {
+const pathOf144 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'literal.number.integer';
 	return undefined;
 };
-const pathOfId144 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'literal.number.integer';
-	return undefined;
-};
-const pathOf145 = (node: any): any => {
+const pathOf145 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'literal.number.integer.binary';
 	return undefined;
 };
-const pathOfId145 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'literal.number.integer.binary';
-	return undefined;
-};
-const pathOf146 = (node: any): any => {
+const pathOf146 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'literal.number.integer.octal';
 	return undefined;
 };
-const pathOfId146 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'literal.number.integer.octal';
-	return undefined;
-};
-const pathOf147 = (node: any): any => {
+const pathOf147 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'literal.number.integer.big.hex';
 	return undefined;
 };
-const pathOfId147 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'literal.number.integer.big.hex';
-	return undefined;
-};
-const pathOf148 = (node: any): any => {
+const pathOf148 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'literal.number.integer.big.binary';
 	return undefined;
 };
-const pathOfId148 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'literal.number.integer.big.binary';
-	return undefined;
-};
-const pathOf149 = (node: any): any => {
+const pathOf149 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'literal.number.integer.big.octal';
 	return undefined;
 };
-const pathOfId149 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'literal.number.integer.big.octal';
-	return undefined;
-};
-const pathOf150 = (node: any): any => {
+const pathOf150 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'literal.number.integer.big';
 	return undefined;
 };
-const pathOfId150 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'literal.number.integer.big';
-	return undefined;
-};
-const pathOf175 = (node: any): any => {
+const pathOf175 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'literal.string.text';
 	return undefined;
 };
-const pathOfId175 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'literal.string.text';
-	return undefined;
-};
-const pathOf177 = (node: any): any => {
+const pathOf177 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'comment.html';
 	return undefined;
 };
-const pathOfId177 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'comment.html';
-	return undefined;
-};
-const pathOf191 = (node: any): any => {
+const pathOf191 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'file';
 	return undefined;
 };
-const pathOfId191 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'file';
-	return undefined;
-};
-const pathOf193 = (node: any): any => {
+const pathOf193 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'clause.export.namespace';
 	return undefined;
 };
-const pathOfId193 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'clause.export.namespace';
-	return undefined;
-};
-const pathOf194 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'clause.export';
-	return undefined;
-};
-const pathOfId194 = (node: any): any => {
+const pathOf194 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'clause.export';
 	return undefined;
@@ -10953,17 +10737,7 @@ const pathOf195 = (node: any): any => {
 	if (held1 && !held0) return 'clause.export.specifier';
 	return undefined;
 };
-const pathOfId195 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'clause.export.specifier';
-	return undefined;
-};
-const pathOf198 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'expression.call.import';
-	return undefined;
-};
-const pathOfId198 = (node: any): any => {
+const pathOf198 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'expression.call.import';
 	return undefined;
@@ -10976,47 +10750,22 @@ const pathOf199 = (node: any): any => {
 	if (held1) return 'statement.import.typeof';
 	return undefined;
 };
-const pathOfId199 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'statement.import';
-	return undefined;
-};
-const pathOf200 = (node: any): any => {
+const pathOf200 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'clause.import.names';
 	return undefined;
 };
-const pathOfId200 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'clause.import.names';
-	return undefined;
-};
-const pathOf202 = (node: any): any => {
+const pathOf202 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'clause.import.namespace';
 	return undefined;
 };
-const pathOfId202 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'clause.import.namespace';
-	return undefined;
-};
-const pathOf205 = (node: any): any => {
+const pathOf205 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'clause.import.attribute';
 	return undefined;
 };
-const pathOfId205 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'clause.import.attribute';
-	return undefined;
-};
-const pathOf208 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'declaration.variable.reassignable.function_scoped';
-	return undefined;
-};
-const pathOfId208 = (node: any): any => {
+const pathOf208 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'declaration.variable.reassignable.function_scoped';
 	return undefined;
@@ -11031,57 +10780,27 @@ const pathOf209 = (node: any): any => {
 	if (held2 && !held0 && !held1) return 'declaration.variable';
 	return undefined;
 };
-const pathOfId209 = (node: any): any => {
+const pathOf210 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'declaration.variable';
 	return undefined;
 };
-const pathOf210 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'declaration.variable';
-	return undefined;
-};
-const pathOfId210 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'declaration.variable';
-	return undefined;
-};
-const pathOf212 = (node: any): any => {
+const pathOf212 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'statement.block';
 	return undefined;
 };
-const pathOfId212 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'statement.block';
-	return undefined;
-};
-const pathOf214 = (node: any): any => {
+const pathOf214 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'statement.if';
 	return undefined;
 };
-const pathOfId214 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'statement.if';
-	return undefined;
-};
-const pathOf215 = (node: any): any => {
+const pathOf215 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'statement.switch';
 	return undefined;
 };
-const pathOfId215 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'statement.switch';
-	return undefined;
-};
-const pathOf216 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'statement.loop.counted';
-	return undefined;
-};
-const pathOfId216 = (node: any): any => {
+const pathOf216 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'statement.loop.counted';
 	return undefined;
@@ -11096,107 +10815,52 @@ const pathOf217 = (node: any): any => {
 	if (held2 && !held1) return 'statement.loop.for_each';
 	return undefined;
 };
-const pathOfId217 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'statement.loop.for_each';
-	return undefined;
-};
-const pathOf219 = (node: any): any => {
+const pathOf219 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'statement.loop.while';
 	return undefined;
 };
-const pathOfId219 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'statement.loop.while';
-	return undefined;
-};
-const pathOf220 = (node: any): any => {
+const pathOf220 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'statement.loop.do_while';
 	return undefined;
 };
-const pathOfId220 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'statement.loop.do_while';
-	return undefined;
-};
-const pathOf221 = (node: any): any => {
+const pathOf221 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'statement.try';
 	return undefined;
 };
-const pathOfId221 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'statement.try';
-	return undefined;
-};
-const pathOf222 = (node: any): any => {
+const pathOf222 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'statement.scope';
 	return undefined;
 };
-const pathOfId222 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'statement.scope';
-	return undefined;
-};
-const pathOf223 = (node: any): any => {
+const pathOf223 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'statement.break';
 	return undefined;
 };
-const pathOfId223 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'statement.break';
-	return undefined;
-};
-const pathOf224 = (node: any): any => {
+const pathOf224 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'statement.continue';
 	return undefined;
 };
-const pathOfId224 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'statement.continue';
-	return undefined;
-};
-const pathOf225 = (node: any): any => {
+const pathOf225 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'statement.debugger';
 	return undefined;
 };
-const pathOfId225 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'statement.debugger';
-	return undefined;
-};
-const pathOf226 = (node: any): any => {
+const pathOf226 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'statement.return';
 	return undefined;
 };
-const pathOfId226 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'statement.return';
-	return undefined;
-};
-const pathOf227 = (node: any): any => {
+const pathOf227 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'statement.throw';
 	return undefined;
 };
-const pathOfId227 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'statement.throw';
-	return undefined;
-};
-const pathOf228 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'statement.empty';
-	return undefined;
-};
-const pathOfId228 = (node: any): any => {
+const pathOf228 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'statement.empty';
 	return undefined;
@@ -11207,32 +10871,17 @@ const pathOf229 = (node: any): any => {
 	if (held0) return 'statement.labeled';
 	return undefined;
 };
-const pathOf231 = (node: any): any => {
+const pathOf231 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'clause.case.switch';
 	return undefined;
 };
-const pathOfId231 = (node: any): any => {
+const pathOf232 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'clause.case.switch';
 	return undefined;
 };
-const pathOf232 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'clause.case.switch';
-	return undefined;
-};
-const pathOfId232 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'clause.case.switch';
-	return undefined;
-};
-const pathOf233 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'clause.catch';
-	return undefined;
-};
-const pathOfId233 = (node: any): any => {
+const pathOf233 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'clause.catch';
 	return undefined;
@@ -11247,147 +10896,72 @@ const pathOf238 = (node: any): any => {
 	if (held1) return 'expression.yield.delegate';
 	return undefined;
 };
-const pathOfId238 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'expression.yield';
-	return undefined;
-};
-const pathOf239 = (node: any): any => {
+const pathOf239 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'expression.collection.object';
 	return undefined;
 };
-const pathOfId239 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'expression.collection.object';
-	return undefined;
-};
-const pathOf240 = (node: any): any => {
+const pathOf240 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'pattern.object';
 	return undefined;
 };
-const pathOfId240 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'pattern.object';
-	return undefined;
-};
-const pathOf241 = (node: any): any => {
+const pathOf241 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'pattern.assignment';
 	return undefined;
 };
-const pathOfId241 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'pattern.assignment';
-	return undefined;
-};
-const pathOf242 = (node: any): any => {
+const pathOf242 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'pattern.object.assignment';
 	return undefined;
 };
-const pathOfId242 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'pattern.object.assignment';
-	return undefined;
-};
-const pathOf243 = (node: any): any => {
+const pathOf243 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'expression.collection.list';
 	return undefined;
 };
-const pathOfId243 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'expression.collection.list';
-	return undefined;
-};
-const pathOf244 = (node: any): any => {
+const pathOf244 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'pattern.list';
 	return undefined;
 };
-const pathOfId244 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'pattern.list';
-	return undefined;
-};
-const pathOf245 = (node: any): any => {
+const pathOf245 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'identifier.qualified';
 	return undefined;
 };
-const pathOfId245 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'identifier.qualified';
-	return undefined;
-};
-const pathOf246 = (node: any): any => {
+const pathOf246 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'expression.class';
 	return undefined;
 };
-const pathOfId246 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'expression.class';
-	return undefined;
-};
-const pathOf247 = (node: any): any => {
+const pathOf247 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'declaration.type.class';
 	return undefined;
 };
-const pathOfId247 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'declaration.type.class';
-	return undefined;
-};
-const pathOf249 = (node: any): any => {
+const pathOf249 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'expression.function';
 	return undefined;
 };
-const pathOfId249 = (node: any): any => {
+const pathOf250 = (_node: any): any => {
+	const held0 = true;
+	if (held0) return 'declaration.function';
+	return undefined;
+};
+const pathOf251 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'expression.function';
 	return undefined;
 };
-const pathOf250 = (node: any): any => {
+const pathOf252 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'declaration.function';
 	return undefined;
 };
-const pathOfId250 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'declaration.function';
-	return undefined;
-};
-const pathOf251 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'expression.function';
-	return undefined;
-};
-const pathOfId251 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'expression.function';
-	return undefined;
-};
-const pathOf252 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'declaration.function';
-	return undefined;
-};
-const pathOfId252 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'declaration.function';
-	return undefined;
-};
-const pathOf253 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'expression.lambda';
-	return undefined;
-};
-const pathOfId253 = (node: any): any => {
+const pathOf253 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'expression.lambda';
 	return undefined;
@@ -11400,47 +10974,22 @@ const pathOf258 = (node: any): any => {
 	if (held1) return 'expression.call.construct.bare';
 	return undefined;
 };
-const pathOfId258 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'expression.call.construct';
-	return undefined;
-};
-const pathOf259 = (node: any): any => {
+const pathOf259 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'expression.await';
 	return undefined;
 };
-const pathOfId259 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'expression.await';
-	return undefined;
-};
-const pathOf260 = (node: any): any => {
+const pathOf260 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'expression.member';
 	return undefined;
 };
-const pathOfId260 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'expression.member';
-	return undefined;
-};
-const pathOf261 = (node: any): any => {
+const pathOf261 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'expression.subscript';
 	return undefined;
 };
-const pathOfId261 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'expression.subscript';
-	return undefined;
-};
-const pathOf263 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'expression.assignment';
-	return undefined;
-};
-const pathOfId263 = (node: any): any => {
+const pathOf263 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'expression.assignment';
 	return undefined;
@@ -11499,27 +11048,12 @@ const pathOf265 = (node: any): any => {
 		return 'expression.assignment.compound';
 	return undefined;
 };
-const pathOfId265 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'expression.assignment.compound';
-	return undefined;
-};
-const pathOf268 = (node: any): any => {
+const pathOf268 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'element.spread';
 	return undefined;
 };
-const pathOfId268 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'element.spread';
-	return undefined;
-};
-const pathOf269 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'expression.conditional';
-	return undefined;
-};
-const pathOfId269 = (node: any): any => {
+const pathOf269 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'expression.conditional';
 	return undefined;
@@ -11544,317 +11078,172 @@ const pathOf271 = (node: any): any => {
 	if (held7) return 'expression.unary.delete';
 	return undefined;
 };
-const pathOfId271 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'expression.unary';
-	return undefined;
-};
-const pathOf273 = (node: any): any => {
+const pathOf273 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'expression.sequence';
 	return undefined;
 };
-const pathOfId273 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'expression.sequence';
-	return undefined;
-};
-const pathOf275 = (node: any): any => {
+const pathOf275 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'literal.string.interpolated';
 	return undefined;
 };
-const pathOfId275 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'literal.string.interpolated';
-	return undefined;
-};
-const pathOf276 = (node: any): any => {
+const pathOf276 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'expression.interpolation';
 	return undefined;
 };
-const pathOfId276 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'expression.interpolation';
-	return undefined;
-};
-const pathOf277 = (node: any): any => {
+const pathOf277 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'literal.regex';
 	return undefined;
 };
-const pathOfId277 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'literal.regex';
-	return undefined;
-};
-const pathOf280 = (node: any): any => {
+const pathOf280 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'identifier.receiver';
 	return undefined;
 };
-const pathOfId280 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'identifier.receiver';
-	return undefined;
-};
-const pathOf281 = (node: any): any => {
+const pathOf281 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'identifier.super';
 	return undefined;
 };
-const pathOfId281 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'identifier.super';
-	return undefined;
-};
-const pathOf282 = (node: any): any => {
+const pathOf282 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'literal.boolean.true';
 	return undefined;
 };
-const pathOfId282 = (node: any): any => {
+const pathOfId282 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'literal.boolean.true';
 	return undefined;
 };
-const pathOf283 = (node: any): any => {
+const pathOf283 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'literal.boolean.false';
 	return undefined;
 };
-const pathOfId283 = (node: any): any => {
+const pathOfId283 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'literal.boolean.false';
 	return undefined;
 };
-const pathOf284 = (node: any): any => {
+const pathOf284 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'literal.null';
 	return undefined;
 };
-const pathOfId284 = (node: any): any => {
+const pathOfId284 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'literal.null';
 	return undefined;
 };
-const pathOf287 = (node: any): any => {
+const pathOf287 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'attribute.member';
 	return undefined;
 };
-const pathOfId287 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'attribute.member';
-	return undefined;
-};
-const pathOf288 = (node: any): any => {
+const pathOf288 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'attribute.call';
 	return undefined;
 };
-const pathOfId288 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'attribute.call';
-	return undefined;
-};
-const pathOf291 = (node: any): any => {
+const pathOf291 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'declaration.member.static_block';
 	return undefined;
 };
-const pathOfId291 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'declaration.member.static_block';
-	return undefined;
-};
-const pathOf293 = (node: any): any => {
+const pathOf293 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'pattern.rest';
 	return undefined;
 };
-const pathOfId293 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'pattern.rest';
-	return undefined;
-};
-const pathOf295 = (node: any): any => {
+const pathOf295 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'element.pair';
 	return undefined;
 };
-const pathOfId295 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'element.pair';
-	return undefined;
-};
-const pathOf296 = (node: any): any => {
+const pathOf296 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'pattern.object.pair';
 	return undefined;
 };
-const pathOfId296 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'pattern.object.pair';
-	return undefined;
-};
-const pathOf301 = (node: any): any => {
+const pathOf301 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'expression.cast.non_null';
 	return undefined;
 };
-const pathOfId301 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'expression.cast.non_null';
-	return undefined;
-};
-const pathOf304 = (node: any): any => {
+const pathOf304 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'declaration.function.signature';
 	return undefined;
 };
-const pathOfId304 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'declaration.function.signature';
-	return undefined;
-};
-const pathOf305 = (node: any): any => {
+const pathOf305 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'attribute.parenthesized';
 	return undefined;
 };
-const pathOfId305 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'attribute.parenthesized';
-	return undefined;
-};
-const pathOf306 = (node: any): any => {
+const pathOf306 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'expression.cast.assertion.angle_bracket';
 	return undefined;
 };
-const pathOfId306 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'expression.cast.assertion.angle_bracket';
-	return undefined;
-};
-const pathOf307 = (node: any): any => {
+const pathOf307 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'expression.cast.assertion';
 	return undefined;
 };
-const pathOfId307 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'expression.cast.assertion';
-	return undefined;
-};
-const pathOf308 = (node: any): any => {
+const pathOf308 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'expression.cast.satisfies';
 	return undefined;
 };
-const pathOfId308 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'expression.cast.satisfies';
-	return undefined;
-};
-const pathOf309 = (node: any): any => {
+const pathOf309 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'expression.instantiation';
 	return undefined;
 };
-const pathOfId309 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'expression.instantiation';
-	return undefined;
-};
-const pathOf310 = (node: any): any => {
+const pathOf310 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'clause.import.require';
 	return undefined;
 };
-const pathOfId310 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'clause.import.require';
-	return undefined;
-};
-const pathOf311 = (node: any): any => {
+const pathOf311 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'clause.extends';
 	return undefined;
 };
-const pathOfId311 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'clause.extends';
-	return undefined;
-};
-const pathOf313 = (node: any): any => {
+const pathOf313 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'clause.implements';
 	return undefined;
 };
-const pathOfId313 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'clause.implements';
-	return undefined;
-};
-const pathOf314 = (node: any): any => {
+const pathOf314 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'declaration.ambient';
 	return undefined;
 };
-const pathOfId314 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'declaration.ambient';
-	return undefined;
-};
-const pathOf315 = (node: any): any => {
+const pathOf315 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'declaration.type.class';
 	return undefined;
 };
-const pathOfId315 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'declaration.type.class';
-	return undefined;
-};
-const pathOf316 = (node: any): any => {
+const pathOf316 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'declaration.module.external';
 	return undefined;
 };
-const pathOfId316 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'declaration.module.external';
-	return undefined;
-};
-const pathOf317 = (node: any): any => {
+const pathOf317 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'declaration.module';
 	return undefined;
 };
-const pathOfId317 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'declaration.module';
-	return undefined;
-};
-const pathOf319 = (node: any): any => {
+const pathOf319 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'statement.import.alias';
 	return undefined;
 };
-const pathOfId319 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'statement.import.alias';
-	return undefined;
-};
-const pathOf320 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'identifier.qualified';
-	return undefined;
-};
-const pathOfId320 = (node: any): any => {
+const pathOf320 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'identifier.qualified';
 	return undefined;
@@ -11871,42 +11260,22 @@ const pathOf321 = (node: any): any => {
 	if (held0) return 'declaration.type.interface';
 	return undefined;
 };
-const pathOf322 = (node: any): any => {
+const pathOf322 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'clause.extends.type';
 	return undefined;
 };
-const pathOfId322 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'clause.extends.type';
-	return undefined;
-};
-const pathOf323 = (node: any): any => {
+const pathOf323 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'declaration.type.enum';
 	return undefined;
 };
-const pathOfId323 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'declaration.type.enum';
-	return undefined;
-};
-const pathOf325 = (node: any): any => {
+const pathOf325 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'declaration.member.enum_member';
 	return undefined;
 };
-const pathOfId325 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'declaration.member.enum_member';
-	return undefined;
-};
-const pathOf326 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'declaration.type.type_alias';
-	return undefined;
-};
-const pathOfId326 = (node: any): any => {
+const pathOf326 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'declaration.type.type_alias';
 	return undefined;
@@ -11935,11 +11304,6 @@ const pathOf329 = (node: any): any => {
 	if (held4 && !held0 && !held1 && !held2 && !held3) return 'declaration.parameter';
 	return undefined;
 };
-const pathOfId329 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'declaration.parameter';
-	return undefined;
-};
 const pathOf330 = (node: any): any => {
 	const node_accessibilityModifier = node.accessibilityModifier();
 	const held0 =
@@ -11961,17 +11325,7 @@ const pathOf330 = (node: any): any => {
 	if (held3 && !held0 && !held1 && !held2) return 'declaration.parameter';
 	return undefined;
 };
-const pathOfId330 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'declaration.parameter';
-	return undefined;
-};
-const pathOf336 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'identifier.qualified';
-	return undefined;
-};
-const pathOfId336 = (node: any): any => {
+const pathOf336 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'identifier.qualified';
 	return undefined;
@@ -11988,122 +11342,62 @@ const pathOf337 = (node: any): any => {
 	if (held0) return 'type.import';
 	return undefined;
 };
-const pathOf338 = (node: any): any => {
+const pathOf338 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'type.predicate.asserts';
 	return undefined;
 };
-const pathOfId338 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'type.predicate.asserts';
-	return undefined;
-};
-const pathOf341 = (node: any): any => {
+const pathOf341 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'element.tuple.member';
 	return undefined;
 };
-const pathOfId341 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'element.tuple.member';
-	return undefined;
-};
-const pathOf342 = (node: any): any => {
+const pathOf342 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'element.tuple.member.optional';
 	return undefined;
 };
-const pathOfId342 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'element.tuple.member.optional';
-	return undefined;
-};
-const pathOf343 = (node: any): any => {
+const pathOf343 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'type.optional';
 	return undefined;
 };
-const pathOfId343 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'type.optional';
-	return undefined;
-};
-const pathOf344 = (node: any): any => {
+const pathOf344 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'type.rest';
 	return undefined;
 };
-const pathOfId344 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'type.rest';
-	return undefined;
-};
-const pathOf346 = (node: any): any => {
+const pathOf346 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'type.function.constructor';
 	return undefined;
 };
-const pathOfId346 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'type.function.constructor';
-	return undefined;
-};
-const pathOf348 = (node: any): any => {
+const pathOf348 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'element.template.substitution';
 	return undefined;
 };
-const pathOfId348 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'element.template.substitution';
-	return undefined;
-};
-const pathOf349 = (node: any): any => {
+const pathOf349 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'type.template';
 	return undefined;
 };
-const pathOfId349 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'type.template';
-	return undefined;
-};
-const pathOf350 = (node: any): any => {
+const pathOf350 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'type.infer';
 	return undefined;
 };
-const pathOfId350 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'type.infer';
-	return undefined;
-};
-const pathOf351 = (node: any): any => {
+const pathOf351 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'type.conditional';
 	return undefined;
 };
-const pathOfId351 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'type.conditional';
-	return undefined;
-};
-const pathOf352 = (node: any): any => {
+const pathOf352 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'type.generic';
 	return undefined;
 };
-const pathOfId352 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'type.generic';
-	return undefined;
-};
-const pathOf353 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'type.predicate';
-	return undefined;
-};
-const pathOfId353 = (node: any): any => {
+const pathOf353 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'type.predicate';
 	return undefined;
@@ -12131,102 +11425,52 @@ const pathOf358 = (node: any): any => {
 	if (held0) return 'expression.instantiation';
 	return undefined;
 };
-const pathOf359 = (node: any): any => {
+const pathOf359 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'type.query';
 	return undefined;
 };
-const pathOfId359 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'type.query';
-	return undefined;
-};
-const pathOf360 = (node: any): any => {
+const pathOf360 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'type.index_query';
 	return undefined;
 };
-const pathOfId360 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'type.index_query';
-	return undefined;
-};
-const pathOf361 = (node: any): any => {
+const pathOf361 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'type.lookup';
 	return undefined;
 };
-const pathOfId361 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'type.lookup';
-	return undefined;
-};
-const pathOf362 = (node: any): any => {
+const pathOf362 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'clause.mapped_type';
 	return undefined;
 };
-const pathOfId362 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'clause.mapped_type';
-	return undefined;
-};
-const pathOf363 = (node: any): any => {
+const pathOf363 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'type.literal';
 	return undefined;
 };
-const pathOfId363 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'type.literal';
-	return undefined;
-};
-const pathOf365 = (node: any): any => {
+const pathOf365 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'type.existential';
 	return undefined;
 };
-const pathOfId365 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'type.existential';
-	return undefined;
-};
-const pathOf366 = (node: any): any => {
+const pathOf366 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'type.nullable';
 	return undefined;
 };
-const pathOfId366 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'type.nullable';
-	return undefined;
-};
-const pathOf367 = (node: any): any => {
+const pathOf367 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'type.parenthesized';
 	return undefined;
 };
-const pathOfId367 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'type.parenthesized';
-	return undefined;
-};
-const pathOf370 = (node: any): any => {
+const pathOf370 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'type.object';
 	return undefined;
 };
-const pathOfId370 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'type.object';
-	return undefined;
-};
-const pathOf371 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'declaration.member.signature.call';
-	return undefined;
-};
-const pathOfId371 = (node: any): any => {
+const pathOf371 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'declaration.member.signature.call';
 	return undefined;
@@ -12252,117 +11496,57 @@ const pathOf372 = (node: any): any => {
 	if (held3 && !held0 && !held1 && !held2) return 'declaration.member.field.signature';
 	return undefined;
 };
-const pathOfId372 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'declaration.member.field.signature';
-	return undefined;
-};
-const pathOf374 = (node: any): any => {
+const pathOf374 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'declaration.type_parameter';
 	return undefined;
 };
-const pathOfId374 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'declaration.type_parameter';
-	return undefined;
-};
-const pathOf375 = (node: any): any => {
+const pathOf375 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'clause.default';
 	return undefined;
 };
-const pathOfId375 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'clause.default';
-	return undefined;
-};
-const pathOf377 = (node: any): any => {
+const pathOf377 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'declaration.member.signature.construct';
 	return undefined;
 };
-const pathOfId377 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'declaration.member.signature.construct';
-	return undefined;
-};
-const pathOf379 = (node: any): any => {
+const pathOf379 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'type.array';
 	return undefined;
 };
-const pathOfId379 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'type.array';
-	return undefined;
-};
-const pathOf380 = (node: any): any => {
+const pathOf380 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'type.tuple';
 	return undefined;
 };
-const pathOfId380 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'type.tuple';
-	return undefined;
-};
-const pathOf381 = (node: any): any => {
+const pathOf381 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'type.readonly';
 	return undefined;
 };
-const pathOfId381 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'type.readonly';
-	return undefined;
-};
-const pathOf382 = (node: any): any => {
+const pathOf382 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'type.union';
 	return undefined;
 };
-const pathOfId382 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'type.union';
-	return undefined;
-};
-const pathOf383 = (node: any): any => {
+const pathOf383 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'type.intersection';
 	return undefined;
 };
-const pathOfId383 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'type.intersection';
-	return undefined;
-};
-const pathOf384 = (node: any): any => {
+const pathOf384 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'type.function';
 	return undefined;
 };
-const pathOfId384 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'type.function';
-	return undefined;
-};
-const pathOf389 = (node: any): any => {
+const pathOf389 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'declaration.member.enum_member';
 	return undefined;
 };
-const pathOfId389 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'declaration.member.enum_member';
-	return undefined;
-};
-const pathOf401 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'declaration.module_property';
-	return undefined;
-};
-const pathOfId401 = (node: any): any => {
+const pathOf401 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'declaration.module_property';
 	return undefined;
@@ -12377,27 +11561,12 @@ const pathOf403 = (node: any): any => {
 	if (held1 && !held0) return 'declaration.variable';
 	return undefined;
 };
-const pathOfId403 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'declaration.variable';
-	return undefined;
-};
-const pathOf405 = (node: any): any => {
+const pathOf405 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'literal.number.negative';
 	return undefined;
 };
-const pathOfId405 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'literal.number.negative';
-	return undefined;
-};
-const pathOf407 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'expression.binary.membership.in';
-	return undefined;
-};
-const pathOfId407 = (node: any): any => {
+const pathOf407 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'expression.binary.membership.in';
 	return undefined;
@@ -12483,37 +11652,17 @@ const pathOf408 = (node: any): any => {
 		return 'expression.binary';
 	return undefined;
 };
-const pathOfId408 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'expression.binary';
-	return undefined;
-};
-const pathOf409 = (node: any): any => {
+const pathOf409 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'clause.case.label.default';
 	return undefined;
 };
-const pathOfId409 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'clause.case.label.default';
-	return undefined;
-};
-const pathOf414 = (node: any): any => {
+const pathOf414 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'declaration.member.signature.index';
 	return undefined;
 };
-const pathOfId414 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'declaration.member.signature.index';
-	return undefined;
-};
-const pathOf415 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'declaration.member.signature.index.mapped';
-	return undefined;
-};
-const pathOfId415 = (node: any): any => {
+const pathOf415 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'declaration.member.signature.index.mapped';
 	return undefined;
@@ -12526,11 +11675,6 @@ const pathOf419 = (node: any): any => {
 	if (held1 && !held0) return 'clause.import.specifier';
 	return undefined;
 };
-const pathOfId419 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'clause.import.specifier';
-	return undefined;
-};
 const pathOf420 = (node: any): any => {
 	const node_typeKeyword = node.typeKeyword();
 	const held0 = presentItems(node_typeKeyword).some((item0: any) => valueText(item0, fixedText) === 'typeof');
@@ -12539,47 +11683,22 @@ const pathOf420 = (node: any): any => {
 	if (held1 && !held0) return 'clause.import.specifier';
 	return undefined;
 };
-const pathOfId420 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'clause.import.specifier';
-	return undefined;
-};
-const pathOf421 = (node: any): any => {
+const pathOf421 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'expression.parenthesized';
 	return undefined;
 };
-const pathOfId421 = (node: any): any => {
+const pathOf422 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'expression.parenthesized';
 	return undefined;
 };
-const pathOf422 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'expression.parenthesized';
-	return undefined;
-};
-const pathOfId422 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'expression.parenthesized';
-	return undefined;
-};
-const pathOf424 = (node: any): any => {
+const pathOf424 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'statement.export';
 	return undefined;
 };
-const pathOfId424 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'statement.export';
-	return undefined;
-};
-const pathOf425 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'statement.export';
-	return undefined;
-};
-const pathOfId425 = (node: any): any => {
+const pathOf425 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'statement.export';
 	return undefined;
@@ -12592,47 +11711,22 @@ const pathOf426 = (node: any): any => {
 	if (held1 && !held0) return 'expression.call';
 	return undefined;
 };
-const pathOfId426 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'expression.call';
-	return undefined;
-};
-const pathOf427 = (node: any): any => {
+const pathOf427 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'expression.call.template';
 	return undefined;
 };
-const pathOfId427 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'expression.call.template';
-	return undefined;
-};
-const pathOf428 = (node: any): any => {
+const pathOf428 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'expression.call';
 	return undefined;
 };
-const pathOfId428 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'expression.call';
-	return undefined;
-};
-const pathOf429 = (node: any): any => {
+const pathOf429 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'literal.string';
 	return undefined;
 };
-const pathOfId429 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'literal.string';
-	return undefined;
-};
-const pathOf430 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'literal.string';
-	return undefined;
-};
-const pathOfId430 = (node: any): any => {
+const pathOf430 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'literal.string';
 	return undefined;
@@ -12647,11 +11741,6 @@ const pathOf431 = (node: any): any => {
 	if (held2 && !held0 && !held1) return 'expression.update';
 	return undefined;
 };
-const pathOfId431 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'expression.update';
-	return undefined;
-};
 const pathOf432 = (node: any): any => {
 	const node_operator = node.operator();
 	const held0 = presentItems(node_operator).some((item0: any) => valueText(item0, fixedText) === '++');
@@ -12662,11 +11751,6 @@ const pathOf432 = (node: any): any => {
 	if (held2 && !held0 && !held1) return 'expression.update';
 	return undefined;
 };
-const pathOfId432 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'expression.update';
-	return undefined;
-};
 const pathOf436 = (node: any): any => {
 	const node_content = node.content();
 	const held0 = presentItems(node_content).some((item0: any) => valueKinds(item0).some((kind0: any) => kind0 === 438));
@@ -12675,22 +11759,12 @@ const pathOf436 = (node: any): any => {
 	if (held1 && !held0) return 'statement.export';
 	return undefined;
 };
-const pathOfId436 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'statement.export';
-	return undefined;
-};
 const pathOf437 = (node: any): any => {
 	const node_content = node.content();
 	const held0 = presentItems(node_content).some((item0: any) => valueKinds(item0).some((kind0: any) => kind0 === 441));
 	const held1 = true;
 	if (held0) return 'statement.export.default';
 	if (held1 && !held0) return 'statement.export';
-	return undefined;
-};
-const pathOfId437 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'statement.export';
 	return undefined;
 };
 const pathOf443 = (node: any): any => {
@@ -12703,47 +11777,22 @@ const pathOf443 = (node: any): any => {
 	if (held1 && !held0) return 'declaration.variable';
 	return undefined;
 };
-const pathOfId443 = (node: any): any => {
+const pathOf444 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'declaration.variable';
 	return undefined;
 };
-const pathOf444 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'declaration.variable';
-	return undefined;
-};
-const pathOfId444 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'declaration.variable';
-	return undefined;
-};
-const pathOf445 = (node: any): any => {
+const pathOf445 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'expression.meta';
 	return undefined;
 };
-const pathOfId445 = (node: any): any => {
+const pathOf446 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'expression.meta';
 	return undefined;
 };
-const pathOf446 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'expression.meta';
-	return undefined;
-};
-const pathOfId446 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'expression.meta';
-	return undefined;
-};
-const pathOf447 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'declaration.variable.reassignable.function_scoped';
-	return undefined;
-};
-const pathOfId447 = (node: any): any => {
+const pathOf447 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'declaration.variable.reassignable.function_scoped';
 	return undefined;
@@ -12758,17 +11807,7 @@ const pathOf448 = (node: any): any => {
 	if (held2 && !held0 && !held1) return 'declaration.variable';
 	return undefined;
 };
-const pathOfId448 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'declaration.variable';
-	return undefined;
-};
-const pathOf449 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'declaration.variable';
-	return undefined;
-};
-const pathOfId449 = (node: any): any => {
+const pathOf449 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'declaration.variable';
 	return undefined;
@@ -12783,27 +11822,12 @@ const pathOf450 = (node: any): any => {
 	if (held2 && !held0 && !held1) return 'declaration.variable';
 	return undefined;
 };
-const pathOfId450 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'declaration.variable';
-	return undefined;
-};
-const pathOf451 = (node: any): any => {
+const pathOf451 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'declaration.variable.reassignable.function_scoped';
 	return undefined;
 };
-const pathOfId451 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'declaration.variable.reassignable.function_scoped';
-	return undefined;
-};
-const pathOf452 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'declaration.variable';
-	return undefined;
-};
-const pathOfId452 = (node: any): any => {
+const pathOf452 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'declaration.variable';
 	return undefined;
@@ -12829,11 +11853,6 @@ const pathOf456 = (node: any): any => {
 	if (held3 && !held0 && !held1 && !held2) return 'declaration.parameter';
 	return undefined;
 };
-const pathOfId456 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'declaration.parameter';
-	return undefined;
-};
 const pathOf466 = (node: any): any => {
 	const node_accessibilityModifier = node.accessibilityModifier();
 	const held0 =
@@ -12853,11 +11872,6 @@ const pathOf466 = (node: any): any => {
 	if (held1) return 'declaration.member.method.protected';
 	if (held2) return 'declaration.member.method.public';
 	if (held3 && !held0 && !held1 && !held2) return 'declaration.member.method';
-	return undefined;
-};
-const pathOfId466 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'declaration.member.method';
 	return undefined;
 };
 const pathOf467 = (node: any): any => {
@@ -12881,11 +11895,6 @@ const pathOf467 = (node: any): any => {
 	if (held3 && !held0 && !held1 && !held2) return 'declaration.member.property.getter';
 	return undefined;
 };
-const pathOfId467 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'declaration.member.property.getter';
-	return undefined;
-};
 const pathOf468 = (node: any): any => {
 	const node_accessibilityModifier = node.accessibilityModifier();
 	const held0 =
@@ -12905,11 +11914,6 @@ const pathOf468 = (node: any): any => {
 	if (held1) return 'declaration.member.property.setter.protected';
 	if (held2) return 'declaration.member.property.setter.public';
 	if (held3 && !held0 && !held1 && !held2) return 'declaration.member.property.setter';
-	return undefined;
-};
-const pathOfId468 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'declaration.member.property.setter';
 	return undefined;
 };
 const pathOf469 = (node: any): any => {
@@ -12933,11 +11937,6 @@ const pathOf469 = (node: any): any => {
 	if (held3 && !held0 && !held1 && !held2) return 'declaration.member.method.signature';
 	return undefined;
 };
-const pathOfId469 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'declaration.member.method.signature';
-	return undefined;
-};
 const pathOf470 = (node: any): any => {
 	const node_accessibilityModifier = node.accessibilityModifier();
 	const held0 =
@@ -12957,11 +11956,6 @@ const pathOf470 = (node: any): any => {
 	if (held1) return 'declaration.member.property.signature.getter.protected';
 	if (held2) return 'declaration.member.property.signature.getter.public';
 	if (held3 && !held0 && !held1 && !held2) return 'declaration.member.property.signature.getter';
-	return undefined;
-};
-const pathOfId470 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'declaration.member.property.signature.getter';
 	return undefined;
 };
 const pathOf471 = (node: any): any => {
@@ -12985,11 +11979,6 @@ const pathOf471 = (node: any): any => {
 	if (held3 && !held0 && !held1 && !held2) return 'declaration.member.property.signature.setter';
 	return undefined;
 };
-const pathOfId471 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'declaration.member.property.signature.setter';
-	return undefined;
-};
 const pathOf472 = (node: any): any => {
 	const node_accessibilityModifier = node.accessibilityModifier();
 	const held0 =
@@ -13009,11 +11998,6 @@ const pathOf472 = (node: any): any => {
 	if (held1) return 'declaration.member.method.signature.abstract.protected';
 	if (held2) return 'declaration.member.method.signature.abstract.public';
 	if (held3 && !held0 && !held1 && !held2) return 'declaration.member.method.signature.abstract';
-	return undefined;
-};
-const pathOfId472 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'declaration.member.method.signature.abstract';
 	return undefined;
 };
 const pathOf473 = (node: any): any => {
@@ -13037,11 +12021,6 @@ const pathOf473 = (node: any): any => {
 	if (held3 && !held0 && !held1 && !held2) return 'declaration.member.property.signature.abstract.getter';
 	return undefined;
 };
-const pathOfId473 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'declaration.member.property.signature.abstract.getter';
-	return undefined;
-};
 const pathOf474 = (node: any): any => {
 	const node_accessibilityModifier = node.accessibilityModifier();
 	const held0 =
@@ -13063,11 +12042,6 @@ const pathOf474 = (node: any): any => {
 	if (held3 && !held0 && !held1 && !held2) return 'declaration.member.property.signature.abstract.setter';
 	return undefined;
 };
-const pathOfId474 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'declaration.member.property.signature.abstract.setter';
-	return undefined;
-};
 const pathOf475 = (node: any): any => {
 	const node_accessibilityModifier = node.accessibilityModifier();
 	const held0 =
@@ -13087,11 +12061,6 @@ const pathOf475 = (node: any): any => {
 	if (held1) return 'declaration.member.field.protected';
 	if (held2) return 'declaration.member.field.public';
 	if (held3 && !held0 && !held1 && !held2) return 'declaration.member.field';
-	return undefined;
-};
-const pathOfId475 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'declaration.member.field';
 	return undefined;
 };
 const pathOf476 = (node: any): any => {
@@ -13120,11 +12089,6 @@ const pathOf476 = (node: any): any => {
 	if (held4 && !held0 && !held1 && !held2 && !held3) return 'declaration.member.property';
 	return undefined;
 };
-const pathOfId476 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'declaration.member.property';
-	return undefined;
-};
 const pathOf481 = (node: any): any => {
 	const held0 = true;
 	const node_accessibilityModifier = node.accessibilityModifier();
@@ -13146,478 +12110,23 @@ const pathOf481 = (node: any): any => {
 	if (held3) return 'declaration.member.constructor.public';
 	return undefined;
 };
-const pathOfId481 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'declaration.member.constructor';
-	return undefined;
-};
-const pathOf485 = (node: any): any => {
+const pathOf485 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'declaration.parameter.receiver';
 	return undefined;
 };
-const pathOfId485 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'declaration.parameter.receiver';
-	return undefined;
-};
-const pathOf517 = (node: any): any => {
+const pathOf517 = (_node: any): any => {
 	const held0 = true;
 	if (held0) return 'type.receiver';
 	return undefined;
-};
-const pathOfId517 = (node: any): any => {
-	const held0 = true;
-	if (held0) return 'type.receiver';
-	return undefined;
-};
-const pathOf = (node: any): any => {
-	switch (node.$type) {
-		case 1:
-			return pathOf1(node);
-		case 9:
-			return pathOf9(node);
-		case 33:
-			return pathOf33(node);
-		case 34:
-			return pathOf34(node);
-		case 35:
-			return pathOf35(node);
-		case 39:
-			return pathOf39(node);
-		case 40:
-			return pathOf40(node);
-		case 41:
-			return pathOf41(node);
-		case 42:
-			return pathOf42(node);
-		case 43:
-			return pathOf43(node);
-		case 45:
-			return pathOf45(node);
-		case 78:
-			return pathOf78(node);
-		case 99:
-			return pathOf99(node);
-		case 100:
-			return pathOf100(node);
-		case 101:
-			return pathOf101(node);
-		case 106:
-			return pathOf106(node);
-		case 107:
-			return pathOf107(node);
-		case 108:
-			return pathOf108(node);
-		case 109:
-			return pathOf109(node);
-		case 124:
-			return pathOf124(node);
-		case 125:
-			return pathOf125(node);
-		case 126:
-			return pathOf126(node);
-		case 137:
-			return pathOf137(node);
-		case 138:
-			return pathOf138(node);
-		case 139:
-			return pathOf139(node);
-		case 140:
-			return pathOf140(node);
-		case 141:
-			return pathOf141(node);
-		case 142:
-			return pathOf142(node);
-		case 143:
-			return pathOf143(node);
-		case 144:
-			return pathOf144(node);
-		case 145:
-			return pathOf145(node);
-		case 146:
-			return pathOf146(node);
-		case 147:
-			return pathOf147(node);
-		case 148:
-			return pathOf148(node);
-		case 149:
-			return pathOf149(node);
-		case 150:
-			return pathOf150(node);
-		case 175:
-			return pathOf175(node);
-		case 177:
-			return pathOf177(node);
-		case 191:
-			return pathOf191(node);
-		case 193:
-			return pathOf193(node);
-		case 194:
-			return pathOf194(node);
-		case 195:
-			return pathOf195(node);
-		case 198:
-			return pathOf198(node);
-		case 199:
-			return pathOf199(node);
-		case 200:
-			return pathOf200(node);
-		case 202:
-			return pathOf202(node);
-		case 205:
-			return pathOf205(node);
-		case 208:
-			return pathOf208(node);
-		case 209:
-			return pathOf209(node);
-		case 210:
-			return pathOf210(node);
-		case 212:
-			return pathOf212(node);
-		case 214:
-			return pathOf214(node);
-		case 215:
-			return pathOf215(node);
-		case 216:
-			return pathOf216(node);
-		case 217:
-			return pathOf217(node);
-		case 219:
-			return pathOf219(node);
-		case 220:
-			return pathOf220(node);
-		case 221:
-			return pathOf221(node);
-		case 222:
-			return pathOf222(node);
-		case 223:
-			return pathOf223(node);
-		case 224:
-			return pathOf224(node);
-		case 225:
-			return pathOf225(node);
-		case 226:
-			return pathOf226(node);
-		case 227:
-			return pathOf227(node);
-		case 228:
-			return pathOf228(node);
-		case 229:
-			return pathOf229(node);
-		case 231:
-			return pathOf231(node);
-		case 232:
-			return pathOf232(node);
-		case 233:
-			return pathOf233(node);
-		case 238:
-			return pathOf238(node);
-		case 239:
-			return pathOf239(node);
-		case 240:
-			return pathOf240(node);
-		case 241:
-			return pathOf241(node);
-		case 242:
-			return pathOf242(node);
-		case 243:
-			return pathOf243(node);
-		case 244:
-			return pathOf244(node);
-		case 245:
-			return pathOf245(node);
-		case 246:
-			return pathOf246(node);
-		case 247:
-			return pathOf247(node);
-		case 249:
-			return pathOf249(node);
-		case 250:
-			return pathOf250(node);
-		case 251:
-			return pathOf251(node);
-		case 252:
-			return pathOf252(node);
-		case 253:
-			return pathOf253(node);
-		case 258:
-			return pathOf258(node);
-		case 259:
-			return pathOf259(node);
-		case 260:
-			return pathOf260(node);
-		case 261:
-			return pathOf261(node);
-		case 263:
-			return pathOf263(node);
-		case 265:
-			return pathOf265(node);
-		case 268:
-			return pathOf268(node);
-		case 269:
-			return pathOf269(node);
-		case 271:
-			return pathOf271(node);
-		case 273:
-			return pathOf273(node);
-		case 275:
-			return pathOf275(node);
-		case 276:
-			return pathOf276(node);
-		case 277:
-			return pathOf277(node);
-		case 280:
-			return pathOf280(node);
-		case 281:
-			return pathOf281(node);
-		case 282:
-			return pathOf282(node);
-		case 283:
-			return pathOf283(node);
-		case 284:
-			return pathOf284(node);
-		case 287:
-			return pathOf287(node);
-		case 288:
-			return pathOf288(node);
-		case 291:
-			return pathOf291(node);
-		case 293:
-			return pathOf293(node);
-		case 295:
-			return pathOf295(node);
-		case 296:
-			return pathOf296(node);
-		case 301:
-			return pathOf301(node);
-		case 304:
-			return pathOf304(node);
-		case 305:
-			return pathOf305(node);
-		case 306:
-			return pathOf306(node);
-		case 307:
-			return pathOf307(node);
-		case 308:
-			return pathOf308(node);
-		case 309:
-			return pathOf309(node);
-		case 310:
-			return pathOf310(node);
-		case 311:
-			return pathOf311(node);
-		case 313:
-			return pathOf313(node);
-		case 314:
-			return pathOf314(node);
-		case 315:
-			return pathOf315(node);
-		case 316:
-			return pathOf316(node);
-		case 317:
-			return pathOf317(node);
-		case 319:
-			return pathOf319(node);
-		case 320:
-			return pathOf320(node);
-		case 321:
-			return pathOf321(node);
-		case 322:
-			return pathOf322(node);
-		case 323:
-			return pathOf323(node);
-		case 325:
-			return pathOf325(node);
-		case 326:
-			return pathOf326(node);
-		case 329:
-			return pathOf329(node);
-		case 330:
-			return pathOf330(node);
-		case 336:
-			return pathOf336(node);
-		case 337:
-			return pathOf337(node);
-		case 338:
-			return pathOf338(node);
-		case 341:
-			return pathOf341(node);
-		case 342:
-			return pathOf342(node);
-		case 343:
-			return pathOf343(node);
-		case 344:
-			return pathOf344(node);
-		case 346:
-			return pathOf346(node);
-		case 348:
-			return pathOf348(node);
-		case 349:
-			return pathOf349(node);
-		case 350:
-			return pathOf350(node);
-		case 351:
-			return pathOf351(node);
-		case 352:
-			return pathOf352(node);
-		case 353:
-			return pathOf353(node);
-		case 355:
-			return pathOf355(node);
-		case 357:
-			return pathOf357(node);
-		case 358:
-			return pathOf358(node);
-		case 359:
-			return pathOf359(node);
-		case 360:
-			return pathOf360(node);
-		case 361:
-			return pathOf361(node);
-		case 362:
-			return pathOf362(node);
-		case 363:
-			return pathOf363(node);
-		case 365:
-			return pathOf365(node);
-		case 366:
-			return pathOf366(node);
-		case 367:
-			return pathOf367(node);
-		case 370:
-			return pathOf370(node);
-		case 371:
-			return pathOf371(node);
-		case 372:
-			return pathOf372(node);
-		case 374:
-			return pathOf374(node);
-		case 375:
-			return pathOf375(node);
-		case 377:
-			return pathOf377(node);
-		case 379:
-			return pathOf379(node);
-		case 380:
-			return pathOf380(node);
-		case 381:
-			return pathOf381(node);
-		case 382:
-			return pathOf382(node);
-		case 383:
-			return pathOf383(node);
-		case 384:
-			return pathOf384(node);
-		case 389:
-			return pathOf389(node);
-		case 401:
-			return pathOf401(node);
-		case 403:
-			return pathOf403(node);
-		case 405:
-			return pathOf405(node);
-		case 407:
-			return pathOf407(node);
-		case 408:
-			return pathOf408(node);
-		case 409:
-			return pathOf409(node);
-		case 414:
-			return pathOf414(node);
-		case 415:
-			return pathOf415(node);
-		case 419:
-			return pathOf419(node);
-		case 420:
-			return pathOf420(node);
-		case 421:
-			return pathOf421(node);
-		case 422:
-			return pathOf422(node);
-		case 424:
-			return pathOf424(node);
-		case 425:
-			return pathOf425(node);
-		case 426:
-			return pathOf426(node);
-		case 427:
-			return pathOf427(node);
-		case 428:
-			return pathOf428(node);
-		case 429:
-			return pathOf429(node);
-		case 430:
-			return pathOf430(node);
-		case 431:
-			return pathOf431(node);
-		case 432:
-			return pathOf432(node);
-		case 436:
-			return pathOf436(node);
-		case 437:
-			return pathOf437(node);
-		case 443:
-			return pathOf443(node);
-		case 444:
-			return pathOf444(node);
-		case 445:
-			return pathOf445(node);
-		case 446:
-			return pathOf446(node);
-		case 447:
-			return pathOf447(node);
-		case 448:
-			return pathOf448(node);
-		case 449:
-			return pathOf449(node);
-		case 450:
-			return pathOf450(node);
-		case 451:
-			return pathOf451(node);
-		case 452:
-			return pathOf452(node);
-		case 456:
-			return pathOf456(node);
-		case 466:
-			return pathOf466(node);
-		case 467:
-			return pathOf467(node);
-		case 468:
-			return pathOf468(node);
-		case 469:
-			return pathOf469(node);
-		case 470:
-			return pathOf470(node);
-		case 471:
-			return pathOf471(node);
-		case 472:
-			return pathOf472(node);
-		case 473:
-			return pathOf473(node);
-		case 474:
-			return pathOf474(node);
-		case 475:
-			return pathOf475(node);
-		case 476:
-			return pathOf476(node);
-		case 481:
-			return pathOf481(node);
-		case 485:
-			return pathOf485(node);
-		case 517:
-			return pathOf517(node);
-		default:
-			return undefined;
-	}
 };
 const attribute_call$288 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'attribute.call', carried);
@@ -13636,11 +12145,11 @@ const attribute_call$288 = (
 };
 const attribute_member$287 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'attribute.member', carried);
@@ -13657,11 +12166,11 @@ const attribute_member$287 = (
 };
 const attribute_parenthesized$305 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'attribute.parenthesized', carried);
@@ -13676,11 +12185,11 @@ const attribute_parenthesized$305 = (
 };
 const clause_case_label_default$409 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'clause.case.label.default', carried);
@@ -13689,11 +12198,11 @@ const clause_case_label_default$409 = (
 };
 const clause_case_switch$232 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'clause.case.switch', carried);
@@ -13709,11 +12218,11 @@ const clause_case_switch$232 = (
 };
 const clause_case_switch$231 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'clause.case.switch', carried);
@@ -13730,11 +12239,11 @@ const clause_case_switch$231 = (
 };
 const clause_catch$233 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'clause.catch', carried);
@@ -13750,9 +12259,6 @@ const clause_catch$233 = (
 	const type_c0 = presentValue(type0_1);
 	const statements_c0 = presentValue(statements0_1);
 	const name_has0 = name_c0 !== undefined;
-	const type_has0 = type_c0 !== undefined;
-	const statements_has0 = statements_c0 !== undefined;
-	const type_has1 = type_c0 !== undefined && name_has0;
 	const name_value = name_c0 !== undefined ? name_c0 : undefined;
 	const type_value = type_c0 !== undefined && name_has0 ? type_c0 : undefined;
 	const statements_value = statements_c0 !== undefined ? statements_c0 : undefined;
@@ -13781,11 +12287,11 @@ const clause_catch$233 = (
 };
 const clause_default$375 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'clause.default', carried);
@@ -13800,11 +12306,11 @@ const clause_default$375 = (
 };
 const clause_export$194 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'clause.export', carried);
@@ -13819,11 +12325,11 @@ const clause_export$194 = (
 };
 const clause_export_namespace$193 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'clause.export.namespace', carried);
@@ -13838,11 +12344,11 @@ const clause_export_namespace$193 = (
 };
 const clause_export_specifier$195 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'clause.export.specifier', carried);
@@ -13867,11 +12373,11 @@ const clause_export_specifier$195 = (
 };
 const clause_export_specifier_typeof$195 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const node_typeKeyword = node.typeKeyword();
 	const preset0_0 = node_typeKeyword;
@@ -13896,11 +12402,11 @@ const clause_export_specifier_typeof$195 = (
 };
 const clause_extends$311 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'clause.extends', carried);
@@ -13915,11 +12421,11 @@ const clause_extends$311 = (
 };
 const clause_extends_type$322 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'clause.extends.type', carried);
@@ -13934,11 +12440,11 @@ const clause_extends_type$322 = (
 };
 const clause_implements$313 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'clause.implements', carried);
@@ -13953,11 +12459,11 @@ const clause_implements$313 = (
 };
 const clause_import_attribute$205 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'clause.import.attribute', carried);
@@ -13974,11 +12480,11 @@ const clause_import_attribute$205 = (
 };
 const clause_import_names$200 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'clause.import.names', carried);
@@ -14004,19 +12510,18 @@ const clause_import_names$200 = (
 		)
 	);
 	const default_c0 = presentValue(default0_1);
-	const specifiers_has0 = specifiers_c0 !== undefined || specifiers_c1 !== undefined;
 	const default_has0 = default_c0 !== undefined;
 	const specifiers_f0 =
 		specifiers_c0 !== undefined &&
 		(Array.isArray(specifiers_c0) ||
 			(typeof specifiers_c0 === 'number' ? true : isNode(specifiers_c0) && specifiers_c0.$type === 202) ||
 			(isNode(specifiers_c0) &&
-				(((fit0: any, fit0_at: any) =>
+				(((fit0: any, _fit0_at: any) =>
 					(fit0 !== undefined &&
 						fit0 !== null &&
 						(Array.isArray(fit0) ||
 							(isNode(fit0) &&
-								((fit1: any, fit1_at: any) =>
+								((fit1: any, _fit1_at: any) =>
 									(fit1 !== undefined &&
 										fit1 !== null &&
 										(Array.isArray(fit1) ||
@@ -14025,7 +12530,7 @@ const clause_import_names$200 = (
 												: isNode(fit1) && (fit1.$type === 204 || fit1.$type === 419 || fit1.$type === 420)))) ||
 									!(fit1 !== undefined && fit1 !== null))(read_items(fit0), fit0)))) ||
 					!(fit0 !== undefined && fit0 !== null))(read_importSpecifiers(specifiers_c0), specifiers_c0) ||
-					((fit2: any, fit2_at: any) =>
+					((fit2: any, _fit2_at: any) =>
 						(fit2 !== undefined &&
 							fit2 !== null &&
 							(Array.isArray(fit2) ||
@@ -14040,12 +12545,12 @@ const clause_import_names$200 = (
 				? true
 				: isNode(specifiers_c1) && (specifiers_c1.$type === 202 || specifiers_c1.$type === 435)) ||
 			(isNode(specifiers_c1) &&
-				(((fit3: any, fit3_at: any) =>
+				(((fit3: any, _fit3_at: any) =>
 					(fit3 !== undefined &&
 						fit3 !== null &&
 						(Array.isArray(fit3) ||
 							(isNode(fit3) &&
-								((fit4: any, fit4_at: any) =>
+								((fit4: any, _fit4_at: any) =>
 									(fit4 !== undefined &&
 										fit4 !== null &&
 										(Array.isArray(fit4) ||
@@ -14054,7 +12559,7 @@ const clause_import_names$200 = (
 												: isNode(fit4) && (fit4.$type === 204 || fit4.$type === 419 || fit4.$type === 420)))) ||
 									!(fit4 !== undefined && fit4 !== null))(read_items(fit3), fit3)))) ||
 					!(fit3 !== undefined && fit3 !== null))(read_importSpecifiers(specifiers_c1), specifiers_c1) ||
-					((fit5: any, fit5_at: any) =>
+					((fit5: any, _fit5_at: any) =>
 						(fit5 !== undefined &&
 							fit5 !== null &&
 							(Array.isArray(fit5) ||
@@ -14062,17 +12567,6 @@ const clause_import_names$200 = (
 									? true
 									: isNode(fit5) && (fit5.$type === 204 || fit5.$type === 419 || fit5.$type === 420)))) ||
 						!(fit5 !== undefined && fit5 !== null))(read_items(specifiers_c1), specifiers_c1))));
-	const specifiers_has1 = (specifiers_c0 !== undefined && default_has0) || specifiers_c1 !== undefined;
-	const specifiers_value =
-		specifiers_c0 !== undefined && specifiers_f0 && default_has0
-			? specifiers_c0
-			: specifiers_c1 !== undefined && specifiers_f1
-				? specifiers_c1
-				: specifiers_c1 !== undefined
-					? specifiers_c1
-					: specifiers_c0 !== undefined && default_has0
-						? specifiers_c0
-						: undefined;
 	const default_value = default_c0 !== undefined ? default_c0 : undefined;
 	const specifiers_s0 = specifiers_c0 === undefined ? undefined : slotValue(specifiers_c0, seat23, true, true, false);
 	const specifiers_s1 = specifiers_c1 === undefined ? undefined : slotValue(specifiers_c1, seat22, true, true, false);
@@ -14107,11 +12601,11 @@ const clause_import_names$200 = (
 };
 const clause_import_namespace$202 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'clause.import.namespace', carried);
@@ -14126,11 +12620,11 @@ const clause_import_namespace$202 = (
 };
 const clause_import_require$310 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'clause.import.require', carried);
@@ -14147,11 +12641,11 @@ const clause_import_require$310 = (
 };
 const clause_import_specifier$419 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'clause.import.specifier', carried);
@@ -14174,11 +12668,11 @@ const clause_import_specifier$419 = (
 };
 const clause_import_specifier$420 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'clause.import.specifier', carried);
@@ -14203,11 +12697,11 @@ const clause_import_specifier$420 = (
 };
 const clause_import_specifier_typeof$419 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const node_typeKeyword = node.typeKeyword();
 	const preset0_0 = node_typeKeyword;
@@ -14230,11 +12724,11 @@ const clause_import_specifier_typeof$419 = (
 };
 const clause_import_specifier_typeof$420 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const node_typeKeyword = node.typeKeyword();
 	const preset0_0 = node_typeKeyword;
@@ -14259,11 +12753,11 @@ const clause_import_specifier_typeof$420 = (
 };
 const clause_mapped_type$362 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'clause.mapped_type', carried);
@@ -14282,11 +12776,11 @@ const clause_mapped_type$362 = (
 };
 const comment_block$138 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
-	mode: number,
-	extra?: any
+	_mode: number,
+	_extra?: any
 ): any => {
 	const node_content = node.content();
 	const content_0 = node_content;
@@ -14300,11 +12794,11 @@ const comment_block$138 = (
 };
 const comment_block_doc$138 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
-	mode: number,
-	extra?: any
+	_mode: number,
+	_extra?: any
 ): any => {
 	const node_content = node.content();
 	const content_0 = node_content;
@@ -14318,11 +12812,11 @@ const comment_block_doc$138 = (
 };
 const comment_html$177 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, true, 'comment.html', carried);
@@ -14330,11 +12824,11 @@ const comment_html$177 = (
 };
 const comment_line$137 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
-	mode: number,
-	extra?: any
+	_mode: number,
+	_extra?: any
 ): any => {
 	const node_content = node.content();
 	const content_0 = node_content;
@@ -14348,11 +12842,11 @@ const comment_line$137 = (
 };
 const declaration_ambient$314 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'declaration.ambient', carried);
@@ -14367,11 +12861,11 @@ const declaration_ambient$314 = (
 };
 const declaration_function$252 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'declaration.function', carried);
@@ -14410,12 +12904,7 @@ const declaration_function$252 = (
 	const parameters_c1 = presentValue(parameters1_2);
 	const receiver_c0 = presentValue(receiver0_2);
 	const statements_c0 = presentValue(statements0_1);
-	const name_has0 = name_c0 !== undefined;
-	const typeParameters_has0 = typeParameters_c0 !== undefined;
-	const returnType_has0 = returnType_c0 !== undefined;
-	const parameters_has0 = parameters_c0 !== undefined || parameters_c1 !== undefined;
 	const receiver_has0 = receiver_c0 !== undefined;
-	const statements_has0 = statements_c0 !== undefined;
 	const parameters_f0 =
 		parameters_c0 !== undefined &&
 		(Array.isArray(parameters_c0) ||
@@ -14428,20 +12917,9 @@ const declaration_function$252 = (
 			(typeof parameters_c1 === 'number'
 				? true
 				: isNode(parameters_c1) && (parameters_c1.$type === 329 || parameters_c1.$type === 330)));
-	const parameters_has1 = (parameters_c0 !== undefined && receiver_has0) || parameters_c1 !== undefined;
 	const name_value = name_c0 !== undefined ? name_c0 : undefined;
 	const typeParameters_value = typeParameters_c0 !== undefined ? typeParameters_c0 : undefined;
 	const returnType_value = returnType_c0 !== undefined ? returnType_c0 : undefined;
-	const parameters_value =
-		parameters_c0 !== undefined && parameters_f0 && receiver_has0
-			? parameters_c0
-			: parameters_c1 !== undefined && parameters_f1
-				? parameters_c1
-				: parameters_c1 !== undefined
-					? parameters_c1
-					: parameters_c0 !== undefined && receiver_has0
-						? parameters_c0
-						: undefined;
 	const receiver_value = receiver_c0 !== undefined ? receiver_c0 : undefined;
 	const statements_value = statements_c0 !== undefined ? statements_c0 : undefined;
 	const name_seated = name_value === undefined ? undefined : slotValue(name_value, seat35, false, false, false);
@@ -14512,11 +12990,11 @@ const declaration_function$252 = (
 };
 const declaration_function$250 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'declaration.function', carried);
@@ -14555,12 +13033,7 @@ const declaration_function$250 = (
 	const parameters_c1 = presentValue(parameters1_2);
 	const receiver_c0 = presentValue(receiver0_2);
 	const statements_c0 = presentValue(statements0_1);
-	const name_has0 = name_c0 !== undefined;
-	const typeParameters_has0 = typeParameters_c0 !== undefined;
-	const returnType_has0 = returnType_c0 !== undefined;
-	const parameters_has0 = parameters_c0 !== undefined || parameters_c1 !== undefined;
 	const receiver_has0 = receiver_c0 !== undefined;
-	const statements_has0 = statements_c0 !== undefined;
 	const parameters_f0 =
 		parameters_c0 !== undefined &&
 		(Array.isArray(parameters_c0) ||
@@ -14573,20 +13046,9 @@ const declaration_function$250 = (
 			(typeof parameters_c1 === 'number'
 				? true
 				: isNode(parameters_c1) && (parameters_c1.$type === 329 || parameters_c1.$type === 330)));
-	const parameters_has1 = (parameters_c0 !== undefined && receiver_has0) || parameters_c1 !== undefined;
 	const name_value = name_c0 !== undefined ? name_c0 : undefined;
 	const typeParameters_value = typeParameters_c0 !== undefined ? typeParameters_c0 : undefined;
 	const returnType_value = returnType_c0 !== undefined ? returnType_c0 : undefined;
-	const parameters_value =
-		parameters_c0 !== undefined && parameters_f0 && receiver_has0
-			? parameters_c0
-			: parameters_c1 !== undefined && parameters_f1
-				? parameters_c1
-				: parameters_c1 !== undefined
-					? parameters_c1
-					: parameters_c0 !== undefined && receiver_has0
-						? parameters_c0
-						: undefined;
 	const receiver_value = receiver_c0 !== undefined ? receiver_c0 : undefined;
 	const statements_value = statements_c0 !== undefined ? statements_c0 : undefined;
 	const name_seated = name_value === undefined ? undefined : slotValue(name_value, seat40, false, false, false);
@@ -14654,11 +13116,11 @@ const declaration_function$250 = (
 };
 const declaration_function_signature$304 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'declaration.function.signature', carried);
@@ -14693,10 +13155,6 @@ const declaration_function_signature$304 = (
 	const parameters_c0 = presentValue(parameters0_4);
 	const parameters_c1 = presentValue(parameters1_2);
 	const receiver_c0 = presentValue(receiver0_2);
-	const name_has0 = name_c0 !== undefined;
-	const typeParameters_has0 = typeParameters_c0 !== undefined;
-	const returnType_has0 = returnType_c0 !== undefined;
-	const parameters_has0 = parameters_c0 !== undefined || parameters_c1 !== undefined;
 	const receiver_has0 = receiver_c0 !== undefined;
 	const parameters_f0 =
 		parameters_c0 !== undefined &&
@@ -14710,20 +13168,9 @@ const declaration_function_signature$304 = (
 			(typeof parameters_c1 === 'number'
 				? true
 				: isNode(parameters_c1) && (parameters_c1.$type === 329 || parameters_c1.$type === 330)));
-	const parameters_has1 = (parameters_c0 !== undefined && receiver_has0) || parameters_c1 !== undefined;
 	const name_value = name_c0 !== undefined ? name_c0 : undefined;
 	const typeParameters_value = typeParameters_c0 !== undefined ? typeParameters_c0 : undefined;
 	const returnType_value = returnType_c0 !== undefined ? returnType_c0 : undefined;
-	const parameters_value =
-		parameters_c0 !== undefined && parameters_f0 && receiver_has0
-			? parameters_c0
-			: parameters_c1 !== undefined && parameters_f1
-				? parameters_c1
-				: parameters_c1 !== undefined
-					? parameters_c1
-					: parameters_c0 !== undefined && receiver_has0
-						? parameters_c0
-						: undefined;
 	const receiver_value = receiver_c0 !== undefined ? receiver_c0 : undefined;
 	const name_seated = name_value === undefined ? undefined : slotValue(name_value, seat43, false, false, false);
 	const typeParameters_seated =
@@ -14788,7 +13235,7 @@ const declaration_member_constructor$481 = (
 	placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'declaration.member.constructor', carried);
@@ -14814,7 +13261,7 @@ const declaration_member_constructor_private$481 = (
 	placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const node_accessibilityModifier = node.accessibilityModifier();
 	const preset0_0 = node_accessibilityModifier;
@@ -14841,7 +13288,7 @@ const declaration_member_constructor_protected$481 = (
 	placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const node_accessibilityModifier = node.accessibilityModifier();
 	const preset0_0 = node_accessibilityModifier;
@@ -14869,7 +13316,7 @@ const declaration_member_constructor_public$481 = (
 	placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const node_accessibilityModifier = node.accessibilityModifier();
 	const preset0_0 = node_accessibilityModifier;
@@ -14892,11 +13339,11 @@ const declaration_member_constructor_public$481 = (
 };
 const declaration_member_enum_member$389 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'declaration.member.enum_member', carried);
@@ -14911,11 +13358,11 @@ const declaration_member_enum_member$389 = (
 };
 const declaration_member_enum_member$325 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'declaration.member.enum_member', carried);
@@ -14932,11 +13379,11 @@ const declaration_member_enum_member$325 = (
 };
 const declaration_member_field$475 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'declaration.member.field', carried);
@@ -15008,11 +13455,11 @@ const declaration_member_field$475 = (
 };
 const declaration_member_field_private$475 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const node_accessibilityModifier = node.accessibilityModifier();
 	const preset0_0 = node_accessibilityModifier;
@@ -15085,11 +13532,11 @@ const declaration_member_field_private$475 = (
 };
 const declaration_member_field_protected$475 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const node_accessibilityModifier = node.accessibilityModifier();
 	const preset0_0 = node_accessibilityModifier;
@@ -15162,11 +13609,11 @@ const declaration_member_field_protected$475 = (
 };
 const declaration_member_field_public$475 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const node_accessibilityModifier = node.accessibilityModifier();
 	const preset0_0 = node_accessibilityModifier;
@@ -15239,11 +13686,11 @@ const declaration_member_field_public$475 = (
 };
 const declaration_member_field_signature$372 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'declaration.member.field.signature', carried);
@@ -15299,11 +13746,11 @@ const declaration_member_field_signature$372 = (
 };
 const declaration_member_field_signature_private$372 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const node_accessibilityModifier = node.accessibilityModifier();
 	const preset0_0 = node_accessibilityModifier;
@@ -15362,11 +13809,11 @@ const declaration_member_field_signature_private$372 = (
 };
 const declaration_member_field_signature_protected$372 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const node_accessibilityModifier = node.accessibilityModifier();
 	const preset0_0 = node_accessibilityModifier;
@@ -15425,11 +13872,11 @@ const declaration_member_field_signature_protected$372 = (
 };
 const declaration_member_field_signature_public$372 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const node_accessibilityModifier = node.accessibilityModifier();
 	const preset0_0 = node_accessibilityModifier;
@@ -15492,7 +13939,7 @@ const declaration_member_method$466 = (
 	placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'declaration.member.method', carried);
@@ -15531,12 +13978,7 @@ const declaration_member_method$466 = (
 	const parameters_c1 = presentValue(parameters1_2);
 	const receiver_c0 = presentValue(receiver0_2);
 	const statements_c0 = presentValue(statements0_1);
-	const name_has0 = name_c0 !== undefined;
-	const typeParameters_has0 = typeParameters_c0 !== undefined;
-	const returnType_has0 = returnType_c0 !== undefined;
-	const parameters_has0 = parameters_c0 !== undefined || parameters_c1 !== undefined;
 	const receiver_has0 = receiver_c0 !== undefined;
-	const statements_has0 = statements_c0 !== undefined;
 	const parameters_f0 =
 		parameters_c0 !== undefined &&
 		(Array.isArray(parameters_c0) ||
@@ -15549,20 +13991,9 @@ const declaration_member_method$466 = (
 			(typeof parameters_c1 === 'number'
 				? true
 				: isNode(parameters_c1) && (parameters_c1.$type === 329 || parameters_c1.$type === 330)));
-	const parameters_has1 = (parameters_c0 !== undefined && receiver_has0) || parameters_c1 !== undefined;
 	const name_value = name_c0 !== undefined ? name_c0 : undefined;
 	const typeParameters_value = typeParameters_c0 !== undefined ? typeParameters_c0 : undefined;
 	const returnType_value = returnType_c0 !== undefined ? returnType_c0 : undefined;
-	const parameters_value =
-		parameters_c0 !== undefined && parameters_f0 && receiver_has0
-			? parameters_c0
-			: parameters_c1 !== undefined && parameters_f1
-				? parameters_c1
-				: parameters_c1 !== undefined
-					? parameters_c1
-					: parameters_c0 !== undefined && receiver_has0
-						? parameters_c0
-						: undefined;
 	const receiver_value = receiver_c0 !== undefined ? receiver_c0 : undefined;
 	const statements_value = statements_c0 !== undefined ? statements_c0 : undefined;
 	const name_seated = name_value === undefined ? undefined : slotValue(name_value, seat56, false, false, false);
@@ -15674,7 +14105,7 @@ const declaration_member_method_private$466 = (
 	placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const node_accessibilityModifier = node.accessibilityModifier();
 	const preset0_0 = node_accessibilityModifier;
@@ -15717,12 +14148,7 @@ const declaration_member_method_private$466 = (
 	const parameters_c1 = presentValue(parameters1_2);
 	const receiver_c0 = presentValue(receiver0_2);
 	const statements_c0 = presentValue(statements0_1);
-	const name_has0 = name_c0 !== undefined;
-	const typeParameters_has0 = typeParameters_c0 !== undefined;
-	const returnType_has0 = returnType_c0 !== undefined;
-	const parameters_has0 = parameters_c0 !== undefined || parameters_c1 !== undefined;
 	const receiver_has0 = receiver_c0 !== undefined;
-	const statements_has0 = statements_c0 !== undefined;
 	const parameters_f0 =
 		parameters_c0 !== undefined &&
 		(Array.isArray(parameters_c0) ||
@@ -15735,20 +14161,9 @@ const declaration_member_method_private$466 = (
 			(typeof parameters_c1 === 'number'
 				? true
 				: isNode(parameters_c1) && (parameters_c1.$type === 329 || parameters_c1.$type === 330)));
-	const parameters_has1 = (parameters_c0 !== undefined && receiver_has0) || parameters_c1 !== undefined;
 	const name_value = name_c0 !== undefined ? name_c0 : undefined;
 	const typeParameters_value = typeParameters_c0 !== undefined ? typeParameters_c0 : undefined;
 	const returnType_value = returnType_c0 !== undefined ? returnType_c0 : undefined;
-	const parameters_value =
-		parameters_c0 !== undefined && parameters_f0 && receiver_has0
-			? parameters_c0
-			: parameters_c1 !== undefined && parameters_f1
-				? parameters_c1
-				: parameters_c1 !== undefined
-					? parameters_c1
-					: parameters_c0 !== undefined && receiver_has0
-						? parameters_c0
-						: undefined;
 	const receiver_value = receiver_c0 !== undefined ? receiver_c0 : undefined;
 	const statements_value = statements_c0 !== undefined ? statements_c0 : undefined;
 	const name_seated = name_value === undefined ? undefined : slotValue(name_value, seat56, false, false, false);
@@ -15858,7 +14273,7 @@ const declaration_member_method_protected$466 = (
 	placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const node_accessibilityModifier = node.accessibilityModifier();
 	const preset0_0 = node_accessibilityModifier;
@@ -15901,12 +14316,7 @@ const declaration_member_method_protected$466 = (
 	const parameters_c1 = presentValue(parameters1_2);
 	const receiver_c0 = presentValue(receiver0_2);
 	const statements_c0 = presentValue(statements0_1);
-	const name_has0 = name_c0 !== undefined;
-	const typeParameters_has0 = typeParameters_c0 !== undefined;
-	const returnType_has0 = returnType_c0 !== undefined;
-	const parameters_has0 = parameters_c0 !== undefined || parameters_c1 !== undefined;
 	const receiver_has0 = receiver_c0 !== undefined;
-	const statements_has0 = statements_c0 !== undefined;
 	const parameters_f0 =
 		parameters_c0 !== undefined &&
 		(Array.isArray(parameters_c0) ||
@@ -15919,20 +14329,9 @@ const declaration_member_method_protected$466 = (
 			(typeof parameters_c1 === 'number'
 				? true
 				: isNode(parameters_c1) && (parameters_c1.$type === 329 || parameters_c1.$type === 330)));
-	const parameters_has1 = (parameters_c0 !== undefined && receiver_has0) || parameters_c1 !== undefined;
 	const name_value = name_c0 !== undefined ? name_c0 : undefined;
 	const typeParameters_value = typeParameters_c0 !== undefined ? typeParameters_c0 : undefined;
 	const returnType_value = returnType_c0 !== undefined ? returnType_c0 : undefined;
-	const parameters_value =
-		parameters_c0 !== undefined && parameters_f0 && receiver_has0
-			? parameters_c0
-			: parameters_c1 !== undefined && parameters_f1
-				? parameters_c1
-				: parameters_c1 !== undefined
-					? parameters_c1
-					: parameters_c0 !== undefined && receiver_has0
-						? parameters_c0
-						: undefined;
 	const receiver_value = receiver_c0 !== undefined ? receiver_c0 : undefined;
 	const statements_value = statements_c0 !== undefined ? statements_c0 : undefined;
 	const name_seated = name_value === undefined ? undefined : slotValue(name_value, seat56, false, false, false);
@@ -16042,7 +14441,7 @@ const declaration_member_method_public$466 = (
 	placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const node_accessibilityModifier = node.accessibilityModifier();
 	const preset0_0 = node_accessibilityModifier;
@@ -16085,12 +14484,7 @@ const declaration_member_method_public$466 = (
 	const parameters_c1 = presentValue(parameters1_2);
 	const receiver_c0 = presentValue(receiver0_2);
 	const statements_c0 = presentValue(statements0_1);
-	const name_has0 = name_c0 !== undefined;
-	const typeParameters_has0 = typeParameters_c0 !== undefined;
-	const returnType_has0 = returnType_c0 !== undefined;
-	const parameters_has0 = parameters_c0 !== undefined || parameters_c1 !== undefined;
 	const receiver_has0 = receiver_c0 !== undefined;
-	const statements_has0 = statements_c0 !== undefined;
 	const parameters_f0 =
 		parameters_c0 !== undefined &&
 		(Array.isArray(parameters_c0) ||
@@ -16103,20 +14497,9 @@ const declaration_member_method_public$466 = (
 			(typeof parameters_c1 === 'number'
 				? true
 				: isNode(parameters_c1) && (parameters_c1.$type === 329 || parameters_c1.$type === 330)));
-	const parameters_has1 = (parameters_c0 !== undefined && receiver_has0) || parameters_c1 !== undefined;
 	const name_value = name_c0 !== undefined ? name_c0 : undefined;
 	const typeParameters_value = typeParameters_c0 !== undefined ? typeParameters_c0 : undefined;
 	const returnType_value = returnType_c0 !== undefined ? returnType_c0 : undefined;
-	const parameters_value =
-		parameters_c0 !== undefined && parameters_f0 && receiver_has0
-			? parameters_c0
-			: parameters_c1 !== undefined && parameters_f1
-				? parameters_c1
-				: parameters_c1 !== undefined
-					? parameters_c1
-					: parameters_c0 !== undefined && receiver_has0
-						? parameters_c0
-						: undefined;
 	const receiver_value = receiver_c0 !== undefined ? receiver_c0 : undefined;
 	const statements_value = statements_c0 !== undefined ? statements_c0 : undefined;
 	const name_seated = name_value === undefined ? undefined : slotValue(name_value, seat56, false, false, false);
@@ -16222,11 +14605,11 @@ const declaration_member_method_public$466 = (
 };
 const declaration_member_method_signature$469 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'declaration.member.method.signature', carried);
@@ -16261,10 +14644,6 @@ const declaration_member_method_signature$469 = (
 	const parameters_c0 = presentValue(parameters0_4);
 	const parameters_c1 = presentValue(parameters1_2);
 	const receiver_c0 = presentValue(receiver0_2);
-	const name_has0 = name_c0 !== undefined;
-	const typeParameters_has0 = typeParameters_c0 !== undefined;
-	const returnType_has0 = returnType_c0 !== undefined;
-	const parameters_has0 = parameters_c0 !== undefined || parameters_c1 !== undefined;
 	const receiver_has0 = receiver_c0 !== undefined;
 	const parameters_f0 =
 		parameters_c0 !== undefined &&
@@ -16278,20 +14657,9 @@ const declaration_member_method_signature$469 = (
 			(typeof parameters_c1 === 'number'
 				? true
 				: isNode(parameters_c1) && (parameters_c1.$type === 329 || parameters_c1.$type === 330)));
-	const parameters_has1 = (parameters_c0 !== undefined && receiver_has0) || parameters_c1 !== undefined;
 	const name_value = name_c0 !== undefined ? name_c0 : undefined;
 	const typeParameters_value = typeParameters_c0 !== undefined ? typeParameters_c0 : undefined;
 	const returnType_value = returnType_c0 !== undefined ? returnType_c0 : undefined;
-	const parameters_value =
-		parameters_c0 !== undefined && parameters_f0 && receiver_has0
-			? parameters_c0
-			: parameters_c1 !== undefined && parameters_f1
-				? parameters_c1
-				: parameters_c1 !== undefined
-					? parameters_c1
-					: parameters_c0 !== undefined && receiver_has0
-						? parameters_c0
-						: undefined;
 	const receiver_value = receiver_c0 !== undefined ? receiver_c0 : undefined;
 	const name_seated = name_value === undefined ? undefined : slotValue(name_value, seat59, false, false, false);
 	const typeParameters_seated =
@@ -16390,11 +14758,11 @@ const declaration_member_method_signature$469 = (
 };
 const declaration_member_method_signature_abstract$472 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined)
@@ -16430,10 +14798,6 @@ const declaration_member_method_signature_abstract$472 = (
 	const parameters_c0 = presentValue(parameters0_4);
 	const parameters_c1 = presentValue(parameters1_2);
 	const receiver_c0 = presentValue(receiver0_2);
-	const name_has0 = name_c0 !== undefined;
-	const typeParameters_has0 = typeParameters_c0 !== undefined;
-	const returnType_has0 = returnType_c0 !== undefined;
-	const parameters_has0 = parameters_c0 !== undefined || parameters_c1 !== undefined;
 	const receiver_has0 = receiver_c0 !== undefined;
 	const parameters_f0 =
 		parameters_c0 !== undefined &&
@@ -16447,20 +14811,9 @@ const declaration_member_method_signature_abstract$472 = (
 			(typeof parameters_c1 === 'number'
 				? true
 				: isNode(parameters_c1) && (parameters_c1.$type === 329 || parameters_c1.$type === 330)));
-	const parameters_has1 = (parameters_c0 !== undefined && receiver_has0) || parameters_c1 !== undefined;
 	const name_value = name_c0 !== undefined ? name_c0 : undefined;
 	const typeParameters_value = typeParameters_c0 !== undefined ? typeParameters_c0 : undefined;
 	const returnType_value = returnType_c0 !== undefined ? returnType_c0 : undefined;
-	const parameters_value =
-		parameters_c0 !== undefined && parameters_f0 && receiver_has0
-			? parameters_c0
-			: parameters_c1 !== undefined && parameters_f1
-				? parameters_c1
-				: parameters_c1 !== undefined
-					? parameters_c1
-					: parameters_c0 !== undefined && receiver_has0
-						? parameters_c0
-						: undefined;
 	const receiver_value = receiver_c0 !== undefined ? receiver_c0 : undefined;
 	const name_seated = name_value === undefined ? undefined : slotValue(name_value, seat62, false, false, false);
 	const typeParameters_seated =
@@ -16541,11 +14894,11 @@ const declaration_member_method_signature_abstract$472 = (
 };
 const declaration_member_method_signature_abstract_private$472 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const node_accessibilityModifier = node.accessibilityModifier();
 	const preset0_0 = node_accessibilityModifier;
@@ -16585,10 +14938,6 @@ const declaration_member_method_signature_abstract_private$472 = (
 	const parameters_c0 = presentValue(parameters0_4);
 	const parameters_c1 = presentValue(parameters1_2);
 	const receiver_c0 = presentValue(receiver0_2);
-	const name_has0 = name_c0 !== undefined;
-	const typeParameters_has0 = typeParameters_c0 !== undefined;
-	const returnType_has0 = returnType_c0 !== undefined;
-	const parameters_has0 = parameters_c0 !== undefined || parameters_c1 !== undefined;
 	const receiver_has0 = receiver_c0 !== undefined;
 	const parameters_f0 =
 		parameters_c0 !== undefined &&
@@ -16602,20 +14951,9 @@ const declaration_member_method_signature_abstract_private$472 = (
 			(typeof parameters_c1 === 'number'
 				? true
 				: isNode(parameters_c1) && (parameters_c1.$type === 329 || parameters_c1.$type === 330)));
-	const parameters_has1 = (parameters_c0 !== undefined && receiver_has0) || parameters_c1 !== undefined;
 	const name_value = name_c0 !== undefined ? name_c0 : undefined;
 	const typeParameters_value = typeParameters_c0 !== undefined ? typeParameters_c0 : undefined;
 	const returnType_value = returnType_c0 !== undefined ? returnType_c0 : undefined;
-	const parameters_value =
-		parameters_c0 !== undefined && parameters_f0 && receiver_has0
-			? parameters_c0
-			: parameters_c1 !== undefined && parameters_f1
-				? parameters_c1
-				: parameters_c1 !== undefined
-					? parameters_c1
-					: parameters_c0 !== undefined && receiver_has0
-						? parameters_c0
-						: undefined;
 	const receiver_value = receiver_c0 !== undefined ? receiver_c0 : undefined;
 	const name_seated = name_value === undefined ? undefined : slotValue(name_value, seat62, false, false, false);
 	const typeParameters_seated =
@@ -16694,11 +15032,11 @@ const declaration_member_method_signature_abstract_private$472 = (
 };
 const declaration_member_method_signature_abstract_protected$472 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const node_accessibilityModifier = node.accessibilityModifier();
 	const preset0_0 = node_accessibilityModifier;
@@ -16738,10 +15076,6 @@ const declaration_member_method_signature_abstract_protected$472 = (
 	const parameters_c0 = presentValue(parameters0_4);
 	const parameters_c1 = presentValue(parameters1_2);
 	const receiver_c0 = presentValue(receiver0_2);
-	const name_has0 = name_c0 !== undefined;
-	const typeParameters_has0 = typeParameters_c0 !== undefined;
-	const returnType_has0 = returnType_c0 !== undefined;
-	const parameters_has0 = parameters_c0 !== undefined || parameters_c1 !== undefined;
 	const receiver_has0 = receiver_c0 !== undefined;
 	const parameters_f0 =
 		parameters_c0 !== undefined &&
@@ -16755,20 +15089,9 @@ const declaration_member_method_signature_abstract_protected$472 = (
 			(typeof parameters_c1 === 'number'
 				? true
 				: isNode(parameters_c1) && (parameters_c1.$type === 329 || parameters_c1.$type === 330)));
-	const parameters_has1 = (parameters_c0 !== undefined && receiver_has0) || parameters_c1 !== undefined;
 	const name_value = name_c0 !== undefined ? name_c0 : undefined;
 	const typeParameters_value = typeParameters_c0 !== undefined ? typeParameters_c0 : undefined;
 	const returnType_value = returnType_c0 !== undefined ? returnType_c0 : undefined;
-	const parameters_value =
-		parameters_c0 !== undefined && parameters_f0 && receiver_has0
-			? parameters_c0
-			: parameters_c1 !== undefined && parameters_f1
-				? parameters_c1
-				: parameters_c1 !== undefined
-					? parameters_c1
-					: parameters_c0 !== undefined && receiver_has0
-						? parameters_c0
-						: undefined;
 	const receiver_value = receiver_c0 !== undefined ? receiver_c0 : undefined;
 	const name_seated = name_value === undefined ? undefined : slotValue(name_value, seat62, false, false, false);
 	const typeParameters_seated =
@@ -16847,11 +15170,11 @@ const declaration_member_method_signature_abstract_protected$472 = (
 };
 const declaration_member_method_signature_abstract_public$472 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const node_accessibilityModifier = node.accessibilityModifier();
 	const preset0_0 = node_accessibilityModifier;
@@ -16891,10 +15214,6 @@ const declaration_member_method_signature_abstract_public$472 = (
 	const parameters_c0 = presentValue(parameters0_4);
 	const parameters_c1 = presentValue(parameters1_2);
 	const receiver_c0 = presentValue(receiver0_2);
-	const name_has0 = name_c0 !== undefined;
-	const typeParameters_has0 = typeParameters_c0 !== undefined;
-	const returnType_has0 = returnType_c0 !== undefined;
-	const parameters_has0 = parameters_c0 !== undefined || parameters_c1 !== undefined;
 	const receiver_has0 = receiver_c0 !== undefined;
 	const parameters_f0 =
 		parameters_c0 !== undefined &&
@@ -16908,20 +15227,9 @@ const declaration_member_method_signature_abstract_public$472 = (
 			(typeof parameters_c1 === 'number'
 				? true
 				: isNode(parameters_c1) && (parameters_c1.$type === 329 || parameters_c1.$type === 330)));
-	const parameters_has1 = (parameters_c0 !== undefined && receiver_has0) || parameters_c1 !== undefined;
 	const name_value = name_c0 !== undefined ? name_c0 : undefined;
 	const typeParameters_value = typeParameters_c0 !== undefined ? typeParameters_c0 : undefined;
 	const returnType_value = returnType_c0 !== undefined ? returnType_c0 : undefined;
-	const parameters_value =
-		parameters_c0 !== undefined && parameters_f0 && receiver_has0
-			? parameters_c0
-			: parameters_c1 !== undefined && parameters_f1
-				? parameters_c1
-				: parameters_c1 !== undefined
-					? parameters_c1
-					: parameters_c0 !== undefined && receiver_has0
-						? parameters_c0
-						: undefined;
 	const receiver_value = receiver_c0 !== undefined ? receiver_c0 : undefined;
 	const name_seated = name_value === undefined ? undefined : slotValue(name_value, seat62, false, false, false);
 	const typeParameters_seated =
@@ -17000,11 +15308,11 @@ const declaration_member_method_signature_abstract_public$472 = (
 };
 const declaration_member_method_signature_private$469 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const node_accessibilityModifier = node.accessibilityModifier();
 	const preset0_0 = node_accessibilityModifier;
@@ -17044,10 +15352,6 @@ const declaration_member_method_signature_private$469 = (
 	const parameters_c0 = presentValue(parameters0_4);
 	const parameters_c1 = presentValue(parameters1_2);
 	const receiver_c0 = presentValue(receiver0_2);
-	const name_has0 = name_c0 !== undefined;
-	const typeParameters_has0 = typeParameters_c0 !== undefined;
-	const returnType_has0 = returnType_c0 !== undefined;
-	const parameters_has0 = parameters_c0 !== undefined || parameters_c1 !== undefined;
 	const receiver_has0 = receiver_c0 !== undefined;
 	const parameters_f0 =
 		parameters_c0 !== undefined &&
@@ -17061,20 +15365,9 @@ const declaration_member_method_signature_private$469 = (
 			(typeof parameters_c1 === 'number'
 				? true
 				: isNode(parameters_c1) && (parameters_c1.$type === 329 || parameters_c1.$type === 330)));
-	const parameters_has1 = (parameters_c0 !== undefined && receiver_has0) || parameters_c1 !== undefined;
 	const name_value = name_c0 !== undefined ? name_c0 : undefined;
 	const typeParameters_value = typeParameters_c0 !== undefined ? typeParameters_c0 : undefined;
 	const returnType_value = returnType_c0 !== undefined ? returnType_c0 : undefined;
-	const parameters_value =
-		parameters_c0 !== undefined && parameters_f0 && receiver_has0
-			? parameters_c0
-			: parameters_c1 !== undefined && parameters_f1
-				? parameters_c1
-				: parameters_c1 !== undefined
-					? parameters_c1
-					: parameters_c0 !== undefined && receiver_has0
-						? parameters_c0
-						: undefined;
 	const receiver_value = receiver_c0 !== undefined ? receiver_c0 : undefined;
 	const name_seated = name_value === undefined ? undefined : slotValue(name_value, seat59, false, false, false);
 	const typeParameters_seated =
@@ -17171,11 +15464,11 @@ const declaration_member_method_signature_private$469 = (
 };
 const declaration_member_method_signature_protected$469 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const node_accessibilityModifier = node.accessibilityModifier();
 	const preset0_0 = node_accessibilityModifier;
@@ -17215,10 +15508,6 @@ const declaration_member_method_signature_protected$469 = (
 	const parameters_c0 = presentValue(parameters0_4);
 	const parameters_c1 = presentValue(parameters1_2);
 	const receiver_c0 = presentValue(receiver0_2);
-	const name_has0 = name_c0 !== undefined;
-	const typeParameters_has0 = typeParameters_c0 !== undefined;
-	const returnType_has0 = returnType_c0 !== undefined;
-	const parameters_has0 = parameters_c0 !== undefined || parameters_c1 !== undefined;
 	const receiver_has0 = receiver_c0 !== undefined;
 	const parameters_f0 =
 		parameters_c0 !== undefined &&
@@ -17232,20 +15521,9 @@ const declaration_member_method_signature_protected$469 = (
 			(typeof parameters_c1 === 'number'
 				? true
 				: isNode(parameters_c1) && (parameters_c1.$type === 329 || parameters_c1.$type === 330)));
-	const parameters_has1 = (parameters_c0 !== undefined && receiver_has0) || parameters_c1 !== undefined;
 	const name_value = name_c0 !== undefined ? name_c0 : undefined;
 	const typeParameters_value = typeParameters_c0 !== undefined ? typeParameters_c0 : undefined;
 	const returnType_value = returnType_c0 !== undefined ? returnType_c0 : undefined;
-	const parameters_value =
-		parameters_c0 !== undefined && parameters_f0 && receiver_has0
-			? parameters_c0
-			: parameters_c1 !== undefined && parameters_f1
-				? parameters_c1
-				: parameters_c1 !== undefined
-					? parameters_c1
-					: parameters_c0 !== undefined && receiver_has0
-						? parameters_c0
-						: undefined;
 	const receiver_value = receiver_c0 !== undefined ? receiver_c0 : undefined;
 	const name_seated = name_value === undefined ? undefined : slotValue(name_value, seat59, false, false, false);
 	const typeParameters_seated =
@@ -17342,11 +15620,11 @@ const declaration_member_method_signature_protected$469 = (
 };
 const declaration_member_method_signature_public$469 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const node_accessibilityModifier = node.accessibilityModifier();
 	const preset0_0 = node_accessibilityModifier;
@@ -17386,10 +15664,6 @@ const declaration_member_method_signature_public$469 = (
 	const parameters_c0 = presentValue(parameters0_4);
 	const parameters_c1 = presentValue(parameters1_2);
 	const receiver_c0 = presentValue(receiver0_2);
-	const name_has0 = name_c0 !== undefined;
-	const typeParameters_has0 = typeParameters_c0 !== undefined;
-	const returnType_has0 = returnType_c0 !== undefined;
-	const parameters_has0 = parameters_c0 !== undefined || parameters_c1 !== undefined;
 	const receiver_has0 = receiver_c0 !== undefined;
 	const parameters_f0 =
 		parameters_c0 !== undefined &&
@@ -17403,20 +15677,9 @@ const declaration_member_method_signature_public$469 = (
 			(typeof parameters_c1 === 'number'
 				? true
 				: isNode(parameters_c1) && (parameters_c1.$type === 329 || parameters_c1.$type === 330)));
-	const parameters_has1 = (parameters_c0 !== undefined && receiver_has0) || parameters_c1 !== undefined;
 	const name_value = name_c0 !== undefined ? name_c0 : undefined;
 	const typeParameters_value = typeParameters_c0 !== undefined ? typeParameters_c0 : undefined;
 	const returnType_value = returnType_c0 !== undefined ? returnType_c0 : undefined;
-	const parameters_value =
-		parameters_c0 !== undefined && parameters_f0 && receiver_has0
-			? parameters_c0
-			: parameters_c1 !== undefined && parameters_f1
-				? parameters_c1
-				: parameters_c1 !== undefined
-					? parameters_c1
-					: parameters_c0 !== undefined && receiver_has0
-						? parameters_c0
-						: undefined;
 	const receiver_value = receiver_c0 !== undefined ? receiver_c0 : undefined;
 	const name_seated = name_value === undefined ? undefined : slotValue(name_value, seat59, false, false, false);
 	const typeParameters_seated =
@@ -17513,11 +15776,11 @@ const declaration_member_method_signature_public$469 = (
 };
 const declaration_member_property$476 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'declaration.member.property', carried);
@@ -17572,7 +15835,7 @@ const declaration_member_property_getter$467 = (
 	placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'declaration.member.property.getter', carried);
@@ -17624,7 +15887,7 @@ const declaration_member_property_getter_private$467 = (
 	placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const node_accessibilityModifier = node.accessibilityModifier();
 	const preset0_0 = node_accessibilityModifier;
@@ -17679,7 +15942,7 @@ const declaration_member_property_getter_protected$467 = (
 	placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const node_accessibilityModifier = node.accessibilityModifier();
 	const preset0_0 = node_accessibilityModifier;
@@ -17734,7 +15997,7 @@ const declaration_member_property_getter_public$467 = (
 	placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const node_accessibilityModifier = node.accessibilityModifier();
 	const preset0_0 = node_accessibilityModifier;
@@ -17785,11 +16048,11 @@ const declaration_member_property_getter_public$467 = (
 };
 const declaration_member_property_private$476 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const node_accessibilityModifier = node.accessibilityModifier();
 	const preset0_0 = node_accessibilityModifier;
@@ -17842,11 +16105,11 @@ const declaration_member_property_private$476 = (
 };
 const declaration_member_property_protected$476 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const node_accessibilityModifier = node.accessibilityModifier();
 	const preset0_0 = node_accessibilityModifier;
@@ -17899,11 +16162,11 @@ const declaration_member_property_protected$476 = (
 };
 const declaration_member_property_public$476 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const node_accessibilityModifier = node.accessibilityModifier();
 	const preset0_0 = node_accessibilityModifier;
@@ -17960,7 +16223,7 @@ const declaration_member_property_setter$468 = (
 	placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'declaration.member.property.setter', carried);
@@ -18012,7 +16275,7 @@ const declaration_member_property_setter_private$468 = (
 	placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const node_accessibilityModifier = node.accessibilityModifier();
 	const preset0_0 = node_accessibilityModifier;
@@ -18067,7 +16330,7 @@ const declaration_member_property_setter_protected$468 = (
 	placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const node_accessibilityModifier = node.accessibilityModifier();
 	const preset0_0 = node_accessibilityModifier;
@@ -18122,7 +16385,7 @@ const declaration_member_property_setter_public$468 = (
 	placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const node_accessibilityModifier = node.accessibilityModifier();
 	const preset0_0 = node_accessibilityModifier;
@@ -18173,11 +16436,11 @@ const declaration_member_property_setter_public$468 = (
 };
 const declaration_member_property_signature_abstract$476 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const node_abstract = node.abstract();
 	const preset0_0 = node_abstract;
@@ -18230,11 +16493,11 @@ const declaration_member_property_signature_abstract$476 = (
 };
 const declaration_member_property_signature_abstract_getter$473 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined)
@@ -18273,11 +16536,11 @@ const declaration_member_property_signature_abstract_getter$473 = (
 };
 const declaration_member_property_signature_abstract_getter_private$473 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const node_accessibilityModifier = node.accessibilityModifier();
 	const preset0_0 = node_accessibilityModifier;
@@ -18322,11 +16585,11 @@ const declaration_member_property_signature_abstract_getter_private$473 = (
 };
 const declaration_member_property_signature_abstract_getter_protected$473 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const node_accessibilityModifier = node.accessibilityModifier();
 	const preset0_0 = node_accessibilityModifier;
@@ -18371,11 +16634,11 @@ const declaration_member_property_signature_abstract_getter_protected$473 = (
 };
 const declaration_member_property_signature_abstract_getter_public$473 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const node_accessibilityModifier = node.accessibilityModifier();
 	const preset0_0 = node_accessibilityModifier;
@@ -18413,11 +16676,11 @@ const declaration_member_property_signature_abstract_getter_public$473 = (
 };
 const declaration_member_property_signature_abstract_setter$474 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined)
@@ -18456,11 +16719,11 @@ const declaration_member_property_signature_abstract_setter$474 = (
 };
 const declaration_member_property_signature_abstract_setter_private$474 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const node_accessibilityModifier = node.accessibilityModifier();
 	const preset0_0 = node_accessibilityModifier;
@@ -18505,11 +16768,11 @@ const declaration_member_property_signature_abstract_setter_private$474 = (
 };
 const declaration_member_property_signature_abstract_setter_protected$474 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const node_accessibilityModifier = node.accessibilityModifier();
 	const preset0_0 = node_accessibilityModifier;
@@ -18554,11 +16817,11 @@ const declaration_member_property_signature_abstract_setter_protected$474 = (
 };
 const declaration_member_property_signature_abstract_setter_public$474 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const node_accessibilityModifier = node.accessibilityModifier();
 	const preset0_0 = node_accessibilityModifier;
@@ -18596,11 +16859,11 @@ const declaration_member_property_signature_abstract_setter_public$474 = (
 };
 const declaration_member_property_signature_getter$470 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined)
@@ -18645,11 +16908,11 @@ const declaration_member_property_signature_getter$470 = (
 };
 const declaration_member_property_signature_getter_private$470 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const node_accessibilityModifier = node.accessibilityModifier();
 	const preset0_0 = node_accessibilityModifier;
@@ -18696,11 +16959,11 @@ const declaration_member_property_signature_getter_private$470 = (
 };
 const declaration_member_property_signature_getter_protected$470 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const node_accessibilityModifier = node.accessibilityModifier();
 	const preset0_0 = node_accessibilityModifier;
@@ -18747,11 +17010,11 @@ const declaration_member_property_signature_getter_protected$470 = (
 };
 const declaration_member_property_signature_getter_public$470 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const node_accessibilityModifier = node.accessibilityModifier();
 	const preset0_0 = node_accessibilityModifier;
@@ -18798,11 +17061,11 @@ const declaration_member_property_signature_getter_public$470 = (
 };
 const declaration_member_property_signature_setter$471 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined)
@@ -18847,11 +17110,11 @@ const declaration_member_property_signature_setter$471 = (
 };
 const declaration_member_property_signature_setter_private$471 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const node_accessibilityModifier = node.accessibilityModifier();
 	const preset0_0 = node_accessibilityModifier;
@@ -18898,11 +17161,11 @@ const declaration_member_property_signature_setter_private$471 = (
 };
 const declaration_member_property_signature_setter_protected$471 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const node_accessibilityModifier = node.accessibilityModifier();
 	const preset0_0 = node_accessibilityModifier;
@@ -18949,11 +17212,11 @@ const declaration_member_property_signature_setter_protected$471 = (
 };
 const declaration_member_property_signature_setter_public$471 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const node_accessibilityModifier = node.accessibilityModifier();
 	const preset0_0 = node_accessibilityModifier;
@@ -19000,11 +17263,11 @@ const declaration_member_property_signature_setter_public$471 = (
 };
 const declaration_member_signature_call$371 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'declaration.member.signature.call', carried);
@@ -19036,9 +17299,6 @@ const declaration_member_signature_call$371 = (
 	const parameters_c0 = presentValue(parameters0_4);
 	const parameters_c1 = presentValue(parameters1_2);
 	const receiver_c0 = presentValue(receiver0_2);
-	const typeParameters_has0 = typeParameters_c0 !== undefined;
-	const returnType_has0 = returnType_c0 !== undefined;
-	const parameters_has0 = parameters_c0 !== undefined || parameters_c1 !== undefined;
 	const receiver_has0 = receiver_c0 !== undefined;
 	const parameters_f0 =
 		parameters_c0 !== undefined &&
@@ -19052,19 +17312,8 @@ const declaration_member_signature_call$371 = (
 			(typeof parameters_c1 === 'number'
 				? true
 				: isNode(parameters_c1) && (parameters_c1.$type === 329 || parameters_c1.$type === 330)));
-	const parameters_has1 = (parameters_c0 !== undefined && receiver_has0) || parameters_c1 !== undefined;
 	const typeParameters_value = typeParameters_c0 !== undefined ? typeParameters_c0 : undefined;
 	const returnType_value = returnType_c0 !== undefined ? returnType_c0 : undefined;
-	const parameters_value =
-		parameters_c0 !== undefined && parameters_f0 && receiver_has0
-			? parameters_c0
-			: parameters_c1 !== undefined && parameters_f1
-				? parameters_c1
-				: parameters_c1 !== undefined
-					? parameters_c1
-					: parameters_c0 !== undefined && receiver_has0
-						? parameters_c0
-						: undefined;
 	const receiver_value = receiver_c0 !== undefined ? receiver_c0 : undefined;
 	const typeParameters_seated =
 		typeParameters_value === undefined ? undefined : slotValue(typeParameters_value, seat79, true, true, false);
@@ -19110,11 +17359,11 @@ const declaration_member_signature_call$371 = (
 };
 const declaration_member_signature_construct$377 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'declaration.member.signature.construct', carried);
@@ -19142,11 +17391,11 @@ const declaration_member_signature_construct$377 = (
 };
 const declaration_member_signature_index$414 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'declaration.member.signature.index', carried);
@@ -19176,11 +17425,11 @@ const declaration_member_signature_index$414 = (
 };
 const declaration_member_signature_index_mapped$415 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined)
@@ -19209,11 +17458,11 @@ const declaration_member_signature_index_mapped$415 = (
 };
 const declaration_member_static_block$291 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'declaration.member.static_block', carried);
@@ -19231,11 +17480,11 @@ const declaration_member_static_block$291 = (
 };
 const declaration_module$317 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'declaration.module', carried);
@@ -19252,11 +17501,11 @@ const declaration_module$317 = (
 };
 const declaration_module_external$316 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'declaration.module.external', carried);
@@ -19273,11 +17522,11 @@ const declaration_module_external$316 = (
 };
 const declaration_module_property$401 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'declaration.module_property', carried);
@@ -19297,11 +17546,11 @@ const declaration_module_property$401 = (
 };
 const declaration_parameter$330 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'declaration.parameter', carried);
@@ -19343,11 +17592,11 @@ const declaration_parameter$330 = (
 };
 const declaration_parameter$485 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'declaration.parameter', carried);
@@ -19387,11 +17636,11 @@ const declaration_parameter$485 = (
 };
 const declaration_parameter$329 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'declaration.parameter', carried);
@@ -19432,11 +17681,11 @@ const declaration_parameter$329 = (
 };
 const declaration_parameter$456 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'declaration.parameter', carried);
@@ -19475,11 +17724,11 @@ const declaration_parameter$456 = (
 };
 const declaration_parameter_private$330 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const node_accessibilityModifier = node.accessibilityModifier();
 	const preset0_0 = node_accessibilityModifier;
@@ -19523,11 +17772,11 @@ const declaration_parameter_private$330 = (
 };
 const declaration_parameter_private$485 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const node_accessibilityModifier = node.accessibilityModifier();
 	const preset0_0 = node_accessibilityModifier;
@@ -19569,11 +17818,11 @@ const declaration_parameter_private$485 = (
 };
 const declaration_parameter_private$329 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const node_accessibilityModifier = node.accessibilityModifier();
 	const preset0_0 = node_accessibilityModifier;
@@ -19616,11 +17865,11 @@ const declaration_parameter_private$329 = (
 };
 const declaration_parameter_private$456 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const node_accessibilityModifier = node.accessibilityModifier();
 	const preset0_0 = node_accessibilityModifier;
@@ -19661,11 +17910,11 @@ const declaration_parameter_private$456 = (
 };
 const declaration_parameter_protected$330 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const node_accessibilityModifier = node.accessibilityModifier();
 	const preset0_0 = node_accessibilityModifier;
@@ -19709,11 +17958,11 @@ const declaration_parameter_protected$330 = (
 };
 const declaration_parameter_protected$485 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const node_accessibilityModifier = node.accessibilityModifier();
 	const preset0_0 = node_accessibilityModifier;
@@ -19755,11 +18004,11 @@ const declaration_parameter_protected$485 = (
 };
 const declaration_parameter_protected$329 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const node_accessibilityModifier = node.accessibilityModifier();
 	const preset0_0 = node_accessibilityModifier;
@@ -19802,11 +18051,11 @@ const declaration_parameter_protected$329 = (
 };
 const declaration_parameter_protected$456 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const node_accessibilityModifier = node.accessibilityModifier();
 	const preset0_0 = node_accessibilityModifier;
@@ -19847,11 +18096,11 @@ const declaration_parameter_protected$456 = (
 };
 const declaration_parameter_public$330 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const node_accessibilityModifier = node.accessibilityModifier();
 	const preset0_0 = node_accessibilityModifier;
@@ -19895,11 +18144,11 @@ const declaration_parameter_public$330 = (
 };
 const declaration_parameter_public$485 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const node_accessibilityModifier = node.accessibilityModifier();
 	const preset0_0 = node_accessibilityModifier;
@@ -19941,11 +18190,11 @@ const declaration_parameter_public$485 = (
 };
 const declaration_parameter_public$329 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const node_accessibilityModifier = node.accessibilityModifier();
 	const preset0_0 = node_accessibilityModifier;
@@ -19988,11 +18237,11 @@ const declaration_parameter_public$329 = (
 };
 const declaration_parameter_public$456 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const node_accessibilityModifier = node.accessibilityModifier();
 	const preset0_0 = node_accessibilityModifier;
@@ -20033,11 +18282,11 @@ const declaration_parameter_public$456 = (
 };
 const declaration_parameter_receiver$485 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'declaration.parameter.receiver', carried);
@@ -20076,11 +18325,11 @@ const declaration_parameter_receiver$485 = (
 };
 const declaration_type_class$315 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'declaration.type.class', carried);
@@ -20121,12 +18370,7 @@ const declaration_type_class$315 = (
 	const extends_c0 = presentValue(extends0_2);
 	const implements_c0 = presentValue(implements0_3);
 	const implements_c1 = presentValue(implements1_2);
-	const decorators_has0 = decorators_c0 !== undefined;
-	const name_has0 = name_c0 !== undefined;
-	const typeParameters_has0 = typeParameters_c0 !== undefined;
-	const members_has0 = members_c0 !== undefined;
 	const extends_has0 = extends_c0 !== undefined;
-	const implements_has0 = implements_c0 !== undefined || implements_c1 !== undefined;
 	const implements_f0 =
 		implements_c0 !== undefined &&
 		(Array.isArray(implements_c0) ||
@@ -20135,22 +18379,11 @@ const declaration_type_class$315 = (
 		implements_c1 !== undefined &&
 		(Array.isArray(implements_c1) ||
 			(typeof implements_c1 === 'number' ? true : isNode(implements_c1) && kinds13(implements_c1.$type)));
-	const implements_has1 = (implements_c0 !== undefined && extends_has0) || implements_c1 !== undefined;
 	const decorators_value = decorators_c0 !== undefined ? decorators_c0 : undefined;
 	const name_value = name_c0 !== undefined ? name_c0 : undefined;
 	const typeParameters_value = typeParameters_c0 !== undefined ? typeParameters_c0 : undefined;
 	const members_value = members_c0 !== undefined ? members_c0 : undefined;
 	const extends_value = extends_c0 !== undefined ? extends_c0 : undefined;
-	const implements_value =
-		implements_c0 !== undefined && implements_f0 && extends_has0
-			? implements_c0
-			: implements_c1 !== undefined && implements_f1
-				? implements_c1
-				: implements_c0 !== undefined && extends_has0
-					? implements_c0
-					: implements_c1 !== undefined
-						? implements_c1
-						: undefined;
 	const decorators_seated =
 		decorators_value === undefined ? undefined : slotValue(decorators_value, seat108, true, true, true);
 	const name_seated = name_value === undefined ? undefined : slotValue(name_value, seat109, false, false, false);
@@ -20204,11 +18437,11 @@ const declaration_type_class$315 = (
 };
 const declaration_type_class$247 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'declaration.type.class', carried);
@@ -20249,12 +18482,7 @@ const declaration_type_class$247 = (
 	const extends_c0 = presentValue(extends0_2);
 	const implements_c0 = presentValue(implements0_3);
 	const implements_c1 = presentValue(implements1_2);
-	const decorators_has0 = decorators_c0 !== undefined;
-	const name_has0 = name_c0 !== undefined;
-	const typeParameters_has0 = typeParameters_c0 !== undefined;
-	const members_has0 = members_c0 !== undefined;
 	const extends_has0 = extends_c0 !== undefined;
-	const implements_has0 = implements_c0 !== undefined || implements_c1 !== undefined;
 	const implements_f0 =
 		implements_c0 !== undefined &&
 		(Array.isArray(implements_c0) ||
@@ -20263,22 +18491,11 @@ const declaration_type_class$247 = (
 		implements_c1 !== undefined &&
 		(Array.isArray(implements_c1) ||
 			(typeof implements_c1 === 'number' ? true : isNode(implements_c1) && kinds13(implements_c1.$type)));
-	const implements_has1 = (implements_c0 !== undefined && extends_has0) || implements_c1 !== undefined;
 	const decorators_value = decorators_c0 !== undefined ? decorators_c0 : undefined;
 	const name_value = name_c0 !== undefined ? name_c0 : undefined;
 	const typeParameters_value = typeParameters_c0 !== undefined ? typeParameters_c0 : undefined;
 	const members_value = members_c0 !== undefined ? members_c0 : undefined;
 	const extends_value = extends_c0 !== undefined ? extends_c0 : undefined;
-	const implements_value =
-		implements_c0 !== undefined && implements_f0 && extends_has0
-			? implements_c0
-			: implements_c1 !== undefined && implements_f1
-				? implements_c1
-				: implements_c0 !== undefined && extends_has0
-					? implements_c0
-					: implements_c1 !== undefined
-						? implements_c1
-						: undefined;
 	const decorators_seated =
 		decorators_value === undefined ? undefined : slotValue(decorators_value, seat113, true, true, true);
 	const name_seated = name_value === undefined ? undefined : slotValue(name_value, seat114, false, false, false);
@@ -20333,11 +18550,11 @@ const declaration_type_class$247 = (
 };
 const declaration_type_enum$323 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'declaration.type.enum', carried);
@@ -20361,11 +18578,11 @@ const declaration_type_enum$323 = (
 };
 const declaration_type_interface$321 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const node_body = node.body();
 	const preset0_0 = node_body;
@@ -20395,11 +18612,11 @@ const declaration_type_interface$321 = (
 };
 const declaration_type_type_alias$326 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'declaration.type.type_alias', carried);
@@ -20421,11 +18638,11 @@ const declaration_type_type_alias$326 = (
 };
 const declaration_type_parameter$374 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'declaration.type_parameter', carried);
@@ -20451,11 +18668,11 @@ const declaration_type_parameter$374 = (
 };
 const declaration_variable$444 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'declaration.variable', carried);
@@ -20474,11 +18691,11 @@ const declaration_variable$444 = (
 };
 const declaration_variable$449 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'declaration.variable', carried);
@@ -20509,11 +18726,11 @@ const declaration_variable$449 = (
 };
 const declaration_variable$210 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'declaration.variable', carried);
@@ -20544,11 +18761,11 @@ const declaration_variable$210 = (
 };
 const declaration_variable$452 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'declaration.variable', carried);
@@ -20573,11 +18790,11 @@ const declaration_variable$452 = (
 };
 const declaration_variable$443 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'declaration.variable', carried);
@@ -20596,11 +18813,11 @@ const declaration_variable$443 = (
 };
 const declaration_variable$403 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'declaration.variable', carried);
@@ -20615,11 +18832,11 @@ const declaration_variable$403 = (
 };
 const declaration_variable_constant$448 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const node_kind = node.kind();
 	const preset0_0 = node_kind;
@@ -20641,11 +18858,11 @@ const declaration_variable_constant$448 = (
 };
 const declaration_variable_constant$209 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const node_kind = node.kind();
 	const preset0_0 = node_kind;
@@ -20667,11 +18884,11 @@ const declaration_variable_constant$209 = (
 };
 const declaration_variable_constant$450 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const node_kind = node.kind();
 	const preset0_0 = node_kind;
@@ -20690,11 +18907,11 @@ const declaration_variable_constant$450 = (
 };
 const declaration_variable_pattern$443 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'declaration.variable.pattern', carried);
@@ -20713,11 +18930,11 @@ const declaration_variable_pattern$443 = (
 };
 const declaration_variable_pattern$403 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'declaration.variable.pattern', carried);
@@ -20732,11 +18949,11 @@ const declaration_variable_pattern$403 = (
 };
 const declaration_variable_reassignable$448 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const node_kind = node.kind();
 	const preset0_0 = node_kind;
@@ -20758,11 +18975,11 @@ const declaration_variable_reassignable$448 = (
 };
 const declaration_variable_reassignable$209 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const node_kind = node.kind();
 	const preset0_0 = node_kind;
@@ -20784,11 +19001,11 @@ const declaration_variable_reassignable$209 = (
 };
 const declaration_variable_reassignable$450 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const node_kind = node.kind();
 	const preset0_0 = node_kind;
@@ -20807,11 +19024,11 @@ const declaration_variable_reassignable$450 = (
 };
 const declaration_variable_reassignable_function_scoped$447 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined)
@@ -20827,11 +19044,11 @@ const declaration_variable_reassignable_function_scoped$447 = (
 };
 const declaration_variable_reassignable_function_scoped$208 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined)
@@ -20850,11 +19067,11 @@ const declaration_variable_reassignable_function_scoped$208 = (
 };
 const declaration_variable_reassignable_function_scoped$451 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined)
@@ -20870,11 +19087,11 @@ const declaration_variable_reassignable_function_scoped$451 = (
 };
 const element_pair$295 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'element.pair', carried);
@@ -20896,11 +19113,11 @@ const element_pair$295 = (
 };
 const element_spread$268 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'element.spread', carried);
@@ -20915,11 +19132,11 @@ const element_spread$268 = (
 };
 const element_template_substitution$348 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'element.template.substitution', carried);
@@ -20934,11 +19151,11 @@ const element_template_substitution$348 = (
 };
 const element_tuple_member$341 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'element.tuple.member', carried);
@@ -20955,11 +19172,11 @@ const element_tuple_member$341 = (
 };
 const element_tuple_member_optional$342 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'element.tuple.member.optional', carried);
@@ -20976,11 +19193,11 @@ const element_tuple_member_optional$342 = (
 };
 const expression_assignment$263 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.assignment', carried);
@@ -20997,11 +19214,11 @@ const expression_assignment$263 = (
 };
 const expression_assignment_compound_add$265 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const node_operator = node.operator();
 	const preset0_0 = node_operator;
@@ -21022,11 +19239,11 @@ const expression_assignment_compound_add$265 = (
 };
 const expression_assignment_compound_and$265 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const node_operator = node.operator();
 	const preset0_0 = node_operator;
@@ -21047,11 +19264,11 @@ const expression_assignment_compound_and$265 = (
 };
 const expression_assignment_compound_bitwise_and$265 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const node_operator = node.operator();
 	const preset0_0 = node_operator;
@@ -21073,11 +19290,11 @@ const expression_assignment_compound_bitwise_and$265 = (
 };
 const expression_assignment_compound_bitwise_or$265 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const node_operator = node.operator();
 	const preset0_0 = node_operator;
@@ -21099,11 +19316,11 @@ const expression_assignment_compound_bitwise_or$265 = (
 };
 const expression_assignment_compound_bitwise_xor$265 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const node_operator = node.operator();
 	const preset0_0 = node_operator;
@@ -21125,11 +19342,11 @@ const expression_assignment_compound_bitwise_xor$265 = (
 };
 const expression_assignment_compound_coalesce$265 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const node_operator = node.operator();
 	const preset0_0 = node_operator;
@@ -21150,11 +19367,11 @@ const expression_assignment_compound_coalesce$265 = (
 };
 const expression_assignment_compound_divide$265 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const node_operator = node.operator();
 	const preset0_0 = node_operator;
@@ -21175,11 +19392,11 @@ const expression_assignment_compound_divide$265 = (
 };
 const expression_assignment_compound_exponent$265 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const node_operator = node.operator();
 	const preset0_0 = node_operator;
@@ -21200,11 +19417,11 @@ const expression_assignment_compound_exponent$265 = (
 };
 const expression_assignment_compound_modulo$265 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const node_operator = node.operator();
 	const preset0_0 = node_operator;
@@ -21225,11 +19442,11 @@ const expression_assignment_compound_modulo$265 = (
 };
 const expression_assignment_compound_multiply$265 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const node_operator = node.operator();
 	const preset0_0 = node_operator;
@@ -21250,11 +19467,11 @@ const expression_assignment_compound_multiply$265 = (
 };
 const expression_assignment_compound_or$265 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const node_operator = node.operator();
 	const preset0_0 = node_operator;
@@ -21275,11 +19492,11 @@ const expression_assignment_compound_or$265 = (
 };
 const expression_assignment_compound_shift_left$265 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const node_operator = node.operator();
 	const preset0_0 = node_operator;
@@ -21301,11 +19518,11 @@ const expression_assignment_compound_shift_left$265 = (
 };
 const expression_assignment_compound_shift_right$265 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const node_operator = node.operator();
 	const preset0_0 = node_operator;
@@ -21327,11 +19544,11 @@ const expression_assignment_compound_shift_right$265 = (
 };
 const expression_assignment_compound_shift_right_unsigned$265 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const node_operator = node.operator();
 	const preset0_0 = node_operator;
@@ -21353,11 +19570,11 @@ const expression_assignment_compound_shift_right_unsigned$265 = (
 };
 const expression_assignment_compound_subtract$265 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const node_operator = node.operator();
 	const preset0_0 = node_operator;
@@ -21378,11 +19595,11 @@ const expression_assignment_compound_subtract$265 = (
 };
 const expression_await$259 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.await', carried);
@@ -21397,11 +19614,11 @@ const expression_await$259 = (
 };
 const expression_binary_arithmetic_add$408 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const node_operator = node.operator();
 	const preset0_0 = node_operator;
@@ -21422,11 +19639,11 @@ const expression_binary_arithmetic_add$408 = (
 };
 const expression_binary_arithmetic_divide$408 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const node_operator = node.operator();
 	const preset0_0 = node_operator;
@@ -21447,11 +19664,11 @@ const expression_binary_arithmetic_divide$408 = (
 };
 const expression_binary_arithmetic_exponent$408 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const node_operator = node.operator();
 	const preset0_0 = node_operator;
@@ -21472,11 +19689,11 @@ const expression_binary_arithmetic_exponent$408 = (
 };
 const expression_binary_arithmetic_modulo$408 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const node_operator = node.operator();
 	const preset0_0 = node_operator;
@@ -21497,11 +19714,11 @@ const expression_binary_arithmetic_modulo$408 = (
 };
 const expression_binary_arithmetic_multiply$408 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const node_operator = node.operator();
 	const preset0_0 = node_operator;
@@ -21522,11 +19739,11 @@ const expression_binary_arithmetic_multiply$408 = (
 };
 const expression_binary_arithmetic_subtract$408 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const node_operator = node.operator();
 	const preset0_0 = node_operator;
@@ -21547,11 +19764,11 @@ const expression_binary_arithmetic_subtract$408 = (
 };
 const expression_binary_bitwise_and$408 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const node_operator = node.operator();
 	const preset0_0 = node_operator;
@@ -21572,11 +19789,11 @@ const expression_binary_bitwise_and$408 = (
 };
 const expression_binary_bitwise_or$408 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const node_operator = node.operator();
 	const preset0_0 = node_operator;
@@ -21597,11 +19814,11 @@ const expression_binary_bitwise_or$408 = (
 };
 const expression_binary_bitwise_xor$408 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const node_operator = node.operator();
 	const preset0_0 = node_operator;
@@ -21622,11 +19839,11 @@ const expression_binary_bitwise_xor$408 = (
 };
 const expression_binary_coalesce$408 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const node_operator = node.operator();
 	const preset0_0 = node_operator;
@@ -21647,11 +19864,11 @@ const expression_binary_coalesce$408 = (
 };
 const expression_binary_comparison_equal$408 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const node_operator = node.operator();
 	const preset0_0 = node_operator;
@@ -21672,11 +19889,11 @@ const expression_binary_comparison_equal$408 = (
 };
 const expression_binary_comparison_greater$408 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const node_operator = node.operator();
 	const preset0_0 = node_operator;
@@ -21697,11 +19914,11 @@ const expression_binary_comparison_greater$408 = (
 };
 const expression_binary_comparison_greater_equal$408 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const node_operator = node.operator();
 	const preset0_0 = node_operator;
@@ -21723,11 +19940,11 @@ const expression_binary_comparison_greater_equal$408 = (
 };
 const expression_binary_comparison_less$408 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const node_operator = node.operator();
 	const preset0_0 = node_operator;
@@ -21748,11 +19965,11 @@ const expression_binary_comparison_less$408 = (
 };
 const expression_binary_comparison_less_equal$408 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const node_operator = node.operator();
 	const preset0_0 = node_operator;
@@ -21773,11 +19990,11 @@ const expression_binary_comparison_less_equal$408 = (
 };
 const expression_binary_comparison_loose_equal$408 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const node_operator = node.operator();
 	const preset0_0 = node_operator;
@@ -21799,11 +20016,11 @@ const expression_binary_comparison_loose_equal$408 = (
 };
 const expression_binary_comparison_loose_not_equal$408 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const node_operator = node.operator();
 	const preset0_0 = node_operator;
@@ -21825,11 +20042,11 @@ const expression_binary_comparison_loose_not_equal$408 = (
 };
 const expression_binary_comparison_not_equal$408 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const node_operator = node.operator();
 	const preset0_0 = node_operator;
@@ -21850,11 +20067,11 @@ const expression_binary_comparison_not_equal$408 = (
 };
 const expression_binary_logical_and$408 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const node_operator = node.operator();
 	const preset0_0 = node_operator;
@@ -21875,11 +20092,11 @@ const expression_binary_logical_and$408 = (
 };
 const expression_binary_logical_or$408 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const node_operator = node.operator();
 	const preset0_0 = node_operator;
@@ -21900,11 +20117,11 @@ const expression_binary_logical_or$408 = (
 };
 const expression_binary_membership_in$407 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.binary.membership.in', carried);
@@ -21921,11 +20138,11 @@ const expression_binary_membership_in$407 = (
 };
 const expression_binary_membership_instanceof$408 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const node_operator = node.operator();
 	const preset0_0 = node_operator;
@@ -21946,11 +20163,11 @@ const expression_binary_membership_instanceof$408 = (
 };
 const expression_binary_shift_left$408 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const node_operator = node.operator();
 	const preset0_0 = node_operator;
@@ -21971,11 +20188,11 @@ const expression_binary_shift_left$408 = (
 };
 const expression_binary_shift_right$408 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const node_operator = node.operator();
 	const preset0_0 = node_operator;
@@ -21996,11 +20213,11 @@ const expression_binary_shift_right$408 = (
 };
 const expression_binary_shift_right_unsigned$408 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const node_operator = node.operator();
 	const preset0_0 = node_operator;
@@ -22021,11 +20238,11 @@ const expression_binary_shift_right_unsigned$408 = (
 };
 const expression_call$428 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.call', carried);
@@ -22046,11 +20263,11 @@ const expression_call$428 = (
 };
 const expression_call$426 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.call', carried);
@@ -22069,11 +20286,11 @@ const expression_call$426 = (
 };
 const expression_call_construct$258 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.call.construct', carried);
@@ -22092,11 +20309,11 @@ const expression_call_construct$258 = (
 };
 const expression_call_construct_bare$258 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.call.construct.bare', carried);
@@ -22113,11 +20330,11 @@ const expression_call_construct_bare$258 = (
 };
 const expression_call_import$198 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.call.import', carried);
@@ -22126,11 +20343,11 @@ const expression_call_import$198 = (
 };
 const expression_call_member$426 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.call.member', carried);
@@ -22149,11 +20366,11 @@ const expression_call_member$426 = (
 };
 const expression_call_template$427 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.call.template', carried);
@@ -22170,11 +20387,11 @@ const expression_call_template$427 = (
 };
 const expression_cast_assertion$307 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.cast.assertion', carried);
@@ -22191,11 +20408,11 @@ const expression_cast_assertion$307 = (
 };
 const expression_cast_assertion_angle_bracket$306 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.cast.assertion.angle_bracket', carried);
@@ -22212,11 +20429,11 @@ const expression_cast_assertion_angle_bracket$306 = (
 };
 const expression_cast_non_null$301 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.cast.non_null', carried);
@@ -22231,11 +20448,11 @@ const expression_cast_non_null$301 = (
 };
 const expression_cast_satisfies$308 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.cast.satisfies', carried);
@@ -22252,11 +20469,11 @@ const expression_cast_satisfies$308 = (
 };
 const expression_class$246 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.class', carried);
@@ -22297,12 +20514,7 @@ const expression_class$246 = (
 	const extends_c0 = presentValue(extends0_2);
 	const implements_c0 = presentValue(implements0_3);
 	const implements_c1 = presentValue(implements1_2);
-	const decorators_has0 = decorators_c0 !== undefined;
-	const name_has0 = name_c0 !== undefined;
-	const typeParameters_has0 = typeParameters_c0 !== undefined;
-	const members_has0 = members_c0 !== undefined;
 	const extends_has0 = extends_c0 !== undefined;
-	const implements_has0 = implements_c0 !== undefined || implements_c1 !== undefined;
 	const implements_f0 =
 		implements_c0 !== undefined &&
 		(Array.isArray(implements_c0) ||
@@ -22311,22 +20523,11 @@ const expression_class$246 = (
 		implements_c1 !== undefined &&
 		(Array.isArray(implements_c1) ||
 			(typeof implements_c1 === 'number' ? true : isNode(implements_c1) && kinds13(implements_c1.$type)));
-	const implements_has1 = (implements_c0 !== undefined && extends_has0) || implements_c1 !== undefined;
 	const decorators_value = decorators_c0 !== undefined ? decorators_c0 : undefined;
 	const name_value = name_c0 !== undefined ? name_c0 : undefined;
 	const typeParameters_value = typeParameters_c0 !== undefined ? typeParameters_c0 : undefined;
 	const members_value = members_c0 !== undefined ? members_c0 : undefined;
 	const extends_value = extends_c0 !== undefined ? extends_c0 : undefined;
-	const implements_value =
-		implements_c0 !== undefined && implements_f0 && extends_has0
-			? implements_c0
-			: implements_c1 !== undefined && implements_f1
-				? implements_c1
-				: implements_c0 !== undefined && extends_has0
-					? implements_c0
-					: implements_c1 !== undefined
-						? implements_c1
-						: undefined;
 	const decorators_seated =
 		decorators_value === undefined ? undefined : slotValue(decorators_value, seat181, true, true, true);
 	const name_seated = name_value === undefined ? undefined : slotValue(name_value, seat182, false, false, false);
@@ -22378,11 +20579,11 @@ const expression_class$246 = (
 };
 const expression_collection_list$243 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.collection.list', carried);
@@ -22397,11 +20598,11 @@ const expression_collection_list$243 = (
 };
 const expression_collection_object$239 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.collection.object', carried);
@@ -22416,11 +20617,11 @@ const expression_collection_object$239 = (
 };
 const expression_conditional$269 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.conditional', carried);
@@ -22439,11 +20640,11 @@ const expression_conditional$269 = (
 };
 const expression_function$251 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.function', carried);
@@ -22482,12 +20683,7 @@ const expression_function$251 = (
 	const parameters_c1 = presentValue(parameters1_2);
 	const receiver_c0 = presentValue(receiver0_2);
 	const statements_c0 = presentValue(statements0_1);
-	const name_has0 = name_c0 !== undefined;
-	const typeParameters_has0 = typeParameters_c0 !== undefined;
-	const returnType_has0 = returnType_c0 !== undefined;
-	const parameters_has0 = parameters_c0 !== undefined || parameters_c1 !== undefined;
 	const receiver_has0 = receiver_c0 !== undefined;
-	const statements_has0 = statements_c0 !== undefined;
 	const parameters_f0 =
 		parameters_c0 !== undefined &&
 		(Array.isArray(parameters_c0) ||
@@ -22500,20 +20696,9 @@ const expression_function$251 = (
 			(typeof parameters_c1 === 'number'
 				? true
 				: isNode(parameters_c1) && (parameters_c1.$type === 329 || parameters_c1.$type === 330)));
-	const parameters_has1 = (parameters_c0 !== undefined && receiver_has0) || parameters_c1 !== undefined;
 	const name_value = name_c0 !== undefined ? name_c0 : undefined;
 	const typeParameters_value = typeParameters_c0 !== undefined ? typeParameters_c0 : undefined;
 	const returnType_value = returnType_c0 !== undefined ? returnType_c0 : undefined;
-	const parameters_value =
-		parameters_c0 !== undefined && parameters_f0 && receiver_has0
-			? parameters_c0
-			: parameters_c1 !== undefined && parameters_f1
-				? parameters_c1
-				: parameters_c1 !== undefined
-					? parameters_c1
-					: parameters_c0 !== undefined && receiver_has0
-						? parameters_c0
-						: undefined;
 	const receiver_value = receiver_c0 !== undefined ? receiver_c0 : undefined;
 	const statements_value = statements_c0 !== undefined ? statements_c0 : undefined;
 	const name_seated = name_value === undefined ? undefined : slotValue(name_value, seat190, false, false, false);
@@ -22578,11 +20763,11 @@ const expression_function$251 = (
 };
 const expression_function$249 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.function', carried);
@@ -22621,12 +20806,7 @@ const expression_function$249 = (
 	const parameters_c1 = presentValue(parameters1_2);
 	const receiver_c0 = presentValue(receiver0_2);
 	const statements_c0 = presentValue(statements0_1);
-	const name_has0 = name_c0 !== undefined;
-	const typeParameters_has0 = typeParameters_c0 !== undefined;
-	const returnType_has0 = returnType_c0 !== undefined;
-	const parameters_has0 = parameters_c0 !== undefined || parameters_c1 !== undefined;
 	const receiver_has0 = receiver_c0 !== undefined;
-	const statements_has0 = statements_c0 !== undefined;
 	const parameters_f0 =
 		parameters_c0 !== undefined &&
 		(Array.isArray(parameters_c0) ||
@@ -22639,20 +20819,9 @@ const expression_function$249 = (
 			(typeof parameters_c1 === 'number'
 				? true
 				: isNode(parameters_c1) && (parameters_c1.$type === 329 || parameters_c1.$type === 330)));
-	const parameters_has1 = (parameters_c0 !== undefined && receiver_has0) || parameters_c1 !== undefined;
 	const name_value = name_c0 !== undefined ? name_c0 : undefined;
 	const typeParameters_value = typeParameters_c0 !== undefined ? typeParameters_c0 : undefined;
 	const returnType_value = returnType_c0 !== undefined ? returnType_c0 : undefined;
-	const parameters_value =
-		parameters_c0 !== undefined && parameters_f0 && receiver_has0
-			? parameters_c0
-			: parameters_c1 !== undefined && parameters_f1
-				? parameters_c1
-				: parameters_c1 !== undefined
-					? parameters_c1
-					: parameters_c0 !== undefined && receiver_has0
-						? parameters_c0
-						: undefined;
 	const receiver_value = receiver_c0 !== undefined ? receiver_c0 : undefined;
 	const statements_value = statements_c0 !== undefined ? statements_c0 : undefined;
 	const name_seated = name_value === undefined ? undefined : slotValue(name_value, seat193, false, false, false);
@@ -22714,11 +20883,11 @@ const expression_function$249 = (
 };
 const expression_instantiation$309 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.instantiation', carried);
@@ -22735,11 +20904,11 @@ const expression_instantiation$309 = (
 };
 const expression_instantiation$358 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.instantiation', carried);
@@ -22756,11 +20925,11 @@ const expression_instantiation$358 = (
 };
 const expression_interpolation$276 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.interpolation', carried);
@@ -22775,11 +20944,11 @@ const expression_interpolation$276 = (
 };
 const expression_lambda$253 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.lambda', carried);
@@ -22832,11 +21001,7 @@ const expression_lambda$253 = (
 	const typeParameters_c0 = presentValue(typeParameters0_1);
 	const returnType_c0 = presentValue(returnType0_1);
 	const statements_c0 = Array.isArray(statements0_1) && statements0_1.length === 0 ? [] : presentValue(statements0_1);
-	const body_has0 = body_c0 !== undefined;
 	const parameters_has0 = parameters_c0 !== undefined || parameters_c1 !== undefined;
-	const typeParameters_has0 = typeParameters_c0 !== undefined;
-	const returnType_has0 = returnType_c0 !== undefined;
-	const statements_has0 = statements_c0 !== undefined;
 	const parameters_f0 =
 		parameters_c0 !== undefined &&
 		(Array.isArray(parameters_c0) ||
@@ -22847,21 +21012,7 @@ const expression_lambda$253 = (
 		parameters_c1 !== undefined &&
 		(Array.isArray(parameters_c1) ||
 			(typeof parameters_c1 === 'number' ? true : isNode(parameters_c1) && parameters_c1.$type === 1));
-	const typeParameters_has1 = typeParameters_c0 !== undefined && parameters_has0;
-	const returnType_has1 = returnType_c0 !== undefined && parameters_has0;
-	const typeParameters_has2 = typeParameters_c0 !== undefined && parameters_has0;
-	const returnType_has2 = returnType_c0 !== undefined && parameters_has0;
 	const body_value = body_c0 !== undefined ? body_c0 : undefined;
-	const parameters_value =
-		parameters_c0 !== undefined && parameters_f0
-			? parameters_c0
-			: parameters_c1 !== undefined && parameters_f1
-				? parameters_c1
-				: parameters_c1 !== undefined
-					? parameters_c1
-					: parameters_c0 !== undefined
-						? parameters_c0
-						: undefined;
 	const typeParameters_value = typeParameters_c0 !== undefined && parameters_has0 ? typeParameters_c0 : undefined;
 	const returnType_value = returnType_c0 !== undefined && parameters_has0 ? returnType_c0 : undefined;
 	const statements_value = statements_c0 !== undefined ? statements_c0 : undefined;
@@ -22923,11 +21074,11 @@ const expression_lambda$253 = (
 };
 const expression_member$260 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.member', carried);
@@ -22958,11 +21109,11 @@ const expression_member$260 = (
 };
 const expression_meta$446 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.meta', carried);
@@ -22971,11 +21122,11 @@ const expression_meta$446 = (
 };
 const expression_meta$445 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.meta', carried);
@@ -22984,11 +21135,11 @@ const expression_meta$445 = (
 };
 const expression_parenthesized$422 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.parenthesized', carried);
@@ -23003,11 +21154,11 @@ const expression_parenthesized$422 = (
 };
 const expression_parenthesized$421 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.parenthesized', carried);
@@ -23024,11 +21175,11 @@ const expression_parenthesized$421 = (
 };
 const expression_sequence$273 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.sequence', carried);
@@ -23043,11 +21194,11 @@ const expression_sequence$273 = (
 };
 const expression_subscript$261 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.subscript', carried);
@@ -23074,11 +21225,11 @@ const expression_subscript$261 = (
 };
 const expression_unary_bitwise_not$271 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const node_operator = node.operator();
 	const preset0_0 = node_operator;
@@ -23097,11 +21248,11 @@ const expression_unary_bitwise_not$271 = (
 };
 const expression_unary_delete$271 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const node_operator = node.operator();
 	const preset0_0 = node_operator;
@@ -23120,11 +21271,11 @@ const expression_unary_delete$271 = (
 };
 const expression_unary_negation$271 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const node_operator = node.operator();
 	const preset0_0 = node_operator;
@@ -23143,11 +21294,11 @@ const expression_unary_negation$271 = (
 };
 const expression_unary_not$271 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const node_operator = node.operator();
 	const preset0_0 = node_operator;
@@ -23166,11 +21317,11 @@ const expression_unary_not$271 = (
 };
 const expression_unary_plus$271 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const node_operator = node.operator();
 	const preset0_0 = node_operator;
@@ -23189,11 +21340,11 @@ const expression_unary_plus$271 = (
 };
 const expression_unary_typeof$271 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const node_operator = node.operator();
 	const preset0_0 = node_operator;
@@ -23212,11 +21363,11 @@ const expression_unary_typeof$271 = (
 };
 const expression_unary_void$271 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const node_operator = node.operator();
 	const preset0_0 = node_operator;
@@ -23235,11 +21386,11 @@ const expression_unary_void$271 = (
 };
 const expression_update_decrement$432 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const node_operator = node.operator();
 	const preset0_0 = node_operator;
@@ -23260,11 +21411,11 @@ const expression_update_decrement$432 = (
 };
 const expression_update_decrement$431 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const node_operator = node.operator();
 	const preset0_0 = node_operator;
@@ -23283,11 +21434,11 @@ const expression_update_decrement$431 = (
 };
 const expression_update_increment$432 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const node_operator = node.operator();
 	const preset0_0 = node_operator;
@@ -23308,11 +21459,11 @@ const expression_update_increment$432 = (
 };
 const expression_update_increment$431 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const node_operator = node.operator();
 	const preset0_0 = node_operator;
@@ -23331,11 +21482,11 @@ const expression_update_increment$431 = (
 };
 const expression_yield$238 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.yield', carried);
@@ -23350,11 +21501,11 @@ const expression_yield$238 = (
 };
 const expression_yield_delegate$238 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.yield.delegate', carried);
@@ -23369,11 +21520,11 @@ const expression_yield_delegate$238 = (
 };
 const file$191 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'file', carried);
@@ -23390,11 +21541,11 @@ const file$191 = (
 };
 const identifier$9 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'identifier', carried);
@@ -23403,11 +21554,11 @@ const identifier$9 = (
 };
 const identifier$1 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, true, 'identifier', carried);
@@ -23415,11 +21566,11 @@ const identifier$1 = (
 };
 const identifier_qualified$355 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const node_operator = node.operator();
 	const preset0_0 = node_operator;
@@ -23440,11 +21591,11 @@ const identifier_qualified$355 = (
 };
 const identifier_qualified$336 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'identifier.qualified', carried);
@@ -23461,11 +21612,11 @@ const identifier_qualified$336 = (
 };
 const identifier_qualified$245 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'identifier.qualified', carried);
@@ -23495,8 +21646,6 @@ const identifier_qualified$245 = (
 	const fallback_touched = fallback === undefined ? [] : fallback.touched;
 	const qualifier_c1 = fallback === undefined ? undefined : fallback.qualifier_c1;
 	const name_c1 = fallback === undefined ? undefined : fallback.name_c1;
-	const qualifier_has0 = qualifier_c0 !== undefined || qualifier_c1 !== undefined;
-	const name_has0 = name_c0 !== undefined || name_c1 !== undefined;
 	const qualifier_f1 =
 		qualifier_c1 !== undefined &&
 		(Array.isArray(qualifier_c1) ||
@@ -23506,26 +21655,6 @@ const identifier_qualified$245 = (
 	const name_f1 =
 		name_c1 !== undefined &&
 		(Array.isArray(name_c1) || (typeof name_c1 === 'number' ? true : isNode(name_c1) && name_c1.$type === 1));
-	const qualifier_value =
-		qualifier_c0 !== undefined && qualifier_f0
-			? qualifier_c0
-			: qualifier_c1 !== undefined && qualifier_f1
-				? qualifier_c1
-				: qualifier_c0 !== undefined
-					? qualifier_c0
-					: qualifier_c1 !== undefined
-						? qualifier_c1
-						: undefined;
-	const name_value =
-		name_c0 !== undefined && name_f0
-			? name_c0
-			: name_c1 !== undefined && name_f1
-				? name_c1
-				: name_c0 !== undefined
-					? name_c0
-					: name_c1 !== undefined
-						? name_c1
-						: undefined;
 	const qualifier_s0 = qualifier_c0 === undefined ? undefined : slotValue(qualifier_c0, seat222, false, false, false);
 	const qualifier_s1 = qualifier_c1 === undefined ? undefined : slotValue(qualifier_c1, seat223, false, false, false);
 	const qualifier_seated =
@@ -23560,11 +21689,11 @@ const identifier_qualified$245 = (
 };
 const identifier_qualified$320 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'identifier.qualified', carried);
@@ -23581,11 +21710,11 @@ const identifier_qualified$320 = (
 };
 const identifier_receiver$280 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'identifier.receiver', carried);
@@ -23594,11 +21723,11 @@ const identifier_receiver$280 = (
 };
 const identifier_super$281 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'identifier.super', carried);
@@ -23606,52 +21735,52 @@ const identifier_super$281 = (
 	return structure0;
 };
 const literal_boolean_false$283 = (
-	node: any,
-	held: any,
-	placed: any,
-	carried: ((node: any, carry: any) => unknown) | undefined,
-	mode: number,
-	extra?: any
+	_node: any,
+	_held: any,
+	_placed: any,
+	_carried: ((node: any, carry: any) => unknown) | undefined,
+	_mode: number,
+	_extra?: any
 ): any => {
 	return { $path: 'literal.boolean.false', $value: false };
 };
 const literal_boolean_true$282 = (
-	node: any,
-	held: any,
-	placed: any,
-	carried: ((node: any, carry: any) => unknown) | undefined,
-	mode: number,
-	extra?: any
+	_node: any,
+	_held: any,
+	_placed: any,
+	_carried: ((node: any, carry: any) => unknown) | undefined,
+	_mode: number,
+	_extra?: any
 ): any => {
 	return { $path: 'literal.boolean.true', $value: true };
 };
 const literal_null$284 = (
-	node: any,
-	held: any,
-	placed: any,
-	carried: ((node: any, carry: any) => unknown) | undefined,
-	mode: number,
-	extra?: any
+	_node: any,
+	_held: any,
+	_placed: any,
+	_carried: ((node: any, carry: any) => unknown) | undefined,
+	_mode: number,
+	_extra?: any
 ): any => {
 	return { $path: 'literal.null' };
 };
 const literal_null_undefined$109 = (
-	node: any,
-	held: any,
-	placed: any,
-	carried: ((node: any, carry: any) => unknown) | undefined,
-	mode: number,
-	extra?: any
+	_node: any,
+	_held: any,
+	_placed: any,
+	_carried: ((node: any, carry: any) => unknown) | undefined,
+	_mode: number,
+	_extra?: any
 ): any => {
 	return { $path: 'literal.null.undefined' };
 };
 const literal_number$150 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
-	mode: number,
-	extra?: any
+	_mode: number,
+	_extra?: any
 ): any => {
 	const node_content = node.content();
 	const scalar = integerFrom(joinedText([valueText(node_content, fixedText)]), 10, '', true);
@@ -23660,11 +21789,11 @@ const literal_number$150 = (
 };
 const literal_number$148 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
-	mode: number,
-	extra?: any
+	_mode: number,
+	_extra?: any
 ): any => {
 	const node_content = node.content();
 	const scalar = integerFrom(joinedText([valueText(node_content, fixedText)]), 2, '0b', true);
@@ -23673,11 +21802,11 @@ const literal_number$148 = (
 };
 const literal_number$147 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
-	mode: number,
-	extra?: any
+	_mode: number,
+	_extra?: any
 ): any => {
 	const node_content = node.content();
 	const scalar = integerFrom(joinedText([valueText(node_content, fixedText)]), 16, '0x', true);
@@ -23686,11 +21815,11 @@ const literal_number$147 = (
 };
 const literal_number$149 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
-	mode: number,
-	extra?: any
+	_mode: number,
+	_extra?: any
 ): any => {
 	const node_content = node.content();
 	const scalar = integerFrom(joinedText([valueText(node_content, fixedText)]), 8, '0o', true);
@@ -23699,11 +21828,11 @@ const literal_number$149 = (
 };
 const literal_number$145 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
-	mode: number,
-	extra?: any
+	_mode: number,
+	_extra?: any
 ): any => {
 	const node_content = node.content();
 	const scalar = integerFrom(joinedText([valueText(node_content, fixedText)]), 2, '', false);
@@ -23712,11 +21841,11 @@ const literal_number$145 = (
 };
 const literal_number$139 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
-	mode: number,
-	extra?: any
+	_mode: number,
+	_extra?: any
 ): any => {
 	const node_content = node.content();
 	const scalar = integerFrom(joinedText([valueText(node_content, fixedText)]), 16, '', false);
@@ -23725,11 +21854,11 @@ const literal_number$139 = (
 };
 const literal_number$143 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
-	mode: number,
-	extra?: any
+	_mode: number,
+	_extra?: any
 ): any => {
 	const node_content = node.content();
 	const scalar = integerFrom(joinedText([valueText(node_content, fixedText)]), 8, '', false);
@@ -23738,11 +21867,11 @@ const literal_number$143 = (
 };
 const literal_number$146 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
-	mode: number,
-	extra?: any
+	_mode: number,
+	_extra?: any
 ): any => {
 	const node_content = node.content();
 	const scalar = integerFrom(joinedText([valueText(node_content, fixedText)]), 8, '', false);
@@ -23751,11 +21880,11 @@ const literal_number$146 = (
 };
 const literal_number$140 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
-	mode: number,
-	extra?: any
+	_mode: number,
+	_extra?: any
 ): any => {
 	const node_integer = node.integer();
 	const node_fraction = node.fraction();
@@ -23772,11 +21901,11 @@ const literal_number$140 = (
 };
 const literal_number$141 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
-	mode: number,
-	extra?: any
+	_mode: number,
+	_extra?: any
 ): any => {
 	const node_fraction = node.fraction();
 	const node_exponent = node.exponent();
@@ -23792,11 +21921,11 @@ const literal_number$141 = (
 };
 const literal_number$142 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
-	mode: number,
-	extra?: any
+	_mode: number,
+	_extra?: any
 ): any => {
 	const node_integer = node.integer();
 	const node_exponent = node.exponent();
@@ -23812,11 +21941,11 @@ const literal_number$142 = (
 };
 const literal_number$144 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
-	mode: number,
-	extra?: any
+	_mode: number,
+	_extra?: any
 ): any => {
 	const scalar = integerFrom(valueText(node, fixedText), 10, '', false);
 	if (scalar === undefined) return kept(node, { reason: 'scalar' }, carried);
@@ -23824,11 +21953,11 @@ const literal_number$144 = (
 };
 const literal_number_float$140 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
-	mode: number,
-	extra?: any
+	_mode: number,
+	_extra?: any
 ): any => {
 	const node_integer = node.integer();
 	const node_fraction = node.fraction();
@@ -23845,11 +21974,11 @@ const literal_number_float$140 = (
 };
 const literal_number_float_leading_point$141 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
-	mode: number,
-	extra?: any
+	_mode: number,
+	_extra?: any
 ): any => {
 	const node_fraction = node.fraction();
 	const node_exponent = node.exponent();
@@ -23865,11 +21994,11 @@ const literal_number_float_leading_point$141 = (
 };
 const literal_number_float_scientific$142 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
-	mode: number,
-	extra?: any
+	_mode: number,
+	_extra?: any
 ): any => {
 	const node_integer = node.integer();
 	const node_exponent = node.exponent();
@@ -23885,11 +22014,11 @@ const literal_number_float_scientific$142 = (
 };
 const literal_number_integer$144 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
-	mode: number,
-	extra?: any
+	_mode: number,
+	_extra?: any
 ): any => {
 	const scalar = integerFrom(valueText(node, fixedText), 10, '', false);
 	if (scalar === undefined) return kept(node, { reason: 'scalar' }, carried);
@@ -23897,11 +22026,11 @@ const literal_number_integer$144 = (
 };
 const literal_number_integer_big$150 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
-	mode: number,
-	extra?: any
+	_mode: number,
+	_extra?: any
 ): any => {
 	const node_content = node.content();
 	const scalar = integerFrom(joinedText([valueText(node_content, fixedText)]), 10, '', true);
@@ -23910,11 +22039,11 @@ const literal_number_integer_big$150 = (
 };
 const literal_number_integer_big_binary$148 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
-	mode: number,
-	extra?: any
+	_mode: number,
+	_extra?: any
 ): any => {
 	const node_content = node.content();
 	const scalar = integerFrom(joinedText([valueText(node_content, fixedText)]), 2, '0b', true);
@@ -23923,11 +22052,11 @@ const literal_number_integer_big_binary$148 = (
 };
 const literal_number_integer_big_hex$147 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
-	mode: number,
-	extra?: any
+	_mode: number,
+	_extra?: any
 ): any => {
 	const node_content = node.content();
 	const scalar = integerFrom(joinedText([valueText(node_content, fixedText)]), 16, '0x', true);
@@ -23936,11 +22065,11 @@ const literal_number_integer_big_hex$147 = (
 };
 const literal_number_integer_big_octal$149 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
-	mode: number,
-	extra?: any
+	_mode: number,
+	_extra?: any
 ): any => {
 	const node_content = node.content();
 	const scalar = integerFrom(joinedText([valueText(node_content, fixedText)]), 8, '0o', true);
@@ -23949,11 +22078,11 @@ const literal_number_integer_big_octal$149 = (
 };
 const literal_number_integer_binary$145 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
-	mode: number,
-	extra?: any
+	_mode: number,
+	_extra?: any
 ): any => {
 	const node_content = node.content();
 	const scalar = integerFrom(joinedText([valueText(node_content, fixedText)]), 2, '', false);
@@ -23962,11 +22091,11 @@ const literal_number_integer_binary$145 = (
 };
 const literal_number_integer_hex$139 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
-	mode: number,
-	extra?: any
+	_mode: number,
+	_extra?: any
 ): any => {
 	const node_content = node.content();
 	const scalar = integerFrom(joinedText([valueText(node_content, fixedText)]), 16, '', false);
@@ -23975,11 +22104,11 @@ const literal_number_integer_hex$139 = (
 };
 const literal_number_integer_octal$146 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
-	mode: number,
-	extra?: any
+	_mode: number,
+	_extra?: any
 ): any => {
 	const node_content = node.content();
 	const scalar = integerFrom(joinedText([valueText(node_content, fixedText)]), 8, '', false);
@@ -23988,11 +22117,11 @@ const literal_number_integer_octal$146 = (
 };
 const literal_number_integer_octal$143 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
-	mode: number,
-	extra?: any
+	_mode: number,
+	_extra?: any
 ): any => {
 	const node_content = node.content();
 	const scalar = integerFrom(joinedText([valueText(node_content, fixedText)]), 8, '', false);
@@ -24001,11 +22130,11 @@ const literal_number_integer_octal$143 = (
 };
 const literal_number_negative$405 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'literal.number.negative', carried);
@@ -24020,11 +22149,11 @@ const literal_number_negative$405 = (
 };
 const literal_regex$277 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'literal.regex', carried);
@@ -24041,11 +22170,11 @@ const literal_regex$277 = (
 };
 const literal_regex_flags$107 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, true, 'literal.regex.flags', carried);
@@ -24053,11 +22182,11 @@ const literal_regex_flags$107 = (
 };
 const literal_regex_pattern$106 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, true, 'literal.regex.pattern', carried);
@@ -24065,11 +22194,11 @@ const literal_regex_pattern$106 = (
 };
 const literal_string$429 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'literal.string', carried);
@@ -24084,11 +22213,11 @@ const literal_string$429 = (
 };
 const literal_string$430 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'literal.string', carried);
@@ -24103,11 +22232,11 @@ const literal_string$430 = (
 };
 const literal_string_escape$101 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
-	mode: number,
-	extra?: any
+	_mode: number,
+	_extra?: any
 ): any => {
 	const node_content = node.content();
 	const content_0 = node_content;
@@ -24121,11 +22250,11 @@ const literal_string_escape$101 = (
 };
 const literal_string_interpolated$275 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'literal.string.interpolated', carried);
@@ -24140,11 +22269,11 @@ const literal_string_interpolated$275 = (
 };
 const literal_string_text$175 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, true, 'literal.string.text', carried);
@@ -24152,11 +22281,11 @@ const literal_string_text$175 = (
 };
 const literal_string_text$99 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, true, 'literal.string.text', carried);
@@ -24164,11 +22293,11 @@ const literal_string_text$99 = (
 };
 const literal_string_text$100 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, true, 'literal.string.text', carried);
@@ -24176,11 +22305,11 @@ const literal_string_text$100 = (
 };
 const modifier_visibility$33 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'modifier.visibility', carried);
@@ -24189,11 +22318,11 @@ const modifier_visibility$33 = (
 };
 const modifier_visibility$34 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'modifier.visibility', carried);
@@ -24202,11 +22331,11 @@ const modifier_visibility$34 = (
 };
 const modifier_visibility$35 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'modifier.visibility', carried);
@@ -24215,11 +22344,11 @@ const modifier_visibility$35 = (
 };
 const modifier_visibility_private$34 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'modifier.visibility.private', carried);
@@ -24228,11 +22357,11 @@ const modifier_visibility_private$34 = (
 };
 const modifier_visibility_protected$35 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'modifier.visibility.protected', carried);
@@ -24241,11 +22370,11 @@ const modifier_visibility_protected$35 = (
 };
 const modifier_visibility_public$33 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'modifier.visibility.public', carried);
@@ -24254,11 +22383,11 @@ const modifier_visibility_public$33 = (
 };
 const pattern_assignment$241 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'pattern.assignment', carried);
@@ -24275,11 +22404,11 @@ const pattern_assignment$241 = (
 };
 const pattern_list$244 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'pattern.list', carried);
@@ -24294,11 +22423,11 @@ const pattern_list$244 = (
 };
 const pattern_object$240 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'pattern.object', carried);
@@ -24313,11 +22442,11 @@ const pattern_object$240 = (
 };
 const pattern_object_assignment$242 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'pattern.object.assignment', carried);
@@ -24334,11 +22463,11 @@ const pattern_object_assignment$242 = (
 };
 const pattern_object_pair$296 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'pattern.object.pair', carried);
@@ -24360,11 +22489,11 @@ const pattern_object_pair$296 = (
 };
 const pattern_rest$293 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'pattern.rest', carried);
@@ -24383,7 +22512,7 @@ const statement_block$212 = (
 	placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'statement.block', carried);
@@ -24403,11 +22532,11 @@ const statement_block$212 = (
 };
 const statement_break$223 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'statement.break', carried);
@@ -24425,11 +22554,11 @@ const statement_break$223 = (
 };
 const statement_continue$224 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'statement.continue', carried);
@@ -24447,11 +22576,11 @@ const statement_continue$224 = (
 };
 const statement_debugger$225 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'statement.debugger', carried);
@@ -24463,11 +22592,11 @@ const statement_debugger$225 = (
 };
 const statement_empty$228 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'statement.empty', carried);
@@ -24476,11 +22605,11 @@ const statement_empty$228 = (
 };
 const statement_export$424 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'statement.export', carried);
@@ -24498,11 +22627,11 @@ const statement_export$424 = (
 };
 const statement_export$425 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'statement.export', carried);
@@ -24520,11 +22649,11 @@ const statement_export$425 = (
 };
 const statement_export$437 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'statement.export', carried);
@@ -24541,11 +22670,11 @@ const statement_export$437 = (
 };
 const statement_export$436 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'statement.export', carried);
@@ -24598,26 +22727,6 @@ const statement_export$436 = (
 	const source_has1 = (source_c0 !== undefined && exportClause_has0) || (source_c1 !== undefined && exportClause_has0);
 	const exportClause_has2 = exportClause_c0 !== undefined || (exportClause_c1 !== undefined && source_has1);
 	const source_has2 = (source_c0 !== undefined && exportClause_has1) || (source_c1 !== undefined && exportClause_has1);
-	const exportClause_value =
-		exportClause_c0 !== undefined && exportClause_f0
-			? exportClause_c0
-			: exportClause_c1 !== undefined && exportClause_f1 && source_has2
-				? exportClause_c1
-				: exportClause_c0 !== undefined
-					? exportClause_c0
-					: exportClause_c1 !== undefined && source_has2
-						? exportClause_c1
-						: undefined;
-	const source_value =
-		source_c0 !== undefined && source_f0 && exportClause_has2
-			? source_c0
-			: source_c1 !== undefined && source_f1 && exportClause_has2
-				? source_c1
-				: source_c0 !== undefined && exportClause_has2
-					? source_c0
-					: source_c1 !== undefined && exportClause_has2
-						? source_c1
-						: undefined;
 	const exportClause_s0 =
 		exportClause_c0 === undefined ? undefined : slotValue(exportClause_c0, seat247, false, false, false);
 	const exportClause_s1 =
@@ -24668,11 +22777,11 @@ const statement_export$436 = (
 };
 const statement_export_all$436 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'statement.export.all', carried);
@@ -24700,11 +22809,11 @@ const statement_export_all$436 = (
 };
 const statement_export_default$437 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'statement.export.default', carried);
@@ -24723,11 +22832,11 @@ const statement_export_default$437 = (
 };
 const statement_if$214 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'statement.if', carried);
@@ -24746,11 +22855,11 @@ const statement_if$214 = (
 };
 const statement_import$199 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'statement.import', carried);
@@ -24778,8 +22887,6 @@ const statement_import$199 = (
 	const importAttribute_c0 = presentValue(importAttribute0_0);
 	const source_c0 = presentValue(source0_1);
 	const importClause_c0 = presentValue(importClause0_1);
-	const fromClause_has0 = fromClause_c0 !== undefined;
-	const importAttribute_has0 = importAttribute_c0 !== undefined;
 	const source_has0 = source_c0 !== undefined;
 	const importClause_has0 = importClause_c0 !== undefined;
 	const source_has1 = source_c0 !== undefined && importClause_has0;
@@ -24822,11 +22929,11 @@ const statement_import$199 = (
 };
 const statement_import_alias$319 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'statement.import.alias', carried);
@@ -24846,11 +22953,11 @@ const statement_import_alias$319 = (
 };
 const statement_import_typeof$199 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const node_typeKeyword = node.typeKeyword();
 	const preset0_0 = node_typeKeyword;
@@ -24882,8 +22989,6 @@ const statement_import_typeof$199 = (
 	const importAttribute_c0 = presentValue(importAttribute0_0);
 	const source_c0 = presentValue(source0_1);
 	const importClause_c0 = presentValue(importClause0_1);
-	const fromClause_has0 = fromClause_c0 !== undefined;
-	const importAttribute_has0 = importAttribute_c0 !== undefined;
 	const source_has0 = source_c0 !== undefined;
 	const importClause_has0 = importClause_c0 !== undefined;
 	const source_has1 = source_c0 !== undefined && importClause_has0;
@@ -24920,11 +23025,11 @@ const statement_import_typeof$199 = (
 };
 const statement_labeled$229 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'statement.labeled', carried);
@@ -24945,7 +23050,7 @@ const statement_loop_counted$216 = (
 	placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'statement.loop.counted', carried);
@@ -24972,7 +23077,7 @@ const statement_loop_do_while$220 = (
 	placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'statement.loop.do_while', carried);
@@ -24998,7 +23103,7 @@ const statement_loop_for_each$217 = (
 	placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const node_operator = node.operator();
 	const preset0_0 = node_operator;
@@ -25034,7 +23139,7 @@ const statement_loop_for_each_enumerate$217 = (
 	placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const node_operator = node.operator();
 	const preset0_0 = node_operator;
@@ -25070,7 +23175,7 @@ const statement_loop_while$219 = (
 	placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'statement.loop.while', carried);
@@ -25089,11 +23194,11 @@ const statement_loop_while$219 = (
 };
 const statement_return$226 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'statement.return', carried);
@@ -25111,11 +23216,11 @@ const statement_return$226 = (
 };
 const statement_scope$222 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'statement.scope', carried);
@@ -25132,11 +23237,11 @@ const statement_scope$222 = (
 };
 const statement_switch$215 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'statement.switch', carried);
@@ -25153,11 +23258,11 @@ const statement_switch$215 = (
 };
 const statement_throw$227 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'statement.throw', carried);
@@ -25175,11 +23280,11 @@ const statement_throw$227 = (
 };
 const statement_try$221 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'statement.try', carried);
@@ -25198,11 +23303,11 @@ const statement_try$221 = (
 };
 const type_array$379 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'type.array', carried);
@@ -25217,11 +23322,11 @@ const type_array$379 = (
 };
 const type_conditional$351 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'type.conditional', carried);
@@ -25242,11 +23347,11 @@ const type_conditional$351 = (
 };
 const type_existential$365 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'type.existential', carried);
@@ -25255,11 +23360,11 @@ const type_existential$365 = (
 };
 const type_function$384 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'type.function', carried);
@@ -25291,9 +23396,6 @@ const type_function$384 = (
 	const parameters_c0 = presentValue(parameters0_4);
 	const parameters_c1 = presentValue(parameters1_2);
 	const receiver_c0 = presentValue(receiver0_2);
-	const typeParameters_has0 = typeParameters_c0 !== undefined;
-	const returnType_has0 = returnType_c0 !== undefined;
-	const parameters_has0 = parameters_c0 !== undefined || parameters_c1 !== undefined;
 	const receiver_has0 = receiver_c0 !== undefined;
 	const parameters_f0 =
 		parameters_c0 !== undefined &&
@@ -25307,19 +23409,8 @@ const type_function$384 = (
 			(typeof parameters_c1 === 'number'
 				? true
 				: isNode(parameters_c1) && (parameters_c1.$type === 329 || parameters_c1.$type === 330)));
-	const parameters_has1 = (parameters_c0 !== undefined && receiver_has0) || parameters_c1 !== undefined;
 	const typeParameters_value = typeParameters_c0 !== undefined ? typeParameters_c0 : undefined;
 	const returnType_value = returnType_c0 !== undefined ? returnType_c0 : undefined;
-	const parameters_value =
-		parameters_c0 !== undefined && parameters_f0 && receiver_has0
-			? parameters_c0
-			: parameters_c1 !== undefined && parameters_f1
-				? parameters_c1
-				: parameters_c1 !== undefined
-					? parameters_c1
-					: parameters_c0 !== undefined && receiver_has0
-						? parameters_c0
-						: undefined;
 	const receiver_value = receiver_c0 !== undefined ? receiver_c0 : undefined;
 	const typeParameters_seated =
 		typeParameters_value === undefined ? undefined : slotValue(typeParameters_value, seat289, true, true, false);
@@ -25364,11 +23455,11 @@ const type_function$384 = (
 };
 const type_function_constructor$346 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'type.function.constructor', carried);
@@ -25400,9 +23491,6 @@ const type_function_constructor$346 = (
 	const parameters_c0 = presentValue(parameters0_4);
 	const parameters_c1 = presentValue(parameters1_2);
 	const receiver_c0 = presentValue(receiver0_2);
-	const typeParameters_has0 = typeParameters_c0 !== undefined;
-	const type_has0 = type_c0 !== undefined;
-	const parameters_has0 = parameters_c0 !== undefined || parameters_c1 !== undefined;
 	const receiver_has0 = receiver_c0 !== undefined;
 	const parameters_f0 =
 		parameters_c0 !== undefined &&
@@ -25416,19 +23504,8 @@ const type_function_constructor$346 = (
 			(typeof parameters_c1 === 'number'
 				? true
 				: isNode(parameters_c1) && (parameters_c1.$type === 329 || parameters_c1.$type === 330)));
-	const parameters_has1 = (parameters_c0 !== undefined && receiver_has0) || parameters_c1 !== undefined;
 	const typeParameters_value = typeParameters_c0 !== undefined ? typeParameters_c0 : undefined;
 	const type_value = type_c0 !== undefined ? type_c0 : undefined;
-	const parameters_value =
-		parameters_c0 !== undefined && parameters_f0 && receiver_has0
-			? parameters_c0
-			: parameters_c1 !== undefined && parameters_f1
-				? parameters_c1
-				: parameters_c1 !== undefined
-					? parameters_c1
-					: parameters_c0 !== undefined && receiver_has0
-						? parameters_c0
-						: undefined;
 	const receiver_value = receiver_c0 !== undefined ? receiver_c0 : undefined;
 	const typeParameters_seated =
 		typeParameters_value === undefined ? undefined : slotValue(typeParameters_value, seat291, true, true, false);
@@ -25481,11 +23558,11 @@ const type_function_constructor$346 = (
 };
 const type_generic$352 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'type.generic', carried);
@@ -25502,11 +23579,11 @@ const type_generic$352 = (
 };
 const type_import$357 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'type.import', carried);
@@ -25521,11 +23598,11 @@ const type_import$357 = (
 };
 const type_import$337 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const node_function = node.function();
 	const preset0_0 = node_function;
@@ -25544,11 +23621,11 @@ const type_import$337 = (
 };
 const type_index_query$360 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'type.index_query', carried);
@@ -25563,11 +23640,11 @@ const type_index_query$360 = (
 };
 const type_infer$350 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'type.infer', carried);
@@ -25584,11 +23661,11 @@ const type_infer$350 = (
 };
 const type_intersection$383 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'type.intersection', carried);
@@ -25605,11 +23682,11 @@ const type_intersection$383 = (
 };
 const type_literal$363 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'type.literal', carried);
@@ -25624,11 +23701,11 @@ const type_literal$363 = (
 };
 const type_lookup$361 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'type.lookup', carried);
@@ -25645,11 +23722,11 @@ const type_lookup$361 = (
 };
 const type_nullable$366 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'type.nullable', carried);
@@ -25664,11 +23741,11 @@ const type_nullable$366 = (
 };
 const type_object$370 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'type.object', carried);
@@ -25687,11 +23764,11 @@ const type_object$370 = (
 };
 const type_optional$343 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'type.optional', carried);
@@ -25706,11 +23783,11 @@ const type_optional$343 = (
 };
 const type_parenthesized$367 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'type.parenthesized', carried);
@@ -25725,11 +23802,11 @@ const type_parenthesized$367 = (
 };
 const type_predicate$353 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'type.predicate', carried);
@@ -25746,11 +23823,11 @@ const type_predicate$353 = (
 };
 const type_predicate_asserts$338 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'type.predicate.asserts', carried);
@@ -25765,11 +23842,11 @@ const type_predicate_asserts$338 = (
 };
 const type_primitive$39 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'type.primitive', carried);
@@ -25778,11 +23855,11 @@ const type_primitive$39 = (
 };
 const type_primitive$40 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'type.primitive', carried);
@@ -25791,11 +23868,11 @@ const type_primitive$40 = (
 };
 const type_primitive$41 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'type.primitive', carried);
@@ -25804,11 +23881,11 @@ const type_primitive$41 = (
 };
 const type_primitive$42 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'type.primitive', carried);
@@ -25817,11 +23894,11 @@ const type_primitive$42 = (
 };
 const type_primitive$43 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'type.primitive', carried);
@@ -25830,11 +23907,11 @@ const type_primitive$43 = (
 };
 const type_primitive$124 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'type.primitive', carried);
@@ -25845,11 +23922,11 @@ const type_primitive$124 = (
 };
 const type_primitive$78 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'type.primitive', carried);
@@ -25858,11 +23935,11 @@ const type_primitive$78 = (
 };
 const type_primitive$125 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'type.primitive', carried);
@@ -25871,11 +23948,11 @@ const type_primitive$125 = (
 };
 const type_primitive$126 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'type.primitive', carried);
@@ -25884,11 +23961,11 @@ const type_primitive$126 = (
 };
 const type_primitive$45 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'type.primitive', carried);
@@ -25897,11 +23974,11 @@ const type_primitive$45 = (
 };
 const type_primitive_boolean$41 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'type.primitive.boolean', carried);
@@ -25910,11 +23987,11 @@ const type_primitive_boolean$41 = (
 };
 const type_primitive_floating_float64$40 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'type.primitive.floating.float64', carried);
@@ -25923,11 +24000,11 @@ const type_primitive_floating_float64$40 = (
 };
 const type_primitive_never$126 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'type.primitive.never', carried);
@@ -25936,11 +24013,11 @@ const type_primitive_never$126 = (
 };
 const type_primitive_object$45 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'type.primitive.object', carried);
@@ -25949,11 +24026,11 @@ const type_primitive_object$45 = (
 };
 const type_primitive_string$42 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'type.primitive.string', carried);
@@ -25962,11 +24039,11 @@ const type_primitive_string$42 = (
 };
 const type_primitive_symbol$43 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'type.primitive.symbol', carried);
@@ -25975,11 +24052,11 @@ const type_primitive_symbol$43 = (
 };
 const type_primitive_symbol$124 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'type.primitive.symbol', carried);
@@ -25990,11 +24067,11 @@ const type_primitive_symbol$124 = (
 };
 const type_primitive_unchecked$39 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'type.primitive.unchecked', carried);
@@ -26003,11 +24080,11 @@ const type_primitive_unchecked$39 = (
 };
 const type_primitive_unknown$125 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'type.primitive.unknown', carried);
@@ -26016,11 +24093,11 @@ const type_primitive_unknown$125 = (
 };
 const type_primitive_void$78 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'type.primitive.void', carried);
@@ -26029,11 +24106,11 @@ const type_primitive_void$78 = (
 };
 const type_query$359 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'type.query', carried);
@@ -26048,11 +24125,11 @@ const type_query$359 = (
 };
 const type_readonly$381 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'type.readonly', carried);
@@ -26067,11 +24144,11 @@ const type_readonly$381 = (
 };
 const type_receiver$517 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'type.receiver', carried);
@@ -26080,11 +24157,11 @@ const type_receiver$517 = (
 };
 const type_rest$344 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'type.rest', carried);
@@ -26099,11 +24176,11 @@ const type_rest$344 = (
 };
 const type_template$349 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'type.template', carried);
@@ -26118,11 +24195,11 @@ const type_template$349 = (
 };
 const type_tuple$380 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'type.tuple', carried);
@@ -26137,11 +24214,11 @@ const type_tuple$380 = (
 };
 const type_union$382 = (
 	node: any,
-	held: any,
-	placed: any,
+	_held: any,
+	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	extra?: any
+	_extra?: any
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'type.union', carried);
@@ -26158,11 +24235,11 @@ const type_union$382 = (
 };
 const read1 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -26185,11 +24262,11 @@ const read1 = (
 };
 const read9 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -26212,11 +24289,11 @@ const read9 = (
 };
 const read33 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -26241,11 +24318,11 @@ const read33 = (
 };
 const read34 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -26270,11 +24347,11 @@ const read34 = (
 };
 const read35 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -26299,11 +24376,11 @@ const read35 = (
 };
 const read39 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -26328,11 +24405,11 @@ const read39 = (
 };
 const read40 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -26357,11 +24434,11 @@ const read40 = (
 };
 const read41 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -26386,11 +24463,11 @@ const read41 = (
 };
 const read42 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -26415,11 +24492,11 @@ const read42 = (
 };
 const read43 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -26444,11 +24521,11 @@ const read43 = (
 };
 const read45 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -26473,11 +24550,11 @@ const read45 = (
 };
 const read78 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -26502,11 +24579,11 @@ const read78 = (
 };
 const read99 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -26529,11 +24606,11 @@ const read99 = (
 };
 const read100 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -26556,11 +24633,11 @@ const read100 = (
 };
 const read101 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -26583,11 +24660,11 @@ const read101 = (
 };
 const read106 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -26610,11 +24687,11 @@ const read106 = (
 };
 const read107 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -26637,11 +24714,11 @@ const read107 = (
 };
 const read109 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -26664,11 +24741,11 @@ const read109 = (
 };
 const read124 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -26693,11 +24770,11 @@ const read124 = (
 };
 const read125 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -26722,11 +24799,11 @@ const read125 = (
 };
 const read126 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -26751,11 +24828,11 @@ const read126 = (
 };
 const read137 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -26778,11 +24855,11 @@ const read137 = (
 };
 const read138 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -26807,11 +24884,11 @@ const read138 = (
 };
 const read139 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -26836,11 +24913,11 @@ const read139 = (
 };
 const read140 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -26865,11 +24942,11 @@ const read140 = (
 };
 const read141 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -26894,11 +24971,11 @@ const read141 = (
 };
 const read142 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -26923,11 +25000,11 @@ const read142 = (
 };
 const read143 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -26952,11 +25029,11 @@ const read143 = (
 };
 const read144 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -26981,11 +25058,11 @@ const read144 = (
 };
 const read145 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -27010,11 +25087,11 @@ const read145 = (
 };
 const read146 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -27039,11 +25116,11 @@ const read146 = (
 };
 const read147 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -27068,11 +25145,11 @@ const read147 = (
 };
 const read148 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -27097,11 +25174,11 @@ const read148 = (
 };
 const read149 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -27126,11 +25203,11 @@ const read149 = (
 };
 const read150 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -27155,11 +25232,11 @@ const read150 = (
 };
 const read175 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -27182,11 +25259,11 @@ const read175 = (
 };
 const read177 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -27209,11 +25286,11 @@ const read177 = (
 };
 const read191 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -27236,11 +25313,11 @@ const read191 = (
 };
 const read193 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -27263,11 +25340,11 @@ const read193 = (
 };
 const read194 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -27290,11 +25367,11 @@ const read194 = (
 };
 const read195 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -27319,11 +25396,11 @@ const read195 = (
 };
 const read198 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -27346,11 +25423,11 @@ const read198 = (
 };
 const read199 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -27375,11 +25452,11 @@ const read199 = (
 };
 const read200 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -27402,11 +25479,11 @@ const read200 = (
 };
 const read202 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -27429,11 +25506,11 @@ const read202 = (
 };
 const read205 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -27456,11 +25533,11 @@ const read205 = (
 };
 const read208 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -27483,11 +25560,11 @@ const read208 = (
 };
 const read209 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -27512,11 +25589,11 @@ const read209 = (
 };
 const read210 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -27539,11 +25616,11 @@ const read210 = (
 };
 const read212 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -27566,11 +25643,11 @@ const read212 = (
 };
 const read214 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -27593,11 +25670,11 @@ const read214 = (
 };
 const read215 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -27620,11 +25697,11 @@ const read215 = (
 };
 const read216 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -27647,11 +25724,11 @@ const read216 = (
 };
 const read217 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -27676,11 +25753,11 @@ const read217 = (
 };
 const read219 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -27703,11 +25780,11 @@ const read219 = (
 };
 const read220 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -27730,11 +25807,11 @@ const read220 = (
 };
 const read221 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -27757,11 +25834,11 @@ const read221 = (
 };
 const read222 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -27784,11 +25861,11 @@ const read222 = (
 };
 const read223 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -27811,11 +25888,11 @@ const read223 = (
 };
 const read224 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -27838,11 +25915,11 @@ const read224 = (
 };
 const read225 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -27865,11 +25942,11 @@ const read225 = (
 };
 const read226 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -27892,11 +25969,11 @@ const read226 = (
 };
 const read227 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -27919,11 +25996,11 @@ const read227 = (
 };
 const read228 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -27946,11 +26023,11 @@ const read228 = (
 };
 const read229 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -27973,11 +26050,11 @@ const read229 = (
 };
 const read231 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -28000,11 +26077,11 @@ const read231 = (
 };
 const read232 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -28027,11 +26104,11 @@ const read232 = (
 };
 const read233 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -28054,11 +26131,11 @@ const read233 = (
 };
 const read238 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -28083,11 +26160,11 @@ const read238 = (
 };
 const read239 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -28110,11 +26187,11 @@ const read239 = (
 };
 const read240 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -28137,11 +26214,11 @@ const read240 = (
 };
 const read241 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -28164,11 +26241,11 @@ const read241 = (
 };
 const read242 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -28191,11 +26268,11 @@ const read242 = (
 };
 const read243 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -28218,11 +26295,11 @@ const read243 = (
 };
 const read244 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -28245,7 +26322,7 @@ const read244 = (
 };
 const read245 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
@@ -28274,11 +26351,11 @@ const read245 = (
 };
 const read246 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -28301,11 +26378,11 @@ const read246 = (
 };
 const read247 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -28328,11 +26405,11 @@ const read247 = (
 };
 const read249 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -28355,11 +26432,11 @@ const read249 = (
 };
 const read250 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -28382,11 +26459,11 @@ const read250 = (
 };
 const read251 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -28409,11 +26486,11 @@ const read251 = (
 };
 const read252 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -28436,11 +26513,11 @@ const read252 = (
 };
 const read253 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -28463,11 +26540,11 @@ const read253 = (
 };
 const read258 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -28492,11 +26569,11 @@ const read258 = (
 };
 const read259 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -28519,11 +26596,11 @@ const read259 = (
 };
 const read260 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -28546,11 +26623,11 @@ const read260 = (
 };
 const read261 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -28573,11 +26650,11 @@ const read261 = (
 };
 const read263 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -28600,11 +26677,11 @@ const read263 = (
 };
 const read265 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -28655,11 +26732,11 @@ const read265 = (
 };
 const read268 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -28682,11 +26759,11 @@ const read268 = (
 };
 const read269 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -28709,11 +26786,11 @@ const read269 = (
 };
 const read271 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -28748,11 +26825,11 @@ const read271 = (
 };
 const read273 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -28775,11 +26852,11 @@ const read273 = (
 };
 const read275 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -28802,11 +26879,11 @@ const read275 = (
 };
 const read276 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -28829,11 +26906,11 @@ const read276 = (
 };
 const read277 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -28856,11 +26933,11 @@ const read277 = (
 };
 const read280 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -28883,11 +26960,11 @@ const read280 = (
 };
 const read281 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -28910,11 +26987,11 @@ const read281 = (
 };
 const read282 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -28937,11 +27014,11 @@ const read282 = (
 };
 const read283 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -28964,11 +27041,11 @@ const read283 = (
 };
 const read284 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -28991,11 +27068,11 @@ const read284 = (
 };
 const read287 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -29018,11 +27095,11 @@ const read287 = (
 };
 const read288 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -29045,11 +27122,11 @@ const read288 = (
 };
 const read291 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -29072,11 +27149,11 @@ const read291 = (
 };
 const read293 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -29099,11 +27176,11 @@ const read293 = (
 };
 const read295 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -29126,11 +27203,11 @@ const read295 = (
 };
 const read296 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -29153,11 +27230,11 @@ const read296 = (
 };
 const read301 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -29180,11 +27257,11 @@ const read301 = (
 };
 const read304 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -29207,11 +27284,11 @@ const read304 = (
 };
 const read305 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -29234,11 +27311,11 @@ const read305 = (
 };
 const read306 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -29261,11 +27338,11 @@ const read306 = (
 };
 const read307 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -29288,11 +27365,11 @@ const read307 = (
 };
 const read308 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -29315,11 +27392,11 @@ const read308 = (
 };
 const read309 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -29342,11 +27419,11 @@ const read309 = (
 };
 const read310 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -29369,11 +27446,11 @@ const read310 = (
 };
 const read311 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -29396,11 +27473,11 @@ const read311 = (
 };
 const read313 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -29423,11 +27500,11 @@ const read313 = (
 };
 const read314 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -29450,11 +27527,11 @@ const read314 = (
 };
 const read315 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -29477,11 +27554,11 @@ const read315 = (
 };
 const read316 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -29504,11 +27581,11 @@ const read316 = (
 };
 const read317 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -29531,11 +27608,11 @@ const read317 = (
 };
 const read319 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -29558,11 +27635,11 @@ const read319 = (
 };
 const read320 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -29585,11 +27662,11 @@ const read320 = (
 };
 const read321 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -29612,11 +27689,11 @@ const read321 = (
 };
 const read322 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -29639,11 +27716,11 @@ const read322 = (
 };
 const read323 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -29666,11 +27743,11 @@ const read323 = (
 };
 const read325 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -29693,11 +27770,11 @@ const read325 = (
 };
 const read326 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -29720,11 +27797,11 @@ const read326 = (
 };
 const read329 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -29753,11 +27830,11 @@ const read329 = (
 };
 const read330 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -29786,11 +27863,11 @@ const read330 = (
 };
 const read336 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -29813,11 +27890,11 @@ const read336 = (
 };
 const read337 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -29840,11 +27917,11 @@ const read337 = (
 };
 const read338 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -29867,11 +27944,11 @@ const read338 = (
 };
 const read341 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -29894,11 +27971,11 @@ const read341 = (
 };
 const read342 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -29921,11 +27998,11 @@ const read342 = (
 };
 const read343 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -29948,11 +28025,11 @@ const read343 = (
 };
 const read344 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -29975,11 +28052,11 @@ const read344 = (
 };
 const read346 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -30002,11 +28079,11 @@ const read346 = (
 };
 const read348 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -30029,11 +28106,11 @@ const read348 = (
 };
 const read349 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -30056,11 +28133,11 @@ const read349 = (
 };
 const read350 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -30083,11 +28160,11 @@ const read350 = (
 };
 const read351 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -30110,11 +28187,11 @@ const read351 = (
 };
 const read352 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -30137,11 +28214,11 @@ const read352 = (
 };
 const read353 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -30164,11 +28241,11 @@ const read353 = (
 };
 const read355 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -30191,11 +28268,11 @@ const read355 = (
 };
 const read357 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -30218,11 +28295,11 @@ const read357 = (
 };
 const read358 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -30245,11 +28322,11 @@ const read358 = (
 };
 const read359 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -30272,11 +28349,11 @@ const read359 = (
 };
 const read360 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -30299,11 +28376,11 @@ const read360 = (
 };
 const read361 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -30326,11 +28403,11 @@ const read361 = (
 };
 const read362 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -30353,11 +28430,11 @@ const read362 = (
 };
 const read363 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -30380,11 +28457,11 @@ const read363 = (
 };
 const read365 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -30407,11 +28484,11 @@ const read365 = (
 };
 const read366 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -30434,11 +28511,11 @@ const read366 = (
 };
 const read367 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -30461,11 +28538,11 @@ const read367 = (
 };
 const read370 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -30488,11 +28565,11 @@ const read370 = (
 };
 const read371 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -30515,11 +28592,11 @@ const read371 = (
 };
 const read372 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -30548,11 +28625,11 @@ const read372 = (
 };
 const read374 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -30575,11 +28652,11 @@ const read374 = (
 };
 const read375 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -30602,11 +28679,11 @@ const read375 = (
 };
 const read377 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -30629,11 +28706,11 @@ const read377 = (
 };
 const read379 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -30656,11 +28733,11 @@ const read379 = (
 };
 const read380 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -30683,11 +28760,11 @@ const read380 = (
 };
 const read381 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -30710,11 +28787,11 @@ const read381 = (
 };
 const read382 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -30737,11 +28814,11 @@ const read382 = (
 };
 const read383 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -30764,11 +28841,11 @@ const read383 = (
 };
 const read384 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -30791,11 +28868,11 @@ const read384 = (
 };
 const read389 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -30818,11 +28895,11 @@ const read389 = (
 };
 const read401 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -30845,11 +28922,11 @@ const read401 = (
 };
 const read403 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -30874,11 +28951,11 @@ const read403 = (
 };
 const read405 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -30901,11 +28978,11 @@ const read405 = (
 };
 const read407 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -30928,11 +29005,11 @@ const read407 = (
 };
 const read408 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -31001,11 +29078,11 @@ const read408 = (
 };
 const read409 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -31028,11 +29105,11 @@ const read409 = (
 };
 const read414 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -31055,11 +29132,11 @@ const read414 = (
 };
 const read415 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -31082,11 +29159,11 @@ const read415 = (
 };
 const read419 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -31111,11 +29188,11 @@ const read419 = (
 };
 const read420 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -31140,11 +29217,11 @@ const read420 = (
 };
 const read421 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -31167,11 +29244,11 @@ const read421 = (
 };
 const read422 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -31194,11 +29271,11 @@ const read422 = (
 };
 const read424 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -31221,11 +29298,11 @@ const read424 = (
 };
 const read425 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -31248,11 +29325,11 @@ const read425 = (
 };
 const read426 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -31277,11 +29354,11 @@ const read426 = (
 };
 const read427 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -31304,11 +29381,11 @@ const read427 = (
 };
 const read428 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -31331,11 +29408,11 @@ const read428 = (
 };
 const read429 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -31358,11 +29435,11 @@ const read429 = (
 };
 const read430 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -31385,11 +29462,11 @@ const read430 = (
 };
 const read431 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -31414,11 +29491,11 @@ const read431 = (
 };
 const read432 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -31443,11 +29520,11 @@ const read432 = (
 };
 const read436 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -31472,11 +29549,11 @@ const read436 = (
 };
 const read437 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -31501,11 +29578,11 @@ const read437 = (
 };
 const read443 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -31530,11 +29607,11 @@ const read443 = (
 };
 const read444 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -31557,11 +29634,11 @@ const read444 = (
 };
 const read445 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -31584,11 +29661,11 @@ const read445 = (
 };
 const read446 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -31611,11 +29688,11 @@ const read446 = (
 };
 const read447 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -31638,11 +29715,11 @@ const read447 = (
 };
 const read448 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -31667,11 +29744,11 @@ const read448 = (
 };
 const read449 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -31694,11 +29771,11 @@ const read449 = (
 };
 const read450 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -31723,11 +29800,11 @@ const read450 = (
 };
 const read451 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -31750,11 +29827,11 @@ const read451 = (
 };
 const read452 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -31777,11 +29854,11 @@ const read452 = (
 };
 const read456 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -31810,11 +29887,11 @@ const read456 = (
 };
 const read466 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -31843,11 +29920,11 @@ const read466 = (
 };
 const read467 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -31876,11 +29953,11 @@ const read467 = (
 };
 const read468 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -31909,11 +29986,11 @@ const read468 = (
 };
 const read469 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -31942,11 +30019,11 @@ const read469 = (
 };
 const read470 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -31975,11 +30052,11 @@ const read470 = (
 };
 const read471 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -32008,11 +30085,11 @@ const read471 = (
 };
 const read472 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -32041,11 +30118,11 @@ const read472 = (
 };
 const read473 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -32088,11 +30165,11 @@ const read473 = (
 };
 const read474 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -32135,11 +30212,11 @@ const read474 = (
 };
 const read475 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -32168,11 +30245,11 @@ const read475 = (
 };
 const read476 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -32203,11 +30280,11 @@ const read476 = (
 };
 const read481 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -32236,11 +30313,11 @@ const read481 = (
 };
 const read485 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -32271,11 +30348,11 @@ const read485 = (
 };
 const read517 = (
 	node: any,
-	container: any,
+	_container: any,
 	held: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
 	mode: number,
-	fold?: ((kind: number) => number | undefined) | undefined,
+	_fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnlyTokens);
@@ -32616,7 +30693,6 @@ const readContainer400 = (node: any, carried: ((node: any, carry: any) => unknow
 				JSON.stringify(node.$verbatim) +
 				' reads verbatim, but the grammar writes it as its own rule, which is its interior, so its text cannot fail it: a defect in the interior read'
 		);
-	const element = accessedValues(node, 'body')[0];
 	const found = unwrap400(node) ?? undefined;
 	const unwrapped = found instanceof Carrying ? found.element : found;
 	const seated = found === undefined ? undefined : unwrapped;
@@ -32670,7 +30746,6 @@ const readContainer339 = (node: any, carried: ((node: any, carry: any) => unknow
 				JSON.stringify(node.$verbatim) +
 				' reads verbatim, but the grammar writes it as its own rule, which is its interior, so its text cannot fail it: a defect in the interior read'
 		);
-	const node_asserts = storedRead(node, nativeSlots[339]!.asserts!, 'asserts', '_asserts');
 	const found = unwrap339(node) ?? undefined;
 	const unwrapped = found instanceof Carrying ? found.element : found;
 	const seated =
@@ -32772,7 +30847,6 @@ const readContainer354 = (node: any, carried: ((node: any, carry: any) => unknow
 				JSON.stringify(node.$verbatim) +
 				' reads verbatim, but the grammar writes it as its own rule, which is its interior, so its text cannot fail it: a defect in the interior read'
 		);
-	const element = accessedValues(node, 'typePredicate')[0];
 	const found = unwrap354(node) ?? undefined;
 	const unwrapped = found instanceof Carrying ? found.element : found;
 	const seated =
@@ -32916,7 +30990,6 @@ const readContainer286 = (node: any, carried: ((node: any, carry: any) => unknow
 				JSON.stringify(node.$verbatim) +
 				' reads verbatim, but the grammar writes it as its own rule, which is its interior, so its text cannot fail it: a defect in the interior read'
 		);
-	const element = accessedValues(node, 'expression')[0];
 	const found = unwrap286(node) ?? undefined;
 	const unwrapped = found instanceof Carrying ? found.element : found;
 	const seated = found === undefined ? undefined : mapped(unwrapped, (held: any) => leafText(held, [1]));
@@ -33450,7 +31523,6 @@ const readContainer262 = (node: any, carried: ((node: any, carry: any) => unknow
 				JSON.stringify(node.$verbatim) +
 				' reads verbatim, but the grammar writes it as its own rule, which is its interior, so its text cannot fail it: a defect in the interior read'
 		);
-	const element = accessedValues(node, 'content')[0];
 	const found = unwrap262(node) ?? undefined;
 	const unwrapped = found instanceof Carrying ? found.element : found;
 	const seated =
@@ -33577,7 +31649,6 @@ const readContainer412 = (node: any, carried: ((node: any, carry: any) => unknow
 				JSON.stringify(node.$verbatim) +
 				' reads verbatim, but the grammar writes it as its own rule, which is its interior, so its text cannot fail it: a defect in the interior read'
 		);
-	const element = accessedValues(node, 'methodSignature')[0];
 	const found = unwrap412(node) ?? undefined;
 	const unwrapped = found instanceof Carrying ? found.element : found;
 	const seated = found === undefined ? undefined : mapped(unwrapped, (held: any) => spelledToken(held, 410, ';'));
@@ -33684,7 +31755,6 @@ const readContainer413 = (node: any, carried: ((node: any, carry: any) => unknow
 				JSON.stringify(node.$verbatim) +
 				' reads verbatim, but the grammar writes it as its own rule, which is its interior, so its text cannot fail it: a defect in the interior read'
 		);
-	const element = accessedValues(node, 'member')[0];
 	const found = unwrap413(node) ?? undefined;
 	const unwrapped = found instanceof Carrying ? found.element : found;
 	const seated = found === undefined ? undefined : mapped(unwrapped, (held: any) => spelledToken(held, 410, ';'));

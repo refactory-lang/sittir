@@ -26,13 +26,13 @@ describe.each(['python', 'typescript', 'rust', 'java', 'go'])('the generated %s 
 		const without = await bundled(beside);
 		const unused = await bundled(`import { project } from ${module};\n${beside}`);
 		expect(unused.length - without.length).toBeLessThan(500);
-		expect(unused).not.toMatch(/\$\d+ = \(node, held, placed/);
+		expect(unused).not.toMatch(/\$\d+ = \(_?node, _?held, _?placed/);
 		expect(unused).not.toContain('takeErred');
 	});
 
 	it('keeps every arm in a bundle that calls project', async () => {
 		const text = await bundled(`import { project } from ${module};\nexport { project };\n`);
-		expect(text).toMatch(/\$\d+ = \(node, held, placed/);
+		expect(text).toMatch(/\$\d+ = \(_?node, _?held, _?placed/);
 		expect(text).toContain('takeErred');
 		expect(text).toContain('readNode');
 	});
