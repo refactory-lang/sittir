@@ -16,7 +16,7 @@ The experimental baseline is [`ef805f1`](https://github.com/refactory-lang/sitti
 
 The [JS draft experiment](draft/README.md) tests multiple edits, string coercion, scoped construction and publication through the existing JS arena writer. The [earlier replay](ownership-replay/README.md) compares two ways of counting shared records. The design now gives each result exclusive ownership of all its structure, including untouched lists and sides. Only immutable text and context-free TextRef descriptors can be shared.
 
-The [exclusive copy model](ownership-replay/exclusive.md) covers the same 1,216,780 edit positions in 1,411 accepted Rust, TypeScript and Python files. Publishing a changed file copies **143,614 bytes** of record and run payload on average. Editing just the nearest compound list item copies **240 bytes** on average and returns only that item. Batching changes in one immutable `$with` call publishes the selected receiver once. Actual memory use and edit and release times still require an integrated implementation.
+The [exclusive copy model](ownership-replay/exclusive.md) covers the same 1,216,780 edit positions in 1,411 accepted Rust, TypeScript and Python files. Publishing an independent file while preserving the original copies **143,614 bytes** of record and run payload on average. Editing just the nearest compound list item copies **240 bytes** on average and returns only that item. Batching changes in one immutable `$with` call publishes the selected receiver once. Actual memory use and edit and release times still require an integrated implementation.
 
 ## What was exercised
 

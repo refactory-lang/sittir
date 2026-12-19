@@ -1,6 +1,6 @@
 # Publishing an independently owned receiver
 
-A changed `$with` that leaves its input usable must put every surviving structural occurrence in the new result. On the [ownership replay corpus](README.md#inputs-and-assumptions), that costs **143,614 bytes** of record and list payload on average for a file and **240 bytes** for the nearest enclosing compound list item. These operations return different results. Inserting the changed item into a new independently owned file still requires publishing that file.
+A changed `$with` that leaves its input usable must put every surviving structural occurrence in the new result. On the [ownership replay corpus](README.md#inputs-and-assumptions), that costs **143,614 bytes** of record and list payload on average for a file and **240 bytes** for the nearest enclosing compound list item. These operations return different results. Inserting the changed item into a new independently owned file still requires publishing that file. The estimates apply only when creating a separate result. Updating a slot within its existing owner can preserve every untouched record in place.
 
 ## What the model counts
 
