@@ -887,3 +887,31 @@ describe("a paired run's batch counts", () => {
 	});
 });
 
+describe("a paired run's rebuilt rows", () => {
+	const rebuiltOptions = (out: string, storage: 'arena' | 'object') => options(out, { versions: [`master=/t/master@${storage}`, `feature=/t/feature@${storage}`], grammars: ['rust'], kinds: ['rebuilt-flat' as const] });
+	const exitOf = async (h: ReturnType<typeof harness>, storage: 'arena' | 'object') => {
+		const spy = vi.spyOn(process.stderr, 'write').mockImplementation(() => true);
+		try {
+			return await run(rebuiltOptions(h.out, storage), h.seams);
+		} finally {
+			spy.mockRestore();
+		}
+	};
+
+	it('pass within the ceiling, and fail over it', async () => {
+		const within = harness({ time: () => 100, rows: () => ['rebuilt-flat.arenaChunkBytes'], rowTime: () => 1_031_132 });
+		expect(await exitOf(within, 'arena')).toBe(0);
+		expect(within.summary().rebuilt).toMatchObject([{ kind: 'rebuilt-flat', version: 'master', overCeiling: false }, { kind: 'rebuilt-flat', version: 'feature', overCeiling: false }]);
+		const over = harness({ time: () => 100, rows: () => ['rebuilt-flat.arenaChunkBytes'], rowTime: (request) => (isFeature(request) ? 1_048_577 : 1_031_132) });
+		expect(await exitOf(over, 'arena')).toBe(1);
+	});
+
+	it('fail an arena worker that reads no figure, and let an object worker omit it', async () => {
+		const none = { time: () => 100, rows: () => ['rebuilt-flat.heapUsedBytes'] };
+		const arena = harness(none);
+		expect(await exitOf(arena, 'arena')).toBe(1);
+		expect(arena.summary().rebuilt).toMatchObject([{ unread: true }, { unread: true }]);
+		expect(await exitOf(harness(none), 'object')).toBe(0);
+	});
+});
+

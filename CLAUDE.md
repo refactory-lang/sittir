@@ -8,7 +8,7 @@ Dev commands are sourced from [DEVELOPMENT.md](DEVELOPMENT.md) — the three mos
 
 - Validate (and generate): `pnpm run validate:native` (compare runs: `pnpm run validate:history`)
 - Developer diagnostics: `pnpm exec tsx packages/cli/src/cli.ts tool <tool> [flags]` (`--help` lists all) — see [project workflow doc](.claude/project-workflow.md#diagnostic-tools-sittirtools) for tool highlights and authoring conventions.
-- Independently generate a grammar package: `pnpm exec tsx packages/cli/src/cli.ts gen --grammar <rust|typescript|python> --all --output packages/<lang>/src`
+- Independently generate a grammar package: `pnpm exec tsx packages/cli/src/cli.ts gen --grammar <lang> --all --output packages/<lang>/src`
 
 CLI command reference: [docs/cli-command-glossary.md](docs/cli-command-glossary.md) — every `sittir` command, generated from the commander tree.
 
@@ -17,7 +17,7 @@ CLI command reference: [docs/cli-command-glossary.md](docs/cli-command-glossary.
 - DRY is the #1 core correctness rule for codegen work: each fact should have one source and one derivation. For example, the source of truth for node kinds is the tree-sitter grammar; the source of truth for factory signatures is the rendered template. Avoid hand-editing derived outputs, and fix the source or codegen logic instead.
 - Use Infigraph for code and doc search: the `infigraph-tool-routing` skill (`~/.claude/skills/infigraph-tool-routing/SKILL.md`) says which tool answers which question and how to set up a worktree.
 - The js/dispatch-based render engine is **removed**. The Rust render engine and Rust tree-sitter bindings are the source of truth; `createEngine()` is native-only and throws rather than falling back.
-- Generated artifacts are derived outputs. Do not hand-edit `packages/{rust,python,typescript}/src/*`, `packages/{rust,python,typescript}/.sittir/*`, `rust/crates/sittir-{rust,python,typescript}/src/*`; fix codegen or `packages/<lang>/grammar.sittir.ts` and regenerate.
+- Generated artifacts are derived outputs. Do not hand-edit any grammar package's `packages/<lang>/src/*`, `packages/<lang>/.sittir/*`, `rust/crates/sittir-<lang>/src/*` (every grammar: `pnpm exec tsx packages/tools/src/scripts/list-grammars.ts all`); fix codegen or `packages/<lang>/grammar.sittir.ts` and regenerate.
 - TypeScript is ESM; local imports use `.ts` extensions.
 - Hand-written source in the trees the glossary covers (`packages/codegen/src/`, `packages/common/src/`, `packages/model/src/`, `packages/tools/src/`, `packages/types/src/`) carries no explanatory comments. An author puts the why of a non-obvious decision in the commit message; a PR that adds an exported declaration there writes its entry in the per-directory glossary under `docs/glossary/` in the same PR, because the key ratchet (`sittir tool glossary-keys`) fails master's CI on any rise in undocumented declarations; the docs peer rekeys, deletes and fills in the rest after the merge ([how to look one up / add one](docs/glossary/README.md)). Before editing a function, read its glossary entry and the commit messages that touched it.
 - Exception — the public API: hand-written declarations reachable through the engine (`createEngine` and what it returns — engine methods, node surface, factories, exported types) carry JSDoc in source (the usage contract: what it does, parameters, returns, throws). Detailed exposition (rationale, design, internals) still lives in the glossary, and the two do not repeat each other. Generated public surfaces are not covered yet. Everything else stays glossary-only.
