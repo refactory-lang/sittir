@@ -559,11 +559,26 @@ describe('the typed sink replaces the mark-based Display path', () => {
 			"pub fn render_node_dispatch(node: &RenderRoot, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<Vec<u8>, ::sittir_core::render::RenderError> {"
 		);
 		expect(nodeRs).toContain('::sittir_core::render::write_root(ctx, &GRAMMAR_WORD_MATCHER, &options::WHITESPACE, document, root)');
-		expect(nodeRs).toContain('render_root(ctx, |w| ::sittir_core::view::KindTest::kind_in(node, w, kind::ROOT_KINDS), |w| node.render(w))');
+		expect(nodeRs).toContain(
+			'render_root(ctx, |w| ::sittir_core::view::KindTest::kind_in(node, w, kind::ROOT_KINDS), |w| match node {\n        ::sittir_core::SlotValue::Coord(coord) => write_source_root(coord.into(), w),\n        ::sittir_core::SlotValue::Node(node) => node.render(w),\n    })'
+		);
 		expect(nodeRs).toContain('    with_record_node(root, reads, built, store, ctx, |node| render_root(ctx, |_| ::sittir_core::view::KindOf::kind_in(node, kind::ROOT_KINDS), |w| node.render(w)))\n');
 		expect(nodeRs).toContain('    with_record_node(root, reads, built, store, ctx, |node| node.render(w))\n');
 		expect(nodeRs).toContain('let prepared = ::sittir_core::arena::prepare_root::<');
 		expect(nodeRs).not.toContain('STAMPED_TRIVIA_KINDS');
+	});
+
+	it('writes a coordinate root through one depth-token check that only the two outermost entries call', async () => {
+		const nodeRs = await getRustTemplatesRs();
+		expect(nodeRs).toContain(
+			'    if w.kind_of(at).is_some_and(|kind| w.standalone_depth(kind)) {\n        return Ok(());\n    }\n    ::sittir_core::slot::write_coordinate(at, false, w)\n}'
+		);
+		expect(nodeRs).toContain('::sittir_core::SlotValue::Coord(coord) => write_source_root(coord.into(), w),');
+		expect(nodeRs).toContain(
+			"render_root(ctx, |w| w.kind_of(at).is_some_and(|kind| kind::ROOT_KINDS.contains(&kind)), |w| write_source_root(at, w))"
+		);
+		expect(nodeRs.match(/write_source_root\(/g)).toHaveLength(3);
+		expect(nodeRs).not.toMatch(/pub fn write_source_root/);
 	});
 
 	it('admits verbatim text only where a slot admits a pattern kind', async () => {
