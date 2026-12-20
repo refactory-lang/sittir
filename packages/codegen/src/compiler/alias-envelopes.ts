@@ -7,7 +7,7 @@ import { findEntryForKindName } from '@sittir/model/symbol-table';
 import type { DisplayUnions } from '@sittir/model/node-model-members';
 import { withOwnAnnotations } from '../dsl/annotations.ts';
 import { absorbAlignedIds, reownRuleIds, withKindFacts } from '../dsl/rule-attrs.ts';
-import { asSourceHolds, leadsDiffer, mergeDifference, slotKindsInLayout, type MergeShape } from './merge-shape.ts';
+import { asSourceHolds, foldDifference, leadsDiffer, mergeDifference, slotKindsInLayout, type MergeShape } from './merge-shape.ts';
 import { AbstractAssembledCompound, AssembledSupertype, aliasContentRefs, concreteKindsOf, foldedKindOf, isAliasEnvelopeKind, isMergeDisplay, isMultiple, isNamelessCopy, isNodeRef, isRequired, isUnresolvedRef, storageKindOfRef, storageKindOfValue, storageNodeOf, type AssembledNode, type AssembledNonterminal, type NodeBackedRef, type NodeOrTerminal, type NodesCtx, type StorageNode } from './model/node-map.ts';
 import { type UnresolvedRef } from '@sittir/model/node-model-members';
 
@@ -292,9 +292,9 @@ function linkFold(display: StorageNode, fold: readonly string[], nodes: Readonly
 			message: `merge '${display.kind}': the parser shows ${fold.join(', ')} as more than one symbol`,
 			details: { merge: display.kind, kinds: fold }
 		});
+	const difference = foldDifference([first, ...kinds.filter((kind) => kind !== first)].map((kind) => shapeOf(kind, { nodes })));
+	if (difference !== undefined) throw emitShapeFailure(mergeRefusal({ display, kinds: fold, reason: difference }));
 	for (const member of kinds) {
-		const difference = mergeDifference(shapeOf(first, { nodes }), shapeOf(member, { nodes }));
-		if (difference !== undefined) throw emitShapeFailure(mergeRefusal({ display, kinds: fold, reason: difference }));
 		member.foldedInto = display;
 		member.userFacing = false;
 	}

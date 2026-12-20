@@ -60,6 +60,19 @@ describe('the arms of a fold', () => {
 		expect(undecided).toEqual([]);
 	});
 
+	it('keep an arm no holder takes when no arm a holder takes builds every kind it takes, so no input loses its form', async () => {
+		const { path } = await unionBuild(
+			[
+				['first', listOf('choice($.word, $.digit)')],
+				['second', listOf('choice($.digit, $.upper)')],
+				['third', listOf('$.upper')]
+			],
+			ITEMS,
+			ITEM_CLAIMS
+		);
+		expect(path.arms).toHaveLength(3);
+	});
+
 	it('stay apart when a test over the whole path tells them apart, though no test tells the two apart alone', async () => {
 		const { path, undecided } = await unionBuild(
 			[

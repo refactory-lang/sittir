@@ -1,4 +1,4 @@
-import { mergeDifference, slotKindsInLayout, withoutSlotNames, type MergeShape } from '../compiler/merge-shape.ts';
+import { foldDifference, slotKindsInLayout, withoutSlotNames, type MergeShape } from '../compiler/merge-shape.ts';
 import {
 	childFields,
 	fieldHoldsOnly,
@@ -311,13 +311,10 @@ function sameShapeAs(
 			.join('\0');
 	const [first, ...rest] = kinds;
 	if (first === undefined) return [];
-	const same = (kind: string): boolean =>
-		!readAsKind.has(first) &&
-		!readAsKind.has(kind) &&
-		symbols.isTerminal(kind) === symbols.isTerminal(first) &&
-		supplied(kind) === supplied(first) &&
-		(!bySlotShape || !differsInShape(first, kind, model));
-	return [first, ...rest.filter(same)];
+	const same = (kind: string): boolean => !readAsKind.has(first) && !readAsKind.has(kind) && symbols.isTerminal(kind) === symbols.isTerminal(first) && supplied(kind) === supplied(first);
+	const group = [first];
+	for (const kind of rest) if (same(kind) && (!bySlotShape || foldsInShape([...group, kind], model))) group.push(kind);
+	return group;
 }
 
 function mergeShapeOf(model: SlotModel, kind: string): MergeShape | undefined {
@@ -335,9 +332,9 @@ function mergeShapeOf(model: SlotModel, kind: string): MergeShape | undefined {
 	};
 }
 
-function differsInShape(first: string, kind: string, model: SlotModel): boolean {
-	const [held, given] = [mergeShapeOf(model, first), mergeShapeOf(model, kind)];
-	return held === undefined || given === undefined || mergeDifference(held, given) !== undefined;
+function foldsInShape(kinds: readonly string[], model: SlotModel): boolean {
+	const shapes = kinds.flatMap((kind) => mergeShapeOf(model, kind) ?? []);
+	return shapes.length === kinds.length && foldDifference(shapes) === undefined;
 }
 
 export function deriveGrammarBindings(input: GrammarBindingsInput): {

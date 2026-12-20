@@ -1693,6 +1693,11 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 	];
 	const foldOf = (arm: Arm): string | undefined => nodeOf(arm.kind)?.foldedInto?.kind;
 	const oneFoldAlike = (group: readonly Arm[]): boolean => group.every((arm) => foldOf(arm) !== undefined && foldOf(arm) === foldOf(group[0]!) && builtSlotNames(arm) === builtSlotNames(group[0]!));
+	const takesEvery = (kept: Arm, arm: Arm): boolean =>
+		[...arm.slotKinds].every(([name, kinds]) => {
+			const held = kept.slotKinds.get(name) ?? new Set<number>();
+			return kinds.size === 0 ? held.size === 0 : [...kinds].every((id) => held.has(id));
+		});
 	const paths: Record<string, PortableBuildPath> = {};
 	const optionsOf = (kind: string): { readonly options?: readonly string[] } => {
 		const options = (modelNode(model, kind)?.slots ?? []).flatMap((slot) => (slot.registered === true ? [slot.propertyName] : []));
@@ -1736,8 +1741,8 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 					return decide(part);
 				});
 			}
-			const unadmitted = group.filter((arm) => admittedAt(arm).length === 0);
-			if (unadmitted.length > 0 && unadmitted.length < group.length && oneFoldAlike(group)) {
+			const unadmitted = group.filter((arm) => admittedAt(arm).length === 0 && group.some((kept) => admittedAt(kept).length > 0 && takesEvery(kept, arm)));
+			if (unadmitted.length > 0 && oneFoldAlike(group)) {
 				for (const arm of unadmitted) dropped.add(arm);
 				return decide(group.filter((arm) => !dropped.has(arm)));
 			}

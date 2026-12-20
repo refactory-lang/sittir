@@ -381,6 +381,21 @@ describe('deriveGrammarBindings', () => {
 			expect(derive(sharing([]), routed([], []), modelOf(['word'], { leading: 'mandatory', trailing: 'mandatory' })).bindings.merges).toEqual([]);
 		});
 
+		it('folds a kind into a group only when it agrees with every kind already there, as the compile checks every pair', () => {
+			const items = (kinds: readonly string[]): ModelSlot => ({ name: 'items', propertyName: 'items', required: true, multiple: true, storage: 'verbatim', kinds, terminals: [] });
+			const list = (modes: Readonly<Record<string, string>> = {}) => ({ slot: 'items', multiplicity: 'nonEmptyArray', separator: { STRING: '|' }, ...modes });
+			const KINDS = ['call', 'let_item', 'new_item'];
+			const model: SlotModel = new Map([
+				['call', node('call', { slots: [items(['word'])], templateLayout: list() })],
+				['let_item', node('let_item', { slots: [items(['word'])], templateLayout: list({ leading: 'mandatory' }) })],
+				['new_item', node('new_item', { slots: [items(['digit'])], templateLayout: list() })]
+			]);
+			const facts: BindingFacts = { ...FACTS, claims: KINDS.map((kind) => claim('expression.call', kind)), slots: [] };
+			const routes = { slots: new Map(KINDS.map((kind) => [kind, named()] as const)), vocabOf: new Map(KINDS.map((kind) => [kind, 'expression.call'] as const)) };
+			const withNewItem: RawGrammar = { ...base, rules: { ...base.rules, new_item: base.rules.let_item! } };
+			expect(bind({ file: FILE, facts, base: withNewItem, vocabSlots: vocab, routes, model }).bindings.merges).toEqual([{ name: 'call_expression', kinds: ['call', 'let_item'] }]);
+		});
+
 		it('keeps both kinds under their own grammar names when the model holds no template layout for one: no record of it, or a kind that is not a compound', () => {
 			const slot: ModelSlot = { name: 'x', propertyName: 'x', required: true, multiple: false, storage: 'verbatim', kinds: [], terminals: [] };
 			const compound = (kind: string) => node(kind, { slots: [slot], templateLayout: { SEQ: [{ slot: 'x', multiplicity: 'one' }] } });

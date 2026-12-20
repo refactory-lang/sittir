@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { RenderRule } from '@sittir/model/rule';
-import { layoutOf, leadsDiffer, mergeDifference, type MergeShape } from '../merge-shape.ts';
+import { foldDifference, layoutOf, leadsDiffer, mergeDifference, slotKindsInLayout, type MergeShape } from '../merge-shape.ts';
 
 const slot = (name: string, required = true, multiple = false) => ({ name, required, multiple });
 const shape = (kind: string, slots: ReturnType<typeof slot>[], extra: Partial<MergeShape> = {}): MergeShape => ({ kind, slots, ...extra });
@@ -52,6 +52,29 @@ describe('mergeDifference', () => {
 		it('compares the kinds as names, so two literals are not one literal that spells both', () => {
 			const two = shape('list', items, { template: list(), slotKinds: [['"a"', '"b"']] });
 			expect(mergeDifference(two, shape('prefix', items, { template: list({ leading: 'mandatory' }), slotKinds: [['"a t:b"']] }))).toContain(LEADS);
+		});
+
+		it('differs in a group when two of its kinds differ, though each agrees with the first', () => {
+			const prefix = shape('prefix', items, { template: list({ leading: 'mandatory' }), slotKinds: [['type']] });
+			const digits = shape('digits', items, { template: list(), slotKinds: [['digit']] });
+			expect([mergeDifference(bare, prefix), mergeDifference(bare, digits)]).toEqual([undefined, undefined]);
+			expect(foldDifference([bare, prefix, digits])).toContain("'prefix' and 'digits' lead a list with its separator differently");
+			expect(foldDifference([bare, prefix])).toBeUndefined();
+		});
+
+		it('differs when two lists each lead with their separators differently, since a fold writes a separator by item count for one list alone', () => {
+			const pair = (modes: Readonly<Record<string, string>>) => ({ SEQ: [list(modes), { STRING: ';' }, { ...list(modes), slot: 'rest' }] });
+			const both = [slot('items', true, true), slot('rest', true, true)];
+			const twice = mergeDifference(shape('list', both, { template: pair({}), slotKinds: [['type'], ['type']] }), shape('prefix', both, { template: pair({ leading: 'mandatory' }), slotKinds: [['type'], ['type']] }));
+			expect(twice).toBe("'list' and 'prefix' lead 2 lists with their separators differently, and a fold writes a separator by its item count for one list alone");
+		});
+
+		it('differs when the list is a slot the template names more than once, whose own kinds no slot holds apart', () => {
+			const arms = (modes: Readonly<Record<string, string>>) => ({ CHOICE: [{ SEQ: [{ STRING: 'a' }, list(modes)] }, { SEQ: [{ STRING: 'b' }, list()] }] });
+			expect(slotKindsInLayout(arms({}), () => ['digit', 'word'])).toEqual([undefined, undefined]);
+			expect(slotKindsInLayout(list(), () => ['word', 'digit', 'word'])).toEqual([['digit', 'word']]);
+			const twice = (name: string, modes: Readonly<Record<string, string>>) => shape(name, items, { template: arms(modes), slotKinds: slotKindsInLayout(arms(modes), () => ['digit', 'word']) });
+			expect(mergeDifference(twice('list', {}), twice('prefix', { leading: 'mandatory' }))).toContain(LEADS);
 		});
 	});
 });

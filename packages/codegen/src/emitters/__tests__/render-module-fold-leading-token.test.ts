@@ -16,10 +16,13 @@ const WORD = 'word: () => /[a-z]+/';
 const BY_LIST = ['union_list', 'union_prefix'];
 const BY_PREFIX = ['union_prefix', 'union_list'];
 
-async function fold(forms: readonly [list: string, prefix: string], merged: readonly string[], items: readonly string[] = [WORD], supertypes?: string) {
+const VARIANTS = ['list', 'prefix', 'digits'];
+const DIGIT = 'digit: () => /[0-9]+/';
+
+async function fold(forms: readonly string[], merged: readonly string[], items: readonly string[] = [WORD], supertypes?: string) {
 	const raw = await evaluateTempGrammar(
 		{ extras: '/\\s/', rules: ['source: ($) => repeat($.union)', `union: ($) => choice(${forms.join(', ')})`, ...items].join(', '), ...(supertypes === undefined ? {} : { supertypes }) },
-		"edits: { union: { 0: variant('list', { default: true }), 1: variant('prefix') } }",
+		`edits: { union: { ${forms.map((_, at) => `${at}: variant('${VARIANTS[at]}'${at === 0 ? ', { default: true }' : ''})`).join(', ')} } }`,
 		{ bindings: `edits: { ${merged[0]}: { '.': merge('or_union', [${merged.map((kind) => `'${kind}'`).join(', ')}]) } }` }
 	);
 	return { raw, assembled: () => assemblePredicted(raw, withFixtureLexicalRanks(rawIdTablesOf(raw))) };
@@ -64,7 +67,25 @@ describe('a fold whose forms differ by a leading token', () => {
 	});
 
 	it('is refused when its forms hold different kinds, which neither form writes the other way', async () => {
-		const { assembled } = await fold([listOf('word'), barredOf('digit')], BY_LIST, [WORD, 'digit: () => /[0-9]+/']);
+		const { assembled } = await fold([listOf('word'), barredOf('digit')], BY_LIST, [WORD, DIGIT]);
+		expect(assembled).toThrow("merge-shape-differs: merge 'or_union': 'union_list' and 'union_prefix' lead a list with its separator differently");
+	});
+
+	it('is refused when two of its forms differ so, though each agrees with the first', async () => {
+		const { assembled } = await fold([listOf('word'), barredOf('word'), listOf('digit')], ['union_list', 'union_prefix', 'union_digits'], [WORD, DIGIT]);
+		expect(assembled).toThrow("merge-shape-differs: merge 'or_union': 'union_prefix' and 'union_digits' lead a list with its separator differently");
+	});
+
+	it('is refused when its forms differ so in two lists, since it writes the token by item count for one list alone', async () => {
+		const rest = (lead: string, repeat: string) => `${lead}field('rest', $.word), ${repeat}(seq(',', field('rest', $.word)))`;
+		const forms = [`seq(${listOf('word')}, ';', ${rest('', 'repeat1')})`, `seq(${barredOf('word')}, ';', ${rest("',', ", 'repeat')})`];
+		const { assembled } = await fold(forms, BY_LIST);
+		expect(assembled).toThrow("merge-shape-differs: merge 'or_union': 'union_list' and 'union_prefix' lead 2 lists with their separators differently");
+	});
+
+	it('is refused when the list is a slot its forms name twice, whose own kinds the slot does not hold apart', async () => {
+		const forms = [`choice(seq('a', ${listOf('word')}), seq('b', ${listOf('digit')}))`, `choice(seq('a', ${barredOf('digit')}), seq('b', ${listOf('word')}))`];
+		const { assembled } = await fold(forms, BY_LIST, [WORD, DIGIT]);
 		expect(assembled).toThrow("merge-shape-differs: merge 'or_union': 'union_list' and 'union_prefix' lead a list with its separator differently");
 	});
 });
