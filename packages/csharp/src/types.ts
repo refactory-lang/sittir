@@ -8499,6 +8499,9 @@ export interface SwitchBody {
 	readonly __slotNames__?: {
 		readonly _switch_section: 'switchSections';
 	};
+	readonly __shadowedTexts__?: {
+		readonly switchSections: _W1;
+	};
 	readonly __slotHints__?: {
 		readonly switchSections: SlotHint<T.SwitchSection[], false, true>;
 	};
@@ -8519,6 +8522,9 @@ export interface SwitchSection {
 	};
 	readonly __looseHints__?: {
 		readonly switch_section_arm2: readonly (Expression | SwitchSectionArm1)[];
+	};
+	readonly __shadowedTexts__?: {
+		readonly switchSectionArm2: _W1;
 	};
 	readonly __slotHints__?: {
 		readonly switchSectionArm2: SlotHint<NonNullable<T.SwitchSection.Config>['switchSectionArm2']>;
@@ -11780,6 +11786,7 @@ export interface ObjectCreationExpression {
 	};
 	readonly __shadowedTexts__?: {
 		readonly type: _W2;
+		readonly initializer: _W1;
 	};
 	readonly __slotHints__?: {
 		readonly type: SlotHint<NonNullable<T.ObjectCreationExpression.Config>['type']>;
@@ -11945,6 +11952,9 @@ export interface ArrayCreationExpression {
 	readonly __looseHints__?: {
 		readonly initializer_expression?: NonEmptyArray<Expression>;
 	};
+	readonly __shadowedTexts__?: {
+		readonly initializerExpression: _W1;
+	};
 	readonly __slotHints__?: {
 		readonly type: SlotHint<T.ArrayType>;
 		readonly initializerExpression: SlotHint<T.InitializerExpression, true>;
@@ -12091,6 +12101,7 @@ export interface ImplicitObjectCreationExpression {
 	};
 	readonly __shadowedTexts__?: {
 		readonly argumentList: _W1;
+		readonly initializerExpression: _W1;
 	};
 	readonly __slotHints__?: {
 		readonly argumentList: SlotHint<NonNullable<T.ImplicitObjectCreationExpression.Config>['argumentList']>;
@@ -12776,6 +12787,9 @@ export interface StackallocExpression {
 	};
 	readonly __looseHints__?: {
 		readonly initializer_expression?: NonEmptyArray<Expression>;
+	};
+	readonly __shadowedTexts__?: {
+		readonly initializerExpression: _W1;
 	};
 	readonly __slotHints__?: {
 		readonly type: SlotHint<T.ArrayType>;
@@ -14892,6 +14906,7 @@ export interface SwitchStatementParenthesized {
 	};
 	readonly __shadowedTexts__?: {
 		readonly value: _W1;
+		readonly body: _W1;
 	};
 	readonly __slotHints__?: {
 		readonly value: SlotHint<NonNullable<T.SwitchStatementParenthesized.Config>['value']>;
@@ -14926,6 +14941,7 @@ export interface SwitchStatementTuple {
 	};
 	readonly __shadowedTexts__?: {
 		readonly value: _W1;
+		readonly body: _W1;
 	};
 	readonly __slotHints__?: {
 		readonly value: SlotHint<NonNullable<T.SwitchStatementTuple.Config>['value']>;

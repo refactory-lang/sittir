@@ -23,14 +23,15 @@ import type {
 type BranchLikeForFrom = AuthoredCompound | AssembledAlias<AuthoredCompound>;
 type FormChildForFrom = AuthoredCompound;
 
-import { endsAChain, wrapperChainOfSlot } from '../compiler/model/wrapper-chain.ts';
-import { finalSeatOf, DELIMITER_IMPORT, withEmptyOverload, declaredOverload, refuseUndeclared, refusingParam, seatFunction, isRequired, isMultiple, holdsOwnKind, fieldResolverName, needsNonEmptyHoist, fromEmitsChildrenCoercer, emptyDefaultOf, scalarLeafKinds, isWrapChildrenKind, canonicalSeparatedListField, stringConstructibleTexts, wordConstructibleText, isAuthoredCompound, pruneUnusedImports, resolvesLooseInput, looseElementType, forwardedOptionsTarget, leadingOptionsOf, keywordAliasContent, fixedTextEntryOf, type LeadingOptions, coercerShadow, shadowedWordsAt } from './shared.ts';
+import { wrapperChainOfSlot } from '../compiler/model/wrapper-chain.ts';
+import { finalSeatOf, DELIMITER_IMPORT, withEmptyOverload, declaredOverload, refuseUndeclared, refusingParam, seatFunction, isRequired, isMultiple, holdsOwnKind, fieldResolverName, needsNonEmptyHoist, fromEmitsChildrenCoercer, emptyDefaultOf, scalarLeafKinds, isWrapChildrenKind, canonicalSeparatedListField, pruneUnusedImports, resolvesLooseInput, looseElementType, forwardedOptionsTarget, leadingOptionsOf, fixedTextEntryOf, type LeadingOptions, coercerShadow, shadowedWordsAt } from './shared.ts';
 import { soleSlotFacts, type SoleSlotFacts } from '../compiler/model/shared.ts';
 import { fromBareInput, transparentWrapperContentSlot } from '../compiler/model/shared.ts';
 import { registeredSlots } from '../compiler/model/shared.ts';
 import { classifyFactoryShape, resolveSingleFieldFactorySlot, lexedContentSlot, classifyFromEmission } from '../compiler/model/shared.ts';
-import { admitStatement, fieldElementType, childElementType, looseFoldBuiltType, kindEnumMemberDiscriminants, keywordArmTextMapExpr, separatedListSurface, spellingTypeOf, listOptionKeys, leadingOptionsSplit, spellingKeysOf, slotStorageCoercion, splicedEnvelopeKindExprs, storageCallExpr, hoistedListKind, isListKind, wordMakerOf, wordSiteOf } from './factories.ts';
+import { admitStatement, fieldElementType, childElementType, looseFoldBuiltType, kindEnumMemberDiscriminants, keywordArmTextMapExpr, separatedListSurface, spellingTypeOf, listOptionKeys, leadingOptionsSplit, spellingKeysOf, slotStorageCoercion, splicedEnvelopeKindExprs, storageCallExpr, hoistedListKind, wordMakerOf, wordSiteOf } from './factories.ts';
 import { listSpreadTarget } from '../compiler/model/factories.ts';
+import { bareTextTables, defaultArmKindOf, keywordAliasContent, rankedTextChecks } from '../compiler/model/bare-text.ts';
 import { refineDefaultOf } from './refine-emit.ts';
 import {
 	AbstractAssembledCompound,
@@ -52,7 +53,7 @@ import { slotKindNames } from '../compiler/model/slot-kinds.ts';
 import { keywordPresenceKind, resolveFieldStorageInfo } from '../compiler/model/field-storage.ts';
 import { siblingLeads } from '../compiler/model/spelled-trivia.ts';
 import type { TriviaSibling } from '../compiler/model/spelled-trivia.ts';
-import { bareSlotKinds, slotResolverKinds } from '../compiler/model/from.ts';
+import { slotResolverKinds } from '../compiler/model/from.ts';
 import type { TextKindCheck } from '@sittir/model/from';
 
 export interface EmitFromConfig extends InnerSideCtx {
@@ -1076,47 +1077,6 @@ function altKindDiscriminants(
 	});
 }
 
-/**
- * The storage kind of the arm a field's author declared as the default —
- * either through a `preference()`-declared option arm, or the DSL's
- * `defaultArm()` placeholder stamping `annotations.default` on the arm
- * itself. `_resolveOne` hoists a bare, kindless value straight into this
- * arm when the field admits more than one; it is never a candidate the
- * kind/UntypedNode route re-targets, since that route is never ambiguous
- * about a value's own kind.
- */
-function defaultArmKindOf(
-	field: { values: readonly NodeOrTerminal[]; optionDefaultArm?: string },
-	nodeMap: NodeMap
-): string | undefined {
-	const declared = field.optionDefaultArm;
-	if (declared !== undefined) {
-		const chosen = field.values.find((v) => isNodeRef(v) && (v.variant ?? v.resolvedKind) === declared);
-		if (chosen !== undefined && isNodeRef(chosen)) return storageKindOfRef(chosen.node);
-	}
-	const supertypeDefaults = field.values.flatMap((v) => {
-		const node = isNodeRef(v) ? nodeMap.nodes.get(storageKindOfRef(v.node)) : undefined;
-		const nodeStorage = node === undefined ? undefined : storageNodeOf(node);
-		const chosen = nodeStorage instanceof AssembledSupertype ? nodeStorage.optionDefaultSubtype : undefined;
-		return chosen === undefined ? [] : [storageKindOfRef(chosen.node)];
-	});
-	if (supertypeDefaults.length === 1) return supertypeDefaults[0];
-	const flagged = field.values.filter((v) => v.default === true && isNodeRef(v));
-	if (flagged.length > 1) {
-		const names = flagged.filter(isNodeRef).map((v) => storageKindOfRef(v.node));
-		throw emitShapeFailure({
-			code: 'arm-default-conflict',
-			message: `${flagged.length} arms are declared the default (${names.join(', ')}); pick one`,
-			details: { arms: names }
-		});
-	}
-	const first = flagged[0];
-	if (first !== undefined && isNodeRef(first)) return storageKindOfRef(first.node);
-	const lists = slotResolverKinds(field, nodeMap).branchKinds.filter((kind) => isListKind(nodeMap.nodes.get(kind)!, nodeMap));
-	const listed = field.values.some((v) => isNodeRef(v) && storageKindOfRef(v.node) === lists[0]);
-	return field.values.length > 1 && lists.length === 1 && listed && endsAChain(nodeMap, field) ? lists[0] : undefined;
-}
-
 function buildInternedArrayResolverCall(
 	prop: string,
 	leafKinds: string[],
@@ -1264,13 +1224,11 @@ function wordEntryOf(node: AssembledNode, nodeMap: NodeMap): string {
 
 function buildLeafRegistryEntries(nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): LeafRegistry {
 	const registryEntries: string[] = [];
-	const textChecks: TextKindCheck[] = [];
 	for (const entry of builtFromText(nodeMap, kindEntries)) {
 		const { kind, node } = entry;
 		const factory = `F.${node.rawFactoryName}`;
 		switch (entry.form) {
 			case 'fixed':
-				textChecks.push({ kind, values: [storageNodeOf(entry.node).text] });
 				registryEntries.push(`  ${asciiJson(kind)}: { values: [${asciiJson(storageNodeOf(entry.node).text)}], factory: () => ${factory} },`);
 				break;
 			case 'affixed':
@@ -1283,28 +1241,21 @@ function buildLeafRegistryEntries(nodeMap: NodeMap, kindEntries: readonly KindEn
 				const spelling = registered.length === 0 ? '' : `, { ${registered.map((slot) => `${slot.propertyName}: cfg[${asciiJson(slot.propertyName)}]`).join(', ')} } as never`;
 				const configSlot = entry.interior.slots.find((slot) => !slot.flag && !registered.some((r) => r.propertyName === slot.propertyName));
 				const arg = shape === 'direct' ? `cfg[${asciiJson(configSlot!.propertyName)}] as never` : 'cfg as never';
-				textChecks.push({ kind, pattern: new RegExp(entry.interior.regex, 'su') });
 				registryEntries.push(
 					`  ${asciiJson(kind)}: { pattern: interiorPattern(TOKEN_INTERIORS[${asciiJson(kind)}]), factory: (text: string) => { const cfg = ${config}; return ${factory}(${arg}${spelling}); } },`
 				);
 				break;
 			}
 			case 'stored':
-				textChecks.push({ kind, pattern: entry.pattern });
 				registryEntries.push(`  ${asciiJson(kind)}: { pattern: F.${entry.guard.constName}, factory: ${factory}${wordEntryOf(node, nodeMap)} },`);
 				break;
 		}
 	}
-	return { entries: registryEntries, textChecks: rankTextKinds(textChecks, kindEntries) };
-}
-
-function rankTextKinds(checks: readonly TextKindCheck[], kindEntries: readonly KindEnumEntry[]): TextKindCheck[] {
-	const ranked = checks.map((check) => {
-		const rank = findKindEntry(kindEntries, check.kind)?.lexicalRank;
-		if (rank === undefined) throw new Error(`from: text kind '${check.kind}' has no lexical rank in the catalog`);
-		return { check, rank };
-	});
-	return ranked.sort((a, b) => a.rank - b.rank).map(({ check }) => check);
+	const textChecks = rankedTextChecks(nodeMap, kindEntries);
+	for (const { kind } of textChecks) {
+		if (findKindEntry(kindEntries, kind)?.lexicalRank === undefined) throw new Error(`from: text kind '${kind}' has no lexical rank in the catalog`);
+	}
+	return { entries: registryEntries, textChecks };
 }
 
 function emitResolveByKindHelper(lines: string[]): void {
@@ -1395,21 +1346,6 @@ function scalarResolutionOf(nodeMap: NodeMap, kindEntries: readonly KindEnumEntr
 		numeric,
 		resolves: (trueRef !== undefined && falseRef !== undefined) || numeric.length > 0
 	};
-}
-
-function forwardsBareString(kind: string, nodeMap: NodeMap, seen: ReadonlySet<string> = new Set()): boolean {
-	if (seen.has(kind)) return false;
-	const admitted = bareSlotKinds(kind, nodeMap);
-	if (admitted === undefined || admitted.length !== 1) return false;
-	const only = admitted[0]!;
-	const node = nodeMap.nodes.get(only);
-	if (node !== undefined && isLeafRegistryKind(only, node)) return true;
-	return forwardsBareString(only, nodeMap, new Set([...seen, kind]));
-}
-
-function isLeafRegistryKind(kind: string, node: AssembledNode): boolean {
-	if (!node.rawFactoryName) return false;
-	return storageNodeOf(node) instanceof AssembledEnum || isBuilderTextLeaf(node) || storageNodeOf(node) instanceof AssembledPattern;
 }
 
 function emitBareRoutingTables(
@@ -1834,44 +1770,21 @@ function emitResolverHelpers(
 		lines.push('');
 	}
 
-	const byText: [string, string][] = [];
+	const tables = bareTextTables(nodeMap);
 	const buildByKind: [string, string][] = [];
 	const byKeywordKindId: [string, string][] = [];
-	const stringCapable: string[] = [];
-	for (const [kind, node] of nodeMap.nodes) {
-		if (!isAuthoredCompound(node)) continue;
-		const own = wordConstructibleText(node, nodeMap);
-		if (own !== undefined && node.rawFactoryName !== undefined) {
-			byText.push([own, kind]);
-			const aliased = keywordAliasContent(node, nodeMap);
-			const content = aliased === undefined ? undefined : fixedTextEntryOf(aliased.ref, nodeMap, kindEntries)?.discriminant;
-			if (aliased !== undefined && content === undefined) {
-				throw new Error(`from: alias '${kind}' over keyword '${aliased.text}' has no kind catalog row to build it from`);
-			}
-			buildByKind.push([kind, `${node.rawFactoryName}(${content ?? ''})`]);
-			if (content !== undefined) byKeywordKindId.push([content, kind]);
-		} else if (node.fromFunctionName !== undefined && stringConstructibleTexts(kind, nodeMap).length > 0) {
-			stringCapable.push(kind);
+	for (const { kind } of tables.keywordBranches) {
+		const node = nodeMap.nodes.get(kind)!;
+		const aliased = keywordAliasContent(node, nodeMap);
+		const content = aliased === undefined ? undefined : fixedTextEntryOf(aliased.ref, nodeMap, kindEntries)?.discriminant;
+		if (aliased !== undefined && content === undefined) {
+			throw new Error(`from: alias '${kind}' over keyword '${aliased.text}' has no kind catalog row to build it from`);
 		}
-	}
-	for (const [kind, node] of nodeMap.nodes) {
-		if (node.bareAccepts === undefined) continue;
-		if (!stringCapable.includes(kind) && forwardsBareString(kind, nodeMap)) stringCapable.push(kind);
-	}
-	const branchByText = new Map<string, string>();
-	for (const [text, k] of byText) {
-		const prior = branchByText.get(text);
-		if (prior !== undefined)
-			throw emitShapeFailure({
-				code: 'keyword-text-ambiguous',
-				ownerKind: k,
-				message: `keyword text ${JSON.stringify(text)} builds both '${prior}' and '${k}'; a bare keyword must name one branch`,
-				details: { text, kinds: [prior, k] }
-			});
-		branchByText.set(text, k);
+		buildByKind.push([kind, `${node.rawFactoryName}(${content ?? ''})`]);
+		if (content !== undefined) byKeywordKindId.push([content, kind]);
 	}
 	lines.push('const _KEYWORD_BRANCH_BY_TEXT: Record<string, string | undefined> = {');
-	for (const [text, k] of byText) lines.push(`  ${asciiJson(text)}: ${asciiJson(k)},`);
+	for (const { kind: k, text } of tables.keywordBranches) lines.push(`  ${asciiJson(text)}: ${asciiJson(k)},`);
 	lines.push('};');
 	lines.push('const _KEYWORD_BRANCH_BUILD: Record<string, (() => AnyUntypedNode | number) | undefined> = {');
 	for (const [k, call] of buildByKind) lines.push(`  ${asciiJson(k)}: () => F.${call},`);
@@ -1879,7 +1792,7 @@ function emitResolverHelpers(
 	lines.push('const _KEYWORD_BRANCH_BY_KIND_ID: Record<number, string | undefined> = {');
 	for (const [id, k] of byKeywordKindId) lines.push(`  [${id}]: ${asciiJson(k)},`);
 	lines.push('};');
-	lines.push(`const _STRING_CAPABLE_BRANCHES: ReadonlySet<string> = new Set(${asciiJson(stringCapable)});`);
+	lines.push(`const _STRING_CAPABLE_BRANCHES: ReadonlySet<string> = new Set(${asciiJson(tables.stringCapable)});`);
 	emitBareRoutingTables(lines, nodeMap, kindEntries);
 	lines.push('');
 
