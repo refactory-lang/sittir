@@ -45,6 +45,9 @@ dyn.$with.bounds([a, ...middle, b]);
 
 const pair: Bounds.LooseConfig = { words: [a, b] };
 const taggedPair: Dyn.LooseConfig = { bounds: { $type: TSKindId.Bounds, words: [a, b] } };
+const spreadPair: Bounds.LooseConfig = { words: [a, ...middle, b] };
+const taggedSpread: Dyn.LooseConfig = { bounds: { $type: TSKindId.Bounds, words: [a, ...middle, b] } };
+const leadingSpread: Dyn.LooseConfig = { bounds: { $type: TSKindId.Bounds, words: [...middle, a, b] } };
 
 // @ts-expect-error a config's list of one item is refused as well
 const lone: Bounds.LooseConfig = { words: [a] };

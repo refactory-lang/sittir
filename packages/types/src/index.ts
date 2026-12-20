@@ -1074,8 +1074,13 @@ type WidenArrayMembers<
 		? readonly WidenValue<E, Scalars, Strings, Depth, NsMap, Visited>[] | Exclude<WidenValue<E, Scalars, Strings, Depth, NsMap, Visited>, readonly unknown[]>
 		:
 				| { readonly [I in keyof T]: WidenValue<T[I], Scalars, Strings, Depth, NsMap, Visited> }
-				| (T extends readonly [unknown, unknown, ...unknown[]] ? never : Exclude<WidenValue<LastElement<T>, Scalars, Strings, Depth, NsMap, Visited>, readonly unknown[]>)
+				| (T extends readonly [unknown, unknown, ...unknown[]]
+						? SpreadPairs<WidenValue<T[number], Scalars, Strings, Depth, NsMap, Visited>>
+						: Exclude<WidenValue<LastElement<T>, Scalars, Strings, Depth, NsMap, Visited>, readonly unknown[]>)
 	: never;
+
+/** @internal — the arrays of one element type that always hold two: a spread between the first and last item, and a spread before the last two. */
+type SpreadPairs<E> = readonly [E, ...E[], E] | readonly [...E[], E, E];
 
 /** @internal — the element a one-element list holds: a list's last element type, its element type where it has no last of its own. */
 type LastElement<T> = T extends readonly [...unknown[], infer L] ? L : T extends readonly (infer E)[] ? E : never;

@@ -25,6 +25,7 @@ rx.build.pattern.alternation(existing);
 rx.build.pattern.alternation(term, ...middle, term);
 rx.build.pattern.alternation([term, ...middle, term]);
 rx.build.pattern({ content: { $type: rx.kinds.Alternation, terms: [term, term] } });
+rx.build.pattern({ content: { $type: rx.kinds.Alternation, terms: [term, ...middle, term] } });
 // @ts-expect-error a nested alternation config's lone term is no list of two
 rx.build.pattern({ content: { $type: rx.kinds.Alternation, terms: term } });
 // @ts-expect-error a nested alternation config's list of one term is refused
