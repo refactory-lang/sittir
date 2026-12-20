@@ -69,6 +69,29 @@ with an error, so the validators leave the entry out. The local entry "floating
 point literals, each hex one with its binary exponent" is that entry with
 `0x5.4p0;` in its place.
 
+### `_unqualified_object_creation_expression` — type arguments before annotations (`packages/java/grammar.sittir.ts`, `rules:`)
+
+Reauthored with `accepts-invalid-syntax`. In JLS 15.9 an
+UnqualifiedClassInstanceCreationExpression is `new` [TypeArguments]
+ClassOrInterfaceTypeToInstantiate `(` [ArgumentList] `)` [ClassBody], and a
+ClassOrInterfaceTypeToInstantiate begins with the annotations on the type, so
+the constructor's type arguments come before them. Upstream admits annotations
+on both sides of the type arguments, so it reads `new @C <B> D()`,
+`new @C <B> @E D()` and `a.new @C <B> Inner()`, which javac rejects
+("<identifier> expected"). It also
+gathers both runs into the one `annotations` list, so the template, which
+writes the list before the type arguments, turned `new <B> @C D()` into
+`new @C <B> D()` wherever a creation was written through it: a build, or a read
+written through its templates.
+
+The rule keeps upstream's members without the choice between them: `new`, the
+optional `type_arguments`, the `annotations`, the type, the arguments and the
+optional class body. A build and a read written through its templates both give
+`new <B> @C @E D()`, the annotations in list order, which javac accepts, as it
+does the form with a class body and the qualified `a.new <B> @C Inner()`, whose
+arm takes the same rule. With one form, neither the unqualified creation nor
+the qualified arm raises `unclassifiable-shape`.
+
 ### `expectDiagnostics` (`packages/java/grammar.sittir.ts`)
 
 The `portable-kind-unclaimed` floor: the kinds a route seats that no claim or container reads, so a portable read of one carries the raw node. The floor only shrinks: once a claim reads a kind, its entry matches nothing, and generation stops until the entry goes. They are seated by forms the vocabulary has no claim for yet: `package_declaration`, the module directives (`exports`, `opens`, `provides`, `requires`, `uses`), `annotation_type_declaration`, `annotated_type`, `variable_declarator`, `formal_parameters_list`, `constructor_body`, `enum_body`, `synchronized_statement`, `try_statement_catches`, `catch_formal_parameter`, the annotation element forms (`element_value_pair`, `element_value_array_initializer`), `wildcard`, and the arms of array and object creation, assert, cast, record pattern components, resources and switch labels. Each leaves when a claim reads it.

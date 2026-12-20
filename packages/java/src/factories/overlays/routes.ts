@@ -88,14 +88,12 @@ export interface Routes<Builders extends AnyBuilders> {
 	readonly classLiteral: Builders['buildClassLiteral'] & {
 		readonly voidType: Overlay.Routes<Builders>['classLiteral$voidType'];
 	};
-	readonly unqualifiedObjectCreationExpression: Builders['unqualifiedObjectCreationExpression$seated'];
-	readonly objectCreationExpressionArm: Builders['objectCreationExpressionArm$seated'];
 	readonly objectCreationExpression$unqualifiedObjectCreationExpression: Seat<
-		ArgsOf<Overlay.Routes<Builders>['unqualifiedObjectCreationExpression']>,
+		ArgsOf<Builders['buildUnqualifiedObjectCreationExpression']>,
 		ReturnType<typeof F.buildObjectCreationExpression>
 	>;
 	readonly objectCreationExpression$arm: Seat<
-		ArgsOf<Overlay.Routes<Builders>['objectCreationExpressionArm']>,
+		ArgsOf<Builders['buildObjectCreationExpressionArm']>,
 		ReturnType<typeof F.buildObjectCreationExpression>
 	>;
 	readonly objectCreationExpression: Builders['buildObjectCreationExpression'] & {
@@ -1207,16 +1205,6 @@ export const classLiteral$voidType =
 	<PF extends (value: never) => unknown>(parent: PF, value: ArgsOf<PF>[0]) =>
 	(options?: OptionsArg<PF>): ReturnType<PF> =>
 		_s<ReturnType<PF>>(parent)(value as never, options as never);
-
-export const unqualifiedObjectCreationExpression$branch =
-	<PF extends (...args: never[]) => unknown, R = ReturnType<PF>>(parent: PF) =>
-	(...args: readonly unknown[]): R =>
-		_s<R>(parent)(...args);
-
-export const objectCreationExpressionArm$branch =
-	<PF extends (...args: never[]) => unknown, R = ReturnType<PF>>(parent: PF) =>
-	(...args: readonly unknown[]): R =>
-		_s<R>(parent)(...args);
 
 export const objectCreationExpression$unqualifiedObjectCreationExpression =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
