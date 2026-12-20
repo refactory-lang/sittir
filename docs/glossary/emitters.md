@@ -105,6 +105,71 @@ What `src/consts.ts` depends on: each lexed kind's interior (`TOKEN_INTERIORS`, 
 ### `packages/codegen/src/emitters/pinned/consts.ts::emitConsts`
 
 Writes the generated `consts.ts` from the consts input through the pinned builders: the `TOKEN_INTERIORS` table (`as const satisfies` an index signature of `TokenInterior`, with the `TokenInterior` type import only when a token has an interior), the `INNER_SITES` set of kinds whose template renders an inner side, and one `export enum` per bitflag field (`None = 0` first when the set may be empty, then each member as `1 << shift`). A regular expression and every string go through `stringOf`, so a character past ASCII stays a `\u` escape in the written text.
+
+### `packages/codegen/src/emitters/is.ts::isEmitInput`
+
+The facts of a grammar's `is.ts`, as plain data. It decides each guard's key (a nameless supertype is keyed by its id), the kind references a guard narrows to, the supertype member sets and ids, each form guard's seats (the host kind, the seat name, the stored slot key a chain wrapper reads and whether a hoisted value is tested too), and the named guard constants in the order they are first needed: the kind constants first, then the form constants, then the supertype constants. Everything the emitter spells the same for every grammar (the runtime helpers, the `kind` guard, the comments) stays in the emitter.
+
+### `packages/codegen/src/emitters/inputs/guards.ts::KindRefInput`
+
+A kind reference: `{ member }` is `TSKindId.<member>`, `{ id }` is a nameless entry's bare id, which has no enum member to name.
+
+### `packages/codegen/src/emitters/inputs/guards.ts::DiscriminantInput`
+
+What a guard narrows a value's `$type` to: `number` (the kind has no id), a union of kind references, or the member set of a supertype or enum kind (`KindMembers[<key>]`).
+
+### `packages/codegen/src/emitters/inputs/guards.ts::PredicateInput`
+
+The type predicate of one guard: `kind` narrows to `Extract<T, { $type }> & { $type: <discriminant> }`, `narrow` to `NarrowTo<T, <discriminant>>`, and `seated` to `T & { $type: <the host and, for a chain wrapper, its seated child> }`.
+
+### `packages/codegen/src/emitters/inputs/guards.ts::GuardMemberTypeInput`
+
+A member of an object-form guard in the `IsGuards` interface: a method taking a predicate, an object holding a call signature and its own members, or a nested reference to another supertype's guard (`IsGuards['<key>']`). A member named `constructor` is written quoted.
+
+### `packages/codegen/src/emitters/inputs/guards.ts::GuardEntryInput`
+
+An entry of the `IsGuards` interface: a method for a guard with no variants, or a readonly object holding the guard's call signature and its variant members.
+
+### `packages/codegen/src/emitters/inputs/guards.ts::GuardValueInput`
+
+The value of one guard in the runtime table: a named constant, a kind test (`_g`, or `_mg` for a kind that is only a membership), a supertype test by id (`_mg`) or by set (`_sg`), the empty set test, a tree (`_vg` over a base guard with its variant members), or a seat (`_at` over a host constant, the seat name and the child guard).
+
+### `packages/codegen/src/emitters/inputs/guards.ts::GuardValueMemberInput`
+
+A variant member of a guard tree: its name and the guard that tests it.
+
+### `packages/codegen/src/emitters/inputs/guards.ts::GuardConstInput`
+
+A guard constant declared inside `guardsWith`: its name and the guard it holds.
+
+### `packages/codegen/src/emitters/inputs/guards.ts::MemberRowInput`
+
+A row of `KindMembers` and of the `_members` map: the key kind, the kind references it holds for, and the set the map holds, either a named id set or an inline one.
+
+### `packages/codegen/src/emitters/inputs/guards.ts::IdSetInput`
+
+A named set of kind ids, declared at module level for a supertype.
+
+### `packages/codegen/src/emitters/inputs/guards.ts::GuardTableEntryInput`
+
+A property of the frozen guard table `guardsWith` returns: the guard key and its value.
+
+### `packages/codegen/src/emitters/inputs/guards.ts::IsEmitInput`
+
+The emit input of `src/is.ts`: which optional imports and helpers the module needs (`NarrowTo`, the seat helper `_at`, the variant helper `_vg`), the `KindMembers` rows, the `IsGuards` entries before and after the fixed `kind` guard, the module-level id sets, the guard constants in declaration order, and the guard table before and after the `kind` entry.
+
+### `packages/codegen/src/emitters/kind-discriminant.ts::kindRefOf`
+
+The kind reference of a catalog entry: its enum member, or its bare id when it is nameless. `kindIdRef` is its spelling as an expression.
+
+### `packages/codegen/src/emitters/kind-discriminant.ts::kindDiscriminantEntry`
+
+The catalog entry of a kind, found by catalog key or symbol name. Throws `kind-without-parser-symbol` when the kind has no parser symbol, the one failure `kindDiscriminantExpr` raises.
+
+### `packages/codegen/src/emitters/pinned/guards.ts::emitIs`
+
+Writes the generated `is.ts` from the guards input through the pinned builders: the `KindMembers` and `IsGuards` interfaces (each guard a generic method with a type predicate; an object-form guard a call signature plus its variant members), the id sets, the `_members` map and the `_kinds`, `isMember` and `membersOf` helpers, `_vg` and `_at` only when the input needs them, `guardsWith` with its kind, form and supertype constants, and `export const is`.
+
 ### `packages/codegen/src/emitters/consts.ts::BitflagBinding`
 
 A bitflag field of a kind, with the const name it takes (the bare name, or the kind-prefixed one when two fields share it) and its keyword values, in order.
@@ -6335,7 +6400,7 @@ and two kinds that differ only by a leading underscore stay two kinds.
 // computes once, during assemble — see glossary.
 ```
 
-### `emitIs` — numeric `$type` guard bodies (`packages/codegen/src/emitters/is.ts`)
+### `isEmitInput` — numeric `$type` guard bodies (`packages/codegen/src/emitters/is.ts`)
 
 All producers emit a numeric `$type`, so the emitted guards compare numeric
 `TSKindId` values only. The one exception is the legacy path taken when

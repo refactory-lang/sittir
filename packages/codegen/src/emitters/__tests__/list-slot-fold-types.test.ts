@@ -7,7 +7,8 @@ import { expect, it } from 'vitest';
 import { assemblePredicted, rawIdTablesOf, withFixtureLexicalRanks } from '../../__tests__/helpers/linked.ts';
 import { evaluateTempGrammar } from '../../__tests__/helpers/temp-grammar.ts';
 import { emitTypesModules } from '../types.ts';
-import { emitIs } from '../is.ts';
+import { isEmitInput } from '../is.ts';
+import { emitThroughPin } from '../pinned/__tests__/support.ts';
 
 const UPSTREAM = {
 	extras: '/\\s/',
@@ -71,7 +72,7 @@ it('a list slot holding folded kinds takes the narrowed value, its items or one 
 		writeFileSync(join(dir, 'kinds.ts'), modules.kinds);
 		writeFileSync(join(dir, 'types.ts'), modules.types);
 		writeFileSync(join(dir, 'types-internal.ts'), modules.internal);
-		writeFileSync(join(dir, 'is.ts'), emitIs({ grammar: 'demo', nodeMap, generatedIdTables }));
+		writeFileSync(join(dir, 'is.ts'), emitThroughPin('src/is.ts', isEmitInput({ grammar: 'demo', nodeMap, generatedIdTables })).text!);
 		writeFileSync(join(dir, 'check.ts'), CHECK);
 		writeFileSync(
 			join(dir, 'tsconfig.json'),

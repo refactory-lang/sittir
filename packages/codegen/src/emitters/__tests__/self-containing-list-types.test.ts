@@ -11,7 +11,8 @@ import { ERROR_KIND_ROW, type GeneratedKindEntry } from '../../dsl/symbol-table.
 import type { RenderRule, SimplifiedRule } from '@sittir/model/rule';
 import { CHOICE, PATTERN, STRING, SYMBOL } from '@sittir/model/rule-types';
 import { emitTypesModules } from '../types.ts';
-import { emitIs } from '../is.ts';
+import { isEmitInput } from '../is.ts';
+import { emitThroughPin } from '../pinned/__tests__/support.ts';
 import { resolveIrKeys } from '../../compiler/assemble.ts';
 
 function selfContainingList(kindEntries: readonly GeneratedKindEntry[]) {
@@ -56,7 +57,7 @@ it(
 			writeFileSync(join(dir, 'kinds.ts'), modules.kinds);
 			writeFileSync(join(dir, 'types.ts'), modules.types);
 			writeFileSync(join(dir, 'types-internal.ts'), modules.internal);
-			writeFileSync(join(dir, 'is.ts'), emitIs({ grammar: 'synth', nodeMap, generatedIdTables }));
+			writeFileSync(join(dir, 'is.ts'), emitThroughPin('src/is.ts', isEmitInput({ grammar: 'synth', nodeMap, generatedIdTables })).text!);
 			writeFileSync(
 				join(dir, 'check.ts'),
 				`import type { Tuple, Identifier, NamespaceMap, TSKindId } from './types.ts';

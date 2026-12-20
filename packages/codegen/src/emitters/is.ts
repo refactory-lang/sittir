@@ -1,11 +1,11 @@
-import { GENERATED_HEADER, asciiJson } from '../util/generated-source.ts';
 import { isBlankVariantName } from '@sittir/model/variant';
 import { findOwnKindEntry } from '@sittir/model/symbol-table';
 import type { NodeMap } from '../compiler/types.ts';
 import type { GeneratedIdTables } from '../dsl/symbol-table.ts';
 import { AbstractAssembledCompound, AssembledEnum, isFixedTextLeaf, isPatternLeaf, storageNodeOf, type AssembledNode, isAuthoredSupertype, isDeclaredSupertype } from '../compiler/model/node-map.ts';
 import { membershipKindsOf } from './membership.ts';
-import { kindDiscriminantExpr, kindIdRef } from './kind-discriminant.ts';
+import { kindDiscriminantEntry, kindRefOf } from './kind-discriminant.ts';
+import type { DiscriminantInput, GuardConstInput, GuardEntryInput, GuardMemberTypeInput, GuardTableEntryInput, GuardValueInput, IdSetInput, IsEmitInput, KindRefInput, MemberRowInput, PredicateInput } from './inputs/guards.ts';
 import { collectKindEntries, findKindEntry, type KindEnumEntry } from '../compiler/model/kind-discriminant.ts';
 import { wrapperChainFor, wrapperChainsOf } from '../compiler/model/wrapper-chain.ts';
 import { flattenedVariantParents, formRoutesOf, seatedFormKinds, type FlattenedVariantRoute, type FormRoute } from '../compiler/model/ir-surface.ts';
@@ -18,13 +18,13 @@ export interface EmitIsConfig {
 
 const RESERVED_GUARD_NAMES = new Set(['kind']);
 
-function kindPredicate(narrowType: string): string {
-	return `<T extends { readonly $type: number } | number>(v: T): v is Extract<T, { readonly $type: number }> & { readonly $type: ${narrowType} }`;
-}
+const NUMBER: DiscriminantInput = { form: 'number' };
 
-function supertypePredicate(discriminant: string): string {
-	return `<T extends { readonly $type: number } | number>(v: T): v is NarrowTo<T, ${discriminant}>`;
-}
+const kindsOf = (refs: readonly KindRefInput[]): DiscriminantInput => ({ form: 'kinds', refs });
+
+const kindPredicate = (discriminant: DiscriminantInput): PredicateInput => ({ form: 'kind', discriminant });
+
+const supertypePredicate = (discriminant: DiscriminantInput): PredicateInput => ({ form: 'narrow', discriminant });
 
 function leafShapeOf(node: AssembledNode): 'text' | 'unit' | 'enum' | undefined {
 	if (isPatternLeaf(node)) return 'text';
@@ -32,17 +32,15 @@ function leafShapeOf(node: AssembledNode): 'text' | 'unit' | 'enum' | undefined 
 	return isFixedTextLeaf(node) ? 'unit' : undefined;
 }
 
-function guardMethodKey(name: string): string {
-	return name === 'constructor' ? "'constructor'" : name;
-}
-
-export function emitIs(config: EmitIsConfig): string {
+export function isEmitInput(config: EmitIsConfig): IsEmitInput {
 	const { nodeMap, generatedIdTables } = config;
 
 	const kindEntries: readonly KindEnumEntry[] = collectKindEntries(nodeMap, generatedIdTables);
 
 	const kindIdOf = (kind: string): number | undefined =>
 		findOwnKindEntry(kindEntries, kind)?.id;
+	const refOfKind = (kind: string): KindRefInput => kindRefOf(kindDiscriminantEntry(kind, kindEntries));
+	const single = (kind: string): DiscriminantInput => kindsOf([refOfKind(kind)]);
 
 	const usedGuardKeys = new Set<string>();
 	const claimGuardKey = (node: AssembledNode): string => {
@@ -57,9 +55,8 @@ export function emitIs(config: EmitIsConfig): string {
 
 	const structuralKinds: Array<{
 		kind: string;
-		typeName: string;
 		guardKey: string;
-		ref?: string;
+		ref?: KindRefInput;
 	}> = [];
 
 	const seated = seatedFormKinds(nodeMap);
@@ -74,7 +71,7 @@ export function emitIs(config: EmitIsConfig): string {
 		if (!guardedAtOwnKey(kind, node) || leafShapeOf(node) !== undefined) continue;
 		const guardKey = claimGuardKey(node);
 		const own = findOwnKindEntry(kindEntries, kind);
-		structuralKinds.push({ kind, typeName: node.typeName, guardKey, ref: own === undefined ? undefined : kindIdRef(own) });
+		structuralKinds.push({ kind, guardKey, ref: own === undefined ? undefined : kindRefOf(own) });
 	}
 
 	const variantParents = flattenedVariantParents(nodeMap);
@@ -85,43 +82,41 @@ export function emitIs(config: EmitIsConfig): string {
 	const supertypes: Array<{
 		kind: string;
 		id: number | undefined;
-		ref: string | undefined;
-		typeName: string;
+		ref: KindRefInput | undefined;
 		guardKey: string;
-		memberKinds: string[];
 		memberIds: number[];
-		memberKindIds: string[];
+		memberKindIds: KindRefInput[];
 		variants: readonly FlattenedVariantRoute[];
 		guarded: boolean;
 	}> = [];
 	for (const [kind, node] of nodeMap.nodes) {
 		if (!isDeclaredSupertype(node)) continue;
 		const st = node;
-		const typeName = node.typeName;
 		const memberKinds: string[] = [];
 		const memberIds: number[] = [];
-		const memberKindIds: string[] = [];
+		const memberKindIds: KindRefInput[] = [];
 		for (const sub of membershipKindsOf([kind], nodeMap)) {
 			memberKinds.push(sub);
 			const entry = findKindEntry(kindEntries, sub);
 			if (entry === undefined || memberIds.includes(entry.id)) continue;
 			memberIds.push(entry.id);
-			memberKindIds.push(kindIdRef(entry));
+			memberKindIds.push(kindRefOf(entry));
 		}
 		if (memberKinds.length === 0) continue;
 		const guarded = isAuthoredSupertype(st);
 		const own = findOwnKindEntry(kindEntries, kind);
 		const guardKey = guarded ? claimGuardKey(st) : own?.nameless === true ? String(own.id) : node.typeKey!;
 		const variants = (variantParents.find((parent) => parent.node === st)?.variants ?? []).filter((route) => !isBlankVariantName(route.name));
-		supertypes.push({ kind, id: own?.id, ref: own === undefined ? undefined : kindIdRef(own), typeName, guardKey, memberKinds, memberIds, memberKindIds, variants, guarded });
+		supertypes.push({ kind, id: own?.id, ref: own === undefined ? undefined : kindRefOf(own), guardKey, memberIds, memberKindIds, variants, guarded });
 	}
 
 	const leafGuards: Array<{
 		kind: string;
 		guardKey: string;
 		shape: 'text' | 'unit' | 'enum';
-		discriminant: string;
+		discriminant: DiscriminantInput;
 		memberIds: number[];
+		memberRefs: KindRefInput[];
 	}> = [];
 	for (const [kind, node] of nodeMap.nodes) {
 		const shape = leafShapeOf(node);
@@ -133,8 +128,9 @@ export function emitIs(config: EmitIsConfig): string {
 			kind,
 			guardKey,
 			shape,
-			discriminant: storageNodeOf(node) instanceof AssembledEnum ? (memberEntries.length > 0 ? memberEntries.map((m) => kindIdRef(m)).join(' | ') : 'number') : entry ? kindIdRef(entry) : 'number',
-			memberIds: [...new Set(memberEntries.map((m) => m.id))]
+			discriminant: storageNodeOf(node) instanceof AssembledEnum ? (memberEntries.length > 0 ? kindsOf(memberEntries.map(kindRefOf)) : NUMBER) : entry ? kindsOf([kindRefOf(entry)]) : NUMBER,
+			memberIds: [...new Set(memberEntries.map((m) => m.id))],
+			memberRefs: memberEntries.map(kindRefOf)
 		});
 	}
 	const guardKeyOfSupertype = (key: string): string => {
@@ -146,21 +142,19 @@ export function emitIs(config: EmitIsConfig): string {
 		const shape = leafShapeOf(nodeMap.nodes.get(kind)!);
 		return shape === 'unit' || shape === 'enum';
 	};
-	const ownPredicate = (kind: string): string => {
-		const id = kindDiscriminantExpr(kind, nodeMap, kindEntries);
-		return testsIdOnly(kind) ? supertypePredicate(id) : kindPredicate(id);
-	};
-	const baseGuard = (kind: string): string => `${testsIdOnly(kind) ? '_mg' : '_g'}(${kindDiscriminantExpr(kind, nodeMap, kindEntries)})`;
+	const ownPredicate = (kind: string): PredicateInput => (testsIdOnly(kind) ? supertypePredicate(single(kind)) : kindPredicate(single(kind)));
+	const baseGuard = (kind: string): GuardValueInput => ({ form: 'kind', test: testsIdOnly(kind) ? 'mg' : 'g', ref: refOfKind(kind) });
+	const named = (name: string): GuardValueInput => ({ form: 'name', name });
 	const formGuardConst = (kind: string): string => `_form_${nodeMap.nodes.get(kind)!.typeName}_guard`;
-	const kindConsts: string[] = [];
-	const formConsts: string[] = [];
+	const kindConsts: GuardConstInput[] = [];
+	const formConsts: GuardConstInput[] = [];
 	const kindTestNames = new Map<string, string>();
 	const kindTest = (kind: string): string => {
 		let name = kindTestNames.get(kind);
 		if (name === undefined) {
 			name = `_kind_${nodeMap.nodes.get(kind)!.typeName}_guard`;
 			kindTestNames.set(kind, name);
-			kindConsts.push(`    const ${name} = ${baseGuard(kind)};`);
+			kindConsts.push({ name, value: baseGuard(kind) });
 		}
 		return name;
 	};
@@ -168,199 +162,139 @@ export function emitIs(config: EmitIsConfig): string {
 	const selfTest = (kind: string): string => (seated.has(kind) ? kindTest(kind) : kindGuard(kind));
 	let seatsRead = false;
 	const chainWrappers = new Set(wrapperChainsOf(nodeMap).flatMap((chain) => chain.storage));
-	const guardTree = (kind: string, routes: readonly FormRoute[]): string => `_vg(${baseGuard(kind)}, { ${routes.map((route) => formMember(kind, route)).join(', ')} })`;
+	const guardTree = (kind: string, routes: readonly FormRoute[]): GuardValueInput => ({
+		form: 'tree',
+		base: baseGuard(kind),
+		members: routes.map((route) => ({ name: route.name, value: formMember(kind, route) }))
+	});
 	const storedSeatKey = (kind: string, seat: string): string | undefined => {
 		const node = nodeMap.nodes.get(kind);
 		const nodeStorage = node === undefined ? undefined : storageNodeOf(node);
 		const slot = nodeStorage instanceof AbstractAssembledCompound ? nodeStorage.slots.find((candidate) => candidate.propertyName === seat) : undefined;
 		return slot !== undefined && wrapperChainFor(nodeMap, kind, slot.name) !== undefined ? slot.storageKey : undefined;
 	};
-	const formMember = (kind: string, route: FormRoute): string => {
-		if (route.seat === undefined) return `${route.name}: ${kindGuard(route.child.kind)}`;
-		const child = route.forms === undefined ? kindTest(route.child.kind) : guardTree(route.child.kind, route.forms);
+	const formMember = (kind: string, route: FormRoute): GuardValueInput => {
+		if (route.seat === undefined) return named(kindGuard(route.child.kind));
+		const child = route.forms === undefined ? named(kindTest(route.child.kind)) : guardTree(route.child.kind, route.forms);
 		seatsRead = true;
 		const stored = storedSeatKey(kind, route.seat);
-		const tail = stored === undefined ? (chainWrappers.has(kind) ? ', true' : '') : `, ${chainWrappers.has(kind)}, ${asciiJson(stored)}`;
-		return `${route.name}: _at(${kindTest(kind)}, ${asciiJson(route.seat)}, ${child}${tail})`;
+		return { form: 'seat', host: kindTest(kind), seat: route.seat, child, hoisted: chainWrappers.has(kind), ...(stored === undefined ? {} : { stored }) };
 	};
 	const formGuardNames = new Set<string>();
 	const formGuard = (kind: string): string => {
 		const name = formGuardConst(kind);
 		if (formGuardNames.has(kind)) return name;
 		formGuardNames.add(kind);
-		formConsts.push(`    const ${name} = ${guardTree(kind, formsOf(kind)!)};`);
+		formConsts.push({ name, value: guardTree(kind, formsOf(kind)!) });
 		return name;
 	};
-	const seatedPredicate = (host: string, seat: FormRoute): string => {
-		const kinds = [host, ...(chainWrappers.has(host) ? [seat.child.kind] : [])].map((kind) => kindDiscriminantExpr(kind, nodeMap, kindEntries));
-		return `<T extends { readonly $type: number }>(v: T): v is T & { readonly $type: ${kinds.join(' | ')} }`;
+	const seatedPredicate = (host: string, seat: FormRoute): PredicateInput => ({
+		form: 'seated',
+		refs: [host, ...(chainWrappers.has(host) ? [seat.child.kind] : [])].map(refOfKind)
+	});
+	const seatedMemberType = (host: string, route: FormRoute, seat: FormRoute = route): GuardMemberTypeInput => {
+		if (route.forms === undefined) return { form: 'method', name: route.name, predicate: seatedPredicate(host, seat) };
+		return { form: 'object', name: route.name, predicate: seatedPredicate(host, seat), members: route.forms.map((inner) => seatedMemberType(host, inner, seat)) };
 	};
-	const seatedMemberType = (host: string, route: FormRoute, seat: FormRoute = route): string => {
-		if (route.forms === undefined) return `${guardMethodKey(route.name)}${seatedPredicate(host, seat)}`;
-		return `readonly ${route.name}: { ${seatedPredicate(host, seat)}; ${route.forms.map((inner) => seatedMemberType(host, inner, seat)).join('; ')} }`;
-	};
-	const formMemberType = (host: string, route: FormRoute): string => {
+	const formGuardMembers = (kind: string): readonly GuardMemberTypeInput[] => formsOf(kind)!.map((route) => formMemberType(kind, route));
+	const formMemberType = (host: string, route: FormRoute): GuardMemberTypeInput => {
 		if (route.seat !== undefined) return seatedMemberType(host, route);
-		return formsOf(route.child.kind) !== undefined ? `readonly ${route.name}: ${formGuardType(route.child.kind)}` : `${guardMethodKey(route.name)}${ownPredicate(route.child.kind)}`;
+		return formsOf(route.child.kind) !== undefined
+			? { form: 'object', name: route.name, predicate: ownPredicate(route.child.kind), members: formGuardMembers(route.child.kind) }
+			: { form: 'method', name: route.name, predicate: ownPredicate(route.child.kind) };
 	};
-	const formGuardType = (kind: string): string => `{ ${ownPredicate(kind)}; ${formsOf(kind)!.map((route) => formMemberType(kind, route)).join('; ')} }`;
 
-	const variantGuard = (route: FlattenedVariantRoute): { readonly type: string; readonly value: string } => {
+	const variantGuard = (route: FlattenedVariantRoute): { readonly type: GuardMemberTypeInput; readonly value: GuardValueInput } => {
 		if (route.nestedParentKey !== undefined) {
 			const nested = guardKeyOfSupertype(route.nestedParentKey);
-			return { type: `${route.name}: IsGuards['${nested}']`, value: `_supertype_${nested}_guard` };
+			return { type: { form: 'nested', name: route.name, guardKey: nested }, value: named(`_supertype_${nested}_guard`) };
 		}
-		const type = formsOf(route.child.kind) !== undefined ? `readonly ${route.name}: ${formGuardType(route.child.kind)}` : `${guardMethodKey(route.name)}${ownPredicate(route.child.kind)}`;
-		return { type, value: kindGuard(route.child.kind) };
+		const type: GuardMemberTypeInput =
+			formsOf(route.child.kind) !== undefined
+				? { form: 'object', name: route.name, predicate: ownPredicate(route.child.kind), members: formGuardMembers(route.child.kind) }
+				: { form: 'method', name: route.name, predicate: ownPredicate(route.child.kind) };
+		return { type, value: named(kindGuard(route.child.kind)) };
 	};
 
-	const supertypeKey = (s: (typeof supertypes)[number]): string | undefined =>
+	const supertypeKey = (s: (typeof supertypes)[number]): KindRefInput | undefined =>
 		s.memberIds.length === 0 ? undefined : s.ref;
-	const enumKey = (leaf: (typeof leafGuards)[number]): string | undefined =>
-		leaf.shape === 'enum' && leaf.memberIds.length > 0 ? kindDiscriminantExpr(leaf.kind, nodeMap, kindEntries) : undefined;
-	const memberRows = [
-		...supertypes.flatMap((s) => {
+	const enumKey = (leaf: (typeof leafGuards)[number]): KindRefInput | undefined =>
+		leaf.shape === 'enum' && leaf.memberIds.length > 0 ? refOfKind(leaf.kind) : undefined;
+	const memberRows: MemberRowInput[] = [
+		...supertypes.flatMap((s): MemberRowInput[] => {
 			const key = supertypeKey(s);
-			return key === undefined ? [] : [{ key, set: `_supertype_${s.guardKey}_ids`, members: s.memberKindIds.join(' | ') }];
+			return key === undefined ? [] : [{ key, members: s.memberKindIds, set: { form: 'name', name: `_supertype_${s.guardKey}_ids` } }];
 		}),
-		...leafGuards.flatMap((leaf) => {
+		...leafGuards.flatMap((leaf): MemberRowInput[] => {
 			const key = enumKey(leaf);
-			return key === undefined ? [] : [{ key, set: `new Set<number>([${leaf.memberIds.join(', ')}])`, members: leaf.discriminant }];
+			return key === undefined ? [] : [{ key, members: leaf.memberRefs, set: { form: 'ids', ids: leaf.memberIds } }];
 		})
 	];
-	const membersOfKey = (key: string | undefined, inline: string): string => (key === undefined ? inline : `KindMembers[${key}]`);
+	const membersOfKey = (key: KindRefInput | undefined, inline: DiscriminantInput): DiscriminantInput => (key === undefined ? inline : { form: 'members', key });
 
-	const lines: string[] = [];
-	lines.push(GENERATED_HEADER);
-	lines.push('// Per-grammar type guards: is.');
-	lines.push('// Composition: kind x shape = concrete type via NamespaceMap.');
-	lines.push('');
-	lines.push("import { TSKindId } from './kinds.js';");
-	lines.push("import { holdsKinds, type KindTest } from '@sittir/common/language';");
-	const importsEnd = lines.length;
-	lines.push("import type { NamespaceMap } from './types.js';");
-	if (supertypes.length > 0 || leafGuards.some((leaf) => leaf.shape !== 'text')) lines.push("import type { NarrowTo } from '@sittir/types';");
-	lines.push('');
+	const narrowImport = supertypes.length > 0 || leafGuards.some((leaf) => leaf.shape !== 'text');
 
-	lines.push('// KindMembers: each supertype and enum kind, mapped to the kind ids it holds for.');
-	lines.push('export interface KindMembers {');
-	for (const row of memberRows) lines.push(`    [${row.key}]: ${row.members};`);
-	lines.push('}');
-	lines.push('');
-
-	lines.push('// IsGuards: per-kind + supertype type-narrowing guards.');
-	lines.push('export interface IsGuards {');
+	const structural: GuardEntryInput[] = [];
 	for (const s of structuralKinds) {
-		const own = kindPredicate(s.ref ?? 'number');
+		const own = kindPredicate(s.ref === undefined ? NUMBER : kindsOf([s.ref]));
 		const routes = seated.has(s.kind) ? undefined : formsOf(s.kind);
 		if (routes === undefined) {
-			lines.push(`    ${s.guardKey}${own};`);
+			structural.push({ form: 'method', key: s.guardKey, predicate: own });
 			continue;
 		}
-		lines.push(`    readonly ${s.guardKey}: {`);
-		lines.push(`        ${own};`);
-		for (const route of routes) lines.push(`        ${formMemberType(s.kind, route)};`);
-		lines.push('    };');
+		structural.push({ form: 'object', key: s.guardKey, predicate: own, members: routes.map((route) => formMemberType(s.kind, route)) });
 	}
-	lines.push(
-		`    kind<K extends keyof NamespaceMap>(v: { readonly $type: number }, kind: K): v is { readonly $type: number };`
-	);
+	const others: GuardEntryInput[] = [];
 	for (const s of supertypes.filter((candidate) => candidate.guarded)) {
-		const predicate = supertypePredicate(membersOfKey(supertypeKey(s), s.memberKindIds.length > 0 ? s.memberKindIds.join(' | ') : 'number'));
+		const predicate = supertypePredicate(membersOfKey(supertypeKey(s), s.memberKindIds.length > 0 ? kindsOf(s.memberKindIds) : NUMBER));
 		if (s.variants.length === 0) {
-			lines.push(`    ${s.guardKey}${predicate};`);
+			others.push({ form: 'method', key: s.guardKey, predicate });
 			continue;
 		}
-		lines.push(`    readonly ${s.guardKey}: {`);
-		lines.push(`        ${predicate};`);
-		for (const variant of s.variants) lines.push(`        ${variantGuard(variant).type};`);
-		lines.push('    };');
+		others.push({ form: 'object', key: s.guardKey, predicate, members: s.variants.map((variant) => variantGuard(variant).type) });
 	}
 	for (const leaf of leafGuards) {
-		lines.push(`    ${leaf.guardKey}${leaf.shape === 'text' ? kindPredicate(leaf.discriminant) : supertypePredicate(membersOfKey(enumKey(leaf), leaf.discriminant))};`);
+		others.push({
+			form: 'method',
+			key: leaf.guardKey,
+			predicate: leaf.shape === 'text' ? kindPredicate(leaf.discriminant) : supertypePredicate(membersOfKey(enumKey(leaf), leaf.discriminant))
+		});
 	}
-	lines.push('}');
-	lines.push('');
 
+	const idSets: IdSetInput[] = [];
 	for (const s of supertypes) {
-		if (s.memberIds.length > 0 && (supertypeKey(s) !== undefined || s.guarded || s.variants.length > 0)) {
-			const ids = s.memberIds.join(', ');
-			lines.push(`const _supertype_${s.guardKey}_ids = new Set<number>([${ids}]);`);
-		}
+		if (s.memberIds.length > 0 && (supertypeKey(s) !== undefined || s.guarded || s.variants.length > 0)) idSets.push({ name: `_supertype_${s.guardKey}_ids`, ids: s.memberIds });
 	}
-	if (supertypes.length > 0) lines.push('');
 
-	lines.push('const _members = new Map<number, ReadonlySet<number>>([');
-	for (const row of memberRows) lines.push(`    [${row.key}, ${row.set}],`);
-	lines.push(']);');
-	lines.push('const _single = new Map<number, ReadonlySet<number>>();');
-	lines.push('function _kinds(kind: number): ReadonlySet<number> {');
-	lines.push('    const members = _members.get(kind);');
-	lines.push('    if (members !== undefined) return members;');
-	lines.push('    let single = _single.get(kind);');
-	lines.push('    if (single === undefined) _single.set(kind, (single = new Set([kind])));');
-	lines.push('    return single;');
-	lines.push('}');
-	lines.push('export function isMember(kind: number, type: number): boolean {');
-	lines.push('    return _kinds(kind).has(type);');
-	lines.push('}');
-	lines.push('export function membersOf(kind: number): readonly number[] {');
-	lines.push('    return [..._kinds(kind)];');
-	lines.push('}');
-	lines.push('');
-
-	const supertypeConsts: string[] = [];
+	const supertypeConsts: GuardConstInput[] = [];
 	for (const parent of variantParents) {
 		const s = supertypes.find((candidate) => candidate.kind === parent.node.kind);
 		if (s === undefined || s.variants.length === 0) continue;
-		const members = s.variants.map((variant) => `${variant.name}: ${variantGuard(variant).value}`).join(', ');
-		const base = s.id !== undefined ? `_mg(${s.id})` : `_sg(_supertype_${s.guardKey}_ids)`;
-		supertypeConsts.push(`    const _supertype_${s.guardKey}_guard = _vg(${base}, { ${members} });`);
+		const members = s.variants.map((variant) => ({ name: variant.name, value: variantGuard(variant).value }));
+		const base: GuardValueInput = s.id !== undefined ? { form: 'id', id: s.id } : { form: 'set', set: `_supertype_${s.guardKey}_ids` };
+		supertypeConsts.push({ name: `_supertype_${s.guardKey}_guard`, value: { form: 'tree', base, members } });
 	}
-	const table: string[] = [];
-	for (const s of structuralKinds) table.push(`        ${s.guardKey}: ${selfTest(s.kind)},`);
-	table.push("        kind: (v: { readonly $type: number }, k: number): boolean => typeof v !== 'number' && test(v, _kinds(k)),");
+	const structuralTable: GuardTableEntryInput[] = structuralKinds.map((s) => ({ key: s.guardKey, value: named(selfTest(s.kind)) }));
+	const otherTable: GuardTableEntryInput[] = [];
 	for (const s of supertypes.filter((candidate) => candidate.guarded)) {
-		if (s.variants.length > 0) table.push(`        ${s.guardKey}: _supertype_${s.guardKey}_guard,`);
-		else if (s.memberIds.length > 0) table.push(`        ${s.guardKey}: ${s.id !== undefined ? `_mg(${s.id})` : `_sg(_supertype_${s.guardKey}_ids)`},`);
-		else table.push(`        ${s.guardKey}: _sg(new Set<number>()),`);
+		if (s.variants.length > 0) otherTable.push({ key: s.guardKey, value: named(`_supertype_${s.guardKey}_guard`) });
+		else if (s.memberIds.length > 0) otherTable.push({ key: s.guardKey, value: s.id !== undefined ? { form: 'id', id: s.id } : { form: 'set', set: `_supertype_${s.guardKey}_ids` } });
+		else otherTable.push({ key: s.guardKey, value: { form: 'empty' } });
 	}
-	for (const leaf of leafGuards) table.push(`        ${leaf.guardKey}: ${selfTest(leaf.kind)},`);
-	if (formConsts.length > 0 || supertypeConsts.length > 0) {
-		lines.push('function _vg<G extends object>(guard: G, variants: object): G {');
-		lines.push('    return Object.freeze(Object.defineProperties(guard, Object.getOwnPropertyDescriptors(variants)));');
-		lines.push('}');
-		lines.push('');
-	}
-	if (seatsRead) {
-		lines.splice(importsEnd, 0, "import { storedSlotRead } from '@sittir/common/language';");
-		lines.push('function _at<G extends object>(host: (v: unknown) => boolean, seat: string, guard: G, hoisted = false, stored?: string): G {');
-		lines.push('    const inner = guard as unknown as (v: unknown) => boolean;');
-		lines.push('    const forms: Record<string, object> = {};');
-		lines.push('    for (const name of Object.keys(guard)) forms[name] = _at(host, seat, (guard as Record<string, object>)[name]!, hoisted, stored);');
-		lines.push('    return _vg((v: unknown): boolean => (host(v) && (inner((v as Record<string, () => unknown>)[seat]!()) || (stored !== undefined && inner(storedSlotRead(v as object, seat, stored, false))))) || (hoisted && inner(v)), forms) as unknown as G;');
-		lines.push('}');
-		lines.push('');
-	}
-	lines.push('// Runtime: every guard holds through the one kind test it is built with; an engine\'s `ofType` reads the same test.');
-	lines.push('export function guardsWith(test: KindTest): IsGuards {');
-	lines.push('    const _g = (id: number) => {');
-	lines.push('        const kinds = _kinds(id);');
-	lines.push("        return (v: unknown): boolean => typeof v !== 'number' && test(v, kinds);");
-	lines.push('    };');
-	lines.push('    const _mg = (kind: number) => {');
-	lines.push('        const kinds = _kinds(kind);');
-	lines.push('        return (v: unknown): boolean => test(v, kinds);');
-	lines.push('    };');
-	lines.push('    const _sg = (kinds: ReadonlySet<number>) => (v: unknown): boolean => test(v, kinds);');
-	lines.push(...kindConsts, ...formConsts, ...supertypeConsts);
-	lines.push('    return Object.freeze({');
-	lines.push(...table);
-	lines.push('    }) as unknown as IsGuards;');
-	lines.push('}');
-	lines.push('');
-	lines.push('export const is = guardsWith(holdsKinds);');
-	lines.push('');
+	for (const leaf of leafGuards) otherTable.push({ key: leaf.guardKey, value: named(selfTest(leaf.kind)) });
 
-	return lines.join('\n');
+	return {
+		narrowImport,
+		seats: seatsRead,
+		memberRows,
+		structural,
+		others,
+		idSets,
+		varied: formConsts.length > 0 || supertypeConsts.length > 0,
+		kindConsts,
+		formConsts,
+		supertypeConsts,
+		structuralTable,
+		otherTable
+	};
 }

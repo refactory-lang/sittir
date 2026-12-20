@@ -5,13 +5,19 @@ import { findEntryForLiteralText, findOwnKindEntry } from '@sittir/model/symbol-
 import { kindIdText } from '../compiler/model/node-map.ts';
 import { ERROR_KIND_ID, ERROR_KIND_NAME } from '@sittir/model/error-kind';
 import { findKindEntry, type KindEnumEntry } from '../compiler/model/kind-discriminant.ts';
+import type { KindRefInput } from './inputs/guards.ts';
 
 export function collectCatalogKinds(generatedIdTables: GeneratedIdTables): readonly string[] {
 	return [...toIdMap(generatedIdTables.kindIds).keys()];
 }
 
+export function kindRefOf(entry: KindEnumEntry): KindRefInput {
+	return entry.nameless === true ? { id: entry.id } : { member: entry.member };
+}
+
 export function kindIdRef(entry: KindEnumEntry): string {
-	return entry.nameless === true ? String(entry.id) : `TSKindId.${entry.member}`;
+	const ref = kindRefOf(entry);
+	return 'id' in ref ? String(ref.id) : `TSKindId.${ref.member}`;
 }
 
 export function kindEnumEntryOf(entry: GeneratedKindEntry, kindEntries: readonly KindEnumEntry[]): KindEnumEntry {
@@ -44,7 +50,7 @@ export function fixedTextKinds(nodeMap: NodeMap, kindEntries: readonly KindEnumE
 	});
 }
 
-export function kindDiscriminantExpr(kind: string, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): string {
+export function kindDiscriminantEntry(kind: string, kindEntries: readonly KindEnumEntry[]): KindEnumEntry {
 	const entry = findKindEntry(kindEntries, kind);
 	if (!entry) {
 		throw emitShapeFailure({
@@ -56,7 +62,11 @@ export function kindDiscriminantExpr(kind: string, nodeMap: NodeMap, kindEntries
 				`Either remove the codegen surface that references it, or add a synthetic parser-symbol entry to the catalog.`
 		});
 	}
-	return kindIdRef(entry);
+	return entry;
+}
+
+export function kindDiscriminantExpr(kind: string, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): string {
+	return kindIdRef(kindDiscriminantEntry(kind, kindEntries));
 }
 
 export function kindDiscriminantExprForId(id: number, kindEntries: readonly KindEnumEntry[]): string | undefined {

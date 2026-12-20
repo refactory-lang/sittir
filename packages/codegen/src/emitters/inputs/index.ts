@@ -1,5 +1,6 @@
 import type { PortableBuildTable } from '@sittir/types/portable-build';
 import type { ConstsEmitInput, OptionsEmitInput } from './consts-options.ts';
+import type { IsEmitInput } from './guards.ts';
 import type { ApiEmitInput, BackendEmitInput, RenderEngineEmitInput } from './engine-modules.ts';
 import type { PortableEmitCode, PortableEmitInput } from './portable-build.ts';
 import type { ProjectionEmitInput } from './portable-project.ts';
@@ -17,6 +18,7 @@ export interface EmitInputs {
 	'src/api.ts': ApiEmitInput;
 	'src/consts.ts': ConstsEmitInput;
 	'src/options.ts': OptionsEmitInput;
+	'src/is.ts': IsEmitInput;
 }
 
 export type EmitModule = keyof EmitInputs;
