@@ -7405,7 +7405,7 @@ export function coerceToYieldStatement(input?: T.YieldStatement.Loose): ReturnTy
 
 export function coerceToSwitchBody(): T.EmptySwitchBody;
 export function coerceToSwitchBody<const A extends T.SwitchBody.LooseArgs>(
-	...args: RefusingInput<A, T.SwitchBody.LooseArgs>
+	...args: RefusingInput<A, T.SwitchBody.LooseArgs | ShadowedTextsAt<T.SwitchBody, 'switchSections'>>
 ): ReturnType<typeof F.buildSwitchBody>;
 export function coerceToSwitchBody(...input: T.SwitchBody.LooseArgs): ReturnType<typeof F.buildSwitchBody> {
 	currentHandle()?.admit?.(TSKindId.SwitchBody, input);

@@ -7114,7 +7114,7 @@ export function coerceToConstBlock(input?: T.ConstBlock.Loose): ReturnType<typeo
 
 export function coerceToClosureParameters(): T.EmptyClosureParameters;
 export function coerceToClosureParameters<const A extends T.ClosureParameters.LooseArgs>(
-	...args: RefusingInput<A, T.ClosureParameters.LooseArgs>
+	...args: RefusingInput<A, T.ClosureParameters.LooseArgs | ShadowedTextsAt<T.ClosureParameters, 'parameters'>>
 ): ReturnType<typeof F.buildClosureParameters>;
 export function coerceToClosureParameters(
 	...input: T.ClosureParameters.LooseArgs
