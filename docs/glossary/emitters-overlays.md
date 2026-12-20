@@ -497,11 +497,11 @@ One readable entry of a kind, as the generated reader tests it: the path it name
 
 ### `packages/codegen/src/emitters/inputs/portable-project.ts::ProjectionEmitInput`
 
-What the generated reader is emitted from, all of it computed from a grammar's portable rows: the grammar, the module the emitted code imports its value helpers from, the query slots per kind, the fixed text per kind, and the readable entries per kind.
+What the generated reader is emitted from, all of it computed from a grammar's portable rows: the grammar, the module the emitted code imports its value helpers from, the query slots per kind, the fixed text per kind, and the readable entries per kind. `retain` names declarations the emitter keeps although nothing in the module reads them; the generated reader's own test asks for `pathOf`, which the module itself no longer reads.
 
 ### `packages/codegen/src/emitters/pinned/portable-project.ts::emitPortableProjection`
 
-Writes a grammar's reader module through the pinned builders: one `pathOf<Kind>` function per kind with readable entries, each test compiled from its query plan into plain expressions over the value helpers, kind sets of more than three kinds as shared `switch` functions, fixed text as a `switch` function, and an exported `pathOf` that switches on the node's `$type`. The module holds no table: everything the classifier reads at run time is decided here.
+Writes a grammar's reader module through the pinned builders: one `pathOf<Kind>` function per kind with readable entries, each test compiled from its query plan into plain expressions over the value helpers, kind sets of more than three kinds as shared `switch` functions, fixed text as a `switch` function, and a `pathOf` that switches on the node's `$type`, kept only when the input retains it. The module holds no table: everything the classifier reads at run time is decided here. Every builder call records the names its arguments read, so the module is built by reference: a block keeps a `const` only when a statement that is kept reads its name, the module keeps a declaration only when a kept statement reads it (or the input retains it), a parameter nothing in its body reads is written with a `_` prefix, and the value imports are the names the kept statements read. A name another statement reads keeps the declarations it reads in turn, so dropping one declaration can drop the declarations only it read.
 
 ### `packages/codegen/src/emitters/overlays/portable/covered.ts::FamilyCoverage`
 

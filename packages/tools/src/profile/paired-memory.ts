@@ -85,3 +85,59 @@ export function arenaSection(readings: readonly ArenaReading[]): string[] {
 		''
 	];
 }
+
+export const REBUILT_CEILINGS = { 'rebuilt-flat': 1_048_576, 'rebuilt-nested': 1_572_864 } as const;
+
+export interface RebuiltReading {
+	readonly kind: keyof typeof REBUILT_CEILINGS;
+	readonly grammar: string;
+	readonly version: string;
+	readonly bytes: number | null;
+	readonly ceiling: number;
+	readonly unread: boolean;
+	readonly overCeiling: boolean;
+}
+
+export interface RebuiltMeasurement {
+	readonly kind: WorkerKind;
+	readonly grammar: string;
+	readonly version: string;
+	readonly storage: 'arena' | 'object';
+	readonly rows: Readonly<Record<string, readonly number[]>>;
+}
+
+const hasCeiling = (kind: WorkerKind): kind is keyof typeof REBUILT_CEILINGS => Object.hasOwn(REBUILT_CEILINGS, kind);
+
+export function rebuiltReadings(measurements: readonly RebuiltMeasurement[]): RebuiltReading[] {
+	const readings = new Map<string, RebuiltReading>();
+	for (const { kind, grammar, version, storage, rows } of measurements) {
+		if (!hasCeiling(kind) || storage !== 'arena') continue;
+		const values = rows[`${kind}.arenaChunkBytes`] ?? [];
+		const key = `${kind} ${grammar} ${version}`;
+		const ceiling = REBUILT_CEILINGS[kind];
+		const before = readings.get(key);
+		if (before?.unread) continue;
+		if (values.length === 0 || !values.every(Number.isFinite)) {
+			readings.set(key, { kind, grammar, version, bytes: null, ceiling, unread: true, overCeiling: false });
+			continue;
+		}
+		const bytes = Math.max(before?.bytes ?? -1, ...values);
+		readings.set(key, { kind, grammar, version, bytes, ceiling, unread: false, overCeiling: bytes > ceiling });
+	}
+	return [...readings.values()];
+}
+
+export function rebuiltSection(readings: readonly RebuiltReading[]): string[] {
+	if (!readings.length) return [];
+	const verdict = (reading: RebuiltReading): string => (reading.unread ? 'no figure read' : reading.overCeiling ? 'over its ceiling' : 'within');
+	return [
+		'## Arena chunk bytes of the rebuilt rows',
+		'',
+		'A rebuilt row has no corpus, so its ceiling is an absolute amount. A row over its ceiling fails the run, and so does an arena worker that read no finite figure. Each figure is the largest a version\'s workers read.',
+		'',
+		'| grammar | kind | version | MiB | ceiling MiB | verdict |',
+		'|---|---|---|---|---|---|',
+		...readings.map((r) => `| ${r.grammar} | ${r.kind} | ${r.version} | ${r.bytes === null ? '–' : (r.bytes / 2 ** 20).toFixed(3)} | ${(r.ceiling / 2 ** 20).toFixed(3)} | ${verdict(r)} |`),
+		''
+	];
+}

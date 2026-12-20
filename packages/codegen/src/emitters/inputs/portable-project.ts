@@ -35,6 +35,7 @@ export interface ProjectionContainer {
 }
 
 export interface ProjectionEmitInput {
+	readonly retain?: readonly string[];
 	readonly arms: readonly ProjectionArm[];
 	readonly containers: readonly ProjectionContainer[];
 	readonly grammar: string;
