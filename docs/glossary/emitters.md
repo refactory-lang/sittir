@@ -2347,6 +2347,15 @@ A native root's dispatch and a record's render both call it, each with its
 own document test: a native root's `KindTest` of its carrier, a record's
 view's `KindOf`.
 
+Beside it, the generated `write_source_root` writes a coordinate root: a
+native root's `Coord` carrier in `render_node_dispatch`, and the node
+`render_source_root` names. A depth token rendered alone writes nothing
+(`RenderSink::standalone_depth`), so its depth move never reaches a writer
+that holds no owner to close it; anything else writes its bytes through
+`write_coordinate`. Only those two entries call it, once per render, with
+no frame open; a coordinate written inside a render goes through
+`write_coordinate` and keeps its depth move.
+
 ### `packages/codegen/src/emitters/render-module.ts::renderRecordFn`
 
 The generated `render_record`, under `records_codec!`: renders the record
