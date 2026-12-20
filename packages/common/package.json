@@ -58,11 +58,6 @@
 			"import": "./src/delimiter.ts",
 			"default": "./src/delimiter.ts"
 		},
-		"./path-facts": {
-			"types": "./src/portable/path-facts.ts",
-			"import": "./src/portable/path-facts.ts",
-			"default": "./src/portable/path-facts.ts"
-		},
 		"./error-kind": {
 			"types": "./src/error-kind.ts",
 			"import": "./src/error-kind.ts",
@@ -142,11 +137,6 @@
 				"types": "./dist/delimiter.d.ts",
 				"import": "./dist/delimiter.js",
 				"default": "./dist/delimiter.js"
-			},
-			"./path-facts": {
-				"types": "./dist/portable/path-facts.d.ts",
-				"import": "./dist/portable/path-facts.js",
-				"default": "./dist/portable/path-facts.js"
 			},
 			"./error-kind": {
 				"types": "./dist/error-kind.d.ts",

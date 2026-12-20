@@ -19,7 +19,7 @@ export type PortableQueryIds<Ids> = { readonly [P in VocabularyPath | (typeof vo
 
 export { classifierOf, hasKind, type PortableClassifier } from './classify.ts';
 export { registerPortableRows, type PortableLanguage } from './language-guard.ts';
-export { portablePathHasFacts } from './path-facts.ts';
+export { portablePathHasFacts } from './facts.ts';
 export { portableTrees, type LanguageGuard, type PortableGuard, type PortableGuardTree, type PortableKindTree } from './tree.ts';
 export type { PortableKind } from '@sittir/types';
 export { vocabularyNamespaces, vocabularyPaths } from './vocabulary-paths.ts';

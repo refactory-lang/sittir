@@ -1,7 +1,10 @@
 import type { PortableBuildArm, PortableBuildTable, PortableCondition, PortablePickTest, PortableSlotRoute, PortableSlotStep, PortableReadEntry, PortableSeat } from '@sittir/types';
 import { setsOn } from '@sittir/model/portable-seats';
+import { pathHasFacts } from '@sittir/model/path-facts';
 import { conditionHolds, type PlanItems } from '../query-holds.ts';
-import { portablePathHasFacts } from './path-facts.ts';
+import { vocabularyNamespaces } from './vocabulary-paths.ts';
+
+const namespaces: ReadonlySet<string> = /* @__PURE__ */ new Set(vocabularyNamespaces);
 
 export const literalValueIs = (value: unknown, literal: boolean | number): boolean =>
 	value === literal || (typeof value === 'bigint' && typeof literal === 'number' && Number.isInteger(literal) && value === BigInt(literal));
@@ -12,6 +15,8 @@ export const partIs = (value: unknown, part: string): value is { readonly $path:
 export const spelledValueOf = ({ value, list }: Extract<PortablePickTest, { readonly spelled: string }>): string | readonly [string] => (list === true ? [value] : value);
 
 export const spelledValueIs = (stated: unknown, value: string, list: boolean): boolean => (list ? Array.isArray(stated) && stated.length === 1 && stated[0] === value : stated === value);
+
+export const portablePathHasFacts = (path: string, read: string | undefined): boolean => pathHasFacts(namespaces, path, read);
 
 export const portableRowHasFacts = (path: string, targets: readonly string[] | undefined, read: string | undefined): boolean =>
 	portablePathHasFacts(path, read) || (targets ?? []).some((target) => portablePathHasFacts(target, read));

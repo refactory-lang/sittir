@@ -777,9 +777,9 @@ A trivia side as its reader gets it, each entry through `hydrateTriviaEntry` on 
 
 The size of the index field a packed handle holds (`2 ** 32`): the native `encode_handle` multiplies the tree id by it and adds the descendant index, inside a double's exact integer range.
 
-### `packages/common/src/portable/path-facts.ts::portablePathHasFacts`
+### `packages/common/src/portable/facts.ts::portablePathHasFacts`
 
-Whether a read path names every fact in a guard path: the guard's kind matches, that is its root segment, any vocabulary namespaces after the root (the generated `vocabularyNamespaces`) and the segment that names the kind, and each remaining whole segment occurs in order, allowing other refinement facts between them. So `declaration.member.signature` does not read `declaration.member.method.signature`, and a namespace guard such as `declaration.member` reads every kind beneath it. Shared by namespace kind admission, exact-guard derivation, the portable guards' matching of a node's reading, and `stampRefinements`, the one place a kind's read entries are related by it (their `refines` stamp). An absent read path matches nothing. Its module imports nothing but the generated vocabulary paths, so common exports it from source (`@sittir/common/path-facts`) for codegen's bindings, which the pinned reader's child loads without common's build.
+Whether a read path names every fact in a guard path (`pathHasFacts`), over the generated `vocabularyNamespaces`. Shared by namespace kind admission, exact-guard derivation and the portable guards' matching of a node's reading. Codegen's bindings, which the pinned reader loads without common's build, ask `pathHasFacts` over the vocabulary's own namespaces, the source the generated list is written from.
 
 ### `packages/common/src/portable/facts.ts::textBuilt`
 

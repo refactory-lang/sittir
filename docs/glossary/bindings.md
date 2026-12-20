@@ -205,7 +205,7 @@ The claim's `RefinementKind`, in order: any predicate, then any field literal, t
 
 ### `packages/codegen/src/bindings/facts.ts::refineClaims`
 
-Every claim as a `RefinedClaim`, derived from the claims and the forms each kind takes (`formsOf`, passed by the caller), so the reader stays a reader and every consumer refines the same way. A claim refines the deepest claim at a prefix of its path in the same placement, on its own kind or on a supertype its kind is a form of. A form's claim that refines a supertype's claim and tests nothing of its own (no predicate, field literal, token or child pattern) is no refinement: the form's kind tells its nodes apart, so the claim names the form. A wildcard or group claim refines nothing. A tested claim with no such parent takes its kind's base as `basePath` (`basePathOf`).
+Every claim as a `RefinedClaim`, derived from the claims and the forms each kind takes (`formsOf`, passed by the caller), so the reader stays a reader and every consumer refines the same way. A claim refines the deepest claim at a prefix of its path in the same placement, on its own kind or on a supertype its kind is a form of. A form's claim that refines a supertype's claim and tests nothing of its own (no predicate, field literal, token or child pattern) is no refinement: the form's kind tells its nodes apart, so the claim names the form. A wildcard or group claim refines nothing. A tested claim with no such parent takes its kind's base as `basePath` (`basePathOf`), by path facts over the vocabulary's `namespaces`, passed by the caller.
 
 ### `packages/codegen/src/bindings/facts.ts::bindSelector`
 
@@ -2134,7 +2134,7 @@ Whether the record stamps the kind a clone of its `splitFrom` (`AssembledNodeBas
 
 ### `packages/codegen/src/bindings/facts.ts::basePathOf`
 
-The base path a tested claim refines from outside it, by path facts (`portablePathHasFacts`): among the untested claims on the claim's kind in its placement, less those whose paths already have the claim's facts (they refine it, so a link back would make two entries refine each other), the paths no other of them refines. A claim at or under one of their paths is not outside its base and has none. One such path is the base; none is no base. Two at different paths are refused, since either could be the reading the claim replaces. go's `(unary_expression operator: "&") @expression.reference` has `expression.unary`.
+The base path a tested claim refines from outside it, by path facts (`pathHasFacts` over the vocabulary's namespaces, which `refineClaims` passes): among the untested claims on the claim's kind in its placement, less those whose paths already have the claim's facts (they refine it, so a link back would make two entries refine each other), the paths no other of them refines. A claim at or under one of their paths is not outside its base and has none. One such path is the base; none is no base. Two at different paths are refused, since either could be the reading the claim replaces. go's `(unary_expression operator: "&") @expression.reference` has `expression.unary`.
 
 ### `packages/codegen/src/bindings/routes.ts::readEntriesLookup`
 
@@ -2258,7 +2258,7 @@ Whether a kind is a split copy (`ModelNode.splitFrom`) of a variant (`ModelNode.
 
 ### `packages/codegen/src/bindings/routes.ts::stampRefinements`
 
-Each of a kind's read entries with the paths it refines (`ReadEntry.refines`): the closure, over the kind's entries, of path nesting (an entry whose path has the facts of another's, `portablePathHasFacts`, so a path with several modifiers refines each path holding some of them) and the claim's link to its base (`RefinedClaim.basePath`). `resolveRoutes` runs it on the final entries, after mounted reads are lifted and layout defaults copied.
+Each of a kind's read entries with the paths it refines (`ReadEntry.refines`): the closure, over the kind's entries, of path nesting (an entry whose path has the facts of another's, `pathHasFacts` over the vocabulary's namespaces, so a path with several modifiers refines each path holding some of them) and the claim's link to its base (`RefinedClaim.basePath`). `resolveRoutes` runs it on the final entries, after mounted reads are lifted and layout defaults copied.
 
 ### `packages/codegen/src/bindings/routes.ts::ReadEntry::refines`
 

@@ -1,6 +1,6 @@
 import { WILDCARD, isFixedText, literalClaimOf, refineClaims, type RefinedClaim, isIdentifierPath, type Anchor, type BindingFacts, type CaptureSite, type ChildFact, type ClaimFact, type ContainerCapture, type ContainerFact, type SlotFact, type NamedSlotFact, type ModelNode, type PredicateFact, type Sibling, type SlotModel, type TemplateFact } from './facts.ts';
 import { type ModelSlot, type SlotSelector } from '@sittir/model/node-model-portable';
-import { portablePathHasFacts } from '@sittir/common/path-facts';
+import { pathHasFacts } from '@sittir/model/path-facts';
 import { type EnumMember } from '@sittir/model/node-model-members';
 import { Delimiter } from '@sittir/model/delimiter';
 import { boundKindName, camel, snake } from './names.ts';
@@ -1756,9 +1756,9 @@ function slotNamedThroughContainer(input: GrammarInput, claimed: (kind: string) 
 	return sole && slotFor(input.model, shownSlots(input.model, container.kind), fact)?.name === slot.chain.slots[0] ? slot.name : undefined;
 }
 
-function stampRefinements(entries: readonly ReadEntry[], basePathOf: (entry: ReadEntry) => string | null): ReadEntry[] {
+function stampRefinements(entries: readonly ReadEntry[], namespaces: ReadonlySet<string>, basePathOf: (entry: ReadEntry) => string | null): ReadEntry[] {
 	const direct = (entry: ReadEntry): readonly string[] =>
-		entries.flatMap((other) => (other.vocab !== entry.vocab && (portablePathHasFacts(other.vocab, entry.vocab) || basePathOf(entry) === other.vocab) ? [other.vocab] : []));
+		entries.flatMap((other) => (other.vocab !== entry.vocab && (pathHasFacts(namespaces, other.vocab, entry.vocab) || basePathOf(entry) === other.vocab) ? [other.vocab] : []));
 	return entries.map((entry) => {
 		const refined = new Set<string>();
 		const visit = (from: ReadEntry): void => {
@@ -1879,13 +1879,13 @@ export function resolveRoutes(given: GrammarInput): GrammarRoutes {
 				};
 			})
 		);
-	const claims = refineClaims(input.bindings.claims, (kind) => formsOf(input.model, kind), (kind) => mountHoldersOf(input.model, kind).map(({ holder }) => holder));
+	const claims = refineClaims(input.bindings.claims, (kind) => formsOf(input.model, kind), (kind) => mountHoldersOf(input.model, kind).map(({ holder }) => holder), input.vocabulary.namespaces);
 	liftMounted(input.model, claims, readEntries, order);
 	for (const [kind, target] of layoutDefaultsOf(input, readEntries)) {
 		const entries = (readEntries.get(target) ?? []).filter(untested).map((entry): ReadEntry => ({ ...entry, kind, absent: [], template: undefined, slots: [], empty: true }));
 		if (entries.length > 0) readEntries.set(kind, entries);
 	}
-	for (const [kind, entries] of readEntries) readEntries.set(kind, stampRefinements(entries, (entry) => claims[entry.index]!.basePath));
+	for (const [kind, entries] of readEntries) readEntries.set(kind, stampRefinements(entries, input.vocabulary.namespaces, (entry) => claims[entry.index]!.basePath));
 
 	const slotRoutes = new Map<string, SlotRoute[]>();
 	for (const [kind, routed] of readEntries) {

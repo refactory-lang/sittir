@@ -41,8 +41,7 @@ export type {
 	ParsedRoot
 } from './engine.ts';
 export { projectionFactsOf, type PortableProjectionFacts } from './portable/classify.ts';
-export { builtFlags, builtSlots, builtSteps, containerSetFlags, containerSlots, nullaryBuilt, portableRowHasFacts, readableEntries, readableFlags, readsEmptyWhenAbsent, takesTextValue, textBuilt } from './portable/facts.ts';
-export { portablePathHasFacts } from './portable/path-facts.ts';
+export { builtFlags, builtSlots, builtSteps, containerSetFlags, containerSlots, nullaryBuilt, portablePathHasFacts, portableRowHasFacts, readableEntries, readableFlags, readsEmptyWhenAbsent, takesTextValue, textBuilt } from './portable/facts.ts';
 export { holds } from './query-holds.ts';
 export { portableRuntime, portableRuntimeTree, type PortableRuntime } from './portable/runtime.ts';
 export type { PortableCarry, PortableCarried } from './portable/read.ts';
