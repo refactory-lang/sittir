@@ -1,5 +1,5 @@
 import { posix } from 'node:path';
-import { ANY_WITH, type DeclaredKind, type Feature, type DeclaredSlot, type Synonyms, type VocabularyAlias, type VocabularySource, aliasTargets, byCodepoint, camel, declaredAliases, isKind, lineageOf, namePaths, pathChildren } from '@sittir/codegen/bindings';
+import { ANY_WITH, type DeclaredKind, type Feature, type DeclaredSlot, type Synonyms, type VocabularyAlias, type VocabularySource, aliasTargets, byCodepoint, camel, declaredAliases, isKind, lineageOf, namePaths, pathChildren, SUB_GRAMMARS } from '@sittir/codegen/bindings';
 
 export interface Kind {
 	readonly qname: string;
@@ -200,7 +200,6 @@ function aliasIssues(aliases: readonly VocabularyAlias[], kinds: ReadonlyMap<str
 }
 
 const HOST: ReadonlySet<string> = new Set(['declaration', 'expression', 'statement']);
-const SUB_GRAMMARS: ReadonlySet<string> = new Set(['macro', 'pattern', 'type']);
 
 const levelOf = (path: string): string | undefined => {
 	const root = topSegment(path);

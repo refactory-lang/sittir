@@ -217,7 +217,7 @@ const MODEL = [
 const vocabularySlot = (flag: boolean): VocabularySlot => ({ optional: true, modifier: flag });
 const vocabulary = (own: Readonly<Record<string, Readonly<Record<string, boolean>>>>): Vocabulary => {
 	const kinds = new Map(Object.entries(own).map(([path, slots]) => [path, { name: path, own: new Map(Object.entries(slots).map(([n, flag]) => [n, vocabularySlot(flag)])), parent: undefined, refines: undefined }]));
-	const built: Vocabulary = { kinds, namespaces: new Set(), aliases: [], shortened: new Set(), modifiers: new Set(Object.values(own).flatMap((m) => Object.entries(m).flatMap(([n, flag]) => (flag ? [n] : [])))), synonyms: { levels: new Map(), modifiers: new Map() }, slots: (path) => kinds.get(path)?.own ?? new Map(), featuresOf: () => new Set(), composedAs: () => built };
+	const built: Vocabulary = { kinds, namespaces: new Set(), aliases: [], shortened: new Set(), subNamespaces: new Set(), modifiers: new Set(Object.values(own).flatMap((m) => Object.entries(m).flatMap(([n, flag]) => (flag ? [n] : [])))), synonyms: { levels: new Map(), modifiers: new Map() }, slots: (path) => kinds.get(path)?.own ?? new Map(), featuresOf: () => new Set(), composedAs: () => built };
 	return built;
 };
 
@@ -728,7 +728,7 @@ describe("keptKinds over a modifier capture", () => {
 		].map((n) => [n.kind, n])
 	);
 	const KEPT_VOCABULARY: Vocabulary = {
-		namespaces: new Set(), aliases: [], shortened: new Set(),
+		namespaces: new Set(), aliases: [], shortened: new Set(), subNamespaces: new Set(),
 		kinds: new Map([["declaration.function", { name: "declaration.function", own: new Map([["marked", { optional: true, modifier: true }]]), parent: undefined, refines: undefined }]]),
 		modifiers: new Set(["marked"]),
 		synonyms: { levels: new Map(), modifiers: new Map() },

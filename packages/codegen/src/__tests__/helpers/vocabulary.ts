@@ -4,6 +4,7 @@ export const EMPTY_VOCABULARY: Vocabulary = {
 	kinds: new Map(),
 	namespaces: new Set(), aliases: [],
 	shortened: new Set(),
+	subNamespaces: new Set(),
 	modifiers: new Set(),
 	synonyms: { levels: new Map(), modifiers: new Map() },
 	slots: () => new Map(),

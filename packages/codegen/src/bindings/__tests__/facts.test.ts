@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { type BindingFacts, type ClaimFact, bindFacts, refineClaims } from '../index.ts';
+import { type BindingFacts, type BoundNaming, type ClaimFact, bindFacts, refineClaims } from '../index.ts';
 import { boundNameAt } from '../../dsl/bind.ts';
 
-const NO_NAMESPACES: ReadonlySet<string> = new Set();
+const NO_NAMESPACES: BoundNaming = { shortened: new Set(), subNamespaces: new Set() };
 
 const claim = (vocab: string, kind: string | null, extra: Partial<ClaimFact> = {}): ClaimFact => ({
 	vocab,

@@ -64,7 +64,7 @@ export const renames = {
 	class_pattern: "construct_pattern",
 	keyword_pattern: "field_struct_pattern",
 	complex_pattern: "arithmetic_pattern",
-	generic_type: "instantiation_expression_type",
+	generic_type: "instantiation_type_expression",
 	splat_type: "rest_type",
 	string: "string_literal",
 	escape_sequence: "escape_string_literal",

@@ -87,6 +87,7 @@ describe('container captures', () => {
 			kinds,
 			namespaces: new Set(), aliases: [],
 			shortened: new Set(),
+			subNamespaces: new Set(),
 			modifiers: new Set(['async']),
 			synonyms: { levels: new Map(), modifiers: new Map([['async', ['concurrent']]]) },
 			slots: (path) => kinds.get(path)?.own ?? new Map(),

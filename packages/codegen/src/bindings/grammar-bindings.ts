@@ -27,7 +27,7 @@ import { type BindingFacts, type LiteralText, type SlotFact, type RefinedClaim, 
 import { type ModelSlot } from '@sittir/model/node-model-portable';
 import { type GrammarRoutes, type SlotRoute, formsOf, modelNode, namesEvery, slotFor, slotTargets, readsByKind } from './routes.ts';
 import { boundKindName, camel } from './names.ts';
-import { boundNameCollisions } from './vocabulary.ts';
+import { type BoundNaming, boundNameCollisions } from './vocabulary.ts';
 import { deriveLeads } from './leads.ts';
 import { symbolFactsOf, type SymbolSource } from '../dsl/rule-patterns.ts';
 import { isParserHiddenName } from '@sittir/model/rule-patterns';
@@ -78,7 +78,7 @@ export interface GrammarBindingsInput {
 	readonly wordMatcher: RegExp | undefined;
 	readonly layerRules: EvaluatedGrammar['rules'];
 	readonly vocabSlots: ReadonlyMap<string, ReadonlySet<string>>;
-	readonly shortened: ReadonlySet<string>;
+	readonly naming: BoundNaming;
 	readonly routes: Pick<GrammarRoutes, 'slots' | 'vocabOf' | 'claims'>;
 	readonly model: SlotModel;
 }
@@ -336,7 +336,7 @@ export function deriveGrammarBindings(input: GrammarBindingsInput): {
 	report: GrammarBindingsReport;
 	diagnostics: readonly GrammarDiagnostic[];
 } {
-	const { facts, base, vocabSlots, shortened, routes, model } = input;
+	const { facts, base, vocabSlots, routes, model } = input;
 	const symbols = renameAwareSymbolSource({
 		...symbolFactsOf(base),
 		kindEntries: predictedEntriesOf(base.predictedKinds)
@@ -448,7 +448,7 @@ export function deriveGrammarBindings(input: GrammarBindingsInput): {
 				left('literal split names no site', row);
 				continue;
 			}
-			const split = literalSplitAt(c, kind, c.within, literal, boundKindName(c.vocab, isParserHiddenName(kind), shortened));
+			const split = literalSplitAt(c, kind, c.within, literal, boundKindName(c.vocab, isParserHiddenName(kind), input.naming));
 			if (typeof split === 'string') {
 				left(split, row);
 				continue;
@@ -481,7 +481,7 @@ export function deriveGrammarBindings(input: GrammarBindingsInput): {
 			left('not a base rule', row);
 			continue;
 		}
-		const to = boundKindName(c.vocab, isParserHiddenName(c.kind), shortened);
+		const to = boundKindName(c.vocab, isParserHiddenName(c.kind), input.naming);
 		if (placed(c)) {
 			if (!sited(c.within)) {
 				left('placed claim', row);
@@ -535,7 +535,7 @@ export function deriveGrammarBindings(input: GrammarBindingsInput): {
 	}
 	for (const { c, kind, literal, row } of mintedLiterals) {
 		const sites = placedSplits.filter((split) => split.literal === undefined && split.as === kind);
-		const at = sites.map((site) => literalSplitAt(c, site.kind, site.within, literal, boundKindName(c.vocab, isParserHiddenName(kind), shortened)));
+		const at = sites.map((site) => literalSplitAt(c, site.kind, site.within, literal, boundKindName(c.vocab, isParserHiddenName(kind), input.naming)));
 		const refused = sites.length === 0 ? 'literal split names no site' : at.find((split): split is string => typeof split === 'string');
 		if (refused !== undefined) {
 			left(refused, row);
@@ -596,7 +596,7 @@ export function deriveGrammarBindings(input: GrammarBindingsInput): {
 	const realizedSlots: string[] = [];
 	const candidates: { row: string; request: FieldRequest; group?: string; flag?: true }[] = [];
 	const named = facts.slots.filter(isNamedSlot);
-	const targets = slotTargets(model, readsByKind(model, facts.claims, shortened));
+	const targets = slotTargets(model, readsByKind(model, facts.claims, input.naming));
 	for (const m of named) {
 		const row = `${m.owner}.${m.name}`;
 		const paths = targets(m);
@@ -811,8 +811,8 @@ export function deriveGrammarBindings(input: GrammarBindingsInput): {
 	const layerRules = Object.fromEntries(Object.keys(rules).map((name) => [name, input.layerRules[name]]));
 	const patches = grammarBindingsPatches({ ...checks, rules: layerRules }, fieldRenames, fieldWraps);
 	const merges = mergesOf(aliases);
-	const { leads, diagnostics: leadDiagnostics } = deriveLeads({ file: input.file, base, facts, shortened });
-	const collisionDiagnostics = boundNameCollisions(vocabSlots.keys(), shortened).map(
+	const { leads, diagnostics: leadDiagnostics } = deriveLeads({ file: input.file, base, facts, naming: input.naming });
+	const collisionDiagnostics = boundNameCollisions(vocabSlots.keys(), input.naming).map(
 		({ name, kind, other }): GrammarDiagnostic => ({
 			scope: 'grammar',
 			code: 'bound-name-collision',

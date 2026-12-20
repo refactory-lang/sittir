@@ -223,7 +223,7 @@ export async function grammarInput(
 	const facts = bindFacts(
 		await readBindings(readFileSync(scmPath, 'utf8')),
 		nameOf,
-		known.shortened,
+		known,
 		(owner, field) => fieldNameOf(storageOf(owner), field),
 		boundNameAt(nameOf, aliases, groupLiftNames(raw.rules ?? {}))
 	);
@@ -231,7 +231,7 @@ export async function grammarInput(
 		grammar,
 		bindings: resolveModifiers(
 			canonicalFacts(
-				projectLeadFacts(expandHeldSlots(facts, model), leadEffectsOf(effects), model, known.shortened),
+				projectLeadFacts(expandHeldSlots(facts, model), leadEffectsOf(effects), model, known),
 				known,
 				model
 			),

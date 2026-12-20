@@ -104,12 +104,12 @@ let base: RawGrammar;
 
 // The fixture's layer is its own evaluated rules; a case that needs a different layer passes `layerRules` itself.
 const bind = (
-	input: Omit<GrammarBindingsInput, 'layerRules' | 'wordMatcher' | 'routes' | 'shortened'> & { readonly routes: Omit<GrammarBindingsInput['routes'], 'claims'> } & Partial<Pick<GrammarBindingsInput, 'layerRules' | 'wordMatcher' | 'shortened'>>
+	input: Omit<GrammarBindingsInput, 'layerRules' | 'wordMatcher' | 'routes' | 'naming'> & { readonly routes: Omit<GrammarBindingsInput['routes'], 'claims'> } & Partial<Pick<GrammarBindingsInput, 'layerRules' | 'wordMatcher' | 'naming'>>
 ) =>
 	deriveGrammarBindings({
 		layerRules: input.base.rules,
 		wordMatcher: compileWordMatcher(input.base.word, input.base.rules),
-		shortened: new Set<string>(),
+		naming: { shortened: new Set<string>(), subNamespaces: new Set<string>() },
 		...input,
 		routes: { ...input.routes, claims: refineClaims(input.facts.claims, (kind) => formsOf(input.model, kind), (kind) => mountHoldersOf(input.model, kind).map(({ holder }) => holder)) }
 	} as GrammarBindingsInput);
@@ -514,7 +514,7 @@ describe('deriveGrammarBindings', () => {
 	it('refuses a kind whose shortened name another kind already has, naming both', () => {
 		const kinds = ['declaration', 'declaration.variable', 'declaration.type.method', 'declaration.member.method', 'expression', 'expression.call'];
 		const vocabSlots = new Map(kinds.map((path) => [path, VOCABULARY.get(path) ?? new Set<string>()]));
-		const { diagnostics } = bind({ file: FILE, facts: FACTS, base, vocabSlots, shortened: vocabularyShortened(kinds), routes: ROUTES, model: NO_MODEL });
+		const { diagnostics } = bind({ file: FILE, facts: FACTS, base, vocabSlots, naming: { shortened: vocabularyShortened(kinds), subNamespaces: new Set() }, routes: ROUTES, model: NO_MODEL });
 		expect(diagnostics).toContainEqual(
 			expect.objectContaining({ code: 'bound-name-collision', canProceed: false, ownerKind: 'declaration.member.method', details: { name: 'method_declaration', kind: 'declaration.member.method', other: 'declaration.type.method' } })
 		);

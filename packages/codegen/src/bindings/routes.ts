@@ -4,7 +4,7 @@ import { type EnumMember } from '@sittir/model/node-model-members';
 import { Delimiter } from '@sittir/model/delimiter';
 import { boundKindName, camel, snake } from './names.ts';
 import { isParserHiddenName } from '@sittir/model/rule-patterns';
-import { textValued, type Vocabulary } from './vocabulary.ts';
+import { type BoundNaming, textValued, type Vocabulary } from './vocabulary.ts';
 import type { Pin, SlotStep } from '@sittir/model/node-model-portable';
 import type { ContainerUnwrap, ContainerDataSlot } from '@sittir/model/node-model-portable';
 
@@ -1421,15 +1421,15 @@ function admittedKinds(model: SlotModel, claim: ClaimFact): string[] {
 const holdsChildTests = (model: SlotModel, kind: string, claim: ClaimFact): boolean =>
 	claimChildTests(model, kind, claim).every((test) => test.subject.up !== 0 || typeof heldStepsDown(model, kind, test.subject.down) !== 'string');
 
-const decidedOn = (model: SlotModel, claim: ClaimFact, form: string, shortened: ReadonlySet<string>): boolean =>
-	literalClaimOf(claim) !== undefined && modelNode(model, form)?.splitFrom != null && form === boundKindName(claim.vocab, isParserHiddenName(form), shortened);
+const decidedOn = (model: SlotModel, claim: ClaimFact, form: string, naming: BoundNaming): boolean =>
+	literalClaimOf(claim) !== undefined && modelNode(model, form)?.splitFrom != null && form === boundKindName(claim.vocab, isParserHiddenName(form), naming);
 
-function claimFormsOf(model: SlotModel, owner: string, claim: ClaimFact, shortened: ReadonlySet<string>): readonly string[] {
+function claimFormsOf(model: SlotModel, owner: string, claim: ClaimFact, naming: BoundNaming): readonly string[] {
 	const forms = formsOf(model, owner);
 	const [holder] = claim.within;
 	const admitted = holder === undefined || holder === WILDCARD ? undefined : new Set(admittedKinds(model, claim));
 	const placed = admitted === undefined ? forms : forms.filter((form) => form === owner || shownKinds(model, form).some((kind) => admitted.has(kind)));
-	const holding = placed.filter((form) => form === owner || decidedOn(model, claim, form, shortened) || holdsChildTests(model, form, claim));
+	const holding = placed.filter((form) => form === owner || decidedOn(model, claim, form, naming) || holdsChildTests(model, form, claim));
 	return holding.some(parsedForm(model)) ? holding : placed;
 }
 
@@ -1577,19 +1577,19 @@ const parsedForm =
 	(form: string): boolean =>
 		modelNode(model, form)?.modelType !== 'supertype' && shownKinds(model, form).some((kind) => modelNode(model, kind) !== undefined);
 
-export function readsByKind(model: SlotModel, claims: readonly ClaimFact[], shortened: ReadonlySet<string>): ClaimReads {
+export function readsByKind(model: SlotModel, claims: readonly ClaimFact[], naming: BoundNaming): ClaimReads {
 	const claimsOwn = new Set(claims.flatMap((c) => (c.kind === null || c.kind === WILDCARD ? [] : [`${c.kind} ${c.vocab}`])));
 	const reads = new Map<string, ClaimRead[]>();
 	claims.forEach((claim, index) => {
 		const owner = claim.kind ?? (claim.token === undefined ? null : tokenKindOf(model, claim.token));
 		if (owner === null) return;
-		const forms = owner === WILDCARD ? admittedKinds(model, claim).filter((kind) => !claimsOwn.has(`${kind} ${claim.vocab}`)) : claimFormsOf(model, owner, claim, shortened);
+		const forms = owner === WILDCARD ? admittedKinds(model, claim).filter((kind) => !claimsOwn.has(`${kind} ${claim.vocab}`)) : claimFormsOf(model, owner, claim, naming);
 		const literal = owner !== WILDCARD && literalClaimOf(claim) !== undefined;
-		const splitNamed = (kind: string): string => boundKindName(claim.vocab, isParserHiddenName(kind), shortened);
+		const splitNamed = (kind: string): string => boundKindName(claim.vocab, isParserHiddenName(kind), naming);
 		const split = literal && modelNode(model, splitNamed(owner))?.splitFrom != null ? splitNamed(owner) : undefined;
 		for (const form of forms.filter(parsedForm(model)))
 			for (const { kind, spelled } of readKinds(model, form, claim)) {
-				const decided = owner !== WILDCARD && decidedOn(model, claim, form, shortened);
+				const decided = owner !== WILDCARD && decidedOn(model, claim, form, naming);
 				const splitCopy = decided || form === split ? undefined : split;
 				const read = { form, claimed: owner === WILDCARD ? form : owner, vocab: claim.vocab, claim, index, spelled, decided, splitCopy };
 				(reads.get(kind) ?? reads.set(kind, []).get(kind))?.push(read);
@@ -1755,7 +1755,7 @@ function slotNamedThroughContainer(input: GrammarInput, claimed: (kind: string) 
 }
 
 export function resolveRoutes(given: GrammarInput): GrammarRoutes {
-	const reads = readsByKind(given.model, given.bindings.claims, given.vocabulary.shortened);
+	const reads = readsByKind(given.model, given.bindings.claims, given.vocabulary);
 	const throughContainers = new Map<SlotFact, { readonly slot: string; readonly name: string }>(
 		given.bindings.slots.flatMap((fact) => {
 			if (fact.route !== 'nested') return [];
@@ -1824,7 +1824,7 @@ export function resolveRoutes(given: GrammarInput): GrammarRoutes {
 	const vocabOf = kindVocabs(input.model, reads, refined);
 	const rank = (e: ReadEntry): number => (e.inherited === true ? 1 : 0);
 	const order = (kind: string, entries: ReadEntry[]): void => {
-		const named = (e: ReadEntry): number => (boundKindName(e.vocab, isParserHiddenName(kind), input.vocabulary.shortened) === kind ? 0 : 1);
+		const named = (e: ReadEntry): number => (boundKindName(e.vocab, isParserHiddenName(kind), input.vocabulary) === kind ? 0 : 1);
 		const tested = (e: ReadEntry): number => Math.min(specificity(e), PREDICATED);
 		entries.sort((a, b) => tested(a) - tested(b) || named(a) - named(b) || specificity(a) - specificity(b) || rank(a) - rank(b) || testCount(b) - testCount(a) || a.index - b.index);
 	};
@@ -1910,7 +1910,7 @@ export function unenteredForms(input: GrammarInput, routes: GrammarRoutes): stri
 	return input.bindings.claims.flatMap((claim, index) => {
 		const owner = claim.kind;
 		if (owner === null || owner === WILDCARD) return [];
-		return claimFormsOf(input.model, owner, claim, input.vocabulary.shortened)
+		return claimFormsOf(input.model, owner, claim, input.vocabulary)
 			.filter((form) => form !== owner && parsedForm(input.model)(form))
 			.flatMap((form) =>
 				readKinds(input.model, form, claim).flatMap(({ kind }) =>

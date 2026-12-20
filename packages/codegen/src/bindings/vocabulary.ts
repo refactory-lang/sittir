@@ -138,6 +138,7 @@ export interface Vocabulary {
 	readonly aliases: readonly VocabularyAlias[];
 	readonly namespaces: ReadonlySet<string>;
 	readonly shortened: ReadonlySet<string>;
+	readonly subNamespaces: ReadonlySet<string>;
 	readonly modifiers: ReadonlySet<string>;
 	readonly synonyms: Synonyms;
 	slots(path: string): ReadonlyMap<string, VocabularySlot>;
@@ -369,17 +370,27 @@ export function vocabularyShortened(paths: Iterable<string>, membersOf: (path: s
 	return new Set([...vocabularyNamespaces(kinds)].filter(unique));
 }
 
+export const SUB_GRAMMARS: ReadonlySet<string> = new Set(['macro', 'pattern', 'type']);
+
+export function vocabularySubNamespaces(kinds: Iterable<string>): ReadonlySet<string> {
+	const paths = [...kinds].map((path) => path.split('.'));
+	const top = new Set(paths.map(([head = '']) => head));
+	return new Set(paths.flatMap(([root = '', segment = '', ...beneath]) => (SUB_GRAMMARS.has(root) && top.has(segment) && beneath.length > 0 ? [`${root}.${segment}`] : [])));
+}
+
+export type BoundNaming = Pick<Vocabulary, 'shortened' | 'subNamespaces'>;
+
 export interface BoundNameCollision {
 	readonly name: string;
 	readonly kind: string;
 	readonly other: string;
 }
 
-export function boundNameCollisions(kinds: Iterable<string>, shortened: ReadonlySet<string>): readonly BoundNameCollision[] {
-	const shortens = (path: string): boolean => boundKindName(path, false, shortened) !== boundKindName(path, false, new Set());
+export function boundNameCollisions(kinds: Iterable<string>, naming: BoundNaming): readonly BoundNameCollision[] {
+	const shortens = (path: string): boolean => boundKindName(path, false, naming) !== boundKindName(path, false, { ...naming, shortened: new Set() });
 	const holders = new Map<string, string[]>();
 	for (const path of [...kinds].sort(byCodepoint)) {
-		const name = boundKindName(path, false, shortened);
+		const name = boundKindName(path, false, naming);
 		(holders.get(name) ?? holders.set(name, []).get(name)!).push(path);
 	}
 	return [...holders].flatMap(([name, paths]) => {
@@ -432,6 +443,7 @@ export async function readVocabulary(dir: string): Promise<Vocabulary> {
 	const flags = new Set([...kinds.values()].flatMap((kind) => [...kind.own].flatMap(([name, slot]) => (slot.modifier ? [name] : []))));
 	const namespaces = vocabularyNamespaces(kinds.keys());
 	const shortened = vocabularyShortened(kinds.keys(), (path) => (kinds.has(path) ? slotsWithin(undefined)(path).keys() : []));
+	const subNamespaces = vocabularySubNamespaces(kinds.keys());
 	const featuresOf = composedFeatures(source);
 	const aliases = declaredAliases(source);
 	const view = (composed: ReadonlySet<string> | undefined): Vocabulary => ({
@@ -439,6 +451,7 @@ export async function readVocabulary(dir: string): Promise<Vocabulary> {
 		aliases: composed === undefined ? aliases : aliases.filter((alias) => alias.feature === undefined || composed.has(alias.feature)),
 		namespaces,
 		shortened,
+		subNamespaces,
 		modifiers: flags,
 		synonyms: source.synonyms,
 		slots: slotsWithin(composed),
@@ -517,7 +530,7 @@ export function canonicalFacts(facts: BindingFacts, vocabulary: Vocabulary, mode
 		const vocab = canonical(claim.vocab);
 		return vocab === claim.vocab ? claim : { ...claim, vocab };
 	});
-	const reads = readsByKind(model, flagResolved(vocabulary, claims), vocabulary.shortened);
+	const reads = readsByKind(model, flagResolved(vocabulary, claims), vocabulary);
 	const vocabs = kindVocabs(model, reads, refinedContainers(model, reads, facts.containers));
 	const readable = capturePaths(model, reads);
 	const attached = slotTargets(model, reads);
@@ -559,7 +572,7 @@ export function canonicalFacts(facts: BindingFacts, vocabulary: Vocabulary, mode
 
 export function resolveModifiers(facts: BindingFacts, vocabulary: Vocabulary, model: SlotModel): BindingFacts {
 	const claims = flagResolved(vocabulary, facts.claims);
-	const pathsOf = slotTargets(model, readsByKind(model, claims, vocabulary.shortened));
+	const pathsOf = slotTargets(model, readsByKind(model, claims, vocabulary));
 	return {
 		...facts,
 		claims,
