@@ -26,4 +26,13 @@ describe('the noise-floor history', () => {
 		expect(rowFloor(history, 'regex', 'corpus.parseMs')).toBeCloseTo(0.1, 10);
 		expect(rowFloor(history, 'regex', 'corpus.editMs')).toBeNull();
 	});
+
+	it('pools only ratios measured under the same minimum batch count, an unstamped ratio counting as 1', () => {
+		const row = 'built.parsedTextAgainMs';
+		const stamped = (ratio: number, minimum: number): NoiseEntry => ({ ...entry(ratio, row, 'typescript'), minimum });
+		const history = [entry(1.2, row, 'typescript'), entry(1.2, row, 'typescript'), ...Array.from({ length: 18 }, () => stamped(1, 18))];
+		expect(rowFloor(history, 'typescript', row, 18)).toBeCloseTo(0, 10);
+		expect(rowFloor(history, 'typescript', row)).toBeCloseTo(0.2, 10);
+		expect(rowFloor(history.slice(0, 2), 'typescript', row, 18)).toBeNull();
+	});
 });
