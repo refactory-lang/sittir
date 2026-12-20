@@ -120,6 +120,7 @@ interface Arm {
 	readonly entry: ReadEntry;
 	readonly arm: Omit<PortableBuildArm, 'when' | 'holders'>;
 	readonly slotKinds: ReadonlyMap<string, ReadonlySet<number>>;
+	readonly seatKinds: ReadonlyMap<string, ReadonlySet<string>>;
 	readonly required: ReadonlySet<string>;
 	readonly tested: ReadonlySet<string>;
 	readonly spelled: readonly Extract<PortablePickTest, { readonly spelled: string }>[];
@@ -1364,6 +1365,8 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 			]);
 			const slotKinds = new Map<string, ReadonlySet<number>>();
 			for (const { slot, seats } of completed) if (!slotKinds.has(slot.name)) slotKinds.set(slot.name, valueIds(seats));
+			const seatKinds = new Map<string, Set<string>>();
+			for (const { slot, seats } of completed) for (const kind of seats.flatMap((seat) => [...seat.kinds])) (seatKinds.get(slot.name) ?? seatKinds.set(slot.name, new Set()).get(slot.name)!).add(kind);
 			const valueScalar = valueScalarOf(entry.vocab);
 			if (valueScalar !== undefined && shape === undefined) formDiagnostics.push({ code: 'portable-value-unshaped', path: entry.vocab, kinds: [kind] });
 			const contentSlot = lexedContentSlot(node);
@@ -1428,6 +1431,7 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 					kind,
 					entry,
 					slotKinds,
+					seatKinds,
 					required,
 					tested: new Set([...tested].filter((name) => survivors.some((fill) => fill.name === name))),
 					spelled: spelledMembers,
@@ -1693,11 +1697,7 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 	];
 	const foldOf = (arm: Arm): string | undefined => nodeOf(arm.kind)?.foldedInto?.kind;
 	const oneFoldAlike = (group: readonly Arm[]): boolean => group.every((arm) => foldOf(arm) !== undefined && foldOf(arm) === foldOf(group[0]!) && builtSlotNames(arm) === builtSlotNames(group[0]!));
-	const takesEvery = (kept: Arm, arm: Arm): boolean =>
-		[...arm.slotKinds].every(([name, kinds]) => {
-			const held = kept.slotKinds.get(name) ?? new Set<number>();
-			return kinds.size === 0 ? held.size === 0 : [...kinds].every((id) => held.has(id));
-		});
+	const takesEvery = (kept: Arm, arm: Arm): boolean => [...arm.seatKinds].every(([name, kinds]) => [...kinds].every((kind) => kept.seatKinds.get(name)?.has(kind) === true));
 	const paths: Record<string, PortableBuildPath> = {};
 	const optionsOf = (kind: string): { readonly options?: readonly string[] } => {
 		const options = (modelNode(model, kind)?.slots ?? []).flatMap((slot) => (slot.registered === true ? [slot.propertyName] : []));
