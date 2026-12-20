@@ -43,14 +43,27 @@ export interface DepthMembers {
 	readonly dedent?: string;
 }
 
+export interface DepthDeclarations {
+	readonly indent: readonly string[];
+	readonly dedent: readonly string[];
+}
+
+export function depthDeclarationsOf(nodeMap: Pick<NodeMap, 'nodes'>): DepthDeclarations {
+	const declaring = (role: 'indent' | 'dedent', text: string): string[] =>
+		[...nodeMap.nodes]
+			.filter(([, node]) => {
+				const nodeStorage = storageNodeOf(node);
+				return node.externalRole === role || (isFixedTextLeaf(nodeStorage) && nodeStorage.text === text);
+			})
+			.map(([kind]) => kind);
+	return { indent: declaring('indent', INDENT_TEXT), dedent: declaring('dedent', DEDENT_TEXT) };
+}
+
 export function depthMembersOf(nodeMap: Pick<NodeMap, 'nodes'>): DepthMembers {
-	const find = (role: 'indent' | 'dedent', text: string): string | undefined =>
-		[...nodeMap.nodes].find(([, node]) => {
-		const nodeStorage = storageNodeOf(node);
-		return node.externalRole === role || (isFixedTextLeaf(nodeStorage) && nodeStorage.text === text);
-	})?.[0];
-	const indent = find('indent', INDENT_TEXT);
-	const dedent = find('dedent', DEDENT_TEXT);
+	const {
+		indent: [indent],
+		dedent: [dedent]
+	} = depthDeclarationsOf(nodeMap);
 	return { ...(indent === undefined ? {} : { indent }), ...(dedent === undefined ? {} : { dedent }) };
 }
 

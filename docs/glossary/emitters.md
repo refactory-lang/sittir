@@ -11454,12 +11454,13 @@ at the end, the same walk the build runs over the declared defaults
 `spacing_text` writes each whitespace kind's literal text: a depth mark
 (`isDepthText`) as it is, anything else behind a SEAM mark. `INDENT_KIND`
 and `DEDENT_KIND` identify the grammar's depth tokens. Each takes its id
-from the corresponding whitespace marker when present, then from the
-grammar's declared depth member, or zero when neither exists. External
-depth tokens can render on their own without becoming spacing options. A
-grammar that declares one depth move both ways, as a whitespace marker and
-as a different external token, is refused (`depth-move-declared-twice`):
-the table holds one kind for each move.
+from every declaration of its depth move: the whitespace marker, and each
+node `depthDeclarationsOf` finds. Declarations naming one kind under two
+names count once; with none, the id is zero. External depth tokens can
+render on their own without becoming spacing options. A grammar whose
+declarations of one depth move resolve to more than one kind id is refused
+(`depth-move-declared-twice`), whatever their node order: the table holds
+one kind for each move.
 
 A `source: 'separator'` site becomes a spacing-table row under its kind
 (`SITE_<KIND>_<SLOT>_SEPARATOR`) that fills `separator_kind`. The

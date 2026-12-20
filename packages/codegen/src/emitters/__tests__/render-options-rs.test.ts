@@ -3,7 +3,8 @@ import { SEAM_DECLARED, edgeSitesOf, planRenderOptions, renderOptionsRs, seatTab
 import { deriveAddressTables, optionArmOf } from '../options.ts';
 import { parseSpacingAddress } from '../../dsl/primitives/spacing.ts';
 import type { SitePreference } from '../../compiler/model/site-preferences.ts';
-import { makeMinimalNodeMap, makeSiteKindsNodeMap, displayFamilyNodeMap, withGeneratedIdTables } from '../../__tests__/helpers/node-map-fixtures.ts';
+import { makeMinimalNodeMap, makeSiteKindsNodeMap, displayFamilyNodeMap, withGeneratedIdTables, withGeneratedIdTablesNode } from '../../__tests__/helpers/node-map-fixtures.ts';
+import { AssembledPunctuation } from '../../compiler/model/node-map.ts';
 import { collectKindEntries, findKindEntry } from '../../compiler/model/kind-discriminant.ts';
 import { NO_JOINS } from '@sittir/model/join-seams';
 import { EmitHaltedError } from '../../types/diagnostics.ts';
@@ -59,14 +60,19 @@ describe('planRenderOptions', () => {
 		expect(plan.whitespaceText.map(({ id }) => id)).toEqual([167, 168, 169]);
 	});
 
-	it('refuses a grammar that declares a depth move both as a whitespace marker and as an external token', () => {
+	it('refuses a grammar that declares a depth move both as a fixed-text marker and as an external token, in either node order', () => {
 		const external = [{ kind: 'push', member: 'Push', id: 170 }, { kind: 'pop', member: 'Pop', id: 171 }];
 		const markers = [{ kind: 'indent', member: 'Indent', id: 172 }, { kind: 'dedent', member: 'Dedent', id: 173 }];
-		const nodeMap = makeSiteKindsNodeMap([...external, ...markers]);
-		nodeMap.nodes.get('push')!.externalRole = 'indent';
-		nodeMap.nodes.get('pop')!.externalRole = 'dedent';
 		const text = new Map([...whitespaceText, ['indent', INDENT_TEXT], ['dedent', DEDENT_TEXT]]);
-		expect(() => planRenderOptions([], [...kindEntries, ...external, ...markers], nodeMap, NO_JOINS, text, undefined, 'python')).toThrow('depth-move-declared-twice');
+		for (const order of [[...external, ...markers], [...markers, ...external]]) {
+			const nodeMap = makeSiteKindsNodeMap(order);
+			nodeMap.nodes.get('push')!.externalRole = 'indent';
+			nodeMap.nodes.get('pop')!.externalRole = 'dedent';
+			for (const [kind, value] of [['indent', INDENT_TEXT], ['dedent', DEDENT_TEXT]] as const) {
+				nodeMap.nodes.set(kind, withGeneratedIdTablesNode((entries) => new AssembledPunctuation(kind, { type: STRING, value }, { kindEntries: entries })));
+			}
+			expect(() => planRenderOptions([], [...kindEntries, ...external, ...markers], nodeMap, NO_JOINS, text, undefined, 'python')).toThrow('depth-move-declared-twice');
+		}
 	});
 
 	it('plans a grammar whose whitespace marker and depth member name one kind', () => {
