@@ -820,6 +820,18 @@ describe('a finished run decided again', () => {
 		expect(again.summary.values).toEqual(h.summary().values);
 	});
 
+	it('reads the history under the minimum its receipts recorded, one written before the minimum counting as 1', async () => {
+		const h = await borrowedSlower();
+		const history = readFileSync(h.seams.history!, 'utf8').trim().split('\n').map((line) => ({ ...JSON.parse(line), minimum: 18 }));
+		writeFileSync(join(h.out, 'noise-history.jsonl'), history.map((entry) => JSON.stringify(entry)).join('\n') + '\n');
+		writeFileSync(join(h.out, 'receipts.json'), JSON.stringify(h.receipts().map((r) => ({ ...r, minimum: 18 }))));
+		expect(redecidedInto(h.out).summary.rows).toEqual(h.summary().rows);
+		const legacy = h.receipts().map(({ minimum: _, ...r }) => r);
+		writeFileSync(join(h.out, 'receipts.json'), JSON.stringify(legacy));
+		writeFileSync(join(h.out, 'noise-history.jsonl'), history.map(({ minimum: _, ...entry }) => JSON.stringify(entry)).join('\n') + '\n');
+		expect(redecidedInto(h.out).summary.rows).toEqual(h.summary().rows);
+	});
+
 	it('takes no noise from a later run that appended to the same history', async () => {
 		const h = harness({ time: (request) => (isFeature(request) ? 105 : 100) });
 		expect(await run(options(h.out), h.seams)).toBe(0);
@@ -854,6 +866,24 @@ describe('a finished run decided again', () => {
 		expect(again.summary.rows.find((row) => row.grammar === 'rust')!.decision).toBe('inconclusive');
 		expect(again.changes).toEqual([{ versus: 'feature/master', grammar: 'rust', row: 'corpus.parseMs', from: 'slower', fromPairs: 9, to: 'inconclusive', toPairs: 3 }]);
 		expect(again.markdown).toContain('| rust | corpus.parseMs | feature/master | slower | 9 | inconclusive | 3 |');
+	});
+});
+
+describe("a paired run's batch counts", () => {
+	const countsOf = (h: ReturnType<typeof harness>, grammar: string) => [...new Set(h.receipts().filter((r) => r.kind === 'built' && r.grammar === grammar && r.pair >= 0).map((r) => r.count))];
+	const builtOptions = (out: string) => options(out, { kinds: ['built' as const], grammars: ['typescript', 'regex'] });
+
+	it('run a typescript built worker at least 18 batches, and leave every other grammar at its calibrated count', async () => {
+		const h = harness({ time: () => 100, count: () => 5 });
+		expect(await run(builtOptions(h.out), h.seams)).toBe(0);
+		expect(countsOf(h, 'typescript')).toEqual([18]);
+		expect(countsOf(h, 'regex')).toEqual([5]);
+	});
+
+	it('keep a typescript built count the calibration gave above 18', async () => {
+		const h = harness({ time: () => 100, count: () => 30 });
+		expect(await run(builtOptions(h.out), h.seams)).toBe(0);
+		expect(countsOf(h, 'typescript')).toEqual([30]);
 	});
 });
 
