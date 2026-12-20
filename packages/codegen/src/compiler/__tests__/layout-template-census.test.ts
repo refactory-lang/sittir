@@ -165,7 +165,10 @@ async function censusOf(grammar: string): Promise<Census> {
 	}
 	for (const display of nodeMap.nodes.values()) {
 		if (!isMergeDisplay(display)) continue;
-		const forms = display.foldedKinds.map((form) => storageNodeOf(form)).filter((form): form is AbstractAssembledCompound => form instanceof AbstractAssembledCompound);
+		const forms = display.foldedKinds.flatMap((form) => {
+			const node = storageNodeOf(form);
+			return node instanceof AbstractAssembledCompound ? [node] : [];
+		});
 		for (const [index, form] of forms.entries()) for (const other of forms.slice(index + 1)) if (layoutsDiffer(form, other) && leadOnly(form, other)) census.causes.add(LEAD_TOKEN);
 	}
 	return census;
