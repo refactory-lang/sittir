@@ -19,6 +19,14 @@ rx.build.pattern.alternation([term, term]);
 rx.build.pattern.alternation(term);
 // @ts-expect-error an alternation requires two terms in one array as well
 rx.build.pattern.alternation([term]);
+declare const middle: Term.Bound[];
+rx.build.pattern.alternation(term, ...middle, term);
+rx.build.pattern.alternation([term, ...middle, term]);
+rx.build.pattern({ content: { $type: rx.kinds.Alternation, terms: [term, term] } });
+// @ts-expect-error a nested alternation config's lone term is no list of two
+rx.build.pattern({ content: { $type: rx.kinds.Alternation, terms: term } });
+// @ts-expect-error a nested alternation config's list of one term is refused
+rx.build.pattern({ content: { $type: rx.kinds.Alternation, terms: [term] } });
 // @ts-expect-error an alternation requires terms
 rx.build.pattern.alternation();
 // @ts-expect-error a number is not an alternation term

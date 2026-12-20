@@ -138,7 +138,7 @@ export type NonEmptyArgs<T> = [T, ...T[]] | [...T[], T];
 export type TwoOrMoreArray<T> = readonly [T, T, ...(readonly T[])];
 
 /** The arguments a builder or setter takes for a list whose rule needs two items: two or more, known from either end as `NonEmptyArgs` is. */
-export type TwoOrMoreArgs<T> = [T, T, ...T[]] | [...T[], T, T];
+export type TwoOrMoreArgs<T> = [T, T, ...T[]] | [...T[], T, T] | [T, ...T[], T];
 
 /** @internal — `true` when the empty list is no value of `V`. */
 type RefusesEmpty<V> = [] extends V ? false : true;
@@ -771,7 +771,9 @@ export type WidenSlots<C, W, E = {}> = {
 	[P in keyof C]: P extends keyof W ? C[P] | W[P] : P extends keyof E ? WidenElements<C[P], E[P]> : C[P];
 };
 
-type WidenElements<A, X> = A extends readonly [infer F, ...infer R]
+type WidenElements<A, X> = A extends readonly [infer F, infer G, ...infer R]
+	? readonly [F | X, G | X, ...(R[number] | X)[]]
+	: A extends readonly [infer F, ...infer R]
 	? readonly [F | X, ...(R[number] | X)[]]
 	: A extends readonly (infer I)[]
 		? readonly (I | X)[]
@@ -1072,7 +1074,7 @@ type WidenArrayMembers<
 		? readonly WidenValue<E, Scalars, Strings, Depth, NsMap, Visited>[] | Exclude<WidenValue<E, Scalars, Strings, Depth, NsMap, Visited>, readonly unknown[]>
 		:
 				| { readonly [I in keyof T]: WidenValue<T[I], Scalars, Strings, Depth, NsMap, Visited> }
-				| Exclude<WidenValue<LastElement<T>, Scalars, Strings, Depth, NsMap, Visited>, readonly unknown[]>
+				| (T extends readonly [unknown, unknown, ...unknown[]] ? never : Exclude<WidenValue<LastElement<T>, Scalars, Strings, Depth, NsMap, Visited>, readonly unknown[]>)
 	: never;
 
 /** @internal — the element a one-element list holds: a list's last element type, its element type where it has no last of its own. */

@@ -20,6 +20,7 @@ const UPSTREAM = {
 };
 
 const CHECK = `import type { Bounds, Dyn } from './types.ts';
+import { TSKindId } from './kinds.ts';
 
 declare const dyn: Dyn.Parsed;
 declare function bounds(...args: Bounds.LooseArgs): Bounds.Bound;
@@ -33,6 +34,24 @@ bounds(a, b, c);
 bounds([a, b]);
 dyn.$with.bounds(a, b);
 dyn.$with.bounds([a, b, c]);
+
+declare const middle: typeof a[];
+bounds(a, ...middle, b);
+bounds([a, ...middle, b]);
+dyn.$with.bounds(a, ...middle, b);
+dyn.$with.bounds([a, ...middle, b]);
+
+const pair: Bounds.LooseConfig = { words: [a, b] };
+const taggedPair: Dyn.LooseConfig = { bounds: { $type: TSKindId.Bounds, words: [a, b] } };
+
+// @ts-expect-error a config's list of one item is refused as well
+const lone: Bounds.LooseConfig = { words: [a] };
+// @ts-expect-error a config's lone value is no list of two items
+const scalar: Bounds.LooseConfig = { words: a };
+// @ts-expect-error a nested kind-tagged config's lone value is refused
+const taggedScalar: Dyn.LooseConfig = { bounds: { $type: TSKindId.Bounds, words: a } };
+// @ts-expect-error a nested kind-tagged config's list of one item is refused
+const taggedLone: Dyn.LooseConfig = { bounds: { $type: TSKindId.Bounds, words: [a] } };
 
 // @ts-expect-error a list whose rule needs two items refuses one
 bounds(a);
