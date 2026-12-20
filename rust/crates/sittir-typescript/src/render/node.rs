@@ -463,14 +463,6 @@ pub enum AnyNode {
     ForInitializerVarKind(ForInitializerVarKindNode),
     #[kind(kind::FOR_INITIALIZER_USING_KIND)]
     ForInitializerUsingKind(ForInitializerUsingKindNode),
-    #[kind(kind::UNION_TYPE_LIST)]
-    UnionTypeList(UnionTypeListNode),
-    #[kind(kind::UNION_TYPE_PREFIX)]
-    UnionTypePrefix(UnionTypePrefixNode),
-    #[kind(kind::INTERSECTION_TYPE_LIST)]
-    IntersectionTypeList(IntersectionTypeListNode),
-    #[kind(kind::INTERSECTION_TYPE_PREFIX)]
-    IntersectionTypePrefix(IntersectionTypePrefixNode),
     #[kind(kind::_SETTER_PARAMETERS)]
     SetterParameters(SetterParametersNode),
     #[kind(kind::_SETTER_PARAMETER)]
@@ -519,6 +511,10 @@ pub enum AnyNode {
     QualifiedIdentifier(QualifiedIdentifierNode),
     #[kind(display(kind::_INTERFACE_BODY))]
     InterfaceBody(ObjectTypeNode),
+    #[kind(display(kind::OR_TYPE_EXPRESSION))]
+    OrTypeExpression(OrTypeExpressionNode),
+    #[kind(display(kind::AND_TYPE_EXPRESSION))]
+    AndTypeExpression(AndTypeExpressionNode),
     #[kind(kind::IMPORT)]
     Import,
     #[kind(kind::EMPTY_STATEMENT)]
@@ -1099,10 +1095,6 @@ impl ::sittir_core::prepare::Prepare for AnyNode {
             AnyNode::ForInitializerLetConstKind(t) => t.prepare(ctx),
             AnyNode::ForInitializerVarKind(t) => t.prepare(ctx),
             AnyNode::ForInitializerUsingKind(t) => t.prepare(ctx),
-            AnyNode::UnionTypeList(t) => t.prepare(ctx),
-            AnyNode::UnionTypePrefix(t) => t.prepare(ctx),
-            AnyNode::IntersectionTypeList(t) => t.prepare(ctx),
-            AnyNode::IntersectionTypePrefix(t) => t.prepare(ctx),
             AnyNode::SetterParameters(t) => t.prepare(ctx),
             AnyNode::SetterParameter(t) => t.prepare(ctx),
             AnyNode::MethodDefinitionPlain(t) => t.prepare(ctx),
@@ -1127,6 +1119,8 @@ impl ::sittir_core::prepare::Prepare for AnyNode {
             AnyNode::ErrorRecovery(t) => t.prepare(ctx),
             AnyNode::QualifiedIdentifier(t) => t.prepare(ctx),
             AnyNode::InterfaceBody(t) => t.prepare(ctx),
+            AnyNode::OrTypeExpression(t) => t.prepare(ctx),
+            AnyNode::AndTypeExpression(t) => t.prepare(ctx),
             AnyNode::Import => Ok(()),
             AnyNode::EmptyStatement(_) => Ok(()),
             AnyNode::OptionalChain => Ok(()),
@@ -1523,10 +1517,6 @@ impl ::sittir_core::prepare::Prepare for AnyNode {
             AnyNode::ForInitializerLetConstKind(t) => t.gap_edges(),
             AnyNode::ForInitializerVarKind(t) => t.gap_edges(),
             AnyNode::ForInitializerUsingKind(t) => t.gap_edges(),
-            AnyNode::UnionTypeList(t) => t.gap_edges(),
-            AnyNode::UnionTypePrefix(t) => t.gap_edges(),
-            AnyNode::IntersectionTypeList(t) => t.gap_edges(),
-            AnyNode::IntersectionTypePrefix(t) => t.gap_edges(),
             AnyNode::SetterParameters(t) => t.gap_edges(),
             AnyNode::SetterParameter(t) => t.gap_edges(),
             AnyNode::MethodDefinitionPlain(t) => t.gap_edges(),
@@ -1551,6 +1541,8 @@ impl ::sittir_core::prepare::Prepare for AnyNode {
             AnyNode::ErrorRecovery(t) => t.gap_edges(),
             AnyNode::QualifiedIdentifier(t) => t.gap_edges(),
             AnyNode::InterfaceBody(t) => t.gap_edges(),
+            AnyNode::OrTypeExpression(t) => t.gap_edges(),
+            AnyNode::AndTypeExpression(t) => t.gap_edges(),
             AnyNode::Import => None,
             AnyNode::EmptyStatement(edges) => Some(edges),
             AnyNode::OptionalChain => None,
@@ -1947,10 +1939,6 @@ impl ::sittir_core::prepare::Prepare for AnyNode {
             AnyNode::ForInitializerLetConstKind(t) => t.snapshot_edge(),
             AnyNode::ForInitializerVarKind(t) => t.snapshot_edge(),
             AnyNode::ForInitializerUsingKind(t) => t.snapshot_edge(),
-            AnyNode::UnionTypeList(t) => t.snapshot_edge(),
-            AnyNode::UnionTypePrefix(t) => t.snapshot_edge(),
-            AnyNode::IntersectionTypeList(t) => t.snapshot_edge(),
-            AnyNode::IntersectionTypePrefix(t) => t.snapshot_edge(),
             AnyNode::SetterParameters(t) => t.snapshot_edge(),
             AnyNode::SetterParameter(t) => t.snapshot_edge(),
             AnyNode::MethodDefinitionPlain(t) => t.snapshot_edge(),
@@ -1975,6 +1963,8 @@ impl ::sittir_core::prepare::Prepare for AnyNode {
             AnyNode::ErrorRecovery(t) => t.snapshot_edge(),
             AnyNode::QualifiedIdentifier(t) => t.snapshot_edge(),
             AnyNode::InterfaceBody(t) => t.snapshot_edge(),
+            AnyNode::OrTypeExpression(t) => t.snapshot_edge(),
+            AnyNode::AndTypeExpression(t) => t.snapshot_edge(),
             AnyNode::Import => None,
             AnyNode::EmptyStatement(_) => None,
             AnyNode::OptionalChain => None,
@@ -2371,10 +2361,6 @@ impl ::sittir_core::prepare::Prepare for AnyNode {
             AnyNode::ForInitializerLetConstKind(t) => t.source_coordinate(),
             AnyNode::ForInitializerVarKind(t) => t.source_coordinate(),
             AnyNode::ForInitializerUsingKind(t) => t.source_coordinate(),
-            AnyNode::UnionTypeList(t) => t.source_coordinate(),
-            AnyNode::UnionTypePrefix(t) => t.source_coordinate(),
-            AnyNode::IntersectionTypeList(t) => t.source_coordinate(),
-            AnyNode::IntersectionTypePrefix(t) => t.source_coordinate(),
             AnyNode::SetterParameters(t) => t.source_coordinate(),
             AnyNode::SetterParameter(t) => t.source_coordinate(),
             AnyNode::MethodDefinitionPlain(t) => t.source_coordinate(),
@@ -2399,6 +2385,8 @@ impl ::sittir_core::prepare::Prepare for AnyNode {
             AnyNode::ErrorRecovery(t) => t.source_coordinate(),
             AnyNode::QualifiedIdentifier(t) => t.source_coordinate(),
             AnyNode::InterfaceBody(t) => t.source_coordinate(),
+            AnyNode::OrTypeExpression(t) => t.source_coordinate(),
+            AnyNode::AndTypeExpression(t) => t.source_coordinate(),
             AnyNode::Import => None,
             AnyNode::EmptyStatement(_) => None,
             AnyNode::OptionalChain => None,
@@ -4681,7 +4669,7 @@ impl ::sittir_core::render::Render for MethodSignatureNodeRecord<'_> {
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = TypeNodeRecord)]
 pub enum TypeNode {
-    #[kind(kind::PARENTHESIZED_TYPE, kind::PREDEFINED_TYPE, kind::IDENTIFIER, kind::GENERIC_TYPE, kind::OBJECT_TYPE, kind::ARRAY_TYPE, kind::TUPLE_TYPE, kind::TYPE_QUERY, kind::INDEX_TYPE_QUERY, kind::LITERAL_TYPE, kind::LOOKUP_TYPE, kind::CONDITIONAL_TYPE, kind::TEMPLATE_LITERAL_TYPE, kind::INTERSECTION_TYPE_LIST, kind::INTERSECTION_TYPE_PREFIX, kind::UNION_TYPE_LIST, kind::UNION_TYPE_PREFIX, kind::CONST_KEYWORD, kind::MAPPED_TYPE, kind::IMPORT_TYPE, kind::PRIMARY_TYPE, kind::NESTED_TYPE_IDENTIFIER, kind::INTERSECTION_TYPE, kind::UNION_TYPE, kind::ANY_KEYWORD, kind::NUMBER_KEYWORD, kind::BOOLEAN_KEYWORD, kind::STRING_KEYWORD, kind::SYMBOL_KEYWORD, kind::UNIQUE, kind::VOID_KEYWORD, kind::UNKNOWN_KEYWORD, kind::NEVER_KEYWORD, kind::OBJECT_KEYWORD, display(kind::QUALIFIED_IDENTIFIER), display(kind::_THIS_TYPE))]
+    #[kind(kind::PARENTHESIZED_TYPE, kind::PREDEFINED_TYPE, kind::IDENTIFIER, kind::GENERIC_TYPE, kind::OBJECT_TYPE, kind::ARRAY_TYPE, kind::TUPLE_TYPE, kind::TYPE_QUERY, kind::INDEX_TYPE_QUERY, kind::LITERAL_TYPE, kind::LOOKUP_TYPE, kind::CONDITIONAL_TYPE, kind::TEMPLATE_LITERAL_TYPE, kind::CONST_KEYWORD, kind::MAPPED_TYPE, kind::IMPORT_TYPE, kind::PRIMARY_TYPE, kind::NESTED_TYPE_IDENTIFIER, kind::INTERSECTION_TYPE, kind::UNION_TYPE, kind::ANY_KEYWORD, kind::NUMBER_KEYWORD, kind::BOOLEAN_KEYWORD, kind::STRING_KEYWORD, kind::SYMBOL_KEYWORD, kind::UNIQUE, kind::VOID_KEYWORD, kind::UNKNOWN_KEYWORD, kind::NEVER_KEYWORD, kind::OBJECT_KEYWORD, display(kind::QUALIFIED_IDENTIFIER), display(kind::_THIS_TYPE), display(kind::AND_TYPE_EXPRESSION), display(kind::OR_TYPE_EXPRESSION))]
     PrimaryType(PrimaryTypeNode),
     #[kind(kind::FUNCTION_TYPE)]
     FunctionType(FunctionTypeNode),
@@ -4819,9 +4807,9 @@ pub enum PrimaryTypeNode {
     ConditionalType(ConditionalTypeNode),
     #[kind(kind::TEMPLATE_LITERAL_TYPE)]
     TemplateLiteralType(TemplateLiteralTypeNode),
-    #[kind(kind::INTERSECTION_TYPE_LIST, kind::INTERSECTION_TYPE_PREFIX, kind::INTERSECTION_TYPE)]
+    #[kind(kind::INTERSECTION_TYPE, display(kind::AND_TYPE_EXPRESSION))]
     IntersectionType(IntersectionTypeNode),
-    #[kind(kind::UNION_TYPE_LIST, kind::UNION_TYPE_PREFIX, kind::UNION_TYPE)]
+    #[kind(kind::UNION_TYPE, display(kind::OR_TYPE_EXPRESSION))]
     UnionType(UnionTypeNode),
     #[kind(kind::CONST_KEYWORD)]
     ConstKeyword,
@@ -5042,35 +5030,29 @@ impl ::sittir_core::render::Render for PrimaryTypeNodeRecord<'_> {
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = UnionTypeNodeRecord)]
 pub enum UnionTypeNode {
-    #[kind(kind::UNION_TYPE_LIST)]
-    UnionTypeList(UnionTypeListNode),
-    #[kind(kind::UNION_TYPE_PREFIX)]
-    UnionTypePrefix(UnionTypePrefixNode),
+    #[kind(display(kind::OR_TYPE_EXPRESSION))]
+    OrTypeExpression(OrTypeExpressionNode),
 }
 
 impl ::sittir_core::prepare::Prepare for UnionTypeNode {
     fn prepare(&mut self, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
         match self {
-            UnionTypeNode::UnionTypeList(t) => t.prepare(ctx),
-            UnionTypeNode::UnionTypePrefix(t) => t.prepare(ctx),
+            UnionTypeNode::OrTypeExpression(t) => t.prepare(ctx),
         }
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         match self {
-            UnionTypeNode::UnionTypeList(t) => t.gap_edges(),
-            UnionTypeNode::UnionTypePrefix(t) => t.gap_edges(),
+            UnionTypeNode::OrTypeExpression(t) => t.gap_edges(),
         }
     }
     fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
         match self {
-            UnionTypeNode::UnionTypeList(t) => t.snapshot_edge(),
-            UnionTypeNode::UnionTypePrefix(t) => t.snapshot_edge(),
+            UnionTypeNode::OrTypeExpression(t) => t.snapshot_edge(),
         }
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         match self {
-            UnionTypeNode::UnionTypeList(t) => t.source_coordinate(),
-            UnionTypeNode::UnionTypePrefix(t) => t.source_coordinate(),
+            UnionTypeNode::OrTypeExpression(t) => t.source_coordinate(),
         }
     }
     fn read_coordinate(cursor: &mut ::sittir_core::tree_sitter::TreeCursor<'_>, ctx: &mut ::sittir_core::read::ReadCtx<'_>) -> Option<Result<Self, ::sittir_core::read::ReadError>> {
@@ -5084,16 +5066,14 @@ impl ::sittir_core::prepare::Prepare for UnionTypeNode {
 impl ::sittir_core::view::KindOf for UnionTypeNode {
     fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
         match self {
-            Self::UnionTypeList(inner) => inner.kind_in(kinds),
-            Self::UnionTypePrefix(inner) => inner.kind_in(kinds),
+            Self::OrTypeExpression(inner) => inner.kind_in(kinds),
         }
     }
 }
 
 fn union_type_node_to_any(t: UnionTypeNode) -> AnyNode {
     match t {
-        UnionTypeNode::UnionTypeList(inner) => AnyNode::UnionTypeList(inner),
-        UnionTypeNode::UnionTypePrefix(inner) => AnyNode::UnionTypePrefix(inner),
+        UnionTypeNode::OrTypeExpression(inner) => AnyNode::OrTypeExpression(inner),
     }
 }
 
@@ -5107,8 +5087,7 @@ impl ::sittir_core::render::Render for UnionTypeNode {
 impl ::sittir_core::view::KindOf for UnionTypeNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
         match self {
-            Self::UnionTypeList(inner) => inner.kind_in(kinds),
-            Self::UnionTypePrefix(inner) => inner.kind_in(kinds),
+            Self::OrTypeExpression(inner) => inner.kind_in(kinds),
         }
     }
 }
@@ -5124,35 +5103,29 @@ impl ::sittir_core::render::Render for UnionTypeNodeRecord<'_> {
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = IntersectionTypeNodeRecord)]
 pub enum IntersectionTypeNode {
-    #[kind(kind::INTERSECTION_TYPE_LIST)]
-    IntersectionTypeList(IntersectionTypeListNode),
-    #[kind(kind::INTERSECTION_TYPE_PREFIX)]
-    IntersectionTypePrefix(IntersectionTypePrefixNode),
+    #[kind(display(kind::AND_TYPE_EXPRESSION))]
+    AndTypeExpression(AndTypeExpressionNode),
 }
 
 impl ::sittir_core::prepare::Prepare for IntersectionTypeNode {
     fn prepare(&mut self, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
         match self {
-            IntersectionTypeNode::IntersectionTypeList(t) => t.prepare(ctx),
-            IntersectionTypeNode::IntersectionTypePrefix(t) => t.prepare(ctx),
+            IntersectionTypeNode::AndTypeExpression(t) => t.prepare(ctx),
         }
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         match self {
-            IntersectionTypeNode::IntersectionTypeList(t) => t.gap_edges(),
-            IntersectionTypeNode::IntersectionTypePrefix(t) => t.gap_edges(),
+            IntersectionTypeNode::AndTypeExpression(t) => t.gap_edges(),
         }
     }
     fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
         match self {
-            IntersectionTypeNode::IntersectionTypeList(t) => t.snapshot_edge(),
-            IntersectionTypeNode::IntersectionTypePrefix(t) => t.snapshot_edge(),
+            IntersectionTypeNode::AndTypeExpression(t) => t.snapshot_edge(),
         }
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         match self {
-            IntersectionTypeNode::IntersectionTypeList(t) => t.source_coordinate(),
-            IntersectionTypeNode::IntersectionTypePrefix(t) => t.source_coordinate(),
+            IntersectionTypeNode::AndTypeExpression(t) => t.source_coordinate(),
         }
     }
     fn read_coordinate(cursor: &mut ::sittir_core::tree_sitter::TreeCursor<'_>, ctx: &mut ::sittir_core::read::ReadCtx<'_>) -> Option<Result<Self, ::sittir_core::read::ReadError>> {
@@ -5166,16 +5139,14 @@ impl ::sittir_core::prepare::Prepare for IntersectionTypeNode {
 impl ::sittir_core::view::KindOf for IntersectionTypeNode {
     fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
         match self {
-            Self::IntersectionTypeList(inner) => inner.kind_in(kinds),
-            Self::IntersectionTypePrefix(inner) => inner.kind_in(kinds),
+            Self::AndTypeExpression(inner) => inner.kind_in(kinds),
         }
     }
 }
 
 fn intersection_type_node_to_any(t: IntersectionTypeNode) -> AnyNode {
     match t {
-        IntersectionTypeNode::IntersectionTypeList(inner) => AnyNode::IntersectionTypeList(inner),
-        IntersectionTypeNode::IntersectionTypePrefix(inner) => AnyNode::IntersectionTypePrefix(inner),
+        IntersectionTypeNode::AndTypeExpression(inner) => AnyNode::AndTypeExpression(inner),
     }
 }
 
@@ -5189,8 +5160,7 @@ impl ::sittir_core::render::Render for IntersectionTypeNode {
 impl ::sittir_core::view::KindOf for IntersectionTypeNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
         match self {
-            Self::IntersectionTypeList(inner) => inner.kind_in(kinds),
-            Self::IntersectionTypePrefix(inner) => inner.kind_in(kinds),
+            Self::AndTypeExpression(inner) => inner.kind_in(kinds),
         }
     }
 }
@@ -14627,14 +14597,10 @@ pub enum AsExpressionTypeNodeSlot {
     ConditionalType(ConditionalTypeNode),
     #[kind(kind::TEMPLATE_LITERAL_TYPE)]
     TemplateLiteralType(TemplateLiteralTypeNode),
-    #[kind(kind::INTERSECTION_TYPE_LIST)]
-    IntersectionTypeList(IntersectionTypeListNode),
-    #[kind(kind::INTERSECTION_TYPE_PREFIX)]
-    IntersectionTypePrefix(IntersectionTypePrefixNode),
-    #[kind(kind::UNION_TYPE_LIST)]
-    UnionTypeList(UnionTypeListNode),
-    #[kind(kind::UNION_TYPE_PREFIX)]
-    UnionTypePrefix(UnionTypePrefixNode),
+    #[kind(display(kind::AND_TYPE_EXPRESSION))]
+    AndTypeExpression(AndTypeExpressionNode),
+    #[kind(display(kind::OR_TYPE_EXPRESSION))]
+    OrTypeExpression(OrTypeExpressionNode),
     #[kind(kind::MAPPED_TYPE)]
     MappedType(Box<MappedTypeNode>),
     #[kind(kind::IMPORT_TYPE)]
@@ -14673,10 +14639,8 @@ impl ::sittir_core::prepare::Prepare for AsExpressionTypeNodeSlot {
             AsExpressionTypeNodeSlot::LookupType(t) => t.prepare(ctx),
             AsExpressionTypeNodeSlot::ConditionalType(t) => t.prepare(ctx),
             AsExpressionTypeNodeSlot::TemplateLiteralType(t) => t.prepare(ctx),
-            AsExpressionTypeNodeSlot::IntersectionTypeList(t) => t.prepare(ctx),
-            AsExpressionTypeNodeSlot::IntersectionTypePrefix(t) => t.prepare(ctx),
-            AsExpressionTypeNodeSlot::UnionTypeList(t) => t.prepare(ctx),
-            AsExpressionTypeNodeSlot::UnionTypePrefix(t) => t.prepare(ctx),
+            AsExpressionTypeNodeSlot::AndTypeExpression(t) => t.prepare(ctx),
+            AsExpressionTypeNodeSlot::OrTypeExpression(t) => t.prepare(ctx),
             AsExpressionTypeNodeSlot::MappedType(t) => t.prepare(ctx),
             AsExpressionTypeNodeSlot::ImportType(t) => t.prepare(ctx),
             AsExpressionTypeNodeSlot::FunctionType(t) => t.prepare(ctx),
@@ -14704,10 +14668,8 @@ impl ::sittir_core::prepare::Prepare for AsExpressionTypeNodeSlot {
             AsExpressionTypeNodeSlot::LookupType(t) => t.gap_edges(),
             AsExpressionTypeNodeSlot::ConditionalType(t) => t.gap_edges(),
             AsExpressionTypeNodeSlot::TemplateLiteralType(t) => t.gap_edges(),
-            AsExpressionTypeNodeSlot::IntersectionTypeList(t) => t.gap_edges(),
-            AsExpressionTypeNodeSlot::IntersectionTypePrefix(t) => t.gap_edges(),
-            AsExpressionTypeNodeSlot::UnionTypeList(t) => t.gap_edges(),
-            AsExpressionTypeNodeSlot::UnionTypePrefix(t) => t.gap_edges(),
+            AsExpressionTypeNodeSlot::AndTypeExpression(t) => t.gap_edges(),
+            AsExpressionTypeNodeSlot::OrTypeExpression(t) => t.gap_edges(),
             AsExpressionTypeNodeSlot::MappedType(t) => t.gap_edges(),
             AsExpressionTypeNodeSlot::ImportType(t) => t.gap_edges(),
             AsExpressionTypeNodeSlot::FunctionType(t) => t.gap_edges(),
@@ -14735,10 +14697,8 @@ impl ::sittir_core::prepare::Prepare for AsExpressionTypeNodeSlot {
             AsExpressionTypeNodeSlot::LookupType(t) => t.snapshot_edge(),
             AsExpressionTypeNodeSlot::ConditionalType(t) => t.snapshot_edge(),
             AsExpressionTypeNodeSlot::TemplateLiteralType(t) => t.snapshot_edge(),
-            AsExpressionTypeNodeSlot::IntersectionTypeList(t) => t.snapshot_edge(),
-            AsExpressionTypeNodeSlot::IntersectionTypePrefix(t) => t.snapshot_edge(),
-            AsExpressionTypeNodeSlot::UnionTypeList(t) => t.snapshot_edge(),
-            AsExpressionTypeNodeSlot::UnionTypePrefix(t) => t.snapshot_edge(),
+            AsExpressionTypeNodeSlot::AndTypeExpression(t) => t.snapshot_edge(),
+            AsExpressionTypeNodeSlot::OrTypeExpression(t) => t.snapshot_edge(),
             AsExpressionTypeNodeSlot::MappedType(t) => t.snapshot_edge(),
             AsExpressionTypeNodeSlot::ImportType(t) => t.snapshot_edge(),
             AsExpressionTypeNodeSlot::FunctionType(t) => t.snapshot_edge(),
@@ -14766,10 +14726,8 @@ impl ::sittir_core::prepare::Prepare for AsExpressionTypeNodeSlot {
             AsExpressionTypeNodeSlot::LookupType(t) => t.source_coordinate(),
             AsExpressionTypeNodeSlot::ConditionalType(t) => t.source_coordinate(),
             AsExpressionTypeNodeSlot::TemplateLiteralType(t) => t.source_coordinate(),
-            AsExpressionTypeNodeSlot::IntersectionTypeList(t) => t.source_coordinate(),
-            AsExpressionTypeNodeSlot::IntersectionTypePrefix(t) => t.source_coordinate(),
-            AsExpressionTypeNodeSlot::UnionTypeList(t) => t.source_coordinate(),
-            AsExpressionTypeNodeSlot::UnionTypePrefix(t) => t.source_coordinate(),
+            AsExpressionTypeNodeSlot::AndTypeExpression(t) => t.source_coordinate(),
+            AsExpressionTypeNodeSlot::OrTypeExpression(t) => t.source_coordinate(),
             AsExpressionTypeNodeSlot::MappedType(t) => t.source_coordinate(),
             AsExpressionTypeNodeSlot::ImportType(t) => t.source_coordinate(),
             AsExpressionTypeNodeSlot::FunctionType(t) => t.source_coordinate(),
@@ -14806,10 +14764,8 @@ impl ::sittir_core::view::KindOf for AsExpressionTypeNodeSlot {
             Self::LookupType(inner) => inner.kind_in(kinds),
             Self::ConditionalType(inner) => inner.kind_in(kinds),
             Self::TemplateLiteralType(inner) => inner.kind_in(kinds),
-            Self::IntersectionTypeList(inner) => inner.kind_in(kinds),
-            Self::IntersectionTypePrefix(inner) => inner.kind_in(kinds),
-            Self::UnionTypeList(inner) => inner.kind_in(kinds),
-            Self::UnionTypePrefix(inner) => inner.kind_in(kinds),
+            Self::AndTypeExpression(inner) => inner.kind_in(kinds),
+            Self::OrTypeExpression(inner) => inner.kind_in(kinds),
             Self::MappedType(inner) => inner.kind_in(kinds),
             Self::ImportType(inner) => inner.kind_in(kinds),
             Self::FunctionType(inner) => inner.kind_in(kinds),
@@ -14840,10 +14796,8 @@ impl ::sittir_core::render::Render for AsExpressionTypeNodeSlot {
             AsExpressionTypeNodeSlot::LookupType(inner) => inner.render(w),
             AsExpressionTypeNodeSlot::ConditionalType(inner) => inner.render(w),
             AsExpressionTypeNodeSlot::TemplateLiteralType(inner) => inner.render(w),
-            AsExpressionTypeNodeSlot::IntersectionTypeList(inner) => inner.render(w),
-            AsExpressionTypeNodeSlot::IntersectionTypePrefix(inner) => inner.render(w),
-            AsExpressionTypeNodeSlot::UnionTypeList(inner) => inner.render(w),
-            AsExpressionTypeNodeSlot::UnionTypePrefix(inner) => inner.render(w),
+            AsExpressionTypeNodeSlot::AndTypeExpression(inner) => inner.render(w),
+            AsExpressionTypeNodeSlot::OrTypeExpression(inner) => inner.render(w),
             AsExpressionTypeNodeSlot::MappedType(inner) => inner.as_ref().render(w),
             AsExpressionTypeNodeSlot::ImportType(inner) => inner.as_ref().render(w),
             AsExpressionTypeNodeSlot::FunctionType(inner) => inner.render(w),
@@ -14875,10 +14829,8 @@ impl ::sittir_core::view::KindOf for AsExpressionTypeNodeSlotRecord<'_> {
             Self::LookupType(inner) => inner.kind_in(kinds),
             Self::ConditionalType(inner) => inner.kind_in(kinds),
             Self::TemplateLiteralType(inner) => inner.kind_in(kinds),
-            Self::IntersectionTypeList(inner) => inner.kind_in(kinds),
-            Self::IntersectionTypePrefix(inner) => inner.kind_in(kinds),
-            Self::UnionTypeList(inner) => inner.kind_in(kinds),
-            Self::UnionTypePrefix(inner) => inner.kind_in(kinds),
+            Self::AndTypeExpression(inner) => inner.kind_in(kinds),
+            Self::OrTypeExpression(inner) => inner.kind_in(kinds),
             Self::MappedType(inner) => inner.kind_in(kinds),
             Self::ImportType(inner) => inner.kind_in(kinds),
             Self::FunctionType(inner) => inner.kind_in(kinds),
@@ -14909,10 +14861,8 @@ impl ::sittir_core::render::Render for AsExpressionTypeNodeSlotRecord<'_> {
             AsExpressionTypeNodeSlotRecord::LookupType(inner) => inner.render(w),
             AsExpressionTypeNodeSlotRecord::ConditionalType(inner) => inner.render(w),
             AsExpressionTypeNodeSlotRecord::TemplateLiteralType(inner) => inner.render(w),
-            AsExpressionTypeNodeSlotRecord::IntersectionTypeList(inner) => inner.render(w),
-            AsExpressionTypeNodeSlotRecord::IntersectionTypePrefix(inner) => inner.render(w),
-            AsExpressionTypeNodeSlotRecord::UnionTypeList(inner) => inner.render(w),
-            AsExpressionTypeNodeSlotRecord::UnionTypePrefix(inner) => inner.render(w),
+            AsExpressionTypeNodeSlotRecord::AndTypeExpression(inner) => inner.render(w),
+            AsExpressionTypeNodeSlotRecord::OrTypeExpression(inner) => inner.render(w),
             AsExpressionTypeNodeSlotRecord::MappedType(inner) => inner.render(w),
             AsExpressionTypeNodeSlotRecord::ImportType(inner) => inner.render(w),
             AsExpressionTypeNodeSlotRecord::FunctionType(inner) => inner.render(w),
@@ -15660,14 +15610,10 @@ pub enum TemplateTypeTypeNodeSlot {
     ConditionalType(ConditionalTypeNode),
     #[kind(kind::TEMPLATE_LITERAL_TYPE)]
     TemplateLiteralType(TemplateLiteralTypeNode),
-    #[kind(kind::INTERSECTION_TYPE_LIST)]
-    IntersectionTypeList(IntersectionTypeListNode),
-    #[kind(kind::INTERSECTION_TYPE_PREFIX)]
-    IntersectionTypePrefix(IntersectionTypePrefixNode),
-    #[kind(kind::UNION_TYPE_LIST)]
-    UnionTypeList(UnionTypeListNode),
-    #[kind(kind::UNION_TYPE_PREFIX)]
-    UnionTypePrefix(UnionTypePrefixNode),
+    #[kind(display(kind::AND_TYPE_EXPRESSION))]
+    AndTypeExpression(AndTypeExpressionNode),
+    #[kind(display(kind::OR_TYPE_EXPRESSION))]
+    OrTypeExpression(OrTypeExpressionNode),
     #[kind(kind::MAPPED_TYPE)]
     MappedType(Box<MappedTypeNode>),
     #[kind(kind::IMPORT_TYPE)]
@@ -15700,10 +15646,8 @@ impl ::sittir_core::prepare::Prepare for TemplateTypeTypeNodeSlot {
             TemplateTypeTypeNodeSlot::LookupType(t) => t.prepare(ctx),
             TemplateTypeTypeNodeSlot::ConditionalType(t) => t.prepare(ctx),
             TemplateTypeTypeNodeSlot::TemplateLiteralType(t) => t.prepare(ctx),
-            TemplateTypeTypeNodeSlot::IntersectionTypeList(t) => t.prepare(ctx),
-            TemplateTypeTypeNodeSlot::IntersectionTypePrefix(t) => t.prepare(ctx),
-            TemplateTypeTypeNodeSlot::UnionTypeList(t) => t.prepare(ctx),
-            TemplateTypeTypeNodeSlot::UnionTypePrefix(t) => t.prepare(ctx),
+            TemplateTypeTypeNodeSlot::AndTypeExpression(t) => t.prepare(ctx),
+            TemplateTypeTypeNodeSlot::OrTypeExpression(t) => t.prepare(ctx),
             TemplateTypeTypeNodeSlot::MappedType(t) => t.prepare(ctx),
             TemplateTypeTypeNodeSlot::ImportType(t) => t.prepare(ctx),
             TemplateTypeTypeNodeSlot::InferType(t) => t.prepare(ctx),
@@ -15728,10 +15672,8 @@ impl ::sittir_core::prepare::Prepare for TemplateTypeTypeNodeSlot {
             TemplateTypeTypeNodeSlot::LookupType(t) => t.gap_edges(),
             TemplateTypeTypeNodeSlot::ConditionalType(t) => t.gap_edges(),
             TemplateTypeTypeNodeSlot::TemplateLiteralType(t) => t.gap_edges(),
-            TemplateTypeTypeNodeSlot::IntersectionTypeList(t) => t.gap_edges(),
-            TemplateTypeTypeNodeSlot::IntersectionTypePrefix(t) => t.gap_edges(),
-            TemplateTypeTypeNodeSlot::UnionTypeList(t) => t.gap_edges(),
-            TemplateTypeTypeNodeSlot::UnionTypePrefix(t) => t.gap_edges(),
+            TemplateTypeTypeNodeSlot::AndTypeExpression(t) => t.gap_edges(),
+            TemplateTypeTypeNodeSlot::OrTypeExpression(t) => t.gap_edges(),
             TemplateTypeTypeNodeSlot::MappedType(t) => t.gap_edges(),
             TemplateTypeTypeNodeSlot::ImportType(t) => t.gap_edges(),
             TemplateTypeTypeNodeSlot::InferType(t) => t.gap_edges(),
@@ -15756,10 +15698,8 @@ impl ::sittir_core::prepare::Prepare for TemplateTypeTypeNodeSlot {
             TemplateTypeTypeNodeSlot::LookupType(t) => t.snapshot_edge(),
             TemplateTypeTypeNodeSlot::ConditionalType(t) => t.snapshot_edge(),
             TemplateTypeTypeNodeSlot::TemplateLiteralType(t) => t.snapshot_edge(),
-            TemplateTypeTypeNodeSlot::IntersectionTypeList(t) => t.snapshot_edge(),
-            TemplateTypeTypeNodeSlot::IntersectionTypePrefix(t) => t.snapshot_edge(),
-            TemplateTypeTypeNodeSlot::UnionTypeList(t) => t.snapshot_edge(),
-            TemplateTypeTypeNodeSlot::UnionTypePrefix(t) => t.snapshot_edge(),
+            TemplateTypeTypeNodeSlot::AndTypeExpression(t) => t.snapshot_edge(),
+            TemplateTypeTypeNodeSlot::OrTypeExpression(t) => t.snapshot_edge(),
             TemplateTypeTypeNodeSlot::MappedType(t) => t.snapshot_edge(),
             TemplateTypeTypeNodeSlot::ImportType(t) => t.snapshot_edge(),
             TemplateTypeTypeNodeSlot::InferType(t) => t.snapshot_edge(),
@@ -15784,10 +15724,8 @@ impl ::sittir_core::prepare::Prepare for TemplateTypeTypeNodeSlot {
             TemplateTypeTypeNodeSlot::LookupType(t) => t.source_coordinate(),
             TemplateTypeTypeNodeSlot::ConditionalType(t) => t.source_coordinate(),
             TemplateTypeTypeNodeSlot::TemplateLiteralType(t) => t.source_coordinate(),
-            TemplateTypeTypeNodeSlot::IntersectionTypeList(t) => t.source_coordinate(),
-            TemplateTypeTypeNodeSlot::IntersectionTypePrefix(t) => t.source_coordinate(),
-            TemplateTypeTypeNodeSlot::UnionTypeList(t) => t.source_coordinate(),
-            TemplateTypeTypeNodeSlot::UnionTypePrefix(t) => t.source_coordinate(),
+            TemplateTypeTypeNodeSlot::AndTypeExpression(t) => t.source_coordinate(),
+            TemplateTypeTypeNodeSlot::OrTypeExpression(t) => t.source_coordinate(),
             TemplateTypeTypeNodeSlot::MappedType(t) => t.source_coordinate(),
             TemplateTypeTypeNodeSlot::ImportType(t) => t.source_coordinate(),
             TemplateTypeTypeNodeSlot::InferType(t) => t.source_coordinate(),
@@ -15821,10 +15759,8 @@ impl ::sittir_core::view::KindOf for TemplateTypeTypeNodeSlot {
             Self::LookupType(inner) => inner.kind_in(kinds),
             Self::ConditionalType(inner) => inner.kind_in(kinds),
             Self::TemplateLiteralType(inner) => inner.kind_in(kinds),
-            Self::IntersectionTypeList(inner) => inner.kind_in(kinds),
-            Self::IntersectionTypePrefix(inner) => inner.kind_in(kinds),
-            Self::UnionTypeList(inner) => inner.kind_in(kinds),
-            Self::UnionTypePrefix(inner) => inner.kind_in(kinds),
+            Self::AndTypeExpression(inner) => inner.kind_in(kinds),
+            Self::OrTypeExpression(inner) => inner.kind_in(kinds),
             Self::MappedType(inner) => inner.kind_in(kinds),
             Self::ImportType(inner) => inner.kind_in(kinds),
             Self::InferType(inner) => inner.kind_in(kinds),
@@ -15852,10 +15788,8 @@ impl ::sittir_core::render::Render for TemplateTypeTypeNodeSlot {
             TemplateTypeTypeNodeSlot::LookupType(inner) => inner.render(w),
             TemplateTypeTypeNodeSlot::ConditionalType(inner) => inner.render(w),
             TemplateTypeTypeNodeSlot::TemplateLiteralType(inner) => inner.render(w),
-            TemplateTypeTypeNodeSlot::IntersectionTypeList(inner) => inner.render(w),
-            TemplateTypeTypeNodeSlot::IntersectionTypePrefix(inner) => inner.render(w),
-            TemplateTypeTypeNodeSlot::UnionTypeList(inner) => inner.render(w),
-            TemplateTypeTypeNodeSlot::UnionTypePrefix(inner) => inner.render(w),
+            TemplateTypeTypeNodeSlot::AndTypeExpression(inner) => inner.render(w),
+            TemplateTypeTypeNodeSlot::OrTypeExpression(inner) => inner.render(w),
             TemplateTypeTypeNodeSlot::MappedType(inner) => inner.as_ref().render(w),
             TemplateTypeTypeNodeSlot::ImportType(inner) => inner.as_ref().render(w),
             TemplateTypeTypeNodeSlot::InferType(inner) => inner.render(w),
@@ -15884,10 +15818,8 @@ impl ::sittir_core::view::KindOf for TemplateTypeTypeNodeSlotRecord<'_> {
             Self::LookupType(inner) => inner.kind_in(kinds),
             Self::ConditionalType(inner) => inner.kind_in(kinds),
             Self::TemplateLiteralType(inner) => inner.kind_in(kinds),
-            Self::IntersectionTypeList(inner) => inner.kind_in(kinds),
-            Self::IntersectionTypePrefix(inner) => inner.kind_in(kinds),
-            Self::UnionTypeList(inner) => inner.kind_in(kinds),
-            Self::UnionTypePrefix(inner) => inner.kind_in(kinds),
+            Self::AndTypeExpression(inner) => inner.kind_in(kinds),
+            Self::OrTypeExpression(inner) => inner.kind_in(kinds),
             Self::MappedType(inner) => inner.kind_in(kinds),
             Self::ImportType(inner) => inner.kind_in(kinds),
             Self::InferType(inner) => inner.kind_in(kinds),
@@ -15915,10 +15847,8 @@ impl ::sittir_core::render::Render for TemplateTypeTypeNodeSlotRecord<'_> {
             TemplateTypeTypeNodeSlotRecord::LookupType(inner) => inner.render(w),
             TemplateTypeTypeNodeSlotRecord::ConditionalType(inner) => inner.render(w),
             TemplateTypeTypeNodeSlotRecord::TemplateLiteralType(inner) => inner.render(w),
-            TemplateTypeTypeNodeSlotRecord::IntersectionTypeList(inner) => inner.render(w),
-            TemplateTypeTypeNodeSlotRecord::IntersectionTypePrefix(inner) => inner.render(w),
-            TemplateTypeTypeNodeSlotRecord::UnionTypeList(inner) => inner.render(w),
-            TemplateTypeTypeNodeSlotRecord::UnionTypePrefix(inner) => inner.render(w),
+            TemplateTypeTypeNodeSlotRecord::AndTypeExpression(inner) => inner.render(w),
+            TemplateTypeTypeNodeSlotRecord::OrTypeExpression(inner) => inner.render(w),
             TemplateTypeTypeNodeSlotRecord::MappedType(inner) => inner.render(w),
             TemplateTypeTypeNodeSlotRecord::ImportType(inner) => inner.render(w),
             TemplateTypeTypeNodeSlotRecord::InferType(inner) => inner.render(w),
@@ -16856,14 +16786,10 @@ pub enum IndexTypeQueryTypeNodeSlot {
     ConditionalType(ConditionalTypeNode),
     #[kind(kind::TEMPLATE_LITERAL_TYPE)]
     TemplateLiteralType(TemplateLiteralTypeNode),
-    #[kind(kind::INTERSECTION_TYPE_LIST)]
-    IntersectionTypeList(IntersectionTypeListNode),
-    #[kind(kind::INTERSECTION_TYPE_PREFIX)]
-    IntersectionTypePrefix(IntersectionTypePrefixNode),
-    #[kind(kind::UNION_TYPE_LIST)]
-    UnionTypeList(UnionTypeListNode),
-    #[kind(kind::UNION_TYPE_PREFIX)]
-    UnionTypePrefix(UnionTypePrefixNode),
+    #[kind(display(kind::AND_TYPE_EXPRESSION))]
+    AndTypeExpression(AndTypeExpressionNode),
+    #[kind(display(kind::OR_TYPE_EXPRESSION))]
+    OrTypeExpression(OrTypeExpressionNode),
     #[kind(kind::MAPPED_TYPE)]
     MappedType(Box<MappedTypeNode>),
     #[kind(kind::IMPORT_TYPE)]
@@ -16898,10 +16824,8 @@ impl ::sittir_core::prepare::Prepare for IndexTypeQueryTypeNodeSlot {
             IndexTypeQueryTypeNodeSlot::LookupType(t) => t.prepare(ctx),
             IndexTypeQueryTypeNodeSlot::ConditionalType(t) => t.prepare(ctx),
             IndexTypeQueryTypeNodeSlot::TemplateLiteralType(t) => t.prepare(ctx),
-            IndexTypeQueryTypeNodeSlot::IntersectionTypeList(t) => t.prepare(ctx),
-            IndexTypeQueryTypeNodeSlot::IntersectionTypePrefix(t) => t.prepare(ctx),
-            IndexTypeQueryTypeNodeSlot::UnionTypeList(t) => t.prepare(ctx),
-            IndexTypeQueryTypeNodeSlot::UnionTypePrefix(t) => t.prepare(ctx),
+            IndexTypeQueryTypeNodeSlot::AndTypeExpression(t) => t.prepare(ctx),
+            IndexTypeQueryTypeNodeSlot::OrTypeExpression(t) => t.prepare(ctx),
             IndexTypeQueryTypeNodeSlot::MappedType(t) => t.prepare(ctx),
             IndexTypeQueryTypeNodeSlot::ImportType(t) => t.prepare(ctx),
             IndexTypeQueryTypeNodeSlot::ReadonlyType(t) => t.prepare(ctx),
@@ -16927,10 +16851,8 @@ impl ::sittir_core::prepare::Prepare for IndexTypeQueryTypeNodeSlot {
             IndexTypeQueryTypeNodeSlot::LookupType(t) => t.gap_edges(),
             IndexTypeQueryTypeNodeSlot::ConditionalType(t) => t.gap_edges(),
             IndexTypeQueryTypeNodeSlot::TemplateLiteralType(t) => t.gap_edges(),
-            IndexTypeQueryTypeNodeSlot::IntersectionTypeList(t) => t.gap_edges(),
-            IndexTypeQueryTypeNodeSlot::IntersectionTypePrefix(t) => t.gap_edges(),
-            IndexTypeQueryTypeNodeSlot::UnionTypeList(t) => t.gap_edges(),
-            IndexTypeQueryTypeNodeSlot::UnionTypePrefix(t) => t.gap_edges(),
+            IndexTypeQueryTypeNodeSlot::AndTypeExpression(t) => t.gap_edges(),
+            IndexTypeQueryTypeNodeSlot::OrTypeExpression(t) => t.gap_edges(),
             IndexTypeQueryTypeNodeSlot::MappedType(t) => t.gap_edges(),
             IndexTypeQueryTypeNodeSlot::ImportType(t) => t.gap_edges(),
             IndexTypeQueryTypeNodeSlot::ReadonlyType(t) => t.gap_edges(),
@@ -16956,10 +16878,8 @@ impl ::sittir_core::prepare::Prepare for IndexTypeQueryTypeNodeSlot {
             IndexTypeQueryTypeNodeSlot::LookupType(t) => t.snapshot_edge(),
             IndexTypeQueryTypeNodeSlot::ConditionalType(t) => t.snapshot_edge(),
             IndexTypeQueryTypeNodeSlot::TemplateLiteralType(t) => t.snapshot_edge(),
-            IndexTypeQueryTypeNodeSlot::IntersectionTypeList(t) => t.snapshot_edge(),
-            IndexTypeQueryTypeNodeSlot::IntersectionTypePrefix(t) => t.snapshot_edge(),
-            IndexTypeQueryTypeNodeSlot::UnionTypeList(t) => t.snapshot_edge(),
-            IndexTypeQueryTypeNodeSlot::UnionTypePrefix(t) => t.snapshot_edge(),
+            IndexTypeQueryTypeNodeSlot::AndTypeExpression(t) => t.snapshot_edge(),
+            IndexTypeQueryTypeNodeSlot::OrTypeExpression(t) => t.snapshot_edge(),
             IndexTypeQueryTypeNodeSlot::MappedType(t) => t.snapshot_edge(),
             IndexTypeQueryTypeNodeSlot::ImportType(t) => t.snapshot_edge(),
             IndexTypeQueryTypeNodeSlot::ReadonlyType(t) => t.snapshot_edge(),
@@ -16985,10 +16905,8 @@ impl ::sittir_core::prepare::Prepare for IndexTypeQueryTypeNodeSlot {
             IndexTypeQueryTypeNodeSlot::LookupType(t) => t.source_coordinate(),
             IndexTypeQueryTypeNodeSlot::ConditionalType(t) => t.source_coordinate(),
             IndexTypeQueryTypeNodeSlot::TemplateLiteralType(t) => t.source_coordinate(),
-            IndexTypeQueryTypeNodeSlot::IntersectionTypeList(t) => t.source_coordinate(),
-            IndexTypeQueryTypeNodeSlot::IntersectionTypePrefix(t) => t.source_coordinate(),
-            IndexTypeQueryTypeNodeSlot::UnionTypeList(t) => t.source_coordinate(),
-            IndexTypeQueryTypeNodeSlot::UnionTypePrefix(t) => t.source_coordinate(),
+            IndexTypeQueryTypeNodeSlot::AndTypeExpression(t) => t.source_coordinate(),
+            IndexTypeQueryTypeNodeSlot::OrTypeExpression(t) => t.source_coordinate(),
             IndexTypeQueryTypeNodeSlot::MappedType(t) => t.source_coordinate(),
             IndexTypeQueryTypeNodeSlot::ImportType(t) => t.source_coordinate(),
             IndexTypeQueryTypeNodeSlot::ReadonlyType(t) => t.source_coordinate(),
@@ -17023,10 +16941,8 @@ impl ::sittir_core::view::KindOf for IndexTypeQueryTypeNodeSlot {
             Self::LookupType(inner) => inner.kind_in(kinds),
             Self::ConditionalType(inner) => inner.kind_in(kinds),
             Self::TemplateLiteralType(inner) => inner.kind_in(kinds),
-            Self::IntersectionTypeList(inner) => inner.kind_in(kinds),
-            Self::IntersectionTypePrefix(inner) => inner.kind_in(kinds),
-            Self::UnionTypeList(inner) => inner.kind_in(kinds),
-            Self::UnionTypePrefix(inner) => inner.kind_in(kinds),
+            Self::AndTypeExpression(inner) => inner.kind_in(kinds),
+            Self::OrTypeExpression(inner) => inner.kind_in(kinds),
             Self::MappedType(inner) => inner.kind_in(kinds),
             Self::ImportType(inner) => inner.kind_in(kinds),
             Self::ReadonlyType(inner) => inner.kind_in(kinds),
@@ -17055,10 +16971,8 @@ impl ::sittir_core::render::Render for IndexTypeQueryTypeNodeSlot {
             IndexTypeQueryTypeNodeSlot::LookupType(inner) => inner.render(w),
             IndexTypeQueryTypeNodeSlot::ConditionalType(inner) => inner.render(w),
             IndexTypeQueryTypeNodeSlot::TemplateLiteralType(inner) => inner.render(w),
-            IndexTypeQueryTypeNodeSlot::IntersectionTypeList(inner) => inner.render(w),
-            IndexTypeQueryTypeNodeSlot::IntersectionTypePrefix(inner) => inner.render(w),
-            IndexTypeQueryTypeNodeSlot::UnionTypeList(inner) => inner.render(w),
-            IndexTypeQueryTypeNodeSlot::UnionTypePrefix(inner) => inner.render(w),
+            IndexTypeQueryTypeNodeSlot::AndTypeExpression(inner) => inner.render(w),
+            IndexTypeQueryTypeNodeSlot::OrTypeExpression(inner) => inner.render(w),
             IndexTypeQueryTypeNodeSlot::MappedType(inner) => inner.as_ref().render(w),
             IndexTypeQueryTypeNodeSlot::ImportType(inner) => inner.as_ref().render(w),
             IndexTypeQueryTypeNodeSlot::ReadonlyType(inner) => inner.render(w),
@@ -17088,10 +17002,8 @@ impl ::sittir_core::view::KindOf for IndexTypeQueryTypeNodeSlotRecord<'_> {
             Self::LookupType(inner) => inner.kind_in(kinds),
             Self::ConditionalType(inner) => inner.kind_in(kinds),
             Self::TemplateLiteralType(inner) => inner.kind_in(kinds),
-            Self::IntersectionTypeList(inner) => inner.kind_in(kinds),
-            Self::IntersectionTypePrefix(inner) => inner.kind_in(kinds),
-            Self::UnionTypeList(inner) => inner.kind_in(kinds),
-            Self::UnionTypePrefix(inner) => inner.kind_in(kinds),
+            Self::AndTypeExpression(inner) => inner.kind_in(kinds),
+            Self::OrTypeExpression(inner) => inner.kind_in(kinds),
             Self::MappedType(inner) => inner.kind_in(kinds),
             Self::ImportType(inner) => inner.kind_in(kinds),
             Self::ReadonlyType(inner) => inner.kind_in(kinds),
@@ -17120,10 +17032,8 @@ impl ::sittir_core::render::Render for IndexTypeQueryTypeNodeSlotRecord<'_> {
             IndexTypeQueryTypeNodeSlotRecord::LookupType(inner) => inner.render(w),
             IndexTypeQueryTypeNodeSlotRecord::ConditionalType(inner) => inner.render(w),
             IndexTypeQueryTypeNodeSlotRecord::TemplateLiteralType(inner) => inner.render(w),
-            IndexTypeQueryTypeNodeSlotRecord::IntersectionTypeList(inner) => inner.render(w),
-            IndexTypeQueryTypeNodeSlotRecord::IntersectionTypePrefix(inner) => inner.render(w),
-            IndexTypeQueryTypeNodeSlotRecord::UnionTypeList(inner) => inner.render(w),
-            IndexTypeQueryTypeNodeSlotRecord::UnionTypePrefix(inner) => inner.render(w),
+            IndexTypeQueryTypeNodeSlotRecord::AndTypeExpression(inner) => inner.render(w),
+            IndexTypeQueryTypeNodeSlotRecord::OrTypeExpression(inner) => inner.render(w),
             IndexTypeQueryTypeNodeSlotRecord::MappedType(inner) => inner.render(w),
             IndexTypeQueryTypeNodeSlotRecord::ImportType(inner) => inner.render(w),
             IndexTypeQueryTypeNodeSlotRecord::ReadonlyType(inner) => inner.render(w),
@@ -17557,14 +17467,10 @@ pub enum FunctionTypeReturnTypeNodeSlot {
     ConditionalType(ConditionalTypeNode),
     #[kind(kind::TEMPLATE_LITERAL_TYPE)]
     TemplateLiteralType(TemplateLiteralTypeNode),
-    #[kind(kind::INTERSECTION_TYPE_LIST)]
-    IntersectionTypeList(IntersectionTypeListNode),
-    #[kind(kind::INTERSECTION_TYPE_PREFIX)]
-    IntersectionTypePrefix(IntersectionTypePrefixNode),
-    #[kind(kind::UNION_TYPE_LIST)]
-    UnionTypeList(UnionTypeListNode),
-    #[kind(kind::UNION_TYPE_PREFIX)]
-    UnionTypePrefix(UnionTypePrefixNode),
+    #[kind(display(kind::AND_TYPE_EXPRESSION))]
+    AndTypeExpression(AndTypeExpressionNode),
+    #[kind(display(kind::OR_TYPE_EXPRESSION))]
+    OrTypeExpression(OrTypeExpressionNode),
     #[kind(kind::MAPPED_TYPE)]
     MappedType(Box<MappedTypeNode>),
     #[kind(kind::IMPORT_TYPE)]
@@ -17607,10 +17513,8 @@ impl ::sittir_core::prepare::Prepare for FunctionTypeReturnTypeNodeSlot {
             FunctionTypeReturnTypeNodeSlot::LookupType(t) => t.prepare(ctx),
             FunctionTypeReturnTypeNodeSlot::ConditionalType(t) => t.prepare(ctx),
             FunctionTypeReturnTypeNodeSlot::TemplateLiteralType(t) => t.prepare(ctx),
-            FunctionTypeReturnTypeNodeSlot::IntersectionTypeList(t) => t.prepare(ctx),
-            FunctionTypeReturnTypeNodeSlot::IntersectionTypePrefix(t) => t.prepare(ctx),
-            FunctionTypeReturnTypeNodeSlot::UnionTypeList(t) => t.prepare(ctx),
-            FunctionTypeReturnTypeNodeSlot::UnionTypePrefix(t) => t.prepare(ctx),
+            FunctionTypeReturnTypeNodeSlot::AndTypeExpression(t) => t.prepare(ctx),
+            FunctionTypeReturnTypeNodeSlot::OrTypeExpression(t) => t.prepare(ctx),
             FunctionTypeReturnTypeNodeSlot::MappedType(t) => t.prepare(ctx),
             FunctionTypeReturnTypeNodeSlot::ImportType(t) => t.prepare(ctx),
             FunctionTypeReturnTypeNodeSlot::FunctionType(t) => t.prepare(ctx),
@@ -17640,10 +17544,8 @@ impl ::sittir_core::prepare::Prepare for FunctionTypeReturnTypeNodeSlot {
             FunctionTypeReturnTypeNodeSlot::LookupType(t) => t.gap_edges(),
             FunctionTypeReturnTypeNodeSlot::ConditionalType(t) => t.gap_edges(),
             FunctionTypeReturnTypeNodeSlot::TemplateLiteralType(t) => t.gap_edges(),
-            FunctionTypeReturnTypeNodeSlot::IntersectionTypeList(t) => t.gap_edges(),
-            FunctionTypeReturnTypeNodeSlot::IntersectionTypePrefix(t) => t.gap_edges(),
-            FunctionTypeReturnTypeNodeSlot::UnionTypeList(t) => t.gap_edges(),
-            FunctionTypeReturnTypeNodeSlot::UnionTypePrefix(t) => t.gap_edges(),
+            FunctionTypeReturnTypeNodeSlot::AndTypeExpression(t) => t.gap_edges(),
+            FunctionTypeReturnTypeNodeSlot::OrTypeExpression(t) => t.gap_edges(),
             FunctionTypeReturnTypeNodeSlot::MappedType(t) => t.gap_edges(),
             FunctionTypeReturnTypeNodeSlot::ImportType(t) => t.gap_edges(),
             FunctionTypeReturnTypeNodeSlot::FunctionType(t) => t.gap_edges(),
@@ -17673,10 +17575,8 @@ impl ::sittir_core::prepare::Prepare for FunctionTypeReturnTypeNodeSlot {
             FunctionTypeReturnTypeNodeSlot::LookupType(t) => t.snapshot_edge(),
             FunctionTypeReturnTypeNodeSlot::ConditionalType(t) => t.snapshot_edge(),
             FunctionTypeReturnTypeNodeSlot::TemplateLiteralType(t) => t.snapshot_edge(),
-            FunctionTypeReturnTypeNodeSlot::IntersectionTypeList(t) => t.snapshot_edge(),
-            FunctionTypeReturnTypeNodeSlot::IntersectionTypePrefix(t) => t.snapshot_edge(),
-            FunctionTypeReturnTypeNodeSlot::UnionTypeList(t) => t.snapshot_edge(),
-            FunctionTypeReturnTypeNodeSlot::UnionTypePrefix(t) => t.snapshot_edge(),
+            FunctionTypeReturnTypeNodeSlot::AndTypeExpression(t) => t.snapshot_edge(),
+            FunctionTypeReturnTypeNodeSlot::OrTypeExpression(t) => t.snapshot_edge(),
             FunctionTypeReturnTypeNodeSlot::MappedType(t) => t.snapshot_edge(),
             FunctionTypeReturnTypeNodeSlot::ImportType(t) => t.snapshot_edge(),
             FunctionTypeReturnTypeNodeSlot::FunctionType(t) => t.snapshot_edge(),
@@ -17706,10 +17606,8 @@ impl ::sittir_core::prepare::Prepare for FunctionTypeReturnTypeNodeSlot {
             FunctionTypeReturnTypeNodeSlot::LookupType(t) => t.source_coordinate(),
             FunctionTypeReturnTypeNodeSlot::ConditionalType(t) => t.source_coordinate(),
             FunctionTypeReturnTypeNodeSlot::TemplateLiteralType(t) => t.source_coordinate(),
-            FunctionTypeReturnTypeNodeSlot::IntersectionTypeList(t) => t.source_coordinate(),
-            FunctionTypeReturnTypeNodeSlot::IntersectionTypePrefix(t) => t.source_coordinate(),
-            FunctionTypeReturnTypeNodeSlot::UnionTypeList(t) => t.source_coordinate(),
-            FunctionTypeReturnTypeNodeSlot::UnionTypePrefix(t) => t.source_coordinate(),
+            FunctionTypeReturnTypeNodeSlot::AndTypeExpression(t) => t.source_coordinate(),
+            FunctionTypeReturnTypeNodeSlot::OrTypeExpression(t) => t.source_coordinate(),
             FunctionTypeReturnTypeNodeSlot::MappedType(t) => t.source_coordinate(),
             FunctionTypeReturnTypeNodeSlot::ImportType(t) => t.source_coordinate(),
             FunctionTypeReturnTypeNodeSlot::FunctionType(t) => t.source_coordinate(),
@@ -17748,10 +17646,8 @@ impl ::sittir_core::view::KindOf for FunctionTypeReturnTypeNodeSlot {
             Self::LookupType(inner) => inner.kind_in(kinds),
             Self::ConditionalType(inner) => inner.kind_in(kinds),
             Self::TemplateLiteralType(inner) => inner.kind_in(kinds),
-            Self::IntersectionTypeList(inner) => inner.kind_in(kinds),
-            Self::IntersectionTypePrefix(inner) => inner.kind_in(kinds),
-            Self::UnionTypeList(inner) => inner.kind_in(kinds),
-            Self::UnionTypePrefix(inner) => inner.kind_in(kinds),
+            Self::AndTypeExpression(inner) => inner.kind_in(kinds),
+            Self::OrTypeExpression(inner) => inner.kind_in(kinds),
             Self::MappedType(inner) => inner.kind_in(kinds),
             Self::ImportType(inner) => inner.kind_in(kinds),
             Self::FunctionType(inner) => inner.kind_in(kinds),
@@ -17784,10 +17680,8 @@ impl ::sittir_core::render::Render for FunctionTypeReturnTypeNodeSlot {
             FunctionTypeReturnTypeNodeSlot::LookupType(inner) => inner.render(w),
             FunctionTypeReturnTypeNodeSlot::ConditionalType(inner) => inner.render(w),
             FunctionTypeReturnTypeNodeSlot::TemplateLiteralType(inner) => inner.render(w),
-            FunctionTypeReturnTypeNodeSlot::IntersectionTypeList(inner) => inner.render(w),
-            FunctionTypeReturnTypeNodeSlot::IntersectionTypePrefix(inner) => inner.render(w),
-            FunctionTypeReturnTypeNodeSlot::UnionTypeList(inner) => inner.render(w),
-            FunctionTypeReturnTypeNodeSlot::UnionTypePrefix(inner) => inner.render(w),
+            FunctionTypeReturnTypeNodeSlot::AndTypeExpression(inner) => inner.render(w),
+            FunctionTypeReturnTypeNodeSlot::OrTypeExpression(inner) => inner.render(w),
             FunctionTypeReturnTypeNodeSlot::MappedType(inner) => inner.as_ref().render(w),
             FunctionTypeReturnTypeNodeSlot::ImportType(inner) => inner.as_ref().render(w),
             FunctionTypeReturnTypeNodeSlot::FunctionType(inner) => inner.render(w),
@@ -17821,10 +17715,8 @@ impl ::sittir_core::view::KindOf for FunctionTypeReturnTypeNodeSlotRecord<'_> {
             Self::LookupType(inner) => inner.kind_in(kinds),
             Self::ConditionalType(inner) => inner.kind_in(kinds),
             Self::TemplateLiteralType(inner) => inner.kind_in(kinds),
-            Self::IntersectionTypeList(inner) => inner.kind_in(kinds),
-            Self::IntersectionTypePrefix(inner) => inner.kind_in(kinds),
-            Self::UnionTypeList(inner) => inner.kind_in(kinds),
-            Self::UnionTypePrefix(inner) => inner.kind_in(kinds),
+            Self::AndTypeExpression(inner) => inner.kind_in(kinds),
+            Self::OrTypeExpression(inner) => inner.kind_in(kinds),
             Self::MappedType(inner) => inner.kind_in(kinds),
             Self::ImportType(inner) => inner.kind_in(kinds),
             Self::FunctionType(inner) => inner.kind_in(kinds),
@@ -17857,10 +17749,8 @@ impl ::sittir_core::render::Render for FunctionTypeReturnTypeNodeSlotRecord<'_> 
             FunctionTypeReturnTypeNodeSlotRecord::LookupType(inner) => inner.render(w),
             FunctionTypeReturnTypeNodeSlotRecord::ConditionalType(inner) => inner.render(w),
             FunctionTypeReturnTypeNodeSlotRecord::TemplateLiteralType(inner) => inner.render(w),
-            FunctionTypeReturnTypeNodeSlotRecord::IntersectionTypeList(inner) => inner.render(w),
-            FunctionTypeReturnTypeNodeSlotRecord::IntersectionTypePrefix(inner) => inner.render(w),
-            FunctionTypeReturnTypeNodeSlotRecord::UnionTypeList(inner) => inner.render(w),
-            FunctionTypeReturnTypeNodeSlotRecord::UnionTypePrefix(inner) => inner.render(w),
+            FunctionTypeReturnTypeNodeSlotRecord::AndTypeExpression(inner) => inner.render(w),
+            FunctionTypeReturnTypeNodeSlotRecord::OrTypeExpression(inner) => inner.render(w),
             FunctionTypeReturnTypeNodeSlotRecord::MappedType(inner) => inner.render(w),
             FunctionTypeReturnTypeNodeSlotRecord::ImportType(inner) => inner.render(w),
             FunctionTypeReturnTypeNodeSlotRecord::FunctionType(inner) => inner.render(w),
@@ -17996,14 +17886,10 @@ pub enum TupleTypeMembersItemNodeSlot {
     ConditionalType(ConditionalTypeNode),
     #[kind(kind::TEMPLATE_LITERAL_TYPE)]
     TemplateLiteralType(TemplateLiteralTypeNode),
-    #[kind(kind::INTERSECTION_TYPE_LIST)]
-    IntersectionTypeList(IntersectionTypeListNode),
-    #[kind(kind::INTERSECTION_TYPE_PREFIX)]
-    IntersectionTypePrefix(IntersectionTypePrefixNode),
-    #[kind(kind::UNION_TYPE_LIST)]
-    UnionTypeList(UnionTypeListNode),
-    #[kind(kind::UNION_TYPE_PREFIX)]
-    UnionTypePrefix(UnionTypePrefixNode),
+    #[kind(display(kind::AND_TYPE_EXPRESSION))]
+    AndTypeExpression(AndTypeExpressionNode),
+    #[kind(display(kind::OR_TYPE_EXPRESSION))]
+    OrTypeExpression(OrTypeExpressionNode),
     #[kind(kind::MAPPED_TYPE)]
     MappedType(Box<MappedTypeNode>),
     #[kind(kind::IMPORT_TYPE)]
@@ -18046,10 +17932,8 @@ impl ::sittir_core::prepare::Prepare for TupleTypeMembersItemNodeSlot {
             TupleTypeMembersItemNodeSlot::LookupType(t) => t.prepare(ctx),
             TupleTypeMembersItemNodeSlot::ConditionalType(t) => t.prepare(ctx),
             TupleTypeMembersItemNodeSlot::TemplateLiteralType(t) => t.prepare(ctx),
-            TupleTypeMembersItemNodeSlot::IntersectionTypeList(t) => t.prepare(ctx),
-            TupleTypeMembersItemNodeSlot::IntersectionTypePrefix(t) => t.prepare(ctx),
-            TupleTypeMembersItemNodeSlot::UnionTypeList(t) => t.prepare(ctx),
-            TupleTypeMembersItemNodeSlot::UnionTypePrefix(t) => t.prepare(ctx),
+            TupleTypeMembersItemNodeSlot::AndTypeExpression(t) => t.prepare(ctx),
+            TupleTypeMembersItemNodeSlot::OrTypeExpression(t) => t.prepare(ctx),
             TupleTypeMembersItemNodeSlot::MappedType(t) => t.prepare(ctx),
             TupleTypeMembersItemNodeSlot::ImportType(t) => t.prepare(ctx),
             TupleTypeMembersItemNodeSlot::FunctionType(t) => t.prepare(ctx),
@@ -18081,10 +17965,8 @@ impl ::sittir_core::prepare::Prepare for TupleTypeMembersItemNodeSlot {
             TupleTypeMembersItemNodeSlot::LookupType(t) => t.gap_edges(),
             TupleTypeMembersItemNodeSlot::ConditionalType(t) => t.gap_edges(),
             TupleTypeMembersItemNodeSlot::TemplateLiteralType(t) => t.gap_edges(),
-            TupleTypeMembersItemNodeSlot::IntersectionTypeList(t) => t.gap_edges(),
-            TupleTypeMembersItemNodeSlot::IntersectionTypePrefix(t) => t.gap_edges(),
-            TupleTypeMembersItemNodeSlot::UnionTypeList(t) => t.gap_edges(),
-            TupleTypeMembersItemNodeSlot::UnionTypePrefix(t) => t.gap_edges(),
+            TupleTypeMembersItemNodeSlot::AndTypeExpression(t) => t.gap_edges(),
+            TupleTypeMembersItemNodeSlot::OrTypeExpression(t) => t.gap_edges(),
             TupleTypeMembersItemNodeSlot::MappedType(t) => t.gap_edges(),
             TupleTypeMembersItemNodeSlot::ImportType(t) => t.gap_edges(),
             TupleTypeMembersItemNodeSlot::FunctionType(t) => t.gap_edges(),
@@ -18116,10 +17998,8 @@ impl ::sittir_core::prepare::Prepare for TupleTypeMembersItemNodeSlot {
             TupleTypeMembersItemNodeSlot::LookupType(t) => t.snapshot_edge(),
             TupleTypeMembersItemNodeSlot::ConditionalType(t) => t.snapshot_edge(),
             TupleTypeMembersItemNodeSlot::TemplateLiteralType(t) => t.snapshot_edge(),
-            TupleTypeMembersItemNodeSlot::IntersectionTypeList(t) => t.snapshot_edge(),
-            TupleTypeMembersItemNodeSlot::IntersectionTypePrefix(t) => t.snapshot_edge(),
-            TupleTypeMembersItemNodeSlot::UnionTypeList(t) => t.snapshot_edge(),
-            TupleTypeMembersItemNodeSlot::UnionTypePrefix(t) => t.snapshot_edge(),
+            TupleTypeMembersItemNodeSlot::AndTypeExpression(t) => t.snapshot_edge(),
+            TupleTypeMembersItemNodeSlot::OrTypeExpression(t) => t.snapshot_edge(),
             TupleTypeMembersItemNodeSlot::MappedType(t) => t.snapshot_edge(),
             TupleTypeMembersItemNodeSlot::ImportType(t) => t.snapshot_edge(),
             TupleTypeMembersItemNodeSlot::FunctionType(t) => t.snapshot_edge(),
@@ -18151,10 +18031,8 @@ impl ::sittir_core::prepare::Prepare for TupleTypeMembersItemNodeSlot {
             TupleTypeMembersItemNodeSlot::LookupType(t) => t.source_coordinate(),
             TupleTypeMembersItemNodeSlot::ConditionalType(t) => t.source_coordinate(),
             TupleTypeMembersItemNodeSlot::TemplateLiteralType(t) => t.source_coordinate(),
-            TupleTypeMembersItemNodeSlot::IntersectionTypeList(t) => t.source_coordinate(),
-            TupleTypeMembersItemNodeSlot::IntersectionTypePrefix(t) => t.source_coordinate(),
-            TupleTypeMembersItemNodeSlot::UnionTypeList(t) => t.source_coordinate(),
-            TupleTypeMembersItemNodeSlot::UnionTypePrefix(t) => t.source_coordinate(),
+            TupleTypeMembersItemNodeSlot::AndTypeExpression(t) => t.source_coordinate(),
+            TupleTypeMembersItemNodeSlot::OrTypeExpression(t) => t.source_coordinate(),
             TupleTypeMembersItemNodeSlot::MappedType(t) => t.source_coordinate(),
             TupleTypeMembersItemNodeSlot::ImportType(t) => t.source_coordinate(),
             TupleTypeMembersItemNodeSlot::FunctionType(t) => t.source_coordinate(),
@@ -18195,10 +18073,8 @@ impl ::sittir_core::view::KindOf for TupleTypeMembersItemNodeSlot {
             Self::LookupType(inner) => inner.kind_in(kinds),
             Self::ConditionalType(inner) => inner.kind_in(kinds),
             Self::TemplateLiteralType(inner) => inner.kind_in(kinds),
-            Self::IntersectionTypeList(inner) => inner.kind_in(kinds),
-            Self::IntersectionTypePrefix(inner) => inner.kind_in(kinds),
-            Self::UnionTypeList(inner) => inner.kind_in(kinds),
-            Self::UnionTypePrefix(inner) => inner.kind_in(kinds),
+            Self::AndTypeExpression(inner) => inner.kind_in(kinds),
+            Self::OrTypeExpression(inner) => inner.kind_in(kinds),
             Self::MappedType(inner) => inner.kind_in(kinds),
             Self::ImportType(inner) => inner.kind_in(kinds),
             Self::FunctionType(inner) => inner.kind_in(kinds),
@@ -18233,10 +18109,8 @@ impl ::sittir_core::render::Render for TupleTypeMembersItemNodeSlot {
             TupleTypeMembersItemNodeSlot::LookupType(inner) => inner.render(w),
             TupleTypeMembersItemNodeSlot::ConditionalType(inner) => inner.render(w),
             TupleTypeMembersItemNodeSlot::TemplateLiteralType(inner) => inner.render(w),
-            TupleTypeMembersItemNodeSlot::IntersectionTypeList(inner) => inner.render(w),
-            TupleTypeMembersItemNodeSlot::IntersectionTypePrefix(inner) => inner.render(w),
-            TupleTypeMembersItemNodeSlot::UnionTypeList(inner) => inner.render(w),
-            TupleTypeMembersItemNodeSlot::UnionTypePrefix(inner) => inner.render(w),
+            TupleTypeMembersItemNodeSlot::AndTypeExpression(inner) => inner.render(w),
+            TupleTypeMembersItemNodeSlot::OrTypeExpression(inner) => inner.render(w),
             TupleTypeMembersItemNodeSlot::MappedType(inner) => inner.as_ref().render(w),
             TupleTypeMembersItemNodeSlot::ImportType(inner) => inner.as_ref().render(w),
             TupleTypeMembersItemNodeSlot::FunctionType(inner) => inner.render(w),
@@ -18272,10 +18146,8 @@ impl ::sittir_core::view::KindOf for TupleTypeMembersItemNodeSlotRecord<'_> {
             Self::LookupType(inner) => inner.kind_in(kinds),
             Self::ConditionalType(inner) => inner.kind_in(kinds),
             Self::TemplateLiteralType(inner) => inner.kind_in(kinds),
-            Self::IntersectionTypeList(inner) => inner.kind_in(kinds),
-            Self::IntersectionTypePrefix(inner) => inner.kind_in(kinds),
-            Self::UnionTypeList(inner) => inner.kind_in(kinds),
-            Self::UnionTypePrefix(inner) => inner.kind_in(kinds),
+            Self::AndTypeExpression(inner) => inner.kind_in(kinds),
+            Self::OrTypeExpression(inner) => inner.kind_in(kinds),
             Self::MappedType(inner) => inner.kind_in(kinds),
             Self::ImportType(inner) => inner.kind_in(kinds),
             Self::FunctionType(inner) => inner.kind_in(kinds),
@@ -18310,10 +18182,8 @@ impl ::sittir_core::render::Render for TupleTypeMembersItemNodeSlotRecord<'_> {
             TupleTypeMembersItemNodeSlotRecord::LookupType(inner) => inner.render(w),
             TupleTypeMembersItemNodeSlotRecord::ConditionalType(inner) => inner.render(w),
             TupleTypeMembersItemNodeSlotRecord::TemplateLiteralType(inner) => inner.render(w),
-            TupleTypeMembersItemNodeSlotRecord::IntersectionTypeList(inner) => inner.render(w),
-            TupleTypeMembersItemNodeSlotRecord::IntersectionTypePrefix(inner) => inner.render(w),
-            TupleTypeMembersItemNodeSlotRecord::UnionTypeList(inner) => inner.render(w),
-            TupleTypeMembersItemNodeSlotRecord::UnionTypePrefix(inner) => inner.render(w),
+            TupleTypeMembersItemNodeSlotRecord::AndTypeExpression(inner) => inner.render(w),
+            TupleTypeMembersItemNodeSlotRecord::OrTypeExpression(inner) => inner.render(w),
             TupleTypeMembersItemNodeSlotRecord::MappedType(inner) => inner.render(w),
             TupleTypeMembersItemNodeSlotRecord::ImportType(inner) => inner.render(w),
             TupleTypeMembersItemNodeSlotRecord::FunctionType(inner) => inner.render(w),
@@ -39261,338 +39131,6 @@ fn prepare_for_initializer_using_kind<N: ForInitializerUsingKindPrepare + ?Sized
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::UNION_TYPE_LIST, words = 3, order = [types], edges = ([slot(types)], [slot(types)]), fields = UnionTypeListFields, prepare = UnionTypeListPrepare, view = UnionTypeListNodeRecord, prepare_fn = prepare_union_type_list)]
-pub struct UnionTypeListNode {
-    #[wire(key = "$_layout")]
-    #[layout]
-    pub layout: Option<Box<NodeLayout>>,
-    #[height]
-    height: u16,
-    #[wire(key = "_types")]
-    #[slot(field = field::TYPES, separator = kind::PIPE, word = 2, run, seated)]
-    pub types: ::sittir_core::NonEmptyVec<::sittir_core::SlotValue<TypeNode>>,
-    #[wire(key = "_types_separator_space_before")]
-    #[space(slot = 2, side = before, site = options::SITE_UNION_TYPE_LIST_TYPES_SEPARATOR_SPACE_BEFORE)]
-    pub types_separator_space_before: Option<KindId>,
-    #[wire(key = "_types_separator_space_after")]
-    #[space(slot = 2, side = after, site = options::SITE_UNION_TYPE_LIST_TYPES_SEPARATOR_SPACE_AFTER)]
-    pub types_separator_space_after: Option<KindId>,
-}
-
-impl ::sittir_core::view::KindOf for UnionTypeListNode {
-    fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
-        [::sittir_core::types::KindId(450)].iter().any(|k| kinds.contains(k))
-    }
-}
-
-impl ::sittir_core::options::Edged for UnionTypeListNode {
-    fn kind_id(&self) -> ::sittir_core::types::KindId { ::sittir_core::types::KindId(450) }
-    fn edges(&self) -> &::sittir_core::options::Edges { self.layout.edges() }
-    fn edges_mut(&mut self) -> &mut ::sittir_core::options::Edges { self.layout.edges_mut() }
-}
-
-impl ::sittir_core::render::Render for UnionTypeListNode {
-    fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::sittir_core::types::KindId(450)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_union_type_list(self, w))
-    }
-}
-
-::sittir_core::records_codec! {
-impl ::sittir_core::view::KindOf for UnionTypeListNodeRecord<'_> {
-    fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
-        [::sittir_core::types::KindId(450)].iter().any(|k| kinds.contains(k))
-    }
-}
-
-impl ::sittir_core::render::Render for UnionTypeListNodeRecord<'_> {
-    fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-        ::sittir_core::arena::RecordLayout::render(UnionTypeListFields::layout(self), Some(::sittir_core::types::KindId(450)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_union_type_list(self, w))
-    }
-}
-
-}
-
-impl ::sittir_core::prepare::Prepare for UnionTypeListNode {
-    fn prepare(&mut self, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
-        prepare_union_type_list(self, &mut (), ctx)
-    }
-    fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
-        Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
-    fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
-        ::sittir_core::layout::Layout::source_coordinate(&self.layout)
-    }
-    fn read_coordinate(cursor: &mut ::sittir_core::tree_sitter::TreeCursor<'_>, ctx: &mut ::sittir_core::read::ReadCtx<'_>) -> Option<Result<Self, ::sittir_core::read::ReadError>> {
-        Some(::sittir_core::read::read_coordinate(cursor, ctx))
-    }
-    fn reads_record(grammar: ::sittir_core::types::KindId, display: ::sittir_core::types::KindId) -> bool {
-        <Self as ::sittir_core::read::ReadNode>::router(grammar, display).is_some()
-    }
-}
-
-fn prepare_union_type_list<N: UnionTypeListPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
-    let mut parts = node.prepare_parts();
-    ::sittir_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::sittir_core::prepare::prepare_edges(::sittir_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::sittir_core::types::KindId(450), (None, None), ctx);
-    { let slot = ::sittir_core::prepare::LayoutTarget::slot(&parts.layout, overlay, "_types"); ::sittir_core::prepare::SlotTarget::fill_gaps(&mut parts.types, overlay, slot.as_deref()); }
-    ::sittir_core::prepare::SeatSlot::fill_seats(&mut parts.types, overlay, options::SEATS_UNION_TYPE_LIST_TYPES, ctx);
-    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.types, overlay, ctx)?;
-    Ok(())
-}
-
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::UNION_TYPE_PREFIX, words = 3, order = [types], edges = ([slot(types)], [slot(types)]), fields = UnionTypePrefixFields, prepare = UnionTypePrefixPrepare, view = UnionTypePrefixNodeRecord, prepare_fn = prepare_union_type_prefix)]
-pub struct UnionTypePrefixNode {
-    #[wire(key = "$_layout")]
-    #[layout]
-    pub layout: Option<Box<NodeLayout>>,
-    #[height]
-    height: u16,
-    #[wire(key = "_types")]
-    #[slot(field = field::TYPES, separator = kind::PIPE, word = 2, run, seated)]
-    pub types: ::sittir_core::NonEmptyVec<::sittir_core::SlotValue<TypeNode>>,
-    #[wire(key = "_types_separator_space_before")]
-    #[space(slot = 2, side = before, site = options::SITE_UNION_TYPE_PREFIX_TYPES_SEPARATOR_SPACE_BEFORE)]
-    pub types_separator_space_before: Option<KindId>,
-    #[wire(key = "_types_separator_space_after")]
-    #[space(slot = 2, side = after, site = options::SITE_UNION_TYPE_PREFIX_TYPES_SEPARATOR_SPACE_AFTER)]
-    pub types_separator_space_after: Option<KindId>,
-}
-
-impl ::sittir_core::view::KindOf for UnionTypePrefixNode {
-    fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
-        [::sittir_core::types::KindId(451)].iter().any(|k| kinds.contains(k))
-    }
-}
-
-impl ::sittir_core::options::Edged for UnionTypePrefixNode {
-    fn kind_id(&self) -> ::sittir_core::types::KindId { ::sittir_core::types::KindId(451) }
-    fn edges(&self) -> &::sittir_core::options::Edges { self.layout.edges() }
-    fn edges_mut(&mut self) -> &mut ::sittir_core::options::Edges { self.layout.edges_mut() }
-}
-
-impl ::sittir_core::render::Render for UnionTypePrefixNode {
-    fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::sittir_core::types::KindId(451)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_union_type_prefix(self, w))
-    }
-}
-
-::sittir_core::records_codec! {
-impl ::sittir_core::view::KindOf for UnionTypePrefixNodeRecord<'_> {
-    fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
-        [::sittir_core::types::KindId(451)].iter().any(|k| kinds.contains(k))
-    }
-}
-
-impl ::sittir_core::render::Render for UnionTypePrefixNodeRecord<'_> {
-    fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-        ::sittir_core::arena::RecordLayout::render(UnionTypePrefixFields::layout(self), Some(::sittir_core::types::KindId(451)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_union_type_prefix(self, w))
-    }
-}
-
-}
-
-impl ::sittir_core::prepare::Prepare for UnionTypePrefixNode {
-    fn prepare(&mut self, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
-        prepare_union_type_prefix(self, &mut (), ctx)
-    }
-    fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
-        Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
-    fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
-        ::sittir_core::layout::Layout::source_coordinate(&self.layout)
-    }
-    fn read_coordinate(cursor: &mut ::sittir_core::tree_sitter::TreeCursor<'_>, ctx: &mut ::sittir_core::read::ReadCtx<'_>) -> Option<Result<Self, ::sittir_core::read::ReadError>> {
-        Some(::sittir_core::read::read_coordinate(cursor, ctx))
-    }
-    fn reads_record(grammar: ::sittir_core::types::KindId, display: ::sittir_core::types::KindId) -> bool {
-        <Self as ::sittir_core::read::ReadNode>::router(grammar, display).is_some()
-    }
-}
-
-fn prepare_union_type_prefix<N: UnionTypePrefixPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
-    let mut parts = node.prepare_parts();
-    ::sittir_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::sittir_core::prepare::prepare_edges(::sittir_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::sittir_core::types::KindId(451), (None, None), ctx);
-    { let slot = ::sittir_core::prepare::LayoutTarget::slot(&parts.layout, overlay, "_types"); ::sittir_core::prepare::SlotTarget::fill_gaps(&mut parts.types, overlay, slot.as_deref()); }
-    ::sittir_core::prepare::SeatSlot::fill_seats(&mut parts.types, overlay, options::SEATS_UNION_TYPE_PREFIX_TYPES, ctx);
-    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.types, overlay, ctx)?;
-    Ok(())
-}
-
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::INTERSECTION_TYPE_LIST, words = 3, order = [types], edges = ([slot(types)], [slot(types)]), fields = IntersectionTypeListFields, prepare = IntersectionTypeListPrepare, view = IntersectionTypeListNodeRecord, prepare_fn = prepare_intersection_type_list)]
-pub struct IntersectionTypeListNode {
-    #[wire(key = "$_layout")]
-    #[layout]
-    pub layout: Option<Box<NodeLayout>>,
-    #[height]
-    height: u16,
-    #[wire(key = "_types")]
-    #[slot(field = field::TYPES, separator = kind::AMP, word = 2, run, seated)]
-    pub types: ::sittir_core::NonEmptyVec<::sittir_core::SlotValue<TypeNode>>,
-    #[wire(key = "_types_separator_space_before")]
-    #[space(slot = 2, side = before, site = options::SITE_INTERSECTION_TYPE_LIST_TYPES_SEPARATOR_SPACE_BEFORE)]
-    pub types_separator_space_before: Option<KindId>,
-    #[wire(key = "_types_separator_space_after")]
-    #[space(slot = 2, side = after, site = options::SITE_INTERSECTION_TYPE_LIST_TYPES_SEPARATOR_SPACE_AFTER)]
-    pub types_separator_space_after: Option<KindId>,
-}
-
-impl ::sittir_core::view::KindOf for IntersectionTypeListNode {
-    fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
-        [::sittir_core::types::KindId(452)].iter().any(|k| kinds.contains(k))
-    }
-}
-
-impl ::sittir_core::options::Edged for IntersectionTypeListNode {
-    fn kind_id(&self) -> ::sittir_core::types::KindId { ::sittir_core::types::KindId(452) }
-    fn edges(&self) -> &::sittir_core::options::Edges { self.layout.edges() }
-    fn edges_mut(&mut self) -> &mut ::sittir_core::options::Edges { self.layout.edges_mut() }
-}
-
-impl ::sittir_core::render::Render for IntersectionTypeListNode {
-    fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::sittir_core::types::KindId(452)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_intersection_type_list(self, w))
-    }
-}
-
-::sittir_core::records_codec! {
-impl ::sittir_core::view::KindOf for IntersectionTypeListNodeRecord<'_> {
-    fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
-        [::sittir_core::types::KindId(452)].iter().any(|k| kinds.contains(k))
-    }
-}
-
-impl ::sittir_core::render::Render for IntersectionTypeListNodeRecord<'_> {
-    fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-        ::sittir_core::arena::RecordLayout::render(IntersectionTypeListFields::layout(self), Some(::sittir_core::types::KindId(452)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_intersection_type_list(self, w))
-    }
-}
-
-}
-
-impl ::sittir_core::prepare::Prepare for IntersectionTypeListNode {
-    fn prepare(&mut self, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
-        prepare_intersection_type_list(self, &mut (), ctx)
-    }
-    fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
-        Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
-    fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
-        ::sittir_core::layout::Layout::source_coordinate(&self.layout)
-    }
-    fn read_coordinate(cursor: &mut ::sittir_core::tree_sitter::TreeCursor<'_>, ctx: &mut ::sittir_core::read::ReadCtx<'_>) -> Option<Result<Self, ::sittir_core::read::ReadError>> {
-        Some(::sittir_core::read::read_coordinate(cursor, ctx))
-    }
-    fn reads_record(grammar: ::sittir_core::types::KindId, display: ::sittir_core::types::KindId) -> bool {
-        <Self as ::sittir_core::read::ReadNode>::router(grammar, display).is_some()
-    }
-}
-
-fn prepare_intersection_type_list<N: IntersectionTypeListPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
-    let mut parts = node.prepare_parts();
-    ::sittir_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::sittir_core::prepare::prepare_edges(::sittir_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::sittir_core::types::KindId(452), (None, None), ctx);
-    { let slot = ::sittir_core::prepare::LayoutTarget::slot(&parts.layout, overlay, "_types"); ::sittir_core::prepare::SlotTarget::fill_gaps(&mut parts.types, overlay, slot.as_deref()); }
-    ::sittir_core::prepare::SeatSlot::fill_seats(&mut parts.types, overlay, options::SEATS_INTERSECTION_TYPE_LIST_TYPES, ctx);
-    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.types, overlay, ctx)?;
-    Ok(())
-}
-
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::INTERSECTION_TYPE_PREFIX, words = 3, order = [types], edges = ([slot(types)], [slot(types)]), fields = IntersectionTypePrefixFields, prepare = IntersectionTypePrefixPrepare, view = IntersectionTypePrefixNodeRecord, prepare_fn = prepare_intersection_type_prefix)]
-pub struct IntersectionTypePrefixNode {
-    #[wire(key = "$_layout")]
-    #[layout]
-    pub layout: Option<Box<NodeLayout>>,
-    #[height]
-    height: u16,
-    #[wire(key = "_types")]
-    #[slot(field = field::TYPES, separator = kind::AMP, word = 2, run, seated)]
-    pub types: ::sittir_core::NonEmptyVec<::sittir_core::SlotValue<TypeNode>>,
-    #[wire(key = "_types_separator_space_before")]
-    #[space(slot = 2, side = before, site = options::SITE_INTERSECTION_TYPE_PREFIX_TYPES_SEPARATOR_SPACE_BEFORE)]
-    pub types_separator_space_before: Option<KindId>,
-    #[wire(key = "_types_separator_space_after")]
-    #[space(slot = 2, side = after, site = options::SITE_INTERSECTION_TYPE_PREFIX_TYPES_SEPARATOR_SPACE_AFTER)]
-    pub types_separator_space_after: Option<KindId>,
-}
-
-impl ::sittir_core::view::KindOf for IntersectionTypePrefixNode {
-    fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
-        [::sittir_core::types::KindId(453)].iter().any(|k| kinds.contains(k))
-    }
-}
-
-impl ::sittir_core::options::Edged for IntersectionTypePrefixNode {
-    fn kind_id(&self) -> ::sittir_core::types::KindId { ::sittir_core::types::KindId(453) }
-    fn edges(&self) -> &::sittir_core::options::Edges { self.layout.edges() }
-    fn edges_mut(&mut self) -> &mut ::sittir_core::options::Edges { self.layout.edges_mut() }
-}
-
-impl ::sittir_core::render::Render for IntersectionTypePrefixNode {
-    fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::sittir_core::types::KindId(453)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_intersection_type_prefix(self, w))
-    }
-}
-
-::sittir_core::records_codec! {
-impl ::sittir_core::view::KindOf for IntersectionTypePrefixNodeRecord<'_> {
-    fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
-        [::sittir_core::types::KindId(453)].iter().any(|k| kinds.contains(k))
-    }
-}
-
-impl ::sittir_core::render::Render for IntersectionTypePrefixNodeRecord<'_> {
-    fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-        ::sittir_core::arena::RecordLayout::render(IntersectionTypePrefixFields::layout(self), Some(::sittir_core::types::KindId(453)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_intersection_type_prefix(self, w))
-    }
-}
-
-}
-
-impl ::sittir_core::prepare::Prepare for IntersectionTypePrefixNode {
-    fn prepare(&mut self, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
-        prepare_intersection_type_prefix(self, &mut (), ctx)
-    }
-    fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
-        Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
-    fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
-        ::sittir_core::layout::Layout::source_coordinate(&self.layout)
-    }
-    fn read_coordinate(cursor: &mut ::sittir_core::tree_sitter::TreeCursor<'_>, ctx: &mut ::sittir_core::read::ReadCtx<'_>) -> Option<Result<Self, ::sittir_core::read::ReadError>> {
-        Some(::sittir_core::read::read_coordinate(cursor, ctx))
-    }
-    fn reads_record(grammar: ::sittir_core::types::KindId, display: ::sittir_core::types::KindId) -> bool {
-        <Self as ::sittir_core::read::ReadNode>::router(grammar, display).is_some()
-    }
-}
-
-fn prepare_intersection_type_prefix<N: IntersectionTypePrefixPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
-    let mut parts = node.prepare_parts();
-    ::sittir_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::sittir_core::prepare::prepare_edges(::sittir_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::sittir_core::types::KindId(453), (None, None), ctx);
-    { let slot = ::sittir_core::prepare::LayoutTarget::slot(&parts.layout, overlay, "_types"); ::sittir_core::prepare::SlotTarget::fill_gaps(&mut parts.types, overlay, slot.as_deref()); }
-    ::sittir_core::prepare::SeatSlot::fill_seats(&mut parts.types, overlay, options::SEATS_INTERSECTION_TYPE_PREFIX_TYPES, ctx);
-    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.types, overlay, ctx)?;
-    Ok(())
-}
-
 #[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum FormalParametersGetAccessorSignatureNode {
@@ -41956,6 +41494,172 @@ fn prepare_qualified_identifier<N: QualifiedIdentifierPrepare + ?Sized>(node: &m
     ::sittir_core::prepare::prepare_edges(::sittir_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::sittir_core::types::KindId(242), (None, None), ctx);
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.qualifier, overlay, ctx)?;
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.name, overlay, ctx)?;
+    Ok(())
+}
+
+#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[node(kind = kind::OR_TYPE_EXPRESSION, stamp = kind::decided_kind, words = 3, order = [types], edges = ([slot(types)], [slot(types)]), fields = OrTypeExpressionFields, prepare = OrTypeExpressionPrepare, view = OrTypeExpressionNodeRecord, prepare_fn = prepare_or_type_expression)]
+pub struct OrTypeExpressionNode {
+    #[wire(key = "$_layout")]
+    #[layout]
+    pub layout: Option<Box<NodeLayout>>,
+    #[height]
+    height: u16,
+    #[wire(key = "_types")]
+    #[slot(field = field::TYPES, separator = kind::PIPE, word = 2, run, seated)]
+    pub types: ::sittir_core::NonEmptyVec<::sittir_core::SlotValue<TypeNode>>,
+    #[wire(key = "_types_separator_space_before")]
+    #[space(slot = 2, side = before, site = options::SITE_OR_TYPE_EXPRESSION_TYPES_SEPARATOR_SPACE_BEFORE)]
+    pub types_separator_space_before: Option<KindId>,
+    #[wire(key = "_types_separator_space_after")]
+    #[space(slot = 2, side = after, site = options::SITE_OR_TYPE_EXPRESSION_TYPES_SEPARATOR_SPACE_AFTER)]
+    pub types_separator_space_after: Option<KindId>,
+}
+
+impl ::sittir_core::view::KindOf for OrTypeExpressionNode {
+    fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
+        [::sittir_core::types::KindId(450)].iter().any(|k| kinds.contains(k))
+    }
+}
+
+impl ::sittir_core::options::Edged for OrTypeExpressionNode {
+    fn kind_id(&self) -> ::sittir_core::types::KindId { ::sittir_core::types::KindId(450) }
+    fn edges(&self) -> &::sittir_core::options::Edges { self.layout.edges() }
+    fn edges_mut(&mut self) -> &mut ::sittir_core::options::Edges { self.layout.edges_mut() }
+}
+
+impl ::sittir_core::render::Render for OrTypeExpressionNode {
+    fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
+        NodeLayout::render(self.layout.as_deref(), Some(::sittir_core::types::KindId(450)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_or_type_expression(self, w))
+    }
+}
+
+::sittir_core::records_codec! {
+impl ::sittir_core::view::KindOf for OrTypeExpressionNodeRecord<'_> {
+    fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
+        [::sittir_core::types::KindId(450)].iter().any(|k| kinds.contains(k))
+    }
+}
+
+impl ::sittir_core::render::Render for OrTypeExpressionNodeRecord<'_> {
+    fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
+        ::sittir_core::arena::RecordLayout::render(OrTypeExpressionFields::layout(self), Some(::sittir_core::types::KindId(450)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_or_type_expression(self, w))
+    }
+}
+
+}
+
+impl ::sittir_core::prepare::Prepare for OrTypeExpressionNode {
+    fn prepare(&mut self, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
+        prepare_or_type_expression(self, &mut (), ctx)
+    }
+    fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
+        Some(self.layout.edges_mut())
+    }
+    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
+        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
+    }
+    fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
+        ::sittir_core::layout::Layout::source_coordinate(&self.layout)
+    }
+    fn read_coordinate(cursor: &mut ::sittir_core::tree_sitter::TreeCursor<'_>, ctx: &mut ::sittir_core::read::ReadCtx<'_>) -> Option<Result<Self, ::sittir_core::read::ReadError>> {
+        Some(::sittir_core::read::read_coordinate(cursor, ctx))
+    }
+    fn reads_record(grammar: ::sittir_core::types::KindId, display: ::sittir_core::types::KindId) -> bool {
+        <Self as ::sittir_core::read::ReadNode>::router(grammar, display).is_some()
+    }
+}
+
+fn prepare_or_type_expression<N: OrTypeExpressionPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
+    let mut parts = node.prepare_parts();
+    ::sittir_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
+    ::sittir_core::prepare::prepare_edges(::sittir_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::sittir_core::types::KindId(450), (None, None), ctx);
+    { let slot = ::sittir_core::prepare::LayoutTarget::slot(&parts.layout, overlay, "_types"); ::sittir_core::prepare::SlotTarget::fill_gaps(&mut parts.types, overlay, slot.as_deref()); }
+    ::sittir_core::prepare::SeatSlot::fill_seats(&mut parts.types, overlay, options::SEATS_OR_TYPE_EXPRESSION_TYPES, ctx);
+    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.types, overlay, ctx)?;
+    Ok(())
+}
+
+#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[node(kind = kind::AND_TYPE_EXPRESSION, stamp = kind::decided_kind, words = 3, order = [types], edges = ([slot(types)], [slot(types)]), fields = AndTypeExpressionFields, prepare = AndTypeExpressionPrepare, view = AndTypeExpressionNodeRecord, prepare_fn = prepare_and_type_expression)]
+pub struct AndTypeExpressionNode {
+    #[wire(key = "$_layout")]
+    #[layout]
+    pub layout: Option<Box<NodeLayout>>,
+    #[height]
+    height: u16,
+    #[wire(key = "_types")]
+    #[slot(field = field::TYPES, separator = kind::AMP, word = 2, run, seated)]
+    pub types: ::sittir_core::NonEmptyVec<::sittir_core::SlotValue<TypeNode>>,
+    #[wire(key = "_types_separator_space_before")]
+    #[space(slot = 2, side = before, site = options::SITE_AND_TYPE_EXPRESSION_TYPES_SEPARATOR_SPACE_BEFORE)]
+    pub types_separator_space_before: Option<KindId>,
+    #[wire(key = "_types_separator_space_after")]
+    #[space(slot = 2, side = after, site = options::SITE_AND_TYPE_EXPRESSION_TYPES_SEPARATOR_SPACE_AFTER)]
+    pub types_separator_space_after: Option<KindId>,
+}
+
+impl ::sittir_core::view::KindOf for AndTypeExpressionNode {
+    fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
+        [::sittir_core::types::KindId(452)].iter().any(|k| kinds.contains(k))
+    }
+}
+
+impl ::sittir_core::options::Edged for AndTypeExpressionNode {
+    fn kind_id(&self) -> ::sittir_core::types::KindId { ::sittir_core::types::KindId(452) }
+    fn edges(&self) -> &::sittir_core::options::Edges { self.layout.edges() }
+    fn edges_mut(&mut self) -> &mut ::sittir_core::options::Edges { self.layout.edges_mut() }
+}
+
+impl ::sittir_core::render::Render for AndTypeExpressionNode {
+    fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
+        NodeLayout::render(self.layout.as_deref(), Some(::sittir_core::types::KindId(452)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_and_type_expression(self, w))
+    }
+}
+
+::sittir_core::records_codec! {
+impl ::sittir_core::view::KindOf for AndTypeExpressionNodeRecord<'_> {
+    fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
+        [::sittir_core::types::KindId(452)].iter().any(|k| kinds.contains(k))
+    }
+}
+
+impl ::sittir_core::render::Render for AndTypeExpressionNodeRecord<'_> {
+    fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
+        ::sittir_core::arena::RecordLayout::render(AndTypeExpressionFields::layout(self), Some(::sittir_core::types::KindId(452)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_and_type_expression(self, w))
+    }
+}
+
+}
+
+impl ::sittir_core::prepare::Prepare for AndTypeExpressionNode {
+    fn prepare(&mut self, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
+        prepare_and_type_expression(self, &mut (), ctx)
+    }
+    fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
+        Some(self.layout.edges_mut())
+    }
+    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
+        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
+    }
+    fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
+        ::sittir_core::layout::Layout::source_coordinate(&self.layout)
+    }
+    fn read_coordinate(cursor: &mut ::sittir_core::tree_sitter::TreeCursor<'_>, ctx: &mut ::sittir_core::read::ReadCtx<'_>) -> Option<Result<Self, ::sittir_core::read::ReadError>> {
+        Some(::sittir_core::read::read_coordinate(cursor, ctx))
+    }
+    fn reads_record(grammar: ::sittir_core::types::KindId, display: ::sittir_core::types::KindId) -> bool {
+        <Self as ::sittir_core::read::ReadNode>::router(grammar, display).is_some()
+    }
+}
+
+fn prepare_and_type_expression<N: AndTypeExpressionPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
+    let mut parts = node.prepare_parts();
+    ::sittir_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
+    ::sittir_core::prepare::prepare_edges(::sittir_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::sittir_core::types::KindId(452), (None, None), ctx);
+    { let slot = ::sittir_core::prepare::LayoutTarget::slot(&parts.layout, overlay, "_types"); ::sittir_core::prepare::SlotTarget::fill_gaps(&mut parts.types, overlay, slot.as_deref()); }
+    ::sittir_core::prepare::SeatSlot::fill_seats(&mut parts.types, overlay, options::SEATS_AND_TYPE_EXPRESSION_TYPES, ctx);
+    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.types, overlay, ctx)?;
     Ok(())
 }
 
@@ -47643,42 +47347,6 @@ impl ::sittir_core::prepare::SeatTarget for MetaPropertyImportMetaNode {
     }
 }
 
-impl ::sittir_core::prepare::SeatTarget for UnionTypeListNode {
-    fn seat_target(&mut self, table: &[Option<::sittir_core::types::SiteId>], _ctx: &::sittir_core::prepare::RenderContext<'_>) -> Option<(&mut ::sittir_core::options::Edges, ::sittir_core::types::SiteId)> {
-        if let Some(site) = ::sittir_core::prepare::seat_site(table, ::sittir_core::types::KindId(450)) {
-            return Some((self.layout.edges_mut(), site));
-        }
-        None
-    }
-}
-
-impl ::sittir_core::prepare::SeatTarget for UnionTypePrefixNode {
-    fn seat_target(&mut self, table: &[Option<::sittir_core::types::SiteId>], _ctx: &::sittir_core::prepare::RenderContext<'_>) -> Option<(&mut ::sittir_core::options::Edges, ::sittir_core::types::SiteId)> {
-        if let Some(site) = ::sittir_core::prepare::seat_site(table, ::sittir_core::types::KindId(451)) {
-            return Some((self.layout.edges_mut(), site));
-        }
-        None
-    }
-}
-
-impl ::sittir_core::prepare::SeatTarget for IntersectionTypeListNode {
-    fn seat_target(&mut self, table: &[Option<::sittir_core::types::SiteId>], _ctx: &::sittir_core::prepare::RenderContext<'_>) -> Option<(&mut ::sittir_core::options::Edges, ::sittir_core::types::SiteId)> {
-        if let Some(site) = ::sittir_core::prepare::seat_site(table, ::sittir_core::types::KindId(452)) {
-            return Some((self.layout.edges_mut(), site));
-        }
-        None
-    }
-}
-
-impl ::sittir_core::prepare::SeatTarget for IntersectionTypePrefixNode {
-    fn seat_target(&mut self, table: &[Option<::sittir_core::types::SiteId>], _ctx: &::sittir_core::prepare::RenderContext<'_>) -> Option<(&mut ::sittir_core::options::Edges, ::sittir_core::types::SiteId)> {
-        if let Some(site) = ::sittir_core::prepare::seat_site(table, ::sittir_core::types::KindId(453)) {
-            return Some((self.layout.edges_mut(), site));
-        }
-        None
-    }
-}
-
 impl ::sittir_core::prepare::SeatTarget for MethodDefinitionPlainNode {
     fn seat_target(&mut self, table: &[Option<::sittir_core::types::SiteId>], _ctx: &::sittir_core::prepare::RenderContext<'_>) -> Option<(&mut ::sittir_core::options::Edges, ::sittir_core::types::SiteId)> {
         if let Some(site) = ::sittir_core::prepare::seat_site(table, ::sittir_core::types::KindId(469)) {
@@ -47736,6 +47404,24 @@ impl ::sittir_core::prepare::SeatTarget for MethodSignatureSetterNode {
 impl ::sittir_core::prepare::SeatTarget for QualifiedIdentifierNode {
     fn seat_target(&mut self, table: &[Option<::sittir_core::types::SiteId>], _ctx: &::sittir_core::prepare::RenderContext<'_>) -> Option<(&mut ::sittir_core::options::Edges, ::sittir_core::types::SiteId)> {
         if let Some(site) = ::sittir_core::prepare::seat_site(table, ::sittir_core::types::KindId(242)) {
+            return Some((self.layout.edges_mut(), site));
+        }
+        None
+    }
+}
+
+impl ::sittir_core::prepare::SeatTarget for OrTypeExpressionNode {
+    fn seat_target(&mut self, table: &[Option<::sittir_core::types::SiteId>], _ctx: &::sittir_core::prepare::RenderContext<'_>) -> Option<(&mut ::sittir_core::options::Edges, ::sittir_core::types::SiteId)> {
+        if let Some(site) = ::sittir_core::prepare::seat_site(table, ::sittir_core::types::KindId(450)) {
+            return Some((self.layout.edges_mut(), site));
+        }
+        None
+    }
+}
+
+impl ::sittir_core::prepare::SeatTarget for AndTypeExpressionNode {
+    fn seat_target(&mut self, table: &[Option<::sittir_core::types::SiteId>], _ctx: &::sittir_core::prepare::RenderContext<'_>) -> Option<(&mut ::sittir_core::options::Edges, ::sittir_core::types::SiteId)> {
+        if let Some(site) = ::sittir_core::prepare::seat_site(table, ::sittir_core::types::KindId(452)) {
             return Some((self.layout.edges_mut(), site));
         }
         None
@@ -47984,8 +47670,7 @@ impl ::sittir_core::prepare::SeatTarget for PrimaryTypeNode {
 impl ::sittir_core::prepare::SeatTarget for UnionTypeNode {
     fn seat_target(&mut self, table: &[Option<::sittir_core::types::SiteId>], ctx: &::sittir_core::prepare::RenderContext<'_>) -> Option<(&mut ::sittir_core::options::Edges, ::sittir_core::types::SiteId)> {
         match self {
-            Self::UnionTypeList(t) => t.seat_target(table, ctx),
-            Self::UnionTypePrefix(t) => t.seat_target(table, ctx),
+            Self::OrTypeExpression(t) => t.seat_target(table, ctx),
         }
     }
 }
@@ -47993,8 +47678,7 @@ impl ::sittir_core::prepare::SeatTarget for UnionTypeNode {
 impl ::sittir_core::prepare::SeatTarget for IntersectionTypeNode {
     fn seat_target(&mut self, table: &[Option<::sittir_core::types::SiteId>], ctx: &::sittir_core::prepare::RenderContext<'_>) -> Option<(&mut ::sittir_core::options::Edges, ::sittir_core::types::SiteId)> {
         match self {
-            Self::IntersectionTypeList(t) => t.seat_target(table, ctx),
-            Self::IntersectionTypePrefix(t) => t.seat_target(table, ctx),
+            Self::AndTypeExpression(t) => t.seat_target(table, ctx),
         }
     }
 }
@@ -48728,10 +48412,8 @@ impl ::sittir_core::prepare::SeatTarget for AsExpressionTypeNodeSlot {
             Self::LookupType(t) => t.seat_target(table, ctx),
             Self::ConditionalType(t) => t.seat_target(table, ctx),
             Self::TemplateLiteralType(t) => t.seat_target(table, ctx),
-            Self::IntersectionTypeList(t) => t.seat_target(table, ctx),
-            Self::IntersectionTypePrefix(t) => t.seat_target(table, ctx),
-            Self::UnionTypeList(t) => t.seat_target(table, ctx),
-            Self::UnionTypePrefix(t) => t.seat_target(table, ctx),
+            Self::AndTypeExpression(t) => t.seat_target(table, ctx),
+            Self::OrTypeExpression(t) => t.seat_target(table, ctx),
             Self::MappedType(t) => t.seat_target(table, ctx),
             Self::ImportType(t) => t.seat_target(table, ctx),
             Self::FunctionType(t) => t.seat_target(table, ctx),
@@ -48828,10 +48510,8 @@ impl ::sittir_core::prepare::SeatTarget for TemplateTypeTypeNodeSlot {
             Self::LookupType(t) => t.seat_target(table, ctx),
             Self::ConditionalType(t) => t.seat_target(table, ctx),
             Self::TemplateLiteralType(t) => t.seat_target(table, ctx),
-            Self::IntersectionTypeList(t) => t.seat_target(table, ctx),
-            Self::IntersectionTypePrefix(t) => t.seat_target(table, ctx),
-            Self::UnionTypeList(t) => t.seat_target(table, ctx),
-            Self::UnionTypePrefix(t) => t.seat_target(table, ctx),
+            Self::AndTypeExpression(t) => t.seat_target(table, ctx),
+            Self::OrTypeExpression(t) => t.seat_target(table, ctx),
             Self::MappedType(t) => t.seat_target(table, ctx),
             Self::ImportType(t) => t.seat_target(table, ctx),
             Self::InferType(t) => t.seat_target(table, ctx),
@@ -48902,10 +48582,8 @@ impl ::sittir_core::prepare::SeatTarget for IndexTypeQueryTypeNodeSlot {
             Self::LookupType(t) => t.seat_target(table, ctx),
             Self::ConditionalType(t) => t.seat_target(table, ctx),
             Self::TemplateLiteralType(t) => t.seat_target(table, ctx),
-            Self::IntersectionTypeList(t) => t.seat_target(table, ctx),
-            Self::IntersectionTypePrefix(t) => t.seat_target(table, ctx),
-            Self::UnionTypeList(t) => t.seat_target(table, ctx),
-            Self::UnionTypePrefix(t) => t.seat_target(table, ctx),
+            Self::AndTypeExpression(t) => t.seat_target(table, ctx),
+            Self::OrTypeExpression(t) => t.seat_target(table, ctx),
             Self::MappedType(t) => t.seat_target(table, ctx),
             Self::ImportType(t) => t.seat_target(table, ctx),
             Self::ReadonlyType(t) => t.seat_target(table, ctx),
@@ -48945,10 +48623,8 @@ impl ::sittir_core::prepare::SeatTarget for FunctionTypeReturnTypeNodeSlot {
             Self::LookupType(t) => t.seat_target(table, ctx),
             Self::ConditionalType(t) => t.seat_target(table, ctx),
             Self::TemplateLiteralType(t) => t.seat_target(table, ctx),
-            Self::IntersectionTypeList(t) => t.seat_target(table, ctx),
-            Self::IntersectionTypePrefix(t) => t.seat_target(table, ctx),
-            Self::UnionTypeList(t) => t.seat_target(table, ctx),
-            Self::UnionTypePrefix(t) => t.seat_target(table, ctx),
+            Self::AndTypeExpression(t) => t.seat_target(table, ctx),
+            Self::OrTypeExpression(t) => t.seat_target(table, ctx),
             Self::MappedType(t) => t.seat_target(table, ctx),
             Self::ImportType(t) => t.seat_target(table, ctx),
             Self::FunctionType(t) => t.seat_target(table, ctx),
@@ -48989,10 +48665,8 @@ impl ::sittir_core::prepare::SeatTarget for TupleTypeMembersItemNodeSlot {
             Self::LookupType(t) => t.seat_target(table, ctx),
             Self::ConditionalType(t) => t.seat_target(table, ctx),
             Self::TemplateLiteralType(t) => t.seat_target(table, ctx),
-            Self::IntersectionTypeList(t) => t.seat_target(table, ctx),
-            Self::IntersectionTypePrefix(t) => t.seat_target(table, ctx),
-            Self::UnionTypeList(t) => t.seat_target(table, ctx),
-            Self::UnionTypePrefix(t) => t.seat_target(table, ctx),
+            Self::AndTypeExpression(t) => t.seat_target(table, ctx),
+            Self::OrTypeExpression(t) => t.seat_target(table, ctx),
             Self::MappedType(t) => t.seat_target(table, ctx),
             Self::ImportType(t) => t.seat_target(table, ctx),
             Self::FunctionType(t) => t.seat_target(table, ctx),
@@ -49297,10 +48971,6 @@ impl ::sittir_core::prepare::SeatTarget for AnyNode {
             Self::VariableDeclaratorDefinite(t) => t.seat_target(table, ctx),
             Self::MetaPropertyNewTarget(edges) => ::sittir_core::prepare::seat_site(table, ::sittir_core::types::KindId(442)).map(|site| (edges, site)),
             Self::MetaPropertyImportMeta(edges) => ::sittir_core::prepare::seat_site(table, ::sittir_core::types::KindId(443)).map(|site| (edges, site)),
-            Self::UnionTypeList(t) => t.seat_target(table, ctx),
-            Self::UnionTypePrefix(t) => t.seat_target(table, ctx),
-            Self::IntersectionTypeList(t) => t.seat_target(table, ctx),
-            Self::IntersectionTypePrefix(t) => t.seat_target(table, ctx),
             Self::MethodDefinitionPlain(t) => t.seat_target(table, ctx),
             Self::MethodDefinitionGetter(t) => t.seat_target(table, ctx),
             Self::MethodDefinitionSetter(t) => t.seat_target(table, ctx),
@@ -49308,6 +48978,8 @@ impl ::sittir_core::prepare::SeatTarget for AnyNode {
             Self::MethodSignatureGetter(t) => t.seat_target(table, ctx),
             Self::MethodSignatureSetter(t) => t.seat_target(table, ctx),
             Self::QualifiedIdentifier(t) => t.seat_target(table, ctx),
+            Self::OrTypeExpression(t) => t.seat_target(table, ctx),
+            Self::AndTypeExpression(t) => t.seat_target(table, ctx),
             Self::Program { .. } | Self::HashBangLine { .. } | Self::ExportClause { .. } | Self::ImportClause { .. } | Self::NamespaceImport { .. } | Self::NamedImports { .. } | Self::ImportAttribute { .. } | Self::ElseClause { .. } | Self::SwitchBody { .. } | Self::CatchClause { .. } | Self::FinallyClause { .. } | Self::ObjectPattern { .. } | Self::ArrayPattern { .. } | Self::ClassHeritage { .. } | Self::LhsExpression { .. } | Self::SequenceExpression { .. } | Self::UnescapedDoubleStringFragment { .. } | Self::UnescapedSingleStringFragment { .. } | Self::EscapeSequence { .. } | Self::TemplateSubstitution { .. } | Self::RegexPattern { .. } | Self::RegexFlags { .. } | Self::Identifier { .. } | Self::PrivatePropertyIdentifier { .. } | Self::Arguments { .. } | Self::DecoratorCallExpression { .. } | Self::ClassBody { .. } | Self::FormalParameters { .. } | Self::ComputedPropertyName { .. } | Self::DecoratorParenthesizedExpression { .. } | Self::ImportRequireClause { .. } | Self::ExtendsClause { .. } | Self::ImplementsClause { .. } | Self::ExtendsTypeClause { .. } | Self::EnumBody { .. } | Self::AccessibilityModifier { .. } | Self::TypeAnnotation { .. } | Self::AssertsAnnotation { .. } | Self::TemplateType { .. } | Self::TypePredicate { .. } | Self::TypePredicateAnnotation { .. } | Self::TypeQueryMemberExpression { .. } | Self::TypeQuerySubscriptExpression { .. } | Self::TypeQueryInstantiationExpression { .. } | Self::PredefinedType { .. } | Self::TypeArguments { .. } | Self::TypeParameters { .. } | Self::DefaultType { .. } | Self::Constraint { .. } | Self::ExportSpecifiers { .. } | Self::ImportSpecifiers { .. } | Self::FormalParametersElements { .. } | Self::EnumBodyElementName { .. } | Self::EnumBodyElements { .. } | Self::Types { .. } | Self::TypeParametersElements { .. } | Self::TupleTypeMembers { .. } | Self::ImportClauseGroup { .. } | Self::CatchClauseGroup { .. } | Self::IndexSignatureArm { .. } | Self::GetAccessorSignature { .. } | Self::ImportAttributeElements { .. } | Self::ImportTypeAttributes { .. } | Self::MappedTypeTypeParameter { .. } | Self::MappedTypeReadonlyToken { .. } | Self::MappedTypeQuestionToken { .. } | Self::AmbientDeclarationGlobal { .. } | Self::AmbientDeclarationModule { .. } | Self::ForBinding { .. } | Self::ObjectTypeContent { .. } | Self::CommentLine { .. } | Self::CommentBlock { .. } | Self::NumberHex { .. } | Self::NumberFloatPoint { .. } | Self::NumberFloatLeadingPoint { .. } | Self::NumberFloatScientific { .. } | Self::NumberLegacyOctal { .. } | Self::NumberDecimal { .. } | Self::NumberBinary { .. } | Self::NumberOctal { .. } | Self::NumberBigintHex { .. } | Self::NumberBigintBinary { .. } | Self::NumberBigintOctal { .. } | Self::NumberBigintDecimal { .. } | Self::ImportStatementClauseFrom { .. } | Self::YieldExpressionDelegate { .. } | Self::ArrowFunctionParameter { .. } | Self::ClassHeritageExtendsClause { .. } | Self::ImportClauseDefaultImport { .. } | Self::ExportStatementDefaultFromStarFrom { .. } | Self::ExportStatementDefaultFromNsFrom { .. } | Self::ExportStatementDefaultFromClauseFrom { .. } | Self::ExportStatementDefaultDeclarationDefaultKwValue { .. } | Self::ForDeclarationVarKind { .. } | Self::ForDeclarationLetConstKind { .. } | Self::ForDeclarationUsingKind { .. } | Self::ForInitializerLetConstKind { .. } | Self::ForInitializerVarKind { .. } | Self::ForInitializerUsingKind { .. } | Self::SetterParameters { .. } | Self::SetterParameter { .. } | Self::AbstractMethodSignaturePlain { .. } | Self::AbstractMethodSignatureGetter { .. } | Self::AbstractMethodSignatureSetter { .. } | Self::PublicFieldDefinitionPlain { .. } | Self::PublicFieldDefinitionAccessor { .. } | Self::HtmlComment { .. } | Self::JsxText { .. } | Self::TemplateChars { .. } | Self::ConstructorDeclaration { .. } | Self::ReceiverParameterDeclaration { .. } | Self::FormalParametersElementsReceiver { .. } | Self::FormalParametersElementsReceiverGroup { .. } | Self::TernaryQmark { .. } | Self::ErrorRecovery { .. } | Self::InterfaceBody { .. } | Self::Import { .. } | Self::OptionalChain { .. } | Self::OverrideModifier { .. } | Self::DefaultCaseLabel { .. } | Self::OptionalChainMarker { .. } | Self::FormalParametersGetAccessorSignature { .. } | Self::AutomaticSemicolon { .. } | Self::FunctionSignatureAutomaticSemicolon { .. } | Self::Tight { .. } | Self::Space { .. } | Self::Tab { .. } | Self::Newline { .. } | Self::Blankline { .. } | Self::DoubleBlankline { .. } | Self::Indent { .. } | Self::Dedent { .. } | Self::Star { .. } | Self::AsKeyword { .. } | Self::DefaultKeyword { .. } | Self::Lbrace { .. } | Self::Rbrace { .. } | Self::TypeKeyword { .. } | Self::ImportKeyword { .. } | Self::Semi { .. } | Self::WithKeyword { .. } | Self::AssertKeyword { .. } | Self::VarKeyword { .. } | Self::LetKeyword { .. } | Self::ConstKeyword { .. } | Self::AwaitKeyword { .. } | Self::UsingKeyword { .. } | Self::ElseKeyword { .. } | Self::IfKeyword { .. } | Self::SwitchKeyword { .. } | Self::ForKeyword { .. } | Self::Lparen { .. } | Self::Rparen { .. } | Self::InKeyword { .. } | Self::OfKeyword { .. } | Self::WhileKeyword { .. } | Self::DoKeyword { .. } | Self::TryKeyword { .. } | Self::BreakKeyword { .. } | Self::ContinueKeyword { .. } | Self::DebuggerKeyword { .. } | Self::ReturnKeyword { .. } | Self::ThrowKeyword { .. } | Self::Colon { .. } | Self::CaseKeyword { .. } | Self::CatchKeyword { .. } | Self::FinallyKeyword { .. } | Self::YieldKeyword { .. } | Self::Eq { .. } | Self::Lbrack { .. } | Self::Rbrack { .. } | Self::Dot { .. } | Self::ClassKeyword { .. } | Self::AsyncKeyword { .. } | Self::FunctionKeyword { .. } | Self::EqGt { .. } | Self::QmarkDot { .. } | Self::NewKeyword { .. } | Self::PlusEq { .. } | Self::DashEq { .. } | Self::StarEq { .. } | Self::SlashEq { .. } | Self::PercentEq { .. } | Self::CaretEq { .. } | Self::AmpEq { .. } | Self::PipeEq { .. } | Self::GtGtEq { .. } | Self::GtGtGtEq { .. } | Self::LtLtEq { .. } | Self::StarStarEq { .. } | Self::AmpAmpEq { .. } | Self::PipePipeEq { .. } | Self::QmarkQmarkEq { .. } | Self::DotDotDot { .. } | Self::Qmark { .. } | Self::Bang { .. } | Self::Tilde { .. } | Self::Dash { .. } | Self::Plus { .. } | Self::TypeofKeyword { .. } | Self::VoidKeyword { .. } | Self::DeleteKeyword { .. } | Self::Bquote { .. } | Self::DollarLbrace { .. } | Self::Slash { .. } | Self::ThisKeyword { .. } | Self::SuperKeyword { .. } | Self::TrueKeyword { .. } | Self::FalseKeyword { .. } | Self::NullKeyword { .. } | Self::At { .. } | Self::StaticKeyword { .. } | Self::Lt { .. } | Self::Gt { .. } | Self::SatisfiesKeyword { .. } | Self::RequireKeyword { .. } | Self::ExtendsKeyword { .. } | Self::ImplementsKeyword { .. } | Self::DeclareKeyword { .. } | Self::AbstractKeyword { .. } | Self::ModuleKeyword { .. } | Self::NamespaceKeyword { .. } | Self::InterfaceKeyword { .. } | Self::EnumKeyword { .. } | Self::PublicKeyword { .. } | Self::PrivateKeyword { .. } | Self::ProtectedKeyword { .. } | Self::OverrideKeyword { .. } | Self::ReadonlyKeyword { .. } | Self::AssertsKeyword { .. } | Self::InferKeyword { .. } | Self::IsKeyword { .. } | Self::KeyofKeyword { .. } | Self::AnyKeyword { .. } | Self::NumberKeyword { .. } | Self::BooleanKeyword { .. } | Self::StringKeyword { .. } | Self::SymbolKeyword { .. } | Self::Unique { .. } | Self::UnknownKeyword { .. } | Self::NeverKeyword { .. } | Self::ObjectKeyword { .. } | Self::LbracePipe { .. } | Self::PipeRbrace { .. } | Self::Comma { .. } | Self::GlobalKeyword { .. } | Self::AmpAmp { .. } | Self::PipePipe { .. } | Self::GtGt { .. } | Self::GtGtGt { .. } | Self::LtLt { .. } | Self::Amp { .. } | Self::Caret { .. } | Self::Pipe { .. } | Self::Percent { .. } | Self::StarStar { .. } | Self::LtEq { .. } | Self::EqEq { .. } | Self::EqEqEq { .. } | Self::BangEq { .. } | Self::BangEqEq { .. } | Self::GtEq { .. } | Self::QmarkQmark { .. } | Self::InstanceofKeyword { .. } | Self::FromKeyword { .. } | Self::ExportKeyword { .. } | Self::Dquote { .. } | Self::Squote { .. } | Self::PlusPlus { .. } | Self::DashDash { .. } | Self::TargetKeyword { .. } | Self::MetaKeyword { .. } | Self::GetKeyword { .. } | Self::SetKeyword { .. } | Self::AccessorKeyword { .. } | Self::ConstructorKeyword { .. } | Self::ThisType { .. } | Self::Verbatim { .. } => None,
         }
     }
@@ -52930,90 +52602,6 @@ fn render_for_initializer_using_kind<N: ForInitializerUsingKindFields + ?Sized>(
     Ok(())
 }
 
-fn render_union_type_list<N: UnionTypeListFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-    let types = ListView {
-        items: node.types(),
-        template: "{}",
-        token: "|",
-        before: SeparatorSpacing { stamped: node.types_separator_space_before(), site: Some(options::SITE_UNION_TYPE_LIST_TYPES_SEPARATOR_SPACE_BEFORE) },
-        after: SeparatorSpacing { stamped: node.types_separator_space_after(), site: Some(options::SITE_UNION_TYPE_LIST_TYPES_SEPARATOR_SPACE_AFTER) },
-        leading: false,
-        trailing: ::sittir_core::view::Trailing::No,
-        head: Some(options::SITE_UNION_TYPE_LIST_TYPES_START),
-        tail: Some(options::SITE_UNION_TYPE_LIST_TYPES_END),
-        units: ::sittir_core::layout::BodyLayout::list_units(node.layout(), "_types"),
-        join: ::sittir_core::render::JoinArm::BOTH,
-    };
-    w.edge(::sittir_core::types::KindId(450), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
-    w.join_arm(::sittir_core::render::JoinArm::BOTH);
-    types.render(w)?;
-    w.edge(::sittir_core::types::KindId(450), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
-    Ok(())
-}
-
-fn render_union_type_prefix<N: UnionTypePrefixFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-    let types = ListView {
-        items: node.types(),
-        template: "{}",
-        token: "|",
-        before: SeparatorSpacing { stamped: node.types_separator_space_before(), site: Some(options::SITE_UNION_TYPE_PREFIX_TYPES_SEPARATOR_SPACE_BEFORE) },
-        after: SeparatorSpacing { stamped: node.types_separator_space_after(), site: Some(options::SITE_UNION_TYPE_PREFIX_TYPES_SEPARATOR_SPACE_AFTER) },
-        leading: true,
-        trailing: ::sittir_core::view::Trailing::No,
-        head: Some(options::SITE_UNION_TYPE_PREFIX_TYPES_START),
-        tail: Some(options::SITE_UNION_TYPE_PREFIX_TYPES_END),
-        units: ::sittir_core::layout::BodyLayout::list_units(node.layout(), "_types"),
-        join: ::sittir_core::render::JoinArm::BOTH,
-    };
-    w.edge(::sittir_core::types::KindId(451), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
-    w.join_arm(::sittir_core::render::JoinArm::BOTH);
-    types.render(w)?;
-    w.edge(::sittir_core::types::KindId(451), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
-    Ok(())
-}
-
-fn render_intersection_type_list<N: IntersectionTypeListFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-    let types = ListView {
-        items: node.types(),
-        template: "{}",
-        token: "&",
-        before: SeparatorSpacing { stamped: node.types_separator_space_before(), site: Some(options::SITE_INTERSECTION_TYPE_LIST_TYPES_SEPARATOR_SPACE_BEFORE) },
-        after: SeparatorSpacing { stamped: node.types_separator_space_after(), site: Some(options::SITE_INTERSECTION_TYPE_LIST_TYPES_SEPARATOR_SPACE_AFTER) },
-        leading: false,
-        trailing: ::sittir_core::view::Trailing::No,
-        head: Some(options::SITE_INTERSECTION_TYPE_LIST_TYPES_START),
-        tail: Some(options::SITE_INTERSECTION_TYPE_LIST_TYPES_END),
-        units: ::sittir_core::layout::BodyLayout::list_units(node.layout(), "_types"),
-        join: ::sittir_core::render::JoinArm::BOTH,
-    };
-    w.edge(::sittir_core::types::KindId(452), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
-    w.join_arm(::sittir_core::render::JoinArm::BOTH);
-    types.render(w)?;
-    w.edge(::sittir_core::types::KindId(452), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
-    Ok(())
-}
-
-fn render_intersection_type_prefix<N: IntersectionTypePrefixFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-    let types = ListView {
-        items: node.types(),
-        template: "{}",
-        token: "&",
-        before: SeparatorSpacing { stamped: node.types_separator_space_before(), site: Some(options::SITE_INTERSECTION_TYPE_PREFIX_TYPES_SEPARATOR_SPACE_BEFORE) },
-        after: SeparatorSpacing { stamped: node.types_separator_space_after(), site: Some(options::SITE_INTERSECTION_TYPE_PREFIX_TYPES_SEPARATOR_SPACE_AFTER) },
-        leading: true,
-        trailing: ::sittir_core::view::Trailing::No,
-        head: Some(options::SITE_INTERSECTION_TYPE_PREFIX_TYPES_START),
-        tail: Some(options::SITE_INTERSECTION_TYPE_PREFIX_TYPES_END),
-        units: ::sittir_core::layout::BodyLayout::list_units(node.layout(), "_types"),
-        join: ::sittir_core::render::JoinArm::BOTH,
-    };
-    w.edge(::sittir_core::types::KindId(453), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
-    w.join_arm(::sittir_core::render::JoinArm::BOTH);
-    types.render(w)?;
-    w.edge(::sittir_core::types::KindId(453), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
-    Ok(())
-}
-
 fn render_setter_parameters<N: SetterParametersFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
     let parameter = node.parameter();
     let trailing_comma = View::new(node.trailing_comma(), "{}");
@@ -53657,6 +53245,48 @@ fn render_qualified_identifier<N: QualifiedIdentifierFields + ?Sized>(node: &N, 
     w.site_at(options::SITE_QUALIFIED_IDENTIFIER_DOT_AFTER);
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_name", ::sittir_core::types::ItemIndex(0), w, |w| name.render(w))?;
     w.edge(::sittir_core::types::KindId(242), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
+    Ok(())
+}
+
+fn render_or_type_expression<N: OrTypeExpressionFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
+    let types = ListView {
+        items: node.types(),
+        template: "{}",
+        token: "|",
+        before: SeparatorSpacing { stamped: node.types_separator_space_before(), site: Some(options::SITE_OR_TYPE_EXPRESSION_TYPES_SEPARATOR_SPACE_BEFORE) },
+        after: SeparatorSpacing { stamped: node.types_separator_space_after(), site: Some(options::SITE_OR_TYPE_EXPRESSION_TYPES_SEPARATOR_SPACE_AFTER) },
+        leading: ::sittir_core::view::SlotItems::count(&node.types()) == 1,
+        trailing: ::sittir_core::view::Trailing::No,
+        head: Some(options::SITE_OR_TYPE_EXPRESSION_TYPES_START),
+        tail: Some(options::SITE_OR_TYPE_EXPRESSION_TYPES_END),
+        units: ::sittir_core::layout::BodyLayout::list_units(node.layout(), "_types"),
+        join: ::sittir_core::render::JoinArm::BOTH,
+    };
+    w.edge(::sittir_core::types::KindId(450), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
+    w.join_arm(::sittir_core::render::JoinArm::BOTH);
+    types.render(w)?;
+    w.edge(::sittir_core::types::KindId(450), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
+    Ok(())
+}
+
+fn render_and_type_expression<N: AndTypeExpressionFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
+    let types = ListView {
+        items: node.types(),
+        template: "{}",
+        token: "&",
+        before: SeparatorSpacing { stamped: node.types_separator_space_before(), site: Some(options::SITE_AND_TYPE_EXPRESSION_TYPES_SEPARATOR_SPACE_BEFORE) },
+        after: SeparatorSpacing { stamped: node.types_separator_space_after(), site: Some(options::SITE_AND_TYPE_EXPRESSION_TYPES_SEPARATOR_SPACE_AFTER) },
+        leading: ::sittir_core::view::SlotItems::count(&node.types()) == 1,
+        trailing: ::sittir_core::view::Trailing::No,
+        head: Some(options::SITE_AND_TYPE_EXPRESSION_TYPES_START),
+        tail: Some(options::SITE_AND_TYPE_EXPRESSION_TYPES_END),
+        units: ::sittir_core::layout::BodyLayout::list_units(node.layout(), "_types"),
+        join: ::sittir_core::render::JoinArm::BOTH,
+    };
+    w.edge(::sittir_core::types::KindId(452), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
+    w.join_arm(::sittir_core::render::JoinArm::BOTH);
+    types.render(w)?;
+    w.edge(::sittir_core::types::KindId(452), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
@@ -54838,16 +54468,14 @@ fn render_primary_type_record(t: &PrimaryTypeNodeRecord<'_>, w: &mut dyn ::sitti
 
 fn render_union_type(t: &UnionTypeNode, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
     match t {
-        UnionTypeNode::UnionTypeList(inner) => inner.render(w),
-        UnionTypeNode::UnionTypePrefix(inner) => inner.render(w),
+        UnionTypeNode::OrTypeExpression(inner) => inner.render(w),
     }
 }
 
 ::sittir_core::records_codec! {
 fn render_union_type_record(t: &UnionTypeNodeRecord<'_>, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
     match t {
-        UnionTypeNodeRecord::UnionTypeList(inner) => inner.render(w),
-        UnionTypeNodeRecord::UnionTypePrefix(inner) => inner.render(w),
+        UnionTypeNodeRecord::OrTypeExpression(inner) => inner.render(w),
     }
 }
 
@@ -54855,16 +54483,14 @@ fn render_union_type_record(t: &UnionTypeNodeRecord<'_>, w: &mut dyn ::sittir_co
 
 fn render_intersection_type(t: &IntersectionTypeNode, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
     match t {
-        IntersectionTypeNode::IntersectionTypeList(inner) => inner.render(w),
-        IntersectionTypeNode::IntersectionTypePrefix(inner) => inner.render(w),
+        IntersectionTypeNode::AndTypeExpression(inner) => inner.render(w),
     }
 }
 
 ::sittir_core::records_codec! {
 fn render_intersection_type_record(t: &IntersectionTypeNodeRecord<'_>, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
     match t {
-        IntersectionTypeNodeRecord::IntersectionTypeList(inner) => inner.render(w),
-        IntersectionTypeNodeRecord::IntersectionTypePrefix(inner) => inner.render(w),
+        IntersectionTypeNodeRecord::AndTypeExpression(inner) => inner.render(w),
     }
 }
 
@@ -55539,10 +55165,6 @@ impl ::sittir_core::view::KindOf for AnyNode {
             Self::ForInitializerLetConstKind(inner) => inner.kind_in(kinds),
             Self::ForInitializerVarKind(inner) => inner.kind_in(kinds),
             Self::ForInitializerUsingKind(inner) => inner.kind_in(kinds),
-            Self::UnionTypeList(inner) => inner.kind_in(kinds),
-            Self::UnionTypePrefix(inner) => inner.kind_in(kinds),
-            Self::IntersectionTypeList(inner) => inner.kind_in(kinds),
-            Self::IntersectionTypePrefix(inner) => inner.kind_in(kinds),
             Self::SetterParameters(inner) => inner.kind_in(kinds),
             Self::SetterParameter(inner) => inner.kind_in(kinds),
             Self::MethodDefinitionPlain(inner) => inner.kind_in(kinds),
@@ -55567,6 +55189,8 @@ impl ::sittir_core::view::KindOf for AnyNode {
             Self::ErrorRecovery(inner) => inner.kind_in(kinds),
             Self::QualifiedIdentifier(inner) => inner.kind_in(kinds),
             Self::InterfaceBody(inner) => inner.kind_in(kinds),
+            Self::OrTypeExpression(inner) => inner.kind_in(kinds),
+            Self::AndTypeExpression(inner) => inner.kind_in(kinds),
             Self::Import => [::sittir_core::types::KindId(195)].iter().any(|k| kinds.contains(k)),
             Self::EmptyStatement(_) => [::sittir_core::types::KindId(225)].iter().any(|k| kinds.contains(k)),
             Self::OptionalChain => [::sittir_core::types::KindId(253)].iter().any(|k| kinds.contains(k)),
@@ -55966,10 +55590,6 @@ impl ::sittir_core::render::Render for AnyNode {
             AnyNode::ForInitializerLetConstKind(t) => t.render(w),
             AnyNode::ForInitializerVarKind(t) => t.render(w),
             AnyNode::ForInitializerUsingKind(t) => t.render(w),
-            AnyNode::UnionTypeList(t) => t.render(w),
-            AnyNode::UnionTypePrefix(t) => t.render(w),
-            AnyNode::IntersectionTypeList(t) => t.render(w),
-            AnyNode::IntersectionTypePrefix(t) => t.render(w),
             AnyNode::SetterParameters(t) => t.render(w),
             AnyNode::SetterParameter(t) => t.render(w),
             AnyNode::MethodDefinitionPlain(t) => t.render(w),
@@ -55994,6 +55614,8 @@ impl ::sittir_core::render::Render for AnyNode {
             AnyNode::ErrorRecovery(t) => t.render(w),
             AnyNode::QualifiedIdentifier(t) => t.render(w),
             AnyNode::InterfaceBody(t) => t.render(w),
+            AnyNode::OrTypeExpression(t) => t.render(w),
+            AnyNode::AndTypeExpression(t) => t.render(w),
             AnyNode::Import => render_import(w),
             AnyNode::EmptyStatement(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(225), edges, w, render_empty_statement),
             AnyNode::OptionalChain => render_optional_chain(w),
@@ -56394,10 +56016,6 @@ impl ::sittir_core::view::KindOf for AnyNodeRecord<'_> {
             Self::ForInitializerLetConstKind(inner) => inner.kind_in(kinds),
             Self::ForInitializerVarKind(inner) => inner.kind_in(kinds),
             Self::ForInitializerUsingKind(inner) => inner.kind_in(kinds),
-            Self::UnionTypeList(inner) => inner.kind_in(kinds),
-            Self::UnionTypePrefix(inner) => inner.kind_in(kinds),
-            Self::IntersectionTypeList(inner) => inner.kind_in(kinds),
-            Self::IntersectionTypePrefix(inner) => inner.kind_in(kinds),
             Self::SetterParameters(inner) => inner.kind_in(kinds),
             Self::SetterParameter(inner) => inner.kind_in(kinds),
             Self::MethodDefinitionPlain(inner) => inner.kind_in(kinds),
@@ -56422,6 +56040,8 @@ impl ::sittir_core::view::KindOf for AnyNodeRecord<'_> {
             Self::ErrorRecovery(inner) => inner.kind_in(kinds),
             Self::QualifiedIdentifier(inner) => inner.kind_in(kinds),
             Self::InterfaceBody(inner) => inner.kind_in(kinds),
+            Self::OrTypeExpression(inner) => inner.kind_in(kinds),
+            Self::AndTypeExpression(inner) => inner.kind_in(kinds),
             Self::Import => [::sittir_core::types::KindId(195)].iter().any(|k| kinds.contains(k)),
             Self::EmptyStatement(_) => [::sittir_core::types::KindId(225)].iter().any(|k| kinds.contains(k)),
             Self::OptionalChain => [::sittir_core::types::KindId(253)].iter().any(|k| kinds.contains(k)),
@@ -56821,10 +56441,6 @@ impl ::sittir_core::render::Render for AnyNodeRecord<'_> {
             AnyNodeRecord::ForInitializerLetConstKind(t) => t.render(w),
             AnyNodeRecord::ForInitializerVarKind(t) => t.render(w),
             AnyNodeRecord::ForInitializerUsingKind(t) => t.render(w),
-            AnyNodeRecord::UnionTypeList(t) => t.render(w),
-            AnyNodeRecord::UnionTypePrefix(t) => t.render(w),
-            AnyNodeRecord::IntersectionTypeList(t) => t.render(w),
-            AnyNodeRecord::IntersectionTypePrefix(t) => t.render(w),
             AnyNodeRecord::SetterParameters(t) => t.render(w),
             AnyNodeRecord::SetterParameter(t) => t.render(w),
             AnyNodeRecord::MethodDefinitionPlain(t) => t.render(w),
@@ -56849,6 +56465,8 @@ impl ::sittir_core::render::Render for AnyNodeRecord<'_> {
             AnyNodeRecord::ErrorRecovery(t) => t.render(w),
             AnyNodeRecord::QualifiedIdentifier(t) => t.render(w),
             AnyNodeRecord::InterfaceBody(t) => t.render(w),
+            AnyNodeRecord::OrTypeExpression(t) => t.render(w),
+            AnyNodeRecord::AndTypeExpression(t) => t.render(w),
             AnyNodeRecord::Import => render_import(w),
             AnyNodeRecord::EmptyStatement(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(225), edges, w, render_empty_statement),
             AnyNodeRecord::OptionalChain => render_optional_chain(w),
@@ -57055,6 +56673,7 @@ const _: () = assert!(::core::mem::size_of::<AccessibilityModifierEnum>() <= 256
 const _: () = assert!(::core::mem::size_of::<AmbientDeclarationGlobalNode>() <= 256, "AmbientDeclarationGlobalNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<AmbientDeclarationModuleNode>() > 256, "AmbientDeclarationModuleNode is within the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it over");
 const _: () = assert!(::core::mem::size_of::<AmbientDeclarationNode>() <= 256, "AmbientDeclarationNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
+const _: () = assert!(::core::mem::size_of::<AndTypeExpressionNode>() <= 256, "AndTypeExpressionNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<ArgumentsNode>() <= 256, "ArgumentsNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<ArrayNode>() <= 256, "ArrayNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<ArrayPatternNode>() <= 256, "ArrayPatternNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
@@ -57179,9 +56798,7 @@ const _: () = assert!(::core::mem::size_of::<InferTypeNode>() <= 256, "InferType
 const _: () = assert!(::core::mem::size_of::<InstantiationExpressionNode>() <= 256, "InstantiationExpressionNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<InterfaceDeclarationNode>() > 256, "InterfaceDeclarationNode is within the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it over");
 const _: () = assert!(::core::mem::size_of::<InternalModuleNode>() <= 256, "InternalModuleNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
-const _: () = assert!(::core::mem::size_of::<IntersectionTypeListNode>() <= 256, "IntersectionTypeListNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<IntersectionTypeNode>() <= 256, "IntersectionTypeNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
-const _: () = assert!(::core::mem::size_of::<IntersectionTypePrefixNode>() <= 256, "IntersectionTypePrefixNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<JsxTextNode>() <= 256, "JsxTextNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<LabeledStatementNode>() <= 256, "LabeledStatementNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<LexicalDeclarationNode>() <= 256, "LexicalDeclarationNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
@@ -57229,6 +56846,7 @@ const _: () = assert!(::core::mem::size_of::<ObjectTypeNode>() <= 256, "ObjectTy
 const _: () = assert!(::core::mem::size_of::<OptionalParameterNode>() > 256, "OptionalParameterNode is within the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it over");
 const _: () = assert!(::core::mem::size_of::<OptionalTupleParameterNode>() <= 256, "OptionalTupleParameterNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<OptionalTypeNode>() <= 256, "OptionalTypeNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
+const _: () = assert!(::core::mem::size_of::<OrTypeExpressionNode>() <= 256, "OrTypeExpressionNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<PairNode>() > 256, "PairNode is within the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it over");
 const _: () = assert!(::core::mem::size_of::<PairPatternNode>() > 256, "PairPatternNode is within the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it over");
 const _: () = assert!(::core::mem::size_of::<ParenthesizedExpressionNode>() <= 256, "ParenthesizedExpressionNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
@@ -57297,9 +56915,7 @@ const _: () = assert!(::core::mem::size_of::<TypesNode>() <= 256, "TypesNode is 
 const _: () = assert!(::core::mem::size_of::<UnaryExpressionNode>() <= 256, "UnaryExpressionNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<UnescapedDoubleStringFragmentNode>() <= 256, "UnescapedDoubleStringFragmentNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<UnescapedSingleStringFragmentNode>() <= 256, "UnescapedSingleStringFragmentNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
-const _: () = assert!(::core::mem::size_of::<UnionTypeListNode>() <= 256, "UnionTypeListNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<UnionTypeNode>() <= 256, "UnionTypeNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
-const _: () = assert!(::core::mem::size_of::<UnionTypePrefixNode>() <= 256, "UnionTypePrefixNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<UpdateExpressionNode>() <= 256, "UpdateExpressionNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<UpdateExpressionPostfixNode>() <= 256, "UpdateExpressionPostfixNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<UpdateExpressionPrefixNode>() <= 256, "UpdateExpressionPrefixNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
@@ -57312,7 +56928,7 @@ const _: () = assert!(::core::mem::size_of::<WithStatementNode>() <= 256, "WithS
 const _: () = assert!(::core::mem::size_of::<YieldExpressionDelegateNode>() <= 256, "YieldExpressionDelegateNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<YieldExpressionNode>() <= 256, "YieldExpressionNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 
-::sittir_core::grammar_nodes!(TriviaNode; AnyNode, ExportStatementNode, DeclarationNode, ImportSpecifierNode, StatementNode, VariableDeclaratorNode, ParenthesizedExpressionNode, ExpressionNode, PrimaryExpressionNode, CallExpressionNode, BinaryExpressionNode, UpdateExpressionNode, StringNode, NumberNode, MetaPropertyNode, PatternNode, MethodSignatureNode, TypeNode, PrimaryTypeNode, UnionTypeNode, IntersectionTypeNode, ClassBodyMemberNode, EnumBodyElementNode, NumberBigintNode, ExportStatementDefaultNode, CaseClauseStatementNode, CaseClauseDeclarationNode, SingleStatementNode, IfConsequenceNode, SingleStatementDeclarationNode, StatementWithoutDeclarationNode, MethodDefinitionClassBodyMemberMethodNode, NamespaceExportModuleExportNameNodeSlot, ImportStatementModuleSpecifierNodeSlot, ImportStatementTerminatorNodeSlot, ImportClauseContentNodeSlot, ImportAttributeOperatorNodeSlot, ExpressionStatementExpressionNodeSlot, LexicalDeclarationKindNodeSlot, StatementBlockTerminatorNodeSlot, ForStatementInitializerNodeSlot, ForStatementConditionNodeSlot, ForInStatementTargetNodeSlot, ForInStatementOperatorNodeSlot, DoStatementTerminatorNodeSlot, SwitchBodyCasesNodeSlot, YieldExpressionExpressionNodeSlot, ObjectPropertiesNodeSlot, ObjectPatternPropertiesNodeSlot, ObjectAssignmentPatternNameNodeSlot, ArrayElementsNodeSlot, ArrayPatternElementsNodeSlot, ClassHeritageContentNodeSlot, FunctionExpressionReturnTypeNodeSlot, ArrowFunctionBodyNodeSlot, ArrowFunctionContentNodeSlot, MemberExpressionObjectNodeSlot, MemberExpressionOperatorNodeSlot, MemberExpressionPropertyNodeSlot, SubscriptExpressionObjectNodeSlot, LhsExpressionContentNodeSlot, AssignmentExpressionLeftNodeSlot, AugmentedAssignmentExpressionLeftNodeSlot, AugmentedAssignmentExpressionOperatorNodeSlot, UnaryExpressionOperatorNodeSlot, TemplateStringElementsNodeSlot, DecoratorExpressionNodeSlot, DecoratorCallExpressionFunctionNodeSlot, FormalParametersElementsNodeSlot, PairKeyNodeSlot, FunctionSignatureTerminatorNodeSlot, AsExpressionTypeNodeSlot, AmbientDeclarationContentNodeSlot, ModuleNameNodeSlot, ExtendsTypeClauseTypeNodeSlot, OptionalParameterNameNodeSlot, AssertsContentNodeSlot, TupleParameterNameNodeSlot, TemplateTypeTypeNodeSlot, TemplateLiteralTypeElementsNodeSlot, GenericTypeTypeNodeSlot, TypePredicateParameterNodeSlot, TypeQueryMemberExpressionObjectNodeSlot, TypeQueryMemberExpressionOperatorNodeSlot, TypeQuerySubscriptExpressionIndexNodeSlot, TypeQueryInstantiationExpressionFunctionNodeSlot, TypeQueryExpressionNodeSlot, IndexTypeQueryTypeNodeSlot, LiteralTypeContentNodeSlot, ObjectTypeOpeningNodeSlot, ObjectTypeClosingNodeSlot, ConstraintOperatorNodeSlot, FunctionTypeReturnTypeNodeSlot, FormalParametersElementsItemNodeSlot, TupleTypeMembersItemNodeSlot, ImportClauseGroupContentNodeSlot, ImportTypeAttributesTrailingCommaNodeSlot, MappedTypeReadonlyTokenSignNodeSlot, ObjectTypeContentItemNodeSlot, BinaryExpressionInLeftNodeSlot, BinaryExpressionDefaultOperatorNodeSlot, ClassBodyMemberMethodSigTerminatorNodeSlot, ClassBodyMemberDeclarationMemberNodeSlot, ClassBodyMemberDeclarationTerminatorNodeSlot, CallExpressionTemplateCallCalleeNodeSlot, StringDoubleElementsNodeSlot, StringSingleElementsNodeSlot, UpdateExpressionPostfixOperatorNodeSlot, ExportStatementDefaultFromContentNodeSlot, ExportStatementDefaultDeclarationContentNodeSlot, ExportStatementDefaultDeclarationDefaultKwContentNodeSlot, SetterParameterPatternNodeSlot, PublicFieldDefinitionPlainOperatorNodeSlot, ProgramNode, HashBangLineNode, NamespaceExportNode, ExportClauseNode, ExportSpecifierNode, ImportNode, ImportStatementNode, ImportClauseNode, NamespaceImportNode, NamedImportsNode, ImportAttributeNode, ExpressionStatementNode, VariableDeclarationNode, LexicalDeclarationNode, UsingDeclarationNode, StatementBlockNode, ElseClauseNode, IfStatementNode, SwitchStatementNode, ForStatementNode, ForInStatementNode, WhileStatementNode, DoStatementNode, TryStatementNode, WithStatementNode, BreakStatementNode, ContinueStatementNode, DebuggerStatementNode, ReturnStatementNode, ThrowStatementNode, EmptyStatementNode, LabeledStatementNode, SwitchBodyNode, SwitchCaseNode, SwitchDefaultNode, CatchClauseNode, FinallyClauseNode, YieldExpressionNode, ObjectNode, ObjectPatternNode, AssignmentPatternNode, ObjectAssignmentPatternNode, ArrayNode, ArrayPatternNode, ClassNode, ClassDeclarationNode, ClassHeritageNode, FunctionExpressionNode, FunctionDeclarationNode, GeneratorFunctionNode, GeneratorFunctionDeclarationNode, ArrowFunctionNode, OptionalChainNode, NewExpressionNode, AwaitExpressionNode, MemberExpressionNode, SubscriptExpressionNode, LhsExpressionNode, AssignmentExpressionNode, AugmentedAssignmentExpressionNode, SpreadElementNode, TernaryExpressionNode, UnaryExpressionNode, SequenceExpressionNode, UnescapedDoubleStringFragmentNode, UnescapedSingleStringFragmentNode, EscapeSequenceNode, TemplateStringNode, TemplateSubstitutionNode, RegexNode, RegexPatternNode, RegexFlagsNode, IdentifierNode, PrivatePropertyIdentifierNode, ThisNode, SuperNode, TrueNode, FalseNode, NullNode, UndefinedNode, ArgumentsNode, DecoratorNode, DecoratorCallExpressionNode, ClassBodyNode, FormalParametersNode, ClassStaticBlockNode, RestPatternNode, PairNode, PairPatternNode, ComputedPropertyNameNode, NonNullExpressionNode, FunctionSignatureNode, DecoratorParenthesizedExpressionNode, TypeAssertionNode, AsExpressionNode, SatisfiesExpressionNode, InstantiationExpressionNode, ImportRequireClauseNode, ExtendsClauseNode, ExtendsClauseSingleNode, ImplementsClauseNode, AmbientDeclarationNode, AbstractClassDeclarationNode, ModuleNode, InternalModuleNode, ImportAliasNode, InterfaceDeclarationNode, ExtendsTypeClauseNode, EnumDeclarationNode, EnumBodyNode, EnumAssignmentNode, TypeAliasDeclarationNode, AccessibilityModifierEnum, OverrideModifierNode, RequiredParameterNode, OptionalParameterNode, TypeAnnotationNode, AssertsNode, AssertsAnnotationNode, TupleParameterNode, OptionalTupleParameterNode, OptionalTypeNode, RestTypeNode, ConstructorTypeNode, TemplateTypeNode, TemplateLiteralTypeNode, InferTypeNode, ConditionalTypeNode, GenericTypeNode, TypePredicateNode, TypePredicateAnnotationNode, TypeQueryMemberExpressionNode, TypeQuerySubscriptExpressionNode, TypeQueryInstantiationExpressionNode, TypeQueryNode, IndexTypeQueryNode, LookupTypeNode, LiteralTypeNode, ParenthesizedTypeNode, PredefinedTypeEnum, TypeArgumentsNode, ObjectTypeNode, CallSignatureNode, PropertySignatureNode, TypeParametersNode, TypeParameterNode, DefaultTypeNode, ConstraintNode, ConstructSignatureNode, IndexSignatureNode, ArrayTypeNode, TupleTypeNode, ReadonlyTypeNode, FunctionTypeNode, ExportSpecifiersNode, ImportSpecifiersNode, FormalParametersElementsNode, EnumBodyElementNameNode, EnumBodyElementsNode, TypesNode, TypeParametersElementsNode, TupleTypeMembersNode, ImportClauseGroupNode, CatchClauseGroupNode, IndexSignatureArmNode, GetAccessorSignatureNode, ImportAttributeElementsNode, ImportTypeAttributesNode, ImportTypeNode, MappedTypeTypeParameterNode, MappedTypeReadonlyTokenNode, MappedTypeQuestionTokenNode, MappedTypeNode, AmbientDeclarationGlobalNode, AmbientDeclarationModuleNode, ForBindingNode, ObjectTypeContentNode, CommentLineNode, CommentBlockNode, LiteralTypeNegativeNumberNode, NumberHexNode, NumberFloatPointNode, NumberFloatLeadingPointNode, NumberFloatScientificNode, NumberLegacyOctalNode, NumberDecimalNode, NumberBinaryNode, NumberOctalNode, NumberBigintHexNode, NumberBigintBinaryNode, NumberBigintOctalNode, NumberBigintDecimalNode, BinaryExpressionInNode, BinaryExpressionDefaultNode, DefaultCaseLabelNode, EmptyMemberNode, ClassBodyMemberMethodNode, ClassBodyMemberMethodSigNode, ClassBodyMemberDeclarationNode, ImportStatementClauseFromNode, YieldExpressionDelegateNode, OptionalChainMarkerNode, ImportSpecifierNameNode, ImportSpecifierAsNode, ParenthesizedExpressionTypedNode, ParenthesizedExpressionSequenceNode, ExportStatementEqualsExportNode, ExportStatementNamespaceExportNode, CallExpressionCallNode, CallExpressionTemplateCallNode, CallExpressionMemberNode, StringDoubleNode, StringSingleNode, UpdateExpressionPostfixNode, UpdateExpressionPrefixNode, ArrowFunctionParameterNode, ClassHeritageExtendsClauseNode, ImportClauseDefaultImportNode, ExportStatementDefaultFromNode, ExportStatementDefaultDeclarationNode, ExportStatementDefaultFromStarFromNode, ExportStatementDefaultFromNsFromNode, ExportStatementDefaultFromClauseFromNode, ExportStatementDefaultDeclarationDefaultKwNode, ExportStatementDefaultDeclarationDefaultKwValueNode, VariableDeclaratorPlainNode, VariableDeclaratorDefiniteNode, MetaPropertyNewTargetNode, MetaPropertyImportMetaNode, ForDeclarationVarKindNode, ForDeclarationLetConstKindNode, ForDeclarationUsingKindNode, ForInitializerLetConstKindNode, ForInitializerVarKindNode, ForInitializerUsingKindNode, UnionTypeListNode, UnionTypePrefixNode, IntersectionTypeListNode, IntersectionTypePrefixNode, FormalParametersGetAccessorSignatureNode, SetterParametersNode, SetterParameterNode, MethodDefinitionPlainNode, MethodDefinitionGetterNode, MethodDefinitionSetterNode, MethodSignaturePlainNode, MethodSignatureGetterNode, MethodSignatureSetterNode, AbstractMethodSignaturePlainNode, AbstractMethodSignatureGetterNode, AbstractMethodSignatureSetterNode, PublicFieldDefinitionPlainNode, PublicFieldDefinitionAccessorNode, HtmlCommentNode, JsxTextNode, TemplateCharsNode, AutomaticSemicolonNode, FunctionSignatureAutomaticSemicolonNode, TightNode, SpaceNode, TabNode, NewlineNode, BlanklineNode, DoubleBlanklineNode, IndentNode, DedentNode, ConstructorDeclarationNode, ReceiverParameterDeclarationNode, FormalParametersElementsReceiverNode, FormalParametersElementsReceiverGroupNode, TernaryQmarkNode, ErrorRecoveryNode, QualifiedIdentifierNode, StarNode, AsKeywordNode, DefaultKeywordNode, LbraceNode, RbraceNode, TypeKeywordNode, ImportKeywordNode, SemiNode, WithKeywordNode, AssertKeywordNode, VarKeywordNode, LetKeywordNode, ConstKeywordNode, AwaitKeywordNode, UsingKeywordNode, ElseKeywordNode, IfKeywordNode, SwitchKeywordNode, ForKeywordNode, LparenNode, RparenNode, InKeywordNode, OfKeywordNode, WhileKeywordNode, DoKeywordNode, TryKeywordNode, BreakKeywordNode, ContinueKeywordNode, DebuggerKeywordNode, ReturnKeywordNode, ThrowKeywordNode, ColonNode, CaseKeywordNode, CatchKeywordNode, FinallyKeywordNode, YieldKeywordNode, EqNode, LbrackNode, RbrackNode, DotNode, ClassKeywordNode, AsyncKeywordNode, FunctionKeywordNode, EqGtNode, QmarkDotNode, NewKeywordNode, PlusEqNode, DashEqNode, StarEqNode, SlashEqNode, PercentEqNode, CaretEqNode, AmpEqNode, PipeEqNode, GtGtEqNode, GtGtGtEqNode, LtLtEqNode, StarStarEqNode, AmpAmpEqNode, PipePipeEqNode, QmarkQmarkEqNode, DotDotDotNode, QmarkNode, BangNode, TildeNode, DashNode, PlusNode, TypeofKeywordNode, VoidKeywordNode, DeleteKeywordNode, BquoteNode, DollarLbraceNode, SlashNode, ThisKeywordNode, SuperKeywordNode, TrueKeywordNode, FalseKeywordNode, NullKeywordNode, AtNode, StaticKeywordNode, LtNode, GtNode, SatisfiesKeywordNode, RequireKeywordNode, ExtendsKeywordNode, ImplementsKeywordNode, DeclareKeywordNode, AbstractKeywordNode, ModuleKeywordNode, NamespaceKeywordNode, InterfaceKeywordNode, EnumKeywordNode, PublicKeywordNode, PrivateKeywordNode, ProtectedKeywordNode, OverrideKeywordNode, ReadonlyKeywordNode, AssertsKeywordNode, InferKeywordNode, IsKeywordNode, KeyofKeywordNode, AnyKeywordNode, NumberKeywordNode, BooleanKeywordNode, StringKeywordNode, SymbolKeywordNode, UniqueNode, UnknownKeywordNode, NeverKeywordNode, ObjectKeywordNode, LbracePipeNode, PipeRbraceNode, CommaNode, GlobalKeywordNode, AmpAmpNode, PipePipeNode, GtGtNode, GtGtGtNode, LtLtNode, AmpNode, CaretNode, PipeNode, PercentNode, StarStarNode, LtEqNode, EqEqNode, EqEqEqNode, BangEqNode, BangEqEqNode, GtEqNode, QmarkQmarkNode, InstanceofKeywordNode, FromKeywordNode, ExportKeywordNode, DquoteNode, SquoteNode, PlusPlusNode, DashDashNode, TargetKeywordNode, MetaKeywordNode, GetKeywordNode, SetKeywordNode, AccessorKeywordNode, ConstructorKeywordNode, TriviaNode);
+::sittir_core::grammar_nodes!(TriviaNode; AnyNode, ExportStatementNode, DeclarationNode, ImportSpecifierNode, StatementNode, VariableDeclaratorNode, ParenthesizedExpressionNode, ExpressionNode, PrimaryExpressionNode, CallExpressionNode, BinaryExpressionNode, UpdateExpressionNode, StringNode, NumberNode, MetaPropertyNode, PatternNode, MethodSignatureNode, TypeNode, PrimaryTypeNode, UnionTypeNode, IntersectionTypeNode, ClassBodyMemberNode, EnumBodyElementNode, NumberBigintNode, ExportStatementDefaultNode, CaseClauseStatementNode, CaseClauseDeclarationNode, SingleStatementNode, IfConsequenceNode, SingleStatementDeclarationNode, StatementWithoutDeclarationNode, MethodDefinitionClassBodyMemberMethodNode, NamespaceExportModuleExportNameNodeSlot, ImportStatementModuleSpecifierNodeSlot, ImportStatementTerminatorNodeSlot, ImportClauseContentNodeSlot, ImportAttributeOperatorNodeSlot, ExpressionStatementExpressionNodeSlot, LexicalDeclarationKindNodeSlot, StatementBlockTerminatorNodeSlot, ForStatementInitializerNodeSlot, ForStatementConditionNodeSlot, ForInStatementTargetNodeSlot, ForInStatementOperatorNodeSlot, DoStatementTerminatorNodeSlot, SwitchBodyCasesNodeSlot, YieldExpressionExpressionNodeSlot, ObjectPropertiesNodeSlot, ObjectPatternPropertiesNodeSlot, ObjectAssignmentPatternNameNodeSlot, ArrayElementsNodeSlot, ArrayPatternElementsNodeSlot, ClassHeritageContentNodeSlot, FunctionExpressionReturnTypeNodeSlot, ArrowFunctionBodyNodeSlot, ArrowFunctionContentNodeSlot, MemberExpressionObjectNodeSlot, MemberExpressionOperatorNodeSlot, MemberExpressionPropertyNodeSlot, SubscriptExpressionObjectNodeSlot, LhsExpressionContentNodeSlot, AssignmentExpressionLeftNodeSlot, AugmentedAssignmentExpressionLeftNodeSlot, AugmentedAssignmentExpressionOperatorNodeSlot, UnaryExpressionOperatorNodeSlot, TemplateStringElementsNodeSlot, DecoratorExpressionNodeSlot, DecoratorCallExpressionFunctionNodeSlot, FormalParametersElementsNodeSlot, PairKeyNodeSlot, FunctionSignatureTerminatorNodeSlot, AsExpressionTypeNodeSlot, AmbientDeclarationContentNodeSlot, ModuleNameNodeSlot, ExtendsTypeClauseTypeNodeSlot, OptionalParameterNameNodeSlot, AssertsContentNodeSlot, TupleParameterNameNodeSlot, TemplateTypeTypeNodeSlot, TemplateLiteralTypeElementsNodeSlot, GenericTypeTypeNodeSlot, TypePredicateParameterNodeSlot, TypeQueryMemberExpressionObjectNodeSlot, TypeQueryMemberExpressionOperatorNodeSlot, TypeQuerySubscriptExpressionIndexNodeSlot, TypeQueryInstantiationExpressionFunctionNodeSlot, TypeQueryExpressionNodeSlot, IndexTypeQueryTypeNodeSlot, LiteralTypeContentNodeSlot, ObjectTypeOpeningNodeSlot, ObjectTypeClosingNodeSlot, ConstraintOperatorNodeSlot, FunctionTypeReturnTypeNodeSlot, FormalParametersElementsItemNodeSlot, TupleTypeMembersItemNodeSlot, ImportClauseGroupContentNodeSlot, ImportTypeAttributesTrailingCommaNodeSlot, MappedTypeReadonlyTokenSignNodeSlot, ObjectTypeContentItemNodeSlot, BinaryExpressionInLeftNodeSlot, BinaryExpressionDefaultOperatorNodeSlot, ClassBodyMemberMethodSigTerminatorNodeSlot, ClassBodyMemberDeclarationMemberNodeSlot, ClassBodyMemberDeclarationTerminatorNodeSlot, CallExpressionTemplateCallCalleeNodeSlot, StringDoubleElementsNodeSlot, StringSingleElementsNodeSlot, UpdateExpressionPostfixOperatorNodeSlot, ExportStatementDefaultFromContentNodeSlot, ExportStatementDefaultDeclarationContentNodeSlot, ExportStatementDefaultDeclarationDefaultKwContentNodeSlot, SetterParameterPatternNodeSlot, PublicFieldDefinitionPlainOperatorNodeSlot, ProgramNode, HashBangLineNode, NamespaceExportNode, ExportClauseNode, ExportSpecifierNode, ImportNode, ImportStatementNode, ImportClauseNode, NamespaceImportNode, NamedImportsNode, ImportAttributeNode, ExpressionStatementNode, VariableDeclarationNode, LexicalDeclarationNode, UsingDeclarationNode, StatementBlockNode, ElseClauseNode, IfStatementNode, SwitchStatementNode, ForStatementNode, ForInStatementNode, WhileStatementNode, DoStatementNode, TryStatementNode, WithStatementNode, BreakStatementNode, ContinueStatementNode, DebuggerStatementNode, ReturnStatementNode, ThrowStatementNode, EmptyStatementNode, LabeledStatementNode, SwitchBodyNode, SwitchCaseNode, SwitchDefaultNode, CatchClauseNode, FinallyClauseNode, YieldExpressionNode, ObjectNode, ObjectPatternNode, AssignmentPatternNode, ObjectAssignmentPatternNode, ArrayNode, ArrayPatternNode, ClassNode, ClassDeclarationNode, ClassHeritageNode, FunctionExpressionNode, FunctionDeclarationNode, GeneratorFunctionNode, GeneratorFunctionDeclarationNode, ArrowFunctionNode, OptionalChainNode, NewExpressionNode, AwaitExpressionNode, MemberExpressionNode, SubscriptExpressionNode, LhsExpressionNode, AssignmentExpressionNode, AugmentedAssignmentExpressionNode, SpreadElementNode, TernaryExpressionNode, UnaryExpressionNode, SequenceExpressionNode, UnescapedDoubleStringFragmentNode, UnescapedSingleStringFragmentNode, EscapeSequenceNode, TemplateStringNode, TemplateSubstitutionNode, RegexNode, RegexPatternNode, RegexFlagsNode, IdentifierNode, PrivatePropertyIdentifierNode, ThisNode, SuperNode, TrueNode, FalseNode, NullNode, UndefinedNode, ArgumentsNode, DecoratorNode, DecoratorCallExpressionNode, ClassBodyNode, FormalParametersNode, ClassStaticBlockNode, RestPatternNode, PairNode, PairPatternNode, ComputedPropertyNameNode, NonNullExpressionNode, FunctionSignatureNode, DecoratorParenthesizedExpressionNode, TypeAssertionNode, AsExpressionNode, SatisfiesExpressionNode, InstantiationExpressionNode, ImportRequireClauseNode, ExtendsClauseNode, ExtendsClauseSingleNode, ImplementsClauseNode, AmbientDeclarationNode, AbstractClassDeclarationNode, ModuleNode, InternalModuleNode, ImportAliasNode, InterfaceDeclarationNode, ExtendsTypeClauseNode, EnumDeclarationNode, EnumBodyNode, EnumAssignmentNode, TypeAliasDeclarationNode, AccessibilityModifierEnum, OverrideModifierNode, RequiredParameterNode, OptionalParameterNode, TypeAnnotationNode, AssertsNode, AssertsAnnotationNode, TupleParameterNode, OptionalTupleParameterNode, OptionalTypeNode, RestTypeNode, ConstructorTypeNode, TemplateTypeNode, TemplateLiteralTypeNode, InferTypeNode, ConditionalTypeNode, GenericTypeNode, TypePredicateNode, TypePredicateAnnotationNode, TypeQueryMemberExpressionNode, TypeQuerySubscriptExpressionNode, TypeQueryInstantiationExpressionNode, TypeQueryNode, IndexTypeQueryNode, LookupTypeNode, LiteralTypeNode, ParenthesizedTypeNode, PredefinedTypeEnum, TypeArgumentsNode, ObjectTypeNode, CallSignatureNode, PropertySignatureNode, TypeParametersNode, TypeParameterNode, DefaultTypeNode, ConstraintNode, ConstructSignatureNode, IndexSignatureNode, ArrayTypeNode, TupleTypeNode, ReadonlyTypeNode, FunctionTypeNode, ExportSpecifiersNode, ImportSpecifiersNode, FormalParametersElementsNode, EnumBodyElementNameNode, EnumBodyElementsNode, TypesNode, TypeParametersElementsNode, TupleTypeMembersNode, ImportClauseGroupNode, CatchClauseGroupNode, IndexSignatureArmNode, GetAccessorSignatureNode, ImportAttributeElementsNode, ImportTypeAttributesNode, ImportTypeNode, MappedTypeTypeParameterNode, MappedTypeReadonlyTokenNode, MappedTypeQuestionTokenNode, MappedTypeNode, AmbientDeclarationGlobalNode, AmbientDeclarationModuleNode, ForBindingNode, ObjectTypeContentNode, CommentLineNode, CommentBlockNode, LiteralTypeNegativeNumberNode, NumberHexNode, NumberFloatPointNode, NumberFloatLeadingPointNode, NumberFloatScientificNode, NumberLegacyOctalNode, NumberDecimalNode, NumberBinaryNode, NumberOctalNode, NumberBigintHexNode, NumberBigintBinaryNode, NumberBigintOctalNode, NumberBigintDecimalNode, BinaryExpressionInNode, BinaryExpressionDefaultNode, DefaultCaseLabelNode, EmptyMemberNode, ClassBodyMemberMethodNode, ClassBodyMemberMethodSigNode, ClassBodyMemberDeclarationNode, ImportStatementClauseFromNode, YieldExpressionDelegateNode, OptionalChainMarkerNode, ImportSpecifierNameNode, ImportSpecifierAsNode, ParenthesizedExpressionTypedNode, ParenthesizedExpressionSequenceNode, ExportStatementEqualsExportNode, ExportStatementNamespaceExportNode, CallExpressionCallNode, CallExpressionTemplateCallNode, CallExpressionMemberNode, StringDoubleNode, StringSingleNode, UpdateExpressionPostfixNode, UpdateExpressionPrefixNode, ArrowFunctionParameterNode, ClassHeritageExtendsClauseNode, ImportClauseDefaultImportNode, ExportStatementDefaultFromNode, ExportStatementDefaultDeclarationNode, ExportStatementDefaultFromStarFromNode, ExportStatementDefaultFromNsFromNode, ExportStatementDefaultFromClauseFromNode, ExportStatementDefaultDeclarationDefaultKwNode, ExportStatementDefaultDeclarationDefaultKwValueNode, VariableDeclaratorPlainNode, VariableDeclaratorDefiniteNode, MetaPropertyNewTargetNode, MetaPropertyImportMetaNode, ForDeclarationVarKindNode, ForDeclarationLetConstKindNode, ForDeclarationUsingKindNode, ForInitializerLetConstKindNode, ForInitializerVarKindNode, ForInitializerUsingKindNode, FormalParametersGetAccessorSignatureNode, SetterParametersNode, SetterParameterNode, MethodDefinitionPlainNode, MethodDefinitionGetterNode, MethodDefinitionSetterNode, MethodSignaturePlainNode, MethodSignatureGetterNode, MethodSignatureSetterNode, AbstractMethodSignaturePlainNode, AbstractMethodSignatureGetterNode, AbstractMethodSignatureSetterNode, PublicFieldDefinitionPlainNode, PublicFieldDefinitionAccessorNode, HtmlCommentNode, JsxTextNode, TemplateCharsNode, AutomaticSemicolonNode, FunctionSignatureAutomaticSemicolonNode, TightNode, SpaceNode, TabNode, NewlineNode, BlanklineNode, DoubleBlanklineNode, IndentNode, DedentNode, ConstructorDeclarationNode, ReceiverParameterDeclarationNode, FormalParametersElementsReceiverNode, FormalParametersElementsReceiverGroupNode, TernaryQmarkNode, ErrorRecoveryNode, QualifiedIdentifierNode, OrTypeExpressionNode, AndTypeExpressionNode, StarNode, AsKeywordNode, DefaultKeywordNode, LbraceNode, RbraceNode, TypeKeywordNode, ImportKeywordNode, SemiNode, WithKeywordNode, AssertKeywordNode, VarKeywordNode, LetKeywordNode, ConstKeywordNode, AwaitKeywordNode, UsingKeywordNode, ElseKeywordNode, IfKeywordNode, SwitchKeywordNode, ForKeywordNode, LparenNode, RparenNode, InKeywordNode, OfKeywordNode, WhileKeywordNode, DoKeywordNode, TryKeywordNode, BreakKeywordNode, ContinueKeywordNode, DebuggerKeywordNode, ReturnKeywordNode, ThrowKeywordNode, ColonNode, CaseKeywordNode, CatchKeywordNode, FinallyKeywordNode, YieldKeywordNode, EqNode, LbrackNode, RbrackNode, DotNode, ClassKeywordNode, AsyncKeywordNode, FunctionKeywordNode, EqGtNode, QmarkDotNode, NewKeywordNode, PlusEqNode, DashEqNode, StarEqNode, SlashEqNode, PercentEqNode, CaretEqNode, AmpEqNode, PipeEqNode, GtGtEqNode, GtGtGtEqNode, LtLtEqNode, StarStarEqNode, AmpAmpEqNode, PipePipeEqNode, QmarkQmarkEqNode, DotDotDotNode, QmarkNode, BangNode, TildeNode, DashNode, PlusNode, TypeofKeywordNode, VoidKeywordNode, DeleteKeywordNode, BquoteNode, DollarLbraceNode, SlashNode, ThisKeywordNode, SuperKeywordNode, TrueKeywordNode, FalseKeywordNode, NullKeywordNode, AtNode, StaticKeywordNode, LtNode, GtNode, SatisfiesKeywordNode, RequireKeywordNode, ExtendsKeywordNode, ImplementsKeywordNode, DeclareKeywordNode, AbstractKeywordNode, ModuleKeywordNode, NamespaceKeywordNode, InterfaceKeywordNode, EnumKeywordNode, PublicKeywordNode, PrivateKeywordNode, ProtectedKeywordNode, OverrideKeywordNode, ReadonlyKeywordNode, AssertsKeywordNode, InferKeywordNode, IsKeywordNode, KeyofKeywordNode, AnyKeywordNode, NumberKeywordNode, BooleanKeywordNode, StringKeywordNode, SymbolKeywordNode, UniqueNode, UnknownKeywordNode, NeverKeywordNode, ObjectKeywordNode, LbracePipeNode, PipeRbraceNode, CommaNode, GlobalKeywordNode, AmpAmpNode, PipePipeNode, GtGtNode, GtGtGtNode, LtLtNode, AmpNode, CaretNode, PipeNode, PercentNode, StarStarNode, LtEqNode, EqEqNode, EqEqEqNode, BangEqNode, BangEqEqNode, GtEqNode, QmarkQmarkNode, InstanceofKeywordNode, FromKeywordNode, ExportKeywordNode, DquoteNode, SquoteNode, PlusPlusNode, DashDashNode, TargetKeywordNode, MetaKeywordNode, GetKeywordNode, SetKeywordNode, AccessorKeywordNode, ConstructorKeywordNode, TriviaNode);
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<AbstractClassDeclarationNode>() == 320, "AbstractClassDeclarationNode is not the 320 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
@@ -57343,6 +56959,8 @@ const _: () = assert!(::core::mem::size_of::<AmpAmpNode>() == 0, "AmpAmpNode is 
 const _: () = assert!(::core::mem::size_of::<AmpEqNode>() == 0, "AmpEqNode is not the 0 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<AmpNode>() == 0, "AmpNode is not the 0 bytes the byte rule in boxed-payloads.ts sizes it");
+#[cfg(target_pointer_width = "64")]
+const _: () = assert!(::core::mem::size_of::<AndTypeExpressionNode>() == 48, "AndTypeExpressionNode is not the 48 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<AnyKeywordNode>() == 0, "AnyKeywordNode is not the 0 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
@@ -57840,11 +57458,7 @@ const _: () = assert!(::core::mem::size_of::<InterfaceKeywordNode>() == 0, "Inte
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<InternalModuleNode>() == 192, "InternalModuleNode is not the 192 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<IntersectionTypeListNode>() == 48, "IntersectionTypeListNode is not the 48 bytes the byte rule in boxed-payloads.ts sizes it");
-#[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<IntersectionTypeNode>() == 56, "IntersectionTypeNode is not the 56 bytes the byte rule in boxed-payloads.ts sizes it");
-#[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<IntersectionTypePrefixNode>() == 48, "IntersectionTypePrefixNode is not the 48 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<IntersectionTypeNode>() == 48, "IntersectionTypeNode is not the 48 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<IsKeywordNode>() == 0, "IsKeywordNode is not the 0 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
@@ -58027,6 +57641,8 @@ const _: () = assert!(::core::mem::size_of::<OptionalParameterNode>() == 480, "O
 const _: () = assert!(::core::mem::size_of::<OptionalTupleParameterNode>() == 112, "OptionalTupleParameterNode is not the 112 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<OptionalTypeNode>() == 240, "OptionalTypeNode is not the 240 bytes the byte rule in boxed-payloads.ts sizes it");
+#[cfg(target_pointer_width = "64")]
+const _: () = assert!(::core::mem::size_of::<OrTypeExpressionNode>() == 48, "OrTypeExpressionNode is not the 48 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<OverrideKeywordNode>() == 0, "OverrideKeywordNode is not the 0 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
@@ -58326,11 +57942,7 @@ const _: () = assert!(::core::mem::size_of::<UnescapedDoubleStringFragmentNode>(
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<UnescapedSingleStringFragmentNode>() == 32, "UnescapedSingleStringFragmentNode is not the 32 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<UnionTypeListNode>() == 48, "UnionTypeListNode is not the 48 bytes the byte rule in boxed-payloads.ts sizes it");
-#[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<UnionTypeNode>() == 56, "UnionTypeNode is not the 56 bytes the byte rule in boxed-payloads.ts sizes it");
-#[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<UnionTypePrefixNode>() == 48, "UnionTypePrefixNode is not the 48 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<UnionTypeNode>() == 48, "UnionTypeNode is not the 48 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<UniqueNode>() == 0, "UniqueNode is not the 0 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]

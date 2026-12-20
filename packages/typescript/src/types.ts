@@ -691,9 +691,9 @@ export const KIND_NAMES: ReadonlyMap<number, string> = new Map([
 	[447, 'for_initializer_let_const_kind'],
 	[448, 'for_initializer_var_kind'],
 	[449, 'for_initializer_using_kind'],
-	[450, 'union_type_list'],
+	[450, 'or_type_expression'],
 	[451, 'union_type_prefix'],
-	[452, 'intersection_type_list'],
+	[452, 'and_type_expression'],
 	[453, 'intersection_type_prefix'],
 	[455, '_formal_parameters_get_accessor_signature'],
 	[456, 'setter_parameters'],
@@ -1206,10 +1206,10 @@ export const KIND_DISPLAY_NAMES: ReadonlyMap<number, string> = new Map([
 	[447, 'for_initializer_let_const_kind'],
 	[448, 'for_initializer_var_kind'],
 	[449, 'for_initializer_using_kind'],
-	[450, 'union_type_list'],
-	[451, 'union_type_prefix'],
-	[452, 'intersection_type_list'],
-	[453, 'intersection_type_prefix'],
+	[450, 'or_type_expression'],
+	[451, 'or_type_expression'],
+	[452, 'and_type_expression'],
+	[453, 'and_type_expression'],
 	[455, 'formal_parameters'],
 	[456, 'setter_parameters'],
 	[457, 'setter_parameter'],
@@ -2176,12 +2176,12 @@ export function kindIdFromName(kindName: string): TSKindId | 455 {
 			return TSKindId.ForInitializerVarKind;
 		case 'for_initializer_using_kind':
 			return TSKindId.ForInitializerUsingKind;
-		case 'union_type_list':
-			return TSKindId.UnionTypeList;
+		case 'or_type_expression':
+			return TSKindId.OrTypeExpression;
 		case 'union_type_prefix':
 			return TSKindId.UnionTypePrefix;
-		case 'intersection_type_list':
-			return TSKindId.IntersectionTypeList;
+		case 'and_type_expression':
+			return TSKindId.AndTypeExpression;
 		case 'intersection_type_prefix':
 			return TSKindId.IntersectionTypePrefix;
 		case '_formal_parameters_get_accessor_signature':
@@ -2837,13 +2837,11 @@ export enum PrimaryTypeKind {
 }
 
 export enum UnionTypeKind {
-	UnionTypeList = 'union_type_list',
-	UnionTypePrefix = 'union_type_prefix'
+	OrTypeExpression = 'or_type_expression'
 }
 
 export enum IntersectionTypeKind {
-	IntersectionTypeList = 'intersection_type_list',
-	IntersectionTypePrefix = 'intersection_type_prefix'
+	AndTypeExpression = 'and_type_expression'
 }
 
 export enum ClassBodyMemberKind {
@@ -10562,190 +10560,6 @@ export interface ForInitializerUsingKind {
 	readonly declarators: () => NonEmptyArray<VariableDeclarator>;
 }
 
-export interface UnionTypeList {
-	readonly $type: TSKindId.UnionTypeList;
-	readonly _types: NonEmptyArray<Type>;
-	readonly __slotNames__?: {
-		readonly _types: 'types';
-	};
-	readonly __inputHints__?: {
-		readonly types: NonEmptyArray<
-			| KindEnum<
-					| 'any'
-					| 'number'
-					| 'boolean'
-					| 'string'
-					| 'symbol'
-					| 'unique symbol'
-					| 'void'
-					| 'unknown'
-					| 'never'
-					| 'object'
-					| 'this'
-					| 'const',
-					| TSKindId.AnyKeyword
-					| TSKindId.NumberKeyword
-					| TSKindId.BooleanKeyword
-					| TSKindId.StringKeyword
-					| TSKindId.SymbolKeyword
-					| TSKindId.Unique
-					| TSKindId.VoidKeyword
-					| TSKindId.UnknownKeyword
-					| TSKindId.NeverKeyword
-					| TSKindId.ObjectKeyword
-					| TSKindId.ThisKeyword
-					| TSKindId.ConstKeyword
-			  >
-			| Type
-		>;
-	};
-	readonly __refusedWords__?: {
-		readonly types: _W0;
-	};
-	readonly __slotHints__?: {
-		readonly types: SlotHint<NonEmptyArray<T.Type>, false, true>;
-	};
-	readonly types: () => NonEmptyArray<Type>;
-}
-
-export interface UnionTypePrefix {
-	readonly $type: TSKindId.UnionTypePrefix;
-	readonly _types: NonEmptyArray<Type>;
-	readonly __slotNames__?: {
-		readonly _types: 'types';
-	};
-	readonly __inputHints__?: {
-		readonly types: NonEmptyArray<
-			| KindEnum<
-					| 'any'
-					| 'number'
-					| 'boolean'
-					| 'string'
-					| 'symbol'
-					| 'unique symbol'
-					| 'void'
-					| 'unknown'
-					| 'never'
-					| 'object'
-					| 'this'
-					| 'const',
-					| TSKindId.AnyKeyword
-					| TSKindId.NumberKeyword
-					| TSKindId.BooleanKeyword
-					| TSKindId.StringKeyword
-					| TSKindId.SymbolKeyword
-					| TSKindId.Unique
-					| TSKindId.VoidKeyword
-					| TSKindId.UnknownKeyword
-					| TSKindId.NeverKeyword
-					| TSKindId.ObjectKeyword
-					| TSKindId.ThisKeyword
-					| TSKindId.ConstKeyword
-			  >
-			| Type
-		>;
-	};
-	readonly __refusedWords__?: {
-		readonly types: _W0;
-	};
-	readonly __slotHints__?: {
-		readonly types: SlotHint<NonEmptyArray<T.Type>, false, true>;
-	};
-	readonly types: () => NonEmptyArray<Type>;
-}
-
-export interface IntersectionTypeList {
-	readonly $type: TSKindId.IntersectionTypeList;
-	readonly _types: NonEmptyArray<Type>;
-	readonly __slotNames__?: {
-		readonly _types: 'types';
-	};
-	readonly __inputHints__?: {
-		readonly types: NonEmptyArray<
-			| KindEnum<
-					| 'any'
-					| 'number'
-					| 'boolean'
-					| 'string'
-					| 'symbol'
-					| 'unique symbol'
-					| 'void'
-					| 'unknown'
-					| 'never'
-					| 'object'
-					| 'this'
-					| 'const',
-					| TSKindId.AnyKeyword
-					| TSKindId.NumberKeyword
-					| TSKindId.BooleanKeyword
-					| TSKindId.StringKeyword
-					| TSKindId.SymbolKeyword
-					| TSKindId.Unique
-					| TSKindId.VoidKeyword
-					| TSKindId.UnknownKeyword
-					| TSKindId.NeverKeyword
-					| TSKindId.ObjectKeyword
-					| TSKindId.ThisKeyword
-					| TSKindId.ConstKeyword
-			  >
-			| Type
-		>;
-	};
-	readonly __refusedWords__?: {
-		readonly types: _W0;
-	};
-	readonly __slotHints__?: {
-		readonly types: SlotHint<NonEmptyArray<T.Type>, false, true>;
-	};
-	readonly types: () => NonEmptyArray<Type>;
-}
-
-export interface IntersectionTypePrefix {
-	readonly $type: TSKindId.IntersectionTypePrefix;
-	readonly _types: NonEmptyArray<Type>;
-	readonly __slotNames__?: {
-		readonly _types: 'types';
-	};
-	readonly __inputHints__?: {
-		readonly types: NonEmptyArray<
-			| KindEnum<
-					| 'any'
-					| 'number'
-					| 'boolean'
-					| 'string'
-					| 'symbol'
-					| 'unique symbol'
-					| 'void'
-					| 'unknown'
-					| 'never'
-					| 'object'
-					| 'this'
-					| 'const',
-					| TSKindId.AnyKeyword
-					| TSKindId.NumberKeyword
-					| TSKindId.BooleanKeyword
-					| TSKindId.StringKeyword
-					| TSKindId.SymbolKeyword
-					| TSKindId.Unique
-					| TSKindId.VoidKeyword
-					| TSKindId.UnknownKeyword
-					| TSKindId.NeverKeyword
-					| TSKindId.ObjectKeyword
-					| TSKindId.ThisKeyword
-					| TSKindId.ConstKeyword
-			  >
-			| Type
-		>;
-	};
-	readonly __refusedWords__?: {
-		readonly types: _W0;
-	};
-	readonly __slotHints__?: {
-		readonly types: SlotHint<NonEmptyArray<T.Type>, false, true>;
-	};
-	readonly types: () => NonEmptyArray<Type>;
-}
-
 export interface SetterParameters {
 	readonly $type: TSKindId.SetterParameters;
 	readonly _parameter: SetterParameter;
@@ -11878,6 +11692,98 @@ export interface InterfaceBody {
 	readonly closing: () => TSKindId.Rbrace | TSKindId.PipeRbrace;
 }
 
+export interface OrTypeExpression {
+	readonly $type: TSKindId.OrTypeExpression;
+	readonly _types: NonEmptyArray<Type>;
+	readonly __slotNames__?: {
+		readonly _types: 'types';
+	};
+	readonly __inputHints__?: {
+		readonly types: NonEmptyArray<
+			| KindEnum<
+					| 'any'
+					| 'number'
+					| 'boolean'
+					| 'string'
+					| 'symbol'
+					| 'unique symbol'
+					| 'void'
+					| 'unknown'
+					| 'never'
+					| 'object'
+					| 'this'
+					| 'const',
+					| TSKindId.AnyKeyword
+					| TSKindId.NumberKeyword
+					| TSKindId.BooleanKeyword
+					| TSKindId.StringKeyword
+					| TSKindId.SymbolKeyword
+					| TSKindId.Unique
+					| TSKindId.VoidKeyword
+					| TSKindId.UnknownKeyword
+					| TSKindId.NeverKeyword
+					| TSKindId.ObjectKeyword
+					| TSKindId.ThisKeyword
+					| TSKindId.ConstKeyword
+			  >
+			| Type
+		>;
+	};
+	readonly __refusedWords__?: {
+		readonly types: _W0;
+	};
+	readonly __slotHints__?: {
+		readonly types: SlotHint<NonEmptyArray<T.Type>, false, true>;
+	};
+	readonly types: () => NonEmptyArray<Type>;
+}
+
+export interface AndTypeExpression {
+	readonly $type: TSKindId.AndTypeExpression;
+	readonly _types: NonEmptyArray<Type>;
+	readonly __slotNames__?: {
+		readonly _types: 'types';
+	};
+	readonly __inputHints__?: {
+		readonly types: NonEmptyArray<
+			| KindEnum<
+					| 'any'
+					| 'number'
+					| 'boolean'
+					| 'string'
+					| 'symbol'
+					| 'unique symbol'
+					| 'void'
+					| 'unknown'
+					| 'never'
+					| 'object'
+					| 'this'
+					| 'const',
+					| TSKindId.AnyKeyword
+					| TSKindId.NumberKeyword
+					| TSKindId.BooleanKeyword
+					| TSKindId.StringKeyword
+					| TSKindId.SymbolKeyword
+					| TSKindId.Unique
+					| TSKindId.VoidKeyword
+					| TSKindId.UnknownKeyword
+					| TSKindId.NeverKeyword
+					| TSKindId.ObjectKeyword
+					| TSKindId.ThisKeyword
+					| TSKindId.ConstKeyword
+			  >
+			| Type
+		>;
+	};
+	readonly __refusedWords__?: {
+		readonly types: _W0;
+	};
+	readonly __slotHints__?: {
+		readonly types: SlotHint<NonEmptyArray<T.Type>, false, true>;
+	};
+	readonly types: () => NonEmptyArray<Type>;
+}
+
 type _W0 =
 	| 'break'
 	| 'case'
@@ -12234,9 +12140,9 @@ export type PrimaryType =
 	| MappedType
 	| ImportType;
 
-export type UnionType = UnionTypeList | UnionTypePrefix;
+export type UnionType = OrTypeExpression;
 
-export type IntersectionType = IntersectionTypeList | IntersectionTypePrefix;
+export type IntersectionType = AndTypeExpression;
 
 export type ClassBodyMember =
 	| ClassBodyMemberMethod
@@ -12637,10 +12543,6 @@ export interface OptionsHintMap {
 	forInitializerLetConstKind: ForInitializerLetConstKind.Hints;
 	forInitializerVarKind: ForInitializerVarKind.Hints;
 	forInitializerUsingKind: ForInitializerUsingKind.Hints;
-	unionTypeList: UnionTypeList.Hints;
-	unionTypePrefix: UnionTypePrefix.Hints;
-	intersectionTypeList: IntersectionTypeList.Hints;
-	intersectionTypePrefix: IntersectionTypePrefix.Hints;
 	setterParameters: SetterParameters.Hints;
 	setterParameter: SetterParameter.Hints;
 	methodDefinitionPlain: MethodDefinitionPlain.Hints;
@@ -12659,6 +12561,8 @@ export interface OptionsHintMap {
 	formalParametersElementsReceiver: FormalParametersElementsReceiver.Hints;
 	formalParametersElementsReceiverGroup: FormalParametersElementsReceiverGroup.Hints;
 	qualifiedIdentifier: QualifiedIdentifier.Hints;
+	orTypeExpression: OrTypeExpression.Hints;
+	andTypeExpression: AndTypeExpression.Hints;
 	regexPattern: RegexPattern.Hints;
 	predefinedType: PredefinedType.Hints;
 	metaPropertyNewTarget: MetaPropertyNewTarget.Hints;
@@ -13932,6 +13836,7 @@ export namespace ImplementsClause {
 			readonly before?: LayoutKindId;
 			readonly implementsKeyword?: { readonly after?: LayoutKindId };
 			readonly type?: {
+				readonly andTypeExpression?: { readonly after?: LayoutKindId };
 				readonly arrayType?: { readonly after?: LayoutKindId };
 				readonly conditionalType?: { readonly after?: LayoutKindId };
 				readonly constructorType?: { readonly after?: LayoutKindId };
@@ -13942,13 +13847,12 @@ export namespace ImplementsClause {
 				readonly importType?: { readonly after?: LayoutKindId };
 				readonly indexTypeQuery?: { readonly after?: LayoutKindId };
 				readonly inferType?: { readonly after?: LayoutKindId };
-				readonly intersectionTypeList?: { readonly after?: LayoutKindId };
-				readonly intersectionTypePrefix?: { readonly after?: LayoutKindId };
 				readonly literalTypeNegativeNumber?: { readonly after?: LayoutKindId };
 				readonly lookupType?: { readonly after?: LayoutKindId };
 				readonly mappedType?: { readonly after?: LayoutKindId };
 				readonly null?: { readonly after?: LayoutKindId };
 				readonly objectType?: { readonly after?: LayoutKindId };
+				readonly orTypeExpression?: { readonly after?: LayoutKindId };
 				readonly parenthesizedType?: { readonly after?: LayoutKindId };
 				readonly qualifiedIdentifier?: { readonly after?: LayoutKindId };
 				readonly readonlyType?: { readonly after?: LayoutKindId };
@@ -13963,8 +13867,6 @@ export namespace ImplementsClause {
 				readonly tupleType?: { readonly after?: LayoutKindId };
 				readonly typeQuery?: { readonly after?: LayoutKindId };
 				readonly undefined?: { readonly after?: LayoutKindId };
-				readonly unionTypeList?: { readonly after?: LayoutKindId };
-				readonly unionTypePrefix?: { readonly after?: LayoutKindId };
 			};
 		};
 	}
@@ -14584,6 +14486,7 @@ export namespace Types {
 			readonly after?: LayoutKindId;
 			readonly before?: LayoutKindId;
 			readonly item?: {
+				readonly andTypeExpression?: { readonly after?: LayoutKindId };
 				readonly arrayType?: { readonly after?: LayoutKindId };
 				readonly conditionalType?: { readonly after?: LayoutKindId };
 				readonly constructorType?: { readonly after?: LayoutKindId };
@@ -14595,13 +14498,12 @@ export namespace Types {
 				readonly importType?: { readonly after?: LayoutKindId };
 				readonly indexTypeQuery?: { readonly after?: LayoutKindId };
 				readonly inferType?: { readonly after?: LayoutKindId };
-				readonly intersectionTypeList?: { readonly after?: LayoutKindId };
-				readonly intersectionTypePrefix?: { readonly after?: LayoutKindId };
 				readonly literalTypeNegativeNumber?: { readonly after?: LayoutKindId };
 				readonly lookupType?: { readonly after?: LayoutKindId };
 				readonly mappedType?: { readonly after?: LayoutKindId };
 				readonly null?: { readonly after?: LayoutKindId };
 				readonly objectType?: { readonly after?: LayoutKindId };
+				readonly orTypeExpression?: { readonly after?: LayoutKindId };
 				readonly parenthesizedType?: { readonly after?: LayoutKindId };
 				readonly qualifiedIdentifier?: { readonly after?: LayoutKindId };
 				readonly readonlyType?: { readonly after?: LayoutKindId };
@@ -14616,8 +14518,6 @@ export namespace Types {
 				readonly tupleType?: { readonly after?: LayoutKindId };
 				readonly typeQuery?: { readonly after?: LayoutKindId };
 				readonly undefined?: { readonly after?: LayoutKindId };
-				readonly unionTypeList?: { readonly after?: LayoutKindId };
-				readonly unionTypePrefix?: { readonly after?: LayoutKindId };
 			};
 		};
 	}
@@ -14647,6 +14547,7 @@ export namespace TupleTypeMembers {
 			readonly after?: LayoutKindId;
 			readonly before?: LayoutKindId;
 			readonly item?: {
+				readonly andTypeExpression?: { readonly after?: LayoutKindId };
 				readonly arrayType?: { readonly after?: LayoutKindId };
 				readonly conditionalType?: { readonly after?: LayoutKindId };
 				readonly constructorType?: { readonly after?: LayoutKindId };
@@ -14658,8 +14559,6 @@ export namespace TupleTypeMembers {
 				readonly importType?: { readonly after?: LayoutKindId };
 				readonly indexTypeQuery?: { readonly after?: LayoutKindId };
 				readonly inferType?: { readonly after?: LayoutKindId };
-				readonly intersectionTypeList?: { readonly after?: LayoutKindId };
-				readonly intersectionTypePrefix?: { readonly after?: LayoutKindId };
 				readonly literalTypeNegativeNumber?: { readonly after?: LayoutKindId };
 				readonly lookupType?: { readonly after?: LayoutKindId };
 				readonly mappedType?: { readonly after?: LayoutKindId };
@@ -14667,6 +14566,7 @@ export namespace TupleTypeMembers {
 				readonly objectType?: { readonly after?: LayoutKindId };
 				readonly optionalTupleParameter?: { readonly after?: LayoutKindId };
 				readonly optionalType?: { readonly after?: LayoutKindId };
+				readonly orTypeExpression?: { readonly after?: LayoutKindId };
 				readonly parenthesizedType?: { readonly after?: LayoutKindId };
 				readonly qualifiedIdentifier?: { readonly after?: LayoutKindId };
 				readonly readonlyType?: { readonly after?: LayoutKindId };
@@ -14683,8 +14583,6 @@ export namespace TupleTypeMembers {
 				readonly tupleType?: { readonly after?: LayoutKindId };
 				readonly typeQuery?: { readonly after?: LayoutKindId };
 				readonly undefined?: { readonly after?: LayoutKindId };
-				readonly unionTypeList?: { readonly after?: LayoutKindId };
-				readonly unionTypePrefix?: { readonly after?: LayoutKindId };
 			};
 		};
 	}
@@ -15308,182 +15206,6 @@ export namespace ForInitializerUsingKind {
 	}
 }
 
-export namespace UnionTypeList {
-	export interface Hints {
-		readonly __optionsHint__?: {
-			readonly after?: LayoutKindId;
-			readonly before?: LayoutKindId;
-			readonly types?: {
-				readonly arrayType?: { readonly after?: LayoutKindId };
-				readonly conditionalType?: { readonly after?: LayoutKindId };
-				readonly constructorType?: { readonly after?: LayoutKindId };
-				readonly end?: LayoutKindId;
-				readonly false?: { readonly after?: LayoutKindId };
-				readonly functionType?: { readonly after?: LayoutKindId };
-				readonly genericType?: { readonly after?: LayoutKindId };
-				readonly importType?: { readonly after?: LayoutKindId };
-				readonly indexTypeQuery?: { readonly after?: LayoutKindId };
-				readonly inferType?: { readonly after?: LayoutKindId };
-				readonly intersectionTypeList?: { readonly after?: LayoutKindId };
-				readonly intersectionTypePrefix?: { readonly after?: LayoutKindId };
-				readonly literalTypeNegativeNumber?: { readonly after?: LayoutKindId };
-				readonly lookupType?: { readonly after?: LayoutKindId };
-				readonly mappedType?: { readonly after?: LayoutKindId };
-				readonly null?: { readonly after?: LayoutKindId };
-				readonly objectType?: { readonly after?: LayoutKindId };
-				readonly parenthesizedType?: { readonly after?: LayoutKindId };
-				readonly qualifiedIdentifier?: { readonly after?: LayoutKindId };
-				readonly readonlyType?: { readonly after?: LayoutKindId };
-				readonly separator?: {
-					readonly pipe?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
-				};
-				readonly start?: LayoutKindId;
-				readonly stringDouble?: { readonly after?: LayoutKindId };
-				readonly stringSingle?: { readonly after?: LayoutKindId };
-				readonly templateLiteralType?: { readonly after?: LayoutKindId };
-				readonly true?: { readonly after?: LayoutKindId };
-				readonly tupleType?: { readonly after?: LayoutKindId };
-				readonly typeQuery?: { readonly after?: LayoutKindId };
-				readonly undefined?: { readonly after?: LayoutKindId };
-				readonly unionTypeList?: { readonly after?: LayoutKindId };
-				readonly unionTypePrefix?: { readonly after?: LayoutKindId };
-			};
-		};
-	}
-}
-
-export namespace UnionTypePrefix {
-	export interface Hints {
-		readonly __optionsHint__?: {
-			readonly after?: LayoutKindId;
-			readonly before?: LayoutKindId;
-			readonly types?: {
-				readonly arrayType?: { readonly after?: LayoutKindId };
-				readonly conditionalType?: { readonly after?: LayoutKindId };
-				readonly constructorType?: { readonly after?: LayoutKindId };
-				readonly end?: LayoutKindId;
-				readonly false?: { readonly after?: LayoutKindId };
-				readonly functionType?: { readonly after?: LayoutKindId };
-				readonly genericType?: { readonly after?: LayoutKindId };
-				readonly importType?: { readonly after?: LayoutKindId };
-				readonly indexTypeQuery?: { readonly after?: LayoutKindId };
-				readonly inferType?: { readonly after?: LayoutKindId };
-				readonly intersectionTypeList?: { readonly after?: LayoutKindId };
-				readonly intersectionTypePrefix?: { readonly after?: LayoutKindId };
-				readonly literalTypeNegativeNumber?: { readonly after?: LayoutKindId };
-				readonly lookupType?: { readonly after?: LayoutKindId };
-				readonly mappedType?: { readonly after?: LayoutKindId };
-				readonly null?: { readonly after?: LayoutKindId };
-				readonly objectType?: { readonly after?: LayoutKindId };
-				readonly parenthesizedType?: { readonly after?: LayoutKindId };
-				readonly qualifiedIdentifier?: { readonly after?: LayoutKindId };
-				readonly readonlyType?: { readonly after?: LayoutKindId };
-				readonly separator?: {
-					readonly pipe?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
-				};
-				readonly start?: LayoutKindId;
-				readonly stringDouble?: { readonly after?: LayoutKindId };
-				readonly stringSingle?: { readonly after?: LayoutKindId };
-				readonly templateLiteralType?: { readonly after?: LayoutKindId };
-				readonly true?: { readonly after?: LayoutKindId };
-				readonly tupleType?: { readonly after?: LayoutKindId };
-				readonly typeQuery?: { readonly after?: LayoutKindId };
-				readonly undefined?: { readonly after?: LayoutKindId };
-				readonly unionTypeList?: { readonly after?: LayoutKindId };
-				readonly unionTypePrefix?: { readonly after?: LayoutKindId };
-			};
-		};
-	}
-}
-
-export namespace IntersectionTypeList {
-	export interface Hints {
-		readonly __optionsHint__?: {
-			readonly after?: LayoutKindId;
-			readonly before?: LayoutKindId;
-			readonly types?: {
-				readonly arrayType?: { readonly after?: LayoutKindId };
-				readonly conditionalType?: { readonly after?: LayoutKindId };
-				readonly constructorType?: { readonly after?: LayoutKindId };
-				readonly end?: LayoutKindId;
-				readonly false?: { readonly after?: LayoutKindId };
-				readonly functionType?: { readonly after?: LayoutKindId };
-				readonly genericType?: { readonly after?: LayoutKindId };
-				readonly importType?: { readonly after?: LayoutKindId };
-				readonly indexTypeQuery?: { readonly after?: LayoutKindId };
-				readonly inferType?: { readonly after?: LayoutKindId };
-				readonly intersectionTypeList?: { readonly after?: LayoutKindId };
-				readonly intersectionTypePrefix?: { readonly after?: LayoutKindId };
-				readonly literalTypeNegativeNumber?: { readonly after?: LayoutKindId };
-				readonly lookupType?: { readonly after?: LayoutKindId };
-				readonly mappedType?: { readonly after?: LayoutKindId };
-				readonly null?: { readonly after?: LayoutKindId };
-				readonly objectType?: { readonly after?: LayoutKindId };
-				readonly parenthesizedType?: { readonly after?: LayoutKindId };
-				readonly qualifiedIdentifier?: { readonly after?: LayoutKindId };
-				readonly readonlyType?: { readonly after?: LayoutKindId };
-				readonly separator?: {
-					readonly amp?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
-				};
-				readonly start?: LayoutKindId;
-				readonly stringDouble?: { readonly after?: LayoutKindId };
-				readonly stringSingle?: { readonly after?: LayoutKindId };
-				readonly templateLiteralType?: { readonly after?: LayoutKindId };
-				readonly true?: { readonly after?: LayoutKindId };
-				readonly tupleType?: { readonly after?: LayoutKindId };
-				readonly typeQuery?: { readonly after?: LayoutKindId };
-				readonly undefined?: { readonly after?: LayoutKindId };
-				readonly unionTypeList?: { readonly after?: LayoutKindId };
-				readonly unionTypePrefix?: { readonly after?: LayoutKindId };
-			};
-		};
-	}
-}
-
-export namespace IntersectionTypePrefix {
-	export interface Hints {
-		readonly __optionsHint__?: {
-			readonly after?: LayoutKindId;
-			readonly before?: LayoutKindId;
-			readonly types?: {
-				readonly arrayType?: { readonly after?: LayoutKindId };
-				readonly conditionalType?: { readonly after?: LayoutKindId };
-				readonly constructorType?: { readonly after?: LayoutKindId };
-				readonly end?: LayoutKindId;
-				readonly false?: { readonly after?: LayoutKindId };
-				readonly functionType?: { readonly after?: LayoutKindId };
-				readonly genericType?: { readonly after?: LayoutKindId };
-				readonly importType?: { readonly after?: LayoutKindId };
-				readonly indexTypeQuery?: { readonly after?: LayoutKindId };
-				readonly inferType?: { readonly after?: LayoutKindId };
-				readonly intersectionTypeList?: { readonly after?: LayoutKindId };
-				readonly intersectionTypePrefix?: { readonly after?: LayoutKindId };
-				readonly literalTypeNegativeNumber?: { readonly after?: LayoutKindId };
-				readonly lookupType?: { readonly after?: LayoutKindId };
-				readonly mappedType?: { readonly after?: LayoutKindId };
-				readonly null?: { readonly after?: LayoutKindId };
-				readonly objectType?: { readonly after?: LayoutKindId };
-				readonly parenthesizedType?: { readonly after?: LayoutKindId };
-				readonly qualifiedIdentifier?: { readonly after?: LayoutKindId };
-				readonly readonlyType?: { readonly after?: LayoutKindId };
-				readonly separator?: {
-					readonly amp?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
-				};
-				readonly start?: LayoutKindId;
-				readonly stringDouble?: { readonly after?: LayoutKindId };
-				readonly stringSingle?: { readonly after?: LayoutKindId };
-				readonly templateLiteralType?: { readonly after?: LayoutKindId };
-				readonly true?: { readonly after?: LayoutKindId };
-				readonly tupleType?: { readonly after?: LayoutKindId };
-				readonly typeQuery?: { readonly after?: LayoutKindId };
-				readonly undefined?: { readonly after?: LayoutKindId };
-				readonly unionTypeList?: { readonly after?: LayoutKindId };
-				readonly unionTypePrefix?: { readonly after?: LayoutKindId };
-			};
-		};
-	}
-}
-
 export namespace SetterParameters {
 	export interface Hints {
 		readonly __optionsHint__?: {
@@ -15734,6 +15456,90 @@ export namespace QualifiedIdentifier {
 			readonly after?: LayoutKindId;
 			readonly before?: LayoutKindId;
 			readonly dot?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
+		};
+	}
+}
+
+export namespace OrTypeExpression {
+	export interface Hints {
+		readonly __optionsHint__?: {
+			readonly after?: LayoutKindId;
+			readonly before?: LayoutKindId;
+			readonly types?: {
+				readonly andTypeExpression?: { readonly after?: LayoutKindId };
+				readonly arrayType?: { readonly after?: LayoutKindId };
+				readonly conditionalType?: { readonly after?: LayoutKindId };
+				readonly constructorType?: { readonly after?: LayoutKindId };
+				readonly end?: LayoutKindId;
+				readonly false?: { readonly after?: LayoutKindId };
+				readonly functionType?: { readonly after?: LayoutKindId };
+				readonly genericType?: { readonly after?: LayoutKindId };
+				readonly importType?: { readonly after?: LayoutKindId };
+				readonly indexTypeQuery?: { readonly after?: LayoutKindId };
+				readonly inferType?: { readonly after?: LayoutKindId };
+				readonly literalTypeNegativeNumber?: { readonly after?: LayoutKindId };
+				readonly lookupType?: { readonly after?: LayoutKindId };
+				readonly mappedType?: { readonly after?: LayoutKindId };
+				readonly null?: { readonly after?: LayoutKindId };
+				readonly objectType?: { readonly after?: LayoutKindId };
+				readonly orTypeExpression?: { readonly after?: LayoutKindId };
+				readonly parenthesizedType?: { readonly after?: LayoutKindId };
+				readonly qualifiedIdentifier?: { readonly after?: LayoutKindId };
+				readonly readonlyType?: { readonly after?: LayoutKindId };
+				readonly separator?: {
+					readonly pipe?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
+				};
+				readonly start?: LayoutKindId;
+				readonly stringDouble?: { readonly after?: LayoutKindId };
+				readonly stringSingle?: { readonly after?: LayoutKindId };
+				readonly templateLiteralType?: { readonly after?: LayoutKindId };
+				readonly true?: { readonly after?: LayoutKindId };
+				readonly tupleType?: { readonly after?: LayoutKindId };
+				readonly typeQuery?: { readonly after?: LayoutKindId };
+				readonly undefined?: { readonly after?: LayoutKindId };
+			};
+		};
+	}
+}
+
+export namespace AndTypeExpression {
+	export interface Hints {
+		readonly __optionsHint__?: {
+			readonly after?: LayoutKindId;
+			readonly before?: LayoutKindId;
+			readonly types?: {
+				readonly andTypeExpression?: { readonly after?: LayoutKindId };
+				readonly arrayType?: { readonly after?: LayoutKindId };
+				readonly conditionalType?: { readonly after?: LayoutKindId };
+				readonly constructorType?: { readonly after?: LayoutKindId };
+				readonly end?: LayoutKindId;
+				readonly false?: { readonly after?: LayoutKindId };
+				readonly functionType?: { readonly after?: LayoutKindId };
+				readonly genericType?: { readonly after?: LayoutKindId };
+				readonly importType?: { readonly after?: LayoutKindId };
+				readonly indexTypeQuery?: { readonly after?: LayoutKindId };
+				readonly inferType?: { readonly after?: LayoutKindId };
+				readonly literalTypeNegativeNumber?: { readonly after?: LayoutKindId };
+				readonly lookupType?: { readonly after?: LayoutKindId };
+				readonly mappedType?: { readonly after?: LayoutKindId };
+				readonly null?: { readonly after?: LayoutKindId };
+				readonly objectType?: { readonly after?: LayoutKindId };
+				readonly orTypeExpression?: { readonly after?: LayoutKindId };
+				readonly parenthesizedType?: { readonly after?: LayoutKindId };
+				readonly qualifiedIdentifier?: { readonly after?: LayoutKindId };
+				readonly readonlyType?: { readonly after?: LayoutKindId };
+				readonly separator?: {
+					readonly amp?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
+				};
+				readonly start?: LayoutKindId;
+				readonly stringDouble?: { readonly after?: LayoutKindId };
+				readonly stringSingle?: { readonly after?: LayoutKindId };
+				readonly templateLiteralType?: { readonly after?: LayoutKindId };
+				readonly true?: { readonly after?: LayoutKindId };
+				readonly tupleType?: { readonly after?: LayoutKindId };
+				readonly typeQuery?: { readonly after?: LayoutKindId };
+				readonly undefined?: { readonly after?: LayoutKindId };
+			};
 		};
 	}
 }
@@ -18773,62 +18579,6 @@ export interface ForInitializerUsingKindNs extends NodeNs<
 	readonly BuildArgs: ForInitializerUsingKind.BuildArgs;
 	readonly LooseArgs: ForInitializerUsingKind.LooseArgs;
 }
-export interface UnionTypeListNs extends NodeNs<
-	UnionTypeList,
-	LeafScalarMap,
-	LeafStringMap,
-	NamespaceMap,
-	UnionTypeList.Bound,
-	never,
-	TSKindId.UnionTypeList,
-	UnionTypeList.Parsed,
-	never
-> {
-	readonly BuildArgs: UnionTypeList.BuildArgs;
-	readonly LooseArgs: UnionTypeList.LooseArgs;
-}
-export interface UnionTypePrefixNs extends NodeNs<
-	UnionTypePrefix,
-	LeafScalarMap,
-	LeafStringMap,
-	NamespaceMap,
-	UnionTypePrefix.Bound,
-	never,
-	TSKindId.UnionTypePrefix,
-	UnionTypePrefix.Parsed,
-	never
-> {
-	readonly BuildArgs: UnionTypePrefix.BuildArgs;
-	readonly LooseArgs: UnionTypePrefix.LooseArgs;
-}
-export interface IntersectionTypeListNs extends NodeNs<
-	IntersectionTypeList,
-	LeafScalarMap,
-	LeafStringMap,
-	NamespaceMap,
-	IntersectionTypeList.Bound,
-	never,
-	TSKindId.IntersectionTypeList,
-	IntersectionTypeList.Parsed,
-	never
-> {
-	readonly BuildArgs: IntersectionTypeList.BuildArgs;
-	readonly LooseArgs: IntersectionTypeList.LooseArgs;
-}
-export interface IntersectionTypePrefixNs extends NodeNs<
-	IntersectionTypePrefix,
-	LeafScalarMap,
-	LeafStringMap,
-	NamespaceMap,
-	IntersectionTypePrefix.Bound,
-	never,
-	TSKindId.IntersectionTypePrefix,
-	IntersectionTypePrefix.Parsed,
-	never
-> {
-	readonly BuildArgs: IntersectionTypePrefix.BuildArgs;
-	readonly LooseArgs: IntersectionTypePrefix.LooseArgs;
-}
 export interface SetterParametersNs extends NodeNs<
 	SetterParameters,
 	LeafScalarMap,
@@ -19094,6 +18844,34 @@ export interface InterfaceBodyNs extends NodeNs<
 > {
 	readonly BuildArgs: InterfaceBody.BuildArgs;
 	readonly LooseArgs: InterfaceBody.LooseArgs;
+}
+export interface OrTypeExpressionNs extends NodeNs<
+	OrTypeExpression,
+	LeafScalarMap,
+	LeafStringMap,
+	NamespaceMap,
+	OrTypeExpression.Bound,
+	never,
+	TSKindId.OrTypeExpression,
+	OrTypeExpression.Parsed,
+	never
+> {
+	readonly BuildArgs: OrTypeExpression.BuildArgs;
+	readonly LooseArgs: OrTypeExpression.LooseArgs;
+}
+export interface AndTypeExpressionNs extends NodeNs<
+	AndTypeExpression,
+	LeafScalarMap,
+	LeafStringMap,
+	NamespaceMap,
+	AndTypeExpression.Bound,
+	never,
+	TSKindId.AndTypeExpression,
+	AndTypeExpression.Parsed,
+	never
+> {
+	readonly BuildArgs: AndTypeExpression.BuildArgs;
+	readonly LooseArgs: AndTypeExpression.LooseArgs;
 }
 export interface ImportNs extends KeywordNs<TSKindId.Import, 'import', TSKindId.Import> {}
 export interface EmptyStatementNs extends KeywordNs<TSKindId.EmptyStatement, ';', TSKindId.EmptyStatement> {}
@@ -19391,10 +19169,6 @@ export interface NamespaceMap {
 	[TSKindId.ForInitializerLetConstKind]: ForInitializerLetConstKindNs;
 	[TSKindId.ForInitializerVarKind]: ForInitializerVarKindNs;
 	[TSKindId.ForInitializerUsingKind]: ForInitializerUsingKindNs;
-	[TSKindId.UnionTypeList]: UnionTypeListNs;
-	[TSKindId.UnionTypePrefix]: UnionTypePrefixNs;
-	[TSKindId.IntersectionTypeList]: IntersectionTypeListNs;
-	[TSKindId.IntersectionTypePrefix]: IntersectionTypePrefixNs;
 	[TSKindId.SetterParameters]: SetterParametersNs;
 	[TSKindId.SetterParameter]: SetterParameterNs;
 	[TSKindId.MethodDefinitionPlain]: MethodDefinitionPlainNs;
@@ -19414,6 +19188,8 @@ export interface NamespaceMap {
 	[TSKindId.FormalParametersElementsReceiverGroup]: FormalParametersElementsReceiverGroupNs;
 	[TSKindId.QualifiedIdentifier]: QualifiedIdentifierNs;
 	[TSKindId.InterfaceBody]: InterfaceBodyNs;
+	[TSKindId.OrTypeExpression]: OrTypeExpressionNs;
+	[TSKindId.AndTypeExpression]: AndTypeExpressionNs;
 	[TSKindId.Import]: ImportNs;
 	[TSKindId.EmptyStatement]: EmptyStatementNs;
 	[TSKindId.OptionalChain]: OptionalChainNs;
@@ -19668,10 +19444,6 @@ export interface BoundByKindId {
 	[TSKindId.ForInitializerLetConstKind]: ForInitializerLetConstKind.Bound;
 	[TSKindId.ForInitializerVarKind]: ForInitializerVarKind.Bound;
 	[TSKindId.ForInitializerUsingKind]: ForInitializerUsingKind.Bound;
-	[TSKindId.UnionTypeList]: UnionTypeList.Bound;
-	[TSKindId.UnionTypePrefix]: UnionTypePrefix.Bound;
-	[TSKindId.IntersectionTypeList]: IntersectionTypeList.Bound;
-	[TSKindId.IntersectionTypePrefix]: IntersectionTypePrefix.Bound;
 	[TSKindId.SetterParameters]: SetterParameters.Bound;
 	[TSKindId.SetterParameter]: SetterParameter.Bound;
 	[TSKindId.MethodDefinitionPlain]: MethodDefinitionPlain.Bound;
@@ -19691,6 +19463,8 @@ export interface BoundByKindId {
 	[TSKindId.FormalParametersElementsReceiverGroup]: FormalParametersElementsReceiverGroup.Bound;
 	[TSKindId.QualifiedIdentifier]: QualifiedIdentifier.Bound;
 	[TSKindId.InterfaceBody]: InterfaceBody.Bound;
+	[TSKindId.OrTypeExpression]: OrTypeExpression.Bound;
+	[TSKindId.AndTypeExpression]: AndTypeExpression.Bound;
 	[TSKindId.UnescapedDoubleStringFragment]: UnescapedDoubleStringFragment.Bound;
 	[TSKindId.UnescapedSingleStringFragment]: UnescapedSingleStringFragment.Bound;
 	[TSKindId.RegexPattern]: RegexPattern.Bound;
@@ -19917,10 +19691,6 @@ export interface ParsedByKindId {
 	[TSKindId.ForInitializerLetConstKind]: ForInitializerLetConstKind.Parsed;
 	[TSKindId.ForInitializerVarKind]: ForInitializerVarKind.Parsed;
 	[TSKindId.ForInitializerUsingKind]: ForInitializerUsingKind.Parsed;
-	[TSKindId.UnionTypeList]: UnionTypeList.Parsed;
-	[TSKindId.UnionTypePrefix]: UnionTypePrefix.Parsed;
-	[TSKindId.IntersectionTypeList]: IntersectionTypeList.Parsed;
-	[TSKindId.IntersectionTypePrefix]: IntersectionTypePrefix.Parsed;
 	[TSKindId.SetterParameters]: SetterParameters.Parsed;
 	[TSKindId.SetterParameter]: SetterParameter.Parsed;
 	[TSKindId.MethodDefinitionPlain]: MethodDefinitionPlain.Parsed;
@@ -19940,6 +19710,8 @@ export interface ParsedByKindId {
 	[TSKindId.FormalParametersElementsReceiverGroup]: FormalParametersElementsReceiverGroup.Parsed;
 	[TSKindId.QualifiedIdentifier]: QualifiedIdentifier.Parsed;
 	[TSKindId.InterfaceBody]: InterfaceBody.Parsed;
+	[TSKindId.OrTypeExpression]: OrTypeExpression.Parsed;
+	[TSKindId.AndTypeExpression]: AndTypeExpression.Parsed;
 	[TSKindId.UnescapedDoubleStringFragment]: UnescapedDoubleStringFragment.Parsed;
 	[TSKindId.UnescapedSingleStringFragment]: UnescapedSingleStringFragment.Parsed;
 	[TSKindId.RegexPattern]: RegexPattern.Parsed;
@@ -20338,10 +20110,6 @@ export interface TypeKeyOf {
 	[TSKindId.ForInitializerLetConstKind]: 'forInitializerLetConstKind';
 	[TSKindId.ForInitializerVarKind]: 'forInitializerVarKind';
 	[TSKindId.ForInitializerUsingKind]: 'forInitializerUsingKind';
-	[TSKindId.UnionTypeList]: 'unionTypeList';
-	[TSKindId.UnionTypePrefix]: 'unionTypePrefix';
-	[TSKindId.IntersectionTypeList]: 'intersectionTypeList';
-	[TSKindId.IntersectionTypePrefix]: 'intersectionTypePrefix';
 	[TSKindId.SetterParameters]: 'setterParameters';
 	[TSKindId.SetterParameter]: 'setterParameter';
 	[TSKindId.MethodDefinitionPlain]: 'methodDefinitionPlain';
@@ -20361,6 +20129,8 @@ export interface TypeKeyOf {
 	[TSKindId.FormalParametersElementsReceiverGroup]: 'formalParametersElementsReceiverGroup';
 	[TSKindId.QualifiedIdentifier]: 'qualifiedIdentifier';
 	[TSKindId.InterfaceBody]: 'interfaceBody';
+	[TSKindId.OrTypeExpression]: 'orTypeExpression';
+	[TSKindId.AndTypeExpression]: 'andTypeExpression';
 	[TSKindId.Import]: 'import';
 	[TSKindId.EmptyStatement]: 'emptyStatement';
 	[TSKindId.OptionalChain]: 'optionalChain';
@@ -26821,140 +26591,6 @@ export namespace ForInitializerUsingKind {
 		]
 	>;
 }
-export namespace UnionTypeList {
-	export type Config = ConfigFor<TSKindId.UnionTypeList>;
-	export interface Bound extends BoundOf<T.UnionTypeList, BoundByKindId>, NodeMethodsOf, HoldsSource {
-		readonly $type: T.UnionTypeList['$type'];
-		readonly $with: BoundWithNode<this, BoundByKindId>;
-	}
-	export interface Parsed extends ParsedOf<T.UnionTypeList, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
-		readonly $type: T.UnionTypeList['$type'];
-		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
-		readonly $snapshot: () => Snapshot<T.UnionTypeList['$type']>;
-	}
-	export type Loose = LooseFor<TSKindId.UnionTypeList>;
-	export type LooseConfig = LooseConfigFor<TSKindId.UnionTypeList>;
-	export type BuildArgs = [...children: NonEmptyArray<Admit<T.Type>>];
-	export type LooseArgs =
-		| [
-				...children: NonEmptyArray<
-					T.UnionTypeList.Loose | LooseValue<T.Type, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
-				>
-		  ]
-		| [children: Readonly<NonEmptyArray<LooseValue<T.Type, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>>>];
-	export type Kind = TSKindId.UnionTypeList;
-	type NonEmptySlots = Proven<
-		[KeyRefusesEmpty<Config, 'types'>, KeyRefusesEmpty<LooseConfig, 'types'>, SetterRefusesEmpty<Bound, 'types'>]
-	>;
-}
-export namespace UnionTypePrefix {
-	export type Config = ConfigFor<TSKindId.UnionTypePrefix>;
-	export interface Bound extends BoundOf<T.UnionTypePrefix, BoundByKindId>, NodeMethodsOf, HoldsSource {
-		readonly $type: T.UnionTypePrefix['$type'];
-		readonly $with: BoundWithNode<this, BoundByKindId>;
-	}
-	export interface Parsed extends ParsedOf<T.UnionTypePrefix, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
-		readonly $type: T.UnionTypePrefix['$type'];
-		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
-		readonly $snapshot: () => Snapshot<T.UnionTypePrefix['$type']>;
-	}
-	export type Loose = LooseFor<TSKindId.UnionTypePrefix>;
-	export type LooseConfig = LooseConfigFor<TSKindId.UnionTypePrefix>;
-	export type BuildArgs = [...children: NonEmptyArray<Admit<T.Type>>];
-	export type LooseArgs =
-		| [
-				...children: NonEmptyArray<
-					T.UnionTypePrefix.Loose | LooseValue<T.Type, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
-				>
-		  ]
-		| [children: Readonly<NonEmptyArray<LooseValue<T.Type, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>>>];
-	export type Kind = TSKindId.UnionTypePrefix;
-	type NonEmptySlots = Proven<
-		[KeyRefusesEmpty<Config, 'types'>, KeyRefusesEmpty<LooseConfig, 'types'>, SetterRefusesEmpty<Bound, 'types'>]
-	>;
-}
-export namespace IntersectionTypeList {
-	export type Config = ConfigFor<TSKindId.IntersectionTypeList>;
-	export interface Bound extends BoundOf<T.IntersectionTypeList, BoundByKindId>, NodeMethodsOf, HoldsSource {
-		readonly $type: T.IntersectionTypeList['$type'];
-		readonly $with: BoundWithNode<this, BoundByKindId>;
-	}
-	export interface Parsed
-		extends ParsedOf<T.IntersectionTypeList, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
-		readonly $type: T.IntersectionTypeList['$type'];
-		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
-		readonly $snapshot: () => Snapshot<T.IntersectionTypeList['$type']>;
-	}
-	export type Loose = LooseFor<TSKindId.IntersectionTypeList>;
-	export type LooseConfig = LooseConfigFor<TSKindId.IntersectionTypeList>;
-	export type BuildArgs = [...children: NonEmptyArray<Admit<T.Type>>];
-	export type LooseArgs =
-		| [
-				...children: NonEmptyArray<
-					T.IntersectionTypeList.Loose | LooseValue<T.Type, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
-				>
-		  ]
-		| [children: Readonly<NonEmptyArray<LooseValue<T.Type, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>>>];
-	export type Kind = TSKindId.IntersectionTypeList;
-	type NonEmptySlots = Proven<
-		[KeyRefusesEmpty<Config, 'types'>, KeyRefusesEmpty<LooseConfig, 'types'>, SetterRefusesEmpty<Bound, 'types'>]
-	>;
-}
-export namespace IntersectionTypePrefix {
-	export type Config = ConfigFor<TSKindId.IntersectionTypePrefix>;
-	export interface Bound extends BoundOf<T.IntersectionTypePrefix, BoundByKindId>, NodeMethodsOf, HoldsSource {
-		readonly $type: T.IntersectionTypePrefix['$type'];
-		readonly $with: BoundWithNode<this, BoundByKindId>;
-	}
-	export interface Parsed
-		extends ParsedOf<T.IntersectionTypePrefix, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
-		readonly $type: T.IntersectionTypePrefix['$type'];
-		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
-		readonly $snapshot: () => Snapshot<T.IntersectionTypePrefix['$type']>;
-	}
-	export type Loose = LooseFor<TSKindId.IntersectionTypePrefix>;
-	export type LooseConfig = LooseConfigFor<TSKindId.IntersectionTypePrefix>;
-	export type BuildArgs = [...children: NonEmptyArray<Admit<T.Type>>];
-	export type LooseArgs =
-		| [
-				...children: NonEmptyArray<
-					T.IntersectionTypePrefix.Loose | LooseValue<T.Type, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
-				>
-		  ]
-		| [children: Readonly<NonEmptyArray<LooseValue<T.Type, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>>>];
-	export type Kind = TSKindId.IntersectionTypePrefix;
-	type NonEmptySlots = Proven<
-		[KeyRefusesEmpty<Config, 'types'>, KeyRefusesEmpty<LooseConfig, 'types'>, SetterRefusesEmpty<Bound, 'types'>]
-	>;
-}
 export namespace SetterParameters {
 	export type Config = OmitEach<ConfigFor<TSKindId.SetterParameters>, 'trailingComma'>;
 	export type Options = { readonly trailingComma?: TSKindId.Comma | null };
@@ -27512,6 +27148,72 @@ export namespace InterfaceBody {
 	];
 	export type LooseArgs = [config: T.InterfaceBody.Loose];
 	export type Kind = TSKindId.InterfaceBody;
+}
+export namespace OrTypeExpression {
+	export type Config = ConfigFor<TSKindId.OrTypeExpression>;
+	export interface Bound extends BoundOf<T.OrTypeExpression, BoundByKindId>, NodeMethodsOf, HoldsSource {
+		readonly $type: T.OrTypeExpression['$type'];
+		readonly $with: BoundWithNode<this, BoundByKindId>;
+	}
+	export interface Parsed extends ParsedOf<T.OrTypeExpression, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+		readonly $type: T.OrTypeExpression['$type'];
+		readonly $with: WithNode<this, BoundByKindId>;
+		readonly $query: () => QueryFacet<
+			this,
+			ParsedByKindId,
+			PortableQueryIds<PortableReads>,
+			KindMembers,
+			FixedTextKindId
+		>;
+		readonly $snapshot: () => Snapshot<T.OrTypeExpression['$type']>;
+	}
+	export type Loose = LooseFor<TSKindId.OrTypeExpression>;
+	export type LooseConfig = LooseConfigFor<TSKindId.OrTypeExpression>;
+	export type BuildArgs = [...children: NonEmptyArray<Admit<T.Type>>];
+	export type LooseArgs =
+		| [
+				...children: NonEmptyArray<
+					T.OrTypeExpression.Loose | LooseValue<T.Type, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
+				>
+		  ]
+		| [children: Readonly<NonEmptyArray<LooseValue<T.Type, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>>>];
+	export type Kind = TSKindId.OrTypeExpression;
+	type NonEmptySlots = Proven<
+		[KeyRefusesEmpty<Config, 'types'>, KeyRefusesEmpty<LooseConfig, 'types'>, SetterRefusesEmpty<Bound, 'types'>]
+	>;
+}
+export namespace AndTypeExpression {
+	export type Config = ConfigFor<TSKindId.AndTypeExpression>;
+	export interface Bound extends BoundOf<T.AndTypeExpression, BoundByKindId>, NodeMethodsOf, HoldsSource {
+		readonly $type: T.AndTypeExpression['$type'];
+		readonly $with: BoundWithNode<this, BoundByKindId>;
+	}
+	export interface Parsed extends ParsedOf<T.AndTypeExpression, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+		readonly $type: T.AndTypeExpression['$type'];
+		readonly $with: WithNode<this, BoundByKindId>;
+		readonly $query: () => QueryFacet<
+			this,
+			ParsedByKindId,
+			PortableQueryIds<PortableReads>,
+			KindMembers,
+			FixedTextKindId
+		>;
+		readonly $snapshot: () => Snapshot<T.AndTypeExpression['$type']>;
+	}
+	export type Loose = LooseFor<TSKindId.AndTypeExpression>;
+	export type LooseConfig = LooseConfigFor<TSKindId.AndTypeExpression>;
+	export type BuildArgs = [...children: NonEmptyArray<Admit<T.Type>>];
+	export type LooseArgs =
+		| [
+				...children: NonEmptyArray<
+					T.AndTypeExpression.Loose | LooseValue<T.Type, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
+				>
+		  ]
+		| [children: Readonly<NonEmptyArray<LooseValue<T.Type, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>>>];
+	export type Kind = TSKindId.AndTypeExpression;
+	type NonEmptySlots = Proven<
+		[KeyRefusesEmpty<Config, 'types'>, KeyRefusesEmpty<LooseConfig, 'types'>, SetterRefusesEmpty<Bound, 'types'>]
+	>;
 }
 export namespace Import {
 	export type Config = ImportNs['Config'];

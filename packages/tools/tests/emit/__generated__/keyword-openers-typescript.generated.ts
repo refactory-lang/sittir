@@ -20,7 +20,7 @@ export function rebuildKeywordOpenersTypescriptGenerated() {
 				name: ts.build.lhsExpression(ts.build.identifier("b")),
 				type: ts.build.typeAnnotation(ts.build.tupleType(ts.kinds.NumberKeyword, ts.kinds.StringKeyword)),
 			}))),
-			returnType: ts.build.typeAnnotation(ts.build.arrayType(ts.build.parenthesizedType(ts.build.unionTypeList(ts.kinds.NumberKeyword, ts.kinds.StringKeyword)))),
+			returnType: ts.build.typeAnnotation(ts.build.arrayType(ts.build.parenthesizedType(ts.build.orTypeExpression(ts.kinds.NumberKeyword, ts.kinds.StringKeyword)))),
 			body: ts.build.statementBlock({
 				terminator: ts.kinds.AutomaticSemicolon,
 			}, ts.build.lexicalDeclaration({

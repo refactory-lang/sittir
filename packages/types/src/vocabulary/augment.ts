@@ -5775,6 +5775,24 @@ declare module './type.ts' {
 			type Any<G extends GrammarMap> = V.Type.Element.Attributed<G>;
 		}
 		namespace Expression {
+			namespace Binary {
+				namespace Logical {
+					interface And<
+						G extends GrammarMap,
+						K extends gate.Under<'type.expression.binary.logical.and'> = 'type.expression.binary.logical.and'
+					> extends typeAlgebra.Type.Expression.Binary.Logical.And<G, K> {}
+					interface Or<
+						G extends GrammarMap,
+						K extends gate.Under<'type.expression.binary.logical.or'> = 'type.expression.binary.logical.or'
+					> extends unionTypes.Type.Expression.Binary.Logical.Or<G, K> {}
+					type Any<G extends GrammarMap> =
+						| V.Type.Expression.Binary.Logical.And<G>
+						| V.Type.Expression.Binary.Logical.Or<G>;
+				}
+				type Any<G extends GrammarMap> =
+					| V.Type.Expression.Binary.Logical.And<G>
+					| V.Type.Expression.Binary.Logical.Or<G>;
+			}
 			namespace Call {
 				interface Import<
 					G extends GrammarMap,
@@ -5947,6 +5965,8 @@ declare module './type.ts' {
 			type Unit<G extends GrammarMap> = systemsTypes.Type.Expression.Unit<G>;
 			type Any<G extends GrammarMap> =
 				| V.Type.Expression<G>
+				| V.Type.Expression.Binary.Logical.And<G>
+				| V.Type.Expression.Binary.Logical.Or<G>
 				| V.Type.Expression.Call.Import<G>
 				| V.Type.Expression.Call.Macro<G>
 				| V.Type.Expression.Collection.List<G>
@@ -5972,10 +5992,7 @@ declare module './type.ts' {
 				| V.Type.Expression.Unary.Unique<G>
 				| V.Type.Expression.Unit<G>;
 		}
-		interface Intersection<
-			G extends GrammarMap,
-			K extends gate.Under<'type.intersection'> = 'type.intersection'
-		> extends typeAlgebra.Type.Intersection<G, K> {}
+		type Intersection<G extends GrammarMap> = gate.In<G, features.TypeAlgebra, V.Type.Expression.Binary.Logical.And<G>>;
 		interface Literal<G extends GrammarMap, K extends gate.Under<'type.literal'> = 'type.literal'> extends typeAlgebra
 			.Type.Literal<G, K> {}
 		interface Mapped<G extends GrammarMap, K extends gate.Under<'type.mapped'> = 'type.mapped'> extends typeAlgebra.Type
@@ -6116,8 +6133,7 @@ declare module './type.ts' {
 			G extends GrammarMap,
 			K extends gate.Under<'type.template'> = 'type.template'
 		> extends typeAlgebra.Type.Template<G, K> {}
-		interface Union<G extends GrammarMap, K extends gate.Under<'type.union'> = 'type.union'> extends unionTypes.Type
-			.Union<G, K> {}
+		type Union<G extends GrammarMap> = gate.In<G, features.UnionTypes, V.Type.Expression.Binary.Logical.Or<G>>;
 		type Any<G extends GrammarMap> =
 			| V.Type<G>
 			| V.Type.Abstract<G>
@@ -6131,6 +6147,8 @@ declare module './type.ts' {
 			| V.Type.Dynamic.Bare<G>
 			| V.Type.Element.Attributed<G>
 			| V.Type.Expression<G>
+			| V.Type.Expression.Binary.Logical.And<G>
+			| V.Type.Expression.Binary.Logical.Or<G>
 			| V.Type.Expression.Call.Import<G>
 			| V.Type.Expression.Call.Macro<G>
 			| V.Type.Expression.Collection.List<G>
@@ -7859,6 +7877,16 @@ declare module './map.ts' {
 		readonly 'type.dynamic.bare': gate.In<G, features.BareTraitObjects, V.Type.Dynamic.Bare<G>>;
 		readonly 'type.element.attributed': gate.In<G, features.AttributedTypes, V.Type.Element.Attributed<G>>;
 		readonly 'type.expression': V.Type.Expression<G>;
+		readonly 'type.expression.binary.logical.and': gate.In<
+			G,
+			features.TypeAlgebra,
+			V.Type.Expression.Binary.Logical.And<G>
+		>;
+		readonly 'type.expression.binary.logical.or': gate.In<
+			G,
+			features.UnionTypes,
+			V.Type.Expression.Binary.Logical.Or<G>
+		>;
 		readonly 'type.expression.call.import': gate.In<G, features.JavaScriptModules, V.Type.Expression.Call.Import<G>>;
 		readonly 'type.expression.call.macro': gate.In<
 			G,
@@ -7911,7 +7939,6 @@ declare module './map.ts' {
 		readonly 'type.expression.unary.underlying': gate.In<G, features.GoTypes, V.Type.Expression.Unary.Underlying<G>>;
 		readonly 'type.expression.unary.unique': gate.In<G, features.TypeAlgebra, V.Type.Expression.Unary.Unique<G>>;
 		readonly 'type.expression.unit': gate.In<G, features.SystemsTypes, V.Type.Expression.Unit<G>>;
-		readonly 'type.intersection': gate.In<G, features.TypeAlgebra, V.Type.Intersection<G>>;
 		readonly 'type.literal': gate.In<G, features.TypeAlgebra, V.Type.Literal<G>>;
 		readonly 'type.mapped': gate.In<G, features.TypeAlgebra, V.Type.Mapped<G>>;
 		readonly 'type.mapped.mutable': gate.In<G, features.TypeAlgebra, V.Type.Mapped.Mutable<G>>;
@@ -7948,7 +7975,6 @@ declare module './map.ts' {
 		readonly 'type.receiver': gate.In<G, features.TypedReceivers, V.Type.Receiver<G>>;
 		readonly 'type.rest': gate.In<G, features.UnionTypes, V.Type.Rest<G>>;
 		readonly 'type.template': gate.In<G, features.TypeAlgebra, V.Type.Template<G>>;
-		readonly 'type.union': gate.In<G, features.UnionTypes, V.Type.Union<G>>;
 	}
 }
 

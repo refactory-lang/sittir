@@ -11,6 +11,15 @@ export namespace Type {
 		}
 	}
 	export namespace Expression {
+		export namespace Binary {
+			export namespace Logical {
+				export interface And<G extends GrammarMap, K extends Under<'type.expression.binary.logical.and'> = 'type.expression.binary.logical.and'> extends SubKindOf<V.Type.Expression<G, K>> {
+					// claimed by t
+					readonly $path: K;
+					readonly types: Slot<G, K, 'types', V.Identifier.Any<G> | V.Type.Any<G>>[];
+				}
+			}
+		}
 		export namespace Collection {
 			export interface Object<G extends GrammarMap, K extends Under<'type.expression.collection.object'> = 'type.expression.collection.object'> extends SubKindOf<V.Type.Expression<G, K>> {
 				// claimed by t
@@ -77,11 +86,7 @@ export namespace Type {
 			export type Unique<G extends GrammarMap> = Text<G, 'type.expression.unary.unique'>;
 		}
 	}
-	export interface Intersection<G extends GrammarMap, K extends Under<'type.intersection'> = 'type.intersection'> extends SubKindOf<V.Type<G, K>> {
-		// claimed by t
-		readonly $path: K;
-		readonly types: Slot<G, K, 'types', V.Identifier.Any<G> | V.Type.Any<G>>[];
-	}
+	export type Intersection<G extends GrammarMap> = V.Type.Expression.Binary.Logical.And<G>;
 	export interface Literal<G extends GrammarMap, K extends Under<'type.literal'> = 'type.literal'> extends SubKindOf<V.Type<G, K>> {
 		// claimed by t
 		readonly $path: K;

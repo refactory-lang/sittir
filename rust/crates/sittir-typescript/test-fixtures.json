@@ -11057,7 +11057,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(program statements: (ambient_declaration (type_alias_declaration name: (identifier) value: (union_type_list types: (predefined_type) types: (predefined_type) types: (identifier) types: (generic_type type: (identifier) type_arguments: (type_arguments (types item: (union_type_list types: (predefined_type) types: (predefined_type) types: (identifier)))))))))",
+    "expectedReparseTree": "(program statements: (ambient_declaration (type_alias_declaration name: (identifier) value: (or_type_expression types: (predefined_type) types: (predefined_type) types: (identifier) types: (generic_type type: (identifier) type_arguments: (type_arguments (types item: (or_type_expression types: (predefined_type) types: (predefined_type) types: (identifier)))))))))",
     "expectedSourceOut": "\ndeclare type IndexableType = string | number | Date | Array<string | number | Date>;\n",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -11124,7 +11124,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(ambient_declaration (type_alias_declaration name: (identifier) value: (union_type_list types: (predefined_type) types: (predefined_type) types: (identifier) types: (generic_type type: (identifier) type_arguments: (type_arguments (types item: (union_type_list types: (predefined_type) types: (predefined_type) types: (identifier))))))))",
+    "expectedReparseTree": "(ambient_declaration (type_alias_declaration name: (identifier) value: (or_type_expression types: (predefined_type) types: (predefined_type) types: (identifier) types: (generic_type type: (identifier) type_arguments: (type_arguments (types item: (or_type_expression types: (predefined_type) types: (predefined_type) types: (identifier))))))))",
     "expectedSourceOut": "declare type IndexableType = string | number | Date | Array<string | number | Date>;",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -11188,7 +11188,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(type_alias_declaration name: (identifier) value: (union_type_list types: (predefined_type) types: (predefined_type) types: (identifier) types: (generic_type type: (identifier) type_arguments: (type_arguments (types item: (union_type_list types: (predefined_type) types: (predefined_type) types: (identifier)))))))",
+    "expectedReparseTree": "(type_alias_declaration name: (identifier) value: (or_type_expression types: (predefined_type) types: (predefined_type) types: (identifier) types: (generic_type type: (identifier) type_arguments: (type_arguments (types item: (or_type_expression types: (predefined_type) types: (predefined_type) types: (identifier)))))))",
     "expectedSourceOut": "type IndexableType = string | number | Date | Array<string | number | Date>;",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -11239,19 +11239,19 @@
       ]
     },
     "kind": "render",
-    "pattern": "union_type_list",
+    "pattern": "or_type_expression",
     "source": "\ndeclare type IndexableType = string | number | Date | Array<string | number | Date>;\n"
   },
   {
     "edits": [],
-    "expectedReparseTree": "(union_type_list types: (predefined_type) types: (predefined_type) types: (identifier) types: (generic_type type: (identifier) type_arguments: (type_arguments (types item: (union_type_list types: (predefined_type) types: (predefined_type) types: (identifier))))))",
+    "expectedReparseTree": "(or_type_expression types: (predefined_type) types: (predefined_type) types: (identifier) types: (generic_type type: (identifier) type_arguments: (type_arguments (types item: (or_type_expression types: (predefined_type) types: (predefined_type) types: (identifier))))))",
     "expectedSourceOut": "string | number | Date | Array<string | number | Date>",
     "grammar": "typescript",
     "kind": "roundtrip",
-    "pattern": "union_type_list",
+    "pattern": "or_type_expression",
     "sourceIn": "string | number | Date | Array<string | number | Date>",
-    "wrappedOffset": 10,
-    "wrappedText": "type _X = string | number | Date | Array<string | number | Date>;"
+    "wrappedOffset": 11,
+    "wrappedText": "type _X = (string | number | Date | Array<string | number | Date>);"
   },
   {
     "expectedOutput": "string | number | Date",
@@ -11268,19 +11268,19 @@
       ]
     },
     "kind": "render",
-    "pattern": "union_type_list",
+    "pattern": "or_type_expression",
     "source": "\ndeclare type IndexableType = string | number | Date | Array<string | number | Date>;\n"
   },
   {
     "edits": [],
-    "expectedReparseTree": "(union_type_list types: (predefined_type) types: (predefined_type) types: (identifier))",
+    "expectedReparseTree": "(or_type_expression types: (predefined_type) types: (predefined_type) types: (identifier))",
     "expectedSourceOut": "string | number | Date",
     "grammar": "typescript",
     "kind": "roundtrip",
-    "pattern": "union_type_list",
+    "pattern": "or_type_expression",
     "sourceIn": "string | number | Date",
-    "wrappedOffset": 10,
-    "wrappedText": "type _X = string | number | Date;"
+    "wrappedOffset": 11,
+    "wrappedText": "type _X = (string | number | Date);"
   },
   {
     "expectedOutput": "Array<string | number | Date>",
@@ -11318,7 +11318,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(generic_type type: (identifier) type_arguments: (type_arguments (types item: (union_type_list types: (predefined_type) types: (predefined_type) types: (identifier)))))",
+    "expectedReparseTree": "(generic_type type: (identifier) type_arguments: (type_arguments (types item: (or_type_expression types: (predefined_type) types: (predefined_type) types: (identifier)))))",
     "expectedSourceOut": "Array<string | number | Date>",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -11356,7 +11356,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(type_arguments (types item: (union_type_list types: (predefined_type) types: (predefined_type) types: (identifier))))",
+    "expectedReparseTree": "(type_arguments (types item: (or_type_expression types: (predefined_type) types: (predefined_type) types: (identifier))))",
     "expectedSourceOut": "<string | number | Date>",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -11391,7 +11391,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(types item: (union_type_list types: (predefined_type) types: (predefined_type) types: (identifier)))",
+    "expectedReparseTree": "(types item: (or_type_expression types: (predefined_type) types: (predefined_type) types: (identifier)))",
     "expectedSourceOut": "string | number | Date",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -18755,7 +18755,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(program statements: (class_declaration name: (identifier) body: (class_body members: (class_body_member_declaration member: (method_signature_plain accessibility_modifier: (accessibility_modifier) name: (identifier) type_parameters: (type_parameters elements: (type_parameters_elements item: (type_parameter name: (identifier)))) parameters: (formal_parameters elements: (formal_parameters_elements item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (function_type parameters: (formal_parameters) return_type: (union_type_list types: (identifier) types: (generic_type type: (identifier) type_arguments: (type_arguments (types item: (union_type_list types: (identifier) types: (literal_type (undefined)))))))))) item: (optional_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (function_type parameters: (formal_parameters elements: (formal_parameters_elements item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (identifier))))) return_type: (union_type_list types: (predefined_type) types: (generic_type type: (identifier) type_arguments: (type_arguments (types item: (predefined_type)))))))) item: (optional_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (predefined_type))) item: (optional_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (predefined_type))))) return_type: (type_annotation type: (generic_type type: (identifier) type_arguments: (type_arguments (types item: (identifier))))))) members: (class_body_member_declaration member: (method_signature_plain accessibility_modifier: (accessibility_modifier) name: (identifier) type_parameters: (type_parameters elements: (type_parameters_elements item: (type_parameter name: (identifier)))) parameters: (formal_parameters))) members: (class_body_member_declaration member: (method_signature_plain accessibility_modifier: (accessibility_modifier) name: (identifier) parameters: (formal_parameters))) members: (class_body_member_declaration member: (method_signature_plain accessibility_modifier: (accessibility_modifier) name: (identifier) parameters: (formal_parameters) return_type: (type_annotation type: (identifier))))) terminator: (automatic_semicolon)))",
+    "expectedReparseTree": "(program statements: (class_declaration name: (identifier) body: (class_body members: (class_body_member_declaration member: (method_signature_plain accessibility_modifier: (accessibility_modifier) name: (identifier) type_parameters: (type_parameters elements: (type_parameters_elements item: (type_parameter name: (identifier)))) parameters: (formal_parameters elements: (formal_parameters_elements item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (function_type parameters: (formal_parameters) return_type: (or_type_expression types: (identifier) types: (generic_type type: (identifier) type_arguments: (type_arguments (types item: (or_type_expression types: (identifier) types: (literal_type (undefined)))))))))) item: (optional_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (function_type parameters: (formal_parameters elements: (formal_parameters_elements item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (identifier))))) return_type: (or_type_expression types: (predefined_type) types: (generic_type type: (identifier) type_arguments: (type_arguments (types item: (predefined_type)))))))) item: (optional_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (predefined_type))) item: (optional_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (predefined_type))))) return_type: (type_annotation type: (generic_type type: (identifier) type_arguments: (type_arguments (types item: (identifier))))))) members: (class_body_member_declaration member: (method_signature_plain accessibility_modifier: (accessibility_modifier) name: (identifier) type_parameters: (type_parameters elements: (type_parameters_elements item: (type_parameter name: (identifier)))) parameters: (formal_parameters))) members: (class_body_member_declaration member: (method_signature_plain accessibility_modifier: (accessibility_modifier) name: (identifier) parameters: (formal_parameters))) members: (class_body_member_declaration member: (method_signature_plain accessibility_modifier: (accessibility_modifier) name: (identifier) parameters: (formal_parameters) return_type: (type_annotation type: (identifier))))) terminator: (automatic_semicolon)))",
     "expectedSourceOut": "\nclass Foo {\n  public async waitFor<T>(func: () => T | Promise<T | undefined>, accept?: (result: T) => boolean | Promise<boolean>, timeoutMessage?: string, retryCount?: number): Promise<T>;\n\n  public readonly async bar?<T>();\n  private static bar();\n  private static async bar(): T;\n}\n",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -19113,7 +19113,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(class_declaration name: (identifier) body: (class_body members: (class_body_member_declaration member: (method_signature_plain accessibility_modifier: (accessibility_modifier) name: (identifier) type_parameters: (type_parameters elements: (type_parameters_elements item: (type_parameter name: (identifier)))) parameters: (formal_parameters elements: (formal_parameters_elements item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (function_type parameters: (formal_parameters) return_type: (union_type_list types: (identifier) types: (generic_type type: (identifier) type_arguments: (type_arguments (types item: (union_type_list types: (identifier) types: (literal_type (undefined)))))))))) item: (optional_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (function_type parameters: (formal_parameters elements: (formal_parameters_elements item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (identifier))))) return_type: (union_type_list types: (predefined_type) types: (generic_type type: (identifier) type_arguments: (type_arguments (types item: (predefined_type)))))))) item: (optional_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (predefined_type))) item: (optional_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (predefined_type))))) return_type: (type_annotation type: (generic_type type: (identifier) type_arguments: (type_arguments (types item: (identifier))))))) members: (class_body_member_declaration member: (method_signature_plain accessibility_modifier: (accessibility_modifier) name: (identifier) type_parameters: (type_parameters elements: (type_parameters_elements item: (type_parameter name: (identifier)))) parameters: (formal_parameters))) members: (class_body_member_declaration member: (method_signature_plain accessibility_modifier: (accessibility_modifier) name: (identifier) parameters: (formal_parameters))) members: (class_body_member_declaration member: (method_signature_plain accessibility_modifier: (accessibility_modifier) name: (identifier) parameters: (formal_parameters) return_type: (type_annotation type: (identifier))))) terminator: (automatic_semicolon))",
+    "expectedReparseTree": "(class_declaration name: (identifier) body: (class_body members: (class_body_member_declaration member: (method_signature_plain accessibility_modifier: (accessibility_modifier) name: (identifier) type_parameters: (type_parameters elements: (type_parameters_elements item: (type_parameter name: (identifier)))) parameters: (formal_parameters elements: (formal_parameters_elements item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (function_type parameters: (formal_parameters) return_type: (or_type_expression types: (identifier) types: (generic_type type: (identifier) type_arguments: (type_arguments (types item: (or_type_expression types: (identifier) types: (literal_type (undefined)))))))))) item: (optional_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (function_type parameters: (formal_parameters elements: (formal_parameters_elements item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (identifier))))) return_type: (or_type_expression types: (predefined_type) types: (generic_type type: (identifier) type_arguments: (type_arguments (types item: (predefined_type)))))))) item: (optional_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (predefined_type))) item: (optional_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (predefined_type))))) return_type: (type_annotation type: (generic_type type: (identifier) type_arguments: (type_arguments (types item: (identifier))))))) members: (class_body_member_declaration member: (method_signature_plain accessibility_modifier: (accessibility_modifier) name: (identifier) type_parameters: (type_parameters elements: (type_parameters_elements item: (type_parameter name: (identifier)))) parameters: (formal_parameters))) members: (class_body_member_declaration member: (method_signature_plain accessibility_modifier: (accessibility_modifier) name: (identifier) parameters: (formal_parameters))) members: (class_body_member_declaration member: (method_signature_plain accessibility_modifier: (accessibility_modifier) name: (identifier) parameters: (formal_parameters) return_type: (type_annotation type: (identifier))))) terminator: (automatic_semicolon))",
     "expectedSourceOut": "class Foo {\n  public async waitFor<T>(func: () => T | Promise<T | undefined>, accept?: (result: T) => boolean | Promise<boolean>, timeoutMessage?: string, retryCount?: number): Promise<T>;\n\n  public readonly async bar?<T>();\n  private static bar();\n  private static async bar(): T;\n}\n",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -19462,7 +19462,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(class_body members: (class_body_member_declaration member: (method_signature_plain accessibility_modifier: (accessibility_modifier) name: (identifier) type_parameters: (type_parameters elements: (type_parameters_elements item: (type_parameter name: (identifier)))) parameters: (formal_parameters elements: (formal_parameters_elements item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (function_type parameters: (formal_parameters) return_type: (union_type_list types: (identifier) types: (generic_type type: (identifier) type_arguments: (type_arguments (types item: (union_type_list types: (identifier) types: (literal_type (undefined)))))))))) item: (optional_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (function_type parameters: (formal_parameters elements: (formal_parameters_elements item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (identifier))))) return_type: (union_type_list types: (predefined_type) types: (generic_type type: (identifier) type_arguments: (type_arguments (types item: (predefined_type)))))))) item: (optional_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (predefined_type))) item: (optional_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (predefined_type))))) return_type: (type_annotation type: (generic_type type: (identifier) type_arguments: (type_arguments (types item: (identifier))))))) members: (class_body_member_declaration member: (method_signature_plain accessibility_modifier: (accessibility_modifier) name: (identifier) type_parameters: (type_parameters elements: (type_parameters_elements item: (type_parameter name: (identifier)))) parameters: (formal_parameters))) members: (class_body_member_declaration member: (method_signature_plain accessibility_modifier: (accessibility_modifier) name: (identifier) parameters: (formal_parameters))) members: (class_body_member_declaration member: (method_signature_plain accessibility_modifier: (accessibility_modifier) name: (identifier) parameters: (formal_parameters) return_type: (type_annotation type: (identifier)))))",
+    "expectedReparseTree": "(class_body members: (class_body_member_declaration member: (method_signature_plain accessibility_modifier: (accessibility_modifier) name: (identifier) type_parameters: (type_parameters elements: (type_parameters_elements item: (type_parameter name: (identifier)))) parameters: (formal_parameters elements: (formal_parameters_elements item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (function_type parameters: (formal_parameters) return_type: (or_type_expression types: (identifier) types: (generic_type type: (identifier) type_arguments: (type_arguments (types item: (or_type_expression types: (identifier) types: (literal_type (undefined)))))))))) item: (optional_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (function_type parameters: (formal_parameters elements: (formal_parameters_elements item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (identifier))))) return_type: (or_type_expression types: (predefined_type) types: (generic_type type: (identifier) type_arguments: (type_arguments (types item: (predefined_type)))))))) item: (optional_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (predefined_type))) item: (optional_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (predefined_type))))) return_type: (type_annotation type: (generic_type type: (identifier) type_arguments: (type_arguments (types item: (identifier))))))) members: (class_body_member_declaration member: (method_signature_plain accessibility_modifier: (accessibility_modifier) name: (identifier) type_parameters: (type_parameters elements: (type_parameters_elements item: (type_parameter name: (identifier)))) parameters: (formal_parameters))) members: (class_body_member_declaration member: (method_signature_plain accessibility_modifier: (accessibility_modifier) name: (identifier) parameters: (formal_parameters))) members: (class_body_member_declaration member: (method_signature_plain accessibility_modifier: (accessibility_modifier) name: (identifier) parameters: (formal_parameters) return_type: (type_annotation type: (identifier)))))",
     "expectedSourceOut": "{\n  public async waitFor<T>(func: () => T | Promise<T | undefined>, accept?: (result: T) => boolean | Promise<boolean>, timeoutMessage?: string, retryCount?: number): Promise<T>;\n\n  public readonly async bar?<T>();\n  private static bar();\n  private static async bar(): T;\n}",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -19712,7 +19712,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(class_body_member_declaration member: (method_signature_plain accessibility_modifier: (accessibility_modifier) name: (identifier) type_parameters: (type_parameters elements: (type_parameters_elements item: (type_parameter name: (identifier)))) parameters: (formal_parameters elements: (formal_parameters_elements item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (function_type parameters: (formal_parameters) return_type: (union_type_list types: (identifier) types: (generic_type type: (identifier) type_arguments: (type_arguments (types item: (union_type_list types: (identifier) types: (literal_type (undefined)))))))))) item: (optional_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (function_type parameters: (formal_parameters elements: (formal_parameters_elements item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (identifier))))) return_type: (union_type_list types: (predefined_type) types: (generic_type type: (identifier) type_arguments: (type_arguments (types item: (predefined_type)))))))) item: (optional_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (predefined_type))) item: (optional_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (predefined_type))))) return_type: (type_annotation type: (generic_type type: (identifier) type_arguments: (type_arguments (types item: (identifier)))))))",
+    "expectedReparseTree": "(class_body_member_declaration member: (method_signature_plain accessibility_modifier: (accessibility_modifier) name: (identifier) type_parameters: (type_parameters elements: (type_parameters_elements item: (type_parameter name: (identifier)))) parameters: (formal_parameters elements: (formal_parameters_elements item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (function_type parameters: (formal_parameters) return_type: (or_type_expression types: (identifier) types: (generic_type type: (identifier) type_arguments: (type_arguments (types item: (or_type_expression types: (identifier) types: (literal_type (undefined)))))))))) item: (optional_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (function_type parameters: (formal_parameters elements: (formal_parameters_elements item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (identifier))))) return_type: (or_type_expression types: (predefined_type) types: (generic_type type: (identifier) type_arguments: (type_arguments (types item: (predefined_type)))))))) item: (optional_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (predefined_type))) item: (optional_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (predefined_type))))) return_type: (type_annotation type: (generic_type type: (identifier) type_arguments: (type_arguments (types item: (identifier)))))))",
     "expectedSourceOut": "public async waitFor<T>(func: () => T | Promise<T | undefined>, accept?: (result: T) => boolean | Promise<boolean>, timeoutMessage?: string, retryCount?: number): Promise<T>;",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -20099,7 +20099,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(method_signature_plain accessibility_modifier: (accessibility_modifier) name: (identifier) type_parameters: (type_parameters elements: (type_parameters_elements item: (type_parameter name: (identifier)))) parameters: (formal_parameters elements: (formal_parameters_elements item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (function_type parameters: (formal_parameters) return_type: (union_type_list types: (identifier) types: (generic_type type: (identifier) type_arguments: (type_arguments (types item: (union_type_list types: (identifier) types: (literal_type (undefined)))))))))) item: (optional_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (function_type parameters: (formal_parameters elements: (formal_parameters_elements item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (identifier))))) return_type: (union_type_list types: (predefined_type) types: (generic_type type: (identifier) type_arguments: (type_arguments (types item: (predefined_type)))))))) item: (optional_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (predefined_type))) item: (optional_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (predefined_type))))) return_type: (type_annotation type: (generic_type type: (identifier) type_arguments: (type_arguments (types item: (identifier))))))",
+    "expectedReparseTree": "(method_signature_plain accessibility_modifier: (accessibility_modifier) name: (identifier) type_parameters: (type_parameters elements: (type_parameters_elements item: (type_parameter name: (identifier)))) parameters: (formal_parameters elements: (formal_parameters_elements item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (function_type parameters: (formal_parameters) return_type: (or_type_expression types: (identifier) types: (generic_type type: (identifier) type_arguments: (type_arguments (types item: (or_type_expression types: (identifier) types: (literal_type (undefined)))))))))) item: (optional_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (function_type parameters: (formal_parameters elements: (formal_parameters_elements item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (identifier))))) return_type: (or_type_expression types: (predefined_type) types: (generic_type type: (identifier) type_arguments: (type_arguments (types item: (predefined_type)))))))) item: (optional_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (predefined_type))) item: (optional_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (predefined_type))))) return_type: (type_annotation type: (generic_type type: (identifier) type_arguments: (type_arguments (types item: (identifier))))))",
     "expectedSourceOut": "public async waitFor<T>(func: () => T | Promise<T | undefined>, accept?: (result: T) => boolean | Promise<boolean>, timeoutMessage?: string, retryCount?: number): Promise<T>",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -20606,7 +20606,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(formal_parameters elements: (formal_parameters_elements item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (function_type parameters: (formal_parameters) return_type: (union_type_list types: (identifier) types: (generic_type type: (identifier) type_arguments: (type_arguments (types item: (union_type_list types: (identifier) types: (literal_type (undefined)))))))))) item: (optional_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (function_type parameters: (formal_parameters elements: (formal_parameters_elements item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (identifier))))) return_type: (union_type_list types: (predefined_type) types: (generic_type type: (identifier) type_arguments: (type_arguments (types item: (predefined_type)))))))) item: (optional_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (predefined_type))) item: (optional_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (predefined_type)))))",
+    "expectedReparseTree": "(formal_parameters elements: (formal_parameters_elements item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (function_type parameters: (formal_parameters) return_type: (or_type_expression types: (identifier) types: (generic_type type: (identifier) type_arguments: (type_arguments (types item: (or_type_expression types: (identifier) types: (literal_type (undefined)))))))))) item: (optional_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (function_type parameters: (formal_parameters elements: (formal_parameters_elements item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (identifier))))) return_type: (or_type_expression types: (predefined_type) types: (generic_type type: (identifier) type_arguments: (type_arguments (types item: (predefined_type)))))))) item: (optional_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (predefined_type))) item: (optional_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (predefined_type)))))",
     "expectedSourceOut": "(func: () => T | Promise<T | undefined>, accept?: (result: T) => boolean | Promise<boolean>, timeoutMessage?: string, retryCount?: number)",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -20926,7 +20926,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(formal_parameters_elements item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (function_type parameters: (formal_parameters) return_type: (union_type_list types: (identifier) types: (generic_type type: (identifier) type_arguments: (type_arguments (types item: (union_type_list types: (identifier) types: (literal_type (undefined)))))))))) item: (optional_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (function_type parameters: (formal_parameters elements: (formal_parameters_elements item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (identifier))))) return_type: (union_type_list types: (predefined_type) types: (generic_type type: (identifier) type_arguments: (type_arguments (types item: (predefined_type)))))))) item: (optional_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (predefined_type))) item: (optional_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (predefined_type))))",
+    "expectedReparseTree": "(formal_parameters_elements item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (function_type parameters: (formal_parameters) return_type: (or_type_expression types: (identifier) types: (generic_type type: (identifier) type_arguments: (type_arguments (types item: (or_type_expression types: (identifier) types: (literal_type (undefined)))))))))) item: (optional_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (function_type parameters: (formal_parameters elements: (formal_parameters_elements item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (identifier))))) return_type: (or_type_expression types: (predefined_type) types: (generic_type type: (identifier) type_arguments: (type_arguments (types item: (predefined_type)))))))) item: (optional_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (predefined_type))) item: (optional_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (predefined_type))))",
     "expectedSourceOut": "func: () => T | Promise<T | undefined>, accept?: (result: T) => boolean | Promise<boolean>, timeoutMessage?: string, retryCount?: number",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -21048,7 +21048,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (function_type parameters: (formal_parameters) return_type: (union_type_list types: (identifier) types: (generic_type type: (identifier) type_arguments: (type_arguments (types item: (union_type_list types: (identifier) types: (literal_type (undefined))))))))))",
+    "expectedReparseTree": "(required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (function_type parameters: (formal_parameters) return_type: (or_type_expression types: (identifier) types: (generic_type type: (identifier) type_arguments: (type_arguments (types item: (or_type_expression types: (identifier) types: (literal_type (undefined))))))))))",
     "expectedSourceOut": "func: () => T | Promise<T | undefined>",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -21276,7 +21276,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(type_annotation type: (function_type parameters: (formal_parameters) return_type: (union_type_list types: (identifier) types: (generic_type type: (identifier) type_arguments: (type_arguments (types item: (union_type_list types: (identifier) types: (literal_type (undefined)))))))))",
+    "expectedReparseTree": "(type_annotation type: (function_type parameters: (formal_parameters) return_type: (or_type_expression types: (identifier) types: (generic_type type: (identifier) type_arguments: (type_arguments (types item: (or_type_expression types: (identifier) types: (literal_type (undefined)))))))))",
     "expectedSourceOut": ": () => T | Promise<T | undefined>",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -21352,7 +21352,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(type_annotation type: (function_type parameters: (formal_parameters elements: (formal_parameters_elements item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (identifier))))) return_type: (union_type_list types: (predefined_type) types: (generic_type type: (identifier) type_arguments: (type_arguments (types item: (predefined_type)))))))",
+    "expectedReparseTree": "(type_annotation type: (function_type parameters: (formal_parameters elements: (formal_parameters_elements item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (identifier))))) return_type: (or_type_expression types: (predefined_type) types: (generic_type type: (identifier) type_arguments: (type_arguments (types item: (predefined_type)))))))",
     "expectedSourceOut": ": (result: T) => boolean | Promise<boolean>",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -21549,7 +21549,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(function_type parameters: (formal_parameters) return_type: (union_type_list types: (identifier) types: (generic_type type: (identifier) type_arguments: (type_arguments (types item: (union_type_list types: (identifier) types: (literal_type (undefined))))))))",
+    "expectedReparseTree": "(function_type parameters: (formal_parameters) return_type: (or_type_expression types: (identifier) types: (generic_type type: (identifier) type_arguments: (type_arguments (types item: (or_type_expression types: (identifier) types: (literal_type (undefined))))))))",
     "expectedSourceOut": "() => T | Promise<T | undefined>",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -21622,7 +21622,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(function_type parameters: (formal_parameters elements: (formal_parameters_elements item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (identifier))))) return_type: (union_type_list types: (predefined_type) types: (generic_type type: (identifier) type_arguments: (type_arguments (types item: (predefined_type))))))",
+    "expectedReparseTree": "(function_type parameters: (formal_parameters elements: (formal_parameters_elements item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (identifier))))) return_type: (or_type_expression types: (predefined_type) types: (generic_type type: (identifier) type_arguments: (type_arguments (types item: (predefined_type))))))",
     "expectedSourceOut": "(result: T) => boolean | Promise<boolean>",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -21673,19 +21673,19 @@
       ]
     },
     "kind": "render",
-    "pattern": "union_type_list",
+    "pattern": "or_type_expression",
     "source": "\nclass Foo {\n  public async waitFor<T>(func: () => T | Promise<T | undefined>, accept?: (result: T) => boolean | Promise<boolean>, timeoutMessage?: string, retryCount?: number): Promise<T>;\n\n  public readonly async bar?<T>();\n  private static bar();\n  private static async bar(): T;\n}\n"
   },
   {
     "edits": [],
-    "expectedReparseTree": "(union_type_list types: (identifier) types: (generic_type type: (identifier) type_arguments: (type_arguments (types item: (union_type_list types: (identifier) types: (literal_type (undefined)))))))",
+    "expectedReparseTree": "(or_type_expression types: (identifier) types: (generic_type type: (identifier) type_arguments: (type_arguments (types item: (or_type_expression types: (identifier) types: (literal_type (undefined)))))))",
     "expectedSourceOut": "T | Promise<T | undefined>",
     "grammar": "typescript",
     "kind": "roundtrip",
-    "pattern": "union_type_list",
+    "pattern": "or_type_expression",
     "sourceIn": "T | Promise<T | undefined>",
-    "wrappedOffset": 10,
-    "wrappedText": "type _X = T | Promise<T | undefined>;"
+    "wrappedOffset": 11,
+    "wrappedText": "type _X = (T | Promise<T | undefined>);"
   },
   {
     "expectedOutput": "T | undefined",
@@ -21704,19 +21704,19 @@
       ]
     },
     "kind": "render",
-    "pattern": "union_type_list",
+    "pattern": "or_type_expression",
     "source": "\nclass Foo {\n  public async waitFor<T>(func: () => T | Promise<T | undefined>, accept?: (result: T) => boolean | Promise<boolean>, timeoutMessage?: string, retryCount?: number): Promise<T>;\n\n  public readonly async bar?<T>();\n  private static bar();\n  private static async bar(): T;\n}\n"
   },
   {
     "edits": [],
-    "expectedReparseTree": "(union_type_list types: (identifier) types: (literal_type (undefined)))",
+    "expectedReparseTree": "(or_type_expression types: (identifier) types: (literal_type (undefined)))",
     "expectedSourceOut": "T | undefined",
     "grammar": "typescript",
     "kind": "roundtrip",
-    "pattern": "union_type_list",
+    "pattern": "or_type_expression",
     "sourceIn": "T | undefined",
-    "wrappedOffset": 10,
-    "wrappedText": "type _X = T | undefined;"
+    "wrappedOffset": 11,
+    "wrappedText": "type _X = (T | undefined);"
   },
   {
     "expectedOutput": "boolean | Promise<boolean>",
@@ -21745,19 +21745,19 @@
       ]
     },
     "kind": "render",
-    "pattern": "union_type_list",
+    "pattern": "or_type_expression",
     "source": "\nclass Foo {\n  public async waitFor<T>(func: () => T | Promise<T | undefined>, accept?: (result: T) => boolean | Promise<boolean>, timeoutMessage?: string, retryCount?: number): Promise<T>;\n\n  public readonly async bar?<T>();\n  private static bar();\n  private static async bar(): T;\n}\n"
   },
   {
     "edits": [],
-    "expectedReparseTree": "(union_type_list types: (predefined_type) types: (generic_type type: (identifier) type_arguments: (type_arguments (types item: (predefined_type)))))",
+    "expectedReparseTree": "(or_type_expression types: (predefined_type) types: (generic_type type: (identifier) type_arguments: (type_arguments (types item: (predefined_type)))))",
     "expectedSourceOut": "boolean | Promise<boolean>",
     "grammar": "typescript",
     "kind": "roundtrip",
-    "pattern": "union_type_list",
+    "pattern": "or_type_expression",
     "sourceIn": "boolean | Promise<boolean>",
-    "wrappedOffset": 10,
-    "wrappedText": "type _X = boolean | Promise<boolean>;"
+    "wrappedOffset": 11,
+    "wrappedText": "type _X = (boolean | Promise<boolean>);"
   },
   {
     "expectedOutput": "Promise<T | undefined>",
@@ -21797,7 +21797,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(generic_type type: (identifier) type_arguments: (type_arguments (types item: (union_type_list types: (identifier) types: (literal_type (undefined))))))",
+    "expectedReparseTree": "(generic_type type: (identifier) type_arguments: (type_arguments (types item: (or_type_expression types: (identifier) types: (literal_type (undefined))))))",
     "expectedSourceOut": "Promise<T | undefined>",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -21910,7 +21910,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(type_arguments (types item: (union_type_list types: (identifier) types: (literal_type (undefined)))))",
+    "expectedReparseTree": "(type_arguments (types item: (or_type_expression types: (identifier) types: (literal_type (undefined)))))",
     "expectedSourceOut": "<T | undefined>",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -22006,7 +22006,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(types item: (union_type_list types: (identifier) types: (literal_type (undefined))))",
+    "expectedReparseTree": "(types item: (or_type_expression types: (identifier) types: (literal_type (undefined))))",
     "expectedSourceOut": "T | undefined",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -22170,7 +22170,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(optional_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (function_type parameters: (formal_parameters elements: (formal_parameters_elements item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (identifier))))) return_type: (union_type_list types: (predefined_type) types: (generic_type type: (identifier) type_arguments: (type_arguments (types item: (predefined_type))))))))",
+    "expectedReparseTree": "(optional_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (function_type parameters: (formal_parameters elements: (formal_parameters_elements item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (identifier))))) return_type: (or_type_expression types: (predefined_type) types: (generic_type type: (identifier) type_arguments: (type_arguments (types item: (predefined_type))))))))",
     "expectedSourceOut": "accept?: (result: T) => boolean | Promise<boolean>",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -38044,7 +38044,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(program statements: (expression_statement expression: (as_expression expression: (identifier) type: (template_literal_type elements: (string_fragment))) terminator: (automatic_semicolon)) statements: (expression_statement expression: (as_expression expression: (identifier) type: (intersection_type_list types: (object_type) types: (object_type members: (object_type_content item: (index_signature (index_signature_arm name: (identifier) index_type: (identifier)) type: (type_annotation type: (identifier))) (automatic_semicolon))))) terminator: (automatic_semicolon)) statements: (expression_statement expression: (as_expression expression: (identifier) type: (intersection_type_list types: (object_type) types: (object_type members: (object_type_content item: (index_signature (index_signature_arm name: (identifier) index_type: (identifier)) type: (type_annotation type: (identifier))) (automatic_semicolon))) types: (object_type members: (object_type_content item: (index_signature (index_signature_arm name: (identifier) index_type: (identifier)) type: (type_annotation type: (identifier))) (automatic_semicolon))))) terminator: (automatic_semicolon)))",
+    "expectedReparseTree": "(program statements: (expression_statement expression: (as_expression expression: (identifier) type: (template_literal_type elements: (string_fragment))) terminator: (automatic_semicolon)) statements: (expression_statement expression: (as_expression expression: (identifier) type: (and_type_expression types: (object_type) types: (object_type members: (object_type_content item: (index_signature (index_signature_arm name: (identifier) index_type: (identifier)) type: (type_annotation type: (identifier))) (automatic_semicolon))))) terminator: (automatic_semicolon)) statements: (expression_statement expression: (as_expression expression: (identifier) type: (and_type_expression types: (object_type) types: (object_type members: (object_type_content item: (index_signature (index_signature_arm name: (identifier) index_type: (identifier)) type: (type_annotation type: (identifier))) (automatic_semicolon))) types: (object_type members: (object_type_content item: (index_signature (index_signature_arm name: (identifier) index_type: (identifier)) type: (type_annotation type: (identifier))) (automatic_semicolon))))) terminator: (automatic_semicolon)))",
     "expectedSourceOut": "\nh as `hello`\nT as {} & {\n  [t: T]: T\n}\nT as {} & {\n  [t: T]: T\n} & {\n  [g: G]: G\n}\n",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -38154,7 +38154,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(expression_statement expression: (as_expression expression: (identifier) type: (intersection_type_list types: (object_type) types: (object_type members: (object_type_content item: (index_signature (index_signature_arm name: (identifier) index_type: (identifier)) type: (type_annotation type: (identifier))) (automatic_semicolon))))) terminator: (automatic_semicolon))",
+    "expectedReparseTree": "(expression_statement expression: (as_expression expression: (identifier) type: (and_type_expression types: (object_type) types: (object_type members: (object_type_content item: (index_signature (index_signature_arm name: (identifier) index_type: (identifier)) type: (type_annotation type: (identifier))) (automatic_semicolon))))) terminator: (automatic_semicolon))",
     "expectedSourceOut": "T as {} & {\n  [t: T]: T\n}\n",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -38259,7 +38259,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(expression_statement expression: (as_expression expression: (identifier) type: (intersection_type_list types: (object_type) types: (object_type members: (object_type_content item: (index_signature (index_signature_arm name: (identifier) index_type: (identifier)) type: (type_annotation type: (identifier))) (automatic_semicolon))) types: (object_type members: (object_type_content item: (index_signature (index_signature_arm name: (identifier) index_type: (identifier)) type: (type_annotation type: (identifier))) (automatic_semicolon))))) terminator: (automatic_semicolon))",
+    "expectedReparseTree": "(expression_statement expression: (as_expression expression: (identifier) type: (and_type_expression types: (object_type) types: (object_type members: (object_type_content item: (index_signature (index_signature_arm name: (identifier) index_type: (identifier)) type: (type_annotation type: (identifier))) (automatic_semicolon))) types: (object_type members: (object_type_content item: (index_signature (index_signature_arm name: (identifier) index_type: (identifier)) type: (type_annotation type: (identifier))) (automatic_semicolon))))) terminator: (automatic_semicolon))",
     "expectedSourceOut": "T as {} & {\n  [t: T]: T\n} & {\n  [g: G]: G\n}\n",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -38361,7 +38361,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(as_expression expression: (identifier) type: (intersection_type_list types: (object_type) types: (object_type members: (object_type_content item: (index_signature (index_signature_arm name: (identifier) index_type: (identifier)) type: (type_annotation type: (identifier))) (automatic_semicolon)))))",
+    "expectedReparseTree": "(as_expression expression: (identifier) type: (and_type_expression types: (object_type) types: (object_type members: (object_type_content item: (index_signature (index_signature_arm name: (identifier) index_type: (identifier)) type: (type_annotation type: (identifier))) (automatic_semicolon)))))",
     "expectedSourceOut": "T as {} & {\n  [t: T]: T\n}",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -38462,7 +38462,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(as_expression expression: (identifier) type: (intersection_type_list types: (object_type) types: (object_type members: (object_type_content item: (index_signature (index_signature_arm name: (identifier) index_type: (identifier)) type: (type_annotation type: (identifier))) (automatic_semicolon))) types: (object_type members: (object_type_content item: (index_signature (index_signature_arm name: (identifier) index_type: (identifier)) type: (type_annotation type: (identifier))) (automatic_semicolon)))))",
+    "expectedReparseTree": "(as_expression expression: (identifier) type: (and_type_expression types: (object_type) types: (object_type members: (object_type_content item: (index_signature (index_signature_arm name: (identifier) index_type: (identifier)) type: (type_annotation type: (identifier))) (automatic_semicolon))) types: (object_type members: (object_type_content item: (index_signature (index_signature_arm name: (identifier) index_type: (identifier)) type: (type_annotation type: (identifier))) (automatic_semicolon)))))",
     "expectedSourceOut": "T as {} & {\n  [t: T]: T\n} & {\n  [g: G]: G\n}",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -38545,19 +38545,19 @@
       ]
     },
     "kind": "render",
-    "pattern": "intersection_type_list",
+    "pattern": "and_type_expression",
     "source": "\nh as `hello`\nT as {} & { [t: T]: T }\nT as {} & { [t: T]: T } & { [g: G]: G }\n"
   },
   {
     "edits": [],
-    "expectedReparseTree": "(intersection_type_list types: (object_type) types: (object_type members: (object_type_content item: (index_signature (index_signature_arm name: (identifier) index_type: (identifier)) type: (type_annotation type: (identifier))) (automatic_semicolon))))",
+    "expectedReparseTree": "(and_type_expression types: (object_type) types: (object_type members: (object_type_content item: (index_signature (index_signature_arm name: (identifier) index_type: (identifier)) type: (type_annotation type: (identifier))) (automatic_semicolon))))",
     "expectedSourceOut": "{} & {\n  [t: T]: T\n}",
     "grammar": "typescript",
     "kind": "roundtrip",
-    "pattern": "intersection_type_list",
+    "pattern": "and_type_expression",
     "sourceIn": "{} & { [t: T]: T }",
-    "wrappedOffset": 10,
-    "wrappedText": "type _X = {} & {\n  [t: T]: T\n};"
+    "wrappedOffset": 13,
+    "wrappedText": "let _ = T as {} & {\n  [t: T]: T\n};"
   },
   {
     "expectedOutput": "{} & {\n  [t: T]: T\n} & {\n  [g: G]: G\n}",
@@ -38639,19 +38639,19 @@
       ]
     },
     "kind": "render",
-    "pattern": "intersection_type_list",
+    "pattern": "and_type_expression",
     "source": "\nh as `hello`\nT as {} & { [t: T]: T }\nT as {} & { [t: T]: T } & { [g: G]: G }\n"
   },
   {
     "edits": [],
-    "expectedReparseTree": "(intersection_type_list types: (object_type) types: (object_type members: (object_type_content item: (index_signature (index_signature_arm name: (identifier) index_type: (identifier)) type: (type_annotation type: (identifier))) (automatic_semicolon))) types: (object_type members: (object_type_content item: (index_signature (index_signature_arm name: (identifier) index_type: (identifier)) type: (type_annotation type: (identifier))) (automatic_semicolon))))",
+    "expectedReparseTree": "(and_type_expression types: (object_type) types: (object_type members: (object_type_content item: (index_signature (index_signature_arm name: (identifier) index_type: (identifier)) type: (type_annotation type: (identifier))) (automatic_semicolon))) types: (object_type members: (object_type_content item: (index_signature (index_signature_arm name: (identifier) index_type: (identifier)) type: (type_annotation type: (identifier))) (automatic_semicolon))))",
     "expectedSourceOut": "{} & {\n  [t: T]: T\n} & {\n  [g: G]: G\n}",
     "grammar": "typescript",
     "kind": "roundtrip",
-    "pattern": "intersection_type_list",
+    "pattern": "and_type_expression",
     "sourceIn": "{} & { [t: T]: T } & { [g: G]: G }",
-    "wrappedOffset": 10,
-    "wrappedText": "type _X = {} & {\n  [t: T]: T\n} & {\n  [g: G]: G\n};"
+    "wrappedOffset": 13,
+    "wrappedText": "let _ = T as {} & {\n  [t: T]: T\n} & {\n  [g: G]: G\n};"
   },
   {
     "expectedOutput": "{}",
@@ -39448,7 +39448,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(program statements: (expression_statement expression: (satisfies_expression expression: (identifier) type: (template_literal_type elements: (string_fragment))) terminator: (automatic_semicolon)) statements: (expression_statement expression: (satisfies_expression expression: (identifier) type: (intersection_type_list types: (object_type) types: (object_type members: (object_type_content item: (index_signature (index_signature_arm name: (identifier) index_type: (identifier)) type: (type_annotation type: (identifier))) (automatic_semicolon))))) terminator: (automatic_semicolon)) statements: (expression_statement expression: (satisfies_expression expression: (identifier) type: (intersection_type_list types: (object_type) types: (object_type members: (object_type_content item: (index_signature (index_signature_arm name: (identifier) index_type: (identifier)) type: (type_annotation type: (identifier))) (automatic_semicolon))) types: (object_type members: (object_type_content item: (index_signature (index_signature_arm name: (identifier) index_type: (identifier)) type: (type_annotation type: (identifier))) (automatic_semicolon))))) terminator: (automatic_semicolon)))",
+    "expectedReparseTree": "(program statements: (expression_statement expression: (satisfies_expression expression: (identifier) type: (template_literal_type elements: (string_fragment))) terminator: (automatic_semicolon)) statements: (expression_statement expression: (satisfies_expression expression: (identifier) type: (and_type_expression types: (object_type) types: (object_type members: (object_type_content item: (index_signature (index_signature_arm name: (identifier) index_type: (identifier)) type: (type_annotation type: (identifier))) (automatic_semicolon))))) terminator: (automatic_semicolon)) statements: (expression_statement expression: (satisfies_expression expression: (identifier) type: (and_type_expression types: (object_type) types: (object_type members: (object_type_content item: (index_signature (index_signature_arm name: (identifier) index_type: (identifier)) type: (type_annotation type: (identifier))) (automatic_semicolon))) types: (object_type members: (object_type_content item: (index_signature (index_signature_arm name: (identifier) index_type: (identifier)) type: (type_annotation type: (identifier))) (automatic_semicolon))))) terminator: (automatic_semicolon)))",
     "expectedSourceOut": "\nh satisfies `hello`\nT satisfies {} & {\n  [t: T]: T\n}\nT satisfies {} & {\n  [t: T]: T\n} & {\n  [g: G]: G\n}\n",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -39558,7 +39558,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(expression_statement expression: (satisfies_expression expression: (identifier) type: (intersection_type_list types: (object_type) types: (object_type members: (object_type_content item: (index_signature (index_signature_arm name: (identifier) index_type: (identifier)) type: (type_annotation type: (identifier))) (automatic_semicolon))))) terminator: (automatic_semicolon))",
+    "expectedReparseTree": "(expression_statement expression: (satisfies_expression expression: (identifier) type: (and_type_expression types: (object_type) types: (object_type members: (object_type_content item: (index_signature (index_signature_arm name: (identifier) index_type: (identifier)) type: (type_annotation type: (identifier))) (automatic_semicolon))))) terminator: (automatic_semicolon))",
     "expectedSourceOut": "T satisfies {} & {\n  [t: T]: T\n}\n",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -39663,7 +39663,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(expression_statement expression: (satisfies_expression expression: (identifier) type: (intersection_type_list types: (object_type) types: (object_type members: (object_type_content item: (index_signature (index_signature_arm name: (identifier) index_type: (identifier)) type: (type_annotation type: (identifier))) (automatic_semicolon))) types: (object_type members: (object_type_content item: (index_signature (index_signature_arm name: (identifier) index_type: (identifier)) type: (type_annotation type: (identifier))) (automatic_semicolon))))) terminator: (automatic_semicolon))",
+    "expectedReparseTree": "(expression_statement expression: (satisfies_expression expression: (identifier) type: (and_type_expression types: (object_type) types: (object_type members: (object_type_content item: (index_signature (index_signature_arm name: (identifier) index_type: (identifier)) type: (type_annotation type: (identifier))) (automatic_semicolon))) types: (object_type members: (object_type_content item: (index_signature (index_signature_arm name: (identifier) index_type: (identifier)) type: (type_annotation type: (identifier))) (automatic_semicolon))))) terminator: (automatic_semicolon))",
     "expectedSourceOut": "T satisfies {} & {\n  [t: T]: T\n} & {\n  [g: G]: G\n}\n",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -39765,7 +39765,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(satisfies_expression expression: (identifier) type: (intersection_type_list types: (object_type) types: (object_type members: (object_type_content item: (index_signature (index_signature_arm name: (identifier) index_type: (identifier)) type: (type_annotation type: (identifier))) (automatic_semicolon)))))",
+    "expectedReparseTree": "(satisfies_expression expression: (identifier) type: (and_type_expression types: (object_type) types: (object_type members: (object_type_content item: (index_signature (index_signature_arm name: (identifier) index_type: (identifier)) type: (type_annotation type: (identifier))) (automatic_semicolon)))))",
     "expectedSourceOut": "T satisfies {} & {\n  [t: T]: T\n}",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -39866,7 +39866,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(satisfies_expression expression: (identifier) type: (intersection_type_list types: (object_type) types: (object_type members: (object_type_content item: (index_signature (index_signature_arm name: (identifier) index_type: (identifier)) type: (type_annotation type: (identifier))) (automatic_semicolon))) types: (object_type members: (object_type_content item: (index_signature (index_signature_arm name: (identifier) index_type: (identifier)) type: (type_annotation type: (identifier))) (automatic_semicolon)))))",
+    "expectedReparseTree": "(satisfies_expression expression: (identifier) type: (and_type_expression types: (object_type) types: (object_type members: (object_type_content item: (index_signature (index_signature_arm name: (identifier) index_type: (identifier)) type: (type_annotation type: (identifier))) (automatic_semicolon))) types: (object_type members: (object_type_content item: (index_signature (index_signature_arm name: (identifier) index_type: (identifier)) type: (type_annotation type: (identifier))) (automatic_semicolon)))))",
     "expectedSourceOut": "T satisfies {} & {\n  [t: T]: T\n} & {\n  [g: G]: G\n}",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -39949,19 +39949,19 @@
       ]
     },
     "kind": "render",
-    "pattern": "intersection_type_list",
+    "pattern": "and_type_expression",
     "source": "\nh satisfies `hello`\nT satisfies {} & { [t: T]: T }\nT satisfies {} & { [t: T]: T } & { [g: G]: G }\n"
   },
   {
     "edits": [],
-    "expectedReparseTree": "(intersection_type_list types: (object_type) types: (object_type members: (object_type_content item: (index_signature (index_signature_arm name: (identifier) index_type: (identifier)) type: (type_annotation type: (identifier))) (automatic_semicolon))))",
+    "expectedReparseTree": "(and_type_expression types: (object_type) types: (object_type members: (object_type_content item: (index_signature (index_signature_arm name: (identifier) index_type: (identifier)) type: (type_annotation type: (identifier))) (automatic_semicolon))))",
     "expectedSourceOut": "{} & {\n  [t: T]: T\n}",
     "grammar": "typescript",
     "kind": "roundtrip",
-    "pattern": "intersection_type_list",
+    "pattern": "and_type_expression",
     "sourceIn": "{} & { [t: T]: T }",
-    "wrappedOffset": 10,
-    "wrappedText": "type _X = {} & {\n  [t: T]: T\n};"
+    "wrappedOffset": 13,
+    "wrappedText": "let _ = T as {} & {\n  [t: T]: T\n};"
   },
   {
     "expectedOutput": "{} & {\n  [t: T]: T\n} & {\n  [g: G]: G\n}",
@@ -40043,19 +40043,19 @@
       ]
     },
     "kind": "render",
-    "pattern": "intersection_type_list",
+    "pattern": "and_type_expression",
     "source": "\nh satisfies `hello`\nT satisfies {} & { [t: T]: T }\nT satisfies {} & { [t: T]: T } & { [g: G]: G }\n"
   },
   {
     "edits": [],
-    "expectedReparseTree": "(intersection_type_list types: (object_type) types: (object_type members: (object_type_content item: (index_signature (index_signature_arm name: (identifier) index_type: (identifier)) type: (type_annotation type: (identifier))) (automatic_semicolon))) types: (object_type members: (object_type_content item: (index_signature (index_signature_arm name: (identifier) index_type: (identifier)) type: (type_annotation type: (identifier))) (automatic_semicolon))))",
+    "expectedReparseTree": "(and_type_expression types: (object_type) types: (object_type members: (object_type_content item: (index_signature (index_signature_arm name: (identifier) index_type: (identifier)) type: (type_annotation type: (identifier))) (automatic_semicolon))) types: (object_type members: (object_type_content item: (index_signature (index_signature_arm name: (identifier) index_type: (identifier)) type: (type_annotation type: (identifier))) (automatic_semicolon))))",
     "expectedSourceOut": "{} & {\n  [t: T]: T\n} & {\n  [g: G]: G\n}",
     "grammar": "typescript",
     "kind": "roundtrip",
-    "pattern": "intersection_type_list",
+    "pattern": "and_type_expression",
     "sourceIn": "{} & { [t: T]: T } & { [g: G]: G }",
-    "wrappedOffset": 10,
-    "wrappedText": "type _X = {} & {\n  [t: T]: T\n} & {\n  [g: G]: G\n};"
+    "wrappedOffset": 13,
+    "wrappedText": "let _ = T as {} & {\n  [t: T]: T\n} & {\n  [g: G]: G\n};"
   },
   {
     "expectedOutput": "{}",
@@ -73929,7 +73929,7 @@
     "wrappedText": "_f();"
   },
   {
-    "expectedOutput": "\ntype U = number | string;\ntype Z = | \"foo\" | \"bar\";\ntype Z = | \"foo\";\n",
+    "expectedOutput": "\ntype U = number | string;\ntype Z = \"foo\" | \"bar\";\ntype Z = | \"foo\";\n",
     "grammar": "typescript",
     "input": {
       "$errors": [],
@@ -73958,7 +73958,7 @@
           },
           "_terminator": 19,
           "_value": {
-            "$type": 451,
+            "$type": 450,
             "_types": [
               {
                 "$type": 352,
@@ -73995,7 +73995,7 @@
           },
           "_terminator": 19,
           "_value": {
-            "$type": 451,
+            "$type": 450,
             "_types": [
               {
                 "$type": 352,
@@ -74020,14 +74020,14 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(program statements: (type_alias_declaration name: (identifier) value: (union_type_list types: (predefined_type) types: (predefined_type))) statements: (type_alias_declaration name: (identifier) value: (union_type_prefix types: (literal_type (string_double elements: (string_fragment))) types: (literal_type (string_double elements: (string_fragment))))) statements: (type_alias_declaration name: (identifier) value: (union_type_prefix types: (literal_type (string_double elements: (string_fragment))))))",
-    "expectedSourceOut": "\ntype U = number | string;\ntype Z = | \"foo\" | \"bar\";\ntype Z = | \"foo\";\n",
+    "expectedReparseTree": "(program statements: (type_alias_declaration name: (identifier) value: (or_type_expression types: (predefined_type) types: (predefined_type))) statements: (type_alias_declaration name: (identifier) value: (or_type_expression types: (literal_type (string_double elements: (string_fragment))) types: (literal_type (string_double elements: (string_fragment))))) statements: (type_alias_declaration name: (identifier) value: (or_type_expression types: (literal_type (string_double elements: (string_fragment))))))",
+    "expectedSourceOut": "\ntype U = number | string;\ntype Z = \"foo\" | \"bar\";\ntype Z = | \"foo\";\n",
     "grammar": "typescript",
     "kind": "roundtrip",
     "pattern": "program",
     "sourceIn": "\ntype U = number | string;\ntype Z = | \"foo\" | \"bar\";\ntype Z = | \"foo\";\n",
     "wrappedOffset": 0,
-    "wrappedText": "\ntype U = number | string;\ntype Z = | \"foo\" | \"bar\";\ntype Z = | \"foo\";\n"
+    "wrappedText": "\ntype U = number | string;\ntype Z = \"foo\" | \"bar\";\ntype Z = | \"foo\";\n"
   },
   {
     "expectedOutput": "type U = number | string;",
@@ -74053,7 +74053,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(type_alias_declaration name: (identifier) value: (union_type_list types: (predefined_type) types: (predefined_type)))",
+    "expectedReparseTree": "(type_alias_declaration name: (identifier) value: (or_type_expression types: (predefined_type) types: (predefined_type)))",
     "expectedSourceOut": "type U = number | string;",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -74061,61 +74061,6 @@
     "sourceIn": "type U = number | string;",
     "wrappedOffset": 0,
     "wrappedText": "type U = number | string;"
-  },
-  {
-    "expectedOutput": "type Z = | \"foo\" | \"bar\";",
-    "grammar": "typescript",
-    "input": {
-      "$type": 322,
-      "_name": {
-        "$text": "Z",
-        "$type": 1
-      },
-      "_terminator": 19,
-      "_value": {
-        "$type": 451,
-        "_types": [
-          {
-            "$type": 352,
-            "_content": {
-              "$type": 426,
-              "_elements": [
-                {
-                  "$text": "foo",
-                  "$type": 90
-                }
-              ]
-            }
-          },
-          {
-            "$type": 352,
-            "_content": {
-              "$type": 426,
-              "_elements": [
-                {
-                  "$text": "bar",
-                  "$type": 90
-                }
-              ]
-            }
-          }
-        ]
-      }
-    },
-    "kind": "render",
-    "pattern": "type_alias_declaration",
-    "source": "\ntype U = number | string;\ntype Z = | \"foo\" | \"bar\";\ntype Z = | \"foo\";\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(type_alias_declaration name: (identifier) value: (union_type_prefix types: (literal_type (string_double elements: (string_fragment))) types: (literal_type (string_double elements: (string_fragment)))))",
-    "expectedSourceOut": "type Z = | \"foo\" | \"bar\";",
-    "grammar": "typescript",
-    "kind": "roundtrip",
-    "pattern": "type_alias_declaration",
-    "sourceIn": "type Z = | \"foo\" | \"bar\";",
-    "wrappedOffset": 0,
-    "wrappedText": "type Z = | \"foo\" | \"bar\";"
   },
   {
     "expectedOutput": "type Z = | \"foo\";",
@@ -74128,7 +74073,7 @@
       },
       "_terminator": 19,
       "_value": {
-        "$type": 451,
+        "$type": 450,
         "_types": [
           {
             "$type": 352,
@@ -74151,7 +74096,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(type_alias_declaration name: (identifier) value: (union_type_prefix types: (literal_type (string_double elements: (string_fragment)))))",
+    "expectedReparseTree": "(type_alias_declaration name: (identifier) value: (or_type_expression types: (literal_type (string_double elements: (string_fragment)))))",
     "expectedSourceOut": "type Z = | \"foo\";",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -74171,72 +74116,25 @@
       ]
     },
     "kind": "render",
-    "pattern": "union_type_list",
+    "pattern": "or_type_expression",
     "source": "\ntype U = number | string;\ntype Z = | \"foo\" | \"bar\";\ntype Z = | \"foo\";\n"
   },
   {
     "edits": [],
-    "expectedReparseTree": "(union_type_list types: (predefined_type) types: (predefined_type))",
+    "expectedReparseTree": "(or_type_expression types: (predefined_type) types: (predefined_type))",
     "expectedSourceOut": "number | string",
     "grammar": "typescript",
     "kind": "roundtrip",
-    "pattern": "union_type_list",
+    "pattern": "or_type_expression",
     "sourceIn": "number | string",
-    "wrappedOffset": 10,
-    "wrappedText": "type _X = number | string;"
-  },
-  {
-    "expectedOutput": "| \"foo\" | \"bar\"",
-    "grammar": "typescript",
-    "input": {
-      "$type": 451,
-      "_types": [
-        {
-          "$type": 352,
-          "_content": {
-            "$type": 426,
-            "_elements": [
-              {
-                "$text": "foo",
-                "$type": 90
-              }
-            ]
-          }
-        },
-        {
-          "$type": 352,
-          "_content": {
-            "$type": 426,
-            "_elements": [
-              {
-                "$text": "bar",
-                "$type": 90
-              }
-            ]
-          }
-        }
-      ]
-    },
-    "kind": "render",
-    "pattern": "union_type_prefix",
-    "source": "\ntype U = number | string;\ntype Z = | \"foo\" | \"bar\";\ntype Z = | \"foo\";\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(union_type_prefix types: (literal_type (string_double elements: (string_fragment))) types: (literal_type (string_double elements: (string_fragment))))",
-    "expectedSourceOut": "| \"foo\" | \"bar\"",
-    "grammar": "typescript",
-    "kind": "roundtrip",
-    "pattern": "union_type_prefix",
-    "sourceIn": "| \"foo\" | \"bar\"",
-    "wrappedOffset": 10,
-    "wrappedText": "type _X = | \"foo\" | \"bar\";"
+    "wrappedOffset": 11,
+    "wrappedText": "type _X = (number | string);"
   },
   {
     "expectedOutput": "| \"foo\"",
     "grammar": "typescript",
     "input": {
-      "$type": 451,
+      "$type": 450,
       "_types": [
         {
           "$type": 352,
@@ -74253,19 +74151,19 @@
       ]
     },
     "kind": "render",
-    "pattern": "union_type_prefix",
+    "pattern": "or_type_expression",
     "source": "\ntype U = number | string;\ntype Z = | \"foo\" | \"bar\";\ntype Z = | \"foo\";\n"
   },
   {
     "edits": [],
-    "expectedReparseTree": "(union_type_prefix types: (literal_type (string_double elements: (string_fragment))))",
+    "expectedReparseTree": "(or_type_expression types: (literal_type (string_double elements: (string_fragment))))",
     "expectedSourceOut": "| \"foo\"",
     "grammar": "typescript",
     "kind": "roundtrip",
-    "pattern": "union_type_prefix",
+    "pattern": "or_type_expression",
     "sourceIn": "| \"foo\"",
-    "wrappedOffset": 10,
-    "wrappedText": "type _X = | \"foo\";"
+    "wrappedOffset": 9,
+    "wrappedText": "type Z = | \"foo\";"
   },
   {
     "expectedOutput": "\"foo\"",
@@ -74468,7 +74366,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(program statements: (type_alias_declaration name: (identifier) value: (intersection_type_list types: (predefined_type) types: (predefined_type))))",
+    "expectedReparseTree": "(program statements: (type_alias_declaration name: (identifier) value: (and_type_expression types: (predefined_type) types: (predefined_type))))",
     "expectedSourceOut": "\ntype BrowserStats$ResourceTiming = number & string;\n",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -74501,7 +74399,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(type_alias_declaration name: (identifier) value: (intersection_type_list types: (predefined_type) types: (predefined_type)))",
+    "expectedReparseTree": "(type_alias_declaration name: (identifier) value: (and_type_expression types: (predefined_type) types: (predefined_type)))",
     "expectedSourceOut": "type BrowserStats$ResourceTiming = number & string;",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -74521,19 +74419,19 @@
       ]
     },
     "kind": "render",
-    "pattern": "intersection_type_list",
+    "pattern": "and_type_expression",
     "source": "\ntype BrowserStats$ResourceTiming = number & string;\n"
   },
   {
     "edits": [],
-    "expectedReparseTree": "(intersection_type_list types: (predefined_type) types: (predefined_type))",
+    "expectedReparseTree": "(and_type_expression types: (predefined_type) types: (predefined_type))",
     "expectedSourceOut": "number & string",
     "grammar": "typescript",
     "kind": "roundtrip",
-    "pattern": "intersection_type_list",
+    "pattern": "and_type_expression",
     "sourceIn": "number & string",
-    "wrappedOffset": 10,
-    "wrappedText": "type _X = number & string;"
+    "wrappedOffset": 13,
+    "wrappedText": "let _ = T as number & string;"
   },
   {
     "expectedOutput": "\ntype BrowserStats = {|\n  url: string,\n  ms: number\n|}\n",
@@ -78218,7 +78116,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(program statements: (type_alias_declaration name: (identifier) value: (index_type_query type: (identifier))) statements: (type_alias_declaration name: (identifier) value: (index_type_query type: (qualified_identifier qualifier: (identifier) name: (identifier)))) statements: (type_alias_declaration name: (identifier) value: (index_type_query type: (generic_type type: (identifier) type_arguments: (type_arguments (types item: (identifier)))))) statements: (type_alias_declaration name: (identifier) value: (index_type_query type: (parenthesized_type type: (identifier)))) statements: (type_alias_declaration name: (identifier) value: (type_query expression: (identifier))) statements: (type_alias_declaration name: (identifier) value: (type_query expression: (type_query_member_expression object: (identifier) property: (identifier)))) statements: (type_alias_declaration name: (identifier) value: (type_query expression: (import_type source: (string_single elements: (string_fragment))))) statements: (type_alias_declaration name: (identifier) value: (index_type_query type: (type_query expression: (identifier)))) statements: (type_alias_declaration name: (identifier) value: (index_type_query type: (lookup_type object_type: (identifier) index_type: (predefined_type)))) statements: (type_alias_declaration name: (identifier) value: (intersection_type_list types: (index_type_query type: (identifier)) types: (identifier))) statements: (type_alias_declaration name: (identifier) value: (lookup_type object_type: (type_query expression: (identifier)) index_type: (predefined_type))))",
+    "expectedReparseTree": "(program statements: (type_alias_declaration name: (identifier) value: (index_type_query type: (identifier))) statements: (type_alias_declaration name: (identifier) value: (index_type_query type: (qualified_identifier qualifier: (identifier) name: (identifier)))) statements: (type_alias_declaration name: (identifier) value: (index_type_query type: (generic_type type: (identifier) type_arguments: (type_arguments (types item: (identifier)))))) statements: (type_alias_declaration name: (identifier) value: (index_type_query type: (parenthesized_type type: (identifier)))) statements: (type_alias_declaration name: (identifier) value: (type_query expression: (identifier))) statements: (type_alias_declaration name: (identifier) value: (type_query expression: (type_query_member_expression object: (identifier) property: (identifier)))) statements: (type_alias_declaration name: (identifier) value: (type_query expression: (import_type source: (string_single elements: (string_fragment))))) statements: (type_alias_declaration name: (identifier) value: (index_type_query type: (type_query expression: (identifier)))) statements: (type_alias_declaration name: (identifier) value: (index_type_query type: (lookup_type object_type: (identifier) index_type: (predefined_type)))) statements: (type_alias_declaration name: (identifier) value: (and_type_expression types: (index_type_query type: (identifier)) types: (identifier))) statements: (type_alias_declaration name: (identifier) value: (lookup_type object_type: (type_query expression: (identifier)) index_type: (predefined_type))))",
     "expectedSourceOut": "\ntype T = keyof Person;\ntype T = keyof Person.P;\ntype T = keyof Person<P>;\ntype T = keyof (Person);\n\ntype T = typeof Person;\ntype T = typeof Person.P;\ntype T = typeof import('person');\n\ntype T = keyof typeof Person;\n\ntype T = keyof U[number];\ntype T = keyof U & V;\n\ntype T = typeof array[number];\n",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -78606,7 +78504,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(type_alias_declaration name: (identifier) value: (intersection_type_list types: (index_type_query type: (identifier)) types: (identifier)))",
+    "expectedReparseTree": "(type_alias_declaration name: (identifier) value: (and_type_expression types: (index_type_query type: (identifier)) types: (identifier)))",
     "expectedSourceOut": "type T = keyof U & V;",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -79314,19 +79212,19 @@
       ]
     },
     "kind": "render",
-    "pattern": "intersection_type_list",
+    "pattern": "and_type_expression",
     "source": "\ntype T = keyof Person;\ntype T = keyof Person.P;\ntype T = keyof Person<P>;\ntype T = keyof (Person);\n\ntype T = typeof Person;\ntype T = typeof Person.P;\ntype T = typeof import('person');\n\ntype T = keyof typeof Person;\n\ntype T = keyof U[number];\ntype T = keyof U & V;\n\ntype T = typeof array[number];\n"
   },
   {
     "edits": [],
-    "expectedReparseTree": "(intersection_type_list types: (index_type_query type: (identifier)) types: (identifier))",
+    "expectedReparseTree": "(and_type_expression types: (index_type_query type: (identifier)) types: (identifier))",
     "expectedSourceOut": "keyof U & V",
     "grammar": "typescript",
     "kind": "roundtrip",
-    "pattern": "intersection_type_list",
+    "pattern": "and_type_expression",
     "sourceIn": "keyof U & V",
-    "wrappedOffset": 10,
-    "wrappedText": "type _X = keyof U & V;"
+    "wrappedOffset": 13,
+    "wrappedText": "let _ = T as keyof U & V;"
   },
   {
     "expectedOutput": "\ntype K1 = Foo[bar]\ntype K1 = Foo['bar' | 'baz']\n",
@@ -79406,7 +79304,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(program statements: (type_alias_declaration name: (identifier) value: (lookup_type object_type: (identifier) index_type: (identifier)) terminator: (automatic_semicolon)) statements: (type_alias_declaration name: (identifier) value: (lookup_type object_type: (identifier) index_type: (union_type_list types: (literal_type (string_single elements: (string_fragment))) types: (literal_type (string_single elements: (string_fragment))))) terminator: (automatic_semicolon)))",
+    "expectedReparseTree": "(program statements: (type_alias_declaration name: (identifier) value: (lookup_type object_type: (identifier) index_type: (identifier)) terminator: (automatic_semicolon)) statements: (type_alias_declaration name: (identifier) value: (lookup_type object_type: (identifier) index_type: (or_type_expression types: (literal_type (string_single elements: (string_fragment))) types: (literal_type (string_single elements: (string_fragment))))) terminator: (automatic_semicolon)))",
     "expectedSourceOut": "\ntype K1 = Foo[bar]\ntype K1 = Foo['bar' | 'baz']\n",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -79505,7 +79403,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(type_alias_declaration name: (identifier) value: (lookup_type object_type: (identifier) index_type: (union_type_list types: (literal_type (string_single elements: (string_fragment))) types: (literal_type (string_single elements: (string_fragment))))) terminator: (automatic_semicolon))",
+    "expectedReparseTree": "(type_alias_declaration name: (identifier) value: (lookup_type object_type: (identifier) index_type: (or_type_expression types: (literal_type (string_single elements: (string_fragment))) types: (literal_type (string_single elements: (string_fragment))))) terminator: (automatic_semicolon))",
     "expectedSourceOut": "type K1 = Foo['bar' | 'baz']\n",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -79588,7 +79486,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(lookup_type object_type: (identifier) index_type: (union_type_list types: (literal_type (string_single elements: (string_fragment))) types: (literal_type (string_single elements: (string_fragment)))))",
+    "expectedReparseTree": "(lookup_type object_type: (identifier) index_type: (or_type_expression types: (literal_type (string_single elements: (string_fragment))) types: (literal_type (string_single elements: (string_fragment)))))",
     "expectedSourceOut": "Foo['bar' | 'baz']",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -79630,19 +79528,19 @@
       ]
     },
     "kind": "render",
-    "pattern": "union_type_list",
+    "pattern": "or_type_expression",
     "source": "\ntype K1 = Foo[bar]\ntype K1 = Foo['bar' | 'baz']\n"
   },
   {
     "edits": [],
-    "expectedReparseTree": "(union_type_list types: (literal_type (string_single elements: (string_fragment))) types: (literal_type (string_single elements: (string_fragment))))",
+    "expectedReparseTree": "(or_type_expression types: (literal_type (string_single elements: (string_fragment))) types: (literal_type (string_single elements: (string_fragment))))",
     "expectedSourceOut": "'bar' | 'baz'",
     "grammar": "typescript",
     "kind": "roundtrip",
-    "pattern": "union_type_list",
+    "pattern": "or_type_expression",
     "sourceIn": "'bar' | 'baz'",
-    "wrappedOffset": 10,
-    "wrappedText": "type _X = 'bar' | 'baz';"
+    "wrappedOffset": 11,
+    "wrappedText": "type _X = ('bar' | 'baz');"
   },
   {
     "expectedOutput": "'bar'",
@@ -79843,7 +79741,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(program statements: (export_statement_default_declaration (type_alias_declaration name: (identifier) type_parameters: (type_parameters elements: (type_parameters_elements item: (type_parameter name: (identifier)))) value: (intersection_type_list types: (identifier) types: (mapped_type type_parameter: (mapped_type_type_parameter name: (identifier) bounds: (index_type_query type: (identifier))) type: (type_annotation type: (lookup_type object_type: (identifier) index_type: (identifier))) terminator: (automatic_semicolon))))))",
+    "expectedReparseTree": "(program statements: (export_statement_default_declaration (type_alias_declaration name: (identifier) type_parameters: (type_parameters elements: (type_parameters_elements item: (type_parameter name: (identifier)))) value: (and_type_expression types: (identifier) types: (mapped_type type_parameter: (mapped_type_type_parameter name: (identifier) bounds: (index_type_query type: (identifier))) type: (type_annotation type: (lookup_type object_type: (identifier) index_type: (identifier))) terminator: (automatic_semicolon))))))",
     "expectedSourceOut": "\nexport type NoInfer<T> = T & {\n  [K in keyof T]: T[K]\n};\n",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -79931,7 +79829,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(export_statement_default_declaration (type_alias_declaration name: (identifier) type_parameters: (type_parameters elements: (type_parameters_elements item: (type_parameter name: (identifier)))) value: (intersection_type_list types: (identifier) types: (mapped_type type_parameter: (mapped_type_type_parameter name: (identifier) bounds: (index_type_query type: (identifier))) type: (type_annotation type: (lookup_type object_type: (identifier) index_type: (identifier))) terminator: (automatic_semicolon)))))",
+    "expectedReparseTree": "(export_statement_default_declaration (type_alias_declaration name: (identifier) type_parameters: (type_parameters elements: (type_parameters_elements item: (type_parameter name: (identifier)))) value: (and_type_expression types: (identifier) types: (mapped_type type_parameter: (mapped_type_type_parameter name: (identifier) bounds: (index_type_query type: (identifier))) type: (type_annotation type: (lookup_type object_type: (identifier) index_type: (identifier))) terminator: (automatic_semicolon)))))",
     "expectedSourceOut": "export type NoInfer<T> = T & {\n  [K in keyof T]: T[K]\n};",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -80015,7 +79913,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(type_alias_declaration name: (identifier) type_parameters: (type_parameters elements: (type_parameters_elements item: (type_parameter name: (identifier)))) value: (intersection_type_list types: (identifier) types: (mapped_type type_parameter: (mapped_type_type_parameter name: (identifier) bounds: (index_type_query type: (identifier))) type: (type_annotation type: (lookup_type object_type: (identifier) index_type: (identifier))) terminator: (automatic_semicolon))))",
+    "expectedReparseTree": "(type_alias_declaration name: (identifier) type_parameters: (type_parameters elements: (type_parameters_elements item: (type_parameter name: (identifier)))) value: (and_type_expression types: (identifier) types: (mapped_type type_parameter: (mapped_type_type_parameter name: (identifier) bounds: (index_type_query type: (identifier))) type: (type_annotation type: (lookup_type object_type: (identifier) index_type: (identifier))) terminator: (automatic_semicolon))))",
     "expectedSourceOut": "type NoInfer<T> = T & {\n  [K in keyof T]: T[K]\n};",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -80162,19 +80060,19 @@
       ]
     },
     "kind": "render",
-    "pattern": "intersection_type_list",
+    "pattern": "and_type_expression",
     "source": "\nexport type NoInfer<T> = T & { [K in keyof T]: T[K] };\n"
   },
   {
     "edits": [],
-    "expectedReparseTree": "(intersection_type_list types: (identifier) types: (mapped_type type_parameter: (mapped_type_type_parameter name: (identifier) bounds: (index_type_query type: (identifier))) type: (type_annotation type: (lookup_type object_type: (identifier) index_type: (identifier))) terminator: (automatic_semicolon)))",
+    "expectedReparseTree": "(and_type_expression types: (identifier) types: (mapped_type type_parameter: (mapped_type_type_parameter name: (identifier) bounds: (index_type_query type: (identifier))) type: (type_annotation type: (lookup_type object_type: (identifier) index_type: (identifier))) terminator: (automatic_semicolon)))",
     "expectedSourceOut": "T & {\n  [K in keyof T]: T[K]\n}",
     "grammar": "typescript",
     "kind": "roundtrip",
-    "pattern": "intersection_type_list",
+    "pattern": "and_type_expression",
     "sourceIn": "T & { [K in keyof T]: T[K] }",
-    "wrappedOffset": 10,
-    "wrappedText": "type _X = T & {\n  [K in keyof T]: T[K]\n};"
+    "wrappedOffset": 13,
+    "wrappedText": "let _ = T as T & {\n  [K in keyof T]: T[K]\n};"
   },
   {
     "expectedOutput": "{\n  [K in keyof T]: T[K]\n}",
@@ -85141,7 +85039,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(program statements: (type_alias_declaration name: (identifier) value: (tuple_type) terminator: (automatic_semicolon)) statements: (type_alias_declaration name: (identifier) value: (tuple_type (tuple_type_members item: (identifier))) terminator: (automatic_semicolon)) statements: (type_alias_declaration name: (identifier) value: (tuple_type (tuple_type_members item: (union_type_list types: (identifier) types: (identifier)) item: (identifier))) terminator: (automatic_semicolon)) statements: (type_alias_declaration name: (identifier) value: (readonly_type type: (tuple_type (tuple_type_members item: (array_type element: (identifier)) item: (qualified_identifier qualifier: (identifier) name: (identifier))))) terminator: (automatic_semicolon)) (comment_line) statements: (type_alias_declaration name: (identifier) value: (tuple_type (tuple_type_members item: (optional_type type: (predefined_type)) item: (rest_type type: (identifier)))) terminator: (automatic_semicolon)) (comment_line) statements: (type_alias_declaration name: (identifier) value: (tuple_type (tuple_type_members item: (tuple_parameter name: (identifier) type: (type_annotation type: (identifier))) item: (optional_tuple_parameter name: (identifier) type: (type_annotation type: (identifier))) item: (tuple_parameter name: (rest_pattern (identifier)) type: (type_annotation type: (array_type element: (identifier)))))) terminator: (automatic_semicolon)))",
+    "expectedReparseTree": "(program statements: (type_alias_declaration name: (identifier) value: (tuple_type) terminator: (automatic_semicolon)) statements: (type_alias_declaration name: (identifier) value: (tuple_type (tuple_type_members item: (identifier))) terminator: (automatic_semicolon)) statements: (type_alias_declaration name: (identifier) value: (tuple_type (tuple_type_members item: (or_type_expression types: (identifier) types: (identifier)) item: (identifier))) terminator: (automatic_semicolon)) statements: (type_alias_declaration name: (identifier) value: (readonly_type type: (tuple_type (tuple_type_members item: (array_type element: (identifier)) item: (qualified_identifier qualifier: (identifier) name: (identifier))))) terminator: (automatic_semicolon)) (comment_line) statements: (type_alias_declaration name: (identifier) value: (tuple_type (tuple_type_members item: (optional_type type: (predefined_type)) item: (rest_type type: (identifier)))) terminator: (automatic_semicolon)) (comment_line) statements: (type_alias_declaration name: (identifier) value: (tuple_type (tuple_type_members item: (tuple_parameter name: (identifier) type: (type_annotation type: (identifier))) item: (optional_tuple_parameter name: (identifier) type: (type_annotation type: (identifier))) item: (tuple_parameter name: (rest_pattern (identifier)) type: (type_annotation type: (array_type element: (identifier)))))) terminator: (automatic_semicolon)))",
     "expectedSourceOut": "\ntype t = []\ntype t = [A,]\ntype t = [A | B, C]\ntype t = readonly [A[], B.C]\n\n// special optional and rest type syntax\ntype t = [string?, ...B]\n\n// labeled elements\ntype t = [a: A, b?: B, ...c: C[]]\n",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -85261,7 +85159,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(type_alias_declaration name: (identifier) value: (tuple_type (tuple_type_members item: (union_type_list types: (identifier) types: (identifier)) item: (identifier))) terminator: (automatic_semicolon))",
+    "expectedReparseTree": "(type_alias_declaration name: (identifier) value: (tuple_type (tuple_type_members item: (or_type_expression types: (identifier) types: (identifier)) item: (identifier))) terminator: (automatic_semicolon))",
     "expectedSourceOut": "type t = [A | B, C]\n",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -85542,7 +85440,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(tuple_type (tuple_type_members item: (union_type_list types: (identifier) types: (identifier)) item: (identifier)))",
+    "expectedReparseTree": "(tuple_type (tuple_type_members item: (or_type_expression types: (identifier) types: (identifier)) item: (identifier)))",
     "expectedSourceOut": "[A | B, C]",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -85769,7 +85667,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(tuple_type_members item: (union_type_list types: (identifier) types: (identifier)) item: (identifier))",
+    "expectedReparseTree": "(tuple_type_members item: (or_type_expression types: (identifier) types: (identifier)) item: (identifier))",
     "expectedSourceOut": "A | B, C",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -85944,19 +85842,19 @@
       ]
     },
     "kind": "render",
-    "pattern": "union_type_list",
+    "pattern": "or_type_expression",
     "source": "\ntype t = []\ntype t = [A,]\ntype t = [A|B, C]\ntype t = readonly [A[], B.C]\n\n// special optional and rest type syntax\ntype t = [string?, ...B]\n\n// labeled elements\ntype t = [a: A, b?: B, ...c: C[]]\n"
   },
   {
     "edits": [],
-    "expectedReparseTree": "(union_type_list types: (identifier) types: (identifier))",
+    "expectedReparseTree": "(or_type_expression types: (identifier) types: (identifier))",
     "expectedSourceOut": "A | B",
     "grammar": "typescript",
     "kind": "roundtrip",
-    "pattern": "union_type_list",
+    "pattern": "or_type_expression",
     "sourceIn": "A|B",
-    "wrappedOffset": 10,
-    "wrappedText": "type _X = A | B;"
+    "wrappedOffset": 11,
+    "wrappedText": "type _X = (A | B);"
   },
   {
     "expectedOutput": "readonly [A[], B.C]",
@@ -86814,7 +86712,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(program statements: (type_alias_declaration name: (identifier) type_parameters: (type_parameters elements: (type_parameters_elements item: (type_parameter name: (identifier)) item: (type_parameter name: (identifier)))) value: (template_literal_type elements: (template_type type: (identifier)) elements: (template_type type: (identifier)))) statements: (type_alias_declaration name: (identifier) value: (template_literal_type elements: (template_type type: (lookup_type object_type: (identifier) index_type: (literal_type (number_decimal)))) elements: (string_fragment) elements: (template_type type: (identifier)) elements: (string_fragment) elements: (template_type type: (generic_type type: (identifier) type_arguments: (type_arguments (types item: (identifier) item: (identifier)))))) terminator: (automatic_semicolon)) statements: (type_alias_declaration name: (identifier) value: (template_literal_type elements: (string_fragment) elements: (template_type type: (literal_type (string_single elements: (string_fragment)))) elements: (template_type type: (literal_type (number_decimal))) elements: (string_fragment)) terminator: (automatic_semicolon)) statements: (type_alias_declaration name: (identifier) type_parameters: (type_parameters elements: (type_parameters_elements item: (type_parameter name: (identifier)) item: (type_parameter name: (identifier)))) value: (conditional_type check_type: (identifier) extends_type: (identifier) consequence: (conditional_type check_type: (identifier) extends_type: (predefined_type) consequence: (template_literal_type elements: (template_type type: (identifier)) elements: (template_type type: (conditional_type check_type: (literal_type (string_double)) extends_type: (identifier) consequence: (literal_type (string_double)) alternative: (literal_type (string_double elements: (string_fragment))))) elements: (template_type type: (identifier))) alternative: (predefined_type)) alternative: (predefined_type)) terminator: (automatic_semicolon)) statements: (type_alias_declaration name: (identifier) type_parameters: (type_parameters elements: (type_parameters_elements item: (type_parameter name: (identifier) constraint: (constraint type: (predefined_type))))) value: (conditional_type check_type: (identifier) extends_type: (template_literal_type elements: (template_type type: (infer_type name: (identifier)))) consequence: (generic_type type: (identifier) type_arguments: (type_arguments (types item: (identifier)))) alternative: (identifier))) statements: (type_alias_declaration name: (identifier) value: (template_literal_type elements: (template_type type: (intersection_type_list types: (literal_type (true)) types: (parenthesized_type type: (union_type_list types: (literal_type (string_single elements: (string_fragment))) types: (literal_type (false)))))))) statements: (type_alias_declaration name: (identifier) type_parameters: (type_parameters elements: (type_parameters_elements item: (type_parameter name: (identifier) constraint: (constraint type: (predefined_type))))) value: (conditional_type check_type: (identifier) extends_type: (template_literal_type elements: (template_type type: (infer_type name: (identifier) bounds: (predefined_type)))) consequence: (identifier) alternative: (predefined_type))))",
+    "expectedReparseTree": "(program statements: (type_alias_declaration name: (identifier) type_parameters: (type_parameters elements: (type_parameters_elements item: (type_parameter name: (identifier)) item: (type_parameter name: (identifier)))) value: (template_literal_type elements: (template_type type: (identifier)) elements: (template_type type: (identifier)))) statements: (type_alias_declaration name: (identifier) value: (template_literal_type elements: (template_type type: (lookup_type object_type: (identifier) index_type: (literal_type (number_decimal)))) elements: (string_fragment) elements: (template_type type: (identifier)) elements: (string_fragment) elements: (template_type type: (generic_type type: (identifier) type_arguments: (type_arguments (types item: (identifier) item: (identifier)))))) terminator: (automatic_semicolon)) statements: (type_alias_declaration name: (identifier) value: (template_literal_type elements: (string_fragment) elements: (template_type type: (literal_type (string_single elements: (string_fragment)))) elements: (template_type type: (literal_type (number_decimal))) elements: (string_fragment)) terminator: (automatic_semicolon)) statements: (type_alias_declaration name: (identifier) type_parameters: (type_parameters elements: (type_parameters_elements item: (type_parameter name: (identifier)) item: (type_parameter name: (identifier)))) value: (conditional_type check_type: (identifier) extends_type: (identifier) consequence: (conditional_type check_type: (identifier) extends_type: (predefined_type) consequence: (template_literal_type elements: (template_type type: (identifier)) elements: (template_type type: (conditional_type check_type: (literal_type (string_double)) extends_type: (identifier) consequence: (literal_type (string_double)) alternative: (literal_type (string_double elements: (string_fragment))))) elements: (template_type type: (identifier))) alternative: (predefined_type)) alternative: (predefined_type)) terminator: (automatic_semicolon)) statements: (type_alias_declaration name: (identifier) type_parameters: (type_parameters elements: (type_parameters_elements item: (type_parameter name: (identifier) constraint: (constraint type: (predefined_type))))) value: (conditional_type check_type: (identifier) extends_type: (template_literal_type elements: (template_type type: (infer_type name: (identifier)))) consequence: (generic_type type: (identifier) type_arguments: (type_arguments (types item: (identifier)))) alternative: (identifier))) statements: (type_alias_declaration name: (identifier) value: (template_literal_type elements: (template_type type: (and_type_expression types: (literal_type (true)) types: (parenthesized_type type: (or_type_expression types: (literal_type (string_single elements: (string_fragment))) types: (literal_type (false)))))))) statements: (type_alias_declaration name: (identifier) type_parameters: (type_parameters elements: (type_parameters_elements item: (type_parameter name: (identifier) constraint: (constraint type: (predefined_type))))) value: (conditional_type check_type: (identifier) extends_type: (template_literal_type elements: (template_type type: (infer_type name: (identifier) bounds: (predefined_type)))) consequence: (identifier) alternative: (predefined_type))))",
     "expectedSourceOut": "\ntype A<B, C> = `${B}${C}`;\ntype A = `${B[0]}-foo-${C}-bar-${D<U, D>}`\ntype A = `[${'a'}${0}]`\ntype A<B, C> = B extends C ? C extends string ? `${C}${\"\" extends C ? \"\" : \".\"}${B}` : never : never\ntype Trim<S extends string> = S extends `${infer R}` ? Trim<R> : S;\ntype A = `${true & ('foo' | false)}`;\ntype StringToNumber<S extends string> = S extends `${infer N extends number}` ? N : never;",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -87326,7 +87224,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(type_alias_declaration name: (identifier) value: (template_literal_type elements: (template_type type: (intersection_type_list types: (literal_type (true)) types: (parenthesized_type type: (union_type_list types: (literal_type (string_single elements: (string_fragment))) types: (literal_type (false))))))))",
+    "expectedReparseTree": "(type_alias_declaration name: (identifier) value: (template_literal_type elements: (template_type type: (and_type_expression types: (literal_type (true)) types: (parenthesized_type type: (or_type_expression types: (literal_type (string_single elements: (string_fragment))) types: (literal_type (false))))))))",
     "expectedSourceOut": "type A = `${true & ('foo' | false)}`;",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -88228,7 +88126,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(template_literal_type elements: (template_type type: (intersection_type_list types: (literal_type (true)) types: (parenthesized_type type: (union_type_list types: (literal_type (string_single elements: (string_fragment))) types: (literal_type (false)))))))",
+    "expectedReparseTree": "(template_literal_type elements: (template_type type: (and_type_expression types: (literal_type (true)) types: (parenthesized_type type: (or_type_expression types: (literal_type (string_single elements: (string_fragment))) types: (literal_type (false)))))))",
     "expectedSourceOut": "`${true & ('foo' | false)}`",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -88664,7 +88562,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(template_type type: (intersection_type_list types: (literal_type (true)) types: (parenthesized_type type: (union_type_list types: (literal_type (string_single elements: (string_fragment))) types: (literal_type (false))))))",
+    "expectedReparseTree": "(template_type type: (and_type_expression types: (literal_type (true)) types: (parenthesized_type type: (or_type_expression types: (literal_type (string_single elements: (string_fragment))) types: (literal_type (false))))))",
     "expectedSourceOut": "${true & ('foo' | false)}",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -89770,19 +89668,19 @@
       ]
     },
     "kind": "render",
-    "pattern": "intersection_type_list",
+    "pattern": "and_type_expression",
     "source": "\ntype A<B, C> = `${B}${C}`;\ntype A = `${B[0]}-foo-${C}-bar-${D<U, D>}`\ntype A = `[${'a'}${0}]`\ntype A<B, C> = B extends C\n  ? C extends string\n    ? `${C}${\"\" extends C ? \"\" : \".\"}${B}`\n    : never\n  : never\ntype Trim<S extends string> = S extends `${infer R}` ? Trim<R>  : S;\ntype A = `${true & ('foo' | false)}`;\ntype StringToNumber<S extends string> = S extends `${infer N extends number}` ? N : never;"
   },
   {
     "edits": [],
-    "expectedReparseTree": "(intersection_type_list types: (literal_type (true)) types: (parenthesized_type type: (union_type_list types: (literal_type (string_single elements: (string_fragment))) types: (literal_type (false)))))",
+    "expectedReparseTree": "(and_type_expression types: (literal_type (true)) types: (parenthesized_type type: (or_type_expression types: (literal_type (string_single elements: (string_fragment))) types: (literal_type (false)))))",
     "expectedSourceOut": "true & ('foo' | false)",
     "grammar": "typescript",
     "kind": "roundtrip",
-    "pattern": "intersection_type_list",
+    "pattern": "and_type_expression",
     "sourceIn": "true & ('foo' | false)",
-    "wrappedOffset": 10,
-    "wrappedText": "type _X = true & ('foo' | false);"
+    "wrappedOffset": 13,
+    "wrappedText": "let _ = T as true & ('foo' | false);"
   },
   {
     "expectedOutput": "('foo' | false)",
@@ -89817,7 +89715,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(parenthesized_type type: (union_type_list types: (literal_type (string_single elements: (string_fragment))) types: (literal_type (false))))",
+    "expectedReparseTree": "(parenthesized_type type: (or_type_expression types: (literal_type (string_single elements: (string_fragment))) types: (literal_type (false))))",
     "expectedSourceOut": "('foo' | false)",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -89851,19 +89749,19 @@
       ]
     },
     "kind": "render",
-    "pattern": "union_type_list",
+    "pattern": "or_type_expression",
     "source": "\ntype A<B, C> = `${B}${C}`;\ntype A = `${B[0]}-foo-${C}-bar-${D<U, D>}`\ntype A = `[${'a'}${0}]`\ntype A<B, C> = B extends C\n  ? C extends string\n    ? `${C}${\"\" extends C ? \"\" : \".\"}${B}`\n    : never\n  : never\ntype Trim<S extends string> = S extends `${infer R}` ? Trim<R>  : S;\ntype A = `${true & ('foo' | false)}`;\ntype StringToNumber<S extends string> = S extends `${infer N extends number}` ? N : never;"
   },
   {
     "edits": [],
-    "expectedReparseTree": "(union_type_list types: (literal_type (string_single elements: (string_fragment))) types: (literal_type (false)))",
+    "expectedReparseTree": "(or_type_expression types: (literal_type (string_single elements: (string_fragment))) types: (literal_type (false)))",
     "expectedSourceOut": "'foo' | false",
     "grammar": "typescript",
     "kind": "roundtrip",
-    "pattern": "union_type_list",
+    "pattern": "or_type_expression",
     "sourceIn": "'foo' | false",
-    "wrappedOffset": 10,
-    "wrappedText": "type _X = 'foo' | false;"
+    "wrappedOffset": 11,
+    "wrappedText": "type _X = ('foo' | false);"
   },
   {
     "expectedOutput": "\ntype A<B> = {\n  [B in keyof C & string as `get${Capitalize<P>}`]: () => A[B]\n};\ntype A<B> = {\n  [B in keyof C & string as `${P}1` | `${P}2`]: A[B]\n}\n",
@@ -90081,7 +89979,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(program statements: (type_alias_declaration name: (identifier) type_parameters: (type_parameters elements: (type_parameters_elements item: (type_parameter name: (identifier)))) value: (mapped_type type_parameter: (mapped_type_type_parameter name: (identifier) bounds: (intersection_type_list types: (index_type_query type: (identifier)) types: (predefined_type))) name_type: (template_literal_type elements: (string_fragment) elements: (template_type type: (generic_type type: (identifier) type_arguments: (type_arguments (types item: (identifier)))))) type: (type_annotation type: (function_type parameters: (formal_parameters) return_type: (lookup_type object_type: (identifier) index_type: (identifier)))) terminator: (automatic_semicolon))) statements: (type_alias_declaration name: (identifier) type_parameters: (type_parameters elements: (type_parameters_elements item: (type_parameter name: (identifier)))) value: (mapped_type type_parameter: (mapped_type_type_parameter name: (identifier) bounds: (intersection_type_list types: (index_type_query type: (identifier)) types: (predefined_type))) name_type: (union_type_list types: (template_literal_type elements: (template_type type: (identifier)) elements: (string_fragment)) types: (template_literal_type elements: (template_type type: (identifier)) elements: (string_fragment))) type: (type_annotation type: (lookup_type object_type: (identifier) index_type: (identifier))) terminator: (automatic_semicolon)) terminator: (automatic_semicolon)))",
+    "expectedReparseTree": "(program statements: (type_alias_declaration name: (identifier) type_parameters: (type_parameters elements: (type_parameters_elements item: (type_parameter name: (identifier)))) value: (mapped_type type_parameter: (mapped_type_type_parameter name: (identifier) bounds: (and_type_expression types: (index_type_query type: (identifier)) types: (predefined_type))) name_type: (template_literal_type elements: (string_fragment) elements: (template_type type: (generic_type type: (identifier) type_arguments: (type_arguments (types item: (identifier)))))) type: (type_annotation type: (function_type parameters: (formal_parameters) return_type: (lookup_type object_type: (identifier) index_type: (identifier)))) terminator: (automatic_semicolon))) statements: (type_alias_declaration name: (identifier) type_parameters: (type_parameters elements: (type_parameters_elements item: (type_parameter name: (identifier)))) value: (mapped_type type_parameter: (mapped_type_type_parameter name: (identifier) bounds: (and_type_expression types: (index_type_query type: (identifier)) types: (predefined_type))) name_type: (or_type_expression types: (template_literal_type elements: (template_type type: (identifier)) elements: (string_fragment)) types: (template_literal_type elements: (template_type type: (identifier)) elements: (string_fragment))) type: (type_annotation type: (lookup_type object_type: (identifier) index_type: (identifier))) terminator: (automatic_semicolon)) terminator: (automatic_semicolon)))",
     "expectedSourceOut": "\ntype A<B> = {\n  [B in keyof C & string as `get${Capitalize<P>}`]: () => A[B]\n};\ntype A<B> = {\n  [B in keyof C & string as `${P}1` | `${P}2`]: A[B]\n}\n",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -90200,7 +90098,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(type_alias_declaration name: (identifier) type_parameters: (type_parameters elements: (type_parameters_elements item: (type_parameter name: (identifier)))) value: (mapped_type type_parameter: (mapped_type_type_parameter name: (identifier) bounds: (intersection_type_list types: (index_type_query type: (identifier)) types: (predefined_type))) name_type: (template_literal_type elements: (string_fragment) elements: (template_type type: (generic_type type: (identifier) type_arguments: (type_arguments (types item: (identifier)))))) type: (type_annotation type: (function_type parameters: (formal_parameters) return_type: (lookup_type object_type: (identifier) index_type: (identifier)))) terminator: (automatic_semicolon)))",
+    "expectedReparseTree": "(type_alias_declaration name: (identifier) type_parameters: (type_parameters elements: (type_parameters_elements item: (type_parameter name: (identifier)))) value: (mapped_type type_parameter: (mapped_type_type_parameter name: (identifier) bounds: (and_type_expression types: (index_type_query type: (identifier)) types: (predefined_type))) name_type: (template_literal_type elements: (string_fragment) elements: (template_type type: (generic_type type: (identifier) type_arguments: (type_arguments (types item: (identifier)))))) type: (type_annotation type: (function_type parameters: (formal_parameters) return_type: (lookup_type object_type: (identifier) index_type: (identifier)))) terminator: (automatic_semicolon)))",
     "expectedSourceOut": "type A<B> = {\n  [B in keyof C & string as `get${Capitalize<P>}`]: () => A[B]\n};",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -90318,7 +90216,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(type_alias_declaration name: (identifier) type_parameters: (type_parameters elements: (type_parameters_elements item: (type_parameter name: (identifier)))) value: (mapped_type type_parameter: (mapped_type_type_parameter name: (identifier) bounds: (intersection_type_list types: (index_type_query type: (identifier)) types: (predefined_type))) name_type: (union_type_list types: (template_literal_type elements: (template_type type: (identifier)) elements: (string_fragment)) types: (template_literal_type elements: (template_type type: (identifier)) elements: (string_fragment))) type: (type_annotation type: (lookup_type object_type: (identifier) index_type: (identifier))) terminator: (automatic_semicolon)) terminator: (automatic_semicolon))",
+    "expectedReparseTree": "(type_alias_declaration name: (identifier) type_parameters: (type_parameters elements: (type_parameters_elements item: (type_parameter name: (identifier)))) value: (mapped_type type_parameter: (mapped_type_type_parameter name: (identifier) bounds: (and_type_expression types: (index_type_query type: (identifier)) types: (predefined_type))) name_type: (or_type_expression types: (template_literal_type elements: (template_type type: (identifier)) elements: (string_fragment)) types: (template_literal_type elements: (template_type type: (identifier)) elements: (string_fragment))) type: (type_annotation type: (lookup_type object_type: (identifier) index_type: (identifier))) terminator: (automatic_semicolon)) terminator: (automatic_semicolon))",
     "expectedSourceOut": "type A<B> = {\n  [B in keyof C & string as `${P}1` | `${P}2`]: A[B]\n}\n",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -90598,7 +90496,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(mapped_type type_parameter: (mapped_type_type_parameter name: (identifier) bounds: (intersection_type_list types: (index_type_query type: (identifier)) types: (predefined_type))) name_type: (template_literal_type elements: (string_fragment) elements: (template_type type: (generic_type type: (identifier) type_arguments: (type_arguments (types item: (identifier)))))) type: (type_annotation type: (function_type parameters: (formal_parameters) return_type: (lookup_type object_type: (identifier) index_type: (identifier)))) terminator: (automatic_semicolon))",
+    "expectedReparseTree": "(mapped_type type_parameter: (mapped_type_type_parameter name: (identifier) bounds: (and_type_expression types: (index_type_query type: (identifier)) types: (predefined_type))) name_type: (template_literal_type elements: (string_fragment) elements: (template_type type: (generic_type type: (identifier) type_arguments: (type_arguments (types item: (identifier)))))) type: (type_annotation type: (function_type parameters: (formal_parameters) return_type: (lookup_type object_type: (identifier) index_type: (identifier)))) terminator: (automatic_semicolon))",
     "expectedSourceOut": "{\n  [B in keyof C & string as `get${Capitalize<P>}`]: () => A[B]\n}",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -90691,7 +90589,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(mapped_type type_parameter: (mapped_type_type_parameter name: (identifier) bounds: (intersection_type_list types: (index_type_query type: (identifier)) types: (predefined_type))) name_type: (union_type_list types: (template_literal_type elements: (template_type type: (identifier)) elements: (string_fragment)) types: (template_literal_type elements: (template_type type: (identifier)) elements: (string_fragment))) type: (type_annotation type: (lookup_type object_type: (identifier) index_type: (identifier))) terminator: (automatic_semicolon))",
+    "expectedReparseTree": "(mapped_type type_parameter: (mapped_type_type_parameter name: (identifier) bounds: (and_type_expression types: (index_type_query type: (identifier)) types: (predefined_type))) name_type: (or_type_expression types: (template_literal_type elements: (template_type type: (identifier)) elements: (string_fragment)) types: (template_literal_type elements: (template_type type: (identifier)) elements: (string_fragment))) type: (type_annotation type: (lookup_type object_type: (identifier) index_type: (identifier))) terminator: (automatic_semicolon))",
     "expectedSourceOut": "{\n  [B in keyof C & string as `${P}1` | `${P}2`]: A[B]\n}",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -90729,7 +90627,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(mapped_type_type_parameter name: (identifier) bounds: (intersection_type_list types: (index_type_query type: (identifier)) types: (predefined_type)))",
+    "expectedReparseTree": "(mapped_type_type_parameter name: (identifier) bounds: (and_type_expression types: (index_type_query type: (identifier)) types: (predefined_type)))",
     "expectedSourceOut": "B in keyof C & string",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -90767,7 +90665,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(mapped_type_type_parameter name: (identifier) bounds: (intersection_type_list types: (index_type_query type: (identifier)) types: (predefined_type)))",
+    "expectedReparseTree": "(mapped_type_type_parameter name: (identifier) bounds: (and_type_expression types: (index_type_query type: (identifier)) types: (predefined_type)))",
     "expectedSourceOut": "B in keyof C & string",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -90793,19 +90691,19 @@
       ]
     },
     "kind": "render",
-    "pattern": "intersection_type_list",
+    "pattern": "and_type_expression",
     "source": "\ntype A<B> = { [B in keyof C & string as `get${Capitalize<P>}`]: () => A[B] };\ntype A<B> = { [B in keyof C & string as `${P}1` | `${P}2`]: A[B] }\n"
   },
   {
     "edits": [],
-    "expectedReparseTree": "(intersection_type_list types: (index_type_query type: (identifier)) types: (predefined_type))",
+    "expectedReparseTree": "(and_type_expression types: (index_type_query type: (identifier)) types: (predefined_type))",
     "expectedSourceOut": "keyof C & string",
     "grammar": "typescript",
     "kind": "roundtrip",
-    "pattern": "intersection_type_list",
+    "pattern": "and_type_expression",
     "sourceIn": "keyof C & string",
-    "wrappedOffset": 10,
-    "wrappedText": "type _X = keyof C & string;"
+    "wrappedOffset": 13,
+    "wrappedText": "let _ = T as keyof C & string;"
   },
   {
     "expectedOutput": "keyof C & string",
@@ -90824,19 +90722,19 @@
       ]
     },
     "kind": "render",
-    "pattern": "intersection_type_list",
+    "pattern": "and_type_expression",
     "source": "\ntype A<B> = { [B in keyof C & string as `get${Capitalize<P>}`]: () => A[B] };\ntype A<B> = { [B in keyof C & string as `${P}1` | `${P}2`]: A[B] }\n"
   },
   {
     "edits": [],
-    "expectedReparseTree": "(intersection_type_list types: (index_type_query type: (identifier)) types: (predefined_type))",
+    "expectedReparseTree": "(and_type_expression types: (index_type_query type: (identifier)) types: (predefined_type))",
     "expectedSourceOut": "keyof C & string",
     "grammar": "typescript",
     "kind": "roundtrip",
-    "pattern": "intersection_type_list",
+    "pattern": "and_type_expression",
     "sourceIn": "keyof C & string",
-    "wrappedOffset": 10,
-    "wrappedText": "type _X = keyof C & string;"
+    "wrappedOffset": 13,
+    "wrappedText": "let _ = T as keyof C & string;"
   },
   {
     "expectedOutput": "keyof C",
@@ -91419,19 +91317,19 @@
       ]
     },
     "kind": "render",
-    "pattern": "union_type_list",
+    "pattern": "or_type_expression",
     "source": "\ntype A<B> = { [B in keyof C & string as `get${Capitalize<P>}`]: () => A[B] };\ntype A<B> = { [B in keyof C & string as `${P}1` | `${P}2`]: A[B] }\n"
   },
   {
     "edits": [],
-    "expectedReparseTree": "(union_type_list types: (template_literal_type elements: (template_type type: (identifier)) elements: (string_fragment)) types: (template_literal_type elements: (template_type type: (identifier)) elements: (string_fragment)))",
+    "expectedReparseTree": "(or_type_expression types: (template_literal_type elements: (template_type type: (identifier)) elements: (string_fragment)) types: (template_literal_type elements: (template_type type: (identifier)) elements: (string_fragment)))",
     "expectedSourceOut": "`${P}1` | `${P}2`",
     "grammar": "typescript",
     "kind": "roundtrip",
-    "pattern": "union_type_list",
+    "pattern": "or_type_expression",
     "sourceIn": "`${P}1` | `${P}2`",
-    "wrappedOffset": 10,
-    "wrappedText": "type _X = `${P}1` | `${P}2`;"
+    "wrappedOffset": 11,
+    "wrappedText": "type _X = (`${P}1` | `${P}2`);"
   },
   {
     "expectedOutput": "\ntype T = Foo<Bar<typeof bar>>\ntype T = Foo<Bar<typeof bar.baz>>\ntype T = Foo<Bar<typeof bar[\"baz\"]>>\n",
@@ -97698,7 +97596,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(program statements: (type_alias_declaration name: (identifier) value: (intersection_type_list types: (import_type source: (string_single elements: (string_fragment)) qualifier: (identifier)) types: (object_type members: (object_type_content item: (method_signature_plain name: (identifier) parameters: (formal_parameters)))))))",
+    "expectedReparseTree": "(program statements: (type_alias_declaration name: (identifier) value: (and_type_expression types: (import_type source: (string_single elements: (string_fragment)) qualifier: (identifier)) types: (object_type members: (object_type_content item: (method_signature_plain name: (identifier) parameters: (formal_parameters)))))))",
     "expectedSourceOut": "\ntype Foo = import('node:fs').ReadStream & {\n  bar();\n};\n",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -97772,7 +97670,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(type_alias_declaration name: (identifier) value: (intersection_type_list types: (import_type source: (string_single elements: (string_fragment)) qualifier: (identifier)) types: (object_type members: (object_type_content item: (method_signature_plain name: (identifier) parameters: (formal_parameters))))))",
+    "expectedReparseTree": "(type_alias_declaration name: (identifier) value: (and_type_expression types: (import_type source: (string_single elements: (string_fragment)) qualifier: (identifier)) types: (object_type members: (object_type_content item: (method_signature_plain name: (identifier) parameters: (formal_parameters))))))",
     "expectedSourceOut": "type Foo = import('node:fs').ReadStream & {\n  bar();\n};",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -97833,19 +97731,19 @@
       ]
     },
     "kind": "render",
-    "pattern": "intersection_type_list",
+    "pattern": "and_type_expression",
     "source": "\ntype Foo = import('node:fs').ReadStream & {\n  bar();\n};\n"
   },
   {
     "edits": [],
-    "expectedReparseTree": "(intersection_type_list types: (import_type source: (string_single elements: (string_fragment)) qualifier: (identifier)) types: (object_type members: (object_type_content item: (method_signature_plain name: (identifier) parameters: (formal_parameters)))))",
+    "expectedReparseTree": "(and_type_expression types: (import_type source: (string_single elements: (string_fragment)) qualifier: (identifier)) types: (object_type members: (object_type_content item: (method_signature_plain name: (identifier) parameters: (formal_parameters)))))",
     "expectedSourceOut": "import('node:fs').ReadStream & {\n  bar();\n}",
     "grammar": "typescript",
     "kind": "roundtrip",
-    "pattern": "intersection_type_list",
+    "pattern": "and_type_expression",
     "sourceIn": "import('node:fs').ReadStream & {\n  bar();\n}",
-    "wrappedOffset": 10,
-    "wrappedText": "type _X = import('node:fs').ReadStream & {\n  bar();\n};"
+    "wrappedOffset": 13,
+    "wrappedText": "let _ = T as import('node:fs').ReadStream & {\n  bar();\n};"
   },
   {
     "expectedOutput": "import('node:fs').ReadStream",
@@ -105757,7 +105655,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(program statements: (lexical_declaration declarators: (variable_declarator_plain name: (identifier) type: (type_annotation type: (literal_type (number_decimal)))) terminator: (automatic_semicolon)) statements: (lexical_declaration declarators: (variable_declarator_plain name: (identifier) type: (type_annotation type: (union_type_list types: (literal_type (number_decimal)) types: (literal_type (literal_type_negative_number value: (number_decimal))) types: (literal_type (literal_type_negative_number value: (number_decimal)))))) terminator: (automatic_semicolon)) statements: (lexical_declaration declarators: (variable_declarator_plain name: (identifier) type: (type_annotation type: (literal_type (string_double elements: (string_fragment))))) terminator: (automatic_semicolon)) statements: (lexical_declaration declarators: (variable_declarator_plain name: (identifier) type: (type_annotation type: (literal_type (false)))) terminator: (automatic_semicolon)))",
+    "expectedReparseTree": "(program statements: (lexical_declaration declarators: (variable_declarator_plain name: (identifier) type: (type_annotation type: (literal_type (number_decimal)))) terminator: (automatic_semicolon)) statements: (lexical_declaration declarators: (variable_declarator_plain name: (identifier) type: (type_annotation type: (or_type_expression types: (literal_type (number_decimal)) types: (literal_type (literal_type_negative_number value: (number_decimal))) types: (literal_type (literal_type_negative_number value: (number_decimal)))))) terminator: (automatic_semicolon)) statements: (lexical_declaration declarators: (variable_declarator_plain name: (identifier) type: (type_annotation type: (literal_type (string_double elements: (string_fragment))))) terminator: (automatic_semicolon)) statements: (lexical_declaration declarators: (variable_declarator_plain name: (identifier) type: (type_annotation type: (literal_type (false)))) terminator: (automatic_semicolon)))",
     "expectedSourceOut": "\nlet x: 2\nlet x: 2 | -3 | -4\nlet x: \"string\"\nlet x: false\n",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -105866,7 +105764,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(lexical_declaration declarators: (variable_declarator_plain name: (identifier) type: (type_annotation type: (union_type_list types: (literal_type (number_decimal)) types: (literal_type (literal_type_negative_number value: (number_decimal))) types: (literal_type (literal_type_negative_number value: (number_decimal)))))) terminator: (automatic_semicolon))",
+    "expectedReparseTree": "(lexical_declaration declarators: (variable_declarator_plain name: (identifier) type: (type_annotation type: (or_type_expression types: (literal_type (number_decimal)) types: (literal_type (literal_type_negative_number value: (number_decimal))) types: (literal_type (literal_type_negative_number value: (number_decimal)))))) terminator: (automatic_semicolon))",
     "expectedSourceOut": "let x: 2 | -3 | -4\n",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -106047,7 +105945,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(variable_declarator_plain name: (identifier) type: (type_annotation type: (union_type_list types: (literal_type (number_decimal)) types: (literal_type (literal_type_negative_number value: (number_decimal))) types: (literal_type (literal_type_negative_number value: (number_decimal))))))",
+    "expectedReparseTree": "(variable_declarator_plain name: (identifier) type: (type_annotation type: (or_type_expression types: (literal_type (number_decimal)) types: (literal_type (literal_type_negative_number value: (number_decimal))) types: (literal_type (literal_type_negative_number value: (number_decimal))))))",
     "expectedSourceOut": "x: 2 | -3 | -4",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -106200,7 +106098,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(type_annotation type: (union_type_list types: (literal_type (number_decimal)) types: (literal_type (literal_type_negative_number value: (number_decimal))) types: (literal_type (literal_type_negative_number value: (number_decimal)))))",
+    "expectedReparseTree": "(type_annotation type: (or_type_expression types: (literal_type (number_decimal)) types: (literal_type (literal_type_negative_number value: (number_decimal))) types: (literal_type (literal_type_negative_number value: (number_decimal)))))",
     "expectedSourceOut": ": 2 | -3 | -4",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -106461,19 +106359,19 @@
       ]
     },
     "kind": "render",
-    "pattern": "union_type_list",
+    "pattern": "or_type_expression",
     "source": "\nlet x: 2\nlet x: 2 | -3 | -4\nlet x: \"string\"\nlet x: false\n"
   },
   {
     "edits": [],
-    "expectedReparseTree": "(union_type_list types: (literal_type (number_decimal)) types: (literal_type (literal_type_negative_number value: (number_decimal))) types: (literal_type (literal_type_negative_number value: (number_decimal))))",
+    "expectedReparseTree": "(or_type_expression types: (literal_type (number_decimal)) types: (literal_type (literal_type_negative_number value: (number_decimal))) types: (literal_type (literal_type_negative_number value: (number_decimal))))",
     "expectedSourceOut": "2 | -3 | -4",
     "grammar": "typescript",
     "kind": "roundtrip",
-    "pattern": "union_type_list",
+    "pattern": "or_type_expression",
     "sourceIn": "2 | -3 | -4",
-    "wrappedOffset": 10,
-    "wrappedText": "type _X = 2 | -3 | -4;"
+    "wrappedOffset": 11,
+    "wrappedText": "type _X = (2 | -3 | -4);"
   },
   {
     "expectedOutput": "-3",
@@ -107142,7 +107040,7 @@
     "wrappedText": "let _ = './z.ts';"
   },
   {
-    "expectedOutput": "\ntype A = B | C<D, E>;\ntype F = | G & H | readonly I[];\ntype J = & K & L;\n",
+    "expectedOutput": "\ntype A = B | C<D, E>;\ntype F = G & H | readonly I[];\ntype J = K & L;\n",
     "grammar": "typescript",
     "input": {
       "$errors": [],
@@ -107197,7 +107095,7 @@
           },
           "_terminator": 19,
           "_value": {
-            "$type": 451,
+            "$type": 450,
             "_types": [
               {
                 "$type": 452,
@@ -107233,7 +107131,7 @@
           },
           "_terminator": 19,
           "_value": {
-            "$type": 453,
+            "$type": 452,
             "_types": [
               {
                 "$text": "K",
@@ -107254,14 +107152,14 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(program statements: (type_alias_declaration name: (identifier) value: (union_type_list types: (identifier) types: (generic_type type: (identifier) type_arguments: (type_arguments (types item: (identifier) item: (identifier)))))) statements: (type_alias_declaration name: (identifier) value: (union_type_prefix types: (intersection_type_list types: (identifier) types: (identifier)) types: (readonly_type type: (array_type element: (identifier))))) statements: (type_alias_declaration name: (identifier) value: (intersection_type_prefix types: (identifier) types: (identifier))))",
-    "expectedSourceOut": "\ntype A = B | C<D, E>;\ntype F = | G & H | readonly I[];\ntype J = & K & L;\n",
+    "expectedReparseTree": "(program statements: (type_alias_declaration name: (identifier) value: (or_type_expression types: (identifier) types: (generic_type type: (identifier) type_arguments: (type_arguments (types item: (identifier) item: (identifier)))))) statements: (type_alias_declaration name: (identifier) value: (or_type_expression types: (and_type_expression types: (identifier) types: (identifier)) types: (readonly_type type: (array_type element: (identifier))))) statements: (type_alias_declaration name: (identifier) value: (and_type_expression types: (identifier) types: (identifier))))",
+    "expectedSourceOut": "\ntype A = B | C<D, E>;\ntype F = G & H | readonly I[];\ntype J = K & L;\n",
     "grammar": "typescript",
     "kind": "roundtrip",
     "pattern": "program",
     "sourceIn": "\ntype A = B | C<D, E>;\ntype F = | G & H | readonly I[];\ntype J = & K & L;\n",
     "wrappedOffset": 0,
-    "wrappedText": "\ntype A = B | C<D, E>;\ntype F = | G & H | readonly I[];\ntype J = & K & L;\n"
+    "wrappedText": "\ntype A = B | C<D, E>;\ntype F = G & H | readonly I[];\ntype J = K & L;\n"
   },
   {
     "expectedOutput": "type A = B | C<D, E>;",
@@ -107313,7 +107211,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(type_alias_declaration name: (identifier) value: (union_type_list types: (identifier) types: (generic_type type: (identifier) type_arguments: (type_arguments (types item: (identifier) item: (identifier))))))",
+    "expectedReparseTree": "(type_alias_declaration name: (identifier) value: (or_type_expression types: (identifier) types: (generic_type type: (identifier) type_arguments: (type_arguments (types item: (identifier) item: (identifier))))))",
     "expectedSourceOut": "type A = B | C<D, E>;",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -107321,99 +107219,6 @@
     "sourceIn": "type A = B | C<D, E>;",
     "wrappedOffset": 0,
     "wrappedText": "type A = B | C<D, E>;"
-  },
-  {
-    "expectedOutput": "type F = | G & H | readonly I[];",
-    "grammar": "typescript",
-    "input": {
-      "$type": 322,
-      "_name": {
-        "$text": "F",
-        "$type": 1
-      },
-      "_terminator": 19,
-      "_value": {
-        "$type": 451,
-        "_types": [
-          {
-            "$type": 452,
-            "_types": [
-              {
-                "$text": "G",
-                "$type": 1
-              },
-              {
-                "$text": "H",
-                "$type": 1
-              }
-            ]
-          },
-          {
-            "$type": 368,
-            "_type": {
-              "$type": 366,
-              "_element": {
-                "$text": "I",
-                "$type": 1
-              }
-            }
-          }
-        ]
-      }
-    },
-    "kind": "render",
-    "pattern": "type_alias_declaration",
-    "source": "\ntype A = B | C<D, E>;\ntype F = | G & H | readonly I[];\ntype J = & K & L;\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(type_alias_declaration name: (identifier) value: (union_type_prefix types: (intersection_type_list types: (identifier) types: (identifier)) types: (readonly_type type: (array_type element: (identifier)))))",
-    "expectedSourceOut": "type F = | G & H | readonly I[];",
-    "grammar": "typescript",
-    "kind": "roundtrip",
-    "pattern": "type_alias_declaration",
-    "sourceIn": "type F = | G & H | readonly I[];",
-    "wrappedOffset": 0,
-    "wrappedText": "type F = | G & H | readonly I[];"
-  },
-  {
-    "expectedOutput": "type J = & K & L;",
-    "grammar": "typescript",
-    "input": {
-      "$type": 322,
-      "_name": {
-        "$text": "J",
-        "$type": 1
-      },
-      "_terminator": 19,
-      "_value": {
-        "$type": 453,
-        "_types": [
-          {
-            "$text": "K",
-            "$type": 1
-          },
-          {
-            "$text": "L",
-            "$type": 1
-          }
-        ]
-      }
-    },
-    "kind": "render",
-    "pattern": "type_alias_declaration",
-    "source": "\ntype A = B | C<D, E>;\ntype F = | G & H | readonly I[];\ntype J = & K & L;\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(type_alias_declaration name: (identifier) value: (intersection_type_prefix types: (identifier) types: (identifier)))",
-    "expectedSourceOut": "type J = & K & L;",
-    "grammar": "typescript",
-    "kind": "roundtrip",
-    "pattern": "type_alias_declaration",
-    "sourceIn": "type J = & K & L;",
-    "wrappedOffset": 0,
-    "wrappedText": "type J = & K & L;"
   },
   {
     "expectedOutput": "B | C<D, E>",
@@ -107452,19 +107257,19 @@
       ]
     },
     "kind": "render",
-    "pattern": "union_type_list",
+    "pattern": "or_type_expression",
     "source": "\ntype A = B | C<D, E>;\ntype F = | G & H | readonly I[];\ntype J = & K & L;\n"
   },
   {
     "edits": [],
-    "expectedReparseTree": "(union_type_list types: (identifier) types: (generic_type type: (identifier) type_arguments: (type_arguments (types item: (identifier) item: (identifier)))))",
+    "expectedReparseTree": "(or_type_expression types: (identifier) types: (generic_type type: (identifier) type_arguments: (type_arguments (types item: (identifier) item: (identifier)))))",
     "expectedSourceOut": "B | C<D, E>",
     "grammar": "typescript",
     "kind": "roundtrip",
-    "pattern": "union_type_list",
+    "pattern": "or_type_expression",
     "sourceIn": "B | C<D, E>",
-    "wrappedOffset": 10,
-    "wrappedText": "type _X = B | C<D, E>;"
+    "wrappedOffset": 11,
+    "wrappedText": "type _X = (B | C<D, E>);"
   },
   {
     "expectedOutput": "C<D, E>",
@@ -107576,52 +107381,6 @@
     "wrappedText": "type _X = C<D, E>;"
   },
   {
-    "expectedOutput": "| G & H | readonly I[]",
-    "grammar": "typescript",
-    "input": {
-      "$type": 451,
-      "_types": [
-        {
-          "$type": 452,
-          "_types": [
-            {
-              "$text": "G",
-              "$type": 1
-            },
-            {
-              "$text": "H",
-              "$type": 1
-            }
-          ]
-        },
-        {
-          "$type": 368,
-          "_type": {
-            "$type": 366,
-            "_element": {
-              "$text": "I",
-              "$type": 1
-            }
-          }
-        }
-      ]
-    },
-    "kind": "render",
-    "pattern": "union_type_prefix",
-    "source": "\ntype A = B | C<D, E>;\ntype F = | G & H | readonly I[];\ntype J = & K & L;\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(union_type_prefix types: (intersection_type_list types: (identifier) types: (identifier)) types: (readonly_type type: (array_type element: (identifier))))",
-    "expectedSourceOut": "| G & H | readonly I[]",
-    "grammar": "typescript",
-    "kind": "roundtrip",
-    "pattern": "union_type_prefix",
-    "sourceIn": "| G & H | readonly I[]",
-    "wrappedOffset": 10,
-    "wrappedText": "type _X = | G & H | readonly I[];"
-  },
-  {
     "expectedOutput": "G & H",
     "grammar": "typescript",
     "input": {
@@ -107638,19 +107397,19 @@
       ]
     },
     "kind": "render",
-    "pattern": "intersection_type_list",
+    "pattern": "and_type_expression",
     "source": "\ntype A = B | C<D, E>;\ntype F = | G & H | readonly I[];\ntype J = & K & L;\n"
   },
   {
     "edits": [],
-    "expectedReparseTree": "(intersection_type_list types: (identifier) types: (identifier))",
+    "expectedReparseTree": "(and_type_expression types: (identifier) types: (identifier))",
     "expectedSourceOut": "G & H",
     "grammar": "typescript",
     "kind": "roundtrip",
-    "pattern": "intersection_type_list",
+    "pattern": "and_type_expression",
     "sourceIn": "G & H",
-    "wrappedOffset": 10,
-    "wrappedText": "type _X = G & H;"
+    "wrappedOffset": 13,
+    "wrappedText": "let _ = T as G & H;"
   },
   {
     "expectedOutput": "readonly I[]",
@@ -107704,36 +107463,5 @@
     "sourceIn": "I[]",
     "wrappedOffset": 10,
     "wrappedText": "type _X = I[];"
-  },
-  {
-    "expectedOutput": "& K & L",
-    "grammar": "typescript",
-    "input": {
-      "$type": 453,
-      "_types": [
-        {
-          "$text": "K",
-          "$type": 1
-        },
-        {
-          "$text": "L",
-          "$type": 1
-        }
-      ]
-    },
-    "kind": "render",
-    "pattern": "intersection_type_prefix",
-    "source": "\ntype A = B | C<D, E>;\ntype F = | G & H | readonly I[];\ntype J = & K & L;\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(intersection_type_prefix types: (identifier) types: (identifier))",
-    "expectedSourceOut": "& K & L",
-    "grammar": "typescript",
-    "kind": "roundtrip",
-    "pattern": "intersection_type_prefix",
-    "sourceIn": "& K & L",
-    "wrappedOffset": 10,
-    "wrappedText": "type _X = & K & L;"
   }
 ]

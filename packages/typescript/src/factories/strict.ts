@@ -237,10 +237,6 @@ export {
 	buildForInitializerLetConstKind,
 	buildForInitializerVarKind,
 	buildForInitializerUsingKind,
-	buildUnionTypeList,
-	buildUnionTypePrefix,
-	buildIntersectionTypeList,
-	buildIntersectionTypePrefix,
 	buildSetterParameters,
 	buildSetterParameter,
 	buildMethodDefinitionPlain,
@@ -273,7 +269,9 @@ export {
 	buildFormalParametersElementsReceiverGroup,
 	buildQualifiedIdentifier,
 	buildInterfaceBody,
-	buildThisType
+	buildThisType,
+	buildOrTypeExpression,
+	buildAndTypeExpression
 } from './raw.js';
 
 export const catchClause$seated: Seat<

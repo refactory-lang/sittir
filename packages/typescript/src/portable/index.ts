@@ -1055,7 +1055,7 @@ export interface PortableIds {
 		| TSKindId.ImportType
 		| TSKindId.IndexTypeQuery
 		| TSKindId.InferType
-		| TSKindId.IntersectionTypeList
+		| TSKindId.AndTypeExpression
 		| TSKindId.IntersectionTypePrefix
 		| TSKindId.LiteralType
 		| TSKindId.LookupType
@@ -1082,7 +1082,7 @@ export interface PortableIds {
 		| TSKindId.TypePredicate
 		| TSKindId.TypeQuery
 		| TSKindId.TypeQueryMemberExpression
-		| TSKindId.UnionTypeList
+		| TSKindId.OrTypeExpression
 		| TSKindId.UnionTypePrefix
 		| TSKindId.Unique
 		| TSKindId.UnknownKeyword
@@ -1097,13 +1097,29 @@ export interface PortableIds {
 		| TSKindId.GenericType
 		| TSKindId.ImportType
 		| TSKindId.IndexTypeQuery
+		| TSKindId.AndTypeExpression
+		| TSKindId.IntersectionTypePrefix
 		| TSKindId.LookupType
 		| TSKindId.ObjectType
 		| TSKindId.ParenthesizedType
 		| TSKindId.ReadonlyType
 		| TSKindId.TupleType
 		| TSKindId.TypeQuery
+		| TSKindId.OrTypeExpression
+		| TSKindId.UnionTypePrefix
 		| TSKindId.Unique;
+	'type.expression.binary':
+		| TSKindId.AndTypeExpression
+		| TSKindId.IntersectionTypePrefix
+		| TSKindId.OrTypeExpression
+		| TSKindId.UnionTypePrefix;
+	'type.expression.binary.logical':
+		| TSKindId.AndTypeExpression
+		| TSKindId.IntersectionTypePrefix
+		| TSKindId.OrTypeExpression
+		| TSKindId.UnionTypePrefix;
+	'type.expression.binary.logical.and': TSKindId.AndTypeExpression | TSKindId.IntersectionTypePrefix;
+	'type.expression.binary.logical.or': TSKindId.OrTypeExpression | TSKindId.UnionTypePrefix;
 	'type.expression.call': TSKindId.ImportType;
 	'type.expression.call.import': TSKindId.ImportType;
 	'type.expression.collection': TSKindId.ArrayType | TSKindId.ObjectType | TSKindId.TupleType;
@@ -1130,7 +1146,7 @@ export interface PortableIds {
 		| TSKindId.Super
 		| TSKindId.This
 		| TSKindId.TypeQueryMemberExpression;
-	'type.intersection': TSKindId.IntersectionTypeList | TSKindId.IntersectionTypePrefix;
+	'type.intersection': TSKindId.AndTypeExpression | TSKindId.IntersectionTypePrefix;
 	'type.literal': TSKindId.LiteralType;
 	'type.mapped': TSKindId.MappedType;
 	'type.mapped.mutable': TSKindId.MappedType;
@@ -1167,7 +1183,7 @@ export interface PortableIds {
 	'type.receiver': TSKindId.ThisType;
 	'type.rest': TSKindId.RestType;
 	'type.template': TSKindId.TemplateLiteralType;
-	'type.union': TSKindId.UnionTypeList | TSKindId.UnionTypePrefix;
+	'type.union': TSKindId.OrTypeExpression | TSKindId.UnionTypePrefix;
 }
 
 export interface PortableTexts {
@@ -1483,6 +1499,10 @@ export interface PortableTexts {
 	'type.declaration': never;
 	'type.declaration.type_parameter': never;
 	'type.expression': 'unique symbol';
+	'type.expression.binary': never;
+	'type.expression.binary.logical': never;
+	'type.expression.binary.logical.and': never;
+	'type.expression.binary.logical.or': never;
 	'type.expression.call': never;
 	'type.expression.call.import': never;
 	'type.expression.collection': never;
@@ -2325,6 +2345,7 @@ export interface PortableKindsAt {
 	'type.declaration.type_parameter': { readonly $path: 'type.declaration.type_parameter' };
 	'type.expression': {
 		readonly $path: 'type.expression';
+		readonly binary: PortableKindsAt['type.expression.binary'];
 		readonly call: PortableKindsAt['type.expression.call'];
 		readonly collection: PortableKindsAt['type.expression.collection'];
 		readonly conditional: PortableKindsAt['type.expression.conditional'];
@@ -2334,6 +2355,17 @@ export interface PortableKindsAt {
 		readonly subscript: PortableKindsAt['type.expression.subscript'];
 		readonly unary: PortableKindsAt['type.expression.unary'];
 	};
+	'type.expression.binary': {
+		readonly $namespace: 'type.expression.binary';
+		readonly logical: PortableKindsAt['type.expression.binary.logical'];
+	};
+	'type.expression.binary.logical': {
+		readonly $namespace: 'type.expression.binary.logical';
+		readonly and: PortableKindsAt['type.expression.binary.logical.and'];
+		readonly or: PortableKindsAt['type.expression.binary.logical.or'];
+	};
+	'type.expression.binary.logical.and': { readonly $path: 'type.expression.binary.logical.and' };
+	'type.expression.binary.logical.or': { readonly $path: 'type.expression.binary.logical.or' };
 	'type.expression.call': {
 		readonly $namespace: 'type.expression.call';
 		readonly import: PortableKindsAt['type.expression.call.import'];
@@ -2369,7 +2401,7 @@ export interface PortableKindsAt {
 	'type.expression.unary.typeof': { readonly $path: 'type.expression.unary.typeof' };
 	'type.expression.unary.unique': { readonly $path: 'type.expression.unary.unique' };
 	'type.identifier': { readonly $namespace: 'type.identifier' };
-	'type.intersection': { readonly $path: 'type.intersection' };
+	'type.intersection': { readonly $namespace: 'type.intersection' };
 	'type.literal': { readonly $path: 'type.literal' };
 	'type.mapped': {
 		readonly $path: 'type.mapped';
@@ -2424,7 +2456,7 @@ export interface PortableKindsAt {
 	'type.receiver': { readonly $path: 'type.receiver' };
 	'type.rest': { readonly $path: 'type.rest' };
 	'type.template': { readonly $path: 'type.template' };
-	'type.union': { readonly $path: 'type.union' };
+	'type.union': { readonly $namespace: 'type.union' };
 }
 
 export interface PortableIsAt {
@@ -4483,6 +4515,7 @@ export interface PortableIsAt {
 		TSKindId,
 		PortableTexts['type.expression']
 	> & {
+		readonly binary: PortableIsAt['type.expression.binary'];
 		readonly call: PortableIsAt['type.expression.call'];
 		readonly collection: PortableIsAt['type.expression.collection'];
 		readonly conditional: PortableIsAt['type.expression.conditional'];
@@ -4492,6 +4525,33 @@ export interface PortableIsAt {
 		readonly subscript: PortableIsAt['type.expression.subscript'];
 		readonly unary: PortableIsAt['type.expression.unary'];
 	};
+	'type.expression.binary': PortableGuard<
+		PortableIds['type.expression.binary'],
+		TypescriptNode,
+		TSKindId,
+		PortableTexts['type.expression.binary']
+	> & { readonly logical: PortableIsAt['type.expression.binary.logical'] };
+	'type.expression.binary.logical': PortableGuard<
+		PortableIds['type.expression.binary.logical'],
+		TypescriptNode,
+		TSKindId,
+		PortableTexts['type.expression.binary.logical']
+	> & {
+		readonly and: PortableIsAt['type.expression.binary.logical.and'];
+		readonly or: PortableIsAt['type.expression.binary.logical.or'];
+	};
+	'type.expression.binary.logical.and': PortableGuard<
+		PortableIds['type.expression.binary.logical.and'],
+		TypescriptNode,
+		TSKindId,
+		PortableTexts['type.expression.binary.logical.and']
+	> & {};
+	'type.expression.binary.logical.or': PortableGuard<
+		PortableIds['type.expression.binary.logical.or'],
+		TypescriptNode,
+		TSKindId,
+		PortableTexts['type.expression.binary.logical.or']
+	> & {};
 	'type.expression.call': PortableGuard<
 		PortableIds['type.expression.call'],
 		TypescriptNode,
@@ -6123,7 +6183,7 @@ const table: PortableTable = {
 				TSKindId.ImportType,
 				TSKindId.IndexTypeQuery,
 				TSKindId.InferType,
-				TSKindId.IntersectionTypeList,
+				TSKindId.AndTypeExpression,
 				TSKindId.IntersectionTypePrefix,
 				TSKindId.LiteralType,
 				TSKindId.LookupType,
@@ -6150,14 +6210,14 @@ const table: PortableTable = {
 				TSKindId.TypePredicate,
 				TSKindId.TypeQuery,
 				TSKindId.TypeQueryMemberExpression,
-				TSKindId.UnionTypeList,
+				TSKindId.OrTypeExpression,
 				TSKindId.UnionTypePrefix,
 				TSKindId.Unique,
 				TSKindId.UnknownKeyword,
 				TSKindId.VoidKeyword
 			],
 			exact: false,
-			targets: ['identifier']
+			targets: ['identifier', 'type.expression.binary.logical.and', 'type.expression.binary.logical.or']
 		},
 		'type.declaration': { ids: [TSKindId.InferType, TSKindId.MappedTypeTypeParameter], exact: true },
 		'type.declaration.type_parameter': { ids: [TSKindId.InferType, TSKindId.MappedTypeTypeParameter], exact: true },
@@ -6170,16 +6230,43 @@ const table: PortableTable = {
 				TSKindId.GenericType,
 				TSKindId.ImportType,
 				TSKindId.IndexTypeQuery,
+				TSKindId.AndTypeExpression,
+				TSKindId.IntersectionTypePrefix,
 				TSKindId.LookupType,
 				TSKindId.ObjectType,
 				TSKindId.ParenthesizedType,
 				TSKindId.ReadonlyType,
 				TSKindId.TupleType,
 				TSKindId.TypeQuery,
+				TSKindId.OrTypeExpression,
+				TSKindId.UnionTypePrefix,
 				TSKindId.Unique
 			],
 			exact: true
 		},
+		'type.expression.binary': {
+			ids: [
+				TSKindId.AndTypeExpression,
+				TSKindId.IntersectionTypePrefix,
+				TSKindId.OrTypeExpression,
+				TSKindId.UnionTypePrefix
+			],
+			exact: true
+		},
+		'type.expression.binary.logical': {
+			ids: [
+				TSKindId.AndTypeExpression,
+				TSKindId.IntersectionTypePrefix,
+				TSKindId.OrTypeExpression,
+				TSKindId.UnionTypePrefix
+			],
+			exact: true
+		},
+		'type.expression.binary.logical.and': {
+			ids: [TSKindId.AndTypeExpression, TSKindId.IntersectionTypePrefix],
+			exact: true
+		},
+		'type.expression.binary.logical.or': { ids: [TSKindId.OrTypeExpression, TSKindId.UnionTypePrefix], exact: true },
 		'type.expression.call': { ids: [TSKindId.ImportType], exact: true },
 		'type.expression.call.import': { ids: [TSKindId.ImportType], exact: true },
 		'type.expression.collection': { ids: [TSKindId.ArrayType, TSKindId.ObjectType, TSKindId.TupleType], exact: true },
@@ -6214,7 +6301,11 @@ const table: PortableTable = {
 			exact: false,
 			targets: ['identifier']
 		},
-		'type.intersection': { ids: [TSKindId.IntersectionTypeList, TSKindId.IntersectionTypePrefix], exact: true },
+		'type.intersection': {
+			ids: [TSKindId.AndTypeExpression, TSKindId.IntersectionTypePrefix],
+			exact: true,
+			targets: ['type.expression.binary.logical.and']
+		},
 		'type.literal': { ids: [TSKindId.LiteralType], exact: true },
 		'type.mapped': { ids: [TSKindId.MappedType], exact: false },
 		'type.mapped.mutable': { ids: [TSKindId.MappedType], exact: false },
@@ -6255,7 +6346,11 @@ const table: PortableTable = {
 		'type.receiver': { ids: [TSKindId.ThisType], exact: true },
 		'type.rest': { ids: [TSKindId.RestType], exact: true },
 		'type.template': { ids: [TSKindId.TemplateLiteralType], exact: true },
-		'type.union': { ids: [TSKindId.UnionTypeList, TSKindId.UnionTypePrefix], exact: true }
+		'type.union': {
+			ids: [TSKindId.OrTypeExpression, TSKindId.UnionTypePrefix],
+			exact: true,
+			targets: ['type.expression.binary.logical.or']
+		}
 	},
 	entries: {
 		[TSKindId.TemplateChars]: [{ path: 'literal.string.text', within: [], test: [] }],
@@ -6760,8 +6855,8 @@ const table: PortableTable = {
 			{ path: 'declaration.type.interface', within: [], test: [] }
 		],
 		[TSKindId.InternalModule]: [{ path: 'declaration.module', within: [], test: [] }],
-		[TSKindId.IntersectionTypeList]: [{ path: 'type.intersection', within: [], test: [] }],
-		[TSKindId.IntersectionTypePrefix]: [{ path: 'type.intersection', within: [], test: [] }],
+		[TSKindId.AndTypeExpression]: [{ path: 'type.expression.binary.logical.and', within: [], test: [] }],
+		[TSKindId.IntersectionTypePrefix]: [{ path: 'type.expression.binary.logical.and', within: [], test: [] }],
 		[TSKindId.LabeledStatement]: [
 			{
 				path: 'statement.labeled',
@@ -7504,8 +7599,8 @@ const table: PortableTable = {
 		[TSKindId.Undefined]: [{ path: 'literal.null.undefined', within: [], test: [] }],
 		[TSKindId.UnescapedDoubleStringFragment]: [{ path: 'literal.string.text', within: [], test: [] }],
 		[TSKindId.UnescapedSingleStringFragment]: [{ path: 'literal.string.text', within: [], test: [] }],
-		[TSKindId.UnionTypeList]: [{ path: 'type.union', within: [], test: [] }],
-		[TSKindId.UnionTypePrefix]: [{ path: 'type.union', within: [], test: [] }],
+		[TSKindId.OrTypeExpression]: [{ path: 'type.expression.binary.logical.or', within: [], test: [] }],
+		[TSKindId.UnionTypePrefix]: [{ path: 'type.expression.binary.logical.or', within: [], test: [] }],
 		[TSKindId.Unique]: [
 			{ path: 'type.expression.unary.unique', within: [], test: [] },
 			{ path: 'type.primitive', within: [], test: [] }
@@ -9201,16 +9296,10 @@ declare module '../types.js' {
 	interface ForInitializerUsingKind {
 		readonly __slotModifiers__?: { readonly declarators: 'definite' };
 	}
-	interface UnionTypeList {
+	interface OrTypeExpression {
 		readonly __slotModifiers__?: { readonly types: 'abstract' };
 	}
-	interface UnionTypePrefix {
-		readonly __slotModifiers__?: { readonly types: 'abstract' };
-	}
-	interface IntersectionTypeList {
-		readonly __slotModifiers__?: { readonly types: 'abstract' };
-	}
-	interface IntersectionTypePrefix {
+	interface AndTypeExpression {
 		readonly __slotModifiers__?: { readonly types: 'abstract' };
 	}
 	interface SetterParameters {

@@ -8970,10 +8970,10 @@
       }
     },
     "union_type": {
-      "vocab": "type.union",
+      "vocab": "type.expression.binary.logical.or",
       "read": [
         {
-          "vocab": "type.union",
+          "vocab": "type.expression.binary.logical.or",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -9491,26 +9491,26 @@
       },
       {
         "depth": 2,
-        "paths": 64,
-        "kinds": 62,
+        "paths": 63,
+        "kinds": 61,
         "refinements": 1
       },
       {
         "depth": 3,
-        "paths": 68,
+        "paths": 69,
         "kinds": 56,
         "refinements": 34
       },
       {
         "depth": 4,
-        "paths": 74,
+        "paths": 75,
         "kinds": 30,
         "refinements": 33
       },
       {
         "depth": 5,
-        "paths": 13,
-        "kinds": 11,
+        "paths": 14,
+        "kinds": 12,
         "refinements": 12
       },
       {

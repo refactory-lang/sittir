@@ -7,7 +7,7 @@ import { runTemplateEmitter } from '../../emitters/templates.ts';
 import { allGrammars } from '../../grammars.ts';
 import type { RenderRule } from '@sittir/model/rule';
 import { STRING, SYMBOL } from '@sittir/model/rule-types';
-import { AbstractAssembledCompound, isNodeRef, isUnresolvedRef, storageKindOfRef, storageNodeOf } from '../model/node-map.ts';
+import { AbstractAssembledCompound, isMergeDisplay, isNodeRef, isUnresolvedRef, storageKindOfRef, storageNodeOf } from '../model/node-map.ts';
 import { shapeOf } from '../alias-envelopes.ts';
 import { mergeDifference, withoutLeading } from '../merge-shape.ts';
 import type { NodeMap } from '../types.ts';
@@ -151,14 +151,22 @@ async function censusOf(grammar: string): Promise<Census> {
 	}
 	const census: Census = { causes: new Set(), others: [] };
 	const ctx = { nodes: nodeMap.nodes };
+	const layoutsDiffer = (a: AbstractAssembledCompound, b: AbstractAssembledCompound): boolean => JSON.stringify(a.templateLayout) !== JSON.stringify(b.templateLayout);
+	const leadOnly = (a: AbstractAssembledCompound, b: AbstractAssembledCompound): boolean =>
+		JSON.stringify(withoutLeading(a.templateLayout)) === JSON.stringify(withoutLeading(b.templateLayout)) && mergeDifference(shapeOf(a, ctx), shapeOf(b, ctx)) === undefined;
 	for (const [first, ...rest] of groups.values()) {
 		for (const other of rest) {
-			if (JSON.stringify(first!.node.templateLayout) !== JSON.stringify(other.node.templateLayout)) {
-				if (mergeDifference(shapeOf(first!.node, ctx), shapeOf(other.node, ctx)) !== undefined) continue;
+			if (layoutsDiffer(first!.node, other.node)) {
+				if (!leadOnly(first!.node, other.node)) continue;
 				census.causes.add(LEAD_TOKEN);
 			}
 			compareBodies(first!, bodies.get(first!.node.kind)!, other, bodies.get(other.node.kind)!, `${first!.node.kind} against ${other.node.kind}`, census);
 		}
+	}
+	for (const display of nodeMap.nodes.values()) {
+		if (!isMergeDisplay(display)) continue;
+		const forms = display.foldedKinds.map((form) => storageNodeOf(form)).filter((form): form is AbstractAssembledCompound => form instanceof AbstractAssembledCompound);
+		for (const [index, form] of forms.entries()) for (const other of forms.slice(index + 1)) if (layoutsDiffer(form, other) && leadOnly(form, other)) census.causes.add(LEAD_TOKEN);
 	}
 	return census;
 }

@@ -519,6 +519,24 @@
 			"field": "ambient_declaration_module_after"
 		}
 	],
+	"and_type_expression": [
+		{
+			"kind": "seam",
+			"field": "and_type_expression_before"
+		},
+		{
+			"kind": "slot",
+			"name": "types",
+			"join": {
+				"previous": true,
+				"next": true
+			}
+		},
+		{
+			"kind": "seam",
+			"field": "and_type_expression_after"
+		}
+	],
 	"arguments": [
 		{
 			"kind": "seam",
@@ -5162,42 +5180,6 @@
 			"field": "internal_module_after"
 		}
 	],
-	"intersection_type_list": [
-		{
-			"kind": "seam",
-			"field": "intersection_type_list_before"
-		},
-		{
-			"kind": "slot",
-			"name": "types",
-			"join": {
-				"previous": true,
-				"next": true
-			}
-		},
-		{
-			"kind": "seam",
-			"field": "intersection_type_list_after"
-		}
-	],
-	"intersection_type_prefix": [
-		{
-			"kind": "seam",
-			"field": "intersection_type_prefix_before"
-		},
-		{
-			"kind": "slot",
-			"name": "types",
-			"join": {
-				"previous": true,
-				"next": true
-			}
-		},
-		{
-			"kind": "seam",
-			"field": "intersection_type_prefix_after"
-		}
-	],
 	"labeled_statement": [
 		{
 			"kind": "seam",
@@ -7321,6 +7303,24 @@
 		{
 			"kind": "seam",
 			"field": "optional_type_after"
+		}
+	],
+	"or_type_expression": [
+		{
+			"kind": "seam",
+			"field": "or_type_expression_before"
+		},
+		{
+			"kind": "slot",
+			"name": "types",
+			"join": {
+				"previous": true,
+				"next": true
+			}
+		},
+		{
+			"kind": "seam",
+			"field": "or_type_expression_after"
 		}
 	],
 	"pair": [
@@ -9911,42 +9911,6 @@
 		{
 			"kind": "seam",
 			"field": "unary_expression_after"
-		}
-	],
-	"union_type_list": [
-		{
-			"kind": "seam",
-			"field": "union_type_list_before"
-		},
-		{
-			"kind": "slot",
-			"name": "types",
-			"join": {
-				"previous": true,
-				"next": true
-			}
-		},
-		{
-			"kind": "seam",
-			"field": "union_type_list_after"
-		}
-	],
-	"union_type_prefix": [
-		{
-			"kind": "seam",
-			"field": "union_type_prefix_before"
-		},
-		{
-			"kind": "slot",
-			"name": "types",
-			"join": {
-				"previous": true,
-				"next": true
-			}
-		},
-		{
-			"kind": "seam",
-			"field": "union_type_prefix_after"
 		}
 	],
 	"update_expression_postfix": [

@@ -2,6 +2,7 @@
 import { ir as b } from '../ir-strict.js';
 import type { BuildInput, PathInput, TailInput, Text, Unmapped } from '@sittir/types/vocabulary';
 import type { TypeScriptMap } from './map.js';
+import type { NarrowingMember } from '@sittir/types';
 import { decimalSpelling, noFormBuildsError, spelledValueIs } from '@sittir/common/portable/utils';
 import type { TypescriptNode } from '../types.js';
 import { isNode as isAnyNode } from '@sittir/common/utils';
@@ -1476,6 +1477,12 @@ type attribute$283_typeArguments$item$Item =
 	| BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>
 	| TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
+	| BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>
+	| TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>
+	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
+	| BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>
+	| TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>
+	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
 	| BuildInput<TypeScriptMap, 'type.expression.call.import'>
 	| TailInput<TypeScriptMap, 'type.expression.call.import', 'import'>
 	| TypeScriptMap['nodes']['type.expression.call.import']
@@ -1515,9 +1522,6 @@ type attribute$283_typeArguments$item$Item =
 	| BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>
 	| TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>
 	| TypeScriptMap['nodes']['type.expression.unary.typeof']
-	| BuildInput<TypeScriptMap, 'type.intersection'>
-	| TailInput<TypeScriptMap, 'type.intersection', 'intersection'>
-	| TypeScriptMap['nodes']['type.intersection']
 	| BuildInput<TypeScriptMap, 'type.literal'>
 	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
 	| TypeScriptMap['nodes']['type.literal']
@@ -1550,10 +1554,7 @@ type attribute$283_typeArguments$item$Item =
 	| TypeScriptMap['nodes']['type.mapped.required']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
-	| TypeScriptMap['nodes']['type.template']
-	| BuildInput<TypeScriptMap, 'type.union'>
-	| TailInput<TypeScriptMap, 'type.union', 'union'>
-	| TypeScriptMap['nodes']['type.union'];
+	| TypeScriptMap['nodes']['type.template'];
 const attribute$283_typeArguments$item = (value: attribute$283_typeArguments$item$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -1600,7 +1601,7 @@ const attribute$283_typeArguments$item = (value: attribute$283_typeArguments$ite
 				value,
 				[
 					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 352,
-					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 451, 452, 453, 524
+					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
 				]
 			)
 		)
@@ -1616,6 +1617,12 @@ const attribute$283_typeArguments$item = (value: attribute$283_typeArguments$ite
 		case 'type_parameter':
 		case 'type.declaration.type_parameter':
 			return type_declaration_type_parameter$341(value);
+		case 'and':
+		case 'type.expression.binary.logical.and':
+			return type_expression_binary_logical_and$452(value);
+		case 'or':
+		case 'type.expression.binary.logical.or':
+			return type_expression_binary_logical_or$450(value);
 		case 'import':
 		case 'type.expression.call.import':
 			return type_expression_call_import$392(value);
@@ -1655,33 +1662,6 @@ const attribute$283_typeArguments$item = (value: attribute$283_typeArguments$ite
 		case 'typeof':
 		case 'type.expression.unary.typeof':
 			return type_expression_unary_typeof$349(value);
-		case 'intersection':
-		case 'type.intersection':
-			if (
-				(value.types ?? []).every(
-					(item) =>
-						typeof item !== 'string' ||
-						[
-							'any',
-							'boolean',
-							'const',
-							'never',
-							'number',
-							'object',
-							'string',
-							'symbol',
-							'this',
-							'unique symbol',
-							'unknown',
-							'void'
-						].includes(item) ||
-						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-							item
-						)
-				)
-			)
-				return type_intersection$452(value);
-			return type_intersection$453(value);
 		case 'literal':
 		case 'type.literal':
 			return type_literal$352(value);
@@ -1715,33 +1695,6 @@ const attribute$283_typeArguments$item = (value: attribute$283_typeArguments$ite
 		case 'template':
 		case 'type.template':
 			return type_template$340(value);
-		case 'union':
-		case 'type.union':
-			if (
-				(value.types ?? []).every(
-					(item) =>
-						typeof item !== 'string' ||
-						[
-							'any',
-							'boolean',
-							'const',
-							'never',
-							'number',
-							'object',
-							'string',
-							'symbol',
-							'this',
-							'unique symbol',
-							'unknown',
-							'void'
-						].includes(item) ||
-						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-							item
-						)
-				)
-			)
-				return type_union$450(value);
-			return type_union$451(value);
 		default:
 			return unbuilt('attribute.typeArguments', value);
 	}
@@ -4492,6 +4445,12 @@ type clause_implements$309_types$Item =
 	| BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>
 	| TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
+	| BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>
+	| TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>
+	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
+	| BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>
+	| TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>
+	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
 	| BuildInput<TypeScriptMap, 'type.expression.call.import'>
 	| TailInput<TypeScriptMap, 'type.expression.call.import', 'import'>
 	| TypeScriptMap['nodes']['type.expression.call.import']
@@ -4531,9 +4490,6 @@ type clause_implements$309_types$Item =
 	| BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>
 	| TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>
 	| TypeScriptMap['nodes']['type.expression.unary.typeof']
-	| BuildInput<TypeScriptMap, 'type.intersection'>
-	| TailInput<TypeScriptMap, 'type.intersection', 'intersection'>
-	| TypeScriptMap['nodes']['type.intersection']
 	| BuildInput<TypeScriptMap, 'type.literal'>
 	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
 	| TypeScriptMap['nodes']['type.literal']
@@ -4566,10 +4522,7 @@ type clause_implements$309_types$Item =
 	| TypeScriptMap['nodes']['type.mapped.required']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
-	| TypeScriptMap['nodes']['type.template']
-	| BuildInput<TypeScriptMap, 'type.union'>
-	| TailInput<TypeScriptMap, 'type.union', 'union'>
-	| TypeScriptMap['nodes']['type.union'];
+	| TypeScriptMap['nodes']['type.template'];
 const clause_implements$309_types = (value: clause_implements$309_types$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -4616,7 +4569,7 @@ const clause_implements$309_types = (value: clause_implements$309_types$Item) =>
 				value,
 				[
 					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 352,
-					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 451, 452, 453, 524
+					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
 				]
 			)
 		)
@@ -4632,6 +4585,12 @@ const clause_implements$309_types = (value: clause_implements$309_types$Item) =>
 		case 'type_parameter':
 		case 'type.declaration.type_parameter':
 			return type_declaration_type_parameter$341(value);
+		case 'and':
+		case 'type.expression.binary.logical.and':
+			return type_expression_binary_logical_and$452(value);
+		case 'or':
+		case 'type.expression.binary.logical.or':
+			return type_expression_binary_logical_or$450(value);
 		case 'import':
 		case 'type.expression.call.import':
 			return type_expression_call_import$392(value);
@@ -4671,33 +4630,6 @@ const clause_implements$309_types = (value: clause_implements$309_types$Item) =>
 		case 'typeof':
 		case 'type.expression.unary.typeof':
 			return type_expression_unary_typeof$349(value);
-		case 'intersection':
-		case 'type.intersection':
-			if (
-				(value.types ?? []).every(
-					(item) =>
-						typeof item !== 'string' ||
-						[
-							'any',
-							'boolean',
-							'const',
-							'never',
-							'number',
-							'object',
-							'string',
-							'symbol',
-							'this',
-							'unique symbol',
-							'unknown',
-							'void'
-						].includes(item) ||
-						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-							item
-						)
-				)
-			)
-				return type_intersection$452(value);
-			return type_intersection$453(value);
 		case 'literal':
 		case 'type.literal':
 			return type_literal$352(value);
@@ -4731,33 +4663,6 @@ const clause_implements$309_types = (value: clause_implements$309_types$Item) =>
 		case 'template':
 		case 'type.template':
 			return type_template$340(value);
-		case 'union':
-		case 'type.union':
-			if (
-				(value.types ?? []).every(
-					(item) =>
-						typeof item !== 'string' ||
-						[
-							'any',
-							'boolean',
-							'const',
-							'never',
-							'number',
-							'object',
-							'string',
-							'symbol',
-							'this',
-							'unique symbol',
-							'unknown',
-							'void'
-						].includes(item) ||
-						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-							item
-						)
-				)
-			)
-				return type_union$450(value);
-			return type_union$451(value);
 		default:
 			return unbuilt('clause.implements.types', value);
 	}
@@ -11306,6 +11211,12 @@ type declaration_member_signature_construct$364_type$Item =
 	| BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>
 	| TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
+	| BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>
+	| TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>
+	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
+	| BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>
+	| TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>
+	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
 	| BuildInput<TypeScriptMap, 'type.expression.call.import'>
 	| TailInput<TypeScriptMap, 'type.expression.call.import', 'import'>
 	| TypeScriptMap['nodes']['type.expression.call.import']
@@ -11345,9 +11256,6 @@ type declaration_member_signature_construct$364_type$Item =
 	| BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>
 	| TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>
 	| TypeScriptMap['nodes']['type.expression.unary.typeof']
-	| BuildInput<TypeScriptMap, 'type.intersection'>
-	| TailInput<TypeScriptMap, 'type.intersection', 'intersection'>
-	| TypeScriptMap['nodes']['type.intersection']
 	| BuildInput<TypeScriptMap, 'type.literal'>
 	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
 	| TypeScriptMap['nodes']['type.literal']
@@ -11380,10 +11288,7 @@ type declaration_member_signature_construct$364_type$Item =
 	| TypeScriptMap['nodes']['type.mapped.required']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
-	| TypeScriptMap['nodes']['type.template']
-	| BuildInput<TypeScriptMap, 'type.union'>
-	| TailInput<TypeScriptMap, 'type.union', 'union'>
-	| TypeScriptMap['nodes']['type.union'];
+	| TypeScriptMap['nodes']['type.template'];
 const declaration_member_signature_construct$364_type = (
 	value: declaration_member_signature_construct$364_type$Item
 ) => {
@@ -11432,7 +11337,7 @@ const declaration_member_signature_construct$364_type = (
 				value,
 				[
 					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 352,
-					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 451, 452, 453, 524
+					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
 				]
 			)
 		)
@@ -11448,6 +11353,12 @@ const declaration_member_signature_construct$364_type = (
 		case 'type_parameter':
 		case 'type.declaration.type_parameter':
 			return b.typeAnnotation(type_declaration_type_parameter$341(value));
+		case 'and':
+		case 'type.expression.binary.logical.and':
+			return b.typeAnnotation(type_expression_binary_logical_and$452(value));
+		case 'or':
+		case 'type.expression.binary.logical.or':
+			return b.typeAnnotation(type_expression_binary_logical_or$450(value));
 		case 'import':
 		case 'type.expression.call.import':
 			return b.typeAnnotation(type_expression_call_import$392(value));
@@ -11487,33 +11398,6 @@ const declaration_member_signature_construct$364_type = (
 		case 'typeof':
 		case 'type.expression.unary.typeof':
 			return b.typeAnnotation(type_expression_unary_typeof$349(value));
-		case 'intersection':
-		case 'type.intersection':
-			if (
-				(value.types ?? []).every(
-					(item) =>
-						typeof item !== 'string' ||
-						[
-							'any',
-							'boolean',
-							'const',
-							'never',
-							'number',
-							'object',
-							'string',
-							'symbol',
-							'this',
-							'unique symbol',
-							'unknown',
-							'void'
-						].includes(item) ||
-						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-							item
-						)
-				)
-			)
-				return b.typeAnnotation(type_intersection$452(value));
-			return b.typeAnnotation(type_intersection$453(value));
 		case 'literal':
 		case 'type.literal':
 			return b.typeAnnotation(type_literal$352(value));
@@ -11547,33 +11431,6 @@ const declaration_member_signature_construct$364_type = (
 		case 'template':
 		case 'type.template':
 			return b.typeAnnotation(type_template$340(value));
-		case 'union':
-		case 'type.union':
-			if (
-				(value.types ?? []).every(
-					(item) =>
-						typeof item !== 'string' ||
-						[
-							'any',
-							'boolean',
-							'const',
-							'never',
-							'number',
-							'object',
-							'string',
-							'symbol',
-							'this',
-							'unique symbol',
-							'unknown',
-							'void'
-						].includes(item) ||
-						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-							item
-						)
-				)
-			)
-				return b.typeAnnotation(type_union$450(value));
-			return b.typeAnnotation(type_union$451(value));
 		default:
 			return unbuilt('declaration.member.signature.construct.type', value);
 	}
@@ -15692,6 +15549,12 @@ type declaration_module_property$400_type$Item =
 	| BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>
 	| TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
+	| BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>
+	| TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>
+	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
+	| BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>
+	| TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>
+	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
 	| BuildInput<TypeScriptMap, 'type.expression.call.import'>
 	| TailInput<TypeScriptMap, 'type.expression.call.import', 'import'>
 	| TypeScriptMap['nodes']['type.expression.call.import']
@@ -15731,9 +15594,6 @@ type declaration_module_property$400_type$Item =
 	| BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>
 	| TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>
 	| TypeScriptMap['nodes']['type.expression.unary.typeof']
-	| BuildInput<TypeScriptMap, 'type.intersection'>
-	| TailInput<TypeScriptMap, 'type.intersection', 'intersection'>
-	| TypeScriptMap['nodes']['type.intersection']
 	| BuildInput<TypeScriptMap, 'type.literal'>
 	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
 	| TypeScriptMap['nodes']['type.literal']
@@ -15766,10 +15626,7 @@ type declaration_module_property$400_type$Item =
 	| TypeScriptMap['nodes']['type.mapped.required']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
-	| TypeScriptMap['nodes']['type.template']
-	| BuildInput<TypeScriptMap, 'type.union'>
-	| TailInput<TypeScriptMap, 'type.union', 'union'>
-	| TypeScriptMap['nodes']['type.union'];
+	| TypeScriptMap['nodes']['type.template'];
 const declaration_module_property$400_type = (value: declaration_module_property$400_type$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -15816,7 +15673,7 @@ const declaration_module_property$400_type = (value: declaration_module_property
 				value,
 				[
 					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 352,
-					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 451, 452, 453, 524
+					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
 				]
 			)
 		)
@@ -15832,6 +15689,12 @@ const declaration_module_property$400_type = (value: declaration_module_property
 		case 'type_parameter':
 		case 'type.declaration.type_parameter':
 			return type_declaration_type_parameter$341(value);
+		case 'and':
+		case 'type.expression.binary.logical.and':
+			return type_expression_binary_logical_and$452(value);
+		case 'or':
+		case 'type.expression.binary.logical.or':
+			return type_expression_binary_logical_or$450(value);
 		case 'import':
 		case 'type.expression.call.import':
 			return type_expression_call_import$392(value);
@@ -15871,33 +15734,6 @@ const declaration_module_property$400_type = (value: declaration_module_property
 		case 'typeof':
 		case 'type.expression.unary.typeof':
 			return type_expression_unary_typeof$349(value);
-		case 'intersection':
-		case 'type.intersection':
-			if (
-				(value.types ?? []).every(
-					(item) =>
-						typeof item !== 'string' ||
-						[
-							'any',
-							'boolean',
-							'const',
-							'never',
-							'number',
-							'object',
-							'string',
-							'symbol',
-							'this',
-							'unique symbol',
-							'unknown',
-							'void'
-						].includes(item) ||
-						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-							item
-						)
-				)
-			)
-				return type_intersection$452(value);
-			return type_intersection$453(value);
 		case 'literal':
 		case 'type.literal':
 			return type_literal$352(value);
@@ -15931,33 +15767,6 @@ const declaration_module_property$400_type = (value: declaration_module_property
 		case 'template':
 		case 'type.template':
 			return type_template$340(value);
-		case 'union':
-		case 'type.union':
-			if (
-				(value.types ?? []).every(
-					(item) =>
-						typeof item !== 'string' ||
-						[
-							'any',
-							'boolean',
-							'const',
-							'never',
-							'number',
-							'object',
-							'string',
-							'symbol',
-							'this',
-							'unique symbol',
-							'unknown',
-							'void'
-						].includes(item) ||
-						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-							item
-						)
-				)
-			)
-				return type_union$450(value);
-			return type_union$451(value);
 		default:
 			return unbuilt('declaration.module_property.type', value);
 	}
@@ -16727,6 +16536,12 @@ type declaration_parameter$325_type$Item =
 	| BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>
 	| TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
+	| BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>
+	| TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>
+	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
+	| BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>
+	| TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>
+	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
 	| BuildInput<TypeScriptMap, 'type.expression.call.import'>
 	| TailInput<TypeScriptMap, 'type.expression.call.import', 'import'>
 	| TypeScriptMap['nodes']['type.expression.call.import']
@@ -16766,9 +16581,6 @@ type declaration_parameter$325_type$Item =
 	| BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>
 	| TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>
 	| TypeScriptMap['nodes']['type.expression.unary.typeof']
-	| BuildInput<TypeScriptMap, 'type.intersection'>
-	| TailInput<TypeScriptMap, 'type.intersection', 'intersection'>
-	| TypeScriptMap['nodes']['type.intersection']
 	| BuildInput<TypeScriptMap, 'type.literal'>
 	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
 	| TypeScriptMap['nodes']['type.literal']
@@ -16801,10 +16613,7 @@ type declaration_parameter$325_type$Item =
 	| TypeScriptMap['nodes']['type.mapped.required']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
-	| TypeScriptMap['nodes']['type.template']
-	| BuildInput<TypeScriptMap, 'type.union'>
-	| TailInput<TypeScriptMap, 'type.union', 'union'>
-	| TypeScriptMap['nodes']['type.union'];
+	| TypeScriptMap['nodes']['type.template'];
 const declaration_parameter$325_type = (value: declaration_parameter$325_type$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -16851,7 +16660,7 @@ const declaration_parameter$325_type = (value: declaration_parameter$325_type$It
 				value,
 				[
 					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 352,
-					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 451, 452, 453, 524
+					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
 				]
 			)
 		)
@@ -16867,6 +16676,12 @@ const declaration_parameter$325_type = (value: declaration_parameter$325_type$It
 		case 'type_parameter':
 		case 'type.declaration.type_parameter':
 			return b.typeAnnotation(type_declaration_type_parameter$341(value));
+		case 'and':
+		case 'type.expression.binary.logical.and':
+			return b.typeAnnotation(type_expression_binary_logical_and$452(value));
+		case 'or':
+		case 'type.expression.binary.logical.or':
+			return b.typeAnnotation(type_expression_binary_logical_or$450(value));
 		case 'import':
 		case 'type.expression.call.import':
 			return b.typeAnnotation(type_expression_call_import$392(value));
@@ -16906,33 +16721,6 @@ const declaration_parameter$325_type = (value: declaration_parameter$325_type$It
 		case 'typeof':
 		case 'type.expression.unary.typeof':
 			return b.typeAnnotation(type_expression_unary_typeof$349(value));
-		case 'intersection':
-		case 'type.intersection':
-			if (
-				(value.types ?? []).every(
-					(item) =>
-						typeof item !== 'string' ||
-						[
-							'any',
-							'boolean',
-							'const',
-							'never',
-							'number',
-							'object',
-							'string',
-							'symbol',
-							'this',
-							'unique symbol',
-							'unknown',
-							'void'
-						].includes(item) ||
-						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-							item
-						)
-				)
-			)
-				return b.typeAnnotation(type_intersection$452(value));
-			return b.typeAnnotation(type_intersection$453(value));
 		case 'literal':
 		case 'type.literal':
 			return b.typeAnnotation(type_literal$352(value));
@@ -16966,33 +16754,6 @@ const declaration_parameter$325_type = (value: declaration_parameter$325_type$It
 		case 'template':
 		case 'type.template':
 			return b.typeAnnotation(type_template$340(value));
-		case 'union':
-		case 'type.union':
-			if (
-				(value.types ?? []).every(
-					(item) =>
-						typeof item !== 'string' ||
-						[
-							'any',
-							'boolean',
-							'const',
-							'never',
-							'number',
-							'object',
-							'string',
-							'symbol',
-							'this',
-							'unique symbol',
-							'unknown',
-							'void'
-						].includes(item) ||
-						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-							item
-						)
-				)
-			)
-				return b.typeAnnotation(type_union$450(value));
-			return b.typeAnnotation(type_union$451(value));
 		default:
 			return unbuilt('declaration.parameter.type', value);
 	}
@@ -17767,6 +17528,12 @@ type declaration_parameter$326_type$Item =
 	| BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>
 	| TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
+	| BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>
+	| TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>
+	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
+	| BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>
+	| TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>
+	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
 	| BuildInput<TypeScriptMap, 'type.expression.call.import'>
 	| TailInput<TypeScriptMap, 'type.expression.call.import', 'import'>
 	| TypeScriptMap['nodes']['type.expression.call.import']
@@ -17806,9 +17573,6 @@ type declaration_parameter$326_type$Item =
 	| BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>
 	| TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>
 	| TypeScriptMap['nodes']['type.expression.unary.typeof']
-	| BuildInput<TypeScriptMap, 'type.intersection'>
-	| TailInput<TypeScriptMap, 'type.intersection', 'intersection'>
-	| TypeScriptMap['nodes']['type.intersection']
 	| BuildInput<TypeScriptMap, 'type.literal'>
 	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
 	| TypeScriptMap['nodes']['type.literal']
@@ -17841,10 +17605,7 @@ type declaration_parameter$326_type$Item =
 	| TypeScriptMap['nodes']['type.mapped.required']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
-	| TypeScriptMap['nodes']['type.template']
-	| BuildInput<TypeScriptMap, 'type.union'>
-	| TailInput<TypeScriptMap, 'type.union', 'union'>
-	| TypeScriptMap['nodes']['type.union'];
+	| TypeScriptMap['nodes']['type.template'];
 const declaration_parameter$326_type = (value: declaration_parameter$326_type$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -17891,7 +17652,7 @@ const declaration_parameter$326_type = (value: declaration_parameter$326_type$It
 				value,
 				[
 					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 352,
-					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 451, 452, 453, 524
+					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
 				]
 			)
 		)
@@ -17907,6 +17668,12 @@ const declaration_parameter$326_type = (value: declaration_parameter$326_type$It
 		case 'type_parameter':
 		case 'type.declaration.type_parameter':
 			return b.typeAnnotation(type_declaration_type_parameter$341(value));
+		case 'and':
+		case 'type.expression.binary.logical.and':
+			return b.typeAnnotation(type_expression_binary_logical_and$452(value));
+		case 'or':
+		case 'type.expression.binary.logical.or':
+			return b.typeAnnotation(type_expression_binary_logical_or$450(value));
 		case 'import':
 		case 'type.expression.call.import':
 			return b.typeAnnotation(type_expression_call_import$392(value));
@@ -17946,33 +17713,6 @@ const declaration_parameter$326_type = (value: declaration_parameter$326_type$It
 		case 'typeof':
 		case 'type.expression.unary.typeof':
 			return b.typeAnnotation(type_expression_unary_typeof$349(value));
-		case 'intersection':
-		case 'type.intersection':
-			if (
-				(value.types ?? []).every(
-					(item) =>
-						typeof item !== 'string' ||
-						[
-							'any',
-							'boolean',
-							'const',
-							'never',
-							'number',
-							'object',
-							'string',
-							'symbol',
-							'this',
-							'unique symbol',
-							'unknown',
-							'void'
-						].includes(item) ||
-						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-							item
-						)
-				)
-			)
-				return b.typeAnnotation(type_intersection$452(value));
-			return b.typeAnnotation(type_intersection$453(value));
 		case 'literal':
 		case 'type.literal':
 			return b.typeAnnotation(type_literal$352(value));
@@ -18006,33 +17746,6 @@ const declaration_parameter$326_type = (value: declaration_parameter$326_type$It
 		case 'template':
 		case 'type.template':
 			return b.typeAnnotation(type_template$340(value));
-		case 'union':
-		case 'type.union':
-			if (
-				(value.types ?? []).every(
-					(item) =>
-						typeof item !== 'string' ||
-						[
-							'any',
-							'boolean',
-							'const',
-							'never',
-							'number',
-							'object',
-							'string',
-							'symbol',
-							'this',
-							'unique symbol',
-							'unknown',
-							'void'
-						].includes(item) ||
-						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-							item
-						)
-				)
-			)
-				return b.typeAnnotation(type_union$450(value));
-			return b.typeAnnotation(type_union$451(value));
 		default:
 			return unbuilt('declaration.parameter.type', value);
 	}
@@ -18802,6 +18515,12 @@ type declaration_parameter_private$325_type$Item =
 	| BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>
 	| TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
+	| BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>
+	| TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>
+	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
+	| BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>
+	| TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>
+	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
 	| BuildInput<TypeScriptMap, 'type.expression.call.import'>
 	| TailInput<TypeScriptMap, 'type.expression.call.import', 'import'>
 	| TypeScriptMap['nodes']['type.expression.call.import']
@@ -18841,9 +18560,6 @@ type declaration_parameter_private$325_type$Item =
 	| BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>
 	| TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>
 	| TypeScriptMap['nodes']['type.expression.unary.typeof']
-	| BuildInput<TypeScriptMap, 'type.intersection'>
-	| TailInput<TypeScriptMap, 'type.intersection', 'intersection'>
-	| TypeScriptMap['nodes']['type.intersection']
 	| BuildInput<TypeScriptMap, 'type.literal'>
 	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
 	| TypeScriptMap['nodes']['type.literal']
@@ -18876,10 +18592,7 @@ type declaration_parameter_private$325_type$Item =
 	| TypeScriptMap['nodes']['type.mapped.required']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
-	| TypeScriptMap['nodes']['type.template']
-	| BuildInput<TypeScriptMap, 'type.union'>
-	| TailInput<TypeScriptMap, 'type.union', 'union'>
-	| TypeScriptMap['nodes']['type.union'];
+	| TypeScriptMap['nodes']['type.template'];
 const declaration_parameter_private$325_type = (value: declaration_parameter_private$325_type$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -18926,7 +18639,7 @@ const declaration_parameter_private$325_type = (value: declaration_parameter_pri
 				value,
 				[
 					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 352,
-					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 451, 452, 453, 524
+					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
 				]
 			)
 		)
@@ -18942,6 +18655,12 @@ const declaration_parameter_private$325_type = (value: declaration_parameter_pri
 		case 'type_parameter':
 		case 'type.declaration.type_parameter':
 			return b.typeAnnotation(type_declaration_type_parameter$341(value));
+		case 'and':
+		case 'type.expression.binary.logical.and':
+			return b.typeAnnotation(type_expression_binary_logical_and$452(value));
+		case 'or':
+		case 'type.expression.binary.logical.or':
+			return b.typeAnnotation(type_expression_binary_logical_or$450(value));
 		case 'import':
 		case 'type.expression.call.import':
 			return b.typeAnnotation(type_expression_call_import$392(value));
@@ -18981,33 +18700,6 @@ const declaration_parameter_private$325_type = (value: declaration_parameter_pri
 		case 'typeof':
 		case 'type.expression.unary.typeof':
 			return b.typeAnnotation(type_expression_unary_typeof$349(value));
-		case 'intersection':
-		case 'type.intersection':
-			if (
-				(value.types ?? []).every(
-					(item) =>
-						typeof item !== 'string' ||
-						[
-							'any',
-							'boolean',
-							'const',
-							'never',
-							'number',
-							'object',
-							'string',
-							'symbol',
-							'this',
-							'unique symbol',
-							'unknown',
-							'void'
-						].includes(item) ||
-						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-							item
-						)
-				)
-			)
-				return b.typeAnnotation(type_intersection$452(value));
-			return b.typeAnnotation(type_intersection$453(value));
 		case 'literal':
 		case 'type.literal':
 			return b.typeAnnotation(type_literal$352(value));
@@ -19041,33 +18733,6 @@ const declaration_parameter_private$325_type = (value: declaration_parameter_pri
 		case 'template':
 		case 'type.template':
 			return b.typeAnnotation(type_template$340(value));
-		case 'union':
-		case 'type.union':
-			if (
-				(value.types ?? []).every(
-					(item) =>
-						typeof item !== 'string' ||
-						[
-							'any',
-							'boolean',
-							'const',
-							'never',
-							'number',
-							'object',
-							'string',
-							'symbol',
-							'this',
-							'unique symbol',
-							'unknown',
-							'void'
-						].includes(item) ||
-						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-							item
-						)
-				)
-			)
-				return b.typeAnnotation(type_union$450(value));
-			return b.typeAnnotation(type_union$451(value));
 		default:
 			return unbuilt('declaration.parameter.private.type', value);
 	}
@@ -19842,6 +19507,12 @@ type declaration_parameter_private$326_type$Item =
 	| BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>
 	| TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
+	| BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>
+	| TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>
+	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
+	| BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>
+	| TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>
+	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
 	| BuildInput<TypeScriptMap, 'type.expression.call.import'>
 	| TailInput<TypeScriptMap, 'type.expression.call.import', 'import'>
 	| TypeScriptMap['nodes']['type.expression.call.import']
@@ -19881,9 +19552,6 @@ type declaration_parameter_private$326_type$Item =
 	| BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>
 	| TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>
 	| TypeScriptMap['nodes']['type.expression.unary.typeof']
-	| BuildInput<TypeScriptMap, 'type.intersection'>
-	| TailInput<TypeScriptMap, 'type.intersection', 'intersection'>
-	| TypeScriptMap['nodes']['type.intersection']
 	| BuildInput<TypeScriptMap, 'type.literal'>
 	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
 	| TypeScriptMap['nodes']['type.literal']
@@ -19916,10 +19584,7 @@ type declaration_parameter_private$326_type$Item =
 	| TypeScriptMap['nodes']['type.mapped.required']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
-	| TypeScriptMap['nodes']['type.template']
-	| BuildInput<TypeScriptMap, 'type.union'>
-	| TailInput<TypeScriptMap, 'type.union', 'union'>
-	| TypeScriptMap['nodes']['type.union'];
+	| TypeScriptMap['nodes']['type.template'];
 const declaration_parameter_private$326_type = (value: declaration_parameter_private$326_type$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -19966,7 +19631,7 @@ const declaration_parameter_private$326_type = (value: declaration_parameter_pri
 				value,
 				[
 					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 352,
-					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 451, 452, 453, 524
+					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
 				]
 			)
 		)
@@ -19982,6 +19647,12 @@ const declaration_parameter_private$326_type = (value: declaration_parameter_pri
 		case 'type_parameter':
 		case 'type.declaration.type_parameter':
 			return b.typeAnnotation(type_declaration_type_parameter$341(value));
+		case 'and':
+		case 'type.expression.binary.logical.and':
+			return b.typeAnnotation(type_expression_binary_logical_and$452(value));
+		case 'or':
+		case 'type.expression.binary.logical.or':
+			return b.typeAnnotation(type_expression_binary_logical_or$450(value));
 		case 'import':
 		case 'type.expression.call.import':
 			return b.typeAnnotation(type_expression_call_import$392(value));
@@ -20021,33 +19692,6 @@ const declaration_parameter_private$326_type = (value: declaration_parameter_pri
 		case 'typeof':
 		case 'type.expression.unary.typeof':
 			return b.typeAnnotation(type_expression_unary_typeof$349(value));
-		case 'intersection':
-		case 'type.intersection':
-			if (
-				(value.types ?? []).every(
-					(item) =>
-						typeof item !== 'string' ||
-						[
-							'any',
-							'boolean',
-							'const',
-							'never',
-							'number',
-							'object',
-							'string',
-							'symbol',
-							'this',
-							'unique symbol',
-							'unknown',
-							'void'
-						].includes(item) ||
-						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-							item
-						)
-				)
-			)
-				return b.typeAnnotation(type_intersection$452(value));
-			return b.typeAnnotation(type_intersection$453(value));
 		case 'literal':
 		case 'type.literal':
 			return b.typeAnnotation(type_literal$352(value));
@@ -20081,33 +19725,6 @@ const declaration_parameter_private$326_type = (value: declaration_parameter_pri
 		case 'template':
 		case 'type.template':
 			return b.typeAnnotation(type_template$340(value));
-		case 'union':
-		case 'type.union':
-			if (
-				(value.types ?? []).every(
-					(item) =>
-						typeof item !== 'string' ||
-						[
-							'any',
-							'boolean',
-							'const',
-							'never',
-							'number',
-							'object',
-							'string',
-							'symbol',
-							'this',
-							'unique symbol',
-							'unknown',
-							'void'
-						].includes(item) ||
-						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-							item
-						)
-				)
-			)
-				return b.typeAnnotation(type_union$450(value));
-			return b.typeAnnotation(type_union$451(value));
 		default:
 			return unbuilt('declaration.parameter.private.type', value);
 	}
@@ -20877,6 +20494,12 @@ type declaration_parameter_protected$325_type$Item =
 	| BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>
 	| TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
+	| BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>
+	| TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>
+	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
+	| BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>
+	| TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>
+	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
 	| BuildInput<TypeScriptMap, 'type.expression.call.import'>
 	| TailInput<TypeScriptMap, 'type.expression.call.import', 'import'>
 	| TypeScriptMap['nodes']['type.expression.call.import']
@@ -20916,9 +20539,6 @@ type declaration_parameter_protected$325_type$Item =
 	| BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>
 	| TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>
 	| TypeScriptMap['nodes']['type.expression.unary.typeof']
-	| BuildInput<TypeScriptMap, 'type.intersection'>
-	| TailInput<TypeScriptMap, 'type.intersection', 'intersection'>
-	| TypeScriptMap['nodes']['type.intersection']
 	| BuildInput<TypeScriptMap, 'type.literal'>
 	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
 	| TypeScriptMap['nodes']['type.literal']
@@ -20951,10 +20571,7 @@ type declaration_parameter_protected$325_type$Item =
 	| TypeScriptMap['nodes']['type.mapped.required']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
-	| TypeScriptMap['nodes']['type.template']
-	| BuildInput<TypeScriptMap, 'type.union'>
-	| TailInput<TypeScriptMap, 'type.union', 'union'>
-	| TypeScriptMap['nodes']['type.union'];
+	| TypeScriptMap['nodes']['type.template'];
 const declaration_parameter_protected$325_type = (value: declaration_parameter_protected$325_type$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -21001,7 +20618,7 @@ const declaration_parameter_protected$325_type = (value: declaration_parameter_p
 				value,
 				[
 					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 352,
-					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 451, 452, 453, 524
+					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
 				]
 			)
 		)
@@ -21017,6 +20634,12 @@ const declaration_parameter_protected$325_type = (value: declaration_parameter_p
 		case 'type_parameter':
 		case 'type.declaration.type_parameter':
 			return b.typeAnnotation(type_declaration_type_parameter$341(value));
+		case 'and':
+		case 'type.expression.binary.logical.and':
+			return b.typeAnnotation(type_expression_binary_logical_and$452(value));
+		case 'or':
+		case 'type.expression.binary.logical.or':
+			return b.typeAnnotation(type_expression_binary_logical_or$450(value));
 		case 'import':
 		case 'type.expression.call.import':
 			return b.typeAnnotation(type_expression_call_import$392(value));
@@ -21056,33 +20679,6 @@ const declaration_parameter_protected$325_type = (value: declaration_parameter_p
 		case 'typeof':
 		case 'type.expression.unary.typeof':
 			return b.typeAnnotation(type_expression_unary_typeof$349(value));
-		case 'intersection':
-		case 'type.intersection':
-			if (
-				(value.types ?? []).every(
-					(item) =>
-						typeof item !== 'string' ||
-						[
-							'any',
-							'boolean',
-							'const',
-							'never',
-							'number',
-							'object',
-							'string',
-							'symbol',
-							'this',
-							'unique symbol',
-							'unknown',
-							'void'
-						].includes(item) ||
-						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-							item
-						)
-				)
-			)
-				return b.typeAnnotation(type_intersection$452(value));
-			return b.typeAnnotation(type_intersection$453(value));
 		case 'literal':
 		case 'type.literal':
 			return b.typeAnnotation(type_literal$352(value));
@@ -21116,33 +20712,6 @@ const declaration_parameter_protected$325_type = (value: declaration_parameter_p
 		case 'template':
 		case 'type.template':
 			return b.typeAnnotation(type_template$340(value));
-		case 'union':
-		case 'type.union':
-			if (
-				(value.types ?? []).every(
-					(item) =>
-						typeof item !== 'string' ||
-						[
-							'any',
-							'boolean',
-							'const',
-							'never',
-							'number',
-							'object',
-							'string',
-							'symbol',
-							'this',
-							'unique symbol',
-							'unknown',
-							'void'
-						].includes(item) ||
-						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-							item
-						)
-				)
-			)
-				return b.typeAnnotation(type_union$450(value));
-			return b.typeAnnotation(type_union$451(value));
 		default:
 			return unbuilt('declaration.parameter.protected.type', value);
 	}
@@ -21917,6 +21486,12 @@ type declaration_parameter_protected$326_type$Item =
 	| BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>
 	| TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
+	| BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>
+	| TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>
+	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
+	| BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>
+	| TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>
+	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
 	| BuildInput<TypeScriptMap, 'type.expression.call.import'>
 	| TailInput<TypeScriptMap, 'type.expression.call.import', 'import'>
 	| TypeScriptMap['nodes']['type.expression.call.import']
@@ -21956,9 +21531,6 @@ type declaration_parameter_protected$326_type$Item =
 	| BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>
 	| TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>
 	| TypeScriptMap['nodes']['type.expression.unary.typeof']
-	| BuildInput<TypeScriptMap, 'type.intersection'>
-	| TailInput<TypeScriptMap, 'type.intersection', 'intersection'>
-	| TypeScriptMap['nodes']['type.intersection']
 	| BuildInput<TypeScriptMap, 'type.literal'>
 	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
 	| TypeScriptMap['nodes']['type.literal']
@@ -21991,10 +21563,7 @@ type declaration_parameter_protected$326_type$Item =
 	| TypeScriptMap['nodes']['type.mapped.required']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
-	| TypeScriptMap['nodes']['type.template']
-	| BuildInput<TypeScriptMap, 'type.union'>
-	| TailInput<TypeScriptMap, 'type.union', 'union'>
-	| TypeScriptMap['nodes']['type.union'];
+	| TypeScriptMap['nodes']['type.template'];
 const declaration_parameter_protected$326_type = (value: declaration_parameter_protected$326_type$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -22041,7 +21610,7 @@ const declaration_parameter_protected$326_type = (value: declaration_parameter_p
 				value,
 				[
 					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 352,
-					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 451, 452, 453, 524
+					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
 				]
 			)
 		)
@@ -22057,6 +21626,12 @@ const declaration_parameter_protected$326_type = (value: declaration_parameter_p
 		case 'type_parameter':
 		case 'type.declaration.type_parameter':
 			return b.typeAnnotation(type_declaration_type_parameter$341(value));
+		case 'and':
+		case 'type.expression.binary.logical.and':
+			return b.typeAnnotation(type_expression_binary_logical_and$452(value));
+		case 'or':
+		case 'type.expression.binary.logical.or':
+			return b.typeAnnotation(type_expression_binary_logical_or$450(value));
 		case 'import':
 		case 'type.expression.call.import':
 			return b.typeAnnotation(type_expression_call_import$392(value));
@@ -22096,33 +21671,6 @@ const declaration_parameter_protected$326_type = (value: declaration_parameter_p
 		case 'typeof':
 		case 'type.expression.unary.typeof':
 			return b.typeAnnotation(type_expression_unary_typeof$349(value));
-		case 'intersection':
-		case 'type.intersection':
-			if (
-				(value.types ?? []).every(
-					(item) =>
-						typeof item !== 'string' ||
-						[
-							'any',
-							'boolean',
-							'const',
-							'never',
-							'number',
-							'object',
-							'string',
-							'symbol',
-							'this',
-							'unique symbol',
-							'unknown',
-							'void'
-						].includes(item) ||
-						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-							item
-						)
-				)
-			)
-				return b.typeAnnotation(type_intersection$452(value));
-			return b.typeAnnotation(type_intersection$453(value));
 		case 'literal':
 		case 'type.literal':
 			return b.typeAnnotation(type_literal$352(value));
@@ -22156,33 +21704,6 @@ const declaration_parameter_protected$326_type = (value: declaration_parameter_p
 		case 'template':
 		case 'type.template':
 			return b.typeAnnotation(type_template$340(value));
-		case 'union':
-		case 'type.union':
-			if (
-				(value.types ?? []).every(
-					(item) =>
-						typeof item !== 'string' ||
-						[
-							'any',
-							'boolean',
-							'const',
-							'never',
-							'number',
-							'object',
-							'string',
-							'symbol',
-							'this',
-							'unique symbol',
-							'unknown',
-							'void'
-						].includes(item) ||
-						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-							item
-						)
-				)
-			)
-				return b.typeAnnotation(type_union$450(value));
-			return b.typeAnnotation(type_union$451(value));
 		default:
 			return unbuilt('declaration.parameter.protected.type', value);
 	}
@@ -22952,6 +22473,12 @@ type declaration_parameter_public$325_type$Item =
 	| BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>
 	| TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
+	| BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>
+	| TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>
+	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
+	| BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>
+	| TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>
+	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
 	| BuildInput<TypeScriptMap, 'type.expression.call.import'>
 	| TailInput<TypeScriptMap, 'type.expression.call.import', 'import'>
 	| TypeScriptMap['nodes']['type.expression.call.import']
@@ -22991,9 +22518,6 @@ type declaration_parameter_public$325_type$Item =
 	| BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>
 	| TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>
 	| TypeScriptMap['nodes']['type.expression.unary.typeof']
-	| BuildInput<TypeScriptMap, 'type.intersection'>
-	| TailInput<TypeScriptMap, 'type.intersection', 'intersection'>
-	| TypeScriptMap['nodes']['type.intersection']
 	| BuildInput<TypeScriptMap, 'type.literal'>
 	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
 	| TypeScriptMap['nodes']['type.literal']
@@ -23026,10 +22550,7 @@ type declaration_parameter_public$325_type$Item =
 	| TypeScriptMap['nodes']['type.mapped.required']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
-	| TypeScriptMap['nodes']['type.template']
-	| BuildInput<TypeScriptMap, 'type.union'>
-	| TailInput<TypeScriptMap, 'type.union', 'union'>
-	| TypeScriptMap['nodes']['type.union'];
+	| TypeScriptMap['nodes']['type.template'];
 const declaration_parameter_public$325_type = (value: declaration_parameter_public$325_type$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -23076,7 +22597,7 @@ const declaration_parameter_public$325_type = (value: declaration_parameter_publ
 				value,
 				[
 					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 352,
-					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 451, 452, 453, 524
+					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
 				]
 			)
 		)
@@ -23092,6 +22613,12 @@ const declaration_parameter_public$325_type = (value: declaration_parameter_publ
 		case 'type_parameter':
 		case 'type.declaration.type_parameter':
 			return b.typeAnnotation(type_declaration_type_parameter$341(value));
+		case 'and':
+		case 'type.expression.binary.logical.and':
+			return b.typeAnnotation(type_expression_binary_logical_and$452(value));
+		case 'or':
+		case 'type.expression.binary.logical.or':
+			return b.typeAnnotation(type_expression_binary_logical_or$450(value));
 		case 'import':
 		case 'type.expression.call.import':
 			return b.typeAnnotation(type_expression_call_import$392(value));
@@ -23131,33 +22658,6 @@ const declaration_parameter_public$325_type = (value: declaration_parameter_publ
 		case 'typeof':
 		case 'type.expression.unary.typeof':
 			return b.typeAnnotation(type_expression_unary_typeof$349(value));
-		case 'intersection':
-		case 'type.intersection':
-			if (
-				(value.types ?? []).every(
-					(item) =>
-						typeof item !== 'string' ||
-						[
-							'any',
-							'boolean',
-							'const',
-							'never',
-							'number',
-							'object',
-							'string',
-							'symbol',
-							'this',
-							'unique symbol',
-							'unknown',
-							'void'
-						].includes(item) ||
-						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-							item
-						)
-				)
-			)
-				return b.typeAnnotation(type_intersection$452(value));
-			return b.typeAnnotation(type_intersection$453(value));
 		case 'literal':
 		case 'type.literal':
 			return b.typeAnnotation(type_literal$352(value));
@@ -23191,33 +22691,6 @@ const declaration_parameter_public$325_type = (value: declaration_parameter_publ
 		case 'template':
 		case 'type.template':
 			return b.typeAnnotation(type_template$340(value));
-		case 'union':
-		case 'type.union':
-			if (
-				(value.types ?? []).every(
-					(item) =>
-						typeof item !== 'string' ||
-						[
-							'any',
-							'boolean',
-							'const',
-							'never',
-							'number',
-							'object',
-							'string',
-							'symbol',
-							'this',
-							'unique symbol',
-							'unknown',
-							'void'
-						].includes(item) ||
-						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-							item
-						)
-				)
-			)
-				return b.typeAnnotation(type_union$450(value));
-			return b.typeAnnotation(type_union$451(value));
 		default:
 			return unbuilt('declaration.parameter.public.type', value);
 	}
@@ -23992,6 +23465,12 @@ type declaration_parameter_public$326_type$Item =
 	| BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>
 	| TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
+	| BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>
+	| TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>
+	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
+	| BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>
+	| TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>
+	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
 	| BuildInput<TypeScriptMap, 'type.expression.call.import'>
 	| TailInput<TypeScriptMap, 'type.expression.call.import', 'import'>
 	| TypeScriptMap['nodes']['type.expression.call.import']
@@ -24031,9 +23510,6 @@ type declaration_parameter_public$326_type$Item =
 	| BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>
 	| TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>
 	| TypeScriptMap['nodes']['type.expression.unary.typeof']
-	| BuildInput<TypeScriptMap, 'type.intersection'>
-	| TailInput<TypeScriptMap, 'type.intersection', 'intersection'>
-	| TypeScriptMap['nodes']['type.intersection']
 	| BuildInput<TypeScriptMap, 'type.literal'>
 	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
 	| TypeScriptMap['nodes']['type.literal']
@@ -24066,10 +23542,7 @@ type declaration_parameter_public$326_type$Item =
 	| TypeScriptMap['nodes']['type.mapped.required']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
-	| TypeScriptMap['nodes']['type.template']
-	| BuildInput<TypeScriptMap, 'type.union'>
-	| TailInput<TypeScriptMap, 'type.union', 'union'>
-	| TypeScriptMap['nodes']['type.union'];
+	| TypeScriptMap['nodes']['type.template'];
 const declaration_parameter_public$326_type = (value: declaration_parameter_public$326_type$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -24116,7 +23589,7 @@ const declaration_parameter_public$326_type = (value: declaration_parameter_publ
 				value,
 				[
 					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 352,
-					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 451, 452, 453, 524
+					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
 				]
 			)
 		)
@@ -24132,6 +23605,12 @@ const declaration_parameter_public$326_type = (value: declaration_parameter_publ
 		case 'type_parameter':
 		case 'type.declaration.type_parameter':
 			return b.typeAnnotation(type_declaration_type_parameter$341(value));
+		case 'and':
+		case 'type.expression.binary.logical.and':
+			return b.typeAnnotation(type_expression_binary_logical_and$452(value));
+		case 'or':
+		case 'type.expression.binary.logical.or':
+			return b.typeAnnotation(type_expression_binary_logical_or$450(value));
 		case 'import':
 		case 'type.expression.call.import':
 			return b.typeAnnotation(type_expression_call_import$392(value));
@@ -24171,33 +23650,6 @@ const declaration_parameter_public$326_type = (value: declaration_parameter_publ
 		case 'typeof':
 		case 'type.expression.unary.typeof':
 			return b.typeAnnotation(type_expression_unary_typeof$349(value));
-		case 'intersection':
-		case 'type.intersection':
-			if (
-				(value.types ?? []).every(
-					(item) =>
-						typeof item !== 'string' ||
-						[
-							'any',
-							'boolean',
-							'const',
-							'never',
-							'number',
-							'object',
-							'string',
-							'symbol',
-							'this',
-							'unique symbol',
-							'unknown',
-							'void'
-						].includes(item) ||
-						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-							item
-						)
-				)
-			)
-				return b.typeAnnotation(type_intersection$452(value));
-			return b.typeAnnotation(type_intersection$453(value));
 		case 'literal':
 		case 'type.literal':
 			return b.typeAnnotation(type_literal$352(value));
@@ -24231,33 +23683,6 @@ const declaration_parameter_public$326_type = (value: declaration_parameter_publ
 		case 'template':
 		case 'type.template':
 			return b.typeAnnotation(type_template$340(value));
-		case 'union':
-		case 'type.union':
-			if (
-				(value.types ?? []).every(
-					(item) =>
-						typeof item !== 'string' ||
-						[
-							'any',
-							'boolean',
-							'const',
-							'never',
-							'number',
-							'object',
-							'string',
-							'symbol',
-							'this',
-							'unique symbol',
-							'unknown',
-							'void'
-						].includes(item) ||
-						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-							item
-						)
-				)
-			)
-				return b.typeAnnotation(type_union$450(value));
-			return b.typeAnnotation(type_union$451(value));
 		default:
 			return unbuilt('declaration.parameter.public.type', value);
 	}
@@ -24954,6 +24379,12 @@ type declaration_parameter_receiver$488_type$Item =
 	| BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>
 	| TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
+	| BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>
+	| TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>
+	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
+	| BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>
+	| TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>
+	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
 	| BuildInput<TypeScriptMap, 'type.expression.call.import'>
 	| TailInput<TypeScriptMap, 'type.expression.call.import', 'import'>
 	| TypeScriptMap['nodes']['type.expression.call.import']
@@ -24993,9 +24424,6 @@ type declaration_parameter_receiver$488_type$Item =
 	| BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>
 	| TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>
 	| TypeScriptMap['nodes']['type.expression.unary.typeof']
-	| BuildInput<TypeScriptMap, 'type.intersection'>
-	| TailInput<TypeScriptMap, 'type.intersection', 'intersection'>
-	| TypeScriptMap['nodes']['type.intersection']
 	| BuildInput<TypeScriptMap, 'type.literal'>
 	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
 	| TypeScriptMap['nodes']['type.literal']
@@ -25028,10 +24456,7 @@ type declaration_parameter_receiver$488_type$Item =
 	| TypeScriptMap['nodes']['type.mapped.required']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
-	| TypeScriptMap['nodes']['type.template']
-	| BuildInput<TypeScriptMap, 'type.union'>
-	| TailInput<TypeScriptMap, 'type.union', 'union'>
-	| TypeScriptMap['nodes']['type.union'];
+	| TypeScriptMap['nodes']['type.template'];
 const declaration_parameter_receiver$488_type = (value: declaration_parameter_receiver$488_type$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -25078,7 +24503,7 @@ const declaration_parameter_receiver$488_type = (value: declaration_parameter_re
 				value,
 				[
 					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 352,
-					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 451, 452, 453, 524
+					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
 				]
 			)
 		)
@@ -25094,6 +24519,12 @@ const declaration_parameter_receiver$488_type = (value: declaration_parameter_re
 		case 'type_parameter':
 		case 'type.declaration.type_parameter':
 			return b.typeAnnotation(type_declaration_type_parameter$341(value));
+		case 'and':
+		case 'type.expression.binary.logical.and':
+			return b.typeAnnotation(type_expression_binary_logical_and$452(value));
+		case 'or':
+		case 'type.expression.binary.logical.or':
+			return b.typeAnnotation(type_expression_binary_logical_or$450(value));
 		case 'import':
 		case 'type.expression.call.import':
 			return b.typeAnnotation(type_expression_call_import$392(value));
@@ -25133,33 +24564,6 @@ const declaration_parameter_receiver$488_type = (value: declaration_parameter_re
 		case 'typeof':
 		case 'type.expression.unary.typeof':
 			return b.typeAnnotation(type_expression_unary_typeof$349(value));
-		case 'intersection':
-		case 'type.intersection':
-			if (
-				(value.types ?? []).every(
-					(item) =>
-						typeof item !== 'string' ||
-						[
-							'any',
-							'boolean',
-							'const',
-							'never',
-							'number',
-							'object',
-							'string',
-							'symbol',
-							'this',
-							'unique symbol',
-							'unknown',
-							'void'
-						].includes(item) ||
-						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-							item
-						)
-				)
-			)
-				return b.typeAnnotation(type_intersection$452(value));
-			return b.typeAnnotation(type_intersection$453(value));
 		case 'literal':
 		case 'type.literal':
 			return b.typeAnnotation(type_literal$352(value));
@@ -25193,33 +24597,6 @@ const declaration_parameter_receiver$488_type = (value: declaration_parameter_re
 		case 'template':
 		case 'type.template':
 			return b.typeAnnotation(type_template$340(value));
-		case 'union':
-		case 'type.union':
-			if (
-				(value.types ?? []).every(
-					(item) =>
-						typeof item !== 'string' ||
-						[
-							'any',
-							'boolean',
-							'const',
-							'never',
-							'number',
-							'object',
-							'string',
-							'symbol',
-							'this',
-							'unique symbol',
-							'unknown',
-							'void'
-						].includes(item) ||
-						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-							item
-						)
-				)
-			)
-				return b.typeAnnotation(type_union$450(value));
-			return b.typeAnnotation(type_union$451(value));
 		default:
 			return unbuilt('declaration.parameter.receiver.type', value);
 	}
@@ -25302,6 +24679,12 @@ type declaration_type_parameter$361_bounds$Item =
 	| BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>
 	| TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
+	| BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>
+	| TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>
+	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
+	| BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>
+	| TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>
+	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
 	| BuildInput<TypeScriptMap, 'type.expression.call.import'>
 	| TailInput<TypeScriptMap, 'type.expression.call.import', 'import'>
 	| TypeScriptMap['nodes']['type.expression.call.import']
@@ -25341,9 +24724,6 @@ type declaration_type_parameter$361_bounds$Item =
 	| BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>
 	| TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>
 	| TypeScriptMap['nodes']['type.expression.unary.typeof']
-	| BuildInput<TypeScriptMap, 'type.intersection'>
-	| TailInput<TypeScriptMap, 'type.intersection', 'intersection'>
-	| TypeScriptMap['nodes']['type.intersection']
 	| BuildInput<TypeScriptMap, 'type.literal'>
 	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
 	| TypeScriptMap['nodes']['type.literal']
@@ -25376,10 +24756,7 @@ type declaration_type_parameter$361_bounds$Item =
 	| TypeScriptMap['nodes']['type.mapped.required']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
-	| TypeScriptMap['nodes']['type.template']
-	| BuildInput<TypeScriptMap, 'type.union'>
-	| TailInput<TypeScriptMap, 'type.union', 'union'>
-	| TypeScriptMap['nodes']['type.union'];
+	| TypeScriptMap['nodes']['type.template'];
 const declaration_type_parameter$361_bounds = (value: declaration_type_parameter$361_bounds$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -25426,7 +24803,7 @@ const declaration_type_parameter$361_bounds = (value: declaration_type_parameter
 				value,
 				[
 					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 352,
-					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 451, 452, 453, 524
+					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
 				]
 			)
 		)
@@ -25442,6 +24819,12 @@ const declaration_type_parameter$361_bounds = (value: declaration_type_parameter
 		case 'type_parameter':
 		case 'type.declaration.type_parameter':
 			return b.constraint(type_declaration_type_parameter$341(value));
+		case 'and':
+		case 'type.expression.binary.logical.and':
+			return b.constraint(type_expression_binary_logical_and$452(value));
+		case 'or':
+		case 'type.expression.binary.logical.or':
+			return b.constraint(type_expression_binary_logical_or$450(value));
 		case 'import':
 		case 'type.expression.call.import':
 			return b.constraint(type_expression_call_import$392(value));
@@ -25481,33 +24864,6 @@ const declaration_type_parameter$361_bounds = (value: declaration_type_parameter
 		case 'typeof':
 		case 'type.expression.unary.typeof':
 			return b.constraint(type_expression_unary_typeof$349(value));
-		case 'intersection':
-		case 'type.intersection':
-			if (
-				(value.types ?? []).every(
-					(item) =>
-						typeof item !== 'string' ||
-						[
-							'any',
-							'boolean',
-							'const',
-							'never',
-							'number',
-							'object',
-							'string',
-							'symbol',
-							'this',
-							'unique symbol',
-							'unknown',
-							'void'
-						].includes(item) ||
-						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-							item
-						)
-				)
-			)
-				return b.constraint(type_intersection$452(value));
-			return b.constraint(type_intersection$453(value));
 		case 'literal':
 		case 'type.literal':
 			return b.constraint(type_literal$352(value));
@@ -25541,33 +24897,6 @@ const declaration_type_parameter$361_bounds = (value: declaration_type_parameter
 		case 'template':
 		case 'type.template':
 			return b.constraint(type_template$340(value));
-		case 'union':
-		case 'type.union':
-			if (
-				(value.types ?? []).every(
-					(item) =>
-						typeof item !== 'string' ||
-						[
-							'any',
-							'boolean',
-							'const',
-							'never',
-							'number',
-							'object',
-							'string',
-							'symbol',
-							'this',
-							'unique symbol',
-							'unknown',
-							'void'
-						].includes(item) ||
-						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-							item
-						)
-				)
-			)
-				return b.constraint(type_union$450(value));
-			return b.constraint(type_union$451(value));
 		default:
 			return unbuilt('declaration.type_parameter.bounds', value);
 	}
@@ -25613,6 +24942,12 @@ type declaration_type_parameter$361_default$Item =
 	| BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>
 	| TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
+	| BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>
+	| TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>
+	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
+	| BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>
+	| TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>
+	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
 	| BuildInput<TypeScriptMap, 'type.expression.call.import'>
 	| TailInput<TypeScriptMap, 'type.expression.call.import', 'import'>
 	| TypeScriptMap['nodes']['type.expression.call.import']
@@ -25652,9 +24987,6 @@ type declaration_type_parameter$361_default$Item =
 	| BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>
 	| TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>
 	| TypeScriptMap['nodes']['type.expression.unary.typeof']
-	| BuildInput<TypeScriptMap, 'type.intersection'>
-	| TailInput<TypeScriptMap, 'type.intersection', 'intersection'>
-	| TypeScriptMap['nodes']['type.intersection']
 	| BuildInput<TypeScriptMap, 'type.literal'>
 	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
 	| TypeScriptMap['nodes']['type.literal']
@@ -25687,10 +25019,7 @@ type declaration_type_parameter$361_default$Item =
 	| TypeScriptMap['nodes']['type.mapped.required']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
-	| TypeScriptMap['nodes']['type.template']
-	| BuildInput<TypeScriptMap, 'type.union'>
-	| TailInput<TypeScriptMap, 'type.union', 'union'>
-	| TypeScriptMap['nodes']['type.union'];
+	| TypeScriptMap['nodes']['type.template'];
 const declaration_type_parameter$361_default = (value: declaration_type_parameter$361_default$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -25737,7 +25066,7 @@ const declaration_type_parameter$361_default = (value: declaration_type_paramete
 				value,
 				[
 					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 352,
-					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 451, 452, 453, 524
+					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
 				]
 			)
 		)
@@ -25753,6 +25082,12 @@ const declaration_type_parameter$361_default = (value: declaration_type_paramete
 		case 'type_parameter':
 		case 'type.declaration.type_parameter':
 			return b.defaultType(type_declaration_type_parameter$341(value));
+		case 'and':
+		case 'type.expression.binary.logical.and':
+			return b.defaultType(type_expression_binary_logical_and$452(value));
+		case 'or':
+		case 'type.expression.binary.logical.or':
+			return b.defaultType(type_expression_binary_logical_or$450(value));
 		case 'import':
 		case 'type.expression.call.import':
 			return b.defaultType(type_expression_call_import$392(value));
@@ -25792,33 +25127,6 @@ const declaration_type_parameter$361_default = (value: declaration_type_paramete
 		case 'typeof':
 		case 'type.expression.unary.typeof':
 			return b.defaultType(type_expression_unary_typeof$349(value));
-		case 'intersection':
-		case 'type.intersection':
-			if (
-				(value.types ?? []).every(
-					(item) =>
-						typeof item !== 'string' ||
-						[
-							'any',
-							'boolean',
-							'const',
-							'never',
-							'number',
-							'object',
-							'string',
-							'symbol',
-							'this',
-							'unique symbol',
-							'unknown',
-							'void'
-						].includes(item) ||
-						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-							item
-						)
-				)
-			)
-				return b.defaultType(type_intersection$452(value));
-			return b.defaultType(type_intersection$453(value));
 		case 'literal':
 		case 'type.literal':
 			return b.defaultType(type_literal$352(value));
@@ -25852,33 +25160,6 @@ const declaration_type_parameter$361_default = (value: declaration_type_paramete
 		case 'template':
 		case 'type.template':
 			return b.defaultType(type_template$340(value));
-		case 'union':
-		case 'type.union':
-			if (
-				(value.types ?? []).every(
-					(item) =>
-						typeof item !== 'string' ||
-						[
-							'any',
-							'boolean',
-							'const',
-							'never',
-							'number',
-							'object',
-							'string',
-							'symbol',
-							'this',
-							'unique symbol',
-							'unknown',
-							'void'
-						].includes(item) ||
-						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-							item
-						)
-				)
-			)
-				return b.defaultType(type_union$450(value));
-			return b.defaultType(type_union$451(value));
 		default:
 			return unbuilt('declaration.type_parameter.default', value);
 	}
@@ -25990,6 +25271,12 @@ type declaration_type_type_alias$322_value$Item =
 	| BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>
 	| TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
+	| BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>
+	| TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>
+	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
+	| BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>
+	| TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>
+	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
 	| BuildInput<TypeScriptMap, 'type.expression.call.import'>
 	| TailInput<TypeScriptMap, 'type.expression.call.import', 'import'>
 	| TypeScriptMap['nodes']['type.expression.call.import']
@@ -26029,9 +25316,6 @@ type declaration_type_type_alias$322_value$Item =
 	| BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>
 	| TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>
 	| TypeScriptMap['nodes']['type.expression.unary.typeof']
-	| BuildInput<TypeScriptMap, 'type.intersection'>
-	| TailInput<TypeScriptMap, 'type.intersection', 'intersection'>
-	| TypeScriptMap['nodes']['type.intersection']
 	| BuildInput<TypeScriptMap, 'type.literal'>
 	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
 	| TypeScriptMap['nodes']['type.literal']
@@ -26064,10 +25348,7 @@ type declaration_type_type_alias$322_value$Item =
 	| TypeScriptMap['nodes']['type.mapped.required']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
-	| TypeScriptMap['nodes']['type.template']
-	| BuildInput<TypeScriptMap, 'type.union'>
-	| TailInput<TypeScriptMap, 'type.union', 'union'>
-	| TypeScriptMap['nodes']['type.union'];
+	| TypeScriptMap['nodes']['type.template'];
 const declaration_type_type_alias$322_value = (value: declaration_type_type_alias$322_value$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -26114,7 +25395,7 @@ const declaration_type_type_alias$322_value = (value: declaration_type_type_alia
 				value,
 				[
 					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 352,
-					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 451, 452, 453, 524
+					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
 				]
 			)
 		)
@@ -26130,6 +25411,12 @@ const declaration_type_type_alias$322_value = (value: declaration_type_type_alia
 		case 'type_parameter':
 		case 'type.declaration.type_parameter':
 			return type_declaration_type_parameter$341(value);
+		case 'and':
+		case 'type.expression.binary.logical.and':
+			return type_expression_binary_logical_and$452(value);
+		case 'or':
+		case 'type.expression.binary.logical.or':
+			return type_expression_binary_logical_or$450(value);
 		case 'import':
 		case 'type.expression.call.import':
 			return type_expression_call_import$392(value);
@@ -26169,33 +25456,6 @@ const declaration_type_type_alias$322_value = (value: declaration_type_type_alia
 		case 'typeof':
 		case 'type.expression.unary.typeof':
 			return type_expression_unary_typeof$349(value);
-		case 'intersection':
-		case 'type.intersection':
-			if (
-				(value.types ?? []).every(
-					(item) =>
-						typeof item !== 'string' ||
-						[
-							'any',
-							'boolean',
-							'const',
-							'never',
-							'number',
-							'object',
-							'string',
-							'symbol',
-							'this',
-							'unique symbol',
-							'unknown',
-							'void'
-						].includes(item) ||
-						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-							item
-						)
-				)
-			)
-				return type_intersection$452(value);
-			return type_intersection$453(value);
 		case 'literal':
 		case 'type.literal':
 			return type_literal$352(value);
@@ -26229,33 +25489,6 @@ const declaration_type_type_alias$322_value = (value: declaration_type_type_alia
 		case 'template':
 		case 'type.template':
 			return type_template$340(value);
-		case 'union':
-		case 'type.union':
-			if (
-				(value.types ?? []).every(
-					(item) =>
-						typeof item !== 'string' ||
-						[
-							'any',
-							'boolean',
-							'const',
-							'never',
-							'number',
-							'object',
-							'string',
-							'symbol',
-							'this',
-							'unique symbol',
-							'unknown',
-							'void'
-						].includes(item) ||
-						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-							item
-						)
-				)
-			)
-				return type_union$450(value);
-			return type_union$451(value);
 		default:
 			return unbuilt('declaration.type.type_alias.value', value);
 	}
@@ -26386,6 +25619,12 @@ type declaration_variable$440_type$Item =
 	| BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>
 	| TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
+	| BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>
+	| TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>
+	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
+	| BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>
+	| TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>
+	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
 	| BuildInput<TypeScriptMap, 'type.expression.call.import'>
 	| TailInput<TypeScriptMap, 'type.expression.call.import', 'import'>
 	| TypeScriptMap['nodes']['type.expression.call.import']
@@ -26425,9 +25664,6 @@ type declaration_variable$440_type$Item =
 	| BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>
 	| TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>
 	| TypeScriptMap['nodes']['type.expression.unary.typeof']
-	| BuildInput<TypeScriptMap, 'type.intersection'>
-	| TailInput<TypeScriptMap, 'type.intersection', 'intersection'>
-	| TypeScriptMap['nodes']['type.intersection']
 	| BuildInput<TypeScriptMap, 'type.literal'>
 	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
 	| TypeScriptMap['nodes']['type.literal']
@@ -26460,10 +25696,7 @@ type declaration_variable$440_type$Item =
 	| TypeScriptMap['nodes']['type.mapped.required']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
-	| TypeScriptMap['nodes']['type.template']
-	| BuildInput<TypeScriptMap, 'type.union'>
-	| TailInput<TypeScriptMap, 'type.union', 'union'>
-	| TypeScriptMap['nodes']['type.union'];
+	| TypeScriptMap['nodes']['type.template'];
 const declaration_variable$440_type = (value: declaration_variable$440_type$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -26510,7 +25743,7 @@ const declaration_variable$440_type = (value: declaration_variable$440_type$Item
 				value,
 				[
 					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 352,
-					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 451, 452, 453, 524
+					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
 				]
 			)
 		)
@@ -26526,6 +25759,12 @@ const declaration_variable$440_type = (value: declaration_variable$440_type$Item
 		case 'type_parameter':
 		case 'type.declaration.type_parameter':
 			return b.typeAnnotation(type_declaration_type_parameter$341(value));
+		case 'and':
+		case 'type.expression.binary.logical.and':
+			return b.typeAnnotation(type_expression_binary_logical_and$452(value));
+		case 'or':
+		case 'type.expression.binary.logical.or':
+			return b.typeAnnotation(type_expression_binary_logical_or$450(value));
 		case 'import':
 		case 'type.expression.call.import':
 			return b.typeAnnotation(type_expression_call_import$392(value));
@@ -26565,33 +25804,6 @@ const declaration_variable$440_type = (value: declaration_variable$440_type$Item
 		case 'typeof':
 		case 'type.expression.unary.typeof':
 			return b.typeAnnotation(type_expression_unary_typeof$349(value));
-		case 'intersection':
-		case 'type.intersection':
-			if (
-				(value.types ?? []).every(
-					(item) =>
-						typeof item !== 'string' ||
-						[
-							'any',
-							'boolean',
-							'const',
-							'never',
-							'number',
-							'object',
-							'string',
-							'symbol',
-							'this',
-							'unique symbol',
-							'unknown',
-							'void'
-						].includes(item) ||
-						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-							item
-						)
-				)
-			)
-				return b.typeAnnotation(type_intersection$452(value));
-			return b.typeAnnotation(type_intersection$453(value));
 		case 'literal':
 		case 'type.literal':
 			return b.typeAnnotation(type_literal$352(value));
@@ -26625,33 +25837,6 @@ const declaration_variable$440_type = (value: declaration_variable$440_type$Item
 		case 'template':
 		case 'type.template':
 			return b.typeAnnotation(type_template$340(value));
-		case 'union':
-		case 'type.union':
-			if (
-				(value.types ?? []).every(
-					(item) =>
-						typeof item !== 'string' ||
-						[
-							'any',
-							'boolean',
-							'const',
-							'never',
-							'number',
-							'object',
-							'string',
-							'symbol',
-							'this',
-							'unique symbol',
-							'unknown',
-							'void'
-						].includes(item) ||
-						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-							item
-						)
-				)
-			)
-				return b.typeAnnotation(type_union$450(value));
-			return b.typeAnnotation(type_union$451(value));
 		default:
 			return unbuilt('declaration.variable.type', value);
 	}
@@ -27360,6 +26545,12 @@ type declaration_variable$441_type$Item =
 	| BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>
 	| TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
+	| BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>
+	| TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>
+	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
+	| BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>
+	| TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>
+	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
 	| BuildInput<TypeScriptMap, 'type.expression.call.import'>
 	| TailInput<TypeScriptMap, 'type.expression.call.import', 'import'>
 	| TypeScriptMap['nodes']['type.expression.call.import']
@@ -27399,9 +26590,6 @@ type declaration_variable$441_type$Item =
 	| BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>
 	| TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>
 	| TypeScriptMap['nodes']['type.expression.unary.typeof']
-	| BuildInput<TypeScriptMap, 'type.intersection'>
-	| TailInput<TypeScriptMap, 'type.intersection', 'intersection'>
-	| TypeScriptMap['nodes']['type.intersection']
 	| BuildInput<TypeScriptMap, 'type.literal'>
 	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
 	| TypeScriptMap['nodes']['type.literal']
@@ -27434,10 +26622,7 @@ type declaration_variable$441_type$Item =
 	| TypeScriptMap['nodes']['type.mapped.required']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
-	| TypeScriptMap['nodes']['type.template']
-	| BuildInput<TypeScriptMap, 'type.union'>
-	| TailInput<TypeScriptMap, 'type.union', 'union'>
-	| TypeScriptMap['nodes']['type.union'];
+	| TypeScriptMap['nodes']['type.template'];
 const declaration_variable$441_type = (value: declaration_variable$441_type$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -27484,7 +26669,7 @@ const declaration_variable$441_type = (value: declaration_variable$441_type$Item
 				value,
 				[
 					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 352,
-					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 451, 452, 453, 524
+					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
 				]
 			)
 		)
@@ -27500,6 +26685,12 @@ const declaration_variable$441_type = (value: declaration_variable$441_type$Item
 		case 'type_parameter':
 		case 'type.declaration.type_parameter':
 			return b.typeAnnotation(type_declaration_type_parameter$341(value));
+		case 'and':
+		case 'type.expression.binary.logical.and':
+			return b.typeAnnotation(type_expression_binary_logical_and$452(value));
+		case 'or':
+		case 'type.expression.binary.logical.or':
+			return b.typeAnnotation(type_expression_binary_logical_or$450(value));
 		case 'import':
 		case 'type.expression.call.import':
 			return b.typeAnnotation(type_expression_call_import$392(value));
@@ -27539,33 +26730,6 @@ const declaration_variable$441_type = (value: declaration_variable$441_type$Item
 		case 'typeof':
 		case 'type.expression.unary.typeof':
 			return b.typeAnnotation(type_expression_unary_typeof$349(value));
-		case 'intersection':
-		case 'type.intersection':
-			if (
-				(value.types ?? []).every(
-					(item) =>
-						typeof item !== 'string' ||
-						[
-							'any',
-							'boolean',
-							'const',
-							'never',
-							'number',
-							'object',
-							'string',
-							'symbol',
-							'this',
-							'unique symbol',
-							'unknown',
-							'void'
-						].includes(item) ||
-						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-							item
-						)
-				)
-			)
-				return b.typeAnnotation(type_intersection$452(value));
-			return b.typeAnnotation(type_intersection$453(value));
 		case 'literal':
 		case 'type.literal':
 			return b.typeAnnotation(type_literal$352(value));
@@ -27599,33 +26763,6 @@ const declaration_variable$441_type = (value: declaration_variable$441_type$Item
 		case 'template':
 		case 'type.template':
 			return b.typeAnnotation(type_template$340(value));
-		case 'union':
-		case 'type.union':
-			if (
-				(value.types ?? []).every(
-					(item) =>
-						typeof item !== 'string' ||
-						[
-							'any',
-							'boolean',
-							'const',
-							'never',
-							'number',
-							'object',
-							'string',
-							'symbol',
-							'this',
-							'unique symbol',
-							'unknown',
-							'void'
-						].includes(item) ||
-						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-							item
-						)
-				)
-			)
-				return b.typeAnnotation(type_union$450(value));
-			return b.typeAnnotation(type_union$451(value));
 		default:
 			return unbuilt('declaration.variable.type', value);
 	}
@@ -27906,6 +27043,12 @@ type declaration_variable_pattern$440_type$Item =
 	| BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>
 	| TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
+	| BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>
+	| TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>
+	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
+	| BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>
+	| TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>
+	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
 	| BuildInput<TypeScriptMap, 'type.expression.call.import'>
 	| TailInput<TypeScriptMap, 'type.expression.call.import', 'import'>
 	| TypeScriptMap['nodes']['type.expression.call.import']
@@ -27945,9 +27088,6 @@ type declaration_variable_pattern$440_type$Item =
 	| BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>
 	| TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>
 	| TypeScriptMap['nodes']['type.expression.unary.typeof']
-	| BuildInput<TypeScriptMap, 'type.intersection'>
-	| TailInput<TypeScriptMap, 'type.intersection', 'intersection'>
-	| TypeScriptMap['nodes']['type.intersection']
 	| BuildInput<TypeScriptMap, 'type.literal'>
 	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
 	| TypeScriptMap['nodes']['type.literal']
@@ -27980,10 +27120,7 @@ type declaration_variable_pattern$440_type$Item =
 	| TypeScriptMap['nodes']['type.mapped.required']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
-	| TypeScriptMap['nodes']['type.template']
-	| BuildInput<TypeScriptMap, 'type.union'>
-	| TailInput<TypeScriptMap, 'type.union', 'union'>
-	| TypeScriptMap['nodes']['type.union'];
+	| TypeScriptMap['nodes']['type.template'];
 const declaration_variable_pattern$440_type = (value: declaration_variable_pattern$440_type$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -28030,7 +27167,7 @@ const declaration_variable_pattern$440_type = (value: declaration_variable_patte
 				value,
 				[
 					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 352,
-					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 451, 452, 453, 524
+					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
 				]
 			)
 		)
@@ -28046,6 +27183,12 @@ const declaration_variable_pattern$440_type = (value: declaration_variable_patte
 		case 'type_parameter':
 		case 'type.declaration.type_parameter':
 			return b.typeAnnotation(type_declaration_type_parameter$341(value));
+		case 'and':
+		case 'type.expression.binary.logical.and':
+			return b.typeAnnotation(type_expression_binary_logical_and$452(value));
+		case 'or':
+		case 'type.expression.binary.logical.or':
+			return b.typeAnnotation(type_expression_binary_logical_or$450(value));
 		case 'import':
 		case 'type.expression.call.import':
 			return b.typeAnnotation(type_expression_call_import$392(value));
@@ -28085,33 +27228,6 @@ const declaration_variable_pattern$440_type = (value: declaration_variable_patte
 		case 'typeof':
 		case 'type.expression.unary.typeof':
 			return b.typeAnnotation(type_expression_unary_typeof$349(value));
-		case 'intersection':
-		case 'type.intersection':
-			if (
-				(value.types ?? []).every(
-					(item) =>
-						typeof item !== 'string' ||
-						[
-							'any',
-							'boolean',
-							'const',
-							'never',
-							'number',
-							'object',
-							'string',
-							'symbol',
-							'this',
-							'unique symbol',
-							'unknown',
-							'void'
-						].includes(item) ||
-						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-							item
-						)
-				)
-			)
-				return b.typeAnnotation(type_intersection$452(value));
-			return b.typeAnnotation(type_intersection$453(value));
 		case 'literal':
 		case 'type.literal':
 			return b.typeAnnotation(type_literal$352(value));
@@ -28145,33 +27261,6 @@ const declaration_variable_pattern$440_type = (value: declaration_variable_patte
 		case 'template':
 		case 'type.template':
 			return b.typeAnnotation(type_template$340(value));
-		case 'union':
-		case 'type.union':
-			if (
-				(value.types ?? []).every(
-					(item) =>
-						typeof item !== 'string' ||
-						[
-							'any',
-							'boolean',
-							'const',
-							'never',
-							'number',
-							'object',
-							'string',
-							'symbol',
-							'this',
-							'unique symbol',
-							'unknown',
-							'void'
-						].includes(item) ||
-						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-							item
-						)
-				)
-			)
-				return b.typeAnnotation(type_union$450(value));
-			return b.typeAnnotation(type_union$451(value));
 		default:
 			return unbuilt('declaration.variable.pattern.type', value);
 	}
@@ -29747,6 +28836,12 @@ type element_template_substitution$339_type$Item =
 	| BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>
 	| TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
+	| BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>
+	| TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>
+	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
+	| BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>
+	| TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>
+	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
 	| BuildInput<TypeScriptMap, 'type.expression.call.import'>
 	| TailInput<TypeScriptMap, 'type.expression.call.import', 'import'>
 	| TypeScriptMap['nodes']['type.expression.call.import']
@@ -29777,9 +28872,6 @@ type element_template_substitution$339_type$Item =
 	| BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>
 	| TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>
 	| TypeScriptMap['nodes']['type.expression.unary.typeof']
-	| BuildInput<TypeScriptMap, 'type.intersection'>
-	| TailInput<TypeScriptMap, 'type.intersection', 'intersection'>
-	| TypeScriptMap['nodes']['type.intersection']
 	| BuildInput<TypeScriptMap, 'type.literal'>
 	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
 	| TypeScriptMap['nodes']['type.literal']
@@ -29812,10 +28904,7 @@ type element_template_substitution$339_type$Item =
 	| TypeScriptMap['nodes']['type.mapped.required']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
-	| TypeScriptMap['nodes']['type.template']
-	| BuildInput<TypeScriptMap, 'type.union'>
-	| TailInput<TypeScriptMap, 'type.union', 'union'>
-	| TypeScriptMap['nodes']['type.union'];
+	| TypeScriptMap['nodes']['type.template'];
 const element_template_substitution$339_type = (value: element_template_substitution$339_type$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -29862,7 +28951,7 @@ const element_template_substitution$339_type = (value: element_template_substitu
 				value,
 				[
 					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 338, 340, 341, 342, 343, 349, 350, 351, 352, 354, 355,
-					357, 366, 367, 369, 370, 392, 397, 450, 451, 452, 453, 524
+					357, 366, 367, 369, 370, 392, 397, 450, 452, 524
 				]
 			)
 		)
@@ -29878,6 +28967,12 @@ const element_template_substitution$339_type = (value: element_template_substitu
 		case 'type_parameter':
 		case 'type.declaration.type_parameter':
 			return type_declaration_type_parameter$341(value);
+		case 'and':
+		case 'type.expression.binary.logical.and':
+			return type_expression_binary_logical_and$452(value);
+		case 'or':
+		case 'type.expression.binary.logical.or':
+			return type_expression_binary_logical_or$450(value);
 		case 'import':
 		case 'type.expression.call.import':
 			return type_expression_call_import$392(value);
@@ -29908,33 +29003,6 @@ const element_template_substitution$339_type = (value: element_template_substitu
 		case 'typeof':
 		case 'type.expression.unary.typeof':
 			return type_expression_unary_typeof$349(value);
-		case 'intersection':
-		case 'type.intersection':
-			if (
-				(value.types ?? []).every(
-					(item) =>
-						typeof item !== 'string' ||
-						[
-							'any',
-							'boolean',
-							'const',
-							'never',
-							'number',
-							'object',
-							'string',
-							'symbol',
-							'this',
-							'unique symbol',
-							'unknown',
-							'void'
-						].includes(item) ||
-						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-							item
-						)
-				)
-			)
-				return type_intersection$452(value);
-			return type_intersection$453(value);
 		case 'literal':
 		case 'type.literal':
 			return type_literal$352(value);
@@ -29968,33 +29036,6 @@ const element_template_substitution$339_type = (value: element_template_substitu
 		case 'template':
 		case 'type.template':
 			return type_template$340(value);
-		case 'union':
-		case 'type.union':
-			if (
-				(value.types ?? []).every(
-					(item) =>
-						typeof item !== 'string' ||
-						[
-							'any',
-							'boolean',
-							'const',
-							'never',
-							'number',
-							'object',
-							'string',
-							'symbol',
-							'this',
-							'unique symbol',
-							'unknown',
-							'void'
-						].includes(item) ||
-						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-							item
-						)
-				)
-			)
-				return type_union$450(value);
-			return type_union$451(value);
 		default:
 			return unbuilt('element.template.substitution.type', value);
 	}
@@ -30067,6 +29108,12 @@ type element_tuple_member$332_type$Item =
 	| BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>
 	| TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
+	| BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>
+	| TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>
+	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
+	| BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>
+	| TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>
+	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
 	| BuildInput<TypeScriptMap, 'type.expression.call.import'>
 	| TailInput<TypeScriptMap, 'type.expression.call.import', 'import'>
 	| TypeScriptMap['nodes']['type.expression.call.import']
@@ -30106,9 +29153,6 @@ type element_tuple_member$332_type$Item =
 	| BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>
 	| TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>
 	| TypeScriptMap['nodes']['type.expression.unary.typeof']
-	| BuildInput<TypeScriptMap, 'type.intersection'>
-	| TailInput<TypeScriptMap, 'type.intersection', 'intersection'>
-	| TypeScriptMap['nodes']['type.intersection']
 	| BuildInput<TypeScriptMap, 'type.literal'>
 	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
 	| TypeScriptMap['nodes']['type.literal']
@@ -30141,10 +29185,7 @@ type element_tuple_member$332_type$Item =
 	| TypeScriptMap['nodes']['type.mapped.required']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
-	| TypeScriptMap['nodes']['type.template']
-	| BuildInput<TypeScriptMap, 'type.union'>
-	| TailInput<TypeScriptMap, 'type.union', 'union'>
-	| TypeScriptMap['nodes']['type.union'];
+	| TypeScriptMap['nodes']['type.template'];
 const element_tuple_member$332_type = (value: element_tuple_member$332_type$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -30191,7 +29232,7 @@ const element_tuple_member$332_type = (value: element_tuple_member$332_type$Item
 				value,
 				[
 					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 352,
-					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 451, 452, 453, 524
+					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
 				]
 			)
 		)
@@ -30207,6 +29248,12 @@ const element_tuple_member$332_type = (value: element_tuple_member$332_type$Item
 		case 'type_parameter':
 		case 'type.declaration.type_parameter':
 			return b.typeAnnotation(type_declaration_type_parameter$341(value));
+		case 'and':
+		case 'type.expression.binary.logical.and':
+			return b.typeAnnotation(type_expression_binary_logical_and$452(value));
+		case 'or':
+		case 'type.expression.binary.logical.or':
+			return b.typeAnnotation(type_expression_binary_logical_or$450(value));
 		case 'import':
 		case 'type.expression.call.import':
 			return b.typeAnnotation(type_expression_call_import$392(value));
@@ -30246,33 +29293,6 @@ const element_tuple_member$332_type = (value: element_tuple_member$332_type$Item
 		case 'typeof':
 		case 'type.expression.unary.typeof':
 			return b.typeAnnotation(type_expression_unary_typeof$349(value));
-		case 'intersection':
-		case 'type.intersection':
-			if (
-				(value.types ?? []).every(
-					(item) =>
-						typeof item !== 'string' ||
-						[
-							'any',
-							'boolean',
-							'const',
-							'never',
-							'number',
-							'object',
-							'string',
-							'symbol',
-							'this',
-							'unique symbol',
-							'unknown',
-							'void'
-						].includes(item) ||
-						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-							item
-						)
-				)
-			)
-				return b.typeAnnotation(type_intersection$452(value));
-			return b.typeAnnotation(type_intersection$453(value));
 		case 'literal':
 		case 'type.literal':
 			return b.typeAnnotation(type_literal$352(value));
@@ -30306,33 +29326,6 @@ const element_tuple_member$332_type = (value: element_tuple_member$332_type$Item
 		case 'template':
 		case 'type.template':
 			return b.typeAnnotation(type_template$340(value));
-		case 'union':
-		case 'type.union':
-			if (
-				(value.types ?? []).every(
-					(item) =>
-						typeof item !== 'string' ||
-						[
-							'any',
-							'boolean',
-							'const',
-							'never',
-							'number',
-							'object',
-							'string',
-							'symbol',
-							'this',
-							'unique symbol',
-							'unknown',
-							'void'
-						].includes(item) ||
-						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-							item
-						)
-				)
-			)
-				return b.typeAnnotation(type_union$450(value));
-			return b.typeAnnotation(type_union$451(value));
 		default:
 			return unbuilt('element.tuple.member.type', value);
 	}
@@ -30398,6 +29391,12 @@ type element_tuple_member_optional$333_type$Item =
 	| BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>
 	| TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
+	| BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>
+	| TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>
+	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
+	| BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>
+	| TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>
+	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
 	| BuildInput<TypeScriptMap, 'type.expression.call.import'>
 	| TailInput<TypeScriptMap, 'type.expression.call.import', 'import'>
 	| TypeScriptMap['nodes']['type.expression.call.import']
@@ -30437,9 +29436,6 @@ type element_tuple_member_optional$333_type$Item =
 	| BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>
 	| TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>
 	| TypeScriptMap['nodes']['type.expression.unary.typeof']
-	| BuildInput<TypeScriptMap, 'type.intersection'>
-	| TailInput<TypeScriptMap, 'type.intersection', 'intersection'>
-	| TypeScriptMap['nodes']['type.intersection']
 	| BuildInput<TypeScriptMap, 'type.literal'>
 	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
 	| TypeScriptMap['nodes']['type.literal']
@@ -30472,10 +29468,7 @@ type element_tuple_member_optional$333_type$Item =
 	| TypeScriptMap['nodes']['type.mapped.required']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
-	| TypeScriptMap['nodes']['type.template']
-	| BuildInput<TypeScriptMap, 'type.union'>
-	| TailInput<TypeScriptMap, 'type.union', 'union'>
-	| TypeScriptMap['nodes']['type.union'];
+	| TypeScriptMap['nodes']['type.template'];
 const element_tuple_member_optional$333_type = (value: element_tuple_member_optional$333_type$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -30522,7 +29515,7 @@ const element_tuple_member_optional$333_type = (value: element_tuple_member_opti
 				value,
 				[
 					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 352,
-					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 451, 452, 453, 524
+					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
 				]
 			)
 		)
@@ -30538,6 +29531,12 @@ const element_tuple_member_optional$333_type = (value: element_tuple_member_opti
 		case 'type_parameter':
 		case 'type.declaration.type_parameter':
 			return b.typeAnnotation(type_declaration_type_parameter$341(value));
+		case 'and':
+		case 'type.expression.binary.logical.and':
+			return b.typeAnnotation(type_expression_binary_logical_and$452(value));
+		case 'or':
+		case 'type.expression.binary.logical.or':
+			return b.typeAnnotation(type_expression_binary_logical_or$450(value));
 		case 'import':
 		case 'type.expression.call.import':
 			return b.typeAnnotation(type_expression_call_import$392(value));
@@ -30577,33 +29576,6 @@ const element_tuple_member_optional$333_type = (value: element_tuple_member_opti
 		case 'typeof':
 		case 'type.expression.unary.typeof':
 			return b.typeAnnotation(type_expression_unary_typeof$349(value));
-		case 'intersection':
-		case 'type.intersection':
-			if (
-				(value.types ?? []).every(
-					(item) =>
-						typeof item !== 'string' ||
-						[
-							'any',
-							'boolean',
-							'const',
-							'never',
-							'number',
-							'object',
-							'string',
-							'symbol',
-							'this',
-							'unique symbol',
-							'unknown',
-							'void'
-						].includes(item) ||
-						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-							item
-						)
-				)
-			)
-				return b.typeAnnotation(type_intersection$452(value));
-			return b.typeAnnotation(type_intersection$453(value));
 		case 'literal':
 		case 'type.literal':
 			return b.typeAnnotation(type_literal$352(value));
@@ -30637,33 +29609,6 @@ const element_tuple_member_optional$333_type = (value: element_tuple_member_opti
 		case 'template':
 		case 'type.template':
 			return b.typeAnnotation(type_template$340(value));
-		case 'union':
-		case 'type.union':
-			if (
-				(value.types ?? []).every(
-					(item) =>
-						typeof item !== 'string' ||
-						[
-							'any',
-							'boolean',
-							'const',
-							'never',
-							'number',
-							'object',
-							'string',
-							'symbol',
-							'this',
-							'unique symbol',
-							'unknown',
-							'void'
-						].includes(item) ||
-						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-							item
-						)
-				)
-			)
-				return b.typeAnnotation(type_union$450(value));
-			return b.typeAnnotation(type_union$451(value));
 		default:
 			return unbuilt('element.tuple.member.optional.type', value);
 	}
@@ -76800,6 +75745,12 @@ type expression_call$423_typeArguments$item$Item =
 	| BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>
 	| TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
+	| BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>
+	| TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>
+	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
+	| BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>
+	| TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>
+	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
 	| BuildInput<TypeScriptMap, 'type.expression.call.import'>
 	| TailInput<TypeScriptMap, 'type.expression.call.import', 'import'>
 	| TypeScriptMap['nodes']['type.expression.call.import']
@@ -76839,9 +75790,6 @@ type expression_call$423_typeArguments$item$Item =
 	| BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>
 	| TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>
 	| TypeScriptMap['nodes']['type.expression.unary.typeof']
-	| BuildInput<TypeScriptMap, 'type.intersection'>
-	| TailInput<TypeScriptMap, 'type.intersection', 'intersection'>
-	| TypeScriptMap['nodes']['type.intersection']
 	| BuildInput<TypeScriptMap, 'type.literal'>
 	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
 	| TypeScriptMap['nodes']['type.literal']
@@ -76874,10 +75822,7 @@ type expression_call$423_typeArguments$item$Item =
 	| TypeScriptMap['nodes']['type.mapped.required']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
-	| TypeScriptMap['nodes']['type.template']
-	| BuildInput<TypeScriptMap, 'type.union'>
-	| TailInput<TypeScriptMap, 'type.union', 'union'>
-	| TypeScriptMap['nodes']['type.union'];
+	| TypeScriptMap['nodes']['type.template'];
 const expression_call$423_typeArguments$item = (value: expression_call$423_typeArguments$item$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -76924,7 +75869,7 @@ const expression_call$423_typeArguments$item = (value: expression_call$423_typeA
 				value,
 				[
 					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 352,
-					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 451, 452, 453, 524
+					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
 				]
 			)
 		)
@@ -76940,6 +75885,12 @@ const expression_call$423_typeArguments$item = (value: expression_call$423_typeA
 		case 'type_parameter':
 		case 'type.declaration.type_parameter':
 			return type_declaration_type_parameter$341(value);
+		case 'and':
+		case 'type.expression.binary.logical.and':
+			return type_expression_binary_logical_and$452(value);
+		case 'or':
+		case 'type.expression.binary.logical.or':
+			return type_expression_binary_logical_or$450(value);
 		case 'import':
 		case 'type.expression.call.import':
 			return type_expression_call_import$392(value);
@@ -76979,33 +75930,6 @@ const expression_call$423_typeArguments$item = (value: expression_call$423_typeA
 		case 'typeof':
 		case 'type.expression.unary.typeof':
 			return type_expression_unary_typeof$349(value);
-		case 'intersection':
-		case 'type.intersection':
-			if (
-				(value.types ?? []).every(
-					(item) =>
-						typeof item !== 'string' ||
-						[
-							'any',
-							'boolean',
-							'const',
-							'never',
-							'number',
-							'object',
-							'string',
-							'symbol',
-							'this',
-							'unique symbol',
-							'unknown',
-							'void'
-						].includes(item) ||
-						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-							item
-						)
-				)
-			)
-				return type_intersection$452(value);
-			return type_intersection$453(value);
 		case 'literal':
 		case 'type.literal':
 			return type_literal$352(value);
@@ -77039,33 +75963,6 @@ const expression_call$423_typeArguments$item = (value: expression_call$423_typeA
 		case 'template':
 		case 'type.template':
 			return type_template$340(value);
-		case 'union':
-		case 'type.union':
-			if (
-				(value.types ?? []).every(
-					(item) =>
-						typeof item !== 'string' ||
-						[
-							'any',
-							'boolean',
-							'const',
-							'never',
-							'number',
-							'object',
-							'string',
-							'symbol',
-							'this',
-							'unique symbol',
-							'unknown',
-							'void'
-						].includes(item) ||
-						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-							item
-						)
-				)
-			)
-				return type_union$450(value);
-			return type_union$451(value);
 		default:
 			return unbuilt('expression.call.typeArguments', value);
 	}
@@ -79044,6 +77941,12 @@ type expression_call$425_typeArguments$item$Item =
 	| BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>
 	| TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
+	| BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>
+	| TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>
+	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
+	| BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>
+	| TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>
+	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
 	| BuildInput<TypeScriptMap, 'type.expression.call.import'>
 	| TailInput<TypeScriptMap, 'type.expression.call.import', 'import'>
 	| TypeScriptMap['nodes']['type.expression.call.import']
@@ -79083,9 +77986,6 @@ type expression_call$425_typeArguments$item$Item =
 	| BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>
 	| TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>
 	| TypeScriptMap['nodes']['type.expression.unary.typeof']
-	| BuildInput<TypeScriptMap, 'type.intersection'>
-	| TailInput<TypeScriptMap, 'type.intersection', 'intersection'>
-	| TypeScriptMap['nodes']['type.intersection']
 	| BuildInput<TypeScriptMap, 'type.literal'>
 	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
 	| TypeScriptMap['nodes']['type.literal']
@@ -79118,10 +78018,7 @@ type expression_call$425_typeArguments$item$Item =
 	| TypeScriptMap['nodes']['type.mapped.required']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
-	| TypeScriptMap['nodes']['type.template']
-	| BuildInput<TypeScriptMap, 'type.union'>
-	| TailInput<TypeScriptMap, 'type.union', 'union'>
-	| TypeScriptMap['nodes']['type.union'];
+	| TypeScriptMap['nodes']['type.template'];
 const expression_call$425_typeArguments$item = (value: expression_call$425_typeArguments$item$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -79168,7 +78065,7 @@ const expression_call$425_typeArguments$item = (value: expression_call$425_typeA
 				value,
 				[
 					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 352,
-					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 451, 452, 453, 524
+					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
 				]
 			)
 		)
@@ -79184,6 +78081,12 @@ const expression_call$425_typeArguments$item = (value: expression_call$425_typeA
 		case 'type_parameter':
 		case 'type.declaration.type_parameter':
 			return type_declaration_type_parameter$341(value);
+		case 'and':
+		case 'type.expression.binary.logical.and':
+			return type_expression_binary_logical_and$452(value);
+		case 'or':
+		case 'type.expression.binary.logical.or':
+			return type_expression_binary_logical_or$450(value);
 		case 'import':
 		case 'type.expression.call.import':
 			return type_expression_call_import$392(value);
@@ -79223,33 +78126,6 @@ const expression_call$425_typeArguments$item = (value: expression_call$425_typeA
 		case 'typeof':
 		case 'type.expression.unary.typeof':
 			return type_expression_unary_typeof$349(value);
-		case 'intersection':
-		case 'type.intersection':
-			if (
-				(value.types ?? []).every(
-					(item) =>
-						typeof item !== 'string' ||
-						[
-							'any',
-							'boolean',
-							'const',
-							'never',
-							'number',
-							'object',
-							'string',
-							'symbol',
-							'this',
-							'unique symbol',
-							'unknown',
-							'void'
-						].includes(item) ||
-						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-							item
-						)
-				)
-			)
-				return type_intersection$452(value);
-			return type_intersection$453(value);
 		case 'literal':
 		case 'type.literal':
 			return type_literal$352(value);
@@ -79283,33 +78159,6 @@ const expression_call$425_typeArguments$item = (value: expression_call$425_typeA
 		case 'template':
 		case 'type.template':
 			return type_template$340(value);
-		case 'union':
-		case 'type.union':
-			if (
-				(value.types ?? []).every(
-					(item) =>
-						typeof item !== 'string' ||
-						[
-							'any',
-							'boolean',
-							'const',
-							'never',
-							'number',
-							'object',
-							'string',
-							'symbol',
-							'this',
-							'unique symbol',
-							'unknown',
-							'void'
-						].includes(item) ||
-						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-							item
-						)
-				)
-			)
-				return type_union$450(value);
-			return type_union$451(value);
 		default:
 			return unbuilt('expression.call.typeArguments', value);
 	}
@@ -80276,6 +79125,12 @@ type expression_call_construct$255_typeArguments$item$Item =
 	| BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>
 	| TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
+	| BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>
+	| TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>
+	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
+	| BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>
+	| TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>
+	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
 	| BuildInput<TypeScriptMap, 'type.expression.call.import'>
 	| TailInput<TypeScriptMap, 'type.expression.call.import', 'import'>
 	| TypeScriptMap['nodes']['type.expression.call.import']
@@ -80315,9 +79170,6 @@ type expression_call_construct$255_typeArguments$item$Item =
 	| BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>
 	| TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>
 	| TypeScriptMap['nodes']['type.expression.unary.typeof']
-	| BuildInput<TypeScriptMap, 'type.intersection'>
-	| TailInput<TypeScriptMap, 'type.intersection', 'intersection'>
-	| TypeScriptMap['nodes']['type.intersection']
 	| BuildInput<TypeScriptMap, 'type.literal'>
 	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
 	| TypeScriptMap['nodes']['type.literal']
@@ -80350,10 +79202,7 @@ type expression_call_construct$255_typeArguments$item$Item =
 	| TypeScriptMap['nodes']['type.mapped.required']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
-	| TypeScriptMap['nodes']['type.template']
-	| BuildInput<TypeScriptMap, 'type.union'>
-	| TailInput<TypeScriptMap, 'type.union', 'union'>
-	| TypeScriptMap['nodes']['type.union'];
+	| TypeScriptMap['nodes']['type.template'];
 const expression_call_construct$255_typeArguments$item = (
 	value: expression_call_construct$255_typeArguments$item$Item
 ) => {
@@ -80402,7 +79251,7 @@ const expression_call_construct$255_typeArguments$item = (
 				value,
 				[
 					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 352,
-					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 451, 452, 453, 524
+					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
 				]
 			)
 		)
@@ -80418,6 +79267,12 @@ const expression_call_construct$255_typeArguments$item = (
 		case 'type_parameter':
 		case 'type.declaration.type_parameter':
 			return type_declaration_type_parameter$341(value);
+		case 'and':
+		case 'type.expression.binary.logical.and':
+			return type_expression_binary_logical_and$452(value);
+		case 'or':
+		case 'type.expression.binary.logical.or':
+			return type_expression_binary_logical_or$450(value);
 		case 'import':
 		case 'type.expression.call.import':
 			return type_expression_call_import$392(value);
@@ -80457,33 +79312,6 @@ const expression_call_construct$255_typeArguments$item = (
 		case 'typeof':
 		case 'type.expression.unary.typeof':
 			return type_expression_unary_typeof$349(value);
-		case 'intersection':
-		case 'type.intersection':
-			if (
-				(value.types ?? []).every(
-					(item) =>
-						typeof item !== 'string' ||
-						[
-							'any',
-							'boolean',
-							'const',
-							'never',
-							'number',
-							'object',
-							'string',
-							'symbol',
-							'this',
-							'unique symbol',
-							'unknown',
-							'void'
-						].includes(item) ||
-						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-							item
-						)
-				)
-			)
-				return type_intersection$452(value);
-			return type_intersection$453(value);
 		case 'literal':
 		case 'type.literal':
 			return type_literal$352(value);
@@ -80517,33 +79345,6 @@ const expression_call_construct$255_typeArguments$item = (
 		case 'template':
 		case 'type.template':
 			return type_template$340(value);
-		case 'union':
-		case 'type.union':
-			if (
-				(value.types ?? []).every(
-					(item) =>
-						typeof item !== 'string' ||
-						[
-							'any',
-							'boolean',
-							'const',
-							'never',
-							'number',
-							'object',
-							'string',
-							'symbol',
-							'this',
-							'unique symbol',
-							'unknown',
-							'void'
-						].includes(item) ||
-						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-							item
-						)
-				)
-			)
-				return type_union$450(value);
-			return type_union$451(value);
 		default:
 			return unbuilt('expression.call.construct.typeArguments', value);
 	}
@@ -80860,6 +79661,12 @@ type expression_call_construct_bare$255_typeArguments$item$Item =
 	| BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>
 	| TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
+	| BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>
+	| TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>
+	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
+	| BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>
+	| TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>
+	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
 	| BuildInput<TypeScriptMap, 'type.expression.call.import'>
 	| TailInput<TypeScriptMap, 'type.expression.call.import', 'import'>
 	| TypeScriptMap['nodes']['type.expression.call.import']
@@ -80899,9 +79706,6 @@ type expression_call_construct_bare$255_typeArguments$item$Item =
 	| BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>
 	| TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>
 	| TypeScriptMap['nodes']['type.expression.unary.typeof']
-	| BuildInput<TypeScriptMap, 'type.intersection'>
-	| TailInput<TypeScriptMap, 'type.intersection', 'intersection'>
-	| TypeScriptMap['nodes']['type.intersection']
 	| BuildInput<TypeScriptMap, 'type.literal'>
 	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
 	| TypeScriptMap['nodes']['type.literal']
@@ -80934,10 +79738,7 @@ type expression_call_construct_bare$255_typeArguments$item$Item =
 	| TypeScriptMap['nodes']['type.mapped.required']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
-	| TypeScriptMap['nodes']['type.template']
-	| BuildInput<TypeScriptMap, 'type.union'>
-	| TailInput<TypeScriptMap, 'type.union', 'union'>
-	| TypeScriptMap['nodes']['type.union'];
+	| TypeScriptMap['nodes']['type.template'];
 const expression_call_construct_bare$255_typeArguments$item = (
 	value: expression_call_construct_bare$255_typeArguments$item$Item
 ) => {
@@ -80989,7 +79790,7 @@ const expression_call_construct_bare$255_typeArguments$item = (
 				value,
 				[
 					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 352,
-					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 451, 452, 453, 524
+					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
 				]
 			)
 		)
@@ -81005,6 +79806,12 @@ const expression_call_construct_bare$255_typeArguments$item = (
 		case 'type_parameter':
 		case 'type.declaration.type_parameter':
 			return type_declaration_type_parameter$341(value);
+		case 'and':
+		case 'type.expression.binary.logical.and':
+			return type_expression_binary_logical_and$452(value);
+		case 'or':
+		case 'type.expression.binary.logical.or':
+			return type_expression_binary_logical_or$450(value);
 		case 'import':
 		case 'type.expression.call.import':
 			return type_expression_call_import$392(value);
@@ -81044,33 +79851,6 @@ const expression_call_construct_bare$255_typeArguments$item = (
 		case 'typeof':
 		case 'type.expression.unary.typeof':
 			return type_expression_unary_typeof$349(value);
-		case 'intersection':
-		case 'type.intersection':
-			if (
-				(value.types ?? []).every(
-					(item) =>
-						typeof item !== 'string' ||
-						[
-							'any',
-							'boolean',
-							'const',
-							'never',
-							'number',
-							'object',
-							'string',
-							'symbol',
-							'this',
-							'unique symbol',
-							'unknown',
-							'void'
-						].includes(item) ||
-						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-							item
-						)
-				)
-			)
-				return type_intersection$452(value);
-			return type_intersection$453(value);
 		case 'literal':
 		case 'type.literal':
 			return type_literal$352(value);
@@ -81104,33 +79884,6 @@ const expression_call_construct_bare$255_typeArguments$item = (
 		case 'template':
 		case 'type.template':
 			return type_template$340(value);
-		case 'union':
-		case 'type.union':
-			if (
-				(value.types ?? []).every(
-					(item) =>
-						typeof item !== 'string' ||
-						[
-							'any',
-							'boolean',
-							'const',
-							'never',
-							'number',
-							'object',
-							'string',
-							'symbol',
-							'this',
-							'unique symbol',
-							'unknown',
-							'void'
-						].includes(item) ||
-						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-							item
-						)
-				)
-			)
-				return type_union$450(value);
-			return type_union$451(value);
 		default:
 			return unbuilt('expression.call.construct.bare.typeArguments', value);
 	}
@@ -82118,6 +80871,12 @@ type expression_cast_assertion$303_type$Item =
 	| BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>
 	| TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
+	| BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>
+	| TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>
+	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
+	| BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>
+	| TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>
+	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
 	| BuildInput<TypeScriptMap, 'type.expression.call.import'>
 	| TailInput<TypeScriptMap, 'type.expression.call.import', 'import'>
 	| TypeScriptMap['nodes']['type.expression.call.import']
@@ -82157,9 +80916,6 @@ type expression_cast_assertion$303_type$Item =
 	| BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>
 	| TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>
 	| TypeScriptMap['nodes']['type.expression.unary.typeof']
-	| BuildInput<TypeScriptMap, 'type.intersection'>
-	| TailInput<TypeScriptMap, 'type.intersection', 'intersection'>
-	| TypeScriptMap['nodes']['type.intersection']
 	| BuildInput<TypeScriptMap, 'type.literal'>
 	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
 	| TypeScriptMap['nodes']['type.literal']
@@ -82192,10 +80948,7 @@ type expression_cast_assertion$303_type$Item =
 	| TypeScriptMap['nodes']['type.mapped.required']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
-	| TypeScriptMap['nodes']['type.template']
-	| BuildInput<TypeScriptMap, 'type.union'>
-	| TailInput<TypeScriptMap, 'type.union', 'union'>
-	| TypeScriptMap['nodes']['type.union'];
+	| TypeScriptMap['nodes']['type.template'];
 const expression_cast_assertion$303_type = (value: expression_cast_assertion$303_type$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -82242,7 +80995,7 @@ const expression_cast_assertion$303_type = (value: expression_cast_assertion$303
 				value,
 				[
 					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 352,
-					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 451, 452, 453, 524
+					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
 				]
 			)
 		)
@@ -82258,6 +81011,12 @@ const expression_cast_assertion$303_type = (value: expression_cast_assertion$303
 		case 'type_parameter':
 		case 'type.declaration.type_parameter':
 			return type_declaration_type_parameter$341(value);
+		case 'and':
+		case 'type.expression.binary.logical.and':
+			return type_expression_binary_logical_and$452(value);
+		case 'or':
+		case 'type.expression.binary.logical.or':
+			return type_expression_binary_logical_or$450(value);
 		case 'import':
 		case 'type.expression.call.import':
 			return type_expression_call_import$392(value);
@@ -82297,33 +81056,6 @@ const expression_cast_assertion$303_type = (value: expression_cast_assertion$303
 		case 'typeof':
 		case 'type.expression.unary.typeof':
 			return type_expression_unary_typeof$349(value);
-		case 'intersection':
-		case 'type.intersection':
-			if (
-				(value.types ?? []).every(
-					(item) =>
-						typeof item !== 'string' ||
-						[
-							'any',
-							'boolean',
-							'const',
-							'never',
-							'number',
-							'object',
-							'string',
-							'symbol',
-							'this',
-							'unique symbol',
-							'unknown',
-							'void'
-						].includes(item) ||
-						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-							item
-						)
-				)
-			)
-				return type_intersection$452(value);
-			return type_intersection$453(value);
 		case 'literal':
 		case 'type.literal':
 			return type_literal$352(value);
@@ -82357,33 +81089,6 @@ const expression_cast_assertion$303_type = (value: expression_cast_assertion$303
 		case 'template':
 		case 'type.template':
 			return type_template$340(value);
-		case 'union':
-		case 'type.union':
-			if (
-				(value.types ?? []).every(
-					(item) =>
-						typeof item !== 'string' ||
-						[
-							'any',
-							'boolean',
-							'const',
-							'never',
-							'number',
-							'object',
-							'string',
-							'symbol',
-							'this',
-							'unique symbol',
-							'unknown',
-							'void'
-						].includes(item) ||
-						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-							item
-						)
-				)
-			)
-				return type_union$450(value);
-			return type_union$451(value);
 		default:
 			return unbuilt('expression.cast.assertion.type', value);
 	}
@@ -83066,6 +81771,12 @@ type expression_cast_assertion_angle_bracket$302_type$Item =
 	| BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>
 	| TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
+	| BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>
+	| TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>
+	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
+	| BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>
+	| TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>
+	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
 	| BuildInput<TypeScriptMap, 'type.expression.call.import'>
 	| TailInput<TypeScriptMap, 'type.expression.call.import', 'import'>
 	| TypeScriptMap['nodes']['type.expression.call.import']
@@ -83105,9 +81816,6 @@ type expression_cast_assertion_angle_bracket$302_type$Item =
 	| BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>
 	| TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>
 	| TypeScriptMap['nodes']['type.expression.unary.typeof']
-	| BuildInput<TypeScriptMap, 'type.intersection'>
-	| TailInput<TypeScriptMap, 'type.intersection', 'intersection'>
-	| TypeScriptMap['nodes']['type.intersection']
 	| BuildInput<TypeScriptMap, 'type.literal'>
 	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
 	| TypeScriptMap['nodes']['type.literal']
@@ -83140,10 +81848,7 @@ type expression_cast_assertion_angle_bracket$302_type$Item =
 	| TypeScriptMap['nodes']['type.mapped.required']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
-	| TypeScriptMap['nodes']['type.template']
-	| BuildInput<TypeScriptMap, 'type.union'>
-	| TailInput<TypeScriptMap, 'type.union', 'union'>
-	| TypeScriptMap['nodes']['type.union'];
+	| TypeScriptMap['nodes']['type.template'];
 const expression_cast_assertion_angle_bracket$302_type = (
 	value: expression_cast_assertion_angle_bracket$302_type$Item
 ) => {
@@ -83195,7 +81900,7 @@ const expression_cast_assertion_angle_bracket$302_type = (
 				value,
 				[
 					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 352,
-					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 451, 452, 453, 524
+					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
 				]
 			)
 		)
@@ -83211,6 +81916,12 @@ const expression_cast_assertion_angle_bracket$302_type = (
 		case 'type_parameter':
 		case 'type.declaration.type_parameter':
 			return type_declaration_type_parameter$341(value);
+		case 'and':
+		case 'type.expression.binary.logical.and':
+			return type_expression_binary_logical_and$452(value);
+		case 'or':
+		case 'type.expression.binary.logical.or':
+			return type_expression_binary_logical_or$450(value);
 		case 'import':
 		case 'type.expression.call.import':
 			return type_expression_call_import$392(value);
@@ -83250,33 +81961,6 @@ const expression_cast_assertion_angle_bracket$302_type = (
 		case 'typeof':
 		case 'type.expression.unary.typeof':
 			return type_expression_unary_typeof$349(value);
-		case 'intersection':
-		case 'type.intersection':
-			if (
-				(value.types ?? []).every(
-					(item) =>
-						typeof item !== 'string' ||
-						[
-							'any',
-							'boolean',
-							'const',
-							'never',
-							'number',
-							'object',
-							'string',
-							'symbol',
-							'this',
-							'unique symbol',
-							'unknown',
-							'void'
-						].includes(item) ||
-						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-							item
-						)
-				)
-			)
-				return type_intersection$452(value);
-			return type_intersection$453(value);
 		case 'literal':
 		case 'type.literal':
 			return type_literal$352(value);
@@ -83310,33 +81994,6 @@ const expression_cast_assertion_angle_bracket$302_type = (
 		case 'template':
 		case 'type.template':
 			return type_template$340(value);
-		case 'union':
-		case 'type.union':
-			if (
-				(value.types ?? []).every(
-					(item) =>
-						typeof item !== 'string' ||
-						[
-							'any',
-							'boolean',
-							'const',
-							'never',
-							'number',
-							'object',
-							'string',
-							'symbol',
-							'this',
-							'unique symbol',
-							'unknown',
-							'void'
-						].includes(item) ||
-						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-							item
-						)
-				)
-			)
-				return type_union$450(value);
-			return type_union$451(value);
 		default:
 			return unbuilt('expression.cast.assertion.angle_bracket.type', value);
 	}
@@ -84660,6 +83317,12 @@ type expression_cast_satisfies$304_type$Item =
 	| BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>
 	| TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
+	| BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>
+	| TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>
+	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
+	| BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>
+	| TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>
+	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
 	| BuildInput<TypeScriptMap, 'type.expression.call.import'>
 	| TailInput<TypeScriptMap, 'type.expression.call.import', 'import'>
 	| TypeScriptMap['nodes']['type.expression.call.import']
@@ -84699,9 +83362,6 @@ type expression_cast_satisfies$304_type$Item =
 	| BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>
 	| TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>
 	| TypeScriptMap['nodes']['type.expression.unary.typeof']
-	| BuildInput<TypeScriptMap, 'type.intersection'>
-	| TailInput<TypeScriptMap, 'type.intersection', 'intersection'>
-	| TypeScriptMap['nodes']['type.intersection']
 	| BuildInput<TypeScriptMap, 'type.literal'>
 	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
 	| TypeScriptMap['nodes']['type.literal']
@@ -84734,10 +83394,7 @@ type expression_cast_satisfies$304_type$Item =
 	| TypeScriptMap['nodes']['type.mapped.required']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
-	| TypeScriptMap['nodes']['type.template']
-	| BuildInput<TypeScriptMap, 'type.union'>
-	| TailInput<TypeScriptMap, 'type.union', 'union'>
-	| TypeScriptMap['nodes']['type.union'];
+	| TypeScriptMap['nodes']['type.template'];
 const expression_cast_satisfies$304_type = (value: expression_cast_satisfies$304_type$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -84784,7 +83441,7 @@ const expression_cast_satisfies$304_type = (value: expression_cast_satisfies$304
 				value,
 				[
 					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 352,
-					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 451, 452, 453, 524
+					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
 				]
 			)
 		)
@@ -84800,6 +83457,12 @@ const expression_cast_satisfies$304_type = (value: expression_cast_satisfies$304
 		case 'type_parameter':
 		case 'type.declaration.type_parameter':
 			return type_declaration_type_parameter$341(value);
+		case 'and':
+		case 'type.expression.binary.logical.and':
+			return type_expression_binary_logical_and$452(value);
+		case 'or':
+		case 'type.expression.binary.logical.or':
+			return type_expression_binary_logical_or$450(value);
 		case 'import':
 		case 'type.expression.call.import':
 			return type_expression_call_import$392(value);
@@ -84839,33 +83502,6 @@ const expression_cast_satisfies$304_type = (value: expression_cast_satisfies$304
 		case 'typeof':
 		case 'type.expression.unary.typeof':
 			return type_expression_unary_typeof$349(value);
-		case 'intersection':
-		case 'type.intersection':
-			if (
-				(value.types ?? []).every(
-					(item) =>
-						typeof item !== 'string' ||
-						[
-							'any',
-							'boolean',
-							'const',
-							'never',
-							'number',
-							'object',
-							'string',
-							'symbol',
-							'this',
-							'unique symbol',
-							'unknown',
-							'void'
-						].includes(item) ||
-						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-							item
-						)
-				)
-			)
-				return type_intersection$452(value);
-			return type_intersection$453(value);
 		case 'literal':
 		case 'type.literal':
 			return type_literal$352(value);
@@ -84899,33 +83535,6 @@ const expression_cast_satisfies$304_type = (value: expression_cast_satisfies$304
 		case 'template':
 		case 'type.template':
 			return type_template$340(value);
-		case 'union':
-		case 'type.union':
-			if (
-				(value.types ?? []).every(
-					(item) =>
-						typeof item !== 'string' ||
-						[
-							'any',
-							'boolean',
-							'const',
-							'never',
-							'number',
-							'object',
-							'string',
-							'symbol',
-							'this',
-							'unique symbol',
-							'unknown',
-							'void'
-						].includes(item) ||
-						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-							item
-						)
-				)
-			)
-				return type_union$450(value);
-			return type_union$451(value);
 		default:
 			return unbuilt('expression.cast.satisfies.type', value);
 	}
@@ -88329,6 +86938,12 @@ type expression_instantiation$305_typeArguments$item$Item =
 	| BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>
 	| TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
+	| BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>
+	| TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>
+	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
+	| BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>
+	| TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>
+	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
 	| BuildInput<TypeScriptMap, 'type.expression.call.import'>
 	| TailInput<TypeScriptMap, 'type.expression.call.import', 'import'>
 	| TypeScriptMap['nodes']['type.expression.call.import']
@@ -88368,9 +86983,6 @@ type expression_instantiation$305_typeArguments$item$Item =
 	| BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>
 	| TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>
 	| TypeScriptMap['nodes']['type.expression.unary.typeof']
-	| BuildInput<TypeScriptMap, 'type.intersection'>
-	| TailInput<TypeScriptMap, 'type.intersection', 'intersection'>
-	| TypeScriptMap['nodes']['type.intersection']
 	| BuildInput<TypeScriptMap, 'type.literal'>
 	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
 	| TypeScriptMap['nodes']['type.literal']
@@ -88403,10 +87015,7 @@ type expression_instantiation$305_typeArguments$item$Item =
 	| TypeScriptMap['nodes']['type.mapped.required']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
-	| TypeScriptMap['nodes']['type.template']
-	| BuildInput<TypeScriptMap, 'type.union'>
-	| TailInput<TypeScriptMap, 'type.union', 'union'>
-	| TypeScriptMap['nodes']['type.union'];
+	| TypeScriptMap['nodes']['type.template'];
 const expression_instantiation$305_typeArguments$item = (
 	value: expression_instantiation$305_typeArguments$item$Item
 ) => {
@@ -88455,7 +87064,7 @@ const expression_instantiation$305_typeArguments$item = (
 				value,
 				[
 					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 352,
-					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 451, 452, 453, 524
+					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
 				]
 			)
 		)
@@ -88471,6 +87080,12 @@ const expression_instantiation$305_typeArguments$item = (
 		case 'type_parameter':
 		case 'type.declaration.type_parameter':
 			return type_declaration_type_parameter$341(value);
+		case 'and':
+		case 'type.expression.binary.logical.and':
+			return type_expression_binary_logical_and$452(value);
+		case 'or':
+		case 'type.expression.binary.logical.or':
+			return type_expression_binary_logical_or$450(value);
 		case 'import':
 		case 'type.expression.call.import':
 			return type_expression_call_import$392(value);
@@ -88510,33 +87125,6 @@ const expression_instantiation$305_typeArguments$item = (
 		case 'typeof':
 		case 'type.expression.unary.typeof':
 			return type_expression_unary_typeof$349(value);
-		case 'intersection':
-		case 'type.intersection':
-			if (
-				(value.types ?? []).every(
-					(item) =>
-						typeof item !== 'string' ||
-						[
-							'any',
-							'boolean',
-							'const',
-							'never',
-							'number',
-							'object',
-							'string',
-							'symbol',
-							'this',
-							'unique symbol',
-							'unknown',
-							'void'
-						].includes(item) ||
-						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-							item
-						)
-				)
-			)
-				return type_intersection$452(value);
-			return type_intersection$453(value);
 		case 'literal':
 		case 'type.literal':
 			return type_literal$352(value);
@@ -88570,33 +87158,6 @@ const expression_instantiation$305_typeArguments$item = (
 		case 'template':
 		case 'type.template':
 			return type_template$340(value);
-		case 'union':
-		case 'type.union':
-			if (
-				(value.types ?? []).every(
-					(item) =>
-						typeof item !== 'string' ||
-						[
-							'any',
-							'boolean',
-							'const',
-							'never',
-							'number',
-							'object',
-							'string',
-							'symbol',
-							'this',
-							'unique symbol',
-							'unknown',
-							'void'
-						].includes(item) ||
-						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-							item
-						)
-				)
-			)
-				return type_union$450(value);
-			return type_union$451(value);
 		default:
 			return unbuilt('expression.instantiation.typeArguments', value);
 	}
@@ -89229,6 +87790,12 @@ type expression_instantiation$348_typeArguments$item$Item =
 	| BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>
 	| TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
+	| BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>
+	| TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>
+	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
+	| BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>
+	| TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>
+	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
 	| BuildInput<TypeScriptMap, 'type.expression.call.import'>
 	| TailInput<TypeScriptMap, 'type.expression.call.import', 'import'>
 	| TypeScriptMap['nodes']['type.expression.call.import']
@@ -89268,9 +87835,6 @@ type expression_instantiation$348_typeArguments$item$Item =
 	| BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>
 	| TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>
 	| TypeScriptMap['nodes']['type.expression.unary.typeof']
-	| BuildInput<TypeScriptMap, 'type.intersection'>
-	| TailInput<TypeScriptMap, 'type.intersection', 'intersection'>
-	| TypeScriptMap['nodes']['type.intersection']
 	| BuildInput<TypeScriptMap, 'type.literal'>
 	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
 	| TypeScriptMap['nodes']['type.literal']
@@ -89303,10 +87867,7 @@ type expression_instantiation$348_typeArguments$item$Item =
 	| TypeScriptMap['nodes']['type.mapped.required']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
-	| TypeScriptMap['nodes']['type.template']
-	| BuildInput<TypeScriptMap, 'type.union'>
-	| TailInput<TypeScriptMap, 'type.union', 'union'>
-	| TypeScriptMap['nodes']['type.union'];
+	| TypeScriptMap['nodes']['type.template'];
 const expression_instantiation$348_typeArguments$item = (
 	value: expression_instantiation$348_typeArguments$item$Item
 ) => {
@@ -89355,7 +87916,7 @@ const expression_instantiation$348_typeArguments$item = (
 				value,
 				[
 					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 352,
-					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 451, 452, 453, 524
+					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
 				]
 			)
 		)
@@ -89371,6 +87932,12 @@ const expression_instantiation$348_typeArguments$item = (
 		case 'type_parameter':
 		case 'type.declaration.type_parameter':
 			return type_declaration_type_parameter$341(value);
+		case 'and':
+		case 'type.expression.binary.logical.and':
+			return type_expression_binary_logical_and$452(value);
+		case 'or':
+		case 'type.expression.binary.logical.or':
+			return type_expression_binary_logical_or$450(value);
 		case 'import':
 		case 'type.expression.call.import':
 			return type_expression_call_import$392(value);
@@ -89410,33 +87977,6 @@ const expression_instantiation$348_typeArguments$item = (
 		case 'typeof':
 		case 'type.expression.unary.typeof':
 			return type_expression_unary_typeof$349(value);
-		case 'intersection':
-		case 'type.intersection':
-			if (
-				(value.types ?? []).every(
-					(item) =>
-						typeof item !== 'string' ||
-						[
-							'any',
-							'boolean',
-							'const',
-							'never',
-							'number',
-							'object',
-							'string',
-							'symbol',
-							'this',
-							'unique symbol',
-							'unknown',
-							'void'
-						].includes(item) ||
-						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-							item
-						)
-				)
-			)
-				return type_intersection$452(value);
-			return type_intersection$453(value);
 		case 'literal':
 		case 'type.literal':
 			return type_literal$352(value);
@@ -89470,33 +88010,6 @@ const expression_instantiation$348_typeArguments$item = (
 		case 'template':
 		case 'type.template':
 			return type_template$340(value);
-		case 'union':
-		case 'type.union':
-			if (
-				(value.types ?? []).every(
-					(item) =>
-						typeof item !== 'string' ||
-						[
-							'any',
-							'boolean',
-							'const',
-							'never',
-							'number',
-							'object',
-							'string',
-							'symbol',
-							'this',
-							'unique symbol',
-							'unknown',
-							'void'
-						].includes(item) ||
-						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-							item
-						)
-				)
-			)
-				return type_union$450(value);
-			return type_union$451(value);
 		default:
 			return unbuilt('expression.instantiation.typeArguments', value);
 	}
@@ -90832,6 +89345,12 @@ type expression_parenthesized$418_type$Item =
 	| BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>
 	| TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
+	| BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>
+	| TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>
+	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
+	| BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>
+	| TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>
+	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
 	| BuildInput<TypeScriptMap, 'type.expression.call.import'>
 	| TailInput<TypeScriptMap, 'type.expression.call.import', 'import'>
 	| TypeScriptMap['nodes']['type.expression.call.import']
@@ -90871,9 +89390,6 @@ type expression_parenthesized$418_type$Item =
 	| BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>
 	| TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>
 	| TypeScriptMap['nodes']['type.expression.unary.typeof']
-	| BuildInput<TypeScriptMap, 'type.intersection'>
-	| TailInput<TypeScriptMap, 'type.intersection', 'intersection'>
-	| TypeScriptMap['nodes']['type.intersection']
 	| BuildInput<TypeScriptMap, 'type.literal'>
 	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
 	| TypeScriptMap['nodes']['type.literal']
@@ -90906,10 +89422,7 @@ type expression_parenthesized$418_type$Item =
 	| TypeScriptMap['nodes']['type.mapped.required']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
-	| TypeScriptMap['nodes']['type.template']
-	| BuildInput<TypeScriptMap, 'type.union'>
-	| TailInput<TypeScriptMap, 'type.union', 'union'>
-	| TypeScriptMap['nodes']['type.union'];
+	| TypeScriptMap['nodes']['type.template'];
 const expression_parenthesized$418_type = (value: expression_parenthesized$418_type$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -90956,7 +89469,7 @@ const expression_parenthesized$418_type = (value: expression_parenthesized$418_t
 				value,
 				[
 					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 352,
-					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 451, 452, 453, 524
+					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
 				]
 			)
 		)
@@ -90972,6 +89485,12 @@ const expression_parenthesized$418_type = (value: expression_parenthesized$418_t
 		case 'type_parameter':
 		case 'type.declaration.type_parameter':
 			return b.typeAnnotation(type_declaration_type_parameter$341(value));
+		case 'and':
+		case 'type.expression.binary.logical.and':
+			return b.typeAnnotation(type_expression_binary_logical_and$452(value));
+		case 'or':
+		case 'type.expression.binary.logical.or':
+			return b.typeAnnotation(type_expression_binary_logical_or$450(value));
 		case 'import':
 		case 'type.expression.call.import':
 			return b.typeAnnotation(type_expression_call_import$392(value));
@@ -91011,33 +89530,6 @@ const expression_parenthesized$418_type = (value: expression_parenthesized$418_t
 		case 'typeof':
 		case 'type.expression.unary.typeof':
 			return b.typeAnnotation(type_expression_unary_typeof$349(value));
-		case 'intersection':
-		case 'type.intersection':
-			if (
-				(value.types ?? []).every(
-					(item) =>
-						typeof item !== 'string' ||
-						[
-							'any',
-							'boolean',
-							'const',
-							'never',
-							'number',
-							'object',
-							'string',
-							'symbol',
-							'this',
-							'unique symbol',
-							'unknown',
-							'void'
-						].includes(item) ||
-						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-							item
-						)
-				)
-			)
-				return b.typeAnnotation(type_intersection$452(value));
-			return b.typeAnnotation(type_intersection$453(value));
 		case 'literal':
 		case 'type.literal':
 			return b.typeAnnotation(type_literal$352(value));
@@ -91071,33 +89563,6 @@ const expression_parenthesized$418_type = (value: expression_parenthesized$418_t
 		case 'template':
 		case 'type.template':
 			return b.typeAnnotation(type_template$340(value));
-		case 'union':
-		case 'type.union':
-			if (
-				(value.types ?? []).every(
-					(item) =>
-						typeof item !== 'string' ||
-						[
-							'any',
-							'boolean',
-							'const',
-							'never',
-							'number',
-							'object',
-							'string',
-							'symbol',
-							'this',
-							'unique symbol',
-							'unknown',
-							'void'
-						].includes(item) ||
-						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-							item
-						)
-				)
-			)
-				return b.typeAnnotation(type_union$450(value));
-			return b.typeAnnotation(type_union$451(value));
 		default:
 			return unbuilt('expression.parenthesized.type', value);
 	}
@@ -121291,6 +119756,12 @@ type type_declaration_type_parameter$341_bounds$Item =
 	| BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>
 	| TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
+	| BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>
+	| TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>
+	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
+	| BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>
+	| TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>
+	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
 	| BuildInput<TypeScriptMap, 'type.expression.call.import'>
 	| TailInput<TypeScriptMap, 'type.expression.call.import', 'import'>
 	| TypeScriptMap['nodes']['type.expression.call.import']
@@ -121330,9 +119801,6 @@ type type_declaration_type_parameter$341_bounds$Item =
 	| BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>
 	| TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>
 	| TypeScriptMap['nodes']['type.expression.unary.typeof']
-	| BuildInput<TypeScriptMap, 'type.intersection'>
-	| TailInput<TypeScriptMap, 'type.intersection', 'intersection'>
-	| TypeScriptMap['nodes']['type.intersection']
 	| BuildInput<TypeScriptMap, 'type.literal'>
 	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
 	| TypeScriptMap['nodes']['type.literal']
@@ -121365,10 +119833,7 @@ type type_declaration_type_parameter$341_bounds$Item =
 	| TypeScriptMap['nodes']['type.mapped.required']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
-	| TypeScriptMap['nodes']['type.template']
-	| BuildInput<TypeScriptMap, 'type.union'>
-	| TailInput<TypeScriptMap, 'type.union', 'union'>
-	| TypeScriptMap['nodes']['type.union'];
+	| TypeScriptMap['nodes']['type.template'];
 const type_declaration_type_parameter$341_bounds = (value: type_declaration_type_parameter$341_bounds$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -121415,7 +119880,7 @@ const type_declaration_type_parameter$341_bounds = (value: type_declaration_type
 				value,
 				[
 					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 352,
-					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 451, 452, 453, 524
+					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
 				]
 			)
 		)
@@ -121431,6 +119896,12 @@ const type_declaration_type_parameter$341_bounds = (value: type_declaration_type
 		case 'type_parameter':
 		case 'type.declaration.type_parameter':
 			return type_declaration_type_parameter$341(value);
+		case 'and':
+		case 'type.expression.binary.logical.and':
+			return type_expression_binary_logical_and$452(value);
+		case 'or':
+		case 'type.expression.binary.logical.or':
+			return type_expression_binary_logical_or$450(value);
 		case 'import':
 		case 'type.expression.call.import':
 			return type_expression_call_import$392(value);
@@ -121470,33 +119941,6 @@ const type_declaration_type_parameter$341_bounds = (value: type_declaration_type
 		case 'typeof':
 		case 'type.expression.unary.typeof':
 			return type_expression_unary_typeof$349(value);
-		case 'intersection':
-		case 'type.intersection':
-			if (
-				(value.types ?? []).every(
-					(item) =>
-						typeof item !== 'string' ||
-						[
-							'any',
-							'boolean',
-							'const',
-							'never',
-							'number',
-							'object',
-							'string',
-							'symbol',
-							'this',
-							'unique symbol',
-							'unknown',
-							'void'
-						].includes(item) ||
-						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-							item
-						)
-				)
-			)
-				return type_intersection$452(value);
-			return type_intersection$453(value);
 		case 'literal':
 		case 'type.literal':
 			return type_literal$352(value);
@@ -121530,33 +119974,6 @@ const type_declaration_type_parameter$341_bounds = (value: type_declaration_type
 		case 'template':
 		case 'type.template':
 			return type_template$340(value);
-		case 'union':
-		case 'type.union':
-			if (
-				(value.types ?? []).every(
-					(item) =>
-						typeof item !== 'string' ||
-						[
-							'any',
-							'boolean',
-							'const',
-							'never',
-							'number',
-							'object',
-							'string',
-							'symbol',
-							'this',
-							'unique symbol',
-							'unknown',
-							'void'
-						].includes(item) ||
-						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-							item
-						)
-				)
-			)
-				return type_union$450(value);
-			return type_union$451(value);
 		default:
 			return unbuilt('type.declaration.type_parameter.bounds', value);
 	}
@@ -121622,6 +120039,12 @@ type type_declaration_type_parameter$393_bounds$Item =
 	| BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>
 	| TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
+	| BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>
+	| TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>
+	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
+	| BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>
+	| TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>
+	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
 	| BuildInput<TypeScriptMap, 'type.expression.call.import'>
 	| TailInput<TypeScriptMap, 'type.expression.call.import', 'import'>
 	| TypeScriptMap['nodes']['type.expression.call.import']
@@ -121661,9 +120084,6 @@ type type_declaration_type_parameter$393_bounds$Item =
 	| BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>
 	| TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>
 	| TypeScriptMap['nodes']['type.expression.unary.typeof']
-	| BuildInput<TypeScriptMap, 'type.intersection'>
-	| TailInput<TypeScriptMap, 'type.intersection', 'intersection'>
-	| TypeScriptMap['nodes']['type.intersection']
 	| BuildInput<TypeScriptMap, 'type.literal'>
 	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
 	| TypeScriptMap['nodes']['type.literal']
@@ -121696,10 +120116,7 @@ type type_declaration_type_parameter$393_bounds$Item =
 	| TypeScriptMap['nodes']['type.mapped.required']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
-	| TypeScriptMap['nodes']['type.template']
-	| BuildInput<TypeScriptMap, 'type.union'>
-	| TailInput<TypeScriptMap, 'type.union', 'union'>
-	| TypeScriptMap['nodes']['type.union'];
+	| TypeScriptMap['nodes']['type.template'];
 const type_declaration_type_parameter$393_bounds = (value: type_declaration_type_parameter$393_bounds$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -121746,7 +120163,7 @@ const type_declaration_type_parameter$393_bounds = (value: type_declaration_type
 				value,
 				[
 					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 352,
-					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 451, 452, 453, 524
+					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
 				]
 			)
 		)
@@ -121762,6 +120179,12 @@ const type_declaration_type_parameter$393_bounds = (value: type_declaration_type
 		case 'type_parameter':
 		case 'type.declaration.type_parameter':
 			return type_declaration_type_parameter$341(value);
+		case 'and':
+		case 'type.expression.binary.logical.and':
+			return type_expression_binary_logical_and$452(value);
+		case 'or':
+		case 'type.expression.binary.logical.or':
+			return type_expression_binary_logical_or$450(value);
 		case 'import':
 		case 'type.expression.call.import':
 			return type_expression_call_import$392(value);
@@ -121801,33 +120224,6 @@ const type_declaration_type_parameter$393_bounds = (value: type_declaration_type
 		case 'typeof':
 		case 'type.expression.unary.typeof':
 			return type_expression_unary_typeof$349(value);
-		case 'intersection':
-		case 'type.intersection':
-			if (
-				(value.types ?? []).every(
-					(item) =>
-						typeof item !== 'string' ||
-						[
-							'any',
-							'boolean',
-							'const',
-							'never',
-							'number',
-							'object',
-							'string',
-							'symbol',
-							'this',
-							'unique symbol',
-							'unknown',
-							'void'
-						].includes(item) ||
-						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-							item
-						)
-				)
-			)
-				return type_intersection$452(value);
-			return type_intersection$453(value);
 		case 'literal':
 		case 'type.literal':
 			return type_literal$352(value);
@@ -121861,33 +120257,6 @@ const type_declaration_type_parameter$393_bounds = (value: type_declaration_type
 		case 'template':
 		case 'type.template':
 			return type_template$340(value);
-		case 'union':
-		case 'type.union':
-			if (
-				(value.types ?? []).every(
-					(item) =>
-						typeof item !== 'string' ||
-						[
-							'any',
-							'boolean',
-							'const',
-							'never',
-							'number',
-							'object',
-							'string',
-							'symbol',
-							'this',
-							'unique symbol',
-							'unknown',
-							'void'
-						].includes(item) ||
-						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-							item
-						)
-				)
-			)
-				return type_union$450(value);
-			return type_union$451(value);
 		default:
 			return unbuilt('type.declaration.type_parameter.bounds', value);
 	}
@@ -121918,6 +120287,516 @@ const type_declaration_type_parameter$393_name = (value: type_declaration_type_p
 			return identifier$1(value);
 		default:
 			return unbuilt('type.declaration.type_parameter.name', value);
+	}
+};
+type type_expression_binary_logical_and$452_types$Item =
+	| 'any'
+	| 'boolean'
+	| 'const'
+	| 'never'
+	| 'number'
+	| 'object'
+	| 'string'
+	| 'symbol'
+	| 'this'
+	| 'unique symbol'
+	| 'unknown'
+	| 'void'
+	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'type.expression.unary.unique'>
+	| Text<TypeScriptMap, 'type.primitive.boolean'>
+	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
+	| Text<TypeScriptMap, 'type.primitive.never'>
+	| Text<TypeScriptMap, 'type.primitive.object'>
+	| Text<TypeScriptMap, 'type.primitive.string'>
+	| Text<TypeScriptMap, 'type.primitive.symbol'>
+	| Text<TypeScriptMap, 'type.primitive.unchecked'>
+	| Text<TypeScriptMap, 'type.primitive.unknown'>
+	| Text<TypeScriptMap, 'type.primitive.void'>
+	| Text<TypeScriptMap, 'type.receiver'>
+	| BuildInput<TypeScriptMap, 'identifier'>
+	| TypeScriptMap['nodes']['identifier']
+	| BuildInput<TypeScriptMap, 'identifier.qualified'>
+	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
+	| TypeScriptMap['nodes']['identifier.qualified']
+	| BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>
+	| TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>
+	| TypeScriptMap['nodes']['type.declaration.type_parameter']
+	| BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>
+	| TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>
+	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
+	| BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>
+	| TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>
+	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
+	| BuildInput<TypeScriptMap, 'type.expression.call.import'>
+	| TailInput<TypeScriptMap, 'type.expression.call.import', 'import'>
+	| TypeScriptMap['nodes']['type.expression.call.import']
+	| BuildInput<TypeScriptMap, 'type.expression.collection.list'>
+	| TailInput<TypeScriptMap, 'type.expression.collection.list', 'list'>
+	| TypeScriptMap['nodes']['type.expression.collection.list']
+	| BuildInput<TypeScriptMap, 'type.expression.collection.object'>
+	| TailInput<TypeScriptMap, 'type.expression.collection.object', 'collection.object'>
+	| TypeScriptMap['nodes']['type.expression.collection.object']
+	| BuildInput<TypeScriptMap, 'type.expression.collection.tuple'>
+	| TailInput<TypeScriptMap, 'type.expression.collection.tuple', 'tuple'>
+	| TypeScriptMap['nodes']['type.expression.collection.tuple']
+	| BuildInput<TypeScriptMap, 'type.expression.conditional'>
+	| TailInput<TypeScriptMap, 'type.expression.conditional', 'conditional'>
+	| TypeScriptMap['nodes']['type.expression.conditional']
+	| BuildInput<TypeScriptMap, 'type.expression.function'>
+	| TailInput<TypeScriptMap, 'type.expression.function', 'function'>
+	| TypeScriptMap['nodes']['type.expression.function']
+	| BuildInput<TypeScriptMap, 'type.expression.function.constructor'>
+	| TailInput<TypeScriptMap, 'type.expression.function.constructor', 'constructor'>
+	| TypeScriptMap['nodes']['type.expression.function.constructor']
+	| BuildInput<TypeScriptMap, 'type.expression.instantiation'>
+	| TailInput<TypeScriptMap, 'type.expression.instantiation', 'instantiation'>
+	| TypeScriptMap['nodes']['type.expression.instantiation']
+	| BuildInput<TypeScriptMap, 'type.expression.parenthesized'>
+	| TailInput<TypeScriptMap, 'type.expression.parenthesized', 'parenthesized'>
+	| TypeScriptMap['nodes']['type.expression.parenthesized']
+	| BuildInput<TypeScriptMap, 'type.expression.subscript'>
+	| TailInput<TypeScriptMap, 'type.expression.subscript', 'subscript'>
+	| TypeScriptMap['nodes']['type.expression.subscript']
+	| BuildInput<TypeScriptMap, 'type.expression.unary.keyof'>
+	| TailInput<TypeScriptMap, 'type.expression.unary.keyof', 'keyof'>
+	| TypeScriptMap['nodes']['type.expression.unary.keyof']
+	| BuildInput<TypeScriptMap, 'type.expression.unary.readonly'>
+	| TailInput<TypeScriptMap, 'type.expression.unary.readonly', 'unary.readonly'>
+	| TypeScriptMap['nodes']['type.expression.unary.readonly']
+	| BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>
+	| TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>
+	| TypeScriptMap['nodes']['type.expression.unary.typeof']
+	| BuildInput<TypeScriptMap, 'type.literal'>
+	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
+	| TypeScriptMap['nodes']['type.literal']
+	| BuildInput<TypeScriptMap, 'type.mapped'>
+	| TailInput<TypeScriptMap, 'type.mapped', 'mapped'>
+	| TypeScriptMap['nodes']['type.mapped']
+	| BuildInput<TypeScriptMap, 'type.mapped.mutable'>
+	| TailInput<TypeScriptMap, 'type.mapped.mutable', 'mutable'>
+	| TypeScriptMap['nodes']['type.mapped.mutable']
+	| BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>
+	| TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>
+	| TypeScriptMap['nodes']['type.mapped.mutable.optional']
+	| BuildInput<TypeScriptMap, 'type.mapped.mutable.required'>
+	| TailInput<TypeScriptMap, 'type.mapped.mutable.required', 'mutable.required'>
+	| TypeScriptMap['nodes']['type.mapped.mutable.required']
+	| BuildInput<TypeScriptMap, 'type.mapped.optional'>
+	| TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>
+	| TypeScriptMap['nodes']['type.mapped.optional']
+	| BuildInput<TypeScriptMap, 'type.mapped.readonly'>
+	| TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>
+	| TypeScriptMap['nodes']['type.mapped.readonly']
+	| BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>
+	| TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>
+	| TypeScriptMap['nodes']['type.mapped.readonly.optional']
+	| BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>
+	| TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>
+	| TypeScriptMap['nodes']['type.mapped.readonly.required']
+	| BuildInput<TypeScriptMap, 'type.mapped.required'>
+	| TailInput<TypeScriptMap, 'type.mapped.required', 'mapped.required'>
+	| TypeScriptMap['nodes']['type.mapped.required']
+	| BuildInput<TypeScriptMap, 'type.template'>
+	| TailInput<TypeScriptMap, 'type.template', 'template'>
+	| TypeScriptMap['nodes']['type.template'];
+const type_expression_binary_logical_and$452_types = (value: type_expression_binary_logical_and$452_types$Item) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case 'any':
+				return 38;
+			case 'boolean':
+				return 40;
+			case 'const':
+				return 109;
+			case 'never':
+				return 122;
+			case 'number':
+				return 39;
+			case 'object':
+				return 44;
+			case 'string':
+				return 41;
+			case 'symbol':
+				return 42;
+			case 'this':
+				return 524;
+			case 'unique symbol':
+				return 120;
+			case 'unknown':
+				return 121;
+			case 'void':
+				return 88;
+			default:
+				if (
+					/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+						value
+					)
+				)
+					return b.identifier(value);
+				return b.identifier(value);
+		}
+	}
+	if (typeof value === 'number') {
+		return unnumbered('type.expression.binary.logical.and.types', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (
+			seated(
+				value,
+				[
+					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 352,
+					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
+				]
+			)
+		)
+			return value;
+		return unseated('type.expression.binary.logical.and.types', value);
+	}
+	switch (value.$path) {
+		case 'identifier':
+			return identifier$1(value);
+		case 'qualified':
+		case 'identifier.qualified':
+			return identifier_qualified$316(value);
+		case 'type_parameter':
+		case 'type.declaration.type_parameter':
+			return type_declaration_type_parameter$341(value);
+		case 'and':
+		case 'type.expression.binary.logical.and':
+			return type_expression_binary_logical_and$452(value);
+		case 'or':
+		case 'type.expression.binary.logical.or':
+			return type_expression_binary_logical_or$450(value);
+		case 'import':
+		case 'type.expression.call.import':
+			return type_expression_call_import$392(value);
+		case 'list':
+		case 'type.expression.collection.list':
+			return type_expression_collection_list$366(value);
+		case 'collection.object':
+		case 'type.expression.collection.object':
+			return type_expression_collection_object$357(value);
+		case 'tuple':
+		case 'type.expression.collection.tuple':
+			return type_expression_collection_tuple$367(value);
+		case 'conditional':
+		case 'type.expression.conditional':
+			return type_expression_conditional$342(value);
+		case 'function':
+		case 'type.expression.function':
+			return unbuilt('type.expression.binary.logical.and.types', value);
+		case 'constructor':
+		case 'type.expression.function.constructor':
+			return unbuilt('type.expression.binary.logical.and.types', value);
+		case 'instantiation':
+		case 'type.expression.instantiation':
+			return type_expression_instantiation$343(value);
+		case 'parenthesized':
+		case 'type.expression.parenthesized':
+			return type_expression_parenthesized$354(value);
+		case 'subscript':
+		case 'type.expression.subscript':
+			return type_expression_subscript$351(value);
+		case 'keyof':
+		case 'type.expression.unary.keyof':
+			return type_expression_unary_keyof$350(value);
+		case 'unary.readonly':
+		case 'type.expression.unary.readonly':
+			return type_expression_unary_readonly$368(value);
+		case 'typeof':
+		case 'type.expression.unary.typeof':
+			return type_expression_unary_typeof$349(value);
+		case 'literal':
+		case 'type.literal':
+			return type_literal$352(value);
+		case 'mapped':
+		case 'type.mapped':
+			return type_mapped$397(value);
+		case 'mutable':
+		case 'type.mapped.mutable':
+			return type_mapped_mutable$397(value);
+		case 'mutable.optional':
+		case 'type.mapped.mutable.optional':
+			return unbuilt('type.expression.binary.logical.and.types', value);
+		case 'mutable.required':
+		case 'type.mapped.mutable.required':
+			return type_mapped_mutable_required$397(value);
+		case 'mapped.optional':
+		case 'type.mapped.optional':
+			return unbuilt('type.expression.binary.logical.and.types', value);
+		case 'mapped.readonly':
+		case 'type.mapped.readonly':
+			return unbuilt('type.expression.binary.logical.and.types', value);
+		case 'readonly.optional':
+		case 'type.mapped.readonly.optional':
+			return unbuilt('type.expression.binary.logical.and.types', value);
+		case 'readonly.required':
+		case 'type.mapped.readonly.required':
+			return unbuilt('type.expression.binary.logical.and.types', value);
+		case 'mapped.required':
+		case 'type.mapped.required':
+			return type_mapped_required$397(value);
+		case 'template':
+		case 'type.template':
+			return type_template$340(value);
+		default:
+			return unbuilt('type.expression.binary.logical.and.types', value);
+	}
+};
+type type_expression_binary_logical_or$450_types$Item =
+	| 'any'
+	| 'boolean'
+	| 'const'
+	| 'never'
+	| 'number'
+	| 'object'
+	| 'string'
+	| 'symbol'
+	| 'this'
+	| 'unique symbol'
+	| 'unknown'
+	| 'void'
+	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'type.expression.unary.unique'>
+	| Text<TypeScriptMap, 'type.primitive.boolean'>
+	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
+	| Text<TypeScriptMap, 'type.primitive.never'>
+	| Text<TypeScriptMap, 'type.primitive.object'>
+	| Text<TypeScriptMap, 'type.primitive.string'>
+	| Text<TypeScriptMap, 'type.primitive.symbol'>
+	| Text<TypeScriptMap, 'type.primitive.unchecked'>
+	| Text<TypeScriptMap, 'type.primitive.unknown'>
+	| Text<TypeScriptMap, 'type.primitive.void'>
+	| Text<TypeScriptMap, 'type.receiver'>
+	| BuildInput<TypeScriptMap, 'identifier'>
+	| TypeScriptMap['nodes']['identifier']
+	| BuildInput<TypeScriptMap, 'identifier.qualified'>
+	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
+	| TypeScriptMap['nodes']['identifier.qualified']
+	| BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>
+	| TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>
+	| TypeScriptMap['nodes']['type.declaration.type_parameter']
+	| BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>
+	| TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>
+	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
+	| BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>
+	| TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>
+	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
+	| BuildInput<TypeScriptMap, 'type.expression.call.import'>
+	| TailInput<TypeScriptMap, 'type.expression.call.import', 'import'>
+	| TypeScriptMap['nodes']['type.expression.call.import']
+	| BuildInput<TypeScriptMap, 'type.expression.collection.list'>
+	| TailInput<TypeScriptMap, 'type.expression.collection.list', 'list'>
+	| TypeScriptMap['nodes']['type.expression.collection.list']
+	| BuildInput<TypeScriptMap, 'type.expression.collection.object'>
+	| TailInput<TypeScriptMap, 'type.expression.collection.object', 'collection.object'>
+	| TypeScriptMap['nodes']['type.expression.collection.object']
+	| BuildInput<TypeScriptMap, 'type.expression.collection.tuple'>
+	| TailInput<TypeScriptMap, 'type.expression.collection.tuple', 'tuple'>
+	| TypeScriptMap['nodes']['type.expression.collection.tuple']
+	| BuildInput<TypeScriptMap, 'type.expression.conditional'>
+	| TailInput<TypeScriptMap, 'type.expression.conditional', 'conditional'>
+	| TypeScriptMap['nodes']['type.expression.conditional']
+	| BuildInput<TypeScriptMap, 'type.expression.function'>
+	| TailInput<TypeScriptMap, 'type.expression.function', 'function'>
+	| TypeScriptMap['nodes']['type.expression.function']
+	| BuildInput<TypeScriptMap, 'type.expression.function.constructor'>
+	| TailInput<TypeScriptMap, 'type.expression.function.constructor', 'constructor'>
+	| TypeScriptMap['nodes']['type.expression.function.constructor']
+	| BuildInput<TypeScriptMap, 'type.expression.instantiation'>
+	| TailInput<TypeScriptMap, 'type.expression.instantiation', 'instantiation'>
+	| TypeScriptMap['nodes']['type.expression.instantiation']
+	| BuildInput<TypeScriptMap, 'type.expression.parenthesized'>
+	| TailInput<TypeScriptMap, 'type.expression.parenthesized', 'parenthesized'>
+	| TypeScriptMap['nodes']['type.expression.parenthesized']
+	| BuildInput<TypeScriptMap, 'type.expression.subscript'>
+	| TailInput<TypeScriptMap, 'type.expression.subscript', 'subscript'>
+	| TypeScriptMap['nodes']['type.expression.subscript']
+	| BuildInput<TypeScriptMap, 'type.expression.unary.keyof'>
+	| TailInput<TypeScriptMap, 'type.expression.unary.keyof', 'keyof'>
+	| TypeScriptMap['nodes']['type.expression.unary.keyof']
+	| BuildInput<TypeScriptMap, 'type.expression.unary.readonly'>
+	| TailInput<TypeScriptMap, 'type.expression.unary.readonly', 'unary.readonly'>
+	| TypeScriptMap['nodes']['type.expression.unary.readonly']
+	| BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>
+	| TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>
+	| TypeScriptMap['nodes']['type.expression.unary.typeof']
+	| BuildInput<TypeScriptMap, 'type.literal'>
+	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
+	| TypeScriptMap['nodes']['type.literal']
+	| BuildInput<TypeScriptMap, 'type.mapped'>
+	| TailInput<TypeScriptMap, 'type.mapped', 'mapped'>
+	| TypeScriptMap['nodes']['type.mapped']
+	| BuildInput<TypeScriptMap, 'type.mapped.mutable'>
+	| TailInput<TypeScriptMap, 'type.mapped.mutable', 'mutable'>
+	| TypeScriptMap['nodes']['type.mapped.mutable']
+	| BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>
+	| TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>
+	| TypeScriptMap['nodes']['type.mapped.mutable.optional']
+	| BuildInput<TypeScriptMap, 'type.mapped.mutable.required'>
+	| TailInput<TypeScriptMap, 'type.mapped.mutable.required', 'mutable.required'>
+	| TypeScriptMap['nodes']['type.mapped.mutable.required']
+	| BuildInput<TypeScriptMap, 'type.mapped.optional'>
+	| TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>
+	| TypeScriptMap['nodes']['type.mapped.optional']
+	| BuildInput<TypeScriptMap, 'type.mapped.readonly'>
+	| TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>
+	| TypeScriptMap['nodes']['type.mapped.readonly']
+	| BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>
+	| TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>
+	| TypeScriptMap['nodes']['type.mapped.readonly.optional']
+	| BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>
+	| TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>
+	| TypeScriptMap['nodes']['type.mapped.readonly.required']
+	| BuildInput<TypeScriptMap, 'type.mapped.required'>
+	| TailInput<TypeScriptMap, 'type.mapped.required', 'mapped.required'>
+	| TypeScriptMap['nodes']['type.mapped.required']
+	| BuildInput<TypeScriptMap, 'type.template'>
+	| TailInput<TypeScriptMap, 'type.template', 'template'>
+	| TypeScriptMap['nodes']['type.template'];
+const type_expression_binary_logical_or$450_types = (value: type_expression_binary_logical_or$450_types$Item) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case 'any':
+				return 38;
+			case 'boolean':
+				return 40;
+			case 'const':
+				return 109;
+			case 'never':
+				return 122;
+			case 'number':
+				return 39;
+			case 'object':
+				return 44;
+			case 'string':
+				return 41;
+			case 'symbol':
+				return 42;
+			case 'this':
+				return 524;
+			case 'unique symbol':
+				return 120;
+			case 'unknown':
+				return 121;
+			case 'void':
+				return 88;
+			default:
+				if (
+					/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+						value
+					)
+				)
+					return b.identifier(value);
+				return b.identifier(value);
+		}
+	}
+	if (typeof value === 'number') {
+		return unnumbered('type.expression.binary.logical.or.types', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (
+			seated(
+				value,
+				[
+					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 352,
+					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
+				]
+			)
+		)
+			return value;
+		return unseated('type.expression.binary.logical.or.types', value);
+	}
+	switch (value.$path) {
+		case 'identifier':
+			return identifier$1(value);
+		case 'qualified':
+		case 'identifier.qualified':
+			return identifier_qualified$316(value);
+		case 'type_parameter':
+		case 'type.declaration.type_parameter':
+			return type_declaration_type_parameter$341(value);
+		case 'and':
+		case 'type.expression.binary.logical.and':
+			return type_expression_binary_logical_and$452(value);
+		case 'or':
+		case 'type.expression.binary.logical.or':
+			return type_expression_binary_logical_or$450(value);
+		case 'import':
+		case 'type.expression.call.import':
+			return type_expression_call_import$392(value);
+		case 'list':
+		case 'type.expression.collection.list':
+			return type_expression_collection_list$366(value);
+		case 'collection.object':
+		case 'type.expression.collection.object':
+			return type_expression_collection_object$357(value);
+		case 'tuple':
+		case 'type.expression.collection.tuple':
+			return type_expression_collection_tuple$367(value);
+		case 'conditional':
+		case 'type.expression.conditional':
+			return type_expression_conditional$342(value);
+		case 'function':
+		case 'type.expression.function':
+			return unbuilt('type.expression.binary.logical.or.types', value);
+		case 'constructor':
+		case 'type.expression.function.constructor':
+			return unbuilt('type.expression.binary.logical.or.types', value);
+		case 'instantiation':
+		case 'type.expression.instantiation':
+			return type_expression_instantiation$343(value);
+		case 'parenthesized':
+		case 'type.expression.parenthesized':
+			return type_expression_parenthesized$354(value);
+		case 'subscript':
+		case 'type.expression.subscript':
+			return type_expression_subscript$351(value);
+		case 'keyof':
+		case 'type.expression.unary.keyof':
+			return type_expression_unary_keyof$350(value);
+		case 'unary.readonly':
+		case 'type.expression.unary.readonly':
+			return type_expression_unary_readonly$368(value);
+		case 'typeof':
+		case 'type.expression.unary.typeof':
+			return type_expression_unary_typeof$349(value);
+		case 'literal':
+		case 'type.literal':
+			return type_literal$352(value);
+		case 'mapped':
+		case 'type.mapped':
+			return type_mapped$397(value);
+		case 'mutable':
+		case 'type.mapped.mutable':
+			return type_mapped_mutable$397(value);
+		case 'mutable.optional':
+		case 'type.mapped.mutable.optional':
+			return unbuilt('type.expression.binary.logical.or.types', value);
+		case 'mutable.required':
+		case 'type.mapped.mutable.required':
+			return type_mapped_mutable_required$397(value);
+		case 'mapped.optional':
+		case 'type.mapped.optional':
+			return unbuilt('type.expression.binary.logical.or.types', value);
+		case 'mapped.readonly':
+		case 'type.mapped.readonly':
+			return unbuilt('type.expression.binary.logical.or.types', value);
+		case 'readonly.optional':
+		case 'type.mapped.readonly.optional':
+			return unbuilt('type.expression.binary.logical.or.types', value);
+		case 'readonly.required':
+		case 'type.mapped.readonly.required':
+			return unbuilt('type.expression.binary.logical.or.types', value);
+		case 'mapped.required':
+		case 'type.mapped.required':
+			return type_mapped_required$397(value);
+		case 'template':
+		case 'type.template':
+			return type_template$340(value);
+		default:
+			return unbuilt('type.expression.binary.logical.or.types', value);
 	}
 };
 type type_expression_call_import$392_attributes$Item =
@@ -122022,6 +120901,12 @@ type type_expression_call_import$392_typeArguments$item$Item =
 	| BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>
 	| TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
+	| BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>
+	| TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>
+	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
+	| BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>
+	| TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>
+	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
 	| BuildInput<TypeScriptMap, 'type.expression.call.import'>
 	| TailInput<TypeScriptMap, 'type.expression.call.import', 'import'>
 	| TypeScriptMap['nodes']['type.expression.call.import']
@@ -122061,9 +120946,6 @@ type type_expression_call_import$392_typeArguments$item$Item =
 	| BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>
 	| TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>
 	| TypeScriptMap['nodes']['type.expression.unary.typeof']
-	| BuildInput<TypeScriptMap, 'type.intersection'>
-	| TailInput<TypeScriptMap, 'type.intersection', 'intersection'>
-	| TypeScriptMap['nodes']['type.intersection']
 	| BuildInput<TypeScriptMap, 'type.literal'>
 	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
 	| TypeScriptMap['nodes']['type.literal']
@@ -122096,10 +120978,7 @@ type type_expression_call_import$392_typeArguments$item$Item =
 	| TypeScriptMap['nodes']['type.mapped.required']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
-	| TypeScriptMap['nodes']['type.template']
-	| BuildInput<TypeScriptMap, 'type.union'>
-	| TailInput<TypeScriptMap, 'type.union', 'union'>
-	| TypeScriptMap['nodes']['type.union'];
+	| TypeScriptMap['nodes']['type.template'];
 const type_expression_call_import$392_typeArguments$item = (
 	value: type_expression_call_import$392_typeArguments$item$Item
 ) => {
@@ -122148,7 +121027,7 @@ const type_expression_call_import$392_typeArguments$item = (
 				value,
 				[
 					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 352,
-					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 451, 452, 453, 524
+					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
 				]
 			)
 		)
@@ -122164,6 +121043,12 @@ const type_expression_call_import$392_typeArguments$item = (
 		case 'type_parameter':
 		case 'type.declaration.type_parameter':
 			return type_declaration_type_parameter$341(value);
+		case 'and':
+		case 'type.expression.binary.logical.and':
+			return type_expression_binary_logical_and$452(value);
+		case 'or':
+		case 'type.expression.binary.logical.or':
+			return type_expression_binary_logical_or$450(value);
 		case 'import':
 		case 'type.expression.call.import':
 			return type_expression_call_import$392(value);
@@ -122203,33 +121088,6 @@ const type_expression_call_import$392_typeArguments$item = (
 		case 'typeof':
 		case 'type.expression.unary.typeof':
 			return type_expression_unary_typeof$349(value);
-		case 'intersection':
-		case 'type.intersection':
-			if (
-				(value.types ?? []).every(
-					(item) =>
-						typeof item !== 'string' ||
-						[
-							'any',
-							'boolean',
-							'const',
-							'never',
-							'number',
-							'object',
-							'string',
-							'symbol',
-							'this',
-							'unique symbol',
-							'unknown',
-							'void'
-						].includes(item) ||
-						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-							item
-						)
-				)
-			)
-				return type_intersection$452(value);
-			return type_intersection$453(value);
 		case 'literal':
 		case 'type.literal':
 			return type_literal$352(value);
@@ -122263,33 +121121,6 @@ const type_expression_call_import$392_typeArguments$item = (
 		case 'template':
 		case 'type.template':
 			return type_template$340(value);
-		case 'union':
-		case 'type.union':
-			if (
-				(value.types ?? []).every(
-					(item) =>
-						typeof item !== 'string' ||
-						[
-							'any',
-							'boolean',
-							'const',
-							'never',
-							'number',
-							'object',
-							'string',
-							'symbol',
-							'this',
-							'unique symbol',
-							'unknown',
-							'void'
-						].includes(item) ||
-						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-							item
-						)
-				)
-			)
-				return type_union$450(value);
-			return type_union$451(value);
 		default:
 			return unbuilt('type.expression.call.import.typeArguments', value);
 	}
@@ -122324,6 +121155,12 @@ type type_expression_collection_list$366_element$Item =
 	| BuildInput<TypeScriptMap, 'identifier.qualified'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
 	| TypeScriptMap['nodes']['identifier.qualified']
+	| BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>
+	| TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>
+	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
+	| BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>
+	| TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>
+	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
 	| BuildInput<TypeScriptMap, 'type.expression.call.import'>
 	| TailInput<TypeScriptMap, 'type.expression.call.import', 'import'>
 	| TypeScriptMap['nodes']['type.expression.call.import']
@@ -122354,9 +121191,6 @@ type type_expression_collection_list$366_element$Item =
 	| BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>
 	| TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>
 	| TypeScriptMap['nodes']['type.expression.unary.typeof']
-	| BuildInput<TypeScriptMap, 'type.intersection'>
-	| TailInput<TypeScriptMap, 'type.intersection', 'intersection'>
-	| TypeScriptMap['nodes']['type.intersection']
 	| BuildInput<TypeScriptMap, 'type.literal'>
 	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
 	| TypeScriptMap['nodes']['type.literal']
@@ -122389,10 +121223,7 @@ type type_expression_collection_list$366_element$Item =
 	| TypeScriptMap['nodes']['type.mapped.required']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
-	| TypeScriptMap['nodes']['type.template']
-	| BuildInput<TypeScriptMap, 'type.union'>
-	| TailInput<TypeScriptMap, 'type.union', 'union'>
-	| TypeScriptMap['nodes']['type.union'];
+	| TypeScriptMap['nodes']['type.template'];
 const type_expression_collection_list$366_element = (value: type_expression_collection_list$366_element$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -122439,7 +121270,7 @@ const type_expression_collection_list$366_element = (value: type_expression_coll
 				value,
 				[
 					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 338, 340, 342, 343, 349, 350, 351, 352, 354, 355, 357,
-					366, 367, 369, 370, 392, 397, 450, 451, 452, 453, 524
+					366, 367, 369, 370, 392, 397, 450, 452, 524
 				]
 			)
 		)
@@ -122452,6 +121283,12 @@ const type_expression_collection_list$366_element = (value: type_expression_coll
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$316(value);
+		case 'and':
+		case 'type.expression.binary.logical.and':
+			return type_expression_binary_logical_and$452(value);
+		case 'or':
+		case 'type.expression.binary.logical.or':
+			return type_expression_binary_logical_or$450(value);
 		case 'import':
 		case 'type.expression.call.import':
 			return type_expression_call_import$392(value);
@@ -122482,33 +121319,6 @@ const type_expression_collection_list$366_element = (value: type_expression_coll
 		case 'typeof':
 		case 'type.expression.unary.typeof':
 			return type_expression_unary_typeof$349(value);
-		case 'intersection':
-		case 'type.intersection':
-			if (
-				(value.types ?? []).every(
-					(item) =>
-						typeof item !== 'string' ||
-						[
-							'any',
-							'boolean',
-							'const',
-							'never',
-							'number',
-							'object',
-							'string',
-							'symbol',
-							'this',
-							'unique symbol',
-							'unknown',
-							'void'
-						].includes(item) ||
-						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-							item
-						)
-				)
-			)
-				return type_intersection$452(value);
-			return type_intersection$453(value);
 		case 'literal':
 		case 'type.literal':
 			return type_literal$352(value);
@@ -122542,33 +121352,6 @@ const type_expression_collection_list$366_element = (value: type_expression_coll
 		case 'template':
 		case 'type.template':
 			return type_template$340(value);
-		case 'union':
-		case 'type.union':
-			if (
-				(value.types ?? []).every(
-					(item) =>
-						typeof item !== 'string' ||
-						[
-							'any',
-							'boolean',
-							'const',
-							'never',
-							'number',
-							'object',
-							'string',
-							'symbol',
-							'this',
-							'unique symbol',
-							'unknown',
-							'void'
-						].includes(item) ||
-						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-							item
-						)
-				)
-			)
-				return type_union$450(value);
-			return type_union$451(value);
 		default:
 			return unbuilt('type.expression.collection.list.element', value);
 	}
@@ -122855,6 +121638,12 @@ type type_expression_collection_tuple$367_elements$item$Item =
 	| BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>
 	| TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
+	| BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>
+	| TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>
+	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
+	| BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>
+	| TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>
+	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
 	| BuildInput<TypeScriptMap, 'type.expression.call.import'>
 	| TailInput<TypeScriptMap, 'type.expression.call.import', 'import'>
 	| TypeScriptMap['nodes']['type.expression.call.import']
@@ -122894,9 +121683,6 @@ type type_expression_collection_tuple$367_elements$item$Item =
 	| BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>
 	| TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>
 	| TypeScriptMap['nodes']['type.expression.unary.typeof']
-	| BuildInput<TypeScriptMap, 'type.intersection'>
-	| TailInput<TypeScriptMap, 'type.intersection', 'intersection'>
-	| TypeScriptMap['nodes']['type.intersection']
 	| BuildInput<TypeScriptMap, 'type.literal'>
 	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
 	| TypeScriptMap['nodes']['type.literal']
@@ -122934,10 +121720,7 @@ type type_expression_collection_tuple$367_elements$item$Item =
 	| TypeScriptMap['nodes']['type.rest']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
-	| TypeScriptMap['nodes']['type.template']
-	| BuildInput<TypeScriptMap, 'type.union'>
-	| TailInput<TypeScriptMap, 'type.union', 'union'>
-	| TypeScriptMap['nodes']['type.union'];
+	| TypeScriptMap['nodes']['type.template'];
 const type_expression_collection_tuple$367_elements$item = (
 	value: type_expression_collection_tuple$367_elements$item$Item
 ) => {
@@ -122986,7 +121769,7 @@ const type_expression_collection_tuple$367_elements$item = (
 				value,
 				[
 					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 332, 333, 334, 335, 337, 338, 340, 341, 342, 343,
-					349, 350, 351, 352, 354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 451, 452, 453, 524
+					349, 350, 351, 352, 354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
 				]
 			)
 		)
@@ -123008,6 +121791,12 @@ const type_expression_collection_tuple$367_elements$item = (
 		case 'type_parameter':
 		case 'type.declaration.type_parameter':
 			return type_declaration_type_parameter$341(value);
+		case 'and':
+		case 'type.expression.binary.logical.and':
+			return type_expression_binary_logical_and$452(value);
+		case 'or':
+		case 'type.expression.binary.logical.or':
+			return type_expression_binary_logical_or$450(value);
 		case 'import':
 		case 'type.expression.call.import':
 			return type_expression_call_import$392(value);
@@ -123047,33 +121836,6 @@ const type_expression_collection_tuple$367_elements$item = (
 		case 'typeof':
 		case 'type.expression.unary.typeof':
 			return type_expression_unary_typeof$349(value);
-		case 'intersection':
-		case 'type.intersection':
-			if (
-				(value.types ?? []).every(
-					(item) =>
-						typeof item !== 'string' ||
-						[
-							'any',
-							'boolean',
-							'const',
-							'never',
-							'number',
-							'object',
-							'string',
-							'symbol',
-							'this',
-							'unique symbol',
-							'unknown',
-							'void'
-						].includes(item) ||
-						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-							item
-						)
-				)
-			)
-				return type_intersection$452(value);
-			return type_intersection$453(value);
 		case 'literal':
 		case 'type.literal':
 			return type_literal$352(value);
@@ -123112,33 +121874,6 @@ const type_expression_collection_tuple$367_elements$item = (
 		case 'template':
 		case 'type.template':
 			return type_template$340(value);
-		case 'union':
-		case 'type.union':
-			if (
-				(value.types ?? []).every(
-					(item) =>
-						typeof item !== 'string' ||
-						[
-							'any',
-							'boolean',
-							'const',
-							'never',
-							'number',
-							'object',
-							'string',
-							'symbol',
-							'this',
-							'unique symbol',
-							'unknown',
-							'void'
-						].includes(item) ||
-						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-							item
-						)
-				)
-			)
-				return type_union$450(value);
-			return type_union$451(value);
 		default:
 			return unbuilt('type.expression.collection.tuple.elements', value);
 	}
@@ -123176,6 +121911,12 @@ type type_expression_conditional$342_alternative$Item =
 	| BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>
 	| TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
+	| BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>
+	| TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>
+	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
+	| BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>
+	| TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>
+	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
 	| BuildInput<TypeScriptMap, 'type.expression.call.import'>
 	| TailInput<TypeScriptMap, 'type.expression.call.import', 'import'>
 	| TypeScriptMap['nodes']['type.expression.call.import']
@@ -123215,9 +121956,6 @@ type type_expression_conditional$342_alternative$Item =
 	| BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>
 	| TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>
 	| TypeScriptMap['nodes']['type.expression.unary.typeof']
-	| BuildInput<TypeScriptMap, 'type.intersection'>
-	| TailInput<TypeScriptMap, 'type.intersection', 'intersection'>
-	| TypeScriptMap['nodes']['type.intersection']
 	| BuildInput<TypeScriptMap, 'type.literal'>
 	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
 	| TypeScriptMap['nodes']['type.literal']
@@ -123250,10 +121988,7 @@ type type_expression_conditional$342_alternative$Item =
 	| TypeScriptMap['nodes']['type.mapped.required']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
-	| TypeScriptMap['nodes']['type.template']
-	| BuildInput<TypeScriptMap, 'type.union'>
-	| TailInput<TypeScriptMap, 'type.union', 'union'>
-	| TypeScriptMap['nodes']['type.union'];
+	| TypeScriptMap['nodes']['type.template'];
 const type_expression_conditional$342_alternative = (value: type_expression_conditional$342_alternative$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -123300,7 +122035,7 @@ const type_expression_conditional$342_alternative = (value: type_expression_cond
 				value,
 				[
 					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 352,
-					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 451, 452, 453, 524
+					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
 				]
 			)
 		)
@@ -123316,6 +122051,12 @@ const type_expression_conditional$342_alternative = (value: type_expression_cond
 		case 'type_parameter':
 		case 'type.declaration.type_parameter':
 			return type_declaration_type_parameter$341(value);
+		case 'and':
+		case 'type.expression.binary.logical.and':
+			return type_expression_binary_logical_and$452(value);
+		case 'or':
+		case 'type.expression.binary.logical.or':
+			return type_expression_binary_logical_or$450(value);
 		case 'import':
 		case 'type.expression.call.import':
 			return type_expression_call_import$392(value);
@@ -123355,33 +122096,6 @@ const type_expression_conditional$342_alternative = (value: type_expression_cond
 		case 'typeof':
 		case 'type.expression.unary.typeof':
 			return type_expression_unary_typeof$349(value);
-		case 'intersection':
-		case 'type.intersection':
-			if (
-				(value.types ?? []).every(
-					(item) =>
-						typeof item !== 'string' ||
-						[
-							'any',
-							'boolean',
-							'const',
-							'never',
-							'number',
-							'object',
-							'string',
-							'symbol',
-							'this',
-							'unique symbol',
-							'unknown',
-							'void'
-						].includes(item) ||
-						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-							item
-						)
-				)
-			)
-				return type_intersection$452(value);
-			return type_intersection$453(value);
 		case 'literal':
 		case 'type.literal':
 			return type_literal$352(value);
@@ -123415,33 +122129,6 @@ const type_expression_conditional$342_alternative = (value: type_expression_cond
 		case 'template':
 		case 'type.template':
 			return type_template$340(value);
-		case 'union':
-		case 'type.union':
-			if (
-				(value.types ?? []).every(
-					(item) =>
-						typeof item !== 'string' ||
-						[
-							'any',
-							'boolean',
-							'const',
-							'never',
-							'number',
-							'object',
-							'string',
-							'symbol',
-							'this',
-							'unique symbol',
-							'unknown',
-							'void'
-						].includes(item) ||
-						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-							item
-						)
-				)
-			)
-				return type_union$450(value);
-			return type_union$451(value);
 		default:
 			return unbuilt('type.expression.conditional.alternative', value);
 	}
@@ -123479,6 +122166,12 @@ type type_expression_conditional$342_checkType$Item =
 	| BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>
 	| TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
+	| BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>
+	| TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>
+	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
+	| BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>
+	| TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>
+	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
 	| BuildInput<TypeScriptMap, 'type.expression.call.import'>
 	| TailInput<TypeScriptMap, 'type.expression.call.import', 'import'>
 	| TypeScriptMap['nodes']['type.expression.call.import']
@@ -123518,9 +122211,6 @@ type type_expression_conditional$342_checkType$Item =
 	| BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>
 	| TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>
 	| TypeScriptMap['nodes']['type.expression.unary.typeof']
-	| BuildInput<TypeScriptMap, 'type.intersection'>
-	| TailInput<TypeScriptMap, 'type.intersection', 'intersection'>
-	| TypeScriptMap['nodes']['type.intersection']
 	| BuildInput<TypeScriptMap, 'type.literal'>
 	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
 	| TypeScriptMap['nodes']['type.literal']
@@ -123553,10 +122243,7 @@ type type_expression_conditional$342_checkType$Item =
 	| TypeScriptMap['nodes']['type.mapped.required']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
-	| TypeScriptMap['nodes']['type.template']
-	| BuildInput<TypeScriptMap, 'type.union'>
-	| TailInput<TypeScriptMap, 'type.union', 'union'>
-	| TypeScriptMap['nodes']['type.union'];
+	| TypeScriptMap['nodes']['type.template'];
 const type_expression_conditional$342_checkType = (value: type_expression_conditional$342_checkType$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -123603,7 +122290,7 @@ const type_expression_conditional$342_checkType = (value: type_expression_condit
 				value,
 				[
 					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 352,
-					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 451, 452, 453, 524
+					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
 				]
 			)
 		)
@@ -123619,6 +122306,12 @@ const type_expression_conditional$342_checkType = (value: type_expression_condit
 		case 'type_parameter':
 		case 'type.declaration.type_parameter':
 			return type_declaration_type_parameter$341(value);
+		case 'and':
+		case 'type.expression.binary.logical.and':
+			return type_expression_binary_logical_and$452(value);
+		case 'or':
+		case 'type.expression.binary.logical.or':
+			return type_expression_binary_logical_or$450(value);
 		case 'import':
 		case 'type.expression.call.import':
 			return type_expression_call_import$392(value);
@@ -123658,33 +122351,6 @@ const type_expression_conditional$342_checkType = (value: type_expression_condit
 		case 'typeof':
 		case 'type.expression.unary.typeof':
 			return type_expression_unary_typeof$349(value);
-		case 'intersection':
-		case 'type.intersection':
-			if (
-				(value.types ?? []).every(
-					(item) =>
-						typeof item !== 'string' ||
-						[
-							'any',
-							'boolean',
-							'const',
-							'never',
-							'number',
-							'object',
-							'string',
-							'symbol',
-							'this',
-							'unique symbol',
-							'unknown',
-							'void'
-						].includes(item) ||
-						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-							item
-						)
-				)
-			)
-				return type_intersection$452(value);
-			return type_intersection$453(value);
 		case 'literal':
 		case 'type.literal':
 			return type_literal$352(value);
@@ -123718,33 +122384,6 @@ const type_expression_conditional$342_checkType = (value: type_expression_condit
 		case 'template':
 		case 'type.template':
 			return type_template$340(value);
-		case 'union':
-		case 'type.union':
-			if (
-				(value.types ?? []).every(
-					(item) =>
-						typeof item !== 'string' ||
-						[
-							'any',
-							'boolean',
-							'const',
-							'never',
-							'number',
-							'object',
-							'string',
-							'symbol',
-							'this',
-							'unique symbol',
-							'unknown',
-							'void'
-						].includes(item) ||
-						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-							item
-						)
-				)
-			)
-				return type_union$450(value);
-			return type_union$451(value);
 		default:
 			return unbuilt('type.expression.conditional.checkType', value);
 	}
@@ -123782,6 +122421,12 @@ type type_expression_conditional$342_consequence$Item =
 	| BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>
 	| TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
+	| BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>
+	| TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>
+	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
+	| BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>
+	| TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>
+	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
 	| BuildInput<TypeScriptMap, 'type.expression.call.import'>
 	| TailInput<TypeScriptMap, 'type.expression.call.import', 'import'>
 	| TypeScriptMap['nodes']['type.expression.call.import']
@@ -123821,9 +122466,6 @@ type type_expression_conditional$342_consequence$Item =
 	| BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>
 	| TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>
 	| TypeScriptMap['nodes']['type.expression.unary.typeof']
-	| BuildInput<TypeScriptMap, 'type.intersection'>
-	| TailInput<TypeScriptMap, 'type.intersection', 'intersection'>
-	| TypeScriptMap['nodes']['type.intersection']
 	| BuildInput<TypeScriptMap, 'type.literal'>
 	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
 	| TypeScriptMap['nodes']['type.literal']
@@ -123856,10 +122498,7 @@ type type_expression_conditional$342_consequence$Item =
 	| TypeScriptMap['nodes']['type.mapped.required']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
-	| TypeScriptMap['nodes']['type.template']
-	| BuildInput<TypeScriptMap, 'type.union'>
-	| TailInput<TypeScriptMap, 'type.union', 'union'>
-	| TypeScriptMap['nodes']['type.union'];
+	| TypeScriptMap['nodes']['type.template'];
 const type_expression_conditional$342_consequence = (value: type_expression_conditional$342_consequence$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -123906,7 +122545,7 @@ const type_expression_conditional$342_consequence = (value: type_expression_cond
 				value,
 				[
 					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 352,
-					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 451, 452, 453, 524
+					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
 				]
 			)
 		)
@@ -123922,6 +122561,12 @@ const type_expression_conditional$342_consequence = (value: type_expression_cond
 		case 'type_parameter':
 		case 'type.declaration.type_parameter':
 			return type_declaration_type_parameter$341(value);
+		case 'and':
+		case 'type.expression.binary.logical.and':
+			return type_expression_binary_logical_and$452(value);
+		case 'or':
+		case 'type.expression.binary.logical.or':
+			return type_expression_binary_logical_or$450(value);
 		case 'import':
 		case 'type.expression.call.import':
 			return type_expression_call_import$392(value);
@@ -123961,33 +122606,6 @@ const type_expression_conditional$342_consequence = (value: type_expression_cond
 		case 'typeof':
 		case 'type.expression.unary.typeof':
 			return type_expression_unary_typeof$349(value);
-		case 'intersection':
-		case 'type.intersection':
-			if (
-				(value.types ?? []).every(
-					(item) =>
-						typeof item !== 'string' ||
-						[
-							'any',
-							'boolean',
-							'const',
-							'never',
-							'number',
-							'object',
-							'string',
-							'symbol',
-							'this',
-							'unique symbol',
-							'unknown',
-							'void'
-						].includes(item) ||
-						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-							item
-						)
-				)
-			)
-				return type_intersection$452(value);
-			return type_intersection$453(value);
 		case 'literal':
 		case 'type.literal':
 			return type_literal$352(value);
@@ -124021,33 +122639,6 @@ const type_expression_conditional$342_consequence = (value: type_expression_cond
 		case 'template':
 		case 'type.template':
 			return type_template$340(value);
-		case 'union':
-		case 'type.union':
-			if (
-				(value.types ?? []).every(
-					(item) =>
-						typeof item !== 'string' ||
-						[
-							'any',
-							'boolean',
-							'const',
-							'never',
-							'number',
-							'object',
-							'string',
-							'symbol',
-							'this',
-							'unique symbol',
-							'unknown',
-							'void'
-						].includes(item) ||
-						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-							item
-						)
-				)
-			)
-				return type_union$450(value);
-			return type_union$451(value);
 		default:
 			return unbuilt('type.expression.conditional.consequence', value);
 	}
@@ -124085,6 +122676,12 @@ type type_expression_conditional$342_extendsType$Item =
 	| BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>
 	| TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
+	| BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>
+	| TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>
+	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
+	| BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>
+	| TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>
+	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
 	| BuildInput<TypeScriptMap, 'type.expression.call.import'>
 	| TailInput<TypeScriptMap, 'type.expression.call.import', 'import'>
 	| TypeScriptMap['nodes']['type.expression.call.import']
@@ -124124,9 +122721,6 @@ type type_expression_conditional$342_extendsType$Item =
 	| BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>
 	| TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>
 	| TypeScriptMap['nodes']['type.expression.unary.typeof']
-	| BuildInput<TypeScriptMap, 'type.intersection'>
-	| TailInput<TypeScriptMap, 'type.intersection', 'intersection'>
-	| TypeScriptMap['nodes']['type.intersection']
 	| BuildInput<TypeScriptMap, 'type.literal'>
 	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
 	| TypeScriptMap['nodes']['type.literal']
@@ -124159,10 +122753,7 @@ type type_expression_conditional$342_extendsType$Item =
 	| TypeScriptMap['nodes']['type.mapped.required']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
-	| TypeScriptMap['nodes']['type.template']
-	| BuildInput<TypeScriptMap, 'type.union'>
-	| TailInput<TypeScriptMap, 'type.union', 'union'>
-	| TypeScriptMap['nodes']['type.union'];
+	| TypeScriptMap['nodes']['type.template'];
 const type_expression_conditional$342_extendsType = (value: type_expression_conditional$342_extendsType$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -124209,7 +122800,7 @@ const type_expression_conditional$342_extendsType = (value: type_expression_cond
 				value,
 				[
 					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 352,
-					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 451, 452, 453, 524
+					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
 				]
 			)
 		)
@@ -124225,6 +122816,12 @@ const type_expression_conditional$342_extendsType = (value: type_expression_cond
 		case 'type_parameter':
 		case 'type.declaration.type_parameter':
 			return type_declaration_type_parameter$341(value);
+		case 'and':
+		case 'type.expression.binary.logical.and':
+			return type_expression_binary_logical_and$452(value);
+		case 'or':
+		case 'type.expression.binary.logical.or':
+			return type_expression_binary_logical_or$450(value);
 		case 'import':
 		case 'type.expression.call.import':
 			return type_expression_call_import$392(value);
@@ -124264,33 +122861,6 @@ const type_expression_conditional$342_extendsType = (value: type_expression_cond
 		case 'typeof':
 		case 'type.expression.unary.typeof':
 			return type_expression_unary_typeof$349(value);
-		case 'intersection':
-		case 'type.intersection':
-			if (
-				(value.types ?? []).every(
-					(item) =>
-						typeof item !== 'string' ||
-						[
-							'any',
-							'boolean',
-							'const',
-							'never',
-							'number',
-							'object',
-							'string',
-							'symbol',
-							'this',
-							'unique symbol',
-							'unknown',
-							'void'
-						].includes(item) ||
-						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-							item
-						)
-				)
-			)
-				return type_intersection$452(value);
-			return type_intersection$453(value);
 		case 'literal':
 		case 'type.literal':
 			return type_literal$352(value);
@@ -124324,33 +122894,6 @@ const type_expression_conditional$342_extendsType = (value: type_expression_cond
 		case 'template':
 		case 'type.template':
 			return type_template$340(value);
-		case 'union':
-		case 'type.union':
-			if (
-				(value.types ?? []).every(
-					(item) =>
-						typeof item !== 'string' ||
-						[
-							'any',
-							'boolean',
-							'const',
-							'never',
-							'number',
-							'object',
-							'string',
-							'symbol',
-							'this',
-							'unique symbol',
-							'unknown',
-							'void'
-						].includes(item) ||
-						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-							item
-						)
-				)
-			)
-				return type_union$450(value);
-			return type_union$451(value);
 		default:
 			return unbuilt('type.expression.conditional.extendsType', value);
 	}
@@ -124423,6 +122966,12 @@ type type_expression_instantiation$343_typeArguments$item$Item =
 	| BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>
 	| TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
+	| BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>
+	| TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>
+	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
+	| BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>
+	| TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>
+	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
 	| BuildInput<TypeScriptMap, 'type.expression.call.import'>
 	| TailInput<TypeScriptMap, 'type.expression.call.import', 'import'>
 	| TypeScriptMap['nodes']['type.expression.call.import']
@@ -124462,9 +123011,6 @@ type type_expression_instantiation$343_typeArguments$item$Item =
 	| BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>
 	| TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>
 	| TypeScriptMap['nodes']['type.expression.unary.typeof']
-	| BuildInput<TypeScriptMap, 'type.intersection'>
-	| TailInput<TypeScriptMap, 'type.intersection', 'intersection'>
-	| TypeScriptMap['nodes']['type.intersection']
 	| BuildInput<TypeScriptMap, 'type.literal'>
 	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
 	| TypeScriptMap['nodes']['type.literal']
@@ -124497,10 +123043,7 @@ type type_expression_instantiation$343_typeArguments$item$Item =
 	| TypeScriptMap['nodes']['type.mapped.required']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
-	| TypeScriptMap['nodes']['type.template']
-	| BuildInput<TypeScriptMap, 'type.union'>
-	| TailInput<TypeScriptMap, 'type.union', 'union'>
-	| TypeScriptMap['nodes']['type.union'];
+	| TypeScriptMap['nodes']['type.template'];
 const type_expression_instantiation$343_typeArguments$item = (
 	value: type_expression_instantiation$343_typeArguments$item$Item
 ) => {
@@ -124549,7 +123092,7 @@ const type_expression_instantiation$343_typeArguments$item = (
 				value,
 				[
 					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 352,
-					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 451, 452, 453, 524
+					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
 				]
 			)
 		)
@@ -124565,6 +123108,12 @@ const type_expression_instantiation$343_typeArguments$item = (
 		case 'type_parameter':
 		case 'type.declaration.type_parameter':
 			return type_declaration_type_parameter$341(value);
+		case 'and':
+		case 'type.expression.binary.logical.and':
+			return type_expression_binary_logical_and$452(value);
+		case 'or':
+		case 'type.expression.binary.logical.or':
+			return type_expression_binary_logical_or$450(value);
 		case 'import':
 		case 'type.expression.call.import':
 			return type_expression_call_import$392(value);
@@ -124604,33 +123153,6 @@ const type_expression_instantiation$343_typeArguments$item = (
 		case 'typeof':
 		case 'type.expression.unary.typeof':
 			return type_expression_unary_typeof$349(value);
-		case 'intersection':
-		case 'type.intersection':
-			if (
-				(value.types ?? []).every(
-					(item) =>
-						typeof item !== 'string' ||
-						[
-							'any',
-							'boolean',
-							'const',
-							'never',
-							'number',
-							'object',
-							'string',
-							'symbol',
-							'this',
-							'unique symbol',
-							'unknown',
-							'void'
-						].includes(item) ||
-						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-							item
-						)
-				)
-			)
-				return type_intersection$452(value);
-			return type_intersection$453(value);
 		case 'literal':
 		case 'type.literal':
 			return type_literal$352(value);
@@ -124664,33 +123186,6 @@ const type_expression_instantiation$343_typeArguments$item = (
 		case 'template':
 		case 'type.template':
 			return type_template$340(value);
-		case 'union':
-		case 'type.union':
-			if (
-				(value.types ?? []).every(
-					(item) =>
-						typeof item !== 'string' ||
-						[
-							'any',
-							'boolean',
-							'const',
-							'never',
-							'number',
-							'object',
-							'string',
-							'symbol',
-							'this',
-							'unique symbol',
-							'unknown',
-							'void'
-						].includes(item) ||
-						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-							item
-						)
-				)
-			)
-				return type_union$450(value);
-			return type_union$451(value);
 		default:
 			return unbuilt('type.expression.instantiation.typeArguments', value);
 	}
@@ -124728,6 +123223,12 @@ type type_expression_parenthesized$354_type$Item =
 	| BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>
 	| TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
+	| BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>
+	| TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>
+	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
+	| BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>
+	| TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>
+	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
 	| BuildInput<TypeScriptMap, 'type.expression.call.import'>
 	| TailInput<TypeScriptMap, 'type.expression.call.import', 'import'>
 	| TypeScriptMap['nodes']['type.expression.call.import']
@@ -124767,9 +123268,6 @@ type type_expression_parenthesized$354_type$Item =
 	| BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>
 	| TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>
 	| TypeScriptMap['nodes']['type.expression.unary.typeof']
-	| BuildInput<TypeScriptMap, 'type.intersection'>
-	| TailInput<TypeScriptMap, 'type.intersection', 'intersection'>
-	| TypeScriptMap['nodes']['type.intersection']
 	| BuildInput<TypeScriptMap, 'type.literal'>
 	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
 	| TypeScriptMap['nodes']['type.literal']
@@ -124802,10 +123300,7 @@ type type_expression_parenthesized$354_type$Item =
 	| TypeScriptMap['nodes']['type.mapped.required']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
-	| TypeScriptMap['nodes']['type.template']
-	| BuildInput<TypeScriptMap, 'type.union'>
-	| TailInput<TypeScriptMap, 'type.union', 'union'>
-	| TypeScriptMap['nodes']['type.union'];
+	| TypeScriptMap['nodes']['type.template'];
 const type_expression_parenthesized$354_type = (value: type_expression_parenthesized$354_type$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -124852,7 +123347,7 @@ const type_expression_parenthesized$354_type = (value: type_expression_parenthes
 				value,
 				[
 					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 352,
-					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 451, 452, 453, 524
+					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
 				]
 			)
 		)
@@ -124868,6 +123363,12 @@ const type_expression_parenthesized$354_type = (value: type_expression_parenthes
 		case 'type_parameter':
 		case 'type.declaration.type_parameter':
 			return type_declaration_type_parameter$341(value);
+		case 'and':
+		case 'type.expression.binary.logical.and':
+			return type_expression_binary_logical_and$452(value);
+		case 'or':
+		case 'type.expression.binary.logical.or':
+			return type_expression_binary_logical_or$450(value);
 		case 'import':
 		case 'type.expression.call.import':
 			return type_expression_call_import$392(value);
@@ -124907,33 +123408,6 @@ const type_expression_parenthesized$354_type = (value: type_expression_parenthes
 		case 'typeof':
 		case 'type.expression.unary.typeof':
 			return type_expression_unary_typeof$349(value);
-		case 'intersection':
-		case 'type.intersection':
-			if (
-				(value.types ?? []).every(
-					(item) =>
-						typeof item !== 'string' ||
-						[
-							'any',
-							'boolean',
-							'const',
-							'never',
-							'number',
-							'object',
-							'string',
-							'symbol',
-							'this',
-							'unique symbol',
-							'unknown',
-							'void'
-						].includes(item) ||
-						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-							item
-						)
-				)
-			)
-				return type_intersection$452(value);
-			return type_intersection$453(value);
 		case 'literal':
 		case 'type.literal':
 			return type_literal$352(value);
@@ -124967,33 +123441,6 @@ const type_expression_parenthesized$354_type = (value: type_expression_parenthes
 		case 'template':
 		case 'type.template':
 			return type_template$340(value);
-		case 'union':
-		case 'type.union':
-			if (
-				(value.types ?? []).every(
-					(item) =>
-						typeof item !== 'string' ||
-						[
-							'any',
-							'boolean',
-							'const',
-							'never',
-							'number',
-							'object',
-							'string',
-							'symbol',
-							'this',
-							'unique symbol',
-							'unknown',
-							'void'
-						].includes(item) ||
-						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-							item
-						)
-				)
-			)
-				return type_union$450(value);
-			return type_union$451(value);
 		default:
 			return unbuilt('type.expression.parenthesized.type', value);
 	}
@@ -125031,6 +123478,12 @@ type type_expression_subscript$351_indexType$Item =
 	| BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>
 	| TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
+	| BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>
+	| TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>
+	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
+	| BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>
+	| TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>
+	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
 	| BuildInput<TypeScriptMap, 'type.expression.call.import'>
 	| TailInput<TypeScriptMap, 'type.expression.call.import', 'import'>
 	| TypeScriptMap['nodes']['type.expression.call.import']
@@ -125070,9 +123523,6 @@ type type_expression_subscript$351_indexType$Item =
 	| BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>
 	| TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>
 	| TypeScriptMap['nodes']['type.expression.unary.typeof']
-	| BuildInput<TypeScriptMap, 'type.intersection'>
-	| TailInput<TypeScriptMap, 'type.intersection', 'intersection'>
-	| TypeScriptMap['nodes']['type.intersection']
 	| BuildInput<TypeScriptMap, 'type.literal'>
 	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
 	| TypeScriptMap['nodes']['type.literal']
@@ -125105,10 +123555,7 @@ type type_expression_subscript$351_indexType$Item =
 	| TypeScriptMap['nodes']['type.mapped.required']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
-	| TypeScriptMap['nodes']['type.template']
-	| BuildInput<TypeScriptMap, 'type.union'>
-	| TailInput<TypeScriptMap, 'type.union', 'union'>
-	| TypeScriptMap['nodes']['type.union'];
+	| TypeScriptMap['nodes']['type.template'];
 const type_expression_subscript$351_indexType = (value: type_expression_subscript$351_indexType$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -125155,7 +123602,7 @@ const type_expression_subscript$351_indexType = (value: type_expression_subscrip
 				value,
 				[
 					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 352,
-					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 451, 452, 453, 524
+					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
 				]
 			)
 		)
@@ -125171,6 +123618,12 @@ const type_expression_subscript$351_indexType = (value: type_expression_subscrip
 		case 'type_parameter':
 		case 'type.declaration.type_parameter':
 			return type_declaration_type_parameter$341(value);
+		case 'and':
+		case 'type.expression.binary.logical.and':
+			return type_expression_binary_logical_and$452(value);
+		case 'or':
+		case 'type.expression.binary.logical.or':
+			return type_expression_binary_logical_or$450(value);
 		case 'import':
 		case 'type.expression.call.import':
 			return type_expression_call_import$392(value);
@@ -125210,33 +123663,6 @@ const type_expression_subscript$351_indexType = (value: type_expression_subscrip
 		case 'typeof':
 		case 'type.expression.unary.typeof':
 			return type_expression_unary_typeof$349(value);
-		case 'intersection':
-		case 'type.intersection':
-			if (
-				(value.types ?? []).every(
-					(item) =>
-						typeof item !== 'string' ||
-						[
-							'any',
-							'boolean',
-							'const',
-							'never',
-							'number',
-							'object',
-							'string',
-							'symbol',
-							'this',
-							'unique symbol',
-							'unknown',
-							'void'
-						].includes(item) ||
-						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-							item
-						)
-				)
-			)
-				return type_intersection$452(value);
-			return type_intersection$453(value);
 		case 'literal':
 		case 'type.literal':
 			return type_literal$352(value);
@@ -125270,33 +123696,6 @@ const type_expression_subscript$351_indexType = (value: type_expression_subscrip
 		case 'template':
 		case 'type.template':
 			return type_template$340(value);
-		case 'union':
-		case 'type.union':
-			if (
-				(value.types ?? []).every(
-					(item) =>
-						typeof item !== 'string' ||
-						[
-							'any',
-							'boolean',
-							'const',
-							'never',
-							'number',
-							'object',
-							'string',
-							'symbol',
-							'this',
-							'unique symbol',
-							'unknown',
-							'void'
-						].includes(item) ||
-						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-							item
-						)
-				)
-			)
-				return type_union$450(value);
-			return type_union$451(value);
 		default:
 			return unbuilt('type.expression.subscript.indexType', value);
 	}
@@ -125331,6 +123730,12 @@ type type_expression_subscript$351_objectType$Item =
 	| BuildInput<TypeScriptMap, 'identifier.qualified'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
 	| TypeScriptMap['nodes']['identifier.qualified']
+	| BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>
+	| TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>
+	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
+	| BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>
+	| TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>
+	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
 	| BuildInput<TypeScriptMap, 'type.expression.call.import'>
 	| TailInput<TypeScriptMap, 'type.expression.call.import', 'import'>
 	| TypeScriptMap['nodes']['type.expression.call.import']
@@ -125361,9 +123766,6 @@ type type_expression_subscript$351_objectType$Item =
 	| BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>
 	| TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>
 	| TypeScriptMap['nodes']['type.expression.unary.typeof']
-	| BuildInput<TypeScriptMap, 'type.intersection'>
-	| TailInput<TypeScriptMap, 'type.intersection', 'intersection'>
-	| TypeScriptMap['nodes']['type.intersection']
 	| BuildInput<TypeScriptMap, 'type.literal'>
 	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
 	| TypeScriptMap['nodes']['type.literal']
@@ -125396,10 +123798,7 @@ type type_expression_subscript$351_objectType$Item =
 	| TypeScriptMap['nodes']['type.mapped.required']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
-	| TypeScriptMap['nodes']['type.template']
-	| BuildInput<TypeScriptMap, 'type.union'>
-	| TailInput<TypeScriptMap, 'type.union', 'union'>
-	| TypeScriptMap['nodes']['type.union'];
+	| TypeScriptMap['nodes']['type.template'];
 const type_expression_subscript$351_objectType = (value: type_expression_subscript$351_objectType$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -125446,7 +123845,7 @@ const type_expression_subscript$351_objectType = (value: type_expression_subscri
 				value,
 				[
 					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 338, 340, 342, 343, 349, 350, 351, 352, 354, 355, 357,
-					366, 367, 369, 370, 392, 397, 450, 451, 452, 453, 524
+					366, 367, 369, 370, 392, 397, 450, 452, 524
 				]
 			)
 		)
@@ -125459,6 +123858,12 @@ const type_expression_subscript$351_objectType = (value: type_expression_subscri
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$316(value);
+		case 'and':
+		case 'type.expression.binary.logical.and':
+			return type_expression_binary_logical_and$452(value);
+		case 'or':
+		case 'type.expression.binary.logical.or':
+			return type_expression_binary_logical_or$450(value);
 		case 'import':
 		case 'type.expression.call.import':
 			return type_expression_call_import$392(value);
@@ -125489,33 +123894,6 @@ const type_expression_subscript$351_objectType = (value: type_expression_subscri
 		case 'typeof':
 		case 'type.expression.unary.typeof':
 			return type_expression_unary_typeof$349(value);
-		case 'intersection':
-		case 'type.intersection':
-			if (
-				(value.types ?? []).every(
-					(item) =>
-						typeof item !== 'string' ||
-						[
-							'any',
-							'boolean',
-							'const',
-							'never',
-							'number',
-							'object',
-							'string',
-							'symbol',
-							'this',
-							'unique symbol',
-							'unknown',
-							'void'
-						].includes(item) ||
-						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-							item
-						)
-				)
-			)
-				return type_intersection$452(value);
-			return type_intersection$453(value);
 		case 'literal':
 		case 'type.literal':
 			return type_literal$352(value);
@@ -125549,33 +123927,6 @@ const type_expression_subscript$351_objectType = (value: type_expression_subscri
 		case 'template':
 		case 'type.template':
 			return type_template$340(value);
-		case 'union':
-		case 'type.union':
-			if (
-				(value.types ?? []).every(
-					(item) =>
-						typeof item !== 'string' ||
-						[
-							'any',
-							'boolean',
-							'const',
-							'never',
-							'number',
-							'object',
-							'string',
-							'symbol',
-							'this',
-							'unique symbol',
-							'unknown',
-							'void'
-						].includes(item) ||
-						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-							item
-						)
-				)
-			)
-				return type_union$450(value);
-			return type_union$451(value);
 		default:
 			return unbuilt('type.expression.subscript.objectType', value);
 	}
@@ -125613,6 +123964,12 @@ type type_expression_unary_keyof$350_type$Item =
 	| BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>
 	| TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
+	| BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>
+	| TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>
+	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
+	| BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>
+	| TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>
+	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
 	| BuildInput<TypeScriptMap, 'type.expression.call.import'>
 	| TailInput<TypeScriptMap, 'type.expression.call.import', 'import'>
 	| TypeScriptMap['nodes']['type.expression.call.import']
@@ -125646,9 +124003,6 @@ type type_expression_unary_keyof$350_type$Item =
 	| BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>
 	| TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>
 	| TypeScriptMap['nodes']['type.expression.unary.typeof']
-	| BuildInput<TypeScriptMap, 'type.intersection'>
-	| TailInput<TypeScriptMap, 'type.intersection', 'intersection'>
-	| TypeScriptMap['nodes']['type.intersection']
 	| BuildInput<TypeScriptMap, 'type.literal'>
 	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
 	| TypeScriptMap['nodes']['type.literal']
@@ -125681,10 +124035,7 @@ type type_expression_unary_keyof$350_type$Item =
 	| TypeScriptMap['nodes']['type.mapped.required']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
-	| TypeScriptMap['nodes']['type.template']
-	| BuildInput<TypeScriptMap, 'type.union'>
-	| TailInput<TypeScriptMap, 'type.union', 'union'>
-	| TypeScriptMap['nodes']['type.union'];
+	| TypeScriptMap['nodes']['type.template'];
 const type_expression_unary_keyof$350_type = (value: type_expression_unary_keyof$350_type$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -125731,7 +124082,7 @@ const type_expression_unary_keyof$350_type = (value: type_expression_unary_keyof
 				value,
 				[
 					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 338, 340, 341, 342, 343, 349, 350, 351, 352, 354, 355,
-					357, 366, 367, 368, 369, 370, 392, 397, 450, 451, 452, 453, 524
+					357, 366, 367, 368, 369, 370, 392, 397, 450, 452, 524
 				]
 			)
 		)
@@ -125747,6 +124098,12 @@ const type_expression_unary_keyof$350_type = (value: type_expression_unary_keyof
 		case 'type_parameter':
 		case 'type.declaration.type_parameter':
 			return type_declaration_type_parameter$341(value);
+		case 'and':
+		case 'type.expression.binary.logical.and':
+			return type_expression_binary_logical_and$452(value);
+		case 'or':
+		case 'type.expression.binary.logical.or':
+			return type_expression_binary_logical_or$450(value);
 		case 'import':
 		case 'type.expression.call.import':
 			return type_expression_call_import$392(value);
@@ -125780,33 +124137,6 @@ const type_expression_unary_keyof$350_type = (value: type_expression_unary_keyof
 		case 'typeof':
 		case 'type.expression.unary.typeof':
 			return type_expression_unary_typeof$349(value);
-		case 'intersection':
-		case 'type.intersection':
-			if (
-				(value.types ?? []).every(
-					(item) =>
-						typeof item !== 'string' ||
-						[
-							'any',
-							'boolean',
-							'const',
-							'never',
-							'number',
-							'object',
-							'string',
-							'symbol',
-							'this',
-							'unique symbol',
-							'unknown',
-							'void'
-						].includes(item) ||
-						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-							item
-						)
-				)
-			)
-				return type_intersection$452(value);
-			return type_intersection$453(value);
 		case 'literal':
 		case 'type.literal':
 			return type_literal$352(value);
@@ -125840,33 +124170,6 @@ const type_expression_unary_keyof$350_type = (value: type_expression_unary_keyof
 		case 'template':
 		case 'type.template':
 			return type_template$340(value);
-		case 'union':
-		case 'type.union':
-			if (
-				(value.types ?? []).every(
-					(item) =>
-						typeof item !== 'string' ||
-						[
-							'any',
-							'boolean',
-							'const',
-							'never',
-							'number',
-							'object',
-							'string',
-							'symbol',
-							'this',
-							'unique symbol',
-							'unknown',
-							'void'
-						].includes(item) ||
-						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-							item
-						)
-				)
-			)
-				return type_union$450(value);
-			return type_union$451(value);
 		default:
 			return unbuilt('type.expression.unary.keyof.type', value);
 	}
@@ -125904,6 +124207,12 @@ type type_expression_unary_readonly$368_type$Item =
 	| BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>
 	| TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
+	| BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>
+	| TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>
+	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
+	| BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>
+	| TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>
+	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
 	| BuildInput<TypeScriptMap, 'type.expression.call.import'>
 	| TailInput<TypeScriptMap, 'type.expression.call.import', 'import'>
 	| TypeScriptMap['nodes']['type.expression.call.import']
@@ -125943,9 +124252,6 @@ type type_expression_unary_readonly$368_type$Item =
 	| BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>
 	| TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>
 	| TypeScriptMap['nodes']['type.expression.unary.typeof']
-	| BuildInput<TypeScriptMap, 'type.intersection'>
-	| TailInput<TypeScriptMap, 'type.intersection', 'intersection'>
-	| TypeScriptMap['nodes']['type.intersection']
 	| BuildInput<TypeScriptMap, 'type.literal'>
 	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
 	| TypeScriptMap['nodes']['type.literal']
@@ -125978,10 +124284,7 @@ type type_expression_unary_readonly$368_type$Item =
 	| TypeScriptMap['nodes']['type.mapped.required']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
-	| TypeScriptMap['nodes']['type.template']
-	| BuildInput<TypeScriptMap, 'type.union'>
-	| TailInput<TypeScriptMap, 'type.union', 'union'>
-	| TypeScriptMap['nodes']['type.union'];
+	| TypeScriptMap['nodes']['type.template'];
 const type_expression_unary_readonly$368_type = (value: type_expression_unary_readonly$368_type$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -126028,7 +124331,7 @@ const type_expression_unary_readonly$368_type = (value: type_expression_unary_re
 				value,
 				[
 					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 352,
-					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 451, 452, 453, 524
+					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
 				]
 			)
 		)
@@ -126044,6 +124347,12 @@ const type_expression_unary_readonly$368_type = (value: type_expression_unary_re
 		case 'type_parameter':
 		case 'type.declaration.type_parameter':
 			return type_declaration_type_parameter$341(value);
+		case 'and':
+		case 'type.expression.binary.logical.and':
+			return type_expression_binary_logical_and$452(value);
+		case 'or':
+		case 'type.expression.binary.logical.or':
+			return type_expression_binary_logical_or$450(value);
 		case 'import':
 		case 'type.expression.call.import':
 			return type_expression_call_import$392(value);
@@ -126083,33 +124392,6 @@ const type_expression_unary_readonly$368_type = (value: type_expression_unary_re
 		case 'typeof':
 		case 'type.expression.unary.typeof':
 			return type_expression_unary_typeof$349(value);
-		case 'intersection':
-		case 'type.intersection':
-			if (
-				(value.types ?? []).every(
-					(item) =>
-						typeof item !== 'string' ||
-						[
-							'any',
-							'boolean',
-							'const',
-							'never',
-							'number',
-							'object',
-							'string',
-							'symbol',
-							'this',
-							'unique symbol',
-							'unknown',
-							'void'
-						].includes(item) ||
-						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-							item
-						)
-				)
-			)
-				return type_intersection$452(value);
-			return type_intersection$453(value);
 		case 'literal':
 		case 'type.literal':
 			return type_literal$352(value);
@@ -126143,33 +124425,6 @@ const type_expression_unary_readonly$368_type = (value: type_expression_unary_re
 		case 'template':
 		case 'type.template':
 			return type_template$340(value);
-		case 'union':
-		case 'type.union':
-			if (
-				(value.types ?? []).every(
-					(item) =>
-						typeof item !== 'string' ||
-						[
-							'any',
-							'boolean',
-							'const',
-							'never',
-							'number',
-							'object',
-							'string',
-							'symbol',
-							'this',
-							'unique symbol',
-							'unknown',
-							'void'
-						].includes(item) ||
-						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-							item
-						)
-				)
-			)
-				return type_union$450(value);
-			return type_union$451(value);
 		default:
 			return unbuilt('type.expression.unary.readonly.type', value);
 	}
@@ -126226,612 +124481,6 @@ const type_expression_unary_typeof$349_expression = (value: type_expression_unar
 			return type_expression_call_import$392(value);
 		default:
 			return unbuilt('type.expression.unary.typeof.expression', value);
-	}
-};
-type type_intersection$452_types$Item =
-	| 'any'
-	| 'boolean'
-	| 'const'
-	| 'never'
-	| 'number'
-	| 'object'
-	| 'string'
-	| 'symbol'
-	| 'this'
-	| 'unique symbol'
-	| 'unknown'
-	| 'void'
-	| Text<TypeScriptMap, 'identifier'>
-	| Text<TypeScriptMap, 'type.expression.unary.unique'>
-	| Text<TypeScriptMap, 'type.primitive.boolean'>
-	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
-	| Text<TypeScriptMap, 'type.primitive.never'>
-	| Text<TypeScriptMap, 'type.primitive.object'>
-	| Text<TypeScriptMap, 'type.primitive.string'>
-	| Text<TypeScriptMap, 'type.primitive.symbol'>
-	| Text<TypeScriptMap, 'type.primitive.unchecked'>
-	| Text<TypeScriptMap, 'type.primitive.unknown'>
-	| Text<TypeScriptMap, 'type.primitive.void'>
-	| Text<TypeScriptMap, 'type.receiver'>
-	| BuildInput<TypeScriptMap, 'identifier'>
-	| TypeScriptMap['nodes']['identifier']
-	| BuildInput<TypeScriptMap, 'identifier.qualified'>
-	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
-	| TypeScriptMap['nodes']['identifier.qualified']
-	| BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>
-	| TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>
-	| TypeScriptMap['nodes']['type.declaration.type_parameter']
-	| BuildInput<TypeScriptMap, 'type.expression.call.import'>
-	| TailInput<TypeScriptMap, 'type.expression.call.import', 'import'>
-	| TypeScriptMap['nodes']['type.expression.call.import']
-	| BuildInput<TypeScriptMap, 'type.expression.collection.list'>
-	| TailInput<TypeScriptMap, 'type.expression.collection.list', 'list'>
-	| TypeScriptMap['nodes']['type.expression.collection.list']
-	| BuildInput<TypeScriptMap, 'type.expression.collection.object'>
-	| TailInput<TypeScriptMap, 'type.expression.collection.object', 'collection.object'>
-	| TypeScriptMap['nodes']['type.expression.collection.object']
-	| BuildInput<TypeScriptMap, 'type.expression.collection.tuple'>
-	| TailInput<TypeScriptMap, 'type.expression.collection.tuple', 'tuple'>
-	| TypeScriptMap['nodes']['type.expression.collection.tuple']
-	| BuildInput<TypeScriptMap, 'type.expression.conditional'>
-	| TailInput<TypeScriptMap, 'type.expression.conditional', 'conditional'>
-	| TypeScriptMap['nodes']['type.expression.conditional']
-	| BuildInput<TypeScriptMap, 'type.expression.function'>
-	| TailInput<TypeScriptMap, 'type.expression.function', 'function'>
-	| TypeScriptMap['nodes']['type.expression.function']
-	| BuildInput<TypeScriptMap, 'type.expression.function.constructor'>
-	| TailInput<TypeScriptMap, 'type.expression.function.constructor', 'constructor'>
-	| TypeScriptMap['nodes']['type.expression.function.constructor']
-	| BuildInput<TypeScriptMap, 'type.expression.instantiation'>
-	| TailInput<TypeScriptMap, 'type.expression.instantiation', 'instantiation'>
-	| TypeScriptMap['nodes']['type.expression.instantiation']
-	| BuildInput<TypeScriptMap, 'type.expression.parenthesized'>
-	| TailInput<TypeScriptMap, 'type.expression.parenthesized', 'parenthesized'>
-	| TypeScriptMap['nodes']['type.expression.parenthesized']
-	| BuildInput<TypeScriptMap, 'type.expression.subscript'>
-	| TailInput<TypeScriptMap, 'type.expression.subscript', 'subscript'>
-	| TypeScriptMap['nodes']['type.expression.subscript']
-	| BuildInput<TypeScriptMap, 'type.expression.unary.keyof'>
-	| TailInput<TypeScriptMap, 'type.expression.unary.keyof', 'keyof'>
-	| TypeScriptMap['nodes']['type.expression.unary.keyof']
-	| BuildInput<TypeScriptMap, 'type.expression.unary.readonly'>
-	| TailInput<TypeScriptMap, 'type.expression.unary.readonly', 'unary.readonly'>
-	| TypeScriptMap['nodes']['type.expression.unary.readonly']
-	| BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>
-	| TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>
-	| TypeScriptMap['nodes']['type.expression.unary.typeof']
-	| BuildInput<TypeScriptMap, 'type.intersection'>
-	| TailInput<TypeScriptMap, 'type.intersection', 'intersection'>
-	| TypeScriptMap['nodes']['type.intersection']
-	| BuildInput<TypeScriptMap, 'type.literal'>
-	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
-	| TypeScriptMap['nodes']['type.literal']
-	| BuildInput<TypeScriptMap, 'type.mapped'>
-	| TailInput<TypeScriptMap, 'type.mapped', 'mapped'>
-	| TypeScriptMap['nodes']['type.mapped']
-	| BuildInput<TypeScriptMap, 'type.mapped.mutable'>
-	| TailInput<TypeScriptMap, 'type.mapped.mutable', 'mutable'>
-	| TypeScriptMap['nodes']['type.mapped.mutable']
-	| BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>
-	| TypeScriptMap['nodes']['type.mapped.mutable.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.mutable.required'>
-	| TailInput<TypeScriptMap, 'type.mapped.mutable.required', 'mutable.required'>
-	| TypeScriptMap['nodes']['type.mapped.mutable.required']
-	| BuildInput<TypeScriptMap, 'type.mapped.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>
-	| TypeScriptMap['nodes']['type.mapped.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>
-	| TypeScriptMap['nodes']['type.mapped.readonly']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>
-	| TypeScriptMap['nodes']['type.mapped.readonly.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>
-	| TypeScriptMap['nodes']['type.mapped.readonly.required']
-	| BuildInput<TypeScriptMap, 'type.mapped.required'>
-	| TailInput<TypeScriptMap, 'type.mapped.required', 'mapped.required'>
-	| TypeScriptMap['nodes']['type.mapped.required']
-	| BuildInput<TypeScriptMap, 'type.template'>
-	| TailInput<TypeScriptMap, 'type.template', 'template'>
-	| TypeScriptMap['nodes']['type.template']
-	| BuildInput<TypeScriptMap, 'type.union'>
-	| TailInput<TypeScriptMap, 'type.union', 'union'>
-	| TypeScriptMap['nodes']['type.union'];
-const type_intersection$452_types = (value: type_intersection$452_types$Item) => {
-	if (typeof value === 'string') {
-		switch (value) {
-			case 'any':
-				return 38;
-			case 'boolean':
-				return 40;
-			case 'const':
-				return 109;
-			case 'never':
-				return 122;
-			case 'number':
-				return 39;
-			case 'object':
-				return 44;
-			case 'string':
-				return 41;
-			case 'symbol':
-				return 42;
-			case 'this':
-				return 524;
-			case 'unique symbol':
-				return 120;
-			case 'unknown':
-				return 121;
-			case 'void':
-				return 88;
-			default:
-				if (
-					/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-						value
-					)
-				)
-					return b.identifier(value);
-				return b.identifier(value);
-		}
-	}
-	if (typeof value === 'number') {
-		return unnumbered('type.intersection.types', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (
-			seated(
-				value,
-				[
-					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 352,
-					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 451, 452, 453, 524
-				]
-			)
-		)
-			return value;
-		return unseated('type.intersection.types', value);
-	}
-	switch (value.$path) {
-		case 'identifier':
-			return identifier$1(value);
-		case 'qualified':
-		case 'identifier.qualified':
-			return identifier_qualified$316(value);
-		case 'type_parameter':
-		case 'type.declaration.type_parameter':
-			return type_declaration_type_parameter$341(value);
-		case 'import':
-		case 'type.expression.call.import':
-			return type_expression_call_import$392(value);
-		case 'list':
-		case 'type.expression.collection.list':
-			return type_expression_collection_list$366(value);
-		case 'collection.object':
-		case 'type.expression.collection.object':
-			return type_expression_collection_object$357(value);
-		case 'tuple':
-		case 'type.expression.collection.tuple':
-			return type_expression_collection_tuple$367(value);
-		case 'conditional':
-		case 'type.expression.conditional':
-			return type_expression_conditional$342(value);
-		case 'function':
-		case 'type.expression.function':
-			return unbuilt('type.intersection.types', value);
-		case 'constructor':
-		case 'type.expression.function.constructor':
-			return unbuilt('type.intersection.types', value);
-		case 'instantiation':
-		case 'type.expression.instantiation':
-			return type_expression_instantiation$343(value);
-		case 'parenthesized':
-		case 'type.expression.parenthesized':
-			return type_expression_parenthesized$354(value);
-		case 'subscript':
-		case 'type.expression.subscript':
-			return type_expression_subscript$351(value);
-		case 'keyof':
-		case 'type.expression.unary.keyof':
-			return type_expression_unary_keyof$350(value);
-		case 'unary.readonly':
-		case 'type.expression.unary.readonly':
-			return type_expression_unary_readonly$368(value);
-		case 'typeof':
-		case 'type.expression.unary.typeof':
-			return type_expression_unary_typeof$349(value);
-		case 'intersection':
-		case 'type.intersection':
-			if (
-				(value.types ?? []).every(
-					(item) =>
-						typeof item !== 'string' ||
-						[
-							'any',
-							'boolean',
-							'const',
-							'never',
-							'number',
-							'object',
-							'string',
-							'symbol',
-							'this',
-							'unique symbol',
-							'unknown',
-							'void'
-						].includes(item) ||
-						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-							item
-						)
-				)
-			)
-				return type_intersection$452(value);
-			return type_intersection$453(value);
-		case 'literal':
-		case 'type.literal':
-			return type_literal$352(value);
-		case 'mapped':
-		case 'type.mapped':
-			return type_mapped$397(value);
-		case 'mutable':
-		case 'type.mapped.mutable':
-			return type_mapped_mutable$397(value);
-		case 'mutable.optional':
-		case 'type.mapped.mutable.optional':
-			return unbuilt('type.intersection.types', value);
-		case 'mutable.required':
-		case 'type.mapped.mutable.required':
-			return type_mapped_mutable_required$397(value);
-		case 'mapped.optional':
-		case 'type.mapped.optional':
-			return unbuilt('type.intersection.types', value);
-		case 'mapped.readonly':
-		case 'type.mapped.readonly':
-			return unbuilt('type.intersection.types', value);
-		case 'readonly.optional':
-		case 'type.mapped.readonly.optional':
-			return unbuilt('type.intersection.types', value);
-		case 'readonly.required':
-		case 'type.mapped.readonly.required':
-			return unbuilt('type.intersection.types', value);
-		case 'mapped.required':
-		case 'type.mapped.required':
-			return type_mapped_required$397(value);
-		case 'template':
-		case 'type.template':
-			return type_template$340(value);
-		case 'union':
-		case 'type.union':
-			if (
-				(value.types ?? []).every(
-					(item) =>
-						typeof item !== 'string' ||
-						[
-							'any',
-							'boolean',
-							'const',
-							'never',
-							'number',
-							'object',
-							'string',
-							'symbol',
-							'this',
-							'unique symbol',
-							'unknown',
-							'void'
-						].includes(item) ||
-						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-							item
-						)
-				)
-			)
-				return type_union$450(value);
-			return type_union$451(value);
-		default:
-			return unbuilt('type.intersection.types', value);
-	}
-};
-type type_intersection$453_types$Item =
-	| 'any'
-	| 'boolean'
-	| 'const'
-	| 'never'
-	| 'number'
-	| 'object'
-	| 'string'
-	| 'symbol'
-	| 'this'
-	| 'unique symbol'
-	| 'unknown'
-	| 'void'
-	| Text<TypeScriptMap, 'identifier'>
-	| Text<TypeScriptMap, 'type.expression.unary.unique'>
-	| Text<TypeScriptMap, 'type.primitive.boolean'>
-	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
-	| Text<TypeScriptMap, 'type.primitive.never'>
-	| Text<TypeScriptMap, 'type.primitive.object'>
-	| Text<TypeScriptMap, 'type.primitive.string'>
-	| Text<TypeScriptMap, 'type.primitive.symbol'>
-	| Text<TypeScriptMap, 'type.primitive.unchecked'>
-	| Text<TypeScriptMap, 'type.primitive.unknown'>
-	| Text<TypeScriptMap, 'type.primitive.void'>
-	| Text<TypeScriptMap, 'type.receiver'>
-	| BuildInput<TypeScriptMap, 'identifier'>
-	| TypeScriptMap['nodes']['identifier']
-	| BuildInput<TypeScriptMap, 'identifier.qualified'>
-	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
-	| TypeScriptMap['nodes']['identifier.qualified']
-	| BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>
-	| TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>
-	| TypeScriptMap['nodes']['type.declaration.type_parameter']
-	| BuildInput<TypeScriptMap, 'type.expression.call.import'>
-	| TailInput<TypeScriptMap, 'type.expression.call.import', 'import'>
-	| TypeScriptMap['nodes']['type.expression.call.import']
-	| BuildInput<TypeScriptMap, 'type.expression.collection.list'>
-	| TailInput<TypeScriptMap, 'type.expression.collection.list', 'list'>
-	| TypeScriptMap['nodes']['type.expression.collection.list']
-	| BuildInput<TypeScriptMap, 'type.expression.collection.object'>
-	| TailInput<TypeScriptMap, 'type.expression.collection.object', 'collection.object'>
-	| TypeScriptMap['nodes']['type.expression.collection.object']
-	| BuildInput<TypeScriptMap, 'type.expression.collection.tuple'>
-	| TailInput<TypeScriptMap, 'type.expression.collection.tuple', 'tuple'>
-	| TypeScriptMap['nodes']['type.expression.collection.tuple']
-	| BuildInput<TypeScriptMap, 'type.expression.conditional'>
-	| TailInput<TypeScriptMap, 'type.expression.conditional', 'conditional'>
-	| TypeScriptMap['nodes']['type.expression.conditional']
-	| BuildInput<TypeScriptMap, 'type.expression.function'>
-	| TailInput<TypeScriptMap, 'type.expression.function', 'function'>
-	| TypeScriptMap['nodes']['type.expression.function']
-	| BuildInput<TypeScriptMap, 'type.expression.function.constructor'>
-	| TailInput<TypeScriptMap, 'type.expression.function.constructor', 'constructor'>
-	| TypeScriptMap['nodes']['type.expression.function.constructor']
-	| BuildInput<TypeScriptMap, 'type.expression.instantiation'>
-	| TailInput<TypeScriptMap, 'type.expression.instantiation', 'instantiation'>
-	| TypeScriptMap['nodes']['type.expression.instantiation']
-	| BuildInput<TypeScriptMap, 'type.expression.parenthesized'>
-	| TailInput<TypeScriptMap, 'type.expression.parenthesized', 'parenthesized'>
-	| TypeScriptMap['nodes']['type.expression.parenthesized']
-	| BuildInput<TypeScriptMap, 'type.expression.subscript'>
-	| TailInput<TypeScriptMap, 'type.expression.subscript', 'subscript'>
-	| TypeScriptMap['nodes']['type.expression.subscript']
-	| BuildInput<TypeScriptMap, 'type.expression.unary.keyof'>
-	| TailInput<TypeScriptMap, 'type.expression.unary.keyof', 'keyof'>
-	| TypeScriptMap['nodes']['type.expression.unary.keyof']
-	| BuildInput<TypeScriptMap, 'type.expression.unary.readonly'>
-	| TailInput<TypeScriptMap, 'type.expression.unary.readonly', 'unary.readonly'>
-	| TypeScriptMap['nodes']['type.expression.unary.readonly']
-	| BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>
-	| TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>
-	| TypeScriptMap['nodes']['type.expression.unary.typeof']
-	| BuildInput<TypeScriptMap, 'type.intersection'>
-	| TailInput<TypeScriptMap, 'type.intersection', 'intersection'>
-	| TypeScriptMap['nodes']['type.intersection']
-	| BuildInput<TypeScriptMap, 'type.literal'>
-	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
-	| TypeScriptMap['nodes']['type.literal']
-	| BuildInput<TypeScriptMap, 'type.mapped'>
-	| TailInput<TypeScriptMap, 'type.mapped', 'mapped'>
-	| TypeScriptMap['nodes']['type.mapped']
-	| BuildInput<TypeScriptMap, 'type.mapped.mutable'>
-	| TailInput<TypeScriptMap, 'type.mapped.mutable', 'mutable'>
-	| TypeScriptMap['nodes']['type.mapped.mutable']
-	| BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>
-	| TypeScriptMap['nodes']['type.mapped.mutable.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.mutable.required'>
-	| TailInput<TypeScriptMap, 'type.mapped.mutable.required', 'mutable.required'>
-	| TypeScriptMap['nodes']['type.mapped.mutable.required']
-	| BuildInput<TypeScriptMap, 'type.mapped.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>
-	| TypeScriptMap['nodes']['type.mapped.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>
-	| TypeScriptMap['nodes']['type.mapped.readonly']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>
-	| TypeScriptMap['nodes']['type.mapped.readonly.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>
-	| TypeScriptMap['nodes']['type.mapped.readonly.required']
-	| BuildInput<TypeScriptMap, 'type.mapped.required'>
-	| TailInput<TypeScriptMap, 'type.mapped.required', 'mapped.required'>
-	| TypeScriptMap['nodes']['type.mapped.required']
-	| BuildInput<TypeScriptMap, 'type.template'>
-	| TailInput<TypeScriptMap, 'type.template', 'template'>
-	| TypeScriptMap['nodes']['type.template']
-	| BuildInput<TypeScriptMap, 'type.union'>
-	| TailInput<TypeScriptMap, 'type.union', 'union'>
-	| TypeScriptMap['nodes']['type.union'];
-const type_intersection$453_types = (value: type_intersection$453_types$Item) => {
-	if (typeof value === 'string') {
-		switch (value) {
-			case 'any':
-				return 38;
-			case 'boolean':
-				return 40;
-			case 'const':
-				return 109;
-			case 'never':
-				return 122;
-			case 'number':
-				return 39;
-			case 'object':
-				return 44;
-			case 'string':
-				return 41;
-			case 'symbol':
-				return 42;
-			case 'this':
-				return 524;
-			case 'unique symbol':
-				return 120;
-			case 'unknown':
-				return 121;
-			case 'void':
-				return 88;
-			default:
-				if (
-					/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-						value
-					)
-				)
-					return b.identifier(value);
-				return b.identifier(value);
-		}
-	}
-	if (typeof value === 'number') {
-		return unnumbered('type.intersection.types', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (
-			seated(
-				value,
-				[
-					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 352,
-					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 451, 452, 453, 524
-				]
-			)
-		)
-			return value;
-		return unseated('type.intersection.types', value);
-	}
-	switch (value.$path) {
-		case 'identifier':
-			return identifier$1(value);
-		case 'qualified':
-		case 'identifier.qualified':
-			return identifier_qualified$316(value);
-		case 'type_parameter':
-		case 'type.declaration.type_parameter':
-			return type_declaration_type_parameter$341(value);
-		case 'import':
-		case 'type.expression.call.import':
-			return type_expression_call_import$392(value);
-		case 'list':
-		case 'type.expression.collection.list':
-			return type_expression_collection_list$366(value);
-		case 'collection.object':
-		case 'type.expression.collection.object':
-			return type_expression_collection_object$357(value);
-		case 'tuple':
-		case 'type.expression.collection.tuple':
-			return type_expression_collection_tuple$367(value);
-		case 'conditional':
-		case 'type.expression.conditional':
-			return type_expression_conditional$342(value);
-		case 'function':
-		case 'type.expression.function':
-			return unbuilt('type.intersection.types', value);
-		case 'constructor':
-		case 'type.expression.function.constructor':
-			return unbuilt('type.intersection.types', value);
-		case 'instantiation':
-		case 'type.expression.instantiation':
-			return type_expression_instantiation$343(value);
-		case 'parenthesized':
-		case 'type.expression.parenthesized':
-			return type_expression_parenthesized$354(value);
-		case 'subscript':
-		case 'type.expression.subscript':
-			return type_expression_subscript$351(value);
-		case 'keyof':
-		case 'type.expression.unary.keyof':
-			return type_expression_unary_keyof$350(value);
-		case 'unary.readonly':
-		case 'type.expression.unary.readonly':
-			return type_expression_unary_readonly$368(value);
-		case 'typeof':
-		case 'type.expression.unary.typeof':
-			return type_expression_unary_typeof$349(value);
-		case 'intersection':
-		case 'type.intersection':
-			if (
-				(value.types ?? []).every(
-					(item) =>
-						typeof item !== 'string' ||
-						[
-							'any',
-							'boolean',
-							'const',
-							'never',
-							'number',
-							'object',
-							'string',
-							'symbol',
-							'this',
-							'unique symbol',
-							'unknown',
-							'void'
-						].includes(item) ||
-						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-							item
-						)
-				)
-			)
-				return type_intersection$452(value);
-			return type_intersection$453(value);
-		case 'literal':
-		case 'type.literal':
-			return type_literal$352(value);
-		case 'mapped':
-		case 'type.mapped':
-			return type_mapped$397(value);
-		case 'mutable':
-		case 'type.mapped.mutable':
-			return type_mapped_mutable$397(value);
-		case 'mutable.optional':
-		case 'type.mapped.mutable.optional':
-			return unbuilt('type.intersection.types', value);
-		case 'mutable.required':
-		case 'type.mapped.mutable.required':
-			return type_mapped_mutable_required$397(value);
-		case 'mapped.optional':
-		case 'type.mapped.optional':
-			return unbuilt('type.intersection.types', value);
-		case 'mapped.readonly':
-		case 'type.mapped.readonly':
-			return unbuilt('type.intersection.types', value);
-		case 'readonly.optional':
-		case 'type.mapped.readonly.optional':
-			return unbuilt('type.intersection.types', value);
-		case 'readonly.required':
-		case 'type.mapped.readonly.required':
-			return unbuilt('type.intersection.types', value);
-		case 'mapped.required':
-		case 'type.mapped.required':
-			return type_mapped_required$397(value);
-		case 'template':
-		case 'type.template':
-			return type_template$340(value);
-		case 'union':
-		case 'type.union':
-			if (
-				(value.types ?? []).every(
-					(item) =>
-						typeof item !== 'string' ||
-						[
-							'any',
-							'boolean',
-							'const',
-							'never',
-							'number',
-							'object',
-							'string',
-							'symbol',
-							'this',
-							'unique symbol',
-							'unknown',
-							'void'
-						].includes(item) ||
-						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-							item
-						)
-				)
-			)
-				return type_union$450(value);
-			return type_union$451(value);
-		default:
-			return unbuilt('type.intersection.types', value);
 	}
 };
 type type_literal$352_value$Item =
@@ -127024,6 +124673,12 @@ type type_mapped$397_nameType$Item =
 	| BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>
 	| TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
+	| BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>
+	| TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>
+	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
+	| BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>
+	| TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>
+	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
 	| BuildInput<TypeScriptMap, 'type.expression.call.import'>
 	| TailInput<TypeScriptMap, 'type.expression.call.import', 'import'>
 	| TypeScriptMap['nodes']['type.expression.call.import']
@@ -127063,9 +124718,6 @@ type type_mapped$397_nameType$Item =
 	| BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>
 	| TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>
 	| TypeScriptMap['nodes']['type.expression.unary.typeof']
-	| BuildInput<TypeScriptMap, 'type.intersection'>
-	| TailInput<TypeScriptMap, 'type.intersection', 'intersection'>
-	| TypeScriptMap['nodes']['type.intersection']
 	| BuildInput<TypeScriptMap, 'type.literal'>
 	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
 	| TypeScriptMap['nodes']['type.literal']
@@ -127098,10 +124750,7 @@ type type_mapped$397_nameType$Item =
 	| TypeScriptMap['nodes']['type.mapped.required']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
-	| TypeScriptMap['nodes']['type.template']
-	| BuildInput<TypeScriptMap, 'type.union'>
-	| TailInput<TypeScriptMap, 'type.union', 'union'>
-	| TypeScriptMap['nodes']['type.union'];
+	| TypeScriptMap['nodes']['type.template'];
 const type_mapped$397_nameType = (value: type_mapped$397_nameType$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -127148,7 +124797,7 @@ const type_mapped$397_nameType = (value: type_mapped$397_nameType$Item) => {
 				value,
 				[
 					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 352,
-					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 451, 452, 453, 524
+					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
 				]
 			)
 		)
@@ -127164,6 +124813,12 @@ const type_mapped$397_nameType = (value: type_mapped$397_nameType$Item) => {
 		case 'type_parameter':
 		case 'type.declaration.type_parameter':
 			return type_declaration_type_parameter$341(value);
+		case 'and':
+		case 'type.expression.binary.logical.and':
+			return type_expression_binary_logical_and$452(value);
+		case 'or':
+		case 'type.expression.binary.logical.or':
+			return type_expression_binary_logical_or$450(value);
 		case 'import':
 		case 'type.expression.call.import':
 			return type_expression_call_import$392(value);
@@ -127203,33 +124858,6 @@ const type_mapped$397_nameType = (value: type_mapped$397_nameType$Item) => {
 		case 'typeof':
 		case 'type.expression.unary.typeof':
 			return type_expression_unary_typeof$349(value);
-		case 'intersection':
-		case 'type.intersection':
-			if (
-				(value.types ?? []).every(
-					(item) =>
-						typeof item !== 'string' ||
-						[
-							'any',
-							'boolean',
-							'const',
-							'never',
-							'number',
-							'object',
-							'string',
-							'symbol',
-							'this',
-							'unique symbol',
-							'unknown',
-							'void'
-						].includes(item) ||
-						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-							item
-						)
-				)
-			)
-				return type_intersection$452(value);
-			return type_intersection$453(value);
 		case 'literal':
 		case 'type.literal':
 			return type_literal$352(value);
@@ -127263,33 +124891,6 @@ const type_mapped$397_nameType = (value: type_mapped$397_nameType$Item) => {
 		case 'template':
 		case 'type.template':
 			return type_template$340(value);
-		case 'union':
-		case 'type.union':
-			if (
-				(value.types ?? []).every(
-					(item) =>
-						typeof item !== 'string' ||
-						[
-							'any',
-							'boolean',
-							'const',
-							'never',
-							'number',
-							'object',
-							'string',
-							'symbol',
-							'this',
-							'unique symbol',
-							'unknown',
-							'void'
-						].includes(item) ||
-						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-							item
-						)
-				)
-			)
-				return type_union$450(value);
-			return type_union$451(value);
 		default:
 			return unbuilt('type.mapped.nameType', value);
 	}
@@ -127327,6 +124928,12 @@ type type_mapped$397_type$Item =
 	| BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>
 	| TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
+	| BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>
+	| TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>
+	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
+	| BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>
+	| TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>
+	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
 	| BuildInput<TypeScriptMap, 'type.expression.call.import'>
 	| TailInput<TypeScriptMap, 'type.expression.call.import', 'import'>
 	| TypeScriptMap['nodes']['type.expression.call.import']
@@ -127366,9 +124973,6 @@ type type_mapped$397_type$Item =
 	| BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>
 	| TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>
 	| TypeScriptMap['nodes']['type.expression.unary.typeof']
-	| BuildInput<TypeScriptMap, 'type.intersection'>
-	| TailInput<TypeScriptMap, 'type.intersection', 'intersection'>
-	| TypeScriptMap['nodes']['type.intersection']
 	| BuildInput<TypeScriptMap, 'type.literal'>
 	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
 	| TypeScriptMap['nodes']['type.literal']
@@ -127401,10 +125005,7 @@ type type_mapped$397_type$Item =
 	| TypeScriptMap['nodes']['type.mapped.required']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
-	| TypeScriptMap['nodes']['type.template']
-	| BuildInput<TypeScriptMap, 'type.union'>
-	| TailInput<TypeScriptMap, 'type.union', 'union'>
-	| TypeScriptMap['nodes']['type.union'];
+	| TypeScriptMap['nodes']['type.template'];
 const type_mapped$397_type = (value: type_mapped$397_type$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -127451,7 +125052,7 @@ const type_mapped$397_type = (value: type_mapped$397_type$Item) => {
 				value,
 				[
 					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 352,
-					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 451, 452, 453, 524
+					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
 				]
 			)
 		)
@@ -127467,6 +125068,12 @@ const type_mapped$397_type = (value: type_mapped$397_type$Item) => {
 		case 'type_parameter':
 		case 'type.declaration.type_parameter':
 			return b.typeAnnotation(type_declaration_type_parameter$341(value));
+		case 'and':
+		case 'type.expression.binary.logical.and':
+			return b.typeAnnotation(type_expression_binary_logical_and$452(value));
+		case 'or':
+		case 'type.expression.binary.logical.or':
+			return b.typeAnnotation(type_expression_binary_logical_or$450(value));
 		case 'import':
 		case 'type.expression.call.import':
 			return b.typeAnnotation(type_expression_call_import$392(value));
@@ -127506,33 +125113,6 @@ const type_mapped$397_type = (value: type_mapped$397_type$Item) => {
 		case 'typeof':
 		case 'type.expression.unary.typeof':
 			return b.typeAnnotation(type_expression_unary_typeof$349(value));
-		case 'intersection':
-		case 'type.intersection':
-			if (
-				(value.types ?? []).every(
-					(item) =>
-						typeof item !== 'string' ||
-						[
-							'any',
-							'boolean',
-							'const',
-							'never',
-							'number',
-							'object',
-							'string',
-							'symbol',
-							'this',
-							'unique symbol',
-							'unknown',
-							'void'
-						].includes(item) ||
-						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-							item
-						)
-				)
-			)
-				return b.typeAnnotation(type_intersection$452(value));
-			return b.typeAnnotation(type_intersection$453(value));
 		case 'literal':
 		case 'type.literal':
 			return b.typeAnnotation(type_literal$352(value));
@@ -127566,33 +125146,6 @@ const type_mapped$397_type = (value: type_mapped$397_type$Item) => {
 		case 'template':
 		case 'type.template':
 			return b.typeAnnotation(type_template$340(value));
-		case 'union':
-		case 'type.union':
-			if (
-				(value.types ?? []).every(
-					(item) =>
-						typeof item !== 'string' ||
-						[
-							'any',
-							'boolean',
-							'const',
-							'never',
-							'number',
-							'object',
-							'string',
-							'symbol',
-							'this',
-							'unique symbol',
-							'unknown',
-							'void'
-						].includes(item) ||
-						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-							item
-						)
-				)
-			)
-				return b.typeAnnotation(type_union$450(value));
-			return b.typeAnnotation(type_union$451(value));
 		default:
 			return unbuilt('type.mapped.type', value);
 	}
@@ -127646,6 +125199,12 @@ type type_mapped_mutable$397_nameType$Item =
 	| BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>
 	| TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
+	| BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>
+	| TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>
+	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
+	| BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>
+	| TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>
+	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
 	| BuildInput<TypeScriptMap, 'type.expression.call.import'>
 	| TailInput<TypeScriptMap, 'type.expression.call.import', 'import'>
 	| TypeScriptMap['nodes']['type.expression.call.import']
@@ -127685,9 +125244,6 @@ type type_mapped_mutable$397_nameType$Item =
 	| BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>
 	| TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>
 	| TypeScriptMap['nodes']['type.expression.unary.typeof']
-	| BuildInput<TypeScriptMap, 'type.intersection'>
-	| TailInput<TypeScriptMap, 'type.intersection', 'intersection'>
-	| TypeScriptMap['nodes']['type.intersection']
 	| BuildInput<TypeScriptMap, 'type.literal'>
 	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
 	| TypeScriptMap['nodes']['type.literal']
@@ -127720,10 +125276,7 @@ type type_mapped_mutable$397_nameType$Item =
 	| TypeScriptMap['nodes']['type.mapped.required']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
-	| TypeScriptMap['nodes']['type.template']
-	| BuildInput<TypeScriptMap, 'type.union'>
-	| TailInput<TypeScriptMap, 'type.union', 'union'>
-	| TypeScriptMap['nodes']['type.union'];
+	| TypeScriptMap['nodes']['type.template'];
 const type_mapped_mutable$397_nameType = (value: type_mapped_mutable$397_nameType$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -127770,7 +125323,7 @@ const type_mapped_mutable$397_nameType = (value: type_mapped_mutable$397_nameTyp
 				value,
 				[
 					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 352,
-					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 451, 452, 453, 524
+					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
 				]
 			)
 		)
@@ -127786,6 +125339,12 @@ const type_mapped_mutable$397_nameType = (value: type_mapped_mutable$397_nameTyp
 		case 'type_parameter':
 		case 'type.declaration.type_parameter':
 			return type_declaration_type_parameter$341(value);
+		case 'and':
+		case 'type.expression.binary.logical.and':
+			return type_expression_binary_logical_and$452(value);
+		case 'or':
+		case 'type.expression.binary.logical.or':
+			return type_expression_binary_logical_or$450(value);
 		case 'import':
 		case 'type.expression.call.import':
 			return type_expression_call_import$392(value);
@@ -127825,33 +125384,6 @@ const type_mapped_mutable$397_nameType = (value: type_mapped_mutable$397_nameTyp
 		case 'typeof':
 		case 'type.expression.unary.typeof':
 			return type_expression_unary_typeof$349(value);
-		case 'intersection':
-		case 'type.intersection':
-			if (
-				(value.types ?? []).every(
-					(item) =>
-						typeof item !== 'string' ||
-						[
-							'any',
-							'boolean',
-							'const',
-							'never',
-							'number',
-							'object',
-							'string',
-							'symbol',
-							'this',
-							'unique symbol',
-							'unknown',
-							'void'
-						].includes(item) ||
-						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-							item
-						)
-				)
-			)
-				return type_intersection$452(value);
-			return type_intersection$453(value);
 		case 'literal':
 		case 'type.literal':
 			return type_literal$352(value);
@@ -127885,33 +125417,6 @@ const type_mapped_mutable$397_nameType = (value: type_mapped_mutable$397_nameTyp
 		case 'template':
 		case 'type.template':
 			return type_template$340(value);
-		case 'union':
-		case 'type.union':
-			if (
-				(value.types ?? []).every(
-					(item) =>
-						typeof item !== 'string' ||
-						[
-							'any',
-							'boolean',
-							'const',
-							'never',
-							'number',
-							'object',
-							'string',
-							'symbol',
-							'this',
-							'unique symbol',
-							'unknown',
-							'void'
-						].includes(item) ||
-						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-							item
-						)
-				)
-			)
-				return type_union$450(value);
-			return type_union$451(value);
 		default:
 			return unbuilt('type.mapped.mutable.nameType', value);
 	}
@@ -127949,6 +125454,12 @@ type type_mapped_mutable$397_type$Item =
 	| BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>
 	| TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
+	| BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>
+	| TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>
+	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
+	| BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>
+	| TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>
+	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
 	| BuildInput<TypeScriptMap, 'type.expression.call.import'>
 	| TailInput<TypeScriptMap, 'type.expression.call.import', 'import'>
 	| TypeScriptMap['nodes']['type.expression.call.import']
@@ -127988,9 +125499,6 @@ type type_mapped_mutable$397_type$Item =
 	| BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>
 	| TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>
 	| TypeScriptMap['nodes']['type.expression.unary.typeof']
-	| BuildInput<TypeScriptMap, 'type.intersection'>
-	| TailInput<TypeScriptMap, 'type.intersection', 'intersection'>
-	| TypeScriptMap['nodes']['type.intersection']
 	| BuildInput<TypeScriptMap, 'type.literal'>
 	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
 	| TypeScriptMap['nodes']['type.literal']
@@ -128023,10 +125531,7 @@ type type_mapped_mutable$397_type$Item =
 	| TypeScriptMap['nodes']['type.mapped.required']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
-	| TypeScriptMap['nodes']['type.template']
-	| BuildInput<TypeScriptMap, 'type.union'>
-	| TailInput<TypeScriptMap, 'type.union', 'union'>
-	| TypeScriptMap['nodes']['type.union'];
+	| TypeScriptMap['nodes']['type.template'];
 const type_mapped_mutable$397_type = (value: type_mapped_mutable$397_type$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -128073,7 +125578,7 @@ const type_mapped_mutable$397_type = (value: type_mapped_mutable$397_type$Item) 
 				value,
 				[
 					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 352,
-					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 451, 452, 453, 524
+					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
 				]
 			)
 		)
@@ -128089,6 +125594,12 @@ const type_mapped_mutable$397_type = (value: type_mapped_mutable$397_type$Item) 
 		case 'type_parameter':
 		case 'type.declaration.type_parameter':
 			return b.typeAnnotation(type_declaration_type_parameter$341(value));
+		case 'and':
+		case 'type.expression.binary.logical.and':
+			return b.typeAnnotation(type_expression_binary_logical_and$452(value));
+		case 'or':
+		case 'type.expression.binary.logical.or':
+			return b.typeAnnotation(type_expression_binary_logical_or$450(value));
 		case 'import':
 		case 'type.expression.call.import':
 			return b.typeAnnotation(type_expression_call_import$392(value));
@@ -128128,33 +125639,6 @@ const type_mapped_mutable$397_type = (value: type_mapped_mutable$397_type$Item) 
 		case 'typeof':
 		case 'type.expression.unary.typeof':
 			return b.typeAnnotation(type_expression_unary_typeof$349(value));
-		case 'intersection':
-		case 'type.intersection':
-			if (
-				(value.types ?? []).every(
-					(item) =>
-						typeof item !== 'string' ||
-						[
-							'any',
-							'boolean',
-							'const',
-							'never',
-							'number',
-							'object',
-							'string',
-							'symbol',
-							'this',
-							'unique symbol',
-							'unknown',
-							'void'
-						].includes(item) ||
-						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-							item
-						)
-				)
-			)
-				return b.typeAnnotation(type_intersection$452(value));
-			return b.typeAnnotation(type_intersection$453(value));
 		case 'literal':
 		case 'type.literal':
 			return b.typeAnnotation(type_literal$352(value));
@@ -128188,33 +125672,6 @@ const type_mapped_mutable$397_type = (value: type_mapped_mutable$397_type$Item) 
 		case 'template':
 		case 'type.template':
 			return b.typeAnnotation(type_template$340(value));
-		case 'union':
-		case 'type.union':
-			if (
-				(value.types ?? []).every(
-					(item) =>
-						typeof item !== 'string' ||
-						[
-							'any',
-							'boolean',
-							'const',
-							'never',
-							'number',
-							'object',
-							'string',
-							'symbol',
-							'this',
-							'unique symbol',
-							'unknown',
-							'void'
-						].includes(item) ||
-						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-							item
-						)
-				)
-			)
-				return b.typeAnnotation(type_union$450(value));
-			return b.typeAnnotation(type_union$451(value));
 		default:
 			return unbuilt('type.mapped.mutable.type', value);
 	}
@@ -128268,6 +125725,12 @@ type type_mapped_mutable_required$397_nameType$Item =
 	| BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>
 	| TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
+	| BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>
+	| TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>
+	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
+	| BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>
+	| TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>
+	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
 	| BuildInput<TypeScriptMap, 'type.expression.call.import'>
 	| TailInput<TypeScriptMap, 'type.expression.call.import', 'import'>
 	| TypeScriptMap['nodes']['type.expression.call.import']
@@ -128307,9 +125770,6 @@ type type_mapped_mutable_required$397_nameType$Item =
 	| BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>
 	| TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>
 	| TypeScriptMap['nodes']['type.expression.unary.typeof']
-	| BuildInput<TypeScriptMap, 'type.intersection'>
-	| TailInput<TypeScriptMap, 'type.intersection', 'intersection'>
-	| TypeScriptMap['nodes']['type.intersection']
 	| BuildInput<TypeScriptMap, 'type.literal'>
 	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
 	| TypeScriptMap['nodes']['type.literal']
@@ -128342,10 +125802,7 @@ type type_mapped_mutable_required$397_nameType$Item =
 	| TypeScriptMap['nodes']['type.mapped.required']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
-	| TypeScriptMap['nodes']['type.template']
-	| BuildInput<TypeScriptMap, 'type.union'>
-	| TailInput<TypeScriptMap, 'type.union', 'union'>
-	| TypeScriptMap['nodes']['type.union'];
+	| TypeScriptMap['nodes']['type.template'];
 const type_mapped_mutable_required$397_nameType = (value: type_mapped_mutable_required$397_nameType$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -128392,7 +125849,7 @@ const type_mapped_mutable_required$397_nameType = (value: type_mapped_mutable_re
 				value,
 				[
 					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 352,
-					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 451, 452, 453, 524
+					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
 				]
 			)
 		)
@@ -128408,6 +125865,12 @@ const type_mapped_mutable_required$397_nameType = (value: type_mapped_mutable_re
 		case 'type_parameter':
 		case 'type.declaration.type_parameter':
 			return type_declaration_type_parameter$341(value);
+		case 'and':
+		case 'type.expression.binary.logical.and':
+			return type_expression_binary_logical_and$452(value);
+		case 'or':
+		case 'type.expression.binary.logical.or':
+			return type_expression_binary_logical_or$450(value);
 		case 'import':
 		case 'type.expression.call.import':
 			return type_expression_call_import$392(value);
@@ -128447,33 +125910,6 @@ const type_mapped_mutable_required$397_nameType = (value: type_mapped_mutable_re
 		case 'typeof':
 		case 'type.expression.unary.typeof':
 			return type_expression_unary_typeof$349(value);
-		case 'intersection':
-		case 'type.intersection':
-			if (
-				(value.types ?? []).every(
-					(item) =>
-						typeof item !== 'string' ||
-						[
-							'any',
-							'boolean',
-							'const',
-							'never',
-							'number',
-							'object',
-							'string',
-							'symbol',
-							'this',
-							'unique symbol',
-							'unknown',
-							'void'
-						].includes(item) ||
-						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-							item
-						)
-				)
-			)
-				return type_intersection$452(value);
-			return type_intersection$453(value);
 		case 'literal':
 		case 'type.literal':
 			return type_literal$352(value);
@@ -128507,33 +125943,6 @@ const type_mapped_mutable_required$397_nameType = (value: type_mapped_mutable_re
 		case 'template':
 		case 'type.template':
 			return type_template$340(value);
-		case 'union':
-		case 'type.union':
-			if (
-				(value.types ?? []).every(
-					(item) =>
-						typeof item !== 'string' ||
-						[
-							'any',
-							'boolean',
-							'const',
-							'never',
-							'number',
-							'object',
-							'string',
-							'symbol',
-							'this',
-							'unique symbol',
-							'unknown',
-							'void'
-						].includes(item) ||
-						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-							item
-						)
-				)
-			)
-				return type_union$450(value);
-			return type_union$451(value);
 		default:
 			return unbuilt('type.mapped.mutable.required.nameType', value);
 	}
@@ -128571,6 +125980,12 @@ type type_mapped_mutable_required$397_type$Item =
 	| BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>
 	| TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
+	| BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>
+	| TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>
+	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
+	| BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>
+	| TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>
+	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
 	| BuildInput<TypeScriptMap, 'type.expression.call.import'>
 	| TailInput<TypeScriptMap, 'type.expression.call.import', 'import'>
 	| TypeScriptMap['nodes']['type.expression.call.import']
@@ -128610,9 +126025,6 @@ type type_mapped_mutable_required$397_type$Item =
 	| BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>
 	| TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>
 	| TypeScriptMap['nodes']['type.expression.unary.typeof']
-	| BuildInput<TypeScriptMap, 'type.intersection'>
-	| TailInput<TypeScriptMap, 'type.intersection', 'intersection'>
-	| TypeScriptMap['nodes']['type.intersection']
 	| BuildInput<TypeScriptMap, 'type.literal'>
 	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
 	| TypeScriptMap['nodes']['type.literal']
@@ -128645,10 +126057,7 @@ type type_mapped_mutable_required$397_type$Item =
 	| TypeScriptMap['nodes']['type.mapped.required']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
-	| TypeScriptMap['nodes']['type.template']
-	| BuildInput<TypeScriptMap, 'type.union'>
-	| TailInput<TypeScriptMap, 'type.union', 'union'>
-	| TypeScriptMap['nodes']['type.union'];
+	| TypeScriptMap['nodes']['type.template'];
 const type_mapped_mutable_required$397_type = (value: type_mapped_mutable_required$397_type$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -128695,7 +126104,7 @@ const type_mapped_mutable_required$397_type = (value: type_mapped_mutable_requir
 				value,
 				[
 					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 352,
-					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 451, 452, 453, 524
+					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
 				]
 			)
 		)
@@ -128711,6 +126120,12 @@ const type_mapped_mutable_required$397_type = (value: type_mapped_mutable_requir
 		case 'type_parameter':
 		case 'type.declaration.type_parameter':
 			return b.typeAnnotation(type_declaration_type_parameter$341(value));
+		case 'and':
+		case 'type.expression.binary.logical.and':
+			return b.typeAnnotation(type_expression_binary_logical_and$452(value));
+		case 'or':
+		case 'type.expression.binary.logical.or':
+			return b.typeAnnotation(type_expression_binary_logical_or$450(value));
 		case 'import':
 		case 'type.expression.call.import':
 			return b.typeAnnotation(type_expression_call_import$392(value));
@@ -128750,33 +126165,6 @@ const type_mapped_mutable_required$397_type = (value: type_mapped_mutable_requir
 		case 'typeof':
 		case 'type.expression.unary.typeof':
 			return b.typeAnnotation(type_expression_unary_typeof$349(value));
-		case 'intersection':
-		case 'type.intersection':
-			if (
-				(value.types ?? []).every(
-					(item) =>
-						typeof item !== 'string' ||
-						[
-							'any',
-							'boolean',
-							'const',
-							'never',
-							'number',
-							'object',
-							'string',
-							'symbol',
-							'this',
-							'unique symbol',
-							'unknown',
-							'void'
-						].includes(item) ||
-						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-							item
-						)
-				)
-			)
-				return b.typeAnnotation(type_intersection$452(value));
-			return b.typeAnnotation(type_intersection$453(value));
 		case 'literal':
 		case 'type.literal':
 			return b.typeAnnotation(type_literal$352(value));
@@ -128810,33 +126198,6 @@ const type_mapped_mutable_required$397_type = (value: type_mapped_mutable_requir
 		case 'template':
 		case 'type.template':
 			return b.typeAnnotation(type_template$340(value));
-		case 'union':
-		case 'type.union':
-			if (
-				(value.types ?? []).every(
-					(item) =>
-						typeof item !== 'string' ||
-						[
-							'any',
-							'boolean',
-							'const',
-							'never',
-							'number',
-							'object',
-							'string',
-							'symbol',
-							'this',
-							'unique symbol',
-							'unknown',
-							'void'
-						].includes(item) ||
-						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-							item
-						)
-				)
-			)
-				return b.typeAnnotation(type_union$450(value));
-			return b.typeAnnotation(type_union$451(value));
 		default:
 			return unbuilt('type.mapped.mutable.required.type', value);
 	}
@@ -128890,6 +126251,12 @@ type type_mapped_required$397_nameType$Item =
 	| BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>
 	| TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
+	| BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>
+	| TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>
+	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
+	| BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>
+	| TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>
+	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
 	| BuildInput<TypeScriptMap, 'type.expression.call.import'>
 	| TailInput<TypeScriptMap, 'type.expression.call.import', 'import'>
 	| TypeScriptMap['nodes']['type.expression.call.import']
@@ -128929,9 +126296,6 @@ type type_mapped_required$397_nameType$Item =
 	| BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>
 	| TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>
 	| TypeScriptMap['nodes']['type.expression.unary.typeof']
-	| BuildInput<TypeScriptMap, 'type.intersection'>
-	| TailInput<TypeScriptMap, 'type.intersection', 'intersection'>
-	| TypeScriptMap['nodes']['type.intersection']
 	| BuildInput<TypeScriptMap, 'type.literal'>
 	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
 	| TypeScriptMap['nodes']['type.literal']
@@ -128964,10 +126328,7 @@ type type_mapped_required$397_nameType$Item =
 	| TypeScriptMap['nodes']['type.mapped.required']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
-	| TypeScriptMap['nodes']['type.template']
-	| BuildInput<TypeScriptMap, 'type.union'>
-	| TailInput<TypeScriptMap, 'type.union', 'union'>
-	| TypeScriptMap['nodes']['type.union'];
+	| TypeScriptMap['nodes']['type.template'];
 const type_mapped_required$397_nameType = (value: type_mapped_required$397_nameType$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -129014,7 +126375,7 @@ const type_mapped_required$397_nameType = (value: type_mapped_required$397_nameT
 				value,
 				[
 					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 352,
-					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 451, 452, 453, 524
+					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
 				]
 			)
 		)
@@ -129030,6 +126391,12 @@ const type_mapped_required$397_nameType = (value: type_mapped_required$397_nameT
 		case 'type_parameter':
 		case 'type.declaration.type_parameter':
 			return type_declaration_type_parameter$341(value);
+		case 'and':
+		case 'type.expression.binary.logical.and':
+			return type_expression_binary_logical_and$452(value);
+		case 'or':
+		case 'type.expression.binary.logical.or':
+			return type_expression_binary_logical_or$450(value);
 		case 'import':
 		case 'type.expression.call.import':
 			return type_expression_call_import$392(value);
@@ -129069,33 +126436,6 @@ const type_mapped_required$397_nameType = (value: type_mapped_required$397_nameT
 		case 'typeof':
 		case 'type.expression.unary.typeof':
 			return type_expression_unary_typeof$349(value);
-		case 'intersection':
-		case 'type.intersection':
-			if (
-				(value.types ?? []).every(
-					(item) =>
-						typeof item !== 'string' ||
-						[
-							'any',
-							'boolean',
-							'const',
-							'never',
-							'number',
-							'object',
-							'string',
-							'symbol',
-							'this',
-							'unique symbol',
-							'unknown',
-							'void'
-						].includes(item) ||
-						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-							item
-						)
-				)
-			)
-				return type_intersection$452(value);
-			return type_intersection$453(value);
 		case 'literal':
 		case 'type.literal':
 			return type_literal$352(value);
@@ -129129,33 +126469,6 @@ const type_mapped_required$397_nameType = (value: type_mapped_required$397_nameT
 		case 'template':
 		case 'type.template':
 			return type_template$340(value);
-		case 'union':
-		case 'type.union':
-			if (
-				(value.types ?? []).every(
-					(item) =>
-						typeof item !== 'string' ||
-						[
-							'any',
-							'boolean',
-							'const',
-							'never',
-							'number',
-							'object',
-							'string',
-							'symbol',
-							'this',
-							'unique symbol',
-							'unknown',
-							'void'
-						].includes(item) ||
-						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-							item
-						)
-				)
-			)
-				return type_union$450(value);
-			return type_union$451(value);
 		default:
 			return unbuilt('type.mapped.required.nameType', value);
 	}
@@ -129193,6 +126506,12 @@ type type_mapped_required$397_type$Item =
 	| BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>
 	| TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
+	| BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>
+	| TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>
+	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
+	| BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>
+	| TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>
+	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
 	| BuildInput<TypeScriptMap, 'type.expression.call.import'>
 	| TailInput<TypeScriptMap, 'type.expression.call.import', 'import'>
 	| TypeScriptMap['nodes']['type.expression.call.import']
@@ -129232,9 +126551,6 @@ type type_mapped_required$397_type$Item =
 	| BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>
 	| TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>
 	| TypeScriptMap['nodes']['type.expression.unary.typeof']
-	| BuildInput<TypeScriptMap, 'type.intersection'>
-	| TailInput<TypeScriptMap, 'type.intersection', 'intersection'>
-	| TypeScriptMap['nodes']['type.intersection']
 	| BuildInput<TypeScriptMap, 'type.literal'>
 	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
 	| TypeScriptMap['nodes']['type.literal']
@@ -129267,10 +126583,7 @@ type type_mapped_required$397_type$Item =
 	| TypeScriptMap['nodes']['type.mapped.required']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
-	| TypeScriptMap['nodes']['type.template']
-	| BuildInput<TypeScriptMap, 'type.union'>
-	| TailInput<TypeScriptMap, 'type.union', 'union'>
-	| TypeScriptMap['nodes']['type.union'];
+	| TypeScriptMap['nodes']['type.template'];
 const type_mapped_required$397_type = (value: type_mapped_required$397_type$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -129317,7 +126630,7 @@ const type_mapped_required$397_type = (value: type_mapped_required$397_type$Item
 				value,
 				[
 					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 352,
-					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 451, 452, 453, 524
+					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
 				]
 			)
 		)
@@ -129333,6 +126646,12 @@ const type_mapped_required$397_type = (value: type_mapped_required$397_type$Item
 		case 'type_parameter':
 		case 'type.declaration.type_parameter':
 			return b.typeAnnotation(type_declaration_type_parameter$341(value));
+		case 'and':
+		case 'type.expression.binary.logical.and':
+			return b.typeAnnotation(type_expression_binary_logical_and$452(value));
+		case 'or':
+		case 'type.expression.binary.logical.or':
+			return b.typeAnnotation(type_expression_binary_logical_or$450(value));
 		case 'import':
 		case 'type.expression.call.import':
 			return b.typeAnnotation(type_expression_call_import$392(value));
@@ -129372,33 +126691,6 @@ const type_mapped_required$397_type = (value: type_mapped_required$397_type$Item
 		case 'typeof':
 		case 'type.expression.unary.typeof':
 			return b.typeAnnotation(type_expression_unary_typeof$349(value));
-		case 'intersection':
-		case 'type.intersection':
-			if (
-				(value.types ?? []).every(
-					(item) =>
-						typeof item !== 'string' ||
-						[
-							'any',
-							'boolean',
-							'const',
-							'never',
-							'number',
-							'object',
-							'string',
-							'symbol',
-							'this',
-							'unique symbol',
-							'unknown',
-							'void'
-						].includes(item) ||
-						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-							item
-						)
-				)
-			)
-				return b.typeAnnotation(type_intersection$452(value));
-			return b.typeAnnotation(type_intersection$453(value));
 		case 'literal':
 		case 'type.literal':
 			return b.typeAnnotation(type_literal$352(value));
@@ -129432,33 +126724,6 @@ const type_mapped_required$397_type = (value: type_mapped_required$397_type$Item
 		case 'template':
 		case 'type.template':
 			return b.typeAnnotation(type_template$340(value));
-		case 'union':
-		case 'type.union':
-			if (
-				(value.types ?? []).every(
-					(item) =>
-						typeof item !== 'string' ||
-						[
-							'any',
-							'boolean',
-							'const',
-							'never',
-							'number',
-							'object',
-							'string',
-							'symbol',
-							'this',
-							'unique symbol',
-							'unknown',
-							'void'
-						].includes(item) ||
-						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-							item
-						)
-				)
-			)
-				return b.typeAnnotation(type_union$450(value));
-			return b.typeAnnotation(type_union$451(value));
 		default:
 			return unbuilt('type.mapped.required.type', value);
 	}
@@ -129512,6 +126777,12 @@ type type_optional$334_type$Item =
 	| BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>
 	| TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
+	| BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>
+	| TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>
+	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
+	| BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>
+	| TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>
+	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
 	| BuildInput<TypeScriptMap, 'type.expression.call.import'>
 	| TailInput<TypeScriptMap, 'type.expression.call.import', 'import'>
 	| TypeScriptMap['nodes']['type.expression.call.import']
@@ -129551,9 +126822,6 @@ type type_optional$334_type$Item =
 	| BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>
 	| TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>
 	| TypeScriptMap['nodes']['type.expression.unary.typeof']
-	| BuildInput<TypeScriptMap, 'type.intersection'>
-	| TailInput<TypeScriptMap, 'type.intersection', 'intersection'>
-	| TypeScriptMap['nodes']['type.intersection']
 	| BuildInput<TypeScriptMap, 'type.literal'>
 	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
 	| TypeScriptMap['nodes']['type.literal']
@@ -129586,10 +126854,7 @@ type type_optional$334_type$Item =
 	| TypeScriptMap['nodes']['type.mapped.required']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
-	| TypeScriptMap['nodes']['type.template']
-	| BuildInput<TypeScriptMap, 'type.union'>
-	| TailInput<TypeScriptMap, 'type.union', 'union'>
-	| TypeScriptMap['nodes']['type.union'];
+	| TypeScriptMap['nodes']['type.template'];
 const type_optional$334_type = (value: type_optional$334_type$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -129636,7 +126901,7 @@ const type_optional$334_type = (value: type_optional$334_type$Item) => {
 				value,
 				[
 					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 352,
-					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 451, 452, 453, 524
+					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
 				]
 			)
 		)
@@ -129652,6 +126917,12 @@ const type_optional$334_type = (value: type_optional$334_type$Item) => {
 		case 'type_parameter':
 		case 'type.declaration.type_parameter':
 			return type_declaration_type_parameter$341(value);
+		case 'and':
+		case 'type.expression.binary.logical.and':
+			return type_expression_binary_logical_and$452(value);
+		case 'or':
+		case 'type.expression.binary.logical.or':
+			return type_expression_binary_logical_or$450(value);
 		case 'import':
 		case 'type.expression.call.import':
 			return type_expression_call_import$392(value);
@@ -129691,33 +126962,6 @@ const type_optional$334_type = (value: type_optional$334_type$Item) => {
 		case 'typeof':
 		case 'type.expression.unary.typeof':
 			return type_expression_unary_typeof$349(value);
-		case 'intersection':
-		case 'type.intersection':
-			if (
-				(value.types ?? []).every(
-					(item) =>
-						typeof item !== 'string' ||
-						[
-							'any',
-							'boolean',
-							'const',
-							'never',
-							'number',
-							'object',
-							'string',
-							'symbol',
-							'this',
-							'unique symbol',
-							'unknown',
-							'void'
-						].includes(item) ||
-						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-							item
-						)
-				)
-			)
-				return type_intersection$452(value);
-			return type_intersection$453(value);
 		case 'literal':
 		case 'type.literal':
 			return type_literal$352(value);
@@ -129751,33 +126995,6 @@ const type_optional$334_type = (value: type_optional$334_type$Item) => {
 		case 'template':
 		case 'type.template':
 			return type_template$340(value);
-		case 'union':
-		case 'type.union':
-			if (
-				(value.types ?? []).every(
-					(item) =>
-						typeof item !== 'string' ||
-						[
-							'any',
-							'boolean',
-							'const',
-							'never',
-							'number',
-							'object',
-							'string',
-							'symbol',
-							'this',
-							'unique symbol',
-							'unknown',
-							'void'
-						].includes(item) ||
-						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-							item
-						)
-				)
-			)
-				return type_union$450(value);
-			return type_union$451(value);
 		default:
 			return unbuilt('type.optional.type', value);
 	}
@@ -129815,6 +127032,12 @@ type type_rest$335_type$Item =
 	| BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>
 	| TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
+	| BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>
+	| TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>
+	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
+	| BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>
+	| TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>
+	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
 	| BuildInput<TypeScriptMap, 'type.expression.call.import'>
 	| TailInput<TypeScriptMap, 'type.expression.call.import', 'import'>
 	| TypeScriptMap['nodes']['type.expression.call.import']
@@ -129854,9 +127077,6 @@ type type_rest$335_type$Item =
 	| BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>
 	| TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>
 	| TypeScriptMap['nodes']['type.expression.unary.typeof']
-	| BuildInput<TypeScriptMap, 'type.intersection'>
-	| TailInput<TypeScriptMap, 'type.intersection', 'intersection'>
-	| TypeScriptMap['nodes']['type.intersection']
 	| BuildInput<TypeScriptMap, 'type.literal'>
 	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
 	| TypeScriptMap['nodes']['type.literal']
@@ -129889,10 +127109,7 @@ type type_rest$335_type$Item =
 	| TypeScriptMap['nodes']['type.mapped.required']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
-	| TypeScriptMap['nodes']['type.template']
-	| BuildInput<TypeScriptMap, 'type.union'>
-	| TailInput<TypeScriptMap, 'type.union', 'union'>
-	| TypeScriptMap['nodes']['type.union'];
+	| TypeScriptMap['nodes']['type.template'];
 const type_rest$335_type = (value: type_rest$335_type$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -129939,7 +127156,7 @@ const type_rest$335_type = (value: type_rest$335_type$Item) => {
 				value,
 				[
 					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 352,
-					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 451, 452, 453, 524
+					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
 				]
 			)
 		)
@@ -129955,6 +127172,12 @@ const type_rest$335_type = (value: type_rest$335_type$Item) => {
 		case 'type_parameter':
 		case 'type.declaration.type_parameter':
 			return type_declaration_type_parameter$341(value);
+		case 'and':
+		case 'type.expression.binary.logical.and':
+			return type_expression_binary_logical_and$452(value);
+		case 'or':
+		case 'type.expression.binary.logical.or':
+			return type_expression_binary_logical_or$450(value);
 		case 'import':
 		case 'type.expression.call.import':
 			return type_expression_call_import$392(value);
@@ -129994,33 +127217,6 @@ const type_rest$335_type = (value: type_rest$335_type$Item) => {
 		case 'typeof':
 		case 'type.expression.unary.typeof':
 			return type_expression_unary_typeof$349(value);
-		case 'intersection':
-		case 'type.intersection':
-			if (
-				(value.types ?? []).every(
-					(item) =>
-						typeof item !== 'string' ||
-						[
-							'any',
-							'boolean',
-							'const',
-							'never',
-							'number',
-							'object',
-							'string',
-							'symbol',
-							'this',
-							'unique symbol',
-							'unknown',
-							'void'
-						].includes(item) ||
-						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-							item
-						)
-				)
-			)
-				return type_intersection$452(value);
-			return type_intersection$453(value);
 		case 'literal':
 		case 'type.literal':
 			return type_literal$352(value);
@@ -130054,33 +127250,6 @@ const type_rest$335_type = (value: type_rest$335_type$Item) => {
 		case 'template':
 		case 'type.template':
 			return type_template$340(value);
-		case 'union':
-		case 'type.union':
-			if (
-				(value.types ?? []).every(
-					(item) =>
-						typeof item !== 'string' ||
-						[
-							'any',
-							'boolean',
-							'const',
-							'never',
-							'number',
-							'object',
-							'string',
-							'symbol',
-							'this',
-							'unique symbol',
-							'unknown',
-							'void'
-						].includes(item) ||
-						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-							item
-						)
-				)
-			)
-				return type_union$450(value);
-			return type_union$451(value);
 		default:
 			return unbuilt('type.rest.type', value);
 	}
@@ -130121,612 +127290,6 @@ const type_template$340_elements = (value: type_template$340_elements$Item) => {
 			return literal_string_text$172(value);
 		default:
 			return unbuilt('type.template.elements', value);
-	}
-};
-type type_union$450_types$Item =
-	| 'any'
-	| 'boolean'
-	| 'const'
-	| 'never'
-	| 'number'
-	| 'object'
-	| 'string'
-	| 'symbol'
-	| 'this'
-	| 'unique symbol'
-	| 'unknown'
-	| 'void'
-	| Text<TypeScriptMap, 'identifier'>
-	| Text<TypeScriptMap, 'type.expression.unary.unique'>
-	| Text<TypeScriptMap, 'type.primitive.boolean'>
-	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
-	| Text<TypeScriptMap, 'type.primitive.never'>
-	| Text<TypeScriptMap, 'type.primitive.object'>
-	| Text<TypeScriptMap, 'type.primitive.string'>
-	| Text<TypeScriptMap, 'type.primitive.symbol'>
-	| Text<TypeScriptMap, 'type.primitive.unchecked'>
-	| Text<TypeScriptMap, 'type.primitive.unknown'>
-	| Text<TypeScriptMap, 'type.primitive.void'>
-	| Text<TypeScriptMap, 'type.receiver'>
-	| BuildInput<TypeScriptMap, 'identifier'>
-	| TypeScriptMap['nodes']['identifier']
-	| BuildInput<TypeScriptMap, 'identifier.qualified'>
-	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
-	| TypeScriptMap['nodes']['identifier.qualified']
-	| BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>
-	| TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>
-	| TypeScriptMap['nodes']['type.declaration.type_parameter']
-	| BuildInput<TypeScriptMap, 'type.expression.call.import'>
-	| TailInput<TypeScriptMap, 'type.expression.call.import', 'import'>
-	| TypeScriptMap['nodes']['type.expression.call.import']
-	| BuildInput<TypeScriptMap, 'type.expression.collection.list'>
-	| TailInput<TypeScriptMap, 'type.expression.collection.list', 'list'>
-	| TypeScriptMap['nodes']['type.expression.collection.list']
-	| BuildInput<TypeScriptMap, 'type.expression.collection.object'>
-	| TailInput<TypeScriptMap, 'type.expression.collection.object', 'collection.object'>
-	| TypeScriptMap['nodes']['type.expression.collection.object']
-	| BuildInput<TypeScriptMap, 'type.expression.collection.tuple'>
-	| TailInput<TypeScriptMap, 'type.expression.collection.tuple', 'tuple'>
-	| TypeScriptMap['nodes']['type.expression.collection.tuple']
-	| BuildInput<TypeScriptMap, 'type.expression.conditional'>
-	| TailInput<TypeScriptMap, 'type.expression.conditional', 'conditional'>
-	| TypeScriptMap['nodes']['type.expression.conditional']
-	| BuildInput<TypeScriptMap, 'type.expression.function'>
-	| TailInput<TypeScriptMap, 'type.expression.function', 'function'>
-	| TypeScriptMap['nodes']['type.expression.function']
-	| BuildInput<TypeScriptMap, 'type.expression.function.constructor'>
-	| TailInput<TypeScriptMap, 'type.expression.function.constructor', 'constructor'>
-	| TypeScriptMap['nodes']['type.expression.function.constructor']
-	| BuildInput<TypeScriptMap, 'type.expression.instantiation'>
-	| TailInput<TypeScriptMap, 'type.expression.instantiation', 'instantiation'>
-	| TypeScriptMap['nodes']['type.expression.instantiation']
-	| BuildInput<TypeScriptMap, 'type.expression.parenthesized'>
-	| TailInput<TypeScriptMap, 'type.expression.parenthesized', 'parenthesized'>
-	| TypeScriptMap['nodes']['type.expression.parenthesized']
-	| BuildInput<TypeScriptMap, 'type.expression.subscript'>
-	| TailInput<TypeScriptMap, 'type.expression.subscript', 'subscript'>
-	| TypeScriptMap['nodes']['type.expression.subscript']
-	| BuildInput<TypeScriptMap, 'type.expression.unary.keyof'>
-	| TailInput<TypeScriptMap, 'type.expression.unary.keyof', 'keyof'>
-	| TypeScriptMap['nodes']['type.expression.unary.keyof']
-	| BuildInput<TypeScriptMap, 'type.expression.unary.readonly'>
-	| TailInput<TypeScriptMap, 'type.expression.unary.readonly', 'unary.readonly'>
-	| TypeScriptMap['nodes']['type.expression.unary.readonly']
-	| BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>
-	| TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>
-	| TypeScriptMap['nodes']['type.expression.unary.typeof']
-	| BuildInput<TypeScriptMap, 'type.intersection'>
-	| TailInput<TypeScriptMap, 'type.intersection', 'intersection'>
-	| TypeScriptMap['nodes']['type.intersection']
-	| BuildInput<TypeScriptMap, 'type.literal'>
-	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
-	| TypeScriptMap['nodes']['type.literal']
-	| BuildInput<TypeScriptMap, 'type.mapped'>
-	| TailInput<TypeScriptMap, 'type.mapped', 'mapped'>
-	| TypeScriptMap['nodes']['type.mapped']
-	| BuildInput<TypeScriptMap, 'type.mapped.mutable'>
-	| TailInput<TypeScriptMap, 'type.mapped.mutable', 'mutable'>
-	| TypeScriptMap['nodes']['type.mapped.mutable']
-	| BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>
-	| TypeScriptMap['nodes']['type.mapped.mutable.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.mutable.required'>
-	| TailInput<TypeScriptMap, 'type.mapped.mutable.required', 'mutable.required'>
-	| TypeScriptMap['nodes']['type.mapped.mutable.required']
-	| BuildInput<TypeScriptMap, 'type.mapped.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>
-	| TypeScriptMap['nodes']['type.mapped.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>
-	| TypeScriptMap['nodes']['type.mapped.readonly']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>
-	| TypeScriptMap['nodes']['type.mapped.readonly.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>
-	| TypeScriptMap['nodes']['type.mapped.readonly.required']
-	| BuildInput<TypeScriptMap, 'type.mapped.required'>
-	| TailInput<TypeScriptMap, 'type.mapped.required', 'mapped.required'>
-	| TypeScriptMap['nodes']['type.mapped.required']
-	| BuildInput<TypeScriptMap, 'type.template'>
-	| TailInput<TypeScriptMap, 'type.template', 'template'>
-	| TypeScriptMap['nodes']['type.template']
-	| BuildInput<TypeScriptMap, 'type.union'>
-	| TailInput<TypeScriptMap, 'type.union', 'union'>
-	| TypeScriptMap['nodes']['type.union'];
-const type_union$450_types = (value: type_union$450_types$Item) => {
-	if (typeof value === 'string') {
-		switch (value) {
-			case 'any':
-				return 38;
-			case 'boolean':
-				return 40;
-			case 'const':
-				return 109;
-			case 'never':
-				return 122;
-			case 'number':
-				return 39;
-			case 'object':
-				return 44;
-			case 'string':
-				return 41;
-			case 'symbol':
-				return 42;
-			case 'this':
-				return 524;
-			case 'unique symbol':
-				return 120;
-			case 'unknown':
-				return 121;
-			case 'void':
-				return 88;
-			default:
-				if (
-					/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-						value
-					)
-				)
-					return b.identifier(value);
-				return b.identifier(value);
-		}
-	}
-	if (typeof value === 'number') {
-		return unnumbered('type.union.types', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (
-			seated(
-				value,
-				[
-					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 352,
-					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 451, 452, 453, 524
-				]
-			)
-		)
-			return value;
-		return unseated('type.union.types', value);
-	}
-	switch (value.$path) {
-		case 'identifier':
-			return identifier$1(value);
-		case 'qualified':
-		case 'identifier.qualified':
-			return identifier_qualified$316(value);
-		case 'type_parameter':
-		case 'type.declaration.type_parameter':
-			return type_declaration_type_parameter$341(value);
-		case 'import':
-		case 'type.expression.call.import':
-			return type_expression_call_import$392(value);
-		case 'list':
-		case 'type.expression.collection.list':
-			return type_expression_collection_list$366(value);
-		case 'collection.object':
-		case 'type.expression.collection.object':
-			return type_expression_collection_object$357(value);
-		case 'tuple':
-		case 'type.expression.collection.tuple':
-			return type_expression_collection_tuple$367(value);
-		case 'conditional':
-		case 'type.expression.conditional':
-			return type_expression_conditional$342(value);
-		case 'function':
-		case 'type.expression.function':
-			return unbuilt('type.union.types', value);
-		case 'constructor':
-		case 'type.expression.function.constructor':
-			return unbuilt('type.union.types', value);
-		case 'instantiation':
-		case 'type.expression.instantiation':
-			return type_expression_instantiation$343(value);
-		case 'parenthesized':
-		case 'type.expression.parenthesized':
-			return type_expression_parenthesized$354(value);
-		case 'subscript':
-		case 'type.expression.subscript':
-			return type_expression_subscript$351(value);
-		case 'keyof':
-		case 'type.expression.unary.keyof':
-			return type_expression_unary_keyof$350(value);
-		case 'unary.readonly':
-		case 'type.expression.unary.readonly':
-			return type_expression_unary_readonly$368(value);
-		case 'typeof':
-		case 'type.expression.unary.typeof':
-			return type_expression_unary_typeof$349(value);
-		case 'intersection':
-		case 'type.intersection':
-			if (
-				(value.types ?? []).every(
-					(item) =>
-						typeof item !== 'string' ||
-						[
-							'any',
-							'boolean',
-							'const',
-							'never',
-							'number',
-							'object',
-							'string',
-							'symbol',
-							'this',
-							'unique symbol',
-							'unknown',
-							'void'
-						].includes(item) ||
-						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-							item
-						)
-				)
-			)
-				return type_intersection$452(value);
-			return type_intersection$453(value);
-		case 'literal':
-		case 'type.literal':
-			return type_literal$352(value);
-		case 'mapped':
-		case 'type.mapped':
-			return type_mapped$397(value);
-		case 'mutable':
-		case 'type.mapped.mutable':
-			return type_mapped_mutable$397(value);
-		case 'mutable.optional':
-		case 'type.mapped.mutable.optional':
-			return unbuilt('type.union.types', value);
-		case 'mutable.required':
-		case 'type.mapped.mutable.required':
-			return type_mapped_mutable_required$397(value);
-		case 'mapped.optional':
-		case 'type.mapped.optional':
-			return unbuilt('type.union.types', value);
-		case 'mapped.readonly':
-		case 'type.mapped.readonly':
-			return unbuilt('type.union.types', value);
-		case 'readonly.optional':
-		case 'type.mapped.readonly.optional':
-			return unbuilt('type.union.types', value);
-		case 'readonly.required':
-		case 'type.mapped.readonly.required':
-			return unbuilt('type.union.types', value);
-		case 'mapped.required':
-		case 'type.mapped.required':
-			return type_mapped_required$397(value);
-		case 'template':
-		case 'type.template':
-			return type_template$340(value);
-		case 'union':
-		case 'type.union':
-			if (
-				(value.types ?? []).every(
-					(item) =>
-						typeof item !== 'string' ||
-						[
-							'any',
-							'boolean',
-							'const',
-							'never',
-							'number',
-							'object',
-							'string',
-							'symbol',
-							'this',
-							'unique symbol',
-							'unknown',
-							'void'
-						].includes(item) ||
-						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-							item
-						)
-				)
-			)
-				return type_union$450(value);
-			return type_union$451(value);
-		default:
-			return unbuilt('type.union.types', value);
-	}
-};
-type type_union$451_types$Item =
-	| 'any'
-	| 'boolean'
-	| 'const'
-	| 'never'
-	| 'number'
-	| 'object'
-	| 'string'
-	| 'symbol'
-	| 'this'
-	| 'unique symbol'
-	| 'unknown'
-	| 'void'
-	| Text<TypeScriptMap, 'identifier'>
-	| Text<TypeScriptMap, 'type.expression.unary.unique'>
-	| Text<TypeScriptMap, 'type.primitive.boolean'>
-	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
-	| Text<TypeScriptMap, 'type.primitive.never'>
-	| Text<TypeScriptMap, 'type.primitive.object'>
-	| Text<TypeScriptMap, 'type.primitive.string'>
-	| Text<TypeScriptMap, 'type.primitive.symbol'>
-	| Text<TypeScriptMap, 'type.primitive.unchecked'>
-	| Text<TypeScriptMap, 'type.primitive.unknown'>
-	| Text<TypeScriptMap, 'type.primitive.void'>
-	| Text<TypeScriptMap, 'type.receiver'>
-	| BuildInput<TypeScriptMap, 'identifier'>
-	| TypeScriptMap['nodes']['identifier']
-	| BuildInput<TypeScriptMap, 'identifier.qualified'>
-	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
-	| TypeScriptMap['nodes']['identifier.qualified']
-	| BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>
-	| TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>
-	| TypeScriptMap['nodes']['type.declaration.type_parameter']
-	| BuildInput<TypeScriptMap, 'type.expression.call.import'>
-	| TailInput<TypeScriptMap, 'type.expression.call.import', 'import'>
-	| TypeScriptMap['nodes']['type.expression.call.import']
-	| BuildInput<TypeScriptMap, 'type.expression.collection.list'>
-	| TailInput<TypeScriptMap, 'type.expression.collection.list', 'list'>
-	| TypeScriptMap['nodes']['type.expression.collection.list']
-	| BuildInput<TypeScriptMap, 'type.expression.collection.object'>
-	| TailInput<TypeScriptMap, 'type.expression.collection.object', 'collection.object'>
-	| TypeScriptMap['nodes']['type.expression.collection.object']
-	| BuildInput<TypeScriptMap, 'type.expression.collection.tuple'>
-	| TailInput<TypeScriptMap, 'type.expression.collection.tuple', 'tuple'>
-	| TypeScriptMap['nodes']['type.expression.collection.tuple']
-	| BuildInput<TypeScriptMap, 'type.expression.conditional'>
-	| TailInput<TypeScriptMap, 'type.expression.conditional', 'conditional'>
-	| TypeScriptMap['nodes']['type.expression.conditional']
-	| BuildInput<TypeScriptMap, 'type.expression.function'>
-	| TailInput<TypeScriptMap, 'type.expression.function', 'function'>
-	| TypeScriptMap['nodes']['type.expression.function']
-	| BuildInput<TypeScriptMap, 'type.expression.function.constructor'>
-	| TailInput<TypeScriptMap, 'type.expression.function.constructor', 'constructor'>
-	| TypeScriptMap['nodes']['type.expression.function.constructor']
-	| BuildInput<TypeScriptMap, 'type.expression.instantiation'>
-	| TailInput<TypeScriptMap, 'type.expression.instantiation', 'instantiation'>
-	| TypeScriptMap['nodes']['type.expression.instantiation']
-	| BuildInput<TypeScriptMap, 'type.expression.parenthesized'>
-	| TailInput<TypeScriptMap, 'type.expression.parenthesized', 'parenthesized'>
-	| TypeScriptMap['nodes']['type.expression.parenthesized']
-	| BuildInput<TypeScriptMap, 'type.expression.subscript'>
-	| TailInput<TypeScriptMap, 'type.expression.subscript', 'subscript'>
-	| TypeScriptMap['nodes']['type.expression.subscript']
-	| BuildInput<TypeScriptMap, 'type.expression.unary.keyof'>
-	| TailInput<TypeScriptMap, 'type.expression.unary.keyof', 'keyof'>
-	| TypeScriptMap['nodes']['type.expression.unary.keyof']
-	| BuildInput<TypeScriptMap, 'type.expression.unary.readonly'>
-	| TailInput<TypeScriptMap, 'type.expression.unary.readonly', 'unary.readonly'>
-	| TypeScriptMap['nodes']['type.expression.unary.readonly']
-	| BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>
-	| TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>
-	| TypeScriptMap['nodes']['type.expression.unary.typeof']
-	| BuildInput<TypeScriptMap, 'type.intersection'>
-	| TailInput<TypeScriptMap, 'type.intersection', 'intersection'>
-	| TypeScriptMap['nodes']['type.intersection']
-	| BuildInput<TypeScriptMap, 'type.literal'>
-	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
-	| TypeScriptMap['nodes']['type.literal']
-	| BuildInput<TypeScriptMap, 'type.mapped'>
-	| TailInput<TypeScriptMap, 'type.mapped', 'mapped'>
-	| TypeScriptMap['nodes']['type.mapped']
-	| BuildInput<TypeScriptMap, 'type.mapped.mutable'>
-	| TailInput<TypeScriptMap, 'type.mapped.mutable', 'mutable'>
-	| TypeScriptMap['nodes']['type.mapped.mutable']
-	| BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>
-	| TypeScriptMap['nodes']['type.mapped.mutable.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.mutable.required'>
-	| TailInput<TypeScriptMap, 'type.mapped.mutable.required', 'mutable.required'>
-	| TypeScriptMap['nodes']['type.mapped.mutable.required']
-	| BuildInput<TypeScriptMap, 'type.mapped.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>
-	| TypeScriptMap['nodes']['type.mapped.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>
-	| TypeScriptMap['nodes']['type.mapped.readonly']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>
-	| TypeScriptMap['nodes']['type.mapped.readonly.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>
-	| TypeScriptMap['nodes']['type.mapped.readonly.required']
-	| BuildInput<TypeScriptMap, 'type.mapped.required'>
-	| TailInput<TypeScriptMap, 'type.mapped.required', 'mapped.required'>
-	| TypeScriptMap['nodes']['type.mapped.required']
-	| BuildInput<TypeScriptMap, 'type.template'>
-	| TailInput<TypeScriptMap, 'type.template', 'template'>
-	| TypeScriptMap['nodes']['type.template']
-	| BuildInput<TypeScriptMap, 'type.union'>
-	| TailInput<TypeScriptMap, 'type.union', 'union'>
-	| TypeScriptMap['nodes']['type.union'];
-const type_union$451_types = (value: type_union$451_types$Item) => {
-	if (typeof value === 'string') {
-		switch (value) {
-			case 'any':
-				return 38;
-			case 'boolean':
-				return 40;
-			case 'const':
-				return 109;
-			case 'never':
-				return 122;
-			case 'number':
-				return 39;
-			case 'object':
-				return 44;
-			case 'string':
-				return 41;
-			case 'symbol':
-				return 42;
-			case 'this':
-				return 524;
-			case 'unique symbol':
-				return 120;
-			case 'unknown':
-				return 121;
-			case 'void':
-				return 88;
-			default:
-				if (
-					/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-						value
-					)
-				)
-					return b.identifier(value);
-				return b.identifier(value);
-		}
-	}
-	if (typeof value === 'number') {
-		return unnumbered('type.union.types', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (
-			seated(
-				value,
-				[
-					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 352,
-					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 451, 452, 453, 524
-				]
-			)
-		)
-			return value;
-		return unseated('type.union.types', value);
-	}
-	switch (value.$path) {
-		case 'identifier':
-			return identifier$1(value);
-		case 'qualified':
-		case 'identifier.qualified':
-			return identifier_qualified$316(value);
-		case 'type_parameter':
-		case 'type.declaration.type_parameter':
-			return type_declaration_type_parameter$341(value);
-		case 'import':
-		case 'type.expression.call.import':
-			return type_expression_call_import$392(value);
-		case 'list':
-		case 'type.expression.collection.list':
-			return type_expression_collection_list$366(value);
-		case 'collection.object':
-		case 'type.expression.collection.object':
-			return type_expression_collection_object$357(value);
-		case 'tuple':
-		case 'type.expression.collection.tuple':
-			return type_expression_collection_tuple$367(value);
-		case 'conditional':
-		case 'type.expression.conditional':
-			return type_expression_conditional$342(value);
-		case 'function':
-		case 'type.expression.function':
-			return unbuilt('type.union.types', value);
-		case 'constructor':
-		case 'type.expression.function.constructor':
-			return unbuilt('type.union.types', value);
-		case 'instantiation':
-		case 'type.expression.instantiation':
-			return type_expression_instantiation$343(value);
-		case 'parenthesized':
-		case 'type.expression.parenthesized':
-			return type_expression_parenthesized$354(value);
-		case 'subscript':
-		case 'type.expression.subscript':
-			return type_expression_subscript$351(value);
-		case 'keyof':
-		case 'type.expression.unary.keyof':
-			return type_expression_unary_keyof$350(value);
-		case 'unary.readonly':
-		case 'type.expression.unary.readonly':
-			return type_expression_unary_readonly$368(value);
-		case 'typeof':
-		case 'type.expression.unary.typeof':
-			return type_expression_unary_typeof$349(value);
-		case 'intersection':
-		case 'type.intersection':
-			if (
-				(value.types ?? []).every(
-					(item) =>
-						typeof item !== 'string' ||
-						[
-							'any',
-							'boolean',
-							'const',
-							'never',
-							'number',
-							'object',
-							'string',
-							'symbol',
-							'this',
-							'unique symbol',
-							'unknown',
-							'void'
-						].includes(item) ||
-						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-							item
-						)
-				)
-			)
-				return type_intersection$452(value);
-			return type_intersection$453(value);
-		case 'literal':
-		case 'type.literal':
-			return type_literal$352(value);
-		case 'mapped':
-		case 'type.mapped':
-			return type_mapped$397(value);
-		case 'mutable':
-		case 'type.mapped.mutable':
-			return type_mapped_mutable$397(value);
-		case 'mutable.optional':
-		case 'type.mapped.mutable.optional':
-			return unbuilt('type.union.types', value);
-		case 'mutable.required':
-		case 'type.mapped.mutable.required':
-			return type_mapped_mutable_required$397(value);
-		case 'mapped.optional':
-		case 'type.mapped.optional':
-			return unbuilt('type.union.types', value);
-		case 'mapped.readonly':
-		case 'type.mapped.readonly':
-			return unbuilt('type.union.types', value);
-		case 'readonly.optional':
-		case 'type.mapped.readonly.optional':
-			return unbuilt('type.union.types', value);
-		case 'readonly.required':
-		case 'type.mapped.readonly.required':
-			return unbuilt('type.union.types', value);
-		case 'mapped.required':
-		case 'type.mapped.required':
-			return type_mapped_required$397(value);
-		case 'template':
-		case 'type.template':
-			return type_template$340(value);
-		case 'union':
-		case 'type.union':
-			if (
-				(value.types ?? []).every(
-					(item) =>
-						typeof item !== 'string' ||
-						[
-							'any',
-							'boolean',
-							'const',
-							'never',
-							'number',
-							'object',
-							'string',
-							'symbol',
-							'this',
-							'unique symbol',
-							'unknown',
-							'void'
-						].includes(item) ||
-						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-							item
-						)
-				)
-			)
-				return type_union$450(value);
-			return type_union$451(value);
-		default:
-			return unbuilt('type.union.types', value);
 	}
 };
 const attribute$283 = (input: PathInput<TypeScriptMap, 'attribute'>): ReturnType<typeof b.decorator> => {
@@ -133360,6 +129923,30 @@ const type_declaration_type_parameter$393 = (
 				: type_declaration_type_parameter$393_bounds(input.bounds)
 	});
 };
+const type_expression_binary_logical_and$452 = (
+	input: PathInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>
+): ReturnType<typeof b.andTypeExpression> => {
+	const unroutedSlot = unroutedIn(input, ['types']);
+	if (unroutedSlot !== undefined) return unrouted('type.expression.binary.logical.and', unroutedSlot);
+	return b.andTypeExpression(
+		...nonEmpty(
+			'type.expression.binary.logical.and.types',
+			(input.types ?? []).map(type_expression_binary_logical_and$452_types)
+		)
+	);
+};
+const type_expression_binary_logical_or$450 = (
+	input: PathInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>
+): ReturnType<typeof b.orTypeExpression> => {
+	const unroutedSlot = unroutedIn(input, ['types']);
+	if (unroutedSlot !== undefined) return unrouted('type.expression.binary.logical.or', unroutedSlot);
+	return b.orTypeExpression(
+		...nonEmpty(
+			'type.expression.binary.logical.or.types',
+			(input.types ?? []).map(type_expression_binary_logical_or$450_types)
+		)
+	);
+};
 const type_expression_call_import$392 = (
 	input: PathInput<TypeScriptMap, 'type.expression.call.import', 'import'>
 ): ReturnType<typeof b.importType> => {
@@ -133505,24 +130092,6 @@ const type_expression_unary_unique$120 = (
 	const unroutedSlot = unroutedIn(input, []);
 	if (unroutedSlot !== undefined) return unrouted('type.expression.unary.unique', unroutedSlot);
 	return 120;
-};
-const type_intersection$452 = (
-	input: PathInput<TypeScriptMap, 'type.intersection', 'intersection'>
-): ReturnType<typeof b.intersectionTypeList> => {
-	const unroutedSlot = unroutedIn(input, ['types']);
-	if (unroutedSlot !== undefined) return unrouted('type.intersection', unroutedSlot);
-	return b.intersectionTypeList(
-		...nonEmpty('type.intersection.types', (input.types ?? []).map(type_intersection$452_types))
-	);
-};
-const type_intersection$453 = (
-	input: PathInput<TypeScriptMap, 'type.intersection', 'intersection'>
-): ReturnType<typeof b.intersectionTypePrefix> => {
-	const unroutedSlot = unroutedIn(input, ['types']);
-	if (unroutedSlot !== undefined) return unrouted('type.intersection', unroutedSlot);
-	return b.intersectionTypePrefix(
-		...nonEmpty('type.intersection.types', (input.types ?? []).map(type_intersection$453_types))
-	);
 };
 const type_literal$352 = (
 	input: PathInput<TypeScriptMap, 'type.literal', 'literal'>
@@ -133697,18 +130266,6 @@ const type_template$340 = (
 	const unroutedSlot = unroutedIn(input, ['elements']);
 	if (unroutedSlot !== undefined) return unrouted('type.template', unroutedSlot);
 	return b.templateLiteralType(...(input.elements ?? []).map(type_template$340_elements));
-};
-const type_union$450 = (input: PathInput<TypeScriptMap, 'type.union', 'union'>): ReturnType<typeof b.unionTypeList> => {
-	const unroutedSlot = unroutedIn(input, ['types']);
-	if (unroutedSlot !== undefined) return unrouted('type.union', unroutedSlot);
-	return b.unionTypeList(...nonEmpty('type.union.types', (input.types ?? []).map(type_union$450_types)));
-};
-const type_union$451 = (
-	input: PathInput<TypeScriptMap, 'type.union', 'union'>
-): ReturnType<typeof b.unionTypePrefix> => {
-	const unroutedSlot = unroutedIn(input, ['types']);
-	if (unroutedSlot !== undefined) return unrouted('type.union', unroutedSlot);
-	return b.unionTypePrefix(...nonEmpty('type.union.types', (input.types ?? []).map(type_union$451_types)));
 };
 const attribute = (input: PathInput<TypeScriptMap, 'attribute'>) => {
 	return attribute$283(input);
@@ -134355,6 +130912,12 @@ const statement_try = (input: PathInput<TypeScriptMap, 'statement.try'>) => {
 const type_declaration_type_parameter = (input: PathInput<TypeScriptMap, 'type.declaration.type_parameter'>) => {
 	return type_declaration_type_parameter$341(input);
 };
+const type_expression_binary_logical_and = (input: PathInput<TypeScriptMap, 'type.expression.binary.logical.and'>) => {
+	return type_expression_binary_logical_and$452(input);
+};
+const type_expression_binary_logical_or = (input: PathInput<TypeScriptMap, 'type.expression.binary.logical.or'>) => {
+	return type_expression_binary_logical_or$450(input);
+};
 const type_expression_call_import = (input: PathInput<TypeScriptMap, 'type.expression.call.import'>) => {
 	return type_expression_call_import$392(input);
 };
@@ -134390,33 +130953,6 @@ const type_expression_unary_typeof = (input: PathInput<TypeScriptMap, 'type.expr
 };
 const type_expression_unary_unique = (input: PathInput<TypeScriptMap, 'type.expression.unary.unique'>) => {
 	return type_expression_unary_unique$120(input);
-};
-const type_intersection = (input: PathInput<TypeScriptMap, 'type.intersection'>) => {
-	if (
-		(input.types ?? []).every(
-			(item) =>
-				typeof item !== 'string' ||
-				[
-					'any',
-					'boolean',
-					'const',
-					'never',
-					'number',
-					'object',
-					'string',
-					'symbol',
-					'this',
-					'unique symbol',
-					'unknown',
-					'void'
-				].includes(item) ||
-				/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-					item
-				)
-		)
-	)
-		return type_intersection$452(input);
-	return type_intersection$453(input);
 };
 const type_literal = (input: PathInput<TypeScriptMap, 'type.literal'>) => {
 	return type_literal$352(input);
@@ -134484,33 +131020,6 @@ const type_rest = (input: PathInput<TypeScriptMap, 'type.rest'>) => {
 };
 const type_template = (input: PathInput<TypeScriptMap, 'type.template'>) => {
 	return type_template$340(input);
-};
-const type_union = (input: PathInput<TypeScriptMap, 'type.union'>) => {
-	if (
-		(input.types ?? []).every(
-			(item) =>
-				typeof item !== 'string' ||
-				[
-					'any',
-					'boolean',
-					'const',
-					'never',
-					'number',
-					'object',
-					'string',
-					'symbol',
-					'this',
-					'unique symbol',
-					'unknown',
-					'void'
-				].includes(item) ||
-				/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-					item
-				)
-		)
-	)
-		return type_union$450(input);
-	return type_union$451(input);
 };
 export const portableBuild = {
 	attribute: attribute,
@@ -134707,6 +131216,7 @@ export const portableBuild = {
 	type: {
 		declaration: { type_parameter: type_declaration_type_parameter },
 		expression: {
+			binary: { logical: { and: type_expression_binary_logical_and, or: type_expression_binary_logical_or } },
 			call: { import: type_expression_call_import },
 			collection: {
 				list: type_expression_collection_list,
@@ -134724,7 +131234,6 @@ export const portableBuild = {
 				unique: type_expression_unary_unique
 			}
 		},
-		intersection: type_intersection,
 		literal: type_literal,
 		mapped: Object.assign(type_mapped, {
 			mutable: Object.assign(type_mapped_mutable, { required: type_mapped_mutable_required }),
@@ -134744,7 +131253,6 @@ export const portableBuild = {
 		}),
 		receiver: type_receiver,
 		rest: type_rest,
-		template: type_template,
-		union: type_union
+		template: type_template
 	}
 };

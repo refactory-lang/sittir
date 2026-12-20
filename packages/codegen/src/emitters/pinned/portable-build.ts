@@ -1653,7 +1653,8 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		return t.importClause(first === undefined ? t.namedImports() : t.namedImports(first, ...rest));
 	};
 	const typeImport = (names: readonly string[], source: string) => t.importStatement.clauseFrom({ typeKeyword: 'type', importClause: clauseOf(names), source: str(source) });
-	const surfaceNames = [...(Object.keys(input.narrowings).length === 0 ? [] : ['NarrowingMember']), ...(live.has('SupertypeSurface') ? ['SupertypeSurface'] : [])];
+	const buildsFoldAtRoot = Object.values(input.table.paths).some((row) => row.root && row.arms.some((arm) => input.folds?.includes(arm.kind) === true));
+	const surfaceNames = [...(Object.keys(input.narrowings).length === 0 && !buildsFoldAtRoot ? [] : ['NarrowingMember']), ...(live.has('SupertypeSurface') ? ['SupertypeSurface'] : [])];
 	const valueImport = (names: readonly string[], source: string) => t.importStatement.clauseFrom({ importClause: clauseOf(names), source: str(source) });
 	const header = t.comment.line(` ${GENERATED_HEADER_TEXT}`);
 	const exported = t.exportStatementDefaultDeclaration({ content: constant('portableBuild', surface(root)) });

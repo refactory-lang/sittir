@@ -11648,25 +11648,35 @@
           "type": "PREC_RIGHT",
           "value": "union",
           "content": {
-            "type": "SYMBOL",
-            "name": "union_type_list",
-            "annotations": {
-              "variant": "list",
-              "variantOf": "union_type",
-              "default": true
-            }
+            "type": "ALIAS",
+            "content": {
+              "type": "SYMBOL",
+              "name": "union_type_list",
+              "annotations": {
+                "variant": "list",
+                "variantOf": "union_type",
+                "default": true
+              }
+            },
+            "named": true,
+            "value": "or_type_expression"
           }
         },
         {
           "type": "PREC_RIGHT",
           "value": "union",
           "content": {
-            "type": "SYMBOL",
-            "name": "union_type_prefix",
-            "annotations": {
-              "variant": "prefix",
-              "variantOf": "union_type"
-            }
+            "type": "ALIAS",
+            "content": {
+              "type": "SYMBOL",
+              "name": "union_type_prefix",
+              "annotations": {
+                "variant": "prefix",
+                "variantOf": "union_type"
+              }
+            },
+            "named": true,
+            "value": "or_type_expression"
           }
         }
       ]
@@ -11678,25 +11688,35 @@
           "type": "PREC_RIGHT",
           "value": "intersection",
           "content": {
-            "type": "SYMBOL",
-            "name": "intersection_type_list",
-            "annotations": {
-              "variant": "list",
-              "variantOf": "intersection_type",
-              "default": true
-            }
+            "type": "ALIAS",
+            "content": {
+              "type": "SYMBOL",
+              "name": "intersection_type_list",
+              "annotations": {
+                "variant": "list",
+                "variantOf": "intersection_type",
+                "default": true
+              }
+            },
+            "named": true,
+            "value": "and_type_expression"
           }
         },
         {
           "type": "PREC_RIGHT",
           "value": "intersection",
           "content": {
-            "type": "SYMBOL",
-            "name": "intersection_type_prefix",
-            "annotations": {
-              "variant": "prefix",
-              "variantOf": "intersection_type"
-            }
+            "type": "ALIAS",
+            "content": {
+              "type": "SYMBOL",
+              "name": "intersection_type_prefix",
+              "annotations": {
+                "variant": "prefix",
+                "variantOf": "intersection_type"
+              }
+            },
+            "named": true,
+            "value": "and_type_expression"
           }
         }
       ]

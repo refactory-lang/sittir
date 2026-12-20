@@ -121,9 +121,6 @@ export interface SubBuilderRowKind {
 	'forInitializer.varKind': TSKindId.ForInitializerVarKind;
 	'importSpecifier.as': TSKindId.ImportSpecifierAs;
 	'importSpecifier.name': TSKindId.ImportSpecifierName;
-	intersectionType: TSKindId.IntersectionTypeList;
-	'intersectionType.list': TSKindId.IntersectionTypeList;
-	'intersectionType.prefix': TSKindId.IntersectionTypePrefix;
 	'metaProperty.importMeta': TSKindId.MetaPropertyImportMeta;
 	'metaProperty.newTarget': TSKindId.MetaPropertyNewTarget;
 	'methodDefinition.getter': TSKindId.MethodDefinitionGetter;
@@ -197,9 +194,6 @@ export interface SubBuilderRowKind {
 	'statement.with': TSKindId.WithStatement;
 	'string.double': TSKindId.StringDouble;
 	'string.single': TSKindId.StringSingle;
-	unionType: TSKindId.UnionTypeList;
-	'unionType.list': TSKindId.UnionTypeList;
-	'unionType.prefix': TSKindId.UnionTypePrefix;
 	updateExpression: TSKindId.UpdateExpressionPostfix;
 	'updateExpression.postfix': TSKindId.UpdateExpressionPostfix;
 	'updateExpression.prefix': TSKindId.UpdateExpressionPrefix;

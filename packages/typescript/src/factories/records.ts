@@ -26321,187 +26321,6 @@ function withForInitializerUsingKind(node: object, setter: string, args: readonl
 	throw new Error(`for_initializer_using_kind has no $with.${setter}`);
 }
 
-export function buildUnionTypeList<A extends NonEmptyArray<Admit<T.Type>>>(
-	...children: A & RefuseUndeclared<A, RefusedWordsAt<T.UnionTypeList, 'types'>>
-): T.UnionTypeList.Bound;
-export function buildUnionTypeList(...children: NonEmptyArray<Admit<T.Type>>): T.UnionTypeList.Bound {
-	currentHandle()?.admit?.(TSKindId.UnionTypeList, children);
-	const _types = rejectBareText(children, 'UnionTypeList.types', 'a built Type');
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'union_type_list', { types: _types });
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.UnionTypeList as const, { _types });
-	return arena.scope(() => {
-		const record = arena.record(TSKindId.UnionTypeList as const);
-		storeList(arena, record, 2, _types);
-		const node = arena.view(record);
-		return node as unknown as T.UnionTypeList.Bound;
-	});
-}
-
-function buildUnionTypeList$patch(source: object, ...children: NonEmptyArray<Admit<T.Type>>): T.UnionTypeList.Bound {
-	currentHandle()?.admit?.(TSKindId.UnionTypeList, children);
-	const _types = rejectBareText(children, 'UnionTypeList.types', 'a built Type');
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'union_type_list', { types: _types });
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.UnionTypeList as const, { _types });
-	return arena.scope(() => {
-		const record = arena.copy(source, TSKindId.UnionTypeList as const);
-		patchList(arena, record, 2, _types);
-		const node = arena.view(record);
-		return node as unknown as T.UnionTypeList.Bound;
-	});
-}
-function withUnionTypeList(node: object, setter: string, args: readonly unknown[]): unknown {
-	const handle = handleOf(node as RecordHandle);
-	switch (setter) {
-		case 'types':
-			return applySetter(args, (...vs: NonEmptyArray<Admit<T.Type>>) =>
-				rebuilt(node, handle, () => buildUnionTypeList$patch(node, ...restItems('types', vs)))
-			);
-	}
-	throw new Error(`union_type_list has no $with.${setter}`);
-}
-
-export function buildUnionTypePrefix<A extends NonEmptyArray<Admit<T.Type>>>(
-	...children: A & RefuseUndeclared<A, RefusedWordsAt<T.UnionTypePrefix, 'types'>>
-): T.UnionTypePrefix.Bound;
-export function buildUnionTypePrefix(...children: NonEmptyArray<Admit<T.Type>>): T.UnionTypePrefix.Bound {
-	currentHandle()?.admit?.(TSKindId.UnionTypePrefix, children);
-	const _types = rejectBareText(children, 'UnionTypePrefix.types', 'a built Type');
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'union_type_prefix', { types: _types });
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.UnionTypePrefix as const, { _types });
-	return arena.scope(() => {
-		const record = arena.record(TSKindId.UnionTypePrefix as const);
-		storeList(arena, record, 2, _types);
-		const node = arena.view(record);
-		return node as unknown as T.UnionTypePrefix.Bound;
-	});
-}
-
-function buildUnionTypePrefix$patch(
-	source: object,
-	...children: NonEmptyArray<Admit<T.Type>>
-): T.UnionTypePrefix.Bound {
-	currentHandle()?.admit?.(TSKindId.UnionTypePrefix, children);
-	const _types = rejectBareText(children, 'UnionTypePrefix.types', 'a built Type');
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'union_type_prefix', { types: _types });
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.UnionTypePrefix as const, { _types });
-	return arena.scope(() => {
-		const record = arena.copy(source, TSKindId.UnionTypePrefix as const);
-		patchList(arena, record, 2, _types);
-		const node = arena.view(record);
-		return node as unknown as T.UnionTypePrefix.Bound;
-	});
-}
-function withUnionTypePrefix(node: object, setter: string, args: readonly unknown[]): unknown {
-	const handle = handleOf(node as RecordHandle);
-	switch (setter) {
-		case 'types':
-			return applySetter(args, (...vs: NonEmptyArray<Admit<T.Type>>) =>
-				rebuilt(node, handle, () => buildUnionTypePrefix$patch(node, ...restItems('types', vs)))
-			);
-	}
-	throw new Error(`union_type_prefix has no $with.${setter}`);
-}
-
-export function buildIntersectionTypeList<A extends NonEmptyArray<Admit<T.Type>>>(
-	...children: A & RefuseUndeclared<A, RefusedWordsAt<T.IntersectionTypeList, 'types'>>
-): T.IntersectionTypeList.Bound;
-export function buildIntersectionTypeList(...children: NonEmptyArray<Admit<T.Type>>): T.IntersectionTypeList.Bound {
-	currentHandle()?.admit?.(TSKindId.IntersectionTypeList, children);
-	const _types = rejectBareText(children, 'IntersectionTypeList.types', 'a built Type');
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'intersection_type_list', { types: _types });
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.IntersectionTypeList as const, { _types });
-	return arena.scope(() => {
-		const record = arena.record(TSKindId.IntersectionTypeList as const);
-		storeList(arena, record, 2, _types);
-		const node = arena.view(record);
-		return node as unknown as T.IntersectionTypeList.Bound;
-	});
-}
-
-function buildIntersectionTypeList$patch(
-	source: object,
-	...children: NonEmptyArray<Admit<T.Type>>
-): T.IntersectionTypeList.Bound {
-	currentHandle()?.admit?.(TSKindId.IntersectionTypeList, children);
-	const _types = rejectBareText(children, 'IntersectionTypeList.types', 'a built Type');
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'intersection_type_list', { types: _types });
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.IntersectionTypeList as const, { _types });
-	return arena.scope(() => {
-		const record = arena.copy(source, TSKindId.IntersectionTypeList as const);
-		patchList(arena, record, 2, _types);
-		const node = arena.view(record);
-		return node as unknown as T.IntersectionTypeList.Bound;
-	});
-}
-function withIntersectionTypeList(node: object, setter: string, args: readonly unknown[]): unknown {
-	const handle = handleOf(node as RecordHandle);
-	switch (setter) {
-		case 'types':
-			return applySetter(args, (...vs: NonEmptyArray<Admit<T.Type>>) =>
-				rebuilt(node, handle, () => buildIntersectionTypeList$patch(node, ...restItems('types', vs)))
-			);
-	}
-	throw new Error(`intersection_type_list has no $with.${setter}`);
-}
-
-export function buildIntersectionTypePrefix<A extends NonEmptyArray<Admit<T.Type>>>(
-	...children: A & RefuseUndeclared<A, RefusedWordsAt<T.IntersectionTypePrefix, 'types'>>
-): T.IntersectionTypePrefix.Bound;
-export function buildIntersectionTypePrefix(...children: NonEmptyArray<Admit<T.Type>>): T.IntersectionTypePrefix.Bound {
-	currentHandle()?.admit?.(TSKindId.IntersectionTypePrefix, children);
-	const _types = rejectBareText(children, 'IntersectionTypePrefix.types', 'a built Type');
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'intersection_type_prefix', { types: _types });
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.IntersectionTypePrefix as const, { _types });
-	return arena.scope(() => {
-		const record = arena.record(TSKindId.IntersectionTypePrefix as const);
-		storeList(arena, record, 2, _types);
-		const node = arena.view(record);
-		return node as unknown as T.IntersectionTypePrefix.Bound;
-	});
-}
-
-function buildIntersectionTypePrefix$patch(
-	source: object,
-	...children: NonEmptyArray<Admit<T.Type>>
-): T.IntersectionTypePrefix.Bound {
-	currentHandle()?.admit?.(TSKindId.IntersectionTypePrefix, children);
-	const _types = rejectBareText(children, 'IntersectionTypePrefix.types', 'a built Type');
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'intersection_type_prefix', { types: _types });
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.IntersectionTypePrefix as const, { _types });
-	return arena.scope(() => {
-		const record = arena.copy(source, TSKindId.IntersectionTypePrefix as const);
-		patchList(arena, record, 2, _types);
-		const node = arena.view(record);
-		return node as unknown as T.IntersectionTypePrefix.Bound;
-	});
-}
-function withIntersectionTypePrefix(node: object, setter: string, args: readonly unknown[]): unknown {
-	const handle = handleOf(node as RecordHandle);
-	switch (setter) {
-		case 'types':
-			return applySetter(args, (...vs: NonEmptyArray<Admit<T.Type>>) =>
-				rebuilt(node, handle, () => buildIntersectionTypePrefix$patch(node, ...restItems('types', vs)))
-			);
-	}
-	throw new Error(`intersection_type_prefix has no $with.${setter}`);
-}
-
 export function buildSetterParameters<V extends Admit<T.SetterParameter>>(
 	value: V & RefuseUndeclared<V>,
 	options?: T.SetterParameters.Options
@@ -31595,6 +31414,104 @@ export function buildInterfaceBodyFlow(config?: T.InterfaceBody.Flow.Config): T.
 
 export const buildThisType: TSKindId.ThisType = TSKindId.ThisType;
 
+export function buildOrTypeExpression<A extends NonEmptyArray<Admit<T.Type>>>(
+	...children: A & RefuseUndeclared<A, RefusedWordsAt<T.OrTypeExpression, 'types'>>
+): SupertypeSurface<
+	{ readonly $type: TSKindId.OrTypeExpression; readonly types: () => FoldRead<A, {}, never> },
+	T.BoundByKindId
+>;
+export function buildOrTypeExpression(...children: NonEmptyArray<Admit<T.Type>>): T.OrTypeExpression.Bound {
+	currentHandle()?.admit?.(TSKindId.OrTypeExpression, children);
+	const _types = rejectBareText(children, 'OrTypeExpression.types', 'a built Type');
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'or_type_expression', { types: _types });
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.OrTypeExpression as const, { _types });
+	return arena.scope(() => {
+		const record = arena.record(TSKindId.OrTypeExpression as const);
+		storeList(arena, record, 2, _types);
+		const node = arena.view(record);
+		return node as unknown as T.OrTypeExpression.Bound;
+	});
+}
+
+function buildOrTypeExpression$patch(
+	source: object,
+	...children: NonEmptyArray<Admit<T.Type>>
+): T.OrTypeExpression.Bound {
+	currentHandle()?.admit?.(TSKindId.OrTypeExpression, children);
+	const _types = rejectBareText(children, 'OrTypeExpression.types', 'a built Type');
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'or_type_expression', { types: _types });
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.OrTypeExpression as const, { _types });
+	return arena.scope(() => {
+		const record = arena.copy(source, TSKindId.OrTypeExpression as const);
+		patchList(arena, record, 2, _types);
+		const node = arena.view(record);
+		return node as unknown as T.OrTypeExpression.Bound;
+	});
+}
+function withOrTypeExpression(node: object, setter: string, args: readonly unknown[]): unknown {
+	const handle = handleOf(node as RecordHandle);
+	switch (setter) {
+		case 'types':
+			return applySetter(args, (...vs: NonEmptyArray<Admit<T.Type>>) =>
+				rebuilt(node, handle, () => buildOrTypeExpression$patch(node, ...restItems('types', vs)))
+			);
+	}
+	throw new Error(`or_type_expression has no $with.${setter}`);
+}
+
+export function buildAndTypeExpression<A extends NonEmptyArray<Admit<T.Type>>>(
+	...children: A & RefuseUndeclared<A, RefusedWordsAt<T.AndTypeExpression, 'types'>>
+): SupertypeSurface<
+	{ readonly $type: TSKindId.AndTypeExpression; readonly types: () => FoldRead<A, {}, never> },
+	T.BoundByKindId
+>;
+export function buildAndTypeExpression(...children: NonEmptyArray<Admit<T.Type>>): T.AndTypeExpression.Bound {
+	currentHandle()?.admit?.(TSKindId.AndTypeExpression, children);
+	const _types = rejectBareText(children, 'AndTypeExpression.types', 'a built Type');
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'and_type_expression', { types: _types });
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.AndTypeExpression as const, { _types });
+	return arena.scope(() => {
+		const record = arena.record(TSKindId.AndTypeExpression as const);
+		storeList(arena, record, 2, _types);
+		const node = arena.view(record);
+		return node as unknown as T.AndTypeExpression.Bound;
+	});
+}
+
+function buildAndTypeExpression$patch(
+	source: object,
+	...children: NonEmptyArray<Admit<T.Type>>
+): T.AndTypeExpression.Bound {
+	currentHandle()?.admit?.(TSKindId.AndTypeExpression, children);
+	const _types = rejectBareText(children, 'AndTypeExpression.types', 'a built Type');
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'and_type_expression', { types: _types });
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.AndTypeExpression as const, { _types });
+	return arena.scope(() => {
+		const record = arena.copy(source, TSKindId.AndTypeExpression as const);
+		patchList(arena, record, 2, _types);
+		const node = arena.view(record);
+		return node as unknown as T.AndTypeExpression.Bound;
+	});
+}
+function withAndTypeExpression(node: object, setter: string, args: readonly unknown[]): unknown {
+	const handle = handleOf(node as RecordHandle);
+	switch (setter) {
+		case 'types':
+			return applySetter(args, (...vs: NonEmptyArray<Admit<T.Type>>) =>
+				rebuilt(node, handle, () => buildAndTypeExpression$patch(node, ...restItems('types', vs)))
+			);
+	}
+	throw new Error(`and_type_expression has no $with.${setter}`);
+}
+
 export type FluentKindMap = {
 	program: T.Program.Bound;
 	hash_bang_line: T.HashBangLine.Bound;
@@ -31829,10 +31746,6 @@ export type FluentKindMap = {
 	for_initializer_let_const_kind: T.ForInitializerLetConstKind.Bound;
 	for_initializer_var_kind: T.ForInitializerVarKind.Bound;
 	for_initializer_using_kind: T.ForInitializerUsingKind.Bound;
-	union_type_list: T.UnionTypeList.Bound;
-	union_type_prefix: T.UnionTypePrefix.Bound;
-	intersection_type_list: T.IntersectionTypeList.Bound;
-	intersection_type_prefix: T.IntersectionTypePrefix.Bound;
 	setter_parameters: T.SetterParameters.Bound;
 	setter_parameter: T.SetterParameter.Bound;
 	method_definition_plain: T.MethodDefinitionPlain.Bound;
@@ -31868,6 +31781,8 @@ export type FluentKindMap = {
 	qualified_identifier: T.QualifiedIdentifier.Bound;
 	interface_body: T.InterfaceBody.Bound;
 	this_type: T.ThisType;
+	or_type_expression: T.OrTypeExpression.Bound;
+	and_type_expression: T.AndTypeExpression.Bound;
 };
 
 export const _factoryMap = {
@@ -32104,10 +32019,6 @@ export const _factoryMap = {
 	for_initializer_let_const_kind: buildForInitializerLetConstKind,
 	for_initializer_var_kind: buildForInitializerVarKind,
 	for_initializer_using_kind: buildForInitializerUsingKind,
-	union_type_list: buildUnionTypeList,
-	union_type_prefix: buildUnionTypePrefix,
-	intersection_type_list: buildIntersectionTypeList,
-	intersection_type_prefix: buildIntersectionTypePrefix,
 	setter_parameters: buildSetterParameters,
 	setter_parameter: buildSetterParameter,
 	method_definition_plain: buildMethodDefinitionPlain,
@@ -32142,7 +32053,9 @@ export const _factoryMap = {
 	__error_recovery: buildErrorRecovery,
 	qualified_identifier: buildQualifiedIdentifier,
 	interface_body: buildInterfaceBody,
-	this_type: buildThisType
+	this_type: buildThisType,
+	or_type_expression: buildOrTypeExpression,
+	and_type_expression: buildAndTypeExpression
 } as const;
 export type _FactoryMap = typeof _factoryMap;
 
@@ -32361,10 +32274,8 @@ export const builtViews: BuiltViews = Object.freeze({
 		447: withForInitializerLetConstKind,
 		448: withForInitializerVarKind,
 		449: withForInitializerUsingKind,
-		450: withUnionTypeList,
-		451: withUnionTypePrefix,
-		452: withIntersectionTypeList,
-		453: withIntersectionTypePrefix,
+		450: withOrTypeExpression,
+		452: withAndTypeExpression,
 		456: withSetterParameters,
 		457: withSetterParameter,
 		469: withMethodDefinitionPlain,
@@ -32599,9 +32510,7 @@ export const builtViews: BuiltViews = Object.freeze({
 		448: 3,
 		449: 4,
 		450: 3,
-		451: 3,
 		452: 3,
-		453: 3,
 		456: 4,
 		457: 7,
 		469: 9,
@@ -32836,9 +32745,7 @@ export const builtViews: BuiltViews = Object.freeze({
 		448: 2,
 		449: 3,
 		450: 2,
-		451: 2,
 		452: 2,
-		453: 2,
 		456: 2,
 		457: 3,
 		469: 3,
@@ -33583,9 +33490,7 @@ export const builtViews: BuiltViews = Object.freeze({
 			[3, true, '_declarators']
 		],
 		450: [[2, true, '_types']],
-		451: [[2, true, '_types']],
 		452: [[2, true, '_types']],
-		453: [[2, true, '_types']],
 		456: [
 			[2, false, '_parameter'],
 			[3, false, '_trailing_comma']

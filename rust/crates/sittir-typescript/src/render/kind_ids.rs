@@ -457,9 +457,9 @@ pub const FOR_DECLARATION_USING_KIND: KindId = KindId(446);
 pub const FOR_INITIALIZER_LET_CONST_KIND: KindId = KindId(447);
 pub const FOR_INITIALIZER_VAR_KIND: KindId = KindId(448);
 pub const FOR_INITIALIZER_USING_KIND: KindId = KindId(449);
-pub const UNION_TYPE_LIST: KindId = KindId(450);
+pub const OR_TYPE_EXPRESSION: KindId = KindId(450);
 pub const UNION_TYPE_PREFIX: KindId = KindId(451);
-pub const INTERSECTION_TYPE_LIST: KindId = KindId(452);
+pub const AND_TYPE_EXPRESSION: KindId = KindId(452);
 pub const INTERSECTION_TYPE_PREFIX: KindId = KindId(453);
 pub const _CALL_SIGNATURE_GET_ACCESSOR_SIGNATURE: KindId = KindId(454);
 pub const _FORMAL_PARAMETERS_GET_ACCESSOR_SIGNATURE: KindId = KindId(455);
@@ -555,7 +555,7 @@ pub const ROOT_KINDS: &[KindId] = &[KindId(188)];
 #[must_use]
 pub fn decided_kind(grammar: KindId, display: KindId) -> KindId {
     match (grammar.0, display.0) {
-        (_, 242 | 522 | 524) => display,
+        (_, 242 | 450 | 452 | 522 | 524) => display,
         (7 | 8 | 10 | 12 | 14..=17 | 21..=52 | 54..=57 | 63 | 64 | 87..=89 | 100..=104 | 109 | 112 | 126..=128, 1) => display,
         (96, 95) => display,
         (173, 116) => display,
@@ -1020,10 +1020,10 @@ pub fn kind_name_from_id(id: KindId) -> &'static str {
         447 => "for_initializer_let_const_kind", // "for_initializer_let_const_kind"
         448 => "for_initializer_var_kind", // "for_initializer_var_kind"
         449 => "for_initializer_using_kind", // "for_initializer_using_kind"
-        450 => "union_type_list", // "union_type_list"
-        451 => "union_type_prefix", // "union_type_prefix"
-        452 => "intersection_type_list", // "intersection_type_list"
-        453 => "intersection_type_prefix", // "intersection_type_prefix"
+        450 => "or_type_expression", // "or_type_expression"
+        451 => "or_type_expression", // "union_type_prefix"
+        452 => "and_type_expression", // "and_type_expression"
+        453 => "and_type_expression", // "intersection_type_prefix"
         454 => "_call_signature_get_accessor_signature", // "_call_signature_get_accessor_signature"
         455 => "formal_parameters", // "_formal_parameters_get_accessor_signature"
         456 => "setter_parameters", // "_formal_parameters_set_accessor_signature"

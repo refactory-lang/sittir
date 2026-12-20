@@ -682,13 +682,6 @@
 			"snapshot": "foo ! = bar;"
 		},
 		{
-			"entry": "Type assertions",
-			"line": 1,
-			"class": "whitespace",
-			"live": "<A>b;",
-			"snapshot": "<A> b;"
-		},
-		{
 			"entry": "Ternary expression",
 			"line": 1,
 			"class": "whitespace",
@@ -829,6 +822,13 @@
 			"snapshot": "let x: Array <*>"
 		},
 		{
+			"entry": "Flow Union types",
+			"line": 2,
+			"class": "text",
+			"live": "type Z = | \"foo\" | \"bar\";",
+			"snapshot": "type Z = \"foo\" | \"bar\";"
+		},
+		{
 			"entry": "Literal types",
 			"line": 2,
 			"class": "whitespace",
@@ -918,6 +918,13 @@
 			"class": "whitespace",
 			"live": "    function makeGreeting(s: string): string;",
 			"snapshot": "  function makeGreeting(s: string): string;"
+		},
+		{
+			"entry": "Unions and intersections, with and without a leading operator",
+			"line": 2,
+			"class": "text",
+			"live": "type F = | G & H | readonly I[];",
+			"snapshot": "type F = G & H | readonly I[];"
 		}
 	],
 	"python": [

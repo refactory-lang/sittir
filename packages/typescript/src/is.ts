@@ -227,10 +227,8 @@ export interface KindMembers {
 		| TSKindId.LookupType
 		| TSKindId.ConditionalType
 		| TSKindId.TemplateLiteralType
-		| TSKindId.IntersectionTypeList
-		| TSKindId.IntersectionTypePrefix
-		| TSKindId.UnionTypeList
-		| TSKindId.UnionTypePrefix
+		| TSKindId.AndTypeExpression
+		| TSKindId.OrTypeExpression
 		| TSKindId.ConstKeyword
 		| TSKindId.MappedType
 		| TSKindId.ImportType
@@ -263,15 +261,13 @@ export interface KindMembers {
 		| TSKindId.LookupType
 		| TSKindId.ConditionalType
 		| TSKindId.TemplateLiteralType
-		| TSKindId.IntersectionTypeList
-		| TSKindId.IntersectionTypePrefix
-		| TSKindId.UnionTypeList
-		| TSKindId.UnionTypePrefix
+		| TSKindId.AndTypeExpression
+		| TSKindId.OrTypeExpression
 		| TSKindId.ConstKeyword
 		| TSKindId.MappedType
 		| TSKindId.ImportType;
-	[TSKindId.UnionType]: TSKindId.UnionTypeList | TSKindId.UnionTypePrefix;
-	[TSKindId.IntersectionType]: TSKindId.IntersectionTypeList | TSKindId.IntersectionTypePrefix;
+	[TSKindId.UnionType]: TSKindId.OrTypeExpression;
+	[TSKindId.IntersectionType]: TSKindId.AndTypeExpression;
 	[TSKindId.ClassBodyMember]:
 		| TSKindId.ClassBodyMemberMethod
 		| TSKindId.ClassBodyMemberMethodSig
@@ -1204,15 +1200,9 @@ export interface IsGuards {
 	forInitializerUsingKind<T extends { readonly $type: number } | number>(
 		v: T
 	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.ForInitializerUsingKind };
-	unionTypeList<T extends { readonly $type: number } | number>(
-		v: T
-	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.UnionTypeList };
 	unionTypePrefix<T extends { readonly $type: number } | number>(
 		v: T
 	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.UnionTypePrefix };
-	intersectionTypeList<T extends { readonly $type: number } | number>(
-		v: T
-	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.IntersectionTypeList };
 	intersectionTypePrefix<T extends { readonly $type: number } | number>(
 		v: T
 	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.IntersectionTypePrefix };
@@ -1273,6 +1263,12 @@ export interface IsGuards {
 	interfaceBody<T extends { readonly $type: number } | number>(
 		v: T
 	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.InterfaceBody };
+	orTypeExpression<T extends { readonly $type: number } | number>(
+		v: T
+	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.OrTypeExpression };
+	andTypeExpression<T extends { readonly $type: number } | number>(
+		v: T
+	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.AndTypeExpression };
 	kind<K extends keyof NamespaceMap>(v: { readonly $type: number }, kind: K): v is { readonly $type: number };
 	readonly exportStatement: {
 		<T extends { readonly $type: number } | number>(v: T): v is NarrowTo<T, KindMembers[TSKindId.ExportStatement]>;
@@ -1580,24 +1576,10 @@ export interface IsGuards {
 	};
 	type<T extends { readonly $type: number } | number>(v: T): v is NarrowTo<T, KindMembers[TSKindId.Type]>;
 	primaryType<T extends { readonly $type: number } | number>(v: T): v is NarrowTo<T, KindMembers[TSKindId.PrimaryType]>;
-	readonly unionType: {
-		<T extends { readonly $type: number } | number>(v: T): v is NarrowTo<T, KindMembers[TSKindId.UnionType]>;
-		list<T extends { readonly $type: number } | number>(
-			v: T
-		): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.UnionTypeList };
-		prefix<T extends { readonly $type: number } | number>(
-			v: T
-		): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.UnionTypePrefix };
-	};
-	readonly intersectionType: {
-		<T extends { readonly $type: number } | number>(v: T): v is NarrowTo<T, KindMembers[TSKindId.IntersectionType]>;
-		list<T extends { readonly $type: number } | number>(
-			v: T
-		): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.IntersectionTypeList };
-		prefix<T extends { readonly $type: number } | number>(
-			v: T
-		): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.IntersectionTypePrefix };
-	};
+	unionType<T extends { readonly $type: number } | number>(v: T): v is NarrowTo<T, KindMembers[TSKindId.UnionType]>;
+	intersectionType<T extends { readonly $type: number } | number>(
+		v: T
+	): v is NarrowTo<T, KindMembers[TSKindId.IntersectionType]>;
 	readonly classBodyMember: {
 		<T extends { readonly $type: number } | number>(v: T): v is NarrowTo<T, KindMembers[TSKindId.ClassBodyMember]>;
 		method<T extends { readonly $type: number } | number>(
@@ -1807,14 +1789,14 @@ const _supertype_methodSignature_ids = new Set<number>([472, 473, 474]);
 const _supertype_abstractMethodSignature_ids = new Set<number>([475, 476, 477]);
 const _supertype_type_ids = new Set<number>([
 	242, 524, 354, 38, 39, 40, 41, 42, 120, 88, 121, 122, 44, 1, 343, 357, 366, 367, 349, 350, 352, 351, 342, 340, 452,
-	453, 450, 451, 109, 397, 392, 371, 368, 337, 341
+	450, 109, 397, 392, 371, 368, 337, 341
 ]);
 const _supertype_primaryType_ids = new Set<number>([
 	242, 524, 354, 38, 39, 40, 41, 42, 120, 88, 121, 122, 44, 1, 343, 357, 366, 367, 349, 350, 352, 351, 342, 340, 452,
-	453, 450, 451, 109, 397, 392
+	450, 109, 397, 392
 ]);
-const _supertype_unionType_ids = new Set<number>([450, 451]);
-const _supertype_intersectionType_ids = new Set<number>([452, 453]);
+const _supertype_unionType_ids = new Set<number>([450]);
+const _supertype_intersectionType_ids = new Set<number>([452]);
 const _supertype_classBodyMember_ids = new Set<number>([410, 411, 287, 412, 409]);
 const _supertype_enumBodyElement_ids = new Set<number>([376, 321]);
 const _supertype_forInitializer_ids = new Set<number>([447, 448, 449]);
@@ -2019,10 +2001,6 @@ export function guardsWith(test: KindTest): IsGuards {
 	const _kind_AbstractMethodSignaturePlain_guard = _g(TSKindId.AbstractMethodSignaturePlain);
 	const _kind_AbstractMethodSignatureGetter_guard = _g(TSKindId.AbstractMethodSignatureGetter);
 	const _kind_AbstractMethodSignatureSetter_guard = _g(TSKindId.AbstractMethodSignatureSetter);
-	const _kind_UnionTypeList_guard = _g(TSKindId.UnionTypeList);
-	const _kind_UnionTypePrefix_guard = _g(TSKindId.UnionTypePrefix);
-	const _kind_IntersectionTypeList_guard = _g(TSKindId.IntersectionTypeList);
-	const _kind_IntersectionTypePrefix_guard = _g(TSKindId.IntersectionTypePrefix);
 	const _kind_ClassBodyMemberMethod_guard = _g(TSKindId.ClassBodyMemberMethod);
 	const _kind_ClassBodyMemberMethodSig_guard = _g(TSKindId.ClassBodyMemberMethodSig);
 	const _kind_ClassStaticBlock_guard = _g(TSKindId.ClassStaticBlock);
@@ -2182,6 +2160,8 @@ export function guardsWith(test: KindTest): IsGuards {
 	const _kind_ForBinding_guard = _g(TSKindId.ForBinding);
 	const _kind_ObjectTypeContent_guard = _g(TSKindId.ObjectTypeContent);
 	const _kind_BinaryExpressionDefault_guard = _g(TSKindId.BinaryExpressionDefault);
+	const _kind_UnionTypePrefix_guard = _g(TSKindId.UnionTypePrefix);
+	const _kind_IntersectionTypePrefix_guard = _g(TSKindId.IntersectionTypePrefix);
 	const _kind_SetterParameters_guard = _g(TSKindId.SetterParameters);
 	const _kind_SetterParameter_guard = _g(TSKindId.SetterParameter);
 	const _kind_ConstructorDeclaration_guard = _g(TSKindId.ConstructorDeclaration);
@@ -2190,6 +2170,8 @@ export function guardsWith(test: KindTest): IsGuards {
 	const _kind_FormalParametersElementsReceiverGroup_guard = _g(TSKindId.FormalParametersElementsReceiverGroup);
 	const _kind_QualifiedIdentifier_guard = _g(TSKindId.QualifiedIdentifier);
 	const _kind_InterfaceBody_guard = _g(TSKindId.InterfaceBody);
+	const _kind_OrTypeExpression_guard = _g(TSKindId.OrTypeExpression);
+	const _kind_AndTypeExpression_guard = _g(TSKindId.AndTypeExpression);
 	const _kind_Import_guard = _mg(TSKindId.Import);
 	const _kind_OptionalChain_guard = _mg(TSKindId.OptionalChain);
 	const _kind_UnescapedDoubleStringFragment_guard = _g(TSKindId.UnescapedDoubleStringFragment);
@@ -2354,14 +2336,6 @@ export function guardsWith(test: KindTest): IsGuards {
 		plain: _kind_AbstractMethodSignaturePlain_guard,
 		getter: _kind_AbstractMethodSignatureGetter_guard,
 		setter: _kind_AbstractMethodSignatureSetter_guard
-	});
-	const _supertype_unionType_guard = _vg(_mg(369), {
-		list: _kind_UnionTypeList_guard,
-		prefix: _kind_UnionTypePrefix_guard
-	});
-	const _supertype_intersectionType_guard = _vg(_mg(370), {
-		list: _kind_IntersectionTypeList_guard,
-		prefix: _kind_IntersectionTypePrefix_guard
 	});
 	const _supertype_classBodyMember_guard = _vg(_mg(374), {
 		method: _kind_ClassBodyMemberMethod_guard,
@@ -2646,9 +2620,7 @@ export function guardsWith(test: KindTest): IsGuards {
 		forInitializerLetConstKind: _kind_ForInitializerLetConstKind_guard,
 		forInitializerVarKind: _kind_ForInitializerVarKind_guard,
 		forInitializerUsingKind: _kind_ForInitializerUsingKind_guard,
-		unionTypeList: _kind_UnionTypeList_guard,
 		unionTypePrefix: _kind_UnionTypePrefix_guard,
-		intersectionTypeList: _kind_IntersectionTypeList_guard,
 		intersectionTypePrefix: _kind_IntersectionTypePrefix_guard,
 		setterParameters: _kind_SetterParameters_guard,
 		setterParameter: _kind_SetterParameter_guard,
@@ -2669,6 +2641,8 @@ export function guardsWith(test: KindTest): IsGuards {
 		formalParametersElementsReceiverGroup: _kind_FormalParametersElementsReceiverGroup_guard,
 		qualifiedIdentifier: _kind_QualifiedIdentifier_guard,
 		interfaceBody: _kind_InterfaceBody_guard,
+		orTypeExpression: _kind_OrTypeExpression_guard,
+		andTypeExpression: _kind_AndTypeExpression_guard,
 		kind: (v: { readonly $type: number }, k: number): boolean => typeof v !== 'number' && test(v, _kinds(k)),
 		exportStatement: _supertype_exportStatement_guard,
 		declaration: _supertype_declaration_guard,
@@ -2692,8 +2666,8 @@ export function guardsWith(test: KindTest): IsGuards {
 		abstractMethodSignature: _supertype_abstractMethodSignature_guard,
 		type: _mg(331),
 		primaryType: _mg(338),
-		unionType: _supertype_unionType_guard,
-		intersectionType: _supertype_intersectionType_guard,
+		unionType: _mg(369),
+		intersectionType: _mg(370),
 		classBodyMember: _supertype_classBodyMember_guard,
 		enumBodyElement: _supertype_enumBodyElement_guard,
 		forInitializer: _supertype_forInitializer_guard,

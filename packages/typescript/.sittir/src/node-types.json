@@ -872,11 +872,7 @@
     "named": true,
     "subtypes": [
       {
-        "type": "intersection_type_list",
-        "named": true
-      },
-      {
-        "type": "intersection_type_prefix",
+        "type": "and_type_expression",
         "named": true
       }
     ]
@@ -1352,11 +1348,7 @@
     "named": true,
     "subtypes": [
       {
-        "type": "union_type_list",
-        "named": true
-      },
-      {
-        "type": "union_type_prefix",
+        "type": "or_type_expression",
         "named": true
       }
     ]
@@ -1801,6 +1793,22 @@
       },
       "type": {
         "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "type",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "and_type_expression",
+    "named": true,
+    "fields": {
+      "types": {
+        "multiple": true,
         "required": true,
         "types": [
           {
@@ -5666,38 +5674,6 @@
     }
   },
   {
-    "type": "intersection_type_list",
-    "named": true,
-    "fields": {
-      "types": {
-        "multiple": true,
-        "required": true,
-        "types": [
-          {
-            "type": "type",
-            "named": true
-          }
-        ]
-      }
-    }
-  },
-  {
-    "type": "intersection_type_prefix",
-    "named": true,
-    "fields": {
-      "types": {
-        "multiple": true,
-        "required": true,
-        "types": [
-          {
-            "type": "type",
-            "named": true
-          }
-        ]
-      }
-    }
-  },
-  {
     "type": "labeled_statement",
     "named": true,
     "fields": {
@@ -7246,6 +7222,22 @@
     "fields": {
       "type": {
         "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "type",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "or_type_expression",
+    "named": true,
+    "fields": {
+      "types": {
+        "multiple": true,
         "required": true,
         "types": [
           {
@@ -9183,38 +9175,6 @@
           {
             "type": "~",
             "named": false
-          }
-        ]
-      }
-    }
-  },
-  {
-    "type": "union_type_list",
-    "named": true,
-    "fields": {
-      "types": {
-        "multiple": true,
-        "required": true,
-        "types": [
-          {
-            "type": "type",
-            "named": true
-          }
-        ]
-      }
-    }
-  },
-  {
-    "type": "union_type_prefix",
-    "named": true,
-    "fields": {
-      "types": {
-        "multiple": true,
-        "required": true,
-        "types": [
-          {
-            "type": "type",
-            "named": true
           }
         ]
       }

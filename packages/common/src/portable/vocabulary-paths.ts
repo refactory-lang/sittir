@@ -601,6 +601,8 @@ export const vocabularyPaths = Object.freeze([
 	'type.dynamic.bare',
 	'type.element.attributed',
 	'type.expression',
+	'type.expression.binary.logical.and',
+	'type.expression.binary.logical.or',
 	'type.expression.call.import',
 	'type.expression.call.macro',
 	'type.expression.collection.list',
@@ -625,7 +627,6 @@ export const vocabularyPaths = Object.freeze([
 	'type.expression.unary.underlying',
 	'type.expression.unary.unique',
 	'type.expression.unit',
-	'type.intersection',
 	'type.literal',
 	'type.mapped',
 	'type.mapped.mutable',
@@ -661,8 +662,7 @@ export const vocabularyPaths = Object.freeze([
 	'type.qualified',
 	'type.receiver',
 	'type.rest',
-	'type.template',
-	'type.union'
+	'type.template'
 ] as const);
 
 export const vocabularyNamespaces = Object.freeze([
@@ -691,6 +691,8 @@ export const vocabularyNamespaces = Object.freeze([
 	'pattern.statement.block',
 	'type.declaration',
 	'type.element',
+	'type.expression.binary',
+	'type.expression.binary.logical',
 	'type.expression.call',
 	'type.expression.collection'
 ] as const);
@@ -723,7 +725,9 @@ export const vocabularyAliases = Object.freeze([
 	['statement.attribute', 'attribute', 'RustDeclarations'],
 	['statement.declaration', 'declaration', null],
 	['statement.expression', 'expression', null],
-	['type.identifier', 'identifier', null]
+	['type.identifier', 'identifier', null],
+	['type.intersection', 'type.expression.binary.logical.and', 'TypeAlgebra'],
+	['type.union', 'type.expression.binary.logical.or', 'UnionTypes']
 ] as const);
 
 export const vocabularyAliasPaths = Object.freeze(vocabularyAliases.map(([path]) => path));
@@ -1244,6 +1248,8 @@ export const vocabularyPathFeatures: Readonly<Record<string, string>> = Object.f
 	'type.dynamic': 'SystemsTypes',
 	'type.dynamic.bare': 'BareTraitObjects',
 	'type.element.attributed': 'AttributedTypes',
+	'type.expression.binary.logical.and': 'TypeAlgebra',
+	'type.expression.binary.logical.or': 'UnionTypes',
 	'type.expression.call.import': 'JavaScriptModules',
 	'type.expression.call.macro': 'SyntacticMetaprogramming',
 	'type.expression.collection.list': 'StaticTypes',
@@ -1268,7 +1274,6 @@ export const vocabularyPathFeatures: Readonly<Record<string, string>> = Object.f
 	'type.expression.unary.underlying': 'GoTypes',
 	'type.expression.unary.unique': 'TypeAlgebra',
 	'type.expression.unit': 'SystemsTypes',
-	'type.intersection': 'TypeAlgebra',
 	'type.literal': 'TypeAlgebra',
 	'type.mapped': 'TypeAlgebra',
 	'type.mapped.mutable': 'TypeAlgebra',
@@ -1304,8 +1309,7 @@ export const vocabularyPathFeatures: Readonly<Record<string, string>> = Object.f
 	'type.qualified': 'SystemsTypes',
 	'type.receiver': 'TypedReceivers',
 	'type.rest': 'UnionTypes',
-	'type.template': 'TypeAlgebra',
-	'type.union': 'UnionTypes'
+	'type.template': 'TypeAlgebra'
 });
 
 export const vocabularyModifiers = Object.freeze([

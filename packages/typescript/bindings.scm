@@ -477,13 +477,13 @@
 ((predefined_type) @type.primitive.object (#eq? @type.primitive.object "object"))
 (generic_type) @type.expression.instantiation
 (generic_type name: (_) @type)
-(union_type_list) @type.union
+(union_type_list) @type.expression.binary.logical.or
 (union_type_list type: (_) @types)
-(union_type_prefix) @type.union
+(union_type_prefix) @type.expression.binary.logical.or
 (union_type_prefix type: (_) @types)
-(intersection_type_list) @type.intersection
+(intersection_type_list) @type.expression.binary.logical.and
 (intersection_type_list type: (_) @types)
-(intersection_type_prefix) @type.intersection
+(intersection_type_prefix) @type.expression.binary.logical.and
 (intersection_type_prefix type: (_) @types)
 (array_type) @type.expression.collection.list
 (tuple_type) @type.expression.collection.tuple

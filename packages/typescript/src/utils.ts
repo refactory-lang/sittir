@@ -3742,27 +3742,15 @@ export const structure: StructureTable = Object.freeze({
 		lists: [['declarators', false, 'key']]
 	},
 	450: {
-		kind: 'union_type_list',
-		nonEmpty: [['_types', 'union_type_list.children']],
-		nodeOnly: [['_types', 'UnionTypeList.types', 'a built Type', [331]]],
-		lists: [['types', false, 0]]
-	},
-	451: {
-		kind: 'union_type_prefix',
-		nonEmpty: [['_types', 'union_type_prefix.children']],
-		nodeOnly: [['_types', 'UnionTypePrefix.types', 'a built Type', [331]]],
+		kind: 'or_type_expression',
+		nonEmpty: [['_types', 'or_type_expression.children']],
+		nodeOnly: [['_types', 'OrTypeExpression.types', 'a built Type', [331]]],
 		lists: [['types', false, 0]]
 	},
 	452: {
-		kind: 'intersection_type_list',
-		nonEmpty: [['_types', 'intersection_type_list.children']],
-		nodeOnly: [['_types', 'IntersectionTypeList.types', 'a built Type', [331]]],
-		lists: [['types', false, 0]]
-	},
-	453: {
-		kind: 'intersection_type_prefix',
-		nonEmpty: [['_types', 'intersection_type_prefix.children']],
-		nodeOnly: [['_types', 'IntersectionTypePrefix.types', 'a built Type', [331]]],
+		kind: 'and_type_expression',
+		nonEmpty: [['_types', 'and_type_expression.children']],
+		nodeOnly: [['_types', 'AndTypeExpression.types', 'a built Type', [331]]],
 		lists: [['types', false, 0]]
 	},
 	456: {

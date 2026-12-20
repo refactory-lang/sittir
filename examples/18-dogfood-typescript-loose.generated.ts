@@ -315,7 +315,7 @@ export function rebuildFormatLoose() {
 			name: "rebaseTriviaItems",
 			parameters: ts.build.formalParametersElements(ts.build.requiredParameter({
 				name: "trivia",
-				type: ts.build.unionTypeList(ts.build.readonlyType(ts.build.arrayType("FormatTrivia")), ts.build.literalType(ts.kinds.Undefined)),
+				type: ts.build.orTypeExpression(ts.build.readonlyType(ts.build.arrayType("FormatTrivia")), ts.build.literalType(ts.kinds.Undefined)),
 			}), ts.build.requiredParameter({
 				name: "editStart",
 				type: ts.kinds.NumberKeyword,
@@ -323,7 +323,7 @@ export function rebuildFormatLoose() {
 				name: "delta",
 				type: ts.kinds.NumberKeyword,
 			})),
-			returnType: ts.build.unionTypeList(ts.build.arrayType("FormatTrivia"), ts.build.literalType(ts.kinds.Undefined)),
+			returnType: ts.build.orTypeExpression(ts.build.arrayType("FormatTrivia"), ts.build.literalType(ts.kinds.Undefined)),
 			body: [ts.build.ifStatement({
 				condition: ts.build.parenthesizedExpressionTyped({
 					expression: ts.build.unaryExpression({
@@ -390,7 +390,7 @@ export function rebuildFormatLoose() {
 			name: "rebaseKinds",
 			parameters: ts.build.formalParametersElements(ts.build.requiredParameter({
 				name: "kinds",
-				type: ts.build.unionTypeList(ts.build.genericType({
+				type: ts.build.orTypeExpression(ts.build.genericType({
 					type: "Record",
 					typeArguments: [ts.kinds.StringKeyword, "FormatRecord"],
 				}), ts.build.literalType(ts.kinds.Undefined)),
@@ -401,7 +401,7 @@ export function rebuildFormatLoose() {
 				name: "delta",
 				type: ts.kinds.NumberKeyword,
 			})),
-			returnType: ts.build.unionTypeList(ts.build.genericType({
+			returnType: ts.build.orTypeExpression(ts.build.genericType({
 				type: "Record",
 				typeArguments: [ts.kinds.StringKeyword, "FormatRecord"],
 			}), ts.build.literalType(ts.kinds.Undefined)),

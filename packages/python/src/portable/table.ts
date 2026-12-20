@@ -22022,6 +22022,70 @@ export const build: PortableBuildTable = {
 				}
 			]
 		},
+		'type.expression.binary.logical.or': {
+			root: true,
+			arms: [
+				{
+					kind: 233,
+					builder: 'unionType',
+					slots: [
+						{
+							name: 'types',
+							steps: [
+								{
+									key: 'types'
+								}
+							],
+							multiple: true,
+							nonEmpty: true,
+							list: true,
+							seats: [
+								{
+									at: [233, 'types'],
+									kinds: [],
+									many: true
+								},
+								{
+									at: [230, 'content'],
+									kinds: [
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 210, 211,
+										212, 213, 214, 217, 218, 225, 226, 228, 231, 232, 233, 234, 235, 237, 238, 239, 240, 242, 243, 244,
+										245, 246, 250, 251, 252, 259, 260, 261, 293, 294, 295, 296, 297
+									],
+									leaf: 'identifier',
+									texts: [1],
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'type',
+											key: 'content'
+										}
+									]
+								}
+							],
+							takers: {
+								integer: 'literal.number.integer',
+								float: 'literal.number.float',
+								bigint: 'literal.number.integer.big',
+								true: 'literal.boolean.true',
+								false: 'literal.boolean.false'
+							}
+						}
+					],
+					presets: [],
+					modifiers: {},
+					when: [
+						{
+							absent: [],
+							required: ['types']
+						}
+					]
+				}
+			]
+		},
 		'type.expression.instantiation': {
 			root: true,
 			arms: [
@@ -22264,70 +22328,6 @@ export const build: PortableBuildTable = {
 						{
 							absent: [],
 							required: ['type']
-						}
-					]
-				}
-			]
-		},
-		'type.union': {
-			root: true,
-			arms: [
-				{
-					kind: 233,
-					builder: 'unionType',
-					slots: [
-						{
-							name: 'types',
-							steps: [
-								{
-									key: 'types'
-								}
-							],
-							multiple: true,
-							nonEmpty: true,
-							list: true,
-							seats: [
-								{
-									at: [233, 'types'],
-									kinds: [],
-									many: true
-								},
-								{
-									at: [230, 'content'],
-									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 210, 211,
-										212, 213, 214, 217, 218, 225, 226, 228, 231, 232, 233, 234, 235, 237, 238, 239, 240, 242, 243, 244,
-										245, 246, 250, 251, 252, 259, 260, 261, 293, 294, 295, 296, 297
-									],
-									leaf: 'identifier',
-									texts: [1],
-									pattern: {
-										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									},
-									within: [
-										{
-											builder: 'type',
-											key: 'content'
-										}
-									]
-								}
-							],
-							takers: {
-								integer: 'literal.number.integer',
-								float: 'literal.number.float',
-								bigint: 'literal.number.integer.big',
-								true: 'literal.boolean.true',
-								false: 'literal.boolean.false'
-							}
-						}
-					],
-					presets: [],
-					modifiers: {},
-					when: [
-						{
-							absent: [],
-							required: ['types']
 						}
 					]
 				}

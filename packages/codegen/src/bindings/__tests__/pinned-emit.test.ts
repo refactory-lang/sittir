@@ -789,26 +789,35 @@ describe('the pinned child emits a portable build module', () => {
 		expect(text).toContain('const unspelled = (owner: string, value: number | bigint): never => {');
 	}, 60_000);
 
+	const emitted = (narrowings: Readonly<Record<number, string>>, folds?: readonly number[]) =>
+		emitBuild({
+			grammar: 'python',
+			node: 'PythonNode',
+			map: 'PythonMap',
+			imports: { vocabulary: '@sittir/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: '@sittir/common/utils', types: '../types.js', internal: '../types-internal.js', surface: '@sittir/types' },
+			table: { builders: { passStatement: 'nullary' }, paths: { 'statement.empty': { root: true, arms: [{ kind: 1, builder: 'passStatement', when: [], slots: [], presets: [], modifiers: {} }] } } },
+			slots: {},
+			viewed: ['statement.empty'],
+			textPaths: [],
+			textInputs: [],
+			textValues: [],
+			textKinds: [],
+			modifiers: {},
+			facts: {},
+			holes: [],
+			decided: {},
+			narrowings,
+			...(folds === undefined ? {} : { folds })
+		});
+
+	it('imports the key a fold builder surface carries where a root path builds the fold, so the root function inferred type can name it', async () => {
+		const folded = await emitted({}, [1]);
+		expect(folded.diagnostics).toEqual([]);
+		expect(folded.text).toContain("import type { NarrowingMember } from '@sittir/types';");
+		expect((await emitted({}, [2])).text).not.toContain('NarrowingMember');
+	}, 60_000);
+
 	it('imports the key a narrowed surface carries beside the surface, so a declaration of an inferred type that holds it can name it', async () => {
-		const emitted = (narrowings: Readonly<Record<number, string>>) =>
-			emitBuild({
-				grammar: 'python',
-				node: 'PythonNode',
-				map: 'PythonMap',
-				imports: { vocabulary: '@sittir/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: '@sittir/common/utils', types: '../types.js', internal: '../types-internal.js', surface: '@sittir/types' },
-				table: { builders: { passStatement: 'nullary' }, paths: { 'statement.empty': { root: true, arms: [{ kind: 1, builder: 'passStatement', when: [], slots: [], presets: [], modifiers: {} }] } } },
-				slots: {},
-				viewed: ['statement.empty'],
-				textPaths: [],
-				textInputs: [],
-				textValues: [],
-				textKinds: [],
-				modifiers: {},
-				facts: {},
-				holes: [],
-				decided: {},
-				narrowings
-			});
 		const narrowed = await emitted({ 1: 'PassNarrowing' });
 		expect(narrowed.diagnostics).toEqual([]);
 		expect(narrowed.text).toContain("import type { NarrowingMember, SupertypeSurface } from '@sittir/types';");

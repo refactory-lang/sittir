@@ -9,7 +9,7 @@ import { grammarPackage, sittirDirOf } from '../grammars.ts';
 
 const PINS: Record<string, number> = {
 	rust: 6,
-	typescript: 9,
+	typescript: 11,
 	python: 6,
 	scm: 4,
 	regex: 1

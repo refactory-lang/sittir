@@ -237,10 +237,6 @@ export {
 	coerceToForInitializerLetConstKind as buildForInitializerLetConstKind,
 	coerceToForInitializerVarKind as buildForInitializerVarKind,
 	coerceToForInitializerUsingKind as buildForInitializerUsingKind,
-	coerceToUnionTypeList as buildUnionTypeList,
-	coerceToUnionTypePrefix as buildUnionTypePrefix,
-	coerceToIntersectionTypeList as buildIntersectionTypeList,
-	coerceToIntersectionTypePrefix as buildIntersectionTypePrefix,
 	coerceToSetterParameters as buildSetterParameters,
 	coerceToSetterParameter as buildSetterParameter,
 	coerceToMethodDefinitionPlain as buildMethodDefinitionPlain,
@@ -273,7 +269,9 @@ export {
 	coerceToFormalParametersElementsReceiverGroup as buildFormalParametersElementsReceiverGroup,
 	coerceToQualifiedIdentifier as buildQualifiedIdentifier,
 	coerceToInterfaceBody as buildInterfaceBody,
-	coerceToThisType as buildThisType
+	coerceToThisType as buildThisType,
+	coerceToOrTypeExpression as buildOrTypeExpression,
+	coerceToAndTypeExpression as buildAndTypeExpression
 } from './coerce.js';
 
 export const catchClause$seated: Seat<

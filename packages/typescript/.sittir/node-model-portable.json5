@@ -1016,6 +1016,16 @@
         }
       ]
     },
+    "and_type_expression": {
+      "container": {
+        "slot": "types",
+        "kinds": [
+          "type"
+        ],
+        "terminals": [],
+        "list": true
+      }
+    },
     "any_keyword": {
       "vocab": "type.primitive",
       "read": [
@@ -8463,10 +8473,10 @@
       ]
     },
     "intersection_type_list": {
-      "vocab": "type.intersection",
+      "vocab": "type.expression.binary.logical.and",
       "read": [
         {
-          "vocab": "type.intersection",
+          "vocab": "type.expression.binary.logical.and",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -8496,10 +8506,10 @@
       }
     },
     "intersection_type_prefix": {
-      "vocab": "type.intersection",
+      "vocab": "type.expression.binary.logical.and",
       "read": [
         {
-          "vocab": "type.intersection",
+          "vocab": "type.expression.binary.logical.and",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -12445,6 +12455,16 @@
         "list": false
       }
     },
+    "or_type_expression": {
+      "container": {
+        "slot": "types",
+        "kinds": [
+          "type"
+        ],
+        "terminals": [],
+        "list": true
+      }
+    },
     "pair": {
       "vocab": "element.pair",
       "read": [
@@ -15736,10 +15756,10 @@
       "slots": []
     },
     "union_type_list": {
-      "vocab": "type.union",
+      "vocab": "type.expression.binary.logical.or",
       "read": [
         {
-          "vocab": "type.union",
+          "vocab": "type.expression.binary.logical.or",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -15769,10 +15789,10 @@
       }
     },
     "union_type_prefix": {
-      "vocab": "type.union",
+      "vocab": "type.expression.binary.logical.or",
       "read": [
         {
-          "vocab": "type.union",
+          "vocab": "type.expression.binary.logical.or",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -16409,26 +16429,26 @@
       },
       {
         "depth": 2,
-        "paths": 80,
-        "kinds": 115,
+        "paths": 78,
+        "kinds": 111,
         "refinements": 3
       },
       {
         "depth": 3,
-        "paths": 109,
+        "paths": 110,
         "kinds": 97,
         "refinements": 64
       },
       {
         "depth": 4,
-        "paths": 91,
+        "paths": 92,
         "kinds": 43,
         "refinements": 50
       },
       {
         "depth": 5,
-        "paths": 23,
-        "kinds": 12,
+        "paths": 25,
+        "kinds": 16,
         "refinements": 22
       },
       {

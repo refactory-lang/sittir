@@ -4834,54 +4834,6 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 	});
 
-	describe('union_type_list', () => {
-		it('factory produces correct type', () => {
-			const node = ir.unionTypeList({ $type: TSKindId.Identifier, text: 'test' } as never);
-			expect(node.$type).toBe(TSKindId.UnionTypeList);
-			expectBuiltNode(node);
-		});
-		it('render does not throw on minimal config', () => {
-			const node = ir.unionTypeList({ $type: TSKindId.Identifier, text: 'test' } as never);
-			expect(() => node.$render!()).not.toThrow();
-		});
-	});
-
-	describe('union_type_prefix', () => {
-		it('factory produces correct type', () => {
-			const node = ir.unionTypePrefix({ $type: TSKindId.Identifier, text: 'test' } as never);
-			expect(node.$type).toBe(TSKindId.UnionTypePrefix);
-			expectBuiltNode(node);
-		});
-		it('render does not throw on minimal config', () => {
-			const node = ir.unionTypePrefix({ $type: TSKindId.Identifier, text: 'test' } as never);
-			expect(() => node.$render!()).not.toThrow();
-		});
-	});
-
-	describe('intersection_type_list', () => {
-		it('factory produces correct type', () => {
-			const node = ir.intersectionTypeList({ $type: TSKindId.Identifier, text: 'test' } as never);
-			expect(node.$type).toBe(TSKindId.IntersectionTypeList);
-			expectBuiltNode(node);
-		});
-		it('render does not throw on minimal config', () => {
-			const node = ir.intersectionTypeList({ $type: TSKindId.Identifier, text: 'test' } as never);
-			expect(() => node.$render!()).not.toThrow();
-		});
-	});
-
-	describe('intersection_type_prefix', () => {
-		it('factory produces correct type', () => {
-			const node = ir.intersectionTypePrefix({ $type: TSKindId.Identifier, text: 'test' } as never);
-			expect(node.$type).toBe(TSKindId.IntersectionTypePrefix);
-			expectBuiltNode(node);
-		});
-		it('render does not throw on minimal config', () => {
-			const node = ir.intersectionTypePrefix({ $type: TSKindId.Identifier, text: 'test' } as never);
-			expect(() => node.$render!()).not.toThrow();
-		});
-	});
-
 	describe('setter_parameters', () => {
 		it('factory produces correct type', () => {
 			const node = ir.setterParameters({
@@ -5286,6 +5238,30 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 	describe('this_type', () => {
 		it('is the kind id', () => {
 			expect(ir.thisType).toBe(TSKindId.ThisType);
+		});
+	});
+
+	describe('or_type_expression', () => {
+		it('factory produces correct type', () => {
+			const node = ir.orTypeExpression({ $type: TSKindId.Identifier, text: 'test' } as never);
+			expect(node.$type).toBe(TSKindId.OrTypeExpression);
+			expectBuiltNode(node);
+		});
+		it('render does not throw on minimal config', () => {
+			const node = ir.orTypeExpression({ $type: TSKindId.Identifier, text: 'test' } as never);
+			expect(() => node.$render!()).not.toThrow();
+		});
+	});
+
+	describe('and_type_expression', () => {
+		it('factory produces correct type', () => {
+			const node = ir.andTypeExpression({ $type: TSKindId.Identifier, text: 'test' } as never);
+			expect(node.$type).toBe(TSKindId.AndTypeExpression);
+			expectBuiltNode(node);
+		});
+		it('render does not throw on minimal config', () => {
+			const node = ir.andTypeExpression({ $type: TSKindId.Identifier, text: 'test' } as never);
+			expect(() => node.$render!()).not.toThrow();
 		});
 	});
 });

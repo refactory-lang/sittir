@@ -1366,14 +1366,6 @@ export interface Routes<Builders extends AnyBuilders> {
 		readonly getter: Builders['buildAbstractMethodSignatureGetter'];
 		readonly setter: Builders['buildAbstractMethodSignatureSetter'];
 	};
-	readonly unionType: Builders['buildUnionTypeList'] & {
-		readonly list: Builders['buildUnionTypeList'];
-		readonly prefix: Builders['buildUnionTypePrefix'];
-	};
-	readonly intersectionType: Builders['buildIntersectionTypeList'] & {
-		readonly list: Builders['buildIntersectionTypeList'];
-		readonly prefix: Builders['buildIntersectionTypePrefix'];
-	};
 	readonly classBodyMember: {
 		readonly method: Overlay.Routes<Builders>['classBodyMemberMethod'];
 		readonly methodSig: Overlay.Routes<Builders>['classBodyMemberMethodSig'];

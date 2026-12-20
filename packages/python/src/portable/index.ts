@@ -836,7 +836,10 @@ export interface PortableIds {
 		| TSKindId.SplatType
 		| TSKindId.UnionType;
 	'type.constrained': TSKindId.ConstrainedType;
-	'type.expression': TSKindId.GenericType;
+	'type.expression': TSKindId.GenericType | TSKindId.UnionType;
+	'type.expression.binary': TSKindId.UnionType;
+	'type.expression.binary.logical': TSKindId.UnionType;
+	'type.expression.binary.logical.or': TSKindId.UnionType;
 	'type.expression.instantiation': TSKindId.GenericType;
 	'type.expression.instantiation.nullable': TSKindId.GenericType;
 	'type.identifier': TSKindId.DottedName | TSKindId.Identifier | TSKindId.MemberType;
@@ -1085,6 +1088,9 @@ export interface PortableTexts {
 	type: never;
 	'type.constrained': never;
 	'type.expression': never;
+	'type.expression.binary': never;
+	'type.expression.binary.logical': never;
+	'type.expression.binary.logical.or': never;
 	'type.expression.instantiation': never;
 	'type.expression.instantiation.nullable': never;
 	'type.identifier': never;
@@ -1698,8 +1704,18 @@ export interface PortableKindsAt {
 	'type.constrained': { readonly $path: 'type.constrained' };
 	'type.expression': {
 		readonly $path: 'type.expression';
+		readonly binary: PortableKindsAt['type.expression.binary'];
 		readonly instantiation: PortableKindsAt['type.expression.instantiation'];
 	};
+	'type.expression.binary': {
+		readonly $namespace: 'type.expression.binary';
+		readonly logical: PortableKindsAt['type.expression.binary.logical'];
+	};
+	'type.expression.binary.logical': {
+		readonly $namespace: 'type.expression.binary.logical';
+		readonly or: PortableKindsAt['type.expression.binary.logical.or'];
+	};
+	'type.expression.binary.logical.or': { readonly $path: 'type.expression.binary.logical.or' };
 	'type.expression.instantiation': {
 		readonly $path: 'type.expression.instantiation';
 		readonly nullable: PortableKindsAt['type.expression.instantiation.nullable'];
@@ -1707,7 +1723,7 @@ export interface PortableKindsAt {
 	'type.expression.instantiation.nullable': { readonly $path: 'type.expression.instantiation.nullable' };
 	'type.identifier': { readonly $namespace: 'type.identifier' };
 	'type.rest': { readonly $path: 'type.rest' };
-	'type.union': { readonly $path: 'type.union' };
+	'type.union': { readonly $namespace: 'type.union' };
 }
 
 export interface PortableIsAt {
@@ -3311,7 +3327,28 @@ export interface PortableIsAt {
 		PythonNode,
 		TSKindId,
 		PortableTexts['type.expression']
-	> & { readonly instantiation: PortableIsAt['type.expression.instantiation'] };
+	> & {
+		readonly binary: PortableIsAt['type.expression.binary'];
+		readonly instantiation: PortableIsAt['type.expression.instantiation'];
+	};
+	'type.expression.binary': PortableGuard<
+		PortableIds['type.expression.binary'],
+		PythonNode,
+		TSKindId,
+		PortableTexts['type.expression.binary']
+	> & { readonly logical: PortableIsAt['type.expression.binary.logical'] };
+	'type.expression.binary.logical': PortableGuard<
+		PortableIds['type.expression.binary.logical'],
+		PythonNode,
+		TSKindId,
+		PortableTexts['type.expression.binary.logical']
+	> & { readonly or: PortableIsAt['type.expression.binary.logical.or'] };
+	'type.expression.binary.logical.or': PortableGuard<
+		PortableIds['type.expression.binary.logical.or'],
+		PythonNode,
+		TSKindId,
+		PortableTexts['type.expression.binary.logical.or']
+	> & {};
 	'type.expression.instantiation': PortableGuard<
 		PortableIds['type.expression.instantiation'],
 		PythonNode,
@@ -4377,10 +4414,13 @@ const table: PortableTable = {
 				TSKindId.UnionType
 			],
 			exact: true,
-			targets: ['identifier']
+			targets: ['identifier', 'type.expression.binary.logical.or']
 		},
 		'type.constrained': { ids: [TSKindId.ConstrainedType], exact: true },
-		'type.expression': { ids: [TSKindId.GenericType], exact: true },
+		'type.expression': { ids: [TSKindId.GenericType, TSKindId.UnionType], exact: true },
+		'type.expression.binary': { ids: [TSKindId.UnionType], exact: true },
+		'type.expression.binary.logical': { ids: [TSKindId.UnionType], exact: true },
+		'type.expression.binary.logical.or': { ids: [TSKindId.UnionType], exact: true },
 		'type.expression.instantiation': { ids: [TSKindId.GenericType], exact: true },
 		'type.expression.instantiation.nullable': { ids: [TSKindId.GenericType], exact: false },
 		'type.identifier': {
@@ -4389,7 +4429,7 @@ const table: PortableTable = {
 			targets: ['identifier']
 		},
 		'type.rest': { ids: [TSKindId.SplatType], exact: true },
-		'type.union': { ids: [TSKindId.UnionType], exact: true }
+		'type.union': { ids: [TSKindId.UnionType], exact: true, targets: ['type.expression.binary.logical.or'] }
 	},
 	entries: {
 		[TSKindId.AliasedImport]: [{ path: 'clause.import.alias', within: [], test: [] }],
@@ -5103,7 +5143,7 @@ const table: PortableTable = {
 			{ path: 'expression.unary', within: [], test: [] }
 		],
 		[TSKindId.UnionPattern]: [{ path: 'pattern.expression.binary.logical.or', within: [], test: [] }],
-		[TSKindId.UnionType]: [{ path: 'type.union', within: [], test: [] }],
+		[TSKindId.UnionType]: [{ path: 'type.expression.binary.logical.or', within: [], test: [] }],
 		[TSKindId.WhileStatement]: [{ path: 'statement.loop.while', within: [], test: [] }],
 		[TSKindId.WildcardImport]: [{ path: 'clause.import.wildcard', within: [], test: [] }],
 		[TSKindId.WildcardPattern]: [{ path: 'pattern.wildcard', within: [], test: [] }],

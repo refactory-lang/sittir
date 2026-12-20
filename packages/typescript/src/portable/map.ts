@@ -226,6 +226,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
@@ -240,7 +242,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
@@ -262,7 +263,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.primitive.void'>
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
-				| V.Read<TypeScriptMap, 'type.union'>
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -680,6 +680,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
@@ -694,7 +696,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
@@ -716,7 +717,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.primitive.void'>
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
-				| V.Read<TypeScriptMap, 'type.union'>
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -775,6 +775,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
@@ -789,7 +791,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
@@ -811,7 +812,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.primitive.void'>
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
-				| V.Read<TypeScriptMap, 'type.union'>
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -879,6 +879,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
@@ -893,7 +895,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
@@ -916,7 +917,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.primitive.void'>
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
-				| V.Read<TypeScriptMap, 'type.union'>
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -1089,6 +1089,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
@@ -1103,7 +1105,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
@@ -1126,7 +1127,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.primitive.void'>
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
-				| V.Read<TypeScriptMap, 'type.union'>
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -1404,6 +1404,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
@@ -1418,7 +1420,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
@@ -1441,7 +1442,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.primitive.void'>
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
-				| V.Read<TypeScriptMap, 'type.union'>
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -1709,6 +1709,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
@@ -1723,7 +1725,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
@@ -1746,7 +1747,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.primitive.void'>
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
-				| V.Read<TypeScriptMap, 'type.union'>
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -2014,6 +2014,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
@@ -2028,7 +2030,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
@@ -2051,7 +2052,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.primitive.void'>
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
-				| V.Read<TypeScriptMap, 'type.union'>
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -2319,6 +2319,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
@@ -2333,7 +2335,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
@@ -2356,7 +2357,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.primitive.void'>
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
-				| V.Read<TypeScriptMap, 'type.union'>
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -2483,6 +2483,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
@@ -2497,7 +2499,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
@@ -2520,7 +2521,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.primitive.void'>
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
-				| V.Read<TypeScriptMap, 'type.union'>
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -2647,6 +2647,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
@@ -2661,7 +2663,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
@@ -2684,7 +2685,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.primitive.void'>
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
-				| V.Read<TypeScriptMap, 'type.union'>
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -2811,6 +2811,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
@@ -2825,7 +2827,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
@@ -2848,7 +2849,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.primitive.void'>
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
-				| V.Read<TypeScriptMap, 'type.union'>
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -2975,6 +2975,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
@@ -2989,7 +2991,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
@@ -3012,7 +3013,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.primitive.void'>
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
-				| V.Read<TypeScriptMap, 'type.union'>
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -3139,6 +3139,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
@@ -3153,7 +3155,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
@@ -3176,7 +3177,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.primitive.void'>
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
-				| V.Read<TypeScriptMap, 'type.union'>
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -3303,6 +3303,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
@@ -3317,7 +3319,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
@@ -3340,7 +3341,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.primitive.void'>
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
-				| V.Read<TypeScriptMap, 'type.union'>
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -3467,6 +3467,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
@@ -3481,7 +3483,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
@@ -3504,7 +3505,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.primitive.void'>
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
-				| V.Read<TypeScriptMap, 'type.union'>
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -3631,6 +3631,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
@@ -3645,7 +3647,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
@@ -3668,7 +3669,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.primitive.void'>
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
-				| V.Read<TypeScriptMap, 'type.union'>
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -6527,6 +6527,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
@@ -6541,7 +6543,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
@@ -6563,7 +6564,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.primitive.void'>
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
-				| V.Read<TypeScriptMap, 'type.union'>
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -6792,6 +6792,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
@@ -6806,7 +6808,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
@@ -6828,7 +6829,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.primitive.void'>
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
-				| V.Read<TypeScriptMap, 'type.union'>
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -7057,6 +7057,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
@@ -7071,7 +7073,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
@@ -7093,7 +7094,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.primitive.void'>
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
-				| V.Read<TypeScriptMap, 'type.union'>
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -7322,6 +7322,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
@@ -7336,7 +7338,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
@@ -7358,7 +7359,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.primitive.void'>
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
-				| V.Read<TypeScriptMap, 'type.union'>
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -7587,6 +7587,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
@@ -7601,7 +7603,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
@@ -7623,7 +7624,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.primitive.void'>
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
-				| V.Read<TypeScriptMap, 'type.union'>
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -7852,6 +7852,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
@@ -7866,7 +7868,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
@@ -7888,7 +7889,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.primitive.void'>
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
-				| V.Read<TypeScriptMap, 'type.union'>
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -8117,6 +8117,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
@@ -8131,7 +8133,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
@@ -8153,7 +8154,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.primitive.void'>
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
-				| V.Read<TypeScriptMap, 'type.union'>
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -8280,6 +8280,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
@@ -8294,7 +8296,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
@@ -8316,7 +8317,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.primitive.void'>
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
-				| V.Read<TypeScriptMap, 'type.union'>
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -8443,6 +8443,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
@@ -8457,7 +8459,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
@@ -8479,7 +8480,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.primitive.void'>
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
-				| V.Read<TypeScriptMap, 'type.union'>
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -8606,6 +8606,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
@@ -8620,7 +8622,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
@@ -8642,7 +8643,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.primitive.void'>
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
-				| V.Read<TypeScriptMap, 'type.union'>
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -8776,6 +8776,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
@@ -8790,7 +8792,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
@@ -8813,7 +8814,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.primitive.void'>
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
-				| V.Read<TypeScriptMap, 'type.union'>
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -9089,6 +9089,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
@@ -9103,7 +9105,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
@@ -9126,7 +9127,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.primitive.void'>
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
-				| V.Read<TypeScriptMap, 'type.union'>
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -9402,6 +9402,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
@@ -9416,7 +9418,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
@@ -9439,7 +9440,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.primitive.void'>
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
-				| V.Read<TypeScriptMap, 'type.union'>
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -9715,6 +9715,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
@@ -9729,7 +9731,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
@@ -9752,7 +9753,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.primitive.void'>
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
-				| V.Read<TypeScriptMap, 'type.union'>
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -10028,6 +10028,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
@@ -10042,7 +10044,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
@@ -10065,7 +10066,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.primitive.void'>
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
-				| V.Read<TypeScriptMap, 'type.union'>
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -10200,6 +10200,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
@@ -10214,7 +10216,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
@@ -10237,7 +10238,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.primitive.void'>
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
-				| V.Read<TypeScriptMap, 'type.union'>
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -10372,6 +10372,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
@@ -10386,7 +10388,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
@@ -10409,7 +10410,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.primitive.void'>
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
-				| V.Read<TypeScriptMap, 'type.union'>
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -10544,6 +10544,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
@@ -10558,7 +10560,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
@@ -10581,7 +10582,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.primitive.void'>
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
-				| V.Read<TypeScriptMap, 'type.union'>
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -10716,6 +10716,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
@@ -10730,7 +10732,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
@@ -10753,7 +10754,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.primitive.void'>
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
-				| V.Read<TypeScriptMap, 'type.union'>
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -10888,6 +10888,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
@@ -10902,7 +10904,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
@@ -10925,7 +10926,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.primitive.void'>
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
-				| V.Read<TypeScriptMap, 'type.union'>
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -11060,6 +11060,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
@@ -11074,7 +11076,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
@@ -11097,7 +11098,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.primitive.void'>
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
-				| V.Read<TypeScriptMap, 'type.union'>
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -11232,6 +11232,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
@@ -11246,7 +11248,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
@@ -11269,7 +11270,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.primitive.void'>
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
-				| V.Read<TypeScriptMap, 'type.union'>
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -11404,6 +11404,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
@@ -11418,7 +11420,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
@@ -11441,7 +11442,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.primitive.void'>
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
-				| V.Read<TypeScriptMap, 'type.union'>
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -11576,6 +11576,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
@@ -11590,7 +11592,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
@@ -11613,7 +11614,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.primitive.void'>
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
-				| V.Read<TypeScriptMap, 'type.union'>
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -11748,6 +11748,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
@@ -11762,7 +11764,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
@@ -11785,7 +11786,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.primitive.void'>
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
-				| V.Read<TypeScriptMap, 'type.union'>
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -11920,6 +11920,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
@@ -11934,7 +11936,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
@@ -11957,7 +11958,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.primitive.void'>
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
-				| V.Read<TypeScriptMap, 'type.union'>
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -12092,6 +12092,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
@@ -12106,7 +12108,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
@@ -12129,7 +12130,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.primitive.void'>
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
-				| V.Read<TypeScriptMap, 'type.union'>
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -12405,6 +12405,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
@@ -12419,7 +12421,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
@@ -12442,7 +12443,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.primitive.void'>
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
-				| V.Read<TypeScriptMap, 'type.union'>
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -12718,6 +12718,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
@@ -12732,7 +12734,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
@@ -12755,7 +12756,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.primitive.void'>
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
-				| V.Read<TypeScriptMap, 'type.union'>
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -13031,6 +13031,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
@@ -13045,7 +13047,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
@@ -13068,7 +13069,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.primitive.void'>
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
-				| V.Read<TypeScriptMap, 'type.union'>
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -13337,6 +13337,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
@@ -13351,7 +13353,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
@@ -13373,7 +13374,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.primitive.void'>
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
-				| V.Read<TypeScriptMap, 'type.union'>
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -13602,6 +13602,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
@@ -13616,7 +13618,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
@@ -13638,7 +13639,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.primitive.void'>
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
-				| V.Read<TypeScriptMap, 'type.union'>
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -13867,6 +13867,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
@@ -13881,7 +13883,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
@@ -13903,7 +13904,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.primitive.void'>
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
-				| V.Read<TypeScriptMap, 'type.union'>
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -14132,6 +14132,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
@@ -14146,7 +14148,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
@@ -14168,7 +14169,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.primitive.void'>
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
-				| V.Read<TypeScriptMap, 'type.union'>
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -14397,6 +14397,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
@@ -14411,7 +14413,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
@@ -14433,7 +14434,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.primitive.void'>
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
-				| V.Read<TypeScriptMap, 'type.union'>
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -14565,6 +14565,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
@@ -14579,7 +14581,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
@@ -14602,7 +14603,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.primitive.void'>
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
-				| V.Read<TypeScriptMap, 'type.union'>
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -14630,6 +14630,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
@@ -14644,7 +14646,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
@@ -14666,7 +14667,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.primitive.void'>
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
-				| V.Read<TypeScriptMap, 'type.union'>
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -14688,6 +14688,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
@@ -14702,7 +14704,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
@@ -14724,7 +14725,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.primitive.void'>
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
-				| V.Read<TypeScriptMap, 'type.union'>
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -14744,6 +14744,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
@@ -14758,7 +14760,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
@@ -14780,7 +14781,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.primitive.void'>
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
-				| V.Read<TypeScriptMap, 'type.union'>
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -15392,6 +15392,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
@@ -15406,7 +15408,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
@@ -15428,7 +15429,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.primitive.void'>
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
-				| V.Read<TypeScriptMap, 'type.union'>
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -15566,6 +15566,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
@@ -15580,7 +15582,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
@@ -15602,7 +15603,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.primitive.void'>
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
-				| V.Read<TypeScriptMap, 'type.union'>
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -15740,6 +15740,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
@@ -15754,7 +15756,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
@@ -15776,7 +15777,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.primitive.void'>
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
-				| V.Read<TypeScriptMap, 'type.union'>
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -15914,6 +15914,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
@@ -15928,7 +15930,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
@@ -15950,7 +15951,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.primitive.void'>
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
-				| V.Read<TypeScriptMap, 'type.union'>
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -16088,6 +16088,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
@@ -16102,7 +16104,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
@@ -16124,7 +16125,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.primitive.void'>
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
-				| V.Read<TypeScriptMap, 'type.union'>
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -16250,6 +16250,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
@@ -16264,7 +16266,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
@@ -16286,7 +16287,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.primitive.void'>
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
-				| V.Read<TypeScriptMap, 'type.union'>
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -16309,6 +16309,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
@@ -16323,7 +16325,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
@@ -16345,7 +16346,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.primitive.void'>
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
-				| V.Read<TypeScriptMap, 'type.union'>
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -16476,6 +16476,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
@@ -16490,7 +16492,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
@@ -16512,7 +16513,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.primitive.void'>
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
-				| V.Read<TypeScriptMap, 'type.union'>
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -16534,6 +16534,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
@@ -16548,7 +16550,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
@@ -16570,7 +16571,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.primitive.void'>
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
-				| V.Read<TypeScriptMap, 'type.union'>
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -16589,6 +16589,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
@@ -16603,7 +16605,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
@@ -16625,7 +16626,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.primitive.void'>
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
-				| V.Read<TypeScriptMap, 'type.union'>
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -16652,6 +16652,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
@@ -16666,7 +16668,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
@@ -16688,7 +16689,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.primitive.void'>
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
-				| V.Read<TypeScriptMap, 'type.union'>
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -16850,6 +16850,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
@@ -16864,7 +16866,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
@@ -16886,7 +16887,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.primitive.void'>
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
-				| V.Read<TypeScriptMap, 'type.union'>
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -17364,6 +17364,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
@@ -17375,7 +17377,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
@@ -17397,7 +17398,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.primitive.void'>
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
-				| V.Read<TypeScriptMap, 'type.union'>
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -17423,6 +17423,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
@@ -17437,7 +17439,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
@@ -17459,7 +17460,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.primitive.void'>
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
-				| V.Read<TypeScriptMap, 'type.union'>
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -17482,6 +17482,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
@@ -17496,7 +17498,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
@@ -17518,7 +17519,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.primitive.void'>
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
-				| V.Read<TypeScriptMap, 'type.union'>
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -25211,6 +25211,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
@@ -25225,7 +25227,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
@@ -25247,7 +25248,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.primitive.void'>
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
-				| V.Read<TypeScriptMap, 'type.union'>
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -25416,6 +25416,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
@@ -25430,7 +25432,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
@@ -25452,7 +25453,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.primitive.void'>
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
-				| V.Read<TypeScriptMap, 'type.union'>
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -25517,6 +25517,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
@@ -25531,7 +25533,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
@@ -25553,7 +25554,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.primitive.void'>
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
-				| V.Read<TypeScriptMap, 'type.union'>
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -25683,6 +25683,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
@@ -25697,7 +25699,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
@@ -25719,7 +25720,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.primitive.void'>
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
-				| V.Read<TypeScriptMap, 'type.union'>
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -25894,6 +25894,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
@@ -25908,7 +25910,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
@@ -25930,7 +25931,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.primitive.void'>
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
-				| V.Read<TypeScriptMap, 'type.union'>
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -26055,6 +26055,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
@@ -26069,7 +26071,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
@@ -26091,7 +26092,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.primitive.void'>
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
-				| V.Read<TypeScriptMap, 'type.union'>
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -26322,6 +26322,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
@@ -26336,7 +26338,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
@@ -26358,7 +26359,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.primitive.void'>
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
-				| V.Read<TypeScriptMap, 'type.union'>
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -26382,6 +26382,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
@@ -26396,7 +26398,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
@@ -26418,7 +26419,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.primitive.void'>
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
-				| V.Read<TypeScriptMap, 'type.union'>
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -26954,6 +26954,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
@@ -26968,7 +26970,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
@@ -26991,7 +26992,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.primitive.void'>
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
-				| V.Read<TypeScriptMap, 'type.union'>
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -27260,6 +27260,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
@@ -27274,7 +27276,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
@@ -27296,7 +27297,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.primitive.void'>
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
-				| V.Read<TypeScriptMap, 'type.union'>
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -27536,6 +27536,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
@@ -27550,7 +27552,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
@@ -27573,7 +27574,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.primitive.void'>
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
-				| V.Read<TypeScriptMap, 'type.union'>
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -27953,6 +27953,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
@@ -27967,7 +27969,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
@@ -27989,7 +27990,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.primitive.void'>
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
-				| V.Read<TypeScriptMap, 'type.union'>
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -33125,6 +33125,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
@@ -33139,7 +33141,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
@@ -33161,7 +33162,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.primitive.void'>
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
-				| V.Read<TypeScriptMap, 'type.union'>
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -33178,18 +33178,14 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly name: V.Read<TypeScriptMap, 'identifier'> | V.Text<TypeScriptMap, 'identifier'>;
 			readonly $forms: V.Form<'bounds' | 'name'> | V.Form<'name'>;
 		};
-		readonly 'type.expression.call.import': {
-			readonly attributes: V.Read<TypeScriptMap, 'clause.import.attributes'>;
-			readonly qualifier:
-				| V.Read<TypeScriptMap, 'identifier'>
-				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>;
-			readonly source: V.Read<TypeScriptMap, 'literal.string'>;
-			readonly typeArguments:
+		readonly 'type.expression.binary.logical.and': {
+			readonly types:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
@@ -33204,7 +33200,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
@@ -33226,7 +33221,128 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.primitive.void'>
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
-				| V.Read<TypeScriptMap, 'type.union'>
+				| 'any'
+				| 'boolean'
+				| 'const'
+				| 'never'
+				| 'number'
+				| 'object'
+				| 'string'
+				| 'symbol'
+				| 'this'
+				| 'unique symbol'
+				| 'unknown'
+				| 'void'
+				| T.MappedType.Parsed;
+			readonly $forms: V.Form<never, never, {}, 'types'>;
+		};
+		readonly 'type.expression.binary.logical.or': {
+			readonly types:
+				| V.Read<TypeScriptMap, 'identifier'>
+				| V.Text<TypeScriptMap, 'identifier'>
+				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
+				| V.Read<TypeScriptMap, 'type.expression.call.import'>
+				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
+				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
+				| V.Read<TypeScriptMap, 'type.expression.collection.tuple'>
+				| V.Read<TypeScriptMap, 'type.expression.conditional'>
+				| V.Read<TypeScriptMap, 'type.expression.function'>
+				| V.Read<TypeScriptMap, 'type.expression.function.constructor'>
+				| V.Read<TypeScriptMap, 'type.expression.instantiation'>
+				| V.Read<TypeScriptMap, 'type.expression.parenthesized'>
+				| V.Read<TypeScriptMap, 'type.expression.subscript'>
+				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
+				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
+				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
+				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
+				| V.Read<TypeScriptMap, 'type.literal'>
+				| V.Read<TypeScriptMap, 'type.mapped'>
+				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
+				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
+				| V.Read<TypeScriptMap, 'type.mapped.mutable.required'>
+				| V.Read<TypeScriptMap, 'type.mapped.optional'>
+				| V.Read<TypeScriptMap, 'type.mapped.readonly'>
+				| V.Read<TypeScriptMap, 'type.mapped.readonly.optional'>
+				| V.Read<TypeScriptMap, 'type.mapped.readonly.required'>
+				| V.Read<TypeScriptMap, 'type.mapped.required'>
+				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
+				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.never'>
+				| V.Text<TypeScriptMap, 'type.primitive.object'>
+				| V.Text<TypeScriptMap, 'type.primitive.string'>
+				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
+				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
+				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
+				| V.Text<TypeScriptMap, 'type.primitive.void'>
+				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Read<TypeScriptMap, 'type.template'>
+				| 'any'
+				| 'boolean'
+				| 'const'
+				| 'never'
+				| 'number'
+				| 'object'
+				| 'string'
+				| 'symbol'
+				| 'this'
+				| 'unique symbol'
+				| 'unknown'
+				| 'void'
+				| T.MappedType.Parsed;
+			readonly $forms: V.Form<never, never, {}, 'types'>;
+		};
+		readonly 'type.expression.call.import': {
+			readonly attributes: V.Read<TypeScriptMap, 'clause.import.attributes'>;
+			readonly qualifier:
+				| V.Read<TypeScriptMap, 'identifier'>
+				| V.Text<TypeScriptMap, 'identifier'>
+				| V.Read<TypeScriptMap, 'identifier.qualified'>;
+			readonly source: V.Read<TypeScriptMap, 'literal.string'>;
+			readonly typeArguments:
+				| V.Read<TypeScriptMap, 'identifier'>
+				| V.Text<TypeScriptMap, 'identifier'>
+				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
+				| V.Read<TypeScriptMap, 'type.expression.call.import'>
+				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
+				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
+				| V.Read<TypeScriptMap, 'type.expression.collection.tuple'>
+				| V.Read<TypeScriptMap, 'type.expression.conditional'>
+				| V.Read<TypeScriptMap, 'type.expression.function'>
+				| V.Read<TypeScriptMap, 'type.expression.function.constructor'>
+				| V.Read<TypeScriptMap, 'type.expression.instantiation'>
+				| V.Read<TypeScriptMap, 'type.expression.parenthesized'>
+				| V.Read<TypeScriptMap, 'type.expression.subscript'>
+				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
+				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
+				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
+				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
+				| V.Read<TypeScriptMap, 'type.literal'>
+				| V.Read<TypeScriptMap, 'type.mapped'>
+				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
+				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
+				| V.Read<TypeScriptMap, 'type.mapped.mutable.required'>
+				| V.Read<TypeScriptMap, 'type.mapped.optional'>
+				| V.Read<TypeScriptMap, 'type.mapped.readonly'>
+				| V.Read<TypeScriptMap, 'type.mapped.readonly.optional'>
+				| V.Read<TypeScriptMap, 'type.mapped.readonly.required'>
+				| V.Read<TypeScriptMap, 'type.mapped.required'>
+				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
+				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.never'>
+				| V.Text<TypeScriptMap, 'type.primitive.object'>
+				| V.Text<TypeScriptMap, 'type.primitive.string'>
+				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
+				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
+				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
+				| V.Text<TypeScriptMap, 'type.primitive.void'>
+				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -33247,6 +33363,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
@@ -33258,7 +33376,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
@@ -33280,7 +33397,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.primitive.void'>
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
-				| V.Read<TypeScriptMap, 'type.union'>
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -33336,6 +33452,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
@@ -33350,7 +33468,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
@@ -33374,7 +33491,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.rest'>
 				| V.Read<TypeScriptMap, 'type.template'>
-				| V.Read<TypeScriptMap, 'type.union'>
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -33395,6 +33511,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
@@ -33409,7 +33527,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
@@ -33431,7 +33548,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.primitive.void'>
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
-				| V.Read<TypeScriptMap, 'type.union'>
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -33450,6 +33566,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
@@ -33464,7 +33582,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
@@ -33486,7 +33603,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.primitive.void'>
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
-				| V.Read<TypeScriptMap, 'type.union'>
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -33505,6 +33621,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
@@ -33519,7 +33637,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
@@ -33541,7 +33658,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.primitive.void'>
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
-				| V.Read<TypeScriptMap, 'type.union'>
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -33560,6 +33676,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
@@ -33574,7 +33692,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
@@ -33596,7 +33713,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.primitive.void'>
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
-				| V.Read<TypeScriptMap, 'type.union'>
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -33625,6 +33741,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
@@ -33639,7 +33757,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
@@ -33662,7 +33779,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.primitive.void'>
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
-				| V.Read<TypeScriptMap, 'type.union'>
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -33693,6 +33809,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
@@ -33707,7 +33825,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
@@ -33729,7 +33846,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.primitive.void'>
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
-				| V.Read<TypeScriptMap, 'type.union'>
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -33756,6 +33872,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
@@ -33770,7 +33888,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
@@ -33792,7 +33909,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.primitive.void'>
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
-				| V.Read<TypeScriptMap, 'type.union'>
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -33814,6 +33930,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
@@ -33828,7 +33946,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
@@ -33850,7 +33967,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.primitive.void'>
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
-				| V.Read<TypeScriptMap, 'type.union'>
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -33872,6 +33988,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
@@ -33886,7 +34004,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
@@ -33908,7 +34025,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.primitive.void'>
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
-				| V.Read<TypeScriptMap, 'type.union'>
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -33926,6 +34042,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
@@ -33937,7 +34055,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
@@ -33959,7 +34076,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.primitive.void'>
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
-				| V.Read<TypeScriptMap, 'type.union'>
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -33981,6 +34097,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
@@ -33993,7 +34111,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
@@ -34015,7 +34132,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.primitive.void'>
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
-				| V.Read<TypeScriptMap, 'type.union'>
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -34037,6 +34153,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
@@ -34051,7 +34169,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
@@ -34073,7 +34190,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.primitive.void'>
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
-				| V.Read<TypeScriptMap, 'type.union'>
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -34103,64 +34219,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 		};
 		readonly 'type.expression.unary.unique': {
 			readonly $text: PortableTexts['type.expression.unary.unique'];
-		};
-		readonly 'type.intersection': {
-			readonly types:
-				| V.Read<TypeScriptMap, 'identifier'>
-				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
-				| V.Read<TypeScriptMap, 'type.expression.call.import'>
-				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
-				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
-				| V.Read<TypeScriptMap, 'type.expression.collection.tuple'>
-				| V.Read<TypeScriptMap, 'type.expression.conditional'>
-				| V.Read<TypeScriptMap, 'type.expression.function'>
-				| V.Read<TypeScriptMap, 'type.expression.function.constructor'>
-				| V.Read<TypeScriptMap, 'type.expression.instantiation'>
-				| V.Read<TypeScriptMap, 'type.expression.parenthesized'>
-				| V.Read<TypeScriptMap, 'type.expression.subscript'>
-				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
-				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
-				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.intersection'>
-				| V.Read<TypeScriptMap, 'type.literal'>
-				| V.Read<TypeScriptMap, 'type.mapped'>
-				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
-				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
-				| V.Read<TypeScriptMap, 'type.mapped.mutable.required'>
-				| V.Read<TypeScriptMap, 'type.mapped.optional'>
-				| V.Read<TypeScriptMap, 'type.mapped.readonly'>
-				| V.Read<TypeScriptMap, 'type.mapped.readonly.optional'>
-				| V.Read<TypeScriptMap, 'type.mapped.readonly.required'>
-				| V.Read<TypeScriptMap, 'type.mapped.required'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
-				| V.Read<TypeScriptMap, 'type.template'>
-				| V.Read<TypeScriptMap, 'type.union'>
-				| 'any'
-				| 'boolean'
-				| 'const'
-				| 'never'
-				| 'number'
-				| 'object'
-				| 'string'
-				| 'symbol'
-				| 'this'
-				| 'unique symbol'
-				| 'unknown'
-				| 'void'
-				| T.MappedType.Parsed;
-			readonly $forms: V.Form<never, never, {}, 'types'>;
 		};
 		readonly 'type.literal': {
 			readonly value:
@@ -34192,6 +34250,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
@@ -34206,7 +34266,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
@@ -34228,7 +34287,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.primitive.void'>
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
-				| V.Read<TypeScriptMap, 'type.union'>
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -34247,6 +34305,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
@@ -34261,7 +34321,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
@@ -34283,7 +34342,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.primitive.void'>
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
-				| V.Read<TypeScriptMap, 'type.union'>
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -34306,6 +34364,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
@@ -34320,7 +34380,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
@@ -34342,7 +34401,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.primitive.void'>
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
-				| V.Read<TypeScriptMap, 'type.union'>
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -34361,6 +34419,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
@@ -34375,7 +34435,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
@@ -34397,7 +34456,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.primitive.void'>
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
-				| V.Read<TypeScriptMap, 'type.union'>
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -34420,6 +34478,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
@@ -34434,7 +34494,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
@@ -34456,7 +34515,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.primitive.void'>
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
-				| V.Read<TypeScriptMap, 'type.union'>
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -34475,6 +34533,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
@@ -34489,7 +34549,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
@@ -34511,7 +34570,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.primitive.void'>
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
-				| V.Read<TypeScriptMap, 'type.union'>
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -34534,6 +34592,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
@@ -34548,7 +34608,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
@@ -34570,7 +34629,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.primitive.void'>
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
-				| V.Read<TypeScriptMap, 'type.union'>
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -34589,6 +34647,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
@@ -34603,7 +34663,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
@@ -34625,7 +34684,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.primitive.void'>
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
-				| V.Read<TypeScriptMap, 'type.union'>
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -34648,6 +34706,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
@@ -34662,7 +34722,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
@@ -34684,7 +34743,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.primitive.void'>
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
-				| V.Read<TypeScriptMap, 'type.union'>
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -34703,6 +34761,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
@@ -34717,7 +34777,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
@@ -34739,7 +34798,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.primitive.void'>
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
-				| V.Read<TypeScriptMap, 'type.union'>
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -34762,6 +34820,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
@@ -34776,7 +34836,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
@@ -34798,7 +34857,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.primitive.void'>
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
-				| V.Read<TypeScriptMap, 'type.union'>
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -34817,6 +34875,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
@@ -34831,7 +34891,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
@@ -34853,7 +34912,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.primitive.void'>
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
-				| V.Read<TypeScriptMap, 'type.union'>
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -34876,6 +34934,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
@@ -34890,7 +34950,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
@@ -34912,7 +34971,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.primitive.void'>
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
-				| V.Read<TypeScriptMap, 'type.union'>
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -34931,6 +34989,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
@@ -34945,7 +35005,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
@@ -34967,7 +35026,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.primitive.void'>
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
-				| V.Read<TypeScriptMap, 'type.union'>
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -34990,6 +35048,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
@@ -35004,7 +35064,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
@@ -35026,7 +35085,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.primitive.void'>
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
-				| V.Read<TypeScriptMap, 'type.union'>
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -35045,6 +35103,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
@@ -35059,7 +35119,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
@@ -35081,7 +35140,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.primitive.void'>
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
-				| V.Read<TypeScriptMap, 'type.union'>
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -35104,6 +35162,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
@@ -35118,7 +35178,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
@@ -35140,7 +35199,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.primitive.void'>
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
-				| V.Read<TypeScriptMap, 'type.union'>
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -35159,6 +35217,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
@@ -35173,7 +35233,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
@@ -35195,7 +35254,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.primitive.void'>
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
-				| V.Read<TypeScriptMap, 'type.union'>
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -35218,6 +35276,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
@@ -35232,7 +35292,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
@@ -35254,7 +35313,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.primitive.void'>
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
-				| V.Read<TypeScriptMap, 'type.union'>
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -35301,6 +35359,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
@@ -35315,7 +35375,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
@@ -35337,7 +35396,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.primitive.void'>
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
-				| V.Read<TypeScriptMap, 'type.union'>
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -35392,6 +35450,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
@@ -35406,7 +35466,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
@@ -35428,7 +35487,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.primitive.void'>
 				| V.Text<TypeScriptMap, 'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
-				| V.Read<TypeScriptMap, 'type.union'>
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -35449,64 +35507,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'element.template.substitution'>
 				| V.Read<TypeScriptMap, 'literal.string.escape'>
 				| V.Read<TypeScriptMap, 'literal.string.text'>;
-		};
-		readonly 'type.union': {
-			readonly types:
-				| V.Read<TypeScriptMap, 'identifier'>
-				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
-				| V.Read<TypeScriptMap, 'type.expression.call.import'>
-				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
-				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
-				| V.Read<TypeScriptMap, 'type.expression.collection.tuple'>
-				| V.Read<TypeScriptMap, 'type.expression.conditional'>
-				| V.Read<TypeScriptMap, 'type.expression.function'>
-				| V.Read<TypeScriptMap, 'type.expression.function.constructor'>
-				| V.Read<TypeScriptMap, 'type.expression.instantiation'>
-				| V.Read<TypeScriptMap, 'type.expression.parenthesized'>
-				| V.Read<TypeScriptMap, 'type.expression.subscript'>
-				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
-				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
-				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.intersection'>
-				| V.Read<TypeScriptMap, 'type.literal'>
-				| V.Read<TypeScriptMap, 'type.mapped'>
-				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
-				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
-				| V.Read<TypeScriptMap, 'type.mapped.mutable.required'>
-				| V.Read<TypeScriptMap, 'type.mapped.optional'>
-				| V.Read<TypeScriptMap, 'type.mapped.readonly'>
-				| V.Read<TypeScriptMap, 'type.mapped.readonly.optional'>
-				| V.Read<TypeScriptMap, 'type.mapped.readonly.required'>
-				| V.Read<TypeScriptMap, 'type.mapped.required'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
-				| V.Read<TypeScriptMap, 'type.template'>
-				| V.Read<TypeScriptMap, 'type.union'>
-				| 'any'
-				| 'boolean'
-				| 'const'
-				| 'never'
-				| 'number'
-				| 'object'
-				| 'string'
-				| 'symbol'
-				| 'this'
-				| 'unique symbol'
-				| 'unknown'
-				| 'void'
-				| T.MappedType.Parsed;
-			readonly $forms: V.Form<never, never, {}, 'types'>;
 		};
 	};
 	readonly inputs: {
@@ -35820,6 +35820,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly 'statement.throw': TSKindId.ThrowStatement;
 			readonly 'statement.try': TSKindId.TryStatement;
 			readonly 'type.declaration.type_parameter': TSKindId.InferType | TSKindId.MappedTypeTypeParameter;
+			readonly 'type.expression.binary.logical.and': TSKindId.AndTypeExpression | TSKindId.IntersectionTypePrefix;
+			readonly 'type.expression.binary.logical.or': TSKindId.OrTypeExpression | TSKindId.UnionTypePrefix;
 			readonly 'type.expression.call.import': TSKindId.ImportType;
 			readonly 'type.expression.collection.list': TSKindId.ArrayType;
 			readonly 'type.expression.collection.object': TSKindId.ObjectType;
@@ -35834,7 +35836,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly 'type.expression.unary.readonly': TSKindId.ReadonlyType;
 			readonly 'type.expression.unary.typeof': TSKindId.TypeQuery;
 			readonly 'type.expression.unary.unique': TSKindId.Unique;
-			readonly 'type.intersection': TSKindId.IntersectionTypeList | TSKindId.IntersectionTypePrefix;
 			readonly 'type.literal': TSKindId.LiteralType;
 			readonly 'type.mapped': TSKindId.MappedType;
 			readonly 'type.mapped.mutable': TSKindId.MappedType;
@@ -35859,7 +35860,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly 'type.receiver': TSKindId.ThisType;
 			readonly 'type.rest': TSKindId.RestType;
 			readonly 'type.template': TSKindId.TemplateLiteralType;
-			readonly 'type.union': TSKindId.UnionTypeList | TSKindId.UnionTypePrefix;
 		},
 		T.BoundByKindId,
 		T.ParsedByKindId
@@ -36326,6 +36326,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 		readonly 'statement.throw': never;
 		readonly 'statement.try': never;
 		readonly 'type.declaration.type_parameter': never;
+		readonly 'type.expression.binary.logical.and': never;
+		readonly 'type.expression.binary.logical.or': never;
 		readonly 'type.expression.call.import': never;
 		readonly 'type.expression.collection.list': never;
 		readonly 'type.expression.collection.object': never;
@@ -36340,7 +36342,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 		readonly 'type.expression.unary.readonly': never;
 		readonly 'type.expression.unary.typeof': never;
 		readonly 'type.expression.unary.unique': never;
-		readonly 'type.intersection': never;
 		readonly 'type.literal': never;
 		readonly 'type.mapped': never;
 		readonly 'type.mapped.mutable': never;
@@ -36366,7 +36367,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 		readonly 'type.receiver': never;
 		readonly 'type.rest': never;
 		readonly 'type.template': never;
-		readonly 'type.union': never;
 	};
 	readonly facts: {};
 	readonly decided: {
@@ -36766,6 +36766,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly typeArguments: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
+				readonly 'type.expression.binary.logical.and': 'and';
+				readonly 'type.expression.binary.logical.or': 'or';
 				readonly 'type.expression.call.import': 'import';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.object': 'collection.object';
@@ -36780,7 +36782,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
@@ -36802,7 +36803,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.void': 'void';
 				readonly 'type.receiver': 'receiver';
 				readonly 'type.template': 'template';
-				readonly 'type.union': 'union';
 			};
 		};
 		readonly 'clause.case.switch': {
@@ -37161,6 +37161,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
+				readonly 'type.expression.binary.logical.and': 'and';
+				readonly 'type.expression.binary.logical.or': 'or';
 				readonly 'type.expression.call.import': 'import';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.object': 'collection.object';
@@ -37175,7 +37177,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
@@ -37197,7 +37198,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.void': 'void';
 				readonly 'type.receiver': 'receiver';
 				readonly 'type.template': 'template';
-				readonly 'type.union': 'union';
 			};
 		};
 		readonly 'clause.export.namespace': { readonly name: { readonly 'literal.string': 'string' } };
@@ -37215,6 +37215,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly types: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
+				readonly 'type.expression.binary.logical.and': 'and';
+				readonly 'type.expression.binary.logical.or': 'or';
 				readonly 'type.expression.call.import': 'import';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.object': 'collection.object';
@@ -37229,7 +37231,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
@@ -37251,7 +37252,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.void': 'void';
 				readonly 'type.receiver': 'receiver';
 				readonly 'type.template': 'template';
-				readonly 'type.union': 'union';
 			};
 		};
 		readonly 'clause.import.names': {
@@ -37272,6 +37272,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
+				readonly 'type.expression.binary.logical.and': 'and';
+				readonly 'type.expression.binary.logical.or': 'or';
 				readonly 'type.expression.call.import': 'import';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.object': 'collection.object';
@@ -37286,7 +37288,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
@@ -37309,7 +37310,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.void': 'void';
 				readonly 'type.receiver': 'receiver';
 				readonly 'type.template': 'template';
-				readonly 'type.union': 'union';
 			};
 			readonly statements: {
 				readonly 'declaration.function.signature': 'signature';
@@ -37450,6 +37450,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
+				readonly 'type.expression.binary.logical.and': 'and';
+				readonly 'type.expression.binary.logical.or': 'or';
 				readonly 'type.expression.call.import': 'import';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.object': 'collection.object';
@@ -37464,7 +37466,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
@@ -37487,7 +37488,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.void': 'void';
 				readonly 'type.receiver': 'receiver';
 				readonly 'type.template': 'template';
-				readonly 'type.union': 'union';
 			};
 		};
 		readonly 'declaration.import.alias': { readonly path: { readonly 'identifier.qualified': 'qualified' } };
@@ -37716,6 +37716,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
+				readonly 'type.expression.binary.logical.and': 'and';
+				readonly 'type.expression.binary.logical.or': 'or';
 				readonly 'type.expression.call.import': 'import';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.object': 'collection.object';
@@ -37730,7 +37732,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
@@ -37753,7 +37754,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.void': 'void';
 				readonly 'type.receiver': 'receiver';
 				readonly 'type.template': 'template';
-				readonly 'type.union': 'union';
 			};
 		};
 		readonly 'declaration.member.accessor.getter.private': {
@@ -37981,6 +37981,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
+				readonly 'type.expression.binary.logical.and': 'and';
+				readonly 'type.expression.binary.logical.or': 'or';
 				readonly 'type.expression.call.import': 'import';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.object': 'collection.object';
@@ -37995,7 +37997,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
@@ -38018,7 +38019,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.void': 'void';
 				readonly 'type.receiver': 'receiver';
 				readonly 'type.template': 'template';
-				readonly 'type.union': 'union';
 			};
 		};
 		readonly 'declaration.member.accessor.getter.protected': {
@@ -38246,6 +38246,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
+				readonly 'type.expression.binary.logical.and': 'and';
+				readonly 'type.expression.binary.logical.or': 'or';
 				readonly 'type.expression.call.import': 'import';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.object': 'collection.object';
@@ -38260,7 +38262,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
@@ -38283,7 +38284,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.void': 'void';
 				readonly 'type.receiver': 'receiver';
 				readonly 'type.template': 'template';
-				readonly 'type.union': 'union';
 			};
 		};
 		readonly 'declaration.member.accessor.getter.public': {
@@ -38511,6 +38511,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
+				readonly 'type.expression.binary.logical.and': 'and';
+				readonly 'type.expression.binary.logical.or': 'or';
 				readonly 'type.expression.call.import': 'import';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.object': 'collection.object';
@@ -38525,7 +38527,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
@@ -38548,7 +38549,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.void': 'void';
 				readonly 'type.receiver': 'receiver';
 				readonly 'type.template': 'template';
-				readonly 'type.union': 'union';
 			};
 		};
 		readonly 'declaration.member.accessor.getter.signature': {
@@ -38649,6 +38649,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
+				readonly 'type.expression.binary.logical.and': 'and';
+				readonly 'type.expression.binary.logical.or': 'or';
 				readonly 'type.expression.call.import': 'import';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.object': 'collection.object';
@@ -38663,7 +38665,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
@@ -38686,7 +38687,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.void': 'void';
 				readonly 'type.receiver': 'receiver';
 				readonly 'type.template': 'template';
-				readonly 'type.union': 'union';
 			};
 		};
 		readonly 'declaration.member.accessor.getter.signature.abstract': {
@@ -38787,6 +38787,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
+				readonly 'type.expression.binary.logical.and': 'and';
+				readonly 'type.expression.binary.logical.or': 'or';
 				readonly 'type.expression.call.import': 'import';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.object': 'collection.object';
@@ -38801,7 +38803,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
@@ -38824,7 +38825,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.void': 'void';
 				readonly 'type.receiver': 'receiver';
 				readonly 'type.template': 'template';
-				readonly 'type.union': 'union';
 			};
 		};
 		readonly 'declaration.member.accessor.getter.signature.abstract.private': {
@@ -38925,6 +38925,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
+				readonly 'type.expression.binary.logical.and': 'and';
+				readonly 'type.expression.binary.logical.or': 'or';
 				readonly 'type.expression.call.import': 'import';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.object': 'collection.object';
@@ -38939,7 +38941,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
@@ -38962,7 +38963,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.void': 'void';
 				readonly 'type.receiver': 'receiver';
 				readonly 'type.template': 'template';
-				readonly 'type.union': 'union';
 			};
 		};
 		readonly 'declaration.member.accessor.getter.signature.abstract.protected': {
@@ -39063,6 +39063,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
+				readonly 'type.expression.binary.logical.and': 'and';
+				readonly 'type.expression.binary.logical.or': 'or';
 				readonly 'type.expression.call.import': 'import';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.object': 'collection.object';
@@ -39077,7 +39079,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
@@ -39100,7 +39101,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.void': 'void';
 				readonly 'type.receiver': 'receiver';
 				readonly 'type.template': 'template';
-				readonly 'type.union': 'union';
 			};
 		};
 		readonly 'declaration.member.accessor.getter.signature.abstract.public': {
@@ -39201,6 +39201,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
+				readonly 'type.expression.binary.logical.and': 'and';
+				readonly 'type.expression.binary.logical.or': 'or';
 				readonly 'type.expression.call.import': 'import';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.object': 'collection.object';
@@ -39215,7 +39217,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
@@ -39238,7 +39239,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.void': 'void';
 				readonly 'type.receiver': 'receiver';
 				readonly 'type.template': 'template';
-				readonly 'type.union': 'union';
 			};
 		};
 		readonly 'declaration.member.accessor.getter.signature.private': {
@@ -39339,6 +39339,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
+				readonly 'type.expression.binary.logical.and': 'and';
+				readonly 'type.expression.binary.logical.or': 'or';
 				readonly 'type.expression.call.import': 'import';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.object': 'collection.object';
@@ -39353,7 +39355,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
@@ -39376,7 +39377,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.void': 'void';
 				readonly 'type.receiver': 'receiver';
 				readonly 'type.template': 'template';
-				readonly 'type.union': 'union';
 			};
 		};
 		readonly 'declaration.member.accessor.getter.signature.protected': {
@@ -39477,6 +39477,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
+				readonly 'type.expression.binary.logical.and': 'and';
+				readonly 'type.expression.binary.logical.or': 'or';
 				readonly 'type.expression.call.import': 'import';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.object': 'collection.object';
@@ -39491,7 +39493,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
@@ -39514,7 +39515,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.void': 'void';
 				readonly 'type.receiver': 'receiver';
 				readonly 'type.template': 'template';
-				readonly 'type.union': 'union';
 			};
 		};
 		readonly 'declaration.member.accessor.getter.signature.public': {
@@ -39615,6 +39615,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
+				readonly 'type.expression.binary.logical.and': 'and';
+				readonly 'type.expression.binary.logical.or': 'or';
 				readonly 'type.expression.call.import': 'import';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.object': 'collection.object';
@@ -39629,7 +39631,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
@@ -39652,7 +39653,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.void': 'void';
 				readonly 'type.receiver': 'receiver';
 				readonly 'type.template': 'template';
-				readonly 'type.union': 'union';
 			};
 		};
 		readonly 'declaration.member.accessor.setter': {
@@ -42219,6 +42219,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
+				readonly 'type.expression.binary.logical.and': 'and';
+				readonly 'type.expression.binary.logical.or': 'or';
 				readonly 'type.expression.call.import': 'import';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.object': 'collection.object';
@@ -42233,7 +42235,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
@@ -42255,7 +42256,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.void': 'void';
 				readonly 'type.receiver': 'receiver';
 				readonly 'type.template': 'template';
-				readonly 'type.union': 'union';
 			};
 			readonly value: {
 				readonly 'expression.assignment': 'assignment';
@@ -42450,6 +42450,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
+				readonly 'type.expression.binary.logical.and': 'and';
+				readonly 'type.expression.binary.logical.or': 'or';
 				readonly 'type.expression.call.import': 'import';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.object': 'collection.object';
@@ -42464,7 +42466,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
@@ -42486,7 +42487,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.void': 'void';
 				readonly 'type.receiver': 'receiver';
 				readonly 'type.template': 'template';
-				readonly 'type.union': 'union';
 			};
 			readonly value: {
 				readonly 'expression.assignment': 'assignment';
@@ -42681,6 +42681,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
+				readonly 'type.expression.binary.logical.and': 'and';
+				readonly 'type.expression.binary.logical.or': 'or';
 				readonly 'type.expression.call.import': 'import';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.object': 'collection.object';
@@ -42695,7 +42697,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
@@ -42717,7 +42718,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.void': 'void';
 				readonly 'type.receiver': 'receiver';
 				readonly 'type.template': 'template';
-				readonly 'type.union': 'union';
 			};
 			readonly value: {
 				readonly 'expression.assignment': 'assignment';
@@ -42912,6 +42912,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
+				readonly 'type.expression.binary.logical.and': 'and';
+				readonly 'type.expression.binary.logical.or': 'or';
 				readonly 'type.expression.call.import': 'import';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.object': 'collection.object';
@@ -42926,7 +42928,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
@@ -42948,7 +42949,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.void': 'void';
 				readonly 'type.receiver': 'receiver';
 				readonly 'type.template': 'template';
-				readonly 'type.union': 'union';
 			};
 			readonly value: {
 				readonly 'expression.assignment': 'assignment';
@@ -43143,6 +43143,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
+				readonly 'type.expression.binary.logical.and': 'and';
+				readonly 'type.expression.binary.logical.or': 'or';
 				readonly 'type.expression.call.import': 'import';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.object': 'collection.object';
@@ -43157,7 +43159,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
@@ -43179,7 +43180,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.void': 'void';
 				readonly 'type.receiver': 'receiver';
 				readonly 'type.template': 'template';
-				readonly 'type.union': 'union';
 			};
 			readonly value: {
 				readonly 'expression.assignment': 'assignment';
@@ -43374,6 +43374,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
+				readonly 'type.expression.binary.logical.and': 'and';
+				readonly 'type.expression.binary.logical.or': 'or';
 				readonly 'type.expression.call.import': 'import';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.object': 'collection.object';
@@ -43388,7 +43390,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
@@ -43410,7 +43411,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.void': 'void';
 				readonly 'type.receiver': 'receiver';
 				readonly 'type.template': 'template';
-				readonly 'type.union': 'union';
 			};
 			readonly value: {
 				readonly 'expression.assignment': 'assignment';
@@ -43605,6 +43605,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
+				readonly 'type.expression.binary.logical.and': 'and';
+				readonly 'type.expression.binary.logical.or': 'or';
 				readonly 'type.expression.call.import': 'import';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.object': 'collection.object';
@@ -43619,7 +43621,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
@@ -43641,7 +43642,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.void': 'void';
 				readonly 'type.receiver': 'receiver';
 				readonly 'type.template': 'template';
-				readonly 'type.union': 'union';
 			};
 		};
 		readonly 'declaration.member.field.signature.private': {
@@ -43742,6 +43742,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
+				readonly 'type.expression.binary.logical.and': 'and';
+				readonly 'type.expression.binary.logical.or': 'or';
 				readonly 'type.expression.call.import': 'import';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.object': 'collection.object';
@@ -43756,7 +43758,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
@@ -43778,7 +43779,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.void': 'void';
 				readonly 'type.receiver': 'receiver';
 				readonly 'type.template': 'template';
-				readonly 'type.union': 'union';
 			};
 		};
 		readonly 'declaration.member.field.signature.protected': {
@@ -43879,6 +43879,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
+				readonly 'type.expression.binary.logical.and': 'and';
+				readonly 'type.expression.binary.logical.or': 'or';
 				readonly 'type.expression.call.import': 'import';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.object': 'collection.object';
@@ -43893,7 +43895,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
@@ -43915,7 +43916,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.void': 'void';
 				readonly 'type.receiver': 'receiver';
 				readonly 'type.template': 'template';
-				readonly 'type.union': 'union';
 			};
 		};
 		readonly 'declaration.member.field.signature.public': {
@@ -44016,6 +44016,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
+				readonly 'type.expression.binary.logical.and': 'and';
+				readonly 'type.expression.binary.logical.or': 'or';
 				readonly 'type.expression.call.import': 'import';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.object': 'collection.object';
@@ -44030,7 +44032,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
@@ -44052,7 +44053,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.void': 'void';
 				readonly 'type.receiver': 'receiver';
 				readonly 'type.template': 'template';
-				readonly 'type.union': 'union';
 			};
 		};
 		readonly 'declaration.member.method': {
@@ -44160,6 +44160,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
+				readonly 'type.expression.binary.logical.and': 'and';
+				readonly 'type.expression.binary.logical.or': 'or';
 				readonly 'type.expression.call.import': 'import';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.object': 'collection.object';
@@ -44174,7 +44176,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
@@ -44197,7 +44198,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.void': 'void';
 				readonly 'type.receiver': 'receiver';
 				readonly 'type.template': 'template';
-				readonly 'type.union': 'union';
 			};
 			readonly statements: {
 				readonly 'declaration.function.signature': 'signature';
@@ -44432,6 +44432,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
+				readonly 'type.expression.binary.logical.and': 'and';
+				readonly 'type.expression.binary.logical.or': 'or';
 				readonly 'type.expression.call.import': 'import';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.object': 'collection.object';
@@ -44446,7 +44448,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
@@ -44469,7 +44470,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.void': 'void';
 				readonly 'type.receiver': 'receiver';
 				readonly 'type.template': 'template';
-				readonly 'type.union': 'union';
 			};
 			readonly statements: {
 				readonly 'declaration.function.signature': 'signature';
@@ -44704,6 +44704,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
+				readonly 'type.expression.binary.logical.and': 'and';
+				readonly 'type.expression.binary.logical.or': 'or';
 				readonly 'type.expression.call.import': 'import';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.object': 'collection.object';
@@ -44718,7 +44720,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
@@ -44741,7 +44742,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.void': 'void';
 				readonly 'type.receiver': 'receiver';
 				readonly 'type.template': 'template';
-				readonly 'type.union': 'union';
 			};
 			readonly statements: {
 				readonly 'declaration.function.signature': 'signature';
@@ -44976,6 +44976,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
+				readonly 'type.expression.binary.logical.and': 'and';
+				readonly 'type.expression.binary.logical.or': 'or';
 				readonly 'type.expression.call.import': 'import';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.object': 'collection.object';
@@ -44990,7 +44992,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
@@ -45013,7 +45014,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.void': 'void';
 				readonly 'type.receiver': 'receiver';
 				readonly 'type.template': 'template';
-				readonly 'type.union': 'union';
 			};
 			readonly statements: {
 				readonly 'declaration.function.signature': 'signature';
@@ -45248,6 +45248,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
+				readonly 'type.expression.binary.logical.and': 'and';
+				readonly 'type.expression.binary.logical.or': 'or';
 				readonly 'type.expression.call.import': 'import';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.object': 'collection.object';
@@ -45262,7 +45264,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
@@ -45285,7 +45286,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.void': 'void';
 				readonly 'type.receiver': 'receiver';
 				readonly 'type.template': 'template';
-				readonly 'type.union': 'union';
 			};
 		};
 		readonly 'declaration.member.method.signature.abstract': {
@@ -45393,6 +45393,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
+				readonly 'type.expression.binary.logical.and': 'and';
+				readonly 'type.expression.binary.logical.or': 'or';
 				readonly 'type.expression.call.import': 'import';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.object': 'collection.object';
@@ -45407,7 +45409,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
@@ -45430,7 +45431,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.void': 'void';
 				readonly 'type.receiver': 'receiver';
 				readonly 'type.template': 'template';
-				readonly 'type.union': 'union';
 			};
 		};
 		readonly 'declaration.member.method.signature.abstract.private': {
@@ -45538,6 +45538,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
+				readonly 'type.expression.binary.logical.and': 'and';
+				readonly 'type.expression.binary.logical.or': 'or';
 				readonly 'type.expression.call.import': 'import';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.object': 'collection.object';
@@ -45552,7 +45554,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
@@ -45575,7 +45576,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.void': 'void';
 				readonly 'type.receiver': 'receiver';
 				readonly 'type.template': 'template';
-				readonly 'type.union': 'union';
 			};
 		};
 		readonly 'declaration.member.method.signature.abstract.protected': {
@@ -45683,6 +45683,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
+				readonly 'type.expression.binary.logical.and': 'and';
+				readonly 'type.expression.binary.logical.or': 'or';
 				readonly 'type.expression.call.import': 'import';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.object': 'collection.object';
@@ -45697,7 +45699,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
@@ -45720,7 +45721,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.void': 'void';
 				readonly 'type.receiver': 'receiver';
 				readonly 'type.template': 'template';
-				readonly 'type.union': 'union';
 			};
 		};
 		readonly 'declaration.member.method.signature.abstract.public': {
@@ -45828,6 +45828,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
+				readonly 'type.expression.binary.logical.and': 'and';
+				readonly 'type.expression.binary.logical.or': 'or';
 				readonly 'type.expression.call.import': 'import';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.object': 'collection.object';
@@ -45842,7 +45844,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
@@ -45865,7 +45866,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.void': 'void';
 				readonly 'type.receiver': 'receiver';
 				readonly 'type.template': 'template';
-				readonly 'type.union': 'union';
 			};
 		};
 		readonly 'declaration.member.method.signature.private': {
@@ -45973,6 +45973,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
+				readonly 'type.expression.binary.logical.and': 'and';
+				readonly 'type.expression.binary.logical.or': 'or';
 				readonly 'type.expression.call.import': 'import';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.object': 'collection.object';
@@ -45987,7 +45989,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
@@ -46010,7 +46011,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.void': 'void';
 				readonly 'type.receiver': 'receiver';
 				readonly 'type.template': 'template';
-				readonly 'type.union': 'union';
 			};
 		};
 		readonly 'declaration.member.method.signature.protected': {
@@ -46118,6 +46118,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
+				readonly 'type.expression.binary.logical.and': 'and';
+				readonly 'type.expression.binary.logical.or': 'or';
 				readonly 'type.expression.call.import': 'import';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.object': 'collection.object';
@@ -46132,7 +46134,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
@@ -46155,7 +46156,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.void': 'void';
 				readonly 'type.receiver': 'receiver';
 				readonly 'type.template': 'template';
-				readonly 'type.union': 'union';
 			};
 		};
 		readonly 'declaration.member.method.signature.public': {
@@ -46263,6 +46263,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
+				readonly 'type.expression.binary.logical.and': 'and';
+				readonly 'type.expression.binary.logical.or': 'or';
 				readonly 'type.expression.call.import': 'import';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.object': 'collection.object';
@@ -46277,7 +46279,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
@@ -46300,7 +46301,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.void': 'void';
 				readonly 'type.receiver': 'receiver';
 				readonly 'type.template': 'template';
-				readonly 'type.union': 'union';
 			};
 		};
 		readonly 'declaration.member.method.signature.static': {
@@ -46408,6 +46408,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
+				readonly 'type.expression.binary.logical.and': 'and';
+				readonly 'type.expression.binary.logical.or': 'or';
 				readonly 'type.expression.call.import': 'import';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.object': 'collection.object';
@@ -46422,7 +46424,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
@@ -46445,7 +46446,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.void': 'void';
 				readonly 'type.receiver': 'receiver';
 				readonly 'type.template': 'template';
-				readonly 'type.union': 'union';
 			};
 		};
 		readonly 'declaration.member.method.signature.static.private': {
@@ -46553,6 +46553,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
+				readonly 'type.expression.binary.logical.and': 'and';
+				readonly 'type.expression.binary.logical.or': 'or';
 				readonly 'type.expression.call.import': 'import';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.object': 'collection.object';
@@ -46567,7 +46569,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
@@ -46590,7 +46591,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.void': 'void';
 				readonly 'type.receiver': 'receiver';
 				readonly 'type.template': 'template';
-				readonly 'type.union': 'union';
 			};
 		};
 		readonly 'declaration.member.method.signature.static.protected': {
@@ -46698,6 +46698,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
+				readonly 'type.expression.binary.logical.and': 'and';
+				readonly 'type.expression.binary.logical.or': 'or';
 				readonly 'type.expression.call.import': 'import';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.object': 'collection.object';
@@ -46712,7 +46714,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
@@ -46735,7 +46736,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.void': 'void';
 				readonly 'type.receiver': 'receiver';
 				readonly 'type.template': 'template';
-				readonly 'type.union': 'union';
 			};
 		};
 		readonly 'declaration.member.method.signature.static.public': {
@@ -46843,6 +46843,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
+				readonly 'type.expression.binary.logical.and': 'and';
+				readonly 'type.expression.binary.logical.or': 'or';
 				readonly 'type.expression.call.import': 'import';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.object': 'collection.object';
@@ -46857,7 +46859,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
@@ -46880,7 +46881,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.void': 'void';
 				readonly 'type.receiver': 'receiver';
 				readonly 'type.template': 'template';
-				readonly 'type.union': 'union';
 			};
 		};
 		readonly 'declaration.member.method.static': {
@@ -46988,6 +46988,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
+				readonly 'type.expression.binary.logical.and': 'and';
+				readonly 'type.expression.binary.logical.or': 'or';
 				readonly 'type.expression.call.import': 'import';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.object': 'collection.object';
@@ -47002,7 +47004,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
@@ -47025,7 +47026,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.void': 'void';
 				readonly 'type.receiver': 'receiver';
 				readonly 'type.template': 'template';
-				readonly 'type.union': 'union';
 			};
 			readonly statements: {
 				readonly 'declaration.function.signature': 'signature';
@@ -47260,6 +47260,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
+				readonly 'type.expression.binary.logical.and': 'and';
+				readonly 'type.expression.binary.logical.or': 'or';
 				readonly 'type.expression.call.import': 'import';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.object': 'collection.object';
@@ -47274,7 +47276,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
@@ -47297,7 +47298,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.void': 'void';
 				readonly 'type.receiver': 'receiver';
 				readonly 'type.template': 'template';
-				readonly 'type.union': 'union';
 			};
 			readonly statements: {
 				readonly 'declaration.function.signature': 'signature';
@@ -47532,6 +47532,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
+				readonly 'type.expression.binary.logical.and': 'and';
+				readonly 'type.expression.binary.logical.or': 'or';
 				readonly 'type.expression.call.import': 'import';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.object': 'collection.object';
@@ -47546,7 +47548,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
@@ -47569,7 +47570,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.void': 'void';
 				readonly 'type.receiver': 'receiver';
 				readonly 'type.template': 'template';
-				readonly 'type.union': 'union';
 			};
 			readonly statements: {
 				readonly 'declaration.function.signature': 'signature';
@@ -47804,6 +47804,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
+				readonly 'type.expression.binary.logical.and': 'and';
+				readonly 'type.expression.binary.logical.or': 'or';
 				readonly 'type.expression.call.import': 'import';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.object': 'collection.object';
@@ -47818,7 +47820,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
@@ -47841,7 +47842,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.void': 'void';
 				readonly 'type.receiver': 'receiver';
 				readonly 'type.template': 'template';
-				readonly 'type.union': 'union';
 			};
 			readonly statements: {
 				readonly 'declaration.function.signature': 'signature';
@@ -48069,6 +48069,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
+				readonly 'type.expression.binary.logical.and': 'and';
+				readonly 'type.expression.binary.logical.or': 'or';
 				readonly 'type.expression.call.import': 'import';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.object': 'collection.object';
@@ -48083,7 +48085,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
@@ -48105,7 +48106,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.void': 'void';
 				readonly 'type.receiver': 'receiver';
 				readonly 'type.template': 'template';
-				readonly 'type.union': 'union';
 			};
 			readonly value: {
 				readonly 'expression.assignment': 'assignment';
@@ -48300,6 +48300,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
+				readonly 'type.expression.binary.logical.and': 'and';
+				readonly 'type.expression.binary.logical.or': 'or';
 				readonly 'type.expression.call.import': 'import';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.object': 'collection.object';
@@ -48314,7 +48316,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
@@ -48336,7 +48337,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.void': 'void';
 				readonly 'type.receiver': 'receiver';
 				readonly 'type.template': 'template';
-				readonly 'type.union': 'union';
 			};
 			readonly value: {
 				readonly 'expression.assignment': 'assignment';
@@ -48531,6 +48531,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
+				readonly 'type.expression.binary.logical.and': 'and';
+				readonly 'type.expression.binary.logical.or': 'or';
 				readonly 'type.expression.call.import': 'import';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.object': 'collection.object';
@@ -48545,7 +48547,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
@@ -48567,7 +48568,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.void': 'void';
 				readonly 'type.receiver': 'receiver';
 				readonly 'type.template': 'template';
-				readonly 'type.union': 'union';
 			};
 			readonly value: {
 				readonly 'expression.assignment': 'assignment';
@@ -48762,6 +48762,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
+				readonly 'type.expression.binary.logical.and': 'and';
+				readonly 'type.expression.binary.logical.or': 'or';
 				readonly 'type.expression.call.import': 'import';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.object': 'collection.object';
@@ -48776,7 +48778,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
@@ -48798,7 +48799,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.void': 'void';
 				readonly 'type.receiver': 'receiver';
 				readonly 'type.template': 'template';
-				readonly 'type.union': 'union';
 			};
 			readonly value: {
 				readonly 'expression.assignment': 'assignment';
@@ -48993,6 +48993,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
+				readonly 'type.expression.binary.logical.and': 'and';
+				readonly 'type.expression.binary.logical.or': 'or';
 				readonly 'type.expression.call.import': 'import';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.object': 'collection.object';
@@ -49007,7 +49009,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
@@ -49029,7 +49030,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.void': 'void';
 				readonly 'type.receiver': 'receiver';
 				readonly 'type.template': 'template';
-				readonly 'type.union': 'union';
 			};
 			readonly value: {
 				readonly 'expression.assignment': 'assignment';
@@ -49137,6 +49137,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
+				readonly 'type.expression.binary.logical.and': 'and';
+				readonly 'type.expression.binary.logical.or': 'or';
 				readonly 'type.expression.call.import': 'import';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.object': 'collection.object';
@@ -49151,7 +49153,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
@@ -49174,7 +49175,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.void': 'void';
 				readonly 'type.receiver': 'receiver';
 				readonly 'type.template': 'template';
-				readonly 'type.union': 'union';
 			};
 		};
 		readonly 'declaration.member.signature.construct': {
@@ -49188,6 +49188,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
+				readonly 'type.expression.binary.logical.and': 'and';
+				readonly 'type.expression.binary.logical.or': 'or';
 				readonly 'type.expression.call.import': 'import';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.object': 'collection.object';
@@ -49202,7 +49204,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
@@ -49224,13 +49225,14 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.void': 'void';
 				readonly 'type.receiver': 'receiver';
 				readonly 'type.template': 'template';
-				readonly 'type.union': 'union';
 			};
 		};
 		readonly 'declaration.member.signature.index': {
 			readonly indexType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
+				readonly 'type.expression.binary.logical.and': 'and';
+				readonly 'type.expression.binary.logical.or': 'or';
 				readonly 'type.expression.call.import': 'import';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.object': 'collection.object';
@@ -49245,7 +49247,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
@@ -49267,11 +49268,12 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.void': 'void';
 				readonly 'type.receiver': 'receiver';
 				readonly 'type.template': 'template';
-				readonly 'type.union': 'union';
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
+				readonly 'type.expression.binary.logical.and': 'and';
+				readonly 'type.expression.binary.logical.or': 'or';
 				readonly 'type.expression.call.import': 'import';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.object': 'collection.object';
@@ -49286,7 +49288,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
@@ -49308,7 +49309,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.void': 'void';
 				readonly 'type.receiver': 'receiver';
 				readonly 'type.template': 'template';
-				readonly 'type.union': 'union';
 			};
 		};
 		readonly 'declaration.member.static_block': {
@@ -49833,6 +49833,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
+				readonly 'type.expression.binary.logical.and': 'and';
+				readonly 'type.expression.binary.logical.or': 'or';
 				readonly 'type.expression.call.import': 'import';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.object': 'collection.object';
@@ -49847,7 +49849,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
@@ -49869,7 +49870,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.void': 'void';
 				readonly 'type.receiver': 'receiver';
 				readonly 'type.template': 'template';
-				readonly 'type.union': 'union';
 			};
 		};
 		readonly 'declaration.parameter': {
@@ -49980,6 +49980,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
+				readonly 'type.expression.binary.logical.and': 'and';
+				readonly 'type.expression.binary.logical.or': 'or';
 				readonly 'type.expression.call.import': 'import';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.object': 'collection.object';
@@ -49994,7 +49996,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
@@ -50016,7 +50017,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.void': 'void';
 				readonly 'type.receiver': 'receiver';
 				readonly 'type.template': 'template';
-				readonly 'type.union': 'union';
 			};
 		};
 		readonly 'declaration.parameter.private': {
@@ -50127,6 +50127,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
+				readonly 'type.expression.binary.logical.and': 'and';
+				readonly 'type.expression.binary.logical.or': 'or';
 				readonly 'type.expression.call.import': 'import';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.object': 'collection.object';
@@ -50141,7 +50143,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
@@ -50163,7 +50164,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.void': 'void';
 				readonly 'type.receiver': 'receiver';
 				readonly 'type.template': 'template';
-				readonly 'type.union': 'union';
 			};
 		};
 		readonly 'declaration.parameter.protected': {
@@ -50274,6 +50274,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
+				readonly 'type.expression.binary.logical.and': 'and';
+				readonly 'type.expression.binary.logical.or': 'or';
 				readonly 'type.expression.call.import': 'import';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.object': 'collection.object';
@@ -50288,7 +50290,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
@@ -50310,7 +50311,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.void': 'void';
 				readonly 'type.receiver': 'receiver';
 				readonly 'type.template': 'template';
-				readonly 'type.union': 'union';
 			};
 		};
 		readonly 'declaration.parameter.public': {
@@ -50421,6 +50421,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
+				readonly 'type.expression.binary.logical.and': 'and';
+				readonly 'type.expression.binary.logical.or': 'or';
 				readonly 'type.expression.call.import': 'import';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.object': 'collection.object';
@@ -50435,7 +50437,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
@@ -50457,7 +50458,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.void': 'void';
 				readonly 'type.receiver': 'receiver';
 				readonly 'type.template': 'template';
-				readonly 'type.union': 'union';
 			};
 		};
 		readonly 'declaration.parameter.receiver': {
@@ -50558,6 +50558,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
+				readonly 'type.expression.binary.logical.and': 'and';
+				readonly 'type.expression.binary.logical.or': 'or';
 				readonly 'type.expression.call.import': 'import';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.object': 'collection.object';
@@ -50572,7 +50574,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
@@ -50594,13 +50595,14 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.void': 'void';
 				readonly 'type.receiver': 'receiver';
 				readonly 'type.template': 'template';
-				readonly 'type.union': 'union';
 			};
 		};
 		readonly 'declaration.type.class': {
 			readonly implements: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
+				readonly 'type.expression.binary.logical.and': 'and';
+				readonly 'type.expression.binary.logical.or': 'or';
 				readonly 'type.expression.call.import': 'import';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.object': 'collection.object';
@@ -50615,7 +50617,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
@@ -50637,7 +50638,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.void': 'void';
 				readonly 'type.receiver': 'receiver';
 				readonly 'type.template': 'template';
-				readonly 'type.union': 'union';
 			};
 			readonly members: {
 				readonly 'declaration.member.accessor.getter': 'getter';
@@ -50741,6 +50741,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly value: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
+				readonly 'type.expression.binary.logical.and': 'and';
+				readonly 'type.expression.binary.logical.or': 'or';
 				readonly 'type.expression.call.import': 'import';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.object': 'collection.object';
@@ -50755,7 +50757,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
@@ -50777,13 +50778,14 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.void': 'void';
 				readonly 'type.receiver': 'receiver';
 				readonly 'type.template': 'template';
-				readonly 'type.union': 'union';
 			};
 		};
 		readonly 'declaration.type_parameter': {
 			readonly bounds: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
+				readonly 'type.expression.binary.logical.and': 'and';
+				readonly 'type.expression.binary.logical.or': 'or';
 				readonly 'type.expression.call.import': 'import';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.object': 'collection.object';
@@ -50798,7 +50800,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
@@ -50820,11 +50821,12 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.void': 'void';
 				readonly 'type.receiver': 'receiver';
 				readonly 'type.template': 'template';
-				readonly 'type.union': 'union';
 			};
 			readonly default: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
+				readonly 'type.expression.binary.logical.and': 'and';
+				readonly 'type.expression.binary.logical.or': 'or';
 				readonly 'type.expression.call.import': 'import';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.object': 'collection.object';
@@ -50839,7 +50841,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
@@ -50861,7 +50862,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.void': 'void';
 				readonly 'type.receiver': 'receiver';
 				readonly 'type.template': 'template';
-				readonly 'type.union': 'union';
 			};
 		};
 		readonly 'declaration.variable': {
@@ -50872,6 +50872,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
+				readonly 'type.expression.binary.logical.and': 'and';
+				readonly 'type.expression.binary.logical.or': 'or';
 				readonly 'type.expression.call.import': 'import';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.object': 'collection.object';
@@ -50886,7 +50888,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
@@ -50908,7 +50909,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.void': 'void';
 				readonly 'type.receiver': 'receiver';
 				readonly 'type.template': 'template';
-				readonly 'type.union': 'union';
 			};
 			readonly value: {
 				readonly 'expression.assignment': 'assignment';
@@ -51019,6 +51019,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
+				readonly 'type.expression.binary.logical.and': 'and';
+				readonly 'type.expression.binary.logical.or': 'or';
 				readonly 'type.expression.call.import': 'import';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.object': 'collection.object';
@@ -51033,7 +51035,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
@@ -51055,7 +51056,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.void': 'void';
 				readonly 'type.receiver': 'receiver';
 				readonly 'type.template': 'template';
-				readonly 'type.union': 'union';
 			};
 			readonly value: {
 				readonly 'expression.assignment': 'assignment';
@@ -51454,6 +51454,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
+				readonly 'type.expression.binary.logical.and': 'and';
+				readonly 'type.expression.binary.logical.or': 'or';
 				readonly 'type.expression.call.import': 'import';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.object': 'collection.object';
@@ -51465,7 +51467,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.keyof': 'keyof';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
@@ -51487,7 +51488,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.void': 'void';
 				readonly 'type.receiver': 'receiver';
 				readonly 'type.template': 'template';
-				readonly 'type.union': 'union';
 			};
 		};
 		readonly 'element.tuple.member': {
@@ -51495,6 +51495,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
+				readonly 'type.expression.binary.logical.and': 'and';
+				readonly 'type.expression.binary.logical.or': 'or';
 				readonly 'type.expression.call.import': 'import';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.object': 'collection.object';
@@ -51509,7 +51511,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
@@ -51531,13 +51532,14 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.void': 'void';
 				readonly 'type.receiver': 'receiver';
 				readonly 'type.template': 'template';
-				readonly 'type.union': 'union';
 			};
 		};
 		readonly 'element.tuple.member.optional': {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
+				readonly 'type.expression.binary.logical.and': 'and';
+				readonly 'type.expression.binary.logical.or': 'or';
 				readonly 'type.expression.call.import': 'import';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.object': 'collection.object';
@@ -51552,7 +51554,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
@@ -51574,7 +51575,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.void': 'void';
 				readonly 'type.receiver': 'receiver';
 				readonly 'type.template': 'template';
-				readonly 'type.union': 'union';
 			};
 		};
 		readonly 'expression.assignment': {
@@ -58544,6 +58544,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly typeArguments: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
+				readonly 'type.expression.binary.logical.and': 'and';
+				readonly 'type.expression.binary.logical.or': 'or';
 				readonly 'type.expression.call.import': 'import';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.object': 'collection.object';
@@ -58558,7 +58560,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
@@ -58580,7 +58581,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.void': 'void';
 				readonly 'type.receiver': 'receiver';
 				readonly 'type.template': 'template';
-				readonly 'type.union': 'union';
 			};
 		};
 		readonly 'expression.call.construct': {
@@ -58716,6 +58716,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly typeArguments: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
+				readonly 'type.expression.binary.logical.and': 'and';
+				readonly 'type.expression.binary.logical.or': 'or';
 				readonly 'type.expression.call.import': 'import';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.object': 'collection.object';
@@ -58730,7 +58732,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
@@ -58752,7 +58753,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.void': 'void';
 				readonly 'type.receiver': 'receiver';
 				readonly 'type.template': 'template';
-				readonly 'type.union': 'union';
 			};
 		};
 		readonly 'expression.call.construct.bare': {
@@ -58793,6 +58793,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly typeArguments: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
+				readonly 'type.expression.binary.logical.and': 'and';
+				readonly 'type.expression.binary.logical.or': 'or';
 				readonly 'type.expression.call.import': 'import';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.object': 'collection.object';
@@ -58807,7 +58809,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
@@ -58829,7 +58830,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.void': 'void';
 				readonly 'type.receiver': 'receiver';
 				readonly 'type.template': 'template';
-				readonly 'type.union': 'union';
 			};
 		};
 		readonly 'expression.call.member': {
@@ -58931,6 +58931,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly typeArguments: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
+				readonly 'type.expression.binary.logical.and': 'and';
+				readonly 'type.expression.binary.logical.or': 'or';
 				readonly 'type.expression.call.import': 'import';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.object': 'collection.object';
@@ -58945,7 +58947,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
@@ -58967,7 +58968,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.void': 'void';
 				readonly 'type.receiver': 'receiver';
 				readonly 'type.template': 'template';
-				readonly 'type.union': 'union';
 			};
 		};
 		readonly 'expression.call.template': {
@@ -59106,6 +59106,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
+				readonly 'type.expression.binary.logical.and': 'and';
+				readonly 'type.expression.binary.logical.or': 'or';
 				readonly 'type.expression.call.import': 'import';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.object': 'collection.object';
@@ -59120,7 +59122,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
@@ -59142,7 +59143,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.void': 'void';
 				readonly 'type.receiver': 'receiver';
 				readonly 'type.template': 'template';
-				readonly 'type.union': 'union';
 			};
 		};
 		readonly 'expression.cast.assertion.angle_bracket': {
@@ -59243,6 +59243,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
+				readonly 'type.expression.binary.logical.and': 'and';
+				readonly 'type.expression.binary.logical.or': 'or';
 				readonly 'type.expression.call.import': 'import';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.object': 'collection.object';
@@ -59257,7 +59259,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
@@ -59279,7 +59280,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.void': 'void';
 				readonly 'type.receiver': 'receiver';
 				readonly 'type.template': 'template';
-				readonly 'type.union': 'union';
 			};
 		};
 		readonly 'expression.cast.non_null': {
@@ -59476,6 +59476,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
+				readonly 'type.expression.binary.logical.and': 'and';
+				readonly 'type.expression.binary.logical.or': 'or';
 				readonly 'type.expression.call.import': 'import';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.object': 'collection.object';
@@ -59490,7 +59492,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
@@ -59512,13 +59513,14 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.void': 'void';
 				readonly 'type.receiver': 'receiver';
 				readonly 'type.template': 'template';
-				readonly 'type.union': 'union';
 			};
 		};
 		readonly 'expression.class': {
 			readonly implements: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
+				readonly 'type.expression.binary.logical.and': 'and';
+				readonly 'type.expression.binary.logical.or': 'or';
 				readonly 'type.expression.call.import': 'import';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.object': 'collection.object';
@@ -59533,7 +59535,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
@@ -59555,7 +59556,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.void': 'void';
 				readonly 'type.receiver': 'receiver';
 				readonly 'type.template': 'template';
-				readonly 'type.union': 'union';
 			};
 			readonly members: {
 				readonly 'declaration.member.accessor.getter': 'getter';
@@ -60035,6 +60035,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
+				readonly 'type.expression.binary.logical.and': 'and';
+				readonly 'type.expression.binary.logical.or': 'or';
 				readonly 'type.expression.call.import': 'import';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.object': 'collection.object';
@@ -60049,7 +60051,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
@@ -60072,7 +60073,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.void': 'void';
 				readonly 'type.receiver': 'receiver';
 				readonly 'type.template': 'template';
-				readonly 'type.union': 'union';
 			};
 			readonly statements: {
 				readonly 'declaration.function.signature': 'signature';
@@ -60301,6 +60301,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly typeArguments: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
+				readonly 'type.expression.binary.logical.and': 'and';
+				readonly 'type.expression.binary.logical.or': 'or';
 				readonly 'type.expression.call.import': 'import';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.object': 'collection.object';
@@ -60315,7 +60317,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
@@ -60337,7 +60338,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.void': 'void';
 				readonly 'type.receiver': 'receiver';
 				readonly 'type.template': 'template';
-				readonly 'type.union': 'union';
 			};
 		};
 		readonly 'expression.interpolation': {
@@ -60542,6 +60542,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
+				readonly 'type.expression.binary.logical.and': 'and';
+				readonly 'type.expression.binary.logical.or': 'or';
 				readonly 'type.expression.call.import': 'import';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.object': 'collection.object';
@@ -60556,7 +60558,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
@@ -60579,7 +60580,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.void': 'void';
 				readonly 'type.receiver': 'receiver';
 				readonly 'type.template': 'template';
-				readonly 'type.union': 'union';
 			};
 			readonly statements: {
 				readonly 'declaration.function.signature': 'signature';
@@ -60905,6 +60905,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
+				readonly 'type.expression.binary.logical.and': 'and';
+				readonly 'type.expression.binary.logical.or': 'or';
 				readonly 'type.expression.call.import': 'import';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.object': 'collection.object';
@@ -60919,7 +60921,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
@@ -60941,7 +60942,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.void': 'void';
 				readonly 'type.receiver': 'receiver';
 				readonly 'type.template': 'template';
-				readonly 'type.union': 'union';
 			};
 		};
 		readonly 'expression.sequence': {
@@ -65327,6 +65327,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly bounds: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
+				readonly 'type.expression.binary.logical.and': 'and';
+				readonly 'type.expression.binary.logical.or': 'or';
 				readonly 'type.expression.call.import': 'import';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.object': 'collection.object';
@@ -65341,7 +65343,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
@@ -65363,7 +65364,92 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.void': 'void';
 				readonly 'type.receiver': 'receiver';
 				readonly 'type.template': 'template';
-				readonly 'type.union': 'union';
+			};
+		};
+		readonly 'type.expression.binary.logical.and': {
+			readonly types: {
+				readonly 'identifier.qualified': 'qualified';
+				readonly 'type.declaration.type_parameter': 'type_parameter';
+				readonly 'type.expression.binary.logical.and': 'and';
+				readonly 'type.expression.binary.logical.or': 'or';
+				readonly 'type.expression.call.import': 'import';
+				readonly 'type.expression.collection.list': 'list';
+				readonly 'type.expression.collection.object': 'collection.object';
+				readonly 'type.expression.collection.tuple': 'tuple';
+				readonly 'type.expression.conditional': 'conditional';
+				readonly 'type.expression.function': 'function';
+				readonly 'type.expression.function.constructor': 'constructor';
+				readonly 'type.expression.instantiation': 'instantiation';
+				readonly 'type.expression.parenthesized': 'parenthesized';
+				readonly 'type.expression.subscript': 'subscript';
+				readonly 'type.expression.unary.keyof': 'keyof';
+				readonly 'type.expression.unary.readonly': 'unary.readonly';
+				readonly 'type.expression.unary.typeof': 'typeof';
+				readonly 'type.expression.unary.unique': 'unique';
+				readonly 'type.literal': 'literal';
+				readonly 'type.mapped': 'mapped';
+				readonly 'type.mapped.mutable': 'mutable';
+				readonly 'type.mapped.mutable.optional': 'mutable.optional';
+				readonly 'type.mapped.mutable.required': 'mutable.required';
+				readonly 'type.mapped.optional': 'mapped.optional';
+				readonly 'type.mapped.readonly': 'mapped.readonly';
+				readonly 'type.mapped.readonly.optional': 'readonly.optional';
+				readonly 'type.mapped.readonly.required': 'readonly.required';
+				readonly 'type.mapped.required': 'mapped.required';
+				readonly 'type.primitive.boolean': 'boolean';
+				readonly 'type.primitive.floating.float64': 'float64';
+				readonly 'type.primitive.never': 'never';
+				readonly 'type.primitive.object': 'primitive.object';
+				readonly 'type.primitive.string': 'string';
+				readonly 'type.primitive.symbol': 'symbol';
+				readonly 'type.primitive.unchecked': 'unchecked';
+				readonly 'type.primitive.unknown': 'unknown';
+				readonly 'type.primitive.void': 'void';
+				readonly 'type.receiver': 'receiver';
+				readonly 'type.template': 'template';
+			};
+		};
+		readonly 'type.expression.binary.logical.or': {
+			readonly types: {
+				readonly 'identifier.qualified': 'qualified';
+				readonly 'type.declaration.type_parameter': 'type_parameter';
+				readonly 'type.expression.binary.logical.and': 'and';
+				readonly 'type.expression.binary.logical.or': 'or';
+				readonly 'type.expression.call.import': 'import';
+				readonly 'type.expression.collection.list': 'list';
+				readonly 'type.expression.collection.object': 'collection.object';
+				readonly 'type.expression.collection.tuple': 'tuple';
+				readonly 'type.expression.conditional': 'conditional';
+				readonly 'type.expression.function': 'function';
+				readonly 'type.expression.function.constructor': 'constructor';
+				readonly 'type.expression.instantiation': 'instantiation';
+				readonly 'type.expression.parenthesized': 'parenthesized';
+				readonly 'type.expression.subscript': 'subscript';
+				readonly 'type.expression.unary.keyof': 'keyof';
+				readonly 'type.expression.unary.readonly': 'unary.readonly';
+				readonly 'type.expression.unary.typeof': 'typeof';
+				readonly 'type.expression.unary.unique': 'unique';
+				readonly 'type.literal': 'literal';
+				readonly 'type.mapped': 'mapped';
+				readonly 'type.mapped.mutable': 'mutable';
+				readonly 'type.mapped.mutable.optional': 'mutable.optional';
+				readonly 'type.mapped.mutable.required': 'mutable.required';
+				readonly 'type.mapped.optional': 'mapped.optional';
+				readonly 'type.mapped.readonly': 'mapped.readonly';
+				readonly 'type.mapped.readonly.optional': 'readonly.optional';
+				readonly 'type.mapped.readonly.required': 'readonly.required';
+				readonly 'type.mapped.required': 'mapped.required';
+				readonly 'type.primitive.boolean': 'boolean';
+				readonly 'type.primitive.floating.float64': 'float64';
+				readonly 'type.primitive.never': 'never';
+				readonly 'type.primitive.object': 'primitive.object';
+				readonly 'type.primitive.string': 'string';
+				readonly 'type.primitive.symbol': 'symbol';
+				readonly 'type.primitive.unchecked': 'unchecked';
+				readonly 'type.primitive.unknown': 'unknown';
+				readonly 'type.primitive.void': 'void';
+				readonly 'type.receiver': 'receiver';
+				readonly 'type.template': 'template';
 			};
 		};
 		readonly 'type.expression.call.import': {
@@ -65371,6 +65457,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly typeArguments: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
+				readonly 'type.expression.binary.logical.and': 'and';
+				readonly 'type.expression.binary.logical.or': 'or';
 				readonly 'type.expression.call.import': 'import';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.object': 'collection.object';
@@ -65385,7 +65473,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
@@ -65407,12 +65494,13 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.void': 'void';
 				readonly 'type.receiver': 'receiver';
 				readonly 'type.template': 'template';
-				readonly 'type.union': 'union';
 			};
 		};
 		readonly 'type.expression.collection.list': {
 			readonly element: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'type.expression.binary.logical.and': 'and';
+				readonly 'type.expression.binary.logical.or': 'or';
 				readonly 'type.expression.call.import': 'import';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.object': 'collection.object';
@@ -65424,7 +65512,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.keyof': 'keyof';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
@@ -65446,7 +65533,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.void': 'void';
 				readonly 'type.receiver': 'receiver';
 				readonly 'type.template': 'template';
-				readonly 'type.union': 'union';
 			};
 		};
 		readonly 'type.expression.collection.object': {
@@ -65485,6 +65571,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'element.tuple.member.optional': 'member.optional';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
+				readonly 'type.expression.binary.logical.and': 'and';
+				readonly 'type.expression.binary.logical.or': 'or';
 				readonly 'type.expression.call.import': 'import';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.object': 'collection.object';
@@ -65499,7 +65587,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
@@ -65522,13 +65609,14 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.receiver': 'receiver';
 				readonly 'type.rest': 'rest';
 				readonly 'type.template': 'template';
-				readonly 'type.union': 'union';
 			};
 		};
 		readonly 'type.expression.conditional': {
 			readonly alternative: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
+				readonly 'type.expression.binary.logical.and': 'and';
+				readonly 'type.expression.binary.logical.or': 'or';
 				readonly 'type.expression.call.import': 'import';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.object': 'collection.object';
@@ -65543,7 +65631,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
@@ -65565,11 +65652,12 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.void': 'void';
 				readonly 'type.receiver': 'receiver';
 				readonly 'type.template': 'template';
-				readonly 'type.union': 'union';
 			};
 			readonly checkType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
+				readonly 'type.expression.binary.logical.and': 'and';
+				readonly 'type.expression.binary.logical.or': 'or';
 				readonly 'type.expression.call.import': 'import';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.object': 'collection.object';
@@ -65584,7 +65672,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
@@ -65606,11 +65693,12 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.void': 'void';
 				readonly 'type.receiver': 'receiver';
 				readonly 'type.template': 'template';
-				readonly 'type.union': 'union';
 			};
 			readonly consequence: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
+				readonly 'type.expression.binary.logical.and': 'and';
+				readonly 'type.expression.binary.logical.or': 'or';
 				readonly 'type.expression.call.import': 'import';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.object': 'collection.object';
@@ -65625,7 +65713,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
@@ -65647,11 +65734,12 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.void': 'void';
 				readonly 'type.receiver': 'receiver';
 				readonly 'type.template': 'template';
-				readonly 'type.union': 'union';
 			};
 			readonly extendsType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
+				readonly 'type.expression.binary.logical.and': 'and';
+				readonly 'type.expression.binary.logical.or': 'or';
 				readonly 'type.expression.call.import': 'import';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.object': 'collection.object';
@@ -65666,7 +65754,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
@@ -65688,7 +65775,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.void': 'void';
 				readonly 'type.receiver': 'receiver';
 				readonly 'type.template': 'template';
-				readonly 'type.union': 'union';
 			};
 		};
 		readonly 'type.expression.function': {
@@ -65702,6 +65788,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
+				readonly 'type.expression.binary.logical.and': 'and';
+				readonly 'type.expression.binary.logical.or': 'or';
 				readonly 'type.expression.call.import': 'import';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.object': 'collection.object';
@@ -65716,7 +65804,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
@@ -65739,7 +65826,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.void': 'void';
 				readonly 'type.receiver': 'receiver';
 				readonly 'type.template': 'template';
-				readonly 'type.union': 'union';
 			};
 		};
 		readonly 'type.expression.function.constructor': {
@@ -65753,6 +65839,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
+				readonly 'type.expression.binary.logical.and': 'and';
+				readonly 'type.expression.binary.logical.or': 'or';
 				readonly 'type.expression.call.import': 'import';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.object': 'collection.object';
@@ -65767,7 +65855,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
@@ -65789,7 +65876,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.void': 'void';
 				readonly 'type.receiver': 'receiver';
 				readonly 'type.template': 'template';
-				readonly 'type.union': 'union';
 			};
 		};
 		readonly 'type.expression.instantiation': {
@@ -65797,6 +65883,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly typeArguments: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
+				readonly 'type.expression.binary.logical.and': 'and';
+				readonly 'type.expression.binary.logical.or': 'or';
 				readonly 'type.expression.call.import': 'import';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.object': 'collection.object';
@@ -65811,7 +65899,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
@@ -65833,13 +65920,14 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.void': 'void';
 				readonly 'type.receiver': 'receiver';
 				readonly 'type.template': 'template';
-				readonly 'type.union': 'union';
 			};
 		};
 		readonly 'type.expression.parenthesized': {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
+				readonly 'type.expression.binary.logical.and': 'and';
+				readonly 'type.expression.binary.logical.or': 'or';
 				readonly 'type.expression.call.import': 'import';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.object': 'collection.object';
@@ -65854,7 +65942,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
@@ -65876,13 +65963,14 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.void': 'void';
 				readonly 'type.receiver': 'receiver';
 				readonly 'type.template': 'template';
-				readonly 'type.union': 'union';
 			};
 		};
 		readonly 'type.expression.subscript': {
 			readonly indexType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
+				readonly 'type.expression.binary.logical.and': 'and';
+				readonly 'type.expression.binary.logical.or': 'or';
 				readonly 'type.expression.call.import': 'import';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.object': 'collection.object';
@@ -65897,7 +65985,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
@@ -65919,10 +66006,11 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.void': 'void';
 				readonly 'type.receiver': 'receiver';
 				readonly 'type.template': 'template';
-				readonly 'type.union': 'union';
 			};
 			readonly objectType: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'type.expression.binary.logical.and': 'and';
+				readonly 'type.expression.binary.logical.or': 'or';
 				readonly 'type.expression.call.import': 'import';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.object': 'collection.object';
@@ -65934,7 +66022,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.keyof': 'keyof';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
@@ -65956,13 +66043,14 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.void': 'void';
 				readonly 'type.receiver': 'receiver';
 				readonly 'type.template': 'template';
-				readonly 'type.union': 'union';
 			};
 		};
 		readonly 'type.expression.unary.keyof': {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
+				readonly 'type.expression.binary.logical.and': 'and';
+				readonly 'type.expression.binary.logical.or': 'or';
 				readonly 'type.expression.call.import': 'import';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.object': 'collection.object';
@@ -65975,7 +66063,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
@@ -65997,13 +66084,14 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.void': 'void';
 				readonly 'type.receiver': 'receiver';
 				readonly 'type.template': 'template';
-				readonly 'type.union': 'union';
 			};
 		};
 		readonly 'type.expression.unary.readonly': {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
+				readonly 'type.expression.binary.logical.and': 'and';
+				readonly 'type.expression.binary.logical.or': 'or';
 				readonly 'type.expression.call.import': 'import';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.object': 'collection.object';
@@ -66018,7 +66106,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
@@ -66040,7 +66127,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.void': 'void';
 				readonly 'type.receiver': 'receiver';
 				readonly 'type.template': 'template';
-				readonly 'type.union': 'union';
 			};
 		};
 		readonly 'type.expression.unary.typeof': {
@@ -66049,49 +66135,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.receiver': 'receiver';
 				readonly 'type.expression.call.import': 'import';
-			};
-		};
-		readonly 'type.intersection': {
-			readonly types: {
-				readonly 'identifier.qualified': 'qualified';
-				readonly 'type.declaration.type_parameter': 'type_parameter';
-				readonly 'type.expression.call.import': 'import';
-				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.object': 'collection.object';
-				readonly 'type.expression.collection.tuple': 'tuple';
-				readonly 'type.expression.conditional': 'conditional';
-				readonly 'type.expression.function': 'function';
-				readonly 'type.expression.function.constructor': 'constructor';
-				readonly 'type.expression.instantiation': 'instantiation';
-				readonly 'type.expression.parenthesized': 'parenthesized';
-				readonly 'type.expression.subscript': 'subscript';
-				readonly 'type.expression.unary.keyof': 'keyof';
-				readonly 'type.expression.unary.readonly': 'unary.readonly';
-				readonly 'type.expression.unary.typeof': 'typeof';
-				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.intersection': 'intersection';
-				readonly 'type.literal': 'literal';
-				readonly 'type.mapped': 'mapped';
-				readonly 'type.mapped.mutable': 'mutable';
-				readonly 'type.mapped.mutable.optional': 'mutable.optional';
-				readonly 'type.mapped.mutable.required': 'mutable.required';
-				readonly 'type.mapped.optional': 'mapped.optional';
-				readonly 'type.mapped.readonly': 'mapped.readonly';
-				readonly 'type.mapped.readonly.optional': 'readonly.optional';
-				readonly 'type.mapped.readonly.required': 'readonly.required';
-				readonly 'type.mapped.required': 'mapped.required';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.object': 'primitive.object';
-				readonly 'type.primitive.string': 'string';
-				readonly 'type.primitive.symbol': 'symbol';
-				readonly 'type.primitive.unchecked': 'unchecked';
-				readonly 'type.primitive.unknown': 'unknown';
-				readonly 'type.primitive.void': 'void';
-				readonly 'type.receiver': 'receiver';
-				readonly 'type.template': 'template';
-				readonly 'type.union': 'union';
 			};
 		};
 		readonly 'type.literal': {
@@ -66119,6 +66162,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly nameType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
+				readonly 'type.expression.binary.logical.and': 'and';
+				readonly 'type.expression.binary.logical.or': 'or';
 				readonly 'type.expression.call.import': 'import';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.object': 'collection.object';
@@ -66133,7 +66178,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
@@ -66155,11 +66199,12 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.void': 'void';
 				readonly 'type.receiver': 'receiver';
 				readonly 'type.template': 'template';
-				readonly 'type.union': 'union';
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
+				readonly 'type.expression.binary.logical.and': 'and';
+				readonly 'type.expression.binary.logical.or': 'or';
 				readonly 'type.expression.call.import': 'import';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.object': 'collection.object';
@@ -66174,7 +66219,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
@@ -66196,13 +66240,14 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.void': 'void';
 				readonly 'type.receiver': 'receiver';
 				readonly 'type.template': 'template';
-				readonly 'type.union': 'union';
 			};
 		};
 		readonly 'type.mapped.mutable': {
 			readonly nameType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
+				readonly 'type.expression.binary.logical.and': 'and';
+				readonly 'type.expression.binary.logical.or': 'or';
 				readonly 'type.expression.call.import': 'import';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.object': 'collection.object';
@@ -66217,7 +66262,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
@@ -66239,11 +66283,12 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.void': 'void';
 				readonly 'type.receiver': 'receiver';
 				readonly 'type.template': 'template';
-				readonly 'type.union': 'union';
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
+				readonly 'type.expression.binary.logical.and': 'and';
+				readonly 'type.expression.binary.logical.or': 'or';
 				readonly 'type.expression.call.import': 'import';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.object': 'collection.object';
@@ -66258,7 +66303,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
@@ -66280,13 +66324,14 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.void': 'void';
 				readonly 'type.receiver': 'receiver';
 				readonly 'type.template': 'template';
-				readonly 'type.union': 'union';
 			};
 		};
 		readonly 'type.mapped.mutable.optional': {
 			readonly nameType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
+				readonly 'type.expression.binary.logical.and': 'and';
+				readonly 'type.expression.binary.logical.or': 'or';
 				readonly 'type.expression.call.import': 'import';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.object': 'collection.object';
@@ -66301,7 +66346,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
@@ -66323,11 +66367,12 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.void': 'void';
 				readonly 'type.receiver': 'receiver';
 				readonly 'type.template': 'template';
-				readonly 'type.union': 'union';
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
+				readonly 'type.expression.binary.logical.and': 'and';
+				readonly 'type.expression.binary.logical.or': 'or';
 				readonly 'type.expression.call.import': 'import';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.object': 'collection.object';
@@ -66342,7 +66387,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
@@ -66364,13 +66408,14 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.void': 'void';
 				readonly 'type.receiver': 'receiver';
 				readonly 'type.template': 'template';
-				readonly 'type.union': 'union';
 			};
 		};
 		readonly 'type.mapped.mutable.required': {
 			readonly nameType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
+				readonly 'type.expression.binary.logical.and': 'and';
+				readonly 'type.expression.binary.logical.or': 'or';
 				readonly 'type.expression.call.import': 'import';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.object': 'collection.object';
@@ -66385,7 +66430,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
@@ -66407,11 +66451,12 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.void': 'void';
 				readonly 'type.receiver': 'receiver';
 				readonly 'type.template': 'template';
-				readonly 'type.union': 'union';
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
+				readonly 'type.expression.binary.logical.and': 'and';
+				readonly 'type.expression.binary.logical.or': 'or';
 				readonly 'type.expression.call.import': 'import';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.object': 'collection.object';
@@ -66426,7 +66471,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
@@ -66448,13 +66492,14 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.void': 'void';
 				readonly 'type.receiver': 'receiver';
 				readonly 'type.template': 'template';
-				readonly 'type.union': 'union';
 			};
 		};
 		readonly 'type.mapped.optional': {
 			readonly nameType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
+				readonly 'type.expression.binary.logical.and': 'and';
+				readonly 'type.expression.binary.logical.or': 'or';
 				readonly 'type.expression.call.import': 'import';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.object': 'collection.object';
@@ -66469,7 +66514,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
@@ -66491,11 +66535,12 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.void': 'void';
 				readonly 'type.receiver': 'receiver';
 				readonly 'type.template': 'template';
-				readonly 'type.union': 'union';
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
+				readonly 'type.expression.binary.logical.and': 'and';
+				readonly 'type.expression.binary.logical.or': 'or';
 				readonly 'type.expression.call.import': 'import';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.object': 'collection.object';
@@ -66510,7 +66555,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
@@ -66532,13 +66576,14 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.void': 'void';
 				readonly 'type.receiver': 'receiver';
 				readonly 'type.template': 'template';
-				readonly 'type.union': 'union';
 			};
 		};
 		readonly 'type.mapped.readonly': {
 			readonly nameType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
+				readonly 'type.expression.binary.logical.and': 'and';
+				readonly 'type.expression.binary.logical.or': 'or';
 				readonly 'type.expression.call.import': 'import';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.object': 'collection.object';
@@ -66553,7 +66598,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
@@ -66575,11 +66619,12 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.void': 'void';
 				readonly 'type.receiver': 'receiver';
 				readonly 'type.template': 'template';
-				readonly 'type.union': 'union';
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
+				readonly 'type.expression.binary.logical.and': 'and';
+				readonly 'type.expression.binary.logical.or': 'or';
 				readonly 'type.expression.call.import': 'import';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.object': 'collection.object';
@@ -66594,7 +66639,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
@@ -66616,13 +66660,14 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.void': 'void';
 				readonly 'type.receiver': 'receiver';
 				readonly 'type.template': 'template';
-				readonly 'type.union': 'union';
 			};
 		};
 		readonly 'type.mapped.readonly.optional': {
 			readonly nameType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
+				readonly 'type.expression.binary.logical.and': 'and';
+				readonly 'type.expression.binary.logical.or': 'or';
 				readonly 'type.expression.call.import': 'import';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.object': 'collection.object';
@@ -66637,7 +66682,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
@@ -66659,11 +66703,12 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.void': 'void';
 				readonly 'type.receiver': 'receiver';
 				readonly 'type.template': 'template';
-				readonly 'type.union': 'union';
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
+				readonly 'type.expression.binary.logical.and': 'and';
+				readonly 'type.expression.binary.logical.or': 'or';
 				readonly 'type.expression.call.import': 'import';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.object': 'collection.object';
@@ -66678,7 +66723,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
@@ -66700,13 +66744,14 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.void': 'void';
 				readonly 'type.receiver': 'receiver';
 				readonly 'type.template': 'template';
-				readonly 'type.union': 'union';
 			};
 		};
 		readonly 'type.mapped.readonly.required': {
 			readonly nameType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
+				readonly 'type.expression.binary.logical.and': 'and';
+				readonly 'type.expression.binary.logical.or': 'or';
 				readonly 'type.expression.call.import': 'import';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.object': 'collection.object';
@@ -66721,7 +66766,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
@@ -66743,11 +66787,12 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.void': 'void';
 				readonly 'type.receiver': 'receiver';
 				readonly 'type.template': 'template';
-				readonly 'type.union': 'union';
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
+				readonly 'type.expression.binary.logical.and': 'and';
+				readonly 'type.expression.binary.logical.or': 'or';
 				readonly 'type.expression.call.import': 'import';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.object': 'collection.object';
@@ -66762,7 +66807,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
@@ -66784,13 +66828,14 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.void': 'void';
 				readonly 'type.receiver': 'receiver';
 				readonly 'type.template': 'template';
-				readonly 'type.union': 'union';
 			};
 		};
 		readonly 'type.mapped.required': {
 			readonly nameType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
+				readonly 'type.expression.binary.logical.and': 'and';
+				readonly 'type.expression.binary.logical.or': 'or';
 				readonly 'type.expression.call.import': 'import';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.object': 'collection.object';
@@ -66805,7 +66850,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
@@ -66827,11 +66871,12 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.void': 'void';
 				readonly 'type.receiver': 'receiver';
 				readonly 'type.template': 'template';
-				readonly 'type.union': 'union';
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
+				readonly 'type.expression.binary.logical.and': 'and';
+				readonly 'type.expression.binary.logical.or': 'or';
 				readonly 'type.expression.call.import': 'import';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.object': 'collection.object';
@@ -66846,7 +66891,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
@@ -66868,13 +66912,14 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.void': 'void';
 				readonly 'type.receiver': 'receiver';
 				readonly 'type.template': 'template';
-				readonly 'type.union': 'union';
 			};
 		};
 		readonly 'type.optional': {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
+				readonly 'type.expression.binary.logical.and': 'and';
+				readonly 'type.expression.binary.logical.or': 'or';
 				readonly 'type.expression.call.import': 'import';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.object': 'collection.object';
@@ -66889,7 +66934,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
@@ -66911,7 +66955,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.void': 'void';
 				readonly 'type.receiver': 'receiver';
 				readonly 'type.template': 'template';
-				readonly 'type.union': 'union';
 			};
 		};
 		readonly 'type.predicate': {
@@ -66931,6 +66974,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
+				readonly 'type.expression.binary.logical.and': 'and';
+				readonly 'type.expression.binary.logical.or': 'or';
 				readonly 'type.expression.call.import': 'import';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.object': 'collection.object';
@@ -66945,7 +66990,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
@@ -66967,13 +67011,14 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.void': 'void';
 				readonly 'type.receiver': 'receiver';
 				readonly 'type.template': 'template';
-				readonly 'type.union': 'union';
 			};
 		};
 		readonly 'type.rest': {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
+				readonly 'type.expression.binary.logical.and': 'and';
+				readonly 'type.expression.binary.logical.or': 'or';
 				readonly 'type.expression.call.import': 'import';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.object': 'collection.object';
@@ -66988,7 +67033,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
@@ -67010,7 +67054,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.void': 'void';
 				readonly 'type.receiver': 'receiver';
 				readonly 'type.template': 'template';
-				readonly 'type.union': 'union';
 			};
 		};
 		readonly 'type.template': {
@@ -67018,49 +67061,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'element.template.substitution': 'substitution';
 				readonly 'literal.string.escape': 'escape';
 				readonly 'literal.string.text': 'text';
-			};
-		};
-		readonly 'type.union': {
-			readonly types: {
-				readonly 'identifier.qualified': 'qualified';
-				readonly 'type.declaration.type_parameter': 'type_parameter';
-				readonly 'type.expression.call.import': 'import';
-				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.object': 'collection.object';
-				readonly 'type.expression.collection.tuple': 'tuple';
-				readonly 'type.expression.conditional': 'conditional';
-				readonly 'type.expression.function': 'function';
-				readonly 'type.expression.function.constructor': 'constructor';
-				readonly 'type.expression.instantiation': 'instantiation';
-				readonly 'type.expression.parenthesized': 'parenthesized';
-				readonly 'type.expression.subscript': 'subscript';
-				readonly 'type.expression.unary.keyof': 'keyof';
-				readonly 'type.expression.unary.readonly': 'unary.readonly';
-				readonly 'type.expression.unary.typeof': 'typeof';
-				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.intersection': 'intersection';
-				readonly 'type.literal': 'literal';
-				readonly 'type.mapped': 'mapped';
-				readonly 'type.mapped.mutable': 'mutable';
-				readonly 'type.mapped.mutable.optional': 'mutable.optional';
-				readonly 'type.mapped.mutable.required': 'mutable.required';
-				readonly 'type.mapped.optional': 'mapped.optional';
-				readonly 'type.mapped.readonly': 'mapped.readonly';
-				readonly 'type.mapped.readonly.optional': 'readonly.optional';
-				readonly 'type.mapped.readonly.required': 'readonly.required';
-				readonly 'type.mapped.required': 'mapped.required';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.object': 'primitive.object';
-				readonly 'type.primitive.string': 'string';
-				readonly 'type.primitive.symbol': 'symbol';
-				readonly 'type.primitive.unchecked': 'unchecked';
-				readonly 'type.primitive.unknown': 'unknown';
-				readonly 'type.primitive.void': 'void';
-				readonly 'type.receiver': 'receiver';
-				readonly 'type.template': 'template';
-				readonly 'type.union': 'union';
 			};
 		};
 	};

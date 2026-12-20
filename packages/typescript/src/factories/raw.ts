@@ -254,10 +254,6 @@ export const buildForDeclarationUsingKind = dispatched(() => backend().buildForD
 export const buildForInitializerLetConstKind = dispatched(() => backend().buildForInitializerLetConstKind);
 export const buildForInitializerVarKind = dispatched(() => backend().buildForInitializerVarKind);
 export const buildForInitializerUsingKind = dispatched(() => backend().buildForInitializerUsingKind);
-export const buildUnionTypeList = dispatched(() => backend().buildUnionTypeList);
-export const buildUnionTypePrefix = dispatched(() => backend().buildUnionTypePrefix);
-export const buildIntersectionTypeList = dispatched(() => backend().buildIntersectionTypeList);
-export const buildIntersectionTypePrefix = dispatched(() => backend().buildIntersectionTypePrefix);
 export const buildSetterParameters = dispatched(() => backend().buildSetterParameters);
 export const buildSetterParameter = dispatched(() => backend().buildSetterParameter);
 export const buildMethodDefinitionPlain = dispatched(() => backend().buildMethodDefinitionPlain);
@@ -297,6 +293,8 @@ export const buildInterfaceBody = dispatched(() => backend().buildInterfaceBody)
 export const buildInterfaceBodyCurly = dispatched(() => backend().buildInterfaceBodyCurly);
 export const buildInterfaceBodyFlow = dispatched(() => backend().buildInterfaceBodyFlow);
 export const buildThisType = O.buildThisType;
+export const buildOrTypeExpression = dispatched(() => backend().buildOrTypeExpression);
+export const buildAndTypeExpression = dispatched(() => backend().buildAndTypeExpression);
 
 export const _factoryMap = {
 	program: buildProgram,
@@ -532,10 +530,6 @@ export const _factoryMap = {
 	for_initializer_let_const_kind: buildForInitializerLetConstKind,
 	for_initializer_var_kind: buildForInitializerVarKind,
 	for_initializer_using_kind: buildForInitializerUsingKind,
-	union_type_list: buildUnionTypeList,
-	union_type_prefix: buildUnionTypePrefix,
-	intersection_type_list: buildIntersectionTypeList,
-	intersection_type_prefix: buildIntersectionTypePrefix,
 	setter_parameters: buildSetterParameters,
 	setter_parameter: buildSetterParameter,
 	method_definition_plain: buildMethodDefinitionPlain,
@@ -570,6 +564,8 @@ export const _factoryMap = {
 	__error_recovery: buildErrorRecovery,
 	qualified_identifier: buildQualifiedIdentifier,
 	interface_body: buildInterfaceBody,
-	this_type: buildThisType
+	this_type: buildThisType,
+	or_type_expression: buildOrTypeExpression,
+	and_type_expression: buildAndTypeExpression
 } as const;
 export type _FactoryMap = typeof _factoryMap;

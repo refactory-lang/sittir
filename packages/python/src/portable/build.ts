@@ -4618,7 +4618,6 @@ type declaration_function$170_returnType$Item =
 	| TailInput<PythonMap, 'expression.binary.logical.and', 'logical.and'>
 	| PythonMap['nodes']['expression.binary.logical.and']
 	| BuildInput<PythonMap, 'expression.binary.logical.or'>
-	| TailInput<PythonMap, 'expression.binary.logical.or', 'logical.or'>
 	| PythonMap['nodes']['expression.binary.logical.or']
 	| BuildInput<PythonMap, 'expression.binary.matrix_multiply'>
 	| TailInput<PythonMap, 'expression.binary.matrix_multiply', 'matrix_multiply'>
@@ -4804,6 +4803,8 @@ type declaration_function$170_returnType$Item =
 	| BuildInput<PythonMap, 'type.constrained'>
 	| TailInput<PythonMap, 'type.constrained', 'constrained'>
 	| PythonMap['nodes']['type.constrained']
+	| BuildInput<PythonMap, 'type.expression.binary.logical.or'>
+	| PythonMap['nodes']['type.expression.binary.logical.or']
 	| BuildInput<PythonMap, 'type.expression.instantiation'>
 	| TailInput<PythonMap, 'type.expression.instantiation', 'instantiation'>
 	| PythonMap['nodes']['type.expression.instantiation']
@@ -4812,10 +4813,7 @@ type declaration_function$170_returnType$Item =
 	| PythonMap['nodes']['type.expression.instantiation.nullable']
 	| BuildInput<PythonMap, 'type.rest'>
 	| TailInput<PythonMap, 'type.rest', 'rest'>
-	| PythonMap['nodes']['type.rest']
-	| BuildInput<PythonMap, 'type.union'>
-	| TailInput<PythonMap, 'type.union', 'union'>
-	| PythonMap['nodes']['type.union'];
+	| PythonMap['nodes']['type.rest'];
 const declaration_function$170_returnType = (value: declaration_function$170_returnType$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.type(b.identifier(value));
@@ -4918,7 +4916,6 @@ const declaration_function$170_returnType = (value: declaration_function$170_ret
 		case 'logical.and':
 		case 'expression.binary.logical.and':
 			return b.type(expression_binary_logical_and$212(value));
-		case 'logical.or':
 		case 'expression.binary.logical.or':
 			return b.type(expression_binary_logical_or$212(value));
 		case 'matrix_multiply':
@@ -5105,6 +5102,8 @@ const declaration_function$170_returnType = (value: declaration_function$170_ret
 		case 'constrained':
 		case 'type.constrained':
 			return b.type(type_constrained$234(value));
+		case 'type.expression.binary.logical.or':
+			return b.type(type_expression_binary_logical_or$233(value));
 		case 'instantiation':
 		case 'type.expression.instantiation':
 			return b.type(type_expression_instantiation$232(value));
@@ -5114,9 +5113,6 @@ const declaration_function$170_returnType = (value: declaration_function$170_ret
 		case 'rest':
 		case 'type.rest':
 			return b.type(type_rest$231(value));
-		case 'union':
-		case 'type.union':
-			return b.type(type_union$233(value));
 		default:
 			return unbuilt('declaration.function.returnType', value);
 	}
@@ -7471,7 +7467,6 @@ type declaration_member_accessor_getter$363_type$Item =
 	| TailInput<PythonMap, 'expression.binary.logical.and', 'logical.and'>
 	| PythonMap['nodes']['expression.binary.logical.and']
 	| BuildInput<PythonMap, 'expression.binary.logical.or'>
-	| TailInput<PythonMap, 'expression.binary.logical.or', 'logical.or'>
 	| PythonMap['nodes']['expression.binary.logical.or']
 	| BuildInput<PythonMap, 'expression.binary.matrix_multiply'>
 	| TailInput<PythonMap, 'expression.binary.matrix_multiply', 'matrix_multiply'>
@@ -7657,6 +7652,8 @@ type declaration_member_accessor_getter$363_type$Item =
 	| BuildInput<PythonMap, 'type.constrained'>
 	| TailInput<PythonMap, 'type.constrained', 'constrained'>
 	| PythonMap['nodes']['type.constrained']
+	| BuildInput<PythonMap, 'type.expression.binary.logical.or'>
+	| PythonMap['nodes']['type.expression.binary.logical.or']
 	| BuildInput<PythonMap, 'type.expression.instantiation'>
 	| TailInput<PythonMap, 'type.expression.instantiation', 'instantiation'>
 	| PythonMap['nodes']['type.expression.instantiation']
@@ -7665,10 +7662,7 @@ type declaration_member_accessor_getter$363_type$Item =
 	| PythonMap['nodes']['type.expression.instantiation.nullable']
 	| BuildInput<PythonMap, 'type.rest'>
 	| TailInput<PythonMap, 'type.rest', 'rest'>
-	| PythonMap['nodes']['type.rest']
-	| BuildInput<PythonMap, 'type.union'>
-	| TailInput<PythonMap, 'type.union', 'union'>
-	| PythonMap['nodes']['type.union'];
+	| PythonMap['nodes']['type.rest'];
 const declaration_member_accessor_getter$363_type = (value: declaration_member_accessor_getter$363_type$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.type(b.identifier(value));
@@ -7771,7 +7765,6 @@ const declaration_member_accessor_getter$363_type = (value: declaration_member_a
 		case 'logical.and':
 		case 'expression.binary.logical.and':
 			return b.type(expression_binary_logical_and$212(value));
-		case 'logical.or':
 		case 'expression.binary.logical.or':
 			return b.type(expression_binary_logical_or$212(value));
 		case 'matrix_multiply':
@@ -7958,6 +7951,8 @@ const declaration_member_accessor_getter$363_type = (value: declaration_member_a
 		case 'constrained':
 		case 'type.constrained':
 			return b.type(type_constrained$234(value));
+		case 'type.expression.binary.logical.or':
+			return b.type(type_expression_binary_logical_or$233(value));
 		case 'instantiation':
 		case 'type.expression.instantiation':
 			return b.type(type_expression_instantiation$232(value));
@@ -7967,9 +7962,6 @@ const declaration_member_accessor_getter$363_type = (value: declaration_member_a
 		case 'rest':
 		case 'type.rest':
 			return b.type(type_rest$231(value));
-		case 'union':
-		case 'type.union':
-			return b.type(type_union$233(value));
 		default:
 			return unbuilt('declaration.member.accessor.getter.type', value);
 	}
@@ -8890,7 +8882,6 @@ type declaration_member_constructor$319_returnType$Item =
 	| TailInput<PythonMap, 'expression.binary.logical.and', 'logical.and'>
 	| PythonMap['nodes']['expression.binary.logical.and']
 	| BuildInput<PythonMap, 'expression.binary.logical.or'>
-	| TailInput<PythonMap, 'expression.binary.logical.or', 'logical.or'>
 	| PythonMap['nodes']['expression.binary.logical.or']
 	| BuildInput<PythonMap, 'expression.binary.matrix_multiply'>
 	| TailInput<PythonMap, 'expression.binary.matrix_multiply', 'matrix_multiply'>
@@ -9076,6 +9067,8 @@ type declaration_member_constructor$319_returnType$Item =
 	| BuildInput<PythonMap, 'type.constrained'>
 	| TailInput<PythonMap, 'type.constrained', 'constrained'>
 	| PythonMap['nodes']['type.constrained']
+	| BuildInput<PythonMap, 'type.expression.binary.logical.or'>
+	| PythonMap['nodes']['type.expression.binary.logical.or']
 	| BuildInput<PythonMap, 'type.expression.instantiation'>
 	| TailInput<PythonMap, 'type.expression.instantiation', 'instantiation'>
 	| PythonMap['nodes']['type.expression.instantiation']
@@ -9084,10 +9077,7 @@ type declaration_member_constructor$319_returnType$Item =
 	| PythonMap['nodes']['type.expression.instantiation.nullable']
 	| BuildInput<PythonMap, 'type.rest'>
 	| TailInput<PythonMap, 'type.rest', 'rest'>
-	| PythonMap['nodes']['type.rest']
-	| BuildInput<PythonMap, 'type.union'>
-	| TailInput<PythonMap, 'type.union', 'union'>
-	| PythonMap['nodes']['type.union'];
+	| PythonMap['nodes']['type.rest'];
 const declaration_member_constructor$319_returnType = (value: declaration_member_constructor$319_returnType$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.type(b.identifier(value));
@@ -9190,7 +9180,6 @@ const declaration_member_constructor$319_returnType = (value: declaration_member
 		case 'logical.and':
 		case 'expression.binary.logical.and':
 			return b.type(expression_binary_logical_and$212(value));
-		case 'logical.or':
 		case 'expression.binary.logical.or':
 			return b.type(expression_binary_logical_or$212(value));
 		case 'matrix_multiply':
@@ -9377,6 +9366,8 @@ const declaration_member_constructor$319_returnType = (value: declaration_member
 		case 'constrained':
 		case 'type.constrained':
 			return b.type(type_constrained$234(value));
+		case 'type.expression.binary.logical.or':
+			return b.type(type_expression_binary_logical_or$233(value));
 		case 'instantiation':
 		case 'type.expression.instantiation':
 			return b.type(type_expression_instantiation$232(value));
@@ -9386,9 +9377,6 @@ const declaration_member_constructor$319_returnType = (value: declaration_member
 		case 'rest':
 		case 'type.rest':
 			return b.type(type_rest$231(value));
-		case 'union':
-		case 'type.union':
-			return b.type(type_union$233(value));
 		default:
 			return unbuilt('declaration.member.constructor.returnType', value);
 	}
@@ -10874,7 +10862,6 @@ type declaration_member_method_static$363_returnType$Item =
 	| TailInput<PythonMap, 'expression.binary.logical.and', 'logical.and'>
 	| PythonMap['nodes']['expression.binary.logical.and']
 	| BuildInput<PythonMap, 'expression.binary.logical.or'>
-	| TailInput<PythonMap, 'expression.binary.logical.or', 'logical.or'>
 	| PythonMap['nodes']['expression.binary.logical.or']
 	| BuildInput<PythonMap, 'expression.binary.matrix_multiply'>
 	| TailInput<PythonMap, 'expression.binary.matrix_multiply', 'matrix_multiply'>
@@ -11060,6 +11047,8 @@ type declaration_member_method_static$363_returnType$Item =
 	| BuildInput<PythonMap, 'type.constrained'>
 	| TailInput<PythonMap, 'type.constrained', 'constrained'>
 	| PythonMap['nodes']['type.constrained']
+	| BuildInput<PythonMap, 'type.expression.binary.logical.or'>
+	| PythonMap['nodes']['type.expression.binary.logical.or']
 	| BuildInput<PythonMap, 'type.expression.instantiation'>
 	| TailInput<PythonMap, 'type.expression.instantiation', 'instantiation'>
 	| PythonMap['nodes']['type.expression.instantiation']
@@ -11068,10 +11057,7 @@ type declaration_member_method_static$363_returnType$Item =
 	| PythonMap['nodes']['type.expression.instantiation.nullable']
 	| BuildInput<PythonMap, 'type.rest'>
 	| TailInput<PythonMap, 'type.rest', 'rest'>
-	| PythonMap['nodes']['type.rest']
-	| BuildInput<PythonMap, 'type.union'>
-	| TailInput<PythonMap, 'type.union', 'union'>
-	| PythonMap['nodes']['type.union'];
+	| PythonMap['nodes']['type.rest'];
 const declaration_member_method_static$363_returnType = (
 	value: declaration_member_method_static$363_returnType$Item
 ) => {
@@ -11176,7 +11162,6 @@ const declaration_member_method_static$363_returnType = (
 		case 'logical.and':
 		case 'expression.binary.logical.and':
 			return b.type(expression_binary_logical_and$212(value));
-		case 'logical.or':
 		case 'expression.binary.logical.or':
 			return b.type(expression_binary_logical_or$212(value));
 		case 'matrix_multiply':
@@ -11363,6 +11348,8 @@ const declaration_member_method_static$363_returnType = (
 		case 'constrained':
 		case 'type.constrained':
 			return b.type(type_constrained$234(value));
+		case 'type.expression.binary.logical.or':
+			return b.type(type_expression_binary_logical_or$233(value));
 		case 'instantiation':
 		case 'type.expression.instantiation':
 			return b.type(type_expression_instantiation$232(value));
@@ -11372,9 +11359,6 @@ const declaration_member_method_static$363_returnType = (
 		case 'rest':
 		case 'type.rest':
 			return b.type(type_rest$231(value));
-		case 'union':
-		case 'type.union':
-			return b.type(type_union$233(value));
 		default:
 			return unbuilt('declaration.member.method.static.returnType', value);
 	}
@@ -13652,7 +13636,6 @@ type declaration_parameter$204_type$Item =
 	| TailInput<PythonMap, 'expression.binary.logical.and', 'logical.and'>
 	| PythonMap['nodes']['expression.binary.logical.and']
 	| BuildInput<PythonMap, 'expression.binary.logical.or'>
-	| TailInput<PythonMap, 'expression.binary.logical.or', 'logical.or'>
 	| PythonMap['nodes']['expression.binary.logical.or']
 	| BuildInput<PythonMap, 'expression.binary.matrix_multiply'>
 	| TailInput<PythonMap, 'expression.binary.matrix_multiply', 'matrix_multiply'>
@@ -13838,6 +13821,8 @@ type declaration_parameter$204_type$Item =
 	| BuildInput<PythonMap, 'type.constrained'>
 	| TailInput<PythonMap, 'type.constrained', 'constrained'>
 	| PythonMap['nodes']['type.constrained']
+	| BuildInput<PythonMap, 'type.expression.binary.logical.or'>
+	| PythonMap['nodes']['type.expression.binary.logical.or']
 	| BuildInput<PythonMap, 'type.expression.instantiation'>
 	| TailInput<PythonMap, 'type.expression.instantiation', 'instantiation'>
 	| PythonMap['nodes']['type.expression.instantiation']
@@ -13846,10 +13831,7 @@ type declaration_parameter$204_type$Item =
 	| PythonMap['nodes']['type.expression.instantiation.nullable']
 	| BuildInput<PythonMap, 'type.rest'>
 	| TailInput<PythonMap, 'type.rest', 'rest'>
-	| PythonMap['nodes']['type.rest']
-	| BuildInput<PythonMap, 'type.union'>
-	| TailInput<PythonMap, 'type.union', 'union'>
-	| PythonMap['nodes']['type.union'];
+	| PythonMap['nodes']['type.rest'];
 const declaration_parameter$204_type = (value: declaration_parameter$204_type$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.type(b.identifier(value));
@@ -13952,7 +13934,6 @@ const declaration_parameter$204_type = (value: declaration_parameter$204_type$It
 		case 'logical.and':
 		case 'expression.binary.logical.and':
 			return b.type(expression_binary_logical_and$212(value));
-		case 'logical.or':
 		case 'expression.binary.logical.or':
 			return b.type(expression_binary_logical_or$212(value));
 		case 'matrix_multiply':
@@ -14139,6 +14120,8 @@ const declaration_parameter$204_type = (value: declaration_parameter$204_type$It
 		case 'constrained':
 		case 'type.constrained':
 			return b.type(type_constrained$234(value));
+		case 'type.expression.binary.logical.or':
+			return b.type(type_expression_binary_logical_or$233(value));
 		case 'instantiation':
 		case 'type.expression.instantiation':
 			return b.type(type_expression_instantiation$232(value));
@@ -14148,9 +14131,6 @@ const declaration_parameter$204_type = (value: declaration_parameter$204_type$It
 		case 'rest':
 		case 'type.rest':
 			return b.type(type_rest$231(value));
-		case 'union':
-		case 'type.union':
-			return b.type(type_union$233(value));
 		default:
 			return unbuilt('declaration.parameter.type', value);
 	}
@@ -14274,7 +14254,6 @@ type declaration_parameter$229_type$Item =
 	| TailInput<PythonMap, 'expression.binary.logical.and', 'logical.and'>
 	| PythonMap['nodes']['expression.binary.logical.and']
 	| BuildInput<PythonMap, 'expression.binary.logical.or'>
-	| TailInput<PythonMap, 'expression.binary.logical.or', 'logical.or'>
 	| PythonMap['nodes']['expression.binary.logical.or']
 	| BuildInput<PythonMap, 'expression.binary.matrix_multiply'>
 	| TailInput<PythonMap, 'expression.binary.matrix_multiply', 'matrix_multiply'>
@@ -14460,6 +14439,8 @@ type declaration_parameter$229_type$Item =
 	| BuildInput<PythonMap, 'type.constrained'>
 	| TailInput<PythonMap, 'type.constrained', 'constrained'>
 	| PythonMap['nodes']['type.constrained']
+	| BuildInput<PythonMap, 'type.expression.binary.logical.or'>
+	| PythonMap['nodes']['type.expression.binary.logical.or']
 	| BuildInput<PythonMap, 'type.expression.instantiation'>
 	| TailInput<PythonMap, 'type.expression.instantiation', 'instantiation'>
 	| PythonMap['nodes']['type.expression.instantiation']
@@ -14468,10 +14449,7 @@ type declaration_parameter$229_type$Item =
 	| PythonMap['nodes']['type.expression.instantiation.nullable']
 	| BuildInput<PythonMap, 'type.rest'>
 	| TailInput<PythonMap, 'type.rest', 'rest'>
-	| PythonMap['nodes']['type.rest']
-	| BuildInput<PythonMap, 'type.union'>
-	| TailInput<PythonMap, 'type.union', 'union'>
-	| PythonMap['nodes']['type.union'];
+	| PythonMap['nodes']['type.rest'];
 const declaration_parameter$229_type = (value: declaration_parameter$229_type$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.type(b.identifier(value));
@@ -14574,7 +14552,6 @@ const declaration_parameter$229_type = (value: declaration_parameter$229_type$It
 		case 'logical.and':
 		case 'expression.binary.logical.and':
 			return b.type(expression_binary_logical_and$212(value));
-		case 'logical.or':
 		case 'expression.binary.logical.or':
 			return b.type(expression_binary_logical_or$212(value));
 		case 'matrix_multiply':
@@ -14761,6 +14738,8 @@ const declaration_parameter$229_type = (value: declaration_parameter$229_type$It
 		case 'constrained':
 		case 'type.constrained':
 			return b.type(type_constrained$234(value));
+		case 'type.expression.binary.logical.or':
+			return b.type(type_expression_binary_logical_or$233(value));
 		case 'instantiation':
 		case 'type.expression.instantiation':
 			return b.type(type_expression_instantiation$232(value));
@@ -14770,9 +14749,6 @@ const declaration_parameter$229_type = (value: declaration_parameter$229_type$It
 		case 'rest':
 		case 'type.rest':
 			return b.type(type_rest$231(value));
-		case 'union':
-		case 'type.union':
-			return b.type(type_union$233(value));
 		default:
 			return unbuilt('declaration.parameter.type', value);
 	}
@@ -17198,7 +17174,6 @@ type declaration_type_parameter$315_bounds$Item =
 	| TailInput<PythonMap, 'expression.binary.logical.and', 'logical.and'>
 	| PythonMap['nodes']['expression.binary.logical.and']
 	| BuildInput<PythonMap, 'expression.binary.logical.or'>
-	| TailInput<PythonMap, 'expression.binary.logical.or', 'logical.or'>
 	| PythonMap['nodes']['expression.binary.logical.or']
 	| BuildInput<PythonMap, 'expression.binary.matrix_multiply'>
 	| TailInput<PythonMap, 'expression.binary.matrix_multiply', 'matrix_multiply'>
@@ -17384,6 +17359,8 @@ type declaration_type_parameter$315_bounds$Item =
 	| BuildInput<PythonMap, 'type.constrained'>
 	| TailInput<PythonMap, 'type.constrained', 'constrained'>
 	| PythonMap['nodes']['type.constrained']
+	| BuildInput<PythonMap, 'type.expression.binary.logical.or'>
+	| PythonMap['nodes']['type.expression.binary.logical.or']
 	| BuildInput<PythonMap, 'type.expression.instantiation'>
 	| TailInput<PythonMap, 'type.expression.instantiation', 'instantiation'>
 	| PythonMap['nodes']['type.expression.instantiation']
@@ -17392,10 +17369,7 @@ type declaration_type_parameter$315_bounds$Item =
 	| PythonMap['nodes']['type.expression.instantiation.nullable']
 	| BuildInput<PythonMap, 'type.rest'>
 	| TailInput<PythonMap, 'type.rest', 'rest'>
-	| PythonMap['nodes']['type.rest']
-	| BuildInput<PythonMap, 'type.union'>
-	| TailInput<PythonMap, 'type.union', 'union'>
-	| PythonMap['nodes']['type.union'];
+	| PythonMap['nodes']['type.rest'];
 const declaration_type_parameter$315_bounds = (value: declaration_type_parameter$315_bounds$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.type(b.identifier(value));
@@ -17498,7 +17472,6 @@ const declaration_type_parameter$315_bounds = (value: declaration_type_parameter
 		case 'logical.and':
 		case 'expression.binary.logical.and':
 			return b.type(expression_binary_logical_and$212(value));
-		case 'logical.or':
 		case 'expression.binary.logical.or':
 			return b.type(expression_binary_logical_or$212(value));
 		case 'matrix_multiply':
@@ -17685,6 +17658,8 @@ const declaration_type_parameter$315_bounds = (value: declaration_type_parameter
 		case 'constrained':
 		case 'type.constrained':
 			return b.type(type_constrained$234(value));
+		case 'type.expression.binary.logical.or':
+			return b.type(type_expression_binary_logical_or$233(value));
 		case 'instantiation':
 		case 'type.expression.instantiation':
 			return b.type(type_expression_instantiation$232(value));
@@ -17694,9 +17669,6 @@ const declaration_type_parameter$315_bounds = (value: declaration_type_parameter
 		case 'rest':
 		case 'type.rest':
 			return b.type(type_rest$231(value));
-		case 'union':
-		case 'type.union':
-			return b.type(type_union$233(value));
 		default:
 			return unbuilt('declaration.type_parameter.bounds', value);
 	}
@@ -17916,7 +17888,6 @@ type declaration_type_type_alias$178_value$Item =
 	| TailInput<PythonMap, 'expression.binary.logical.and', 'logical.and'>
 	| PythonMap['nodes']['expression.binary.logical.and']
 	| BuildInput<PythonMap, 'expression.binary.logical.or'>
-	| TailInput<PythonMap, 'expression.binary.logical.or', 'logical.or'>
 	| PythonMap['nodes']['expression.binary.logical.or']
 	| BuildInput<PythonMap, 'expression.binary.matrix_multiply'>
 	| TailInput<PythonMap, 'expression.binary.matrix_multiply', 'matrix_multiply'>
@@ -18102,6 +18073,8 @@ type declaration_type_type_alias$178_value$Item =
 	| BuildInput<PythonMap, 'type.constrained'>
 	| TailInput<PythonMap, 'type.constrained', 'constrained'>
 	| PythonMap['nodes']['type.constrained']
+	| BuildInput<PythonMap, 'type.expression.binary.logical.or'>
+	| PythonMap['nodes']['type.expression.binary.logical.or']
 	| BuildInput<PythonMap, 'type.expression.instantiation'>
 	| TailInput<PythonMap, 'type.expression.instantiation', 'instantiation'>
 	| PythonMap['nodes']['type.expression.instantiation']
@@ -18110,10 +18083,7 @@ type declaration_type_type_alias$178_value$Item =
 	| PythonMap['nodes']['type.expression.instantiation.nullable']
 	| BuildInput<PythonMap, 'type.rest'>
 	| TailInput<PythonMap, 'type.rest', 'rest'>
-	| PythonMap['nodes']['type.rest']
-	| BuildInput<PythonMap, 'type.union'>
-	| TailInput<PythonMap, 'type.union', 'union'>
-	| PythonMap['nodes']['type.union'];
+	| PythonMap['nodes']['type.rest'];
 const declaration_type_type_alias$178_value = (value: declaration_type_type_alias$178_value$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.type(b.identifier(value));
@@ -18216,7 +18186,6 @@ const declaration_type_type_alias$178_value = (value: declaration_type_type_alia
 		case 'logical.and':
 		case 'expression.binary.logical.and':
 			return b.type(expression_binary_logical_and$212(value));
-		case 'logical.or':
 		case 'expression.binary.logical.or':
 			return b.type(expression_binary_logical_or$212(value));
 		case 'matrix_multiply':
@@ -18403,6 +18372,8 @@ const declaration_type_type_alias$178_value = (value: declaration_type_type_alia
 		case 'constrained':
 		case 'type.constrained':
 			return b.type(type_constrained$234(value));
+		case 'type.expression.binary.logical.or':
+			return b.type(type_expression_binary_logical_or$233(value));
 		case 'instantiation':
 		case 'type.expression.instantiation':
 			return b.type(type_expression_instantiation$232(value));
@@ -18412,9 +18383,6 @@ const declaration_type_type_alias$178_value = (value: declaration_type_type_alia
 		case 'rest':
 		case 'type.rest':
 			return b.type(type_rest$231(value));
-		case 'union':
-		case 'type.union':
-			return b.type(type_union$233(value));
 		default:
 			return unbuilt('declaration.type.type_alias.value', value);
 	}
@@ -19196,7 +19164,6 @@ type declaration_variable$305_type$Item =
 	| TailInput<PythonMap, 'expression.binary.logical.and', 'logical.and'>
 	| PythonMap['nodes']['expression.binary.logical.and']
 	| BuildInput<PythonMap, 'expression.binary.logical.or'>
-	| TailInput<PythonMap, 'expression.binary.logical.or', 'logical.or'>
 	| PythonMap['nodes']['expression.binary.logical.or']
 	| BuildInput<PythonMap, 'expression.binary.matrix_multiply'>
 	| TailInput<PythonMap, 'expression.binary.matrix_multiply', 'matrix_multiply'>
@@ -19382,6 +19349,8 @@ type declaration_variable$305_type$Item =
 	| BuildInput<PythonMap, 'type.constrained'>
 	| TailInput<PythonMap, 'type.constrained', 'constrained'>
 	| PythonMap['nodes']['type.constrained']
+	| BuildInput<PythonMap, 'type.expression.binary.logical.or'>
+	| PythonMap['nodes']['type.expression.binary.logical.or']
 	| BuildInput<PythonMap, 'type.expression.instantiation'>
 	| TailInput<PythonMap, 'type.expression.instantiation', 'instantiation'>
 	| PythonMap['nodes']['type.expression.instantiation']
@@ -19390,10 +19359,7 @@ type declaration_variable$305_type$Item =
 	| PythonMap['nodes']['type.expression.instantiation.nullable']
 	| BuildInput<PythonMap, 'type.rest'>
 	| TailInput<PythonMap, 'type.rest', 'rest'>
-	| PythonMap['nodes']['type.rest']
-	| BuildInput<PythonMap, 'type.union'>
-	| TailInput<PythonMap, 'type.union', 'union'>
-	| PythonMap['nodes']['type.union'];
+	| PythonMap['nodes']['type.rest'];
 const declaration_variable$305_type = (value: declaration_variable$305_type$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.type(b.identifier(value));
@@ -19496,7 +19462,6 @@ const declaration_variable$305_type = (value: declaration_variable$305_type$Item
 		case 'logical.and':
 		case 'expression.binary.logical.and':
 			return b.type(expression_binary_logical_and$212(value));
-		case 'logical.or':
 		case 'expression.binary.logical.or':
 			return b.type(expression_binary_logical_or$212(value));
 		case 'matrix_multiply':
@@ -19683,6 +19648,8 @@ const declaration_variable$305_type = (value: declaration_variable$305_type$Item
 		case 'constrained':
 		case 'type.constrained':
 			return b.type(type_constrained$234(value));
+		case 'type.expression.binary.logical.or':
+			return b.type(type_expression_binary_logical_or$233(value));
 		case 'instantiation':
 		case 'type.expression.instantiation':
 			return b.type(type_expression_instantiation$232(value));
@@ -19692,9 +19659,6 @@ const declaration_variable$305_type = (value: declaration_variable$305_type$Item
 		case 'rest':
 		case 'type.rest':
 			return b.type(type_rest$231(value));
-		case 'union':
-		case 'type.union':
-			return b.type(type_union$233(value));
 		default:
 			return unbuilt('declaration.variable.type', value);
 	}
@@ -19836,7 +19800,6 @@ type declaration_variable$306_type$Item =
 	| TailInput<PythonMap, 'expression.binary.logical.and', 'logical.and'>
 	| PythonMap['nodes']['expression.binary.logical.and']
 	| BuildInput<PythonMap, 'expression.binary.logical.or'>
-	| TailInput<PythonMap, 'expression.binary.logical.or', 'logical.or'>
 	| PythonMap['nodes']['expression.binary.logical.or']
 	| BuildInput<PythonMap, 'expression.binary.matrix_multiply'>
 	| TailInput<PythonMap, 'expression.binary.matrix_multiply', 'matrix_multiply'>
@@ -20022,6 +19985,8 @@ type declaration_variable$306_type$Item =
 	| BuildInput<PythonMap, 'type.constrained'>
 	| TailInput<PythonMap, 'type.constrained', 'constrained'>
 	| PythonMap['nodes']['type.constrained']
+	| BuildInput<PythonMap, 'type.expression.binary.logical.or'>
+	| PythonMap['nodes']['type.expression.binary.logical.or']
 	| BuildInput<PythonMap, 'type.expression.instantiation'>
 	| TailInput<PythonMap, 'type.expression.instantiation', 'instantiation'>
 	| PythonMap['nodes']['type.expression.instantiation']
@@ -20030,10 +19995,7 @@ type declaration_variable$306_type$Item =
 	| PythonMap['nodes']['type.expression.instantiation.nullable']
 	| BuildInput<PythonMap, 'type.rest'>
 	| TailInput<PythonMap, 'type.rest', 'rest'>
-	| PythonMap['nodes']['type.rest']
-	| BuildInput<PythonMap, 'type.union'>
-	| TailInput<PythonMap, 'type.union', 'union'>
-	| PythonMap['nodes']['type.union'];
+	| PythonMap['nodes']['type.rest'];
 const declaration_variable$306_type = (value: declaration_variable$306_type$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.type(b.identifier(value));
@@ -20136,7 +20098,6 @@ const declaration_variable$306_type = (value: declaration_variable$306_type$Item
 		case 'logical.and':
 		case 'expression.binary.logical.and':
 			return b.type(expression_binary_logical_and$212(value));
-		case 'logical.or':
 		case 'expression.binary.logical.or':
 			return b.type(expression_binary_logical_or$212(value));
 		case 'matrix_multiply':
@@ -20323,6 +20284,8 @@ const declaration_variable$306_type = (value: declaration_variable$306_type$Item
 		case 'constrained':
 		case 'type.constrained':
 			return b.type(type_constrained$234(value));
+		case 'type.expression.binary.logical.or':
+			return b.type(type_expression_binary_logical_or$233(value));
 		case 'instantiation':
 		case 'type.expression.instantiation':
 			return b.type(type_expression_instantiation$232(value));
@@ -20332,9 +20295,6 @@ const declaration_variable$306_type = (value: declaration_variable$306_type$Item
 		case 'rest':
 		case 'type.rest':
 			return b.type(type_rest$231(value));
-		case 'union':
-		case 'type.union':
-			return b.type(type_union$233(value));
 		default:
 			return unbuilt('declaration.variable.type', value);
 	}
@@ -61710,7 +61670,6 @@ type identifier_qualified$187_qualifier$Item =
 	| TailInput<PythonMap, 'expression.binary.logical.and', 'logical.and'>
 	| PythonMap['nodes']['expression.binary.logical.and']
 	| BuildInput<PythonMap, 'expression.binary.logical.or'>
-	| TailInput<PythonMap, 'expression.binary.logical.or', 'logical.or'>
 	| PythonMap['nodes']['expression.binary.logical.or']
 	| BuildInput<PythonMap, 'expression.binary.matrix_multiply'>
 	| TailInput<PythonMap, 'expression.binary.matrix_multiply', 'matrix_multiply'>
@@ -61896,6 +61855,8 @@ type identifier_qualified$187_qualifier$Item =
 	| BuildInput<PythonMap, 'type.constrained'>
 	| TailInput<PythonMap, 'type.constrained', 'constrained'>
 	| PythonMap['nodes']['type.constrained']
+	| BuildInput<PythonMap, 'type.expression.binary.logical.or'>
+	| PythonMap['nodes']['type.expression.binary.logical.or']
 	| BuildInput<PythonMap, 'type.expression.instantiation'>
 	| TailInput<PythonMap, 'type.expression.instantiation', 'instantiation'>
 	| PythonMap['nodes']['type.expression.instantiation']
@@ -61904,10 +61865,7 @@ type identifier_qualified$187_qualifier$Item =
 	| PythonMap['nodes']['type.expression.instantiation.nullable']
 	| BuildInput<PythonMap, 'type.rest'>
 	| TailInput<PythonMap, 'type.rest', 'rest'>
-	| PythonMap['nodes']['type.rest']
-	| BuildInput<PythonMap, 'type.union'>
-	| TailInput<PythonMap, 'type.union', 'union'>
-	| PythonMap['nodes']['type.union'];
+	| PythonMap['nodes']['type.rest'];
 const identifier_qualified$187_qualifier = (value: identifier_qualified$187_qualifier$Item) => {
 	if (typeof value === 'string') {
 		return untexted('identifier.qualified.qualifier', value);
@@ -61995,7 +61953,6 @@ const identifier_qualified$187_qualifier = (value: identifier_qualified$187_qual
 		case 'logical.and':
 		case 'expression.binary.logical.and':
 			return unbuilt('identifier.qualified.qualifier', value);
-		case 'logical.or':
 		case 'expression.binary.logical.or':
 			return unbuilt('identifier.qualified.qualifier', value);
 		case 'matrix_multiply':
@@ -62182,6 +62139,8 @@ const identifier_qualified$187_qualifier = (value: identifier_qualified$187_qual
 		case 'constrained':
 		case 'type.constrained':
 			return unbuilt('identifier.qualified.qualifier', value);
+		case 'type.expression.binary.logical.or':
+			return unbuilt('identifier.qualified.qualifier', value);
 		case 'instantiation':
 		case 'type.expression.instantiation':
 			return unbuilt('identifier.qualified.qualifier', value);
@@ -62190,9 +62149,6 @@ const identifier_qualified$187_qualifier = (value: identifier_qualified$187_qual
 			return unbuilt('identifier.qualified.qualifier', value);
 		case 'rest':
 		case 'type.rest':
-			return unbuilt('identifier.qualified.qualifier', value);
-		case 'union':
-		case 'type.union':
 			return unbuilt('identifier.qualified.qualifier', value);
 		default:
 			return unbuilt('identifier.qualified.qualifier', value);
@@ -62299,7 +62255,6 @@ type identifier_qualified$235_qualifier$Item =
 	| TailInput<PythonMap, 'expression.binary.logical.and', 'logical.and'>
 	| PythonMap['nodes']['expression.binary.logical.and']
 	| BuildInput<PythonMap, 'expression.binary.logical.or'>
-	| TailInput<PythonMap, 'expression.binary.logical.or', 'logical.or'>
 	| PythonMap['nodes']['expression.binary.logical.or']
 	| BuildInput<PythonMap, 'expression.binary.matrix_multiply'>
 	| TailInput<PythonMap, 'expression.binary.matrix_multiply', 'matrix_multiply'>
@@ -62485,6 +62440,8 @@ type identifier_qualified$235_qualifier$Item =
 	| BuildInput<PythonMap, 'type.constrained'>
 	| TailInput<PythonMap, 'type.constrained', 'constrained'>
 	| PythonMap['nodes']['type.constrained']
+	| BuildInput<PythonMap, 'type.expression.binary.logical.or'>
+	| PythonMap['nodes']['type.expression.binary.logical.or']
 	| BuildInput<PythonMap, 'type.expression.instantiation'>
 	| TailInput<PythonMap, 'type.expression.instantiation', 'instantiation'>
 	| PythonMap['nodes']['type.expression.instantiation']
@@ -62493,10 +62450,7 @@ type identifier_qualified$235_qualifier$Item =
 	| PythonMap['nodes']['type.expression.instantiation.nullable']
 	| BuildInput<PythonMap, 'type.rest'>
 	| TailInput<PythonMap, 'type.rest', 'rest'>
-	| PythonMap['nodes']['type.rest']
-	| BuildInput<PythonMap, 'type.union'>
-	| TailInput<PythonMap, 'type.union', 'union'>
-	| PythonMap['nodes']['type.union'];
+	| PythonMap['nodes']['type.rest'];
 const identifier_qualified$235_qualifier = (value: identifier_qualified$235_qualifier$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.type(b.identifier(value));
@@ -62599,7 +62553,6 @@ const identifier_qualified$235_qualifier = (value: identifier_qualified$235_qual
 		case 'logical.and':
 		case 'expression.binary.logical.and':
 			return b.type(expression_binary_logical_and$212(value));
-		case 'logical.or':
 		case 'expression.binary.logical.or':
 			return b.type(expression_binary_logical_or$212(value));
 		case 'matrix_multiply':
@@ -62786,6 +62739,8 @@ const identifier_qualified$235_qualifier = (value: identifier_qualified$235_qual
 		case 'constrained':
 		case 'type.constrained':
 			return b.type(type_constrained$234(value));
+		case 'type.expression.binary.logical.or':
+			return b.type(type_expression_binary_logical_or$233(value));
 		case 'instantiation':
 		case 'type.expression.instantiation':
 			return b.type(type_expression_instantiation$232(value));
@@ -62795,9 +62750,6 @@ const identifier_qualified$235_qualifier = (value: identifier_qualified$235_qual
 		case 'rest':
 		case 'type.rest':
 			return b.type(type_rest$231(value));
-		case 'union':
-		case 'type.union':
-			return b.type(type_union$233(value));
 		default:
 			return unbuilt('identifier.qualified.qualifier', value);
 	}
@@ -86639,7 +86591,6 @@ type type_constrained$234_baseType$Item =
 	| TailInput<PythonMap, 'expression.binary.logical.and', 'logical.and'>
 	| PythonMap['nodes']['expression.binary.logical.and']
 	| BuildInput<PythonMap, 'expression.binary.logical.or'>
-	| TailInput<PythonMap, 'expression.binary.logical.or', 'logical.or'>
 	| PythonMap['nodes']['expression.binary.logical.or']
 	| BuildInput<PythonMap, 'expression.binary.matrix_multiply'>
 	| TailInput<PythonMap, 'expression.binary.matrix_multiply', 'matrix_multiply'>
@@ -86825,6 +86776,8 @@ type type_constrained$234_baseType$Item =
 	| BuildInput<PythonMap, 'type.constrained'>
 	| TailInput<PythonMap, 'type.constrained', 'constrained'>
 	| PythonMap['nodes']['type.constrained']
+	| BuildInput<PythonMap, 'type.expression.binary.logical.or'>
+	| PythonMap['nodes']['type.expression.binary.logical.or']
 	| BuildInput<PythonMap, 'type.expression.instantiation'>
 	| TailInput<PythonMap, 'type.expression.instantiation', 'instantiation'>
 	| PythonMap['nodes']['type.expression.instantiation']
@@ -86833,10 +86786,7 @@ type type_constrained$234_baseType$Item =
 	| PythonMap['nodes']['type.expression.instantiation.nullable']
 	| BuildInput<PythonMap, 'type.rest'>
 	| TailInput<PythonMap, 'type.rest', 'rest'>
-	| PythonMap['nodes']['type.rest']
-	| BuildInput<PythonMap, 'type.union'>
-	| TailInput<PythonMap, 'type.union', 'union'>
-	| PythonMap['nodes']['type.union'];
+	| PythonMap['nodes']['type.rest'];
 const type_constrained$234_baseType = (value: type_constrained$234_baseType$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.type(b.identifier(value));
@@ -86939,7 +86889,6 @@ const type_constrained$234_baseType = (value: type_constrained$234_baseType$Item
 		case 'logical.and':
 		case 'expression.binary.logical.and':
 			return b.type(expression_binary_logical_and$212(value));
-		case 'logical.or':
 		case 'expression.binary.logical.or':
 			return b.type(expression_binary_logical_or$212(value));
 		case 'matrix_multiply':
@@ -87126,6 +87075,8 @@ const type_constrained$234_baseType = (value: type_constrained$234_baseType$Item
 		case 'constrained':
 		case 'type.constrained':
 			return b.type(type_constrained$234(value));
+		case 'type.expression.binary.logical.or':
+			return b.type(type_expression_binary_logical_or$233(value));
 		case 'instantiation':
 		case 'type.expression.instantiation':
 			return b.type(type_expression_instantiation$232(value));
@@ -87135,9 +87086,6 @@ const type_constrained$234_baseType = (value: type_constrained$234_baseType$Item
 		case 'rest':
 		case 'type.rest':
 			return b.type(type_rest$231(value));
-		case 'union':
-		case 'type.union':
-			return b.type(type_union$233(value));
 		default:
 			return unbuilt('type.constrained.baseType', value);
 	}
@@ -87220,7 +87168,6 @@ type type_constrained$234_constraint$Item =
 	| TailInput<PythonMap, 'expression.binary.logical.and', 'logical.and'>
 	| PythonMap['nodes']['expression.binary.logical.and']
 	| BuildInput<PythonMap, 'expression.binary.logical.or'>
-	| TailInput<PythonMap, 'expression.binary.logical.or', 'logical.or'>
 	| PythonMap['nodes']['expression.binary.logical.or']
 	| BuildInput<PythonMap, 'expression.binary.matrix_multiply'>
 	| TailInput<PythonMap, 'expression.binary.matrix_multiply', 'matrix_multiply'>
@@ -87406,6 +87353,8 @@ type type_constrained$234_constraint$Item =
 	| BuildInput<PythonMap, 'type.constrained'>
 	| TailInput<PythonMap, 'type.constrained', 'constrained'>
 	| PythonMap['nodes']['type.constrained']
+	| BuildInput<PythonMap, 'type.expression.binary.logical.or'>
+	| PythonMap['nodes']['type.expression.binary.logical.or']
 	| BuildInput<PythonMap, 'type.expression.instantiation'>
 	| TailInput<PythonMap, 'type.expression.instantiation', 'instantiation'>
 	| PythonMap['nodes']['type.expression.instantiation']
@@ -87414,10 +87363,7 @@ type type_constrained$234_constraint$Item =
 	| PythonMap['nodes']['type.expression.instantiation.nullable']
 	| BuildInput<PythonMap, 'type.rest'>
 	| TailInput<PythonMap, 'type.rest', 'rest'>
-	| PythonMap['nodes']['type.rest']
-	| BuildInput<PythonMap, 'type.union'>
-	| TailInput<PythonMap, 'type.union', 'union'>
-	| PythonMap['nodes']['type.union'];
+	| PythonMap['nodes']['type.rest'];
 const type_constrained$234_constraint = (value: type_constrained$234_constraint$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.type(b.identifier(value));
@@ -87520,7 +87466,6 @@ const type_constrained$234_constraint = (value: type_constrained$234_constraint$
 		case 'logical.and':
 		case 'expression.binary.logical.and':
 			return b.type(expression_binary_logical_and$212(value));
-		case 'logical.or':
 		case 'expression.binary.logical.or':
 			return b.type(expression_binary_logical_or$212(value));
 		case 'matrix_multiply':
@@ -87707,6 +87652,8 @@ const type_constrained$234_constraint = (value: type_constrained$234_constraint$
 		case 'constrained':
 		case 'type.constrained':
 			return b.type(type_constrained$234(value));
+		case 'type.expression.binary.logical.or':
+			return b.type(type_expression_binary_logical_or$233(value));
 		case 'instantiation':
 		case 'type.expression.instantiation':
 			return b.type(type_expression_instantiation$232(value));
@@ -87716,11 +87663,585 @@ const type_constrained$234_constraint = (value: type_constrained$234_constraint$
 		case 'rest':
 		case 'type.rest':
 			return b.type(type_rest$231(value));
-		case 'union':
-		case 'type.union':
-			return b.type(type_union$233(value));
 		default:
 			return unbuilt('type.constrained.constraint', value);
+	}
+};
+type type_expression_binary_logical_or$233_types$Item =
+	| Text<PythonMap, 'identifier'>
+	| Text<PythonMap, 'literal.number.integer'>
+	| Text<PythonMap, 'literal.number.integer.imaginary'>
+	| bigint
+	| false
+	| number
+	| true
+	| BuildInput<PythonMap, 'expression.assignment'>
+	| TailInput<PythonMap, 'expression.assignment', 'assignment'>
+	| PythonMap['nodes']['expression.assignment']
+	| BuildInput<PythonMap, 'expression.await'>
+	| TailInput<PythonMap, 'expression.await', 'await'>
+	| PythonMap['nodes']['expression.await']
+	| BuildInput<PythonMap, 'expression.binary.arithmetic.add'>
+	| TailInput<PythonMap, 'expression.binary.arithmetic.add', 'add'>
+	| PythonMap['nodes']['expression.binary.arithmetic.add']
+	| BuildInput<PythonMap, 'expression.binary.arithmetic.divide'>
+	| TailInput<PythonMap, 'expression.binary.arithmetic.divide', 'divide'>
+	| PythonMap['nodes']['expression.binary.arithmetic.divide']
+	| BuildInput<PythonMap, 'expression.binary.arithmetic.exponent'>
+	| TailInput<PythonMap, 'expression.binary.arithmetic.exponent', 'exponent'>
+	| PythonMap['nodes']['expression.binary.arithmetic.exponent']
+	| BuildInput<PythonMap, 'expression.binary.arithmetic.floor_divide'>
+	| TailInput<PythonMap, 'expression.binary.arithmetic.floor_divide', 'floor_divide'>
+	| PythonMap['nodes']['expression.binary.arithmetic.floor_divide']
+	| BuildInput<PythonMap, 'expression.binary.arithmetic.modulo'>
+	| TailInput<PythonMap, 'expression.binary.arithmetic.modulo', 'modulo'>
+	| PythonMap['nodes']['expression.binary.arithmetic.modulo']
+	| BuildInput<PythonMap, 'expression.binary.arithmetic.multiply'>
+	| TailInput<PythonMap, 'expression.binary.arithmetic.multiply', 'multiply'>
+	| PythonMap['nodes']['expression.binary.arithmetic.multiply']
+	| BuildInput<PythonMap, 'expression.binary.arithmetic.subtract'>
+	| TailInput<PythonMap, 'expression.binary.arithmetic.subtract', 'subtract'>
+	| PythonMap['nodes']['expression.binary.arithmetic.subtract']
+	| BuildInput<PythonMap, 'expression.binary.bitwise.and'>
+	| TailInput<PythonMap, 'expression.binary.bitwise.and', 'bitwise.and'>
+	| PythonMap['nodes']['expression.binary.bitwise.and']
+	| BuildInput<PythonMap, 'expression.binary.bitwise.or'>
+	| TailInput<PythonMap, 'expression.binary.bitwise.or', 'bitwise.or'>
+	| PythonMap['nodes']['expression.binary.bitwise.or']
+	| BuildInput<PythonMap, 'expression.binary.bitwise.xor'>
+	| TailInput<PythonMap, 'expression.binary.bitwise.xor', 'xor'>
+	| PythonMap['nodes']['expression.binary.bitwise.xor']
+	| BuildInput<PythonMap, 'expression.binary.comparison.chain'>
+	| TailInput<PythonMap, 'expression.binary.comparison.chain', 'chain'>
+	| PythonMap['nodes']['expression.binary.comparison.chain']
+	| BuildInput<PythonMap, 'expression.binary.comparison.equal'>
+	| TailInput<PythonMap, 'expression.binary.comparison.equal', 'equal'>
+	| PythonMap['nodes']['expression.binary.comparison.equal']
+	| BuildInput<PythonMap, 'expression.binary.comparison.greater'>
+	| TailInput<PythonMap, 'expression.binary.comparison.greater', 'greater'>
+	| PythonMap['nodes']['expression.binary.comparison.greater']
+	| BuildInput<PythonMap, 'expression.binary.comparison.greater_equal'>
+	| TailInput<PythonMap, 'expression.binary.comparison.greater_equal', 'greater_equal'>
+	| PythonMap['nodes']['expression.binary.comparison.greater_equal']
+	| BuildInput<PythonMap, 'expression.binary.comparison.less'>
+	| TailInput<PythonMap, 'expression.binary.comparison.less', 'less'>
+	| PythonMap['nodes']['expression.binary.comparison.less']
+	| BuildInput<PythonMap, 'expression.binary.comparison.less_equal'>
+	| TailInput<PythonMap, 'expression.binary.comparison.less_equal', 'less_equal'>
+	| PythonMap['nodes']['expression.binary.comparison.less_equal']
+	| BuildInput<PythonMap, 'expression.binary.comparison.not_equal'>
+	| TailInput<PythonMap, 'expression.binary.comparison.not_equal', 'not_equal'>
+	| PythonMap['nodes']['expression.binary.comparison.not_equal']
+	| BuildInput<PythonMap, 'expression.binary.comparison.not_equal.legacy'>
+	| TailInput<PythonMap, 'expression.binary.comparison.not_equal.legacy', 'legacy'>
+	| PythonMap['nodes']['expression.binary.comparison.not_equal.legacy']
+	| BuildInput<PythonMap, 'expression.binary.identity.is'>
+	| TailInput<PythonMap, 'expression.binary.identity.is', 'is'>
+	| PythonMap['nodes']['expression.binary.identity.is']
+	| BuildInput<PythonMap, 'expression.binary.identity.is_not'>
+	| TailInput<PythonMap, 'expression.binary.identity.is_not', 'is_not'>
+	| PythonMap['nodes']['expression.binary.identity.is_not']
+	| BuildInput<PythonMap, 'expression.binary.logical.and'>
+	| TailInput<PythonMap, 'expression.binary.logical.and', 'logical.and'>
+	| PythonMap['nodes']['expression.binary.logical.and']
+	| BuildInput<PythonMap, 'expression.binary.logical.or'>
+	| PythonMap['nodes']['expression.binary.logical.or']
+	| BuildInput<PythonMap, 'expression.binary.matrix_multiply'>
+	| TailInput<PythonMap, 'expression.binary.matrix_multiply', 'matrix_multiply'>
+	| PythonMap['nodes']['expression.binary.matrix_multiply']
+	| BuildInput<PythonMap, 'expression.binary.membership.in'>
+	| TailInput<PythonMap, 'expression.binary.membership.in', 'in'>
+	| PythonMap['nodes']['expression.binary.membership.in']
+	| BuildInput<PythonMap, 'expression.binary.membership.not_in'>
+	| TailInput<PythonMap, 'expression.binary.membership.not_in', 'not_in'>
+	| PythonMap['nodes']['expression.binary.membership.not_in']
+	| BuildInput<PythonMap, 'expression.binary.shift.left'>
+	| TailInput<PythonMap, 'expression.binary.shift.left', 'left'>
+	| PythonMap['nodes']['expression.binary.shift.left']
+	| BuildInput<PythonMap, 'expression.binary.shift.right'>
+	| TailInput<PythonMap, 'expression.binary.shift.right', 'right'>
+	| PythonMap['nodes']['expression.binary.shift.right']
+	| BuildInput<PythonMap, 'expression.call'>
+	| TailInput<PythonMap, 'expression.call', 'call'>
+	| PythonMap['nodes']['expression.call']
+	| BuildInput<PythonMap, 'expression.call.member'>
+	| TailInput<PythonMap, 'expression.call.member', 'call.member'>
+	| PythonMap['nodes']['expression.call.member']
+	| BuildInput<PythonMap, 'expression.collection.list'>
+	| TailInput<PythonMap, 'expression.collection.list', 'collection.list'>
+	| PythonMap['nodes']['expression.collection.list']
+	| BuildInput<PythonMap, 'expression.collection.map'>
+	| TailInput<PythonMap, 'expression.collection.map', 'collection.map'>
+	| PythonMap['nodes']['expression.collection.map']
+	| BuildInput<PythonMap, 'expression.collection.set'>
+	| TailInput<PythonMap, 'expression.collection.set', 'collection.set'>
+	| PythonMap['nodes']['expression.collection.set']
+	| BuildInput<PythonMap, 'expression.collection.tuple'>
+	| TailInput<PythonMap, 'expression.collection.tuple', 'tuple'>
+	| PythonMap['nodes']['expression.collection.tuple']
+	| BuildInput<PythonMap, 'expression.comprehension.generator'>
+	| TailInput<PythonMap, 'expression.comprehension.generator', 'generator'>
+	| PythonMap['nodes']['expression.comprehension.generator']
+	| BuildInput<PythonMap, 'expression.comprehension.list'>
+	| TailInput<PythonMap, 'expression.comprehension.list', 'comprehension.list'>
+	| PythonMap['nodes']['expression.comprehension.list']
+	| BuildInput<PythonMap, 'expression.comprehension.map'>
+	| TailInput<PythonMap, 'expression.comprehension.map', 'comprehension.map'>
+	| PythonMap['nodes']['expression.comprehension.map']
+	| BuildInput<PythonMap, 'expression.comprehension.set'>
+	| TailInput<PythonMap, 'expression.comprehension.set', 'comprehension.set'>
+	| PythonMap['nodes']['expression.comprehension.set']
+	| BuildInput<PythonMap, 'expression.conditional'>
+	| TailInput<PythonMap, 'expression.conditional', 'conditional'>
+	| PythonMap['nodes']['expression.conditional']
+	| BuildInput<PythonMap, 'expression.lambda'>
+	| TailInput<PythonMap, 'expression.lambda', 'lambda'>
+	| PythonMap['narrowings']['type.expression.binary.logical.or']['types']['expression.lambda']
+	| BuildInput<PythonMap, 'expression.member'>
+	| PythonMap['nodes']['expression.member']
+	| BuildInput<PythonMap, 'expression.parenthesized'>
+	| TailInput<PythonMap, 'expression.parenthesized', 'parenthesized'>
+	| PythonMap['nodes']['expression.parenthesized']
+	| BuildInput<PythonMap, 'expression.subscript'>
+	| TailInput<PythonMap, 'expression.subscript', 'subscript'>
+	| PythonMap['nodes']['expression.subscript']
+	| BuildInput<PythonMap, 'expression.unary.bitwise_not'>
+	| TailInput<PythonMap, 'expression.unary.bitwise_not', 'bitwise_not'>
+	| PythonMap['nodes']['expression.unary.bitwise_not']
+	| BuildInput<PythonMap, 'expression.unary.negation'>
+	| TailInput<PythonMap, 'expression.unary.negation', 'negation'>
+	| PythonMap['nodes']['expression.unary.negation']
+	| BuildInput<PythonMap, 'expression.unary.not'>
+	| TailInput<PythonMap, 'expression.unary.not', 'not'>
+	| PythonMap['nodes']['expression.unary.not']
+	| BuildInput<PythonMap, 'expression.unary.plus'>
+	| TailInput<PythonMap, 'expression.unary.plus', 'plus'>
+	| PythonMap['nodes']['expression.unary.plus']
+	| BuildInput<PythonMap, 'identifier'>
+	| PythonMap['nodes']['identifier']
+	| BuildInput<PythonMap, 'identifier.qualified'>
+	| TailInput<PythonMap, 'identifier.qualified', 'qualified'>
+	| PythonMap['nodes']['identifier.qualified']
+	| BuildInput<PythonMap, 'literal.boolean.false'>
+	| TailInput<PythonMap, 'literal.boolean.false', 'false'>
+	| PythonMap['nodes']['literal.boolean.false']
+	| BuildInput<PythonMap, 'literal.boolean.true'>
+	| TailInput<PythonMap, 'literal.boolean.true', 'true'>
+	| PythonMap['nodes']['literal.boolean.true']
+	| BuildInput<PythonMap, 'literal.ellipsis'>
+	| TailInput<PythonMap, 'literal.ellipsis', 'ellipsis'>
+	| PythonMap['nodes']['literal.ellipsis']
+	| BuildInput<PythonMap, 'literal.null'>
+	| TailInput<PythonMap, 'literal.null', 'null'>
+	| PythonMap['nodes']['literal.null']
+	| BuildInput<PythonMap, 'literal.number.float'>
+	| TailInput<PythonMap, 'literal.number.float', 'float'>
+	| PythonMap['nodes']['literal.number.float']
+	| BuildInput<PythonMap, 'literal.number.float.leading_point'>
+	| TailInput<PythonMap, 'literal.number.float.leading_point', 'leading_point'>
+	| PythonMap['nodes']['literal.number.float.leading_point']
+	| BuildInput<PythonMap, 'literal.number.float.scientific'>
+	| TailInput<PythonMap, 'literal.number.float.scientific', 'scientific'>
+	| PythonMap['nodes']['literal.number.float.scientific']
+	| BuildInput<PythonMap, 'literal.number.integer'>
+	| TailInput<PythonMap, 'literal.number.integer', 'integer'>
+	| PythonMap['nodes']['literal.number.integer']
+	| BuildInput<PythonMap, 'literal.number.integer.big'>
+	| TailInput<PythonMap, 'literal.number.integer.big', 'big'>
+	| PythonMap['nodes']['literal.number.integer.big']
+	| BuildInput<PythonMap, 'literal.number.integer.big.binary'>
+	| TailInput<PythonMap, 'literal.number.integer.big.binary', 'big.binary'>
+	| PythonMap['nodes']['literal.number.integer.big.binary']
+	| BuildInput<PythonMap, 'literal.number.integer.big.hex'>
+	| TailInput<PythonMap, 'literal.number.integer.big.hex', 'big.hex'>
+	| PythonMap['nodes']['literal.number.integer.big.hex']
+	| BuildInput<PythonMap, 'literal.number.integer.big.octal'>
+	| TailInput<PythonMap, 'literal.number.integer.big.octal', 'big.octal'>
+	| PythonMap['nodes']['literal.number.integer.big.octal']
+	| BuildInput<PythonMap, 'literal.number.integer.binary'>
+	| TailInput<PythonMap, 'literal.number.integer.binary', 'integer.binary'>
+	| PythonMap['nodes']['literal.number.integer.binary']
+	| BuildInput<PythonMap, 'literal.number.integer.hex'>
+	| TailInput<PythonMap, 'literal.number.integer.hex', 'integer.hex'>
+	| PythonMap['nodes']['literal.number.integer.hex']
+	| BuildInput<PythonMap, 'literal.number.integer.imaginary'>
+	| TailInput<PythonMap, 'literal.number.integer.imaginary', 'imaginary'>
+	| PythonMap['nodes']['literal.number.integer.imaginary']
+	| BuildInput<PythonMap, 'literal.number.integer.octal'>
+	| TailInput<PythonMap, 'literal.number.integer.octal', 'integer.octal'>
+	| PythonMap['nodes']['literal.number.integer.octal']
+	| BuildInput<PythonMap, 'literal.string'>
+	| TailInput<PythonMap, 'literal.string', 'string'>
+	| PythonMap['nodes']['literal.string']
+	| BuildInput<PythonMap, 'literal.string.bytes'>
+	| TailInput<PythonMap, 'literal.string.bytes', 'bytes'>
+	| PythonMap['nodes']['literal.string.bytes']
+	| BuildInput<PythonMap, 'literal.string.bytes.multiline'>
+	| TailInput<PythonMap, 'literal.string.bytes.multiline', 'bytes.multiline'>
+	| PythonMap['nodes']['literal.string.bytes.multiline']
+	| BuildInput<PythonMap, 'literal.string.bytes.raw'>
+	| TailInput<PythonMap, 'literal.string.bytes.raw', 'bytes.raw'>
+	| PythonMap['nodes']['literal.string.bytes.raw']
+	| BuildInput<PythonMap, 'literal.string.bytes.raw.multiline'>
+	| TailInput<PythonMap, 'literal.string.bytes.raw.multiline', 'bytes.raw.multiline'>
+	| PythonMap['nodes']['literal.string.bytes.raw.multiline']
+	| BuildInput<PythonMap, 'literal.string.concatenated'>
+	| TailInput<PythonMap, 'literal.string.concatenated', 'concatenated'>
+	| PythonMap['nodes']['literal.string.concatenated']
+	| BuildInput<PythonMap, 'literal.string.interpolated'>
+	| TailInput<PythonMap, 'literal.string.interpolated', 'interpolated'>
+	| PythonMap['nodes']['literal.string.interpolated']
+	| BuildInput<PythonMap, 'literal.string.interpolated.deferred'>
+	| TailInput<PythonMap, 'literal.string.interpolated.deferred', 'deferred'>
+	| PythonMap['nodes']['literal.string.interpolated.deferred']
+	| BuildInput<PythonMap, 'literal.string.interpolated.deferred.multiline'>
+	| TailInput<PythonMap, 'literal.string.interpolated.deferred.multiline', 'deferred.multiline'>
+	| PythonMap['nodes']['literal.string.interpolated.deferred.multiline']
+	| BuildInput<PythonMap, 'literal.string.interpolated.deferred.raw'>
+	| TailInput<PythonMap, 'literal.string.interpolated.deferred.raw', 'deferred.raw'>
+	| PythonMap['nodes']['literal.string.interpolated.deferred.raw']
+	| BuildInput<PythonMap, 'literal.string.interpolated.deferred.raw.multiline'>
+	| TailInput<PythonMap, 'literal.string.interpolated.deferred.raw.multiline', 'deferred.raw.multiline'>
+	| PythonMap['nodes']['literal.string.interpolated.deferred.raw.multiline']
+	| BuildInput<PythonMap, 'literal.string.interpolated.multiline'>
+	| TailInput<PythonMap, 'literal.string.interpolated.multiline', 'interpolated.multiline'>
+	| PythonMap['nodes']['literal.string.interpolated.multiline']
+	| BuildInput<PythonMap, 'literal.string.interpolated.raw'>
+	| TailInput<PythonMap, 'literal.string.interpolated.raw', 'interpolated.raw'>
+	| PythonMap['nodes']['literal.string.interpolated.raw']
+	| BuildInput<PythonMap, 'literal.string.interpolated.raw.multiline'>
+	| TailInput<PythonMap, 'literal.string.interpolated.raw.multiline', 'interpolated.raw.multiline'>
+	| PythonMap['nodes']['literal.string.interpolated.raw.multiline']
+	| BuildInput<PythonMap, 'literal.string.multiline'>
+	| TailInput<PythonMap, 'literal.string.multiline', 'string.multiline'>
+	| PythonMap['nodes']['literal.string.multiline']
+	| BuildInput<PythonMap, 'literal.string.raw'>
+	| TailInput<PythonMap, 'literal.string.raw', 'string.raw'>
+	| PythonMap['nodes']['literal.string.raw']
+	| BuildInput<PythonMap, 'literal.string.raw.multiline'>
+	| TailInput<PythonMap, 'literal.string.raw.multiline', 'string.raw.multiline'>
+	| PythonMap['nodes']['literal.string.raw.multiline']
+	| BuildInput<PythonMap, 'literal.string.unicode'>
+	| TailInput<PythonMap, 'literal.string.unicode', 'unicode'>
+	| PythonMap['nodes']['literal.string.unicode']
+	| BuildInput<PythonMap, 'pattern.element.spread'>
+	| TailInput<PythonMap, 'pattern.element.spread', 'spread'>
+	| PythonMap['narrowings']['type.expression.binary.logical.or']['types']['pattern.element.spread']
+	| BuildInput<PythonMap, 'type.constrained'>
+	| TailInput<PythonMap, 'type.constrained', 'constrained'>
+	| PythonMap['nodes']['type.constrained']
+	| BuildInput<PythonMap, 'type.expression.binary.logical.or'>
+	| PythonMap['nodes']['type.expression.binary.logical.or']
+	| BuildInput<PythonMap, 'type.expression.instantiation'>
+	| TailInput<PythonMap, 'type.expression.instantiation', 'instantiation'>
+	| PythonMap['nodes']['type.expression.instantiation']
+	| BuildInput<PythonMap, 'type.expression.instantiation.nullable'>
+	| TailInput<PythonMap, 'type.expression.instantiation.nullable', 'nullable'>
+	| PythonMap['nodes']['type.expression.instantiation.nullable']
+	| BuildInput<PythonMap, 'type.rest'>
+	| TailInput<PythonMap, 'type.rest', 'rest'>
+	| PythonMap['nodes']['type.rest'];
+const type_expression_binary_logical_or$233_types = (value: type_expression_binary_logical_or$233_types$Item) => {
+	if (typeof value === 'string') {
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.type(b.identifier(value));
+		return b.type(b.identifier(value));
+	}
+	if (typeof value === 'bigint') {
+		return b.type(literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value }));
+	}
+	if (typeof value === 'number') {
+		if (Number.isSafeInteger(value)) {
+			return b.type(literal_number_integer$100({ $path: 'literal.number.integer', $value: value }));
+		}
+		return b.type(literal_number_float$101({ $path: 'literal.number.float', $value: value }));
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return b.type(literal_boolean_true$68({ $path: 'literal.boolean.true', $value: value }));
+		if (value === false) return b.type(literal_boolean_false$69({ $path: 'literal.boolean.false', $value: value }));
+	}
+	if (isNode(value)) {
+		if (
+			seated(
+				value,
+				[
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 210, 211, 212, 213,
+					214, 217, 218, 225, 226, 228, 231, 232, 233, 234, 235, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251,
+					252, 259, 260, 261, 293, 294, 295, 296, 297
+				]
+			)
+		)
+			return b.type(value);
+		return unseated('type.expression.binary.logical.or.types', value);
+	}
+	switch (value.$path) {
+		case 'assignment':
+		case 'expression.assignment':
+			return b.type(expression_assignment$148(value));
+		case 'await':
+		case 'expression.await':
+			return b.type(expression_await$261(value));
+		case 'add':
+		case 'expression.binary.arithmetic.add':
+			return b.type(expression_binary_arithmetic_add$213(value));
+		case 'divide':
+		case 'expression.binary.arithmetic.divide':
+			return b.type(expression_binary_arithmetic_divide$213(value));
+		case 'exponent':
+		case 'expression.binary.arithmetic.exponent':
+			return b.type(expression_binary_arithmetic_exponent$213(value));
+		case 'floor_divide':
+		case 'expression.binary.arithmetic.floor_divide':
+			return b.type(expression_binary_arithmetic_floor_divide$213(value));
+		case 'modulo':
+		case 'expression.binary.arithmetic.modulo':
+			return b.type(expression_binary_arithmetic_modulo$213(value));
+		case 'multiply':
+		case 'expression.binary.arithmetic.multiply':
+			return b.type(expression_binary_arithmetic_multiply$213(value));
+		case 'subtract':
+		case 'expression.binary.arithmetic.subtract':
+			return b.type(expression_binary_arithmetic_subtract$213(value));
+		case 'bitwise.and':
+		case 'expression.binary.bitwise.and':
+			return b.type(expression_binary_bitwise_and$213(value));
+		case 'bitwise.or':
+		case 'expression.binary.bitwise.or':
+			return b.type(expression_binary_bitwise_or$213(value));
+		case 'xor':
+		case 'expression.binary.bitwise.xor':
+			return b.type(expression_binary_bitwise_xor$213(value));
+		case 'chain':
+		case 'expression.binary.comparison.chain':
+			return b.type(expression_binary_comparison_chain$217(value));
+		case 'equal':
+		case 'expression.binary.comparison.equal':
+			return unbuilt('type.expression.binary.logical.or.types', value);
+		case 'greater':
+		case 'expression.binary.comparison.greater':
+			return unbuilt('type.expression.binary.logical.or.types', value);
+		case 'greater_equal':
+		case 'expression.binary.comparison.greater_equal':
+			return unbuilt('type.expression.binary.logical.or.types', value);
+		case 'less':
+		case 'expression.binary.comparison.less':
+			return unbuilt('type.expression.binary.logical.or.types', value);
+		case 'less_equal':
+		case 'expression.binary.comparison.less_equal':
+			return unbuilt('type.expression.binary.logical.or.types', value);
+		case 'not_equal':
+		case 'expression.binary.comparison.not_equal':
+			return unbuilt('type.expression.binary.logical.or.types', value);
+		case 'legacy':
+		case 'expression.binary.comparison.not_equal.legacy':
+			return unbuilt('type.expression.binary.logical.or.types', value);
+		case 'is':
+		case 'expression.binary.identity.is':
+			return unbuilt('type.expression.binary.logical.or.types', value);
+		case 'is_not':
+		case 'expression.binary.identity.is_not':
+			return unbuilt('type.expression.binary.logical.or.types', value);
+		case 'logical.and':
+		case 'expression.binary.logical.and':
+			return b.type(expression_binary_logical_and$212(value));
+		case 'expression.binary.logical.or':
+			return b.type(expression_binary_logical_or$212(value));
+		case 'matrix_multiply':
+		case 'expression.binary.matrix_multiply':
+			return b.type(expression_binary_matrix_multiply$213(value));
+		case 'in':
+		case 'expression.binary.membership.in':
+			return unbuilt('type.expression.binary.logical.or.types', value);
+		case 'not_in':
+		case 'expression.binary.membership.not_in':
+			return unbuilt('type.expression.binary.logical.or.types', value);
+		case 'left':
+		case 'expression.binary.shift.left':
+			return b.type(expression_binary_shift_left$213(value));
+		case 'right':
+		case 'expression.binary.shift.right':
+			return b.type(expression_binary_shift_right$213(value));
+		case 'call':
+		case 'expression.call':
+			return b.type(expression_call$228(value));
+		case 'call.member':
+		case 'expression.call.member':
+			return unbuilt('type.expression.binary.logical.or.types', value);
+		case 'collection.list':
+		case 'expression.collection.list':
+			return b.type(expression_collection_list$237(value));
+		case 'collection.map':
+		case 'expression.collection.map':
+			return b.type(expression_collection_map$240(value));
+		case 'collection.set':
+		case 'expression.collection.set':
+			return b.type(expression_collection_set$238(value));
+		case 'tuple':
+		case 'expression.collection.tuple':
+			return b.type(expression_collection_tuple$239(value));
+		case 'generator':
+		case 'expression.comprehension.generator':
+			return b.type(expression_comprehension_generator$245(value));
+		case 'comprehension.list':
+		case 'expression.comprehension.list':
+			return b.type(expression_comprehension_list$242(value));
+		case 'comprehension.map':
+		case 'expression.comprehension.map':
+			return b.type(expression_comprehension_map$243(value));
+		case 'comprehension.set':
+		case 'expression.comprehension.set':
+			return b.type(expression_comprehension_set$244(value));
+		case 'conditional':
+		case 'expression.conditional':
+			return b.type(expression_conditional$250(value));
+		case 'lambda':
+		case 'expression.lambda':
+			return b.type(expression_lambda$218(value));
+		case 'expression.member':
+			return unbuilt('type.expression.binary.logical.or.types', value);
+		case 'parenthesized':
+		case 'expression.parenthesized':
+			return b.type(expression_parenthesized$246(value));
+		case 'subscript':
+		case 'expression.subscript':
+			return b.type(expression_subscript$226(value));
+		case 'bitwise_not':
+		case 'expression.unary.bitwise_not':
+			return b.type(expression_unary_bitwise_not$214(value));
+		case 'negation':
+		case 'expression.unary.negation':
+			return b.type(expression_unary_negation$214(value));
+		case 'not':
+		case 'expression.unary.not':
+			return b.type(expression_unary_not$211(value));
+		case 'plus':
+		case 'expression.unary.plus':
+			return b.type(expression_unary_plus$214(value));
+		case 'identifier':
+			return b.type(identifier$1(value));
+		case 'qualified':
+		case 'identifier.qualified':
+			return b.type(identifier_qualified$235(value));
+		case 'false':
+		case 'literal.boolean.false':
+			return b.type(literal_boolean_false$69(value));
+		case 'true':
+		case 'literal.boolean.true':
+			return b.type(literal_boolean_true$68(value));
+		case 'ellipsis':
+		case 'literal.ellipsis':
+			return b.type(literal_ellipsis$63(value));
+		case 'null':
+		case 'literal.null':
+			return b.type(literal_null$70(value));
+		case 'float':
+		case 'literal.number.float':
+			return b.type(literal_number_float$101(value));
+		case 'leading_point':
+		case 'literal.number.float.leading_point':
+			return b.type(literal_number_float_leading_point$102(value));
+		case 'scientific':
+		case 'literal.number.float.scientific':
+			return b.type(literal_number_float_scientific$103(value));
+		case 'integer':
+		case 'literal.number.integer':
+			return b.type(literal_number_integer$100(value));
+		case 'big':
+		case 'literal.number.integer.big':
+			return b.type(literal_number_integer_big$98(value));
+		case 'big.binary':
+		case 'literal.number.integer.big.binary':
+			return b.type(literal_number_integer_big_binary$94(value));
+		case 'big.hex':
+		case 'literal.number.integer.big.hex':
+			return b.type(literal_number_integer_big_hex$90(value));
+		case 'big.octal':
+		case 'literal.number.integer.big.octal':
+			return b.type(literal_number_integer_big_octal$92(value));
+		case 'integer.binary':
+		case 'literal.number.integer.binary':
+			return b.type(literal_number_integer_binary$95(value));
+		case 'integer.hex':
+		case 'literal.number.integer.hex':
+			return b.type(literal_number_integer_hex$91(value));
+		case 'imaginary':
+		case 'literal.number.integer.imaginary':
+			return unbuilt('type.expression.binary.logical.or.types', value);
+		case 'integer.octal':
+		case 'literal.number.integer.octal':
+			return b.type(literal_number_integer_octal$93(value));
+		case 'string':
+		case 'literal.string':
+			return b.type(literal_string$252(value));
+		case 'bytes':
+		case 'literal.string.bytes':
+			return b.type(literal_string_bytes$252(value));
+		case 'bytes.multiline':
+		case 'literal.string.bytes.multiline':
+			return unbuilt('type.expression.binary.logical.or.types', value);
+		case 'bytes.raw':
+		case 'literal.string.bytes.raw':
+			return unbuilt('type.expression.binary.logical.or.types', value);
+		case 'bytes.raw.multiline':
+		case 'literal.string.bytes.raw.multiline':
+			return unbuilt('type.expression.binary.logical.or.types', value);
+		case 'concatenated':
+		case 'literal.string.concatenated':
+			return b.type(literal_string_concatenated$251(value));
+		case 'interpolated':
+		case 'literal.string.interpolated':
+			return b.type(literal_string_interpolated$252(value));
+		case 'deferred':
+		case 'literal.string.interpolated.deferred':
+			return b.type(literal_string_interpolated_deferred$252(value));
+		case 'deferred.multiline':
+		case 'literal.string.interpolated.deferred.multiline':
+			return unbuilt('type.expression.binary.logical.or.types', value);
+		case 'deferred.raw':
+		case 'literal.string.interpolated.deferred.raw':
+			return b.type(literal_string_interpolated_deferred_raw$252(value));
+		case 'deferred.raw.multiline':
+		case 'literal.string.interpolated.deferred.raw.multiline':
+			return unbuilt('type.expression.binary.logical.or.types', value);
+		case 'interpolated.multiline':
+		case 'literal.string.interpolated.multiline':
+			return unbuilt('type.expression.binary.logical.or.types', value);
+		case 'interpolated.raw':
+		case 'literal.string.interpolated.raw':
+			return b.type(literal_string_interpolated_raw$252(value));
+		case 'interpolated.raw.multiline':
+		case 'literal.string.interpolated.raw.multiline':
+			return unbuilt('type.expression.binary.logical.or.types', value);
+		case 'string.multiline':
+		case 'literal.string.multiline':
+			return unbuilt('type.expression.binary.logical.or.types', value);
+		case 'string.raw':
+		case 'literal.string.raw':
+			return unbuilt('type.expression.binary.logical.or.types', value);
+		case 'string.raw.multiline':
+		case 'literal.string.raw.multiline':
+			return unbuilt('type.expression.binary.logical.or.types', value);
+		case 'unicode':
+		case 'literal.string.unicode':
+			return b.type(literal_string_unicode$252(value));
+		case 'spread':
+		case 'pattern.element.spread':
+			return b.type(pattern_element_spread$205(value));
+		case 'constrained':
+		case 'type.constrained':
+			return b.type(type_constrained$234(value));
+		case 'type.expression.binary.logical.or':
+			return b.type(type_expression_binary_logical_or$233(value));
+		case 'instantiation':
+		case 'type.expression.instantiation':
+			return b.type(type_expression_instantiation$232(value));
+		case 'nullable':
+		case 'type.expression.instantiation.nullable':
+			return unbuilt('type.expression.binary.logical.or.types', value);
+		case 'rest':
+		case 'type.rest':
+			return b.type(type_rest$231(value));
+		default:
+			return unbuilt('type.expression.binary.logical.or.types', value);
 	}
 };
 type type_expression_instantiation$232_type$Item =
@@ -87824,7 +88345,6 @@ type type_expression_instantiation$232_typeArguments$item$Item =
 	| TailInput<PythonMap, 'expression.binary.logical.and', 'logical.and'>
 	| PythonMap['nodes']['expression.binary.logical.and']
 	| BuildInput<PythonMap, 'expression.binary.logical.or'>
-	| TailInput<PythonMap, 'expression.binary.logical.or', 'logical.or'>
 	| PythonMap['nodes']['expression.binary.logical.or']
 	| BuildInput<PythonMap, 'expression.binary.matrix_multiply'>
 	| TailInput<PythonMap, 'expression.binary.matrix_multiply', 'matrix_multiply'>
@@ -88010,6 +88530,8 @@ type type_expression_instantiation$232_typeArguments$item$Item =
 	| BuildInput<PythonMap, 'type.constrained'>
 	| TailInput<PythonMap, 'type.constrained', 'constrained'>
 	| PythonMap['nodes']['type.constrained']
+	| BuildInput<PythonMap, 'type.expression.binary.logical.or'>
+	| PythonMap['nodes']['type.expression.binary.logical.or']
 	| BuildInput<PythonMap, 'type.expression.instantiation'>
 	| TailInput<PythonMap, 'type.expression.instantiation', 'instantiation'>
 	| PythonMap['nodes']['type.expression.instantiation']
@@ -88018,10 +88540,7 @@ type type_expression_instantiation$232_typeArguments$item$Item =
 	| PythonMap['nodes']['type.expression.instantiation.nullable']
 	| BuildInput<PythonMap, 'type.rest'>
 	| TailInput<PythonMap, 'type.rest', 'rest'>
-	| PythonMap['nodes']['type.rest']
-	| BuildInput<PythonMap, 'type.union'>
-	| TailInput<PythonMap, 'type.union', 'union'>
-	| PythonMap['nodes']['type.union'];
+	| PythonMap['nodes']['type.rest'];
 const type_expression_instantiation$232_typeArguments$item = (
 	value: type_expression_instantiation$232_typeArguments$item$Item
 ) => {
@@ -88126,7 +88645,6 @@ const type_expression_instantiation$232_typeArguments$item = (
 		case 'logical.and':
 		case 'expression.binary.logical.and':
 			return b.type(expression_binary_logical_and$212(value));
-		case 'logical.or':
 		case 'expression.binary.logical.or':
 			return b.type(expression_binary_logical_or$212(value));
 		case 'matrix_multiply':
@@ -88313,6 +88831,8 @@ const type_expression_instantiation$232_typeArguments$item = (
 		case 'constrained':
 		case 'type.constrained':
 			return b.type(type_constrained$234(value));
+		case 'type.expression.binary.logical.or':
+			return b.type(type_expression_binary_logical_or$233(value));
 		case 'instantiation':
 		case 'type.expression.instantiation':
 			return b.type(type_expression_instantiation$232(value));
@@ -88322,9 +88842,6 @@ const type_expression_instantiation$232_typeArguments$item = (
 		case 'rest':
 		case 'type.rest':
 			return b.type(type_rest$231(value));
-		case 'union':
-		case 'type.union':
-			return b.type(type_union$233(value));
 		default:
 			return unbuilt('type.expression.instantiation.typeArguments', value);
 	}
@@ -88362,587 +88879,6 @@ const type_rest$231_type = (value: type_rest$231_type$Item) => {
 			return unbuilt('type.rest.type', value);
 		default:
 			return unbuilt('type.rest.type', value);
-	}
-};
-type type_union$233_types$Item =
-	| Text<PythonMap, 'identifier'>
-	| Text<PythonMap, 'literal.number.integer'>
-	| Text<PythonMap, 'literal.number.integer.imaginary'>
-	| bigint
-	| false
-	| number
-	| true
-	| BuildInput<PythonMap, 'expression.assignment'>
-	| TailInput<PythonMap, 'expression.assignment', 'assignment'>
-	| PythonMap['nodes']['expression.assignment']
-	| BuildInput<PythonMap, 'expression.await'>
-	| TailInput<PythonMap, 'expression.await', 'await'>
-	| PythonMap['nodes']['expression.await']
-	| BuildInput<PythonMap, 'expression.binary.arithmetic.add'>
-	| TailInput<PythonMap, 'expression.binary.arithmetic.add', 'add'>
-	| PythonMap['nodes']['expression.binary.arithmetic.add']
-	| BuildInput<PythonMap, 'expression.binary.arithmetic.divide'>
-	| TailInput<PythonMap, 'expression.binary.arithmetic.divide', 'divide'>
-	| PythonMap['nodes']['expression.binary.arithmetic.divide']
-	| BuildInput<PythonMap, 'expression.binary.arithmetic.exponent'>
-	| TailInput<PythonMap, 'expression.binary.arithmetic.exponent', 'exponent'>
-	| PythonMap['nodes']['expression.binary.arithmetic.exponent']
-	| BuildInput<PythonMap, 'expression.binary.arithmetic.floor_divide'>
-	| TailInput<PythonMap, 'expression.binary.arithmetic.floor_divide', 'floor_divide'>
-	| PythonMap['nodes']['expression.binary.arithmetic.floor_divide']
-	| BuildInput<PythonMap, 'expression.binary.arithmetic.modulo'>
-	| TailInput<PythonMap, 'expression.binary.arithmetic.modulo', 'modulo'>
-	| PythonMap['nodes']['expression.binary.arithmetic.modulo']
-	| BuildInput<PythonMap, 'expression.binary.arithmetic.multiply'>
-	| TailInput<PythonMap, 'expression.binary.arithmetic.multiply', 'multiply'>
-	| PythonMap['nodes']['expression.binary.arithmetic.multiply']
-	| BuildInput<PythonMap, 'expression.binary.arithmetic.subtract'>
-	| TailInput<PythonMap, 'expression.binary.arithmetic.subtract', 'subtract'>
-	| PythonMap['nodes']['expression.binary.arithmetic.subtract']
-	| BuildInput<PythonMap, 'expression.binary.bitwise.and'>
-	| TailInput<PythonMap, 'expression.binary.bitwise.and', 'bitwise.and'>
-	| PythonMap['nodes']['expression.binary.bitwise.and']
-	| BuildInput<PythonMap, 'expression.binary.bitwise.or'>
-	| TailInput<PythonMap, 'expression.binary.bitwise.or', 'bitwise.or'>
-	| PythonMap['nodes']['expression.binary.bitwise.or']
-	| BuildInput<PythonMap, 'expression.binary.bitwise.xor'>
-	| TailInput<PythonMap, 'expression.binary.bitwise.xor', 'xor'>
-	| PythonMap['nodes']['expression.binary.bitwise.xor']
-	| BuildInput<PythonMap, 'expression.binary.comparison.chain'>
-	| TailInput<PythonMap, 'expression.binary.comparison.chain', 'chain'>
-	| PythonMap['nodes']['expression.binary.comparison.chain']
-	| BuildInput<PythonMap, 'expression.binary.comparison.equal'>
-	| TailInput<PythonMap, 'expression.binary.comparison.equal', 'equal'>
-	| PythonMap['nodes']['expression.binary.comparison.equal']
-	| BuildInput<PythonMap, 'expression.binary.comparison.greater'>
-	| TailInput<PythonMap, 'expression.binary.comparison.greater', 'greater'>
-	| PythonMap['nodes']['expression.binary.comparison.greater']
-	| BuildInput<PythonMap, 'expression.binary.comparison.greater_equal'>
-	| TailInput<PythonMap, 'expression.binary.comparison.greater_equal', 'greater_equal'>
-	| PythonMap['nodes']['expression.binary.comparison.greater_equal']
-	| BuildInput<PythonMap, 'expression.binary.comparison.less'>
-	| TailInput<PythonMap, 'expression.binary.comparison.less', 'less'>
-	| PythonMap['nodes']['expression.binary.comparison.less']
-	| BuildInput<PythonMap, 'expression.binary.comparison.less_equal'>
-	| TailInput<PythonMap, 'expression.binary.comparison.less_equal', 'less_equal'>
-	| PythonMap['nodes']['expression.binary.comparison.less_equal']
-	| BuildInput<PythonMap, 'expression.binary.comparison.not_equal'>
-	| TailInput<PythonMap, 'expression.binary.comparison.not_equal', 'not_equal'>
-	| PythonMap['nodes']['expression.binary.comparison.not_equal']
-	| BuildInput<PythonMap, 'expression.binary.comparison.not_equal.legacy'>
-	| TailInput<PythonMap, 'expression.binary.comparison.not_equal.legacy', 'legacy'>
-	| PythonMap['nodes']['expression.binary.comparison.not_equal.legacy']
-	| BuildInput<PythonMap, 'expression.binary.identity.is'>
-	| TailInput<PythonMap, 'expression.binary.identity.is', 'is'>
-	| PythonMap['nodes']['expression.binary.identity.is']
-	| BuildInput<PythonMap, 'expression.binary.identity.is_not'>
-	| TailInput<PythonMap, 'expression.binary.identity.is_not', 'is_not'>
-	| PythonMap['nodes']['expression.binary.identity.is_not']
-	| BuildInput<PythonMap, 'expression.binary.logical.and'>
-	| TailInput<PythonMap, 'expression.binary.logical.and', 'logical.and'>
-	| PythonMap['nodes']['expression.binary.logical.and']
-	| BuildInput<PythonMap, 'expression.binary.logical.or'>
-	| TailInput<PythonMap, 'expression.binary.logical.or', 'logical.or'>
-	| PythonMap['nodes']['expression.binary.logical.or']
-	| BuildInput<PythonMap, 'expression.binary.matrix_multiply'>
-	| TailInput<PythonMap, 'expression.binary.matrix_multiply', 'matrix_multiply'>
-	| PythonMap['nodes']['expression.binary.matrix_multiply']
-	| BuildInput<PythonMap, 'expression.binary.membership.in'>
-	| TailInput<PythonMap, 'expression.binary.membership.in', 'in'>
-	| PythonMap['nodes']['expression.binary.membership.in']
-	| BuildInput<PythonMap, 'expression.binary.membership.not_in'>
-	| TailInput<PythonMap, 'expression.binary.membership.not_in', 'not_in'>
-	| PythonMap['nodes']['expression.binary.membership.not_in']
-	| BuildInput<PythonMap, 'expression.binary.shift.left'>
-	| TailInput<PythonMap, 'expression.binary.shift.left', 'left'>
-	| PythonMap['nodes']['expression.binary.shift.left']
-	| BuildInput<PythonMap, 'expression.binary.shift.right'>
-	| TailInput<PythonMap, 'expression.binary.shift.right', 'right'>
-	| PythonMap['nodes']['expression.binary.shift.right']
-	| BuildInput<PythonMap, 'expression.call'>
-	| TailInput<PythonMap, 'expression.call', 'call'>
-	| PythonMap['nodes']['expression.call']
-	| BuildInput<PythonMap, 'expression.call.member'>
-	| TailInput<PythonMap, 'expression.call.member', 'call.member'>
-	| PythonMap['nodes']['expression.call.member']
-	| BuildInput<PythonMap, 'expression.collection.list'>
-	| TailInput<PythonMap, 'expression.collection.list', 'collection.list'>
-	| PythonMap['nodes']['expression.collection.list']
-	| BuildInput<PythonMap, 'expression.collection.map'>
-	| TailInput<PythonMap, 'expression.collection.map', 'collection.map'>
-	| PythonMap['nodes']['expression.collection.map']
-	| BuildInput<PythonMap, 'expression.collection.set'>
-	| TailInput<PythonMap, 'expression.collection.set', 'collection.set'>
-	| PythonMap['nodes']['expression.collection.set']
-	| BuildInput<PythonMap, 'expression.collection.tuple'>
-	| TailInput<PythonMap, 'expression.collection.tuple', 'tuple'>
-	| PythonMap['nodes']['expression.collection.tuple']
-	| BuildInput<PythonMap, 'expression.comprehension.generator'>
-	| TailInput<PythonMap, 'expression.comprehension.generator', 'generator'>
-	| PythonMap['nodes']['expression.comprehension.generator']
-	| BuildInput<PythonMap, 'expression.comprehension.list'>
-	| TailInput<PythonMap, 'expression.comprehension.list', 'comprehension.list'>
-	| PythonMap['nodes']['expression.comprehension.list']
-	| BuildInput<PythonMap, 'expression.comprehension.map'>
-	| TailInput<PythonMap, 'expression.comprehension.map', 'comprehension.map'>
-	| PythonMap['nodes']['expression.comprehension.map']
-	| BuildInput<PythonMap, 'expression.comprehension.set'>
-	| TailInput<PythonMap, 'expression.comprehension.set', 'comprehension.set'>
-	| PythonMap['nodes']['expression.comprehension.set']
-	| BuildInput<PythonMap, 'expression.conditional'>
-	| TailInput<PythonMap, 'expression.conditional', 'conditional'>
-	| PythonMap['nodes']['expression.conditional']
-	| BuildInput<PythonMap, 'expression.lambda'>
-	| TailInput<PythonMap, 'expression.lambda', 'lambda'>
-	| PythonMap['narrowings']['type.union']['types']['expression.lambda']
-	| BuildInput<PythonMap, 'expression.member'>
-	| PythonMap['nodes']['expression.member']
-	| BuildInput<PythonMap, 'expression.parenthesized'>
-	| TailInput<PythonMap, 'expression.parenthesized', 'parenthesized'>
-	| PythonMap['nodes']['expression.parenthesized']
-	| BuildInput<PythonMap, 'expression.subscript'>
-	| TailInput<PythonMap, 'expression.subscript', 'subscript'>
-	| PythonMap['nodes']['expression.subscript']
-	| BuildInput<PythonMap, 'expression.unary.bitwise_not'>
-	| TailInput<PythonMap, 'expression.unary.bitwise_not', 'bitwise_not'>
-	| PythonMap['nodes']['expression.unary.bitwise_not']
-	| BuildInput<PythonMap, 'expression.unary.negation'>
-	| TailInput<PythonMap, 'expression.unary.negation', 'negation'>
-	| PythonMap['nodes']['expression.unary.negation']
-	| BuildInput<PythonMap, 'expression.unary.not'>
-	| TailInput<PythonMap, 'expression.unary.not', 'not'>
-	| PythonMap['nodes']['expression.unary.not']
-	| BuildInput<PythonMap, 'expression.unary.plus'>
-	| TailInput<PythonMap, 'expression.unary.plus', 'plus'>
-	| PythonMap['nodes']['expression.unary.plus']
-	| BuildInput<PythonMap, 'identifier'>
-	| PythonMap['nodes']['identifier']
-	| BuildInput<PythonMap, 'identifier.qualified'>
-	| TailInput<PythonMap, 'identifier.qualified', 'qualified'>
-	| PythonMap['nodes']['identifier.qualified']
-	| BuildInput<PythonMap, 'literal.boolean.false'>
-	| TailInput<PythonMap, 'literal.boolean.false', 'false'>
-	| PythonMap['nodes']['literal.boolean.false']
-	| BuildInput<PythonMap, 'literal.boolean.true'>
-	| TailInput<PythonMap, 'literal.boolean.true', 'true'>
-	| PythonMap['nodes']['literal.boolean.true']
-	| BuildInput<PythonMap, 'literal.ellipsis'>
-	| TailInput<PythonMap, 'literal.ellipsis', 'ellipsis'>
-	| PythonMap['nodes']['literal.ellipsis']
-	| BuildInput<PythonMap, 'literal.null'>
-	| TailInput<PythonMap, 'literal.null', 'null'>
-	| PythonMap['nodes']['literal.null']
-	| BuildInput<PythonMap, 'literal.number.float'>
-	| TailInput<PythonMap, 'literal.number.float', 'float'>
-	| PythonMap['nodes']['literal.number.float']
-	| BuildInput<PythonMap, 'literal.number.float.leading_point'>
-	| TailInput<PythonMap, 'literal.number.float.leading_point', 'leading_point'>
-	| PythonMap['nodes']['literal.number.float.leading_point']
-	| BuildInput<PythonMap, 'literal.number.float.scientific'>
-	| TailInput<PythonMap, 'literal.number.float.scientific', 'scientific'>
-	| PythonMap['nodes']['literal.number.float.scientific']
-	| BuildInput<PythonMap, 'literal.number.integer'>
-	| TailInput<PythonMap, 'literal.number.integer', 'integer'>
-	| PythonMap['nodes']['literal.number.integer']
-	| BuildInput<PythonMap, 'literal.number.integer.big'>
-	| TailInput<PythonMap, 'literal.number.integer.big', 'big'>
-	| PythonMap['nodes']['literal.number.integer.big']
-	| BuildInput<PythonMap, 'literal.number.integer.big.binary'>
-	| TailInput<PythonMap, 'literal.number.integer.big.binary', 'big.binary'>
-	| PythonMap['nodes']['literal.number.integer.big.binary']
-	| BuildInput<PythonMap, 'literal.number.integer.big.hex'>
-	| TailInput<PythonMap, 'literal.number.integer.big.hex', 'big.hex'>
-	| PythonMap['nodes']['literal.number.integer.big.hex']
-	| BuildInput<PythonMap, 'literal.number.integer.big.octal'>
-	| TailInput<PythonMap, 'literal.number.integer.big.octal', 'big.octal'>
-	| PythonMap['nodes']['literal.number.integer.big.octal']
-	| BuildInput<PythonMap, 'literal.number.integer.binary'>
-	| TailInput<PythonMap, 'literal.number.integer.binary', 'integer.binary'>
-	| PythonMap['nodes']['literal.number.integer.binary']
-	| BuildInput<PythonMap, 'literal.number.integer.hex'>
-	| TailInput<PythonMap, 'literal.number.integer.hex', 'integer.hex'>
-	| PythonMap['nodes']['literal.number.integer.hex']
-	| BuildInput<PythonMap, 'literal.number.integer.imaginary'>
-	| TailInput<PythonMap, 'literal.number.integer.imaginary', 'imaginary'>
-	| PythonMap['nodes']['literal.number.integer.imaginary']
-	| BuildInput<PythonMap, 'literal.number.integer.octal'>
-	| TailInput<PythonMap, 'literal.number.integer.octal', 'integer.octal'>
-	| PythonMap['nodes']['literal.number.integer.octal']
-	| BuildInput<PythonMap, 'literal.string'>
-	| TailInput<PythonMap, 'literal.string', 'string'>
-	| PythonMap['nodes']['literal.string']
-	| BuildInput<PythonMap, 'literal.string.bytes'>
-	| TailInput<PythonMap, 'literal.string.bytes', 'bytes'>
-	| PythonMap['nodes']['literal.string.bytes']
-	| BuildInput<PythonMap, 'literal.string.bytes.multiline'>
-	| TailInput<PythonMap, 'literal.string.bytes.multiline', 'bytes.multiline'>
-	| PythonMap['nodes']['literal.string.bytes.multiline']
-	| BuildInput<PythonMap, 'literal.string.bytes.raw'>
-	| TailInput<PythonMap, 'literal.string.bytes.raw', 'bytes.raw'>
-	| PythonMap['nodes']['literal.string.bytes.raw']
-	| BuildInput<PythonMap, 'literal.string.bytes.raw.multiline'>
-	| TailInput<PythonMap, 'literal.string.bytes.raw.multiline', 'bytes.raw.multiline'>
-	| PythonMap['nodes']['literal.string.bytes.raw.multiline']
-	| BuildInput<PythonMap, 'literal.string.concatenated'>
-	| TailInput<PythonMap, 'literal.string.concatenated', 'concatenated'>
-	| PythonMap['nodes']['literal.string.concatenated']
-	| BuildInput<PythonMap, 'literal.string.interpolated'>
-	| TailInput<PythonMap, 'literal.string.interpolated', 'interpolated'>
-	| PythonMap['nodes']['literal.string.interpolated']
-	| BuildInput<PythonMap, 'literal.string.interpolated.deferred'>
-	| TailInput<PythonMap, 'literal.string.interpolated.deferred', 'deferred'>
-	| PythonMap['nodes']['literal.string.interpolated.deferred']
-	| BuildInput<PythonMap, 'literal.string.interpolated.deferred.multiline'>
-	| TailInput<PythonMap, 'literal.string.interpolated.deferred.multiline', 'deferred.multiline'>
-	| PythonMap['nodes']['literal.string.interpolated.deferred.multiline']
-	| BuildInput<PythonMap, 'literal.string.interpolated.deferred.raw'>
-	| TailInput<PythonMap, 'literal.string.interpolated.deferred.raw', 'deferred.raw'>
-	| PythonMap['nodes']['literal.string.interpolated.deferred.raw']
-	| BuildInput<PythonMap, 'literal.string.interpolated.deferred.raw.multiline'>
-	| TailInput<PythonMap, 'literal.string.interpolated.deferred.raw.multiline', 'deferred.raw.multiline'>
-	| PythonMap['nodes']['literal.string.interpolated.deferred.raw.multiline']
-	| BuildInput<PythonMap, 'literal.string.interpolated.multiline'>
-	| TailInput<PythonMap, 'literal.string.interpolated.multiline', 'interpolated.multiline'>
-	| PythonMap['nodes']['literal.string.interpolated.multiline']
-	| BuildInput<PythonMap, 'literal.string.interpolated.raw'>
-	| TailInput<PythonMap, 'literal.string.interpolated.raw', 'interpolated.raw'>
-	| PythonMap['nodes']['literal.string.interpolated.raw']
-	| BuildInput<PythonMap, 'literal.string.interpolated.raw.multiline'>
-	| TailInput<PythonMap, 'literal.string.interpolated.raw.multiline', 'interpolated.raw.multiline'>
-	| PythonMap['nodes']['literal.string.interpolated.raw.multiline']
-	| BuildInput<PythonMap, 'literal.string.multiline'>
-	| TailInput<PythonMap, 'literal.string.multiline', 'string.multiline'>
-	| PythonMap['nodes']['literal.string.multiline']
-	| BuildInput<PythonMap, 'literal.string.raw'>
-	| TailInput<PythonMap, 'literal.string.raw', 'string.raw'>
-	| PythonMap['nodes']['literal.string.raw']
-	| BuildInput<PythonMap, 'literal.string.raw.multiline'>
-	| TailInput<PythonMap, 'literal.string.raw.multiline', 'string.raw.multiline'>
-	| PythonMap['nodes']['literal.string.raw.multiline']
-	| BuildInput<PythonMap, 'literal.string.unicode'>
-	| TailInput<PythonMap, 'literal.string.unicode', 'unicode'>
-	| PythonMap['nodes']['literal.string.unicode']
-	| BuildInput<PythonMap, 'pattern.element.spread'>
-	| TailInput<PythonMap, 'pattern.element.spread', 'spread'>
-	| PythonMap['narrowings']['type.union']['types']['pattern.element.spread']
-	| BuildInput<PythonMap, 'type.constrained'>
-	| TailInput<PythonMap, 'type.constrained', 'constrained'>
-	| PythonMap['nodes']['type.constrained']
-	| BuildInput<PythonMap, 'type.expression.instantiation'>
-	| TailInput<PythonMap, 'type.expression.instantiation', 'instantiation'>
-	| PythonMap['nodes']['type.expression.instantiation']
-	| BuildInput<PythonMap, 'type.expression.instantiation.nullable'>
-	| TailInput<PythonMap, 'type.expression.instantiation.nullable', 'nullable'>
-	| PythonMap['nodes']['type.expression.instantiation.nullable']
-	| BuildInput<PythonMap, 'type.rest'>
-	| TailInput<PythonMap, 'type.rest', 'rest'>
-	| PythonMap['nodes']['type.rest']
-	| BuildInput<PythonMap, 'type.union'>
-	| TailInput<PythonMap, 'type.union', 'union'>
-	| PythonMap['nodes']['type.union'];
-const type_union$233_types = (value: type_union$233_types$Item) => {
-	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.type(b.identifier(value));
-		return b.type(b.identifier(value));
-	}
-	if (typeof value === 'bigint') {
-		return b.type(literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value }));
-	}
-	if (typeof value === 'number') {
-		if (Number.isSafeInteger(value)) {
-			return b.type(literal_number_integer$100({ $path: 'literal.number.integer', $value: value }));
-		}
-		return b.type(literal_number_float$101({ $path: 'literal.number.float', $value: value }));
-	}
-	if (typeof value === 'boolean') {
-		if (value === true) return b.type(literal_boolean_true$68({ $path: 'literal.boolean.true', $value: value }));
-		if (value === false) return b.type(literal_boolean_false$69({ $path: 'literal.boolean.false', $value: value }));
-	}
-	if (isNode(value)) {
-		if (
-			seated(
-				value,
-				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 210, 211, 212, 213,
-					214, 217, 218, 225, 226, 228, 231, 232, 233, 234, 235, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251,
-					252, 259, 260, 261, 293, 294, 295, 296, 297
-				]
-			)
-		)
-			return b.type(value);
-		return unseated('type.union.types', value);
-	}
-	switch (value.$path) {
-		case 'assignment':
-		case 'expression.assignment':
-			return b.type(expression_assignment$148(value));
-		case 'await':
-		case 'expression.await':
-			return b.type(expression_await$261(value));
-		case 'add':
-		case 'expression.binary.arithmetic.add':
-			return b.type(expression_binary_arithmetic_add$213(value));
-		case 'divide':
-		case 'expression.binary.arithmetic.divide':
-			return b.type(expression_binary_arithmetic_divide$213(value));
-		case 'exponent':
-		case 'expression.binary.arithmetic.exponent':
-			return b.type(expression_binary_arithmetic_exponent$213(value));
-		case 'floor_divide':
-		case 'expression.binary.arithmetic.floor_divide':
-			return b.type(expression_binary_arithmetic_floor_divide$213(value));
-		case 'modulo':
-		case 'expression.binary.arithmetic.modulo':
-			return b.type(expression_binary_arithmetic_modulo$213(value));
-		case 'multiply':
-		case 'expression.binary.arithmetic.multiply':
-			return b.type(expression_binary_arithmetic_multiply$213(value));
-		case 'subtract':
-		case 'expression.binary.arithmetic.subtract':
-			return b.type(expression_binary_arithmetic_subtract$213(value));
-		case 'bitwise.and':
-		case 'expression.binary.bitwise.and':
-			return b.type(expression_binary_bitwise_and$213(value));
-		case 'bitwise.or':
-		case 'expression.binary.bitwise.or':
-			return b.type(expression_binary_bitwise_or$213(value));
-		case 'xor':
-		case 'expression.binary.bitwise.xor':
-			return b.type(expression_binary_bitwise_xor$213(value));
-		case 'chain':
-		case 'expression.binary.comparison.chain':
-			return b.type(expression_binary_comparison_chain$217(value));
-		case 'equal':
-		case 'expression.binary.comparison.equal':
-			return unbuilt('type.union.types', value);
-		case 'greater':
-		case 'expression.binary.comparison.greater':
-			return unbuilt('type.union.types', value);
-		case 'greater_equal':
-		case 'expression.binary.comparison.greater_equal':
-			return unbuilt('type.union.types', value);
-		case 'less':
-		case 'expression.binary.comparison.less':
-			return unbuilt('type.union.types', value);
-		case 'less_equal':
-		case 'expression.binary.comparison.less_equal':
-			return unbuilt('type.union.types', value);
-		case 'not_equal':
-		case 'expression.binary.comparison.not_equal':
-			return unbuilt('type.union.types', value);
-		case 'legacy':
-		case 'expression.binary.comparison.not_equal.legacy':
-			return unbuilt('type.union.types', value);
-		case 'is':
-		case 'expression.binary.identity.is':
-			return unbuilt('type.union.types', value);
-		case 'is_not':
-		case 'expression.binary.identity.is_not':
-			return unbuilt('type.union.types', value);
-		case 'logical.and':
-		case 'expression.binary.logical.and':
-			return b.type(expression_binary_logical_and$212(value));
-		case 'logical.or':
-		case 'expression.binary.logical.or':
-			return b.type(expression_binary_logical_or$212(value));
-		case 'matrix_multiply':
-		case 'expression.binary.matrix_multiply':
-			return b.type(expression_binary_matrix_multiply$213(value));
-		case 'in':
-		case 'expression.binary.membership.in':
-			return unbuilt('type.union.types', value);
-		case 'not_in':
-		case 'expression.binary.membership.not_in':
-			return unbuilt('type.union.types', value);
-		case 'left':
-		case 'expression.binary.shift.left':
-			return b.type(expression_binary_shift_left$213(value));
-		case 'right':
-		case 'expression.binary.shift.right':
-			return b.type(expression_binary_shift_right$213(value));
-		case 'call':
-		case 'expression.call':
-			return b.type(expression_call$228(value));
-		case 'call.member':
-		case 'expression.call.member':
-			return unbuilt('type.union.types', value);
-		case 'collection.list':
-		case 'expression.collection.list':
-			return b.type(expression_collection_list$237(value));
-		case 'collection.map':
-		case 'expression.collection.map':
-			return b.type(expression_collection_map$240(value));
-		case 'collection.set':
-		case 'expression.collection.set':
-			return b.type(expression_collection_set$238(value));
-		case 'tuple':
-		case 'expression.collection.tuple':
-			return b.type(expression_collection_tuple$239(value));
-		case 'generator':
-		case 'expression.comprehension.generator':
-			return b.type(expression_comprehension_generator$245(value));
-		case 'comprehension.list':
-		case 'expression.comprehension.list':
-			return b.type(expression_comprehension_list$242(value));
-		case 'comprehension.map':
-		case 'expression.comprehension.map':
-			return b.type(expression_comprehension_map$243(value));
-		case 'comprehension.set':
-		case 'expression.comprehension.set':
-			return b.type(expression_comprehension_set$244(value));
-		case 'conditional':
-		case 'expression.conditional':
-			return b.type(expression_conditional$250(value));
-		case 'lambda':
-		case 'expression.lambda':
-			return b.type(expression_lambda$218(value));
-		case 'expression.member':
-			return unbuilt('type.union.types', value);
-		case 'parenthesized':
-		case 'expression.parenthesized':
-			return b.type(expression_parenthesized$246(value));
-		case 'subscript':
-		case 'expression.subscript':
-			return b.type(expression_subscript$226(value));
-		case 'bitwise_not':
-		case 'expression.unary.bitwise_not':
-			return b.type(expression_unary_bitwise_not$214(value));
-		case 'negation':
-		case 'expression.unary.negation':
-			return b.type(expression_unary_negation$214(value));
-		case 'not':
-		case 'expression.unary.not':
-			return b.type(expression_unary_not$211(value));
-		case 'plus':
-		case 'expression.unary.plus':
-			return b.type(expression_unary_plus$214(value));
-		case 'identifier':
-			return b.type(identifier$1(value));
-		case 'qualified':
-		case 'identifier.qualified':
-			return b.type(identifier_qualified$235(value));
-		case 'false':
-		case 'literal.boolean.false':
-			return b.type(literal_boolean_false$69(value));
-		case 'true':
-		case 'literal.boolean.true':
-			return b.type(literal_boolean_true$68(value));
-		case 'ellipsis':
-		case 'literal.ellipsis':
-			return b.type(literal_ellipsis$63(value));
-		case 'null':
-		case 'literal.null':
-			return b.type(literal_null$70(value));
-		case 'float':
-		case 'literal.number.float':
-			return b.type(literal_number_float$101(value));
-		case 'leading_point':
-		case 'literal.number.float.leading_point':
-			return b.type(literal_number_float_leading_point$102(value));
-		case 'scientific':
-		case 'literal.number.float.scientific':
-			return b.type(literal_number_float_scientific$103(value));
-		case 'integer':
-		case 'literal.number.integer':
-			return b.type(literal_number_integer$100(value));
-		case 'big':
-		case 'literal.number.integer.big':
-			return b.type(literal_number_integer_big$98(value));
-		case 'big.binary':
-		case 'literal.number.integer.big.binary':
-			return b.type(literal_number_integer_big_binary$94(value));
-		case 'big.hex':
-		case 'literal.number.integer.big.hex':
-			return b.type(literal_number_integer_big_hex$90(value));
-		case 'big.octal':
-		case 'literal.number.integer.big.octal':
-			return b.type(literal_number_integer_big_octal$92(value));
-		case 'integer.binary':
-		case 'literal.number.integer.binary':
-			return b.type(literal_number_integer_binary$95(value));
-		case 'integer.hex':
-		case 'literal.number.integer.hex':
-			return b.type(literal_number_integer_hex$91(value));
-		case 'imaginary':
-		case 'literal.number.integer.imaginary':
-			return unbuilt('type.union.types', value);
-		case 'integer.octal':
-		case 'literal.number.integer.octal':
-			return b.type(literal_number_integer_octal$93(value));
-		case 'string':
-		case 'literal.string':
-			return b.type(literal_string$252(value));
-		case 'bytes':
-		case 'literal.string.bytes':
-			return b.type(literal_string_bytes$252(value));
-		case 'bytes.multiline':
-		case 'literal.string.bytes.multiline':
-			return unbuilt('type.union.types', value);
-		case 'bytes.raw':
-		case 'literal.string.bytes.raw':
-			return unbuilt('type.union.types', value);
-		case 'bytes.raw.multiline':
-		case 'literal.string.bytes.raw.multiline':
-			return unbuilt('type.union.types', value);
-		case 'concatenated':
-		case 'literal.string.concatenated':
-			return b.type(literal_string_concatenated$251(value));
-		case 'interpolated':
-		case 'literal.string.interpolated':
-			return b.type(literal_string_interpolated$252(value));
-		case 'deferred':
-		case 'literal.string.interpolated.deferred':
-			return b.type(literal_string_interpolated_deferred$252(value));
-		case 'deferred.multiline':
-		case 'literal.string.interpolated.deferred.multiline':
-			return unbuilt('type.union.types', value);
-		case 'deferred.raw':
-		case 'literal.string.interpolated.deferred.raw':
-			return b.type(literal_string_interpolated_deferred_raw$252(value));
-		case 'deferred.raw.multiline':
-		case 'literal.string.interpolated.deferred.raw.multiline':
-			return unbuilt('type.union.types', value);
-		case 'interpolated.multiline':
-		case 'literal.string.interpolated.multiline':
-			return unbuilt('type.union.types', value);
-		case 'interpolated.raw':
-		case 'literal.string.interpolated.raw':
-			return b.type(literal_string_interpolated_raw$252(value));
-		case 'interpolated.raw.multiline':
-		case 'literal.string.interpolated.raw.multiline':
-			return unbuilt('type.union.types', value);
-		case 'string.multiline':
-		case 'literal.string.multiline':
-			return unbuilt('type.union.types', value);
-		case 'string.raw':
-		case 'literal.string.raw':
-			return unbuilt('type.union.types', value);
-		case 'string.raw.multiline':
-		case 'literal.string.raw.multiline':
-			return unbuilt('type.union.types', value);
-		case 'unicode':
-		case 'literal.string.unicode':
-			return b.type(literal_string_unicode$252(value));
-		case 'spread':
-		case 'pattern.element.spread':
-			return b.type(pattern_element_spread$205(value));
-		case 'constrained':
-		case 'type.constrained':
-			return b.type(type_constrained$234(value));
-		case 'instantiation':
-		case 'type.expression.instantiation':
-			return b.type(type_expression_instantiation$232(value));
-		case 'nullable':
-		case 'type.expression.instantiation.nullable':
-			return unbuilt('type.union.types', value);
-		case 'rest':
-		case 'type.rest':
-			return b.type(type_rest$231(value));
-		case 'union':
-		case 'type.union':
-			return b.type(type_union$233(value));
-		default:
-			return unbuilt('type.union.types', value);
 	}
 };
 const argument_named$236 = (
@@ -91140,6 +91076,18 @@ const type_constrained$234 = (
 		constraint: type_constrained$234_constraint(input.constraint)
 	});
 };
+const type_expression_binary_logical_or$233 = (
+	input: PathInput<PythonMap, 'type.expression.binary.logical.or'>
+): ReturnType<typeof b.unionType> => {
+	const unroutedSlot = unroutedIn(input, ['types']);
+	if (unroutedSlot !== undefined) return unrouted('type.expression.binary.logical.or', unroutedSlot);
+	return b.unionType(
+		...nonEmpty(
+			'type.expression.binary.logical.or.types',
+			(input.types ?? []).map(type_expression_binary_logical_or$233_types)
+		)
+	);
+};
 const type_expression_instantiation$232 = (
 	input: PathInput<PythonMap, 'type.expression.instantiation', 'instantiation'>
 ): ReturnType<typeof b.genericType> => {
@@ -91164,11 +91112,6 @@ const type_rest$231 = (input: PathInput<PythonMap, 'type.rest', 'rest'>): Return
 	const unroutedSlot = unroutedIn(input, ['type']);
 	if (unroutedSlot !== undefined) return unrouted('type.rest', unroutedSlot);
 	return b.splatType(type_rest$231_type(input.type));
-};
-const type_union$233 = (input: PathInput<PythonMap, 'type.union', 'union'>): ReturnType<typeof b.unionType> => {
-	const unroutedSlot = unroutedIn(input, ['types']);
-	if (unroutedSlot !== undefined) return unrouted('type.union', unroutedSlot);
-	return b.unionType(...nonEmpty('type.union.types', (input.types ?? []).map(type_union$233_types)));
 };
 const argument_named = (input: PathInput<PythonMap, 'argument.named'>) => {
 	return argument_named$236(input);
@@ -91724,14 +91667,14 @@ const statement_try = (input: PathInput<PythonMap, 'statement.try'>) => {
 const type_constrained = (input: PathInput<PythonMap, 'type.constrained'>) => {
 	return type_constrained$234(input);
 };
+const type_expression_binary_logical_or = (input: PathInput<PythonMap, 'type.expression.binary.logical.or'>) => {
+	return type_expression_binary_logical_or$233(input);
+};
 const type_expression_instantiation = (input: PathInput<PythonMap, 'type.expression.instantiation'>) => {
 	return type_expression_instantiation$232(input);
 };
 const type_rest = (input: PathInput<PythonMap, 'type.rest'>) => {
 	return type_rest$231(input);
-};
-const type_union = (input: PathInput<PythonMap, 'type.union'>) => {
-	return type_union$233(input);
 };
 export const portableBuild = {
 	argument: { named: argument_named },
@@ -91900,8 +91843,10 @@ export const portableBuild = {
 	},
 	type: {
 		constrained: type_constrained,
-		expression: { instantiation: type_expression_instantiation },
-		rest: type_rest,
-		union: type_union
+		expression: {
+			binary: { logical: { or: type_expression_binary_logical_or } },
+			instantiation: type_expression_instantiation
+		},
+		rest: type_rest
 	}
 };

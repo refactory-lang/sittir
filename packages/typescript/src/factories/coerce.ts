@@ -518,31 +518,31 @@ const _BARE_ACCEPTS: Record<string, ReadonlySet<number> | undefined> = {
 	type_annotation: new Set([
 		1, 38, 39, 40, 41, 42, 44, 88, 105, 109, 120, 121, 122, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143,
 		242, 277, 279, 280, 281, 332, 333, 334, 335, 337, 340, 341, 342, 343, 346, 347, 348, 349, 350, 351, 352, 354, 355,
-		357, 366, 367, 368, 371, 381, 392, 397, 404, 426, 427, 450, 451, 452, 453, 524
+		357, 366, 367, 368, 371, 381, 392, 397, 404, 426, 427, 450, 452, 524
 	]),
 	asserts: new Set([1, 277, 344]),
 	asserts_annotation: new Set([329]),
 	optional_type: new Set([
 		1, 38, 39, 40, 41, 42, 44, 88, 105, 109, 120, 121, 122, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143,
 		242, 277, 279, 280, 281, 332, 333, 334, 335, 337, 340, 341, 342, 343, 346, 347, 348, 349, 350, 351, 352, 354, 355,
-		357, 366, 367, 368, 371, 381, 392, 397, 404, 426, 427, 450, 451, 452, 453, 524
+		357, 366, 367, 368, 371, 381, 392, 397, 404, 426, 427, 450, 452, 524
 	]),
 	rest_type: new Set([
 		1, 38, 39, 40, 41, 42, 44, 88, 105, 109, 120, 121, 122, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143,
 		242, 277, 279, 280, 281, 332, 333, 334, 335, 337, 340, 341, 342, 343, 346, 347, 348, 349, 350, 351, 352, 354, 355,
-		357, 366, 367, 368, 371, 381, 392, 397, 404, 426, 427, 450, 451, 452, 453, 524
+		357, 366, 367, 368, 371, 381, 392, 397, 404, 426, 427, 450, 452, 524
 	]),
 	template_type: new Set([
 		1, 38, 39, 40, 41, 42, 44, 88, 105, 109, 120, 121, 122, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143,
 		242, 277, 279, 280, 281, 332, 333, 334, 335, 337, 340, 341, 342, 343, 346, 347, 348, 349, 350, 351, 352, 354, 355,
-		357, 366, 367, 368, 371, 381, 392, 397, 404, 426, 427, 450, 451, 452, 453, 524
+		357, 366, 367, 368, 371, 381, 392, 397, 404, 426, 427, 450, 452, 524
 	]),
 	type_predicate_annotation: new Set([344]),
 	type_query: new Set([1, 277, 346, 347, 348, 392]),
 	index_type_query: new Set([
 		1, 38, 39, 40, 41, 42, 44, 88, 105, 109, 120, 121, 122, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143,
 		242, 277, 279, 280, 281, 332, 333, 334, 335, 337, 340, 341, 342, 343, 346, 347, 348, 349, 350, 351, 352, 354, 355,
-		357, 366, 367, 368, 371, 381, 392, 397, 404, 426, 427, 450, 451, 452, 453, 524
+		357, 366, 367, 368, 371, 381, 392, 397, 404, 426, 427, 450, 452, 524
 	]),
 	literal_type: new Set([
 		105, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 279, 280, 281, 404, 426, 427
@@ -550,38 +550,38 @@ const _BARE_ACCEPTS: Record<string, ReadonlySet<number> | undefined> = {
 	parenthesized_type: new Set([
 		1, 38, 39, 40, 41, 42, 44, 88, 105, 109, 120, 121, 122, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143,
 		242, 277, 279, 280, 281, 332, 333, 334, 335, 337, 340, 341, 342, 343, 346, 347, 348, 349, 350, 351, 352, 354, 355,
-		357, 366, 367, 368, 371, 381, 392, 397, 404, 426, 427, 450, 451, 452, 453, 524
+		357, 366, 367, 368, 371, 381, 392, 397, 404, 426, 427, 450, 452, 524
 	]),
 	type_arguments: new Set([
 		1, 38, 39, 40, 41, 42, 44, 88, 105, 109, 120, 121, 122, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143,
 		242, 277, 279, 280, 281, 332, 333, 334, 335, 337, 340, 341, 342, 343, 346, 347, 348, 349, 350, 351, 352, 354, 355,
-		357, 366, 367, 368, 371, 379, 381, 392, 397, 404, 426, 427, 450, 451, 452, 453, 524
+		357, 366, 367, 368, 371, 379, 381, 392, 397, 404, 426, 427, 450, 452, 524
 	]),
 	type_parameters: new Set([1, 361, 380]),
 	default_type: new Set([
 		1, 38, 39, 40, 41, 42, 44, 88, 105, 109, 120, 121, 122, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143,
 		242, 277, 279, 280, 281, 332, 333, 334, 335, 337, 340, 341, 342, 343, 346, 347, 348, 349, 350, 351, 352, 354, 355,
-		357, 366, 367, 368, 371, 381, 392, 397, 404, 426, 427, 450, 451, 452, 453, 524
+		357, 366, 367, 368, 371, 381, 392, 397, 404, 426, 427, 450, 452, 524
 	]),
 	constraint: new Set([
 		1, 38, 39, 40, 41, 42, 44, 88, 105, 109, 120, 121, 122, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143,
 		242, 277, 279, 280, 281, 332, 333, 334, 335, 337, 340, 341, 342, 343, 346, 347, 348, 349, 350, 351, 352, 354, 355,
-		357, 366, 367, 368, 371, 381, 392, 397, 404, 426, 427, 450, 451, 452, 453, 524
+		357, 366, 367, 368, 371, 381, 392, 397, 404, 426, 427, 450, 452, 524
 	]),
 	array_type: new Set([
 		1, 38, 39, 40, 41, 42, 44, 88, 105, 109, 120, 121, 122, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143,
 		242, 277, 279, 280, 281, 332, 333, 334, 335, 337, 340, 341, 342, 343, 346, 347, 348, 349, 350, 351, 352, 354, 355,
-		357, 366, 367, 368, 371, 381, 392, 397, 404, 426, 427, 450, 451, 452, 453, 524
+		357, 366, 367, 368, 371, 381, 392, 397, 404, 426, 427, 450, 452, 524
 	]),
 	tuple_type: new Set([
 		1, 38, 39, 40, 41, 42, 44, 88, 105, 109, 120, 121, 122, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143,
 		242, 277, 279, 280, 281, 332, 333, 334, 335, 337, 340, 341, 342, 343, 346, 347, 348, 349, 350, 351, 352, 354, 355,
-		357, 366, 367, 368, 371, 381, 392, 397, 404, 426, 427, 450, 451, 452, 453, 524
+		357, 366, 367, 368, 371, 381, 392, 397, 404, 426, 427, 450, 452, 524
 	]),
 	readonly_type: new Set([
 		1, 38, 39, 40, 41, 42, 44, 88, 105, 109, 120, 121, 122, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143,
 		242, 277, 279, 280, 281, 332, 333, 334, 335, 337, 340, 341, 342, 343, 346, 347, 348, 349, 350, 351, 352, 354, 355,
-		357, 366, 367, 368, 371, 381, 392, 397, 404, 426, 427, 450, 451, 452, 453, 524
+		357, 366, 367, 368, 371, 381, 392, 397, 404, 426, 427, 450, 452, 524
 	]),
 	export_specifiers: new Set([1, 192, 426, 427]),
 	import_specifiers: new Set([416, 417]),
@@ -599,13 +599,13 @@ const _BARE_ACCEPTS: Record<string, ReadonlySet<number> | undefined> = {
 	types: new Set([
 		1, 38, 39, 40, 41, 42, 44, 88, 105, 109, 120, 121, 122, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143,
 		242, 277, 279, 280, 281, 332, 333, 334, 335, 337, 340, 341, 342, 343, 346, 347, 348, 349, 350, 351, 352, 354, 355,
-		357, 366, 367, 368, 371, 381, 392, 397, 404, 426, 427, 450, 451, 452, 453, 524
+		357, 366, 367, 368, 371, 381, 392, 397, 404, 426, 427, 450, 452, 524
 	]),
 	type_parameters_elements: new Set([1, 361]),
 	tuple_type_members: new Set([
 		1, 38, 39, 40, 41, 42, 44, 88, 105, 109, 120, 121, 122, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143,
 		242, 277, 279, 280, 281, 332, 333, 334, 335, 337, 340, 341, 342, 343, 346, 347, 348, 349, 350, 351, 352, 354, 355,
-		357, 366, 367, 368, 371, 381, 392, 397, 404, 426, 427, 450, 451, 452, 453, 524
+		357, 366, 367, 368, 371, 381, 392, 397, 404, 426, 427, 450, 452, 524
 	]),
 	import_clause_group: new Set([1, 199, 200, 373, 416, 417]),
 	import_attribute_elements: new Set([291]),
@@ -922,12 +922,10 @@ const _wrapKindIds: { readonly [kind: string]: number } = {
 	export_statement_default_declaration_default_kw_value: TSKindId.ExportStatementDefaultDeclarationDefaultKwValue,
 	for_declaration_var_kind: TSKindId.ForDeclarationVarKind,
 	for_initializer_var_kind: TSKindId.ForInitializerVarKind,
-	union_type_list: TSKindId.UnionTypeList,
-	union_type_prefix: TSKindId.UnionTypePrefix,
-	intersection_type_list: TSKindId.IntersectionTypeList,
-	intersection_type_prefix: TSKindId.IntersectionTypePrefix,
 	setter_parameters: TSKindId.SetterParameters,
-	formal_parameters_elements_receiver_group: TSKindId.FormalParametersElementsReceiverGroup
+	formal_parameters_elements_receiver_group: TSKindId.FormalParametersElementsReceiverGroup,
+	or_type_expression: TSKindId.OrTypeExpression,
+	and_type_expression: TSKindId.AndTypeExpression
 };
 
 const _wrapElementKinds: { readonly [kind: string]: string } = {
@@ -981,12 +979,10 @@ const _wrapElementKinds: { readonly [kind: string]: string } = {
 	export_statement_default_declaration_default_kw_value: 'expression',
 	for_declaration_var_kind: 'for_binding',
 	for_initializer_var_kind: 'variable_declarator',
-	union_type_list: 'type',
-	union_type_prefix: 'type',
-	intersection_type_list: 'type',
-	intersection_type_prefix: 'type',
 	setter_parameters: 'setter_parameter',
-	formal_parameters_elements_receiver_group: 'formal_parameters_elements'
+	formal_parameters_elements_receiver_group: 'formal_parameters_elements',
+	or_type_expression: 'type',
+	and_type_expression: 'type'
 };
 
 const _wrapDirectKinds: ReadonlySet<string> = new Set([
@@ -1266,20 +1262,16 @@ function _wrapWithChildren(kind: string, children: readonly unknown[]): unknown 
 			return F.buildForDeclarationVarKind(children[0] as Parameters<typeof F.buildForDeclarationVarKind>[0]);
 		case 'for_initializer_var_kind':
 			return (coerceToForInitializerVarKind as (...args: unknown[]) => unknown)(...children);
-		case 'union_type_list':
-			return (coerceToUnionTypeList as (...args: unknown[]) => unknown)(...children);
-		case 'union_type_prefix':
-			return (coerceToUnionTypePrefix as (...args: unknown[]) => unknown)(...children);
-		case 'intersection_type_list':
-			return (coerceToIntersectionTypeList as (...args: unknown[]) => unknown)(...children);
-		case 'intersection_type_prefix':
-			return (coerceToIntersectionTypePrefix as (...args: unknown[]) => unknown)(...children);
 		case 'setter_parameters':
 			return F.buildSetterParameters(children[0] as Parameters<typeof F.buildSetterParameters>[0]);
 		case 'formal_parameters_elements_receiver_group':
 			return F.buildFormalParametersElementsReceiverGroup(
 				children[0] as Parameters<typeof F.buildFormalParametersElementsReceiverGroup>[0]
 			);
+		case 'or_type_expression':
+			return (coerceToOrTypeExpression as (...args: unknown[]) => unknown)(...children);
+		case 'and_type_expression':
+			return (coerceToAndTypeExpression as (...args: unknown[]) => unknown)(...children);
 		default:
 			return undefined;
 	}
@@ -1971,10 +1963,8 @@ const _K43: readonly string[] = [
 	'lookup_type',
 	'conditional_type',
 	'template_literal_type',
-	'intersection_type_list',
-	'intersection_type_prefix',
-	'union_type_list',
-	'union_type_prefix',
+	'and_type_expression',
+	'or_type_expression',
 	'const_keyword',
 	'mapped_type',
 	'import_type',
@@ -2019,10 +2009,8 @@ const _K51: readonly string[] = [
 	'lookup_type',
 	'conditional_type',
 	'template_literal_type',
-	'intersection_type_list',
-	'intersection_type_prefix',
-	'union_type_list',
-	'union_type_prefix',
+	'and_type_expression',
+	'or_type_expression',
 	'const_keyword',
 	'mapped_type',
 	'import_type',
@@ -2067,10 +2055,8 @@ const _K59: readonly string[] = [
 	'lookup_type',
 	'conditional_type',
 	'template_literal_type',
-	'intersection_type_list',
-	'intersection_type_prefix',
-	'union_type_list',
-	'union_type_prefix',
+	'and_type_expression',
+	'or_type_expression',
 	'const_keyword',
 	'mapped_type',
 	'import_type',
@@ -2090,10 +2076,8 @@ const _K60: readonly string[] = [
 	'lookup_type',
 	'conditional_type',
 	'template_literal_type',
-	'intersection_type_list',
-	'intersection_type_prefix',
-	'union_type_list',
-	'union_type_prefix',
+	'and_type_expression',
+	'or_type_expression',
 	'const_keyword',
 	'mapped_type',
 	'import_type'
@@ -2129,10 +2113,8 @@ const _K64: readonly string[] = [
 	'lookup_type',
 	'conditional_type',
 	'template_literal_type',
-	'intersection_type_list',
-	'intersection_type_prefix',
-	'union_type_list',
-	'union_type_prefix',
+	'and_type_expression',
+	'or_type_expression',
 	'const_keyword',
 	'mapped_type',
 	'import_type',
@@ -2160,10 +2142,8 @@ const _K65: readonly string[] = [
 	'lookup_type',
 	'conditional_type',
 	'template_literal_type',
-	'intersection_type_list',
-	'intersection_type_prefix',
-	'union_type_list',
-	'union_type_prefix',
+	'and_type_expression',
+	'or_type_expression',
 	'const_keyword',
 	'mapped_type',
 	'import_type',
@@ -8808,10 +8788,8 @@ export function coerceToTypes(...input: T.Types.LooseArgs): ReturnType<typeof F.
 				'lookup_type',
 				'conditional_type',
 				'template_literal_type',
-				'intersection_type_list',
-				'intersection_type_prefix',
-				'union_type_list',
-				'union_type_prefix',
+				'and_type_expression',
+				'or_type_expression',
 				'const_keyword',
 				'mapped_type',
 				'import_type',
@@ -8913,10 +8891,8 @@ export function coerceToTupleTypeMembers(
 				'lookup_type',
 				'conditional_type',
 				'template_literal_type',
-				'intersection_type_list',
-				'intersection_type_prefix',
-				'union_type_list',
-				'union_type_prefix',
+				'and_type_expression',
+				'or_type_expression',
 				'const_keyword',
 				'mapped_type',
 				'import_type',
@@ -11806,104 +11782,6 @@ export function coerceToForInitializerUsingKind(
 	});
 }
 
-export function coerceToUnionTypeList<const A extends T.UnionTypeList.LooseArgs>(
-	...args: RefusingInput<A, T.UnionTypeList.LooseArgs>
-): ReturnType<typeof F.buildUnionTypeList>;
-export function coerceToUnionTypeList(...input: T.UnionTypeList.LooseArgs): ReturnType<typeof F.buildUnionTypeList> {
-	currentHandle()?.admit?.(TSKindId.UnionTypeList, input);
-	const _elems: readonly unknown[] = (() => {
-		if (input.length !== 1) return input;
-		const head: unknown = input[0];
-		if (Array.isArray(head)) return head;
-		if (typeof head !== 'object' || head === null || isNodeValue(head) || !('types' in head)) return input;
-		const v = (head as Record<string, unknown>)['types'];
-		return Array.isArray(v) ? v : [v];
-	})();
-	return F.buildUnionTypeList(
-		...(listStorage(
-			_resolveKindEnumItems(_elems, [], (_v) =>
-				_resolveMany<T.Type>(_v, _K42, _K43, undefined, _S1, 'UnionTypeList.types')
-			),
-			(item) => coerceMixedEnumStorage(item, [])
-		) as unknown as Parameters<typeof F.buildUnionTypeList>)
-	);
-}
-
-export function coerceToUnionTypePrefix<const A extends T.UnionTypePrefix.LooseArgs>(
-	...args: RefusingInput<A, T.UnionTypePrefix.LooseArgs>
-): ReturnType<typeof F.buildUnionTypePrefix>;
-export function coerceToUnionTypePrefix(
-	...input: T.UnionTypePrefix.LooseArgs
-): ReturnType<typeof F.buildUnionTypePrefix> {
-	currentHandle()?.admit?.(TSKindId.UnionTypePrefix, input);
-	const _elems: readonly unknown[] = (() => {
-		if (input.length !== 1) return input;
-		const head: unknown = input[0];
-		if (Array.isArray(head)) return head;
-		if (typeof head !== 'object' || head === null || isNodeValue(head) || !('types' in head)) return input;
-		const v = (head as Record<string, unknown>)['types'];
-		return Array.isArray(v) ? v : [v];
-	})();
-	return F.buildUnionTypePrefix(
-		...(listStorage(
-			_resolveKindEnumItems(_elems, [], (_v) =>
-				_resolveMany<T.Type>(_v, _K42, _K43, undefined, _S1, 'UnionTypePrefix.types')
-			),
-			(item) => coerceMixedEnumStorage(item, [])
-		) as unknown as Parameters<typeof F.buildUnionTypePrefix>)
-	);
-}
-
-export function coerceToIntersectionTypeList<const A extends T.IntersectionTypeList.LooseArgs>(
-	...args: RefusingInput<A, T.IntersectionTypeList.LooseArgs>
-): ReturnType<typeof F.buildIntersectionTypeList>;
-export function coerceToIntersectionTypeList(
-	...input: T.IntersectionTypeList.LooseArgs
-): ReturnType<typeof F.buildIntersectionTypeList> {
-	currentHandle()?.admit?.(TSKindId.IntersectionTypeList, input);
-	const _elems: readonly unknown[] = (() => {
-		if (input.length !== 1) return input;
-		const head: unknown = input[0];
-		if (Array.isArray(head)) return head;
-		if (typeof head !== 'object' || head === null || isNodeValue(head) || !('types' in head)) return input;
-		const v = (head as Record<string, unknown>)['types'];
-		return Array.isArray(v) ? v : [v];
-	})();
-	return F.buildIntersectionTypeList(
-		...(listStorage(
-			_resolveKindEnumItems(_elems, [], (_v) =>
-				_resolveMany<T.Type>(_v, _K42, _K43, undefined, _S1, 'IntersectionTypeList.types')
-			),
-			(item) => coerceMixedEnumStorage(item, [])
-		) as unknown as Parameters<typeof F.buildIntersectionTypeList>)
-	);
-}
-
-export function coerceToIntersectionTypePrefix<const A extends T.IntersectionTypePrefix.LooseArgs>(
-	...args: RefusingInput<A, T.IntersectionTypePrefix.LooseArgs>
-): ReturnType<typeof F.buildIntersectionTypePrefix>;
-export function coerceToIntersectionTypePrefix(
-	...input: T.IntersectionTypePrefix.LooseArgs
-): ReturnType<typeof F.buildIntersectionTypePrefix> {
-	currentHandle()?.admit?.(TSKindId.IntersectionTypePrefix, input);
-	const _elems: readonly unknown[] = (() => {
-		if (input.length !== 1) return input;
-		const head: unknown = input[0];
-		if (Array.isArray(head)) return head;
-		if (typeof head !== 'object' || head === null || isNodeValue(head) || !('types' in head)) return input;
-		const v = (head as Record<string, unknown>)['types'];
-		return Array.isArray(v) ? v : [v];
-	})();
-	return F.buildIntersectionTypePrefix(
-		...(listStorage(
-			_resolveKindEnumItems(_elems, [], (_v) =>
-				_resolveMany<T.Type>(_v, _K42, _K43, undefined, _S1, 'IntersectionTypePrefix.types')
-			),
-			(item) => coerceMixedEnumStorage(item, [])
-		) as unknown as Parameters<typeof F.buildIntersectionTypePrefix>)
-	);
-}
-
 export function resolveSetterParameters_parameter(
 	value: T.SetterParameters.LooseConfig['parameter']
 ): Admit<T.SetterParameters['_parameter']> {
@@ -13388,6 +13266,56 @@ export function coerceToThisType(_input?: T.ThisType.Loose): typeof F.buildThisT
 	return F.buildThisType;
 }
 
+export function coerceToOrTypeExpression<const A extends T.OrTypeExpression.LooseArgs>(
+	...args: RefusingInput<A, T.OrTypeExpression.LooseArgs>
+): ReturnType<typeof F.buildOrTypeExpression>;
+export function coerceToOrTypeExpression(
+	...input: T.OrTypeExpression.LooseArgs
+): ReturnType<typeof F.buildOrTypeExpression> {
+	currentHandle()?.admit?.(TSKindId.OrTypeExpression, input);
+	const _elems: readonly unknown[] = (() => {
+		if (input.length !== 1) return input;
+		const head: unknown = input[0];
+		if (Array.isArray(head)) return head;
+		if (typeof head !== 'object' || head === null || isNodeValue(head) || !('types' in head)) return input;
+		const v = (head as Record<string, unknown>)['types'];
+		return Array.isArray(v) ? v : [v];
+	})();
+	return F.buildOrTypeExpression(
+		...(listStorage(
+			_resolveKindEnumItems(_elems, [], (_v) =>
+				_resolveMany<T.Type>(_v, _K42, _K43, undefined, _S1, 'OrTypeExpression.types')
+			),
+			(item) => coerceMixedEnumStorage(item, [])
+		) as unknown as Parameters<typeof F.buildOrTypeExpression>)
+	);
+}
+
+export function coerceToAndTypeExpression<const A extends T.AndTypeExpression.LooseArgs>(
+	...args: RefusingInput<A, T.AndTypeExpression.LooseArgs>
+): ReturnType<typeof F.buildAndTypeExpression>;
+export function coerceToAndTypeExpression(
+	...input: T.AndTypeExpression.LooseArgs
+): ReturnType<typeof F.buildAndTypeExpression> {
+	currentHandle()?.admit?.(TSKindId.AndTypeExpression, input);
+	const _elems: readonly unknown[] = (() => {
+		if (input.length !== 1) return input;
+		const head: unknown = input[0];
+		if (Array.isArray(head)) return head;
+		if (typeof head !== 'object' || head === null || isNodeValue(head) || !('types' in head)) return input;
+		const v = (head as Record<string, unknown>)['types'];
+		return Array.isArray(v) ? v : [v];
+	})();
+	return F.buildAndTypeExpression(
+		...(listStorage(
+			_resolveKindEnumItems(_elems, [], (_v) =>
+				_resolveMany<T.Type>(_v, _K42, _K43, undefined, _S1, 'AndTypeExpression.types')
+			),
+			(item) => coerceMixedEnumStorage(item, [])
+		) as unknown as Parameters<typeof F.buildAndTypeExpression>)
+	);
+}
+
 export interface _FromMap {
 	readonly program: typeof coerceToProgram;
 	readonly hash_bang_line: typeof coerceToHashBangLine;
@@ -13621,10 +13549,6 @@ export interface _FromMap {
 	readonly for_initializer_let_const_kind: typeof coerceToForInitializerLetConstKind;
 	readonly for_initializer_var_kind: typeof coerceToForInitializerVarKind;
 	readonly for_initializer_using_kind: typeof coerceToForInitializerUsingKind;
-	readonly union_type_list: typeof coerceToUnionTypeList;
-	readonly union_type_prefix: typeof coerceToUnionTypePrefix;
-	readonly intersection_type_list: typeof coerceToIntersectionTypeList;
-	readonly intersection_type_prefix: typeof coerceToIntersectionTypePrefix;
 	readonly setter_parameters: typeof coerceToSetterParameters;
 	readonly setter_parameter: typeof coerceToSetterParameter;
 	readonly method_definition_plain: typeof coerceToMethodDefinitionPlain;
@@ -13658,6 +13582,8 @@ export interface _FromMap {
 	readonly qualified_identifier: typeof coerceToQualifiedIdentifier;
 	readonly interface_body: typeof coerceToInterfaceBody;
 	readonly this_type: typeof coerceToThisType;
+	readonly or_type_expression: typeof coerceToOrTypeExpression;
+	readonly and_type_expression: typeof coerceToAndTypeExpression;
 }
 export const _fromMap: _FromMap = {
 	program: coerceToProgram,
@@ -13892,10 +13818,6 @@ export const _fromMap: _FromMap = {
 	for_initializer_let_const_kind: coerceToForInitializerLetConstKind,
 	for_initializer_var_kind: coerceToForInitializerVarKind,
 	for_initializer_using_kind: coerceToForInitializerUsingKind,
-	union_type_list: coerceToUnionTypeList,
-	union_type_prefix: coerceToUnionTypePrefix,
-	intersection_type_list: coerceToIntersectionTypeList,
-	intersection_type_prefix: coerceToIntersectionTypePrefix,
 	setter_parameters: coerceToSetterParameters,
 	setter_parameter: coerceToSetterParameter,
 	method_definition_plain: coerceToMethodDefinitionPlain,
@@ -13928,7 +13850,9 @@ export const _fromMap: _FromMap = {
 	formal_parameters_elements_receiver_group: coerceToFormalParametersElementsReceiverGroup,
 	qualified_identifier: coerceToQualifiedIdentifier,
 	interface_body: coerceToInterfaceBody,
-	this_type: coerceToThisType
+	this_type: coerceToThisType,
+	or_type_expression: coerceToOrTypeExpression,
+	and_type_expression: coerceToAndTypeExpression
 };
 
 const _fromOptionedRows: { readonly [kind: string]: (rest: unknown, options: object) => unknown } = {
@@ -14206,10 +14130,6 @@ export const _slotKeys: { readonly [kind: string]: readonly string[] | undefined
 		for_initializer_let_const_kind: ['kind', 'declarators'],
 		for_initializer_var_kind: ['declarators'],
 		for_initializer_using_kind: ['async', 'declarators'],
-		union_type_list: ['types'],
-		union_type_prefix: ['types'],
-		intersection_type_list: ['types'],
-		intersection_type_prefix: ['types'],
 		setter_parameters: ['parameter', 'trailingComma'],
 		setter_parameter: ['decorators', 'accessibilityModifier', 'override', 'readonly', 'pattern', 'type'],
 		method_definition_plain: [
@@ -14283,6 +14203,8 @@ export const _slotKeys: { readonly [kind: string]: readonly string[] | undefined
 		formal_parameters_elements_receiver: ['receiver', 'formalParametersElementsReceiverGroup'],
 		formal_parameters_elements_receiver_group: ['elements'],
 		qualified_identifier: ['qualifier', 'name'],
-		interface_body: ['opening', 'members', 'closing']
+		interface_body: ['opening', 'members', 'closing'],
+		or_type_expression: ['types'],
+		and_type_expression: ['types']
 	}
 );

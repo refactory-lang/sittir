@@ -3394,6 +3394,14 @@ The `type.expression.unary.unique` kind: `unique symbol`, the type of one partic
 
 The `type.primitive.symbol` kind: typescript's `symbol` type, the type of every symbol value. The kind is its text. A predefined type whose text is `symbol` reads it, and one whose text starts with `unique` reads `type.expression.unary.unique` instead.
 
+### `packages/types/src/vocabulary/features/type-annotations/type-algebra/type.ts::Type::Intersection`
+
+The alias `type.intersection`, of `type.expression.binary.logical.and`: an intersection type, typescript's `A & B`, is the type sub-grammar's logical and. Typescript's list form and its leading-`&` form fold into one kind, `and_type_expression`.
+
+### `packages/types/src/vocabulary/features/type-annotations/type-algebra/type.ts::Type::Expression::Binary::Logical::And`
+
+The `type.expression.binary.logical.and` kind: an intersection type, typescript's `A & B`, the type sub-grammar's logical and, its members in one list, `types`. A lone `& B` reads a one-member intersection, as tsc's parser makes one. `type.intersection` is its alias.
+
 ### `packages/types/src/vocabulary/features/modules/import-trees/declaration.ts::Declaration`
 
 The import-trees declaration of the vocabulary.
@@ -3457,3 +3465,11 @@ The alias `declaration.class_expression` of `expression.class`: a class expressi
 ### `packages/types/src/vocabulary/declaration.ts::DeclarationSynonyms::package`
 
 The synonym that stands for the canonical `package` in this vocabulary: 'crate'.
+
+### `packages/types/src/vocabulary/features/type-annotations/union-types/type.ts::Type::Union`
+
+The alias `type.union`, of `type.expression.binary.logical.or`: a union type, typescript's `A | B` and python's `X | Y`, is the type sub-grammar's logical or, as the host's `expression.binary.logical.or` is the expression's. Typescript's list form and its leading-`|` form fold into one kind, `or_type_expression`.
+
+### `packages/types/src/vocabulary/features/type-annotations/union-types/type.ts::Type::Expression::Binary::Logical::Or`
+
+The `type.expression.binary.logical.or` kind: a union type, the type sub-grammar's logical or, its members in one list, `types`. Typescript's `A | B` and python's `X | Y` in an annotation read it, and so does typescript's lone `| B`, a one-member union as tsc's parser makes one. `type.union` is its alias.

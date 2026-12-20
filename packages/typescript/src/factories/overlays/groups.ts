@@ -67,11 +67,11 @@ export interface Groups<Builders extends AnyBuilders> {
 		readonly lookup: Builders['buildLookupType'];
 		readonly conditional: Builders['buildConditionalType'];
 		readonly templateLiteral: Builders['buildTemplateLiteralType'];
-		readonly intersection: Overlay.Routes<Builders>['intersectionType'];
-		readonly union: Overlay.Routes<Builders>['unionType'];
 		readonly mapped: Builders['buildMappedType'];
 		readonly import: Builders['buildImportType'];
 	};
+	readonly unionType: { readonly orExpression: Builders['buildOrTypeExpression'] };
+	readonly intersectionType: { readonly andExpression: Builders['buildAndTypeExpression'] };
 	readonly layout: {
 		readonly tight: typeof F.buildTight;
 		readonly space: typeof F.buildSpace;

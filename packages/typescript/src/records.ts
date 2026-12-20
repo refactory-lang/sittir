@@ -436,10 +436,6 @@ export const records = {
 	ForInitializerLetConstKindNode: { words: 4, kind: { word: 2 }, declarators: { word: 3, run: true } },
 	ForInitializerVarKindNode: { words: 3, declarators: { word: 2, run: true } },
 	ForInitializerUsingKindNode: { words: 4, async_: { word: 2, bit: 0 }, declarators: { word: 3, run: true } },
-	UnionTypeListNode: { words: 3, types: { word: 2, run: true } },
-	UnionTypePrefixNode: { words: 3, types: { word: 2, run: true } },
-	IntersectionTypeListNode: { words: 3, types: { word: 2, run: true } },
-	IntersectionTypePrefixNode: { words: 3, types: { word: 2, run: true } },
 	SetterParametersNode: { words: 4, parameter: { word: 2 }, trailing_comma: { word: 3 } },
 	SetterParameterNode: {
 		words: 7,
@@ -589,5 +585,7 @@ export const records = {
 	FormalParametersElementsReceiverGroupNode: { words: 3, elements: { word: 2 } },
 	TernaryQmarkNode: { words: 2 },
 	ErrorRecoveryNode: { words: 2 },
-	QualifiedIdentifierNode: { words: 4, qualifier: { word: 2 }, name: { word: 3 } }
+	QualifiedIdentifierNode: { words: 4, qualifier: { word: 2 }, name: { word: 3 } },
+	OrTypeExpressionNode: { words: 3, types: { word: 2, run: true } },
+	AndTypeExpressionNode: { words: 3, types: { word: 2, run: true } }
 } as const;
