@@ -172,6 +172,7 @@ export interface RawGrammar {
 	readonly undeclaredReserved?: readonly string[];
 	readonly patchSites?: readonly PatchSite[];
 	readonly stages?: EvaluationStages;
+	readonly layerBase?: Readonly<Record<string, Rule<'evaluate'>>>;
 	readonly orphanedSyntheticGroups?: readonly string[];
 	readonly textTokens?: readonly string[];
 	readonly predictedKinds?: PredictedKinds;

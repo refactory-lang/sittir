@@ -25,7 +25,6 @@ import {
 } from './rule-transforms.ts';
 import { isLexedBoundary, RuleWalker, SyntacticRuleWalker } from './rule-walker.ts';
 import type { GrammarJson } from '@sittir/model/grammar-json';
-import type { EnrichRule } from '@sittir/model/enrich-type';
 import {
 	isSeqType,
 	isStringType,
@@ -119,13 +118,13 @@ export interface GrammarResult {
 	};
 }
 
-export type EnrichedGrammar<B> = B extends GrammarJson
-	? {
-			readonly [K in keyof B]: K extends 'rules'
-				? { readonly [R in keyof B['rules']]: EnrichRule<B['rules'][R]> }
-				: B[K];
-		}
-	: B;
+export declare const ENRICHED_SHAPE: unique symbol;
+
+export interface WithEnrichedShape<E> {
+	readonly [ENRICHED_SHAPE]: E;
+}
+
+export type EnrichedGrammar<B> = B extends WithEnrichedShape<infer E> ? E : B;
 
 export interface AuthoredFieldSite {
 	readonly path: readonly number[];

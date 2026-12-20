@@ -1,7 +1,6 @@
 import { describe, it, expectTypeOf } from 'vitest';
-import type { RustGrammarShape } from '../grammar-shape.rust.ts';
-import type { PythonGrammarShape } from '../grammar-shape.python.ts';
-import type { EnrichRule } from '@sittir/model/enrich-type';
+import type rustBase from 'tree-sitter-rust/grammar.js';
+import type pythonBase from 'tree-sitter-python/grammar.js';
 import type { EnrichedGrammar } from '../../dsl/enrich.ts';
 import type { IsPath } from '../path-type.ts';
 import type { IsPreferencePath } from '../../dsl/primitives/preference-path.ts';
@@ -11,13 +10,12 @@ import { field as authoringField, role } from '../../dsl/dsl-authoring.ts';
 import type { SymbolRule } from '@sittir/model/grammar-json';
 import { emptyBase } from '../../__tests__/helpers/empty-base.ts';
 
-type Rules = RustGrammarShape['rules'];
-type R<K extends keyof Rules> = EnrichRule<Rules[K]>;
-type PythonRules = PythonGrammarShape['rules'];
-type Py<K extends keyof PythonRules> = EnrichRule<PythonRules[K]>;
-type RustEnriched = EnrichedGrammar<RustGrammarShape>['rules'];
+type RustEnriched = EnrichedGrammar<typeof rustBase>['rules'];
+type R<K extends keyof RustEnriched> = RustEnriched[K];
+type PythonEnriched = EnrichedGrammar<typeof pythonBase>['rules'];
+type Py<K extends keyof PythonEnriched> = PythonEnriched[K];
 
-declare const enriched: EnrichedGrammar<RustGrammarShape>;
+declare const enriched: EnrichedGrammar<typeof rustBase>;
 
 describe('IsPath accepts what applyPath walks and rejects what it throws on', () => {
 	it('index and negative index on a sequence are bounds-checked', () => {

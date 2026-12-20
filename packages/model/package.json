@@ -48,11 +48,6 @@
 			"import": "./src/effects.ts",
 			"default": "./src/effects.ts"
 		},
-		"./enrich-type": {
-			"types": "./src/enrich-type.ts",
-			"import": "./src/enrich-type.ts",
-			"default": "./src/enrich-type.ts"
-		},
 		"./error-kind": {
 			"types": "./src/error-kind.ts",
 			"import": "./src/error-kind.ts",

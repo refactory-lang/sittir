@@ -622,6 +622,7 @@ function completeLayer(evaluated: Omit<LayerLists, 'conflicts'>, ctx: LayerCtx, 
 	const record: LayerRecord = {
 		depth,
 		upstream: ctx.upstream,
+		base: ctx.base,
 		generated,
 		fixpoint,
 		resolutions: ctx.resolutions,

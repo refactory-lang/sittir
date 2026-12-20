@@ -10,7 +10,6 @@
 			"@sittir/model/delimiter": ["./packages/model/src/delimiter.ts"],
 			"@sittir/model/diagnostics": ["./packages/model/src/diagnostics.ts"],
 			"@sittir/model/effects": ["./packages/model/src/effects.ts"],
-			"@sittir/model/enrich-type": ["./packages/model/src/enrich-type.ts"],
 			"@sittir/model/error-kind": ["./packages/model/src/error-kind.ts"],
 			"@sittir/model/grammar-json": ["./packages/model/src/grammar-json.ts"],
 			"@sittir/model/multiplicity": ["./packages/model/src/multiplicity.ts"],
