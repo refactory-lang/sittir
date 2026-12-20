@@ -13826,344 +13826,208 @@ const seat310 = (item: any) => open0(item);
 const seat311 = (item: any) => open0(item);
 const seat312 = (item: any) => open0(item);
 const pathOf1 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'identifier';
-	return undefined;
+	return 'identifier';
 };
 const pathOf12 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'element.macro.fragment';
-	return undefined;
+	return 'element.macro.fragment';
 };
 const pathOf13 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'element.macro.fragment';
-	return undefined;
+	return 'element.macro.fragment';
 };
 const pathOf14 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'element.macro.fragment';
-	return undefined;
+	return 'element.macro.fragment';
 };
 const pathOf15 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'element.macro.fragment';
-	return undefined;
+	return 'element.macro.fragment';
 };
 const pathOf16 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'element.macro.fragment';
-	return undefined;
+	return 'element.macro.fragment';
 };
 const pathOf17 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'element.macro.fragment';
-	return undefined;
+	return 'element.macro.fragment';
 };
 const pathOf18 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'element.macro.fragment';
-	return undefined;
+	return 'element.macro.fragment';
 };
 const pathOf19 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'element.macro.fragment';
-	return undefined;
+	return 'element.macro.fragment';
 };
 const pathOf20 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'element.macro.fragment';
-	return undefined;
+	return 'element.macro.fragment';
 };
 const pathOf21 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'element.macro.fragment';
-	return undefined;
+	return 'element.macro.fragment';
 };
 const pathOf22 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'element.macro.fragment';
-	return undefined;
+	return 'element.macro.fragment';
 };
 const pathOf23 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'element.macro.fragment';
-	return undefined;
+	return 'element.macro.fragment';
 };
 const pathOf24 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'element.macro.fragment';
-	return undefined;
+	return 'element.macro.fragment';
 };
 const pathOf25 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'element.macro.fragment';
-	return undefined;
+	return 'element.macro.fragment';
 };
 const pathOf26 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'element.macro.fragment';
-	return undefined;
+	return 'element.macro.fragment';
 };
 const pathOf59 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'type.primitive.integral.int8';
-	return undefined;
+	return 'type.primitive.integral.int8';
 };
 const pathOf60 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'type.primitive.integral.int8';
-	return undefined;
+	return 'type.primitive.integral.int8';
 };
 const pathOf61 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'type.primitive.integral.int16';
-	return undefined;
+	return 'type.primitive.integral.int16';
 };
 const pathOf62 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'type.primitive.integral.int16';
-	return undefined;
+	return 'type.primitive.integral.int16';
 };
 const pathOf63 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'type.primitive.integral.int32';
-	return undefined;
+	return 'type.primitive.integral.int32';
 };
 const pathOf64 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'type.primitive.integral.int32';
-	return undefined;
+	return 'type.primitive.integral.int32';
 };
 const pathOf65 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'type.primitive.integral.int64';
-	return undefined;
+	return 'type.primitive.integral.int64';
 };
 const pathOf66 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'type.primitive.integral.int64';
-	return undefined;
+	return 'type.primitive.integral.int64';
 };
 const pathOf67 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'type.primitive.integral.int128';
-	return undefined;
+	return 'type.primitive.integral.int128';
 };
 const pathOf68 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'type.primitive.integral.int128';
-	return undefined;
+	return 'type.primitive.integral.int128';
 };
 const pathOf69 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'type.primitive.integral.size';
-	return undefined;
+	return 'type.primitive.integral.size';
 };
 const pathOf70 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'type.primitive.integral.size';
-	return undefined;
+	return 'type.primitive.integral.size';
 };
 const pathOf71 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'type.primitive.floating.float32';
-	return undefined;
+	return 'type.primitive.floating.float32';
 };
 const pathOf72 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'type.primitive.floating.float64';
-	return undefined;
+	return 'type.primitive.floating.float64';
 };
 const pathOf73 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'type.primitive.boolean';
-	return undefined;
+	return 'type.primitive.boolean';
 };
 const pathOf74 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'type.primitive.string';
-	return undefined;
+	return 'type.primitive.string';
 };
 const pathOf75 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'type.primitive.character';
-	return undefined;
+	return 'type.primitive.character';
 };
 const pathOf118 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'literal.boolean.true';
-	return undefined;
+	return 'literal.boolean.true';
 };
 const pathOfId118 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'literal.boolean.true';
-	return undefined;
+	return 'literal.boolean.true';
 };
 const pathOf119 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'literal.boolean.false';
-	return undefined;
+	return 'literal.boolean.false';
 };
 const pathOfId119 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'literal.boolean.false';
-	return undefined;
+	return 'literal.boolean.false';
 };
 const pathOf128 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'identifier.receiver';
-	return undefined;
+	return 'identifier.receiver';
 };
 const pathOf129 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'identifier';
-	return undefined;
+	return 'identifier';
 };
 const pathOf130 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'identifier';
-	return undefined;
+	return 'identifier';
 };
 const pathOf131 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'identifier.metavariable';
-	return undefined;
+	return 'identifier.metavariable';
 };
 const pathOf141 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'literal.number.integer';
-	return undefined;
+	return 'literal.number.integer';
 };
 const pathOf142 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'literal.number.integer.hex';
-	return undefined;
+	return 'literal.number.integer.hex';
 };
 const pathOf143 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'literal.number.integer.binary';
-	return undefined;
+	return 'literal.number.integer.binary';
 };
 const pathOf144 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'literal.number.integer.octal';
-	return undefined;
+	return 'literal.number.integer.octal';
 };
 const pathOf145 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'literal.character';
-	return undefined;
+	return 'literal.character';
 };
 const pathOf146 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'literal.character';
-	return undefined;
+	return 'literal.character';
 };
 const pathOf147 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'literal.character';
-	return undefined;
+	return 'literal.character';
 };
 const pathOf148 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'literal.character';
-	return undefined;
+	return 'literal.character';
 };
 const pathOf149 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'literal.character';
-	return undefined;
+	return 'literal.character';
 };
 const pathOf150 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'literal.character';
-	return undefined;
+	return 'literal.character';
 };
 const pathOf151 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'literal.string.escape';
-	return undefined;
+	return 'literal.string.escape';
 };
 const pathOf152 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'literal.string.escape';
-	return undefined;
+	return 'literal.string.escape';
 };
 const pathOf153 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'literal.string.escape';
-	return undefined;
+	return 'literal.string.escape';
 };
 const pathOf154 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'literal.string.escape';
-	return undefined;
+	return 'literal.string.escape';
 };
 const pathOf155 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'comment.text';
-	return undefined;
+	return 'comment.text';
 };
 const pathOf157 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'literal.string.text';
-	return undefined;
+	return 'literal.string.text';
 };
 const pathOf160 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'literal.string.text';
-	return undefined;
+	return 'literal.string.text';
 };
 const pathOf162 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'literal.number.float';
-	return undefined;
+	return 'literal.number.float';
 };
 const pathOf165 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'comment.text';
-	return undefined;
+	return 'comment.text';
 };
 const pathOf166 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'comment.text';
-	return undefined;
+	return 'comment.text';
 };
 const pathOf176 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'file';
-	return undefined;
+	return 'file';
 };
 const pathOf178 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'statement.empty';
-	return undefined;
+	return 'statement.empty';
 };
 const pathOf181 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'clause.macro.rule';
-	return undefined;
+	return 'clause.macro.rule';
 };
 const pathOf184 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'element.macro.token_binding';
-	return undefined;
+	return 'element.macro.token_binding';
 };
 const pathOf185 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'element.macro.token_repetition.pattern';
-	return undefined;
+	return 'element.macro.token_repetition.pattern';
 };
 const pathOf188 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'element.macro.token_repetition';
-	return undefined;
+	return 'element.macro.token_repetition';
 };
 const pathOf192 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'attribute';
-	return undefined;
+	return 'attribute';
 };
 const pathOf197 = (node: any): any => {
 	const node_visibilityModifier = storedRead(
@@ -14346,14 +14210,13 @@ const pathOf197 = (node: any): any => {
 		presentItems(node_visibilityModifier)
 			.flatMap((item: any) => (isNode(item) ? (item.$type === 234 ? presentItems(item.content()) : []) : []))
 			.some((item0: any) => valueKinds(item0).some((kind0: any) => kind0 === 476));
-	const held6 = true;
 	if (held0) return 'declaration.type.union.private';
 	if (held1) return 'declaration.type.union.public.internal';
 	if (held2) return 'declaration.type.union.public.parent';
 	if (held3) return 'declaration.type.union.public.restricted';
 	if (held4 && !held1 && !held2 && !held3 && !held5) return 'declaration.type.union.public';
 	if (held5) return 'declaration.type.union.public.internal';
-	if (held6 && !held0 && !held1 && !held2 && !held3 && !held4 && !held5) return 'declaration.type.union';
+	if (!held0 && !held1 && !held2 && !held3 && !held4 && !held5) return 'declaration.type.union';
 	return undefined;
 };
 const pathOf198 = (node: any): any => {
@@ -14537,14 +14400,13 @@ const pathOf198 = (node: any): any => {
 		presentItems(node_visibilityModifier)
 			.flatMap((item: any) => (isNode(item) ? (item.$type === 234 ? presentItems(item.content()) : []) : []))
 			.some((item0: any) => valueKinds(item0).some((kind0: any) => kind0 === 476));
-	const held6 = true;
 	if (held0) return 'declaration.type.enum.private';
 	if (held1) return 'declaration.type.enum.public.internal';
 	if (held2) return 'declaration.type.enum.public.parent';
 	if (held3) return 'declaration.type.enum.public.restricted';
 	if (held4 && !held1 && !held2 && !held3 && !held5) return 'declaration.type.enum.public';
 	if (held5) return 'declaration.type.enum.public.internal';
-	if (held6 && !held0 && !held1 && !held2 && !held3 && !held4 && !held5) return 'declaration.type.enum';
+	if (!held0 && !held1 && !held2 && !held3 && !held4 && !held5) return 'declaration.type.enum';
 	return undefined;
 };
 const pathOf200 = (node: any): any => {
@@ -15091,7 +14953,6 @@ const pathOf200 = (node: any): any => {
 			.some((item0: any) => valueKinds(item0).some((kind0: any) => kind0 === 476));
 	const held18 = presentItems(node_body).some((item0: any) => valueKinds(item0).some((kind0: any) => kind0 === 203));
 	const held19 = presentItems(node_body).some((item0: any) => valueKinds(item0).some((kind0: any) => kind0 === 201));
-	const held20 = true;
 	if (held0) return 'declaration.member.enum_member.tuple.private';
 	if (held1) return 'declaration.member.enum_member.tuple.public.internal';
 	if (held2) return 'declaration.member.enum_member.tuple.public.parent';
@@ -15132,7 +14993,6 @@ const pathOf200 = (node: any): any => {
 	if (held19 && !held4 && !held5 && !held6 && !held7 && !held14 && !held15)
 		return 'declaration.member.enum_member.struct';
 	if (
-		held20 &&
 		!held0 &&
 		!held1 &&
 		!held2 &&
@@ -15158,7 +15018,6 @@ const pathOf200 = (node: any): any => {
 	return undefined;
 };
 const pathOf202 = (node: any): any => {
-	const held0 = true;
 	const node_visibilityModifier = storedRead(
 		node,
 		nativeSlots[202]!.visibilityModifier!,
@@ -15339,7 +15198,7 @@ const pathOf202 = (node: any): any => {
 		presentItems(node_visibilityModifier)
 			.flatMap((item: any) => (isNode(item) ? (item.$type === 234 ? presentItems(item.content()) : []) : []))
 			.some((item0: any) => valueKinds(item0).some((kind0: any) => kind0 === 476));
-	if (held0 && !held1 && !held2 && !held3 && !held4 && !held5 && !held6) return 'declaration.member.field';
+	if (!held1 && !held2 && !held3 && !held4 && !held5 && !held6) return 'declaration.member.field';
 	if (held1) return 'declaration.member.field.private';
 	if (held2) return 'declaration.member.field.public.internal';
 	if (held3) return 'declaration.member.field.public.parent';
@@ -15529,14 +15388,13 @@ const pathOf204 = (node: any): any => {
 		presentItems(node_visibilityModifier)
 			.flatMap((item: any) => (isNode(item) ? (item.$type === 234 ? presentItems(item.content()) : []) : []))
 			.some((item0: any) => valueKinds(item0).some((kind0: any) => kind0 === 476));
-	const held6 = true;
 	if (held0) return 'statement.import.package.private';
 	if (held1) return 'statement.import.package.public.internal';
 	if (held2) return 'statement.import.package.public.parent';
 	if (held3) return 'statement.import.package.public.restricted';
 	if (held4 && !held1 && !held2 && !held3 && !held5) return 'statement.import.package.public';
 	if (held5) return 'statement.import.package.public.internal';
-	if (held6 && !held0 && !held1 && !held2 && !held3 && !held4 && !held5) return 'statement.import.package';
+	if (!held0 && !held1 && !held2 && !held3 && !held4 && !held5) return 'statement.import.package';
 	return undefined;
 };
 const pathOf205 = (node: any): any => {
@@ -15720,14 +15578,13 @@ const pathOf205 = (node: any): any => {
 		presentItems(node_visibilityModifier)
 			.flatMap((item: any) => (isNode(item) ? (item.$type === 234 ? presentItems(item.content()) : []) : []))
 			.some((item0: any) => valueKinds(item0).some((kind0: any) => kind0 === 476));
-	const held6 = true;
 	if (held0) return 'declaration.constant.private';
 	if (held1) return 'declaration.constant.public.internal';
 	if (held2) return 'declaration.constant.public.parent';
 	if (held3) return 'declaration.constant.public.restricted';
 	if (held4 && !held1 && !held2 && !held3 && !held5) return 'declaration.constant.public';
 	if (held5) return 'declaration.constant.public.internal';
-	if (held6 && !held0 && !held1 && !held2 && !held3 && !held4 && !held5) return 'declaration.constant';
+	if (!held0 && !held1 && !held2 && !held3 && !held4 && !held5) return 'declaration.constant';
 	return undefined;
 };
 const pathOf206 = (node: any): any => {
@@ -15911,14 +15768,13 @@ const pathOf206 = (node: any): any => {
 		presentItems(node_visibilityModifier)
 			.flatMap((item: any) => (isNode(item) ? (item.$type === 234 ? presentItems(item.content()) : []) : []))
 			.some((item0: any) => valueKinds(item0).some((kind0: any) => kind0 === 476));
-	const held6 = true;
 	if (held0) return 'declaration.variable.private';
 	if (held1) return 'declaration.variable.public.internal';
 	if (held2) return 'declaration.variable.public.parent';
 	if (held3) return 'declaration.variable.public.restricted';
 	if (held4 && !held1 && !held2 && !held3 && !held5) return 'declaration.variable.public';
 	if (held5) return 'declaration.variable.public.internal';
-	if (held6 && !held0 && !held1 && !held2 && !held3 && !held4 && !held5) return 'declaration.variable';
+	if (!held0 && !held1 && !held2 && !held3 && !held4 && !held5) return 'declaration.variable';
 	return undefined;
 };
 const pathOf207 = (node: any): any => {
@@ -16102,14 +15958,13 @@ const pathOf207 = (node: any): any => {
 		presentItems(node_visibilityModifier)
 			.flatMap((item: any) => (isNode(item) ? (item.$type === 234 ? presentItems(item.content()) : []) : []))
 			.some((item0: any) => valueKinds(item0).some((kind0: any) => kind0 === 476));
-	const held6 = true;
 	if (held0) return 'declaration.type.type_alias.private';
 	if (held1) return 'declaration.type.type_alias.public.internal';
 	if (held2) return 'declaration.type.type_alias.public.parent';
 	if (held3) return 'declaration.type.type_alias.public.restricted';
 	if (held4 && !held1 && !held2 && !held3 && !held5) return 'declaration.type.type_alias.public';
 	if (held5) return 'declaration.type.type_alias.public.internal';
-	if (held6 && !held0 && !held1 && !held2 && !held3 && !held4 && !held5) return 'declaration.type.type_alias';
+	if (!held0 && !held1 && !held2 && !held3 && !held4 && !held5) return 'declaration.type.type_alias';
 	return undefined;
 };
 const pathOf208 = (node: any): any => {
@@ -16293,14 +16148,13 @@ const pathOf208 = (node: any): any => {
 		presentItems(node_visibilityModifier)
 			.flatMap((item: any) => (isNode(item) ? (item.$type === 234 ? presentItems(item.content()) : []) : []))
 			.some((item0: any) => valueKinds(item0).some((kind0: any) => kind0 === 476));
-	const held6 = true;
 	if (held0) return 'declaration.function.private';
 	if (held1) return 'declaration.function.public.internal';
 	if (held2) return 'declaration.function.public.parent';
 	if (held3) return 'declaration.function.public.restricted';
 	if (held4 && !held1 && !held2 && !held3 && !held5) return 'declaration.function.public';
 	if (held5) return 'declaration.function.public.internal';
-	if (held6 && !held0 && !held1 && !held2 && !held3 && !held4 && !held5) return 'declaration.function';
+	if (!held0 && !held1 && !held2 && !held3 && !held4 && !held5) return 'declaration.function';
 	return undefined;
 };
 const pathOf209 = (node: any): any => {
@@ -16484,25 +16338,20 @@ const pathOf209 = (node: any): any => {
 		presentItems(node_visibilityModifier)
 			.flatMap((item: any) => (isNode(item) ? (item.$type === 234 ? presentItems(item.content()) : []) : []))
 			.some((item0: any) => valueKinds(item0).some((kind0: any) => kind0 === 476));
-	const held6 = true;
 	if (held0) return 'declaration.function.signature.private';
 	if (held1) return 'declaration.function.signature.public.internal';
 	if (held2) return 'declaration.function.signature.public.parent';
 	if (held3) return 'declaration.function.signature.public.restricted';
 	if (held4 && !held1 && !held2 && !held3 && !held5) return 'declaration.function.signature.public';
 	if (held5) return 'declaration.function.signature.public.internal';
-	if (held6 && !held0 && !held1 && !held2 && !held3 && !held4 && !held5) return 'declaration.function.signature';
+	if (!held0 && !held1 && !held2 && !held3 && !held4 && !held5) return 'declaration.function.signature';
 	return undefined;
 };
 const pathOf210 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'clause.where';
-	return undefined;
+	return 'clause.where';
 };
 const pathOf211 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'clause.where.predicate';
-	return undefined;
+	return 'clause.where.predicate';
 };
 const pathOf213 = (node: any): any => {
 	const node_visibilityModifier = storedRead(
@@ -16685,50 +16534,35 @@ const pathOf213 = (node: any): any => {
 		presentItems(node_visibilityModifier)
 			.flatMap((item: any) => (isNode(item) ? (item.$type === 234 ? presentItems(item.content()) : []) : []))
 			.some((item0: any) => valueKinds(item0).some((kind0: any) => kind0 === 476));
-	const held6 = true;
 	if (held0) return 'declaration.type.interface.trait.private';
 	if (held1) return 'declaration.type.interface.trait.public.internal';
 	if (held2) return 'declaration.type.interface.trait.public.parent';
 	if (held3) return 'declaration.type.interface.trait.public.restricted';
 	if (held4 && !held1 && !held2 && !held3 && !held5) return 'declaration.type.interface.trait.public';
 	if (held5) return 'declaration.type.interface.trait.public.internal';
-	if (held6 && !held0 && !held1 && !held2 && !held3 && !held4 && !held5) return 'declaration.type.interface.trait';
+	if (!held0 && !held1 && !held2 && !held3 && !held4 && !held5) return 'declaration.type.interface.trait';
 	return undefined;
 };
 const pathOf214 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'declaration.type.type_alias.associated';
-	return undefined;
+	return 'declaration.type.type_alias.associated';
 };
 const pathOf216 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'clause.bounds.higher_ranked';
-	return undefined;
+	return 'clause.bounds.higher_ranked';
 };
 const pathOf217 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'clause.bounds.removed';
-	return undefined;
+	return 'clause.bounds.removed';
 };
 const pathOf219 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'declaration.type_parameter.value';
-	return undefined;
+	return 'declaration.type_parameter.value';
 };
 const pathOf220 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'declaration.type_parameter';
-	return undefined;
+	return 'declaration.type_parameter';
 };
 const pathOf221 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'declaration.type_parameter.lifetime';
-	return undefined;
+	return 'declaration.type_parameter.lifetime';
 };
 const pathOf222 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'declaration.variable';
-	return undefined;
+	return 'declaration.variable';
 };
 const pathOf223 = (node: any): any => {
 	const node_visibilityModifier = storedRead(
@@ -16911,178 +16745,118 @@ const pathOf223 = (node: any): any => {
 		presentItems(node_visibilityModifier)
 			.flatMap((item: any) => (isNode(item) ? (item.$type === 234 ? presentItems(item.content()) : []) : []))
 			.some((item0: any) => valueKinds(item0).some((kind0: any) => kind0 === 476));
-	const held6 = true;
 	if (held0) return 'statement.import.private';
 	if (held1) return 'statement.import.public.internal';
 	if (held2) return 'statement.import.public.parent';
 	if (held3) return 'statement.import.public.restricted';
 	if (held4 && !held1 && !held2 && !held3 && !held5) return 'statement.import.public';
 	if (held5) return 'statement.import.public.internal';
-	if (held6 && !held0 && !held1 && !held2 && !held3 && !held4 && !held5) return 'statement.import';
+	if (!held0 && !held1 && !held2 && !held3 && !held4 && !held5) return 'statement.import';
 	return undefined;
 };
 const pathOf225 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'clause.import.list.scoped';
-	return undefined;
+	return 'clause.import.list.scoped';
 };
 const pathOf226 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'clause.import.list';
-	return undefined;
+	return 'clause.import.list';
 };
 const pathOf227 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'clause.import.alias';
-	return undefined;
+	return 'clause.import.alias';
 };
 const pathOf228 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'clause.import.wildcard';
-	return undefined;
+	return 'clause.import.wildcard';
 };
 const pathOf230 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'declaration.parameter.receiver';
-	return undefined;
+	return 'declaration.parameter.receiver';
 };
 const pathOf231 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'declaration.parameter.variadic';
-	return undefined;
+	return 'declaration.parameter.variadic';
 };
 const pathOf232 = (node: any): any => {
 	const node_name = node.name();
 	const held0 = presentItems(node_name).some((item0: any) => valueKinds(item0).some((kind0: any) => kind0 === 128));
-	const held1 = true;
 	if (held0) return 'declaration.parameter.receiver';
-	if (held1 && !held0) return 'declaration.parameter';
+	if (!held0) return 'declaration.parameter';
 	return undefined;
 };
 const pathOf233 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'modifier.extern';
-	return undefined;
+	return 'modifier.extern';
 };
 const pathOf236 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'type.bracketed';
-	return undefined;
+	return 'type.bracketed';
 };
 const pathOf237 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'type.qualified';
-	return undefined;
+	return 'type.qualified';
 };
 const pathOf238 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'identifier.lifetime';
-	return undefined;
+	return 'identifier.lifetime';
 };
 const pathOf239 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'type.array';
-	return undefined;
+	return 'type.array';
 };
 const pathOf242 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'type.tuple';
-	return undefined;
+	return 'type.tuple';
 };
 const pathOf243 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'type.unit';
-	return undefined;
+	return 'type.unit';
 };
 const pathOf244 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'expression.instantiation';
-	return undefined;
+	return 'expression.instantiation';
 };
 const pathOf245 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'type.generic';
-	return undefined;
+	return 'type.generic';
 };
 const pathOf246 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'type.generic.turbofish';
-	return undefined;
+	return 'type.generic.turbofish';
 };
 const pathOf247 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'type.bounded';
-	return undefined;
+	return 'type.bounded';
 };
 const pathOf248 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'clause.bounds.use';
-	return undefined;
+	return 'clause.bounds.use';
 };
 const pathOf250 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'element.type_binding';
-	return undefined;
+	return 'element.type_binding';
 };
 const pathOf251 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'type.reference';
-	return undefined;
+	return 'type.reference';
 };
 const pathOf253 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'type.primitive.never';
-	return undefined;
+	return 'type.primitive.never';
 };
 const pathOf254 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'type.abstract';
-	return undefined;
+	return 'type.abstract';
 };
 const pathOf255 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'type.dynamic';
-	return undefined;
+	return 'type.dynamic';
 };
 const pathOf258 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'expression.call.macro';
-	return undefined;
+	return 'expression.call.macro';
 };
 const pathOf262 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'identifier.qualified';
-	return undefined;
+	return 'identifier.qualified';
 };
 const pathOf263 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'identifier.qualified';
-	return undefined;
+	return 'identifier.qualified';
 };
 const pathOf264 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'identifier.qualified';
-	return undefined;
+	return 'identifier.qualified';
 };
 const pathOf266 = (node: any): any => {
-	const held0 = true;
 	const node_operator = node.operator();
 	const held1 = presentItems(node_operator).some((item0: any) => valueText(item0, fixedText) === '-');
 	const held2 = presentItems(node_operator).some((item0: any) => valueText(item0, fixedText) === '!');
 	const held3 = presentItems(node_operator).some((item0: any) => valueText(item0, fixedText) === '*');
-	if (held0 && !held1 && !held2 && !held3) return 'expression.unary';
+	if (!held1 && !held2 && !held3) return 'expression.unary';
 	if (held1) return 'expression.unary.negation';
 	if (held2) return 'expression.unary.not';
 	if (held3) return 'expression.unary.deref';
 	return undefined;
 };
 const pathOf267 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'expression.propagate';
-	return undefined;
+	return 'expression.propagate';
 };
 const pathOf269 = (node: any): any => {
-	const held0 = true;
 	const node_operator = node.operator();
 	const held1 = presentItems(node_operator).some((item0: any) => valueText(item0, fixedText) === '<<');
 	const held2 = presentItems(node_operator).some((item0: any) => valueText(item0, fixedText) === '>>');
@@ -17103,7 +16877,6 @@ const pathOf269 = (node: any): any => {
 	const held17 = presentItems(node_operator).some((item0: any) => valueText(item0, fixedText) === '&&');
 	const held18 = presentItems(node_operator).some((item0: any) => valueText(item0, fixedText) === '||');
 	if (
-		held0 &&
 		!held1 &&
 		!held2 &&
 		!held3 &&
@@ -17145,9 +16918,7 @@ const pathOf269 = (node: any): any => {
 	return undefined;
 };
 const pathOf270 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'expression.assignment';
-	return undefined;
+	return 'expression.assignment';
 };
 const pathOf271 = (node: any): any => {
 	const node_operator = node.operator();
@@ -17161,7 +16932,6 @@ const pathOf271 = (node: any): any => {
 	const held7 = presentItems(node_operator).some((item0: any) => valueText(item0, fixedText) === '^=');
 	const held8 = presentItems(node_operator).some((item0: any) => valueText(item0, fixedText) === '<<=');
 	const held9 = presentItems(node_operator).some((item0: any) => valueText(item0, fixedText) === '>>=');
-	const held10 = true;
 	if (held0) return 'expression.assignment.compound.add';
 	if (held1) return 'expression.assignment.compound.subtract';
 	if (held2) return 'expression.assignment.compound.multiply';
@@ -17172,27 +16942,20 @@ const pathOf271 = (node: any): any => {
 	if (held7) return 'expression.assignment.compound.bitwise_xor';
 	if (held8) return 'expression.assignment.compound.shift_left';
 	if (held9) return 'expression.assignment.compound.shift_right';
-	if (held10 && !held0 && !held1 && !held2 && !held3 && !held4 && !held5 && !held6 && !held7 && !held8 && !held9)
+	if (!held0 && !held1 && !held2 && !held3 && !held4 && !held5 && !held6 && !held7 && !held8 && !held9)
 		return 'expression.assignment.compound';
 	return undefined;
 };
 const pathOf272 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'expression.cast.conversion';
-	return undefined;
+	return 'expression.cast.conversion';
 };
 const pathOf273 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'statement.return';
-	return undefined;
+	return 'statement.return';
 };
 const pathOf274 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'expression.yield';
-	return undefined;
+	return 'expression.yield';
 };
 const pathOf275 = (node: any): any => {
-	const held0 = true;
 	const node_function = node.function();
 	const held1 =
 		presentItems(node_function).some((item0: any) => valueKinds(item0).some((kind0: any) => kind0 === 244)) &&
@@ -17206,7 +16969,7 @@ const pathOf275 = (node: any): any => {
 			.some((item0: any) => valueKinds(item0).some((kind0: any) => kind0 === 262 || kind0 === 263 || kind0 === 264));
 	const held3 = presentItems(node_function).some((item0: any) => valueKinds(item0).some((kind0: any) => kind0 === 307));
 	const held4 = presentItems(node_function).some((item0: any) => valueKinds(item0).some((kind0: any) => kind0 === 262));
-	if (held0 && !held1 && !held2 && !held3 && !held4) return 'expression.call';
+	if (!held1 && !held2 && !held3 && !held4) return 'expression.call';
 	if (held1) return 'expression.call.member';
 	if (held2) return 'expression.call.qualified';
 	if (held3) return 'expression.call.member';
@@ -17214,205 +16977,128 @@ const pathOf275 = (node: any): any => {
 	return undefined;
 };
 const pathOf278 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'expression.parenthesized';
-	return undefined;
+	return 'expression.parenthesized';
 };
 const pathOf279 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'expression.collection.tuple';
-	return undefined;
+	return 'expression.collection.tuple';
 };
 const pathOf280 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'expression.unit';
-	return undefined;
+	return 'expression.unit';
 };
 const pathOf281 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'expression.collection.struct';
-	return undefined;
+	return 'expression.collection.struct';
 };
 const pathOf283 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'element.struct.field';
-	return undefined;
+	return 'element.struct.field';
 };
 const pathOf284 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'element.struct.field';
-	return undefined;
+	return 'element.struct.field';
 };
 const pathOf285 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'element.struct.base';
-	return undefined;
+	return 'element.struct.base';
 };
 const pathOf286 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'statement.if';
-	return undefined;
+	return 'statement.if';
 };
 const pathOf287 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'clause.let';
-	return undefined;
+	return 'clause.let';
 };
 const pathOf288 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'clause.let.chain';
-	return undefined;
+	return 'clause.let.chain';
 };
 const pathOf291 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'statement.match';
-	return undefined;
+	return 'statement.match';
 };
 const pathOf294 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'clause.case.match';
-	return undefined;
+	return 'clause.case.match';
 };
 const pathOf296 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'statement.loop.while';
-	return undefined;
+	return 'statement.loop.while';
 };
 const pathOf297 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'statement.loop';
-	return undefined;
+	return 'statement.loop';
 };
 const pathOf298 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'statement.loop.for_each';
-	return undefined;
+	return 'statement.loop.for_each';
 };
 const pathOf299 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'statement.block.const';
-	return undefined;
+	return 'statement.block.const';
 };
 const pathOf302 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'identifier.label';
-	return undefined;
+	return 'identifier.label';
 };
 const pathOf303 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'statement.break';
-	return undefined;
+	return 'statement.break';
 };
 const pathOf304 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'statement.continue';
-	return undefined;
+	return 'statement.continue';
 };
 const pathOf305 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'expression.subscript';
-	return undefined;
+	return 'expression.subscript';
 };
 const pathOf306 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'expression.await';
-	return undefined;
+	return 'expression.await';
 };
 const pathOf307 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'expression.member';
-	return undefined;
+	return 'expression.member';
 };
 const pathOf308 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'statement.block.unsafe';
-	return undefined;
+	return 'statement.block.unsafe';
 };
 const pathOf309 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'statement.block.async';
-	return undefined;
+	return 'statement.block.async';
 };
 const pathOf310 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'statement.block.generator';
-	return undefined;
+	return 'statement.block.generator';
 };
 const pathOf311 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'statement.block.try';
-	return undefined;
+	return 'statement.block.try';
 };
 const pathOf312 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'statement.block';
-	return undefined;
+	return 'statement.block';
 };
 const pathOf314 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'pattern.generic';
-	return undefined;
+	return 'pattern.generic';
 };
 const pathOf315 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'pattern.tuple';
-	return undefined;
+	return 'pattern.tuple';
 };
 const pathOf316 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'pattern.list';
-	return undefined;
+	return 'pattern.list';
 };
 const pathOf317 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'pattern.expression.call.construct';
-	return undefined;
+	return 'pattern.expression.call.construct';
 };
 const pathOf318 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'pattern.expression.call.construct';
-	return undefined;
+	return 'pattern.expression.call.construct';
 };
 const pathOf320 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'pattern.struct.rest';
-	return undefined;
+	return 'pattern.struct.rest';
 };
 const pathOf321 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'pattern.mutable';
-	return undefined;
+	return 'pattern.mutable';
 };
 const pathOf323 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'pattern.reference';
-	return undefined;
+	return 'pattern.reference';
 };
 const pathOf324 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'pattern.as';
-	return undefined;
+	return 'pattern.as';
 };
 const pathOf325 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'pattern.reference.value';
-	return undefined;
+	return 'pattern.reference.value';
 };
 const pathOf329 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'literal.number.negative';
-	return undefined;
+	return 'literal.number.negative';
 };
 const pathOf331 = (node: any): any => {
 	const node_stringOpen = node.stringOpen();
 	const held0 = presentItems(node_stringOpen).some((item0: any) => valueText(item0, fixedText) === '"');
 	const held1 = presentItems(node_stringOpen).some((item0: any) => valueText(item0, fixedText) === 'b"');
 	const held2 = presentItems(node_stringOpen).some((item0: any) => valueText(item0, fixedText) === 'c"');
-	const held3 = true;
 	if (held0 && !held1 && !held2) return 'literal.string';
 	if (held1) return 'literal.string.bytes';
 	if (held2) return 'literal.string.c';
-	if (held3 && !held1 && !held2) return 'literal.string';
+	if (!held1 && !held2) return 'literal.string';
 	return undefined;
 };
 const pathOf332 = (node: any): any => {
@@ -17425,81 +17111,61 @@ const pathOf332 = (node: any): any => {
 		const text0 = valueText(item0, fixedText);
 		return text0 !== undefined && text0.startsWith('cr');
 	});
-	const held2 = true;
 	if (held0) return 'literal.string.bytes.raw';
 	if (held1) return 'literal.string.c.raw';
-	if (held2 && !held0 && !held1) return 'literal.string.raw';
+	if (!held0 && !held1) return 'literal.string.raw';
 	return undefined;
 };
 const pathOf336 = (node: any): any => {
-	const held0 = true;
 	const node_content = node.content();
 	const held1 = presentItems(node_content).some((item0: any) => valueKinds(item0).some((kind0: any) => kind0 === 400));
 	const held2 = presentItems(node_content).some((item0: any) => valueKinds(item0).some((kind0: any) => kind0 === 401));
-	if (held0 && !held1 && !held2) return 'comment.line';
+	if (!held1 && !held2) return 'comment.line';
 	if (held1 && !held2) return 'comment.line.doc';
 	if (held2) return 'comment.line.doc.inner';
 	return undefined;
 };
 const pathOf339 = (node: any): any => {
-	const held0 = true;
 	const node_content = node.content();
 	const held1 = presentItems(node_content).some((item0: any) => valueKinds(item0).some((kind0: any) => kind0 === 402));
 	const held2 = presentItems(node_content).some((item0: any) => valueKinds(item0).some((kind0: any) => kind0 === 403));
-	if (held0 && !held1 && !held2) return 'comment.block';
+	if (!held1 && !held2) return 'comment.block';
 	if (held1 && !held2) return 'comment.block.doc';
 	if (held2) return 'comment.block.doc.inner';
 	return undefined;
 };
 const pathOf363 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'element.attributed';
-	return undefined;
+	return 'element.attributed';
 };
 const pathOf369 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'expression.lambda';
-	return undefined;
+	return 'expression.lambda';
 };
 const pathOf370 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'expression.lambda';
-	return undefined;
+	return 'expression.lambda';
 };
 const pathOf371 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'expression.reference';
-	return undefined;
+	return 'expression.reference';
 };
 const pathOf372 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'expression.reference';
-	return undefined;
+	return 'expression.reference';
 };
 const pathOf373 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'expression.reference';
-	return undefined;
+	return 'expression.reference';
 };
 const pathOf374 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'expression.reference';
-	return undefined;
+	return 'expression.reference';
 };
 const pathOf377 = (node: any): any => {
 	const node_traitClause = node.traitClause();
 	const held0 = presentItems(node_traitClause).some((item0: any) =>
 		valueKinds(item0).some((kind0: any) => kind0 === 375)
 	);
-	const held1 = true;
 	if (held0) return 'declaration.extension.conformance';
-	if (held1 && !held0) return 'declaration.extension';
+	if (!held0) return 'declaration.extension';
 	return undefined;
 };
 const pathOf378 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'declaration.extension';
-	return undefined;
+	return 'declaration.extension';
 };
 const pathOf381 = (node: any): any => {
 	const node_visibilityModifierPubScope = storedRead(
@@ -17536,23 +17202,18 @@ const pathOf381 = (node: any): any => {
 		presentItems(node_visibilityModifierPubScope)
 			.flatMap((item: any) => (isNode(item) ? (item.$type === 380 ? presentItems(item.content()) : []) : []))
 			.some((item0: any) => valueKinds(item0).some((kind0: any) => kind0 === 379));
-	const held4 = true;
 	if (held0) return 'modifier.visibility.private';
 	if (held1) return 'modifier.visibility.public.internal';
 	if (held2) return 'modifier.visibility.public.parent';
 	if (held3) return 'modifier.visibility.public.restricted';
-	if (held4 && !held0 && !held1 && !held2 && !held3) return 'modifier.visibility.public';
+	if (!held0 && !held1 && !held2 && !held3) return 'modifier.visibility.public';
 	return undefined;
 };
 const pathOf382 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'type.function';
-	return undefined;
+	return 'type.function';
 };
 const pathOf383 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'type.function';
-	return undefined;
+	return 'type.function';
 };
 const pathOf384 = (node: any): any => {
 	const node_visibilityModifier = storedRead(
@@ -17735,14 +17396,13 @@ const pathOf384 = (node: any): any => {
 		presentItems(node_visibilityModifier)
 			.flatMap((item: any) => (isNode(item) ? (item.$type === 234 ? presentItems(item.content()) : []) : []))
 			.some((item0: any) => valueKinds(item0).some((kind0: any) => kind0 === 476));
-	const held6 = true;
 	if (held0) return 'declaration.module.private';
 	if (held1) return 'declaration.module.public.internal';
 	if (held2) return 'declaration.module.public.parent';
 	if (held3) return 'declaration.module.public.restricted';
 	if (held4 && !held1 && !held2 && !held3 && !held5) return 'declaration.module.public';
 	if (held5) return 'declaration.module.public.internal';
-	if (held6 && !held0 && !held1 && !held2 && !held3 && !held4 && !held5) return 'declaration.module';
+	if (!held0 && !held1 && !held2 && !held3 && !held4 && !held5) return 'declaration.module';
 	return undefined;
 };
 const pathOf385 = (node: any): any => {
@@ -17926,171 +17586,114 @@ const pathOf385 = (node: any): any => {
 		presentItems(node_visibilityModifier)
 			.flatMap((item: any) => (isNode(item) ? (item.$type === 234 ? presentItems(item.content()) : []) : []))
 			.some((item0: any) => valueKinds(item0).some((kind0: any) => kind0 === 476));
-	const held6 = true;
 	if (held0) return 'declaration.module.private';
 	if (held1) return 'declaration.module.public.internal';
 	if (held2) return 'declaration.module.public.parent';
 	if (held3) return 'declaration.module.public.restricted';
 	if (held4 && !held1 && !held2 && !held3 && !held5) return 'declaration.module.public';
 	if (held5) return 'declaration.module.public.internal';
-	if (held6 && !held0 && !held1 && !held2 && !held3 && !held4 && !held5) return 'declaration.module';
+	if (!held0 && !held1 && !held2 && !held3 && !held4 && !held5) return 'declaration.module';
 	return undefined;
 };
 const pathOf386 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'pattern.or';
-	return undefined;
+	return 'pattern.or';
 };
 const pathOf387 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'pattern.or';
-	return undefined;
+	return 'pattern.or';
 };
 const pathOf388 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'type.pointer';
-	return undefined;
+	return 'type.pointer';
 };
 const pathOf389 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'type.pointer';
-	return undefined;
+	return 'type.pointer';
 };
 const pathOf390 = (node: any): any => {
 	const node_operator = node.operator();
 	const held0 = presentItems(node_operator).some((item0: any) => valueText(item0, fixedText) === '..=');
 	const held1 = presentItems(node_operator).some((item0: any) => valueText(item0, fixedText) === '...');
 	const held2 = presentItems(node_operator).some((item0: any) => valueText(item0, fixedText) === '..');
-	const held3 = true;
 	if (held0 && !held1) return 'expression.range.inclusive';
 	if (held1) return 'expression.range.inclusive.legacy';
 	if (held2) return 'expression.range.exclusive';
-	if (held3 && !held0 && !held1 && !held2) return 'expression.range';
+	if (!held0 && !held1 && !held2) return 'expression.range';
 	return undefined;
 };
 const pathOf391 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'expression.range.exclusive';
-	return undefined;
+	return 'expression.range.exclusive';
 };
 const pathOf392 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'expression.range.exclusive';
-	return undefined;
+	return 'expression.range.exclusive';
 };
 const pathOf393 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'expression.range.exclusive';
-	return undefined;
+	return 'expression.range.exclusive';
 };
 const pathOf395 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'declaration.module.foreign';
-	return undefined;
+	return 'declaration.module.foreign';
 };
 const pathOf396 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'declaration.module.foreign';
-	return undefined;
+	return 'declaration.module.foreign';
 };
 const pathOf397 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'clause.case.match';
-	return undefined;
+	return 'clause.case.match';
 };
 const pathOf398 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'clause.case.match';
-	return undefined;
+	return 'clause.case.match';
 };
 const pathOf399 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'comment.text';
-	return undefined;
+	return 'comment.text';
 };
 const pathOf404 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'comment.text';
-	return undefined;
+	return 'comment.text';
 };
 const pathOf405 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'element.macro.token_tree.pattern.paren';
-	return undefined;
+	return 'element.macro.token_tree.pattern.paren';
 };
 const pathOf406 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'element.macro.token_tree.pattern.bracket';
-	return undefined;
+	return 'element.macro.token_tree.pattern.bracket';
 };
 const pathOf407 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'element.macro.token_tree.pattern.brace';
-	return undefined;
+	return 'element.macro.token_tree.pattern.brace';
 };
 const pathOf408 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'element.macro.token_tree.paren';
-	return undefined;
+	return 'element.macro.token_tree.paren';
 };
 const pathOf409 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'element.macro.token_tree.bracket';
-	return undefined;
+	return 'element.macro.token_tree.bracket';
 };
 const pathOf410 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'element.macro.token_tree.brace';
-	return undefined;
+	return 'element.macro.token_tree.brace';
 };
 const pathOf411 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'element.macro.token_tree.delimited.paren';
-	return undefined;
+	return 'element.macro.token_tree.delimited.paren';
 };
 const pathOf412 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'element.macro.token_tree.delimited.bracket';
-	return undefined;
+	return 'element.macro.token_tree.delimited.bracket';
 };
 const pathOf413 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'element.macro.token_tree.delimited.brace';
-	return undefined;
+	return 'element.macro.token_tree.delimited.brace';
 };
 const pathOf414 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'pattern.struct.field';
-	return undefined;
+	return 'pattern.struct.field';
 };
 const pathOf415 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'pattern.struct.field';
-	return undefined;
+	return 'pattern.struct.field';
 };
 const pathOf416 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'declaration.macro.paren';
-	return undefined;
+	return 'declaration.macro.paren';
 };
 const pathOf417 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'declaration.macro.bracket';
-	return undefined;
+	return 'declaration.macro.bracket';
 };
 const pathOf418 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'declaration.macro.brace';
-	return undefined;
+	return 'declaration.macro.brace';
 };
 const pathOf419 = (node: any): any => {
 	const node_operator = node.operator();
 	const held0 = presentItems(node_operator).some((item0: any) => valueText(item0, fixedText) === '..=');
 	const held1 = presentItems(node_operator).some((item0: any) => valueText(item0, fixedText) === '..');
-	const held2 = true;
 	if (held0) return 'pattern.range.inclusive';
 	if (held1) return 'pattern.range.exclusive';
-	if (held2 && !held0 && !held1) return 'pattern.range';
+	if (!held0 && !held1) return 'pattern.range';
 	return undefined;
 };
 const pathOf420 = (node: any): any => {
@@ -18098,17 +17701,14 @@ const pathOf420 = (node: any): any => {
 	const held0 = presentItems(node_operator).some((item0: any) => valueText(item0, fixedText) === '..=');
 	const held1 = presentItems(node_operator).some((item0: any) => valueText(item0, fixedText) === '...');
 	const held2 = presentItems(node_operator).some((item0: any) => valueText(item0, fixedText) === '..');
-	const held3 = true;
 	if (held0 && !held1) return 'pattern.range.inclusive';
 	if (held1) return 'pattern.range.inclusive.legacy';
 	if (held2) return 'pattern.range.exclusive';
-	if (held3 && !held0 && !held1 && !held2) return 'pattern.range';
+	if (!held0 && !held1 && !held2) return 'pattern.range';
 	return undefined;
 };
 const pathOf421 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'pattern.range.exclusive';
-	return undefined;
+	return 'pattern.range.exclusive';
 };
 const pathOf422 = (node: any): any => {
 	const node_visibilityModifier = storedRead(
@@ -18291,14 +17891,13 @@ const pathOf422 = (node: any): any => {
 		presentItems(node_visibilityModifier)
 			.flatMap((item: any) => (isNode(item) ? (item.$type === 234 ? presentItems(item.content()) : []) : []))
 			.some((item0: any) => valueKinds(item0).some((kind0: any) => kind0 === 476));
-	const held6 = true;
 	if (held0) return 'declaration.type.struct.private';
 	if (held1) return 'declaration.type.struct.public.internal';
 	if (held2) return 'declaration.type.struct.public.parent';
 	if (held3) return 'declaration.type.struct.public.restricted';
 	if (held4 && !held1 && !held2 && !held3 && !held5) return 'declaration.type.struct.public';
 	if (held5) return 'declaration.type.struct.public.internal';
-	if (held6 && !held0 && !held1 && !held2 && !held3 && !held4 && !held5) return 'declaration.type.struct';
+	if (!held0 && !held1 && !held2 && !held3 && !held4 && !held5) return 'declaration.type.struct';
 	return undefined;
 };
 const pathOf423 = (node: any): any => {
@@ -18482,14 +18081,13 @@ const pathOf423 = (node: any): any => {
 		presentItems(node_visibilityModifier)
 			.flatMap((item: any) => (isNode(item) ? (item.$type === 234 ? presentItems(item.content()) : []) : []))
 			.some((item0: any) => valueKinds(item0).some((kind0: any) => kind0 === 476));
-	const held6 = true;
 	if (held0) return 'declaration.type.struct.tuple.private';
 	if (held1) return 'declaration.type.struct.tuple.public.internal';
 	if (held2) return 'declaration.type.struct.tuple.public.parent';
 	if (held3) return 'declaration.type.struct.tuple.public.restricted';
 	if (held4 && !held1 && !held2 && !held3 && !held5) return 'declaration.type.struct.tuple.public';
 	if (held5) return 'declaration.type.struct.tuple.public.internal';
-	if (held6 && !held0 && !held1 && !held2 && !held3 && !held4 && !held5) return 'declaration.type.struct.tuple';
+	if (!held0 && !held1 && !held2 && !held3 && !held4 && !held5) return 'declaration.type.struct.tuple';
 	return undefined;
 };
 const pathOf424 = (node: any): any => {
@@ -18673,14 +18271,13 @@ const pathOf424 = (node: any): any => {
 		presentItems(node_visibilityModifier)
 			.flatMap((item: any) => (isNode(item) ? (item.$type === 234 ? presentItems(item.content()) : []) : []))
 			.some((item0: any) => valueKinds(item0).some((kind0: any) => kind0 === 476));
-	const held6 = true;
 	if (held0) return 'declaration.type.struct.unit.private';
 	if (held1) return 'declaration.type.struct.unit.public.internal';
 	if (held2) return 'declaration.type.struct.unit.public.parent';
 	if (held3) return 'declaration.type.struct.unit.public.restricted';
 	if (held4 && !held1 && !held2 && !held3 && !held5) return 'declaration.type.struct.unit.public';
 	if (held5) return 'declaration.type.struct.unit.public.internal';
-	if (held6 && !held0 && !held1 && !held2 && !held3 && !held4 && !held5) return 'declaration.type.struct.unit';
+	if (!held0 && !held1 && !held2 && !held3 && !held4 && !held5) return 'declaration.type.struct.unit';
 	return undefined;
 };
 const pathOf429 = (node: any): any => {
@@ -18872,50 +18469,35 @@ const pathOf430 = (node: any): any => {
 		presentItems(node_visibilityModifier)
 			.flatMap((item: any) => (isNode(item) ? (item.$type === 234 ? presentItems(item.content()) : []) : []))
 			.some((item0: any) => valueKinds(item0).some((kind0: any) => kind0 === 476));
-	const held6 = true;
 	if (held0) return 'declaration.member.field.private';
 	if (held1) return 'declaration.member.field.public.internal';
 	if (held2) return 'declaration.member.field.public.parent';
 	if (held3) return 'declaration.member.field.public.restricted';
 	if (held4 && !held1 && !held2 && !held3 && !held5) return 'declaration.member.field.public';
 	if (held5) return 'declaration.member.field.public.internal';
-	if (held6 && !held0 && !held1 && !held2 && !held3 && !held4 && !held5) return 'declaration.member.field';
+	if (!held0 && !held1 && !held2 && !held3 && !held4 && !held5) return 'declaration.member.field';
 	return undefined;
 };
 const pathOf431 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'element.type_argument';
-	return undefined;
+	return 'element.type_argument';
 };
 const pathOf434 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'pattern.wildcard';
-	return undefined;
+	return 'pattern.wildcard';
 };
 const pathOf435 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'expression.collection.list.repeat';
-	return undefined;
+	return 'expression.collection.list.repeat';
 };
 const pathOf436 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'expression.collection.list';
-	return undefined;
+	return 'expression.collection.list';
 };
 const pathOf439 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'declaration.parameter.receiver';
-	return undefined;
+	return 'declaration.parameter.receiver';
 };
 const pathOf475 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'declaration.parameter';
-	return undefined;
+	return 'declaration.parameter';
 };
 const pathOf476 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'modifier.visibility.public.internal';
-	return undefined;
+	return 'modifier.visibility.public.internal';
 };
 const pathOf478 = (node: any): any => {
 	const node_parameters = storedRead(node, nativeSlots[478]!.parameters!, 'parameters', '_parameters');
@@ -18933,7 +18515,6 @@ const pathOf478 = (node: any): any => {
 			.flatMap((held: any) => (held.$type === 441 ? presentItems(held.receiver()) : []))
 			.flatMap((item: any) => (isNode(item) ? (item.$type === 440 ? presentItems(item.content()) : []) : []))
 			.some((item0: any) => valueKinds(item0).some((kind0: any) => kind0 === 230));
-	const held2 = true;
 	const node_visibilityModifier = storedRead(
 		node,
 		nativeSlots[478]!.visibilityModifier!,
@@ -19116,7 +18697,7 @@ const pathOf478 = (node: any): any => {
 			.some((item0: any) => valueKinds(item0).some((kind0: any) => kind0 === 476));
 	if (held0 && !held3 && !held4 && !held5 && !held6 && !held7 && !held8) return 'declaration.member.method';
 	if (held1 && !held3 && !held4 && !held5 && !held6 && !held7 && !held8) return 'declaration.member.method';
-	if (held2 && !held3 && !held4 && !held5 && !held6 && !held7 && !held8) return 'declaration.member.method';
+	if (!held3 && !held4 && !held5 && !held6 && !held7 && !held8) return 'declaration.member.method';
 	if (held3) return 'declaration.member.method.private';
 	if (held4) return 'declaration.member.method.public.internal';
 	if (held5) return 'declaration.member.method.public.parent';
@@ -19126,16 +18707,13 @@ const pathOf478 = (node: any): any => {
 	return undefined;
 };
 const pathOf479 = (_node: any): any => {
-	const held0 = true;
-	if (held0) return 'identifier';
-	return undefined;
+	return 'identifier';
 };
 const pathOf480 = (node: any): any => {
 	const node_parameters = storedRead(node, nativeSlots[480]!.parameters!, 'parameters', '_parameters');
 	const held0 = !presentItems(node_parameters)
 		.flatMap((item: any) => (isNode(item) ? (item.$type === 229 ? presentItems(item.elements()) : []) : []))
 		.some((item0: any) => valueKinds(item0).some((kind0: any) => kind0 === 441));
-	const held1 = true;
 	const node_visibilityModifier = storedRead(
 		node,
 		nativeSlots[480]!.visibilityModifier!,
@@ -19317,7 +18895,7 @@ const pathOf480 = (node: any): any => {
 			.flatMap((item: any) => (isNode(item) ? (item.$type === 234 ? presentItems(item.content()) : []) : []))
 			.some((item0: any) => valueKinds(item0).some((kind0: any) => kind0 === 476));
 	if (held0 && !held2 && !held3 && !held4 && !held5 && !held6 && !held7) return 'declaration.member.method.signature';
-	if (held1 && !held2 && !held3 && !held4 && !held5 && !held6 && !held7) return 'declaration.member.method.signature';
+	if (!held2 && !held3 && !held4 && !held5 && !held6 && !held7) return 'declaration.member.method.signature';
 	if (held2) return 'declaration.member.method.signature.private';
 	if (held3) return 'declaration.member.method.signature.public.internal';
 	if (held4) return 'declaration.member.method.signature.public.parent';

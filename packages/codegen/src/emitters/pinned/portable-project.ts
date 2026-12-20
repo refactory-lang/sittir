@@ -426,14 +426,19 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 	const pathFunctions: Statement[] = [];
 	const pathFunctionOf = (name: string, kind: number, entries: readonly ProjectionEntry[]): void => {
 		const body: Statement[] = [];
-		scoped(body, () => {
-			for (const [i, entry] of entries.entries()) {
-				const holds = and(entry.test.map((condition) => paren(planOf(condition.plan, reachedBy(condition.via, kind)))));
-				body.push(constant(`held${i}`, holds));
-			}
-		});
-		const picks = entries.map((entry, i) => when(and([id(`held${i}`), ...entry.refinedBy.map((j) => not(id(`held${j}`)))]), ret(str(entry.path))));
-		pathFunctions.push(constant(name, lambda(block(...body, ...picks, ret(id('undefined'))), 'node')));
+		const holds = scoped(body, () =>
+			entries.map((entry, i): Operand => {
+				const held = and(entry.test.map((condition) => paren(planOf(condition.plan, reachedBy(condition.via, kind)))));
+				if (constantOf(held) !== undefined) return held;
+				body.push(constant(`held${i}`, held));
+				return id(`held${i}`);
+			})
+		);
+		const guards = entries.map((entry, i) => and([holds[i]!, ...entry.refinedBy.map((j) => not(holds[j]!))]));
+		const settled = guards.findIndex((guard) => constantOf(guard) === true);
+		const reached = settled < 0 ? guards : guards.slice(0, settled + 1);
+		const picks = reached.flatMap((guard, i) => (constantOf(guard) === false ? [] : [constantOf(guard) === true ? ret(str(entries[i]!.path)) : when(guard, ret(str(entries[i]!.path)))]));
+		pathFunctions.push(constant(name, lambda(block(...body, ...picks, ...(settled < 0 ? [ret(id('undefined'))] : [])), 'node')));
 	};
 	const cases = Object.entries(input.entries)
 		.map(([kind, entries]) => [Number(kind), entries] as const)
