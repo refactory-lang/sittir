@@ -94,49 +94,6 @@ const renamed = fn.$with.name(rs.build.identifier('handle'));
 renamed.$render(); // "fn handle( x: u8 ) {\n    // keep me\n    run(x);\n}"
 ```
 
-### Draft edits under review
-
-The [editing design](docs/superpowers/specs/2026-12-16-textref-rendered-text-design.md#owner-edits)
-uses one synchronous draft for two operations.
-
-<!-- snippet: illustrative -->
-```ts
-const renamed = fn.$with.name(rs.build.identifier('renamed'))
-
-const extended = fn.$with((draft, build) =>
-  draft.parameters.push(build.parameter({ name: 'count', type: build.identifier('Count') }))
-)
-
-fn.$update(draft => draft.parameters.reverse())
-```
-
-`$with.slot` and a changed `$with(callback)` return independent results.
-Here `renamed` and `extended` keep their values when `fn` changes. Without
-writes, `$with` returns the same receiver. Both callbacks accept a validated
-name string and scoped builders. Ordinary engine builders still create real values.
-
-[Draft arrays](docs/superpowers/specs/2026-12-16-textref-rendered-text-design.md#list-operations-on-drafts)
-support ordinary JavaScript array operations. For example,
-`xs.unshift(...xs.splice(2, 1))` moves the third item to the front with its
-comments and edits intact. Removed items remain usable until callback exit.
-There is no `$edit` namespace or custom `move` method. Both editors ignore
-synchronous callback results and reject async callbacks.
-
-A changed [`$update`](docs/superpowers/specs/2026-12-16-textref-rendered-text-design.md#updating-an-existing-owner)
-commits once and returns `void`. If `fn` came from a file, the file changes.
-[Accessors and queries](docs/superpowers/specs/2026-12-16-textref-rendered-text-design.md#paths-on-borrowed-views)
-save the path as they walk, so commit can update enclosing slots directly.
-Reacquire borrowed views from the root after a successful change. A throw or
-no-write callback leaves the tree and its views unchanged.
-
-Removed records are released before `$update` returns. Unchanged records
-stay in place where possible. Both results can reuse compatible text.
-
-The [standalone JS experiment](docs/superpowers/probes/2026-12-17-textref/draft/README.md)
-demonstrates callable `$with` through its private `editable` adapter. It still
-uses the earlier storage model. The [implementation plan](docs/superpowers/plans/2026-12-18-textref-rendered-text.md)
-covers exclusive ownership, `$update` and the checks required before release.
-
 ### Query
 
 `$query()` walks a parsed tree. `$children` takes one level and
