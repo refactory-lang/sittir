@@ -1,4 +1,5 @@
 import { stripTypeScriptTypes } from 'node:module';
+import { emitThroughPin } from '../pinned/__tests__/support.ts';
 import { join } from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { assemblePredicted, rawIdTablesOf, withFixtureLexicalRanks } from '../../__tests__/helpers/linked.ts';
@@ -158,7 +159,7 @@ async function typeProbe(pkg: EmitAllResult, probe: string): Promise<TypeCheckDi
 			sources: {
 				'types.ts': flatSpecifiers(pkg.types),
 				'types-internal.ts': flatSpecifiers(pkg.typesInternal),
-				'kinds.ts': flatSpecifiers(pkg.kinds ?? ''),
+				'kinds.ts': flatSpecifiers(emitThroughPin('src/kinds.ts', pkg.kinds).text!),
 				'is.ts': flatSpecifiers(pkg.is),
 				'factories.ts': flatSpecifiers(pkg.factories),
 				'from.ts': flatSpecifiers(pkg.from),
