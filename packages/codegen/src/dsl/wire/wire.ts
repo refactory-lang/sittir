@@ -1039,7 +1039,7 @@ export type PatchMap = Record<string, unknown>;
 
 type RulesOf<B> = B extends { readonly rules: infer R } ? R : never;
 
-type PatchKeyCheck<Rule, M, Minted extends string, Replaced extends string = never> = {
+type PatchKeyCheck<Rule, M, Minted extends string, Rules, Replaced extends string = never> = {
 	readonly [Path in keyof M]: Path extends string | number
 		? string extends Path
 			? M[Path]
@@ -1047,7 +1047,7 @@ type PatchKeyCheck<Rule, M, Minted extends string, Replaced extends string = nev
 				? M[Path]
 				: `${Path}` extends `${Replaced}/${string}`
 				? M[Path]
-				: IsPath<Rule, `${Path}`, Minted> extends true
+				: IsPath<Rule, `${Path}`, Minted, Rules> extends true
 					? M[Path]
 					: { readonly 'edits: no such path in this rule': `${Path}` }
 		: M[Path];
@@ -1065,24 +1065,24 @@ type MintedLabels<M> = {
 		: never;
 }[keyof M];
 
-type CheckMaps<Rule, E extends readonly unknown[], Minted extends string, Replaced extends string = never> = E extends readonly [
+type CheckMaps<Rule, E extends readonly unknown[], Minted extends string, Rules, Replaced extends string = never> = E extends readonly [
 	infer Head,
 	...infer Tail
 ]
-	? readonly [PatchKeyCheck<Rule, Head, Minted, Replaced>, ...CheckMaps<Rule, Tail, Minted | MintedLabels<Head>, Replaced | ReplacedKeys<Head>>]
+	? readonly [PatchKeyCheck<Rule, Head, Minted, Rules, Replaced>, ...CheckMaps<Rule, Tail, Minted | MintedLabels<Head>, Rules, Replaced | ReplacedKeys<Head>>]
 	: readonly [];
 
-type PatchEntryCheck<Rule, E> = E extends readonly unknown[]
+type PatchEntryCheck<Rule, E, Rules> = E extends readonly unknown[]
 	? number extends E['length']
-		? { readonly [I in keyof E]: PatchKeyCheck<Rule, E[I], never> }
-		: CheckMaps<Rule, E, never>
-	: PatchKeyCheck<Rule, E, never>;
+		? { readonly [I in keyof E]: PatchKeyCheck<Rule, E[I], never, Rules> }
+		: CheckMaps<Rule, E, never, Rules>
+	: PatchKeyCheck<Rule, E, never, Rules>;
 
 export type IsShaped<B> = 0 extends 1 & B ? false : [GrammarRule] extends [RulesOf<B>[keyof RulesOf<B>]] ? false : true;
 
 export type EditsCheck<B, P> = IsShaped<B> extends false
 	? unknown
-	: { readonly [K in keyof P]: K extends keyof RulesOf<B> ? PatchEntryCheck<RulesOf<B>[K], P[K]> : P[K] };
+	: { readonly [K in keyof P]: K extends keyof RulesOf<B> ? PatchEntryCheck<RulesOf<B>[K], P[K], RulesOf<B>> : P[K] };
 
 type DeclaredLabels<O> = {
 	[K in Exclude<keyof O, typeof LABELS_KEY | typeof INDENT_KEY> & string]: `${K}/${keyof O[K] & string}`;

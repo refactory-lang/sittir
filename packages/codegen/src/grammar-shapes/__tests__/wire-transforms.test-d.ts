@@ -15,6 +15,7 @@ type Rules = RustGrammarShape['rules'];
 type R<K extends keyof Rules> = EnrichRule<Rules[K]>;
 type PythonRules = PythonGrammarShape['rules'];
 type Py<K extends keyof PythonRules> = EnrichRule<PythonRules[K]>;
+type RustEnriched = EnrichedGrammar<RustGrammarShape>['rules'];
 
 declare const enriched: EnrichedGrammar<RustGrammarShape>;
 
@@ -82,6 +83,18 @@ describe('IsPath accepts what applyPath walks and rejects what it throws on', ()
 		expectTypeOf<IsPath<R<'integer_literal'>, '3'>>().toEqualTypeOf<true>();
 		expectTypeOf<IsPath<R<'escape_sequence'>, '2'>>().toEqualTypeOf<true>();
 		expectTypeOf<IsPath<R<'integer_literal'>, '"x"'>>().toEqualTypeOf<false>();
+	});
+
+	it('(kind as name) enters the rule it names, and a symbol a step reached matches its own kind', () => {
+		expectTypeOf<IsPath<R<'trait_item'>, 'body:/(declaration_list as trait_body)/(function_item)', never, RustEnriched>>().toEqualTypeOf<true>();
+		expectTypeOf<IsPath<R<'trait_item'>, 'body:/(declaration_list)/(function_item)', never, RustEnriched>>().toEqualTypeOf<true>();
+		expectTypeOf<IsPath<R<'trait_item'>, 'body:/(declaration_list as trait_body)/(block)', never, RustEnriched>>().toEqualTypeOf<false>();
+		expectTypeOf<IsPath<R<'trait_item'>, 'body:/(block as trait_body)/(function_item)', never, RustEnriched>>().toEqualTypeOf<false>();
+	});
+
+	it('a kind match enters hidden rules to find its kind, under a field too, but never matches a symbol a field holds', () => {
+		expectTypeOf<IsPath<R<'await_expression'>, '(binary_expression)', never, RustEnriched>>().toEqualTypeOf<true>();
+		expectTypeOf<IsPath<R<'trait_item'>, '(function_item)', never, RustEnriched>>().toEqualTypeOf<false>();
 	});
 
 	it('the root path is always a path', () => {
