@@ -58,6 +58,33 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the guards module through the 
 		expect(text).toContain('export const is = guardsWith(holdsKinds);');
 	});
 
+	it('writes an empty guard as a set with no argument and spells each seat tail', async () => {
+		const seat = (hoisted: boolean, stored?: string): IsEmitInput['kindConsts'][number]['value'] => ({
+			form: 'seat',
+			host: '_kind_Host_guard',
+			seat: 'body',
+			child: { form: 'name', name: '_kind_Child_guard' },
+			hoisted,
+			...(stored === undefined ? {} : { stored })
+		});
+		const text = await written({
+			...empty,
+			seats: true,
+			supertypeConsts: [
+				{ name: 'a', value: seat(false) },
+				{ name: 'b', value: seat(true) },
+				{ name: 'c', value: seat(false, 'held') },
+				{ name: 'd', value: seat(true, 'held') }
+			],
+			otherTable: [{ key: 'none', value: { form: 'empty' } }]
+		});
+		expect(text).toContain("const a = _at(_kind_Host_guard, 'body', _kind_Child_guard);");
+		expect(text).toContain("const b = _at(_kind_Host_guard, 'body', _kind_Child_guard, true);");
+		expect(text).toContain("const c = _at(_kind_Host_guard, 'body', _kind_Child_guard, false, 'held');");
+		expect(text).toContain("const d = _at(_kind_Host_guard, 'body', _kind_Child_guard, true, 'held');");
+		expect(text).toContain('none: _sg(new Set<number>())');
+	});
+
 	it('writes the fixed runtime and no optional helper when there is nothing to guard', async () => {
 		const text = await written(empty);
 		expect(text).toContain('export function isMember(kind: number, type: number): boolean');
@@ -66,6 +93,7 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the guards module through the 
 		expect(text).not.toContain('NarrowTo');
 		expect(text).not.toContain('function _vg');
 		expect(text).not.toContain('function _at');
-		expect(text).toContain('const _members = new Map<number, ReadonlySet<number>>();');
+		expect(text).toMatch(/const _members = new Map<number, ReadonlySet<number>>\(\[\]\);/);
+		expect(text).toContain('const _single = new Map<number, ReadonlySet<number>>();');
 	});
 });

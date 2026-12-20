@@ -83,11 +83,11 @@ export function emitIs(builders: B, input: IsEmitInput, pin: string): EmitBuilt 
 	const newSet = (...items: Expression[]) => t.newExpression({ function: 'Set', typeArguments: t.typeArguments('number'), arguments: t.arguments(t.array(...items)) });
 	const setOfIds = (ids: readonly number[]) => newSet(...ids.map(num));
 	const readonlyNumbers = typeRef('ReadonlySet', 'number');
-	const mapOfNumbers = (rows: readonly (readonly [Expression, Expression])[]) =>
+	const mapOfNumbers = (rows?: readonly (readonly [Expression, Expression])[]) =>
 		t.newExpression({
 			function: 'Map',
 			typeArguments: t.typeArguments('number', readonlyNumbers),
-			arguments: rows.length === 0 ? t.arguments() : t.arguments(t.array(...rows.map(([key, value]) => t.array(key, value))))
+			arguments: rows === undefined ? t.arguments() : t.arguments(t.array(...rows.map(([key, value]) => t.array(key, value))))
 		});
 	const valueOf = (value: GuardValueInput): Expression => {
 		switch (value.form) {
@@ -100,7 +100,7 @@ export function emitIs(builders: B, input: IsEmitInput, pin: string): EmitBuilt 
 			case 'set':
 				return call(id('_sg'), id(value.set));
 			case 'empty':
-				return call(id('_sg'), newSet());
+				return call(id('_sg'), t.newExpression({ function: 'Set', typeArguments: t.typeArguments('number'), arguments: t.arguments() }));
 			case 'tree':
 				return call(id('_vg'), valueOf(value.base), t.object(...value.members.map(({ name, value: member }) => t.pair({ key: key(name), value: valueOf(member) }))));
 			case 'seat':
@@ -267,7 +267,7 @@ export function emitIs(builders: B, input: IsEmitInput, pin: string): EmitBuilt 
 			interfaceOf('IsGuards', entries).$trivia.leading(note('IsGuards: per-kind + supertype type-narrowing guards.'), '\n'),
 			...input.idSets.map(({ name, ids }) => constant(name, setOfIds(ids))),
 			constant('_members', mapOfNumbers(input.memberRows.map((row) => [refExpr(row.key), row.set.form === 'name' ? id(row.set.name) : setOfIds(row.set.ids)] as const))),
-			constant('_single', mapOfNumbers([])),
+			constant('_single', mapOfNumbers()),
 			kindsFn,
 			isMember,
 			membersOf,
