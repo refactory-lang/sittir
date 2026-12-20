@@ -564,7 +564,7 @@ function statesInWords(text: string): boolean {
 
 type NarrowingCause = keyof typeof NARROWING_JUSTIFICATIONS;
 
-function isNarrowing(cause: RuleCause): cause is NarrowingCause {
+export function isNarrowing(cause: RuleCause): cause is NarrowingCause {
 	return Object.hasOwn(NARROWING_JUSTIFICATIONS, cause);
 }
 
