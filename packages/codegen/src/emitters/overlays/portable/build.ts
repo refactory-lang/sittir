@@ -1563,6 +1563,10 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 	);
 	const distinctSites = (sites: readonly (readonly [number, string])[]): readonly (readonly [number, string])[] => [...new Map(sites.map((site) => [site.join(' '), site])).values()];
 	const storageOf = (arm: Arm): string => storageName(arm.kind);
+	const admittedSomewhere = (arm: Arm): boolean => arm.site !== undefined || holderSlots.some(({ kinds }) => kinds.has(arm.builds));
+	const foldOf = (arm: Arm): string | undefined => nodeOf(arm.kind)?.foldedInto?.kind;
+	const foldBuildsAlike = (arm: Arm, other: Arm): boolean => foldOf(arm) !== undefined && foldOf(arm) === foldOf(other) && builtSlotNames(arm) === builtSlotNames(other);
+	for (const [path, arms] of byPath) byPath.set(path, arms.filter((arm) => admittedSomewhere(arm) || !arms.some((other) => other !== arm && admittedSomewhere(other) && foldBuildsAlike(arm, other))));
 	const variantOf = (arm: Arm): string => {
 		const envelopes = arm.site !== undefined ? [] : [...new Set(holderSlots.filter(({ kinds }) => kinds.has(arm.builds)).map(({ holder }) => holder))];
 		const [envelope] = envelopes;
