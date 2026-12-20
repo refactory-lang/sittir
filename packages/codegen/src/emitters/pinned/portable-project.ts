@@ -38,6 +38,25 @@ const isDecimalParts = (numeric: readonly string[] | PortableDecimalParts): nume
 
 const NO_NAMES: ReadonlySet<string> = new Set();
 
+type HoldTerm = readonly [hold: number, value: boolean];
+
+const contradicts = (clauses: readonly (readonly HoldTerm[])[]): boolean => {
+	const values = new Map<number, boolean>();
+	for (let changed = true; changed; ) {
+		changed = false;
+		for (const clause of clauses) {
+			if (clause.some(([hold, value]) => values.get(hold) === value)) continue;
+			const open = clause.filter(([hold]) => !values.has(hold));
+			if (open.length === 0) return true;
+			if (open.length === 1) {
+				values.set(open[0]![0], open[0]![1]);
+				changed = true;
+			}
+		}
+	}
+	return false;
+};
+
 export function emitPortableProjection(builders: B, input: ProjectionEmitInput, pin: string): EmitBuilt {
 	const references = new WeakMap<object, ReadonlySet<string>>();
 	const declares = new WeakMap<object, readonly string[]>();
@@ -434,11 +453,34 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 				return id(`held${i}`);
 			})
 		);
-		const guards = entries.map((entry, i) => and([holds[i]!, ...entry.refinedBy.map((j) => not(holds[j]!))]));
-		const settled = guards.findIndex((guard) => constantOf(guard) === true);
-		const reached = settled < 0 ? guards : guards.slice(0, settled + 1);
-		const picks = reached.flatMap((guard, i) => (constantOf(guard) === false ? [] : [constantOf(guard) === true ? ret(str(entries[i]!.path)) : when(guard, ret(str(entries[i]!.path)))]));
-		pathFunctions.push(constant(name, lambda(block(...body, ...picks, ...(settled < 0 ? [ret(id('undefined'))] : [])), 'node')));
+		const termsOf = (entry: ProjectionEntry, i: number): HoldTerm[] | undefined => {
+			const terms: HoldTerm[] = [];
+			for (const [hold, value] of [[i, true] as const, ...entry.refinedBy.map((j) => [j, false] as const)]) {
+				const known = constantOf(holds[hold]);
+				if (known === undefined) terms.push([hold, value]);
+				else if (known !== value) return undefined;
+			}
+			return terms;
+		};
+		const ruledOut: HoldTerm[][] = [];
+		const picks: Statement[] = [];
+		let settled = false;
+		for (const [i, entry] of entries.entries()) {
+			let terms = termsOf(entry, i);
+			if (terms === undefined || contradicts([...ruledOut, ...terms.map((term) => [term])])) continue;
+			for (const term of [...terms]) {
+				const others = terms.filter((other) => other !== term);
+				if (contradicts([...ruledOut, ...others.map((other) => [other]), [[term[0], !term[1]]]])) terms = others;
+			}
+			if (terms.length === 0) {
+				picks.push(ret(str(entry.path)));
+				settled = true;
+				break;
+			}
+			picks.push(when(and(terms.map(([hold, value]) => (value ? holds[hold]! : not(holds[hold]!)))), ret(str(entry.path))));
+			ruledOut.push(terms.map(([hold, value]): HoldTerm => [hold, !value]));
+		}
+		pathFunctions.push(constant(name, lambda(block(...body, ...picks, ...(settled ? [] : [ret(id('undefined'))])), 'node')));
 	};
 	const cases = Object.entries(input.entries)
 		.map(([kind, entries]) => [Number(kind), entries] as const)

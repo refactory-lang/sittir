@@ -4977,8 +4977,7 @@ const pathOf135 = (node: any): any => {
 	const held1 = presentItems(node_name).some((item0: any) => valueKinds(item0).some((kind0: any) => kind0 === 136));
 	if (held0) return 'clause.import.alias';
 	if (held1) return 'clause.import.wildcard';
-	if (!held0 && !held1) return 'clause.import';
-	return undefined;
+	return 'clause.import';
 };
 const pathOf140 = (node: any): any => {
 	const node_names = node.names();
@@ -4992,8 +4991,7 @@ const pathOf140 = (node: any): any => {
 	});
 	if (held0) return 'declaration.constant.public';
 	if (held1) return 'declaration.constant.private';
-	if (!held0 && !held1) return 'declaration.constant';
-	return undefined;
+	return 'declaration.constant';
 };
 const pathOf142 = (node: any): any => {
 	const node_names = node.names();
@@ -5007,8 +5005,7 @@ const pathOf142 = (node: any): any => {
 	});
 	if (held0) return 'declaration.variable.public';
 	if (held1) return 'declaration.variable.private';
-	if (!held0 && !held1) return 'declaration.variable';
-	return undefined;
+	return 'declaration.variable';
 };
 const pathOf144 = (node: any): any => {
 	const node_name = node.name();
@@ -5024,9 +5021,8 @@ const pathOf144 = (node: any): any => {
 	const held3 = !presentItems(node_body).some((item0: any) => valueText(item0, fixedText) !== undefined);
 	if (held0) return 'declaration.function.public';
 	if (held1) return 'declaration.function.private';
-	if (!held0 && !held1 && !held3) return 'declaration.function';
-	if (held3) return 'declaration.function.signature';
-	return undefined;
+	if (!held3) return 'declaration.function';
+	return 'declaration.function.signature';
 };
 const pathOf145 = (node: any): any => {
 	const node_name = node.name();
@@ -5040,8 +5036,7 @@ const pathOf145 = (node: any): any => {
 	});
 	if (held0) return 'declaration.member.method.public';
 	if (held1) return 'declaration.member.method.private';
-	if (!held0 && !held1) return 'declaration.member.method';
-	return undefined;
+	return 'declaration.member.method';
 };
 const pathOf147 = (_node: any): any => {
 	return 'declaration.type_parameter';
@@ -5064,8 +5059,7 @@ const pathOf151 = (node: any): any => {
 	});
 	if (held0) return 'declaration.type.type_alias.public';
 	if (held1) return 'declaration.type.type_alias.private';
-	if (!held0 && !held1) return 'declaration.type.type_alias';
-	return undefined;
+	return 'declaration.type.type_alias';
 };
 const pathOf153 = (node: any): any => {
 	const node_name = node.name();
@@ -5084,10 +5078,9 @@ const pathOf153 = (node: any): any => {
 	const held3 = presentItems(node_type).some((item0: any) => valueKinds(item0).some((kind0: any) => kind0 === 167));
 	if (held0) return 'declaration.type.struct.public';
 	if (held1) return 'declaration.type.struct.private';
-	if (held2 && !held0 && !held1) return 'declaration.type.struct';
+	if (held2) return 'declaration.type.struct';
 	if (held3) return 'declaration.type.interface';
-	if (!held0 && !held1 && !held2 && !held3) return 'declaration';
-	return undefined;
+	return 'declaration';
 };
 const pathOf155 = (_node: any): any => {
 	return 'type.parenthesized';
@@ -5124,8 +5117,7 @@ const pathOf166 = (node: any): any => {
 		}) && presentItems(node_names).some((item0: any) => valueKinds(item0).some((kind0: any) => kind0 === 1));
 	if (held0) return 'declaration.member.field.public';
 	if (held1) return 'declaration.member.field.private';
-	if (!held0 && !held1) return 'declaration.member.field';
-	return undefined;
+	return 'declaration.member.field';
 };
 const pathOf168 = (_node: any): any => {
 	return 'declaration.member.method.signature';
@@ -5167,9 +5159,7 @@ const pathOf183 = (node: any): any => {
 	if (held7) return 'expression.assignment.compound.bitwise_xor';
 	if (held8) return 'expression.assignment.compound.shift_left';
 	if (held9) return 'expression.assignment.compound.shift_right';
-	if (!held0 && !held1 && !held2 && !held3 && !held4 && !held5 && !held6 && !held7 && !held8 && !held9)
-		return 'expression.assignment';
-	return undefined;
+	return 'expression.assignment';
 };
 const pathOf184 = (_node: any): any => {
 	return 'declaration.variable';
@@ -5195,8 +5185,7 @@ const pathOf195 = (node: any): any => {
 	const held1 = presentItems(node_content).some((item0: any) => valueKinds(item0).some((kind0: any) => kind0 === 197));
 	if (held0) return 'statement.loop.counted';
 	if (held1) return 'statement.loop.for_each';
-	if (!held0 && !held1) return 'statement.loop';
-	return undefined;
+	return 'statement.loop';
 };
 const pathOf198 = (_node: any): any => {
 	return 'statement.switch';
@@ -5224,8 +5213,7 @@ const pathOf208 = (node: any): any => {
 			.flatMap((item: any) => (isNode(item) ? (item.$type === 246 ? presentItems(item.function()) : []) : []))
 			.some((item0: any) => valueKinds(item0).some((kind0: any) => kind0 === 212));
 	if (!held1) return 'expression.call';
-	if (held1) return 'expression.call.member';
-	return undefined;
+	return 'expression.call.member';
 };
 const pathOf209 = (_node: any): any => {
 	return 'element.spread';
@@ -5288,8 +5276,7 @@ const pathOf223 = (node: any): any => {
 	if (held3) return 'expression.unary.not';
 	if (held4) return 'expression.unary.bitwise_not';
 	if (held5) return 'expression.unary.deref';
-	if (held6) return 'expression.reference';
-	return undefined;
+	return 'expression.reference';
 };
 const pathOf224 = (node: any): any => {
 	const node_operator = node.operator();
@@ -5349,8 +5336,7 @@ const pathOf224 = (node: any): any => {
 	if (held15) return 'expression.binary.shift.left';
 	if (held16) return 'expression.binary.shift.right';
 	if (held17) return 'expression.binary.logical.and';
-	if (held18) return 'expression.binary.logical.or';
-	return undefined;
+	return 'expression.binary.logical.or';
 };
 const pathOf225 = (_node: any): any => {
 	return 'identifier.qualified';

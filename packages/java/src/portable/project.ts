@@ -3963,8 +3963,7 @@ const pathOf118 = (node: any): any => {
 		return text0 !== undefined && text0.startsWith('/**');
 	});
 	if (held0) return 'comment.block.doc';
-	if (!held0) return 'comment.block';
-	return undefined;
+	return 'comment.block';
 };
 const pathOf120 = (_node: any): any => {
 	return 'literal.number.integer';
@@ -4048,8 +4047,7 @@ const pathOf174 = (node: any): any => {
 	if (held8) return 'expression.assignment.compound.bitwise_xor';
 	if (held9) return 'expression.assignment.compound.shift_left';
 	if (held10) return 'expression.assignment.compound.shift_right';
-	if (held11) return 'expression.assignment.compound.shift_right_unsigned';
-	return undefined;
+	return 'expression.assignment.compound.shift_right_unsigned';
 };
 const pathOf175 = (node: any): any => {
 	const node_operator = node.operator();
@@ -4112,8 +4110,7 @@ const pathOf175 = (node: any): any => {
 	if (held16) return 'expression.binary.shift.right';
 	if (held17) return 'expression.binary.shift.right_unsigned';
 	if (held18) return 'expression.binary.logical.and';
-	if (held19) return 'expression.binary.logical.or';
-	return undefined;
+	return 'expression.binary.logical.or';
 };
 const pathOf176 = (_node: any): any => {
 	return 'expression.binary.membership.instanceof';
@@ -4134,8 +4131,7 @@ const pathOf180 = (node: any): any => {
 	if (held1) return 'expression.unary.negation';
 	if (held2) return 'expression.unary.plus';
 	if (held3) return 'expression.unary.not';
-	if (held4) return 'expression.unary.bitwise_not';
-	return undefined;
+	return 'expression.unary.bitwise_not';
 };
 const pathOf183 = (_node: any): any => {
 	return 'expression.collection.list';
@@ -4165,8 +4161,7 @@ const pathOf192 = (node: any): any => {
 	const node_content = node.content();
 	const held0 = presentItems(node_content).some((item0: any) => valueKinds(item0).some((kind0: any) => kind0 === 319));
 	if (held0) return 'expression.call.member';
-	if (!held0) return 'expression.call';
-	return undefined;
+	return 'expression.call';
 };
 const pathOf194 = (_node: any): any => {
 	return 'expression.member_reference';
@@ -4187,8 +4182,7 @@ const pathOf205 = (node: any): any => {
 	const node_final = node.final();
 	const held0 = keywordItems(node_final, 'final', 119).some((item0: any) => valueText(item0, fixedText) !== undefined);
 	if (held0) return 'declaration.variable.constant';
-	if (!held0) return 'declaration.variable';
-	return undefined;
+	return 'declaration.variable';
 };
 const pathOf206 = (_node: any): any => {
 	return 'pattern.expression.call.construct';
@@ -4267,8 +4261,7 @@ const pathOf254 = (node: any): any => {
 			.some((item0: any) => valueText(item0, fixedText) === 'private');
 	if (!held1 && !held2) return 'declaration.type.enum';
 	if (held1) return 'declaration.type.enum.public';
-	if (held2) return 'declaration.type.enum.private';
-	return undefined;
+	return 'declaration.type.enum.private';
 };
 const pathOf257 = (_node: any): any => {
 	return 'declaration.member.enum_member';
@@ -4311,8 +4304,7 @@ const pathOf269 = (node: any): any => {
 	if (!held1 && !held2 && !held3) return 'declaration.member.constructor';
 	if (held1) return 'declaration.member.constructor.public';
 	if (held2) return 'declaration.member.constructor.private';
-	if (held3) return 'declaration.member.constructor.protected';
-	return undefined;
+	return 'declaration.member.constructor.protected';
 };
 const pathOf273 = (_node: any): any => {
 	return 'identifier.qualified';
@@ -4337,8 +4329,7 @@ const pathOf274 = (node: any): any => {
 	if (!held1 && !held2 && !held3) return 'declaration.member.field';
 	if (held1) return 'declaration.member.field.public';
 	if (held2) return 'declaration.member.field.private';
-	if (held3) return 'declaration.member.field.protected';
-	return undefined;
+	return 'declaration.member.field.protected';
 };
 const pathOf275 = (_node: any): any => {
 	return 'declaration.type.class';
@@ -4363,8 +4354,7 @@ const pathOf283 = (node: any): any => {
 			.some((item0: any) => valueText(item0, fixedText) === 'private');
 	if (!held1 && !held2) return 'declaration.constant';
 	if (held1) return 'declaration.constant.public';
-	if (held2) return 'declaration.constant.private';
-	return undefined;
+	return 'declaration.constant.private';
 };
 const pathOf287 = (_node: any): any => {
 	return 'expression.collection.list';
@@ -4395,8 +4385,7 @@ const pathOf303 = (node: any): any => {
 			.flatMap((item: any) => (isNode(item) ? (item.$type === 259 ? presentItems(item.elements()) : []) : []))
 			.some((item0: any) => valueText(item0, fixedText) === 'final');
 	if (held0) return 'declaration.variable.constant';
-	if (!held0) return 'declaration.variable';
-	return undefined;
+	return 'declaration.variable';
 };
 const pathOf304 = (node: any): any => {
 	const node_body = node.body();
@@ -4426,8 +4415,7 @@ const pathOf304 = (node: any): any => {
 	if (held1) return 'declaration.member.method.signature.abstract';
 	if (held2) return 'declaration.member.method.public';
 	if (held3) return 'declaration.member.method.private';
-	if (held4) return 'declaration.member.method.protected';
-	return undefined;
+	return 'declaration.member.method.protected';
 };
 const pathOf305 = (_node: any): any => {
 	return 'declaration.member.constructor';
@@ -4456,8 +4444,7 @@ const pathOf334 = (node: any): any => {
 	const held1 = presentItems(node_operator).some((item0: any) => valueText(item0, fixedText) === '--');
 	if (held0) return 'expression.update.increment';
 	if (held1) return 'expression.update.decrement';
-	if (!held0 && !held1) return 'expression.update';
-	return undefined;
+	return 'expression.update';
 };
 const pathOf335 = (node: any): any => {
 	const node_operator = node.operator();
@@ -4465,8 +4452,7 @@ const pathOf335 = (node: any): any => {
 	const held1 = presentItems(node_operator).some((item0: any) => valueText(item0, fixedText) === '--');
 	if (held0) return 'expression.update.increment';
 	if (held1) return 'expression.update.decrement';
-	if (!held0 && !held1) return 'expression.update';
-	return undefined;
+	return 'expression.update';
 };
 const attribute$235 = (
 	node: any,

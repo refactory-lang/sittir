@@ -7532,8 +7532,7 @@ const pathOf197 = (node: any): any => {
 	const held2 = presentItems(node_operator).some((item0: any) => valueText(item0, fixedText) === '-');
 	if (!held1 && !held2) return 'pattern.complex';
 	if (held1) return 'pattern.complex.add';
-	if (held2) return 'pattern.complex.subtract';
-	return undefined;
+	return 'pattern.complex.subtract';
 };
 const pathOf202 = (_node: any): any => {
 	return 'pattern.tuple';
@@ -7562,8 +7561,7 @@ const pathOf213 = (node: any): any => {
 	const held1 = presentItems(node_operator).some((item0: any) => valueText(item0, fixedText) === 'or');
 	if (held0) return 'expression.binary.logical.and';
 	if (held1) return 'expression.binary.logical.or';
-	if (!held0 && !held1) return 'expression.binary.logical';
-	return undefined;
+	return 'expression.binary.logical';
 };
 const pathOf214 = (node: any): any => {
 	const node_operator = node.operator();
@@ -7593,23 +7591,7 @@ const pathOf214 = (node: any): any => {
 	if (held10) return 'expression.binary.bitwise.and';
 	if (held11) return 'expression.binary.bitwise.or';
 	if (held12) return 'expression.binary.bitwise.xor';
-	if (
-		!held0 &&
-		!held1 &&
-		!held2 &&
-		!held3 &&
-		!held4 &&
-		!held5 &&
-		!held6 &&
-		!held7 &&
-		!held8 &&
-		!held9 &&
-		!held10 &&
-		!held11 &&
-		!held12
-	)
-		return 'expression.binary';
-	return undefined;
+	return 'expression.binary';
 };
 const pathOf215 = (node: any): any => {
 	const node_operator = node.operator();
@@ -7619,8 +7601,7 @@ const pathOf215 = (node: any): any => {
 	if (held0) return 'expression.unary.negation';
 	if (held1) return 'expression.unary.plus';
 	if (held2) return 'expression.unary.bitwise_not';
-	if (!held0 && !held1 && !held2) return 'expression.unary';
-	return undefined;
+	return 'expression.unary';
 };
 const pathOf218 = (node: any): any => {
 	const node_comparators = node.comparators();
@@ -7672,22 +7653,7 @@ const pathOf218 = (node: any): any => {
 	if (held9) return 'expression.binary.identity.is';
 	if (held10) return 'expression.binary.identity.is_not';
 	if (held11) return 'expression.binary.comparison.chain';
-	if (
-		!held0 &&
-		!held1 &&
-		!held2 &&
-		!held3 &&
-		!held4 &&
-		!held5 &&
-		!held6 &&
-		!held7 &&
-		!held8 &&
-		!held9 &&
-		!held10 &&
-		!held11
-	)
-		return 'expression.binary';
-	return undefined;
+	return 'expression.binary';
 };
 const pathOf219 = (_node: any): any => {
 	return 'expression.lambda';
@@ -7723,23 +7689,7 @@ const pathOf222 = (node: any): any => {
 	if (held10) return 'expression.assignment.compound.bitwise_xor';
 	if (held11) return 'expression.assignment.compound.shift_left';
 	if (held12) return 'expression.assignment.compound.shift_right';
-	if (
-		!held0 &&
-		!held1 &&
-		!held2 &&
-		!held3 &&
-		!held4 &&
-		!held5 &&
-		!held6 &&
-		!held7 &&
-		!held8 &&
-		!held9 &&
-		!held10 &&
-		!held11 &&
-		!held12
-	)
-		return 'expression.assignment.compound';
-	return undefined;
+	return 'expression.assignment.compound';
 };
 const pathOf223 = (_node: any): any => {
 	return 'pattern.tuple.bare';
@@ -7748,8 +7698,7 @@ const pathOf225 = (node: any): any => {
 	const node_content = node.content();
 	const held0 = presentItems(node_content).some((item0: any) => valueKinds(item0).some((kind0: any) => kind0 === 313));
 	if (held0) return 'expression.yield.delegate';
-	if (!held0) return 'expression.yield';
-	return undefined;
+	return 'expression.yield';
 };
 const pathOf226 = (node: any): any => {
 	const node_property = node.property();
@@ -7770,8 +7719,7 @@ const pathOf229 = (node: any): any => {
 	const node_function = node.function();
 	const held0 = presentItems(node_function).some((item0: any) => valueKinds(item0).some((kind0: any) => kind0 === 226));
 	if (held0) return 'expression.call.member';
-	if (!held0) return 'expression.call';
-	return undefined;
+	return 'expression.call';
 };
 const pathOf230 = (_node: any): any => {
 	return 'declaration.parameter.typed';
@@ -7798,8 +7746,7 @@ const pathOf233 = (node: any): any => {
 			)
 			.some((item0: any) => valueKinds(item0).some((kind0: any) => kind0 === 231));
 	if (held0) return 'type.nullable';
-	if (!held0) return 'type.generic';
-	return undefined;
+	return 'type.generic';
 };
 const pathOf234 = (_node: any): any => {
 	return 'type.union';
@@ -7984,42 +7931,22 @@ const pathOf253 = (node: any): any => {
 		return text0 !== undefined && /"""|'''/u.test(text0);
 	});
 	if (held0) return 'literal.string.interpolated.deferred.raw.multiline';
-	if (held1 && !held0) return 'literal.string.interpolated.raw.multiline';
+	if (held1) return 'literal.string.interpolated.raw.multiline';
 	if (held2) return 'literal.string.bytes.raw.multiline';
-	if (held3 && !held0) return 'literal.string.interpolated.deferred.raw';
-	if (held4 && !held0) return 'literal.string.interpolated.deferred.multiline';
-	if (held5 && !held0 && !held1 && !held3) return 'literal.string.interpolated.raw';
-	if (held6 && !held0 && !held1 && !held4) return 'literal.string.interpolated.multiline';
-	if (held7 && !held2) return 'literal.string.bytes.raw';
-	if (held8 && !held2) return 'literal.string.bytes.multiline';
-	if (held9 && !held0 && !held1 && !held2) return 'literal.string.raw.multiline';
-	if (held10 && !held0 && !held3 && !held4) return 'literal.string.interpolated.deferred';
-	if (held11 && !held0 && !held1 && !held3 && !held4 && !held5 && !held6 && !held10)
-		return 'literal.string.interpolated';
-	if (held12 && !held2 && !held7 && !held8) return 'literal.string.bytes';
-	if (held13 && !held0 && !held1 && !held2 && !held3 && !held5 && !held7 && !held9) return 'literal.string.raw';
+	if (held3) return 'literal.string.interpolated.deferred.raw';
+	if (held4) return 'literal.string.interpolated.deferred.multiline';
+	if (held5) return 'literal.string.interpolated.raw';
+	if (held6) return 'literal.string.interpolated.multiline';
+	if (held7) return 'literal.string.bytes.raw';
+	if (held8) return 'literal.string.bytes.multiline';
+	if (held9) return 'literal.string.raw.multiline';
+	if (held10) return 'literal.string.interpolated.deferred';
+	if (held11) return 'literal.string.interpolated';
+	if (held12) return 'literal.string.bytes';
+	if (held13) return 'literal.string.raw';
 	if (held14) return 'literal.string.unicode';
-	if (held15 && !held0 && !held1 && !held2 && !held4 && !held6 && !held8 && !held9) return 'literal.string.multiline';
-	if (
-		!held0 &&
-		!held1 &&
-		!held2 &&
-		!held3 &&
-		!held4 &&
-		!held5 &&
-		!held6 &&
-		!held7 &&
-		!held8 &&
-		!held9 &&
-		!held10 &&
-		!held11 &&
-		!held12 &&
-		!held13 &&
-		!held14 &&
-		!held15
-	)
-		return 'literal.string';
-	return undefined;
+	if (held15) return 'literal.string.multiline';
+	return 'literal.string';
 };
 const pathOf255 = (_node: any): any => {
 	return 'expression.interpolation';
@@ -8091,8 +8018,7 @@ const pathOf304 = (node: any): any => {
 			return text0 !== undefined && /^[A-Z][A-Z_0-9]*$/u.test(text0);
 		}) && presentItems(node_name).some((item0: any) => valueKinds(item0).some((kind0: any) => kind0 === 1));
 	if (held0) return 'declaration.constant';
-	if (!held0) return 'declaration.variable';
-	return undefined;
+	return 'declaration.variable';
 };
 const pathOf305 = (node: any): any => {
 	const node_name = node.name();
@@ -8142,9 +8068,7 @@ const pathOf312 = (node: any): any => {
 	if (held8) return 'element.comparator.membership.not_in';
 	if (held9) return 'element.comparator.identity.is';
 	if (held10) return 'element.comparator.identity.is_not';
-	if (!held0 && !held1 && !held2 && !held3 && !held4 && !held5 && !held6 && !held7 && !held8 && !held9 && !held10)
-		return 'element.comparator';
-	return undefined;
+	return 'element.comparator';
 };
 const pathOf314 = (_node: any): any => {
 	return 'declaration.type_parameter';
@@ -8178,8 +8102,7 @@ const pathOf359 = (node: any): any => {
 	if (held0 && !held1 && !held2) return 'declaration.member.method';
 	if (held1) return 'declaration.member.constructor';
 	if (held2) return 'declaration.member.method.special';
-	if (!held1 && !held2) return 'declaration.member.method';
-	return undefined;
+	return 'declaration.member.method';
 };
 const placed359_321 = (node: any, container: any): any => {
 	const container_decorators = storedRead(container, nativeSlots[321]!.decorators!, 'decorators', '_decorator');

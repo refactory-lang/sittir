@@ -14214,10 +14214,9 @@ const pathOf197 = (node: any): any => {
 	if (held1) return 'declaration.type.union.public.internal';
 	if (held2) return 'declaration.type.union.public.parent';
 	if (held3) return 'declaration.type.union.public.restricted';
-	if (held4 && !held1 && !held2 && !held3 && !held5) return 'declaration.type.union.public';
+	if (held4 && !held5) return 'declaration.type.union.public';
 	if (held5) return 'declaration.type.union.public.internal';
-	if (!held0 && !held1 && !held2 && !held3 && !held4 && !held5) return 'declaration.type.union';
-	return undefined;
+	return 'declaration.type.union';
 };
 const pathOf198 = (node: any): any => {
 	const node_visibilityModifier = storedRead(
@@ -14404,10 +14403,9 @@ const pathOf198 = (node: any): any => {
 	if (held1) return 'declaration.type.enum.public.internal';
 	if (held2) return 'declaration.type.enum.public.parent';
 	if (held3) return 'declaration.type.enum.public.restricted';
-	if (held4 && !held1 && !held2 && !held3 && !held5) return 'declaration.type.enum.public';
+	if (held4 && !held5) return 'declaration.type.enum.public';
 	if (held5) return 'declaration.type.enum.public.internal';
-	if (!held0 && !held1 && !held2 && !held3 && !held4 && !held5) return 'declaration.type.enum';
-	return undefined;
+	return 'declaration.type.enum';
 };
 const pathOf200 = (node: any): any => {
 	const node_visibilityModifier = storedRead(
@@ -14961,61 +14959,19 @@ const pathOf200 = (node: any): any => {
 	if (held5) return 'declaration.member.enum_member.struct.public.internal';
 	if (held6) return 'declaration.member.enum_member.struct.public.parent';
 	if (held7) return 'declaration.member.enum_member.struct.public.restricted';
-	if (held8 && !held0 && !held4) return 'declaration.member.enum_member.private';
-	if (held9 && !held1 && !held5 && !held13 && !held15) return 'declaration.member.enum_member.public.internal';
-	if (held10 && !held2 && !held6) return 'declaration.member.enum_member.public.parent';
-	if (held11 && !held3 && !held7) return 'declaration.member.enum_member.public.restricted';
-	if (held12 && !held1 && !held2 && !held3 && !held13) return 'declaration.member.enum_member.tuple.public';
+	if (held8) return 'declaration.member.enum_member.private';
+	if (held9 && !held13 && !held15) return 'declaration.member.enum_member.public.internal';
+	if (held10) return 'declaration.member.enum_member.public.parent';
+	if (held11) return 'declaration.member.enum_member.public.restricted';
+	if (held12 && !held13) return 'declaration.member.enum_member.tuple.public';
 	if (held13) return 'declaration.member.enum_member.tuple.public.internal';
-	if (held14 && !held5 && !held6 && !held7 && !held15) return 'declaration.member.enum_member.struct.public';
+	if (held14 && !held15) return 'declaration.member.enum_member.struct.public';
 	if (held15) return 'declaration.member.enum_member.struct.public.internal';
-	if (
-		held16 &&
-		!held1 &&
-		!held2 &&
-		!held3 &&
-		!held5 &&
-		!held6 &&
-		!held7 &&
-		!held9 &&
-		!held10 &&
-		!held11 &&
-		!held12 &&
-		!held13 &&
-		!held14 &&
-		!held15 &&
-		!held17
-	)
-		return 'declaration.member.enum_member.public';
-	if (held17 && !held1 && !held5 && !held13 && !held15) return 'declaration.member.enum_member.public.internal';
-	if (held18 && !held0 && !held1 && !held2 && !held3 && !held12 && !held13)
-		return 'declaration.member.enum_member.tuple';
-	if (held19 && !held4 && !held5 && !held6 && !held7 && !held14 && !held15)
-		return 'declaration.member.enum_member.struct';
-	if (
-		!held0 &&
-		!held1 &&
-		!held2 &&
-		!held3 &&
-		!held4 &&
-		!held5 &&
-		!held6 &&
-		!held7 &&
-		!held8 &&
-		!held9 &&
-		!held10 &&
-		!held11 &&
-		!held12 &&
-		!held13 &&
-		!held14 &&
-		!held15 &&
-		!held16 &&
-		!held17 &&
-		!held18 &&
-		!held19
-	)
-		return 'declaration.member.enum_member';
-	return undefined;
+	if (held16 && !held17) return 'declaration.member.enum_member.public';
+	if (held17) return 'declaration.member.enum_member.public.internal';
+	if (held18) return 'declaration.member.enum_member.tuple';
+	if (held19) return 'declaration.member.enum_member.struct';
+	return 'declaration.member.enum_member';
 };
 const pathOf202 = (node: any): any => {
 	const node_visibilityModifier = storedRead(
@@ -15203,9 +15159,8 @@ const pathOf202 = (node: any): any => {
 	if (held2) return 'declaration.member.field.public.internal';
 	if (held3) return 'declaration.member.field.public.parent';
 	if (held4) return 'declaration.member.field.public.restricted';
-	if (held5 && !held2 && !held3 && !held4 && !held6) return 'declaration.member.field.public';
-	if (held6) return 'declaration.member.field.public.internal';
-	return undefined;
+	if (!held6) return 'declaration.member.field.public';
+	return 'declaration.member.field.public.internal';
 };
 const pathOf204 = (node: any): any => {
 	const node_visibilityModifier = storedRead(
@@ -15392,10 +15347,9 @@ const pathOf204 = (node: any): any => {
 	if (held1) return 'statement.import.package.public.internal';
 	if (held2) return 'statement.import.package.public.parent';
 	if (held3) return 'statement.import.package.public.restricted';
-	if (held4 && !held1 && !held2 && !held3 && !held5) return 'statement.import.package.public';
+	if (held4 && !held5) return 'statement.import.package.public';
 	if (held5) return 'statement.import.package.public.internal';
-	if (!held0 && !held1 && !held2 && !held3 && !held4 && !held5) return 'statement.import.package';
-	return undefined;
+	return 'statement.import.package';
 };
 const pathOf205 = (node: any): any => {
 	const node_visibilityModifier = storedRead(
@@ -15582,10 +15536,9 @@ const pathOf205 = (node: any): any => {
 	if (held1) return 'declaration.constant.public.internal';
 	if (held2) return 'declaration.constant.public.parent';
 	if (held3) return 'declaration.constant.public.restricted';
-	if (held4 && !held1 && !held2 && !held3 && !held5) return 'declaration.constant.public';
+	if (held4 && !held5) return 'declaration.constant.public';
 	if (held5) return 'declaration.constant.public.internal';
-	if (!held0 && !held1 && !held2 && !held3 && !held4 && !held5) return 'declaration.constant';
-	return undefined;
+	return 'declaration.constant';
 };
 const pathOf206 = (node: any): any => {
 	const node_visibilityModifier = storedRead(
@@ -15772,10 +15725,9 @@ const pathOf206 = (node: any): any => {
 	if (held1) return 'declaration.variable.public.internal';
 	if (held2) return 'declaration.variable.public.parent';
 	if (held3) return 'declaration.variable.public.restricted';
-	if (held4 && !held1 && !held2 && !held3 && !held5) return 'declaration.variable.public';
+	if (held4 && !held5) return 'declaration.variable.public';
 	if (held5) return 'declaration.variable.public.internal';
-	if (!held0 && !held1 && !held2 && !held3 && !held4 && !held5) return 'declaration.variable';
-	return undefined;
+	return 'declaration.variable';
 };
 const pathOf207 = (node: any): any => {
 	const node_visibilityModifier = storedRead(
@@ -15962,10 +15914,9 @@ const pathOf207 = (node: any): any => {
 	if (held1) return 'declaration.type.type_alias.public.internal';
 	if (held2) return 'declaration.type.type_alias.public.parent';
 	if (held3) return 'declaration.type.type_alias.public.restricted';
-	if (held4 && !held1 && !held2 && !held3 && !held5) return 'declaration.type.type_alias.public';
+	if (held4 && !held5) return 'declaration.type.type_alias.public';
 	if (held5) return 'declaration.type.type_alias.public.internal';
-	if (!held0 && !held1 && !held2 && !held3 && !held4 && !held5) return 'declaration.type.type_alias';
-	return undefined;
+	return 'declaration.type.type_alias';
 };
 const pathOf208 = (node: any): any => {
 	const node_visibilityModifier = storedRead(
@@ -16152,10 +16103,9 @@ const pathOf208 = (node: any): any => {
 	if (held1) return 'declaration.function.public.internal';
 	if (held2) return 'declaration.function.public.parent';
 	if (held3) return 'declaration.function.public.restricted';
-	if (held4 && !held1 && !held2 && !held3 && !held5) return 'declaration.function.public';
+	if (held4 && !held5) return 'declaration.function.public';
 	if (held5) return 'declaration.function.public.internal';
-	if (!held0 && !held1 && !held2 && !held3 && !held4 && !held5) return 'declaration.function';
-	return undefined;
+	return 'declaration.function';
 };
 const pathOf209 = (node: any): any => {
 	const node_visibilityModifier = storedRead(
@@ -16342,10 +16292,9 @@ const pathOf209 = (node: any): any => {
 	if (held1) return 'declaration.function.signature.public.internal';
 	if (held2) return 'declaration.function.signature.public.parent';
 	if (held3) return 'declaration.function.signature.public.restricted';
-	if (held4 && !held1 && !held2 && !held3 && !held5) return 'declaration.function.signature.public';
+	if (held4 && !held5) return 'declaration.function.signature.public';
 	if (held5) return 'declaration.function.signature.public.internal';
-	if (!held0 && !held1 && !held2 && !held3 && !held4 && !held5) return 'declaration.function.signature';
-	return undefined;
+	return 'declaration.function.signature';
 };
 const pathOf210 = (_node: any): any => {
 	return 'clause.where';
@@ -16538,10 +16487,9 @@ const pathOf213 = (node: any): any => {
 	if (held1) return 'declaration.type.interface.trait.public.internal';
 	if (held2) return 'declaration.type.interface.trait.public.parent';
 	if (held3) return 'declaration.type.interface.trait.public.restricted';
-	if (held4 && !held1 && !held2 && !held3 && !held5) return 'declaration.type.interface.trait.public';
+	if (held4 && !held5) return 'declaration.type.interface.trait.public';
 	if (held5) return 'declaration.type.interface.trait.public.internal';
-	if (!held0 && !held1 && !held2 && !held3 && !held4 && !held5) return 'declaration.type.interface.trait';
-	return undefined;
+	return 'declaration.type.interface.trait';
 };
 const pathOf214 = (_node: any): any => {
 	return 'declaration.type.type_alias.associated';
@@ -16749,10 +16697,9 @@ const pathOf223 = (node: any): any => {
 	if (held1) return 'statement.import.public.internal';
 	if (held2) return 'statement.import.public.parent';
 	if (held3) return 'statement.import.public.restricted';
-	if (held4 && !held1 && !held2 && !held3 && !held5) return 'statement.import.public';
+	if (held4 && !held5) return 'statement.import.public';
 	if (held5) return 'statement.import.public.internal';
-	if (!held0 && !held1 && !held2 && !held3 && !held4 && !held5) return 'statement.import';
-	return undefined;
+	return 'statement.import';
 };
 const pathOf225 = (_node: any): any => {
 	return 'clause.import.list.scoped';
@@ -16776,8 +16723,7 @@ const pathOf232 = (node: any): any => {
 	const node_name = node.name();
 	const held0 = presentItems(node_name).some((item0: any) => valueKinds(item0).some((kind0: any) => kind0 === 128));
 	if (held0) return 'declaration.parameter.receiver';
-	if (!held0) return 'declaration.parameter';
-	return undefined;
+	return 'declaration.parameter';
 };
 const pathOf233 = (_node: any): any => {
 	return 'modifier.extern';
@@ -16850,8 +16796,7 @@ const pathOf266 = (node: any): any => {
 	if (!held1 && !held2 && !held3) return 'expression.unary';
 	if (held1) return 'expression.unary.negation';
 	if (held2) return 'expression.unary.not';
-	if (held3) return 'expression.unary.deref';
-	return undefined;
+	return 'expression.unary.deref';
 };
 const pathOf267 = (_node: any): any => {
 	return 'expression.propagate';
@@ -16914,8 +16859,7 @@ const pathOf269 = (node: any): any => {
 	if (held15) return 'expression.binary.bitwise.or';
 	if (held16) return 'expression.binary.bitwise.xor';
 	if (held17) return 'expression.binary.logical.and';
-	if (held18) return 'expression.binary.logical.or';
-	return undefined;
+	return 'expression.binary.logical.or';
 };
 const pathOf270 = (_node: any): any => {
 	return 'expression.assignment';
@@ -16942,9 +16886,7 @@ const pathOf271 = (node: any): any => {
 	if (held7) return 'expression.assignment.compound.bitwise_xor';
 	if (held8) return 'expression.assignment.compound.shift_left';
 	if (held9) return 'expression.assignment.compound.shift_right';
-	if (!held0 && !held1 && !held2 && !held3 && !held4 && !held5 && !held6 && !held7 && !held8 && !held9)
-		return 'expression.assignment.compound';
-	return undefined;
+	return 'expression.assignment.compound';
 };
 const pathOf272 = (_node: any): any => {
 	return 'expression.cast.conversion';
@@ -16973,8 +16915,7 @@ const pathOf275 = (node: any): any => {
 	if (held1) return 'expression.call.member';
 	if (held2) return 'expression.call.qualified';
 	if (held3) return 'expression.call.member';
-	if (held4) return 'expression.call.qualified';
-	return undefined;
+	return 'expression.call.qualified';
 };
 const pathOf278 = (_node: any): any => {
 	return 'expression.parenthesized';
@@ -17098,8 +17039,7 @@ const pathOf331 = (node: any): any => {
 	if (held0 && !held1 && !held2) return 'literal.string';
 	if (held1) return 'literal.string.bytes';
 	if (held2) return 'literal.string.c';
-	if (!held1 && !held2) return 'literal.string';
-	return undefined;
+	return 'literal.string';
 };
 const pathOf332 = (node: any): any => {
 	const node_rawStringLiteralStart = node.rawStringLiteralStart();
@@ -17113,26 +17053,23 @@ const pathOf332 = (node: any): any => {
 	});
 	if (held0) return 'literal.string.bytes.raw';
 	if (held1) return 'literal.string.c.raw';
-	if (!held0 && !held1) return 'literal.string.raw';
-	return undefined;
+	return 'literal.string.raw';
 };
 const pathOf336 = (node: any): any => {
 	const node_content = node.content();
 	const held1 = presentItems(node_content).some((item0: any) => valueKinds(item0).some((kind0: any) => kind0 === 400));
 	const held2 = presentItems(node_content).some((item0: any) => valueKinds(item0).some((kind0: any) => kind0 === 401));
 	if (!held1 && !held2) return 'comment.line';
-	if (held1 && !held2) return 'comment.line.doc';
-	if (held2) return 'comment.line.doc.inner';
-	return undefined;
+	if (!held2) return 'comment.line.doc';
+	return 'comment.line.doc.inner';
 };
 const pathOf339 = (node: any): any => {
 	const node_content = node.content();
 	const held1 = presentItems(node_content).some((item0: any) => valueKinds(item0).some((kind0: any) => kind0 === 402));
 	const held2 = presentItems(node_content).some((item0: any) => valueKinds(item0).some((kind0: any) => kind0 === 403));
 	if (!held1 && !held2) return 'comment.block';
-	if (held1 && !held2) return 'comment.block.doc';
-	if (held2) return 'comment.block.doc.inner';
-	return undefined;
+	if (!held2) return 'comment.block.doc';
+	return 'comment.block.doc.inner';
 };
 const pathOf363 = (_node: any): any => {
 	return 'element.attributed';
@@ -17161,8 +17098,7 @@ const pathOf377 = (node: any): any => {
 		valueKinds(item0).some((kind0: any) => kind0 === 375)
 	);
 	if (held0) return 'declaration.extension.conformance';
-	if (!held0) return 'declaration.extension';
-	return undefined;
+	return 'declaration.extension';
 };
 const pathOf378 = (_node: any): any => {
 	return 'declaration.extension';
@@ -17206,8 +17142,7 @@ const pathOf381 = (node: any): any => {
 	if (held1) return 'modifier.visibility.public.internal';
 	if (held2) return 'modifier.visibility.public.parent';
 	if (held3) return 'modifier.visibility.public.restricted';
-	if (!held0 && !held1 && !held2 && !held3) return 'modifier.visibility.public';
-	return undefined;
+	return 'modifier.visibility.public';
 };
 const pathOf382 = (_node: any): any => {
 	return 'type.function';
@@ -17400,10 +17335,9 @@ const pathOf384 = (node: any): any => {
 	if (held1) return 'declaration.module.public.internal';
 	if (held2) return 'declaration.module.public.parent';
 	if (held3) return 'declaration.module.public.restricted';
-	if (held4 && !held1 && !held2 && !held3 && !held5) return 'declaration.module.public';
+	if (held4 && !held5) return 'declaration.module.public';
 	if (held5) return 'declaration.module.public.internal';
-	if (!held0 && !held1 && !held2 && !held3 && !held4 && !held5) return 'declaration.module';
-	return undefined;
+	return 'declaration.module';
 };
 const pathOf385 = (node: any): any => {
 	const node_visibilityModifier = storedRead(
@@ -17590,10 +17524,9 @@ const pathOf385 = (node: any): any => {
 	if (held1) return 'declaration.module.public.internal';
 	if (held2) return 'declaration.module.public.parent';
 	if (held3) return 'declaration.module.public.restricted';
-	if (held4 && !held1 && !held2 && !held3 && !held5) return 'declaration.module.public';
+	if (held4 && !held5) return 'declaration.module.public';
 	if (held5) return 'declaration.module.public.internal';
-	if (!held0 && !held1 && !held2 && !held3 && !held4 && !held5) return 'declaration.module';
-	return undefined;
+	return 'declaration.module';
 };
 const pathOf386 = (_node: any): any => {
 	return 'pattern.or';
@@ -17615,8 +17548,7 @@ const pathOf390 = (node: any): any => {
 	if (held0 && !held1) return 'expression.range.inclusive';
 	if (held1) return 'expression.range.inclusive.legacy';
 	if (held2) return 'expression.range.exclusive';
-	if (!held0 && !held1 && !held2) return 'expression.range';
-	return undefined;
+	return 'expression.range';
 };
 const pathOf391 = (_node: any): any => {
 	return 'expression.range.exclusive';
@@ -17693,8 +17625,7 @@ const pathOf419 = (node: any): any => {
 	const held1 = presentItems(node_operator).some((item0: any) => valueText(item0, fixedText) === '..');
 	if (held0) return 'pattern.range.inclusive';
 	if (held1) return 'pattern.range.exclusive';
-	if (!held0 && !held1) return 'pattern.range';
-	return undefined;
+	return 'pattern.range';
 };
 const pathOf420 = (node: any): any => {
 	const node_operator = node.operator();
@@ -17704,8 +17635,7 @@ const pathOf420 = (node: any): any => {
 	if (held0 && !held1) return 'pattern.range.inclusive';
 	if (held1) return 'pattern.range.inclusive.legacy';
 	if (held2) return 'pattern.range.exclusive';
-	if (!held0 && !held1 && !held2) return 'pattern.range';
-	return undefined;
+	return 'pattern.range';
 };
 const pathOf421 = (_node: any): any => {
 	return 'pattern.range.exclusive';
@@ -17895,10 +17825,9 @@ const pathOf422 = (node: any): any => {
 	if (held1) return 'declaration.type.struct.public.internal';
 	if (held2) return 'declaration.type.struct.public.parent';
 	if (held3) return 'declaration.type.struct.public.restricted';
-	if (held4 && !held1 && !held2 && !held3 && !held5) return 'declaration.type.struct.public';
+	if (held4 && !held5) return 'declaration.type.struct.public';
 	if (held5) return 'declaration.type.struct.public.internal';
-	if (!held0 && !held1 && !held2 && !held3 && !held4 && !held5) return 'declaration.type.struct';
-	return undefined;
+	return 'declaration.type.struct';
 };
 const pathOf423 = (node: any): any => {
 	const node_visibilityModifier = storedRead(
@@ -18085,10 +18014,9 @@ const pathOf423 = (node: any): any => {
 	if (held1) return 'declaration.type.struct.tuple.public.internal';
 	if (held2) return 'declaration.type.struct.tuple.public.parent';
 	if (held3) return 'declaration.type.struct.tuple.public.restricted';
-	if (held4 && !held1 && !held2 && !held3 && !held5) return 'declaration.type.struct.tuple.public';
+	if (held4 && !held5) return 'declaration.type.struct.tuple.public';
 	if (held5) return 'declaration.type.struct.tuple.public.internal';
-	if (!held0 && !held1 && !held2 && !held3 && !held4 && !held5) return 'declaration.type.struct.tuple';
-	return undefined;
+	return 'declaration.type.struct.tuple';
 };
 const pathOf424 = (node: any): any => {
 	const node_visibilityModifier = storedRead(
@@ -18275,10 +18203,9 @@ const pathOf424 = (node: any): any => {
 	if (held1) return 'declaration.type.struct.unit.public.internal';
 	if (held2) return 'declaration.type.struct.unit.public.parent';
 	if (held3) return 'declaration.type.struct.unit.public.restricted';
-	if (held4 && !held1 && !held2 && !held3 && !held5) return 'declaration.type.struct.unit.public';
+	if (held4 && !held5) return 'declaration.type.struct.unit.public';
 	if (held5) return 'declaration.type.struct.unit.public.internal';
-	if (!held0 && !held1 && !held2 && !held3 && !held4 && !held5) return 'declaration.type.struct.unit';
-	return undefined;
+	return 'declaration.type.struct.unit';
 };
 const pathOf429 = (node: any): any => {
 	const node_attributeItems = storedRead(node, nativeSlots[429]!.attributeItems!, 'attributeItems', '_attribute_item');
@@ -18473,10 +18400,9 @@ const pathOf430 = (node: any): any => {
 	if (held1) return 'declaration.member.field.public.internal';
 	if (held2) return 'declaration.member.field.public.parent';
 	if (held3) return 'declaration.member.field.public.restricted';
-	if (held4 && !held1 && !held2 && !held3 && !held5) return 'declaration.member.field.public';
+	if (held4 && !held5) return 'declaration.member.field.public';
 	if (held5) return 'declaration.member.field.public.internal';
-	if (!held0 && !held1 && !held2 && !held3 && !held4 && !held5) return 'declaration.member.field';
-	return undefined;
+	return 'declaration.member.field';
 };
 const pathOf431 = (_node: any): any => {
 	return 'element.type_argument';
@@ -18702,9 +18628,8 @@ const pathOf478 = (node: any): any => {
 	if (held4) return 'declaration.member.method.public.internal';
 	if (held5) return 'declaration.member.method.public.parent';
 	if (held6) return 'declaration.member.method.public.restricted';
-	if (held7 && !held4 && !held5 && !held6 && !held8) return 'declaration.member.method.public';
-	if (held8) return 'declaration.member.method.public.internal';
-	return undefined;
+	if (!held8) return 'declaration.member.method.public';
+	return 'declaration.member.method.public.internal';
 };
 const pathOf479 = (_node: any): any => {
 	return 'identifier';
@@ -18900,9 +18825,8 @@ const pathOf480 = (node: any): any => {
 	if (held3) return 'declaration.member.method.signature.public.internal';
 	if (held4) return 'declaration.member.method.signature.public.parent';
 	if (held5) return 'declaration.member.method.signature.public.restricted';
-	if (held6 && !held3 && !held4 && !held5 && !held7) return 'declaration.member.method.signature.public';
-	if (held7) return 'declaration.member.method.signature.public.internal';
-	return undefined;
+	if (!held7) return 'declaration.member.method.signature.public';
+	return 'declaration.member.method.signature.public.internal';
 };
 const argument$429 = (
 	node: any,
