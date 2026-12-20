@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { expect, it } from 'vitest';
 import { assemblePredicted, rawIdTablesOf, withFixtureLexicalRanks } from '../../__tests__/helpers/linked.ts';
 import { evaluateTempGrammar } from '../../__tests__/helpers/temp-grammar.ts';
+import { bootstrapDir, isBootstrapped } from '../../bootstrap/bootstrap.ts';
 import { emitThroughPin } from '../pinned/__tests__/support.ts';
 import { emitTypesModules } from '../types.ts';
 import { emitIs } from '../is.ts';
@@ -47,7 +48,7 @@ tagged({ tag: 'x' });
 metas('x');
 `;
 
-it('a bare word reaches a slot only through an unaffixed candidate', async () => {
+it.skipIf(!isBootstrapped(bootstrapDir()))('a bare word reaches a slot only through an unaffixed candidate', async () => {
 	const raw = await evaluateTempGrammar(UPSTREAM, 'groups: { item: ($) => seq(repeat($.attr), choice($.meta, $.param)) }', {
 		bindings: "edits: { meta: { '.': regex(/\\$(?<name>[a-z]+)/) } }"
 	});

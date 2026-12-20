@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { expect, it } from 'vitest';
 import { assemblePredicted, rawIdTablesOf, withFixtureLexicalRanks } from '../../__tests__/helpers/linked.ts';
 import { evaluateTempGrammar } from '../../__tests__/helpers/temp-grammar.ts';
+import { bootstrapDir, isBootstrapped } from '../../bootstrap/bootstrap.ts';
 import { emitThroughPin } from '../pinned/__tests__/support.ts';
 import { emitTypesModules } from '../types.ts';
 import { emitIs } from '../is.ts';
@@ -61,7 +62,7 @@ dyn.$with.bounds(...many);
 bounds(many);
 `;
 
-it('a list slot holding folded kinds takes the narrowed value, its items or one array of them, and refuses the other forms of the fold', async () => {
+it.skipIf(!isBootstrapped(bootstrapDir()))('a list slot holding folded kinds takes the narrowed value, its items or one array of them, and refuses the other forms of the fold', async () => {
 	const raw = await evaluateTempGrammar(UPSTREAM, '', { bindings: "edits: { scoped: [{ '.': merge('path', ['scoped', 'scoped_type']) }] }" });
 	const { nodeMap, generatedIdTables } = assemblePredicted(raw, withFixtureLexicalRanks(rawIdTablesOf(raw)));
 	const root = fileURLToPath(new URL('../../../../..', import.meta.url));

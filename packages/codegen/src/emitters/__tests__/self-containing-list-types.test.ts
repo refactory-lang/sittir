@@ -10,6 +10,7 @@ import { AssembledList, AssembledPattern, type AssembledNode } from '../../compi
 import { ERROR_KIND_ROW, type GeneratedKindEntry } from '../../dsl/symbol-table.ts';
 import type { RenderRule, SimplifiedRule } from '@sittir/model/rule';
 import { CHOICE, PATTERN, STRING, SYMBOL } from '@sittir/model/rule-types';
+import { bootstrapDir, isBootstrapped } from '../../bootstrap/bootstrap.ts';
 import { emitThroughPin } from '../pinned/__tests__/support.ts';
 import { emitTypesModules } from '../types.ts';
 import { emitIs } from '../is.ts';
@@ -42,7 +43,7 @@ function selfContainingList(kindEntries: readonly GeneratedKindEntry[]) {
 	return makeNodeMapWith(nodes);
 }
 
-it(
+it.skipIf(!isBootstrapped(bootstrapDir()))(
 	'compiles self-containing list argument rows with typescript',
 	() => {
 		const root = fileURLToPath(new URL('../../../../..', import.meta.url));

@@ -11,6 +11,7 @@ import { assemble, AssembleCtx } from '../assemble.ts';
 import { linkPredicted } from '../../__tests__/helpers/linked.ts';
 import { normalizeGrammar } from '../normalize.ts';
 import { emitTypesModules } from '../../emitters/types.ts';
+import { bootstrapDir, isBootstrapped } from '../../bootstrap/bootstrap.ts';
 import { emitThroughPin } from '../../emitters/pinned/__tests__/support.ts';
 import type { RawGrammar } from '../types.ts';
 import type { GeneratedIdTables } from '../../dsl/symbol-table.ts';
@@ -87,8 +88,6 @@ describe('KindId emission', () => {
 			generatedIdTables
 		});
 
-		const enumText = emitThroughPin('src/kinds.ts', kinds).text!;
-		expect(enumText).toContain('export enum TSKindId {');
 		expect(contents).not.toContain('export enum TSKindId {');
 		expect(contents).toContain("import { TSKindId } from './kinds.js';");
 		expect(contents).toContain("export { TSKindId } from './kinds.js';");
@@ -105,6 +104,17 @@ describe('KindId emission', () => {
 		// TSKindId — no string literal there. The Node namespace may still
 		// emit a string $type but that is intentional and acceptable.
 		expect(kinds.members).toEqual(expect.arrayContaining([{ member: 'CallExpression', id: 17 }, { member: 'Identifier', id: 3 }]));
+	});
+
+	it.skipIf(!isBootstrapped(bootstrapDir()))('writes the kinds input as the TSKindId enum', () => {
+		const { raw, generatedIdTables } = makeMinimalFixture();
+		const linked = linkPredicted(raw);
+		const normalized = normalizeGrammar(linked);
+		const nodeMap = assemble(AssembleCtx.from(normalized));
+		stampConfigFacts(nodeMap.nodes.values());
+		deriveSurface({ nodeMap, generatedIdTables });
+		const enumText = emitThroughPin('src/kinds.ts', emitTypesModules({ grammar: 'synth', nodeMap, generatedIdTables }).kinds).text!;
+		expect(enumText).toContain('export enum TSKindId {');
 		expect(enumText).toMatch(/CallExpression = 17,/);
 		expect(enumText).toMatch(/Identifier = 3,/);
 	});

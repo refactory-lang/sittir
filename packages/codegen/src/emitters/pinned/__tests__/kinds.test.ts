@@ -32,7 +32,13 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the kinds module through the p
 		expect(text).toContain(`export enum TSKindId {\n${ids.map((value) => `\tK${value} = ${value}`).join(',\n')}\n}`);
 	});
 
-	it('writes an enum with no member', async () => {
-		expect(await written({ members: [], errorMember: 'ERROR' })).toBe(`${HEAD}export enum TSKindId {}\n\nObject.freeze(TSKindId);\nvoid (TSKindId.ERROR satisfies typeof ERROR_KIND_ID);\n`);
+	it('writes the smallest valid module, an enum of the error member alone', async () => {
+		expect(await written({ members: [{ member: 'ERROR', id: 65535 }], errorMember: 'ERROR' })).toBe(
+			`${HEAD}export enum TSKindId {\n\tERROR = 65535\n}\n\nObject.freeze(TSKindId);\nvoid (TSKindId.ERROR satisfies typeof ERROR_KIND_ID);\n`
+		);
+	});
+
+	it('refuses an input whose error member is not among its members', () => {
+		expect(() => emitThroughPin('src/kinds.ts', { members: [], errorMember: 'ERROR' })).toThrow(/error member 'ERROR'/);
 	});
 });
