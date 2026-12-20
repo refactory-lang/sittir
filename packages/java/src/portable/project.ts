@@ -1461,14 +1461,6 @@ const route102 = (node: any): any => {
 	return content_seated;
 };
 const route103 = (node: any): any => {
-	const node_annotations = node.annotations();
-	const annotations0_0 = node_annotations;
-	const annotations_value = presentValue(annotations0_0);
-	const annotations_seated =
-		annotations_value === undefined ? undefined : slotValue(annotations_value, seat94, true, true, true);
-	return annotations_seated;
-};
-const route104 = (node: any): any => {
 	const node_typeArguments = node.typeArguments();
 	const typeArguments0_0 = node_typeArguments;
 	const typeArguments_value =
@@ -1478,10 +1470,18 @@ const route104 = (node: any): any => {
 			? undefined
 			: Array.isArray(typeArguments_value) && typeArguments_value.length === 0
 				? typeArguments_value
-				: slotValue(typeArguments_value, seat95, true, true, false);
+				: slotValue(typeArguments_value, seat94, true, true, false);
 	if (erredIn([asList(typeArguments0_0).filter((at: any) => valueKinds(at).some((kind: number) => kinds7(kind)))]))
 		return markErred(typeArguments_seated);
 	return typeArguments_seated;
+};
+const route104 = (node: any): any => {
+	const node_annotations = node.annotations();
+	const annotations0_0 = node_annotations;
+	const annotations_value = presentValue(annotations0_0);
+	const annotations_seated =
+		annotations_value === undefined ? undefined : slotValue(annotations_value, seat95, true, true, true);
+	return annotations_seated;
 };
 const route105 = (node: any): any => {
 	const node_type = node.type();
@@ -3436,8 +3436,7 @@ const seat90 = (item: any) =>
 const seat91 = (item: any) => mapped(item, (held: any) => leafText(held, [1]));
 const seat92 = (item: any) => mapped(open8(item), (held: any) => leafText(spelledToken(held, 115, 'this'), [1]));
 const seat93 = (item: any) => item;
-const seat94 = (item: any) => item;
-const seat95 = (item: any) =>
+const seat94 = (item: any) =>
 	mapped(open14(item), (held: any) =>
 		leafText(
 			spelledToken(
@@ -3464,6 +3463,7 @@ const seat95 = (item: any) =>
 			[1]
 		)
 	);
+const seat95 = (item: any) => item;
 const seat96 = (item: any) =>
 	mapped(item, (held: any) =>
 		leafText(
@@ -6914,16 +6914,16 @@ const expression_call_construct$188 = (
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.call.construct', carried);
-	const annotations_seated = route103(node);
-	const typeArguments_seated = route104(node);
+	const typeArguments_seated = route103(node);
+	const annotations_seated = route104(node);
 	const type_seated = route105(node);
 	const arguments_seated = route106(node);
 	const classBody_seated = route107(node);
 	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'expression.call.construct',
-		annotations: annotations_seated === undefined ? [] : read(annotations_seated, carried, 1),
 		...(typeArguments_seated === undefined ? {} : { typeArguments: read(typeArguments_seated, carried, 1) }),
+		annotations: annotations_seated === undefined ? [] : read(annotations_seated, carried, 1),
 		...(type_seated === undefined ? {} : { type: read(type_seated, carried, 1) }),
 		arguments: arguments_seated === undefined ? [] : read(arguments_seated, carried, 1),
 		...(classBody_seated === undefined ? {} : { classBody: read(classBody_seated, carried, 1) })

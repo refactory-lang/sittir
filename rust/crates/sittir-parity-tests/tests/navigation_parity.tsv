@@ -1,3 +1,11 @@
+java	nodes	3aac711dcb681d10
+java	edges	afcf9d0982457387
+java	depth	ca6460f9104a6eea
+java	lists	07579035728d8921
+java	lines	448716f19f681317
+java	placed	646e22da48c64907
+java	queries	fba7439993b2159f
+java	node-facts	61b3533dfee9b385
 python	nodes	206263893571cf86
 python	edges	e42b66a145277c33
 python	depth	ee5444a513a15eb3
@@ -38,6 +46,11 @@ typescript	lines	0c8da4dc0df802c5
 typescript	placed	6a04d4d38518b84a
 typescript	queries	88a55873c1c72b85
 typescript	node-facts	e674885aa9330200
+java	cf3e0b992d501d5f	3637e445345ef5eb
+java	e1f43c2109b16568	485ec1083ddf740c
+java	fa8f07de6911748e	2bb424a140eb9f1e
+java	912030b113e91152	98f476b1e513d2b6
+java	f231dcab71757733	3b43ff9c9843cca0
 python	139762613831eb7b	de726c96e2332efe
 python	bc999458f1f7ec87	11215c6fe6e34268
 python	981b462da87eb74c	00b031c451fd65eb

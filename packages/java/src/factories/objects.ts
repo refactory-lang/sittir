@@ -1710,8 +1710,8 @@ export function objectObjectCreationExpression$with$content(this: WithMembers, .
 }
 
 export function buildUnqualifiedObjectCreationExpression<
-	AnnotationsSlot extends T.UnqualifiedObjectCreationExpression.Config['annotations'],
 	TypeArgumentsSlot extends T.UnqualifiedObjectCreationExpression.Config['typeArguments'],
+	AnnotationsSlot extends T.UnqualifiedObjectCreationExpression.Config['annotations'],
 	TypeSlot extends T.UnqualifiedObjectCreationExpression.Config['type'],
 	ArgumentsSlot extends T.UnqualifiedObjectCreationExpression.Config['arguments'],
 	ClassBodySlot extends T.UnqualifiedObjectCreationExpression.Config['classBody']
@@ -1719,8 +1719,8 @@ export function buildUnqualifiedObjectCreationExpression<
 	config: RefusingConfig<
 		T.UnqualifiedObjectCreationExpression.Config,
 		{
-			annotations: AnnotationsSlot;
 			typeArguments: TypeArgumentsSlot;
+			annotations: AnnotationsSlot;
 			type: TypeSlot;
 			arguments: ArgumentsSlot;
 			classBody: ClassBodySlot;
@@ -1732,33 +1732,33 @@ export function buildUnqualifiedObjectCreationExpression(
 	config: T.UnqualifiedObjectCreationExpression.Config
 ): T.UnqualifiedObjectCreationExpression.Bound {
 	currentHandle()?.admit?.(TSKindId.UnqualifiedObjectCreationExpression, [config]);
+	const _type_arguments = config.typeArguments;
 	const _annotations = listStorage<NonNullable<T.UnqualifiedObjectCreationExpression['_annotations']>>(
 		config.annotations ?? []
 	);
-	const _type_arguments = config.typeArguments;
 	const _type = kindIdStorage<NonNullable<T.UnqualifiedObjectCreationExpression['_type']>>(config.type);
 	const _arguments = orDefault(config.arguments, () => buildArgumentList());
 	const _class_body = config.classBody;
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, '_unqualified_object_creation_expression', {
-			annotations: _annotations,
 			typeArguments: _type_arguments,
+			annotations: _annotations,
 			type: _type,
 			arguments: _arguments,
 			classBody: _class_body
 		});
 	const node = {
 		$type: TSKindId.UnqualifiedObjectCreationExpression as const,
-		_annotations,
 		_type_arguments,
+		_annotations,
 		_type,
 		_arguments,
 		_class_body,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
-		annotations: objectUnqualifiedObjectCreationExpression$annotations,
 		typeArguments: objectUnqualifiedObjectCreationExpression$typeArguments,
+		annotations: objectUnqualifiedObjectCreationExpression$annotations,
 		type: objectUnqualifiedObjectCreationExpression$type,
 		arguments: objectUnqualifiedObjectCreationExpression$arguments,
 		classBody: objectUnqualifiedObjectCreationExpression$classBody,
@@ -1775,8 +1775,8 @@ export function buildUnqualifiedObjectCreationExpression(
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
-		annotations: objectUnqualifiedObjectCreationExpression$with$annotations,
 		typeArguments: objectUnqualifiedObjectCreationExpression$with$typeArguments,
+		annotations: objectUnqualifiedObjectCreationExpression$with$annotations,
 		type: objectUnqualifiedObjectCreationExpression$with$type,
 		arguments: objectUnqualifiedObjectCreationExpression$with$arguments,
 		classBody: objectUnqualifiedObjectCreationExpression$with$classBody,
@@ -1790,12 +1790,6 @@ function buildUnqualifiedObjectCreationExpression$with(node: Held, setter: strin
 	const handle = node[HANDLE];
 	const config = node[INPUT] as T.UnqualifiedObjectCreationExpression.Config;
 	switch (setter) {
-		case 'annotations':
-			return applySetter(args, (...values: Admit<(T.MarkerAnnotation | T.Annotation)[]>) =>
-				rebuilt(node, handle, () =>
-					buildUnqualifiedObjectCreationExpression({ ...config, annotations: restItems(values) })
-				)
-			);
 		case 'typeArguments':
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
@@ -1805,6 +1799,12 @@ function buildUnqualifiedObjectCreationExpression$with(node: Held, setter: strin
 						(value?: Admit<T.TypeArguments>) =>
 							buildUnqualifiedObjectCreationExpression({ ...config, typeArguments: value })
 					)
+				)
+			);
+		case 'annotations':
+			return applySetter(args, (...values: Admit<(T.MarkerAnnotation | T.Annotation)[]>) =>
+				rebuilt(node, handle, () =>
+					buildUnqualifiedObjectCreationExpression({ ...config, annotations: restItems(values) })
 				)
 			);
 		case 'type':
@@ -1834,15 +1834,15 @@ function buildUnqualifiedObjectCreationExpression$with(node: Held, setter: strin
 	}
 	throw new Error(`_unqualified_object_creation_expression has no $with.${setter}`);
 }
-export function objectUnqualifiedObjectCreationExpression$annotations(
-	this: Held & Readonly<Record<string, unknown>>
-): unknown {
-	return objectSlots(this, '_annotations');
-}
 export function objectUnqualifiedObjectCreationExpression$typeArguments(
 	this: Held & Readonly<Record<string, unknown>>
 ): unknown {
 	return objectSlot(this, '_type_arguments');
+}
+export function objectUnqualifiedObjectCreationExpression$annotations(
+	this: Held & Readonly<Record<string, unknown>>
+): unknown {
+	return objectSlots(this, '_annotations');
 }
 export function objectUnqualifiedObjectCreationExpression$type(
 	this: Held & Readonly<Record<string, unknown>>
@@ -1859,17 +1859,17 @@ export function objectUnqualifiedObjectCreationExpression$classBody(
 ): unknown {
 	return objectSlot(this, '_class_body');
 }
-export function objectUnqualifiedObjectCreationExpression$with$annotations(
-	this: WithMembers,
-	...args: unknown[]
-): unknown {
-	return callSetter(this, 'annotations', args);
-}
 export function objectUnqualifiedObjectCreationExpression$with$typeArguments(
 	this: WithMembers,
 	...args: unknown[]
 ): unknown {
 	return callSetter(this, 'typeArguments', args);
+}
+export function objectUnqualifiedObjectCreationExpression$with$annotations(
+	this: WithMembers,
+	...args: unknown[]
+): unknown {
+	return callSetter(this, 'annotations', args);
 }
 export function objectUnqualifiedObjectCreationExpression$with$type(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'type', args);
@@ -13597,8 +13597,8 @@ export function objectCastExpressionArm$with$value(this: WithMembers, ...args: u
 
 export function buildObjectCreationExpressionArm<
 	PrimaryExpressionSlot extends T.ObjectCreationExpressionArm.Config['primaryExpression'],
-	AnnotationsSlot extends T.ObjectCreationExpressionArm.Config['annotations'],
 	TypeArgumentsSlot extends T.ObjectCreationExpressionArm.Config['typeArguments'],
+	AnnotationsSlot extends T.ObjectCreationExpressionArm.Config['annotations'],
 	TypeSlot extends T.ObjectCreationExpressionArm.Config['type'],
 	ArgumentsSlot extends T.ObjectCreationExpressionArm.Config['arguments'],
 	ClassBodySlot extends T.ObjectCreationExpressionArm.Config['classBody']
@@ -13607,8 +13607,8 @@ export function buildObjectCreationExpressionArm<
 		T.ObjectCreationExpressionArm.Config,
 		{
 			primaryExpression: PrimaryExpressionSlot;
-			annotations: AnnotationsSlot;
 			typeArguments: TypeArgumentsSlot;
+			annotations: AnnotationsSlot;
 			type: TypeSlot;
 			arguments: ArgumentsSlot;
 			classBody: ClassBodySlot;
@@ -13623,10 +13623,10 @@ export function buildObjectCreationExpressionArm(
 	const _primary_expression = kindIdStorage<NonNullable<T.ObjectCreationExpressionArm['_primary_expression']>>(
 		config.primaryExpression
 	);
+	const _type_arguments = config.typeArguments;
 	const _annotations = listStorage<NonNullable<T.ObjectCreationExpressionArm['_annotations']>>(
 		config.annotations ?? []
 	);
-	const _type_arguments = config.typeArguments;
 	const _type = kindIdStorage<NonNullable<T.ObjectCreationExpressionArm['_type']>>(config.type);
 	const _arguments = orDefault(
 		wrapHoisted(
@@ -13644,8 +13644,8 @@ export function buildObjectCreationExpressionArm(
 	if (handle !== undefined)
 		admitChildren(handle, 'object_creation_expression_arm', {
 			primaryExpression: _primary_expression,
-			annotations: _annotations,
 			typeArguments: _type_arguments,
+			annotations: _annotations,
 			type: _type,
 			arguments: _arguments,
 			classBody: _class_body
@@ -13653,16 +13653,16 @@ export function buildObjectCreationExpressionArm(
 	const node = {
 		$type: TSKindId.ObjectCreationExpressionArm as const,
 		_primary_expression,
-		_annotations,
 		_type_arguments,
+		_annotations,
 		_type,
 		_arguments,
 		_class_body,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
 		primaryExpression: objectObjectCreationExpressionArm$primaryExpression,
-		annotations: objectObjectCreationExpressionArm$annotations,
 		typeArguments: objectObjectCreationExpressionArm$typeArguments,
+		annotations: objectObjectCreationExpressionArm$annotations,
 		type: objectObjectCreationExpressionArm$type,
 		arguments: objectObjectCreationExpressionArm$arguments,
 		classBody: objectObjectCreationExpressionArm$classBody,
@@ -13680,8 +13680,8 @@ export function buildObjectCreationExpressionArm(
 	};
 	node.$with = {
 		primaryExpression: objectObjectCreationExpressionArm$with$primaryExpression,
-		annotations: objectObjectCreationExpressionArm$with$annotations,
 		typeArguments: objectObjectCreationExpressionArm$with$typeArguments,
+		annotations: objectObjectCreationExpressionArm$with$annotations,
 		type: objectObjectCreationExpressionArm$with$type,
 		arguments: objectObjectCreationExpressionArm$with$arguments,
 		classBody: objectObjectCreationExpressionArm$with$classBody,
@@ -13699,10 +13699,6 @@ function buildObjectCreationExpressionArm$with(node: Held, setter: string, args:
 			return applySetter(args, (value: Admit<NonNullable<T.ObjectCreationExpressionArm.Config>['primaryExpression']>) =>
 				rebuilt(node, handle, () => buildObjectCreationExpressionArm({ ...config, primaryExpression: value }))
 			);
-		case 'annotations':
-			return applySetter(args, (...values: Admit<(T.MarkerAnnotation | T.Annotation)[]>) =>
-				rebuilt(node, handle, () => buildObjectCreationExpressionArm({ ...config, annotations: restItems(values) }))
-			);
 		case 'typeArguments':
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
@@ -13712,6 +13708,10 @@ function buildObjectCreationExpressionArm$with(node: Held, setter: string, args:
 						(value?: Admit<T.TypeArguments>) => buildObjectCreationExpressionArm({ ...config, typeArguments: value })
 					)
 				)
+			);
+		case 'annotations':
+			return applySetter(args, (...values: Admit<(T.MarkerAnnotation | T.Annotation)[]>) =>
+				rebuilt(node, handle, () => buildObjectCreationExpressionArm({ ...config, annotations: restItems(values) }))
 			);
 		case 'type':
 			return applySetter(args, (value: Admit<NonNullable<T.ObjectCreationExpressionArm.Config>['type']>) =>
@@ -13765,13 +13765,13 @@ export function objectObjectCreationExpressionArm$primaryExpression(
 ): unknown {
 	return objectSlot(this, '_primary_expression');
 }
-export function objectObjectCreationExpressionArm$annotations(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlots(this, '_annotations');
-}
 export function objectObjectCreationExpressionArm$typeArguments(
 	this: Held & Readonly<Record<string, unknown>>
 ): unknown {
 	return objectSlot(this, '_type_arguments');
+}
+export function objectObjectCreationExpressionArm$annotations(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlots(this, '_annotations');
 }
 export function objectObjectCreationExpressionArm$type(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_type');
@@ -13791,11 +13791,11 @@ export function objectObjectCreationExpressionArm$with$primaryExpression(
 ): unknown {
 	return callSetter(this, 'primaryExpression', args);
 }
-export function objectObjectCreationExpressionArm$with$annotations(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'annotations', args);
-}
 export function objectObjectCreationExpressionArm$with$typeArguments(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'typeArguments', args);
+}
+export function objectObjectCreationExpressionArm$with$annotations(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'annotations', args);
 }
 export function objectObjectCreationExpressionArm$with$type(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'type', args);

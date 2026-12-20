@@ -133,6 +133,30 @@ const TYPE_PATTERN_WITNESSES = [
 	}
 ] as const;
 
+const CLASS_INSTANCE_CREATION_PRODUCTION =
+	'JLS 15.9: UnqualifiedClassInstanceCreationExpression: `new` [TypeArguments] ClassOrInterfaceTypeToInstantiate `(` [ArgumentList] `)` [ClassBody]; ClassOrInterfaceTypeToInstantiate: {Annotation} Identifier {`.` {Annotation} Identifier} [TypeArgumentsOrDiamond]. The constructor\'s type arguments come before the annotations on the type, where upstream admits annotations on both sides of them';
+
+const CLASS_INSTANCE_CREATION_WITNESSES = [
+	{
+		text: 'class A { A() { new @C <B> D(); } }\n',
+		form: ['new', { symbol: '_annotation' }, { symbol: 'type_arguments' }, { symbol: '_simple_type' }, { symbol: 'argument_list' }],
+		kind: 'object_creation_expression',
+		production: CLASS_INSTANCE_CREATION_PRODUCTION
+	},
+	{
+		text: 'class A { A() { new @C <B> @E D(); } }\n',
+		form: ['new', { symbol: '_annotation' }, { symbol: 'type_arguments' }, { symbol: '_annotation' }, { symbol: '_simple_type' }, { symbol: 'argument_list' }],
+		kind: 'object_creation_expression',
+		production: CLASS_INSTANCE_CREATION_PRODUCTION
+	},
+	{
+		text: 'class A { void m(A a) { a.new @C <B> Inner(); } }\n',
+		form: [{ symbol: 'primary_expression' }, '.', 'new', { symbol: '_annotation' }, { symbol: 'type_arguments' }, { symbol: '_simple_type' }, { symbol: 'argument_list' }],
+		kind: 'object_creation_expression',
+		production: CLASS_INSTANCE_CREATION_PRODUCTION
+	}
+] as const;
+
 const BINARY_EXPONENT_PRODUCTION =
 	'JLS 3.10.2: HexadecimalFloatingPointLiteral: HexSignificand BinaryExponent [FloatTypeSuffix]; BinaryExponent: BinaryExponentIndicator SignedInteger. The binary exponent is required, where upstream makes it optional';
 
@@ -190,7 +214,7 @@ export default grammar(enrich(base), wire({
 	options: { indent: preference('    ') },
 	expectDiagnostics: {
 		'token-interior-unstructurable': ['hex_floating_point_literal_arm1'],
-		'unclassifiable-shape': ['_unqualified_object_creation_expression', 'cast_expression', 'object_creation_expression_arm'],
+		'unclassifiable-shape': ['cast_expression'],
 		'union-slot-mixed-row': ['cast_expression'],
 		'union-slot-routed-repeated': ['annotation_argument_list', 'switch_label_arm'],
 		'portable-kind-unclaimed': [
@@ -271,6 +295,11 @@ export default grammar(enrich(base), wire({
 		}),
 		qualified_super: vocabulary(($) => prec.dynamic(1, seq(field('object', $._name), '.', field('field', $.super)))),
 		qualified_this: vocabulary(($) => prec.dynamic(1, seq(field('object', $._name), '.', field('field', $.this)))),
+		_unqualified_object_creation_expression: reauthored('accepts-invalid-syntax', CLASS_INSTANCE_CREATION_WITNESSES, ($, original) => {
+			const [keyword, forms, type, args, body] = original.content.members;
+			const [annotations, typeArguments] = forms.members[0].members;
+			return prec.right(original.value, seq(keyword, optional(typeArguments), annotations, type, args, body));
+		}),
 		_simple_type: reauthored('accepts-invalid-syntax', VOID_TYPE_WITNESSES, ($, original) => {
 			const [, ...types] = original.members;
 			return choice(...types);
