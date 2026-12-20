@@ -2799,14 +2799,14 @@ export interface ObjectCreationExpression {
 
 export interface UnqualifiedObjectCreationExpression {
 	readonly $type: TSKindId.UnqualifiedObjectCreationExpression;
-	readonly _annotations: readonly (MarkerAnnotation | Annotation)[];
 	readonly _type_arguments?: TypeArguments;
+	readonly _annotations: readonly (MarkerAnnotation | Annotation)[];
 	readonly _type: SimpleType;
 	readonly _arguments: ArgumentList;
 	readonly _class_body?: ClassBody;
 	readonly __slotNames__?: {
-		readonly _annotations: 'annotations';
 		readonly _type_arguments: 'typeArguments';
+		readonly _annotations: 'annotations';
 		readonly _type: 'type';
 		readonly _arguments: 'arguments';
 		readonly _class_body: 'classBody';
@@ -2851,8 +2851,8 @@ export interface UnqualifiedObjectCreationExpression {
 		readonly type: _W1;
 	};
 	readonly __slotHints__?: {
-		readonly annotations: SlotHint<(T.MarkerAnnotation | T.Annotation)[], true, true>;
 		readonly typeArguments: SlotHint<T.TypeArguments, true>;
+		readonly annotations: SlotHint<(T.MarkerAnnotation | T.Annotation)[], true, true>;
 		readonly type: SlotHint<NonNullable<T.UnqualifiedObjectCreationExpression.Config>['type']>;
 		readonly arguments: SlotHint<T.ArgumentList>;
 		readonly classBody: SlotHint<T.ClassBody, true>;
@@ -2862,8 +2862,8 @@ export interface UnqualifiedObjectCreationExpression {
 			readonly classBody: ListSlotHint<T.ClassBody.BuildArgs>;
 		};
 	};
-	readonly annotations: () => readonly (MarkerAnnotation | Annotation)[];
 	readonly typeArguments: () => TypeArguments | undefined;
+	readonly annotations: () => readonly (MarkerAnnotation | Annotation)[];
 	readonly type: () => SimpleType;
 	readonly arguments: () => ArgumentList;
 	readonly classBody: () => ClassBody | undefined;
@@ -7067,15 +7067,15 @@ export interface CastExpressionArm {
 export interface ObjectCreationExpressionArm {
 	readonly $type: TSKindId.ObjectCreationExpressionArm;
 	readonly _primary_expression: PrimaryExpression;
-	readonly _annotations: readonly (MarkerAnnotation | Annotation)[];
 	readonly _type_arguments?: TypeArguments;
+	readonly _annotations: readonly (MarkerAnnotation | Annotation)[];
 	readonly _type: SimpleType;
 	readonly _arguments: ArgumentList;
 	readonly _class_body?: ClassBody;
 	readonly __slotNames__?: {
 		readonly _primary_expression: 'primaryExpression';
-		readonly _annotations: 'annotations';
 		readonly _type_arguments: 'typeArguments';
+		readonly _annotations: 'annotations';
 		readonly _type: 'type';
 		readonly _arguments: 'arguments';
 		readonly _class_body: 'classBody';
@@ -7132,8 +7132,8 @@ export interface ObjectCreationExpressionArm {
 	};
 	readonly __slotHints__?: {
 		readonly primaryExpression: SlotHint<NonNullable<T.ObjectCreationExpressionArm.Config>['primaryExpression']>;
-		readonly annotations: SlotHint<(T.MarkerAnnotation | T.Annotation)[], true, true>;
 		readonly typeArguments: SlotHint<T.TypeArguments, true>;
+		readonly annotations: SlotHint<(T.MarkerAnnotation | T.Annotation)[], true, true>;
 		readonly type: SlotHint<NonNullable<T.ObjectCreationExpressionArm.Config>['type']>;
 		readonly arguments: SlotHint<NonNullable<T.ObjectCreationExpressionArm.Config>['arguments']>;
 		readonly classBody: SlotHint<T.ClassBody, true>;
@@ -7144,8 +7144,8 @@ export interface ObjectCreationExpressionArm {
 		};
 	};
 	readonly primaryExpression: () => PrimaryExpression;
-	readonly annotations: () => readonly (MarkerAnnotation | Annotation)[];
 	readonly typeArguments: () => TypeArguments | undefined;
+	readonly annotations: () => readonly (MarkerAnnotation | Annotation)[];
 	readonly type: () => SimpleType;
 	readonly arguments: () => readonly Expression[];
 	readonly classBody: () => ClassBody | undefined;
@@ -8441,8 +8441,10 @@ export namespace UnqualifiedObjectCreationExpression {
 			readonly after?: LayoutKindId;
 			readonly annotations?: {
 				readonly annotation?: { readonly after?: LayoutKindId };
+				readonly end?: LayoutKindId;
 				readonly markerAnnotation?: { readonly after?: LayoutKindId };
 				readonly separator?: WhitespaceKindId;
+				readonly start?: LayoutKindId;
 			};
 			readonly before?: LayoutKindId;
 			readonly newKeyword?: { readonly after?: LayoutKindId };
@@ -10154,8 +10156,10 @@ export namespace ObjectCreationExpressionArm {
 			readonly after?: LayoutKindId;
 			readonly annotations?: {
 				readonly annotation?: { readonly after?: LayoutKindId };
+				readonly end?: LayoutKindId;
 				readonly markerAnnotation?: { readonly after?: LayoutKindId };
 				readonly separator?: WhitespaceKindId;
+				readonly start?: LayoutKindId;
 			};
 			readonly before?: LayoutKindId;
 			readonly dot?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
@@ -14179,16 +14183,8 @@ export namespace UnqualifiedObjectCreationExpression {
 	}
 	export type Loose = LooseFor<TSKindId.UnqualifiedObjectCreationExpression>;
 	export type LooseConfig = LooseConfigFor<TSKindId.UnqualifiedObjectCreationExpression>;
-	export type BuildArgs = ArmRows<
-		[config: ConfigOf<T.UnqualifiedObjectCreationExpression>],
-		'annotations' | 'typeArguments',
-		[['annotations' | 'typeArguments', 'typeArguments'], ['annotations', never]]
-	>;
-	export type LooseArgs = ArmRows<
-		[config: T.UnqualifiedObjectCreationExpression.Loose],
-		'annotations' | 'typeArguments',
-		[['annotations' | 'typeArguments', 'typeArguments'], ['annotations', never]]
-	>;
+	export type BuildArgs = [config: ConfigOf<T.UnqualifiedObjectCreationExpression>];
+	export type LooseArgs = [config: T.UnqualifiedObjectCreationExpression.Loose];
 	export type Kind = TSKindId.UnqualifiedObjectCreationExpression;
 }
 export namespace FieldAccess {
@@ -17988,22 +17984,8 @@ export namespace ObjectCreationExpressionArm {
 	}
 	export type Loose = LooseFor<TSKindId.ObjectCreationExpressionArm>;
 	export type LooseConfig = LooseConfigFor<TSKindId.ObjectCreationExpressionArm>;
-	export type BuildArgs = ArmRows<
-		[config: ConfigOf<T.ObjectCreationExpressionArm>],
-		'annotations' | 'typeArguments' | 'type' | 'arguments' | 'classBody',
-		[
-			['annotations' | 'typeArguments' | 'type' | 'arguments' | 'classBody', 'typeArguments' | 'type' | 'arguments'],
-			['annotations' | 'type' | 'arguments' | 'classBody', 'type' | 'arguments']
-		]
-	>;
-	export type LooseArgs = ArmRows<
-		[config: T.ObjectCreationExpressionArm.Loose],
-		'annotations' | 'typeArguments' | 'type' | 'arguments' | 'classBody',
-		[
-			['annotations' | 'typeArguments' | 'type' | 'arguments' | 'classBody', 'typeArguments' | 'type' | 'arguments'],
-			['annotations' | 'type' | 'arguments' | 'classBody', 'type' | 'arguments']
-		]
-	>;
+	export type BuildArgs = [config: ConfigOf<T.ObjectCreationExpressionArm>];
+	export type LooseArgs = [config: T.ObjectCreationExpressionArm.Loose];
 	export type Kind = TSKindId.ObjectCreationExpressionArm;
 }
 export namespace MethodInvocationArm {

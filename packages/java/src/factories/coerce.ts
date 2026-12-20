@@ -2621,16 +2621,16 @@ export function coerceToObjectCreationExpression(
 	);
 }
 
-export function resolveUnqualifiedObjectCreationExpression_annotations(
-	value: T.UnqualifiedObjectCreationExpression.LooseConfig['annotations']
-): Admit<T.UnqualifiedObjectCreationExpression['_annotations']> {
-	return _resolveMany<T.MarkerAnnotation | T.Annotation>(value, _K0, _super_annotation);
-}
-
 export function resolveUnqualifiedObjectCreationExpression_typeArguments(
 	value: T.UnqualifiedObjectCreationExpression.LooseConfig['typeArguments']
 ): Admit<T.UnqualifiedObjectCreationExpression['_type_arguments']> {
 	return _resolveOneBranch<T.TypeArguments>(value, 'type_arguments', undefined, true);
+}
+
+export function resolveUnqualifiedObjectCreationExpression_annotations(
+	value: T.UnqualifiedObjectCreationExpression.LooseConfig['annotations']
+): Admit<T.UnqualifiedObjectCreationExpression['_annotations']> {
+	return _resolveMany<T.MarkerAnnotation | T.Annotation>(value, _K0, _super_annotation);
 }
 
 export function resolveUnqualifiedObjectCreationExpression_type(
@@ -2668,8 +2668,8 @@ export function coerceToUnqualifiedObjectCreationExpression(
 		return input as unknown as ReturnType<typeof F.buildUnqualifiedObjectCreationExpression>;
 	currentHandle()?.admit?.(TSKindId.UnqualifiedObjectCreationExpression, [input]);
 	return F.buildUnqualifiedObjectCreationExpression({
-		annotations: resolveUnqualifiedObjectCreationExpression_annotations(input.annotations),
 		typeArguments: resolveUnqualifiedObjectCreationExpression_typeArguments(input.typeArguments),
+		annotations: resolveUnqualifiedObjectCreationExpression_annotations(input.annotations),
 		type: resolveUnqualifiedObjectCreationExpression_type(input.type),
 		arguments: resolveUnqualifiedObjectCreationExpression_arguments(input.arguments) ?? F.buildArgumentList(),
 		classBody: resolveUnqualifiedObjectCreationExpression_classBody(input.classBody)
@@ -7194,16 +7194,16 @@ export function resolveObjectCreationExpressionArm_primaryExpression(
 	);
 }
 
-export function resolveObjectCreationExpressionArm_annotations(
-	value: T.ObjectCreationExpressionArm.LooseConfig['annotations']
-): Admit<T.ObjectCreationExpressionArm['_annotations']> {
-	return _resolveMany<T.MarkerAnnotation | T.Annotation>(value, _K0, _super_annotation);
-}
-
 export function resolveObjectCreationExpressionArm_typeArguments(
 	value: T.ObjectCreationExpressionArm.LooseConfig['typeArguments']
 ): Admit<T.ObjectCreationExpressionArm['_type_arguments']> {
 	return _resolveOneBranch<T.TypeArguments>(value, 'type_arguments', undefined, true);
+}
+
+export function resolveObjectCreationExpressionArm_annotations(
+	value: T.ObjectCreationExpressionArm.LooseConfig['annotations']
+): Admit<T.ObjectCreationExpressionArm['_annotations']> {
+	return _resolveMany<T.MarkerAnnotation | T.Annotation>(value, _K0, _super_annotation);
 }
 
 export function resolveObjectCreationExpressionArm_type(
@@ -7245,8 +7245,8 @@ export function coerceToObjectCreationExpressionArm(
 	currentHandle()?.admit?.(TSKindId.ObjectCreationExpressionArm, [input]);
 	return F.buildObjectCreationExpressionArm({
 		primaryExpression: resolveObjectCreationExpressionArm_primaryExpression(input.primaryExpression),
-		annotations: resolveObjectCreationExpressionArm_annotations(input.annotations),
 		typeArguments: resolveObjectCreationExpressionArm_typeArguments(input.typeArguments),
+		annotations: resolveObjectCreationExpressionArm_annotations(input.annotations),
 		type: resolveObjectCreationExpressionArm_type(input.type),
 		arguments: resolveObjectCreationExpressionArm_arguments(input.arguments),
 		classBody: resolveObjectCreationExpressionArm_classBody(input.classBody)
@@ -8265,7 +8265,7 @@ export const _slotKeys: { readonly [kind: string]: readonly string[] | undefined
 		parenthesized_expression: ['expression'],
 		class_literal: ['content'],
 		object_creation_expression: ['content'],
-		_unqualified_object_creation_expression: ['annotations', 'typeArguments', 'type', 'arguments', 'classBody'],
+		_unqualified_object_creation_expression: ['typeArguments', 'annotations', 'type', 'arguments', 'classBody'],
 		field_access: ['object', 'property'],
 		template_expression: ['templateProcessor', 'templateArgument'],
 		array_access: ['array', 'index'],
@@ -8398,8 +8398,8 @@ export const _slotKeys: { readonly [kind: string]: readonly string[] | undefined
 		cast_expression_arm: ['type', 'value'],
 		object_creation_expression_arm: [
 			'primaryExpression',
-			'annotations',
 			'typeArguments',
+			'annotations',
 			'type',
 			'arguments',
 			'classBody'

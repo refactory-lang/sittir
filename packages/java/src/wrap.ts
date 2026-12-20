@@ -1295,8 +1295,8 @@ export function wrapUnqualifiedObjectCreationExpression(
 		...data,
 		$type: TSKindId.UnqualifiedObjectCreationExpression as const,
 		$with: undefined as unknown as object,
-		annotations: O.objectUnqualifiedObjectCreationExpression$annotations,
 		typeArguments: O.objectUnqualifiedObjectCreationExpression$typeArguments,
+		annotations: O.objectUnqualifiedObjectCreationExpression$annotations,
 		type: O.objectUnqualifiedObjectCreationExpression$type,
 		arguments: O.objectUnqualifiedObjectCreationExpression$arguments,
 		classBody: O.objectUnqualifiedObjectCreationExpression$classBody,
@@ -1317,8 +1317,8 @@ export function wrapUnqualifiedObjectCreationExpression(
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
-		annotations: O.objectUnqualifiedObjectCreationExpression$with$annotations,
 		typeArguments: O.objectUnqualifiedObjectCreationExpression$with$typeArguments,
+		annotations: O.objectUnqualifiedObjectCreationExpression$with$annotations,
 		type: O.objectUnqualifiedObjectCreationExpression$with$type,
 		arguments: O.objectUnqualifiedObjectCreationExpression$with$arguments,
 		classBody: O.objectUnqualifiedObjectCreationExpression$with$classBody,
@@ -1332,18 +1332,6 @@ function wrapUnqualifiedObjectCreationExpression$with(node: Held, setter: string
 	const data = node[INPUT] as T.UnqualifiedObjectCreationExpression;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
-		case 'annotations':
-			return applySetter(args, (...v: NonNullable<T.UnqualifiedObjectCreationExpression['_annotations']>[number][]) =>
-				rebuilt(node, handle, () =>
-					wrapUnqualifiedObjectCreationExpression(
-						{
-							...$edited(data),
-							_annotations: admitSlot(handle, TSKindId.UnqualifiedObjectCreationExpression, 'annotations', restItems(v))
-						},
-						tree
-					)
-				)
-			);
 		case 'typeArguments':
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
@@ -1358,6 +1346,18 @@ function wrapUnqualifiedObjectCreationExpression$with(node: Held, setter: string
 								},
 								tree
 							)
+					)
+				)
+			);
+		case 'annotations':
+			return applySetter(args, (...v: NonNullable<T.UnqualifiedObjectCreationExpression['_annotations']>[number][]) =>
+				rebuilt(node, handle, () =>
+					wrapUnqualifiedObjectCreationExpression(
+						{
+							...$edited(data),
+							_annotations: admitSlot(handle, TSKindId.UnqualifiedObjectCreationExpression, 'annotations', restItems(v))
+						},
+						tree
 					)
 				)
 			);
@@ -10433,8 +10433,8 @@ export function wrapObjectCreationExpressionArm(
 		$type: TSKindId.ObjectCreationExpressionArm as const,
 		$with: undefined as unknown as object,
 		primaryExpression: O.objectObjectCreationExpressionArm$primaryExpression,
-		annotations: O.objectObjectCreationExpressionArm$annotations,
 		typeArguments: O.objectObjectCreationExpressionArm$typeArguments,
+		annotations: O.objectObjectCreationExpressionArm$annotations,
 		type: O.objectObjectCreationExpressionArm$type,
 		arguments: O.objectObjectCreationExpressionArm$arguments,
 		classBody: O.objectObjectCreationExpressionArm$classBody,
@@ -10456,8 +10456,8 @@ export function wrapObjectCreationExpressionArm(
 	};
 	node.$with = {
 		primaryExpression: O.objectObjectCreationExpressionArm$with$primaryExpression,
-		annotations: O.objectObjectCreationExpressionArm$with$annotations,
 		typeArguments: O.objectObjectCreationExpressionArm$with$typeArguments,
+		annotations: O.objectObjectCreationExpressionArm$with$annotations,
 		type: O.objectObjectCreationExpressionArm$with$type,
 		arguments: O.objectObjectCreationExpressionArm$with$arguments,
 		classBody: O.objectObjectCreationExpressionArm$with$classBody,
@@ -10483,18 +10483,6 @@ function wrapObjectCreationExpressionArm$with(node: Held, setter: string, args: 
 					)
 				)
 			);
-		case 'annotations':
-			return applySetter(args, (...v: NonNullable<T.ObjectCreationExpressionArm['_annotations']>[number][]) =>
-				rebuilt(node, handle, () =>
-					wrapObjectCreationExpressionArm(
-						{
-							...$edited(data),
-							_annotations: admitSlot(handle, TSKindId.ObjectCreationExpressionArm, 'annotations', restItems(v))
-						},
-						tree
-					)
-				)
-			);
 		case 'typeArguments':
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
@@ -10509,6 +10497,18 @@ function wrapObjectCreationExpressionArm$with(node: Held, setter: string, args: 
 								},
 								tree
 							)
+					)
+				)
+			);
+		case 'annotations':
+			return applySetter(args, (...v: NonNullable<T.ObjectCreationExpressionArm['_annotations']>[number][]) =>
+				rebuilt(node, handle, () =>
+					wrapObjectCreationExpressionArm(
+						{
+							...$edited(data),
+							_annotations: admitSlot(handle, TSKindId.ObjectCreationExpressionArm, 'annotations', restItems(v))
+						},
+						tree
 					)
 				)
 			);
@@ -12379,11 +12379,11 @@ function viewObjectCreationExpression(data: RecordPosition, tree: TreeHandle): T
 	return node as unknown as T.ObjectCreationExpression.Parsed;
 }
 
-function viewUnqualifiedObjectCreationExpression$annotations(this: RecordHandle) {
-	return viewSlots<T.MarkerAnnotation | T.Annotation>(this, 2, true);
-}
 function viewUnqualifiedObjectCreationExpression$typeArguments(this: RecordHandle) {
-	return viewSlot<T.TypeArguments | undefined>(this, 3);
+	return viewSlot<T.TypeArguments | undefined>(this, 2);
+}
+function viewUnqualifiedObjectCreationExpression$annotations(this: RecordHandle) {
+	return viewSlots<T.MarkerAnnotation | T.Annotation>(this, 3, true);
 }
 function viewUnqualifiedObjectCreationExpression$type(this: RecordHandle) {
 	return viewSlot<T.SimpleType>(this, 4);
@@ -12405,8 +12405,8 @@ function viewUnqualifiedObjectCreationExpression(
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		annotations: viewUnqualifiedObjectCreationExpression$annotations,
 		typeArguments: viewUnqualifiedObjectCreationExpression$typeArguments,
+		annotations: viewUnqualifiedObjectCreationExpression$annotations,
 		type: viewUnqualifiedObjectCreationExpression$type,
 		arguments: viewUnqualifiedObjectCreationExpression$arguments,
 		classBody: viewUnqualifiedObjectCreationExpression$classBody,
@@ -12422,8 +12422,8 @@ function viewUnqualifiedObjectCreationExpression(
 		[Symbol.dispose]: handleDispose
 	};
 	node.$with = {
-		annotations: $with$annotations,
 		typeArguments: $with$typeArguments,
+		annotations: $with$annotations,
 		type: $with$type,
 		arguments: $with$arguments,
 		classBody: $with$classBody,
@@ -17316,11 +17316,11 @@ function viewCastExpressionArm(data: RecordPosition, tree: TreeHandle): T.CastEx
 function viewObjectCreationExpressionArm$primaryExpression(this: RecordHandle) {
 	return viewSlot<T.PrimaryExpression>(this, 2);
 }
-function viewObjectCreationExpressionArm$annotations(this: RecordHandle) {
-	return viewSlots<T.MarkerAnnotation | T.Annotation>(this, 3, true);
-}
 function viewObjectCreationExpressionArm$typeArguments(this: RecordHandle) {
-	return viewSlot<T.TypeArguments | undefined>(this, 4);
+	return viewSlot<T.TypeArguments | undefined>(this, 3);
+}
+function viewObjectCreationExpressionArm$annotations(this: RecordHandle) {
+	return viewSlots<T.MarkerAnnotation | T.Annotation>(this, 4, true);
 }
 function viewObjectCreationExpressionArm$type(this: RecordHandle) {
 	return viewSlot<T.SimpleType>(this, 5);
@@ -17351,8 +17351,8 @@ function viewObjectCreationExpressionArm(data: RecordPosition, tree: TreeHandle)
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
 		primaryExpression: viewObjectCreationExpressionArm$primaryExpression,
-		annotations: viewObjectCreationExpressionArm$annotations,
 		typeArguments: viewObjectCreationExpressionArm$typeArguments,
+		annotations: viewObjectCreationExpressionArm$annotations,
 		type: viewObjectCreationExpressionArm$type,
 		arguments: viewObjectCreationExpressionArm$arguments,
 		classBody: viewObjectCreationExpressionArm$classBody,
@@ -17369,8 +17369,8 @@ function viewObjectCreationExpressionArm(data: RecordPosition, tree: TreeHandle)
 	};
 	node.$with = {
 		primaryExpression: $with$primaryExpression,
-		annotations: $with$annotations,
 		typeArguments: $with$typeArguments,
+		annotations: $with$annotations,
 		type: $with$type,
 		arguments: $with$arguments,
 		classBody: $with$classBody,
