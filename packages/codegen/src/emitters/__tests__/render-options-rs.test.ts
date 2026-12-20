@@ -8,6 +8,7 @@ import { collectKindEntries, findKindEntry } from '../../compiler/model/kind-dis
 import { NO_JOINS } from '@sittir/model/join-seams';
 import { EmitHaltedError } from '../../types/diagnostics.ts';
 import { STRING } from '@sittir/model/rule-types'; // @rule-type-consts
+import { DEDENT_TEXT, INDENT_TEXT } from '@sittir/model/spacing';
 
 const SPACING = ['tight', 'space', 'newline'].map((k) => ({ value: k, kind: k }));
 const kindEntries = [
@@ -56,6 +57,33 @@ describe('planRenderOptions', () => {
 		expect([plan.indentId, plan.dedentId]).toEqual([170, 171]);
 		expect(plan.depthSites).toEqual([]);
 		expect(plan.whitespaceText.map(({ id }) => id)).toEqual([167, 168, 169]);
+	});
+
+	it('refuses a grammar that declares a depth move both as a whitespace marker and as an external token', () => {
+		const external = [{ kind: 'push', member: 'Push', id: 170 }, { kind: 'pop', member: 'Pop', id: 171 }];
+		const markers = [{ kind: 'indent', member: 'Indent', id: 172 }, { kind: 'dedent', member: 'Dedent', id: 173 }];
+		const nodeMap = makeSiteKindsNodeMap([...external, ...markers]);
+		nodeMap.nodes.get('push')!.externalRole = 'indent';
+		nodeMap.nodes.get('pop')!.externalRole = 'dedent';
+		const text = new Map([...whitespaceText, ['indent', INDENT_TEXT], ['dedent', DEDENT_TEXT]]);
+		expect(() => planRenderOptions([], [...kindEntries, ...external, ...markers], nodeMap, NO_JOINS, text, undefined, 'python')).toThrow('depth-move-declared-twice');
+	});
+
+	it('plans a grammar whose whitespace marker and depth member name one kind', () => {
+		const members = [{ kind: '_indent', member: 'Indent', id: 172 }, { kind: '_dedent', member: 'Dedent', id: 173 }];
+		const nodeMap = makeSiteKindsNodeMap(members);
+		nodeMap.nodes.get('_indent')!.externalRole = 'indent';
+		nodeMap.nodes.get('_dedent')!.externalRole = 'dedent';
+		const text = new Map([...whitespaceText, ['indent', INDENT_TEXT], ['dedent', DEDENT_TEXT]]);
+		const plan = planRenderOptions([], [...kindEntries, ...members], nodeMap, NO_JOINS, text, undefined, 'rust');
+		expect([plan.indentId, plan.dedentId]).toEqual([172, 173]);
+	});
+
+	it('plans a grammar whose depth moves are whitespace markers only', () => {
+		const markers = [{ kind: 'indent', member: 'Indent', id: 172 }, { kind: 'dedent', member: 'Dedent', id: 173 }];
+		const text = new Map([...whitespaceText, ['indent', INDENT_TEXT], ['dedent', DEDENT_TEXT]]);
+		const plan = planRenderOptions([], [...kindEntries, ...markers], makeSiteKindsNodeMap(markers), NO_JOINS, text, undefined, 'rust');
+		expect([plan.indentId, plan.dedentId]).toEqual([172, 173]);
 	});
 
 	it('flags a kind whose last token can join what follows from the join facts, and no other', () => {

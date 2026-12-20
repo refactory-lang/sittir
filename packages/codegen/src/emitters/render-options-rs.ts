@@ -292,8 +292,18 @@ export function planRenderOptions(
 	for (const s of depthCapable) depthSites.set(s.display, [...(depthSites.get(s.display) ?? []), spacing.indexOf(s)]);
 	const depth = depthMembersOf(nodeMap);
 	const depthId = (text: string, member: string | undefined): number => {
-		const kind = [...whitespaceText].find(([, t]) => t === text)?.[0] ?? member;
-		return kind === undefined ? 0 : idOf(kindEntries, kind, 'renderAs');
+		const marker = [...whitespaceText].find(([, t]) => t === text)?.[0];
+		const markerId = marker === undefined ? undefined : idOf(kindEntries, marker, 'renderAs');
+		const memberId = member === undefined ? undefined : idOf(kindEntries, member, 'renderAs');
+		if (markerId !== undefined && memberId !== undefined && markerId !== memberId) {
+			throw emitShapeFailure({
+				code: 'depth-move-declared-twice',
+				ownerKind: member,
+				message: `options.rs: the depth member ${member} (kind ${memberId}) and the whitespace marker ${marker} (kind ${markerId}) declare the same depth move, and the whitespace table holds one kind for it`,
+				proposal: `Declare the depth move once: as the depth member ${member}, or as the whitespace marker ${marker}.`
+			});
+		}
+		return markerId ?? memberId ?? 0;
 	};
 	return {
 		displayUnions: nodeMap.displayUnions,

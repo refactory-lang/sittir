@@ -11447,7 +11447,10 @@ at the end, the same walk the build runs over the declared defaults
 and `DEDENT_KIND` identify the grammar's depth tokens. Each takes its id
 from the corresponding whitespace marker when present, then from the
 grammar's declared depth member, or zero when neither exists. External
-depth tokens can render on their own without becoming spacing options.
+depth tokens can render on their own without becoming spacing options. A
+grammar that declares one depth move both ways, as a whitespace marker and
+as a different external token, is refused (`depth-move-declared-twice`):
+the table holds one kind for each move.
 
 A `source: 'separator'` site becomes a spacing-table row under its kind
 (`SITE_<KIND>_<SLOT>_SEPARATOR`) that fills `separator_kind`. The
