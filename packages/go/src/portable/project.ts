@@ -5464,7 +5464,7 @@ const pathOf223 = (node: any): any => {
 	const held4 = presentItems(node_operator).some((item0: any) => valueText(item0, fixedText) === '^');
 	const held5 = presentItems(node_operator).some((item0: any) => valueText(item0, fixedText) === '*');
 	const held6 = presentItems(node_operator).some((item0: any) => valueText(item0, fixedText) === '&');
-	if (held0 && !held1 && !held2 && !held3 && !held4 && !held5) return 'expression.unary';
+	if (held0 && !held1 && !held2 && !held3 && !held4 && !held5 && !held6) return 'expression.unary';
 	if (held1) return 'expression.unary.negation';
 	if (held2) return 'expression.unary.plus';
 	if (held3) return 'expression.unary.not';

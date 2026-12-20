@@ -160,10 +160,10 @@ describe('emitPortableSurface', () => {
 		expect(text).toContain('\t\t"expression.call.nested": { ids: [TSKindId.Call], exact: false },');
 		expect(text).not.toContain('aliases');
 		expect(text).toContain(
-			'\t\t[TSKindId.Binary]: [{ path: "expression.binary.add", within: [], test: [{"up":0,"via":[],"plan":{"op":"eq","text":"+","slots":{"1":0}}}] }, { path: "expression.binary", within: [], test: [] }],'
+			'\t\t[TSKindId.Binary]: [{ path: "expression.binary.add", within: [], test: [{"up":0,"via":[],"plan":{"op":"eq","text":"+","slots":{"1":0}}}], refines: ["expression.binary"] }, { path: "expression.binary", within: [], test: [] }],'
 		);
 		expect(text).toContain(
-			'\t\t[TSKindId.Call]: [{ path: "expression.call.nested", within: [TSKindId.Block], test: [] }, { path: "expression.call", within: [], test: [] }],'
+			'\t\t[TSKindId.Call]: [{ path: "expression.call.nested", within: [TSKindId.Block], test: [], refines: ["expression.call"] }, { path: "expression.call", within: [], test: [] }],'
 		);
 		expect(text).toContain('\tfixedText: { [TSKindId.Plus]: "+" },');
 		expect(text).toContain('export const rows: PortableRows = Object.freeze({ table, querySlots, flags: queryFlags });');
@@ -172,7 +172,7 @@ describe('emitPortableSurface', () => {
 
 	it('decides a path by kind id when every entry a guard can reach is under it, though an entry after an unconditional one is not', async () => {
 		const text = await emit(['(assign) @expression.assignment.add', '(assign) @expression.assignment'].join('\n'));
-		expect(text).toContain('\t\t[TSKindId.Assign]: [{ path: "expression.assignment.add", within: [], test: [] }, { path: "expression.assignment", within: [], test: [] }],');
+		expect(text).toContain('\t\t[TSKindId.Assign]: [{ path: "expression.assignment.add", within: [], test: [], refines: ["expression.assignment"] }, { path: "expression.assignment", within: [], test: [] }],');
 		expect(text).toContain('\t\t"expression.assignment.add": { ids: [TSKindId.Assign], exact: true },');
 	});
 

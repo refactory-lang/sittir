@@ -55,6 +55,7 @@
 			"@sittir/common/arms": ["./packages/common/src/arms.ts"],
 			"@sittir/common/blank-arm": ["./packages/common/src/blank-arm.ts"],
 			"@sittir/common/delimiter": ["./packages/common/src/delimiter.ts"],
+			"@sittir/common/path-facts": ["./packages/common/src/portable/path-facts.ts"],
 			"@sittir/common/error-kind": ["./packages/common/src/error-kind.ts"],
 			"@sittir/common/multiplicity": ["./packages/common/src/multiplicity.ts"],
 			"@sittir/common/language": ["./packages/common/src/language.ts"],

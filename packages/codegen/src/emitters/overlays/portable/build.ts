@@ -1007,11 +1007,11 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, flagPl
 	const refinedFormsOf = (kind: string, entry: ReadEntry): readonly RefinedForm[] => {
 		const entries = routes.readEntries.get(kind) ?? [];
 		const own = entries.filter((other) => other.vocab === entry.vocab).map((other) => formOf(kind, other));
-		const below = entries.filter((other) => other.vocab.startsWith(`${entry.vocab}.`)).flatMap((other) => formOf(kind, other) ?? []);
+		const refining = entries.filter((other) => other.refines.includes(entry.vocab));
+		const under = (other: ReadEntry): boolean => other.vocab.startsWith(`${entry.vocab}.`);
+		const below = refining.filter(under).flatMap((other) => formOf(kind, other) ?? []);
 		const untested = (other: ReadEntry): ReadEntry => ({ ...other, children: other.children.filter((child) => !entry.children.some((mine) => JSON.stringify(mine) === JSON.stringify(child))) });
-		const beside = entries
-			.filter((other) => other.vocab !== entry.vocab && !other.vocab.startsWith(`${entry.vocab}.`) && portablePathHasFacts(entry.vocab, other.vocab))
-			.flatMap((other) => formOf(kind, untested(other)) ?? []);
+		const beside = refining.filter((other) => !under(other)).flatMap((other) => formOf(kind, untested(other)) ?? []);
 		const isForm = (form: Omit<RefinedForm, 'own'> | undefined): form is Omit<RefinedForm, 'own'> => form !== undefined;
 		return [...(own.every(isForm) ? own.map((form) => ({ ...form, own: true })) : []), ...[...below, ...beside].map((form) => ({ ...form, own: false }))];
 	};
@@ -1112,12 +1112,12 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, flagPl
 			}
 		};
 		const id = typeOf(kind);
-		const entries = readableEntries((id === undefined ? [] : (tableEntries.get(id) ?? [])).map((entry) => ({ path: entry.vocab, within: entry.claim.within, test: readTest(entry), entry })));
+		const entries = readableEntries((id === undefined ? [] : (tableEntries.get(id) ?? [])).map((entry) => ({ path: entry.vocab, refines: entry.refines, within: entry.claim.within, test: readTest(entry), entry })));
 		const spelled = entries.filter(({ test }) => test.every((condition) => condition.via.length === 0 && readsOpener(condition.plan)));
 		const readAs = (member: string | null, preference: string | null): string | undefined => {
 			const text = tokenText(token, member, preference);
 			const holding = spelled.filter(({ test }) => test.every((condition) => holds(condition.plan, { texts: () => [text] })));
-			return holding.find((at) => !holding.some((other) => other.path !== at.path && portablePathHasFacts(at.path, other.path)))?.path;
+			return holding.find((at) => !holding.some((other) => other.refines.includes(at.path)))?.path;
 		};
 		return { node, open, token, input, preferred, entries, decided: spelled.length === entries.length, readAs };
 	};
@@ -1504,7 +1504,7 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, flagPl
 	const refinedBy = (path: string, kind: string): boolean =>
 		[...byPath].some(([other, arms]) => other !== path && portablePathHasFacts(path, other) && arms.some((arm) => arm.kind === kind));
 	const ownRefinement = (path: string, kind: string): boolean =>
-		(routes.readEntries.get(kind) ?? []).some((entry) => entry.claimed === kind && entry.vocab !== path && portablePathHasFacts(path, entry.vocab));
+		(routes.readEntries.get(kind) ?? []).some((entry) => entry.claimed === kind && entry.refines.includes(path));
 	for (const [path, arms] of byPath) {
 		const built = new Set(arms.map((arm) => arm.kind));
 		const left = [...(inheriting.get(path) ?? [])].filter((kind) => !built.has(kind) && refinedBy(path, kind));

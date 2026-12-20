@@ -237,6 +237,7 @@ export interface RefinedClaim extends ClaimFact {
 	readonly refines: string | null;
 	readonly refinement: RefinementKind | null;
 	readonly mountedIn: string | null;
+	readonly basePath: string | null;
 }
 
 const untested = (claim: ClaimFact): boolean =>
@@ -274,7 +275,7 @@ export function refineClaims(
 	mountHoldersOf: (kind: string) => readonly string[]
 ): RefinedClaim[] {
 	return claims.map((claim) => {
-		const unrefined = { ...claim, refines: null, refinement: null, mountedIn: null };
+		const unrefined = { ...claim, refines: null, refinement: null, mountedIn: null, basePath: null };
 		const kind = claim.kind;
 		if (kind === null || kind === WILDCARD) return unrefined;
 		const placement = claim.within.join('/');
@@ -302,11 +303,23 @@ export function refineClaims(
 		const refinement = refinementKindOf(claim);
 		if (first !== undefined) {
 			const [holder, parent] = first;
-			if (holder !== kind) return { ...claim, refines: parent.vocab, refinement: refinement === 'child-pattern' ? null : refinement, mountedIn: holder };
-			return { ...claim, refines: parent.vocab, refinement: parent.kind !== kind && untested(claim) ? null : refinement, mountedIn: null };
+			if (holder !== kind) return { ...claim, refines: parent.vocab, refinement: refinement === 'child-pattern' ? null : refinement, mountedIn: holder, basePath: null };
+			return { ...claim, refines: parent.vocab, refinement: parent.kind !== kind && untested(claim) ? null : refinement, mountedIn: null, basePath: null };
 		}
-		return refinement === 'child-pattern' ? unrefined : { ...claim, refines: null, refinement, mountedIn: null };
+		const basePath = untested(claim) ? null : basePathOf(claim, claims);
+		return refinement === 'child-pattern' ? { ...unrefined, basePath } : { ...claim, refines: null, refinement, mountedIn: null, basePath };
 	});
+}
+
+function basePathOf(claim: ClaimFact, claims: readonly ClaimFact[]): string | null {
+	const placement = claim.within.join('/');
+	const bases = claims.filter(
+		(base) => base !== claim && base.kind === claim.kind && base.part === undefined && base.within.join('/') === placement && untested(base) && !base.vocab.startsWith(`${claim.vocab}.`)
+	);
+	const deepest = [...new Set(bases.filter((base) => !bases.some((other) => other.vocab.startsWith(`${base.vocab}.`))).map((base) => base.vocab))];
+	const [path, other] = deepest;
+	if (other !== undefined) throw new Error(`bindings: ${claim.vocab} tests ${claim.kind} outside its base paths ${path} and ${other}, and neither refines the other`);
+	return path === undefined || path === claim.vocab ? null : path;
 }
 
 type FieldNameOf = (owner: string, field: string) => string;

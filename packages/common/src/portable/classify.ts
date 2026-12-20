@@ -4,7 +4,8 @@ import { conditionHolds, holds, planSubjects, reachedBy, slotItems, type PlanIte
 import { storedSlotRead } from '../stored-slot.ts';
 import { treeOf } from '../tree-token.ts';
 import { sourceTextOf } from '../node-data.ts';
-import { entriesHolding, portablePathHasFacts, portableRowHasFacts, readableEntries, unplaced } from './facts.ts';
+import { entriesHolding, portableRowHasFacts, readableEntries, unplaced } from './facts.ts';
+import { portablePathHasFacts } from './path-facts.ts';
 
 type Node = { readonly $type: number };
 

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { buildsOnlyItem } from '@sittir/model/portable-seats';
-import { portablePathHasFacts, readableEntries, tokenKind } from '../src/portable/facts.ts';
+import { entriesHolding, readableEntries, tokenKind } from '../src/portable/facts.ts';
+import { portablePathHasFacts } from '../src/portable/path-facts.ts';
 import type { PortableSeat, PortableSlotRoute } from '@sittir/types';
 
 describe('portablePathHasFacts', () => {
@@ -68,31 +69,54 @@ describe('portablePathHasFacts', () => {
 });
 
 describe('readableEntries', () => {
-	const entry = (path: string, test: readonly { readonly up: number }[] = [], within: readonly unknown[] = []) => ({ path, test, within });
+	const entry = (path: string, refines: readonly string[] = [], test: readonly { readonly up: number }[] = [], within: readonly unknown[] = []) => ({ path, refines, test, within });
 	const paths = (entries: readonly { readonly path: string }[]) => entries.map(({ path }) => path);
 
 	it('passes over an entry that an unconditional entry refines, whatever their order', () => {
-		expect(paths(readableEntries([entry('declaration.parameter'), entry('declaration.parameter.receiver')]))).toEqual(['declaration.parameter.receiver']);
-		expect(paths(readableEntries([entry('declaration.parameter.receiver'), entry('declaration.parameter')]))).toEqual(['declaration.parameter.receiver']);
+		expect(paths(readableEntries([entry('declaration.parameter'), entry('declaration.parameter.receiver', ['declaration.parameter'])]))).toEqual(['declaration.parameter.receiver']);
+		expect(paths(readableEntries([entry('declaration.parameter.receiver', ['declaration.parameter']), entry('declaration.parameter')]))).toEqual(['declaration.parameter.receiver']);
 	});
 
 	it('keeps an entry a conditional entry refines, since the refinement may not hold', () => {
-		expect(paths(readableEntries([entry('declaration.parameter.private', [{ up: 0 }]), entry('declaration.parameter')]))).toEqual([
+		expect(paths(readableEntries([entry('declaration.parameter.private', ['declaration.parameter'], [{ up: 0 }]), entry('declaration.parameter')]))).toEqual([
 			'declaration.parameter.private',
 			'declaration.parameter'
 		]);
 	});
 
 	it('stops at an unconditional entry nothing refines, since it always reads first', () => {
-		expect(paths(readableEntries([entry('declaration.parameter.receiver'), entry('declaration.parameter.private', [{ up: 0 }])]))).toEqual([
+		expect(paths(readableEntries([entry('declaration.parameter.receiver', ['declaration.parameter']), entry('declaration.parameter.private', ['declaration.parameter'], [{ up: 0 }])]))).toEqual([
 			'declaration.parameter.receiver'
 		]);
 	});
 
 	it('leaves out an entry that depends on where the node sits', () => {
-		expect(paths(readableEntries([entry('declaration.member.method', [], [7]), entry('declaration.function.inner', [{ up: 1 }]), entry('declaration.function')]))).toEqual([
+		expect(paths(readableEntries([entry('declaration.member.method', [], [], [7]), entry('declaration.function.inner', ['declaration.function'], [{ up: 1 }]), entry('declaration.function')]))).toEqual([
 			'declaration.function'
 		]);
+	});
+
+	it('reads past an unconditional entry a refinement outside its path refines, as the stamp says', () => {
+		expect(paths(readableEntries([entry('statement.import'), entry('clause.import.require', ['statement.import'], [{ up: 0 }])]))).toEqual(['statement.import', 'clause.import.require']);
+	});
+
+	it('takes refinement from the stamp alone, never from how the paths nest', () => {
+		expect(paths(readableEntries([entry('declaration.parameter'), entry('declaration.parameter.receiver', [], [{ up: 0 }])]))).toEqual(['declaration.parameter']);
+	});
+});
+
+describe('entriesHolding', () => {
+	const entry = (path: string, refines: readonly string[] = []) => ({ path, refines, test: [] });
+	const items = {} as Parameters<typeof entriesHolding>[2];
+	const paths = (entries: readonly { readonly path: string }[]) => entries.map(({ path }) => path);
+
+	it('drops a holding entry that another holding entry refines, whether or not the paths nest', () => {
+		expect(paths(entriesHolding([entry('statement.import'), entry('clause.import.require', ['statement.import'])], null, items))).toEqual(['clause.import.require']);
+		expect(paths(entriesHolding([entry('statement.import'), entry('statement.import.typeof', ['statement.import'])], null, items))).toEqual(['statement.import.typeof']);
+	});
+
+	it('keeps both of two holding entries no stamp relates, even when one path nests in the other', () => {
+		expect(paths(entriesHolding([entry('statement.import'), entry('statement.import.typeof')], null, items))).toEqual(['statement.import', 'statement.import.typeof']);
 	});
 });
 

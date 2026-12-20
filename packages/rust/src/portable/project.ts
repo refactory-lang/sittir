@@ -17541,7 +17541,7 @@ const pathOf381 = (node: any): any => {
 	if (held1) return 'modifier.visibility.public.internal';
 	if (held2) return 'modifier.visibility.public.parent';
 	if (held3) return 'modifier.visibility.public.restricted';
-	if (held4 && !held1 && !held2 && !held3) return 'modifier.visibility.public';
+	if (held4 && !held0 && !held1 && !held2 && !held3) return 'modifier.visibility.public';
 	return undefined;
 };
 const pathOf382 = (_node: any): any => {

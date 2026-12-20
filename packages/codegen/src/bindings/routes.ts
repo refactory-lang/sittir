@@ -1,5 +1,6 @@
 import { WILDCARD, isFixedText, literalClaimOf, refineClaims, type RefinedClaim, isIdentifierPath, type Anchor, type BindingFacts, type CaptureSite, type ChildFact, type ClaimFact, type ContainerCapture, type ContainerFact, type SlotFact, type NamedSlotFact, type ModelNode, type PredicateFact, type Sibling, type SlotModel, type TemplateFact } from './facts.ts';
 import { type ModelSlot, type SlotSelector } from '@sittir/model/node-model-portable';
+import { portablePathHasFacts } from '@sittir/common/path-facts';
 import { type EnumMember } from '@sittir/model/node-model-members';
 import { Delimiter } from '@sittir/model/delimiter';
 import { boundKindName, camel, snake } from './names.ts';
@@ -36,6 +37,7 @@ export interface ReadEntry {
 	readonly vocab: string;
 	readonly claim: ClaimFact;
 	readonly index: number;
+	readonly refines: readonly string[];
 	readonly pins: readonly Pin[];
 	readonly absent: readonly string[];
 	readonly present: readonly string[];
@@ -1754,6 +1756,23 @@ function slotNamedThroughContainer(input: GrammarInput, claimed: (kind: string) 
 	return sole && slotFor(input.model, shownSlots(input.model, container.kind), fact)?.name === slot.chain.slots[0] ? slot.name : undefined;
 }
 
+function stampRefinements(entries: readonly ReadEntry[], basePathOf: (entry: ReadEntry) => string | null): ReadEntry[] {
+	const direct = (entry: ReadEntry): readonly string[] =>
+		entries.flatMap((other) => (other.vocab !== entry.vocab && (portablePathHasFacts(other.vocab, entry.vocab) || basePathOf(entry) === other.vocab) ? [other.vocab] : []));
+	return entries.map((entry) => {
+		const refined = new Set<string>();
+		const visit = (from: ReadEntry): void => {
+			for (const path of direct(from))
+				if (path !== entry.vocab && !refined.has(path)) {
+					refined.add(path);
+					for (const at of entries) if (at.vocab === path) visit(at);
+				}
+		};
+		visit(entry);
+		return { ...entry, refines: [...new Set(entries.map((other) => other.vocab))].filter((path) => refined.has(path)) };
+	});
+}
+
 export function resolveRoutes(given: GrammarInput): GrammarRoutes {
 	const reads = readsByKind(given.model, given.bindings.claims, given.vocabulary.shortened);
 	const throughContainers = new Map<SlotFact, { readonly slot: string; readonly name: string }>(
@@ -1803,6 +1822,7 @@ export function resolveRoutes(given: GrammarInput): GrammarRoutes {
 						vocab,
 						claim,
 						index,
+						refines: [],
 						pins: pinsOf(input.model, kind, claim, slotNamesOf(kind)),
 						absent: absentSlotsOf(input.model, kind, claim),
 						present: [],
@@ -1865,6 +1885,7 @@ export function resolveRoutes(given: GrammarInput): GrammarRoutes {
 		const entries = (readEntries.get(target) ?? []).filter(untested).map((entry): ReadEntry => ({ ...entry, kind, absent: [], template: undefined, slots: [], empty: true }));
 		if (entries.length > 0) readEntries.set(kind, entries);
 	}
+	for (const [kind, entries] of readEntries) readEntries.set(kind, stampRefinements(entries, (entry) => claims[entry.index]!.basePath));
 
 	const slotRoutes = new Map<string, SlotRoute[]>();
 	for (const [kind, routed] of readEntries) {

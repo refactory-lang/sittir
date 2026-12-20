@@ -7992,7 +7992,7 @@ const pathOf233 = (node: any): any => {
 			.some((item0: any) => valueKinds(item0).some((kind0: any) => kind0 === 231));
 	const held1 = true;
 	if (held0) return 'type.nullable';
-	if (held1) return 'type.generic';
+	if (held1 && !held0) return 'type.generic';
 	return undefined;
 };
 const pathOf234 = (_node: any): any => {
@@ -8350,7 +8350,7 @@ const pathOf304 = (node: any): any => {
 		}) && presentItems(node_name).some((item0: any) => valueKinds(item0).some((kind0: any) => kind0 === 1));
 	const held1 = true;
 	if (held0) return 'declaration.constant';
-	if (held1) return 'declaration.variable';
+	if (held1 && !held0) return 'declaration.variable';
 	return undefined;
 };
 const pathOf305 = (node: any): any => {
@@ -8467,10 +8467,10 @@ const pathOf359 = (node: any): any => {
 		return text0 !== undefined && /^__(?<stem>.*)__$/u.test(text0);
 	});
 	const held3 = true;
-	if (held0 && !held2) return 'declaration.member.method';
+	if (held0 && !held1 && !held2) return 'declaration.member.method';
 	if (held1) return 'declaration.member.constructor';
 	if (held2) return 'declaration.member.method.special';
-	if (held3 && !held2) return 'declaration.member.method';
+	if (held3 && !held1 && !held2) return 'declaration.member.method';
 	return undefined;
 };
 const placed359_321 = (node: any, container: any): any => {
