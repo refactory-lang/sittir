@@ -1,7 +1,7 @@
 import { isParserHiddenName } from '@sittir/model/rule-patterns';
 import { CHOICE, OPTIONAL, REPEAT, REPEAT1, SEQ, SYMBOL } from '@sittir/model/rule-types';
 import type { GrammarDiagnostic } from '@sittir/model/diagnostics';
-import { isBlank, separatedListBodyInfo, symbolFactsOf } from '../../dsl/rule-patterns.ts';
+import { isBlank, separatedListBodyInfo, symbolFactsOf, type SymbolSource } from '../../dsl/rule-patterns.ts';
 import { catalogSymbolSource, predictedEntriesOf } from '../../dsl/symbol-table.ts';
 import type { RawGrammar } from '../types.ts';
 import { childPositionsOf, isRuleNode, type RuleNode } from './rule-positions.ts';
@@ -19,13 +19,14 @@ const optionalAt = (node: RuleNode, optional: boolean): boolean =>
 type Walked = Pick<RawGrammar, 'rules' | 'predictedKinds'> & Parameters<typeof symbolFactsOf>[0];
 
 export function unsupportedMinimumLists(raw: Walked): UnsupportedMinimumList[] {
-	const symbols = catalogSymbolSource({ ...symbolFactsOf(raw), kindEntries: predictedEntriesOf(raw.predictedKinds) });
+	let symbols: SymbolSource | undefined;
+	const sourceOf = (): SymbolSource => (symbols ??= catalogSymbolSource({ ...symbolFactsOf(raw), kindEntries: predictedEntriesOf(raw.predictedKinds) }));
 	const found: UnsupportedMinimumList[] = [];
 	const hiddenLists = new Set<string>();
 	const walk = (node: unknown, ownerKind: string, path: string, optional: boolean): void => {
 		if (!isRuleNode(node)) return;
-		if (node.type === SEQ) {
-			const info = separatedListBodyInfo(node as never, symbols);
+		if (node.type === SEQ && Array.isArray(node.members) && node.members.some((member) => isRuleNode(member) && member.type === REPEAT1)) {
+			const info = separatedListBodyInfo(node as never, sourceOf());
 			if (info !== null && (info.repeat as { type?: string } | undefined)?.type === REPEAT1) {
 				if (info.final !== undefined) found.push({ ownerKind, path, shape: 'final-item' });
 				else if (info.form === 'head') {
