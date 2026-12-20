@@ -140215,7 +140215,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(compilation_unit top_level_items: (global_statement (local_declaration_statement variable_declaration: (variable_declaration type: (tuple_type tuple_element: (tuple_element type: (predefined_type) name: (identifier)) tuple_element: (tuple_element type: (predefined_type) name: (identifier))) variable_declarator: (variable_declarator name: (identifier) expression: (default_expression))))) top_level_items: (global_statement (local_declaration_statement variable_declaration: (variable_declaration type: (generic_name identifier: (identifier) type_argument_list: (type_argument_list_bound type: (identifier))) variable_declarator: (variable_declarator name: (identifier) expression: (null_literal))))) top_level_items: (global_statement (local_declaration_statement variable_declaration: (variable_declaration type: (predefined_type) variable_declarator: (variable_declarator name: (identifier) expression: (integer_literal_arm1))))) top_level_items: (global_statement (expression_statement (assignment_expression left: (tuple_expression argument: (argument (identifier)) argument: (argument (declaration_expression type: (predefined_type) name: (identifier)))) right: (identifier)))) top_level_items: (global_statement (local_declaration_statement variable_declaration: (variable_declaration type: (implicit_type) variable_declarator: (variable_declarator name: (identifier) expression: (invocation_expression function: (member_access_expression expression: (invocation_expression function: (member_access_expression expression: (identifier) name: (identifier)) arguments: (argument_list argument: (argument (lambda_expression parameters: (identifier) body: (tuple_expression argument: (argument (member_access_expression expression: (identifier) name: (identifier))) argument: (argument (member_access_expression expression: (identifier) name: (identifier)))))))) name: (identifier)) arguments: (argument_list argument: (argument (lambda_expression parameters: (identifier) body: (binary_expression left: (member_access_expression expression: (identifier) name: (identifier)) right: (integer_literal_arm1)))))))))) top_level_items: (class_declaration name: (identifier) declaration_list_body: (declaration_list_body_with_body body: (declaration_list declarations: (method_declaration returns: (predefined_type) name: (identifier) parameters: (parameter_list) body: (block statements: (return_statement expression: (integer_literal_arm1)))) declarations: (method_declaration returns: (predefined_type) name: (identifier) parameters: (parameter_list) body: (block statements: (return_statement))) declarations: (method_declaration returns: (predefined_type) name: (identifier) parameters: (parameter_list) body: (block statements: (while_statement condition: (boolean_literal) body: (break_statement)) statements: (while_statement condition: (boolean_literal) body: (continue_statement)))) declarations: (method_declaration returns: (predefined_type) name: (identifier) parameters: (parameter_list) body: (block statements: (throw_statement) statements: (throw_statement expression: (identifier)))) declarations: (method_declaration returns: (predefined_type) name: (identifier) parameters: (parameter_list) body: (block statements: (do_statement body: (block) condition: (boolean_literal)))) declarations: (method_declaration returns: (predefined_type) name: (identifier) parameters: (parameter_list) body: (block statements: (goto_statement expression: (identifier)) statements: (labeled_statement identifier: (identifier) statement: (return_statement)))) declarations: (method_declaration returns: (predefined_type) name: (identifier) parameters: (parameter_list) body: (block statements: (if_statement condition: (boolean_literal) consequence: (return_statement expression: (integer_literal_arm1)) alternative: (return_statement expression: (integer_literal_arm1))))) declarations: (method_declaration returns: (predefined_type) name: (identifier) parameters: (parameter_list) body: (block statements: (switch_statement_parenthesized value: (integer_literal_arm1) body: (switch_body (switch_section (switch_section_arm2 (integer_literal_arm1))) (switch_section (switch_section_arm2 (integer_literal_arm1)) statements: (return_statement expression: (integer_literal_arm1))) (switch_section statements: (return_statement expression: (integer_literal_arm1))))))) declarations: (constructor_declaration name: (identifier) parameters: (parameter_list element: (parameter type: (tuple_type tuple_element: (tuple_element type: (predefined_type) name: (identifier)) tuple_element: (tuple_element type: (predefined_type) name: (identifier))) name: (identifier)))) declarations: (method_declaration returns: (predefined_type) name: (identifier) parameters: (parameter_list) body: (block statements: (local_function_statement type: (tuple_type tuple_element: (tuple_element type: (predefined_type) name: (identifier)) tuple_element: (tuple_element type: (predefined_type) name: (identifier))) name: (identifier) parameters: (parameter_list) body: (block statements: (return_statement expression: (tuple_expression argument: (argument (boolean_literal)) argument: (argument (boolean_literal))))))))) (optional_semi))))",
+    "expectedReparseTree": "(compilation_unit top_level_items: (global_statement (local_declaration_statement variable_declaration: (variable_declaration type: (tuple_type tuple_element: (tuple_element type: (predefined_type) name: (identifier)) tuple_element: (tuple_element type: (predefined_type) name: (identifier))) variable_declarator: (variable_declarator name: (identifier) expression: (default_expression))))) top_level_items: (global_statement (local_declaration_statement variable_declaration: (variable_declaration type: (generic_name identifier: (identifier) type_argument_list: (type_argument_list_bound type: (identifier))) variable_declarator: (variable_declarator name: (identifier) expression: (null_literal))))) top_level_items: (global_statement (local_declaration_statement variable_declaration: (variable_declaration type: (predefined_type) variable_declarator: (variable_declarator name: (identifier) expression: (integer_literal_arm1))))) top_level_items: (global_statement (expression_statement (assignment_expression left: (tuple_expression argument: (argument (identifier)) argument: (argument (declaration_expression type: (predefined_type) name: (identifier)))) right: (identifier)))) top_level_items: (global_statement (local_declaration_statement variable_declaration: (variable_declaration type: (implicit_type) variable_declarator: (variable_declarator name: (identifier) expression: (invocation_expression function: (member_access_expression expression: (invocation_expression function: (member_access_expression expression: (identifier) name: (identifier)) arguments: (argument_list argument: (argument (lambda_expression parameters: (identifier) body: (tuple_expression argument: (argument (member_access_expression expression: (identifier) name: (identifier))) argument: (argument (member_access_expression expression: (identifier) name: (identifier)))))))) name: (identifier)) arguments: (argument_list argument: (argument (lambda_expression parameters: (identifier) body: (binary_expression left: (member_access_expression expression: (identifier) name: (identifier)) right: (integer_literal_arm1)))))))))) top_level_items: (class_declaration name: (identifier) declaration_list_body: (declaration_list_body_with_body body: (declaration_list declarations: (method_declaration returns: (predefined_type) name: (identifier) parameters: (parameter_list) body: (block statements: (return_statement expression: (integer_literal_arm1)))) declarations: (method_declaration returns: (predefined_type) name: (identifier) parameters: (parameter_list) body: (block statements: (return_statement))) declarations: (method_declaration returns: (predefined_type) name: (identifier) parameters: (parameter_list) body: (block statements: (while_statement condition: (boolean_literal) body: (break_statement)) statements: (while_statement condition: (boolean_literal) body: (continue_statement)))) declarations: (method_declaration returns: (predefined_type) name: (identifier) parameters: (parameter_list) body: (block statements: (throw_statement) statements: (throw_statement expression: (identifier)))) declarations: (method_declaration returns: (predefined_type) name: (identifier) parameters: (parameter_list) body: (block statements: (do_statement body: (block) condition: (boolean_literal)))) declarations: (method_declaration returns: (predefined_type) name: (identifier) parameters: (parameter_list) body: (block statements: (goto_statement expression: (identifier)) statements: (labeled_statement identifier: (identifier) statement: (return_statement)))) declarations: (method_declaration returns: (predefined_type) name: (identifier) parameters: (parameter_list) body: (block statements: (if_statement condition: (boolean_literal) consequence: (return_statement expression: (integer_literal_arm1)) alternative: (return_statement expression: (integer_literal_arm1))))) declarations: (method_declaration returns: (predefined_type) name: (identifier) parameters: (parameter_list) body: (block statements: (switch_statement_parenthesized value: (integer_literal_arm1) body: (switch_body (switch_section (switch_section_arm2 (switch_section_arm1 (constant_pattern (integer_literal_arm1))))) (switch_section (switch_section_arm2 (switch_section_arm1 (constant_pattern (integer_literal_arm1)))) statements: (return_statement expression: (integer_literal_arm1))) (switch_section statements: (return_statement expression: (integer_literal_arm1))))))) declarations: (constructor_declaration name: (identifier) parameters: (parameter_list element: (parameter type: (tuple_type tuple_element: (tuple_element type: (predefined_type) name: (identifier)) tuple_element: (tuple_element type: (predefined_type) name: (identifier))) name: (identifier)))) declarations: (method_declaration returns: (predefined_type) name: (identifier) parameters: (parameter_list) body: (block statements: (local_function_statement type: (tuple_type tuple_element: (tuple_element type: (predefined_type) name: (identifier)) tuple_element: (tuple_element type: (predefined_type) name: (identifier))) name: (identifier) parameters: (parameter_list) body: (block statements: (return_statement expression: (tuple_expression argument: (argument (boolean_literal)) argument: (argument (boolean_literal))))))))) (optional_semi))))",
     "expectedSourceOut": "\n( string a , bool b ) c = default ; A < B > a = null ; int x = 0 ; ( x , int y ) = point ; var result = list . Select ( c => ( c . f1 , c . f2 ) ) . Where ( t => t . f2 == 1 ) ;\n\nclass A { int Sample ( ) { return 1 ; }\n\nvoid Sample2 ( ) { return; }\n\nvoid Sample3 ( ) { while ( true ) break; while ( false ) continue; }\n\nvoid Sample4 ( ) { throw; throw ex ; }\n\nvoid Sample5 ( ) { do { } while ( true ) ; }\n\nvoid Sample6 ( ) { goto end ; end : return; }\n\nint Sample7 ( ) { if ( true ) return 1 ; else return 0 ; }\n\nint Sample8 ( ) { switch ( 1 ) { case 1 : case 2 : return 1 ; default : return 0 ; } }\n\nM ( out ( int a , int b ) c ) ;\n\nvoid M ( ) { ( bool a , bool b ) M2 ( ) { return ( true , false ) ; } } };\n",
     "grammar": "csharp",
     "kind": "roundtrip",
@@ -143017,7 +143017,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(declaration_list declarations: (method_declaration returns: (predefined_type) name: (identifier) parameters: (parameter_list) body: (block statements: (return_statement expression: (integer_literal_arm1)))) declarations: (method_declaration returns: (predefined_type) name: (identifier) parameters: (parameter_list) body: (block statements: (return_statement))) declarations: (method_declaration returns: (predefined_type) name: (identifier) parameters: (parameter_list) body: (block statements: (while_statement condition: (boolean_literal) body: (break_statement)) statements: (while_statement condition: (boolean_literal) body: (continue_statement)))) declarations: (method_declaration returns: (predefined_type) name: (identifier) parameters: (parameter_list) body: (block statements: (throw_statement) statements: (throw_statement expression: (identifier)))) declarations: (method_declaration returns: (predefined_type) name: (identifier) parameters: (parameter_list) body: (block statements: (do_statement body: (block) condition: (boolean_literal)))) declarations: (method_declaration returns: (predefined_type) name: (identifier) parameters: (parameter_list) body: (block statements: (goto_statement expression: (identifier)) statements: (labeled_statement identifier: (identifier) statement: (return_statement)))) declarations: (method_declaration returns: (predefined_type) name: (identifier) parameters: (parameter_list) body: (block statements: (if_statement condition: (boolean_literal) consequence: (return_statement expression: (integer_literal_arm1)) alternative: (return_statement expression: (integer_literal_arm1))))) declarations: (method_declaration returns: (predefined_type) name: (identifier) parameters: (parameter_list) body: (block statements: (switch_statement_parenthesized value: (integer_literal_arm1) body: (switch_body (switch_section (switch_section_arm2 (integer_literal_arm1))) (switch_section (switch_section_arm2 (integer_literal_arm1)) statements: (return_statement expression: (integer_literal_arm1))) (switch_section statements: (return_statement expression: (integer_literal_arm1))))))) declarations: (constructor_declaration name: (identifier) parameters: (parameter_list element: (parameter type: (tuple_type tuple_element: (tuple_element type: (predefined_type) name: (identifier)) tuple_element: (tuple_element type: (predefined_type) name: (identifier))) name: (identifier)))) declarations: (method_declaration returns: (predefined_type) name: (identifier) parameters: (parameter_list) body: (block statements: (local_function_statement type: (tuple_type tuple_element: (tuple_element type: (predefined_type) name: (identifier)) tuple_element: (tuple_element type: (predefined_type) name: (identifier))) name: (identifier) parameters: (parameter_list) body: (block statements: (return_statement expression: (tuple_expression argument: (argument (boolean_literal)) argument: (argument (boolean_literal)))))))))",
+    "expectedReparseTree": "(declaration_list declarations: (method_declaration returns: (predefined_type) name: (identifier) parameters: (parameter_list) body: (block statements: (return_statement expression: (integer_literal_arm1)))) declarations: (method_declaration returns: (predefined_type) name: (identifier) parameters: (parameter_list) body: (block statements: (return_statement))) declarations: (method_declaration returns: (predefined_type) name: (identifier) parameters: (parameter_list) body: (block statements: (while_statement condition: (boolean_literal) body: (break_statement)) statements: (while_statement condition: (boolean_literal) body: (continue_statement)))) declarations: (method_declaration returns: (predefined_type) name: (identifier) parameters: (parameter_list) body: (block statements: (throw_statement) statements: (throw_statement expression: (identifier)))) declarations: (method_declaration returns: (predefined_type) name: (identifier) parameters: (parameter_list) body: (block statements: (do_statement body: (block) condition: (boolean_literal)))) declarations: (method_declaration returns: (predefined_type) name: (identifier) parameters: (parameter_list) body: (block statements: (goto_statement expression: (identifier)) statements: (labeled_statement identifier: (identifier) statement: (return_statement)))) declarations: (method_declaration returns: (predefined_type) name: (identifier) parameters: (parameter_list) body: (block statements: (if_statement condition: (boolean_literal) consequence: (return_statement expression: (integer_literal_arm1)) alternative: (return_statement expression: (integer_literal_arm1))))) declarations: (method_declaration returns: (predefined_type) name: (identifier) parameters: (parameter_list) body: (block statements: (switch_statement_parenthesized value: (integer_literal_arm1) body: (switch_body (switch_section (switch_section_arm2 (switch_section_arm1 (constant_pattern (integer_literal_arm1))))) (switch_section (switch_section_arm2 (switch_section_arm1 (constant_pattern (integer_literal_arm1)))) statements: (return_statement expression: (integer_literal_arm1))) (switch_section statements: (return_statement expression: (integer_literal_arm1))))))) declarations: (constructor_declaration name: (identifier) parameters: (parameter_list element: (parameter type: (tuple_type tuple_element: (tuple_element type: (predefined_type) name: (identifier)) tuple_element: (tuple_element type: (predefined_type) name: (identifier))) name: (identifier)))) declarations: (method_declaration returns: (predefined_type) name: (identifier) parameters: (parameter_list) body: (block statements: (local_function_statement type: (tuple_type tuple_element: (tuple_element type: (predefined_type) name: (identifier)) tuple_element: (tuple_element type: (predefined_type) name: (identifier))) name: (identifier) parameters: (parameter_list) body: (block statements: (return_statement expression: (tuple_expression argument: (argument (boolean_literal)) argument: (argument (boolean_literal)))))))))",
     "expectedSourceOut": "{ int Sample ( ) { return 1 ; }\n\nvoid Sample2 ( ) { return; }\n\nvoid Sample3 ( ) { while ( true ) break; while ( false ) continue; }\n\nvoid Sample4 ( ) { throw; throw ex ; }\n\nvoid Sample5 ( ) { do { } while ( true ) ; }\n\nvoid Sample6 ( ) { goto end ; end : return; }\n\nint Sample7 ( ) { if ( true ) return 1 ; else return 0 ; }\n\nint Sample8 ( ) { switch ( 1 ) { case 1 : case 2 : return 1 ; default : return 0 ; } }\n\nM ( out ( int a , int b ) c ) ;\n\nvoid M ( ) { ( bool a , bool b ) M2 ( ) { return ( true , false ) ; } } }",
     "grammar": "csharp",
     "kind": "roundtrip",
@@ -143274,8 +143274,14 @@
                   "_switch_section_arm2": {
                     "$type": 521,
                     "_content": {
-                      "$text": "1",
-                      "$type": 196
+                      "$type": 520,
+                      "_pattern": {
+                        "$type": 382,
+                        "_content": {
+                          "$text": "1",
+                          "$type": 196
+                        }
+                      }
                     }
                   }
                 },
@@ -143293,8 +143299,14 @@
                   "_switch_section_arm2": {
                     "$type": 521,
                     "_content": {
-                      "$text": "2",
-                      "$type": 196
+                      "$type": 520,
+                      "_pattern": {
+                        "$type": 382,
+                        "_content": {
+                          "$text": "2",
+                          "$type": 196
+                        }
+                      }
                     }
                   }
                 },
@@ -143338,7 +143350,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(method_declaration returns: (predefined_type) name: (identifier) parameters: (parameter_list) body: (block statements: (switch_statement_parenthesized value: (integer_literal_arm1) body: (switch_body (switch_section (switch_section_arm2 (integer_literal_arm1))) (switch_section (switch_section_arm2 (integer_literal_arm1)) statements: (return_statement expression: (integer_literal_arm1))) (switch_section statements: (return_statement expression: (integer_literal_arm1)))))))",
+    "expectedReparseTree": "(method_declaration returns: (predefined_type) name: (identifier) parameters: (parameter_list) body: (block statements: (switch_statement_parenthesized value: (integer_literal_arm1) body: (switch_body (switch_section (switch_section_arm2 (switch_section_arm1 (constant_pattern (integer_literal_arm1))))) (switch_section (switch_section_arm2 (switch_section_arm1 (constant_pattern (integer_literal_arm1)))) statements: (return_statement expression: (integer_literal_arm1))) (switch_section statements: (return_statement expression: (integer_literal_arm1)))))))",
     "expectedSourceOut": "int Sample8 ( ) { switch ( 1 ) { case 1 : case 2 : return 1 ; default : return 0 ; } }",
     "grammar": "csharp",
     "kind": "roundtrip",
@@ -143648,8 +143660,14 @@
                 "_switch_section_arm2": {
                   "$type": 521,
                   "_content": {
-                    "$text": "1",
-                    "$type": 196
+                    "$type": 520,
+                    "_pattern": {
+                      "$type": 382,
+                      "_content": {
+                        "$text": "1",
+                        "$type": 196
+                      }
+                    }
                   }
                 }
               },
@@ -143667,8 +143685,14 @@
                 "_switch_section_arm2": {
                   "$type": 521,
                   "_content": {
-                    "$text": "2",
-                    "$type": 196
+                    "$type": 520,
+                    "_pattern": {
+                      "$type": 382,
+                      "_content": {
+                        "$text": "2",
+                        "$type": 196
+                      }
+                    }
                   }
                 }
               },
@@ -143700,7 +143724,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(block statements: (switch_statement_parenthesized value: (integer_literal_arm1) body: (switch_body (switch_section (switch_section_arm2 (integer_literal_arm1))) (switch_section (switch_section_arm2 (integer_literal_arm1)) statements: (return_statement expression: (integer_literal_arm1))) (switch_section statements: (return_statement expression: (integer_literal_arm1))))))",
+    "expectedReparseTree": "(block statements: (switch_statement_parenthesized value: (integer_literal_arm1) body: (switch_body (switch_section (switch_section_arm2 (switch_section_arm1 (constant_pattern (integer_literal_arm1))))) (switch_section (switch_section_arm2 (switch_section_arm1 (constant_pattern (integer_literal_arm1)))) statements: (return_statement expression: (integer_literal_arm1))) (switch_section statements: (return_statement expression: (integer_literal_arm1))))))",
     "expectedSourceOut": "{ switch ( 1 ) { case 1 : case 2 : return 1 ; default : return 0 ; } }",
     "grammar": "csharp",
     "kind": "roundtrip",
@@ -144202,8 +144226,14 @@
             "_switch_section_arm2": {
               "$type": 521,
               "_content": {
-                "$text": "1",
-                "$type": 196
+                "$type": 520,
+                "_pattern": {
+                  "$type": 382,
+                  "_content": {
+                    "$text": "1",
+                    "$type": 196
+                  }
+                }
               }
             }
           },
@@ -144221,8 +144251,14 @@
             "_switch_section_arm2": {
               "$type": 521,
               "_content": {
-                "$text": "2",
-                "$type": 196
+                "$type": 520,
+                "_pattern": {
+                  "$type": 382,
+                  "_content": {
+                    "$text": "2",
+                    "$type": 196
+                  }
+                }
               }
             }
           },
@@ -144252,7 +144288,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(switch_statement_parenthesized value: (integer_literal_arm1) body: (switch_body (switch_section (switch_section_arm2 (integer_literal_arm1))) (switch_section (switch_section_arm2 (integer_literal_arm1)) statements: (return_statement expression: (integer_literal_arm1))) (switch_section statements: (return_statement expression: (integer_literal_arm1)))))",
+    "expectedReparseTree": "(switch_statement_parenthesized value: (integer_literal_arm1) body: (switch_body (switch_section (switch_section_arm2 (switch_section_arm1 (constant_pattern (integer_literal_arm1))))) (switch_section (switch_section_arm2 (switch_section_arm1 (constant_pattern (integer_literal_arm1)))) statements: (return_statement expression: (integer_literal_arm1))) (switch_section statements: (return_statement expression: (integer_literal_arm1)))))",
     "expectedSourceOut": "switch ( 1 ) { case 1 : case 2 : return 1 ; default : return 0 ; }",
     "grammar": "csharp",
     "kind": "roundtrip",
@@ -144273,8 +144309,14 @@
           "_switch_section_arm2": {
             "$type": 521,
             "_content": {
-              "$text": "1",
-              "$type": 196
+              "$type": 520,
+              "_pattern": {
+                "$type": 382,
+                "_content": {
+                  "$text": "1",
+                  "$type": 196
+                }
+              }
             }
           }
         },
@@ -144292,8 +144334,14 @@
           "_switch_section_arm2": {
             "$type": 521,
             "_content": {
-              "$text": "2",
-              "$type": 196
+              "$type": 520,
+              "_pattern": {
+                "$type": 382,
+                "_content": {
+                  "$text": "2",
+                  "$type": 196
+                }
+              }
             }
           }
         },
@@ -144318,7 +144366,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(switch_body (switch_section (switch_section_arm2 (integer_literal_arm1))) (switch_section (switch_section_arm2 (integer_literal_arm1)) statements: (return_statement expression: (integer_literal_arm1))) (switch_section statements: (return_statement expression: (integer_literal_arm1))))",
+    "expectedReparseTree": "(switch_body (switch_section (switch_section_arm2 (switch_section_arm1 (constant_pattern (integer_literal_arm1))))) (switch_section (switch_section_arm2 (switch_section_arm1 (constant_pattern (integer_literal_arm1)))) statements: (return_statement expression: (integer_literal_arm1))) (switch_section statements: (return_statement expression: (integer_literal_arm1))))",
     "expectedSourceOut": "{ case 1 : case 2 : return 1 ; default : return 0 ; }",
     "grammar": "csharp",
     "kind": "roundtrip",
@@ -144336,8 +144384,14 @@
       "_switch_section_arm2": {
         "$type": 521,
         "_content": {
-          "$text": "1",
-          "$type": 196
+          "$type": 520,
+          "_pattern": {
+            "$type": 382,
+            "_content": {
+              "$text": "1",
+              "$type": 196
+            }
+          }
         }
       }
     },
@@ -144347,7 +144401,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(switch_section (switch_section_arm2 (integer_literal_arm1)))",
+    "expectedReparseTree": "(switch_section (switch_section_arm2 (switch_section_arm1 (constant_pattern (integer_literal_arm1)))))",
     "expectedSourceOut": "case 1 :",
     "grammar": "csharp",
     "kind": "roundtrip",
@@ -144373,8 +144427,14 @@
       "_switch_section_arm2": {
         "$type": 521,
         "_content": {
-          "$text": "2",
-          "$type": 196
+          "$type": 520,
+          "_pattern": {
+            "$type": 382,
+            "_content": {
+              "$text": "2",
+              "$type": 196
+            }
+          }
         }
       }
     },
@@ -144384,7 +144444,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(switch_section (switch_section_arm2 (integer_literal_arm1)) statements: (return_statement expression: (integer_literal_arm1)))",
+    "expectedReparseTree": "(switch_section (switch_section_arm2 (switch_section_arm1 (constant_pattern (integer_literal_arm1)))) statements: (return_statement expression: (integer_literal_arm1)))",
     "expectedSourceOut": "case 2 : return 1 ;",
     "grammar": "csharp",
     "kind": "roundtrip",
@@ -144430,8 +144490,14 @@
     "input": {
       "$type": 521,
       "_content": {
-        "$text": "1",
-        "$type": 196
+        "$type": 520,
+        "_pattern": {
+          "$type": 382,
+          "_content": {
+            "$text": "1",
+            "$type": 196
+          }
+        }
       }
     },
     "kind": "render",
@@ -144440,7 +144506,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(switch_section_arm2 (integer_literal_arm1))",
+    "expectedReparseTree": "(switch_section_arm2 (switch_section_arm1 (constant_pattern (integer_literal_arm1))))",
     "expectedSourceOut": "case 1",
     "grammar": "csharp",
     "kind": "roundtrip",
@@ -144455,8 +144521,14 @@
     "input": {
       "$type": 521,
       "_content": {
-        "$text": "2",
-        "$type": 196
+        "$type": 520,
+        "_pattern": {
+          "$type": 382,
+          "_content": {
+            "$text": "2",
+            "$type": 196
+          }
+        }
       }
     },
     "kind": "render",
@@ -144465,7 +144537,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(switch_section_arm2 (integer_literal_arm1))",
+    "expectedReparseTree": "(switch_section_arm2 (switch_section_arm1 (constant_pattern (integer_literal_arm1))))",
     "expectedSourceOut": "case 2",
     "grammar": "csharp",
     "kind": "roundtrip",
@@ -144473,6 +144545,112 @@
     "sourceIn": "case 2",
     "wrappedOffset": 80,
     "wrappedText": "void m()\n{\n    switch (1) {\n      case 1:\n      case 2:\n        return 1;\n      case 2:\n    }\n  }\n"
+  },
+  {
+    "expectedOutput": "1",
+    "grammar": "csharp",
+    "input": {
+      "$type": 520,
+      "_pattern": {
+        "$type": 382,
+        "_content": {
+          "$text": "1",
+          "$type": 196
+        }
+      }
+    },
+    "kind": "render",
+    "pattern": "switch_section_arm1",
+    "source": "\n(string a, bool b) c = default;\nA<B> a = null;\nint x = 0;\n(x, int y) = point;\nvar result = list.Select(c => (c.f1, c.f2)).Where(t => t.f2 == 1);\n\nclass A {\n  int Sample() {\n    return 1;\n  }\n\n  void Sample2() {\n    return;\n  }\n\n  void Sample3() {\n    while (true) break;\n    while (false) continue;\n  }\n\n  void Sample4() {\n    throw;\n    throw ex;\n  }\n\n  void Sample5() {\n    do { } while (true);\n  }\n\n  void Sample6() {\n    goto end;\n    end:\n      return;\n  }\n\n  int Sample7() {\n    if (true) return 1;\n    else return 0;\n  }\n\n  int Sample8() {\n    switch (1) {\n      case 1:\n      case 2:\n        return 1;\n      default:\n        return 0;\n    }\n  }\n\n  M(out (int a, int b) c);\n\n  void M() {\n    (bool a, bool b) M2() {\n      return (true, false);\n    }\n  }\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(switch_section_arm1 (constant_pattern (integer_literal_arm1)))",
+    "expectedSourceOut": "1",
+    "grammar": "csharp",
+    "kind": "roundtrip",
+    "pattern": "switch_section_arm1",
+    "sourceIn": "1",
+    "wrappedOffset": 85,
+    "wrappedText": "void m()\n{\n    switch (1) {\n      case 1:\n      case 2:\n        return 1;\n      case 1:\n    }\n  }\n"
+  },
+  {
+    "expectedOutput": "2",
+    "grammar": "csharp",
+    "input": {
+      "$type": 520,
+      "_pattern": {
+        "$type": 382,
+        "_content": {
+          "$text": "2",
+          "$type": 196
+        }
+      }
+    },
+    "kind": "render",
+    "pattern": "switch_section_arm1",
+    "source": "\n(string a, bool b) c = default;\nA<B> a = null;\nint x = 0;\n(x, int y) = point;\nvar result = list.Select(c => (c.f1, c.f2)).Where(t => t.f2 == 1);\n\nclass A {\n  int Sample() {\n    return 1;\n  }\n\n  void Sample2() {\n    return;\n  }\n\n  void Sample3() {\n    while (true) break;\n    while (false) continue;\n  }\n\n  void Sample4() {\n    throw;\n    throw ex;\n  }\n\n  void Sample5() {\n    do { } while (true);\n  }\n\n  void Sample6() {\n    goto end;\n    end:\n      return;\n  }\n\n  int Sample7() {\n    if (true) return 1;\n    else return 0;\n  }\n\n  int Sample8() {\n    switch (1) {\n      case 1:\n      case 2:\n        return 1;\n      default:\n        return 0;\n    }\n  }\n\n  M(out (int a, int b) c);\n\n  void M() {\n    (bool a, bool b) M2() {\n      return (true, false);\n    }\n  }\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(switch_section_arm1 (constant_pattern (integer_literal_arm1)))",
+    "expectedSourceOut": "2",
+    "grammar": "csharp",
+    "kind": "roundtrip",
+    "pattern": "switch_section_arm1",
+    "sourceIn": "2",
+    "wrappedOffset": 85,
+    "wrappedText": "void m()\n{\n    switch (1) {\n      case 1:\n      case 2:\n        return 1;\n      case 2:\n    }\n  }\n"
+  },
+  {
+    "expectedOutput": "1",
+    "grammar": "csharp",
+    "input": {
+      "$type": 382,
+      "_content": {
+        "$text": "1",
+        "$type": 196
+      }
+    },
+    "kind": "render",
+    "pattern": "constant_pattern",
+    "source": "\n(string a, bool b) c = default;\nA<B> a = null;\nint x = 0;\n(x, int y) = point;\nvar result = list.Select(c => (c.f1, c.f2)).Where(t => t.f2 == 1);\n\nclass A {\n  int Sample() {\n    return 1;\n  }\n\n  void Sample2() {\n    return;\n  }\n\n  void Sample3() {\n    while (true) break;\n    while (false) continue;\n  }\n\n  void Sample4() {\n    throw;\n    throw ex;\n  }\n\n  void Sample5() {\n    do { } while (true);\n  }\n\n  void Sample6() {\n    goto end;\n    end:\n      return;\n  }\n\n  int Sample7() {\n    if (true) return 1;\n    else return 0;\n  }\n\n  int Sample8() {\n    switch (1) {\n      case 1:\n      case 2:\n        return 1;\n      default:\n        return 0;\n    }\n  }\n\n  M(out (int a, int b) c);\n\n  void M() {\n    (bool a, bool b) M2() {\n      return (true, false);\n    }\n  }\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(constant_pattern (integer_literal_arm1))",
+    "expectedSourceOut": "1",
+    "grammar": "csharp",
+    "kind": "roundtrip",
+    "pattern": "constant_pattern",
+    "sourceIn": "1",
+    "wrappedOffset": 9,
+    "wrappedText": "if (s is 1) {}\n"
+  },
+  {
+    "expectedOutput": "2",
+    "grammar": "csharp",
+    "input": {
+      "$type": 382,
+      "_content": {
+        "$text": "2",
+        "$type": 196
+      }
+    },
+    "kind": "render",
+    "pattern": "constant_pattern",
+    "source": "\n(string a, bool b) c = default;\nA<B> a = null;\nint x = 0;\n(x, int y) = point;\nvar result = list.Select(c => (c.f1, c.f2)).Where(t => t.f2 == 1);\n\nclass A {\n  int Sample() {\n    return 1;\n  }\n\n  void Sample2() {\n    return;\n  }\n\n  void Sample3() {\n    while (true) break;\n    while (false) continue;\n  }\n\n  void Sample4() {\n    throw;\n    throw ex;\n  }\n\n  void Sample5() {\n    do { } while (true);\n  }\n\n  void Sample6() {\n    goto end;\n    end:\n      return;\n  }\n\n  int Sample7() {\n    if (true) return 1;\n    else return 0;\n  }\n\n  int Sample8() {\n    switch (1) {\n      case 1:\n      case 2:\n        return 1;\n      default:\n        return 0;\n    }\n  }\n\n  M(out (int a, int b) c);\n\n  void M() {\n    (bool a, bool b) M2() {\n      return (true, false);\n    }\n  }\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(constant_pattern (integer_literal_arm1))",
+    "expectedSourceOut": "2",
+    "grammar": "csharp",
+    "kind": "roundtrip",
+    "pattern": "constant_pattern",
+    "sourceIn": "2",
+    "wrappedOffset": 9,
+    "wrappedText": "if (s is 2) {}\n"
   },
   {
     "expectedOutput": "M ( out ( int a , int b ) c ) ;",

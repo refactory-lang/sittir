@@ -1373,6 +1373,10 @@ One phrase counting diagnostics by severity, most severe first (`SEVERITY_ORDER`
 
 Severities from most to least severe: `fail`, `error`, `warning`, `info`. The order `severitySummary` lists counts in.
 
+### `packages/tools/src/validate/grammar-diagnostics-file.ts::grammarDiagnosticsPath`
+
+The path of a grammar's `.sittir/grammar-diagnostics.json`, the one file `readGrammarDiagnostics` reads. A caller that must tell a grammar with nothing to report from one whose file was never written checks that the file exists here, since the reader returns no entries for both.
+
 ### `packages/tools/src/validate/display-families.ts::DisplayFamilies`
 
 The serialized node model's `displayUnions`: each display name with the storage rules tree-sitter shows under it (`DisplayUnionMember`).

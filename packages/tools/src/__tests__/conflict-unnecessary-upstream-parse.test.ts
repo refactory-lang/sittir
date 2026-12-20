@@ -1,10 +1,11 @@
+import { existsSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import ts from 'typescript6';
 import { allGrammars } from '@sittir/codegen/grammars';
 import type { GrammarName } from '@sittir/model/grammars';
 import { evaluateGrammar, invoke, type RawGrammar } from '../codegen-surface.ts';
-import { readGrammarDiagnostics } from '../validate/grammar-diagnostics-file.ts';
-import { treeParser, upstreamLanguageOf, type ParserLanguage, type TSNode } from '../validate/common.ts';
+import { grammarDiagnosticsPath, readGrammarDiagnostics } from '../validate/grammar-diagnostics-file.ts';
+import { loadNodeModel, treeParser, upstreamLanguageOf, type ParserLanguage, type TSNode } from '../validate/common.ts';
 import { namedNodes, ourLanguageOf, type NamedNode } from './upstream-parse.ts';
 
 interface Reshape {
@@ -135,7 +136,14 @@ const DIFFERENTIALS: readonly Differential[] = [
 			'A.B.super.c();', 'x = (a.b) c;', 'a.b<C>.D e;', 'x = a.b.c;', 'x = a.b[0];', 'x = a.b.c[0];', '@A a.b c;', 'a.@A b c;', 'final a.b c = d;',
 			'for (a.b c : d) {}', 'try (a.b c = d) {}', 'x = a instanceof a.b.c;', 'x = a instanceof a.b.c d;', 'x = new a.b.c();', 'x = a.b.c.length;'
 		].map(inMethod),
-		reshapes: [{ kind: 'type_pattern', in: 'instanceof_expression' }]
+		reshapes: [
+			{ kind: 'type_pattern', in: 'instanceof_expression' },
+			{ kind: 'field_access', in: 'assignment_expression', by: 'field_access' },
+			{ kind: 'field_access', in: 'field_access' },
+			{ kind: 'field_access', in: 'method_invocation', by: 'field_access' },
+			{ kind: 'scoped_identifier', in: 'qualified_this', by: 'field_access' },
+			{ kind: 'scoped_identifier', in: 'qualified_super', by: 'field_access' }
+		]
 	},
 	{
 		grammar: 'python',
@@ -152,7 +160,13 @@ const DIFFERENTIALS: readonly Differential[] = [
 			'type X = int', 'type = 1', 'type(x)', 'type.x = 1', 'type X[T] = list[T]', 'print(type)', 'type[0]', 'type, x = 1, 2', 'type: int = 1', 'type',
 			'type X[*Ts] = tuple[*Ts]'
 		].map(line),
-		reshapes: [{ kind: 'type', in: 'type_alias_statement' }],
+		reshapes: [
+			{ kind: 'type', in: 'type_alias_statement' },
+			{ kind: 'generic_type', in: 'type', by: 'type_alias_statement' },
+			{ kind: 'type_parameter', in: 'generic_type', by: 'type_alias_statement' },
+			{ kind: 'type', in: 'type_parameter', by: 'type_alias_statement' },
+			{ kind: 'splat_type', in: 'type', by: 'type_alias_statement' }
+		],
 		narrowed: ['type a.b = int\n']
 	},
 	{
@@ -177,18 +191,23 @@ const DIFFERENTIALS: readonly Differential[] = [
 			'extern "C" { fn f(); }', 'extern "C" fn f() {}', 'extern { fn f(); }', 'extern fn f() {}', 'unsafe extern "C" { fn f(); }', 'unsafe extern "C" fn f() {}',
 			'extern "C" { static A: u8; }', 'pub extern "C" fn f() {}', 'extern crate a;', 'const extern "C" fn f() {}', 'type F = extern "C" fn();'
 		].map(line),
-		reshapes: [{ kind: 'function_modifiers', in: 'function_item' }],
+		reshapes: [
+			{ kind: 'function_modifiers', in: 'function_item' },
+			{ kind: 'function_modifiers', in: 'function_type' }
+		],
 		narrowed: ['extern "C" unsafe fn f() {}\n']
 	},
 	{
 		grammar: 'typescript',
 		conflict: ['primary_expression', 'rest_pattern'],
-		reads: ['(...a) => a;', '(a, ...b) => a;', '[a, ...b] = c;', '({a, ...b} = c);', '[...a] = b;', 'f(...a);', 'x = [...a];'].map(line)
+		reads: ['(...a) => a;', '(a, ...b) => a;', '[a, ...b] = c;', '({a, ...b} = c);', '[...a] = b;', 'f(...a);', 'x = [...a];'].map(line),
+		reshapes: [{ kind: 'call_signature', in: 'arrow_function' }]
 	},
 	{
 		grammar: 'typescript',
 		conflict: ['primary_expression', 'pattern'],
-		reads: ['(a) => a;', '(a);', '(a, b) => a;', '(a, b);', '[a] = b;', '({a} = b);', 'for (a of b) {}', 'for ([a] of b) {}', '(a) => (b) => c;'].map(line)
+		reads: ['(a) => a;', '(a);', '(a, b) => a;', '(a, b);', '[a] = b;', '({a} = b);', 'for (a of b) {}', 'for ([a] of b) {}', '(a) => (b) => c;'].map(line),
+		reshapes: [{ kind: 'call_signature', in: 'arrow_function' }]
 	},
 	{
 		grammar: 'typescript',
@@ -205,7 +224,8 @@ const DIFFERENTIALS: readonly Differential[] = [
 	{
 		grammar: 'typescript',
 		conflict: ['assignment_expression', 'object_assignment_pattern'],
-		reads: ['({a = 1} = b);', '({a = 1}) => a;', '[{a = 1}] = b;', '({a: b = 1} = c);', 'for ({a = 1} of b) {}', 'let f = ({a = 1}) => a;', '({a = 1, b} = c);', 'x = {a: 1};', 'x = {a};'].map(line)
+		reads: ['({a = 1} = b);', '({a = 1}) => a;', '[{a = 1}] = b;', '({a: b = 1} = c);', 'for ({a = 1} of b) {}', 'let f = ({a = 1}) => a;', '({a = 1, b} = c);', 'x = {a: 1};', 'x = {a};'].map(line),
+		reshapes: [{ kind: 'call_signature', in: 'arrow_function' }]
 	},
 	{
 		grammar: 'typescript',
@@ -217,7 +237,8 @@ const DIFFERENTIALS: readonly Differential[] = [
 	{
 		grammar: 'typescript',
 		conflict: ['primary_expression', 'literal_type', 'rest_pattern'],
-		reads: ['type T = (1);', 'type T = (true);', 'type T = (-1);', 'type T = (undefined);', 'let x = (undefined);', 'let f: (...undefined) => void;', 'let f = (...undefined) => 0;'].map(line)
+		reads: ['type T = (1);', 'type T = (true);', 'type T = (-1);', 'type T = (undefined);', 'let x = (undefined);', 'let f: (...undefined) => void;', 'let f = (...undefined) => 0;'].map(line),
+		reshapes: [{ kind: 'unary_expression', in: 'literal_type' }, { kind: 'call_signature', in: 'arrow_function' }]
 	},
 	{
 		grammar: 'typescript',
@@ -237,7 +258,8 @@ const DIFFERENTIALS: readonly Differential[] = [
 		reads: [
 			'let f: (a, b?) => void;', 'let f: ([a, b]: [string, number]) => void;', 'let f: ({ a }: { a: string }) => void;', 'let t: [a: string, ...b: number[]];',
 			'let t: [a?: string];', 'let t: [string?];', 'function f(this: X) {}', 'let f = (a?: string) => a;', 'let f = (a = 1) => a;'
-		].map(line)
+		].map(line),
+		reshapes: [{ kind: 'required_parameter', in: 'formal_parameters', by: 'formal_parameters_elements' }, { kind: 'call_signature', in: 'arrow_function' }]
 	},
 	{
 		grammar: 'typescript',
@@ -252,12 +274,37 @@ const DIFFERENTIALS: readonly Differential[] = [
 
 const conflictKey = (symbols: readonly string[]): string => [...symbols].sort().join(', ');
 
-const languages = new Map<string, Promise<{ readonly upstream: ParserLanguage; readonly ours: ParserLanguage }>>();
-function languagesOf(grammar: string): Promise<{ readonly upstream: ParserLanguage; readonly ours: ParserLanguage }> {
-	let pending = languages.get(grammar);
+interface GrammarFacts {
+	readonly upstream: ParserLanguage;
+	readonly ours: ParserLanguage;
+	readonly upstreamAliases: ReadonlyMap<string, ReadonlySet<string>>;
+	readonly sourcesOf: Readonly<Record<string, string>>;
+}
+
+function aliasSourcesOf(rules: Readonly<Record<string, unknown>>): Map<string, Set<string>> {
+	const sources = new Map<string, Set<string>>();
+	const pending: unknown[] = Object.values(rules);
+	for (let rule = pending.pop(); rule !== undefined; rule = pending.pop()) {
+		if (typeof rule !== 'object' || rule === null) continue;
+		const { type, content, value, named } = rule as { readonly type?: unknown; readonly content?: { readonly type?: unknown; readonly name?: unknown }; readonly value?: unknown; readonly named?: unknown };
+		if (type === 'ALIAS' && named === true && typeof value === 'string' && content?.type === 'SYMBOL' && typeof content.name === 'string')
+			(sources.get(value) ?? sources.set(value, new Set<string>()).get(value))?.add(content.name);
+		pending.push(...Object.values(rule));
+	}
+	return sources;
+}
+
+const facts = new Map<string, Promise<GrammarFacts>>();
+function factsOf(grammar: string): Promise<GrammarFacts> {
+	let pending = facts.get(grammar);
 	if (pending === undefined) {
-		pending = Promise.all([upstreamLanguageOf(grammar), ourLanguageOf(grammar)]).then(([upstream, ours]) => ({ upstream, ours }));
-		languages.set(grammar, pending);
+		pending = Promise.all([upstreamLanguageOf(grammar), ourLanguageOf(grammar), evaluateGrammar(grammar, { base: true }), loadNodeModel(grammar)]).then(([upstream, ours, base, model]) => ({
+			upstream,
+			ours,
+			upstreamAliases: aliasSourcesOf(base.rules),
+			sourcesOf: { ...model.splitFrom, ...model.variantOf }
+		}));
+		facts.set(grammar, pending);
 	}
 	return pending;
 }
@@ -272,51 +319,105 @@ function evaluatedOf(grammar: string): Promise<RawGrammar> {
 	return pending;
 }
 
-async function parsed(grammar: string, text: string): Promise<{ readonly theirs: TSNode; readonly mine: TSNode; readonly upstreamHas: (kind: string) => boolean; readonly [Symbol.dispose]: () => void }> {
-	const { upstream, ours } = await languagesOf(grammar);
-	const upstreamParser = treeParser(upstream);
-	const ourParser = treeParser(ours);
+interface Parsed {
+	readonly theirs: TSNode;
+	readonly mine: TSNode;
+	readonly facts: GrammarFacts;
+	readonly [Symbol.dispose]: () => void;
+}
+
+async function parsed(grammar: string, text: string): Promise<Parsed> {
+	const grammarFacts = await factsOf(grammar);
+	const upstreamParser = treeParser(grammarFacts.upstream);
+	const ourParser = treeParser(grammarFacts.ours);
 	const theirs = upstreamParser.parse(text);
 	const mine = ourParser.parse(text);
 	return {
 		theirs: theirs.root,
 		mine: mine.root,
-		upstreamHas: (kind) => upstream.language.idForNodeType(kind, true) !== null,
+		facts: grammarFacts,
 		[Symbol.dispose]: () => {
 			for (const owned of [theirs, mine, upstreamParser, ourParser]) owned[Symbol.dispose]();
 		}
 	};
 }
 
-function differences(theirs: TSNode, mine: TSNode, upstreamHas: (kind: string) => boolean, reshapes: readonly Reshape[]): { readonly unexplained: string[]; readonly used: Set<Reshape> } {
-	const used = new Set<Reshape>();
-	const reshapeOf = (nodes: readonly NamedNode[]): Reshape | undefined =>
-		nodes.flatMap((node) => reshapes.filter((reshape) => reshape.kind === node.type && reshape.in === node.parent))[0];
-	const upstreamAt = Map.groupBy(namedNodes(theirs), (node) => node.span);
-	const oursAt = Map.groupBy(namedNodes(mine), (node) => node.span);
-	const unexplained: string[] = [];
-	const compare = (side: string, present: Map<string, NamedNode[]>, other: Map<string, NamedNode[]>, compared: (node: NamedNode) => boolean): void => {
-		for (const [span, all] of present) {
-			const nodes = all.filter(compared);
-			if (nodes.length === 0 || other.has(span)) continue;
-			const reshape = reshapeOf(nodes);
-			if (reshape === undefined) unexplained.push(`${side} ${nodes.map((node) => `${node.type} in ${node.parent}`).join(' / ')} at ${span}`);
-			else used.add(reshape);
-		}
+function keepsTogether(root: TSNode, span: string): boolean {
+	const [start, end] = span.split('-').map(Number);
+	const pending = [root];
+	for (let node = pending.pop(); node !== undefined; node = pending.pop()) {
+		if (node.startIndex === start && node.endIndex === end) return true;
+		const children = node.children.filter((child) => child !== null);
+		const first = children.findIndex((child) => child.startIndex === start);
+		if (first >= 0 && children.slice(first).some((child) => child.endIndex === end)) return true;
+		pending.push(...children);
+	}
+	return false;
+}
+
+function differences({ theirs, mine, facts: { upstream, ours, upstreamAliases, sourcesOf } }: Parsed, reshapes: readonly Reshape[]): { readonly unexplained: string[]; readonly used: Set<Reshape> } {
+	const has = (language: ParserLanguage) => (kind: string): boolean => language.language.idForNodeType(kind, true) !== null;
+	const upstreamHas = has(upstream);
+	const oursHas = has(ours);
+	const upstreamNames = (node: NamedNode): Set<string> => new Set([node.type, node.grammarType, ...(node.aliased ? (upstreamAliases.get(node.type) ?? []) : [])]);
+	const ourNames = (node: NamedNode): Set<string> => {
+		const names = new Set([node.type, node.grammarType]);
+		for (let source = sourcesOf[node.type]; source !== undefined && !names.has(source); source = sourcesOf[source]) names.add(source);
+		return names;
 	};
-	compare('only upstream reads', upstreamAt, oursAt, () => true);
-	compare('only ours reads', oursAt, upstreamAt, (node) => upstreamHas(node.type));
-	return { unexplained, used };
+	const same = (upstreamNode: NamedNode, ourNode: NamedNode, bySpan: boolean): boolean => {
+		const names = ourNames(ourNode);
+		return [...upstreamNames(upstreamNode)].some((name) => names.has(name)) || (bySpan && !oursHas(upstreamNode.type));
+	};
+	const unmatched = (nodes: readonly NamedNode[], others: readonly NamedNode[], pairs: (node: NamedNode, other: NamedNode, bySpan: boolean) => boolean): NamedNode[] => {
+		const taken = new Set<NamedNode>();
+		const othersAt = Map.groupBy(others, (other) => other.span);
+		const left = (bySpan: boolean) => (node: NamedNode): boolean => {
+			const other = othersAt.get(node.span)?.find((candidate) => !taken.has(candidate) && pairs(node, candidate, bySpan));
+			if (other !== undefined) taken.add(other);
+			return other === undefined;
+		};
+		return nodes.filter(left(false)).filter(left(true));
+	};
+	const upstreamNodes = namedNodes(theirs);
+	const ourNodes = namedNodes(mine).filter((node) => upstreamHas(node.type));
+	const used = new Set<Reshape>();
+	const unexplained: string[] = [];
+	const explain = (side: string, other: TSNode) => (node: NamedNode): void => {
+		const reshape = reshapes.find((candidate) => candidate.kind === node.type && candidate.in === node.parent);
+		const at = `${side} ${node.type} in ${node.parent} at ${node.span}`;
+		if (reshape === undefined) unexplained.push(at);
+		else if (!keepsTogether(other, node.span)) unexplained.push(`${at}, whose tokens the other parser splits`);
+		else used.add(reshape);
+	};
+	unmatched(upstreamNodes, namedNodes(mine), same).forEach(explain('only upstream reads', mine));
+	unmatched(ourNodes, upstreamNodes, (ourNode, upstreamNode, bySpan) => same(upstreamNode, ourNode, bySpan)).forEach(explain('only ours reads', theirs));
+	return { unexplained: unexplained.sort(), used };
 }
 
 function typescriptParses(text: string): boolean {
 	return ts.transpileModule(text, { reportDiagnostics: true, fileName: 'widened.ts' }).diagnostics?.length === 0;
 }
 
+describe('the differential compares node by node', () => {
+	it('reports a node of another kind at the same span: java reads the A.B of A.B.this as a name, upstream as a field access', async () => {
+		using trees = await parsed('java', inMethod('x = A.B.this;'));
+		expect(differences(trees, []).unexplained).toContain('only upstream reads field_access in field_access at 25-28');
+	});
+
+	it('excuses only the node a reshape names, not every node at its span: a type alias name keeps its generic type unexcused', async () => {
+		using trees = await parsed('python', line('type X[T] = list[T]'));
+		expect(differences(trees, [{ kind: 'type', in: 'type_alias_statement' }]).unexplained).toContain('only upstream reads generic_type in type at 5-9');
+	});
+});
+
 describe("each conflict upstream declares and the reshaped grammar never reports gets a parse differential against upstream's parser", () => {
 	it.each(allGrammars())("%s's conflict-unnecessary-upstream entries are the table's", (grammar) => {
-		const declared = readGrammarDiagnostics(grammar)
-			.entries.filter((entry) => entry.code === 'conflict-unnecessary-upstream')
+		expect(existsSync(grammarDiagnosticsPath(grammar)), grammarDiagnosticsPath(grammar)).toBe(true);
+		const { entries } = readGrammarDiagnostics(grammar);
+		expect(entries.filter((entry) => entry.code === 'grammar-diagnostics-read-error')).toEqual([]);
+		const declared = entries
+			.filter((entry) => entry.code === 'conflict-unnecessary-upstream')
 			.map((entry) => conflictKey((entry.details as { readonly symbols: readonly string[] }).symbols));
 		const tabled = DIFFERENTIALS.filter((entry) => entry.grammar === grammar).map((entry) => conflictKey(entry.conflict));
 		expect(tabled.toSorted()).toEqual(declared.toSorted());
@@ -329,7 +430,7 @@ describe("each conflict upstream declares and the reshaped grammar never reports
 			using trees = await parsed(entry.grammar, text);
 			expect(trees.theirs.hasError).toBe(false);
 			expect(trees.mine.hasError).toBe(false);
-			expect(differences(trees.theirs, trees.mine, trees.upstreamHas, reshapes).unexplained).toEqual([]);
+			expect(differences(trees, reshapes).unexplained).toEqual([]);
 		});
 
 		it.runIf(reshapes.length > 0)('reshapes only where a reauthored or patched rule shows a node otherwise, and each reshape is met', async () => {
@@ -339,7 +440,7 @@ describe("each conflict upstream declares and the reshaped grammar never reports
 			const met = new Set<Reshape>();
 			for (const text of entry.reads) {
 				using trees = await parsed(entry.grammar, text);
-				for (const reshape of differences(trees.theirs, trees.mine, trees.upstreamHas, reshapes).used) met.add(reshape);
+				for (const reshape of differences(trees, reshapes).used) met.add(reshape);
 			}
 			expect(reshapes.filter((reshape) => !met.has(reshape))).toEqual([]);
 		});
@@ -372,7 +473,7 @@ describe("each conflict upstream declares and the reshaped grammar never reports
 			using trees = await parsed(entry.grammar, text);
 			expect(trees.theirs.hasError).toBe(false);
 			expect(trees.mine.hasError).toBe(false);
-			expect(differences(trees.theirs, trees.mine, trees.upstreamHas, reshapes).unexplained).toEqual(differs);
+			expect(differences(trees, reshapes).unexplained).toEqual(differs);
 		});
 	});
 });

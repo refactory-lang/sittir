@@ -15181,8 +15181,12 @@
         "type": "SEQ",
         "members": [
           {
-            "type": "SYMBOL",
-            "name": "pattern"
+            "type": "PREC_DYNAMIC",
+            "value": 1,
+            "content": {
+              "type": "SYMBOL",
+              "name": "pattern"
+            }
           },
           {
             "type": "CHOICE",

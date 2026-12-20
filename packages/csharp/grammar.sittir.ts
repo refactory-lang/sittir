@@ -123,6 +123,7 @@ export default grammar(enrich(base), wire({
 				return seq(choice(seq(flag('this'), optional(field('scoped', prec.dynamic(1, 'scoped'))), mode()), seq(mode(), flag('this'))), optional(field('type', $.type)));
 			}
 		},
+		switch_section: { '0/0/1/1/0': ($) => prec.dynamic(1, $.pattern) },
 		extern_alias_directive: { '2/0': identifierOrContextualKeyword },
 		attribute_argument: { '0/0/0/0': identifierOrContextualKeyword },
 		_class_declaration_initializer: { '3/0': identifierOrContextualKeyword },
