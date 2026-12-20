@@ -2481,67 +2481,31 @@
             "type": "CHOICE",
             "members": [
               {
-                "type": "SEQ",
-                "members": [
-                  {
-                    "type": "FIELD",
-                    "name": "annotations",
-                    "content": {
-                      "type": "REPEAT",
-                      "content": {
-                        "type": "SYMBOL",
-                        "name": "_annotation"
-                      }
-                    },
-                    "annotations": {
-                      "fieldSource": "enriched"
-                    }
-                  },
-                  {
-                    "type": "FIELD",
-                    "name": "type_arguments",
-                    "content": {
-                      "type": "SYMBOL",
-                      "name": "type_arguments"
-                    }
-                  },
-                  {
-                    "type": "FIELD",
-                    "name": "annotations",
-                    "content": {
-                      "type": "REPEAT",
-                      "content": {
-                        "type": "SYMBOL",
-                        "name": "_annotation"
-                      }
-                    },
-                    "annotations": {
-                      "fieldSource": "enriched"
-                    }
-                  }
-                ],
-                "annotations": {
-                  "variantOf": "_unqualified_object_creation_expression",
-                  "definedBy": "enrich"
+                "type": "FIELD",
+                "name": "type_arguments",
+                "content": {
+                  "type": "SYMBOL",
+                  "name": "type_arguments"
                 }
               },
               {
-                "type": "FIELD",
-                "name": "annotations",
-                "content": {
-                  "type": "REPEAT",
-                  "content": {
-                    "type": "SYMBOL",
-                    "name": "_annotation"
-                  }
-                },
-                "annotations": {
-                  "fieldSource": "enriched",
-                  "variantOf": "_unqualified_object_creation_expression",
-                  "definedBy": "enrich"
-                }
+                "type": "BLANK"
               }
             ]
+          },
+          {
+            "type": "FIELD",
+            "name": "annotations",
+            "content": {
+              "type": "REPEAT",
+              "content": {
+                "type": "SYMBOL",
+                "name": "_annotation"
+              }
+            },
+            "annotations": {
+              "fieldSource": "enriched"
+            }
           },
           {
             "type": "FIELD",

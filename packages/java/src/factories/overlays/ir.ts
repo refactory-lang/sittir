@@ -25,7 +25,7 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly parenthesizedExpression: Builders['buildParenthesizedExpression'];
 	readonly classLiteral: Overlay.Routes<Builders>['classLiteral'];
 	readonly objectCreationExpression: Overlay.Routes<Builders>['objectCreationExpression'];
-	readonly unqualifiedObjectCreationExpression: Overlay.Routes<Builders>['unqualifiedObjectCreationExpression'];
+	readonly unqualifiedObjectCreationExpression: Builders['buildUnqualifiedObjectCreationExpression'];
 	readonly fieldAccess: Builders['buildFieldAccess'];
 	readonly templateExpression: Builders['buildTemplateExpression'];
 	readonly arrayAccess: Builders['buildArrayAccess'];
@@ -233,19 +233,13 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 	const classLiteral: Overlay.Routes<Builders>['classLiteral'] = Object.freeze(
 		Object.assign(delegate($at('buildClassLiteral')), { voidType: classLiteral$voidType } as const)
 	);
-	const unqualifiedObjectCreationExpression: Overlay.Routes<Builders>['unqualifiedObjectCreationExpression'] = $at(
-		'unqualifiedObjectCreationExpression$seated'
-	);
-	const objectCreationExpressionArm: Overlay.Routes<Builders>['objectCreationExpressionArm'] = $at(
-		'objectCreationExpressionArm$seated'
-	);
 	const objectCreationExpression$unqualifiedObjectCreationExpression: Overlay.Routes<Builders>['objectCreationExpression$unqualifiedObjectCreationExpression'] =
 		K.objectCreationExpression$unqualifiedObjectCreationExpression(
 			F.buildObjectCreationExpression,
-			unqualifiedObjectCreationExpression
+			$at('buildUnqualifiedObjectCreationExpression')
 		);
 	const objectCreationExpression$arm: Overlay.Routes<Builders>['objectCreationExpression$arm'] =
-		K.objectCreationExpression$arm(F.buildObjectCreationExpression, objectCreationExpressionArm);
+		K.objectCreationExpression$arm(F.buildObjectCreationExpression, $at('buildObjectCreationExpressionArm'));
 	const objectCreationExpression: Overlay.Routes<Builders>['objectCreationExpression'] = Object.freeze(
 		Object.assign(delegate($at('buildObjectCreationExpression')), {
 			unqualifiedObjectCreationExpression: objectCreationExpression$unqualifiedObjectCreationExpression,
@@ -840,7 +834,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		parenthesizedExpression: $at('buildParenthesizedExpression'),
 		classLiteral: classLiteral,
 		objectCreationExpression: objectCreationExpression,
-		unqualifiedObjectCreationExpression: unqualifiedObjectCreationExpression,
+		unqualifiedObjectCreationExpression: $at('buildUnqualifiedObjectCreationExpression'),
 		fieldAccess: $at('buildFieldAccess'),
 		templateExpression: $at('buildTemplateExpression'),
 		arrayAccess: $at('buildArrayAccess'),
