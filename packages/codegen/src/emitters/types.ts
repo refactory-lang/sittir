@@ -50,8 +50,9 @@ import {
 	fixedTextOfKind,
 	snakeToCamel
 } from '../compiler/model/node-map.ts';
-import { DELIMITER_IMPORT, shadowedSlotTexts, isRequired, isMultiple, isNonEmpty, slotListTypeOf, finalSeatOf, referencedKinds, fieldTypeComponents, nodeTypeText, subtypesThroughCopies, emitsBuildArgsAlias, emitsPlainBuiltAlias, isWrapChildrenKind, stringConstructibleTexts, scalarLeafKinds, isAffixedLeaf, canonicalSeparatedListField, enumMemberDiscriminant, pruneUnusedImports, importLocalName, needsNonEmptyHoist, quoteKey, spelledReadType, parenthesizeUnion } from './shared.ts';
+import { DELIMITER_IMPORT, shadowedSlotTexts, isRequired, isMultiple, isNonEmpty, slotListTypeOf, finalSeatOf, referencedKinds, fieldTypeComponents, nodeTypeText, subtypesThroughCopies, emitsBuildArgsAlias, emitsPlainBuiltAlias, isWrapChildrenKind, scalarLeafKinds, canonicalSeparatedListField, enumMemberDiscriminant, pruneUnusedImports, importLocalName, needsNonEmptyHoist, quoteKey, spelledReadType, parenthesizeUnion } from './shared.ts';
 import { fromBareInput, bareValueSlot } from '../compiler/model/shared.ts';
+import { isAffixedLeaf, stringConstructibleTexts } from '../compiler/model/bare-text.ts';
 import { slotLiteralValues, isSlotBearingCompound, isListStorage, classifyFromEmission } from '../compiler/model/shared.ts';
 import { wrapperChainFor, type WrapperChain } from '../compiler/model/wrapper-chain.ts';
 import { armClearsOfNode, builtTypeSurfaceOf, listViewHint, elementConfigsOf, listSlotHints, groupSeatHints, omitRegistered, spellingTypeOf, widenSlotInputs, splicedEnvelopeType, refineFormBuiltTypeSurfaceOf, separatedListSurface, listOptionStorageMembers, slotSetter, withHoles, type BuiltTypeSurface, wordSiteOf } from './factories.ts';

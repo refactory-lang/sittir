@@ -1,4 +1,5 @@
 import { GENERATED_HEADER, asciiJson } from '../util/generated-source.ts';
+import { isListKind, listViewTarget } from '../compiler/model/bare-text.ts';
 import type { StructureRow } from '@sittir/types';
 import { emitShapeFailure } from '../compiler/diagnostics/emit-diagnostics.ts';
 import { LIST_VIEW_MEMBERS } from '@sittir/common/utils';
@@ -3009,18 +3010,6 @@ export function listOptionsType(
 	return listOptionParts(node, nodeMap, kindEntries).optionsType;
 }
 
-function listViewTarget(
-	node: AssembledNode,
-	nodeMap: NodeMap
-): { readonly owner?: AssembledNonterminal; readonly list: AssembledList | AssembledAlias<AssembledList> } | undefined {
-	if (node.foldedInto !== undefined) return undefined;
-	if (storageNodeOf(node) instanceof AssembledList) return { list: node as AssembledList | AssembledAlias<AssembledList> };
-	const target = forwardedTargetKind(node, nodeMap);
-	const list = target === null ? undefined : nodeMap.nodes.get(target);
-	const owner = 'soleSlot' in node ? (node as { soleSlot?: AssembledNonterminal }).soleSlot : undefined;
-	return storageNodeOf(list) instanceof AssembledList && owner !== undefined ? { owner, list: list as AssembledList | AssembledAlias<AssembledList> } : undefined;
-}
-
 export interface GroupSeatKey {
 	readonly name: string;
 	readonly field: string;
@@ -3308,10 +3297,6 @@ function itemsWrapped(node: AssembledNode, slot: AssembledNonterminal, nodeMap: 
 	if (chain === undefined) return false;
 	const list = chain.storage.findIndex((kind) => { const found = nodeMap.nodes.get(kind); return found !== undefined && storageNodeOf(found) instanceof AssembledList; });
 	return list >= 0 && list < chain.storage.length - 1;
-}
-
-export function isListKind(kind: AssembledNode, nodeMap: NodeMap): boolean {
-	return kind.rawFactoryName !== undefined && listViewTarget(kind, nodeMap) !== undefined;
 }
 
 export function buildsFromItems(kind: AssembledNode, nodeMap: NodeMap): boolean {
