@@ -7236,15 +7236,15 @@ Adds the envelope entries for a grammar's aliases.
 
 ### `packages/codegen/src/compiler/alias-envelopes.ts::linkFold`
 
-Links one `merge(name, kinds)` fold to its display node. Every kind must be a rule of the grammar, a node that is not an alias (else `merge-kind-missing`), and the parser must show them as one symbol: one of them, the first, has the kind id the parser's folds map every other onto (else `merge-kinds-not-one-symbol`). Each kind must be a compound, the only kind with a template to compare (else `merge-shape-differs`), and each kind's slots and template structure must be the first's (`mergeDifference` over each kind's `shapeOf`, else `merge-shape-differs`). It stamps each kind `foldedInto` the display and not user-facing, the display's `foldedKinds`, the first's kind entry on the display when it has none, and each display slot with the values every kind holds in its slot of that name (`withHeldValues`). The errors are emit-shape failures, raised at compile time.
+Links one `merge(name, kinds)` fold to its display node. Every kind must be a rule of the grammar, a node that is not an alias (else `merge-kind-missing`), and the parser must show them as one symbol: one of them, the first, has the kind id the parser's folds map every other onto (else `merge-kinds-not-one-symbol`). Each kind must be a compound, the only kind with a template to compare (else `merge-shape-differs`), and each kind's slots and template structure must be the first's (`mergeDifference` over each kind's `shapeOf`, else `merge-shape-differs`). It stamps each kind `foldedInto` the display and not user-facing, the display's `foldedKinds`, the first's kind entry on the display when it has none, and each display slot with the values every kind holds in its slot of that name and, where the kinds' slots differ by a leading delimiter, the leading delimiter written only for one item (`withHeldSlots`). The errors are emit-shape failures, raised at compile time.
 
 ### `packages/codegen/src/compiler/alias-envelopes.ts::valueKey`
 
 The identity of one value a slot holds, for de-duplication: a text by its text; a node by its kind and an unresolved reference by its name, each with the kind it holds there (its `storageKindId`), so the values of two kinds under one fold stay apart.
 
-### `packages/codegen/src/compiler/alias-envelopes.ts::withHeldValues`
+### `packages/codegen/src/compiler/alias-envelopes.ts::withHeldSlots`
 
-A copy of a slot, on its own prototype, whose values are its own followed by the given held values, each once (`valueKey`). `linkFold` gives a fold's display slot the values its kinds hold in that slot.
+A copy of a slot, on its own prototype, whose values are its own followed by the values the given held slots hold, each once (`valueKey`). `linkFold` gives a fold's display slot its kinds' slots of that name. When those slots differ only in that some take a leading delimiter (`mandatory`) and the rest take none, the copy takes none and is stamped `singleElementNeedsLeading`: typescript's union forms, the list (`A | B`, two items or more) and the leading `|` (`| A`, one item or more), fold so that `| B` keeps its `|` and re-parses as a union, while `| B | C` renders `B | C`. Any other difference in the held slots' delimiters leaves the display slot's own, and the layout census fails on it.
 
 ### `packages/codegen/src/compiler/alias-envelopes.ts::foldStorages`
 

@@ -840,10 +840,11 @@ function buildTypedTemplateBody(
 		if (f.view === 'list' || f.multiple) {
 			const items = f.hasNodeField ? `node.${rIdent}()` : 'NO_ITEMS';
 			const nodeStorage = storageNodeOf(node);
-			const delimiters = listDelimitersOf(slotByStorage.get(f.storageName), nodeStorage);
+			const listSlot = slotByStorage.get(f.storageName);
+			const delimiters = listDelimitersOf(listSlot, nodeStorage);
 			const fieldSepLiteral = rustStringLiteral(delimiters.separator);
 			const separatedList = nodeStorage instanceof AssembledList ? nodeStorage : undefined;
-			const leadingExpr = leadingExprOf(delimiters.leadingDelimiter);
+			const leadingExpr = listSlot?.singleElementNeedsLeading === true ? `::sittir_core::view::SlotItems::count(&${items}) == 1` : leadingExprOf(delimiters.leadingDelimiter);
 			const trailingOption = trailingExprOf(delimiters.trailingDelimiter);
 			const noTrailingKinds = separatedList?.singleElementNoTrailingKinds ?? [];
 			const loneWithoutSeparator =
@@ -1287,7 +1288,7 @@ function boundarySlotOf(
 			list: {
 				...(sites.head === undefined ? {} : { head: facts.siteId(sites.head) }),
 				...(sites.tail === undefined ? {} : { tail: facts.siteId(sites.tail) }),
-				leading: delimitingOf(delimiters.leadingDelimiter),
+				leading: listSlot?.singleElementNeedsLeading === true ? 'optional' : delimitingOf(delimiters.leadingDelimiter),
 				trailing: list?.singleElementNeedsTrailing === true && trailing === 'none' ? 'optional' : trailing,
 				separators
 			}

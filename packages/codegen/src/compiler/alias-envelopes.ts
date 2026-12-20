@@ -287,7 +287,7 @@ function linkFold(display: StorageNode, fold: readonly string[], nodes: Readonly
 	display.foldedKinds = kinds;
 	(display as { kindEntry?: unknown }).kindEntry ??= first.kindEntry;
 	(display as unknown as { _slots: readonly AssembledNonterminal[] })._slots = Object.freeze(
-		display.slots.map((slot) => withHeldValues(slot, kinds.flatMap((member) => member.slots.filter((held) => held.name === slot.name).flatMap((held) => held.values))))
+		display.slots.map((slot) => withHeldSlots(slot, kinds.flatMap((member) => member.slots.filter((held) => held.name === slot.name))))
 	);
 }
 
@@ -297,8 +297,13 @@ function valueKey(value: NodeOrTerminal): string {
 	return node === undefined ? '?' : `${isUnresolvedRef(node) ? `u:${node.name}` : `n:${node.kind}`}#${storageKindId ?? ''}`;
 }
 
-function withHeldValues(slot: AssembledNonterminal, held: readonly NodeOrTerminal[]): AssembledNonterminal {
-	return Object.assign(Object.create(Object.getPrototypeOf(slot)) as AssembledNonterminal, slot, { values: heldUnion(slot.values, held) });
+function withHeldSlots(slot: AssembledNonterminal, held: readonly AssembledNonterminal[]): AssembledNonterminal {
+	const leading = new Set(held.map(({ leadingDelimiter }) => leadingDelimiter));
+	const loneLeading = leading.size === 2 && leading.has('mandatory') && leading.has('none');
+	return Object.assign(Object.create(Object.getPrototypeOf(slot)) as AssembledNonterminal, slot, {
+		values: heldUnion(slot.values, held.flatMap(({ values }) => values)),
+		...(loneLeading ? { leadingDelimiter: 'none', singleElementNeedsLeading: true } : {})
+	});
 }
 
 function heldUnion(own: readonly NodeOrTerminal[], held: readonly NodeOrTerminal[]): readonly NodeOrTerminal[] {

@@ -13132,7 +13132,7 @@ A slot of a kind's native node struct: the model slot, the node that owns it (th
 
 ### `packages/codegen/src/emitters/render-module.ts::leadingExprOf`
 
-The Rust expression a `ListView`'s `leading` takes for a delimiter mode (`ListDelimiters`): `true` for `mandatory`, `false` for `none`, and for `optional` a read of the node's `delimiter` field (`node.delimiter().is_some_and(|d| d.has(Delimiter::LEADING))`), a field only a list kind has.
+The Rust expression a `ListView`'s `leading` takes for a delimiter mode (`ListDelimiters`): `true` for `mandatory`, `false` for `none`, and for `optional` a read of the node's `delimiter` field (`node.delimiter().is_some_and(|d| d.has(Delimiter::LEADING))`), a field only a list kind has. A slot stamped `singleElementNeedsLeading` never reaches it: its `leading` is the item count test `SlotItems::count(&items) == 1`.
 
 ### `packages/codegen/src/emitters/render-module.ts::trailingExprOf`
 

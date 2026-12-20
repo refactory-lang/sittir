@@ -8260,6 +8260,14 @@ What classifying a compound reads (`compoundModelTypeFor`, `branchClassFor`): th
 
 Whether this kind is a clone: a copy of its `splitFrom` that a path's `(kind as name)` segment made rather than `copy()`, as `KindFacts.provenance.clones` lists it. Only a kind with a `splitFrom` is one. The node-model record writes it only when true, and the bindings read a clone as a form of its source (`bindings/routes.ts::formOfItsSource`).
 
+### `packages/codegen/src/compiler/model/node-map.ts::AssembledNonterminal::singleElementNeedsLeading`
+
+A list slot whose leading delimiter is written only when it holds one item; its `leadingDelimiter` is then `none`. It is stamped on a fold's display slot, never read from a rule, where the folded kinds' slots differ in that some take the delimiter and the rest take none (`withHeldSlots`): typescript's union and intersection forms, where only the leading-`|` form takes one item. The render module compiles it into the list's leading condition, `SlotItems::count(&items) == 1`, the counterpart of the trailing condition a list kind's `singleElementNeedsTrailing` compiles to, and the boundary of such a slot may start with the delimiter or with its first item (`optional`). No per-node record is read, so a parsed `| B | C` renders `B | C`.
+
+### `packages/codegen/src/compiler/model/node-map.ts::AssembledNonterminalInit::singleElementNeedsLeading`
+
+See `AssembledNonterminal.singleElementNeedsLeading`; `with` carries it to every copy of the slot.
+
 ### `packages/codegen/src/compiler/model/site-preferences.ts::RunSite`
 
 What marks a site preference as a run's: the seated item kind whose run it spaces, absent for the wildcard. A run site exists only where the `options` block declares its address. Its arms are the item kind's seat arms and `blank`, which sets nothing and leaves the gap to the seat.

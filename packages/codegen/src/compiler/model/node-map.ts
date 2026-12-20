@@ -1529,6 +1529,7 @@ export interface AssembledNonterminalInit {
 	readonly hasLeadingDelimiter: boolean;
 	readonly trailingDelimiter?: 'mandatory' | 'optional' | 'none';
 	readonly leadingDelimiter?: 'mandatory' | 'optional' | 'none';
+	readonly singleElementNeedsLeading?: true;
 	readonly sourceRuleIds: readonly RuleId[];
 	readonly reservedWordsets?: readonly string[];
 	readonly declaredRequired?: true;
@@ -1616,6 +1617,7 @@ export class AssembledNonterminal implements SlotShape {
 	readonly hasLeadingDelimiter: boolean;
 	readonly trailingDelimiter: 'mandatory' | 'optional' | 'none';
 	readonly leadingDelimiter: 'mandatory' | 'optional' | 'none';
+	readonly singleElementNeedsLeading?: true;
 	readonly sourceRuleIds: readonly RuleId[];
 	readonly declaredWordsets?: readonly string[];
 	readonly declaredRequired?: true;
@@ -1682,6 +1684,7 @@ export class AssembledNonterminal implements SlotShape {
 		this.hasLeadingDelimiter = init.hasLeadingDelimiter;
 		this.trailingDelimiter = init.trailingDelimiter ?? (init.hasTrailingDelimiter ? 'mandatory' : 'none');
 		this.leadingDelimiter = init.leadingDelimiter ?? (init.hasLeadingDelimiter ? 'mandatory' : 'none');
+		this.singleElementNeedsLeading = init.singleElementNeedsLeading;
 		this.sourceRuleIds = init.sourceRuleIds;
 		this.declaredWordsets = init.reservedWordsets;
 		this.declaredRequired = init.declaredRequired;
@@ -1699,6 +1702,7 @@ export class AssembledNonterminal implements SlotShape {
 			hasLeadingDelimiter: this.hasLeadingDelimiter,
 			trailingDelimiter: this.trailingDelimiter,
 			leadingDelimiter: this.leadingDelimiter,
+			singleElementNeedsLeading: this.singleElementNeedsLeading,
 			sourceRuleIds: this.sourceRuleIds,
 			reservedWordsets: this.declaredWordsets,
 			declaredRequired: this.declaredRequired,

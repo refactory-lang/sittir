@@ -12,7 +12,8 @@ import type { NodeMap } from '../types.ts';
 
 const FIXED_TOKEN = 'a fixed token written as its text';
 const GATED_SEAM = 'a seam gated by the kinds a slot holds';
-type Cause = typeof FIXED_TOKEN | typeof GATED_SEAM;
+const LEAD_TOKEN = "a token before a list's first item written only when the list holds one item";
+type Cause = typeof FIXED_TOKEN | typeof GATED_SEAM | typeof LEAD_TOKEN;
 
 interface Side {
 	readonly node: AbstractAssembledCompound;
@@ -21,7 +22,7 @@ interface Side {
 
 interface Census {
 	readonly causes: Set<Cause>;
-	readonly third: string[];
+	readonly others: string[];
 }
 
 const walker = new RuleWalker<RenderRule>();
@@ -82,6 +83,19 @@ const fixedFieldsWriting = (side: Side, part: BodyNode): readonly string[] =>
 const writtenBoth = (a: Side, left: BodyNode, b: Side, right: BodyNode): string | undefined =>
 	fixedFieldsWriting(a, left).find((field) => fixedFieldsWriting(b, right).includes(field));
 
+const delimitersOf = (side: Side, name: string): readonly [string, string] => {
+	const slot = side.node.slots.find((each) => each.name === name);
+	return [slot?.leadingDelimiter ?? 'none', slot?.trailingDelimiter ?? 'none'];
+};
+
+function compareDelimiters(a: Side, b: Side, name: string, at: string, census: Census): void {
+	const [[leftLeading, leftTrailing], [rightLeading, rightTrailing]] = [delimitersOf(a, name), delimitersOf(b, name)];
+	if (leftLeading === rightLeading && leftTrailing === rightTrailing) return;
+	const leadings = new Set([leftLeading, rightLeading]);
+	if (leftTrailing === rightTrailing && leadings.has('mandatory') && leadings.has('none')) census.causes.add(LEAD_TOKEN);
+	else census.others.push(`${at}: slot ${name} delimiters ${leftLeading} ${leftTrailing} against ${rightLeading} ${rightTrailing}`);
+}
+
 function compareGates(a: Side, left: IfNode, b: Side, right: IfNode, at: string, census: Census): void {
 	const sameTests =
 		left.padded === right.padded &&
@@ -89,7 +103,7 @@ function compareGates(a: Side, left: IfNode, b: Side, right: IfNode, at: string,
 		left.arms.every((arm, k) => arm.test === right.arms[k]!.test && JSON.stringify(arm.kinds) === JSON.stringify(right.arms[k]!.kinds)) &&
 		(left.fallback === undefined) === (right.fallback === undefined);
 	if (!sameTests) {
-		census.third.push(`${at}: the gates test different slots or kinds`);
+		census.others.push(`${at}: the gates test different slots or kinds`);
 		return;
 	}
 	left.arms.forEach((arm, k) => compareBodies(a, arm.body, b, right.arms[k]!.body, `${at}.arms[${k}]`, census));
@@ -111,7 +125,7 @@ function compareBodies(a: Side, left: Body, b: Side, right: Body, at: string, ce
 	};
 	const [l, r] = [skeleton(left), skeleton(right)];
 	if (l.parts.length !== r.parts.length) {
-		census.third.push(`${at}: ${l.parts.length} parts against ${r.parts.length}`);
+		census.others.push(`${at}: ${l.parts.length} parts against ${r.parts.length}`);
 		return;
 	}
 	const slots = l.parts.map((part, k): string | undefined => {
@@ -120,17 +134,21 @@ function compareBodies(a: Side, left: Body, b: Side, right: Body, at: string, ce
 			compareGates(a, part, b, other, `${at}[${k}]`, census);
 			return undefined;
 		}
-		if (normalized(a, part) === normalized(b, other)) return part.kind === 'slot' ? part.name : undefined;
+		if (normalized(a, part) === normalized(b, other)) {
+			if (part.kind !== 'slot') return undefined;
+			compareDelimiters(a, b, part.name, `${at}[${k}]`, census);
+			return part.name;
+		}
 		const written = writtenSlot(a, part, other) ?? writtenSlot(b, other, part) ?? writtenBoth(a, part, b, other);
 		if (written !== undefined) census.causes.add(FIXED_TOKEN);
-		else census.third.push(`${at}[${k}]: ${normalized(a, part)} against ${normalized(b, other)}`);
+		else census.others.push(`${at}[${k}]: ${normalized(a, part)} against ${normalized(b, other)}`);
 		return written;
 	});
 	l.gaps.forEach((gap, k) => {
 		if (sameParts(a, gap, b, r.gaps[k]!)) return;
 		const beside = [slots[k - 1], slots[k]].filter((slot): slot is string => slot !== undefined);
 		if (beside.some((slot) => heldOf(a, slot) !== heldOf(b, slot))) census.causes.add(GATED_SEAM);
-		else census.third.push(`${at} before part ${k}: seams ${gap.map((part) => normalized(a, part)).join(' ')} against ${r.gaps[k]!.map((part) => normalized(b, part)).join(' ')}`);
+		else census.others.push(`${at} before part ${k}: seams ${gap.map((part) => normalized(a, part)).join(' ')} against ${r.gaps[k]!.map((part) => normalized(b, part)).join(' ')}`);
 	});
 }
 
@@ -145,28 +163,28 @@ async function censusOf(grammar: string): Promise<Census> {
 		const key = JSON.stringify(node.templateLayout);
 		groups.set(key, [...(groups.get(key) ?? []), { node, fixed: fixedFieldsOf(node, nodeMap) }]);
 	}
-	const census: Census = { causes: new Set(), third: [] };
+	const census: Census = { causes: new Set(), others: [] };
 	for (const [first, ...rest] of groups.values()) {
 		for (const other of rest) compareBodies(first!, bodies.get(first!.node.kind)!, other, bodies.get(other.node.kind)!, `${first!.node.kind} against ${other.node.kind}`, census);
 	}
 	return census;
 }
 
-describe('kinds that agree by structure have templates that agree, once join stamps and the two specializations are taken together', () => {
+describe('kinds that agree by structure have templates that agree, once join stamps and the three specializations are taken together', () => {
 	const causes = new Set<Cause>();
 	for (const grammar of allGrammars()) {
 		it(
-			`${grammar}: every difference between two templates of one structure is one of the two specializations`,
+			`${grammar}: every difference between two templates of one structure is one of the three specializations`,
 			async () => {
 				const census = await censusOf(grammar);
 				for (const cause of census.causes) causes.add(cause);
-				expect(census.third).toEqual([]);
+				expect(census.others).toEqual([]);
 			},
 			FULL_PIPELINE_TIMEOUT
 		);
 	}
 
-	it('meets both specializations across the grammars', () => {
-		expect([...causes].sort()).toEqual([FIXED_TOKEN, GATED_SEAM].sort());
+	it('meets the three specializations across the grammars', () => {
+		expect([...causes].sort()).toEqual([FIXED_TOKEN, GATED_SEAM, LEAD_TOKEN].sort());
 	});
 });
