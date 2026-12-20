@@ -62,7 +62,6 @@ import {
 	valueStorageOf
 } from '../compiler/model/field-storage.ts';
 import { findOwnKindEntry } from '@sittir/model/symbol-table';
-import { isRepeatedMultiplicity } from '@sittir/model/multiplicity';
 import type { DelimiterMode } from '@sittir/model/rule';
 
 export { isAuthoredCompound, canonicalSeparatedListField };
@@ -400,19 +399,11 @@ export function slotItemsTypeOf(slot: AssembledNonterminal, element: (slot: Asse
 	return finalSeatOf(slot) === undefined ? itemsTypeOf(slotMinimum(slot), element(slot)) : slotListTypeOf(slot, element, 'mutable');
 }
 
-function seatNeedsRepeated(rest: AssembledNonterminal): boolean {
-	const repeated = rest.values.filter((v) => isRepeatedMultiplicity(v.multiplicity));
-	return repeated.length > 0 && repeated.every((v) => v.minimum === 2);
-}
-
 export function slotListTypeOf(slot: AssembledNonterminal, element: (slot: AssembledNonterminal) => string, form: 'readonly' | 'mutable', armRequired: boolean = false): string {
 	const seat = finalSeatOf(slot);
 	if (seat === undefined) return arrayTypeOf(armRequired ? Math.max(1, slotMinimum(slot)) as 1 | 2 : slotMinimum(slot), element(slot), form);
 	const rest = parenthesizeUnion(element(seat.rest));
-	const prefix = form === 'readonly' ? 'readonly ' : '';
-	const last = element(seat.last);
-	if (!seatNeedsRepeated(seat.rest)) return `${prefix}[...${rest}[], ${last}]`;
-	return `${prefix}[...${rest}[], ${rest}, ${last}] | ${prefix}[${rest}, ...${rest}[], ${last}]`;
+	return `${form === 'readonly' ? 'readonly ' : ''}[...${rest}[], ${element(seat.last)}]`;
 }
 
 export function listRestParamType(

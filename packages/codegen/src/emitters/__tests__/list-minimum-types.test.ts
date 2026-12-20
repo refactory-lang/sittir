@@ -67,37 +67,6 @@ dyn.$with.bounds(a);
 dyn.$with.bounds([a]);
 `;
 
-const FINAL_UPSTREAM = {
-	extras: '/\\s/',
-	rules: [
-		'source: ($) => repeat($.dyn)',
-		"dyn: ($) => seq('dyn', field('bounds', $.bounds))",
-		"bounds: ($) => seq(repeat1(seq($.word, '+')), choice($.word, $.last))",
-		'word: () => /[a-z]+/',
-		'last: () => /[A-Z]+/'
-	].join(', ')
-};
-
-const FINAL_CHECK = `import type { Bounds, Last, Word } from './types.ts';
-
-declare function bounds(...args: Bounds.LooseArgs): Bounds.Bound;
-
-declare const word: Word.Parsed;
-declare const last: Last.Parsed;
-declare const middle: Word.Parsed[];
-
-bounds(word, word);
-bounds(word, last);
-bounds(word, ...middle, last);
-
-// @ts-expect-error a repeated item and a final item are two items, so a lone word is refused
-bounds(word);
-// @ts-expect-error the final kind alone is refused
-bounds(last);
-// @ts-expect-error the final kind alone in one array is refused
-bounds([last]);
-`;
-
 async function typeCheck(upstream: typeof UPSTREAM, check: string): Promise<void> {
 	const raw = await evaluateTempGrammar(upstream, '');
 	const { nodeMap, generatedIdTables } = assemblePredicted(raw, withFixtureLexicalRanks(rawIdTablesOf(raw)));
@@ -127,4 +96,3 @@ async function typeCheck(upstream: typeof UPSTREAM, check: string): Promise<void
 
 it('a list whose rule needs two items takes two or more, as items or as one array, and refuses one in every form', () => typeCheck(UPSTREAM, CHECK), 120_000);
 
-it('a list of repeated items and a required final item needs both, and refuses the final item alone', () => typeCheck(FINAL_UPSTREAM, FINAL_CHECK), 120_000);
