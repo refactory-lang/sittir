@@ -103,22 +103,24 @@ uses one synchronous draft for two operations.
 ```ts
 const renamed = fn.$with.name(rs.build.identifier('renamed'))
 
-const extended = fn.$with((draft, build) => {
-  draft.parameters.splice(0, 0, build.parameter({ name: 'count', type: build.identifier('Count') }))
-})
+const extended = fn.$with((draft, build) =>
+  draft.parameters.push(build.parameter({ name: 'count', type: build.identifier('Count') }))
+)
 
-fn.$update(draft => {
-  draft.name = 'current'
-})
+fn.$update(draft => draft.parameters.reverse())
 ```
 
 `$with.slot` and a changed `$with(callback)` return independent results.
 Here `renamed` and `extended` keep their values when `fn` changes. Without
 writes, `$with` returns the same receiver. Both callbacks accept a validated
-name string and optional use of the second argument for scoped construction.
-Ordinary engine builders still create real values. Edit lists directly on
-either draft with indexing, `splice` or `move(from, to)`. The proposed `$edit`
-namespace is redundant.
+name string and scoped builders. Ordinary engine builders still create real values.
+
+[Draft arrays](docs/superpowers/specs/2026-12-16-textref-rendered-text-design.md#list-operations-on-drafts)
+support ordinary JavaScript array operations. For example,
+`xs.unshift(...xs.splice(2, 1))` moves the third item to the front with its
+comments and edits intact. Removed items remain usable until callback exit.
+There is no `$edit` namespace or custom `move` method. Both editors ignore
+synchronous callback results and reject async callbacks.
 
 A changed [`$update`](docs/superpowers/specs/2026-12-16-textref-rendered-text-design.md#updating-an-existing-owner)
 commits once and returns `void`. If `fn` came from a file, the file changes.
