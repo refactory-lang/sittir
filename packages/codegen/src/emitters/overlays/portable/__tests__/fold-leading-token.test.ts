@@ -13,18 +13,24 @@ const listOf = (item: string): string => `seq(field('item', ${item}), repeat1(se
 const ITEMS = ["word: ($) => seq('w', $.name)", "digit: ($) => seq('d', $.number)", "upper: ($) => seq('u', $.capital)", 'name: () => /[a-z]+/', 'number: () => /[0-9]+/', 'capital: () => /[A-Z]+/'];
 const ITEM_CLAIMS = ['(word) @element.word', '(word (name) @name)', '(digit) @element.digit', '(digit (number) @value)', '(upper) @element.upper', '(upper (capital) @value)'];
 
-async function unionBuild(forms: readonly (readonly [variant: string, body: string])[], items: readonly string[], itemClaims: readonly string[] = [], folded = forms.map(([variant]) => variant)) {
+interface Around {
+	readonly source: string;
+	readonly rules: readonly string[];
+	readonly claims: readonly string[];
+}
+
+async function unionBuild(forms: readonly (readonly [variant: string, body: string])[], items: readonly string[], itemClaims: readonly string[] = [], folded = forms.map(([variant]) => variant), around?: Around) {
 	const kinds = forms.map(([variant]) => `union_${variant}`);
 	const merged = folded.map((variant) => `union_${variant}`);
 	const raw = await evaluateTempGrammar(
-		{ extras: '/\\s/', rules: ['source: ($) => repeat($.union)', `union: ($) => choice(${forms.map(([, body]) => body).join(', ')})`, ...items].join(', ') },
+		{ extras: '/\\s/', rules: [around?.source ?? 'source: ($) => repeat($.union)', `union: ($) => choice(${forms.map(([, body]) => body).join(', ')})`, ...(around?.rules ?? []), ...items].join(', ') },
 		`edits: { union: { ${forms.map(([variant], at) => `${at}: variant('${variant}'${at === 0 ? ', { default: true }' : ''})`).join(', ')} } }`,
 		{ bindings: `edits: { ${merged[0]}: { '.': merge('or_union', [${merged.map((kind) => `'${kind}'`).join(', ')}]) } }` }
 	);
 	const { nodeMap, generatedIdTables } = assemblePredicted(raw);
 	hydrateSlotRefs(nodeMap);
 	const model = slotModelOf(buildNodeModel(nodeMap, generatedIdTables), raw);
-	const claims = [...kinds.flatMap((form) => [`(${form}) @${UNION}`, `(${form} item: (_) @items)`]), ...itemClaims];
+	const claims = [...kinds.flatMap((form) => [`(${form}) @${UNION}`, `(${form} item: (_) @items)`]), ...(around?.claims ?? []), ...itemClaims];
 	const input = { grammar: 'g', bindings: await readBindings(claims.join('\n')), model, textTokens: new Set<string>(), layoutSlots: [], vocabulary: EMPTY_VOCABULARY };
 	const { emit, pickDiagnostics } = emitPortable(input, nodeMap, collectKindEntries(nodeMap, generatedIdTables), new Map());
 	return { path: emit.table.paths[UNION]!, undecided: pickDiagnostics.filter(({ code, path }) => code === 'portable-pick-undecided' && path === UNION) };
@@ -108,6 +114,24 @@ describe('the arms of a fold', () => {
 			['(wrapped) @element.wrapped', '(wrapped (word) @name)']
 		);
 		expect(path.arms).toHaveLength(2);
+	});
+
+	it('keep the arm no holder takes when the arm that takes its inputs builds only at its holders, so the path still builds at the root', async () => {
+		const { path } = await unionBuild(
+			[
+				['list', listOf('$.word')],
+				['prefix', "seq('|', field('item', $.word), repeat(seq('|', field('item', $.word))))"]
+			],
+			ITEMS,
+			ITEM_CLAIMS,
+			['list', 'prefix'],
+			{
+				source: 'source: ($) => repeat(choice($.ha, $.hc))',
+				rules: ["ha: ($) => seq('a', field('child', $.union))", "hc: ($) => seq('c', field('child', $.bracket))", `bracket: ($) => seq('[', ${listOf('$.digit')}, ']')`],
+				claims: [`(bracket) @${UNION}`, '(bracket item: (_) @items)']
+			}
+		);
+		expect(path.arms.some((arm) => arm.holders === undefined)).toBe(true);
 	});
 
 	it('stay apart when a test over the whole path tells them apart, though no test tells the two apart alone', async () => {

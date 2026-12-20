@@ -543,11 +543,13 @@ function fieldRequestsOf(
 
 const fieldOfRequest = (request: FieldRequest): string => ('from' in request ? request.to : request.field);
 
+function slotsHolding(model: SlotModel, owner: string, target: FieldWrapTarget): readonly ModelSlot[] {
+	return (model.get(owner)?.slots ?? []).filter((slot) => ('token' in target ? slot.terminals.includes(target.token) : slot.kinds.includes(target.symbol)));
+}
+
 function slotOfRequest(model: SlotModel, request: FieldRequest): ModelSlot | undefined {
 	const slots = model.get(request.owner)?.slots ?? [];
-	const held = (target: FieldWrapTarget): ModelSlot | undefined =>
-		'token' in target ? slots.find((slot) => slot.terminals.includes(target.token)) : slots.find((slot) => slot.kinds.includes(target.symbol));
-	return ('from' in request ? slots.find((slot) => slot.name === request.from) : held(request.target)) ?? slots.find((slot) => slot.name === fieldOfRequest(request));
+	return ('from' in request ? slots.find((slot) => slot.name === request.from) : slotsHolding(model, request.owner, request.target)[0]) ?? slots.find((slot) => slot.name === fieldOfRequest(request));
 }
 
 function splitSlotsOf(model: SlotModel, requests: readonly FieldRequest[]): ReadonlySet<ModelSlot> {
@@ -557,7 +559,9 @@ function splitSlotsOf(model: SlotModel, requests: readonly FieldRequest[]): Read
 		const slot = slotOfRequest(model, request);
 		if (slot === undefined) continue;
 		named.set(slot, (named.get(slot) ?? 0) + 1);
-		if (!('from' in request) && slot.kinds.length + slot.terminals.length > 1) split.add(slot);
+		if ('from' in request) continue;
+		const holding = slotsHolding(model, request.owner, request.target);
+		if (holding.length > 1 || slot.kinds.length + slot.terminals.length > 1) for (const each of [slot, ...holding]) split.add(each);
 	}
 	for (const [slot, count] of named) if (count > 1) split.add(slot);
 	return split;

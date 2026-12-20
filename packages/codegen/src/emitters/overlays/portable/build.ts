@@ -1753,7 +1753,7 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 					return decide(part);
 				});
 			}
-			const unadmitted = group.filter((arm) => admittedAt(arm).length === 0 && group.some((kept) => admittedAt(kept).length > 0 && takesEvery(kept, arm)));
+			const unadmitted = group.filter((arm) => admittedAt(arm).length === 0 && group.some((kept) => admittedAt(kept).length > 0 && !holders.has(kept) && takesEvery(kept, arm)));
 			if (unadmitted.length > 0 && oneFoldAlike(group)) {
 				for (const arm of unadmitted) dropped.add(arm);
 				return decide(group.filter((arm) => !dropped.has(arm)));

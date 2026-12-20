@@ -599,7 +599,7 @@ The field edits the derivation makes from a grammar's named slot facts: the rena
 
 ### `packages/codegen/src/bindings/grammar-bindings.ts::slotOfRequest`
 
-The model slot a field edit names: for a rename, the slot of the field it renames; for an added field, the slot holding its token (by the slot's terminals) or its child kind (by the slot's kinds); else the slot already carrying the edit's field name. Undefined when the owner's record holds none of them.
+The model slot a field edit names: for a rename, the slot of the field it renames; for an added field, the first slot holding its token or child kind (`slotsHolding`); else the slot already carrying the edit's field name. Undefined when the owner's record holds none of them. An added field may change more than this one slot, which `splitSlotsOf` reads from every slot holding its child.
 
 ### `packages/codegen/src/bindings/grammar-bindings.ts::slotNamesOf`
 
@@ -607,7 +607,11 @@ Each model slot a set of field edits names (`slotOfRequest`), with the field nam
 
 ### `packages/codegen/src/bindings/grammar-bindings.ts::splitSlotsOf`
 
-The model slots the given field edits split: a slot two edits name, or one an added field wraps while it holds more than the field's one child or token (an implicit route wraps each member of a choice). The bound grammar holds such a slot as several fields, which no single name says, so `mergeShapeOf` gives its kind no merge shape and the derivation keeps that kind apart.
+The model slots the given field edits split: a slot two edits name, and, for an added field, every slot holding its child or token when more than one does, or the one that does when it holds more than that child or token. An added field wraps every unfielded occurrence of its child in the owner's rule, so a child standing alone in one slot and in a choice in another changes both (an implicit route wraps each member of a choice). The bound grammar holds such a slot as several fields, which no single name says, so `mergeShapeOf` gives its kind no merge shape and the derivation keeps that kind apart.
+
+### `packages/codegen/src/bindings/grammar-bindings.ts::slotsHolding`
+
+The owner's model slots that hold a field edit's target: by the slot's terminals for a token, by its kinds for a child kind, in record order.
 
 ### `packages/codegen/src/bindings/module.ts::bindingsModulePath`
 
