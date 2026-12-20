@@ -4,8 +4,12 @@ import { grammarPackage, sittirDirOf } from '@sittir/codegen/grammars';
 import type { GrammarName } from '@sittir/model/grammars';
 import type { DiagnosticEntryBase, GrammarDiagnosticEntry, GrammarDiagnosticsInput } from './validation-report.ts';
 
+export function grammarDiagnosticsPath(grammar: GrammarName): string {
+	return join(sittirDirOf(grammarPackage(grammar)), 'grammar-diagnostics.json');
+}
+
 export function readGrammarDiagnostics(grammar: GrammarName): GrammarDiagnosticsInput {
-	const path = join(sittirDirOf(grammarPackage(grammar)), 'grammar-diagnostics.json');
+	const path = grammarDiagnosticsPath(grammar);
 	if (!existsSync(path)) return { entries: [] };
 	const text = readFileSync(path, 'utf8');
 	try {

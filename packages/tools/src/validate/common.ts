@@ -464,6 +464,7 @@ export interface LoadedNodeModel {
 	readonly typeNames: Record<string, string>;
 	readonly renamedFrom: Record<string, string>;
 	readonly splitFrom: Record<string, string>;
+	readonly variantOf: Record<string, string>;
 	readonly leafPatterns: Record<string, RegExp>;
 	readonly hoistedKinds: ReadonlySet<string>;
 	readonly unitKinds: ReadonlySet<string>;
@@ -527,6 +528,7 @@ const EMPTY_NODE_MODEL: LoadedNodeModel = {
 	typeNames: {},
 	renamedFrom: {},
 	splitFrom: {},
+	variantOf: {},
 	leafPatterns: {},
 	hoistedKinds: new Set(),
 	unitKinds: new Set(),
@@ -637,6 +639,7 @@ export function parseNodeModel(text: string): LoadedNodeModel {
 	const folded = new Set(nodes.flatMap((node) => (node.foldedKinds ?? []).filter((kind) => kind !== node.kind)));
 	const renamedFrom: Record<string, string> = {};
 	const splitFrom: Record<string, string> = {};
+	const variantOf: Record<string, string> = {};
 	const irKeys: Record<string, string> = {};
 	const builderPaths: Record<string, readonly string[]> = {};
 	const builderPathAlternates: Record<string, readonly (readonly string[])[]> = {};
@@ -686,6 +689,7 @@ export function parseNodeModel(text: string): LoadedNodeModel {
 		typeNames[node.kind] = node.typeName;
 		if (node.renamedFrom !== undefined) renamedFrom[node.kind] = node.renamedFrom;
 		if (node.splitFrom !== undefined) splitFrom[node.kind] = node.splitFrom;
+		if (node.variantOf !== undefined) variantOf[node.kind] = node.variantOf;
 		if ('leafPattern' in node && node.leafPattern !== undefined) leafPatterns[node.kind] = regexOfLiteral(node.leafPattern);
 		if (node.seated === true) hoistedKinds.add(node.kind);
 		if (node.unit === true) unitKinds.add(node.kind);
@@ -746,6 +750,7 @@ export function parseNodeModel(text: string): LoadedNodeModel {
 		typeNames,
 		renamedFrom,
 		splitFrom,
+		variantOf,
 		leafPatterns,
 		hoistedKinds,
 		unitKinds,

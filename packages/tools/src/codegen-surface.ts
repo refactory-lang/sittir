@@ -47,6 +47,7 @@ const MODULES = {
 	compile: '../../codegen/src/compiler/compile.ts',
 	surfaceDiagnostics: '../../codegen/src/emitters/surface/diagnostics.ts',
 	patchSites: '../../codegen/src/compiler/diagnostics/patch-sites.ts',
+	ruleCauses: '../../codegen/src/compiler/diagnostics/rule-causes.ts',
 	surface: '../../codegen/src/compiler/model/surface.ts',
 	nodeTypesLoader: '../../codegen/src/validate/node-types-loader.ts',
 	nativeBinaryFreshness: '../../codegen/src/scripts/native-binary-freshness.ts',
@@ -112,6 +113,7 @@ export interface CodegenSurface {
 	compile: typeof import('../../codegen/src/compiler/compile.ts');
 	surfaceDiagnostics: typeof import('../../codegen/src/emitters/surface/diagnostics.ts');
 	patchSites: typeof import('../../codegen/src/compiler/diagnostics/patch-sites.ts');
+	ruleCauses: typeof import('../../codegen/src/compiler/diagnostics/rule-causes.ts');
 	surface: typeof import('../../codegen/src/compiler/model/surface.ts');
 	nodeTypesLoader: typeof import('../../codegen/src/validate/node-types-loader.ts');
 	nativeBinaryFreshness: typeof import('../../codegen/src/scripts/native-binary-freshness.ts');
