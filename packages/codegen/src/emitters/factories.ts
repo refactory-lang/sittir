@@ -3489,7 +3489,7 @@ export function separatedListSurface(
 	const strictElemType = admitNodes(elemType);
 	const seated = finalSeatOf(contentSlot) !== undefined;
 	const listType = (whole: string, seat: (slot: AssembledNonterminal) => string): string =>
-		seated ? slotListTypeOf(contentSlot, seat, 'mutable') : arrayTypeOf(nodeStorage.nonEmpty, whole, 'mutable');
+		seated ? slotListTypeOf(contentSlot, seat, 'mutable') : arrayTypeOf(nodeStorage.minimum, whole, 'mutable');
 	const storageOf = (slot: AssembledNonterminal): string => fieldElementType(slot, nodeMap, kindEntries);
 	const rawOf = (slot: AssembledNonterminal): string => withAdmittedTypes(storageOf(slot), slot, nodeMap, kindEntries);
 	return {
@@ -3498,7 +3498,7 @@ export function separatedListSurface(
 		strictElemType,
 		looseElemTypeForArray: parenthesizeUnion(looseElemType),
 		elementsType: listType(strictElemType, (slot) => admitNodes(rawOf(slot))),
-		itemsType: seated ? slotListTypeOf(contentSlot, (slot) => admitNodes(rawOf(slot)), 'mutable') : itemsTypeOf(nodeStorage.nonEmpty, strictElemType),
+		itemsType: seated ? slotListTypeOf(contentSlot, (slot) => admitNodes(rawOf(slot)), 'mutable') : itemsTypeOf(nodeStorage.minimum, strictElemType),
 		rawElementsType: listType(elemType, rawOf),
 		...listOptionParts(nodeStorage, nodeMap, kindEntries),
 		wrapper,
@@ -3529,8 +3529,8 @@ function listBuiltTypeSurface(
 		mainType: `T.${node.typeName}`,
 		members: [],
 		setters,
-		buildArgs: listRestParamType(nodeStorage.nonEmpty, element(surface.strictElemType, 'BuildArgs'), surface.optionsType, surface.separatorRequired),
-		looseArgs: listRestParamType(nodeStorage.nonEmpty, element(`T.${node.typeName}.Loose | ${looseValueOf(surface.looseElemTypeForArray)}`, 'LooseArgs'), surface.optionsType, surface.separatorRequired, element(looseValueOf(surface.looseElemTypeForArray), 'LooseArgs')),
+		buildArgs: listRestParamType(nodeStorage.minimum, element(surface.strictElemType, 'BuildArgs'), surface.optionsType, surface.separatorRequired),
+		looseArgs: listRestParamType(nodeStorage.minimum, element(`T.${node.typeName}.Loose | ${looseValueOf(surface.looseElemTypeForArray)}`, 'LooseArgs'), surface.optionsType, surface.separatorRequired, element(looseValueOf(surface.looseElemTypeForArray), 'LooseArgs')),
 		maxArgs: undefined
 	};
 }
@@ -4113,4 +4113,4 @@ function objectLeafViewOf(typeName: string): string {
 const OBJECT_MEMBER_VALUES = ['HANDLE', 'INPUT', 'OPTIONS', 'READ_TREE', 'WITH', 'callSetter', 'objectSlot', 'objectSlots', 'objectHop', 'listSeparatorOf', 'listOption', 'ownerView', 'receiverOf', 'applySetter', 'objectLeading', 'objectTrailing', 'objectRender', 'objectEngine', 'objectText', 'handleToString', 'handleSave', 'renderText', 'leafLiteral', 'LEAF_LITERAL', 'LEAF_HOLDER'];
 const OBJECT_MEMBER_TYPES = ['Held', 'Received', 'EngineHandle', 'HoistHop', 'WithMembers'];
 
-const SITTIR_TYPES_IMPORT_CANDIDATES = ['Admit', 'LeafLiteral', 'ListItems', 'ListOptions', 'NonEmptyArgs', 'AnyUntypedNode', 'ConfigOf', 'LooseValue', 'NonEmptyArray', 'NumericConfig', 'NumericLiteral', 'OmitEach', 'RefuseUndeclared', 'RefusingConfig', 'SupertypeSurface', 'FoldRead', 'FoldHoistedRead', 'WidenSlots', 'RefusedWordsAt'];
+const SITTIR_TYPES_IMPORT_CANDIDATES = ['Admit', 'LeafLiteral', 'ListItems', 'ListOptions', 'NonEmptyArgs', 'TwoOrMoreArgs', 'AnyUntypedNode', 'ConfigOf', 'LooseValue', 'NonEmptyArray', 'TwoOrMoreArray', 'NumericConfig', 'NumericLiteral', 'OmitEach', 'RefuseUndeclared', 'RefusingConfig', 'SupertypeSurface', 'FoldRead', 'FoldHoistedRead', 'WidenSlots', 'RefusedWordsAt'];

@@ -14,6 +14,7 @@ const NORMALIZED_ATTRS = {
 	multiplicity: 'position',
 	separator: 'position',
 	optionalElement: 'position',
+	minimum: 'position',
 	coOptional: 'stamped',
 	tokenized: 'position',
 	immediate: 'position',

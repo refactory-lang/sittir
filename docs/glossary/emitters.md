@@ -14022,7 +14022,7 @@ The read expression for a slot value: `blankArmRead(expr)` when the slot has a b
 
 ### `packages/codegen/src/emitters/shared.ts::arrayTypeOf`
 
-The array type of a list's elements: `NonEmptyArray` when the list is non-empty, otherwise a readonly or mutable array of the element, parenthesized when it is a union.
+The array type of a list's elements for its minimum item count: `TwoOrMoreArray` when its rule needs two items, `NonEmptyArray` when it needs one, otherwise a readonly or mutable array of the element, parenthesized when it is a union.
 
 ### `packages/codegen/src/emitters/shared.ts::finalSeatOf`
 
@@ -14122,7 +14122,7 @@ Writes one kind under a fold where a supertype copy includes it (`narrowedTypeTe
 
 ### `packages/codegen/src/emitters/shared.ts::itemsTypeOf`
 
-The items type of a list's rest parameter: `NonEmptyArgs<E>` for a never-empty list, else `E[]`. The one-array form wraps the same type in `ListItems`.
+The items type of a list's rest parameter for its minimum item count: `TwoOrMoreArgs<E>` for a list whose rule needs two items, `NonEmptyArgs<E>` for a never-empty list, else `E[]`. The one-array form wraps the same type in `ListItems`.
 
 ### `packages/codegen/src/emitters/shared.ts::slotItemsTypeOf`
 

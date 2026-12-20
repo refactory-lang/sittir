@@ -24,7 +24,7 @@ import type { GeneratedIdTables } from '../dsl/symbol-table.ts';
 import { declaresWhitespace, layoutSymbolsOf } from '../compiler/model/layout-kinds.ts';
 import { kindDiscriminantExpr, kindDiscriminantExprForId } from './kind-discriminant.ts';
 import { collectKindEntries, hasCatalogEntry, type KindEnumEntry } from '../compiler/model/kind-discriminant.ts';
-import { canonicalSeparatedListField, testConstructsWithChildren, isRequired, isMultiple, kindEnumTextIdPairs, escForSource } from './shared.ts';
+import { canonicalSeparatedListField, testConstructsWithChildren, isRequired, isMultiple, slotMinimum, kindEnumTextIdPairs, escForSource } from './shared.ts';
 import { soleSlotFacts, type SoleSlotFacts } from '../compiler/model/shared.ts';
 import { resolveDirectFactorySlot } from '../compiler/model/shared.ts';
 import { refersTo, writesText } from './render-body.ts';
@@ -697,7 +697,7 @@ function emitSeparatedListTest(
 	if (storage.modelType !== 'list') return;
 
 	const contentSlot = canonicalSeparatedListField(storage);
-	const elementsArg = `[${dummyValueForField(contentSlot, nodeMap, kindEntries, 0, new Set())}]`;
+	const elementsArg = `[${repeatedDummy(dummyValueForField(contentSlot, nodeMap, kindEntries, 0, new Set()), storage.minimum)}]`;
 	const callArgs = `...${elementsArg}`;
 
 	lines.push(`describe('${kind}', () => {`);
@@ -1006,11 +1006,13 @@ function dummyValue(
 	if (chain !== undefined) {
 		const last = chain.slots[chain.slots.length - 1]!;
 		const inner = dummyValue(last, nodeMap, kindEntries, strict, at, options);
-		const listed = isMultiple(field) || chain.slots.some((slot) => isMultiple(slot)) || chain.storage.some((kind) => {
-				const node = nodeMap.nodes.get(kind);
-				return node !== undefined && storageNodeOf(node) instanceof AssembledList;
-			});
-		return listed && !isMultiple(last) ? `[${inner}]` : inner;
+		const listMinima = chain.storage.flatMap((kind) => {
+			const node = nodeMap.nodes.get(kind);
+			const storage = node === undefined ? undefined : storageNodeOf(node);
+			return storage instanceof AssembledList ? [storage.minimum] : [];
+		});
+		const listed = isMultiple(field) || chain.slots.some((slot) => isMultiple(slot)) || listMinima.length > 0;
+		return listed && !isMultiple(last) ? `[${repeatedDummy(inner, Math.max(0, ...listMinima) as 0 | 1 | 2)}]` : inner;
 	}
 	const kw = keywordPresenceKind(field, nodeMap);
 	if (kw === 'boolean') return 'true';
@@ -1022,7 +1024,11 @@ function dummyValue(
 		if (storageInfo.kind === 'kindEnum' && text !== undefined) return kindEnumTextExpr(text, kindEntries);
 	}
 	const value = dummyValueForField(field, nodeMap, kindEntries, at.depth, at.visiting, options);
-	return isMultiple(field) ? `[${value}]` : value;
+	return isMultiple(field) ? `[${repeatedDummy(value, slotMinimum(field))}]` : value;
+}
+
+function repeatedDummy(value: string, minimum: 0 | 1 | 2): string {
+	return minimum === 2 ? `${value}, ${value}` : value;
 }
 
 function delimiterSamples(nodeMap: NodeMap): ReadonlyMap<string, string> {

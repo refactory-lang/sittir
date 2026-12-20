@@ -13,8 +13,13 @@ import { createEngine } from '@sittir/common';
 const rx = await createEngine(regex);
 
 declare const term: Term.Bound;
+rx.build.pattern.alternation(term, term);
+rx.build.pattern.alternation([term, term]);
+// @ts-expect-error an alternation requires two terms, as its rule does
 rx.build.pattern.alternation(term);
-// @ts-expect-error an alternation requires at least one term
+// @ts-expect-error an alternation requires two terms in one array as well
+rx.build.pattern.alternation([term]);
+// @ts-expect-error an alternation requires terms
 rx.build.pattern.alternation();
 // @ts-expect-error a number is not an alternation term
 rx.build.pattern.alternation(42);

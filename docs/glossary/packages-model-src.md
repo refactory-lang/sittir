@@ -1765,6 +1765,10 @@ emitter produces it today; the `'error'` / `'warning'` vocabulary plus the
 // trailing delimiter (rust `(1,)` vs parenthesized `(1)`).
 ```
 
+### `packages/model/src/rule.ts::RuleBase::minimum`
+
+The fewest items a repeated position takes when its rule needs two: 2 on a list a head element and a `repeat1` run of separator and element made, absent otherwise (one is `multiplicity: 'nonEmptyArray'`). Link stamps it where it lifts the list, and normalize carries it to the position with the separator.
+
 ### `packages/model/src/rule.ts::RuleBase::optionalElement`
 
 ```text

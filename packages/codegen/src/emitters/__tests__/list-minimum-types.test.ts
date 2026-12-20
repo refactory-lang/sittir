@@ -1,0 +1,74 @@
+import { spawnSync } from 'node:child_process';
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { expect, it } from 'vitest';
+import { assemblePredicted, rawIdTablesOf, withFixtureLexicalRanks } from '../../__tests__/helpers/linked.ts';
+import { evaluateTempGrammar } from '../../__tests__/helpers/temp-grammar.ts';
+import { emitTypesModules } from '../types.ts';
+import { emitIs } from '../is.ts';
+
+const UPSTREAM = {
+	extras: '/\\s/',
+	rules: [
+		'source: ($) => repeat($.dyn)',
+		"dyn: ($) => seq('dyn', field('bounds', $.bounds))",
+		"bounds: ($) => seq($.word, repeat1(seq('+', $.word)))",
+		'word: () => /[a-z]+/'
+	].join(', ')
+};
+
+const CHECK = `import type { Bounds, Dyn } from './types.ts';
+
+declare const dyn: Dyn.Parsed;
+declare function bounds(...args: Bounds.LooseArgs): Bounds.Bound;
+
+const [a] = dyn.bounds().words();
+const b = a;
+const c = a;
+
+bounds(a, b);
+bounds(a, b, c);
+bounds([a, b]);
+dyn.$with.bounds(a, b);
+dyn.$with.bounds([a, b, c]);
+
+// @ts-expect-error a list whose rule needs two items refuses one
+bounds(a);
+// @ts-expect-error a list whose rule needs two items refuses one in one array
+bounds([a]);
+// @ts-expect-error a list whose rule needs two items refuses none
+bounds();
+// @ts-expect-error a list whose rule needs two items refuses one in \`$with\`
+dyn.$with.bounds(a);
+// @ts-expect-error a list whose rule needs two items refuses one in one array of \`$with\`
+dyn.$with.bounds([a]);
+`;
+
+it('a list whose rule needs two items takes two or more, as items or as one array, and refuses one in every form', async () => {
+	const raw = await evaluateTempGrammar(UPSTREAM, '');
+	const { nodeMap, generatedIdTables } = assemblePredicted(raw, withFixtureLexicalRanks(rawIdTablesOf(raw)));
+	const root = fileURLToPath(new URL('../../../../..', import.meta.url));
+	const dir = mkdtempSync(join(root, '.list-minimum-'));
+	try {
+		const modules = emitTypesModules({ grammar: 'demo', nodeMap, generatedIdTables });
+		if (modules.kinds === undefined) throw new Error('the synthetic grammar emitted no kinds module');
+		writeFileSync(join(dir, 'kinds.ts'), modules.kinds);
+		writeFileSync(join(dir, 'types.ts'), modules.types);
+		writeFileSync(join(dir, 'types-internal.ts'), modules.internal);
+		writeFileSync(join(dir, 'is.ts'), emitIs({ grammar: 'demo', nodeMap, generatedIdTables }));
+		writeFileSync(join(dir, 'check.ts'), CHECK);
+		writeFileSync(
+			join(dir, 'tsconfig.json'),
+			JSON.stringify({ extends: '../tsconfig.json', compilerOptions: { noEmit: true, types: ['node'] }, include: ['*.ts'], references: [] })
+		);
+		const compiler = join(dirname(createRequire(import.meta.url).resolve('typescript/package.json')), 'bin', 'tsc');
+		const result = spawnSync(process.execPath, [compiler, '-p', join(dir, 'tsconfig.json'), '--pretty', 'false'], { encoding: 'utf8', timeout: 60_000 });
+		expect(result.error).toBeUndefined();
+		expect(result.stdout + result.stderr).toBe('');
+		expect(result.status).toBe(0);
+	} finally {
+		rmSync(dir, { recursive: true, force: true });
+	}
+}, 120_000);

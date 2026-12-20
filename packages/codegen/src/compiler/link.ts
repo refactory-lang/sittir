@@ -2064,6 +2064,7 @@ function separatedListAt(seq: SeqRule<'link'>, start: number, ctx: LinkCtx): { l
 			{
 				...(info.form !== 'head' ? info.repeat : info.carrier === undefined || whole ? {} : carrySeqAttrs(info.carrier as SeqRule<'link'>)),
 				...(info.form === 'head' || info.final !== undefined ? { type: REPEAT1 } : {}),
+				...(info.form === 'head' && (info.repeat as { type?: string }).type === REPEAT1 ? { minimum: 2 } : {}),
 				content,
 				separator
 			} as Rule<'link'>,

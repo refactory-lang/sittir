@@ -134,6 +134,12 @@ export type NonEmptyArray<T> = readonly [T, ...(readonly T[])];
  */
 export type NonEmptyArgs<T> = [T, ...T[]] | [...T[], T];
 
+/** The list a rule that needs two items holds: two or more, never one. */
+export type TwoOrMoreArray<T> = readonly [T, T, ...(readonly T[])];
+
+/** The arguments a builder or setter takes for a list whose rule needs two items: two or more, known from either end as `NonEmptyArgs` is. */
+export type TwoOrMoreArgs<T> = [T, T, ...T[]] | [...T[], T, T];
+
 /** @internal — `true` when the empty list is no value of `V`. */
 type RefusesEmpty<V> = [] extends V ? false : true;
 
