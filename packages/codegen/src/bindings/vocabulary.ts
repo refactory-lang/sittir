@@ -370,6 +370,8 @@ export function vocabularyShortened(paths: Iterable<string>, membersOf: (path: s
 	return new Set([...vocabularyNamespaces(kinds)].filter(unique));
 }
 
+export const HOST_NAMESPACES: ReadonlySet<string> = new Set(['declaration', 'expression', 'statement']);
+
 export const SUB_GRAMMARS: ReadonlySet<string> = new Set(['macro', 'pattern', 'type']);
 
 export function vocabularySubNamespaces(kinds: Iterable<string>): ReadonlySet<string> {

@@ -1,7 +1,7 @@
 import { type ContainerCapture, KNOWN_PREDICATE_OPERATORS, WILDCARD, isFixedText } from './facts.ts';
 import { type ModelSlot } from '@sittir/model/node-model-portable';
 import { camel, snake } from './names.ts';
-import type { Vocabulary } from './vocabulary.ts';
+import { HOST_NAMESPACES, SUB_GRAMMARS, type Vocabulary } from './vocabulary.ts';
 import type { GrammarDiagnostic } from '@sittir/model/diagnostics';
 import { type GrammarInput, type GrammarRoutes, capturedKinds, concreteKinds, containerCaptureSlot, containerSlots, declaredContainerKinds, formsOf, guaranteedBy, holdsContainer, isLayout, modelNode, readsList, resolveRoutes, slotFor, unenteredForms } from './routes.ts';
 
@@ -462,7 +462,7 @@ export function derive(inputs: readonly GrammarInput[]): Derivation {
 
 	const collapse = (kinds: Set<string>): void => {
 		if ([...kinds].some((k) => k.startsWith('text:'))) kinds.delete('number');
-		for (const ns of ['expression', 'statement', 'pattern', 'type', 'declaration']) {
+		for (const ns of [...HOST_NAMESPACES, ...SUB_GRAMMARS]) {
 			if (!kinds.has(ns)) continue;
 			for (const k of kinds) if (k.startsWith(`${ns}.`)) kinds.delete(k);
 		}

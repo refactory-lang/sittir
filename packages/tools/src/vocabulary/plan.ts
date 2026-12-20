@@ -1,5 +1,5 @@
 import { posix } from 'node:path';
-import { ANY_WITH, type DeclaredKind, type Feature, type DeclaredSlot, type Synonyms, type VocabularyAlias, type VocabularySource, aliasTargets, byCodepoint, camel, declaredAliases, isKind, lineageOf, namePaths, pathChildren, SUB_GRAMMARS } from '@sittir/codegen/bindings';
+import { ANY_WITH, type DeclaredKind, type Feature, type DeclaredSlot, type Synonyms, type VocabularyAlias, type VocabularySource, aliasTargets, byCodepoint, camel, declaredAliases, HOST_NAMESPACES, isKind, lineageOf, namePaths, pathChildren, SUB_GRAMMARS } from '@sittir/codegen/bindings';
 
 export interface Kind {
 	readonly qname: string;
@@ -199,11 +199,9 @@ function aliasIssues(aliases: readonly VocabularyAlias[], kinds: ReadonlyMap<str
 	return out;
 }
 
-const HOST: ReadonlySet<string> = new Set(['declaration', 'expression', 'statement']);
-
 const levelOf = (path: string): string | undefined => {
 	const root = topSegment(path);
-	return HOST.has(root) ? 'host' : SUB_GRAMMARS.has(root) ? root : undefined;
+	return HOST_NAMESPACES.has(root) ? 'host' : SUB_GRAMMARS.has(root) ? root : undefined;
 };
 
 function crossingsOf(aliases: readonly VocabularyAlias[], declarations: ReadonlyMap<string, ReadonlyMap<string, readonly Declaration[]>>, pathOf: (name: string) => string): string[] {

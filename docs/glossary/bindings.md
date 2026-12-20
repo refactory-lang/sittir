@@ -69,8 +69,9 @@ vocabulary kind (`GrammarRoutes.vocabOf`): a form its own claim names by another
 members there, so the supertype's path gets none of them. Fold pinned claims into refinements, each pin
 named by the kind's converged member (a capture on the field renames it)
 rather than by the grammar's field; assign container captures to
-the kinds the element slot names directly; collapse a namespace's leaves when
-the namespace itself is admitted; and report inclusion cycles, the containers
+the kinds the element slot names directly; collapse the leaves of a host
+namespace or a sub-grammar (`HOST_NAMESPACES`, `SUB_GRAMMARS`) when the
+namespace itself is admitted; and report inclusion cycles, the containers
 whose captures have no direct target, the container slots no capture names,
 and the unmapped placeholders.
 
@@ -2311,6 +2312,10 @@ The sub-namespaces among a set of kind paths: each two-segment prefix whose root
 ### `packages/codegen/src/bindings/vocabulary.ts::SUB_GRAMMARS`
 
 The vocabulary's sub-grammars, `type`, `pattern` and `macro`: the top-level namespaces whose kinds form a language of their own inside the host's, with namespaces that mirror the host's. A bound name beneath one puts it before the sub-namespace the name keeps (`vocabularySubNamespaces`, `boundKindName`). The vocabulary check reads a path's level from its root, and lets an alias end in another word than its target when both sit beneath one sub-grammar (`plan.ts::levelOf`, `plan.ts::aliasIssues`).
+
+### `packages/codegen/src/bindings/vocabulary.ts::HOST_NAMESPACES`
+
+The host language's top-level namespaces, `declaration`, `expression` and `statement`: the value language the sub-grammars (`SUB_GRAMMARS`) sit inside. The derivation collapses a slot's kinds beneath one of these or a sub-grammar when the namespace itself is admitted (`derive.ts::derive`), and the vocabulary check reads a path rooted at one as the host's level (`plan.ts::levelOf`).
 
 ### `packages/codegen/src/emitters/inputs/portable-build.ts::PortableEmitCode`
 
