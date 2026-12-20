@@ -64,13 +64,8 @@ export const pythonEnrichedShape = {
 					}
 				},
 				{
-					type: 'ALIAS',
-					content: {
-						type: 'SYMBOL',
-						name: '_newline'
-					},
-					named: true,
-					value: 'newline'
+					type: 'SYMBOL',
+					name: '_newline'
 				}
 			]
 		},
@@ -256,13 +251,13 @@ export const pythonEnrichedShape = {
 			members: [
 				{
 					type: 'FIELD',
-					name: 'level',
+					name: 'import_prefix',
 					content: {
 						type: 'SYMBOL',
 						name: 'import_prefix'
 					},
 					annotations: {
-						fieldSource: 'override'
+						fieldSource: 'enriched'
 					}
 				},
 				{
@@ -270,13 +265,13 @@ export const pythonEnrichedShape = {
 					members: [
 						{
 							type: 'FIELD',
-							name: 'name',
+							name: 'dotted_name',
 							content: {
 								type: 'SYMBOL',
 								name: 'dotted_name'
 							},
 							annotations: {
-								fieldSource: 'override'
+								fieldSource: 'enriched'
 							}
 						},
 						{
@@ -322,18 +317,14 @@ export const pythonEnrichedShape = {
 							}
 						},
 						{
-							type: 'ALIAS',
-							content: {
-								type: 'SYMBOL',
-								name: '_parenthesized_import_list',
-								annotations: {
-									variant: 'parenthesized_import_list',
-									variantOf: 'future_import_statement',
-									definedBy: 'enrich'
-								}
-							},
-							named: true,
-							value: 'parenthesized_import_list'
+							type: 'SYMBOL',
+							name: 'future_import_statement_arm',
+							annotations: {
+								symbolSource: 'group-lift',
+								variant: 'arm',
+								variantOf: 'future_import_statement',
+								definedBy: 'enrich'
+							}
 						}
 					]
 				}
@@ -397,18 +388,14 @@ export const pythonEnrichedShape = {
 							}
 						},
 						{
-							type: 'ALIAS',
-							content: {
-								type: 'SYMBOL',
-								name: '_parenthesized_import_list',
-								annotations: {
-									variant: 'parenthesized_import_list',
-									variantOf: 'import_from_statement',
-									definedBy: 'enrich'
-								}
-							},
-							named: true,
-							value: 'parenthesized_import_list'
+							type: 'SYMBOL',
+							name: 'future_import_statement_arm',
+							annotations: {
+								symbolSource: 'group-lift',
+								variant: 'future_import_statement_arm',
+								variantOf: 'import_from_statement',
+								definedBy: 'enrich'
+							}
 						}
 					]
 				}
@@ -510,22 +497,36 @@ export const pythonEnrichedShape = {
 			type: 'CHOICE',
 			members: [
 				{
-					type: 'SYMBOL',
-					name: 'print_statement_chevron',
-					annotations: {
-						variant: 'chevron',
-						variantOf: 'print_statement',
-						definedBy: 'enrich'
-					}
+					type: 'PREC',
+					content: {
+						type: 'SYMBOL',
+						name: 'print_statement_arm1',
+						annotations: {
+							symbolSource: 'group-lift',
+							variant: 'arm1',
+							variantOf: 'print_statement',
+							definedBy: 'enrich'
+						}
+					},
+					value: 1
 				},
 				{
-					type: 'SYMBOL',
-					name: 'print_statement_plain',
-					annotations: {
-						variant: 'plain',
-						variantOf: 'print_statement',
-						definedBy: 'enrich'
-					}
+					type: 'PREC',
+					content: {
+						type: 'PREC_DYNAMIC',
+						content: {
+							type: 'SYMBOL',
+							name: 'print_statement_arm2',
+							annotations: {
+								symbolSource: 'group-lift',
+								variant: 'arm2',
+								variantOf: 'print_statement',
+								definedBy: 'enrich'
+							}
+						},
+						value: -1
+					},
+					value: -3
 				}
 			]
 		},
@@ -557,25 +558,41 @@ export const pythonEnrichedShape = {
 					value: 'assert'
 				},
 				{
-					type: 'FIELD',
-					name: 'condition',
-					content: {
-						type: 'SYMBOL',
-						name: 'expression'
-					},
-					annotations: {
-						fieldSource: 'override'
-					}
-				},
-				{
-					type: 'CHOICE',
+					type: 'SEQ',
 					members: [
 						{
-							type: 'SYMBOL',
-							name: '_assert_statement_optional1'
+							type: 'FIELD',
+							name: 'expression',
+							content: {
+								type: 'SYMBOL',
+								name: 'expression'
+							},
+							annotations: {
+								fieldSource: 'enriched'
+							}
 						},
 						{
-							type: 'BLANK'
+							type: 'REPEAT',
+							content: {
+								type: 'SEQ',
+								members: [
+									{
+										type: 'STRING',
+										value: ','
+									},
+									{
+										type: 'FIELD',
+										name: 'expression',
+										content: {
+											type: 'SYMBOL',
+											name: 'expression'
+										},
+										annotations: {
+											fieldSource: 'enriched'
+										}
+									}
+								]
+							}
 						}
 					]
 				}
@@ -594,11 +611,63 @@ export const pythonEnrichedShape = {
 					}
 				},
 				{
-					type: 'SYMBOL',
-					name: 'expression_statement_tuple',
+					type: 'SEQ',
+					members: [
+						{
+							type: 'SEQ',
+							members: [
+								{
+									type: 'FIELD',
+									name: 'item',
+									content: {
+										type: 'SYMBOL',
+										name: 'expression'
+									},
+									annotations: {
+										fieldSource: 'enriched'
+									}
+								},
+								{
+									type: 'REPEAT',
+									content: {
+										type: 'SEQ',
+										members: [
+											{
+												type: 'STRING',
+												value: ','
+											},
+											{
+												type: 'FIELD',
+												name: 'item',
+												content: {
+													type: 'SYMBOL',
+													name: 'expression'
+												},
+												annotations: {
+													fieldSource: 'enriched'
+												}
+											}
+										]
+									}
+								}
+							]
+						},
+						{
+							type: 'CHOICE',
+							members: [
+								{
+									type: 'STRING',
+									value: ','
+								},
+								{
+									type: 'BLANK'
+								}
+							]
+						}
+					],
 					annotations: {
-						variant: 'tuple',
-						variantOf: 'expression_statement'
+						variantOf: 'expression_statement',
+						definedBy: 'enrich'
 					}
 				},
 				{
@@ -909,38 +978,31 @@ export const pythonEnrichedShape = {
 					}
 				},
 				{
+					type: 'REPEAT',
+					content: {
+						type: 'FIELD',
+						name: 'alternative',
+						content: {
+							type: 'SYMBOL',
+							name: 'elif_clause'
+						}
+					}
+				},
+				{
 					type: 'CHOICE',
 					members: [
 						{
 							type: 'FIELD',
 							name: 'alternative',
 							content: {
-								type: 'CHOICE',
-								members: [
-									{
-										type: 'SYMBOL',
-										name: 'elif_clause',
-										annotations: {
-											default: true
-										}
-									},
-									{
-										type: 'SYMBOL',
-										name: 'else_clause'
-									}
-								]
-							},
-							annotations: {
-								fieldSource: 'override'
+								type: 'SYMBOL',
+								name: 'else_clause'
 							}
 						},
 						{
 							type: 'BLANK'
 						}
 					]
-				},
-				{
-					type: 'BLANK'
 				}
 			]
 		},
@@ -964,51 +1026,12 @@ export const pythonEnrichedShape = {
 					value: ':'
 				},
 				{
-					type: 'SEQ',
-					members: [
-						{
-							type: 'FIELD',
-							name: 'consequence',
-							content: {
-								type: 'SYMBOL',
-								name: '_suite'
-							},
-							annotations: {
-								fieldSource: 'override'
-							}
-						},
-						{
-							type: 'CHOICE',
-							members: [
-								{
-									type: 'FIELD',
-									name: 'alternative',
-									content: {
-										type: 'CHOICE',
-										members: [
-											{
-												type: 'SYMBOL',
-												name: 'elif_clause',
-												annotations: {
-													default: true
-												}
-											},
-											{
-												type: 'SYMBOL',
-												name: 'else_clause'
-											}
-										]
-									},
-									annotations: {
-										fieldSource: 'override'
-									}
-								},
-								{
-									type: 'BLANK'
-								}
-							]
-						}
-					]
+					type: 'FIELD',
+					name: 'consequence',
+					content: {
+						type: 'SYMBOL',
+						name: '_suite'
+					}
 				}
 			]
 		},
@@ -1067,42 +1090,46 @@ export const pythonEnrichedShape = {
 			]
 		},
 		_match_block: {
-			type: 'SEQ',
+			type: 'CHOICE',
 			members: [
 				{
-					type: 'ALIAS',
-					content: {
-						type: 'SYMBOL',
-						name: '_indent'
-					},
-					named: true,
-					value: 'indent'
-				},
-				{
-					type: 'REPEAT',
-					content: {
-						type: 'FIELD',
-						name: 'alternative',
-						content: {
+					type: 'SEQ',
+					members: [
+						{
 							type: 'SYMBOL',
-							name: 'case_clause'
+							name: '_indent'
+						},
+						{
+							type: 'REPEAT',
+							content: {
+								type: 'FIELD',
+								name: 'alternative',
+								content: {
+									type: 'SYMBOL',
+									name: 'case_clause'
+								}
+							}
+						},
+						{
+							type: 'SYMBOL',
+							name: '_dedent'
 						}
+					],
+					annotations: {
+						variantOf: '_match_block',
+						definedBy: 'enrich'
 					}
 				},
 				{
-					type: 'ALIAS',
-					content: {
-						type: 'SYMBOL',
-						name: '_dedent'
-					},
-					named: true,
-					value: 'dedent'
+					type: 'SYMBOL',
+					name: '_newline',
+					annotations: {
+						variant: 'newline',
+						variantOf: '_match_block',
+						definedBy: 'enrich'
+					}
 				}
-			],
-			annotations: {
-				variantOf: '_match_block',
-				definedBy: 'enrich'
-			}
+			]
 		},
 		case_clause: {
 			type: 'SEQ',
@@ -1112,23 +1139,10 @@ export const pythonEnrichedShape = {
 					value: 'case'
 				},
 				{
-					type: 'FIELD',
-					name: 'pattern',
-					content: {
-						type: 'CHOICE',
-						members: [
-							{
-								type: 'SYMBOL',
-								name: 'case_pattern'
-							},
-							{
-								type: 'SYMBOL',
-								name: 'case_pattern_list'
-							}
-						]
-					},
+					type: 'SYMBOL',
+					name: 'case_patterns',
 					annotations: {
-						fieldSource: 'override'
+						symbolSource: 'group-lift'
 					}
 				},
 				{
@@ -1140,9 +1154,6 @@ export const pythonEnrichedShape = {
 							content: {
 								type: 'SYMBOL',
 								name: 'if_clause'
-							},
-							annotations: {
-								fieldSource: 'override'
 							}
 						},
 						{
@@ -1156,13 +1167,10 @@ export const pythonEnrichedShape = {
 				},
 				{
 					type: 'FIELD',
-					name: 'body',
+					name: 'consequence',
 					content: {
 						type: 'SYMBOL',
 						name: '_suite'
-					},
-					annotations: {
-						fieldSource: 'override'
 					}
 				}
 			]
@@ -1308,17 +1316,10 @@ export const pythonEnrichedShape = {
 					}
 				},
 				{
-					type: 'FIELD',
-					name: 'except_clauses',
+					type: 'REPEAT',
 					content: {
-						type: 'REPEAT',
-						content: {
-							type: 'SYMBOL',
-							name: 'except_clause'
-						}
-					},
-					annotations: {
-						fieldSource: 'override'
+						type: 'SYMBOL',
+						name: 'except_clause'
 					}
 				},
 				{
@@ -1372,21 +1373,14 @@ export const pythonEnrichedShape = {
 					type: 'CHOICE',
 					members: [
 						{
-							type: 'FIELD',
-							name: 'group',
+							type: 'TOKEN',
 							content: {
-								type: 'TOKEN',
+								type: 'PREC',
 								content: {
-									type: 'PREC',
-									content: {
-										type: 'STRING',
-										value: '*'
-									},
-									value: 1
-								}
-							},
-							annotations: {
-								fieldSource: 'override'
+									type: 'STRING',
+									value: '*'
+								},
+								value: 1
 							}
 						},
 						{
@@ -1395,43 +1389,30 @@ export const pythonEnrichedShape = {
 					]
 				},
 				{
-					type: 'FIELD',
-					name: 'exception',
-					content: {
-						type: 'CHOICE',
-						members: [
-							{
-								type: 'SYMBOL',
-								name: 'except_clause_exception',
-								annotations: {
-									symbolSource: 'group-lift',
-									variant: 'exception',
-									variantOf: 'except_clause'
-								}
-							},
-							{
-								type: 'BLANK'
+					type: 'CHOICE',
+					members: [
+						{
+							type: 'SYMBOL',
+							name: 'except_clause_arm',
+							annotations: {
+								symbolSource: 'group-lift',
+								variant: 'arm',
+								variantOf: 'except_clause',
+								definedBy: 'enrich'
 							}
-						]
-					},
-					annotations: {
-						fieldSource: 'override'
-					}
+						},
+						{
+							type: 'BLANK'
+						}
+					]
 				},
 				{
 					type: 'STRING',
 					value: ':'
 				},
 				{
-					type: 'FIELD',
-					name: 'body',
-					content: {
-						type: 'SYMBOL',
-						name: '_suite'
-					},
-					annotations: {
-						fieldSource: 'override'
-					}
+					type: 'SYMBOL',
+					name: '_suite'
 				}
 			]
 		},
@@ -1447,15 +1428,8 @@ export const pythonEnrichedShape = {
 					value: ':'
 				},
 				{
-					type: 'FIELD',
-					name: 'body',
-					content: {
-						type: 'SYMBOL',
-						name: '_suite'
-					},
-					annotations: {
-						fieldSource: 'override'
-					}
+					type: 'SYMBOL',
+					name: '_suite'
 				}
 			]
 		},
@@ -1515,21 +1489,22 @@ export const pythonEnrichedShape = {
 			members: [
 				{
 					type: 'SYMBOL',
-					name: 'with_clause_bare',
+					name: 'with_items',
 					annotations: {
 						symbolSource: 'group-lift',
-						variant: 'bare',
+						variant: 'with_items',
 						variantOf: 'with_clause',
-						default: true
+						definedBy: 'enrich'
 					}
 				},
 				{
 					type: 'SYMBOL',
-					name: 'with_clause_paren',
+					name: 'with_clause_arm',
 					annotations: {
 						symbolSource: 'group-lift',
-						variant: 'paren',
-						variantOf: 'with_clause'
+						variant: 'arm',
+						variantOf: 'with_clause',
+						definedBy: 'enrich'
 					}
 				}
 			]
@@ -1593,15 +1568,12 @@ export const pythonEnrichedShape = {
 						members: [
 							{
 								type: 'SYMBOL',
-								name: 'type_params'
+								name: 'type_parameter'
 							},
 							{
 								type: 'BLANK'
 							}
 						]
-					},
-					annotations: {
-						fieldSource: 'override'
 					}
 				},
 				{
@@ -1652,22 +1624,15 @@ export const pythonEnrichedShape = {
 					type: 'CHOICE',
 					members: [
 						{
-							type: 'FIELD',
-							name: 'elements',
+							type: 'ALIAS',
 							content: {
-								type: 'ALIAS',
-								content: {
-									type: 'SYMBOL',
-									name: '_parameters'
-								},
-								named: true,
-								value: 'parameters_elements',
-								annotations: {
-									aliasSource: 'visible-group'
-								}
+								type: 'SYMBOL',
+								name: '_parameters'
 							},
+							named: true,
+							value: 'parameters_arm1',
 							annotations: {
-								fieldSource: 'override'
+								aliasSource: 'visible-group'
 							}
 						},
 						{
@@ -1682,13 +1647,8 @@ export const pythonEnrichedShape = {
 			]
 		},
 		lambda_parameters: {
-			type: 'ALIAS',
-			content: {
-				type: 'SYMBOL',
-				name: '_parameters'
-			},
-			named: true,
-			value: 'parameters_elements'
+			type: 'SYMBOL',
+			name: '_parameters'
 		},
 		list_splat: {
 			type: 'SEQ',
@@ -1742,13 +1702,13 @@ export const pythonEnrichedShape = {
 					members: [
 						{
 							type: 'FIELD',
-							name: 'names',
+							name: 'identifier',
 							content: {
 								type: 'SYMBOL',
 								name: 'identifier'
 							},
 							annotations: {
-								fieldSource: 'override'
+								fieldSource: 'enriched'
 							}
 						},
 						{
@@ -1762,13 +1722,13 @@ export const pythonEnrichedShape = {
 									},
 									{
 										type: 'FIELD',
-										name: 'names',
+										name: 'identifier',
 										content: {
 											type: 'SYMBOL',
 											name: 'identifier'
 										},
 										annotations: {
-											fieldSource: 'override'
+											fieldSource: 'enriched'
 										}
 									}
 								]
@@ -1790,13 +1750,13 @@ export const pythonEnrichedShape = {
 					members: [
 						{
 							type: 'FIELD',
-							name: 'names',
+							name: 'identifier',
 							content: {
 								type: 'SYMBOL',
 								name: 'identifier'
 							},
 							annotations: {
-								fieldSource: 'override'
+								fieldSource: 'enriched'
 							}
 						},
 						{
@@ -1810,13 +1770,13 @@ export const pythonEnrichedShape = {
 									},
 									{
 										type: 'FIELD',
-										name: 'names',
+										name: 'identifier',
 										content: {
 											type: 'SYMBOL',
 											name: 'identifier'
 										},
 										annotations: {
-											fieldSource: 'override'
+											fieldSource: 'enriched'
 										}
 									}
 								]
@@ -1878,33 +1838,11 @@ export const pythonEnrichedShape = {
 					},
 					{
 						type: 'FIELD',
-						name: 'name',
+						name: 'left',
 						content: {
 							type: 'SYMBOL',
-							name: 'identifier'
-						},
-						annotations: {
-							fieldSource: 'override'
+							name: 'type'
 						}
-					},
-					{
-						type: 'CHOICE',
-						members: [
-							{
-								type: 'FIELD',
-								name: 'type_parameters',
-								content: {
-									type: 'SYMBOL',
-									name: 'type_params'
-								},
-								annotations: {
-									fieldSource: 'override'
-								}
-							},
-							{
-								type: 'BLANK'
-							}
-						]
 					},
 					{
 						type: 'STRING',
@@ -1912,13 +1850,10 @@ export const pythonEnrichedShape = {
 					},
 					{
 						type: 'FIELD',
-						name: 'value',
+						name: 'right',
 						content: {
 							type: 'SYMBOL',
 							name: 'type'
-						},
-						annotations: {
-							fieldSource: 'override'
 						}
 					}
 				]
@@ -1948,15 +1883,12 @@ export const pythonEnrichedShape = {
 						members: [
 							{
 								type: 'SYMBOL',
-								name: 'type_params'
+								name: 'type_parameter'
 							},
 							{
 								type: 'BLANK'
 							}
 						]
-					},
-					annotations: {
-						fieldSource: 'override'
 					}
 				},
 				{
@@ -2019,24 +1951,27 @@ export const pythonEnrichedShape = {
 						value: '('
 					},
 					{
-						type: 'FIELD',
-						name: 'content',
-						content: {
-							type: 'CHOICE',
-							members: [
-								{
-									type: 'SYMBOL',
-									name: 'parenthesized_list_splat'
-								},
-								{
-									type: 'SYMBOL',
-									name: 'list_splat'
+						type: 'CHOICE',
+						members: [
+							{
+								type: 'SYMBOL',
+								name: 'parenthesized_list_splat',
+								annotations: {
+									variant: 'parenthesized_list_splat',
+									variantOf: 'parenthesized_list_splat',
+									definedBy: 'enrich'
 								}
-							]
-						},
-						annotations: {
-							fieldSource: 'override'
-						}
+							},
+							{
+								type: 'SYMBOL',
+								name: 'list_splat',
+								annotations: {
+									variant: 'list_splat',
+									variantOf: 'parenthesized_list_splat',
+									definedBy: 'enrich'
+								}
+							}
+						]
 					},
 					{
 						type: 'STRING',
@@ -2054,26 +1989,19 @@ export const pythonEnrichedShape = {
 					value: '('
 				},
 				{
-					type: 'FIELD',
-					name: 'arguments',
-					content: {
-						type: 'CHOICE',
-						members: [
-							{
-								type: 'SYMBOL',
-								name: 'argument_list_elements',
-								annotations: {
-									symbolSource: 'group-lift'
-								}
-							},
-							{
-								type: 'BLANK'
+					type: 'CHOICE',
+					members: [
+						{
+							type: 'SYMBOL',
+							name: 'argument_list_elements',
+							annotations: {
+								symbolSource: 'group-lift'
 							}
-						]
-					},
-					annotations: {
-						fieldSource: 'override'
-					}
+						},
+						{
+							type: 'BLANK'
+						}
+					]
 				},
 				{
 					type: 'STRING',
@@ -2129,20 +2057,8 @@ export const pythonEnrichedShape = {
 					}
 				},
 				{
-					type: 'FIELD',
-					name: 'newline',
-					content: {
-						type: 'ALIAS',
-						content: {
-							type: 'SYMBOL',
-							name: '_newline'
-						},
-						named: true,
-						value: 'newline'
-					},
-					annotations: {
-						fieldSource: 'override'
-					}
+					type: 'SYMBOL',
+					name: '_newline'
 				}
 			]
 		},
@@ -2150,29 +2066,49 @@ export const pythonEnrichedShape = {
 			type: 'CHOICE',
 			members: [
 				{
-					type: 'SYMBOL',
-					name: 'suite_inline',
-					annotations: {
-						variant: 'inline',
-						variantOf: '_suite'
-					}
+					type: 'ALIAS',
+					content: {
+						type: 'SYMBOL',
+						name: '_simple_statements',
+						annotations: {
+							variant: 'simple_statements',
+							variantOf: '_suite',
+							definedBy: 'enrich'
+						}
+					},
+					named: true,
+					value: 'simple_statements'
 				},
 				{
-					type: 'SYMBOL',
-					name: 'suite_block',
+					type: 'SEQ',
+					members: [
+						{
+							type: 'SYMBOL',
+							name: '_indent'
+						},
+						{
+							type: 'SYMBOL',
+							name: 'block'
+						}
+					],
 					annotations: {
-						variant: 'block',
 						variantOf: '_suite',
-						default: true
+						definedBy: 'enrich'
 					}
 				},
 				{
-					type: 'SYMBOL',
-					name: 'suite_empty',
-					annotations: {
-						variant: 'empty',
-						variantOf: '_suite'
-					}
+					type: 'ALIAS',
+					content: {
+						type: 'SYMBOL',
+						name: '_newline',
+						annotations: {
+							variant: 'newline',
+							variantOf: '_suite',
+							definedBy: 'enrich'
+						}
+					},
+					named: true,
+					value: 'newline'
 				}
 			]
 		},
@@ -2194,13 +2130,8 @@ export const pythonEnrichedShape = {
 					}
 				},
 				{
-					type: 'ALIAS',
-					content: {
-						type: 'SYMBOL',
-						name: '_dedent'
-					},
-					named: true,
-					value: 'dedent'
+					type: 'SYMBOL',
+					name: '_dedent'
 				}
 			]
 		},
@@ -2280,41 +2211,36 @@ export const pythonEnrichedShape = {
 				members: [
 					{
 						type: 'FIELD',
-						name: 'qualifier',
-						content: {
-							type: 'CHOICE',
-							members: [
-								{
-									type: 'SEQ',
-									members: [
-										{
-											type: 'SYMBOL',
-											name: 'dotted_name'
-										},
-										{
-											type: 'STRING',
-											value: '.'
-										}
-									]
-								},
-								{
-									type: 'BLANK'
-								}
-							]
-						},
-						annotations: {
-							fieldSource: 'override'
-						}
-					},
-					{
-						type: 'FIELD',
-						name: 'name',
+						name: 'identifier',
 						content: {
 							type: 'SYMBOL',
 							name: 'identifier'
 						},
 						annotations: {
-							fieldSource: 'override'
+							fieldSource: 'enriched'
+						}
+					},
+					{
+						type: 'REPEAT',
+						content: {
+							type: 'SEQ',
+							members: [
+								{
+									type: 'STRING',
+									value: '.'
+								},
+								{
+									type: 'FIELD',
+									name: 'identifier',
+									content: {
+										type: 'SYMBOL',
+										name: 'identifier'
+									},
+									annotations: {
+										fieldSource: 'enriched'
+									}
+								}
+							]
 						}
 					}
 				]
@@ -2332,13 +2258,13 @@ export const pythonEnrichedShape = {
 							type: 'SYMBOL',
 							name: '_as_pattern',
 							annotations: {
-								variant: 'case_as_pattern',
+								variant: 'as_pattern_as_pattern',
 								variantOf: 'case_pattern',
 								definedBy: 'enrich'
 							}
 						},
 						named: true,
-						value: 'case_as_pattern'
+						value: 'as_pattern_as_pattern'
 					},
 					{
 						type: 'SYMBOL',
@@ -2403,22 +2329,32 @@ export const pythonEnrichedShape = {
 						}
 					},
 					{
-						type: 'SYMBOL',
-						name: 'case_list_pattern',
-						annotations: {
-							variant: 'case_list_pattern',
-							variantOf: '_simple_pattern',
-							definedBy: 'enrich'
-						}
+						type: 'ALIAS',
+						content: {
+							type: 'SYMBOL',
+							name: '_list_pattern',
+							annotations: {
+								variant: 'list_pattern_list_pattern',
+								variantOf: '_simple_pattern',
+								definedBy: 'enrich'
+							}
+						},
+						named: true,
+						value: 'list_pattern_list_pattern'
 					},
 					{
-						type: 'SYMBOL',
-						name: 'case_tuple_pattern',
-						annotations: {
-							variant: 'case_tuple_pattern',
-							variantOf: '_simple_pattern',
-							definedBy: 'enrich'
-						}
+						type: 'ALIAS',
+						content: {
+							type: 'SYMBOL',
+							name: '_tuple_pattern',
+							annotations: {
+								variant: 'tuple_pattern_tuple_pattern',
+								variantOf: '_simple_pattern',
+								definedBy: 'enrich'
+							}
+						},
+						named: true,
+						value: 'tuple_pattern_tuple_pattern'
 					},
 					{
 						type: 'SYMBOL',
@@ -2475,35 +2411,14 @@ export const pythonEnrichedShape = {
 						}
 					},
 					{
-						type: 'CHOICE',
-						members: [
-							{
-								type: 'SYMBOL',
-								name: 'integer',
-								annotations: {
-									variant: 'integer',
-									variantOf: '_simple_pattern',
-									definedBy: 'enrich'
-								}
-							},
-							{
-								type: 'SYMBOL',
-								name: 'float',
-								annotations: {
-									variant: 'float',
-									variantOf: '_simple_pattern',
-									definedBy: 'enrich'
-								}
-							},
-							{
-								type: 'SYMBOL',
-								name: 'simple_pattern_negative',
-								annotations: {
-									variant: 'negative',
-									variantOf: '_simple_pattern'
-								}
-							}
-						]
+						type: 'SYMBOL',
+						name: 'simple_pattern_arm',
+						annotations: {
+							symbolSource: 'group-lift',
+							variant: 'arm',
+							variantOf: '_simple_pattern',
+							definedBy: 'enrich'
+						}
 					},
 					{
 						type: 'SYMBOL',
@@ -2524,18 +2439,12 @@ export const pythonEnrichedShape = {
 						}
 					},
 					{
-						type: 'ALIAS',
-						content: {
-							type: 'SYMBOL',
-							name: '_wildcard_pattern',
-							annotations: {
-								variant: 'wildcard_pattern',
-								variantOf: '_simple_pattern',
-								definedBy: 'enrich'
-							}
-						},
-						named: true,
-						value: 'wildcard_pattern'
+						type: 'STRING',
+						value: '_',
+						annotations: {
+							variantOf: '_simple_pattern',
+							definedBy: 'enrich'
+						}
 					}
 				]
 			},
@@ -2565,34 +2474,41 @@ export const pythonEnrichedShape = {
 				members: [
 					{
 						type: 'FIELD',
-						name: 'left',
+						name: 'simple_pattern',
 						content: {
 							type: 'SYMBOL',
 							name: '_simple_pattern'
 						},
 						annotations: {
-							fieldSource: 'override'
+							fieldSource: 'enriched'
 						}
 					},
 					{
-						type: 'SEQ',
-						members: [
-							{
-								type: 'STRING',
-								value: '|'
+						type: 'REPEAT1',
+						content: {
+							type: 'PREC_LEFT',
+							content: {
+								type: 'SEQ',
+								members: [
+									{
+										type: 'STRING',
+										value: '|'
+									},
+									{
+										type: 'FIELD',
+										name: 'simple_pattern',
+										content: {
+											type: 'SYMBOL',
+											name: '_simple_pattern'
+										},
+										annotations: {
+											fieldSource: 'enriched'
+										}
+									}
+								]
 							},
-							{
-								type: 'FIELD',
-								name: 'right',
-								content: {
-									type: 'SYMBOL',
-									name: '_simple_pattern'
-								},
-								annotations: {
-									fieldSource: 'override'
-								}
-							}
-						]
+							value: 0
+						}
 					}
 				]
 			},
@@ -2733,13 +2649,13 @@ export const pythonEnrichedShape = {
 			members: [
 				{
 					type: 'FIELD',
-					name: 'name',
+					name: 'identifier',
 					content: {
 						type: 'SYMBOL',
 						name: 'identifier'
 					},
 					annotations: {
-						fieldSource: 'override'
+						fieldSource: 'enriched'
 					}
 				},
 				{
@@ -2747,51 +2663,75 @@ export const pythonEnrichedShape = {
 					value: '='
 				},
 				{
-					type: 'FIELD',
-					name: 'value',
-					content: {
-						type: 'SYMBOL',
-						name: '_simple_pattern'
-					},
-					annotations: {
-						fieldSource: 'override'
-					}
+					type: 'SYMBOL',
+					name: '_simple_pattern'
 				}
 			]
 		},
 		splat_pattern: {
-			type: 'CHOICE',
-			members: [
-				{
-					type: 'SYMBOL',
-					name: 'splat_pattern_list',
-					annotations: {
-						variant: 'list',
-						variantOf: 'splat_pattern'
+			type: 'PREC',
+			content: {
+				type: 'SEQ',
+				members: [
+					{
+						type: 'CHOICE',
+						members: [
+							{
+								type: 'STRING',
+								value: '*',
+								annotations: {
+									variantOf: 'splat_pattern',
+									definedBy: 'enrich'
+								}
+							},
+							{
+								type: 'STRING',
+								value: '**',
+								annotations: {
+									variantOf: 'splat_pattern',
+									definedBy: 'enrich'
+								}
+							}
+						]
+					},
+					{
+						type: 'CHOICE',
+						members: [
+							{
+								type: 'SYMBOL',
+								name: 'identifier',
+								annotations: {
+									variant: 'identifier',
+									variantOf: 'splat_pattern',
+									definedBy: 'enrich'
+								}
+							},
+							{
+								type: 'STRING',
+								value: '_',
+								annotations: {
+									variantOf: 'splat_pattern',
+									definedBy: 'enrich'
+								}
+							}
+						]
 					}
-				},
-				{
-					type: 'SYMBOL',
-					name: 'splat_pattern_dictionary',
-					annotations: {
-						variant: 'dictionary',
-						variantOf: 'splat_pattern'
-					}
-				}
-			]
+				]
+			},
+			value: 1
 		},
 		class_pattern: {
 			type: 'SEQ',
 			members: [
 				{
 					type: 'FIELD',
-					name: 'name',
+					name: 'dotted_name',
 					content: {
 						type: 'SYMBOL',
 						name: 'dotted_name'
 					},
 					annotations: {
-						fieldSource: 'override'
+						fieldSource: 'enriched'
 					}
 				},
 				{
@@ -2799,26 +2739,19 @@ export const pythonEnrichedShape = {
 					value: '('
 				},
 				{
-					type: 'FIELD',
-					name: 'arguments',
-					content: {
-						type: 'CHOICE',
-						members: [
-							{
-								type: 'SYMBOL',
-								name: 'list_pattern_case_patterns',
-								annotations: {
-									symbolSource: 'group-lift'
-								}
-							},
-							{
-								type: 'BLANK'
+					type: 'CHOICE',
+					members: [
+						{
+							type: 'SYMBOL',
+							name: 'list_pattern_case_patterns',
+							annotations: {
+								symbolSource: 'group-lift'
 							}
-						]
-					},
-					annotations: {
-						fieldSource: 'override'
-					}
+						},
+						{
+							type: 'BLANK'
+						}
+					]
 				},
 				{
 					type: 'STRING',
@@ -2832,83 +2765,83 @@ export const pythonEnrichedShape = {
 				type: 'SEQ',
 				members: [
 					{
-						type: 'FIELD',
-						name: 'sign',
-						content: {
-							type: 'CHOICE',
-							members: [
-								{
-									type: 'SYMBOL',
-									name: '_kw_sign'
-								},
-								{
-									type: 'BLANK'
-								}
-							]
-						},
-						annotations: {
-							fieldSource: 'override'
-						}
+						type: 'CHOICE',
+						members: [
+							{
+								type: 'STRING',
+								value: '-'
+							},
+							{
+								type: 'BLANK'
+							}
+						]
 					},
 					{
-						type: 'FIELD',
-						name: 'real',
-						content: {
-							type: 'CHOICE',
-							members: [
-								{
-									type: 'SYMBOL',
-									name: 'integer'
-								},
-								{
-									type: 'SYMBOL',
-									name: 'float'
+						type: 'CHOICE',
+						members: [
+							{
+								type: 'SYMBOL',
+								name: 'integer',
+								annotations: {
+									variant: 'integer',
+									variantOf: 'complex_pattern',
+									definedBy: 'enrich'
 								}
-							]
-						},
-						annotations: {
-							fieldSource: 'override'
-						}
+							},
+							{
+								type: 'SYMBOL',
+								name: 'float',
+								annotations: {
+									variant: 'float',
+									variantOf: 'complex_pattern',
+									definedBy: 'enrich'
+								}
+							}
+						]
 					},
 					{
-						type: 'FIELD',
-						name: 'operator',
-						content: {
-							type: 'CHOICE',
-							members: [
-								{
-									type: 'STRING',
-									value: '+'
-								},
-								{
-									type: 'STRING',
-									value: '-'
+						type: 'CHOICE',
+						members: [
+							{
+								type: 'STRING',
+								value: '+',
+								annotations: {
+									variantOf: 'complex_pattern',
+									definedBy: 'enrich'
 								}
-							]
-						},
-						annotations: {
-							fieldSource: 'override'
-						}
+							},
+							{
+								type: 'STRING',
+								value: '-',
+								annotations: {
+									variantOf: 'complex_pattern',
+									definedBy: 'enrich'
+								}
+							}
+						]
 					},
 					{
-						type: 'FIELD',
-						name: 'imaginary',
-						content: {
-							type: 'CHOICE',
-							members: [
-								{
-									type: 'SYMBOL',
-									name: 'integer'
-								},
-								{
-									type: 'SYMBOL',
-									name: 'float'
+						type: 'CHOICE',
+						members: [
+							{
+								type: 'SYMBOL',
+								name: 'integer',
+								annotations: {
+									variant: 'integer',
+									variantOf: 'complex_pattern',
+									definedBy: 'enrich'
 								}
-							]
-						},
-						annotations: {
-							fieldSource: 'override'
-						}
+							},
+							{
+								type: 'SYMBOL',
+								name: 'float',
+								annotations: {
+									variant: 'float',
+									variantOf: 'complex_pattern',
+									definedBy: 'enrich'
+								}
+							}
+						]
 					}
 				]
 			},
@@ -3178,28 +3111,24 @@ export const pythonEnrichedShape = {
 					value: '('
 				},
 				{
-					type: 'FIELD',
-					name: 'elements',
-					content: {
-						type: 'CHOICE',
-						members: [
-							{
-								type: 'ALIAS',
-								content: {
-									type: 'SYMBOL',
-									name: '_tuple_pattern_elements'
-								},
-								named: true,
-								value: 'tuple_pattern_elements'
+					type: 'CHOICE',
+					members: [
+						{
+							type: 'ALIAS',
+							content: {
+								type: 'SYMBOL',
+								name: '_patterns'
 							},
-							{
-								type: 'BLANK'
+							named: true,
+							value: 'patterns',
+							annotations: {
+								aliasSource: 'visible-group'
 							}
-						]
-					},
-					annotations: {
-						fieldSource: 'override'
-					}
+						},
+						{
+							type: 'BLANK'
+						}
+					]
 				},
 				{
 					type: 'STRING',
@@ -3316,45 +3245,54 @@ export const pythonEnrichedShape = {
 			value: -1
 		},
 		list_splat_pattern: {
-			type: 'PREC_DYNAMIC',
-			content: {
-				type: 'SEQ',
-				members: [
-					{
-						type: 'STRING',
-						value: '*'
-					},
-					{
-						type: 'FIELD',
-						name: 'target',
-						content: {
-							type: 'CHOICE',
-							members: [
-								{
-									type: 'SYMBOL',
-									name: 'identifier'
-								},
-								{
-									type: 'SYMBOL',
-									name: 'keyword_identifier'
-								},
-								{
-									type: 'SYMBOL',
-									name: 'subscript'
-								},
-								{
-									type: 'SYMBOL',
-									name: 'attribute'
-								}
-							]
+			type: 'SEQ',
+			members: [
+				{
+					type: 'STRING',
+					value: '*'
+				},
+				{
+					type: 'CHOICE',
+					members: [
+						{
+							type: 'SYMBOL',
+							name: 'identifier',
+							annotations: {
+								variant: 'identifier',
+								variantOf: 'list_splat_pattern',
+								definedBy: 'enrich'
+							}
 						},
-						annotations: {
-							fieldSource: 'override'
+						{
+							type: 'SYMBOL',
+							name: 'keyword_identifier',
+							annotations: {
+								variant: 'keyword_identifier',
+								variantOf: 'list_splat_pattern',
+								definedBy: 'enrich'
+							}
+						},
+						{
+							type: 'SYMBOL',
+							name: 'subscript',
+							annotations: {
+								variant: 'subscript',
+								variantOf: 'list_splat_pattern',
+								definedBy: 'enrich'
+							}
+						},
+						{
+							type: 'SYMBOL',
+							name: 'attribute',
+							annotations: {
+								variant: 'attribute',
+								variantOf: 'list_splat_pattern',
+								definedBy: 'enrich'
+							}
 						}
-					}
-				]
-			},
-			value: -1
+					]
+				}
+			]
 		},
 		dictionary_splat_pattern: {
 			type: 'SEQ',
@@ -3364,32 +3302,45 @@ export const pythonEnrichedShape = {
 					value: '**'
 				},
 				{
-					type: 'FIELD',
-					name: 'target',
-					content: {
-						type: 'CHOICE',
-						members: [
-							{
-								type: 'SYMBOL',
-								name: 'identifier'
-							},
-							{
-								type: 'SYMBOL',
-								name: 'keyword_identifier'
-							},
-							{
-								type: 'SYMBOL',
-								name: 'subscript'
-							},
-							{
-								type: 'SYMBOL',
-								name: 'attribute'
+					type: 'CHOICE',
+					members: [
+						{
+							type: 'SYMBOL',
+							name: 'identifier',
+							annotations: {
+								variant: 'identifier',
+								variantOf: 'dictionary_splat_pattern',
+								definedBy: 'enrich'
 							}
-						]
-					},
-					annotations: {
-						fieldSource: 'override'
-					}
+						},
+						{
+							type: 'SYMBOL',
+							name: 'keyword_identifier',
+							annotations: {
+								variant: 'keyword_identifier',
+								variantOf: 'dictionary_splat_pattern',
+								definedBy: 'enrich'
+							}
+						},
+						{
+							type: 'SYMBOL',
+							name: 'subscript',
+							annotations: {
+								variant: 'subscript',
+								variantOf: 'dictionary_splat_pattern',
+								definedBy: 'enrich'
+							}
+						},
+						{
+							type: 'SYMBOL',
+							name: 'attribute',
+							annotations: {
+								variant: 'attribute',
+								variantOf: 'dictionary_splat_pattern',
+								definedBy: 'enrich'
+							}
+						}
+					]
 				}
 			]
 		},
@@ -4425,33 +4376,82 @@ export const pythonEnrichedShape = {
 				type: 'SEQ',
 				members: [
 					{
-						type: 'FIELD',
-						name: 'left',
-						content: {
-							type: 'SYMBOL',
-							name: 'primary_expression'
-						},
-						annotations: {
-							fieldSource: 'override'
-						}
+						type: 'SYMBOL',
+						name: 'primary_expression'
 					},
 					{
-						type: 'FIELD',
-						name: 'comparators',
+						type: 'REPEAT1',
 						content: {
-							type: 'REPEAT1',
-							content: {
-								type: 'ALIAS',
-								content: {
-									type: 'SYMBOL',
-									name: '_comparison_operator_comparator'
+							type: 'SEQ',
+							members: [
+								{
+									type: 'FIELD',
+									name: 'operators',
+									content: {
+										type: 'CHOICE',
+										members: [
+											{
+												type: 'STRING',
+												value: '<'
+											},
+											{
+												type: 'STRING',
+												value: '<='
+											},
+											{
+												type: 'STRING',
+												value: '=='
+											},
+											{
+												type: 'STRING',
+												value: '!='
+											},
+											{
+												type: 'STRING',
+												value: '>='
+											},
+											{
+												type: 'STRING',
+												value: '>'
+											},
+											{
+												type: 'STRING',
+												value: '<>'
+											},
+											{
+												type: 'STRING',
+												value: 'in'
+											},
+											{
+												type: 'ALIAS',
+												content: {
+													type: 'SYMBOL',
+													name: '_not_in'
+												},
+												named: false,
+												value: 'not in'
+											},
+											{
+												type: 'STRING',
+												value: 'is'
+											},
+											{
+												type: 'ALIAS',
+												content: {
+													type: 'SYMBOL',
+													name: '_is_not'
+												},
+												named: false,
+												value: 'is not'
+											}
+										]
+									}
 								},
-								named: true,
-								value: 'comparison_operator_comparator'
-							}
-						},
-						annotations: {
-							fieldSource: 'override'
+								{
+									type: 'SYMBOL',
+									name: 'primary_expression'
+								}
+							]
 						}
 					}
 				]
@@ -4537,31 +4537,72 @@ export const pythonEnrichedShape = {
 			]
 		},
 		assignment: {
-			type: 'CHOICE',
+			type: 'SEQ',
 			members: [
 				{
-					type: 'SYMBOL',
-					name: 'assignment_eq',
-					annotations: {
-						variant: 'eq',
-						variantOf: 'assignment'
+					type: 'FIELD',
+					name: 'left',
+					content: {
+						type: 'SYMBOL',
+						name: '_left_hand_side'
 					}
 				},
 				{
-					type: 'SYMBOL',
-					name: 'assignment_type',
-					annotations: {
-						variant: 'type',
-						variantOf: 'assignment'
-					}
-				},
-				{
-					type: 'SYMBOL',
-					name: 'assignment_typed',
-					annotations: {
-						variant: 'typed',
-						variantOf: 'assignment'
-					}
+					type: 'CHOICE',
+					members: [
+						{
+							type: 'SEQ',
+							members: [
+								{
+									type: 'STRING',
+									value: '='
+								},
+								{
+									type: 'FIELD',
+									name: 'right',
+									content: {
+										type: 'SYMBOL',
+										name: '_right_hand_side'
+									}
+								}
+							],
+							annotations: {
+								variantOf: 'assignment',
+								definedBy: 'enrich'
+							}
+						},
+						{
+							type: 'SEQ',
+							members: [
+								{
+									type: 'STRING',
+									value: ':'
+								},
+								{
+									type: 'FIELD',
+									name: 'type',
+									content: {
+										type: 'SYMBOL',
+										name: 'type'
+									}
+								}
+							],
+							annotations: {
+								variantOf: 'assignment',
+								definedBy: 'enrich'
+							}
+						},
+						{
+							type: 'SYMBOL',
+							name: 'assignment_arm',
+							annotations: {
+								symbolSource: 'group-lift',
+								variant: 'arm',
+								variantOf: 'assignment',
+								definedBy: 'enrich'
+							}
+						}
+					]
 				}
 			]
 		},
@@ -4705,6 +4746,24 @@ export const pythonEnrichedShape = {
 				},
 				{
 					type: 'SYMBOL',
+					name: 'assignment',
+					annotations: {
+						variant: 'assignment',
+						variantOf: '_right_hand_side',
+						definedBy: 'enrich'
+					}
+				},
+				{
+					type: 'SYMBOL',
+					name: 'augmented_assignment',
+					annotations: {
+						variant: 'augmented_assignment',
+						variantOf: '_right_hand_side',
+						definedBy: 'enrich'
+					}
+				},
+				{
+					type: 'SYMBOL',
 					name: 'pattern_list',
 					annotations: {
 						variant: 'pattern_list',
@@ -4736,18 +4795,21 @@ export const pythonEnrichedShape = {
 						type: 'CHOICE',
 						members: [
 							{
-								type: 'ALIAS',
-								content: {
-									type: 'SYMBOL',
-									name: '_yield_from_clause',
-									annotations: {
-										variant: 'from_clause',
-										variantOf: 'yield',
-										definedBy: 'enrich'
+								type: 'SEQ',
+								members: [
+									{
+										type: 'STRING',
+										value: 'from'
+									},
+									{
+										type: 'SYMBOL',
+										name: 'expression'
 									}
-								},
-								named: true,
-								value: 'yield_from_clause'
+								],
+								annotations: {
+									variantOf: 'yield',
+									definedBy: 'enrich'
+								}
 							},
 							{
 								type: 'CHOICE',
@@ -4840,13 +4902,13 @@ export const pythonEnrichedShape = {
 					members: [
 						{
 							type: 'FIELD',
-							name: 'start',
+							name: 'expression1',
 							content: {
 								type: 'SYMBOL',
 								name: 'expression'
 							},
 							annotations: {
-								fieldSource: 'override'
+								fieldSource: 'enriched'
 							}
 						},
 						{
@@ -4863,13 +4925,13 @@ export const pythonEnrichedShape = {
 					members: [
 						{
 							type: 'FIELD',
-							name: 'stop',
+							name: 'expression2',
 							content: {
 								type: 'SYMBOL',
 								name: 'expression'
 							},
 							annotations: {
-								fieldSource: 'override'
+								fieldSource: 'enriched'
 							}
 						},
 						{
@@ -4878,26 +4940,19 @@ export const pythonEnrichedShape = {
 					]
 				},
 				{
-					type: 'FIELD',
-					name: 'step',
-					content: {
-						type: 'CHOICE',
-						members: [
-							{
-								type: 'SYMBOL',
-								name: 'slice_group',
-								annotations: {
-									symbolSource: 'group-lift'
-								}
-							},
-							{
-								type: 'BLANK'
+					type: 'CHOICE',
+					members: [
+						{
+							type: 'SYMBOL',
+							name: 'slice_group',
+							annotations: {
+								symbolSource: 'group-lift'
 							}
-						]
-					},
-					annotations: {
-						fieldSource: 'override'
-					}
+						},
+						{
+							type: 'BLANK'
+						}
+					]
 				}
 			]
 		},
@@ -4945,28 +5000,36 @@ export const pythonEnrichedShape = {
 				type: 'SEQ',
 				members: [
 					{
-						type: 'FIELD',
-						name: 'name',
-						content: {
-							type: 'CHOICE',
-							members: [
-								{
-									type: 'SYMBOL',
-									name: 'identifier'
-								},
-								{
-									type: 'SYMBOL',
-									name: 'list_splat_pattern'
-								},
-								{
-									type: 'SYMBOL',
-									name: 'dictionary_splat_pattern'
+						type: 'CHOICE',
+						members: [
+							{
+								type: 'SYMBOL',
+								name: 'identifier',
+								annotations: {
+									variant: 'identifier',
+									variantOf: 'typed_parameter',
+									definedBy: 'enrich'
 								}
-							]
-						},
-						annotations: {
-							fieldSource: 'override'
-						}
+							},
+							{
+								type: 'SYMBOL',
+								name: 'list_splat_pattern',
+								annotations: {
+									variant: 'list_splat_pattern',
+									variantOf: 'typed_parameter',
+									definedBy: 'enrich'
+								}
+							},
+							{
+								type: 'SYMBOL',
+								name: 'dictionary_splat_pattern',
+								annotations: {
+									variant: 'dictionary_splat_pattern',
+									variantOf: 'typed_parameter',
+									definedBy: 'enrich'
+								}
+							}
+						]
 					},
 					{
 						type: 'STRING',
@@ -5053,27 +5116,35 @@ export const pythonEnrichedShape = {
 				type: 'SEQ',
 				members: [
 					{
-						type: 'STRING',
-						value: '*'
+						type: 'CHOICE',
+						members: [
+							{
+								type: 'STRING',
+								value: '*',
+								annotations: {
+									variantOf: 'splat_type',
+									definedBy: 'enrich'
+								}
+							},
+							{
+								type: 'STRING',
+								value: '**',
+								annotations: {
+									variantOf: 'splat_type',
+									definedBy: 'enrich'
+								}
+							}
+						]
 					},
 					{
 						type: 'FIELD',
-						name: 'type',
+						name: 'identifier',
 						content: {
-							type: 'CHOICE',
-							members: [
-								{
-									type: 'SYMBOL',
-									name: 'identifier'
-								},
-								{
-									type: 'SYMBOL',
-									name: 'generic_type'
-								}
-							]
+							type: 'SYMBOL',
+							name: 'identifier'
 						},
 						annotations: {
-							fieldSource: 'override'
+							fieldSource: 'enriched'
 						}
 					}
 				]
@@ -5086,29 +5157,27 @@ export const pythonEnrichedShape = {
 				type: 'SEQ',
 				members: [
 					{
-						type: 'FIELD',
-						name: 'name',
-						content: {
-							type: 'CHOICE',
-							members: [
-								{
-									type: 'SYMBOL',
-									name: 'identifier'
-								},
-								{
-									type: 'ALIAS',
-									content: {
-										type: 'STRING',
-										value: 'type'
-									},
-									named: true,
-									value: 'identifier'
+						type: 'CHOICE',
+						members: [
+							{
+								type: 'SYMBOL',
+								name: 'identifier',
+								annotations: {
+									variant: 'identifier',
+									variantOf: 'generic_type',
+									definedBy: 'enrich'
 								}
-							]
-						},
-						annotations: {
-							fieldSource: 'override'
-						}
+							},
+							{
+								type: 'ALIAS',
+								content: {
+									type: 'STRING',
+									value: 'type'
+								},
+								named: true,
+								value: 'identifier'
+							}
+						]
 					},
 					{
 						type: 'FIELD',
@@ -5132,13 +5201,13 @@ export const pythonEnrichedShape = {
 				members: [
 					{
 						type: 'FIELD',
-						name: 'left',
+						name: 'type1',
 						content: {
 							type: 'SYMBOL',
 							name: 'type'
 						},
 						annotations: {
-							fieldSource: 'override'
+							fieldSource: 'enriched'
 						}
 					},
 					{
@@ -5147,13 +5216,13 @@ export const pythonEnrichedShape = {
 					},
 					{
 						type: 'FIELD',
-						name: 'right',
+						name: 'type2',
 						content: {
 							type: 'SYMBOL',
 							name: 'type'
 						},
 						annotations: {
-							fieldSource: 'override'
+							fieldSource: 'enriched'
 						}
 					}
 				]
@@ -5167,13 +5236,13 @@ export const pythonEnrichedShape = {
 				members: [
 					{
 						type: 'FIELD',
-						name: 'base_type',
+						name: 'type1',
 						content: {
 							type: 'SYMBOL',
 							name: 'type'
 						},
 						annotations: {
-							fieldSource: 'override'
+							fieldSource: 'enriched'
 						}
 					},
 					{
@@ -5182,13 +5251,13 @@ export const pythonEnrichedShape = {
 					},
 					{
 						type: 'FIELD',
-						name: 'constraint',
+						name: 'type2',
 						content: {
 							type: 'SYMBOL',
 							name: 'type'
 						},
 						annotations: {
-							fieldSource: 'override'
+							fieldSource: 'enriched'
 						}
 					}
 				]
@@ -5200,13 +5269,13 @@ export const pythonEnrichedShape = {
 			members: [
 				{
 					type: 'FIELD',
-					name: 'base_type',
+					name: 'type',
 					content: {
 						type: 'SYMBOL',
 						name: 'type'
 					},
 					annotations: {
-						fieldSource: 'override'
+						fieldSource: 'enriched'
 					}
 				},
 				{
@@ -5215,13 +5284,13 @@ export const pythonEnrichedShape = {
 				},
 				{
 					type: 'FIELD',
-					name: 'name',
+					name: 'identifier',
 					content: {
 						type: 'SYMBOL',
 						name: 'identifier'
 					},
 					annotations: {
-						fieldSource: 'override'
+						fieldSource: 'enriched'
 					}
 				}
 			]
@@ -5301,13 +5370,8 @@ export const pythonEnrichedShape = {
 					value: '{'
 				},
 				{
-					type: 'ALIAS',
-					content: {
-						type: 'SYMBOL',
-						name: '_collection_elements'
-					},
-					named: true,
-					value: 'collection_elements'
+					type: 'SYMBOL',
+					name: '_collection_elements'
 				},
 				{
 					type: 'STRING',
@@ -5326,19 +5390,15 @@ export const pythonEnrichedShape = {
 					type: 'CHOICE',
 					members: [
 						{
-							type: 'FIELD',
-							name: 'elements',
+							type: 'ALIAS',
 							content: {
-								type: 'ALIAS',
-								content: {
-									type: 'SYMBOL',
-									name: '_tuple_elements'
-								},
-								named: true,
-								value: 'tuple_elements'
+								type: 'SYMBOL',
+								name: '_collection_elements'
 							},
+							named: true,
+							value: 'collection_elements',
 							annotations: {
-								fieldSource: 'override'
+								aliasSource: 'visible-group'
 							}
 						},
 						{
@@ -5360,26 +5420,19 @@ export const pythonEnrichedShape = {
 					value: '{'
 				},
 				{
-					type: 'FIELD',
-					name: 'elements',
-					content: {
-						type: 'CHOICE',
-						members: [
-							{
-								type: 'SYMBOL',
-								name: 'dictionary_elements',
-								annotations: {
-									symbolSource: 'group-lift'
-								}
-							},
-							{
-								type: 'BLANK'
+					type: 'CHOICE',
+					members: [
+						{
+							type: 'SYMBOL',
+							name: 'dictionary_elements',
+							annotations: {
+								symbolSource: 'group-lift'
 							}
-						]
-					},
-					annotations: {
-						fieldSource: 'override'
-					}
+						},
+						{
+							type: 'BLANK'
+						}
+					]
 				},
 				{
 					type: 'STRING',
@@ -5428,15 +5481,8 @@ export const pythonEnrichedShape = {
 					}
 				},
 				{
-					type: 'FIELD',
-					name: 'clauses',
-					content: {
-						type: 'SYMBOL',
-						name: 'comprehension_clauses'
-					},
-					annotations: {
-						fieldSource: 'override'
-					}
+					type: 'SYMBOL',
+					name: '_comprehension_clauses'
 				},
 				{
 					type: 'STRING',
@@ -5460,15 +5506,8 @@ export const pythonEnrichedShape = {
 					}
 				},
 				{
-					type: 'FIELD',
-					name: 'clauses',
-					content: {
-						type: 'SYMBOL',
-						name: 'comprehension_clauses'
-					},
-					annotations: {
-						fieldSource: 'override'
-					}
+					type: 'SYMBOL',
+					name: '_comprehension_clauses'
 				},
 				{
 					type: 'STRING',
@@ -5492,15 +5531,8 @@ export const pythonEnrichedShape = {
 					}
 				},
 				{
-					type: 'FIELD',
-					name: 'clauses',
-					content: {
-						type: 'SYMBOL',
-						name: 'comprehension_clauses'
-					},
-					annotations: {
-						fieldSource: 'override'
-					}
+					type: 'SYMBOL',
+					name: '_comprehension_clauses'
 				},
 				{
 					type: 'STRING',
@@ -5524,15 +5556,8 @@ export const pythonEnrichedShape = {
 					}
 				},
 				{
-					type: 'FIELD',
-					name: 'clauses',
-					content: {
-						type: 'SYMBOL',
-						name: 'comprehension_clauses'
-					},
-					annotations: {
-						fieldSource: 'override'
-					}
+					type: 'SYMBOL',
+					name: '_comprehension_clauses'
 				},
 				{
 					type: 'STRING',
@@ -5582,24 +5607,27 @@ export const pythonEnrichedShape = {
 						value: '('
 					},
 					{
-						type: 'FIELD',
-						name: 'expression',
-						content: {
-							type: 'CHOICE',
-							members: [
-								{
-									type: 'SYMBOL',
-									name: 'expression'
-								},
-								{
-									type: 'SYMBOL',
-									name: 'yield'
+						type: 'CHOICE',
+						members: [
+							{
+								type: 'SYMBOL',
+								name: 'expression',
+								annotations: {
+									variant: 'expression',
+									variantOf: 'parenthesized_expression',
+									definedBy: 'enrich'
 								}
-							]
-						},
-						annotations: {
-							fieldSource: 'override'
-						}
+							},
+							{
+								type: 'SYMBOL',
+								name: 'yield',
+								annotations: {
+									variant: 'yield',
+									variantOf: 'parenthesized_expression',
+									definedBy: 'enrich'
+								}
+							}
+						]
 					},
 					{
 						type: 'STRING',
@@ -5767,15 +5795,8 @@ export const pythonEnrichedShape = {
 						type: 'CHOICE',
 						members: [
 							{
-								type: 'FIELD',
-								name: 'trailing_comma',
-								content: {
-									type: 'SYMBOL',
-									name: '_kw_trailing_comma'
-								},
-								annotations: {
-									fieldSource: 'override'
-								}
+								type: 'STRING',
+								value: ','
 							},
 							{
 								type: 'BLANK'
@@ -5795,13 +5816,13 @@ export const pythonEnrichedShape = {
 				},
 				{
 					type: 'FIELD',
-					name: 'condition',
+					name: 'expression',
 					content: {
 						type: 'SYMBOL',
 						name: 'expression'
 					},
 					annotations: {
-						fieldSource: 'override'
+						fieldSource: 'enriched'
 					}
 				}
 			]
@@ -5813,13 +5834,13 @@ export const pythonEnrichedShape = {
 				members: [
 					{
 						type: 'FIELD',
-						name: 'body',
+						name: 'expression1',
 						content: {
 							type: 'SYMBOL',
 							name: 'expression'
 						},
 						annotations: {
-							fieldSource: 'override'
+							fieldSource: 'enriched'
 						}
 					},
 					{
@@ -5828,13 +5849,13 @@ export const pythonEnrichedShape = {
 					},
 					{
 						type: 'FIELD',
-						name: 'condition',
+						name: 'expression2',
 						content: {
 							type: 'SYMBOL',
 							name: 'expression'
 						},
 						annotations: {
-							fieldSource: 'override'
+							fieldSource: 'enriched'
 						}
 					},
 					{
@@ -5843,13 +5864,13 @@ export const pythonEnrichedShape = {
 					},
 					{
 						type: 'FIELD',
-						name: 'alternative',
+						name: 'expression3',
 						content: {
 							type: 'SYMBOL',
 							name: 'expression'
 						},
 						annotations: {
-							fieldSource: 'override'
+							fieldSource: 'enriched'
 						}
 					}
 				]
@@ -5888,7 +5909,7 @@ export const pythonEnrichedShape = {
 				},
 				{
 					type: 'FIELD',
-					name: 'content',
+					name: 'elements',
 					content: {
 						type: 'REPEAT',
 						content: {
@@ -5906,7 +5927,7 @@ export const pythonEnrichedShape = {
 						}
 					},
 					annotations: {
-						fieldSource: 'override'
+						fieldSource: 'enriched'
 					}
 				},
 				{
@@ -5947,22 +5968,20 @@ export const pythonEnrichedShape = {
 									name: '_not_escape_sequence'
 								},
 								named: true,
-								value: 'not_escape_sequence'
+								value: 'not_escape_sequence',
+								annotations: {
+									aliasSource: 'visible-group'
+								}
 							},
 							{
-								type: 'ALIAS',
-								content: {
-									type: 'SYMBOL',
-									name: '_string_content'
-								},
-								named: true,
-								value: 'string_fragment'
+								type: 'SYMBOL',
+								name: '_string_content'
 							}
 						]
 					}
 				},
 				annotations: {
-					fieldSource: 'override'
+					fieldSource: 'enriched'
 				}
 			},
 			value: 0
@@ -5986,15 +6005,8 @@ export const pythonEnrichedShape = {
 					type: 'CHOICE',
 					members: [
 						{
-							type: 'FIELD',
-							name: 'debug',
-							content: {
-								type: 'SYMBOL',
-								name: '_kw_debug'
-							},
-							annotations: {
-								fieldSource: 'override'
-							}
+							type: 'STRING',
+							value: '='
 						},
 						{
 							type: 'BLANK'
@@ -6040,73 +6052,110 @@ export const pythonEnrichedShape = {
 			]
 		},
 		_f_expression: {
-			type: 'SYMBOL',
-			name: '_right_hand_side'
+			type: 'CHOICE',
+			members: [
+				{
+					type: 'SYMBOL',
+					name: 'expression',
+					annotations: {
+						variant: 'expression',
+						variantOf: '_f_expression',
+						definedBy: 'enrich'
+					}
+				},
+				{
+					type: 'SYMBOL',
+					name: 'expression_list',
+					annotations: {
+						variant: 'list',
+						variantOf: '_f_expression',
+						definedBy: 'enrich'
+					}
+				},
+				{
+					type: 'SYMBOL',
+					name: 'pattern_list',
+					annotations: {
+						variant: 'pattern_list',
+						variantOf: '_f_expression',
+						definedBy: 'enrich'
+					}
+				},
+				{
+					type: 'SYMBOL',
+					name: 'yield',
+					annotations: {
+						variant: 'yield',
+						variantOf: '_f_expression',
+						definedBy: 'enrich'
+					}
+				}
+			]
 		},
 		escape_sequence: {
 			type: 'CHOICE',
 			members: [
 				{
 					type: 'SYMBOL',
-					name: 'escape_sequence_unicode_fixed',
+					name: 'escape_sequence_arm1',
 					annotations: {
 						symbolSource: 'group-lift',
-						variant: 'unicode_fixed',
-						variantOf: 'escape_sequence'
-					}
-				},
-				{
-					type: 'SYMBOL',
-					name: 'escape_sequence_unicode_wide',
-					annotations: {
-						symbolSource: 'group-lift',
-						variant: 'unicode_wide',
-						variantOf: 'escape_sequence'
-					}
-				},
-				{
-					type: 'SYMBOL',
-					name: 'escape_sequence_hex',
-					annotations: {
-						symbolSource: 'group-lift',
-						variant: 'hex',
-						variantOf: 'escape_sequence'
-					}
-				},
-				{
-					type: 'SYMBOL',
-					name: 'escape_sequence_octal',
-					annotations: {
-						symbolSource: 'group-lift',
-						variant: 'octal',
-						variantOf: 'escape_sequence'
-					}
-				},
-				{
-					type: 'SYMBOL',
-					name: 'escape_sequence_line_break',
-					annotations: {
-						symbolSource: 'group-lift',
-						variant: 'line_break',
-						variantOf: 'escape_sequence'
-					}
-				},
-				{
-					type: 'SYMBOL',
-					name: 'escape_sequence_simple',
-					annotations: {
-						symbolSource: 'group-lift',
-						variant: 'simple',
+						variant: 'arm1',
 						variantOf: 'escape_sequence',
 						default: true
 					}
 				},
 				{
 					type: 'SYMBOL',
-					name: 'escape_sequence_named',
+					name: 'escape_sequence_arm2',
 					annotations: {
 						symbolSource: 'group-lift',
-						variant: 'named',
+						variant: 'arm2',
+						variantOf: 'escape_sequence'
+					}
+				},
+				{
+					type: 'SYMBOL',
+					name: 'escape_sequence_arm3',
+					annotations: {
+						symbolSource: 'group-lift',
+						variant: 'arm3',
+						variantOf: 'escape_sequence'
+					}
+				},
+				{
+					type: 'SYMBOL',
+					name: 'escape_sequence_arm4',
+					annotations: {
+						symbolSource: 'group-lift',
+						variant: 'arm4',
+						variantOf: 'escape_sequence'
+					}
+				},
+				{
+					type: 'SYMBOL',
+					name: 'escape_sequence_arm5',
+					annotations: {
+						symbolSource: 'group-lift',
+						variant: 'arm5',
+						variantOf: 'escape_sequence'
+					}
+				},
+				{
+					type: 'SYMBOL',
+					name: 'escape_sequence_arm6',
+					annotations: {
+						symbolSource: 'group-lift',
+						variant: 'arm6',
+						variantOf: 'escape_sequence'
+					}
+				},
+				{
+					type: 'SYMBOL',
+					name: 'escape_sequence_arm7',
+					annotations: {
+						symbolSource: 'group-lift',
+						variant: 'arm7',
 						variantOf: 'escape_sequence'
 					}
 				}
@@ -6129,35 +6178,37 @@ export const pythonEnrichedShape = {
 				{
 					type: 'REPEAT',
 					content: {
-						type: 'FIELD',
-						name: 'elements',
-						content: {
-							type: 'CHOICE',
-							members: [
-								{
-									type: 'SYMBOL',
-									name: 'format_specifier_text'
-								},
-								{
-									type: 'ALIAS',
-									content: {
-										type: 'SYMBOL',
-										name: 'interpolation'
-									},
-									named: true,
-									value: 'format_expression'
+						type: 'CHOICE',
+						members: [
+							{
+								type: 'SYMBOL',
+								name: 'format_specifier_text',
+								annotations: {
+									variantOf: 'format_specifier',
+									definedBy: 'enrich'
 								}
-							]
-						},
-						annotations: {
-							fieldSource: 'override'
-						}
+							},
+							{
+								type: 'ALIAS',
+								content: {
+									type: 'SYMBOL',
+									name: 'interpolation',
+									annotations: {
+										variant: 'format_expression',
+										variantOf: 'format_specifier',
+										definedBy: 'enrich'
+									}
+								},
+								named: true,
+								value: 'format_expression'
+							}
+						]
 					}
 				}
 			]
 		},
 		format_specifier_text: {
-			type: 'IMMEDIATE_TOKEN',
+			type: 'TOKEN',
 			content: {
 				type: 'PREC',
 				content: {
@@ -6176,48 +6227,48 @@ export const pythonEnrichedShape = {
 			members: [
 				{
 					type: 'SYMBOL',
-					name: 'integer_hex',
+					name: 'integer_arm1',
 					annotations: {
 						symbolSource: 'group-lift',
-						variant: 'hex',
-						variantOf: 'integer'
-					}
-				},
-				{
-					type: 'SYMBOL',
-					name: 'integer_octal',
-					annotations: {
-						symbolSource: 'group-lift',
-						variant: 'octal',
-						variantOf: 'integer'
-					}
-				},
-				{
-					type: 'SYMBOL',
-					name: 'integer_binary',
-					annotations: {
-						symbolSource: 'group-lift',
-						variant: 'binary',
-						variantOf: 'integer'
-					}
-				},
-				{
-					type: 'SYMBOL',
-					name: 'integer_legacy_octal',
-					annotations: {
-						symbolSource: 'group-lift',
-						variant: 'legacy_octal',
-						variantOf: 'integer'
-					}
-				},
-				{
-					type: 'SYMBOL',
-					name: 'integer_decimal',
-					annotations: {
-						symbolSource: 'group-lift',
-						variant: 'decimal',
+						variant: 'arm1',
 						variantOf: 'integer',
 						default: true
+					}
+				},
+				{
+					type: 'SYMBOL',
+					name: 'integer_arm2',
+					annotations: {
+						symbolSource: 'group-lift',
+						variant: 'arm2',
+						variantOf: 'integer'
+					}
+				},
+				{
+					type: 'SYMBOL',
+					name: 'integer_arm3',
+					annotations: {
+						symbolSource: 'group-lift',
+						variant: 'arm3',
+						variantOf: 'integer'
+					}
+				},
+				{
+					type: 'SYMBOL',
+					name: 'integer_arm4',
+					annotations: {
+						symbolSource: 'group-lift',
+						variant: 'arm4',
+						variantOf: 'integer'
+					}
+				},
+				{
+					type: 'SYMBOL',
+					name: 'integer_arm5',
+					annotations: {
+						symbolSource: 'group-lift',
+						variant: 'arm5',
+						variantOf: 'integer'
 					}
 				}
 			]
@@ -6227,30 +6278,30 @@ export const pythonEnrichedShape = {
 			members: [
 				{
 					type: 'SYMBOL',
-					name: 'float_point',
+					name: 'float_arm1',
 					annotations: {
 						symbolSource: 'group-lift',
-						variant: 'point',
+						variant: 'arm1',
+						variantOf: 'float'
+					}
+				},
+				{
+					type: 'SYMBOL',
+					name: 'float_arm2',
+					annotations: {
+						symbolSource: 'group-lift',
+						variant: 'arm2',
+						variantOf: 'float'
+					}
+				},
+				{
+					type: 'SYMBOL',
+					name: 'float_arm3',
+					annotations: {
+						symbolSource: 'group-lift',
+						variant: 'arm3',
 						variantOf: 'float',
 						default: true
-					}
-				},
-				{
-					type: 'SYMBOL',
-					name: 'float_leading_point',
-					annotations: {
-						symbolSource: 'group-lift',
-						variant: 'leading_point',
-						variantOf: 'float'
-					}
-				},
-				{
-					type: 'SYMBOL',
-					name: 'float_scientific',
-					annotations: {
-						symbolSource: 'group-lift',
-						variant: 'scientific',
-						variantOf: 'float'
 					}
 				}
 			]
@@ -6281,6 +6332,24 @@ export const pythonEnrichedShape = {
 								content: {
 									type: 'STRING',
 									value: 'exec'
+								},
+								named: true,
+								value: 'identifier'
+							},
+							{
+								type: 'ALIAS',
+								content: {
+									type: 'STRING',
+									value: 'async'
+								},
+								named: true,
+								value: 'identifier'
+							},
+							{
+								type: 'ALIAS',
+								content: {
+									type: 'STRING',
+									value: 'await'
 								},
 								named: true,
 								value: 'identifier'
@@ -6332,13 +6401,13 @@ export const pythonEnrichedShape = {
 					},
 					{
 						type: 'FIELD',
-						name: 'expression',
+						name: 'primary_expression',
 						content: {
 							type: 'SYMBOL',
 							name: 'primary_expression'
 						},
 						annotations: {
-							fieldSource: 'override'
+							fieldSource: 'enriched'
 						}
 					}
 				]
@@ -6366,20 +6435,20 @@ export const pythonEnrichedShape = {
 			members: [
 				{
 					type: 'SYMBOL',
-					name: 'line_continuation_newline',
+					name: 'line_continuation_arm1',
 					annotations: {
 						symbolSource: 'group-lift',
-						variant: 'newline',
+						variant: 'arm1',
 						variantOf: 'line_continuation',
 						default: true
 					}
 				},
 				{
 					type: 'SYMBOL',
-					name: 'line_continuation_nul',
+					name: 'line_continuation_arm2',
 					annotations: {
 						symbolSource: 'group-lift',
-						variant: 'nul',
+						variant: 'arm2',
 						variantOf: 'line_continuation'
 					}
 				}
@@ -6398,88 +6467,896 @@ export const pythonEnrichedShape = {
 			value: 'async'
 		},
 		escape_sequence_arm1: {
-			type: 'BLANK'
+			type: 'IMMEDIATE_TOKEN',
+			content: {
+				type: 'PREC',
+				content: {
+					type: 'SEQ',
+					members: [
+						{
+							type: 'STRING',
+							value: '\\'
+						},
+						{
+							type: 'PATTERN',
+							value: 'u[a-fA-F\\d]{4}'
+						}
+					]
+				},
+				value: 1
+			},
+			annotations: {
+				tokenForm: true,
+				hoisted: true
+			}
 		},
 		escape_sequence_arm2: {
-			type: 'BLANK'
+			type: 'IMMEDIATE_TOKEN',
+			content: {
+				type: 'PREC',
+				content: {
+					type: 'SEQ',
+					members: [
+						{
+							type: 'STRING',
+							value: '\\'
+						},
+						{
+							type: 'PATTERN',
+							value: 'U[a-fA-F\\d]{8}'
+						}
+					]
+				},
+				value: 1
+			},
+			annotations: {
+				tokenForm: true,
+				hoisted: true
+			}
 		},
 		escape_sequence_arm3: {
-			type: 'BLANK'
+			type: 'IMMEDIATE_TOKEN',
+			content: {
+				type: 'PREC',
+				content: {
+					type: 'SEQ',
+					members: [
+						{
+							type: 'STRING',
+							value: '\\'
+						},
+						{
+							type: 'PATTERN',
+							value: 'x[a-fA-F\\d]{2}'
+						}
+					]
+				},
+				value: 1
+			},
+			annotations: {
+				tokenForm: true,
+				hoisted: true
+			}
 		},
 		escape_sequence_arm4: {
-			type: 'BLANK'
+			type: 'IMMEDIATE_TOKEN',
+			content: {
+				type: 'PREC',
+				content: {
+					type: 'SEQ',
+					members: [
+						{
+							type: 'STRING',
+							value: '\\'
+						},
+						{
+							type: 'PATTERN',
+							value: '\\d{1,3}'
+						}
+					]
+				},
+				value: 1
+			},
+			annotations: {
+				tokenForm: true,
+				hoisted: true
+			}
 		},
 		escape_sequence_arm5: {
-			type: 'BLANK'
+			type: 'IMMEDIATE_TOKEN',
+			content: {
+				type: 'PREC',
+				content: {
+					type: 'SEQ',
+					members: [
+						{
+							type: 'STRING',
+							value: '\\'
+						},
+						{
+							type: 'PATTERN',
+							value: '\\r?\\n'
+						}
+					]
+				},
+				value: 1
+			},
+			annotations: {
+				tokenForm: true,
+				hoisted: true
+			}
 		},
 		escape_sequence_arm6: {
-			type: 'BLANK'
+			type: 'IMMEDIATE_TOKEN',
+			content: {
+				type: 'PREC',
+				content: {
+					type: 'SEQ',
+					members: [
+						{
+							type: 'STRING',
+							value: '\\'
+						},
+						{
+							type: 'PATTERN',
+							value: '[\'"abfrntv\\\\]'
+						}
+					]
+				},
+				value: 1
+			},
+			annotations: {
+				tokenForm: true,
+				hoisted: true
+			}
 		},
 		escape_sequence_arm7: {
-			type: 'BLANK'
+			type: 'IMMEDIATE_TOKEN',
+			content: {
+				type: 'PREC',
+				content: {
+					type: 'SEQ',
+					members: [
+						{
+							type: 'STRING',
+							value: '\\'
+						},
+						{
+							type: 'PATTERN',
+							value: 'N\\{[^}]+\\}'
+						}
+					]
+				},
+				value: 1
+			},
+			annotations: {
+				tokenForm: true,
+				hoisted: true
+			}
 		},
 		integer_arm1: {
-			type: 'BLANK'
+			type: 'CHOICE',
+			members: [
+				{
+					type: 'SYMBOL',
+					name: 'integer_arm1_arm1',
+					annotations: {
+						symbolSource: 'group-lift',
+						variant: 'integer_arm1_arm1',
+						variantOf: 'integer_arm1'
+					}
+				},
+				{
+					type: 'SYMBOL',
+					name: 'integer_arm1_arm2',
+					annotations: {
+						symbolSource: 'group-lift',
+						variant: 'arm2',
+						variantOf: 'integer_arm1',
+						default: true
+					}
+				}
+			],
+			annotations: {
+				tokenForm: true
+			}
 		},
 		integer_arm1_arm1: {
-			type: 'BLANK'
+			type: 'TOKEN',
+			content: {
+				type: 'SEQ',
+				members: [
+					{
+						type: 'CHOICE',
+						members: [
+							{
+								type: 'STRING',
+								value: '0x'
+							},
+							{
+								type: 'STRING',
+								value: '0X'
+							}
+						]
+					},
+					{
+						type: 'REPEAT1',
+						content: {
+							type: 'PATTERN',
+							value: '_?[A-Fa-f0-9]+'
+						}
+					},
+					{
+						type: 'PATTERN',
+						value: '[Ll]'
+					}
+				]
+			},
+			annotations: {
+				tokenForm: true,
+				hoisted: true
+			}
 		},
 		integer_arm1_arm2: {
-			type: 'BLANK'
+			type: 'TOKEN',
+			content: {
+				type: 'SEQ',
+				members: [
+					{
+						type: 'CHOICE',
+						members: [
+							{
+								type: 'STRING',
+								value: '0x'
+							},
+							{
+								type: 'STRING',
+								value: '0X'
+							}
+						]
+					},
+					{
+						type: 'REPEAT1',
+						content: {
+							type: 'PATTERN',
+							value: '_?[A-Fa-f0-9]+'
+						}
+					}
+				]
+			},
+			annotations: {
+				tokenForm: true,
+				hoisted: true
+			}
 		},
 		integer_arm2: {
-			type: 'BLANK'
+			type: 'CHOICE',
+			members: [
+				{
+					type: 'SYMBOL',
+					name: 'integer_arm2_arm1',
+					annotations: {
+						symbolSource: 'group-lift',
+						variant: 'arm1',
+						variantOf: 'integer_arm2'
+					}
+				},
+				{
+					type: 'SYMBOL',
+					name: 'integer_arm2_arm2',
+					annotations: {
+						symbolSource: 'group-lift',
+						variant: 'integer_arm2_arm2',
+						variantOf: 'integer_arm2',
+						default: true
+					}
+				}
+			],
+			annotations: {
+				tokenForm: true
+			}
 		},
 		integer_arm2_arm1: {
-			type: 'BLANK'
+			type: 'TOKEN',
+			content: {
+				type: 'SEQ',
+				members: [
+					{
+						type: 'CHOICE',
+						members: [
+							{
+								type: 'STRING',
+								value: '0o'
+							},
+							{
+								type: 'STRING',
+								value: '0O'
+							}
+						]
+					},
+					{
+						type: 'REPEAT1',
+						content: {
+							type: 'PATTERN',
+							value: '_?[0-7]+'
+						}
+					},
+					{
+						type: 'PATTERN',
+						value: '[Ll]'
+					}
+				]
+			},
+			annotations: {
+				tokenForm: true,
+				hoisted: true
+			}
 		},
 		integer_arm2_arm2: {
-			type: 'BLANK'
+			type: 'TOKEN',
+			content: {
+				type: 'SEQ',
+				members: [
+					{
+						type: 'CHOICE',
+						members: [
+							{
+								type: 'STRING',
+								value: '0o'
+							},
+							{
+								type: 'STRING',
+								value: '0O'
+							}
+						]
+					},
+					{
+						type: 'REPEAT1',
+						content: {
+							type: 'PATTERN',
+							value: '_?[0-7]+'
+						}
+					}
+				]
+			},
+			annotations: {
+				tokenForm: true,
+				hoisted: true
+			}
 		},
 		integer_arm3: {
-			type: 'BLANK'
+			type: 'CHOICE',
+			members: [
+				{
+					type: 'SYMBOL',
+					name: 'integer_arm3_arm1',
+					annotations: {
+						symbolSource: 'group-lift',
+						variant: 'arm1',
+						variantOf: 'integer_arm3'
+					}
+				},
+				{
+					type: 'SYMBOL',
+					name: 'integer_arm3_arm2',
+					annotations: {
+						symbolSource: 'group-lift',
+						variant: 'arm2',
+						variantOf: 'integer_arm3',
+						default: true
+					}
+				}
+			],
+			annotations: {
+				tokenForm: true
+			}
 		},
 		integer_arm3_arm1: {
-			type: 'BLANK'
+			type: 'TOKEN',
+			content: {
+				type: 'SEQ',
+				members: [
+					{
+						type: 'CHOICE',
+						members: [
+							{
+								type: 'STRING',
+								value: '0b'
+							},
+							{
+								type: 'STRING',
+								value: '0B'
+							}
+						]
+					},
+					{
+						type: 'REPEAT1',
+						content: {
+							type: 'PATTERN',
+							value: '_?[0-1]+'
+						}
+					},
+					{
+						type: 'PATTERN',
+						value: '[Ll]'
+					}
+				]
+			},
+			annotations: {
+				tokenForm: true,
+				hoisted: true
+			}
 		},
 		integer_arm3_arm2: {
-			type: 'BLANK'
+			type: 'TOKEN',
+			content: {
+				type: 'SEQ',
+				members: [
+					{
+						type: 'CHOICE',
+						members: [
+							{
+								type: 'STRING',
+								value: '0b'
+							},
+							{
+								type: 'STRING',
+								value: '0B'
+							}
+						]
+					},
+					{
+						type: 'REPEAT1',
+						content: {
+							type: 'PATTERN',
+							value: '_?[0-1]+'
+						}
+					}
+				]
+			},
+			annotations: {
+				tokenForm: true,
+				hoisted: true
+			}
 		},
 		integer_arm4: {
-			type: 'BLANK'
+			type: 'CHOICE',
+			members: [
+				{
+					type: 'SYMBOL',
+					name: 'integer_arm4_arm1',
+					annotations: {
+						symbolSource: 'group-lift',
+						variant: 'arm1',
+						variantOf: 'integer_arm4'
+					}
+				},
+				{
+					type: 'SYMBOL',
+					name: 'integer_arm4_arm2',
+					annotations: {
+						symbolSource: 'group-lift',
+						variant: 'arm2',
+						variantOf: 'integer_arm4',
+						default: true
+					}
+				}
+			],
+			annotations: {
+				tokenForm: true
+			}
 		},
 		integer_arm4_arm1: {
-			type: 'BLANK'
+			type: 'TOKEN',
+			content: {
+				type: 'SEQ',
+				members: [
+					{
+						type: 'STRING',
+						value: '0'
+					},
+					{
+						type: 'PATTERN',
+						value: '0*[1-7][0-7]*'
+					},
+					{
+						type: 'PATTERN',
+						value: '[Ll]'
+					}
+				]
+			},
+			annotations: {
+				tokenForm: true,
+				hoisted: true
+			}
 		},
 		integer_arm4_arm2: {
-			type: 'BLANK'
+			type: 'TOKEN',
+			content: {
+				type: 'SEQ',
+				members: [
+					{
+						type: 'STRING',
+						value: '0'
+					},
+					{
+						type: 'PATTERN',
+						value: '0*[1-7][0-7]*'
+					}
+				]
+			},
+			annotations: {
+				tokenForm: true,
+				hoisted: true
+			}
 		},
 		integer_arm5: {
-			type: 'BLANK'
+			type: 'CHOICE',
+			members: [
+				{
+					type: 'SYMBOL',
+					name: 'integer_arm5_arm1',
+					annotations: {
+						symbolSource: 'group-lift',
+						variant: 'arm1',
+						variantOf: 'integer_arm5'
+					}
+				},
+				{
+					type: 'SYMBOL',
+					name: 'integer_arm5_arm2',
+					annotations: {
+						symbolSource: 'group-lift',
+						variant: 'arm2',
+						variantOf: 'integer_arm5'
+					}
+				},
+				{
+					type: 'SYMBOL',
+					name: 'integer_arm5_arm3',
+					annotations: {
+						symbolSource: 'group-lift',
+						variant: 'arm3',
+						variantOf: 'integer_arm5',
+						default: true
+					}
+				}
+			],
+			annotations: {
+				tokenForm: true
+			}
 		},
 		integer_arm5_arm1: {
-			type: 'BLANK'
+			type: 'TOKEN',
+			content: {
+				type: 'SEQ',
+				members: [
+					{
+						type: 'REPEAT1',
+						content: {
+							type: 'PATTERN',
+							value: '[0-9]+_?'
+						}
+					},
+					{
+						type: 'PATTERN',
+						value: '[Ll]'
+					}
+				]
+			},
+			annotations: {
+				tokenForm: true,
+				hoisted: true
+			}
 		},
 		integer_arm5_arm2: {
-			type: 'BLANK'
+			type: 'TOKEN',
+			content: {
+				type: 'SEQ',
+				members: [
+					{
+						type: 'REPEAT1',
+						content: {
+							type: 'PATTERN',
+							value: '[0-9]+_?'
+						}
+					},
+					{
+						type: 'PATTERN',
+						value: '[jJ]'
+					}
+				]
+			},
+			annotations: {
+				tokenForm: true,
+				hoisted: true
+			}
 		},
 		integer_arm5_arm3: {
-			type: 'BLANK'
+			type: 'TOKEN',
+			content: {
+				type: 'SEQ',
+				members: [
+					{
+						type: 'REPEAT1',
+						content: {
+							type: 'PATTERN',
+							value: '[0-9]+_?'
+						}
+					}
+				]
+			},
+			annotations: {
+				tokenForm: true,
+				hoisted: true
+			}
 		},
 		float_arm1: {
-			type: 'BLANK'
+			type: 'TOKEN',
+			content: {
+				type: 'SEQ',
+				members: [
+					{
+						type: 'SEQ',
+						members: [
+							{
+								type: 'REPEAT1',
+								content: {
+									type: 'PATTERN',
+									value: '[0-9]+_?'
+								}
+							},
+							{
+								type: 'STRING',
+								value: '.'
+							},
+							{
+								type: 'CHOICE',
+								members: [
+									{
+										type: 'REPEAT1',
+										content: {
+											type: 'PATTERN',
+											value: '[0-9]+_?'
+										}
+									},
+									{
+										type: 'BLANK'
+									}
+								]
+							},
+							{
+								type: 'CHOICE',
+								members: [
+									{
+										type: 'SEQ',
+										members: [
+											{
+												type: 'PATTERN',
+												value: '[eE][\\+-]?'
+											},
+											{
+												type: 'REPEAT1',
+												content: {
+													type: 'PATTERN',
+													value: '[0-9]+_?'
+												}
+											}
+										]
+									},
+									{
+										type: 'BLANK'
+									}
+								]
+							}
+						]
+					},
+					{
+						type: 'CHOICE',
+						members: [
+							{
+								type: 'PATTERN',
+								value: '[jJ]'
+							},
+							{
+								type: 'BLANK'
+							}
+						]
+					}
+				]
+			},
+			annotations: {
+				tokenForm: true,
+				hoisted: true
+			}
 		},
 		float_arm2: {
-			type: 'BLANK'
+			type: 'TOKEN',
+			content: {
+				type: 'SEQ',
+				members: [
+					{
+						type: 'SEQ',
+						members: [
+							{
+								type: 'CHOICE',
+								members: [
+									{
+										type: 'REPEAT1',
+										content: {
+											type: 'PATTERN',
+											value: '[0-9]+_?'
+										}
+									},
+									{
+										type: 'BLANK'
+									}
+								]
+							},
+							{
+								type: 'STRING',
+								value: '.'
+							},
+							{
+								type: 'REPEAT1',
+								content: {
+									type: 'PATTERN',
+									value: '[0-9]+_?'
+								}
+							},
+							{
+								type: 'CHOICE',
+								members: [
+									{
+										type: 'SEQ',
+										members: [
+											{
+												type: 'PATTERN',
+												value: '[eE][\\+-]?'
+											},
+											{
+												type: 'REPEAT1',
+												content: {
+													type: 'PATTERN',
+													value: '[0-9]+_?'
+												}
+											}
+										]
+									},
+									{
+										type: 'BLANK'
+									}
+								]
+							}
+						]
+					},
+					{
+						type: 'CHOICE',
+						members: [
+							{
+								type: 'PATTERN',
+								value: '[jJ]'
+							},
+							{
+								type: 'BLANK'
+							}
+						]
+					}
+				]
+			},
+			annotations: {
+				tokenForm: true,
+				hoisted: true
+			}
 		},
 		float_arm3: {
-			type: 'BLANK'
+			type: 'TOKEN',
+			content: {
+				type: 'SEQ',
+				members: [
+					{
+						type: 'SEQ',
+						members: [
+							{
+								type: 'REPEAT1',
+								content: {
+									type: 'PATTERN',
+									value: '[0-9]+_?'
+								}
+							},
+							{
+								type: 'SEQ',
+								members: [
+									{
+										type: 'PATTERN',
+										value: '[eE][\\+-]?'
+									},
+									{
+										type: 'REPEAT1',
+										content: {
+											type: 'PATTERN',
+											value: '[0-9]+_?'
+										}
+									}
+								]
+							}
+						]
+					},
+					{
+						type: 'CHOICE',
+						members: [
+							{
+								type: 'PATTERN',
+								value: '[jJ]'
+							},
+							{
+								type: 'BLANK'
+							}
+						]
+					}
+				]
+			},
+			annotations: {
+				tokenForm: true,
+				hoisted: true
+			}
 		},
 		line_continuation_arm1: {
-			type: 'BLANK'
+			type: 'TOKEN',
+			content: {
+				type: 'SEQ',
+				members: [
+					{
+						type: 'STRING',
+						value: '\\'
+					},
+					{
+						type: 'SEQ',
+						members: [
+							{
+								type: 'CHOICE',
+								members: [
+									{
+										type: 'STRING',
+										value: '\r'
+									},
+									{
+										type: 'BLANK'
+									}
+								]
+							},
+							{
+								type: 'STRING',
+								value: '\n'
+							}
+						]
+					}
+				]
+			},
+			annotations: {
+				tokenForm: true,
+				hoisted: true
+			}
 		},
 		line_continuation_arm2: {
-			type: 'BLANK'
+			type: 'TOKEN',
+			content: {
+				type: 'SEQ',
+				members: [
+					{
+						type: 'STRING',
+						value: '\\'
+					},
+					{
+						type: 'STRING',
+						value: '\u0000'
+					}
+				]
+			},
+			annotations: {
+				tokenForm: true,
+				hoisted: true
+			}
 		},
 		simple_statements_elements: {
 			type: 'SEQ',
@@ -6536,13 +7413,138 @@ export const pythonEnrichedShape = {
 			}
 		},
 		print_statement_arm1: {
-			type: 'BLANK'
+			type: 'PREC',
+			content: {
+				type: 'SEQ',
+				members: [
+					{
+						type: 'STRING',
+						value: 'print'
+					},
+					{
+						type: 'FIELD',
+						name: 'chevron',
+						content: {
+							type: 'SYMBOL',
+							name: 'chevron'
+						},
+						annotations: {
+							fieldSource: 'enriched'
+						}
+					},
+					{
+						type: 'REPEAT',
+						content: {
+							type: 'SEQ',
+							members: [
+								{
+									type: 'STRING',
+									value: ','
+								},
+								{
+									type: 'FIELD',
+									name: 'argument',
+									content: {
+										type: 'SYMBOL',
+										name: 'expression'
+									}
+								}
+							]
+						}
+					},
+					{
+						type: 'CHOICE',
+						members: [
+							{
+								type: 'STRING',
+								value: ','
+							},
+							{
+								type: 'BLANK'
+							}
+						]
+					}
+				]
+			},
+			value: 1,
+			annotations: {
+				hoisted: true
+			}
 		},
 		arguments: {
-			type: 'BLANK'
+			type: 'PREC',
+			content: {
+				type: 'SEQ',
+				members: [
+					{
+						type: 'FIELD',
+						name: 'argument',
+						content: {
+							type: 'SYMBOL',
+							name: 'expression'
+						}
+					},
+					{
+						type: 'REPEAT',
+						content: {
+							type: 'SEQ',
+							members: [
+								{
+									type: 'STRING',
+									value: ','
+								},
+								{
+									type: 'FIELD',
+									name: 'argument',
+									content: {
+										type: 'SYMBOL',
+										name: 'expression'
+									}
+								}
+							]
+						}
+					},
+					{
+						type: 'CHOICE',
+						members: [
+							{
+								type: 'STRING',
+								value: ','
+							},
+							{
+								type: 'BLANK'
+							}
+						]
+					}
+				]
+			},
+			value: -3,
+			annotations: {
+				hoisted: true
+			}
 		},
 		print_statement_arm2: {
-			type: 'BLANK'
+			type: 'PREC',
+			content: {
+				type: 'SEQ',
+				members: [
+					{
+						type: 'STRING',
+						value: 'print'
+					},
+					{
+						type: 'SYMBOL',
+						name: 'arguments',
+						annotations: {
+							symbolSource: 'group-lift'
+						}
+					}
+				]
+			},
+			value: -3,
+			annotations: {
+				hoisted: true
+			}
 		},
 		_raise_statement_optional1: {
 			type: 'SEQ',
@@ -6613,13 +7615,132 @@ export const pythonEnrichedShape = {
 			}
 		},
 		case_patterns: {
-			type: 'BLANK'
+			type: 'SEQ',
+			members: [
+				{
+					type: 'FIELD',
+					name: 'item',
+					content: {
+						type: 'SYMBOL',
+						name: 'case_pattern'
+					},
+					annotations: {
+						fieldSource: 'enriched'
+					}
+				},
+				{
+					type: 'REPEAT',
+					content: {
+						type: 'SEQ',
+						members: [
+							{
+								type: 'STRING',
+								value: ','
+							},
+							{
+								type: 'FIELD',
+								name: 'item',
+								content: {
+									type: 'SYMBOL',
+									name: 'case_pattern'
+								},
+								annotations: {
+									fieldSource: 'enriched'
+								}
+							}
+						]
+					}
+				},
+				{
+					type: 'CHOICE',
+					members: [
+						{
+							type: 'STRING',
+							value: ','
+						},
+						{
+							type: 'BLANK'
+						}
+					]
+				}
+			],
+			annotations: {
+				hoisted: true
+			}
 		},
 		_except_clause_optional1: {
-			type: 'BLANK'
+			type: 'SEQ',
+			members: [
+				{
+					type: 'STRING',
+					value: 'as'
+				},
+				{
+					type: 'FIELD',
+					name: 'alias',
+					content: {
+						type: 'SYMBOL',
+						name: 'expression'
+					}
+				}
+			],
+			annotations: {
+				hoisted: true
+			}
 		},
 		with_items: {
-			type: 'BLANK'
+			type: 'SEQ',
+			members: [
+				{
+					type: 'FIELD',
+					name: 'item',
+					content: {
+						type: 'SYMBOL',
+						name: 'with_item'
+					},
+					annotations: {
+						fieldSource: 'enriched'
+					}
+				},
+				{
+					type: 'REPEAT',
+					content: {
+						type: 'SEQ',
+						members: [
+							{
+								type: 'STRING',
+								value: ','
+							},
+							{
+								type: 'FIELD',
+								name: 'item',
+								content: {
+									type: 'SYMBOL',
+									name: 'with_item'
+								},
+								annotations: {
+									fieldSource: 'enriched'
+								}
+							}
+						]
+					}
+				},
+				{
+					type: 'CHOICE',
+					members: [
+						{
+							type: 'STRING',
+							value: ','
+						},
+						{
+							type: 'BLANK'
+						}
+					]
+				}
+			],
+			annotations: {
+				hoisted: true
+			}
 		},
 		with_clause_with_items: {
 			type: 'SEQ',
@@ -6707,13 +7828,13 @@ export const pythonEnrichedShape = {
 					members: [
 						{
 							type: 'FIELD',
-							name: 'in_clause',
+							name: 'expression',
 							content: {
 								type: 'SYMBOL',
 								name: 'expression'
 							},
 							annotations: {
-								fieldSource: 'override'
+								fieldSource: 'enriched'
 							}
 						},
 						{
@@ -6727,13 +7848,13 @@ export const pythonEnrichedShape = {
 									},
 									{
 										type: 'FIELD',
-										name: 'in_clause',
+										name: 'expression',
 										content: {
 											type: 'SYMBOL',
 											name: 'expression'
 										},
 										annotations: {
-											fieldSource: 'override'
+											fieldSource: 'enriched'
 										}
 									}
 								]
@@ -7181,19 +8302,218 @@ export const pythonEnrichedShape = {
 			}
 		},
 		future_import_statement_arm: {
-			type: 'BLANK'
+			type: 'SEQ',
+			members: [
+				{
+					type: 'STRING',
+					value: '('
+				},
+				{
+					type: 'ALIAS',
+					content: {
+						type: 'SYMBOL',
+						name: '_import_list'
+					},
+					named: true,
+					value: 'names',
+					annotations: {
+						aliasSource: 'visible-group'
+					}
+				},
+				{
+					type: 'STRING',
+					value: ')'
+				}
+			],
+			annotations: {
+				hoisted: true
+			}
 		},
 		except_clause_arm: {
-			type: 'BLANK'
+			type: 'CHOICE',
+			members: [
+				{
+					type: 'SEQ',
+					members: [
+						{
+							type: 'FIELD',
+							name: 'value',
+							content: {
+								type: 'SYMBOL',
+								name: 'expression'
+							}
+						},
+						{
+							type: 'CHOICE',
+							members: [
+								{
+									type: 'SYMBOL',
+									name: '_except_clause_optional1',
+									annotations: {
+										symbolSource: 'group-lift'
+									}
+								},
+								{
+									type: 'BLANK'
+								}
+							]
+						}
+					],
+					annotations: {
+						variantOf: 'except_clause_arm',
+						definedBy: 'enrich'
+					}
+				},
+				{
+					type: 'SEQ',
+					members: [
+						{
+							type: 'FIELD',
+							name: 'value',
+							content: {
+								type: 'SYMBOL',
+								name: 'expression'
+							}
+						},
+						{
+							type: 'REPEAT',
+							content: {
+								type: 'SEQ',
+								members: [
+									{
+										type: 'STRING',
+										value: ','
+									},
+									{
+										type: 'FIELD',
+										name: 'value',
+										content: {
+											type: 'SYMBOL',
+											name: 'expression'
+										}
+									}
+								]
+							}
+						}
+					],
+					annotations: {
+						variantOf: 'except_clause_arm',
+						definedBy: 'enrich'
+					}
+				}
+			],
+			annotations: {
+				hoisted: true
+			}
 		},
 		with_clause_arm: {
-			type: 'BLANK'
+			type: 'SEQ',
+			members: [
+				{
+					type: 'STRING',
+					value: '('
+				},
+				{
+					type: 'FIELD',
+					name: 'with_items',
+					content: {
+						type: 'SYMBOL',
+						name: 'with_clause_with_items',
+						annotations: {
+							symbolSource: 'group-lift'
+						}
+					},
+					annotations: {
+						fieldSource: 'enriched'
+					}
+				},
+				{
+					type: 'STRING',
+					value: ')'
+				}
+			],
+			annotations: {
+				hoisted: true
+			}
 		},
 		simple_pattern_arm: {
-			type: 'BLANK'
+			type: 'PREC',
+			content: {
+				type: 'SEQ',
+				members: [
+					{
+						type: 'CHOICE',
+						members: [
+							{
+								type: 'STRING',
+								value: '-'
+							},
+							{
+								type: 'BLANK'
+							}
+						]
+					},
+					{
+						type: 'CHOICE',
+						members: [
+							{
+								type: 'SYMBOL',
+								name: 'integer',
+								annotations: {
+									variant: 'integer',
+									variantOf: 'simple_pattern_arm',
+									definedBy: 'enrich'
+								}
+							},
+							{
+								type: 'SYMBOL',
+								name: 'float',
+								annotations: {
+									variant: 'float',
+									variantOf: 'simple_pattern_arm',
+									definedBy: 'enrich'
+								}
+							}
+						]
+					}
+				]
+			},
+			value: 1,
+			annotations: {
+				hoisted: true
+			}
 		},
 		assignment_arm: {
-			type: 'BLANK'
+			type: 'SEQ',
+			members: [
+				{
+					type: 'STRING',
+					value: ':'
+				},
+				{
+					type: 'FIELD',
+					name: 'type',
+					content: {
+						type: 'SYMBOL',
+						name: 'type'
+					}
+				},
+				{
+					type: 'STRING',
+					value: '='
+				},
+				{
+					type: 'FIELD',
+					name: 'right',
+					content: {
+						type: 'SYMBOL',
+						name: '_right_hand_side'
+					}
+				}
+			],
+			annotations: {
+				hoisted: true
+			}
 		},
 		slice_group: {
 			type: 'SEQ',
@@ -7328,2793 +8648,32 @@ export const pythonEnrichedShape = {
 				}
 			]
 		},
-		_assert_statement_optional1: {
-			type: 'SEQ',
-			members: [
-				{
-					type: 'STRING',
-					value: ','
-				},
-				{
-					type: 'FIELD',
-					name: 'message',
-					content: {
-						type: 'SYMBOL',
-						name: 'expression'
-					},
-					annotations: {
-						fieldSource: 'override'
-					}
-				}
-			]
-		},
-		type_param: {
-			type: 'CHOICE',
-			members: [
-				{
-					type: 'SYMBOL',
-					name: 'type_param_type_var',
-					annotations: {
-						variant: 'type_var',
-						variantOf: 'type_param'
-					}
-				},
-				{
-					type: 'SYMBOL',
-					name: 'type_param_type_var_tuple',
-					annotations: {
-						variant: 'type_var_tuple',
-						variantOf: 'type_param'
-					}
-				},
-				{
-					type: 'SYMBOL',
-					name: 'type_param_param_spec',
-					annotations: {
-						variant: 'param_spec',
-						variantOf: 'type_param'
-					}
-				}
-			]
-		},
-		_type_param_optional1: {
-			type: 'SEQ',
-			members: [
-				{
-					type: 'STRING',
-					value: ':'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'type'
-				}
-			]
-		},
-		type_params: {
-			type: 'SEQ',
-			members: [
-				{
-					type: 'STRING',
-					value: '['
-				},
-				{
-					type: 'FIELD',
-					name: 'items',
-					content: {
-						type: 'SYMBOL',
-						name: 'type_params_items'
-					},
-					annotations: {
-						fieldSource: 'override'
-					}
-				},
-				{
-					type: 'STRING',
-					value: ']'
-				}
-			]
-		},
-		type_params_items: {
-			type: 'SEQ',
-			members: [
-				{
-					type: 'FIELD',
-					name: 'item',
-					content: {
-						type: 'SYMBOL',
-						name: 'type_param'
-					},
-					annotations: {
-						fieldSource: 'override'
-					}
-				},
-				{
-					type: 'REPEAT',
-					content: {
-						type: 'SEQ',
-						members: [
-							{
-								type: 'STRING',
-								value: ','
-							},
-							{
-								type: 'FIELD',
-								name: 'item',
-								content: {
-									type: 'SYMBOL',
-									name: 'type_param'
-								},
-								annotations: {
-									fieldSource: 'override'
-								}
-							}
-						]
-					}
-				},
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'STRING',
-							value: ','
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				}
-			]
-		},
-		_tuple_pattern_elements: {
-			type: 'SEQ',
-			members: [
-				{
-					type: 'SEQ',
-					members: [
-						{
-							type: 'FIELD',
-							name: 'item',
-							content: {
-								type: 'SYMBOL',
-								name: 'pattern'
-							},
-							annotations: {
-								fieldSource: 'override'
-							}
-						},
-						{
-							type: 'STRING',
-							value: ','
-						}
-					]
-				},
-				{
-					type: 'REPEAT',
-					content: {
-						type: 'SEQ',
-						members: [
-							{
-								type: 'FIELD',
-								name: 'item',
-								content: {
-									type: 'SYMBOL',
-									name: 'pattern'
-								},
-								annotations: {
-									fieldSource: 'override'
-								}
-							},
-							{
-								type: 'STRING',
-								value: ','
-							}
-						]
-					}
-				},
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'FIELD',
-							name: 'item',
-							content: {
-								type: 'SYMBOL',
-								name: 'pattern'
-							},
-							annotations: {
-								fieldSource: 'override'
-							}
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				}
-			]
-		},
-		case_pattern_list: {
-			type: 'SEQ',
-			members: [
-				{
-					type: 'SEQ',
-					members: [
-						{
-							type: 'FIELD',
-							name: 'item',
-							content: {
-								type: 'SYMBOL',
-								name: 'case_pattern'
-							},
-							annotations: {
-								fieldSource: 'override'
-							}
-						},
-						{
-							type: 'STRING',
-							value: ','
-						}
-					]
-				},
-				{
-					type: 'REPEAT',
-					content: {
-						type: 'SEQ',
-						members: [
-							{
-								type: 'FIELD',
-								name: 'item',
-								content: {
-									type: 'SYMBOL',
-									name: 'case_pattern'
-								},
-								annotations: {
-									fieldSource: 'override'
-								}
-							},
-							{
-								type: 'STRING',
-								value: ','
-							}
-						]
-					}
-				},
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'FIELD',
-							name: 'item',
-							content: {
-								type: 'SYMBOL',
-								name: 'case_pattern'
-							},
-							annotations: {
-								fieldSource: 'override'
-							}
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				}
-			]
-		},
-		_tuple_elements: {
-			type: 'SEQ',
-			members: [
-				{
-					type: 'SEQ',
-					members: [
-						{
-							type: 'FIELD',
-							name: 'item',
-							content: {
-								type: 'CHOICE',
-								members: [
-									{
-										type: 'SYMBOL',
-										name: 'expression'
-									},
-									{
-										type: 'SYMBOL',
-										name: 'yield'
-									},
-									{
-										type: 'SYMBOL',
-										name: 'list_splat'
-									},
-									{
-										type: 'SYMBOL',
-										name: 'parenthesized_list_splat'
-									}
-								]
-							},
-							annotations: {
-								fieldSource: 'override'
-							}
-						},
-						{
-							type: 'STRING',
-							value: ','
-						}
-					]
-				},
-				{
-					type: 'REPEAT',
-					content: {
-						type: 'SEQ',
-						members: [
-							{
-								type: 'FIELD',
-								name: 'item',
-								content: {
-									type: 'CHOICE',
-									members: [
-										{
-											type: 'SYMBOL',
-											name: 'expression'
-										},
-										{
-											type: 'SYMBOL',
-											name: 'yield'
-										},
-										{
-											type: 'SYMBOL',
-											name: 'list_splat'
-										},
-										{
-											type: 'SYMBOL',
-											name: 'parenthesized_list_splat'
-										}
-									]
-								},
-								annotations: {
-									fieldSource: 'override'
-								}
-							},
-							{
-								type: 'STRING',
-								value: ','
-							}
-						]
-					}
-				},
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'FIELD',
-							name: 'item',
-							content: {
-								type: 'CHOICE',
-								members: [
-									{
-										type: 'SYMBOL',
-										name: 'expression'
-									},
-									{
-										type: 'SYMBOL',
-										name: 'yield'
-									},
-									{
-										type: 'SYMBOL',
-										name: 'list_splat'
-									},
-									{
-										type: 'SYMBOL',
-										name: 'parenthesized_list_splat'
-									}
-								]
-							},
-							annotations: {
-								fieldSource: 'override'
-							}
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				}
-			]
-		},
-		except_clause_exception_as: {
-			type: 'SEQ',
-			members: [
-				{
-					type: 'FIELD',
-					name: 'value',
-					content: {
-						type: 'SYMBOL',
-						name: 'expression'
-					},
-					annotations: {
-						fieldSource: 'override'
-					}
-				},
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'SYMBOL',
-							name: '_except_clause_exception_as_optional1'
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				}
-			]
-		},
-		_except_clause_exception_as_optional1: {
-			type: 'SEQ',
-			members: [
-				{
-					type: 'STRING',
-					value: 'as'
-				},
-				{
-					type: 'FIELD',
-					name: 'alias',
-					content: {
-						type: 'SYMBOL',
-						name: 'expression'
-					},
-					annotations: {
-						fieldSource: 'override'
-					}
-				}
-			]
-		},
-		case_tuple_pattern: {
-			type: 'SEQ',
-			members: [
-				{
-					type: 'STRING',
-					value: '('
-				},
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'FIELD',
-							name: 'elements',
-							content: {
-								type: 'SYMBOL',
-								name: 'list_pattern_case_patterns'
-							},
-							annotations: {
-								fieldSource: 'override'
-							}
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
-				{
-					type: 'STRING',
-					value: ')'
-				}
-			]
-		},
-		case_list_pattern: {
-			type: 'SEQ',
-			members: [
-				{
-					type: 'STRING',
-					value: '['
-				},
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'FIELD',
-							name: 'elements',
-							content: {
-								type: 'SYMBOL',
-								name: 'list_pattern_case_patterns'
-							},
-							annotations: {
-								fieldSource: 'override'
-							}
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
-				{
-					type: 'STRING',
-					value: ']'
-				}
-			]
-		},
-		_print_arguments: {
-			type: 'SEQ',
-			members: [
-				{
-					type: 'FIELD',
-					name: 'item',
-					content: {
-						type: 'SYMBOL',
-						name: 'expression'
-					},
-					annotations: {
-						fieldSource: 'override'
-					}
-				},
-				{
-					type: 'REPEAT',
-					content: {
-						type: 'SEQ',
-						members: [
-							{
-								type: 'STRING',
-								value: ','
-							},
-							{
-								type: 'FIELD',
-								name: 'item',
-								content: {
-									type: 'SYMBOL',
-									name: 'expression'
-								},
-								annotations: {
-									fieldSource: 'override'
-								}
-							}
-						]
-					}
-				},
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'STRING',
-							value: ','
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				}
-			]
-		},
-		_print_chevron_arguments: {
-			type: 'SEQ',
-			members: [
-				{
-					type: 'REPEAT1',
-					content: {
-						type: 'SEQ',
-						members: [
-							{
-								type: 'STRING',
-								value: ','
-							},
-							{
-								type: 'FIELD',
-								name: 'item',
-								content: {
-									type: 'SYMBOL',
-									name: 'expression'
-								},
-								annotations: {
-									fieldSource: 'override'
-								}
-							}
-						]
-					}
-				},
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'STRING',
-							value: ','
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				}
-			]
-		},
-		print_statement_chevron: {
-			type: 'PREC',
-			content: {
-				type: 'SEQ',
-				members: [
-					{
-						type: 'STRING',
-						value: 'print'
-					},
-					{
-						type: 'FIELD',
-						name: 'chevron',
-						content: {
-							type: 'SYMBOL',
-							name: 'chevron'
-						},
-						annotations: {
-							fieldSource: 'override'
-						}
-					},
-					{
-						type: 'CHOICE',
-						members: [
-							{
-								type: 'ALIAS',
-								content: {
-									type: 'SYMBOL',
-									name: '_print_chevron_arguments'
-								},
-								named: true,
-								value: 'print_chevron_arguments'
-							},
-							{
-								type: 'BLANK'
-							}
-						]
-					}
-				]
-			},
-			value: 1
-		},
-		print_statement_plain: {
-			type: 'PREC',
-			content: {
-				type: 'PREC_DYNAMIC',
-				content: {
-					type: 'SEQ',
-					members: [
-						{
-							type: 'STRING',
-							value: 'print'
-						},
-						{
-							type: 'ALIAS',
-							content: {
-								type: 'SYMBOL',
-								name: '_print_arguments'
-							},
-							named: true,
-							value: 'print_arguments'
-						}
-					]
-				},
-				value: -1
-			},
-			value: -3
-		},
-		_wildcard_pattern: {
-			type: 'STRING',
-			value: '_'
-		},
-		_kw_content: {
-			type: 'BLANK'
-		},
-		_kw_target: {
-			type: 'BLANK'
-		},
-		_kw_name: {
-			type: 'BLANK'
-		},
-		_kw_expression: {
-			type: 'BLANK'
-		},
-		_case_as_pattern: {
-			type: 'BLANK'
-		},
-		comprehension_clauses: {
-			type: 'FIELD',
-			name: 'content',
-			content: {
-				type: 'REPEAT1',
-				content: {
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'SYMBOL',
-							name: 'for_in_clause'
-						},
-						{
-							type: 'SYMBOL',
-							name: 'if_clause'
-						}
-					]
-				}
-			},
-			annotations: {
-				fieldSource: 'override'
-			}
-		},
-		_kw_clauses: {
-			type: 'BLANK'
-		},
-		integer_hex: {
-			type: 'CHOICE',
-			members: [
-				{
-					type: 'SYMBOL',
-					name: 'integer_hex_long',
-					annotations: {
-						symbolSource: 'group-lift',
-						variant: 'long',
-						variantOf: 'integer_hex'
-					}
-				},
-				{
-					type: 'SYMBOL',
-					name: 'integer_hex_plain',
-					annotations: {
-						symbolSource: 'group-lift',
-						variant: 'plain',
-						variantOf: 'integer_hex',
-						default: true
-					}
-				}
-			],
-			annotations: {
-				tokenForm: true
-			}
-		},
-		integer_octal: {
-			type: 'CHOICE',
-			members: [
-				{
-					type: 'SYMBOL',
-					name: 'integer_octal_long',
-					annotations: {
-						symbolSource: 'group-lift',
-						variant: 'long',
-						variantOf: 'integer_octal'
-					}
-				},
-				{
-					type: 'SYMBOL',
-					name: 'integer_octal_plain',
-					annotations: {
-						symbolSource: 'group-lift',
-						variant: 'plain',
-						variantOf: 'integer_octal',
-						default: true
-					}
-				}
-			],
-			annotations: {
-				tokenForm: true
-			}
-		},
-		integer_binary: {
-			type: 'CHOICE',
-			members: [
-				{
-					type: 'SYMBOL',
-					name: 'integer_binary_long',
-					annotations: {
-						symbolSource: 'group-lift',
-						variant: 'long',
-						variantOf: 'integer_binary'
-					}
-				},
-				{
-					type: 'SYMBOL',
-					name: 'integer_binary_plain',
-					annotations: {
-						symbolSource: 'group-lift',
-						variant: 'plain',
-						variantOf: 'integer_binary',
-						default: true
-					}
-				}
-			],
-			annotations: {
-				tokenForm: true
-			}
-		},
-		integer_legacy_octal: {
-			type: 'CHOICE',
-			members: [
-				{
-					type: 'SYMBOL',
-					name: 'integer_legacy_octal_long',
-					annotations: {
-						symbolSource: 'group-lift',
-						variant: 'long',
-						variantOf: 'integer_legacy_octal'
-					}
-				},
-				{
-					type: 'SYMBOL',
-					name: 'integer_legacy_octal_plain',
-					annotations: {
-						symbolSource: 'group-lift',
-						variant: 'plain',
-						variantOf: 'integer_legacy_octal',
-						default: true
-					}
-				}
-			],
-			annotations: {
-				tokenForm: true
-			}
-		},
-		integer_decimal: {
-			type: 'CHOICE',
-			members: [
-				{
-					type: 'SYMBOL',
-					name: 'integer_decimal_long',
-					annotations: {
-						symbolSource: 'group-lift',
-						variant: 'long',
-						variantOf: 'integer_decimal'
-					}
-				},
-				{
-					type: 'SYMBOL',
-					name: 'integer_decimal_imaginary',
-					annotations: {
-						symbolSource: 'group-lift',
-						variant: 'imaginary',
-						variantOf: 'integer_decimal'
-					}
-				},
-				{
-					type: 'SYMBOL',
-					name: 'integer_decimal_plain',
-					annotations: {
-						symbolSource: 'group-lift',
-						variant: 'plain',
-						variantOf: 'integer_decimal',
-						default: true
-					}
-				}
-			],
-			annotations: {
-				tokenForm: true
-			}
-		},
-		_kw_radix_prefix: {
-			type: 'BLANK'
-		},
-		integer_hex_long: {
-			type: 'TOKEN',
-			content: {
-				type: 'SEQ',
-				members: [
-					{
-						type: 'FIELD',
-						name: 'radix_prefix',
-						content: {
-							type: 'CHOICE',
-							members: [
-								{
-									type: 'STRING',
-									value: '0x'
-								},
-								{
-									type: 'STRING',
-									value: '0X'
-								}
-							]
-						},
-						annotations: {
-							fieldSource: 'override'
-						}
-					},
-					{
-						type: 'REPEAT1',
-						content: {
-							type: 'PATTERN',
-							value: '_?[A-Fa-f0-9]+'
-						}
-					},
-					{
-						type: 'FIELD',
-						name: 'marker',
-						content: {
-							type: 'CHOICE',
-							members: [
-								{
-									type: 'STRING',
-									value: 'L'
-								},
-								{
-									type: 'STRING',
-									value: 'l'
-								}
-							]
-						},
-						annotations: {
-							fieldSource: 'override'
-						}
-					}
-				]
-			},
-			annotations: {
-				tokenForm: true,
-				hoisted: true
-			}
-		},
-		integer_hex_plain: {
-			type: 'TOKEN',
-			content: {
-				type: 'SEQ',
-				members: [
-					{
-						type: 'FIELD',
-						name: 'radix_prefix',
-						content: {
-							type: 'CHOICE',
-							members: [
-								{
-									type: 'STRING',
-									value: '0x'
-								},
-								{
-									type: 'STRING',
-									value: '0X'
-								}
-							]
-						},
-						annotations: {
-							fieldSource: 'override'
-						}
-					},
-					{
-						type: 'REPEAT1',
-						content: {
-							type: 'PATTERN',
-							value: '_?[A-Fa-f0-9]+'
-						}
-					}
-				]
-			},
-			annotations: {
-				tokenForm: true,
-				hoisted: true
-			}
-		},
-		integer_octal_long: {
-			type: 'TOKEN',
-			content: {
-				type: 'SEQ',
-				members: [
-					{
-						type: 'FIELD',
-						name: 'radix_prefix',
-						content: {
-							type: 'CHOICE',
-							members: [
-								{
-									type: 'STRING',
-									value: '0o'
-								},
-								{
-									type: 'STRING',
-									value: '0O'
-								}
-							]
-						},
-						annotations: {
-							fieldSource: 'override'
-						}
-					},
-					{
-						type: 'REPEAT1',
-						content: {
-							type: 'PATTERN',
-							value: '_?[0-7]+'
-						}
-					},
-					{
-						type: 'FIELD',
-						name: 'marker',
-						content: {
-							type: 'CHOICE',
-							members: [
-								{
-									type: 'STRING',
-									value: 'L'
-								},
-								{
-									type: 'STRING',
-									value: 'l'
-								}
-							]
-						},
-						annotations: {
-							fieldSource: 'override'
-						}
-					}
-				]
-			},
-			annotations: {
-				tokenForm: true,
-				hoisted: true
-			}
-		},
-		integer_octal_plain: {
-			type: 'TOKEN',
-			content: {
-				type: 'SEQ',
-				members: [
-					{
-						type: 'FIELD',
-						name: 'radix_prefix',
-						content: {
-							type: 'CHOICE',
-							members: [
-								{
-									type: 'STRING',
-									value: '0o'
-								},
-								{
-									type: 'STRING',
-									value: '0O'
-								}
-							]
-						},
-						annotations: {
-							fieldSource: 'override'
-						}
-					},
-					{
-						type: 'REPEAT1',
-						content: {
-							type: 'PATTERN',
-							value: '_?[0-7]+'
-						}
-					}
-				]
-			},
-			annotations: {
-				tokenForm: true,
-				hoisted: true
-			}
-		},
-		integer_binary_long: {
-			type: 'TOKEN',
-			content: {
-				type: 'SEQ',
-				members: [
-					{
-						type: 'FIELD',
-						name: 'radix_prefix',
-						content: {
-							type: 'CHOICE',
-							members: [
-								{
-									type: 'STRING',
-									value: '0b'
-								},
-								{
-									type: 'STRING',
-									value: '0B'
-								}
-							]
-						},
-						annotations: {
-							fieldSource: 'override'
-						}
-					},
-					{
-						type: 'REPEAT1',
-						content: {
-							type: 'PATTERN',
-							value: '_?[0-1]+'
-						}
-					},
-					{
-						type: 'FIELD',
-						name: 'marker',
-						content: {
-							type: 'CHOICE',
-							members: [
-								{
-									type: 'STRING',
-									value: 'L'
-								},
-								{
-									type: 'STRING',
-									value: 'l'
-								}
-							]
-						},
-						annotations: {
-							fieldSource: 'override'
-						}
-					}
-				]
-			},
-			annotations: {
-				tokenForm: true,
-				hoisted: true
-			}
-		},
-		integer_binary_plain: {
-			type: 'TOKEN',
-			content: {
-				type: 'SEQ',
-				members: [
-					{
-						type: 'FIELD',
-						name: 'radix_prefix',
-						content: {
-							type: 'CHOICE',
-							members: [
-								{
-									type: 'STRING',
-									value: '0b'
-								},
-								{
-									type: 'STRING',
-									value: '0B'
-								}
-							]
-						},
-						annotations: {
-							fieldSource: 'override'
-						}
-					},
-					{
-						type: 'REPEAT1',
-						content: {
-							type: 'PATTERN',
-							value: '_?[0-1]+'
-						}
-					}
-				]
-			},
-			annotations: {
-				tokenForm: true,
-				hoisted: true
-			}
-		},
-		integer_legacy_octal_long: {
-			type: 'TOKEN',
-			content: {
-				type: 'SEQ',
-				members: [
-					{
-						type: 'STRING',
-						value: '0'
-					},
-					{
-						type: 'PATTERN',
-						value: '0*[1-7][0-7]*'
-					},
-					{
-						type: 'FIELD',
-						name: 'marker',
-						content: {
-							type: 'CHOICE',
-							members: [
-								{
-									type: 'STRING',
-									value: 'L'
-								},
-								{
-									type: 'STRING',
-									value: 'l'
-								}
-							]
-						},
-						annotations: {
-							fieldSource: 'override'
-						}
-					}
-				]
-			},
-			annotations: {
-				tokenForm: true,
-				hoisted: true
-			}
-		},
-		integer_legacy_octal_plain: {
-			type: 'TOKEN',
-			content: {
-				type: 'SEQ',
-				members: [
-					{
-						type: 'STRING',
-						value: '0'
-					},
-					{
-						type: 'PATTERN',
-						value: '0*[1-7][0-7]*'
-					}
-				]
-			},
-			annotations: {
-				tokenForm: true,
-				hoisted: true
-			}
-		},
-		integer_decimal_long: {
-			type: 'TOKEN',
-			content: {
-				type: 'SEQ',
-				members: [
-					{
-						type: 'REPEAT1',
-						content: {
-							type: 'PATTERN',
-							value: '[0-9]+_?'
-						}
-					},
-					{
-						type: 'FIELD',
-						name: 'marker',
-						content: {
-							type: 'CHOICE',
-							members: [
-								{
-									type: 'STRING',
-									value: 'L'
-								},
-								{
-									type: 'STRING',
-									value: 'l'
-								}
-							]
-						},
-						annotations: {
-							fieldSource: 'override'
-						}
-					}
-				]
-			},
-			annotations: {
-				tokenForm: true,
-				hoisted: true
-			}
-		},
-		integer_decimal_imaginary: {
-			type: 'TOKEN',
-			content: {
-				type: 'SEQ',
-				members: [
-					{
-						type: 'REPEAT1',
-						content: {
-							type: 'PATTERN',
-							value: '[0-9]+_?'
-						}
-					},
-					{
-						type: 'PATTERN',
-						value: '[jJ]'
-					}
-				]
-			},
-			annotations: {
-				tokenForm: true,
-				hoisted: true
-			}
-		},
-		integer_decimal_plain: {
-			type: 'TOKEN',
-			content: {
-				type: 'SEQ',
-				members: [
-					{
-						type: 'REPEAT1',
-						content: {
-							type: 'PATTERN',
-							value: '[0-9]+_?'
-						}
-					}
-				]
-			},
-			annotations: {
-				tokenForm: true,
-				hoisted: true
-			}
-		},
-		float_point: {
-			type: 'TOKEN',
-			content: {
-				type: 'SEQ',
-				members: [
-					{
-						type: 'SEQ',
-						members: [
-							{
-								type: 'FIELD',
-								name: 'integer',
-								content: {
-									type: 'REPEAT1',
-									content: {
-										type: 'PATTERN',
-										value: '[0-9]+_?'
-									}
-								},
-								annotations: {
-									fieldSource: 'override'
-								}
-							},
-							{
-								type: 'STRING',
-								value: '.'
-							},
-							{
-								type: 'FIELD',
-								name: 'fraction',
-								content: {
-									type: 'CHOICE',
-									members: [
-										{
-											type: 'REPEAT1',
-											content: {
-												type: 'PATTERN',
-												value: '[0-9]+_?'
-											}
-										},
-										{
-											type: 'BLANK'
-										}
-									]
-								},
-								annotations: {
-									fieldSource: 'override'
-								}
-							},
-							{
-								type: 'CHOICE',
-								members: [
-									{
-										type: 'SEQ',
-										members: [
-											{
-												type: 'SEQ',
-												members: [
-													{
-														type: 'FIELD',
-														name: 'marker',
-														content: {
-															type: 'CHOICE',
-															members: [
-																{
-																	type: 'STRING',
-																	value: 'e'
-																},
-																{
-																	type: 'STRING',
-																	value: 'E'
-																}
-															]
-														},
-														annotations: {
-															fieldSource: 'override'
-														}
-													},
-													{
-														type: 'FIELD',
-														name: 'exponent_sign',
-														content: {
-															type: 'CHOICE',
-															members: [
-																{
-																	type: 'CHOICE',
-																	members: [
-																		{
-																			type: 'STRING',
-																			value: '-'
-																		},
-																		{
-																			type: 'STRING',
-																			value: '+'
-																		}
-																	]
-																},
-																{
-																	type: 'BLANK'
-																}
-															]
-														},
-														annotations: {
-															fieldSource: 'override'
-														}
-													}
-												]
-											},
-											{
-												type: 'FIELD',
-												name: 'exponent',
-												content: {
-													type: 'REPEAT1',
-													content: {
-														type: 'PATTERN',
-														value: '[0-9]+_?'
-													}
-												},
-												annotations: {
-													fieldSource: 'override'
-												}
-											}
-										]
-									},
-									{
-										type: 'BLANK'
-									}
-								]
-							}
-						]
-					},
-					{
-						type: 'FIELD',
-						name: 'imaginary',
-						content: {
-							type: 'CHOICE',
-							members: [
-								{
-									type: 'PATTERN',
-									value: '[jJ]'
-								},
-								{
-									type: 'BLANK'
-								}
-							]
-						},
-						annotations: {
-							fieldSource: 'override'
-						}
-					}
-				]
-			},
-			annotations: {
-				tokenForm: true,
-				hoisted: true
-			}
-		},
-		float_leading_point: {
-			type: 'TOKEN',
-			content: {
-				type: 'SEQ',
-				members: [
-					{
-						type: 'SEQ',
-						members: [
-							{
-								type: 'FIELD',
-								name: 'integer',
-								content: {
-									type: 'CHOICE',
-									members: [
-										{
-											type: 'REPEAT1',
-											content: {
-												type: 'PATTERN',
-												value: '[0-9]+_?'
-											}
-										},
-										{
-											type: 'BLANK'
-										}
-									]
-								},
-								annotations: {
-									fieldSource: 'override'
-								}
-							},
-							{
-								type: 'STRING',
-								value: '.'
-							},
-							{
-								type: 'FIELD',
-								name: 'fraction',
-								content: {
-									type: 'REPEAT1',
-									content: {
-										type: 'PATTERN',
-										value: '[0-9]+_?'
-									}
-								},
-								annotations: {
-									fieldSource: 'override'
-								}
-							},
-							{
-								type: 'CHOICE',
-								members: [
-									{
-										type: 'SEQ',
-										members: [
-											{
-												type: 'SEQ',
-												members: [
-													{
-														type: 'FIELD',
-														name: 'marker',
-														content: {
-															type: 'CHOICE',
-															members: [
-																{
-																	type: 'STRING',
-																	value: 'e'
-																},
-																{
-																	type: 'STRING',
-																	value: 'E'
-																}
-															]
-														},
-														annotations: {
-															fieldSource: 'override'
-														}
-													},
-													{
-														type: 'FIELD',
-														name: 'exponent_sign',
-														content: {
-															type: 'CHOICE',
-															members: [
-																{
-																	type: 'CHOICE',
-																	members: [
-																		{
-																			type: 'STRING',
-																			value: '-'
-																		},
-																		{
-																			type: 'STRING',
-																			value: '+'
-																		}
-																	]
-																},
-																{
-																	type: 'BLANK'
-																}
-															]
-														},
-														annotations: {
-															fieldSource: 'override'
-														}
-													}
-												]
-											},
-											{
-												type: 'FIELD',
-												name: 'exponent',
-												content: {
-													type: 'REPEAT1',
-													content: {
-														type: 'PATTERN',
-														value: '[0-9]+_?'
-													}
-												},
-												annotations: {
-													fieldSource: 'override'
-												}
-											}
-										]
-									},
-									{
-										type: 'BLANK'
-									}
-								]
-							}
-						]
-					},
-					{
-						type: 'FIELD',
-						name: 'imaginary',
-						content: {
-							type: 'CHOICE',
-							members: [
-								{
-									type: 'PATTERN',
-									value: '[jJ]'
-								},
-								{
-									type: 'BLANK'
-								}
-							]
-						},
-						annotations: {
-							fieldSource: 'override'
-						}
-					}
-				]
-			},
-			annotations: {
-				tokenForm: true,
-				hoisted: true
-			}
-		},
-		float_scientific: {
-			type: 'TOKEN',
-			content: {
-				type: 'SEQ',
-				members: [
-					{
-						type: 'SEQ',
-						members: [
-							{
-								type: 'FIELD',
-								name: 'integer',
-								content: {
-									type: 'REPEAT1',
-									content: {
-										type: 'PATTERN',
-										value: '[0-9]+_?'
-									}
-								},
-								annotations: {
-									fieldSource: 'override'
-								}
-							},
-							{
-								type: 'SEQ',
-								members: [
-									{
-										type: 'SEQ',
-										members: [
-											{
-												type: 'FIELD',
-												name: 'marker',
-												content: {
-													type: 'CHOICE',
-													members: [
-														{
-															type: 'STRING',
-															value: 'e'
-														},
-														{
-															type: 'STRING',
-															value: 'E'
-														}
-													]
-												},
-												annotations: {
-													fieldSource: 'override'
-												}
-											},
-											{
-												type: 'FIELD',
-												name: 'exponent_sign',
-												content: {
-													type: 'CHOICE',
-													members: [
-														{
-															type: 'CHOICE',
-															members: [
-																{
-																	type: 'STRING',
-																	value: '-'
-																},
-																{
-																	type: 'STRING',
-																	value: '+'
-																}
-															]
-														},
-														{
-															type: 'BLANK'
-														}
-													]
-												},
-												annotations: {
-													fieldSource: 'override'
-												}
-											}
-										]
-									},
-									{
-										type: 'FIELD',
-										name: 'exponent',
-										content: {
-											type: 'REPEAT1',
-											content: {
-												type: 'PATTERN',
-												value: '[0-9]+_?'
-											}
-										},
-										annotations: {
-											fieldSource: 'override'
-										}
-									}
-								]
-							}
-						]
-					},
-					{
-						type: 'FIELD',
-						name: 'imaginary',
-						content: {
-							type: 'CHOICE',
-							members: [
-								{
-									type: 'PATTERN',
-									value: '[jJ]'
-								},
-								{
-									type: 'BLANK'
-								}
-							]
-						},
-						annotations: {
-							fieldSource: 'override'
-						}
-					}
-				]
-			},
-			annotations: {
-				tokenForm: true,
-				hoisted: true
-			}
-		},
-		_kw_integer: {
-			type: 'BLANK'
-		},
-		_kw_fraction: {
-			type: 'BLANK'
-		},
-		_kw_exponent: {
-			type: 'BLANK'
-		},
-		_kw_imaginary: {
-			type: 'BLANK'
-		},
-		escape_sequence_unicode_fixed: {
-			type: 'IMMEDIATE_TOKEN',
-			content: {
-				type: 'PREC',
-				content: {
-					type: 'SEQ',
-					members: [
-						{
-							type: 'STRING',
-							value: '\\'
-						},
-						{
-							type: 'PATTERN',
-							value: 'u[a-fA-F\\d]{4}'
-						}
-					]
-				},
-				value: 1
-			},
-			annotations: {
-				tokenForm: true,
-				hoisted: true
-			}
-		},
-		escape_sequence_unicode_wide: {
-			type: 'IMMEDIATE_TOKEN',
-			content: {
-				type: 'PREC',
-				content: {
-					type: 'SEQ',
-					members: [
-						{
-							type: 'STRING',
-							value: '\\'
-						},
-						{
-							type: 'PATTERN',
-							value: 'U[a-fA-F\\d]{8}'
-						}
-					]
-				},
-				value: 1
-			},
-			annotations: {
-				tokenForm: true,
-				hoisted: true
-			}
-		},
-		escape_sequence_hex: {
-			type: 'IMMEDIATE_TOKEN',
-			content: {
-				type: 'PREC',
-				content: {
-					type: 'SEQ',
-					members: [
-						{
-							type: 'STRING',
-							value: '\\'
-						},
-						{
-							type: 'PATTERN',
-							value: 'x[a-fA-F\\d]{2}'
-						}
-					]
-				},
-				value: 1
-			},
-			annotations: {
-				tokenForm: true,
-				hoisted: true
-			}
-		},
-		escape_sequence_octal: {
-			type: 'IMMEDIATE_TOKEN',
-			content: {
-				type: 'PREC',
-				content: {
-					type: 'SEQ',
-					members: [
-						{
-							type: 'STRING',
-							value: '\\'
-						},
-						{
-							type: 'PATTERN',
-							value: '\\d{1,3}'
-						}
-					]
-				},
-				value: 1
-			},
-			annotations: {
-				tokenForm: true,
-				hoisted: true
-			}
-		},
-		escape_sequence_line_break: {
-			type: 'IMMEDIATE_TOKEN',
-			content: {
-				type: 'PREC',
-				content: {
-					type: 'SEQ',
-					members: [
-						{
-							type: 'STRING',
-							value: '\\'
-						},
-						{
-							type: 'PATTERN',
-							value: '\\r?\\n'
-						}
-					]
-				},
-				value: 1
-			},
-			annotations: {
-				tokenForm: true,
-				hoisted: true
-			}
-		},
-		escape_sequence_simple: {
-			type: 'IMMEDIATE_TOKEN',
-			content: {
-				type: 'PREC',
-				content: {
-					type: 'SEQ',
-					members: [
-						{
-							type: 'STRING',
-							value: '\\'
-						},
-						{
-							type: 'PATTERN',
-							value: '[\'"abfrntv\\\\]'
-						}
-					]
-				},
-				value: 1
-			},
-			annotations: {
-				tokenForm: true,
-				hoisted: true
-			}
-		},
-		escape_sequence_named: {
-			type: 'IMMEDIATE_TOKEN',
-			content: {
-				type: 'PREC',
-				content: {
-					type: 'SEQ',
-					members: [
-						{
-							type: 'STRING',
-							value: '\\'
-						},
-						{
-							type: 'PATTERN',
-							value: 'N\\{[^}]+\\}'
-						}
-					]
-				},
-				value: 1
-			},
-			annotations: {
-				tokenForm: true,
-				hoisted: true
-			}
-		},
-		line_continuation_newline: {
-			type: 'TOKEN',
-			content: {
-				type: 'SEQ',
-				members: [
-					{
-						type: 'STRING',
-						value: '\\'
-					},
-					{
-						type: 'SEQ',
-						members: [
-							{
-								type: 'CHOICE',
-								members: [
-									{
-										type: 'STRING',
-										value: '\r'
-									},
-									{
-										type: 'BLANK'
-									}
-								]
-							},
-							{
-								type: 'STRING',
-								value: '\n'
-							}
-						]
-					}
-				]
-			},
-			annotations: {
-				tokenForm: true,
-				hoisted: true
-			}
-		},
-		line_continuation_nul: {
-			type: 'TOKEN',
-			content: {
-				type: 'SEQ',
-				members: [
-					{
-						type: 'STRING',
-						value: '\\'
-					},
-					{
-						type: 'STRING',
-						value: '\u0000'
-					}
-				]
-			},
-			annotations: {
-				tokenForm: true,
-				hoisted: true
-			}
-		},
-		_parameters_elements: {
-			type: 'BLANK'
-		},
-		_kw_elements: {
-			type: 'BLANK'
-		},
-		_kw_arguments: {
-			type: 'BLANK'
-		},
-		_kw_left: {
-			type: 'BLANK'
-		},
-		_kw_comparators: {
-			type: 'BLANK'
-		},
-		_kw_sign: {
-			type: 'STRING',
-			value: '-'
-		},
-		_kw_real: {
-			type: 'BLANK'
-		},
-		_kw_operator: {
-			type: 'BLANK'
-		},
-		_kw_body: {
-			type: 'BLANK'
-		},
-		_kw_condition: {
-			type: 'BLANK'
-		},
-		_kw_alternative: {
-			type: 'BLANK'
-		},
-		simple_pattern_negative: {
-			type: 'PREC',
-			content: {
-				type: 'SEQ',
-				members: [
-					{
-						type: 'STRING',
-						value: '-'
-					},
-					{
-						type: 'FIELD',
-						name: 'value',
-						content: {
-							type: 'CHOICE',
-							members: [
-								{
-									type: 'SYMBOL',
-									name: 'integer'
-								},
-								{
-									type: 'SYMBOL',
-									name: 'float'
-								}
-							]
-						},
-						annotations: {
-							fieldSource: 'override'
-						}
-					}
-				],
-				annotations: {
-					hoisted: true
-				}
-			},
-			value: 1
-		},
-		_kw_base_type: {
-			type: 'BLANK'
-		},
-		_kw_constraint: {
-			type: 'BLANK'
-		},
-		_kw_newline: {
-			type: 'BLANK'
-		},
-		_kw_group: {
-			type: 'BLANK'
-		},
-		except_clause_exception_list: {
-			type: 'SEQ',
-			members: [
-				{
-					type: 'FIELD',
-					name: 'value',
-					content: {
-						type: 'SYMBOL',
-						name: 'expression'
-					}
-				},
-				{
-					type: 'REPEAT',
-					content: {
-						type: 'SEQ',
-						members: [
-							{
-								type: 'STRING',
-								value: ','
-							},
-							{
-								type: 'FIELD',
-								name: 'value',
-								content: {
-									type: 'SYMBOL',
-									name: 'expression'
-								}
-							}
-						]
-					}
-				}
-			],
-			annotations: {
-				hoisted: true
-			}
-		},
-		except_clause_bare: {
-			type: 'BLANK'
-		},
-		except_clause_exception: {
-			type: 'CHOICE',
-			members: [
-				{
-					type: 'SYMBOL',
-					name: 'except_clause_exception_as',
-					annotations: {
-						variant: 'as',
-						variantOf: 'except_clause_exception'
-					}
-				},
-				{
-					type: 'SYMBOL',
-					name: 'except_clause_exception_list',
-					annotations: {
-						variant: 'list',
-						variantOf: 'except_clause_exception'
-					}
-				}
-			],
-			annotations: {
-				hoisted: true
-			}
-		},
-		_kw_exception: {
-			type: 'BLANK'
-		},
-		_kw_in_clause: {
-			type: 'BLANK'
-		},
-		_kw_trailing_comma: {
-			type: 'STRING',
-			value: ','
-		},
-		_parenthesized_import_list: {
-			type: 'SEQ',
-			members: [
-				{
-					type: 'STRING',
-					value: '('
-				},
-				{
-					type: 'ALIAS',
-					content: {
-						type: 'SYMBOL',
-						name: '_import_list'
-					},
-					named: true,
-					value: 'import_list',
-					annotations: {
-						aliasSource: 'visible-group'
-					}
-				},
-				{
-					type: 'STRING',
-					value: ')'
-				}
-			],
-			annotations: {
-				hoisted: true
-			}
-		},
-		_kw_debug: {
-			type: 'STRING',
-			value: '='
-		},
-		_kw_value: {
-			type: 'BLANK'
-		},
-		_kw_start: {
-			type: 'BLANK'
-		},
-		_kw_stop: {
-			type: 'BLANK'
-		},
-		_kw_step: {
-			type: 'BLANK'
-		},
-		splat_pattern_list: {
-			type: 'PREC',
-			content: {
-				type: 'SEQ',
-				members: [
-					{
-						type: 'STRING',
-						value: '*',
-						annotations: {
-							variantOf: 'splat_pattern',
-							definedBy: 'enrich'
-						}
-					},
-					{
-						type: 'FIELD',
-						name: 'name',
-						content: {
-							type: 'CHOICE',
-							members: [
-								{
-									type: 'SYMBOL',
-									name: 'identifier'
-								},
-								{
-									type: 'STRING',
-									value: '_'
-								}
-							]
-						},
-						annotations: {
-							fieldSource: 'override'
-						}
-					}
-				],
-				annotations: {
-					hoisted: true
-				}
-			},
-			value: 1
-		},
-		splat_pattern_dictionary: {
-			type: 'PREC',
-			content: {
-				type: 'SEQ',
-				members: [
-					{
-						type: 'STRING',
-						value: '**',
-						annotations: {
-							variantOf: 'splat_pattern',
-							definedBy: 'enrich'
-						}
-					},
-					{
-						type: 'FIELD',
-						name: 'name',
-						content: {
-							type: 'CHOICE',
-							members: [
-								{
-									type: 'SYMBOL',
-									name: 'identifier'
-								},
-								{
-									type: 'STRING',
-									value: '_'
-								}
-							]
-						},
-						annotations: {
-							fieldSource: 'override'
-						}
-					}
-				],
-				annotations: {
-					hoisted: true
-				}
-			},
-			value: 1
-		},
-		_kw_except_clauses: {
-			type: 'BLANK'
-		},
-		_kw_right: {
-			type: 'BLANK'
-		},
-		_kw_level: {
-			type: 'BLANK'
-		},
-		_kw_names: {
-			type: 'BLANK'
-		},
-		assignment_eq: {
-			type: 'SEQ',
-			members: [
-				{
-					type: 'FIELD',
-					name: 'left',
-					content: {
-						type: 'SYMBOL',
-						name: '_left_hand_side'
-					}
-				},
-				{
-					type: 'SEQ',
-					members: [
-						{
-							type: 'STRING',
-							value: '='
-						},
-						{
-							type: 'FIELD',
-							name: 'right',
-							content: {
-								type: 'CHOICE',
-								members: [
-									{
-										type: 'SYMBOL',
-										name: '_right_hand_side'
-									},
-									{
-										type: 'SYMBOL',
-										name: 'assignment'
-									}
-								]
-							},
-							annotations: {
-								fieldSource: 'override'
-							}
-						}
-					],
-					annotations: {
-						variantOf: 'assignment',
-						definedBy: 'enrich'
-					}
-				}
-			],
-			annotations: {
-				hoisted: true
-			}
-		},
-		assignment_type: {
-			type: 'SEQ',
-			members: [
-				{
-					type: 'FIELD',
-					name: 'left',
-					content: {
-						type: 'SYMBOL',
-						name: '_left_hand_side'
-					}
-				},
-				{
-					type: 'SEQ',
-					members: [
-						{
-							type: 'STRING',
-							value: ':'
-						},
-						{
-							type: 'FIELD',
-							name: 'type',
-							content: {
-								type: 'SYMBOL',
-								name: 'type'
-							}
-						}
-					],
-					annotations: {
-						variantOf: 'assignment',
-						definedBy: 'enrich'
-					}
-				}
-			],
-			annotations: {
-				hoisted: true
-			}
-		},
-		assignment_typed: {
-			type: 'SEQ',
-			members: [
-				{
-					type: 'FIELD',
-					name: 'left',
-					content: {
-						type: 'SYMBOL',
-						name: '_left_hand_side'
-					}
-				},
-				{
-					type: 'SEQ',
-					members: [
-						{
-							type: 'STRING',
-							value: ':'
-						},
-						{
-							type: 'FIELD',
-							name: 'type',
-							content: {
-								type: 'SYMBOL',
-								name: 'type'
-							}
-						},
-						{
-							type: 'STRING',
-							value: '='
-						},
-						{
-							type: 'FIELD',
-							name: 'right',
-							content: {
-								type: 'SYMBOL',
-								name: '_right_hand_side'
-							}
-						}
-					],
-					annotations: {
-						hoisted: true
-					}
-				}
-			],
-			annotations: {
-				hoisted: true
-			}
-		},
-		expression_statement_tuple: {
-			type: 'SEQ',
-			members: [
-				{
-					type: 'FIELD',
-					name: 'item',
-					content: {
-						type: 'SYMBOL',
-						name: 'expression'
-					},
-					annotations: {
-						fieldSource: 'enriched'
-					}
-				},
-				{
-					type: 'REPEAT',
-					content: {
-						type: 'SEQ',
-						members: [
-							{
-								type: 'STRING',
-								value: ','
-							},
-							{
-								type: 'FIELD',
-								name: 'item',
-								content: {
-									type: 'SYMBOL',
-									name: 'expression'
-								},
-								annotations: {
-									fieldSource: 'enriched'
-								}
-							}
-						]
-					}
-				},
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'STRING',
-							value: ','
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				}
-			],
-			annotations: {
-				hoisted: true
-			}
-		},
-		with_clause_bare: {
-			type: 'SEQ',
-			members: [
-				{
-					type: 'FIELD',
-					name: 'item',
-					content: {
-						type: 'SYMBOL',
-						name: 'with_item'
-					},
-					annotations: {
-						fieldSource: 'enriched'
-					}
-				},
-				{
-					type: 'REPEAT',
-					content: {
-						type: 'SEQ',
-						members: [
-							{
-								type: 'STRING',
-								value: ','
-							},
-							{
-								type: 'FIELD',
-								name: 'item',
-								content: {
-									type: 'SYMBOL',
-									name: 'with_item'
-								},
-								annotations: {
-									fieldSource: 'enriched'
-								}
-							}
-						]
-					}
-				},
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'STRING',
-							value: ','
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				}
-			],
-			annotations: {
-				hoisted: true
-			}
-		},
-		with_clause_paren: {
-			type: 'SEQ',
-			members: [
-				{
-					type: 'STRING',
-					value: '('
-				},
-				{
-					type: 'FIELD',
-					name: 'with_items',
-					content: {
-						type: 'SYMBOL',
-						name: 'with_clause_with_items',
-						annotations: {
-							symbolSource: 'group-lift'
-						}
-					},
-					annotations: {
-						fieldSource: 'enriched'
-					}
-				},
-				{
-					type: 'STRING',
-					value: ')'
-				}
-			],
-			annotations: {
-				hoisted: true
-			}
-		},
-		suite_inline: {
-			type: 'SYMBOL',
-			name: '_simple_statements',
-			annotations: {
-				hoisted: true
-			}
-		},
-		suite_block: {
-			type: 'SEQ',
-			members: [
-				{
-					type: 'ALIAS',
-					content: {
-						type: 'SYMBOL',
-						name: '_indent'
-					},
-					named: true,
-					value: 'indent'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'block'
-				}
-			],
-			annotations: {
-				hoisted: true
-			}
-		},
-		suite_empty: {
-			type: 'ALIAS',
-			content: {
-				type: 'SYMBOL',
-				name: '_newline',
-				annotations: {
-					hoisted: true
-				}
-			},
-			named: true,
-			value: 'newline'
-		},
-		_comparison_operator_comparator: {
-			type: 'SEQ',
-			members: [
-				{
-					type: 'FIELD',
-					name: 'operators',
-					content: {
-						type: 'CHOICE',
-						members: [
-							{
-								type: 'STRING',
-								value: '<'
-							},
-							{
-								type: 'STRING',
-								value: '<='
-							},
-							{
-								type: 'STRING',
-								value: '=='
-							},
-							{
-								type: 'STRING',
-								value: '!='
-							},
-							{
-								type: 'STRING',
-								value: '>='
-							},
-							{
-								type: 'STRING',
-								value: '>'
-							},
-							{
-								type: 'STRING',
-								value: '<>'
-							},
-							{
-								type: 'STRING',
-								value: 'in'
-							},
-							{
-								type: 'ALIAS',
-								content: {
-									type: 'SYMBOL',
-									name: '_not_in'
-								},
-								named: false,
-								value: 'not in'
-							},
-							{
-								type: 'STRING',
-								value: 'is'
-							},
-							{
-								type: 'ALIAS',
-								content: {
-									type: 'SYMBOL',
-									name: '_is_not'
-								},
-								named: false,
-								value: 'is not'
-							}
-						]
-					},
-					annotations: {
-						fieldSource: 'override'
-					}
-				},
-				{
-					type: 'SYMBOL',
-					name: 'primary_expression'
-				}
-			],
-			annotations: {
-				hoisted: true
-			}
-		},
-		_yield_from_clause: {
-			type: 'SEQ',
-			members: [
-				{
-					type: 'STRING',
-					value: 'from'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'expression'
-				}
-			],
-			annotations: {
-				hoisted: true
-			}
-		},
-		type_param_type_var: {
-			type: 'SEQ',
-			members: [
-				{
-					type: 'FIELD',
-					name: 'name',
-					content: {
-						type: 'SYMBOL',
-						name: 'identifier'
-					},
-					annotations: {
-						fieldSource: 'override'
-					}
-				},
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'SYMBOL',
-							name: '_type_param_optional1'
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				}
-			],
-			annotations: {
-				hoisted: true
-			}
-		},
-		type_param_type_var_tuple: {
-			type: 'SEQ',
-			members: [
-				{
-					type: 'STRING',
-					value: '*'
-				},
-				{
-					type: 'FIELD',
-					name: 'name',
-					content: {
-						type: 'SYMBOL',
-						name: 'identifier'
-					},
-					annotations: {
-						fieldSource: 'override'
-					}
-				}
-			],
-			annotations: {
-				hoisted: true
-			}
-		},
-		type_param_param_spec: {
-			type: 'SEQ',
-			members: [
-				{
-					type: 'STRING',
-					value: '**'
-				},
-				{
-					type: 'FIELD',
-					name: 'name',
-					content: {
-						type: 'SYMBOL',
-						name: 'identifier'
-					},
-					annotations: {
-						fieldSource: 'override'
-					}
-				}
-			],
-			annotations: {
-				hoisted: true
-			}
-		},
 		_layout: {
 			type: 'CHOICE',
 			members: [
 				{
-					type: 'ALIAS',
-					content: {
-						type: 'SYMBOL',
-						name: '_tight'
-					},
-					named: true,
-					value: 'tight'
+					type: 'SYMBOL',
+					name: '_tight'
 				},
 				{
-					type: 'ALIAS',
-					content: {
-						type: 'SYMBOL',
-						name: '_space'
-					},
-					named: true,
-					value: 'space'
+					type: 'SYMBOL',
+					name: '_space'
 				},
 				{
-					type: 'ALIAS',
-					content: {
-						type: 'SYMBOL',
-						name: '_tab'
-					},
-					named: true,
-					value: 'tab'
+					type: 'SYMBOL',
+					name: '_tab'
 				},
 				{
-					type: 'ALIAS',
-					content: {
-						type: 'SYMBOL',
-						name: '_newline'
-					},
-					named: true,
-					value: 'newline'
+					type: 'SYMBOL',
+					name: '_newline'
 				},
 				{
-					type: 'ALIAS',
-					content: {
-						type: 'SYMBOL',
-						name: '_blankline'
-					},
-					named: true,
-					value: 'blankline'
+					type: 'SYMBOL',
+					name: '_blankline'
 				},
 				{
-					type: 'ALIAS',
-					content: {
-						type: 'SYMBOL',
-						name: '_double_blankline'
-					},
-					named: true,
-					value: 'double_blankline'
+					type: 'SYMBOL',
+					name: '_double_blankline'
 				}
 			]
 		}

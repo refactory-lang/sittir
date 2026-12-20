@@ -49,7 +49,7 @@ export const goEnrichedShape = {
 		},
 		source_file_text: {
 			type: 'PATTERN',
-			value: '\\n+'
+			value: '\\n'
 		},
 		_top_level_declaration: {
 			type: 'CHOICE',
@@ -1221,11 +1221,12 @@ export const goEnrichedShape = {
 								{
 									type: 'SYMBOL',
 									name: 'qualified_type'
+								},
+								{
+									type: 'SYMBOL',
+									name: 'negated_type'
 								}
 							]
-						},
-						annotations: {
-							fieldSource: 'override'
 						}
 					},
 					{
@@ -1712,29 +1713,76 @@ export const goEnrichedShape = {
 				type: 'CHOICE',
 				members: [
 					{
-						type: 'SYMBOL',
-						name: 'channel_type_bidirectional',
+						type: 'SEQ',
+						members: [
+							{
+								type: 'STRING',
+								value: 'chan'
+							},
+							{
+								type: 'FIELD',
+								name: 'value',
+								content: {
+									type: 'SYMBOL',
+									name: '_type'
+								}
+							}
+						],
 						annotations: {
-							variant: 'bidirectional',
-							variantOf: 'channel_type'
+							variantOf: 'channel_type',
+							definedBy: 'enrich'
 						}
 					},
 					{
-						type: 'SYMBOL',
-						name: 'channel_type_send_only',
+						type: 'SEQ',
+						members: [
+							{
+								type: 'STRING',
+								value: 'chan'
+							},
+							{
+								type: 'STRING',
+								value: '<-'
+							},
+							{
+								type: 'FIELD',
+								name: 'value',
+								content: {
+									type: 'SYMBOL',
+									name: '_type'
+								}
+							}
+						],
 						annotations: {
-							variant: 'send_only',
-							variantOf: 'channel_type'
+							variantOf: 'channel_type',
+							definedBy: 'enrich'
 						}
 					},
 					{
 						type: 'PREC',
 						content: {
-							type: 'SYMBOL',
-							name: 'channel_type_receive_only',
+							type: 'SEQ',
+							members: [
+								{
+									type: 'STRING',
+									value: '<-'
+								},
+								{
+									type: 'STRING',
+									value: 'chan'
+								},
+								{
+									type: 'FIELD',
+									name: 'value',
+									content: {
+										type: 'SYMBOL',
+										name: '_type'
+									}
+								}
+							],
 							annotations: {
-								variant: 'receive_only',
-								variantOf: 'channel_type'
+								variantOf: 'channel_type',
+								definedBy: 'enrich'
 							}
 						},
 						value: 6
@@ -3638,15 +3686,8 @@ export const goEnrichedShape = {
 						type: 'CHOICE',
 						members: [
 							{
-								type: 'FIELD',
-								name: 'trailing_comma',
-								content: {
-									type: 'SYMBOL',
-									name: '_kw_trailing_comma'
-								},
-								annotations: {
-									fieldSource: 'override'
-								}
+								type: 'STRING',
+								value: ','
 							},
 							{
 								type: 'BLANK'
@@ -4578,20 +4619,20 @@ export const goEnrichedShape = {
 			members: [
 				{
 					type: 'SYMBOL',
-					name: 'rune_literal_plain',
+					name: 'rune_literal_arm1',
 					annotations: {
 						symbolSource: 'group-lift',
-						variant: 'plain',
+						variant: 'arm1',
 						variantOf: 'rune_literal',
 						default: true
 					}
 				},
 				{
 					type: 'SYMBOL',
-					name: 'rune_literal_escaped',
+					name: 'rune_literal_arm2',
 					annotations: {
 						symbolSource: 'group-lift',
-						variant: 'escaped',
+						variant: 'arm2',
 						variantOf: 'rune_literal'
 					}
 				}
@@ -7402,25 +7443,377 @@ export const goEnrichedShape = {
 			}
 		},
 		rune_literal_arm1: {
-			type: 'BLANK'
+			type: 'TOKEN',
+			content: {
+				type: 'SEQ',
+				members: [
+					{
+						type: 'STRING',
+						value: "'"
+					},
+					{
+						type: 'PATTERN',
+						value: "[^'\\\\]"
+					},
+					{
+						type: 'STRING',
+						value: "'"
+					}
+				]
+			},
+			annotations: {
+				tokenForm: true,
+				hoisted: true
+			}
 		},
 		rune_literal_arm2: {
-			type: 'BLANK'
+			type: 'CHOICE',
+			members: [
+				{
+					type: 'SYMBOL',
+					name: 'rune_literal_arm2_arm1',
+					annotations: {
+						symbolSource: 'group-lift',
+						variant: 'arm1',
+						variantOf: 'rune_literal_arm2',
+						default: true
+					}
+				},
+				{
+					type: 'SYMBOL',
+					name: 'rune_literal_arm2_arm2',
+					annotations: {
+						symbolSource: 'group-lift',
+						variant: 'rune_literal_arm2_arm2',
+						variantOf: 'rune_literal_arm2'
+					}
+				},
+				{
+					type: 'SYMBOL',
+					name: 'rune_literal_arm2_arm3',
+					annotations: {
+						symbolSource: 'group-lift',
+						variant: 'arm3',
+						variantOf: 'rune_literal_arm2'
+					}
+				},
+				{
+					type: 'SYMBOL',
+					name: 'rune_literal_arm2_arm4',
+					annotations: {
+						symbolSource: 'group-lift',
+						variant: 'arm4',
+						variantOf: 'rune_literal_arm2'
+					}
+				},
+				{
+					type: 'SYMBOL',
+					name: 'rune_literal_arm2_arm5',
+					annotations: {
+						symbolSource: 'group-lift',
+						variant: 'arm5',
+						variantOf: 'rune_literal_arm2'
+					}
+				}
+			],
+			annotations: {
+				tokenForm: true
+			}
 		},
 		rune_literal_arm2_arm1: {
-			type: 'BLANK'
+			type: 'TOKEN',
+			content: {
+				type: 'SEQ',
+				members: [
+					{
+						type: 'STRING',
+						value: "'"
+					},
+					{
+						type: 'SEQ',
+						members: [
+							{
+								type: 'STRING',
+								value: '\\'
+							},
+							{
+								type: 'SEQ',
+								members: [
+									{
+										type: 'STRING',
+										value: 'x'
+									},
+									{
+										type: 'PATTERN',
+										value: '[0-9a-fA-F]'
+									},
+									{
+										type: 'PATTERN',
+										value: '[0-9a-fA-F]'
+									}
+								]
+							}
+						]
+					},
+					{
+						type: 'STRING',
+						value: "'"
+					}
+				]
+			},
+			annotations: {
+				tokenForm: true,
+				hoisted: true
+			}
 		},
 		rune_literal_arm2_arm2: {
-			type: 'BLANK'
+			type: 'TOKEN',
+			content: {
+				type: 'SEQ',
+				members: [
+					{
+						type: 'STRING',
+						value: "'"
+					},
+					{
+						type: 'SEQ',
+						members: [
+							{
+								type: 'STRING',
+								value: '\\'
+							},
+							{
+								type: 'SEQ',
+								members: [
+									{
+										type: 'PATTERN',
+										value: '[0-7]'
+									},
+									{
+										type: 'PATTERN',
+										value: '[0-7]'
+									},
+									{
+										type: 'PATTERN',
+										value: '[0-7]'
+									}
+								]
+							}
+						]
+					},
+					{
+						type: 'STRING',
+						value: "'"
+					}
+				]
+			},
+			annotations: {
+				tokenForm: true,
+				hoisted: true
+			}
 		},
 		rune_literal_arm2_arm3: {
-			type: 'BLANK'
+			type: 'TOKEN',
+			content: {
+				type: 'SEQ',
+				members: [
+					{
+						type: 'STRING',
+						value: "'"
+					},
+					{
+						type: 'SEQ',
+						members: [
+							{
+								type: 'STRING',
+								value: '\\'
+							},
+							{
+								type: 'SEQ',
+								members: [
+									{
+										type: 'STRING',
+										value: 'u'
+									},
+									{
+										type: 'PATTERN',
+										value: '[0-9a-fA-F]'
+									},
+									{
+										type: 'PATTERN',
+										value: '[0-9a-fA-F]'
+									},
+									{
+										type: 'PATTERN',
+										value: '[0-9a-fA-F]'
+									},
+									{
+										type: 'PATTERN',
+										value: '[0-9a-fA-F]'
+									}
+								]
+							}
+						]
+					},
+					{
+						type: 'STRING',
+						value: "'"
+					}
+				]
+			},
+			annotations: {
+				tokenForm: true,
+				hoisted: true
+			}
 		},
 		rune_literal_arm2_arm4: {
-			type: 'BLANK'
+			type: 'TOKEN',
+			content: {
+				type: 'SEQ',
+				members: [
+					{
+						type: 'STRING',
+						value: "'"
+					},
+					{
+						type: 'SEQ',
+						members: [
+							{
+								type: 'STRING',
+								value: '\\'
+							},
+							{
+								type: 'SEQ',
+								members: [
+									{
+										type: 'STRING',
+										value: 'U'
+									},
+									{
+										type: 'PATTERN',
+										value: '[0-9a-fA-F]'
+									},
+									{
+										type: 'PATTERN',
+										value: '[0-9a-fA-F]'
+									},
+									{
+										type: 'PATTERN',
+										value: '[0-9a-fA-F]'
+									},
+									{
+										type: 'PATTERN',
+										value: '[0-9a-fA-F]'
+									},
+									{
+										type: 'PATTERN',
+										value: '[0-9a-fA-F]'
+									},
+									{
+										type: 'PATTERN',
+										value: '[0-9a-fA-F]'
+									},
+									{
+										type: 'PATTERN',
+										value: '[0-9a-fA-F]'
+									},
+									{
+										type: 'PATTERN',
+										value: '[0-9a-fA-F]'
+									}
+								]
+							}
+						]
+					},
+					{
+						type: 'STRING',
+						value: "'"
+					}
+				]
+			},
+			annotations: {
+				tokenForm: true,
+				hoisted: true
+			}
 		},
 		rune_literal_arm2_arm5: {
-			type: 'BLANK'
+			type: 'TOKEN',
+			content: {
+				type: 'SEQ',
+				members: [
+					{
+						type: 'STRING',
+						value: "'"
+					},
+					{
+						type: 'SEQ',
+						members: [
+							{
+								type: 'STRING',
+								value: '\\'
+							},
+							{
+								type: 'SEQ',
+								members: [
+									{
+										type: 'CHOICE',
+										members: [
+											{
+												type: 'STRING',
+												value: 'a'
+											},
+											{
+												type: 'STRING',
+												value: 'b'
+											},
+											{
+												type: 'STRING',
+												value: 'f'
+											},
+											{
+												type: 'STRING',
+												value: 'n'
+											},
+											{
+												type: 'STRING',
+												value: 'r'
+											},
+											{
+												type: 'STRING',
+												value: 't'
+											},
+											{
+												type: 'STRING',
+												value: 'v'
+											},
+											{
+												type: 'STRING',
+												value: '\\'
+											},
+											{
+												type: 'STRING',
+												value: "'"
+											},
+											{
+												type: 'STRING',
+												value: '"'
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						type: 'STRING',
+						value: "'"
+					}
+				]
+			},
+			annotations: {
+				tokenForm: true,
+				hoisted: true
+			}
 		},
 		comment_arm1: {
 			type: 'TOKEN',
@@ -7474,28 +7867,33 @@ export const goEnrichedShape = {
 					name: '_statement'
 				},
 				{
-					type: 'FIELD',
-					name: 'terminator',
-					content: {
-						type: 'CHOICE',
-						members: [
-							{
-								type: 'SYMBOL',
-								name: 'source_file_text'
-							},
-							{
-								type: 'STRING',
-								value: ';'
-							},
-							{
-								type: 'STRING',
-								value: '\u0000'
+					type: 'CHOICE',
+					members: [
+						{
+							type: 'SYMBOL',
+							name: 'source_file_text',
+							annotations: {
+								variantOf: 'source_file_arm1',
+								definedBy: 'enrich'
 							}
-						]
-					},
-					annotations: {
-						fieldSource: 'override'
-					}
+						},
+						{
+							type: 'STRING',
+							value: ';',
+							annotations: {
+								variantOf: 'source_file_arm1',
+								definedBy: 'enrich'
+							}
+						},
+						{
+							type: 'STRING',
+							value: '\u0000',
+							annotations: {
+								variantOf: 'source_file_arm1',
+								definedBy: 'enrich'
+							}
+						}
+					]
 				}
 			],
 			annotations: {
@@ -7510,28 +7908,33 @@ export const goEnrichedShape = {
 					name: '_top_level_declaration'
 				},
 				{
-					type: 'FIELD',
-					name: 'terminator',
-					content: {
-						type: 'CHOICE',
-						members: [
-							{
-								type: 'SYMBOL',
-								name: 'source_file_text'
-							},
-							{
-								type: 'STRING',
-								value: ';'
-							},
-							{
-								type: 'STRING',
-								value: '\u0000'
+					type: 'CHOICE',
+					members: [
+						{
+							type: 'SYMBOL',
+							name: 'source_file_text',
+							annotations: {
+								variantOf: 'source_file_arm2',
+								definedBy: 'enrich'
 							}
-						]
-					},
-					annotations: {
-						fieldSource: 'override'
-					}
+						},
+						{
+							type: 'STRING',
+							value: ';',
+							annotations: {
+								variantOf: 'source_file_arm2',
+								definedBy: 'enrich'
+							}
+						},
+						{
+							type: 'STRING',
+							value: '\u0000',
+							annotations: {
+								variantOf: 'source_file_arm2',
+								definedBy: 'enrich'
+							}
+						}
+					]
 				}
 			],
 			annotations: {
@@ -8789,21 +9192,24 @@ export const goEnrichedShape = {
 			}
 		},
 		field_declaration_arm: {
-			type: 'FIELD',
-			name: 'type',
-			content: {
-				type: 'CHOICE',
-				members: [
-					{
-						type: 'ALIAS',
-						content: {
-							type: 'SYMBOL',
-							name: '_pointer_type_field_declaration_arm'
+			type: 'SEQ',
+			members: [
+				{
+					type: 'CHOICE',
+					members: [
+						{
+							type: 'STRING',
+							value: '*'
 						},
-						named: true,
-						value: 'pointer_type'
-					},
-					{
+						{
+							type: 'BLANK'
+						}
+					]
+				},
+				{
+					type: 'FIELD',
+					name: 'type',
+					content: {
 						type: 'CHOICE',
 						members: [
 							{
@@ -8820,10 +9226,10 @@ export const goEnrichedShape = {
 							}
 						]
 					}
-				]
-			},
+				}
+			],
 			annotations: {
-				fieldSource: 'override'
+				hoisted: true
 			}
 		},
 		interface_type_group: {
@@ -8988,15 +9394,8 @@ export const goEnrichedShape = {
 			type: 'SEQ',
 			members: [
 				{
-					type: 'FIELD',
-					name: 'type',
-					content: {
-						type: 'SYMBOL',
-						name: '_type'
-					},
-					annotations: {
-						fieldSource: 'override'
-					}
+					type: 'SYMBOL',
+					name: '_type'
 				},
 				{
 					type: 'REPEAT',
@@ -9008,15 +9407,8 @@ export const goEnrichedShape = {
 								value: ','
 							},
 							{
-								type: 'FIELD',
-								name: 'expression',
-								content: {
-									type: 'SYMBOL',
-									name: '_expression'
-								},
-								annotations: {
-									fieldSource: 'override'
-								}
+								type: 'SYMBOL',
+								name: '_expression'
 							}
 						]
 					}
@@ -9025,15 +9417,8 @@ export const goEnrichedShape = {
 					type: 'CHOICE',
 					members: [
 						{
-							type: 'FIELD',
-							name: 'trailing_comma',
-							content: {
-								type: 'SYMBOL',
-								name: '_kw_trailing_comma'
-							},
-							annotations: {
-								fieldSource: 'override'
-							}
+							type: 'STRING',
+							value: ','
 						},
 						{
 							type: 'BLANK'
@@ -9146,533 +9531,40 @@ export const goEnrichedShape = {
 				}
 			]
 		},
-		channel_type_bidirectional: {
-			type: 'PREC_LEFT',
-			content: {
-				type: 'SEQ',
-				members: [
-					{
-						type: 'STRING',
-						value: 'chan'
-					},
-					{
-						type: 'FIELD',
-						name: 'value',
-						content: {
-							type: 'SYMBOL',
-							name: '_type'
-						}
-					}
-				],
-				annotations: {
-					variantOf: 'channel_type',
-					definedBy: 'enrich',
-					hoisted: true
-				}
-			},
-			value: 0
-		},
-		channel_type_send_only: {
-			type: 'PREC_LEFT',
-			content: {
-				type: 'SEQ',
-				members: [
-					{
-						type: 'STRING',
-						value: 'chan'
-					},
-					{
-						type: 'STRING',
-						value: '<-'
-					},
-					{
-						type: 'FIELD',
-						name: 'value',
-						content: {
-							type: 'SYMBOL',
-							name: '_type'
-						}
-					}
-				],
-				annotations: {
-					variantOf: 'channel_type',
-					definedBy: 'enrich',
-					hoisted: true
-				}
-			},
-			value: 0
-		},
-		channel_type_receive_only: {
-			type: 'PREC_LEFT',
-			content: {
-				type: 'SEQ',
-				members: [
-					{
-						type: 'STRING',
-						value: '<-'
-					},
-					{
-						type: 'STRING',
-						value: 'chan'
-					},
-					{
-						type: 'FIELD',
-						name: 'value',
-						content: {
-							type: 'SYMBOL',
-							name: '_type'
-						}
-					}
-				],
-				annotations: {
-					variantOf: 'channel_type',
-					definedBy: 'enrich',
-					hoisted: true
-				}
-			},
-			value: 6
-		},
-		rune_literal_plain: {
-			type: 'TOKEN',
-			content: {
-				type: 'SEQ',
-				members: [
-					{
-						type: 'STRING',
-						value: "'"
-					},
-					{
-						type: 'PATTERN',
-						value: "[^'\\\\]"
-					},
-					{
-						type: 'STRING',
-						value: "'"
-					}
-				]
-			},
-			annotations: {
-				tokenForm: true,
-				hoisted: true
-			}
-		},
-		rune_literal_escaped: {
-			type: 'CHOICE',
-			members: [
-				{
-					type: 'SYMBOL',
-					name: 'rune_literal_escaped_hex_byte',
-					annotations: {
-						symbolSource: 'group-lift',
-						variant: 'hex_byte',
-						variantOf: 'rune_literal_escaped',
-						default: true
-					}
-				},
-				{
-					type: 'SYMBOL',
-					name: 'rune_literal_escaped_octal_byte',
-					annotations: {
-						symbolSource: 'group-lift',
-						variant: 'octal_byte',
-						variantOf: 'rune_literal_escaped'
-					}
-				},
-				{
-					type: 'SYMBOL',
-					name: 'rune_literal_escaped_little_u',
-					annotations: {
-						symbolSource: 'group-lift',
-						variant: 'little_u',
-						variantOf: 'rune_literal_escaped'
-					}
-				},
-				{
-					type: 'SYMBOL',
-					name: 'rune_literal_escaped_big_u',
-					annotations: {
-						symbolSource: 'group-lift',
-						variant: 'big_u',
-						variantOf: 'rune_literal_escaped'
-					}
-				},
-				{
-					type: 'SYMBOL',
-					name: 'rune_literal_escaped_char',
-					annotations: {
-						symbolSource: 'group-lift',
-						variant: 'char',
-						variantOf: 'rune_literal_escaped'
-					}
-				}
-			],
-			annotations: {
-				tokenForm: true
-			}
-		},
-		rune_literal_escaped_hex_byte: {
-			type: 'TOKEN',
-			content: {
-				type: 'SEQ',
-				members: [
-					{
-						type: 'STRING',
-						value: "'"
-					},
-					{
-						type: 'SEQ',
-						members: [
-							{
-								type: 'STRING',
-								value: '\\'
-							},
-							{
-								type: 'FIELD',
-								name: 'content',
-								content: {
-									type: 'PATTERN',
-									value: 'x[0-9a-fA-F]{2}'
-								},
-								annotations: {
-									fieldSource: 'override'
-								}
-							}
-						]
-					},
-					{
-						type: 'STRING',
-						value: "'"
-					}
-				]
-			},
-			annotations: {
-				tokenForm: true,
-				hoisted: true
-			}
-		},
-		rune_literal_escaped_octal_byte: {
-			type: 'TOKEN',
-			content: {
-				type: 'SEQ',
-				members: [
-					{
-						type: 'STRING',
-						value: "'"
-					},
-					{
-						type: 'SEQ',
-						members: [
-							{
-								type: 'STRING',
-								value: '\\'
-							},
-							{
-								type: 'FIELD',
-								name: 'content',
-								content: {
-									type: 'PATTERN',
-									value: '[0-7]{3}'
-								},
-								annotations: {
-									fieldSource: 'override'
-								}
-							}
-						]
-					},
-					{
-						type: 'STRING',
-						value: "'"
-					}
-				]
-			},
-			annotations: {
-				tokenForm: true,
-				hoisted: true
-			}
-		},
-		rune_literal_escaped_little_u: {
-			type: 'TOKEN',
-			content: {
-				type: 'SEQ',
-				members: [
-					{
-						type: 'STRING',
-						value: "'"
-					},
-					{
-						type: 'SEQ',
-						members: [
-							{
-								type: 'STRING',
-								value: '\\'
-							},
-							{
-								type: 'FIELD',
-								name: 'content',
-								content: {
-									type: 'PATTERN',
-									value: 'u[0-9a-fA-F]{4}'
-								},
-								annotations: {
-									fieldSource: 'override'
-								}
-							}
-						]
-					},
-					{
-						type: 'STRING',
-						value: "'"
-					}
-				]
-			},
-			annotations: {
-				tokenForm: true,
-				hoisted: true
-			}
-		},
-		rune_literal_escaped_big_u: {
-			type: 'TOKEN',
-			content: {
-				type: 'SEQ',
-				members: [
-					{
-						type: 'STRING',
-						value: "'"
-					},
-					{
-						type: 'SEQ',
-						members: [
-							{
-								type: 'STRING',
-								value: '\\'
-							},
-							{
-								type: 'FIELD',
-								name: 'content',
-								content: {
-									type: 'PATTERN',
-									value: 'U[0-9a-fA-F]{8}'
-								},
-								annotations: {
-									fieldSource: 'override'
-								}
-							}
-						]
-					},
-					{
-						type: 'STRING',
-						value: "'"
-					}
-				]
-			},
-			annotations: {
-				tokenForm: true,
-				hoisted: true
-			}
-		},
-		rune_literal_escaped_char: {
-			type: 'TOKEN',
-			content: {
-				type: 'SEQ',
-				members: [
-					{
-						type: 'STRING',
-						value: "'"
-					},
-					{
-						type: 'SEQ',
-						members: [
-							{
-								type: 'STRING',
-								value: '\\'
-							},
-							{
-								type: 'SEQ',
-								members: [
-									{
-										type: 'CHOICE',
-										members: [
-											{
-												type: 'STRING',
-												value: 'a'
-											},
-											{
-												type: 'STRING',
-												value: 'b'
-											},
-											{
-												type: 'STRING',
-												value: 'f'
-											},
-											{
-												type: 'STRING',
-												value: 'n'
-											},
-											{
-												type: 'STRING',
-												value: 'r'
-											},
-											{
-												type: 'STRING',
-												value: 't'
-											},
-											{
-												type: 'STRING',
-												value: 'v'
-											},
-											{
-												type: 'STRING',
-												value: '\\'
-											},
-											{
-												type: 'STRING',
-												value: "'"
-											},
-											{
-												type: 'STRING',
-												value: '"'
-											}
-										]
-									}
-								]
-							}
-						]
-					},
-					{
-						type: 'STRING',
-						value: "'"
-					}
-				]
-			},
-			annotations: {
-				tokenForm: true,
-				hoisted: true
-			}
-		},
-		_kw_terminator: {
-			type: 'BLANK'
-		},
-		_kw_type: {
-			type: 'BLANK'
-		},
-		_kw_expression: {
-			type: 'BLANK'
-		},
-		_kw_trailing_comma: {
-			type: 'STRING',
-			value: ','
-		},
-		_pointer_type_field_declaration_arm: {
-			type: 'PREC',
-			content: {
-				type: 'SEQ',
-				members: [
-					{
-						type: 'STRING',
-						value: '*'
-					},
-					{
-						type: 'FIELD',
-						name: 'type',
-						content: {
-							type: 'CHOICE',
-							members: [
-								{
-									type: 'SYMBOL',
-									name: '_type_identifier'
-								},
-								{
-									type: 'SYMBOL',
-									name: 'qualified_type'
-								},
-								{
-									type: 'SYMBOL',
-									name: 'generic_type'
-								}
-							]
-						},
-						annotations: {
-							fieldSource: 'enriched'
-						}
-					}
-				]
-			},
-			value: 6
-		},
 		_layout: {
 			type: 'CHOICE',
 			members: [
 				{
-					type: 'ALIAS',
-					content: {
-						type: 'SYMBOL',
-						name: '_tight'
-					},
-					named: true,
-					value: 'tight'
+					type: 'SYMBOL',
+					name: '_tight'
 				},
 				{
-					type: 'ALIAS',
-					content: {
-						type: 'SYMBOL',
-						name: '_space'
-					},
-					named: true,
-					value: 'space'
+					type: 'SYMBOL',
+					name: '_space'
 				},
 				{
-					type: 'ALIAS',
-					content: {
-						type: 'SYMBOL',
-						name: '_tab'
-					},
-					named: true,
-					value: 'tab'
+					type: 'SYMBOL',
+					name: '_tab'
 				},
 				{
-					type: 'ALIAS',
-					content: {
-						type: 'SYMBOL',
-						name: '_newline'
-					},
-					named: true,
-					value: 'newline'
+					type: 'SYMBOL',
+					name: '_newline'
 				},
 				{
-					type: 'ALIAS',
-					content: {
-						type: 'SYMBOL',
-						name: '_blankline'
-					},
-					named: true,
-					value: 'blankline'
+					type: 'SYMBOL',
+					name: '_blankline'
 				},
 				{
-					type: 'ALIAS',
-					content: {
-						type: 'SYMBOL',
-						name: '_double_blankline'
-					},
-					named: true,
-					value: 'double_blankline'
+					type: 'SYMBOL',
+					name: '_double_blankline'
 				},
 				{
-					type: 'ALIAS',
-					content: {
-						type: 'SYMBOL',
-						name: '_indent'
-					},
-					named: true,
-					value: 'indent'
+					type: 'SYMBOL',
+					name: '_indent'
 				},
 				{
-					type: 'ALIAS',
-					content: {
-						type: 'SYMBOL',
-						name: '_dedent'
-					},
-					named: true,
-					value: 'dedent'
+					type: 'SYMBOL',
+					name: '_dedent'
 				}
 			]
 		}

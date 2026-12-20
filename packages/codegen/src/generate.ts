@@ -317,7 +317,7 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 			config,
 			nodeModel,
 			portableNodeModel: portable?.nodeModel,
-			enrichedShape: compilation.evaluated.layerBase === undefined ? undefined : await emitEnrichedShapeSource(pkg, compilation.evaluated.layerBase),
+			enrichedShape: compilation.evaluated.firstLayerBase === undefined ? undefined : await emitEnrichedShapeSource(pkg, compilation.evaluated.firstLayerBase),
 			portable: portable?.surface,
 			portableTable: portable?.build,
 			portableBuild: portableModule?.text,

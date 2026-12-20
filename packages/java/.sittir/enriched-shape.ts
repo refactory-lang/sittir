@@ -489,19 +489,20 @@ export const javaEnrichedShape = {
 			members: [
 				{
 					type: 'SYMBOL',
-					name: 'string_literal_line',
+					name: '_string_literal',
 					annotations: {
-						variant: 'line',
+						variant: 'string_literal',
 						variantOf: 'string_literal',
-						default: true
+						definedBy: 'enrich'
 					}
 				},
 				{
 					type: 'SYMBOL',
-					name: 'string_literal_text_block',
+					name: '_multiline_string_literal',
 					annotations: {
-						variant: 'text_block',
-						variantOf: 'string_literal'
+						variant: 'multiline_string_literal',
+						variantOf: 'string_literal',
+						definedBy: 'enrich'
 					}
 				}
 			]
@@ -552,34 +553,6 @@ export const javaEnrichedShape = {
 				{
 					type: 'STRING',
 					value: '"""'
-				},
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'FIELD',
-							name: 'white_space',
-							content: {
-								type: 'SYMBOL',
-								name: 'text_block_white_space'
-							},
-							annotations: {
-								fieldSource: 'override'
-							}
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
-				{
-					type: 'ALIAS',
-					content: {
-						type: 'SYMBOL',
-						name: '_line_terminator'
-					},
-					named: false,
-					value: '\n'
 				},
 				{
 					type: 'FIELD',
@@ -1798,28 +1771,50 @@ export const javaEnrichedShape = {
 						value: 'instanceof'
 					},
 					{
-						type: 'FIELD',
-						name: 'right',
-						content: {
-							type: 'CHOICE',
-							members: [
-								{
+						type: 'CHOICE',
+						members: [
+							{
+								type: 'FIELD',
+								name: 'final',
+								content: {
 									type: 'SYMBOL',
-									name: '_type'
+									name: '_kw_final'
 								},
-								{
-									type: 'SYMBOL',
-									name: 'type_pattern'
-								},
-								{
+								annotations: {
+									fieldSource: 'enriched'
+								}
+							},
+							{
+								type: 'BLANK'
+							}
+						]
+					},
+					{
+						type: 'CHOICE',
+						members: [
+							{
+								type: 'SYMBOL',
+								name: 'instanceof_expression_arm',
+								annotations: {
+									symbolSource: 'group-lift',
+									variant: 'arm',
+									variantOf: 'instanceof_expression',
+									definedBy: 'enrich'
+								}
+							},
+							{
+								type: 'FIELD',
+								name: 'pattern',
+								content: {
 									type: 'SYMBOL',
 									name: 'record_pattern'
+								},
+								annotations: {
+									variantOf: 'instanceof_expression',
+									definedBy: 'enrich'
 								}
-							]
-						},
-						annotations: {
-							fieldSource: 'override'
-						}
+							}
+						]
 					}
 				]
 			},
@@ -2114,20 +2109,99 @@ export const javaEnrichedShape = {
 				type: 'CHOICE',
 				members: [
 					{
-						type: 'SYMBOL',
-						name: 'update_expression_postfix',
+						type: 'SEQ',
+						members: [
+							{
+								type: 'FIELD',
+								name: 'expression',
+								content: {
+									type: 'SYMBOL',
+									name: 'expression'
+								},
+								annotations: {
+									fieldSource: 'enriched'
+								}
+							},
+							{
+								type: 'STRING',
+								value: '++'
+							}
+						],
 						annotations: {
-							variant: 'postfix',
 							variantOf: 'update_expression',
-							default: true
+							definedBy: 'enrich'
 						}
 					},
 					{
-						type: 'SYMBOL',
-						name: 'update_expression_prefix',
+						type: 'SEQ',
+						members: [
+							{
+								type: 'FIELD',
+								name: 'expression',
+								content: {
+									type: 'SYMBOL',
+									name: 'expression'
+								},
+								annotations: {
+									fieldSource: 'enriched'
+								}
+							},
+							{
+								type: 'STRING',
+								value: '--'
+							}
+						],
 						annotations: {
-							variant: 'prefix',
-							variantOf: 'update_expression'
+							variantOf: 'update_expression',
+							definedBy: 'enrich'
+						}
+					},
+					{
+						type: 'SEQ',
+						members: [
+							{
+								type: 'STRING',
+								value: '++'
+							},
+							{
+								type: 'FIELD',
+								name: 'expression',
+								content: {
+									type: 'SYMBOL',
+									name: 'expression'
+								},
+								annotations: {
+									fieldSource: 'enriched'
+								}
+							}
+						],
+						annotations: {
+							variantOf: 'update_expression',
+							definedBy: 'enrich'
+						}
+					},
+					{
+						type: 'SEQ',
+						members: [
+							{
+								type: 'STRING',
+								value: '--'
+							},
+							{
+								type: 'FIELD',
+								name: 'expression',
+								content: {
+									type: 'SYMBOL',
+									name: 'expression'
+								},
+								annotations: {
+									fieldSource: 'enriched'
+								}
+							}
+						],
+						annotations: {
+							variantOf: 'update_expression',
+							definedBy: 'enrich'
 						}
 					}
 				]
@@ -2156,27 +2230,13 @@ export const javaEnrichedShape = {
 					}
 				},
 				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'SYMBOL',
-							name: 'this',
-							annotations: {
-								variant: 'this',
-								variantOf: 'primary_expression',
-								definedBy: 'enrich'
-							}
-						},
-						{
-							type: 'SYMBOL',
-							name: 'qualified_this',
-							annotations: {
-								variant: 'qualified_this',
-								variantOf: 'primary_expression',
-								definedBy: 'enrich'
-							}
-						}
-					]
+					type: 'SYMBOL',
+					name: 'this',
+					annotations: {
+						variant: 'this',
+						variantOf: 'primary_expression',
+						definedBy: 'enrich'
+					}
 				},
 				{
 					type: 'SYMBOL',
@@ -2398,27 +2458,15 @@ export const javaEnrichedShape = {
 				type: 'SEQ',
 				members: [
 					{
-						type: 'CHOICE',
-						members: [
-							{
-								type: 'SYMBOL',
-								name: '_unannotated_type',
-								annotations: {
-									variant: 'unannotated_type',
-									variantOf: 'class_literal',
-									definedBy: 'enrich'
-								}
-							},
-							{
-								type: 'SYMBOL',
-								name: 'void_type',
-								annotations: {
-									variant: 'void_type',
-									variantOf: 'class_literal',
-									definedBy: 'enrich'
-								}
-							}
-						]
+						type: 'FIELD',
+						name: 'unannotated_type',
+						content: {
+							type: 'SYMBOL',
+							name: '_unannotated_type'
+						},
+						annotations: {
+							fieldSource: 'enriched'
+						}
 					},
 					{
 						type: 'STRING',
@@ -2477,31 +2525,67 @@ export const javaEnrichedShape = {
 						type: 'CHOICE',
 						members: [
 							{
-								type: 'FIELD',
-								name: 'type_arguments',
-								content: {
-									type: 'SYMBOL',
-									name: 'type_arguments'
+								type: 'SEQ',
+								members: [
+									{
+										type: 'FIELD',
+										name: 'annotations',
+										content: {
+											type: 'REPEAT',
+											content: {
+												type: 'SYMBOL',
+												name: '_annotation'
+											}
+										},
+										annotations: {
+											fieldSource: 'enriched'
+										}
+									},
+									{
+										type: 'FIELD',
+										name: 'type_arguments',
+										content: {
+											type: 'SYMBOL',
+											name: 'type_arguments'
+										}
+									},
+									{
+										type: 'FIELD',
+										name: 'annotations',
+										content: {
+											type: 'REPEAT',
+											content: {
+												type: 'SYMBOL',
+												name: '_annotation'
+											}
+										},
+										annotations: {
+											fieldSource: 'enriched'
+										}
+									}
+								],
+								annotations: {
+									variantOf: '_unqualified_object_creation_expression',
+									definedBy: 'enrich'
 								}
 							},
 							{
-								type: 'BLANK'
+								type: 'FIELD',
+								name: 'annotations',
+								content: {
+									type: 'REPEAT',
+									content: {
+										type: 'SYMBOL',
+										name: '_annotation'
+									}
+								},
+								annotations: {
+									fieldSource: 'enriched',
+									variantOf: '_unqualified_object_creation_expression',
+									definedBy: 'enrich'
+								}
 							}
 						]
-					},
-					{
-						type: 'FIELD',
-						name: 'annotations',
-						content: {
-							type: 'REPEAT',
-							content: {
-								type: 'SYMBOL',
-								name: '_annotation'
-							}
-						},
-						annotations: {
-							fieldSource: 'enriched'
-						}
 					},
 					{
 						type: 'FIELD',
@@ -2551,16 +2635,24 @@ export const javaEnrichedShape = {
 							{
 								type: 'SYMBOL',
 								name: 'super'
-							},
-							{
-								type: 'SYMBOL',
-								name: 'qualified_super'
 							}
 						]
-					},
-					annotations: {
-						fieldSource: 'override'
 					}
+				},
+				{
+					type: 'CHOICE',
+					members: [
+						{
+							type: 'SYMBOL',
+							name: '_field_access_optional1',
+							annotations: {
+								symbolSource: 'group-lift'
+							}
+						},
+						{
+							type: 'BLANK'
+						}
+					]
 				},
 				{
 					type: 'STRING',
@@ -2579,11 +2671,12 @@ export const javaEnrichedShape = {
 							{
 								type: 'SYMBOL',
 								name: '_reserved_identifier'
+							},
+							{
+								type: 'SYMBOL',
+								name: 'this'
 							}
 						]
-					},
-					annotations: {
-						fieldSource: 'override'
 					}
 				}
 			]
@@ -2751,15 +2844,6 @@ export const javaEnrichedShape = {
 								variantOf: 'method_reference',
 								definedBy: 'enrich'
 							}
-						},
-						{
-							type: 'SYMBOL',
-							name: 'qualified_super',
-							annotations: {
-								variant: 'qualified_super',
-								variantOf: 'method_reference',
-								definedBy: 'enrich'
-							}
 						}
 					]
 				},
@@ -2787,24 +2871,26 @@ export const javaEnrichedShape = {
 					]
 				},
 				{
-					type: 'FIELD',
-					name: 'name',
-					content: {
-						type: 'CHOICE',
-						members: [
-							{
-								type: 'STRING',
-								value: 'new'
-							},
-							{
-								type: 'SYMBOL',
-								name: 'identifier'
+					type: 'CHOICE',
+					members: [
+						{
+							type: 'STRING',
+							value: 'new',
+							annotations: {
+								variantOf: 'method_reference',
+								definedBy: 'enrich'
 							}
-						]
-					},
-					annotations: {
-						fieldSource: 'override'
-					}
+						},
+						{
+							type: 'SYMBOL',
+							name: 'identifier',
+							annotations: {
+								variant: 'identifier',
+								variantOf: 'method_reference',
+								definedBy: 'enrich'
+							}
+						}
+					]
 				}
 			]
 		},
@@ -3151,64 +3237,38 @@ export const javaEnrichedShape = {
 			type: 'SEQ',
 			members: [
 				{
+					type: 'FIELD',
+					name: 'unannotated_type',
+					content: {
+						type: 'SYMBOL',
+						name: '_unannotated_type'
+					},
+					annotations: {
+						fieldSource: 'enriched'
+					}
+				},
+				{
 					type: 'CHOICE',
 					members: [
 						{
-							type: 'FIELD',
-							name: 'final',
-							content: {
-								type: 'SYMBOL',
-								name: '_kw_final'
-							},
+							type: 'SYMBOL',
+							name: 'identifier',
 							annotations: {
-								fieldSource: 'override'
+								variant: 'identifier',
+								variantOf: 'type_pattern',
+								definedBy: 'enrich'
 							}
 						},
 						{
-							type: 'BLANK'
+							type: 'SYMBOL',
+							name: '_reserved_identifier',
+							annotations: {
+								variant: 'reserved_identifier',
+								variantOf: 'type_pattern',
+								definedBy: 'enrich'
+							}
 						}
 					]
-				},
-				{
-					type: 'FIELD',
-					name: 'type',
-					content: {
-						type: 'SYMBOL',
-						name: '_type'
-					},
-					annotations: {
-						fieldSource: 'override'
-					}
-				},
-				{
-					type: 'FIELD',
-					name: 'name',
-					content: {
-						type: 'CHOICE',
-						members: [
-							{
-								type: 'SYMBOL',
-								name: 'identifier',
-								annotations: {
-									variant: 'identifier',
-									variantOf: 'type_pattern',
-									definedBy: 'enrich'
-								}
-							},
-							{
-								type: 'SYMBOL',
-								name: '_reserved_identifier',
-								annotations: {
-									variant: 'reserved_identifier',
-									variantOf: 'type_pattern',
-									definedBy: 'enrich'
-								}
-							}
-						]
-					},
-					annotations: {
-						fieldSource: 'override'
-					}
 				}
 			]
 		},
@@ -3619,13 +3679,13 @@ export const javaEnrichedShape = {
 						},
 						{
 							type: 'FIELD',
-							name: 'condition',
+							name: 'expression',
 							content: {
 								type: 'SYMBOL',
 								name: 'expression'
 							},
 							annotations: {
-								fieldSource: 'override'
+								fieldSource: 'enriched'
 							}
 						},
 						{
@@ -3856,23 +3916,55 @@ export const javaEnrichedShape = {
 			]
 		},
 		try_statement: {
-			type: 'CHOICE',
+			type: 'SEQ',
 			members: [
 				{
-					type: 'SYMBOL',
-					name: 'try_statement_catches',
-					annotations: {
-						variant: 'catches',
-						variantOf: 'try_statement'
+					type: 'STRING',
+					value: 'try'
+				},
+				{
+					type: 'FIELD',
+					name: 'body',
+					content: {
+						type: 'SYMBOL',
+						name: 'block'
 					}
 				},
 				{
-					type: 'SYMBOL',
-					name: 'try_statement_finally',
-					annotations: {
-						variant: 'finally',
-						variantOf: 'try_statement'
-					}
+					type: 'CHOICE',
+					members: [
+						{
+							type: 'REPEAT1',
+							content: {
+								type: 'SYMBOL',
+								name: 'catch_clause'
+							},
+							annotations: {
+								variantOf: 'try_statement',
+								definedBy: 'enrich'
+							}
+						},
+						{
+							type: 'SEQ',
+							members: [
+								{
+									type: 'REPEAT',
+									content: {
+										type: 'SYMBOL',
+										name: 'catch_clause'
+									}
+								},
+								{
+									type: 'SYMBOL',
+									name: 'finally_clause'
+								}
+							],
+							annotations: {
+								variantOf: 'try_statement',
+								definedBy: 'enrich'
+							}
+						}
+					]
 				}
 			]
 		},
@@ -5023,24 +5115,23 @@ export const javaEnrichedShape = {
 					]
 				},
 				{
-					type: 'FIELD',
-					name: 'argument',
-					content: {
-						type: 'CHOICE',
-						members: [
-							{
-								type: 'SYMBOL',
-								name: '_name'
-							},
-							{
-								type: 'SYMBOL',
-								name: 'asterisk'
+					type: 'SYMBOL',
+					name: '_name'
+				},
+				{
+					type: 'CHOICE',
+					members: [
+						{
+							type: 'SYMBOL',
+							name: '_import_declaration_optional1',
+							annotations: {
+								symbolSource: 'group-lift'
 							}
-						]
-					},
-					annotations: {
-						fieldSource: 'override'
-					}
+						},
+						{
+							type: 'BLANK'
+						}
+					]
 				},
 				{
 					type: 'STRING',
@@ -5049,28 +5140,8 @@ export const javaEnrichedShape = {
 			]
 		},
 		asterisk: {
-			type: 'SEQ',
-			members: [
-				{
-					type: 'FIELD',
-					name: 'path',
-					content: {
-						type: 'SYMBOL',
-						name: '_name'
-					},
-					annotations: {
-						fieldSource: 'override'
-					}
-				},
-				{
-					type: 'STRING',
-					value: '.'
-				},
-				{
-					type: 'STRING',
-					value: '*'
-				}
-			]
+			type: 'STRING',
+			value: '*'
 		},
 		enum_declaration: {
 			type: 'SEQ',
@@ -6834,6 +6905,15 @@ export const javaEnrichedShape = {
 			members: [
 				{
 					type: 'SYMBOL',
+					name: 'void_type',
+					annotations: {
+						variant: 'void',
+						variantOf: '_simple_type',
+						definedBy: 'enrich'
+					}
+				},
+				{
+					type: 'SYMBOL',
 					name: 'integral_type',
 					annotations: {
 						variant: 'integral',
@@ -6922,28 +7002,36 @@ export const javaEnrichedShape = {
 			type: 'SEQ',
 			members: [
 				{
-					type: 'FIELD',
-					name: 'qualifier',
-					content: {
-						type: 'CHOICE',
-						members: [
-							{
-								type: 'SYMBOL',
-								name: 'identifier'
-							},
-							{
-								type: 'SYMBOL',
-								name: 'scoped_type_identifier'
-							},
-							{
-								type: 'SYMBOL',
-								name: 'generic_type'
+					type: 'CHOICE',
+					members: [
+						{
+							type: 'SYMBOL',
+							name: 'identifier',
+							annotations: {
+								variant: 'identifier',
+								variantOf: 'scoped_type_identifier',
+								definedBy: 'enrich'
 							}
-						]
-					},
-					annotations: {
-						fieldSource: 'override'
-					}
+						},
+						{
+							type: 'SYMBOL',
+							name: 'scoped_type_identifier',
+							annotations: {
+								variant: 'scoped_type_identifier',
+								variantOf: 'scoped_type_identifier',
+								definedBy: 'enrich'
+							}
+						},
+						{
+							type: 'SYMBOL',
+							name: 'generic_type',
+							annotations: {
+								variant: 'generic_type',
+								variantOf: 'scoped_type_identifier',
+								definedBy: 'enrich'
+							}
+						}
+					]
 				},
 				{
 					type: 'STRING',
@@ -6965,13 +7053,13 @@ export const javaEnrichedShape = {
 				},
 				{
 					type: 'FIELD',
-					name: 'name',
+					name: 'identifier',
 					content: {
 						type: 'SYMBOL',
 						name: 'identifier'
 					},
 					annotations: {
-						fieldSource: 'override'
+						fieldSource: 'enriched'
 					}
 				}
 			]
@@ -7136,17 +7224,8 @@ export const javaEnrichedShape = {
 					type: 'FIELD',
 					name: 'type',
 					content: {
-						type: 'CHOICE',
-						members: [
-							{
-								type: 'SYMBOL',
-								name: '_unannotated_type'
-							},
-							{
-								type: 'SYMBOL',
-								name: 'void_type'
-							}
-						]
+						type: 'SYMBOL',
+						name: '_unannotated_type'
 					}
 				},
 				{
@@ -7214,23 +7293,68 @@ export const javaEnrichedShape = {
 			]
 		},
 		formal_parameters: {
-			type: 'CHOICE',
+			type: 'SEQ',
 			members: [
 				{
-					type: 'SYMBOL',
-					name: 'formal_parameters_receiver',
-					annotations: {
-						variant: 'receiver',
-						variantOf: 'formal_parameters'
-					}
+					type: 'STRING',
+					value: '('
 				},
 				{
-					type: 'SYMBOL',
-					name: 'formal_parameters_list',
-					annotations: {
-						variant: 'list',
-						variantOf: 'formal_parameters'
-					}
+					type: 'CHOICE',
+					members: [
+						{
+							type: 'SYMBOL',
+							name: 'receiver_parameter',
+							annotations: {
+								variant: 'receiver_parameter',
+								variantOf: 'formal_parameters',
+								definedBy: 'enrich'
+							}
+						},
+						{
+							type: 'SEQ',
+							members: [
+								{
+									type: 'CHOICE',
+									members: [
+										{
+											type: 'SYMBOL',
+											name: '_formal_parameters_optional1',
+											annotations: {
+												symbolSource: 'group-lift'
+											}
+										},
+										{
+											type: 'BLANK'
+										}
+									]
+								},
+								{
+									type: 'CHOICE',
+									members: [
+										{
+											type: 'SYMBOL',
+											name: '_formal_parameters_optional2',
+											annotations: {
+												symbolSource: 'group-lift'
+											}
+										},
+										{
+											type: 'BLANK'
+										}
+									]
+								}
+							],
+							annotations: {
+								variantOf: 'formal_parameters',
+								definedBy: 'enrich'
+							}
+						}
+					]
+				},
+				{
+					type: 'STRING',
+					value: ')'
 				}
 			]
 		},
@@ -9109,10 +9233,43 @@ export const javaEnrichedShape = {
 			}
 		},
 		_field_access_optional1: {
-			type: 'BLANK'
+			type: 'SEQ',
+			members: [
+				{
+					type: 'STRING',
+					value: '.'
+				},
+				{
+					type: 'FIELD',
+					name: 'super',
+					content: {
+						type: 'SYMBOL',
+						name: 'super'
+					},
+					annotations: {
+						fieldSource: 'enriched'
+					}
+				}
+			],
+			annotations: {
+				hoisted: true
+			}
 		},
 		_method_invocation_optional1: {
-			type: 'BLANK'
+			type: 'SEQ',
+			members: [
+				{
+					type: 'SYMBOL',
+					name: 'super'
+				},
+				{
+					type: 'STRING',
+					value: '.'
+				}
+			],
+			annotations: {
+				hoisted: true
+			}
 		},
 		_argument_list_optional1: {
 			type: 'SEQ',
@@ -9559,7 +9716,27 @@ export const javaEnrichedShape = {
 			}
 		},
 		_import_declaration_optional1: {
-			type: 'BLANK'
+			type: 'SEQ',
+			members: [
+				{
+					type: 'STRING',
+					value: '.'
+				},
+				{
+					type: 'FIELD',
+					name: 'asterisk',
+					content: {
+						type: 'SYMBOL',
+						name: 'asterisk'
+					},
+					annotations: {
+						fieldSource: 'enriched'
+					}
+				}
+			],
+			annotations: {
+				hoisted: true
+			}
 		},
 		enum_constants: {
 			type: 'SEQ',
@@ -9922,7 +10099,49 @@ export const javaEnrichedShape = {
 			}
 		},
 		instanceof_expression_arm: {
-			type: 'BLANK'
+			type: 'PREC',
+			content: {
+				type: 'SEQ',
+				members: [
+					{
+						type: 'FIELD',
+						name: 'right',
+						content: {
+							type: 'SYMBOL',
+							name: '_type'
+						}
+					},
+					{
+						type: 'CHOICE',
+						members: [
+							{
+								type: 'FIELD',
+								name: 'name',
+								content: {
+									type: 'CHOICE',
+									members: [
+										{
+											type: 'SYMBOL',
+											name: 'identifier'
+										},
+										{
+											type: 'SYMBOL',
+											name: '_reserved_identifier'
+										}
+									]
+								}
+							},
+							{
+								type: 'BLANK'
+							}
+						]
+					}
+				]
+			},
+			value: 10,
+			annotations: {
+				hoisted: true
+			}
 		},
 		object_creation_expression_arm: {
 			type: 'SEQ',
@@ -9967,10 +10186,6 @@ export const javaEnrichedShape = {
 							{
 								type: 'SYMBOL',
 								name: 'super'
-							},
-							{
-								type: 'SYMBOL',
-								name: 'qualified_super'
 							}
 						]
 					}
@@ -9980,7 +10195,19 @@ export const javaEnrichedShape = {
 					value: '.'
 				},
 				{
-					type: 'BLANK'
+					type: 'CHOICE',
+					members: [
+						{
+							type: 'SYMBOL',
+							name: '_method_invocation_optional1',
+							annotations: {
+								symbolSource: 'group-lift'
+							}
+						},
+						{
+							type: 'BLANK'
+						}
+					]
 				},
 				{
 					type: 'FIELD',
@@ -10168,13 +10395,13 @@ export const javaEnrichedShape = {
 				},
 				{
 					type: 'FIELD',
-					name: 'condition',
+					name: 'expression',
 					content: {
 						type: 'SYMBOL',
 						name: 'expression'
 					},
 					annotations: {
-						fieldSource: 'override'
+						fieldSource: 'enriched'
 					}
 				},
 				{
@@ -10182,15 +10409,8 @@ export const javaEnrichedShape = {
 					value: ':'
 				},
 				{
-					type: 'FIELD',
-					name: 'message',
-					content: {
-						type: 'SYMBOL',
-						name: 'expression'
-					},
-					annotations: {
-						fieldSource: 'override'
-					}
+					type: 'SYMBOL',
+					name: 'expression'
 				},
 				{
 					type: 'STRING',
@@ -10324,500 +10544,40 @@ export const javaEnrichedShape = {
 			type: 'STRING',
 			value: ';'
 		},
-		qualified_super: {
-			type: 'PREC_DYNAMIC',
-			content: {
-				type: 'SEQ',
-				members: [
-					{
-						type: 'FIELD',
-						name: 'object',
-						content: {
-							type: 'SYMBOL',
-							name: '_name'
-						},
-						annotations: {
-							fieldSource: 'override'
-						}
-					},
-					{
-						type: 'STRING',
-						value: '.'
-					},
-					{
-						type: 'FIELD',
-						name: 'field',
-						content: {
-							type: 'SYMBOL',
-							name: 'super'
-						},
-						annotations: {
-							fieldSource: 'override'
-						}
-					}
-				]
-			},
-			value: 1
-		},
-		qualified_this: {
-			type: 'PREC_DYNAMIC',
-			content: {
-				type: 'SEQ',
-				members: [
-					{
-						type: 'FIELD',
-						name: 'object',
-						content: {
-							type: 'SYMBOL',
-							name: '_name'
-						},
-						annotations: {
-							fieldSource: 'override'
-						}
-					},
-					{
-						type: 'STRING',
-						value: '.'
-					},
-					{
-						type: 'FIELD',
-						name: 'field',
-						content: {
-							type: 'SYMBOL',
-							name: 'this'
-						},
-						annotations: {
-							fieldSource: 'override'
-						}
-					}
-				]
-			},
-			value: 1
-		},
-		text_block_white_space: {
-			type: 'IMMEDIATE_TOKEN',
-			content: {
-				type: 'PATTERN',
-				value: '[ \\t\\f]+'
-			}
-		},
-		_line_terminator: {
-			type: 'IMMEDIATE_TOKEN',
-			content: {
-				type: 'PATTERN',
-				value: '\\r?\\n|\\r'
-			}
-		},
-		_kw_condition: {
-			type: 'BLANK'
-		},
-		_kw_message: {
-			type: 'BLANK'
-		},
-		formal_parameters_receiver: {
-			type: 'SEQ',
-			members: [
-				{
-					type: 'STRING',
-					value: '('
-				},
-				{
-					type: 'SYMBOL',
-					name: 'receiver_parameter',
-					annotations: {
-						variant: 'receiver_parameter',
-						variantOf: 'formal_parameters',
-						definedBy: 'enrich'
-					}
-				},
-				{
-					type: 'STRING',
-					value: ')'
-				}
-			],
-			annotations: {
-				hoisted: true
-			}
-		},
-		formal_parameters_list: {
-			type: 'SEQ',
-			members: [
-				{
-					type: 'STRING',
-					value: '('
-				},
-				{
-					type: 'SEQ',
-					members: [
-						{
-							type: 'CHOICE',
-							members: [
-								{
-									type: 'SYMBOL',
-									name: '_formal_parameters_optional1',
-									annotations: {
-										symbolSource: 'group-lift'
-									}
-								},
-								{
-									type: 'BLANK'
-								}
-							]
-						},
-						{
-							type: 'CHOICE',
-							members: [
-								{
-									type: 'SYMBOL',
-									name: '_formal_parameters_optional2',
-									annotations: {
-										symbolSource: 'group-lift'
-									}
-								},
-								{
-									type: 'BLANK'
-								}
-							]
-						}
-					],
-					annotations: {
-						variantOf: 'formal_parameters',
-						definedBy: 'enrich'
-					}
-				},
-				{
-					type: 'STRING',
-					value: ')'
-				}
-			],
-			annotations: {
-				hoisted: true
-			}
-		},
-		_kw_name: {
-			type: 'BLANK'
-		},
-		_kw_qualifier: {
-			type: 'BLANK'
-		},
-		string_literal_line: {
-			type: 'SYMBOL',
-			name: '_string_literal',
-			annotations: {
-				hoisted: true
-			}
-		},
-		string_literal_text_block: {
-			type: 'SYMBOL',
-			name: '_multiline_string_literal',
-			annotations: {
-				hoisted: true
-			}
-		},
-		try_statement_catches: {
-			type: 'SEQ',
-			members: [
-				{
-					type: 'STRING',
-					value: 'try'
-				},
-				{
-					type: 'FIELD',
-					name: 'body',
-					content: {
-						type: 'SYMBOL',
-						name: 'block'
-					}
-				},
-				{
-					type: 'REPEAT1',
-					content: {
-						type: 'SYMBOL',
-						name: 'catch_clause'
-					},
-					annotations: {
-						variantOf: 'try_statement',
-						definedBy: 'enrich'
-					}
-				}
-			],
-			annotations: {
-				hoisted: true
-			}
-		},
-		try_statement_finally: {
-			type: 'SEQ',
-			members: [
-				{
-					type: 'STRING',
-					value: 'try'
-				},
-				{
-					type: 'FIELD',
-					name: 'body',
-					content: {
-						type: 'SYMBOL',
-						name: 'block'
-					}
-				},
-				{
-					type: 'SEQ',
-					members: [
-						{
-							type: 'REPEAT',
-							content: {
-								type: 'SYMBOL',
-								name: 'catch_clause'
-							}
-						},
-						{
-							type: 'SYMBOL',
-							name: 'finally_clause'
-						}
-					],
-					annotations: {
-						variantOf: 'try_statement',
-						definedBy: 'enrich'
-					}
-				}
-			],
-			annotations: {
-				hoisted: true
-			}
-		},
-		_kw_operator: {
-			type: 'BLANK'
-		},
-		update_expression_postfix: {
-			type: 'PREC_LEFT',
-			content: {
-				type: 'CHOICE',
-				members: [
-					{
-						type: 'SEQ',
-						members: [
-							{
-								type: 'FIELD',
-								name: 'expression',
-								content: {
-									type: 'SYMBOL',
-									name: 'expression'
-								},
-								annotations: {
-									fieldSource: 'enriched'
-								}
-							},
-							{
-								type: 'FIELD',
-								name: 'operator',
-								content: {
-									type: 'SYMBOL',
-									name: '_kw_operator_plus_plus'
-								},
-								annotations: {
-									fieldSource: 'override'
-								}
-							}
-						],
-						annotations: {
-							variantOf: 'update_expression',
-							definedBy: 'enrich'
-						}
-					},
-					{
-						type: 'SEQ',
-						members: [
-							{
-								type: 'FIELD',
-								name: 'expression',
-								content: {
-									type: 'SYMBOL',
-									name: 'expression'
-								},
-								annotations: {
-									fieldSource: 'enriched'
-								}
-							},
-							{
-								type: 'FIELD',
-								name: 'operator',
-								content: {
-									type: 'SYMBOL',
-									name: '_kw_operator_dash_dash'
-								},
-								annotations: {
-									fieldSource: 'override'
-								}
-							}
-						],
-						annotations: {
-							variantOf: 'update_expression',
-							definedBy: 'enrich'
-						}
-					}
-				],
-				annotations: {
-					hoisted: true
-				}
-			},
-			value: 15
-		},
-		update_expression_prefix: {
-			type: 'PREC_LEFT',
-			content: {
-				type: 'CHOICE',
-				members: [
-					{
-						type: 'SEQ',
-						members: [
-							{
-								type: 'FIELD',
-								name: 'operator',
-								content: {
-									type: 'SYMBOL',
-									name: '_kw_operator_plus_plus'
-								},
-								annotations: {
-									fieldSource: 'override'
-								}
-							},
-							{
-								type: 'FIELD',
-								name: 'expression',
-								content: {
-									type: 'SYMBOL',
-									name: 'expression'
-								},
-								annotations: {
-									fieldSource: 'enriched'
-								}
-							}
-						],
-						annotations: {
-							variantOf: 'update_expression',
-							definedBy: 'enrich'
-						}
-					},
-					{
-						type: 'SEQ',
-						members: [
-							{
-								type: 'FIELD',
-								name: 'operator',
-								content: {
-									type: 'SYMBOL',
-									name: '_kw_operator_dash_dash'
-								},
-								annotations: {
-									fieldSource: 'override'
-								}
-							},
-							{
-								type: 'FIELD',
-								name: 'expression',
-								content: {
-									type: 'SYMBOL',
-									name: 'expression'
-								},
-								annotations: {
-									fieldSource: 'enriched'
-								}
-							}
-						],
-						annotations: {
-							variantOf: 'update_expression',
-							definedBy: 'enrich'
-						}
-					}
-				],
-				annotations: {
-					hoisted: true
-				}
-			},
-			value: 15
-		},
-		_kw_operator_plus_plus: {
-			type: 'STRING',
-			value: '++'
-		},
-		_kw_operator_dash_dash: {
-			type: 'STRING',
-			value: '--'
-		},
 		_layout: {
 			type: 'CHOICE',
 			members: [
 				{
-					type: 'ALIAS',
-					content: {
-						type: 'SYMBOL',
-						name: '_tight'
-					},
-					named: true,
-					value: 'tight'
+					type: 'SYMBOL',
+					name: '_tight'
 				},
 				{
-					type: 'ALIAS',
-					content: {
-						type: 'SYMBOL',
-						name: '_space'
-					},
-					named: true,
-					value: 'space'
+					type: 'SYMBOL',
+					name: '_space'
 				},
 				{
-					type: 'ALIAS',
-					content: {
-						type: 'SYMBOL',
-						name: '_tab'
-					},
-					named: true,
-					value: 'tab'
+					type: 'SYMBOL',
+					name: '_tab'
 				},
 				{
-					type: 'ALIAS',
-					content: {
-						type: 'SYMBOL',
-						name: '_newline'
-					},
-					named: true,
-					value: 'newline'
+					type: 'SYMBOL',
+					name: '_newline'
 				},
 				{
-					type: 'ALIAS',
-					content: {
-						type: 'SYMBOL',
-						name: '_blankline'
-					},
-					named: true,
-					value: 'blankline'
+					type: 'SYMBOL',
+					name: '_blankline'
 				},
 				{
-					type: 'ALIAS',
-					content: {
-						type: 'SYMBOL',
-						name: '_double_blankline'
-					},
-					named: true,
-					value: 'double_blankline'
+					type: 'SYMBOL',
+					name: '_double_blankline'
 				},
 				{
-					type: 'ALIAS',
-					content: {
-						type: 'SYMBOL',
-						name: '_indent'
-					},
-					named: true,
-					value: 'indent'
+					type: 'SYMBOL',
+					name: '_indent'
 				},
 				{
-					type: 'ALIAS',
-					content: {
-						type: 'SYMBOL',
-						name: '_dedent'
-					},
-					named: true,
-					value: 'dedent'
+					type: 'SYMBOL',
+					name: '_dedent'
 				}
 			]
 		}

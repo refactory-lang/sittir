@@ -28,6 +28,10 @@ type ShownAlias = { readonly type: 'ALIAS'; readonly named: true; readonly value
 
 type NoRules = Record<never, never>;
 
+type Unseen = { readonly type: 'UNSEEN' };
+
+export type WithUnseenRules<Rules, Names extends PropertyKey> = { readonly [K in keyof Rules]: K extends Names ? Unseen : Rules[K] };
+
 type PeelPrec<N> = N extends Prec ? PeelPrec<N['content']> : N;
 
 type RuleOf<K, Rules> = K extends keyof Rules ? Rules[K] : never;
@@ -54,7 +58,9 @@ type Apply<N, Segs extends readonly string[], Minted extends string, Rules> = [N
 
 type ApplyAt<N, Segs extends readonly string[], Minted extends string, Rules> = Segs extends readonly []
 	? true
-	: N extends LiftSymbol
+	: N extends Unseen
+		? true
+		: N extends LiftSymbol
 		? Apply<RuleOf<N['name'], Rules>, Segs, Minted, Rules>
 		: N extends VisibleGroupAlias
 			? Apply<N['content'], Segs, Minted, Rules>
@@ -94,7 +100,9 @@ type FieldStep<N, L extends string, Rest extends readonly string[], Minted exten
 		: false
 	: AllPass<FieldMatches<N, L, Rest, Minted, Rules, never>>;
 
-type FieldMatches<N, L extends string, Rest extends readonly string[], Minted extends string, Rules, Seen extends string> = N extends Prec
+type FieldMatches<N, L extends string, Rest extends readonly string[], Minted extends string, Rules, Seen extends string> = N extends Unseen
+	? true
+	: N extends Prec
 	? FieldMatches<N['content'], L, Rest, Minted, Rules, Seen>
 	: N extends LiftSymbol
 		? N['name'] extends Seen
@@ -116,7 +124,9 @@ type Entered<K extends string, As extends boolean, Rest extends readonly string[
 		? Apply<Rules[K], Rest, Minted, Rules>
 		: false;
 
-type KindMatches<N, K extends string, As extends boolean, Rest extends readonly string[], Minted extends string, Rules, InField extends boolean, Seen extends string> = N extends Prec
+type KindMatches<N, K extends string, As extends boolean, Rest extends readonly string[], Minted extends string, Rules, InField extends boolean, Seen extends string> = N extends Unseen
+	? true
+	: N extends Prec
 	? KindMatches<N['content'], K, As, Rest, Minted, Rules, InField, Seen>
 	: N extends LiftSymbol
 		? N['name'] extends Seen
@@ -157,7 +167,7 @@ export type Segments<P extends string> = P extends `"${infer Lit}"/${infer Rest}
 type MintedLabel<N, S extends string, Rest extends readonly string[], Minted extends string, Rules> = S extends `${infer L}:`
 	? [L] extends [Minted]
 		? PeelPrec<N> extends Field
-			? never
+			? Apply<PeelPrec<N>['content'], Rest, Minted, Rules>
 			: Apply<N, Rest, Minted, Rules>
 		: never
 	: never;

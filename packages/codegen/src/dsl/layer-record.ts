@@ -56,7 +56,7 @@ export interface LayerFixpoint {
 export interface LayerRecord {
 	readonly depth: number;
 	readonly upstream: GrammarJson;
-	readonly base: GrammarResult;
+	readonly firstLayerBase: GrammarResult;
 	readonly generated: boolean;
 	readonly fixpoint: () => LayerFixpoint;
 	readonly resolutions: ConflictResolutionsInput;

@@ -59,7 +59,7 @@ import { extrasClosure } from '../extras.ts';
 import { collectSymbolRefs } from '../../util/reachable-rules.ts';
 import type { GrammarJson, GrammarRule, SymbolRule } from '@sittir/model/grammar-json';
 import type { AuthoringRule } from '../../grammar-shapes/authoring-rule.ts';
-import type { IsPath, TransformPatchMap } from '../../grammar-shapes/path-type.ts';
+import type { IsPath, TransformPatchMap, WithUnseenRules } from '../../grammar-shapes/path-type.ts';
 import { ruleCauseOf, type RuleCauseDeclaration } from '../primitives/rule-cause.ts';
 import { baseRulesOf, VERIFIED_TREE_SITTER } from '../shared.ts';
 import { STRING, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
@@ -1080,9 +1080,15 @@ type PatchEntryCheck<Rule, E, Rules> = E extends readonly unknown[]
 
 export type IsShaped<B> = 0 extends 1 & B ? false : [GrammarRule] extends [RulesOf<B>[keyof RulesOf<B>]] ? false : true;
 
-export type EditsCheck<B, P> = IsShaped<B> extends false
+export type EditsCheck<B, P, Reauthored extends PropertyKey = never> = IsShaped<B> extends false
 	? unknown
-	: { readonly [K in keyof P]: K extends keyof RulesOf<B> ? PatchEntryCheck<RulesOf<B>[K], P[K], RulesOf<B>> : P[K] };
+	: {
+			readonly [K in keyof P]: K extends Reauthored
+				? P[K]
+				: K extends keyof RulesOf<B>
+					? PatchEntryCheck<RulesOf<B>[K], P[K], WithUnseenRules<RulesOf<B>, keyof P | Reauthored>>
+					: P[K];
+		};
 
 type DeclaredLabels<O> = {
 	[K in Exclude<keyof O, typeof LABELS_KEY | typeof INDENT_KEY> & string]: `${K}/${keyof O[K] & string}`;
