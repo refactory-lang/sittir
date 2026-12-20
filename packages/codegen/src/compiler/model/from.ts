@@ -19,7 +19,7 @@ export function slotResolverKinds(field: { values: readonly NodeOrTerminal[] }, 
 	return classifyKindsForResolver(expandAndDedupeContentTypes(slotKindNames(field), nodeMap, storageKindIdByNameOf(field)), nodeMap);
 }
 
-function bareSlotOf(node: AssembledNode, nodeMap: NodeMap): AssembledNonterminal | undefined {
+export function bareSlotOf(node: AssembledNode, nodeMap: NodeMap): AssembledNonterminal | undefined {
 	switch (fromBareInput(node, nodeMap)) {
 		case 'value':
 			return bareValueSlot(node, nodeMap);

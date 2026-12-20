@@ -8526,6 +8526,7 @@ export interface TypeParameter {
 		readonly name: _W0;
 	};
 	readonly __shadowedTexts__?: {
+		readonly constraint: _W2;
 		readonly default: _W2;
 	};
 	readonly __slotHints__?: {

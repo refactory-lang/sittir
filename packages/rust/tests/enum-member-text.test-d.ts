@@ -38,3 +38,20 @@ export function wrappedItemRefused(): void {
 export function wrappedItemKindIdAdmitted(): unknown {
 	return rs.build.typeArguments(rs.kinds.U8Keyword);
 }
+
+export function wrappedItemInAUnionRefused(): void {
+	// @ts-expect-error a list that admits two item kinds still refuses the text its implicit wrapper's content shadows
+	rs.build.closureParameters('true');
+	// @ts-expect-error in a lone array
+	rs.build.closureParameters(['true']);
+	// @ts-expect-error after another item
+	rs.build.closureParameters('x', 'true');
+	// @ts-expect-error in a config
+	rs.build.closureParameters({ parameters: ['true'] });
+	// @ts-expect-error in a variant builder's hoisted field
+	rs.build.closureExpression.expr({ body: 'x', parameters: ['true'] });
+}
+
+export function wrappedItemInAUnionKindIdAdmitted(name: string): unknown {
+	return [rs.build.closureParameters(rs.kinds.TrueKeyword), rs.build.closureParameters(name), rs.build.closureParameters('x')];
+}

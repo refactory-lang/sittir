@@ -14,6 +14,7 @@ import { layoutTokenKindsOf } from './layout-kinds.ts';
 import { admitsOnlyWhitespace, lineEndingsOf } from './line-endings.ts';
 import { spelledTriviaTable } from './spelled-trivia.ts';
 import { bareAcceptClosure, transparentEnvelopeTextLeaves } from './from.ts';
+import { stampBareRoutes } from './bare-text.ts';
 import { collectKindEntries, findKindEntry } from './kind-discriminant.ts';
 import type {
 	ArmRoutes,
@@ -165,4 +166,5 @@ export function deriveSurface({ nodeMap, generatedIdTables }: { readonly nodeMap
 		const chain = wrapperChainOfSlot(nodeMap, slot);
 		slot.stampChain(chain === undefined ? undefined : { storage: chain.storage, slots: chain.slots.map((inner) => inner.name), ...(chainReadsAsList(nodeMap, chain, slot) ? { list: true as const } : {}) });
 	}
+	stampBareRoutes(nodeMap, kindEntries);
 }

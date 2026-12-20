@@ -18,7 +18,6 @@ import {
 import type {
 	AssembledNonterminal,
 	NodeOrTerminal,
-	NodeBackedRef,
 	AssembledNode,
 	NodeValueStorage,
 	TextValueStorage
@@ -44,7 +43,6 @@ import {
 	storageTargetOf,
 	isSurfaceHiddenIn,
 	AbstractAssembledCompound,
-	AssembledLexedPattern,
 	AssembledLeaf,
 	AssembledList,
 	canonicalSeparatedListField,
@@ -52,7 +50,6 @@ import {
 	slotFilledWhenOmitted,
 	textStoragesOf
 } from '../compiler/model/node-map.ts';
-import { matchesWordShape } from '../util/word-matcher.ts';
 import { isValidIdent } from '../util/identifier-shape.ts';
 import { expandAndDedupeContentTypes, slotKindNames } from '../compiler/model/slot-kinds.ts';
 import {
@@ -97,10 +94,11 @@ import type { KindEnumEntry } from '../compiler/model/kind-discriminant.ts';
 import { kindIdRef, findKindEntryForLiteral, kindDiscriminantExpr, kindDiscriminantExprForId, kindDiscriminantExprForLiteral } from './kind-discriminant.ts';
 import { findKindEntry, hasCatalogEntry } from '../compiler/model/kind-discriminant.ts';
 import { emptyForms, type InnerSideCtx } from '../compiler/model/trivia.ts';
-import { classifyFactoryEmission, classifyFactoryShape, classifyFromEmission, classifyParserSymbolEmission, forwardedTargetKind, lexedContentSlot, slotLiteralValues, type FactoryDispatchContext, type FromDispatchContext, type ParserSymbolDispatchContext, type ParserSymbolEmission } from '../compiler/model/shared.ts';
+import { classifyFactoryEmission, classifyFactoryShape, classifyFromEmission, classifyParserSymbolEmission, forwardedTargetKind, slotLiteralValues, type FactoryDispatchContext, type FromDispatchContext, type ParserSymbolDispatchContext, type ParserSymbolEmission } from '../compiler/model/shared.ts';
 import { forwardsTargetArguments, registeredSlots } from '../compiler/model/shared.ts';
 import { classifyKindsForResolver } from '../compiler/model/shared.ts';
-import { bareValueSlot, classifyChildFactorySurface, fromBareInput, soleSlotFacts, transparentWrapperContentSlot } from '../compiler/model/shared.ts';
+import { bareContentSlot, isAffixedLeaf, wordConstructibleText } from '../compiler/model/bare-text.ts';
+import { bareValueSlot, classifyChildFactorySurface, fromBareInput, soleSlotFacts } from '../compiler/model/shared.ts';
 
 export { isRequired, isMultiple, isNonEmpty, hasOptionalElements, deriveSlotCardinality, deriveChildrenCardinality };
 
@@ -306,21 +304,41 @@ function keywordBranchTexts(nodeMap: NodeMap): ReadonlySet<string> {
 	return texts;
 }
 
+function slotKeywordTexts(field: AssembledNonterminal, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): ReadonlySet<string> {
+	return new Set(kindEnumSpelledEntries(field, nodeMap, kindEntries).filter((entry) => entry.keyword).map((entry) => entry.text));
+}
+
 export function shadowedMemberTexts(field: AssembledNonterminal, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): readonly string[] {
 	const { memberTexts, keywordTexts, sawNodeArm } = enumArmsOf(field, nodeMap);
 	if (!sawNodeArm) return [];
 	const branches = keywordBranchTexts(nodeMap);
-	const keywordRoutes = new Set(kindEnumSpelledEntries(field, nodeMap, kindEntries).filter((entry) => entry.keyword).map((entry) => entry.text));
+	const keywordRoutes = slotKeywordTexts(field, nodeMap, kindEntries);
 	return memberTexts.filter((text) => !branches.has(text) && !keywordTexts.includes(text) && !keywordRoutes.has(text));
+}
+
+function routedShadowTexts(slot: AssembledNonterminal, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[], seen: ReadonlySet<string>): readonly string[] {
+	if (slot.bareRoutes.size === 0) return [];
+	const claimed = slotKeywordTexts(slot, nodeMap, kindEntries);
+	const shadowedBy = new Map<string, ReadonlySet<string>>();
+	const out: string[] = [];
+	for (const [text, via] of slot.bareRoutes) {
+		if (claimed.has(text) || seen.has(via)) continue;
+		let held = shadowedBy.get(via);
+		if (held === undefined) {
+			const node = nodeMap.nodes.get(via);
+			const bare = node === undefined ? undefined : bareContentSlot(node, nodeMap);
+			held = new Set(bare === undefined ? [] : [...shadowedMemberTexts(bare, nodeMap, kindEntries), ...routedShadowTexts(bare, nodeMap, kindEntries, new Set([...seen, via]))]);
+			shadowedBy.set(via, held);
+		}
+		if (held.has(text)) out.push(text);
+	}
+	return out;
 }
 
 export function shadowedSlotTexts(holder: string, field: AssembledNonterminal, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): readonly string[] {
 	const chain = wrapperChainFor(nodeMap, holder, field.name);
 	const slot = chain === undefined ? field : chain.slots[chain.slots.length - 1]!;
-	const kinds = slotKindNames(slot);
-	const content = kinds.length === 1 ? transparentWrapperContentSlot(kinds[0]!, nodeMap) : undefined;
-	const own = shadowedMemberTexts(slot, nodeMap, kindEntries);
-	return content === undefined ? own : [...new Set([...own, ...shadowedMemberTexts(content, nodeMap, kindEntries)])];
+	return [...new Set([...shadowedMemberTexts(slot, nodeMap, kindEntries), ...routedShadowTexts(slot, nodeMap, kindEntries, new Set())])];
 }
 
 export function shadowedWordsAt(holder: { readonly kind: string; readonly typeName: string }, slot: AssembledNonterminal | undefined, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[], withRefused: boolean): string | undefined {
@@ -338,52 +356,6 @@ export function coercerShadow(node: AssembledNode, nodeMap: NodeMap, kindEntries
 	const spread = isAuthoredCompound(node) ? listSpreadTarget(node, nodeMap, kindEntries) : null;
 	const target = spread === null ? undefined : nodeMap.nodes.get(spread);
 	return target === undefined ? undefined : coercerShadow(target, nodeMap, kindEntries, false);
-}
-
-export function stringConstructibleTexts(kind: string, nodeMap: NodeMap): string[] {
-	const node = nodeMap.nodes.get(kind);
-	if (node === undefined) return [];
-	const isWord = (t: string | undefined): t is string => t !== undefined && matchesWordShape(t, nodeMap.wordMatcher);
-	const nodeStorage = storageNodeOf(node);
-	if (nodeStorage instanceof AssembledKeyword) return isWord(nodeStorage.text) ? [nodeStorage.text] : [];
-	if (!isAuthoredCompound(node)) return [];
-	const own = wordConstructibleText(node, nodeMap);
-	if (own !== undefined) return [own];
-	const facts = soleSlotFacts(node, nodeMap);
-	if (facts === null || facts.multiple) return [];
-	const out: string[] = [];
-	for (const k of slotKindNames(facts.slot)) {
-		const child = nodeMap.nodes.get(k);
-		const childStorage = child === undefined ? undefined : storageNodeOf(child);
-		if (childStorage instanceof AssembledKeyword && isWord(childStorage.text)) out.push(childStorage.text);
-		else if (child !== undefined && isAuthoredCompound(child)) {
-			const t = wordConstructibleText(child, nodeMap);
-			if (t !== undefined) out.push(t);
-		}
-	}
-	return out;
-}
-
-export function keywordAliasContent(
-	node: AssembledNode,
-	nodeMap: NodeMap
-): { readonly ref: NodeBackedRef; readonly text: string } | undefined {
-	if (node.modelType !== 'supertypeEnvelope' || node.slots.length !== 1) return undefined;
-	const values = node.slots[0]!.values;
-	const only = values.length === 1 ? values[0]! : undefined;
-	if (only === undefined || !isNodeRef(only)) return undefined;
-	const resolvedNode = nodeMap.nodes.get(storageKindOfRef(only.node));
-	const resolved = resolvedNode === undefined ? undefined : storageNodeOf(resolvedNode);
-	return resolved !== undefined && resolved.modelType === 'keyword' && isFixedTextLeaf(resolved)
-		? { ref: only, text: resolved.text }
-		: undefined;
-}
-
-export function wordConstructibleText(node: AssembledNode, nodeMap: NodeMap): string | undefined {
-	const nodeStorage = storageNodeOf(node);
-	if (!isAuthoredCompound(nodeStorage)) return undefined;
-	const text = nodeStorage.keywordConstructibleText ?? keywordAliasContent(node, nodeMap)?.text;
-	return text !== undefined && matchesWordShape(text, nodeMap.wordMatcher) ? text : undefined;
 }
 
 export function listOptionsParam(optionsType: string): string {
@@ -490,12 +462,6 @@ function booleanLeafKinds(nodeMap: NodeMap): BooleanLeafKinds | undefined {
 
 export function scalarLeafKinds(nodeMap: NodeMap): ScalarLeafKinds {
 	return { boolean: booleanLeafKinds(nodeMap) };
-}
-
-export function isAffixedLeaf(node: AssembledNode | undefined): boolean {
-	if (node === undefined || lexedContentSlot(node) === undefined) return false;
-	const tree = (storageNodeOf(node) as AssembledLexedPattern).interiorTree;
-	return !('rootType' in tree) && tree.some((member) => 'lit' in member);
 }
 
 export function fromEmitsChildrenCoercer(node: AssembledNode, nodeMap: NodeMap): boolean {
