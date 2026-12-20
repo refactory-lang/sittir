@@ -7673,6 +7673,9 @@ export interface ClosureParameters {
 	readonly __slotNames__?: {
 		readonly _parameters: 'parameters';
 	};
+	readonly __shadowedTexts__?: {
+		readonly parameters: _W3;
+	};
 	readonly __slotHints__?: {
 		readonly parameters: SlotHint<((T.ClosureParameter | T.Parameter) | T.ClosureParameter.Types)[], false, true>;
 	};
@@ -9219,6 +9222,7 @@ export interface ClosureExpressionBlock {
 		readonly parameters: readonly (ClosureParameter | Parameter)[];
 	};
 	readonly __shadowedTexts__?: {
+		readonly parameters: _W3;
 		readonly returnType: _W4;
 	};
 	readonly __slotHints__?: {
@@ -9273,6 +9277,7 @@ export interface ClosureExpressionExpr {
 		readonly parameters: readonly (ClosureParameter | Parameter)[];
 	};
 	readonly __shadowedTexts__?: {
+		readonly parameters: _W3;
 		readonly body: _W3;
 	};
 	readonly __slotHints__?: {
@@ -11679,6 +11684,9 @@ export interface ParametersElementsReceiver {
 	};
 	readonly __looseHints__?: {
 		readonly parameters_elements_receiver_group?: NonEmptyArray<AttributedParameter>;
+	};
+	readonly __shadowedTexts__?: {
+		readonly parametersElementsReceiverGroup: _W4;
 	};
 	readonly __slotHints__?: {
 		readonly receiver: SlotHint<T.AttributedParameterReceiver>;
