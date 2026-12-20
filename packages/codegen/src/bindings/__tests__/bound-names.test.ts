@@ -130,6 +130,13 @@ describe('a shortened name another kind already has', () => {
 		]);
 	});
 
+	it('is on the shortened kind when a sub-grammar name is the same, since a sub-grammar name is no shortening', () => {
+		const kinds = ['expression', 'expression.binary', 'expression.type.binary', 'expression.type.wrapper.conditional', 'type', 'type.expression', 'type.expression.conditional'];
+		expect(boundNameCollisions(kinds, { shortened: vocabularyShortened(kinds), subNamespaces: vocabularySubNamespaces(kinds) })).toEqual([
+			{ name: 'conditional_type_expression', kind: 'expression.type.wrapper.conditional', other: 'type.expression.conditional' }
+		]);
+	});
+
 	it('names neither when no two kinds share a name', () => {
 		expect(boundNameCollisions(MEMBER, named(vocabularyShortened(MEMBER)))).toEqual([]);
 	});
