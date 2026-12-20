@@ -7,7 +7,7 @@ import { findEntryForKindName } from '@sittir/model/symbol-table';
 import type { DisplayUnions } from '@sittir/model/node-model-members';
 import { withOwnAnnotations } from '../dsl/annotations.ts';
 import { absorbAlignedIds, reownRuleIds, withKindFacts } from '../dsl/rule-attrs.ts';
-import { asSourceHolds, mergeDifference, type MergeShape } from './merge-shape.ts';
+import { asSourceHolds, leadsDiffer, mergeDifference, slotKindsInLayout, type MergeShape } from './merge-shape.ts';
 import { AbstractAssembledCompound, AssembledSupertype, aliasContentRefs, concreteKindsOf, foldedKindOf, isAliasEnvelopeKind, isMergeDisplay, isMultiple, isNamelessCopy, isNodeRef, isRequired, isUnresolvedRef, storageKindOfRef, storageKindOfValue, storageNodeOf, type AssembledNode, type AssembledNonterminal, type NodeBackedRef, type NodeOrTerminal, type NodesCtx, type StorageNode } from './model/node-map.ts';
 import { type UnresolvedRef } from '@sittir/model/node-model-members';
 
@@ -132,12 +132,24 @@ function copyRefusal({ copy, source, reason }: { readonly copy: AssembledNode; r
 	};
 }
 
-function shapeOf(node: StorageNode): MergeShape {
+export function shapeOf(node: StorageNode | AbstractAssembledCompound, ctx: NodesCtx): MergeShape {
 	return {
 		kind: node.kind,
 		slots: node.slots.map((slot) => ({ name: slot.name, required: isRequired(slot), multiple: isMultiple(slot) })),
-		...(node instanceof AbstractAssembledCompound ? { template: node.templateLayout } : {})
+		...(node instanceof AbstractAssembledCompound
+			? { template: node.templateLayout, slotKinds: slotKindsInLayout(node.templateLayout, (name) => heldKindsOf(node.slots.find((slot) => slot.name === name), ctx)) }
+			: {})
 	};
+}
+
+function heldKindsOf(slot: AssembledNonterminal | undefined, ctx: NodesCtx): readonly string[] {
+	return (slot?.values ?? []).flatMap((value) => {
+		if ('value' in value && typeof value.value === 'string') return [JSON.stringify(value.value)];
+		const kind = storageKindOfValue(value, ctx);
+		if (kind === undefined) return [];
+		const concrete = ctx.nodes.has(kind) ? concreteKindsOf(kind, ctx) : [];
+		return concrete.length === 0 ? [kind] : concrete;
+	});
 }
 
 function choosesContentArms(node: StorageNode): boolean {
@@ -207,9 +219,11 @@ function decideCopyFolds(nodes: ReadonlyMap<string, AssembledNode>, shown: Reado
 		const [ours, theirs] = [compoundOf(copy), compoundOf(source)];
 		if (ours === undefined || theirs === undefined) return { refused: 'it is not a compound like its source' };
 		const armsCompared = choosesContentArms(copy) && choosesContentArms(source);
-		const shape = (node: StorageNode): MergeShape => (armsCompared ? { kind: node.kind, slots: shapeOf(node).slots } : shapeOf(node));
-		const difference = mergeDifference(shape(source), asSourceHolds({ source: shape(source), copy: shape(copy) }));
+		const shape = (node: StorageNode): MergeShape => (armsCompared ? { kind: node.kind, slots: shapeOf(node, ctx).slots } : shapeOf(node, ctx));
+		const narrowed = asSourceHolds({ source: shape(source), copy: shape(copy) });
+		const difference = mergeDifference(shape(source), narrowed);
 		if (difference !== undefined) return { refused: `its shape is not the source shape: ${difference}` };
+		if (leadsDiffer(shape(source), narrowed)) return { refused: 'it and its source differ in whether a list leads with its separator, and a copy is written by its source template' };
 		for (const slot of ours.slots) {
 			const whole = admitted(theirs.slots.find((each) => each.name === slot.name)!);
 			const own = admitted(slot);
@@ -279,35 +293,20 @@ function linkFold(display: StorageNode, fold: readonly string[], nodes: Readonly
 			details: { merge: display.kind, kinds: fold }
 		});
 	for (const member of kinds) {
-		const difference = mergeDifference(shapeOf(first), shapeOf(member));
+		const difference = mergeDifference(shapeOf(first, { nodes }), shapeOf(member, { nodes }));
 		if (difference !== undefined) throw emitShapeFailure(mergeRefusal({ display, kinds: fold, reason: difference }));
 		member.foldedInto = display;
 		member.userFacing = false;
 	}
 	const heldOf = (slot: AssembledNonterminal): readonly AssembledNonterminal[] => kinds.flatMap((member) => member.slots.filter((held) => held.name === slot.name));
-	for (const slot of display.slots) {
-		const difference = heldDelimiterDifference(slot.name, heldOf(slot));
-		if (difference !== undefined) throw emitShapeFailure(mergeRefusal({ display, kinds: fold, reason: difference }));
-	}
 	display.foldedKinds = kinds;
 	(display as { kindEntry?: unknown }).kindEntry ??= first.kindEntry;
 	(display as unknown as { _slots: readonly AssembledNonterminal[] })._slots = Object.freeze(display.slots.map((slot) => withHeldSlots(slot, heldOf(slot))));
 }
 
-const contentsOf = (slot: AssembledNonterminal): string => [...new Set(slot.values.map((value) => (isNodeRef(value) ? storageKindOfValue(value) : valueKey(value))))].sort().join(' ');
-
 function leadsOneItem(held: readonly AssembledNonterminal[]): boolean {
 	const leading = new Set(held.map(({ leadingDelimiter }) => leadingDelimiter));
 	return leading.size === 2 && leading.has('mandatory') && leading.has('none');
-}
-
-export function heldDelimiterDifference(name: string, held: readonly AssembledNonterminal[]): string | undefined {
-	const modes = new Set(held.map(({ leadingDelimiter, trailingDelimiter }) => `${leadingDelimiter} leading and ${trailingDelimiter} trailing`));
-	if (modes.size <= 1) return undefined;
-	const contents = new Set(held.map(contentsOf));
-	if (leadsOneItem(held) && new Set(held.map(({ trailingDelimiter }) => trailingDelimiter)).size === 1 && contents.size === 1) return undefined;
-	const holding = contents.size === 1 ? '' : ` and hold ${[...contents].sort().join(', or ')}`;
-	return `the kinds' '${name}' slots take ${[...modes].sort().join(', or ')} delimiters${holding}; a fold writes a delimiter by its item count only where some kinds lead with it and the rest don't, their slots end alike and they hold the same kinds`;
 }
 
 function valueKey(value: NodeOrTerminal): string {

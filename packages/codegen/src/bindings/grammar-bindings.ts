@@ -1,4 +1,4 @@
-import { mergeDifference, withoutSlotNames, type MergeShape } from '../compiler/merge-shape.ts';
+import { mergeDifference, slotKindsInLayout, withoutSlotNames, type MergeShape } from '../compiler/merge-shape.ts';
 import {
 	childFields,
 	fieldHoldsOnly,
@@ -25,7 +25,7 @@ import { isEnrichGroupLiftSymbol } from '../dsl/transform/transform-path.ts';
 import { groupLiftNames, isGroupLiftReference, isVisibleGroupAlias } from '../dsl/annotations.ts';
 import { type BindingFacts, type LiteralText, type SlotFact, type RefinedClaim, type SlotModel, WILDCARD, isNamedSlot, literalClaimOf } from './facts.ts';
 import { type ModelSlot } from '@sittir/model/node-model-portable';
-import { type GrammarRoutes, type SlotRoute, formsOf, modelNode, namesEvery, slotFor, slotTargets, readsByKind } from './routes.ts';
+import { type GrammarRoutes, type SlotRoute, concreteKinds, formsOf, modelNode, namesEvery, slotFor, slotTargets, readsByKind } from './routes.ts';
 import { boundKindName, camel } from './names.ts';
 import { type BoundNaming, boundNameCollisions } from './vocabulary.ts';
 import { deriveLeads } from './leads.ts';
@@ -323,7 +323,16 @@ function sameShapeAs(
 function mergeShapeOf(model: SlotModel, kind: string): MergeShape | undefined {
 	const node = model.get(kind);
 	if (node?.templateLayout === undefined) return undefined;
-	return { kind, slots: node.slots.map(({ required, multiple }) => ({ name: '', required, multiple })), template: withoutSlotNames(node.templateLayout) };
+	const kindsOf = (name: string): readonly string[] => {
+		const slot = node.slots.find((each) => each.name === name);
+		return slot === undefined ? [] : [...concreteKinds(model, slot.kinds), ...slot.terminals.map((text) => JSON.stringify(text))];
+	};
+	return {
+		kind,
+		slots: node.slots.map(({ required, multiple }) => ({ name: '', required, multiple })),
+		template: withoutSlotNames(node.templateLayout),
+		slotKinds: slotKindsInLayout(node.templateLayout, kindsOf)
+	};
 }
 
 function differsInShape(first: string, kind: string, model: SlotModel): boolean {

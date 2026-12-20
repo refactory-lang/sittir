@@ -368,6 +368,19 @@ describe('deriveGrammarBindings', () => {
 			expect(derive(sharing([]), routed([], []), modelOf(layout('::', 'name'), layout('::', 'path'))).report.aliases).toEqual({ call: 'call_expression', let_item: 'call_expression' });
 		});
 
+		it('folds two kinds whose lists differ only in a separator one leads with, over the same kinds, and keeps them apart over other kinds or a separator one ends with', () => {
+			const items = (kinds: readonly string[]): ModelSlot => ({ name: 'items', propertyName: 'items', required: true, multiple: true, storage: 'verbatim', kinds, terminals: [] });
+			const list = (modes: Readonly<Record<string, string>> = {}) => ({ slot: 'items', multiplicity: 'nonEmptyArray', separator: { STRING: '|' }, ...modes });
+			const modelOf = (letKinds: readonly string[], letModes: Readonly<Record<string, string>>): SlotModel =>
+				new Map([
+					['call', node('call', { slots: [items(['word'])], templateLayout: list() })],
+					['let_item', node('let_item', { slots: [items(letKinds)], templateLayout: list(letModes) })]
+				]);
+			expect(derive(sharing([]), routed([], []), modelOf(['word'], { leading: 'mandatory' })).report.aliases).toEqual({ call: 'call_expression', let_item: 'call_expression' });
+			expect(derive(sharing([]), routed([], []), modelOf(['digit'], { leading: 'mandatory' })).bindings.merges).toEqual([]);
+			expect(derive(sharing([]), routed([], []), modelOf(['word'], { leading: 'mandatory', trailing: 'mandatory' })).bindings.merges).toEqual([]);
+		});
+
 		it('keeps both kinds under their own grammar names when the model holds no template layout for one: no record of it, or a kind that is not a compound', () => {
 			const slot: ModelSlot = { name: 'x', propertyName: 'x', required: true, multiple: false, storage: 'verbatim', kinds: [], terminals: [] };
 			const compound = (kind: string) => node(kind, { slots: [slot], templateLayout: { SEQ: [{ slot: 'x', multiplicity: 'one' }] } });

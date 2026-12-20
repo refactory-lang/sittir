@@ -1,5 +1,5 @@
 import { RuleWalker } from '../dsl/rule-walker.ts';
-import type { RenderRule } from '@sittir/model/rule';
+import type { RenderRule, RuleSeparator } from '@sittir/model/rule';
 
 export interface MergeSlotShape {
 	readonly name: string;
@@ -11,6 +11,7 @@ export interface MergeShape {
 	readonly kind: string;
 	readonly slots: readonly MergeSlotShape[];
 	readonly template?: unknown;
+	readonly slotKinds?: readonly (readonly string[])[];
 }
 
 const same = (a: unknown, b: unknown): boolean => JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
@@ -28,17 +29,65 @@ export function mergeDifference(first: MergeShape, other: MergeShape): string | 
 		if (a !== undefined && b !== undefined && a.name === b.name && a.required === b.required && a.multiple === b.multiple) continue;
 		return `'${first.kind}' has ${a === undefined ? 'no more slots' : slotText(a)} where '${other.kind}' has ${b === undefined ? 'no more slots' : slotText(b)}`;
 	}
-	if (!same(first.template, other.template)) return `'${first.kind}' and '${other.kind}' have different templates`;
+	if (same(first.template, other.template)) return undefined;
+	if (!same(withoutLeading(first.template), withoutLeading(other.template))) return `'${first.kind}' and '${other.kind}' have different templates`;
+	return leadDifference(first, other);
+}
+
+export function leadsDiffer(first: MergeShape, other: MergeShape): boolean {
+	return !same(first.template, other.template) && same(withoutLeading(first.template), withoutLeading(other.template));
+}
+
+function leadDifference(first: MergeShape, other: MergeShape): string | undefined {
+	const theirs = leadsOf(other.template);
+	for (const [at, ours] of leadsOf(first.template).entries()) {
+		const given = theirs[at]!;
+		if (ours.leading === given.leading) continue;
+		const modes = new Set([ours.leading ?? 'none', given.leading ?? 'none']);
+		const kinds = ours.slot === undefined ? undefined : first.slotKinds?.[ours.slot];
+		if (modes.has('mandatory') && modes.has('none') && kinds !== undefined && same(kinds, other.slotKinds?.[ours.slot!])) continue;
+		return `'${first.kind}' and '${other.kind}' lead a list with its separator differently, and a fold writes that separator by its item count only where one leads with it, the other doesn't, and both lists hold the same kinds`;
+	}
 	return undefined;
 }
 
-function slotMultiplicities(layout: unknown, into = new Map<string, unknown>()): Map<string, unknown> {
-	if (Array.isArray(layout)) for (const each of layout) slotMultiplicities(each, into);
+function visitLayout(layout: unknown, visit: (node: Readonly<Record<string, unknown>>) => void): void {
+	if (Array.isArray(layout)) for (const each of layout) visitLayout(each, visit);
 	else if (layout !== null && typeof layout === 'object') {
-		const { slot, multiplicity } = layout as { readonly slot?: unknown; readonly multiplicity?: unknown };
-		if (typeof slot === 'string') into.set(slot, multiplicity);
-		for (const value of Object.values(layout)) slotMultiplicities(value, into);
+		visit(layout as Readonly<Record<string, unknown>>);
+		for (const value of Object.values(layout)) visitLayout(value, visit);
 	}
+}
+
+function leadsOf(layout: unknown): readonly { readonly leading: unknown; readonly slot: number | undefined }[] {
+	const leads: { readonly leading: unknown; readonly slot: number | undefined }[] = [];
+	let slots = 0;
+	visitLayout(layout, (node) => {
+		const slot = typeof node.slot === 'string' ? slots++ : undefined;
+		if ('separator' in node) leads.push({ leading: node.leading, slot });
+	});
+	return leads;
+}
+
+export function withoutLeading(layout: unknown): unknown {
+	if (Array.isArray(layout)) return layout.map(withoutLeading);
+	if (layout === null || typeof layout !== 'object') return layout;
+	return Object.fromEntries(Object.entries(layout).flatMap(([key, value]) => (key === 'leading' ? [] : [[key, withoutLeading(value)] as const])));
+}
+
+export function slotKindsInLayout(layout: unknown, kindsOf: (slot: string) => readonly string[]): readonly (readonly string[])[] {
+	const kinds: (readonly string[])[] = [];
+	visitLayout(layout, (node) => {
+		if (typeof node.slot === 'string') kinds.push([...new Set(kindsOf(node.slot))].sort());
+	});
+	return kinds;
+}
+
+function slotMultiplicities(layout: unknown): Map<string, unknown> {
+	const into = new Map<string, unknown>();
+	visitLayout(layout, ({ slot, multiplicity }) => {
+		if (typeof slot === 'string') into.set(slot, multiplicity);
+	});
 	return into;
 }
 
@@ -73,7 +122,11 @@ export function withoutSlotNames(layout: unknown): unknown {
 export function layoutOf(rule: RenderRule): unknown {
 	const edges = layoutWalker.childEdgesOf(rule);
 	const separator = edges.find(({ segment }) => segment[0] === 'separator');
-	const separated = separator === undefined ? {} : { separator: layoutOf(separator.child) };
+	const modes = (rule as { readonly separator?: RuleSeparator }).separator;
+	const separated =
+		separator === undefined
+			? {}
+			: { separator: layoutOf(separator.child), ...(modes?.leading === undefined ? {} : { leading: modes.leading }), ...(modes?.trailing === undefined ? {} : { trailing: modes.trailing }) };
 	if (rule.fieldName !== undefined) return { slot: rule.fieldName, multiplicity: rule.multiplicity ?? 'one', ...separated };
 	const inner = edges.filter((edge) => edge !== separator).map(({ child }) => layoutOf(child));
 	return {

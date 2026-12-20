@@ -591,7 +591,7 @@ The family of a literal split: the contextual keywords of the slot the claim nam
 
 ### `packages/codegen/src/bindings/grammar-bindings.ts::mergeShapeOf`
 
-A kind's merge shape as the derivation compares it (`MergeShape`): its slots' requiredness and multiplicity with names erased, and its template layout with slot names erased (`withoutSlotNames`), both from the model record. Undefined when the record holds no template layout, so only compounds fold by shape. `differsInShape` compares two of them, and the residue for a path whose kinds stay apart says which reason holds.
+A kind's merge shape as the derivation compares it (`MergeShape`): its slots' requiredness and multiplicity with names erased, its template layout with slot names erased (`withoutSlotNames`), and the kinds each slot of the layout holds (`slotKindsInLayout`), its kinds as concrete kinds (`routes.ts::concreteKinds`) and its fixed tokens by quoted text, all from the model record. The held kinds let the derivation agree with the compiler's fold check on a list one kind leads with its separator. Undefined when the record holds no template layout, so only compounds fold by shape. `differsInShape` compares two of them, and the residue for a path whose kinds stay apart says which reason holds.
 
 ### `packages/codegen/src/bindings/module.ts::bindingsModulePath`
 

@@ -1860,15 +1860,15 @@ One slot as a merge compares it: its name (empty where the caller does not know 
 
 ### `packages/codegen/src/compiler/merge-shape.ts::MergeShape`
 
-What `mergeDifference` compares of one kind: its slots, then its template's structure (`layoutOf`) when the caller has the kind's render rule. It has no options: a fold's options are its display's, and an `options:` address that names a kind under a fold names no site (`option-address-invalid`).
+What `mergeDifference` compares of one kind: its slots, then its template's structure (`layoutOf`) when the caller has the kind's render rule, with the kinds each of the template's slots holds, in the order the layout names them (`slotKindsInLayout`), which decide whether a list may lead with its separator in one kind and not the other. A held fixed token is its quoted text, so it never equals a kind of the same name. It has no options: a fold's options are its display's, and an `options:` address that names a kind under a fold names no site (`option-address-invalid`).
 
 ### `packages/codegen/src/compiler/merge-shape.ts::mergeDifference`
 
-The one test of whether two kinds may fold under a display: it names the first difference between the first kind and another, or `undefined` when they agree. Slots are compared in name order by name, requiredness and arity, then templates by structure: the fixed tokens and slot multiplicities `layoutOf` records. Join stamps are not compared; the fold's one template takes every kind's together (`copyFoldBodies`). Kinds whose templates differ only where a kind's own template specializes by content, a slot holding one fixed token written as its text or a seam gated by the kinds a slot holds, agree, since the fold's one template makes those choices per content; a census test over every grammar holds equal structure to those two differences. The bindings derivation calls it with unnamed slots and the record's template layouts with their slot names erased, since the fields its own edits add are not yet in the model it reads, and the compiler's declared-fold check calls it with the assembled nodes' slots and template layouts.
+The one test of whether two kinds may fold under a display: it names the first difference between the first kind and another, or `undefined` when they agree. Slots are compared in name order by name, requiredness and arity, then templates by structure: the fixed tokens, slot multiplicities and list delimiters `layoutOf` records. Templates that differ only where one kind leads a list with its separator (`mandatory`) and the other writes none agree when both lists hold the same kinds (`MergeShape.slotKinds`), since the fold writes that separator when its list holds one item (`alias-envelopes.ts::withHeldSlots`); any other delimiter difference, a list one kind ends with its separator or a lead over lists of other kinds, is named (`leadDifference`). Join stamps are not compared; the fold's one template takes every kind's together (`copyFoldBodies`). Kinds whose templates differ only where a kind's own template specializes by content, a slot holding one fixed token written as its text or a seam gated by the kinds a slot holds, agree, since the fold's one template makes those choices per content; a census test over every grammar holds equal structure, but for that lead, to those two differences. The bindings derivation calls it with unnamed slots, the record's template layouts with their slot names erased and the kinds each record slot holds, since the fields its own edits add are not yet in the model it reads, and the compiler's fold checks call it with the assembled nodes' slots, template layouts and held kinds (`alias-envelopes.ts::shapeOf`), so the derivation proposes no fold the compile refuses.
 
 ### `packages/codegen/src/compiler/merge-shape.ts::layoutOf`
 
-A render rule's structure, as the fold check compares templates: each fixed token by its text, each field as its slot name and multiplicity, and every other rule by its type, its members or content (else its own value or name) and its multiplicity. A separator is laid out under its own key, beside the rule that holds it, so a separated list's element keeps its kind name and multiplicity: go's `var_spec_list` and `const_declaration_arm`, the same `( … )` list over different specs, have different structures. It stops at a field, so what a slot holds is not part of it: two kinds whose render rules differ only in a slot's content, a fixed token in place of a kind's node or other kinds held, have one structure.
+A render rule's structure, as the fold check compares templates: each fixed token by its text, each field as its slot name and multiplicity, and every other rule by its type, its members or content (else its own value or name) and its multiplicity. A separator is laid out under its own key, beside the rule that holds it, with its leading and trailing modes where the render rule states them, so a list one kind leads or ends with its separator has a structure of its own, and a separated list's element keeps its kind name and multiplicity: go's `var_spec_list` and `const_declaration_arm`, the same `( … )` list over different specs, have different structures. It stops at a field, so what a slot holds is not part of it: two kinds whose render rules differ only in a slot's content, a fixed token in place of a kind's node or other kinds held, have one structure.
 
 ### `packages/codegen/src/compiler/merge-shape.ts::withoutSlotNames`
 
@@ -1877,6 +1877,34 @@ A template layout with every slot's name erased, its multiplicity and the fixed 
 ### `packages/codegen/src/compiler/merge-shape.ts::asSourceHolds`
 
 A copy's merge shape read as its source holds it. A slot the copy requires and the source holds optional narrows the source, since requiring it keeps fewer forms, so it is read with the source's requiredness and with the source's slot multiplicity in the template (`layoutOf`). `alias-envelopes.ts::decideCopyFolds` compares that shape with the source's by `mergeDifference`, so a copy that differs only in what it requires folds. A copy that leaves a slot optional where its source requires it, or differs in arity or template, still differs.
+
+### `packages/codegen/src/compiler/merge-shape.ts::leadsDiffer`
+
+Whether two shapes' templates differ, and agree once each list's leading mode is set aside (`withoutLeading`): the one template difference `mergeDifference` may let through. A caller that has no display slot to write the separator by the item count refuses on it: a copy shown as its source is written by the source's template (`decideCopyFolds`).
+
+### `packages/codegen/src/compiler/merge-shape.ts::leadDifference`
+
+Why two templates that agree but for their lists' leading modes cannot share one template, or undefined when they can. Each separated list is matched to its counterpart by template order (`leadsOf`); they can when every pair agrees, or differs only in that one leads with its separator (`mandatory`) and the other doesn't, and the slot holds the same kinds in both (`MergeShape.slotKinds`). The fold then writes the separator for one item (`singleElementNeedsLeading`). An optional lead, or a lead over a list that is no slot or whose kinds differ, is the difference it names.
+
+### `packages/codegen/src/compiler/merge-shape.ts::visitLayout`
+
+Visits every object of a template layout, each before the objects it holds, in the order `layoutOf` wrote them. Two layouts that agree once their leads are set aside are visited in step, which is what lets `leadsOf` and `slotKindsInLayout` pair their entries by position.
+
+### `packages/codegen/src/compiler/merge-shape.ts::leadsOf`
+
+Each separated list of a template layout, in order, with its leading mode (absent when it has none) and, when the list is a slot, that slot's position among the layout's slots, the index into `MergeShape.slotKinds`.
+
+### `packages/codegen/src/compiler/merge-shape.ts::withoutLeading`
+
+A template layout with every list's leading mode removed, keys in their order otherwise. `mergeDifference` compares two templates by it when they differ, and the layout census groups kinds of one structure by it, so a list form and its leading-token form meet.
+
+### `packages/codegen/src/compiler/merge-shape.ts::slotKindsInLayout`
+
+The kinds each slot of a template layout holds, in the layout's order, each list sorted and without repeats: the `MergeShape.slotKinds` a caller fills from its own model through `kindsOf`. Taken before the slot names are erased, since the derivation compares layouts with names erased (`withoutSlotNames`). `shapeOf` names a slot's concrete kinds and quoted texts (`heldKindsOf`); the bindings derivation names the slot model's concrete kinds (`concreteKinds`) and quoted terminals.
+
+### `packages/codegen/src/compiler/merge-shape.ts::slotMultiplicities`
+
+Each slot of a template layout by name, with the multiplicity the layout gives it. `asSourceHolds` reads a source's to give a copy that requires a slot the source leaves optional the source's multiplicity there.
 
 ### `packages/codegen/src/compiler/link.ts::withoutReferences`
 
@@ -7236,7 +7264,7 @@ Adds the envelope entries for a grammar's aliases.
 
 ### `packages/codegen/src/compiler/alias-envelopes.ts::linkFold`
 
-Links one `merge(name, kinds)` fold to its display node. Every kind must be a rule of the grammar, a node that is not an alias (else `merge-kind-missing`), and the parser must show them as one symbol: one of them, the first, has the kind id the parser's folds map every other onto (else `merge-kinds-not-one-symbol`). Each kind must be a compound, the only kind with a template to compare (else `merge-shape-differs`), and each kind's slots and template structure must be the first's (`mergeDifference` over each kind's `shapeOf`, else `merge-shape-differs`), and their slots of each name must take delimiters the display can write for all of them (`heldDelimiterDifference`, else `merge-shape-differs`). It stamps each kind `foldedInto` the display and not user-facing, the display's `foldedKinds`, the first's kind entry on the display when it has none, and each display slot with the values every kind holds in its slot of that name and, where the kinds' slots differ by a leading delimiter, the leading delimiter written only for one item (`withHeldSlots`). The errors are emit-shape failures, raised at compile time.
+Links one `merge(name, kinds)` fold to its display node. Every kind must be a rule of the grammar, a node that is not an alias (else `merge-kind-missing`), and the parser must show them as one symbol: one of them, the first, has the kind id the parser's folds map every other onto (else `merge-kinds-not-one-symbol`). Each kind must be a compound, the only kind with a template to compare (else `merge-shape-differs`), and each kind's slots and template structure, its lists' delimiters with it, must be the first's (`mergeDifference` over each kind's `shapeOf`, else `merge-shape-differs`), but for a list one leads with its separator and the other doesn't, over the same kinds. It stamps each kind `foldedInto` the display and not user-facing, the display's `foldedKinds`, the first's kind entry on the display when it has none, and each display slot with the values every kind holds in its slot of that name and, where the kinds' slots differ by a leading delimiter, the leading delimiter written only for one item (`withHeldSlots`). The errors are emit-shape failures, raised at compile time.
 
 ### `packages/codegen/src/compiler/alias-envelopes.ts::valueKey`
 
@@ -7244,7 +7272,7 @@ The identity of one value a slot holds, for de-duplication: a text by its text; 
 
 ### `packages/codegen/src/compiler/alias-envelopes.ts::withHeldSlots`
 
-A copy of a slot, on its own prototype, whose values are its own followed by the values the given held slots hold, each once (`valueKey`). `linkFold` gives a fold's display slot its kinds' slots of that name. When some of those slots take a leading delimiter (`mandatory`) and the rest take none (`linkFold` has refused every other difference, `heldDelimiterDifference`), the copy takes none and is stamped `singleElementNeedsLeading`: typescript's union forms, the list (`A | B`, two items or more) and the leading `|` (`| A`, one item or more), fold so that `| B` keeps its `|` and re-parses as a union, while `| B | C` renders `B | C`.
+A copy of a slot, on its own prototype, whose values are its own followed by the values the given held slots hold, each once (`valueKey`). `linkFold` gives a fold's display slot its kinds' slots of that name. When some of those slots take a leading delimiter (`mandatory`) and the rest take none (the one template difference `mergeDifference` lets through, over the same kinds), the copy takes none and is stamped `singleElementNeedsLeading`: typescript's union forms, the list (`A | B`, two items or more) and the leading `|` (`| A`, one item or more), fold so that `| B` keeps its `|` and re-parses as a union, while `| B | C` renders `B | C`.
 
 ### `packages/codegen/src/compiler/alias-envelopes.ts::foldStorages`
 
@@ -7268,7 +7296,7 @@ The one `alias-envelope-storage-count` failure, for an alias rule with several s
 
 ### `packages/codegen/src/compiler/alias-envelopes.ts::shapeOf`
 
-The merge shape (`merge-shape.ts::MergeShape`) of a node: its slots by name, requiredness and arity, and a compound's `templateLayout`. Both fold checks compare these with `mergeDifference`: `linkFold` each of a `merge`'s kinds against the first, `decideCopyFolds` a copy against its source.
+The merge shape (`merge-shape.ts::MergeShape`) of a node: its slots by name, requiredness and arity, and a compound's `templateLayout` with the kinds each of its slots holds (`heldKindsOf`, in layout order through `slotKindsInLayout`), resolved through the nodes context since the references are not linked yet. Every fold check compares these with `mergeDifference`: `linkFold` each of a `merge`'s kinds against the first, `decideCopyFolds` a copy against its source, and the layout census each pair of kinds of one structure but for a list's lead.
 
 ### `packages/codegen/src/compiler/alias-envelopes.ts::ShownCopy`
 
@@ -7292,7 +7320,7 @@ A node as a compound, or undefined: a shown copy folds only where it and its sou
 
 ### `packages/codegen/src/compiler/alias-envelopes.ts::decideCopyFolds`
 
-Decides, for each copy shown under its source's name, whether it folds into its source (`CopyDecision`). A copy folds only when it and its source are compounds (`compoundOf`), its shape is the source's as the source holds it (`merge-shape.ts::asSourceHolds`, then `mergeDifference` over `shapeOf`, the check a `merge`'s kinds take), and no slot widens the source: each slot admits only kinds the source's slot of that name admits, and holds a fold's own kind only where the source's slot holds it too, not just copies of it. Where both templates are exactly the choice of their content slot's arms (`choosesContentArms`), as a hidden choice's and its copy's are, the shapes are compared by slots alone: the arms are what the content slots admit, and the slot check compares those. Kinds are compared as concrete kinds (`node-map.ts::concreteKindsOf`), and a value under a fold as the kind it holds there (`node-map.ts::foldedKindOf`, through the node map in a `NodesCtx`, since the references are not resolved yet). A copy a slot holds counts as its source when it folds, so a copy holding a copy that narrows its own source folds too, and its narrowing read names the copy it holds (`emitters/factories.ts::foldReadsUnder`). A refused copy counts as its own kind, so the copy holding it is refused for admitting it. A copy reached again while it is being decided holds itself; it counts as its own kind there too, which keeps a copy's narrowing from ever referring to itself, so its type can be written inline (`emitters/types.ts::foldMemberTypeText`). An option on the copy needs no check here: an address naming a kind under a fold names no site (`option-address-invalid`).
+Decides, for each copy shown under its source's name, whether it folds into its source (`CopyDecision`). A copy folds only when it and its source are compounds (`compoundOf`), its shape is the source's as the source holds it (`merge-shape.ts::asSourceHolds`, then `mergeDifference` over `shapeOf`, the check a `merge`'s kinds take), its template leads its lists with their separators where the source's does (`merge-shape.ts::leadsDiffer`: a copy is written by its source's template, which writes no separator by item count, so a lead `mergeDifference` lets a `merge` take is refused here), and no slot widens the source: each slot admits only kinds the source's slot of that name admits, and holds a fold's own kind only where the source's slot holds it too, not just copies of it. Where both templates are exactly the choice of their content slot's arms (`choosesContentArms`), as a hidden choice's and its copy's are, the shapes are compared by slots alone: the arms are what the content slots admit, and the slot check compares those. Kinds are compared as concrete kinds (`node-map.ts::concreteKindsOf`), and a value under a fold as the kind it holds there (`node-map.ts::foldedKindOf`, through the node map in a `NodesCtx`, since the references are not resolved yet). A copy a slot holds counts as its source when it folds, so a copy holding a copy that narrows its own source folds too, and its narrowing read names the copy it holds (`emitters/factories.ts::foldReadsUnder`). A refused copy counts as its own kind, so the copy holding it is refused for admitting it. A copy reached again while it is being decided holds itself; it counts as its own kind there too, which keeps a copy's narrowing from ever referring to itself, so its type can be written inline (`emitters/types.ts::foldMemberTypeText`). An option on the copy needs no check here: an address naming a kind under a fold names no site (`option-address-invalid`).
 
 ### `packages/codegen/src/compiler/alias-envelopes.ts::linkCopyFolds`
 
@@ -7318,13 +7346,13 @@ The `shown-copy-not-narrowing` failure of a copy shown as `source`, with the rea
 
 Whether a node's template is exactly the choice of its one content slot's arms: one slot, whose values are all node references, and a `templateLayout` of `{CHOICE: [{SYMBOL: …}, …]}` naming each in order. A hidden choice's envelope has this template, so the template says no more than what the content slot admits, and `decideCopyFolds` compares such a copy and source by their slots. A choice that also holds a field of its own (csharp's `_variable_designation`, whose arms include the `name` slot) does not qualify and keeps the template compare.
 
-### `packages/codegen/src/compiler/alias-envelopes.ts::heldDelimiterDifference`
-
-Why the folded kinds' slots of one name cannot share the display slot's delimiters, or undefined when they can. They can when every slot takes the same leading and trailing delimiters, or when some lead with the delimiter (`mandatory`), the rest take none, every slot ends alike and every slot holds the same kinds (by storage kind, `storageKindOfValue`): the display then writes the token for one item (`withHeldSlots`), which only holds if the form with the token stands for that count. Any other difference is a template the fold cannot write for every kind, so `linkFold` refuses it (`merge-shape-differs`, the reason naming the slot, its modes and, when they differ, what the slots hold): a form that also ends with the token (`| b |` against `b | c`), or forms whose items differ (`| 1` against `a | b`), where neither form writes the other's items. The layout census asks it too, so a pair of one structure counts as the third content specialization exactly when a fold of the two would be taken. It does not see how many items each form needs: the model records no minimum item count, so a leading-token form that needs two items, beside a form that takes one, passes it.
-
 ### `packages/codegen/src/compiler/alias-envelopes.ts::leadsOneItem`
 
-Whether the folded kinds' slots of one name split into those that lead with their delimiter (`mandatory`) and those that take none, and no other leading mode: the difference a fold writes by its item count. `heldDelimiterDifference` takes it only with equal trailing delimiters and contents, and `withHeldSlots` stamps the display slot by it.
+Whether the folded kinds' slots of one name split into those that lead with their delimiter (`mandatory`) and those that take none, and no other leading mode: the one template difference `mergeDifference` lets a fold through with, over the same kinds. `withHeldSlots` stamps the display slot by it.
+
+### `packages/codegen/src/compiler/alias-envelopes.ts::heldKindsOf`
+
+What a slot holds, as `shapeOf` names it for `MergeShape.slotKinds`: a text value by its quoted text, a node by the concrete kinds its storage kind stands for (`concreteKindsOf`, so a supertype and the kinds it lists name the same), and a kind with none by itself.
 
 ### `packages/codegen/src/compiler/link.ts::ApplyGroupOverridesArgs`
 

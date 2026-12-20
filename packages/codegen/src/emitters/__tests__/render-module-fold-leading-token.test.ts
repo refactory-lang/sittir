@@ -16,9 +16,9 @@ const WORD = 'word: () => /[a-z]+/';
 const BY_LIST = ['union_list', 'union_prefix'];
 const BY_PREFIX = ['union_prefix', 'union_list'];
 
-async function fold(forms: readonly [list: string, prefix: string], merged: readonly string[], items: readonly string[] = [WORD]) {
+async function fold(forms: readonly [list: string, prefix: string], merged: readonly string[], items: readonly string[] = [WORD], supertypes?: string) {
 	const raw = await evaluateTempGrammar(
-		{ extras: '/\\s/', rules: ['source: ($) => repeat($.union)', `union: ($) => choice(${forms.join(', ')})`, ...items].join(', ') },
+		{ extras: '/\\s/', rules: ['source: ($) => repeat($.union)', `union: ($) => choice(${forms.join(', ')})`, ...items].join(', '), ...(supertypes === undefined ? {} : { supertypes }) },
 		"edits: { union: { 0: variant('list', { default: true }), 1: variant('prefix') } }",
 		{ bindings: `edits: { ${merged[0]}: { '.': merge('or_union', [${merged.map((kind) => `'${kind}'`).join(', ')}]) } }` }
 	);
@@ -54,11 +54,17 @@ describe('a fold whose forms differ by a leading token', () => {
 
 	it('is refused when its forms also differ by a trailing token', async () => {
 		const { assembled } = await fold([listOf('word'), barredOf('word', ", '|'")], BY_LIST);
-		expect(assembled).toThrow(/merge-shape-differs: merge 'or_union': .*'item'/);
+		expect(assembled).toThrow("merge-shape-differs: merge 'or_union': 'union_list' and 'union_prefix' have different templates");
+	});
+
+	it('is taken when its forms hold the same kinds, one naming them and the other their supertype', async () => {
+		const both = "choice($.word, $.digit)";
+		const { assembled } = await fold([`seq(field('item', ${both}), repeat1(seq('|', field('item', ${both}))))`, barredOf('_token')], BY_LIST, [WORD, 'digit: () => /[0-9]+/', '_token: ($) => choice($.word, $.digit)'], '$._token');
+		expect(assembled).not.toThrow();
 	});
 
 	it('is refused when its forms hold different kinds, which neither form writes the other way', async () => {
 		const { assembled } = await fold([listOf('word'), barredOf('digit')], BY_LIST, [WORD, 'digit: () => /[0-9]+/']);
-		expect(assembled).toThrow(/merge-shape-differs: merge 'or_union': .*'item'/);
+		expect(assembled).toThrow("merge-shape-differs: merge 'or_union': 'union_list' and 'union_prefix' lead a list with its separator differently");
 	});
 });

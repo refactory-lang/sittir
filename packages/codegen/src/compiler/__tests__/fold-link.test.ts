@@ -245,6 +245,18 @@ describe('a copy shown as its source', () => {
 		await expect(refusal).rejects.toThrow(reason);
 	});
 
+	const LIST = "seq(field('item', $.word), repeat1(seq('|', field('item', $.word))))";
+	const LEADING_LIST = "seq('|', field('item', $.word), repeat(seq('|', field('item', $.word))))";
+	it.each([
+		['also ends its list with the separator', "seq(field('item', $.word), repeat(seq('|', field('item', $.word))), '|')", LIST, /its shape is not the source shape: 'pair' and '_pair_holder' have different templates/],
+		['leads its list with the separator where its source does not', LEADING_LIST, LIST, /it and its source differ in whether a list leads with its separator/],
+		['does not lead its list with the separator where its source does', LIST, LEADING_LIST, /it and its source differ in whether a list leads with its separator/]
+	])('is refused when it %s, since a copy is written by its source template', async (_label, list, source, reason) => {
+		const refusal = assembledWith(`seq('h', field('pair', replace(copy($.pair), '.', ${list})))`, source);
+		await expect(refusal).rejects.toThrow(/shown-copy-not-narrowing: _pair_holder is shown as pair but does not narrow it: /);
+		await expect(refusal).rejects.toThrow(reason);
+	});
+
 	it('is refused when it holds the whole of a kind its source slot holds only a copy of', async () => {
 		const upstream = {
 			extras: '/\\s/',

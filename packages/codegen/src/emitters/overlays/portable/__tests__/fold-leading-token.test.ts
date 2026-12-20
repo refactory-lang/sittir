@@ -9,14 +9,17 @@ import { buildNodeModel } from '../../../node-model.ts';
 import { emitPortable } from '../index.ts';
 
 const UNION = 'element.union';
-const listOf = (item: string): string => `seq(field('item', $.${item}), repeat1(seq('|', field('item', $.${item}))))`;
+const listOf = (item: string): string => `seq(field('item', ${item}), repeat1(seq('|', field('item', ${item}))))`;
+const ITEMS = ["word: ($) => seq('w', $.name)", "digit: ($) => seq('d', $.number)", "upper: ($) => seq('u', $.capital)", 'name: () => /[a-z]+/', 'number: () => /[0-9]+/', 'capital: () => /[A-Z]+/'];
+const ITEM_CLAIMS = ['(word) @element.word', '(word (name) @name)', '(digit) @element.digit', '(digit (number) @value)', '(upper) @element.upper', '(upper (capital) @value)'];
 
-async function unionBuild(forms: readonly (readonly [variant: string, body: string])[], items: readonly string[], itemClaims: readonly string[] = []) {
+async function unionBuild(forms: readonly (readonly [variant: string, body: string])[], items: readonly string[], itemClaims: readonly string[] = [], folded = forms.map(([variant]) => variant)) {
 	const kinds = forms.map(([variant]) => `union_${variant}`);
+	const merged = folded.map((variant) => `union_${variant}`);
 	const raw = await evaluateTempGrammar(
 		{ extras: '/\\s/', rules: ['source: ($) => repeat($.union)', `union: ($) => choice(${forms.map(([, body]) => body).join(', ')})`, ...items].join(', ') },
 		`edits: { union: { ${forms.map(([variant], at) => `${at}: variant('${variant}'${at === 0 ? ', { default: true }' : ''})`).join(', ')} } }`,
-		{ bindings: `edits: { ${kinds[0]}: { '.': merge('or_union', [${kinds.map((kind) => `'${kind}'`).join(', ')}]) } }` }
+		{ bindings: `edits: { ${merged[0]}: { '.': merge('or_union', [${merged.map((kind) => `'${kind}'`).join(', ')}]) } }` }
 	);
 	const { nodeMap, generatedIdTables } = assemblePredicted(raw);
 	hydrateSlotRefs(nodeMap);
@@ -31,7 +34,7 @@ describe('the arms of a fold', () => {
 	it("build at the root through the fold's one builder, as one arm with no undecided pick, when the forms differ by a leading token", async () => {
 		const { path, undecided } = await unionBuild(
 			[
-				['list', listOf('word')],
+				['list', listOf('$.word')],
 				['prefix', "seq('|', field('item', $.word), repeat(seq('|', field('item', $.word))))"]
 			],
 			['word: () => /[a-z]+/']
@@ -45,15 +48,30 @@ describe('the arms of a fold', () => {
 	it('stay two at the root when the kinds their slots hold tell them apart', async () => {
 		const { path, undecided } = await unionBuild(
 			[
-				['words', listOf('word')],
-				['digits', listOf('digit')]
+				['words', listOf('$.word')],
+				['digits', listOf('$.digit')]
 			],
-			["word: ($) => seq('w', $.name)", "digit: ($) => seq('d', $.number)", 'name: () => /[a-z]+/', 'number: () => /[0-9]+/'],
-			['(word) @element.word', '(word (name) @name)', '(digit) @element.digit', '(digit (number) @value)']
+			ITEMS,
+			ITEM_CLAIMS
 		);
 		expect(path.root).toBe(true);
 		expect(path.arms).toHaveLength(2);
 		expect(path.arms.map((arm) => arm.holders)).toEqual([undefined, undefined]);
+		expect(undecided).toEqual([]);
+	});
+
+	it('stay apart when a test over the whole path tells them apart, though no test tells the two apart alone', async () => {
+		const { path, undecided } = await unionBuild(
+			[
+				['bracket', "seq('[', field('item', $.word), ']')"],
+				['first', listOf('choice($.word, $.digit)')],
+				['second', listOf('choice($.digit, $.upper)')]
+			],
+			ITEMS,
+			ITEM_CLAIMS,
+			['first', 'second']
+		);
+		expect(path.arms).toHaveLength(3);
 		expect(undecided).toEqual([]);
 	});
 });

@@ -1691,11 +1691,8 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 			return group.map((arm, i): Part => [{ absent: [], required: own[i]! }, [arm]]);
 		}
 	];
-	const admittedSomewhere = (arm: Arm): boolean => arm.site !== undefined || holderSlots.some(({ kinds }) => kinds.has(arm.builds));
 	const foldOf = (arm: Arm): string | undefined => nodeOf(arm.kind)?.foldedInto?.kind;
-	const foldBuildsAlike = (arm: Arm, other: Arm): boolean =>
-		foldOf(arm) !== undefined && foldOf(arm) === foldOf(other) && builtSlotNames(arm) === builtSlotNames(other) && splitters.every((split) => split([arm, other]) === undefined);
-	for (const [path, arms] of byPath) byPath.set(path, arms.filter((arm) => admittedSomewhere(arm) || !arms.some((other) => other !== arm && admittedSomewhere(other) && foldBuildsAlike(arm, other))));
+	const oneFoldAlike = (group: readonly Arm[]): boolean => group.every((arm) => foldOf(arm) !== undefined && foldOf(arm) === foldOf(group[0]!) && builtSlotNames(arm) === builtSlotNames(group[0]!));
 	const paths: Record<string, PortableBuildPath> = {};
 	const optionsOf = (kind: string): { readonly options?: readonly string[] } => {
 		const options = (modelNode(model, kind)?.slots ?? []).flatMap((slot) => (slot.registered === true ? [slot.propertyName] : []));
@@ -1728,6 +1725,7 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 			if (own.length > 0 && own.length < union.size) holders.set(arm, [...own]);
 		}
 		let root = true;
+		const dropped = new Set<Arm>();
 		const decide = (group: readonly Arm[]): readonly Arm[] => {
 			if (group.length < 2) return group;
 			for (const split of splitters) {
@@ -1737,6 +1735,11 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 					if (test !== undefined) for (const arm of part) tests.get(arm)!.push(test);
 					return decide(part);
 				});
+			}
+			const unadmitted = group.filter((arm) => admittedAt(arm).length === 0);
+			if (unadmitted.length > 0 && unadmitted.length < group.length && oneFoldAlike(group)) {
+				for (const arm of unadmitted) dropped.add(arm);
+				return decide(group.filter((arm) => !dropped.has(arm)));
 			}
 			root = false;
 			const leaves = group.every(isLeaf);
@@ -1757,12 +1760,13 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 		const missingOf = (arm: Arm): string[] => [...stated].filter((name) => !slotNames(arm).includes(name)).sort();
 		const emptyOf = (arm: Arm): string[] => (arm.text === undefined && arm.entry.empty === true ? missingOf(arm).filter((name) => listed.has(name)) : []);
 		const decidedOrder = decide(arms);
-		const ownKinds = new Set(arms.map((arm) => arm.arm.kind));
+		const live = arms.filter((arm) => !dropped.has(arm));
+		const ownKinds = new Set(live.map((arm) => arm.arm.kind));
 		const standsAlone = (arm: Arm): boolean => admittedAt(arm).some(([holder]) => !ownKinds.has(holder));
-		const shared = arms.filter((arm) => arm.site === undefined && arm.spelled.length === 0 && admittedAt(arm).length > 1 && standsAlone(arm));
+		const shared = live.filter((arm) => arm.site === undefined && arm.spelled.length === 0 && admittedAt(arm).length > 1 && standsAlone(arm));
 		const covering = shared.filter((arm) => shared.every((other) => slotNames(other).every((name) => slotNames(arm).includes(name))));
-		const onlyWordsBeside = arms.every((arm) => arm === covering[0] || arm.text !== undefined);
-		if (covering.length === 1 && (!root || onlyWordsBeside) && arms.every((arm) => holders.has(arm))) {
+		const onlyWordsBeside = live.every((arm) => arm === covering[0] || arm.text !== undefined);
+		if (covering.length === 1 && (!root || onlyWordsBeside) && live.every((arm) => holders.has(arm))) {
 			holders.delete(covering[0]!);
 			root = true;
 		}
@@ -1783,10 +1787,10 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 		decided.set(path, {
 			integer: takes('integer') ?? takes('bigint'),
 			float: takes('float'),
-			true: kindOf(arms.find((arm) => arm.value === true)),
-			false: kindOf(arms.find((arm) => arm.value === false))
+			true: kindOf(live.find((arm) => arm.value === true)),
+			false: kindOf(live.find((arm) => arm.value === false))
 		});
-		for (const arm of arms) {
+		for (const arm of live) {
 			if (arm.text !== undefined) continue;
 			const empty = emptyOf(arm);
 			const lacking = missingOf(arm).filter((name) => !empty.includes(name));
