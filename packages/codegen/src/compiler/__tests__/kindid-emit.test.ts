@@ -11,6 +11,7 @@ import { assemble, AssembleCtx } from '../assemble.ts';
 import { linkPredicted } from '../../__tests__/helpers/linked.ts';
 import { normalizeGrammar } from '../normalize.ts';
 import { emitTypesModules } from '../../emitters/types.ts';
+import { emitThroughPin } from '../../emitters/pinned/__tests__/support.ts';
 import type { RawGrammar } from '../types.ts';
 import type { GeneratedIdTables } from '../../dsl/symbol-table.ts';
 
@@ -86,7 +87,8 @@ describe('KindId emission', () => {
 			generatedIdTables
 		});
 
-		expect(kinds).toContain('export enum TSKindId {');
+		const enumText = emitThroughPin('src/kinds.ts', kinds).text!;
+		expect(enumText).toContain('export enum TSKindId {');
 		expect(contents).not.toContain('export enum TSKindId {');
 		expect(contents).toContain("import { TSKindId } from './kinds.js';");
 		expect(contents).toContain("export { TSKindId } from './kinds.js';");
@@ -102,7 +104,8 @@ describe('KindId emission', () => {
 		// The top-level concrete interface block has 2-space-indented $type with
 		// TSKindId — no string literal there. The Node namespace may still
 		// emit a string $type but that is intentional and acceptable.
-		expect(kinds).toContain('CallExpression = 17,');
-		expect(kinds).toContain('Identifier = 3,');
+		expect(kinds.members).toEqual(expect.arrayContaining([{ member: 'CallExpression', id: 17 }, { member: 'Identifier', id: 3 }]));
+		expect(enumText).toMatch(/CallExpression = 17,/);
+		expect(enumText).toMatch(/Identifier = 3,/);
 	});
 });
