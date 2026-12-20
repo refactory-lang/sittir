@@ -26999,9 +26999,9 @@ export namespace TupleType {
 		| [children: ListItems<TwoOrMoreArgs<Admit<T.TupleElement>>>];
 	export type LooseArgs =
 		| [
-				...children: TwoOrMoreArgs<
-					T.TupleType.Loose | LooseValue<T.TupleElement, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
-				>
+				...children:
+					| TwoOrMoreArgs<LooseValue<T.TupleElement, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>>
+					| [T.TupleType.Loose]
 		  ]
 		| [
 				children: ListItems<TwoOrMoreArgs<LooseValue<T.TupleElement, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>>>
@@ -29930,9 +29930,9 @@ export namespace TupleExpression {
 		| [children: ListItems<TwoOrMoreArgs<Admit<T.Argument>>>];
 	export type LooseArgs =
 		| [
-				...children: TwoOrMoreArgs<
-					T.TupleExpression.Loose | LooseValue<T.Argument, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
-				>
+				...children:
+					| TwoOrMoreArgs<LooseValue<T.Argument, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>>
+					| [T.TupleExpression.Loose]
 		  ]
 		| [children: ListItems<TwoOrMoreArgs<LooseValue<T.Argument, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>>>];
 	export type Kind = TSKindId.TupleExpression;

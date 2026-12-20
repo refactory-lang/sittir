@@ -20,6 +20,8 @@ rx.build.pattern.alternation(term);
 // @ts-expect-error an alternation requires two terms in one array as well
 rx.build.pattern.alternation([term]);
 declare const middle: Term.Bound[];
+const existing = rx.build.alternation(term, term);
+rx.build.pattern.alternation(existing);
 rx.build.pattern.alternation(term, ...middle, term);
 rx.build.pattern.alternation([term, ...middle, term]);
 rx.build.pattern({ content: { $type: rx.kinds.Alternation, terms: [term, term] } });

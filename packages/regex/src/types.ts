@@ -2134,9 +2134,9 @@ export namespace Alternation {
 		| [children: ListItems<TwoOrMoreArgs<Admit<T.Term> | null>>];
 	export type LooseArgs =
 		| [
-				...children: TwoOrMoreArgs<
-					T.Alternation.Loose | LooseValue<T.Term, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
-				>
+				...children:
+					| TwoOrMoreArgs<LooseValue<T.Term, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>>
+					| [T.Alternation.Loose]
 		  ]
 		| [children: ListItems<TwoOrMoreArgs<LooseValue<T.Term, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>>>];
 	export type Kind = TSKindId.Alternation;
