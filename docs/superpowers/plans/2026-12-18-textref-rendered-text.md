@@ -76,7 +76,7 @@ Steps 16 and 17 are the evidence the last PR's merge question carries. Before an
 
 ### Working conventions
 
-Paths in task file lists are relative to these directories unless written from the repository root. New files are proposed destinations. Existing symbols and removals refer to the experimental base.
+Paths in task file lists are relative to these directories unless written from the repository root. New files are proposed destinations. Existing symbols and removals name the code on `master`, as the specification's removal map does.
 
 | Area | Directory |
 | --- | --- |
@@ -283,7 +283,7 @@ list.$update(draft => {
 
 ## 11. Switch the runtime and remove the old paths
 
-**Files** — All producers and readers in [the migration map](../specs/2026-12-16-textref-rendered-text-design.md#removal-and-replacement-map), including common `source.ts`, `source-stamp.ts`, `exemplars.ts`, `verify-structure.ts`, types `index.ts` and `core-types.ts`, emitter `overlays/portable/emit/build.ts`, `rust/crates/sittir-node-macros/src/views.rs`, core `layout.rs` and `prepare/target.rs`, and `packages/tools/src/` validation, exercise and emission paths.
+**Files** — All producers and readers in [the migration map](../specs/2026-12-16-textref-rendered-text-design.md#removal-and-replacement-map), including common `source.ts`, `source-stamp.ts`, `exemplars.ts`, `verify-structure.ts`, types `index.ts` and `core-types.ts`, the pinned emitter modules under `emitters/pinned/` (implement migrates their argument-taking calls), `rust/crates/sittir-node-macros/src/views.rs`, core `layout.rs` and `prepare/target.rs`, and `packages/tools/src/` validation, exercise and emission paths.
 
 **Interface** — This is the single production switch. Prepare and review each row independently. Integrate all rows before enabling the new codec. Assign a fresh binding codec version and reject mismatches at initialization in both directions. Do not reinterpret an old field in a running engine.
 
@@ -394,8 +394,7 @@ cargo test -p sittir-parity-tests --no-default-features --features arena \
   --test record_render --test standalone_render --test template_render
 pnpm exec vitest run packages/codegen/src/emitters/__tests__/native-typings.test.ts \
   packages/codegen/src/emitters/__tests__/render-module-emit.test.ts
-pnpm exec vitest run packages/rust/tests/root-backing.test.ts \
-  packages/rust/tests/parsed-release.test.ts packages/rust/tests/with-list-setter.test.ts \
+pnpm exec vitest run packages/rust/tests/parsed-release.test.ts packages/rust/tests/with-list-setter.test.ts \
   packages/rust/tests/query-slot-hits.test.ts packages/rust/tests/is-guards.test.ts \
   packages/rust/tests/commit-scope.test.ts packages/common/tests/file-verbs.test.ts
 ```
