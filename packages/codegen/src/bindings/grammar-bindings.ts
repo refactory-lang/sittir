@@ -1,4 +1,4 @@
-import { foldDifference, slotKindsInLayout, withoutSlotNames, type MergeShape } from '../compiler/merge-shape.ts';
+import { foldDifference, slotKindsInLayout, withSlotNames, type MergeShape } from '../compiler/merge-shape.ts';
 import {
 	childFields,
 	fieldHoldsOnly,
@@ -293,7 +293,7 @@ function sameShapeAs(
 	routed: ReadonlyMap<string, readonly SlotRoute[]>,
 	model: SlotModel,
 	symbols: SymbolSource,
-	bySlotShape: boolean
+	boundName?: (slot: ModelSlot) => string
 ): readonly string[] {
 	const readAsKind = new Set(slots.flatMap((m) => (m.route === 'kind' ? [m.kind] : [])));
 	const supplied = (kind: string): string =>
@@ -313,28 +313,250 @@ function sameShapeAs(
 	if (first === undefined) return [];
 	const same = (kind: string): boolean => !readAsKind.has(first) && !readAsKind.has(kind) && symbols.isTerminal(kind) === symbols.isTerminal(first) && supplied(kind) === supplied(first);
 	const group = [first];
-	for (const kind of rest) if (same(kind) && (!bySlotShape || foldsInShape([...group, kind], model))) group.push(kind);
+	for (const kind of rest) if (same(kind) && (boundName === undefined || foldsInShape([...group, kind], model, boundName))) group.push(kind);
 	return group;
 }
 
-function mergeShapeOf(model: SlotModel, kind: string): MergeShape | undefined {
+function mergeShapeOf(model: SlotModel, kind: string, boundName: (slot: ModelSlot) => string): MergeShape | undefined {
 	const node = model.get(kind);
 	if (node?.templateLayout === undefined) return undefined;
+	const slotNamed = (name: string): ModelSlot | undefined => node.slots.find((each) => each.name === name);
 	const kindsOf = (name: string): readonly string[] => {
-		const slot = node.slots.find((each) => each.name === name);
+		const slot = slotNamed(name);
 		return slot === undefined ? [] : [...concreteKinds(model, slot.kinds), ...slot.terminals.map((text) => JSON.stringify(text))];
 	};
 	return {
 		kind,
-		slots: node.slots.map(({ required, multiple }) => ({ name: '', required, multiple })),
-		template: withoutSlotNames(node.templateLayout),
+		slots: node.slots.map((slot) => ({ name: boundName(slot), required: slot.required, multiple: slot.multiple })),
+		template: withSlotNames(node.templateLayout, (name) => {
+			const slot = slotNamed(name);
+			return slot === undefined ? name : boundName(slot);
+		}),
 		slotKinds: slotKindsInLayout(node.templateLayout, kindsOf)
 	};
 }
 
-function foldsInShape(kinds: readonly string[], model: SlotModel): boolean {
-	const shapes = kinds.flatMap((kind) => mergeShapeOf(model, kind) ?? []);
+function foldsInShape(kinds: readonly string[], model: SlotModel, boundName: (slot: ModelSlot) => string): boolean {
+	const shapes = kinds.flatMap((kind) => mergeShapeOf(model, kind, boundName) ?? []);
 	return shapes.length === kinds.length && foldDifference(shapes) === undefined;
+}
+
+function fieldRequestsOf(
+	input: GrammarBindingsInput,
+	{ checks, stop, ruleNames }: { readonly checks: GrammarRecord; readonly stop: ReturnType<typeof supertypesOf>; readonly ruleNames: ReadonlySet<string> },
+	left: (cause: string, row: string) => void
+): { readonly fieldRenames: readonly FieldRename[]; readonly fieldWraps: readonly FieldWrap[]; readonly realizedSlots: readonly string[]; readonly implicitSlots: readonly string[] } {
+	const { facts, vocabSlots, routes, model } = input;
+	const layer = input.layerRules as unknown as GrammarRecord;
+	const realizedSlots: string[] = [];
+	const candidates: { row: string; request: FieldRequest; group?: string; flag?: true }[] = [];
+	const named = facts.slots.filter(isNamedSlot);
+	const targets = slotTargets(model, readsByKind(model, facts.claims, input.naming));
+	for (const m of named) {
+		const row = `${m.owner}.${m.name}`;
+		const paths = targets(m);
+		if (paths.length > 0 && paths.every((path) => vocabSlots.get(path)?.has(m.name) === false)) {
+			left('slot not in the vocabulary', row);
+			continue;
+		}
+		const to = slotFieldName(m.name);
+		if (m.route === 'kind') {
+			realizedSlots.push(row);
+			continue;
+		}
+		if (m.route === 'nested') {
+			left('nested route', row);
+			continue;
+		}
+		if (m.route === 'presence' && m.anchor !== undefined) {
+			realizedSlots.push(row);
+			continue;
+		}
+		if (m.route === 'presence' && m.via.length > 0) {
+			left('token reached through a child', row);
+			continue;
+		}
+		if (m.route === 'rename' && (m.anchor !== null || m.adjacent !== undefined)) {
+			left('positional child', row);
+			continue;
+		}
+		if (m.route === 'rename' && m.field !== null) {
+			if (named.some((other) => other.route === 'nested' && other.owner === m.owner && other.name === m.name && other.via[0]?.field === m.field)) {
+				left('the slot reads through a form the field holds', row);
+				continue;
+			}
+			if (m.kind !== null || m.after !== null) {
+				left('field shared by several slots', row);
+				continue;
+			}
+			if (model.get(m.owner)?.modelType === 'supertype') {
+				const renames = formFieldRenames(model, m.owner, m.field, to, (form, field) => isMintedField(layer, form, field, stop));
+				if (typeof renames === 'string') left(renames, row);
+				else if (renames.length === 0) realizedSlots.push(row);
+				else for (const request of renames) candidates.push({ row, request, group: row });
+				continue;
+			}
+			if (to === m.field || (m.modifier === true && m.token !== undefined && !fieldHoldsOnly(checks, m.owner, m.field, { token: m.token })) || !namesEvery(m, facts.claims.flatMap((claim, index) => (claim.kind === m.owner ? [{ vocab: claim.vocab, index }] : [])), (path, name) => vocabSlots.get(path)?.has(name) === true)) {
+				realizedSlots.push(row);
+				continue;
+			}
+			candidates.push({ row, request: { owner: m.owner, from: m.field, to }, ...(m.modifier === true ? { flag: true as const } : {}) });
+			continue;
+		}
+		const target = m.route === 'presence' ? { token: m.token } : m.kind !== null ? { symbol: m.kind } : null;
+		if (m.route === 'rename' && m.kind === null && m.after !== null) {
+			left('positional child', row);
+			continue;
+		}
+		const where = childFields(checks, m.owner, target);
+		const child = target !== null && 'symbol' in target ? target.symbol : undefined;
+		if (child !== undefined && where.fields.length === 0 && where.unfielded && isUnionSlotMember(model, m.owner, child)) {
+			realizedSlots.push(row);
+			continue;
+		}
+		if (where.arm) {
+			left('the child is an arm of the owner, not a slot', row);
+			continue;
+		}
+		if (where.fields.length === 0 && !where.unfielded) {
+			left(target !== null && 'token' in target ? 'token is not on the owner outside a token' : 'child is not on the owner', row);
+			continue;
+		}
+		if (where.fields.length > 1 || (where.fields.length === 1 && where.unfielded)) {
+			left('child sits in several fields', row);
+			continue;
+		}
+		if (where.fields.length === 1) {
+			const field = where.fields[0]!;
+			if (field === to || (m.modifier === true && target !== null && !fieldHoldsOnly(checks, m.owner, field, target))) {
+				realizedSlots.push(row);
+				continue;
+			}
+			if (where.mixed) {
+				left('field shared by several slots', row);
+				continue;
+			}
+			candidates.push({ row, request: { owner: m.owner, from: field, to }, ...(m.modifier === true ? { flag: true as const } : {}) });
+			continue;
+		}
+		if (target === null) {
+			left('wildcard child with no field', row);
+			continue;
+		}
+		candidates.push({ row, request: { owner: m.owner, field: to, target }, ...(m.modifier === true ? { flag: true as const } : {}) });
+	}
+	const implicitSlots: string[] = [];
+	const implicitRows = new Set<string>();
+	const routed = new Set(named.map((m) => `${m.owner}.${m.name}`));
+	for (const [owner, vocab] of routes.vocabOf) {
+		for (const slot of vocabSlots.get(vocab) ?? []) {
+			const child = slotFieldName(slot);
+			const row = `${owner}.${slot}`;
+			if (routed.has(row) || !ruleNames.has(child)) continue;
+			const where = childFields(checks, owner, { symbol: child });
+			if (!where.unfielded || where.fields.length > 0) continue;
+			if (where.arm) {
+				left('implicit route: the child is an arm of the owner, not a slot', row);
+				continue;
+			}
+			implicitRows.add(row);
+			candidates.push({ row, request: { owner, field: child, target: { symbol: child } } });
+		}
+	}
+
+	const renamedTo = slotNamesOf(model, candidates.map(({ request }) => request));
+	const storagesByAccessor = new Map<string, Set<string>>();
+	for (const node of model.values())
+		for (const slot of node.slots) {
+			const to = renamedTo.get(slot);
+			const accessor = to === undefined ? slot.propertyName : camel(to);
+			(storagesByAccessor.get(accessor) ?? storagesByAccessor.set(accessor, new Set()).get(accessor)!).add(slot.storage);
+		}
+	const keepsLayerName = ({ request, flag }: (typeof candidates)[number]): boolean => {
+		const storage = flag === true ? slotOfRequest(model, request)?.storage : undefined;
+		return storage !== undefined && [...(storagesByAccessor.get(camel(fieldOfRequest(request))) ?? [])].some((held) => held !== storage);
+	};
+	for (const candidate of candidates) if (keepsLayerName(candidate)) realizedSlots.push(candidate.row);
+	const requested = candidates.filter((candidate) => !keepsLayerName(candidate));
+
+	const distinct = (key: (r: FieldRequest) => string, value: (r: FieldRequest) => string): Map<string, Set<string>> => {
+		const n = new Map<string, Set<string>>();
+		for (const c of requested) (n.get(key(c.request)) ?? n.set(key(c.request), new Set()).get(key(c.request))!).add(value(c.request));
+		return n;
+	};
+	const slotsOfTarget = distinct(targetKey, fieldKey);
+	const targetsOfField = distinct(fieldKey, targetKey);
+	const refuse = (cause: string, row: string): void => left(implicitRows.has(row) ? `implicit route: ${cause}` : cause, row);
+	const refusedGroups = new Set<string>();
+	const refuseCandidate = (cause: string, { row, group }: (typeof candidates)[number]): void => {
+		if (group !== undefined) {
+			if (refusedGroups.has(group)) return;
+			refusedGroups.add(group);
+		}
+		refuse(cause, row);
+	};
+	const together = (candidate: (typeof candidates)[number]) => (c: (typeof candidates)[number]): boolean =>
+		c !== candidate && (candidate.group === undefined || c.group !== candidate.group);
+	let accepted = requested.filter((candidate) => {
+		const { request } = candidate;
+		if (slotsOfTarget.get(targetKey(request))!.size > 1) {
+			refuseCandidate('one child or token feeds several slots', candidate);
+			return false;
+		}
+		if (targetsOfField.get(fieldKey(request))!.size > 1) {
+			refuseCandidate('two fields route to one slot', candidate);
+			return false;
+		}
+		return true;
+	});
+	accepted = accepted.filter((c) => c.group === undefined || !refusedGroups.has(c.group));
+	const issues = new Map<(typeof candidates)[number], string>();
+	for (let changed = true; changed; ) {
+		changed = false;
+		const renameBatch = accepted.flatMap((c) => ('from' in c.request ? [c.request] : []));
+		const wrapBatch = accepted.flatMap((c) => ('from' in c.request ? [] : [c.request]));
+		for (const candidate of accepted.slice()) {
+			if (!accepted.includes(candidate)) continue;
+			const { request } = candidate;
+			const issue = 'from' in request ? fieldRenameIssue(checks, request, renameBatch) : fieldWrapIssue(checks, request, wrapBatch);
+			if (issue === undefined) continue;
+			issues.set(candidate, issue);
+			accepted = accepted.filter(together(candidate));
+			changed = true;
+		}
+	}
+	for (const [candidate, issue] of issues) refuseCandidate(issue, candidate);
+	const fieldRenames: FieldRename[] = [];
+	const fieldWraps: FieldWrap[] = [];
+	const applied = new Set<string>();
+	const realizedGroups = new Set<string>();
+	for (const { row, request, group } of accepted) {
+		if (group === undefined || !realizedGroups.has(group)) (implicitRows.has(row) ? implicitSlots : realizedSlots).push(row);
+		if (group !== undefined) realizedGroups.add(group);
+		if (applied.has(targetKey(request))) continue;
+		applied.add(targetKey(request));
+		if ('from' in request) fieldRenames.push(request);
+		else fieldWraps.push(request);
+	}
+	return { fieldRenames, fieldWraps, realizedSlots, implicitSlots };
+}
+
+const fieldOfRequest = (request: FieldRequest): string => ('from' in request ? request.to : request.field);
+
+function slotOfRequest(model: SlotModel, request: FieldRequest): ModelSlot | undefined {
+	const slots = model.get(request.owner)?.slots ?? [];
+	const held = (target: FieldWrapTarget): ModelSlot | undefined =>
+		'token' in target ? slots.find((slot) => slot.terminals.includes(target.token)) : slots.find((slot) => slot.kinds.includes(target.symbol));
+	return ('from' in request ? slots.find((slot) => slot.name === request.from) : held(request.target)) ?? slots.find((slot) => slot.name === fieldOfRequest(request));
+}
+
+function slotNamesOf(model: SlotModel, requests: readonly FieldRequest[]): ReadonlyMap<ModelSlot, string> {
+	return new Map(
+		requests.flatMap((request) => {
+			const slot = slotOfRequest(model, request);
+			return slot === undefined ? [] : [[slot, fieldOfRequest(request)] as const];
+		})
+	);
 }
 
 export function deriveGrammarBindings(input: GrammarBindingsInput): {
@@ -377,11 +599,17 @@ export function deriveGrammarBindings(input: GrammarBindingsInput): {
 		const into = ruleNames.has(kind) ? kindsOfPath : unpatchableOfPath;
 		(into.get(c.vocab) ?? into.set(c.vocab, []).get(c.vocab)!).push(kind);
 	}
+	const fieldResidue: GrammarBindingsResidue[] = [];
+	const { fieldRenames, fieldWraps, realizedSlots, implicitSlots } = fieldRequestsOf(input, { checks, stop, ruleNames }, (cause, row) => {
+		fieldResidue.push({ cause, row });
+	});
+	const boundNames = slotNamesOf(model, [...fieldRenames, ...fieldWraps]);
+	const boundName = (slot: ModelSlot): string => boundNames.get(slot) ?? slot.name;
 	const mergedOfPath = new Map(
-		[...kindsOfPath].map(([path, kinds]) => [path, sameShapeAs(kinds, facts.slots, routes.slots, model, symbols, true)])
+		[...kindsOfPath].map(([path, kinds]) => [path, sameShapeAs(kinds, facts.slots, routes.slots, model, symbols, boundName)])
 	);
 	const mergedByNameOfPath = new Map(
-		[...kindsOfPath].map(([path, kinds]) => [path, sameShapeAs(kinds, facts.slots, routes.slots, model, symbols, false)])
+		[...kindsOfPath].map(([path, kinds]) => [path, sameShapeAs(kinds, facts.slots, routes.slots, model, symbols)])
 	);
 	for (const path of new Set([...kindsOfPath.keys(), ...unpatchableOfPath.keys()])) {
 		const kinds = kindsOfPath.get(path) ?? [];
@@ -522,7 +750,7 @@ export function deriveGrammarBindings(input: GrammarBindingsInput): {
 		const mergedByName = mergedByNameOfPath.get(c.vocab) ?? [];
 		if (merged.length === 1 && mergedByName.length > 1) {
 			left(
-				mergedByName.every((kind) => mergeShapeOf(model, kind) !== undefined)
+				mergedByName.every((kind) => mergeShapeOf(model, kind, boundName) !== undefined)
 					? 'kinds of one path differ in shape, so each keeps its grammar name'
 					: 'the model holds no template layout for a kind of one path, so each keeps its grammar name',
 				row
@@ -579,8 +807,6 @@ export function deriveGrammarBindings(input: GrammarBindingsInput): {
 		realizedKinds.push(a.row);
 	}
 
-	const layer = input.layerRules as unknown as GrammarRecord;
-
 	const splits: Split[] = placedSplits.map((split) => {
 		const owner = split.within[split.within.length - 1]!;
 		const ownerName = Object.hasOwn(renames, owner) ? renames[owner]! : Object.hasOwn(aliases, owner) ? aliases[owner]! : owner;
@@ -599,206 +825,7 @@ export function deriveGrammarBindings(input: GrammarBindingsInput): {
 			...(split.literal === undefined ? {} : { literal: split.literal })
 		};
 	});
-	const realizedSlots: string[] = [];
-	const candidates: { row: string; request: FieldRequest; group?: string; flag?: true }[] = [];
-	const named = facts.slots.filter(isNamedSlot);
-	const targets = slotTargets(model, readsByKind(model, facts.claims, input.naming));
-	for (const m of named) {
-		const row = `${m.owner}.${m.name}`;
-		const paths = targets(m);
-		if (paths.length > 0 && paths.every((path) => vocabSlots.get(path)?.has(m.name) === false)) {
-			left('slot not in the vocabulary', row);
-			continue;
-		}
-		const to = slotFieldName(m.name);
-		if (m.route === 'kind') {
-			realizedSlots.push(row);
-			continue;
-		}
-		if (m.route === 'nested') {
-			left('nested route', row);
-			continue;
-		}
-		if (m.route === 'presence' && m.anchor !== undefined) {
-			realizedSlots.push(row);
-			continue;
-		}
-		if (m.route === 'presence' && m.via.length > 0) {
-			left('token reached through a child', row);
-			continue;
-		}
-		if (m.route === 'rename' && (m.anchor !== null || m.adjacent !== undefined)) {
-			left('positional child', row);
-			continue;
-		}
-		if (m.route === 'rename' && m.field !== null) {
-			if (named.some((other) => other.route === 'nested' && other.owner === m.owner && other.name === m.name && other.via[0]?.field === m.field)) {
-				left('the slot reads through a form the field holds', row);
-				continue;
-			}
-			if (m.kind !== null || m.after !== null) {
-				left('field shared by several slots', row);
-				continue;
-			}
-			if (model.get(m.owner)?.modelType === 'supertype') {
-				const renames = formFieldRenames(model, m.owner, m.field, to, (form, field) => isMintedField(layer, form, field, stop));
-				if (typeof renames === 'string') left(renames, row);
-				else if (renames.length === 0) realizedSlots.push(row);
-				else for (const request of renames) candidates.push({ row, request, group: row });
-				continue;
-			}
-			if (to === m.field || (m.modifier === true && m.token !== undefined && !fieldHoldsOnly(checks, m.owner, m.field, { token: m.token })) || !namesEvery(m, facts.claims.flatMap((claim, index) => (claim.kind === m.owner ? [{ vocab: claim.vocab, index }] : [])), (path, name) => vocabSlots.get(path)?.has(name) === true)) {
-				realizedSlots.push(row);
-				continue;
-			}
-			candidates.push({ row, request: { owner: m.owner, from: m.field, to }, ...(m.modifier === true ? { flag: true as const } : {}) });
-			continue;
-		}
-		const target = m.route === 'presence' ? { token: m.token } : m.kind !== null ? { symbol: m.kind } : null;
-		if (m.route === 'rename' && m.kind === null && m.after !== null) {
-			left('positional child', row);
-			continue;
-		}
-		const where = childFields(checks, m.owner, target);
-		const child = target !== null && 'symbol' in target ? target.symbol : undefined;
-		if (child !== undefined && where.fields.length === 0 && where.unfielded && isUnionSlotMember(model, m.owner, child)) {
-			realizedSlots.push(row);
-			continue;
-		}
-		if (where.arm) {
-			left('the child is an arm of the owner, not a slot', row);
-			continue;
-		}
-		if (where.fields.length === 0 && !where.unfielded) {
-			left(target !== null && 'token' in target ? 'token is not on the owner outside a token' : 'child is not on the owner', row);
-			continue;
-		}
-		if (where.fields.length > 1 || (where.fields.length === 1 && where.unfielded)) {
-			left('child sits in several fields', row);
-			continue;
-		}
-		if (where.fields.length === 1) {
-			const field = where.fields[0]!;
-			if (field === to || (m.modifier === true && target !== null && !fieldHoldsOnly(checks, m.owner, field, target))) {
-				realizedSlots.push(row);
-				continue;
-			}
-			if (where.mixed) {
-				left('field shared by several slots', row);
-				continue;
-			}
-			candidates.push({ row, request: { owner: m.owner, from: field, to }, ...(m.modifier === true ? { flag: true as const } : {}) });
-			continue;
-		}
-		if (target === null) {
-			left('wildcard child with no field', row);
-			continue;
-		}
-		candidates.push({ row, request: { owner: m.owner, field: to, target }, ...(m.modifier === true ? { flag: true as const } : {}) });
-	}
-	const implicitSlots: string[] = [];
-	const implicitRows = new Set<string>();
-	const routed = new Set(named.map((m) => `${m.owner}.${m.name}`));
-	for (const [owner, vocab] of routes.vocabOf) {
-		for (const slot of vocabSlots.get(vocab) ?? []) {
-			const child = slotFieldName(slot);
-			const row = `${owner}.${slot}`;
-			if (routed.has(row) || !ruleNames.has(child)) continue;
-			const where = childFields(checks, owner, { symbol: child });
-			if (!where.unfielded || where.fields.length > 0) continue;
-			if (where.arm) {
-				left('implicit route: the child is an arm of the owner, not a slot', row);
-				continue;
-			}
-			implicitRows.add(row);
-			candidates.push({ row, request: { owner, field: child, target: { symbol: child } } });
-		}
-	}
-
-	const nameOf = (request: FieldRequest): string => ('from' in request ? request.to : request.field);
-	const slotOfRequest = (request: FieldRequest): ModelSlot | undefined => {
-		const slots = model.get(request.owner)?.slots ?? [];
-		const held = (target: FieldWrapTarget): ModelSlot | undefined =>
-			'token' in target ? slots.find((slot) => slot.terminals.includes(target.token)) : slots.find((slot) => slot.kinds.includes(target.symbol));
-		return ('from' in request ? slots.find((slot) => slot.name === request.from) : held(request.target)) ?? slots.find((slot) => slot.name === nameOf(request));
-	};
-	const renamedTo = new Map(candidates.flatMap(({ request }) => {
-		const slot = slotOfRequest(request);
-		return slot === undefined ? [] : [[slot, nameOf(request)] as const];
-	}));
-	const storagesByAccessor = new Map<string, Set<string>>();
-	for (const node of model.values())
-		for (const slot of node.slots) {
-			const to = renamedTo.get(slot);
-			const accessor = to === undefined ? slot.propertyName : camel(to);
-			(storagesByAccessor.get(accessor) ?? storagesByAccessor.set(accessor, new Set()).get(accessor)!).add(slot.storage);
-		}
-	const keepsLayerName = ({ request, flag }: (typeof candidates)[number]): boolean => {
-		const storage = flag === true ? slotOfRequest(request)?.storage : undefined;
-		return storage !== undefined && [...(storagesByAccessor.get(camel(nameOf(request))) ?? [])].some((held) => held !== storage);
-	};
-	for (const candidate of candidates) if (keepsLayerName(candidate)) realizedSlots.push(candidate.row);
-	const requested = candidates.filter((candidate) => !keepsLayerName(candidate));
-
-	const distinct = (key: (r: FieldRequest) => string, value: (r: FieldRequest) => string): Map<string, Set<string>> => {
-		const n = new Map<string, Set<string>>();
-		for (const c of requested) (n.get(key(c.request)) ?? n.set(key(c.request), new Set()).get(key(c.request))!).add(value(c.request));
-		return n;
-	};
-	const slotsOfTarget = distinct(targetKey, fieldKey);
-	const targetsOfField = distinct(fieldKey, targetKey);
-	const refuse = (cause: string, row: string): void => left(implicitRows.has(row) ? `implicit route: ${cause}` : cause, row);
-	const refusedGroups = new Set<string>();
-	const refuseCandidate = (cause: string, { row, group }: (typeof candidates)[number]): void => {
-		if (group !== undefined) {
-			if (refusedGroups.has(group)) return;
-			refusedGroups.add(group);
-		}
-		refuse(cause, row);
-	};
-	const together = (candidate: (typeof candidates)[number]) => (c: (typeof candidates)[number]): boolean =>
-		c !== candidate && (candidate.group === undefined || c.group !== candidate.group);
-	let accepted = requested.filter((candidate) => {
-		const { request } = candidate;
-		if (slotsOfTarget.get(targetKey(request))!.size > 1) {
-			refuseCandidate('one child or token feeds several slots', candidate);
-			return false;
-		}
-		if (targetsOfField.get(fieldKey(request))!.size > 1) {
-			refuseCandidate('two fields route to one slot', candidate);
-			return false;
-		}
-		return true;
-	});
-	accepted = accepted.filter((c) => c.group === undefined || !refusedGroups.has(c.group));
-	const issues = new Map<(typeof candidates)[number], string>();
-	for (let changed = true; changed; ) {
-		changed = false;
-		const renameBatch = accepted.flatMap((c) => ('from' in c.request ? [c.request] : []));
-		const wrapBatch = accepted.flatMap((c) => ('from' in c.request ? [] : [c.request]));
-		for (const candidate of accepted.slice()) {
-			if (!accepted.includes(candidate)) continue;
-			const { request } = candidate;
-			const issue = 'from' in request ? fieldRenameIssue(checks, request, renameBatch) : fieldWrapIssue(checks, request, wrapBatch);
-			if (issue === undefined) continue;
-			issues.set(candidate, issue);
-			accepted = accepted.filter(together(candidate));
-			changed = true;
-		}
-	}
-	for (const [candidate, issue] of issues) refuseCandidate(issue, candidate);
-	const fieldRenames: FieldRename[] = [];
-	const fieldWraps: FieldWrap[] = [];
-	const applied = new Set<string>();
-	const realizedGroups = new Set<string>();
-	for (const { row, request, group } of accepted) {
-		if (group === undefined || !realizedGroups.has(group)) (implicitRows.has(row) ? implicitSlots : realizedSlots).push(row);
-		if (group !== undefined) realizedGroups.add(group);
-		if (applied.has(targetKey(request))) continue;
-		applied.add(targetKey(request));
-		if ('from' in request) fieldRenames.push(request);
-		else fieldWraps.push(request);
-	}
+	residue.push(...fieldResidue);
 
 	const layerField = (owner: string, field: string): string => fieldRenames.find((r) => r.owner === owner && r.from === field)?.to ?? field;
 	const layerSplits = splits.map((split): Split => {

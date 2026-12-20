@@ -123,10 +123,10 @@ export function asSourceHolds({ source, copy }: { readonly source: MergeShape; r
 
 const layoutWalker = new RuleWalker<RenderRule>();
 
-export function withoutSlotNames(layout: unknown): unknown {
-	if (Array.isArray(layout)) return layout.map(withoutSlotNames);
+export function withSlotNames(layout: unknown, nameOf: (slot: string) => string): unknown {
+	if (Array.isArray(layout)) return layout.map((each) => withSlotNames(each, nameOf));
 	if (layout === null || typeof layout !== 'object') return layout;
-	return Object.fromEntries(Object.entries(layout).map(([key, value]) => [key, key === 'slot' ? '' : withoutSlotNames(value)]));
+	return Object.fromEntries(Object.entries(layout).map(([key, value]) => [key, key === 'slot' && typeof value === 'string' ? nameOf(value) : withSlotNames(value, nameOf)]));
 }
 
 export function layoutOf(rule: RenderRule): unknown {

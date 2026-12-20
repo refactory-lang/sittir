@@ -354,18 +354,30 @@ describe('deriveGrammarBindings', () => {
 			}
 		});
 
-		it('keeps both kinds under their own grammar names when their template layouts differ, and folds them when the layouts differ only in slot names', () => {
-			const slot: ModelSlot = { name: 'x', propertyName: 'x', required: true, multiple: false, storage: 'verbatim', kinds: [], terminals: [] };
+		it("keeps both kinds under their own grammar names when their template layouts differ, and folds them when the layouts differ only in a slot name the derivation's own edit makes one", () => {
+			const slots = (name: string): ModelSlot[] => ['qualifier', name].map((each) => ({ name: each, propertyName: each, required: true, multiple: false, storage: 'verbatim', kinds: [], terminals: [] }));
 			const layout = (separator: string, name: string) => ({ SEQ: [{ slot: 'qualifier', multiplicity: 'one' }, { STRING: separator }, { slot: name, multiplicity: 'one' }] });
-			const modelOf = (call: unknown, letItem: unknown): SlotModel =>
+			const modelOf = (call: unknown, letItem: unknown, letName = 'name'): SlotModel =>
 				new Map([
-					['call', node('call', { slots: [slot], templateLayout: call })],
-					['let_item', node('let_item', { slots: [slot], templateLayout: letItem })]
+					['call', node('call', { slots: slots('name'), templateLayout: call })],
+					['let_item', node('let_item', { slots: slots(letName), templateLayout: letItem })]
 				]);
 			const apart = derive(sharing([]), routed([], []), modelOf(layout('::', 'name'), layout('.', 'name')));
 			expect(apart.bindings.merges).toEqual([]);
 			expect(apart.report.residue).toContainEqual({ cause: 'kinds of one path differ in shape, so each keeps its grammar name', row: 'call → expression.call' });
-			expect(derive(sharing([]), routed([], []), modelOf(layout('::', 'name'), layout('::', 'path'))).report.aliases).toEqual({ call: 'call_expression', let_item: 'call_expression' });
+			const renamed = sharing([{ route: 'rename', owner: 'let_item', name: 'name', field: 'left', kind: null, after: null, anchor: null }]);
+			expect(derive(renamed, routed([], []), modelOf(layout('::', 'name'), layout('::', 'left'), 'left')).report.aliases).toEqual({ call: 'call_expression', let_item: 'call_expression' });
+			expect(derive(sharing([]), routed([], []), modelOf(layout('::', 'name'), layout('::', 'left'), 'left')).bindings.merges).toEqual([]);
+		});
+
+		it('keeps apart two kinds whose lists sit in swapped slots, as the compile does', () => {
+			const items = (name: string): ModelSlot => ({ name, propertyName: name, required: true, multiple: true, storage: 'verbatim', kinds: ['word'], terminals: [] });
+			const list = (slot: string, separator: string, modes: Readonly<Record<string, string>> = {}) => ({ slot, multiplicity: 'nonEmptyArray', separator: { STRING: separator }, ...modes });
+			const model: SlotModel = new Map([
+				['call', node('call', { slots: [items('left'), items('right')], templateLayout: { SEQ: [list('left', '|'), { STRING: ';' }, list('right', ',')] } })],
+				['let_item', node('let_item', { slots: [items('left'), items('right')], templateLayout: { SEQ: [list('right', '|', { leading: 'mandatory' }), { STRING: ';' }, list('left', ',')] } })]
+			]);
+			expect(derive(sharing([]), routed([], []), model).bindings.merges).toEqual([]);
 		});
 
 		it('folds two kinds whose lists differ only in a separator one leads with, over the same kinds, and keeps them apart over other kinds or a separator one ends with', () => {
