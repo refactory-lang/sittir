@@ -8,9 +8,11 @@ const engines = {
 	object: await sharedEngine(() => createEngine(language, { nodeStorage: 'object' }))
 };
 
-const squeezed = (text: string) => text.replace(/\s+/g, '');
+const tokens = (text: string) => text.match(/[A-Za-z_$][\w$]*|\S/g) ?? [];
 
 describe.each(Object.entries(engines))('a creation writes its constructor type arguments before the annotations on its type, in %s storage', (_, engine) => {
+	const { build } = engine;
+
 	it.each([
 		'class A { A(){ new <B> @C D(); } }',
 		'class A { A() { new <B> @C @E D(); } }',
@@ -20,23 +22,27 @@ describe.each(Object.entries(engines))('a creation writes its constructor type a
 	])('writes %s through its templates in its own order', (source) => {
 		const root = engine.parse(source);
 		expect(root.$errors).toHaveLength(0);
-		expect(squeezed(engine.diagnostics.renderTemplates(root))).toBe(squeezed(source));
+		expect(tokens(engine.diagnostics.renderTemplates(root))).toEqual(tokens(source));
 	});
 
 	it.each(['class A { A() { new @C <B> D(); } }', 'class A { A() { new @C <B> @E D(); } }'])('refuses %s', (source) => {
 		expect(engine.parse(source).$errors.length).toBeGreaterThan(0);
 	});
 
-	it.each(['new <B> @C @E D()', 'new <B> @E @C D()'])('builds %s from its parts as a read of it writes it', (creation) => {
+	it.each([
+		['C', 'E'],
+		['E', 'C']
+	])('builds new <B> @%s @%s D() from text as a read of it writes it', (first, second) => {
+		const creation = `new <B> @${first} @${second} D()`;
+		const built = build.unqualifiedObjectCreationExpression({
+			typeArguments: build.typeArguments(['B']),
+			annotations: [build.markerAnnotation(first), build.markerAnnotation(second)],
+			type: 'D',
+			arguments: build.argumentList()
+		});
 		const read = engine.parse(`class A { A() { ${creation}; } }`);
 		const [created] = [...engine.query(read).$descendants.ofType(engine.kinds.UnqualifiedObjectCreationExpression)];
-		const built = engine.build.unqualifiedObjectCreationExpression({
-			typeArguments: created!.typeArguments(),
-			annotations: created!.annotations(),
-			type: created!.type(),
-			arguments: created!.arguments()
-		});
-		expect(squeezed(built.$render())).toBe(squeezed(creation));
-		expect(squeezed(engine.diagnostics.renderTemplates(created!))).toBe(squeezed(creation));
+		expect(tokens(built.$render())).toEqual(tokens(creation));
+		expect(tokens(engine.diagnostics.renderTemplates(created!))).toEqual(tokens(built.$render()));
 	});
 });

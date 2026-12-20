@@ -51,6 +51,32 @@ fn a_record_s_run_names_no_child_its_cells_name() {
     assert!(found.is_empty(), "{} run entries name a child a cell names; the first: {}", found.len(), found.first().map_or("", String::as_str));
 }
 
+/// The tokens of `text`: each run of word characters whole, and each other
+/// character that is not white space on its own, so two words written as
+/// one differ from the two.
+fn tokens(text: &str) -> Vec<&str> {
+    let mut found = Vec::new();
+    let mut word: Option<usize> = None;
+    for (at, character) in text.char_indices() {
+        let in_word = character.is_alphanumeric() || character == '_' || character == '$';
+        match (word, in_word) {
+            (None, true) => word = Some(at),
+            (Some(start), false) => {
+                found.push(&text[start..at]);
+                word = None;
+            }
+            _ => {}
+        }
+        if !in_word && !character.is_whitespace() {
+            found.push(&text[at..at + character.len_utf8()]);
+        }
+    }
+    if let Some(start) = word {
+        found.push(&text[start..]);
+    }
+    found
+}
+
 /// Where the parsed record at `at` starts in its source.
 fn start_of(arena: &dyn ArenaRead, at: Address) -> u32 {
     let side = SideRecord::read(arena, Address(arena.words(at, 2).expect("a header")[1])).expect("a side record");
@@ -62,9 +88,14 @@ fn start_of(arena: &dyn ArenaRead, at: Address) -> u32 {
 /// constructor type arguments, then the annotations in list order, then the
 /// type, the arguments and any class body.
 #[test]
+fn tokens_keep_two_words_written_as_one_apart_from_the_two() {
+    assert_eq!(tokens("new <B> @C @E D()"), ["new", "<", "B", ">", "@", "C", "@", "E", "D", "(", ")"]);
+    assert_ne!(tokens("new <B> @C @ED()"), tokens("new <B> @C @E D()"));
+}
+
+#[test]
 fn a_java_creation_s_cells_name_its_children_in_source_order_and_its_template_writes_them_so() {
     use sittir_java::render::AnyNode;
-    let squeezed = |text: &str| text.split_whitespace().collect::<String>();
     for source in JAVA_CREATIONS {
         let mut engine = Engine::new(sittir_java::JavaGrammar, sittir_java::render::options::defaults()).expect("an engine");
         let options = engine.options().clone();
@@ -76,6 +107,6 @@ fn a_java_creation_s_cells_name_its_children_in_source_order_and_its_template_wr
             assert!(starts.is_sorted(), "a record of {} names children starting at {starts:?} in its cells, in {source:?}", sittir_java::JavaGrammar::kind_name(header_of(arena.words(holder, 1).expect("a header")[0]).0));
         }
         let written = engine.render_at(&built, root, ChangedEdges::default(), &options, true, |_| Ok(())).map(rendered_text).expect("a render from templates");
-        assert_eq!(squeezed(&written), squeezed(source), "the template writes {written:?}");
+        assert_eq!(tokens(&written), tokens(source), "the template writes {written:?}");
     }
 }
