@@ -16,6 +16,7 @@ import { collectKindEntries, findKindEntry, isUncarriedCopyEntry, type KindEnumE
 import { kindTypeName } from '../compiler/model/casing.ts';
 import { grammarNodeTypeName } from '../grammars.ts';
 import { grammarTypeMapName } from './engine.ts';
+import type { KindsEmitInput } from './inputs/kinds.ts';
 import { buildTriviaNodeType, resolveTriviaTypeNames } from './client-utils.ts';
 export { collectCatalogKinds, kindDiscriminantExpr } from './kind-discriminant.ts';
 export { collectKindEntries, kindIdMemberName, type KindEnumEntry } from '../compiler/model/kind-discriminant.ts';
@@ -87,7 +88,7 @@ const referencedBitflagConsts = new Set<string>();
 export interface TypesModules {
 	readonly types: string;
 	readonly internal: string;
-	readonly kinds: string | undefined;
+	readonly kinds: KindsEmitInput;
 }
 
 export function emitTypes(config: EmitTypesConfig): string {
@@ -411,7 +412,7 @@ export function emitTypesModules(config: EmitTypesConfig): TypesModules {
 	return {
 		types,
 		internal: internalModule(internalLines, [...generatedTypes].filter((name) => !internalAliases.has(name))),
-		kinds: emitKindsModule(namedKindEntries)
+		kinds: kindsEmitInput(namedKindEntries)
 	};
 }
 
@@ -573,21 +574,11 @@ export function collectAllKinds(nodeMap: NodeMap): readonly string[] {
 	return [...structNodes.map((n) => n.kind), ...leafKinds];
 }
 
-export function emitKindsModule(entries: readonly KindEnumEntry[]): string {
-	const errorEntry = errorKindEntry(entries, 'kinds.ts');
-	return [
-		GENERATED_HEADER,
-		'',
-		"import type { ERROR_KIND_ID } from '@sittir/common/error-kind';",
-		'',
-		'export enum TSKindId {',
-		...entries.map((entry) => `  ${entry.member} = ${entry.id},`),
-		'}',
-		'Object.freeze(TSKindId);',
-		'',
-		`void (TSKindId.${errorEntry.member} satisfies typeof ERROR_KIND_ID);`,
-		''
-	].join('\n');
+export function kindsEmitInput(entries: readonly KindEnumEntry[]): KindsEmitInput {
+	return {
+		members: entries.map(({ member, id }) => ({ member, id })),
+		errorMember: errorKindEntry(entries, 'kinds.ts').member
+	};
 }
 
 function emitKindIdEnumAndLookups(lines: string[], entries: KindEnumEntry[], nodeMap: NodeMap): void {
