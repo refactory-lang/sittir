@@ -408,6 +408,26 @@ describe('deriveGrammarBindings', () => {
 			expect(bind({ file: FILE, facts, base: withNewItem, vocabSlots: vocab, routes, model }).bindings.merges).toEqual([{ name: 'call_expression', kinds: ['call', 'let_item'] }]);
 		});
 
+		it('keeps apart kinds whose field edits split a slot, since no name the bound grammar gives says what the split slot holds', () => {
+			type GrammarRule = RawGrammar['rules'][string];
+			const symbol = (name: string): GrammarRule => ({ type: 'SYMBOL', name });
+			const body: GrammarRule = { type: 'SEQ', members: [{ type: 'STRING', value: '(' }, { type: 'CHOICE', members: [symbol('word'), symbol('digit')] }, { type: 'STRING', value: ')' }] };
+			const pattern = (value: string): GrammarRule => ({ type: 'PATTERN', value });
+			const withPair: RawGrammar = { ...base, rules: { ...base.rules, a: body, b: body, word: pattern('[a-z]+'), digit: pattern('[0-9]+') } };
+			const content = (): ModelSlot => ({ name: 'content', propertyName: 'content', required: true, multiple: false, storage: 'verbatim', kinds: ['word', 'digit'], terminals: [] });
+			const layout = { SEQ: [{ STRING: '(' }, { slot: 'content', multiplicity: 'one' }, { STRING: ')' }] };
+			const model: SlotModel = new Map([
+				['a', node('a', { slots: [content()], templateLayout: layout })],
+				['b', node('b', { slots: [content()], templateLayout: layout })]
+			]);
+			const capture = (owner: string, name: string, kind: string) => ({ route: 'rename', owner, name, field: null, kind, after: null, anchor: null }) as const;
+			const facts: BindingFacts = { ...FACTS, claims: [claim('expression.call', 'a'), claim('expression.call', 'b')], slots: [capture('a', 'content', 'digit'), capture('b', 'word', 'word'), capture('b', 'content', 'digit')] };
+			const routes = { slots: new Map([['a', named()], ['b', named()]] as const), vocabOf: new Map([['a', 'expression.call'], ['b', 'expression.call']]) };
+			const { bindings, report } = bind({ file: FILE, facts, base: withPair, vocabSlots: new Map([['expression.call', new Set(['word', 'digit', 'content'])]]), routes, model });
+			expect(report.fieldWraps.map(({ owner, field }) => `${owner}.${field}`).sort()).toEqual(['a.digit', 'a.word', 'b.digit']);
+			expect(bindings.merges).toEqual([]);
+		});
+
 		it('keeps both kinds under their own grammar names when the model holds no template layout for one: no record of it, or a kind that is not a compound', () => {
 			const slot: ModelSlot = { name: 'x', propertyName: 'x', required: true, multiple: false, storage: 'verbatim', kinds: [], terminals: [] };
 			const compound = (kind: string) => node(kind, { slots: [slot], templateLayout: { SEQ: [{ slot: 'x', multiplicity: 'one' }] } });

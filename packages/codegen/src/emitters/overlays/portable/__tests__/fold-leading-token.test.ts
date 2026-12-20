@@ -98,6 +98,18 @@ describe('the arms of a fold', () => {
 		expect(undecided).toEqual([]);
 	});
 
+	it('keep an arm no holder takes whose text the arm a holder takes would seat no other way, though that arm takes its kinds', async () => {
+		const { path } = await unionBuild(
+			[
+				['mixed', listOf('choice($.word, $.upper, $.wrapped)')],
+				['words', listOf('$.word')]
+			],
+			['word: () => /[a-z]+/', 'upper: () => /[A-Z]+/', "wrapped: ($) => seq('(', $.word, ')')"],
+			['(wrapped) @element.wrapped', '(wrapped (word) @name)']
+		);
+		expect(path.arms).toHaveLength(2);
+	});
+
 	it('stay apart when a test over the whole path tells them apart, though no test tells the two apart alone', async () => {
 		const { path, undecided } = await unionBuild(
 			[

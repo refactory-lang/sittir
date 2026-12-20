@@ -293,7 +293,7 @@ function sameShapeAs(
 	routed: ReadonlyMap<string, readonly SlotRoute[]>,
 	model: SlotModel,
 	symbols: SymbolSource,
-	boundName?: (slot: ModelSlot) => string
+	boundName?: (slot: ModelSlot) => string | undefined
 ): readonly string[] {
 	const readAsKind = new Set(slots.flatMap((m) => (m.route === 'kind' ? [m.kind] : [])));
 	const supplied = (kind: string): string =>
@@ -317,9 +317,9 @@ function sameShapeAs(
 	return group;
 }
 
-function mergeShapeOf(model: SlotModel, kind: string, boundName: (slot: ModelSlot) => string): MergeShape | undefined {
+function mergeShapeOf(model: SlotModel, kind: string, boundName: (slot: ModelSlot) => string | undefined): MergeShape | undefined {
 	const node = model.get(kind);
-	if (node?.templateLayout === undefined) return undefined;
+	if (node?.templateLayout === undefined || node.slots.some((slot) => boundName(slot) === undefined)) return undefined;
 	const slotNamed = (name: string): ModelSlot | undefined => node.slots.find((each) => each.name === name);
 	const kindsOf = (name: string): readonly string[] => {
 		const slot = slotNamed(name);
@@ -327,16 +327,16 @@ function mergeShapeOf(model: SlotModel, kind: string, boundName: (slot: ModelSlo
 	};
 	return {
 		kind,
-		slots: node.slots.map((slot) => ({ name: boundName(slot), required: slot.required, multiple: slot.multiple })),
+		slots: node.slots.map((slot) => ({ name: boundName(slot)!, required: slot.required, multiple: slot.multiple })),
 		template: withSlotNames(node.templateLayout, (name) => {
 			const slot = slotNamed(name);
-			return slot === undefined ? name : boundName(slot);
+			return slot === undefined ? name : boundName(slot)!;
 		}),
 		slotKinds: slotKindsInLayout(node.templateLayout, kindsOf)
 	};
 }
 
-function foldsInShape(kinds: readonly string[], model: SlotModel, boundName: (slot: ModelSlot) => string): boolean {
+function foldsInShape(kinds: readonly string[], model: SlotModel, boundName: (slot: ModelSlot) => string | undefined): boolean {
 	const shapes = kinds.flatMap((kind) => mergeShapeOf(model, kind, boundName) ?? []);
 	return shapes.length === kinds.length && foldDifference(shapes) === undefined;
 }
@@ -550,6 +550,19 @@ function slotOfRequest(model: SlotModel, request: FieldRequest): ModelSlot | und
 	return ('from' in request ? slots.find((slot) => slot.name === request.from) : held(request.target)) ?? slots.find((slot) => slot.name === fieldOfRequest(request));
 }
 
+function splitSlotsOf(model: SlotModel, requests: readonly FieldRequest[]): ReadonlySet<ModelSlot> {
+	const named = new Map<ModelSlot, number>();
+	const split = new Set<ModelSlot>();
+	for (const request of requests) {
+		const slot = slotOfRequest(model, request);
+		if (slot === undefined) continue;
+		named.set(slot, (named.get(slot) ?? 0) + 1);
+		if (!('from' in request) && slot.kinds.length + slot.terminals.length > 1) split.add(slot);
+	}
+	for (const [slot, count] of named) if (count > 1) split.add(slot);
+	return split;
+}
+
 function slotNamesOf(model: SlotModel, requests: readonly FieldRequest[]): ReadonlyMap<ModelSlot, string> {
 	return new Map(
 		requests.flatMap((request) => {
@@ -603,8 +616,10 @@ export function deriveGrammarBindings(input: GrammarBindingsInput): {
 	const { fieldRenames, fieldWraps, realizedSlots, implicitSlots } = fieldRequestsOf(input, { checks, stop, ruleNames }, (cause, row) => {
 		fieldResidue.push({ cause, row });
 	});
-	const boundNames = slotNamesOf(model, [...fieldRenames, ...fieldWraps]);
-	const boundName = (slot: ModelSlot): string => boundNames.get(slot) ?? slot.name;
+	const applied = [...fieldRenames, ...fieldWraps];
+	const boundNames = slotNamesOf(model, applied);
+	const split = splitSlotsOf(model, applied);
+	const boundName = (slot: ModelSlot): string | undefined => (split.has(slot) ? undefined : (boundNames.get(slot) ?? slot.name));
 	const mergedOfPath = new Map(
 		[...kindsOfPath].map(([path, kinds]) => [path, sameShapeAs(kinds, facts.slots, routes.slots, model, symbols, boundName)])
 	);
@@ -749,10 +764,13 @@ export function deriveGrammarBindings(input: GrammarBindingsInput): {
 		}
 		const mergedByName = mergedByNameOfPath.get(c.vocab) ?? [];
 		if (merged.length === 1 && mergedByName.length > 1) {
+			const shapeless = mergedByName.filter((kind) => mergeShapeOf(model, kind, boundName) === undefined);
 			left(
-				mergedByName.every((kind) => mergeShapeOf(model, kind, boundName) !== undefined)
+				shapeless.length === 0
 					? 'kinds of one path differ in shape, so each keeps its grammar name'
-					: 'the model holds no template layout for a kind of one path, so each keeps its grammar name',
+					: shapeless.every((kind) => model.get(kind)?.templateLayout === undefined)
+						? 'the model holds no template layout for a kind of one path, so each keeps its grammar name'
+						: 'field edits split a slot of a kind of one path, so each keeps its grammar name',
 				row
 			);
 			continue;

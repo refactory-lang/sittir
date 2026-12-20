@@ -120,7 +120,6 @@ interface Arm {
 	readonly entry: ReadEntry;
 	readonly arm: Omit<PortableBuildArm, 'when' | 'holders'>;
 	readonly slotKinds: ReadonlyMap<string, ReadonlySet<number>>;
-	readonly seatKinds: ReadonlyMap<string, ReadonlySet<string>>;
 	readonly required: ReadonlySet<string>;
 	readonly tested: ReadonlySet<string>;
 	readonly spelled: readonly Extract<PortablePickTest, { readonly spelled: string }>[];
@@ -1365,8 +1364,6 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 			]);
 			const slotKinds = new Map<string, ReadonlySet<number>>();
 			for (const { slot, seats } of completed) if (!slotKinds.has(slot.name)) slotKinds.set(slot.name, valueIds(seats));
-			const seatKinds = new Map<string, Set<string>>();
-			for (const { slot, seats } of completed) for (const kind of seats.flatMap((seat) => [...seat.kinds])) (seatKinds.get(slot.name) ?? seatKinds.set(slot.name, new Set()).get(slot.name)!).add(kind);
 			const valueScalar = valueScalarOf(entry.vocab);
 			if (valueScalar !== undefined && shape === undefined) formDiagnostics.push({ code: 'portable-value-unshaped', path: entry.vocab, kinds: [kind] });
 			const contentSlot = lexedContentSlot(node);
@@ -1431,7 +1428,6 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 					kind,
 					entry,
 					slotKinds,
-					seatKinds,
 					required,
 					tested: new Set([...tested].filter((name) => survivors.some((fill) => fill.name === name))),
 					spelled: spelledMembers,
@@ -1697,7 +1693,23 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 	];
 	const foldOf = (arm: Arm): string | undefined => nodeOf(arm.kind)?.foldedInto?.kind;
 	const oneFoldAlike = (group: readonly Arm[]): boolean => group.every((arm) => foldOf(arm) !== undefined && foldOf(arm) === foldOf(group[0]!) && builtSlotNames(arm) === builtSlotNames(group[0]!));
-	const takesEvery = (kept: Arm, arm: Arm): boolean => [...arm.seatKinds].every(([name, kinds]) => [...kinds].every((kind) => kept.seatKinds.get(name)?.has(kind) === true));
+	const comparable = (arm: Arm, value: unknown): string => JSON.stringify(value ?? null, (key, held: unknown) => (key === 'at' && Array.isArray(held) && held[0] === arm.arm.kind ? ['self', held[1]] : held));
+	const within = (inner: readonly number[] | undefined, outer: readonly number[] | undefined): boolean => (inner ?? []).every((id) => (outer ?? []).includes(id));
+	const seatTakes = (kept: Arm, held: PortableSeat, arm: Arm, seat: PortableSeat): boolean => {
+		const { kinds, refined, ...rest } = seat;
+		const { kinds: keptKinds, refined: keptRefined, ...keptRest } = held;
+		return comparable(arm, rest) === comparable(kept, keptRest) && within(kinds, keptKinds) && within(refined, keptRefined);
+	};
+	const routeTakes = (kept: Arm, held: PortableSlotRoute, arm: Arm, route: PortableSlotRoute): boolean => {
+		const { seats, ...rest } = route;
+		const { seats: keptSeats, ...keptRest } = held;
+		return comparable(arm, rest) === comparable(kept, keptRest) && seats.every((seat) => keptSeats.some((each) => seatTakes(kept, each, arm, seat)));
+	};
+	const takesEvery = (kept: Arm, arm: Arm): boolean => {
+		const { presets, modifiers, template, content, sole } = arm.arm;
+		const same = comparable(arm, { presets, modifiers, template, content, sole }) === comparable(kept, { presets: kept.arm.presets, modifiers: kept.arm.modifiers, template: kept.arm.template, content: kept.arm.content, sole: kept.arm.sole });
+		return same && [...kept.required].every((name) => arm.required.has(name)) && arm.arm.slots.every((route) => kept.arm.slots.some((held) => routeTakes(kept, held, arm, route)));
+	};
 	const paths: Record<string, PortableBuildPath> = {};
 	const optionsOf = (kind: string): { readonly options?: readonly string[] } => {
 		const options = (modelNode(model, kind)?.slots ?? []).flatMap((slot) => (slot.registered === true ? [slot.propertyName] : []));
