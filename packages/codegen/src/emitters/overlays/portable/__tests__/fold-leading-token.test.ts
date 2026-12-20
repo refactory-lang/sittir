@@ -9,35 +9,51 @@ import { buildNodeModel } from '../../../node-model.ts';
 import { emitPortable } from '../index.ts';
 
 const UNION = 'element.union';
+const listOf = (item: string): string => `seq(field('item', $.${item}), repeat1(seq('|', field('item', $.${item}))))`;
 
-async function unionBuild() {
+async function unionBuild(forms: readonly (readonly [variant: string, body: string])[], items: readonly string[], itemClaims: readonly string[] = []) {
+	const kinds = forms.map(([variant]) => `union_${variant}`);
 	const raw = await evaluateTempGrammar(
-		{
-			extras: '/\\s/',
-			rules: [
-				'source: ($) => repeat($.union)',
-				"union: ($) => choice(seq(field('item', $.word), repeat1(seq('|', field('item', $.word)))), seq('|', field('item', $.word), repeat(seq('|', field('item', $.word)))))",
-				'word: () => /[a-z]+/'
-			].join(', ')
-		},
-		"edits: { union: { 0: variant('list', { default: true }), 1: variant('prefix') } }",
-		{ bindings: "edits: { union_list: { '.': merge('or_union', ['union_list', 'union_prefix']) } }" }
+		{ extras: '/\\s/', rules: ['source: ($) => repeat($.union)', `union: ($) => choice(${forms.map(([, body]) => body).join(', ')})`, ...items].join(', ') },
+		`edits: { union: { ${forms.map(([variant], at) => `${at}: variant('${variant}'${at === 0 ? ', { default: true }' : ''})`).join(', ')} } }`,
+		{ bindings: `edits: { ${kinds[0]}: { '.': merge('or_union', [${kinds.map((kind) => `'${kind}'`).join(', ')}]) } }` }
 	);
 	const { nodeMap, generatedIdTables } = assemblePredicted(raw);
 	hydrateSlotRefs(nodeMap);
 	const model = slotModelOf(buildNodeModel(nodeMap, generatedIdTables), raw);
-	const claims = ['union_list', 'union_prefix'].flatMap((form) => [`(${form}) @${UNION}`, `(${form} item: (_) @items)`]);
+	const claims = [...kinds.flatMap((form) => [`(${form}) @${UNION}`, `(${form} item: (_) @items)`]), ...itemClaims];
 	const input = { grammar: 'g', bindings: await readBindings(claims.join('\n')), model, textTokens: new Set<string>(), layoutSlots: [], vocabulary: EMPTY_VOCABULARY };
 	const { emit, pickDiagnostics } = emitPortable(input, nodeMap, collectKindEntries(nodeMap, generatedIdTables), new Map());
 	return { path: emit.table.paths[UNION]!, undecided: pickDiagnostics.filter(({ code, path }) => code === 'portable-pick-undecided' && path === UNION) };
 }
 
-describe('a fold whose forms differ by a leading token', () => {
-	it("builds at the root through the fold's one builder, with one arm and no undecided pick", async () => {
-		const { path, undecided } = await unionBuild();
+describe('the arms of a fold', () => {
+	it("build at the root through the fold's one builder, as one arm with no undecided pick, when the forms differ by a leading token", async () => {
+		const { path, undecided } = await unionBuild(
+			[
+				['list', listOf('word')],
+				['prefix', "seq('|', field('item', $.word), repeat(seq('|', field('item', $.word))))"]
+			],
+			['word: () => /[a-z]+/']
+		);
 		expect(path.root).toBe(true);
 		expect(path.arms).toHaveLength(1);
 		expect(path.arms[0]!.holders).toBeUndefined();
+		expect(undecided).toEqual([]);
+	});
+
+	it('stay two at the root when the kinds their slots hold tell them apart', async () => {
+		const { path, undecided } = await unionBuild(
+			[
+				['words', listOf('word')],
+				['digits', listOf('digit')]
+			],
+			["word: ($) => seq('w', $.name)", "digit: ($) => seq('d', $.number)", 'name: () => /[a-z]+/', 'number: () => /[0-9]+/'],
+			['(word) @element.word', '(word (name) @name)', '(digit) @element.digit', '(digit (number) @value)']
+		);
+		expect(path.root).toBe(true);
+		expect(path.arms).toHaveLength(2);
+		expect(path.arms.map((arm) => arm.holders)).toEqual([undefined, undefined]);
 		expect(undecided).toEqual([]);
 	});
 });
