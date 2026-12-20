@@ -63,6 +63,8 @@ The ruling estimated each closure at about 64 B and 2 ns, extrapolated from the 
 
 ### 3.4 `$edit` transforms a slot
 
+**Retired** (the user, 2026-12-20, adopting the [TextRef design](2026-12-16-textref-rendered-text-design.md#list-operations-on-drafts)): there is no `$edit` namespace. A list is edited as an ordinary array on the draft of `$with(callback)`, which returns an independent result, or `$update(callback)`, which commits to the live tree. An optional slot is cleared by assigning `undefined` on the draft.
+
 ```ts
 $edit: handle && (() => handle.current.edit(node))
 ```
@@ -221,6 +223,8 @@ Both columns include the same 1.1 ms walk. The JavaScript filter adds about 18 �
 Through the implemented API, on the same file, the native plan takes 1.5–3.0 ms against 4.0–14.9 ms for the equivalent JavaScript `filter`.
 
 ## 8. `$edit`
+
+**Retired** (the user, 2026-12-20, adopting the [TextRef design](2026-12-16-textref-rendered-text-design.md#list-operations-on-drafts)): there is no `$edit` namespace. A list is edited as an ordinary array on the draft of `$with(callback)`, which returns an independent result, or `$update(callback)`, which commits to the live tree. An optional slot is cleared by assigning `undefined` on the draft.
 
 ### 8.1 Surface, by cardinality
 

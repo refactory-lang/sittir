@@ -27,8 +27,8 @@ Today a codemod is written per grammar, against the low-level surface, by spelli
 - **Build.** Each grammar generates `portableBuild`, one function per path, which calls the strict builders. A parsed node passed as input goes through, placed by its kind (the generated builders spec, "A node passed as input").
 - **Edit.**
   - `$with` builds a new node. A rebuilt holder's gaps come from the render options (ruled 2026-11-15), and its untouched children keep their source bytes.
-  - `$edit`'s list verbs (`insert`, `removeAt`, `replaceAt`, `move`) are designed in the node API spec and not built: no package holds `removeAt` (searched 2026-12-10).
-  - `$set` edits in place, with the source as the node's template (the set-in-place spec, proposed 2026-11-26: "Let's consider handling all edits this way"; "it's a reference so it changes wherever it was referenced not just that path"). The parsed tree keeps a list of replaced ranges, each naming a node, the slot or side it replaces, its offset in the original source, and what now supplies the text. Only the comment-write case is built. The arena's replaced-range entry refuses a slot today (its test, `a_replaced_range_keeps_its_node_side_offset_and_row_in_four_words_and_refuses_a_slot`). The spec's seven questions are still open.
+  - A list is edited as an ordinary array on the draft of `$with(callback)` or `$update(callback)` (the TextRef design (`2026-12-16-textref-rendered-text-design.md`)); there is no `$edit` namespace.
+  - `$update(callback)` commits a draft's changes to the live tree, and a rebuilt holder reuses its base slice through a replacement table (the TextRef design (`2026-12-16-textref-rendered-text-design.md`), which supersedes the set-in-place spec's `$set`).
 - **Write.** `engine.write` and `engine.create` return a `Pending` write. A `Project` stages changes across engines, shows them (`staged`, `diff`, `files`), and writes all or none (`save`).
 - **Names.** The resolver answers, for one tree:
   - a reference's declarations, or why it has none;
@@ -50,7 +50,7 @@ Today a codemod is written per grammar, against the low-level surface, by spelli
 - **Only what changed is written.** Every byte outside the slots a transform changes is written as it was read, comments and spacing included.
 - **Names only through the resolver.** A transform never finds, compares or chooses a name by its spelling.
 - **Every written file is checked.** It reparses to the tree the transform built, or it isn't written.
-- **Writes go through a transaction** (the user, 2026-12-10: "Yes, that", on "transaction/batch scoping?"). A transform never touches `$set` or the text. It hands its edits to a transaction, which reparses and checks every changed file and saves all or none. The caller scopes it: one per run by default, one per file or package, or several transforms chained in one. Today's `Project` (`staged`, `diff`, `save`) becomes it.
+- **Writes go through a transaction** (the user, 2026-12-10: "Yes, that", on "transaction/batch scoping?"). A transform never calls `$update` or touches the text. It hands its edits to a transaction, which reparses and checks every changed file and saves all or none. The caller scopes it: one per run by default, one per file or package, or several transforms chained in one. Today's `Project` (`staged`, `diff`, `save`) becomes it.
 - **Rename, inline and extract ship on the foundation,** in every grammar the resolver covers.
 - **Nothing when unused.** Parse, render and query pay nothing for transforms. A transform pays for:
   - one resolution;
@@ -94,8 +94,8 @@ fn area(w:u32, h:u32)->u32 { w*h } // area
 
 The foundation compares each returned structure with the one it gave.
 - A value returned as given is its parsed node, written as its source bytes.
-- A slot whose value changed is set in place, at the grammar slot its route reaches.
-- The render then writes the source with only those ranges replaced, as the set-in-place spec renders a written side.
+- A slot whose value changed is written through `$update`, at the grammar slot its route reaches.
+- The render then copies the source's compatible bytes with only those ranges replaced, through the base slice and replacement table of the TextRef design.
 
 ### B. Rebuild with `$with` up to the root (today's way)
 
@@ -149,7 +149,7 @@ flowchart LR
   - The same object is unchanged.
   - A new object of the same `$path` is compared slot by slot, recursively.
   - A value of another path, a scalar that differs, or a new value is set in place at its slot.
-  - A changed list goes through `$edit`'s verbs on the list's holder, per slot, which rebuild the list and its owner (the node API spec § 9). A kept item is written as its source bytes and keeps the comments on its sides, a removed item takes its own with it, and every gap renders from the options, where an item followed by a blank line in the source keeps it. "Only what changed is written" holds for slots and tokens and stops at an edited list (the user, 2026-12-10: "Keep the rebuild", then "Yes, withdraw call 10"). The verbs aren't built, so they join `$set` on slots as this work's prerequisite.
+  - A changed list is edited as the draft's array on the list's holder, per slot, inside `$update`, which writes the list's run once and transfers each surviving item. A kept item is written as its source bytes and keeps the comments on its sides, a removed item takes its own with it, and every gap renders from the options, where an item followed by a blank line in the source keeps it. "Only what changed is written" holds for slots and tokens and stops at an edited list (the user, 2026-12-10: "Keep the rebuild", then "Yes, withdraw call 10"). The draft lists and `$update` are this work's prerequisite.
   - A changed value kept in a node's path or its `$modifiers` (an operator, an access level, a modifier keyword) is set in place at the token that spells it. A rename sets an identifier's own text, keyed by the identifier, which has one holder. A replaced range may name a node's own token beside a slot or a side (the user, 2026-12-10: "Yes, in place").
 - **A set lands at the grammar slot the portable slot's route reaches.** Where the route passes through a container the source lacks (a python function gaining a return type), the set builds the container through its seat, as a build does.
 - **Matches are found before any write, in tree order.** A match inside another match's subtree is rewritten first. Since a node is a reference, an outer rewrite that returns the inner node as given carries the inner edit with it. One that drops the inner node drops its edit.
@@ -167,7 +167,7 @@ flowchart LR
 ### Writing back
 
 - **One resolution per run.** Every edit of a run is planned from one resolution, before any is applied. A second transform in the same transaction runs on the first's result, after a reparse and a new resolution, and the two save together.
-- **The render writes the source as the template,** with only the set ranges filled by their new values (the set-in-place spec's render, extended from sides to slots).
+- **The render writes the source as the base slice,** with only the changed ranges filled by their new values (the TextRef design's replacement table).
 - **The check.** Each changed file is reparsed, and its projection must equal the projection of the tree the transform built. A node a projection keeps as itself (an error node, an unclaimed kind) compares by `$type` and source text. The written bytes outside the replaced ranges must equal the source, which catches a lost or doubled comment that no projection shows. An edited list's replaced range is its owner's whole range, the file for a top-level statement, so the comments inside each replaced range are compared too: in order, they must equal those of the tree the transform built (the user, 2026-12-10: "Compare comments too"). It costs one pass over the comments in the replaced ranges of both trees, paid on write only. A file that differs is not written. The report names the file and the first path that differs. This is where a missing parenthesis or a form the grammar can't take is caught.
 - **The transaction.** Each changed file is a staged change in its transaction: `diff()` shows it, and `save()` writes every file of the transaction or none. A refused edit or a failed check aborts its own transaction only.
 - **Text edits for editors.** A run can also return each file's replaced ranges as text edits (an original offset, a length and the new text), read from the same list. They aren't a second source. An edited list's text edit spans its owner.
@@ -247,7 +247,7 @@ The refusal's word is left to the plan, with the report's format.
 2. Each of the value's free names must resolve, at every reference, to the declaration it resolves to at the declaration. Otherwise it refuses as a capture.
 3. It refuses a value whose evaluation the move could change (call 9).
 4. It sets each reference's slot to the value, given as its parsed node, so the value keeps its source spelling. An operand that binds looser than its new holder is parenthesized (call 11).
-5. It removes the declaration from its list with `$edit`'s `removeAt`, which rebuilds the list. The declaration takes the comments on its sides with it.
+5. It removes the declaration from its list with the draft list's `splice`, which rewrites the list's run. The declaration takes the comments on its sides with it.
 
 **Typescript:**
 
@@ -354,7 +354,7 @@ Scope notes only. Each gets its own spec, in the order the queue gives: lowering
 - Every path has one owner feature (the bindings spec §4.1). So a lowering finds what to rewrite by path: the paths whose owner the target's composition lacks. Those are the paths the target's build refuses.
 - It sets a match's slot to a structure of another path, which the comparison already handles.
 - A temporary needs a name that resolves to nothing at its point: the resolver's question about a point.
-- Evaluating once needs a declaration inserted before the statement holding the match: `$edit`'s `insert`, which rebuilds the statement list.
+- Evaluating once needs a declaration inserted before the statement holding the match: the draft list's `splice`, which rewrites the statement list's run.
 
 **Translation** reads one language and builds another.
 - A whole file's projection is its input. Today a projection drops comments, so translation needs comments carried in projections first.
@@ -382,8 +382,8 @@ The user ruled every call on 2026-12-10:
 Design's review the same day raised four more, which the user ruled:
 - a primitive leaf keeps its node through a runner lookup by holder and slot ("Runner lookup (Recommended)");
 - a token a path value or a modifier spells, and an identifier's text, are set in place ("Yes, in place (Recommended)");
-- `$edit`'s list verbs keep their rebuild ("Keep the rebuild"), so call 10 is withdrawn ("Yes, withdraw call 10 (Recommended)");
-- `$set` and `$with` both stay ("Keep both (Recommended)"): `$with` returns a new node and leaves the original as it was, and `$set` changes the node itself. Layout stays as the 2026-11-15 ruling has it (the user: "i'm not worried about layout").
+- a transform's list edit rewrites the list ("Keep the rebuild"), so call 10 is withdrawn ("Yes, withdraw call 10 (Recommended)");
+- `$with` returns a new node and leaves the original as it was, and `$update` changes the live tree (the user, 2026-12-20, adopting the TextRef design over the earlier "Keep both (Recommended)" for `$set`). Layout stays as the 2026-11-15 ruling has it (the user: "i'm not worried about layout").
 
 Brainstorm asked the same day what checks the comments inside an edited list's range, which the byte comparison no longer reaches once call 10 is withdrawn. The user: "Compare comments too (Recommended)" (§ Writing back), and then approved the spec ("Approve (Recommended)").
 
@@ -394,15 +394,15 @@ The probe (`docs/superpowers/probes/2026-12-10-list-rebuild-growth/`) found one 
 
 
 1. **The foundation is approach A:** structures in and out, compared and written back in place, with the source as the template. B and C are the alternatives.
-2. **`$set` on slots becomes this work's prerequisite.** The set-in-place spec's seven open questions come to you before this spec's plan: return value, what it admits, list slots, object storage, counts, the built list, and drafts.
-3. **A transform sees a match as its projection,** with each value remembering its parsed node, so returning a value as given keeps its bytes. The alternative: transforms call `$set` on low-level nodes themselves.
+2. **`$update` and the draft lists are this work's prerequisite,** built from the TextRef design's plan.
+3. **A transform sees a match as its projection,** with each value remembering its parsed node, so returning a value as given keeps its bytes. The alternative: transforms call `$update` on low-level nodes themselves.
 4. **Replacing a whole match needs its holder's slot.** Either an in-place set can be keyed by the node itself, since each parsed node has one holder, or a match yields its holder and slot.
 5. **Every written file is reparsed and compared,** and a file that differs isn't written. That costs one reparse per changed file.
 6. **One resolution per run.** Edits are planned before any is applied, and a chained transform reparses and resolves first.
 7. **No partial write.** A refused edit stops its transaction: nothing of it is written, as `Project.save` writes all or none.
 8. **Rust's macro calls.** A rename refuses and lists the token sites spelled as the name, rather than renaming those tokens (a guess) or leaving them (a broken program).
 9. **Inline's values.** Literals and names inline at every reference. Any other value inlines only into a single reference in the same block, with no statement between the two, and is refused otherwise.
-10. **Lists.** Withdrawn: a transform's list edit goes through `$edit`'s rebuild (§ A transform), not in place as this call proposed.
+10. **Lists.** Withdrawn: a transform's list edit goes through the draft list inside `$update` (§ A transform).
 11. **Parentheses.** A set into an operand slot wraps a value that binds looser, by the grammar's precedences stamped at generation. The alternative: the transform writes `expression.parenthesized`, and the check refuses a mismatch. It's new work: the portable build parenthesizes nothing by precedence today, so each operand slot's precedence is stamped at generation, and a set pays one comparison (design's review). The grammar's own builders and the native render add no parentheses either (checked in typescript, 2026-12-14): `binaryExpression({ left: <a + b>, operator: '*', right: <c> })` renders `a + b * c`, which parses as another expression, and a call whose callee is an arrow function renders `() => { f(); }()`, which the parser accepts and JavaScript refuses. Open, for the user: whether a portable build given a looser operand wraps it as a set does. This call covers sets only.
 12. **Extract's limits in this version:**
     - one returned name;
