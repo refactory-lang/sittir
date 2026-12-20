@@ -64,7 +64,7 @@ fn rows_against_cells<G: RecordGrammar + Copy, N: HydrateNode + RecordCells, S: 
                         let site = CellSite { word: cell.word, item };
                         let leaf = matches!(Cell::decode(value, arena).expect("a cell"), Cell::Leaf { .. });
                         if leaf && side.at_site != Some(site) && !rows.iter().any(|&(_, _, described)| described == Some(site)) {
-                            found.push(format!("{name}: a record of {} that keeps its rows names a leaf in its {} at item {item} that no row describes, {}", G::kind_name(kind), cell.key, at(&source)));
+                            found.push(format!("{name}: a record of {} that keeps its rows names a leaf in its {} at item {item} that no row describes, {}", G::kind_name(kind), cell.key, at(source)));
                         }
                     }
                 }
@@ -74,7 +74,7 @@ fn rows_against_cells<G: RecordGrammar + Copy, N: HydrateNode + RecordCells, S: 
                 let Some(cell) = site.and_then(|site| shape.cells.iter().find(|cell| cell.word == site.word)) else { continue };
                 let stamped = facts.stamped_kind();
                 if facts.alias.is_none() && facts.field == cell.field && facts.named == cell.shows_named(stamped, G::named_kind) && facts.abuts_next == NodeFacts::abuts_next_in(source.as_bytes(), span) {
-                    found.push(format!("{name}: a record of {} keeps the row of the {} {} in its {} at {}..{}, {}", G::kind_name(kind), G::kind_name(stamped), &source[span.range()], cell.key, span.start, span.end, at(&source)));
+                    found.push(format!("{name}: a record of {} keeps the row of the {} {} in its {} at {}..{}, {}", G::kind_name(kind), G::kind_name(stamped), &source[span.range()], cell.key, span.start, span.end, at(source)));
                 }
             }
         }
