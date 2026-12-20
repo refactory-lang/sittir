@@ -1172,6 +1172,10 @@ A ceiling rises only with the user's grant, and only once this section names its
   - Rust's build-table allowlist gains `portable-owner-undecided declaration.member.method`: with `static` gone from it, the method path requires `receiver`, and its two list forms both take one. Retirement: item 80, inside Task 6, owner engine-api: the method path's list form is decided by its receiver. Returns to today's entries.
   - Typescript `portable-emit-unfit-slot` ceiling, 74 → 88: the eight `.static` paths carry "a seat at name with modifier-built contents", as their method siblings do. Retirement: Task 6, owner engine-api. Returns to 0.
   - Java's conformance ceiling, 86 → 93: the `.static` paths carry J13's undeclared `annotations`, `body` and `throws`. Retirement: the go/java plan's J13, owner design. Returns to 86.
+- **Typescript's snapshot census, for the vocabulary PR's merge question** (not granted; brainstorm, 2026-12-20). The census names the corpus entries whose snapshot render may differ from the live render of the same untouched read, so an added entry widens what it allows. H7's type rows (`e2df9f12a`) add two. A snapshot renders a union or intersection through its fold's template, which writes the leading operator only for one member (the user, 2026-12-19, "Lead token for one item (Recommended)"), while the live render keeps the source:
+  - "Flow Union types" (`fixtures/typescript/upstream/types.txt`): `type Z = | "foo" | "bar";` snapshot-renders `type Z = "foo" | "bar";`. Retirement: nothing; follows from the ruling.
+  - "Unions and intersections, with and without a leading operator" (`fixtures/typescript/local.txt`): `type F = | G & H | readonly I[];` snapshot-renders `type F = G & H | readonly I[];`. Retirement: nothing; follows from the ruling.
+  - "Type assertions" (`fixtures/typescript/upstream/expressions.txt`) leaves the census, a tightening: its snapshot renders `<A>b;` as the live render does (not checked which commit made it agree).
 
 ## Expected generated diff
 
