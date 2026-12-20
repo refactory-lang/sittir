@@ -1701,7 +1701,7 @@ Whether a value holds the given flag.
 
 ### `packages/common/src/portable/classify.ts::RowsReader::builtReadsAs`
 
-Whether a built node is read as the given path.
+Whether a built node reads as the given path: the classifier's read of it has the path's facts (`portablePathHasFacts`). A node no unplaced entry of the path's could read, or one read only where it sits, passes. A node an entry of the path's holds for but another entry wins, one outside the path that refines it, does not: go's `expression.unary` built with `&` reads as `expression.reference`, so the build refuses it.
 
 ### `packages/common/src/portable/language-guard.ts::PortableLanguage::name`
 

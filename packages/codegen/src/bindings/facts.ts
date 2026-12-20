@@ -5,6 +5,7 @@ import { bindMatch } from '../dsl/verbs/effects.ts';
 import { type LeadMatch } from '@sittir/model/effects';
 import type { LiteralSplit, SitedName } from '../dsl/bind.ts';
 import { isParserHiddenName } from '@sittir/model/rule-patterns';
+import { portablePathHasFacts } from '@sittir/common/path-facts';
 import { boundKindName } from './names.ts';
 import { grammarPackageDir, PACKAGES_DIR, stableGrammars } from '../grammars.ts';
 import type { GrammarName } from '@sittir/model/grammars';
@@ -313,13 +314,15 @@ export function refineClaims(
 
 function basePathOf(claim: ClaimFact, claims: readonly ClaimFact[]): string | null {
 	const placement = claim.within.join('/');
+	const below = (path: string, under: string): boolean => path !== under && portablePathHasFacts(under, path);
 	const bases = claims.filter(
-		(base) => base !== claim && base.kind === claim.kind && base.part === undefined && base.within.join('/') === placement && untested(base) && !base.vocab.startsWith(`${claim.vocab}.`)
+		(base) => base !== claim && base.kind === claim.kind && base.part === undefined && base.within.join('/') === placement && untested(base) && !below(base.vocab, claim.vocab)
 	);
-	const deepest = [...new Set(bases.filter((base) => !bases.some((other) => other.vocab.startsWith(`${base.vocab}.`))).map((base) => base.vocab))];
+	if (bases.some((base) => portablePathHasFacts(base.vocab, claim.vocab))) return null;
+	const deepest = [...new Set(bases.filter((base) => !bases.some((other) => below(other.vocab, base.vocab))).map((base) => base.vocab))];
 	const [path, other] = deepest;
 	if (other !== undefined) throw new Error(`bindings: ${claim.vocab} tests ${claim.kind} outside its base paths ${path} and ${other}, and neither refines the other`);
-	return path === undefined || path === claim.vocab ? null : path;
+	return path ?? null;
 }
 
 type FieldNameOf = (owner: string, field: string) => string;

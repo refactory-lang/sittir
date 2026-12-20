@@ -124,7 +124,7 @@ const inputFrom = (grammar: string, rows: PortableRows, table: PortableBuildTabl
 			const readable = readableEntries(all);
 			return [
 				kind,
-				readable.map((entry, at) => ({
+				readable.map((entry) => ({
 					path: entry.path,
 					test: entry.test.map(({ via, plan }) => ({ via, plan })),
 					refinedBy: readable.flatMap((other, by) => (other.refines?.includes(entry.path) === true ? [by] : [])),

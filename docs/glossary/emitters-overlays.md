@@ -222,7 +222,7 @@ The read claims that test a node's own text, by path and kind id. A kind's claim
 
 ### `packages/codegen/src/emitters/overlays/portable/read-tests.ts::distinctReadEntries`
 
-The read entries an emitter writes, each read once: the first, in the order given, of the entries that share a vocabulary path, a container list (`claim.within`) and their tested facts (`routes.ts::testedFactsOf`). Two claims can read a kind alike, a claim on the name a kind is shown as beside the kind's own claim; the routes keep both, since each claim's placement is accounted from its entries, and the node model's read list (`emitPortableNodeModel`) and the surface's read records (`emitPortableSurface`) write their read once.
+The read entries an emitter writes, each read once: the first, in the order given, of the entries that share a vocabulary path, a container list (`claim.within`) and their tested facts (`routes.ts::testedFactsOf`), refining every path any of them refines (`ReadEntry.refines`). Two claims can read a kind alike, a claim on the name a kind is shown as beside the kind's own claim; the routes keep both, since each claim's placement is accounted from its entries, and the node model's read list (`emitPortableNodeModel`) and the surface's read records (`emitPortableSurface`) write their read once.
 
 ### `packages/codegen/src/emitters/overlays/portable/flags.ts::flagPlansOf`
 

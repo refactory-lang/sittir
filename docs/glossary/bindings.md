@@ -2134,7 +2134,7 @@ Whether the record stamps the kind a clone of its `splitFrom` (`AssembledNodeBas
 
 ### `packages/codegen/src/bindings/facts.ts::basePathOf`
 
-The base path a tested claim refines from outside it: among the untested claims on the claim's kind in its placement that do not lie under the claim's own path, the paths no other of them extends. One such path is the base; none, or the claim's own path, is no base. Two at different paths are refused, since either could be the reading the claim replaces. go's `(unary_expression operator: "&") @expression.reference` has `expression.unary`.
+The base path a tested claim refines from outside it, by path facts (`portablePathHasFacts`): among the untested claims on the claim's kind in its placement, less those whose paths already have the claim's facts (they refine it, so a link back would make two entries refine each other), the paths no other of them refines. A claim at or under one of their paths is not outside its base and has none. One such path is the base; none is no base. Two at different paths are refused, since either could be the reading the claim replaces. go's `(unary_expression operator: "&") @expression.reference` has `expression.unary`.
 
 ### `packages/codegen/src/bindings/routes.ts::readEntriesLookup`
 

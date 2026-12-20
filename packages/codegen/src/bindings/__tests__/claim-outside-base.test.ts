@@ -87,6 +87,23 @@ describe('a read entry stamps the paths it refines', () => {
 		expect((await stamps('(import_statement) @statement.import', '(wrapper (import_statement name: (dot)) @clause.import.wildcard)'))['clause.import.wildcard']).toEqual([]);
 	});
 
+	it('takes no base that already has the claim\'s facts, so no two entries refine each other', async () => {
+		const read = await stamps('(import_statement) @literal.string.bytes.raw', '(import_statement name: (dot)) @literal.string.raw');
+		expect(read).toEqual({ 'literal.string.bytes.raw': ['literal.string.raw'], 'literal.string.raw': [] });
+	});
+
+	it('links no tested claim at its base\'s own path, though the kind has another name', async () => {
+		expect(await stamps('(import_statement) @statement.import', '(import_statement name: (dot)) @statement.import', '(import_statement) @clause.import.other')).toEqual({
+			'statement.import': [],
+			'clause.import.other': []
+		});
+	});
+
+	it('links no tested claim whose path already has a base\'s facts, though the kind has another name', async () => {
+		const read = await stamps('(import_statement) @literal.string.raw', '(import_statement name: (dot)) @literal.string.bytes.raw', '(import_statement) @clause.import.other');
+		expect(read['literal.string.bytes.raw']).toEqual(['literal.string.raw']);
+	});
+
 	it('refuses a tested claim outside two bases that neither refines', async () => {
 		await expect(stamps('(import_statement) @statement.import', '(import_statement) @clause.import.other', '(import_statement name: (dot)) @clause.import.wildcard')).rejects.toThrow(
 			/clause\.import\.wildcard.*statement\.import.*clause\.import\.other|clause\.import\.wildcard.*clause\.import\.other.*statement\.import/

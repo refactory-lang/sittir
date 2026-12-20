@@ -203,7 +203,7 @@ describe('emitPortableSurface', () => {
 			routes: resolveRoutes(await input(SCM)),
 			readTest: () => [],
 			factOf: () => undefined,
-			kindIdOf: () => 'TSKindId.Call',
+			kindIdOf: (kind) => `TSKindId.${kind[0]!.toUpperCase()}${kind.slice(1)}`,
 			fixedText: [],
 			literals: [],
 			flags: [],
@@ -212,7 +212,7 @@ describe('emitPortableSurface', () => {
 			slotFlagTypes: []
 		});
 		expect(text).toContain(["declare module '../types.js' {", '\tinterface PortableReads extends PortableIds {}', '\tinterface Call {', '\t\treadonly __flags__?: "async" | "static";', '\t}', '}'].join('\n'));
-		const none = emitPortableSurface({ nodeType: 'TestNode', namespaces: new Set(), aliases: [], routes: resolveRoutes(await input(SCM)), readTest: () => [], factOf: () => undefined, kindIdOf: () => 'TSKindId.Call', fixedText: [], literals: [], flags: [], flagTypes: [], slotFlags: [], slotFlagTypes: [] });
+		const none = emitPortableSurface({ nodeType: 'TestNode', namespaces: new Set(), aliases: [], routes: resolveRoutes(await input(SCM)), readTest: () => [], factOf: () => undefined, kindIdOf: (kind) => `TSKindId.${kind[0]!.toUpperCase()}${kind.slice(1)}`, fixedText: [], literals: [], flags: [], flagTypes: [], slotFlags: [], slotFlagTypes: [] });
 		expect(none).not.toContain('__flags__');
 	});
 

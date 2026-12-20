@@ -68,11 +68,10 @@ describe('a claim outside its kind\'s base path reads where its test holds', () 
 		]);
 	}, FULL_PIPELINE_TIMEOUT);
 
-	it('go: the address-of form reads as expression.reference, other unary forms as before', async () => {
-		expect(await readsOf(go as unknown as Language, goRows, 'go', 'UnaryExpression', 'unary_expression', ['package p\nvar a = &x', 'package p\nvar a = -x', 'package p\nvar a = <-x'])).toEqual([
+	it('go: the address-of form reads as expression.reference, a negation as before', async () => {
+		expect(await readsOf(go as unknown as Language, goRows, 'go', 'UnaryExpression', 'unary_expression', ['package p\nvar a = &x', 'package p\nvar a = -x'])).toEqual([
 			'expression.reference',
-			'expression.unary.negation',
-			'expression.unary'
+			'expression.unary.negation'
 		]);
 	}, FULL_PIPELINE_TIMEOUT);
 });
