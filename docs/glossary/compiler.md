@@ -7236,7 +7236,7 @@ Adds the envelope entries for a grammar's aliases.
 
 ### `packages/codegen/src/compiler/alias-envelopes.ts::linkFold`
 
-Links one `merge(name, kinds)` fold to its display node. Every kind must be a rule of the grammar, a node that is not an alias (else `merge-kind-missing`), and the parser must show them as one symbol: one of them, the first, has the kind id the parser's folds map every other onto (else `merge-kinds-not-one-symbol`). Each kind must be a compound, the only kind with a template to compare (else `merge-shape-differs`), and each kind's slots and template structure must be the first's (`mergeDifference` over each kind's `shapeOf`, else `merge-shape-differs`). It stamps each kind `foldedInto` the display and not user-facing, the display's `foldedKinds`, the first's kind entry on the display when it has none, and each display slot with the values every kind holds in its slot of that name and, where the kinds' slots differ by a leading delimiter, the leading delimiter written only for one item (`withHeldSlots`). The errors are emit-shape failures, raised at compile time.
+Links one `merge(name, kinds)` fold to its display node. Every kind must be a rule of the grammar, a node that is not an alias (else `merge-kind-missing`), and the parser must show them as one symbol: one of them, the first, has the kind id the parser's folds map every other onto (else `merge-kinds-not-one-symbol`). Each kind must be a compound, the only kind with a template to compare (else `merge-shape-differs`), and each kind's slots and template structure must be the first's (`mergeDifference` over each kind's `shapeOf`, else `merge-shape-differs`), and their slots of each name must take delimiters the display can write for all of them (`heldDelimiterDifference`, else `merge-shape-differs`). It stamps each kind `foldedInto` the display and not user-facing, the display's `foldedKinds`, the first's kind entry on the display when it has none, and each display slot with the values every kind holds in its slot of that name and, where the kinds' slots differ by a leading delimiter, the leading delimiter written only for one item (`withHeldSlots`). The errors are emit-shape failures, raised at compile time.
 
 ### `packages/codegen/src/compiler/alias-envelopes.ts::valueKey`
 
@@ -7244,7 +7244,7 @@ The identity of one value a slot holds, for de-duplication: a text by its text; 
 
 ### `packages/codegen/src/compiler/alias-envelopes.ts::withHeldSlots`
 
-A copy of a slot, on its own prototype, whose values are its own followed by the values the given held slots hold, each once (`valueKey`). `linkFold` gives a fold's display slot its kinds' slots of that name. When those slots differ only in that some take a leading delimiter (`mandatory`) and the rest take none, the copy takes none and is stamped `singleElementNeedsLeading`: typescript's union forms, the list (`A | B`, two items or more) and the leading `|` (`| A`, one item or more), fold so that `| B` keeps its `|` and re-parses as a union, while `| B | C` renders `B | C`. Any other difference in the held slots' delimiters leaves the display slot's own, and the layout census fails on it.
+A copy of a slot, on its own prototype, whose values are its own followed by the values the given held slots hold, each once (`valueKey`). `linkFold` gives a fold's display slot its kinds' slots of that name. When some of those slots take a leading delimiter (`mandatory`) and the rest take none (`linkFold` has refused every other difference, `heldDelimiterDifference`), the copy takes none and is stamped `singleElementNeedsLeading`: typescript's union forms, the list (`A | B`, two items or more) and the leading `|` (`| A`, one item or more), fold so that `| B` keeps its `|` and re-parses as a union, while `| B | C` renders `B | C`.
 
 ### `packages/codegen/src/compiler/alias-envelopes.ts::foldStorages`
 
@@ -7317,6 +7317,14 @@ The `shown-copy-not-narrowing` failure of a copy shown as `source`, with the rea
 ### `packages/codegen/src/compiler/alias-envelopes.ts::choosesContentArms`
 
 Whether a node's template is exactly the choice of its one content slot's arms: one slot, whose values are all node references, and a `templateLayout` of `{CHOICE: [{SYMBOL: …}, …]}` naming each in order. A hidden choice's envelope has this template, so the template says no more than what the content slot admits, and `decideCopyFolds` compares such a copy and source by their slots. A choice that also holds a field of its own (csharp's `_variable_designation`, whose arms include the `name` slot) does not qualify and keeps the template compare.
+
+### `packages/codegen/src/compiler/alias-envelopes.ts::heldDelimiterDifference`
+
+Why the folded kinds' slots of one name cannot share the display slot's delimiters, or undefined when they can. They can when every slot takes the same leading and trailing delimiters, or when some lead with the delimiter (`mandatory`), the rest take none, every slot ends alike and every slot holds the same kinds (by storage kind, `storageKindOfValue`): the display then writes the token for one item (`withHeldSlots`), which only holds if the form with the token stands for that count. Any other difference is a template the fold cannot write for every kind, so `linkFold` refuses it (`merge-shape-differs`, the reason naming the slot, its modes and, when they differ, what the slots hold): a form that also ends with the token (`| b |` against `b | c`), or forms whose items differ (`| 1` against `a | b`), where neither form writes the other's items. The layout census asks it too, so a pair of one structure counts as the third content specialization exactly when a fold of the two would be taken. It does not see how many items each form needs: the model records no minimum item count, so a leading-token form that needs two items, beside a form that takes one, passes it.
+
+### `packages/codegen/src/compiler/alias-envelopes.ts::leadsOneItem`
+
+Whether the folded kinds' slots of one name split into those that lead with their delimiter (`mandatory`) and those that take none, and no other leading mode: the difference a fold writes by its item count. `heldDelimiterDifference` takes it only with equal trailing delimiters and contents, and `withHeldSlots` stamps the display slot by it.
 
 ### `packages/codegen/src/compiler/link.ts::ApplyGroupOverridesArgs`
 

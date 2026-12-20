@@ -284,11 +284,30 @@ function linkFold(display: StorageNode, fold: readonly string[], nodes: Readonly
 		member.foldedInto = display;
 		member.userFacing = false;
 	}
+	const heldOf = (slot: AssembledNonterminal): readonly AssembledNonterminal[] => kinds.flatMap((member) => member.slots.filter((held) => held.name === slot.name));
+	for (const slot of display.slots) {
+		const difference = heldDelimiterDifference(slot.name, heldOf(slot));
+		if (difference !== undefined) throw emitShapeFailure(mergeRefusal({ display, kinds: fold, reason: difference }));
+	}
 	display.foldedKinds = kinds;
 	(display as { kindEntry?: unknown }).kindEntry ??= first.kindEntry;
-	(display as unknown as { _slots: readonly AssembledNonterminal[] })._slots = Object.freeze(
-		display.slots.map((slot) => withHeldSlots(slot, kinds.flatMap((member) => member.slots.filter((held) => held.name === slot.name))))
-	);
+	(display as unknown as { _slots: readonly AssembledNonterminal[] })._slots = Object.freeze(display.slots.map((slot) => withHeldSlots(slot, heldOf(slot))));
+}
+
+const contentsOf = (slot: AssembledNonterminal): string => [...new Set(slot.values.map((value) => (isNodeRef(value) ? storageKindOfValue(value) : valueKey(value))))].sort().join(' ');
+
+function leadsOneItem(held: readonly AssembledNonterminal[]): boolean {
+	const leading = new Set(held.map(({ leadingDelimiter }) => leadingDelimiter));
+	return leading.size === 2 && leading.has('mandatory') && leading.has('none');
+}
+
+export function heldDelimiterDifference(name: string, held: readonly AssembledNonterminal[]): string | undefined {
+	const modes = new Set(held.map(({ leadingDelimiter, trailingDelimiter }) => `${leadingDelimiter} leading and ${trailingDelimiter} trailing`));
+	if (modes.size <= 1) return undefined;
+	const contents = new Set(held.map(contentsOf));
+	if (leadsOneItem(held) && new Set(held.map(({ trailingDelimiter }) => trailingDelimiter)).size === 1 && contents.size === 1) return undefined;
+	const holding = contents.size === 1 ? '' : ` and hold ${[...contents].sort().join(', or ')}`;
+	return `the kinds' '${name}' slots take ${[...modes].sort().join(', or ')} delimiters${holding}; a fold writes a delimiter by its item count only where some kinds lead with it and the rest don't, their slots end alike and they hold the same kinds`;
 }
 
 function valueKey(value: NodeOrTerminal): string {
@@ -298,11 +317,9 @@ function valueKey(value: NodeOrTerminal): string {
 }
 
 function withHeldSlots(slot: AssembledNonterminal, held: readonly AssembledNonterminal[]): AssembledNonterminal {
-	const leading = new Set(held.map(({ leadingDelimiter }) => leadingDelimiter));
-	const loneLeading = leading.size === 2 && leading.has('mandatory') && leading.has('none');
 	return Object.assign(Object.create(Object.getPrototypeOf(slot)) as AssembledNonterminal, slot, {
 		values: heldUnion(slot.values, held.flatMap(({ values }) => values)),
-		...(loneLeading ? { leadingDelimiter: 'none', singleElementNeedsLeading: true } : {})
+		...(leadsOneItem(held) ? { leadingDelimiter: 'none', singleElementNeedsLeading: true } : {})
 	});
 }
 

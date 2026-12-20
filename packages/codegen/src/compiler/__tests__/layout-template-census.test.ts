@@ -8,6 +8,7 @@ import { allGrammars } from '../../grammars.ts';
 import type { RenderRule } from '@sittir/model/rule';
 import { STRING, SYMBOL } from '@sittir/model/rule-types';
 import { AbstractAssembledCompound, isNodeRef, isUnresolvedRef, storageKindOfRef, storageNodeOf } from '../model/node-map.ts';
+import { heldDelimiterDifference } from '../alias-envelopes.ts';
 import type { NodeMap } from '../types.ts';
 
 const FIXED_TOKEN = 'a fixed token written as its text';
@@ -83,17 +84,10 @@ const fixedFieldsWriting = (side: Side, part: BodyNode): readonly string[] =>
 const writtenBoth = (a: Side, left: BodyNode, b: Side, right: BodyNode): string | undefined =>
 	fixedFieldsWriting(a, left).find((field) => fixedFieldsWriting(b, right).includes(field));
 
-const delimitersOf = (side: Side, name: string): readonly [string, string] => {
-	const slot = side.node.slots.find((each) => each.name === name);
-	return [slot?.leadingDelimiter ?? 'none', slot?.trailingDelimiter ?? 'none'];
-};
-
-function compareDelimiters(a: Side, b: Side, name: string, at: string, census: Census): void {
-	const [[leftLeading, leftTrailing], [rightLeading, rightTrailing]] = [delimitersOf(a, name), delimitersOf(b, name)];
-	if (leftLeading === rightLeading && leftTrailing === rightTrailing) return;
-	const leadings = new Set([leftLeading, rightLeading]);
-	if (leftTrailing === rightTrailing && leadings.has('mandatory') && leadings.has('none')) census.causes.add(LEAD_TOKEN);
-	else census.others.push(`${at}: slot ${name} delimiters ${leftLeading} ${leftTrailing} against ${rightLeading} ${rightTrailing}`);
+function compareDelimiters(a: Side, b: Side, name: string, census: Census): void {
+	const held = [a, b].flatMap((side) => side.node.slots.filter((slot) => slot.name === name));
+	if (held.every(({ leadingDelimiter, trailingDelimiter }) => leadingDelimiter === held[0]!.leadingDelimiter && trailingDelimiter === held[0]!.trailingDelimiter)) return;
+	if (heldDelimiterDifference(name, held) === undefined) census.causes.add(LEAD_TOKEN);
 }
 
 function compareGates(a: Side, left: IfNode, b: Side, right: IfNode, at: string, census: Census): void {
@@ -136,7 +130,7 @@ function compareBodies(a: Side, left: Body, b: Side, right: Body, at: string, ce
 		}
 		if (normalized(a, part) === normalized(b, other)) {
 			if (part.kind !== 'slot') return undefined;
-			compareDelimiters(a, b, part.name, `${at}[${k}]`, census);
+			compareDelimiters(a, b, part.name, census);
 			return part.name;
 		}
 		const written = writtenSlot(a, part, other) ?? writtenSlot(b, other, part) ?? writtenBoth(a, part, b, other);
