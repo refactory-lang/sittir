@@ -30,55 +30,28 @@ Type-level twin of `applyPath` (`dsl/transform/transform-path.ts`): decides,
 for one written path and one rule shape, whether the walker would accept it.
 It validates the keys an author wrote rather than enumerating every key a rule
 admits — enumeration multiplies the alternative spellings of each node (`_`,
-`-k`, `name:`) along a path, which is exponential in depth and stalled the
-compiler on `grammar-shape.rust.ts`; validation costs one segment step per
-written key and needs no depth cap.
+`-k`, `name:`) along a path, which is exponential in depth; validation costs
+one segment step per written key and needs no depth cap.
 
-The shape it walks is the post-enrich one (`EnrichRule`), because the runtime
-walks the enriched rule. Where runtime enrich mints structure the type model
-does not — exclusive field-choice distribution adds arms to a choice — the
-model is a lower bound and the walk turns permissive rather than rejecting.
+The shape it walks is the enriched base the first layer edits, which gen emits
+into the grammar's `.sittir/enriched-shape.ts`
+(`emit-grammar-shape.ts::emitEnrichedShapeSource`) and `dsl/enrich.ts::EnrichedGrammar`
+reads. It keeps the scalar annotations the walker branches on (`symbolSource`,
+`aliasSource`, `fieldSource`), and a rule a path enters is looked up in the same
+shape (`Rules`). A body the layer itself writes or edits is not in it: such a
+rule is walked as its base body.
 
 ### `packages/codegen/src/grammar-shapes/path-type.ts::PeelPrec`
 
 PREC wrappers consume no segment, as in `applyPath`.
 
-### `packages/codegen/src/grammar-shapes/path-type.ts::Opaque`
-
-A child the model cannot see below. Every further segment is accepted under
-it. Produced for an index beyond a choice's modelled arity, since enrich may
-have distributed more arms onto that choice at runtime.
-
-### `packages/codegen/src/grammar-shapes/path-type.ts::Leaf`
-
-A string member reached by a literal segment: nothing descends further.
-
-### `packages/codegen/src/grammar-shapes/path-type.ts::Kinds`
-
-The symbol names a `(kind)` segment can match from a node: symbols anywhere
-below it, through PREC, containers and the single-content wrappers, but not
-below a FIELD (the walker refuses a symbol inside a named field) and not
-through an ALIAS (the walker does not enter one).
-
 ### `packages/codegen/src/grammar-shapes/path-type.ts::FromEnd`
 
 Resolves a negative index against a member tuple: `-1` is the last member.
 
-### `packages/codegen/src/grammar-shapes/path-type.ts::StepMembers`
-
-One segment against a container's members: `_` is every member (the rest of
-the path then has to hold for at least one of them, which the distributive
-walk gives for free), an index or negative index is one member, a literal is
-a string member. `Beyond` is what an out-of-range index yields — `Opaque` for
-a choice, `never` for a sequence, whose arity enrich never changes.
-
 ### `packages/codegen/src/grammar-shapes/path-type.ts::Step`
 
-One segment against one node, returning the child it lands on or `never`.
-Mirrors the dispatch in `applyPath`: a FIELD takes `0`, `-1`, `_`, its own
-`name:` and a literal of its content; ALIAS and the repeat/token wrappers take
-`0`, `-1`, `_` and a literal; a `(kind)` match is terminal and lands on the
-symbol itself. On a node that is no FIELD, a `label:` segment lands on the content of every field named `label` below it (`FieldBelow`), as `descendThroughNamedField` walks; a label no such field carries is no step unless an earlier map minted it (see `Walk`).
+One segment against one node: whether the rest of the path holds below where it lands. An index, `-k`, `_` or a quoted literal is positional (`PositionalStep`); `(kind)` and `(kind as name)` match kinds (`KindMatches`), and every match must accept the rest; `label:` steps into a field (`FieldStep`).
 
 ### `packages/codegen/src/grammar-shapes/path-type.ts::Segments`
 
@@ -87,15 +60,13 @@ punctuation includes `/` and `/=` as arms, so `"/="/after` is two segments.
 Shared with `IsPreferencePath` (`dsl/primitives/preference-path.ts`), the way
 `splitSegments` is shared by both runtime parsers.
 
-### `packages/codegen/src/grammar-shapes/path-type.ts::Walk`
-
-Steps every segment; `true` when all resolve. A union child (from `_`, or from a `label:` that finds several fields) distributes, so a member on which the rest fails drops out as `never` and the path holds if any member accepts it — the walker's skip-on-failure rule. `Minted` is the union of field labels that earlier maps in the same patch list introduced with `field(...)`. Beside the step `Step` takes, a `label:` segment whose label is in `Minted` may also stay on the same node (`MintedLabel`): the earlier map wrapped that node in the field, and the fielded content is the node itself. A FIELD with a different name still rejects, and a label no earlier map minted and no field below carries rejects, in the first map as in any other.
-
 ### `packages/codegen/src/grammar-shapes/path-type.ts::IsPath`
 
 `true` when `applyPath` would accept path `P` on rule `N`, `false` when it
-would throw; `Minted` (default `never`) is the set of labels earlier maps in a
-patch list minted, threaded by `EditsCheck`. What `EditsCheck` consults per written key.
+would refuse or throw. `Minted` (default `never`) is the set of labels earlier
+maps in a patch list minted, threaded by `EditsCheck`; `Rules` is the rule map
+in which `(kind)` segments, hidden rules and group lifts are entered. The path
+`.` is the rule itself. What `EditsCheck` consults per written key.
 
 ### `packages/codegen/src/grammar-shapes/path-type.ts::TransformPatchValue`
 
@@ -107,17 +78,13 @@ A patch map for one rule, path key to patch value. Keys are open here; their
 validity is decided per written key by `EditsCheck`, from the base the
 grammar hands `wire()`.
 
-### `packages/codegen/src/grammar-shapes/path-type.ts::NamedFields`
-
-The contents of every field named `L` below a node, through PREC, containers and the repeat and token wrappers. A field of another name, a symbol and an ALIAS stop the walk, and a field named `L` is not entered further: the stop set of `walkMatches`, which `descendThroughNamedField` walks with.
-
-### `packages/codegen/src/grammar-shapes/path-type.ts::FieldBelow`
-
-A `label:` segment on a container, a token or a wrapper: `NamedFields` of the node for that label, `never` for any other segment.
-
 ### `packages/codegen/src/grammar-shapes/path-type.ts::MintedLabel`
 
-The walk that keeps a `label:` segment on the node it names when an earlier map minted that label and the node is no FIELD; `false` otherwise. `Walk` takes it beside `Step`'s own step.
+A `label:` segment whose label an earlier map in the patch list minted with `field(...)`: the walk stays on the node that map wrapped, or on a FIELD's content. `never` when the segment is no minted label, so `ApplyAt` takes it beside `Step` and the path holds when either does.
+
+### `packages/codegen/src/grammar-shapes/path-type.ts::LiftSymbol`
+
+A SYMBOL enrich minted for a group it lifted out of its parent (`symbolSource: 'group-lift'`). Every segment passes through it into the lifted body, as `applyPath` continues a parent's path into the lift.
 
 ### `packages/codegen/src/grammar-shapes/emit-grammar-shape.ts::module`
 

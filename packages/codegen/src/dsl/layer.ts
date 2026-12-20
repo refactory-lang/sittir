@@ -68,7 +68,15 @@ declare const LAYER_BASE: unique symbol;
 
 export type ContextsConfig = ($: Readonly<Record<string, SymbolRule<string>>>) => Readonly<Record<string, unknown>>;
 
-export type LayerConfig<B extends GrammarJson = any> = Omit<WireConfig<EnrichedGrammar<B>>, 'name'> & {
+type IntakePrevious<B extends GrammarJson> = {
+	readonly [K in keyof EnrichedGrammar<B>['rules']]: K extends keyof B['rules']
+		? B['rules'][K] extends { readonly type: 'TOKEN' | 'IMMEDIATE_TOKEN' }
+			? B['rules'][K]
+			: EnrichedGrammar<B>['rules'][K]
+		: EnrichedGrammar<B>['rules'][K];
+};
+
+export type LayerConfig<B extends GrammarJson = any> = Omit<WireConfig<EnrichedGrammar<B>, string, IntakePrevious<B>>, 'name'> & {
 	readonly name?: string;
 	readonly resolutions?: ConflictResolutionsInput;
 	readonly contexts?: ContextsConfig;

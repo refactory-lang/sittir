@@ -1269,7 +1269,7 @@ and the loose `GrammarJson` (rules typed as the open union) do not, and every
 check degrades to `unknown` for them — walking the open union would recurse
 without end.
 
-`dsl/layer.ts::BaseEditsCheck` asks it of the base before enriching it, so the loose base is never enriched at the type level either.
+`dsl/layer.ts::BaseEditsCheck` asks it of the upstream base, then checks the edits against `EnrichedGrammar` of that base.
 
 ### `packages/codegen/src/dsl/wire/wire.ts::PatchKeyCheck`
 
@@ -1285,12 +1285,16 @@ names it. A non-literal key (`string`) passes: there is nothing to judge.
 ### `packages/codegen/src/dsl/wire/wire.ts::EditsCheck`
 
 The `edits:` block with each key that names a rule of the typed base judged
-against that rule's post-enrich shape, so a path the rule lacks fails
-assignability at its own line. A key the typed base lacks passes unjudged:
-it may name a rule of the layer's `rules:`, or a kind enrich or the layer
-mints, none of which the base type carries. One that names no rule when the
-layer evaluates is `edit-site-missing` (`refuseEditSite`). Intersected with
-the written block in `wire()`'s parameter.
+against that rule's enriched shape by `IsPath`, with the base's rules as the
+map a path enters, so a path the rule lacks fails assignability at its own
+line. Two kinds of key pass unjudged: one the layer's `rules:` block writes
+(`Reauthored`), whose edits walk the body the callback returns, which no type
+holds; and one the typed base lacks, which may name a rule only the layer
+defines or a kind enrich or the layer mints. The run time checks both: a key
+that names no rule is `edit-site-missing` (`refuseEditSite`), and the walk
+refuses a path the body lacks. A path that enters a rule the layer writes or
+edits walks that rule's base body. Intersected with the written block in
+`wire()`'s and `layerOptions`' parameter.
 
 ### `packages/codegen/src/dsl/wire/wire.ts::DeclaredLabels`
 
@@ -2442,6 +2446,10 @@ A `copy.base` copy's body, or the refusal. It selects its part from the upstream
 ### `packages/codegen/src/dsl/wire/wire.ts::queuedEditOwner`
 
 The rule a queued edit entry (a `narrow`, a `lead`, a `rename`) applies to: the copy whose body the running edit changes, the innermost of the context's `editing` copies, and the kind whose callback is running outside any copy edit. An entry's path is written against the body its edit runs on, so this pairs the two: `edit(copy(x), { '.': … })` reaches the copy wherever the copy is made.
+
+### `packages/codegen/src/dsl/wire/wire.ts::WireConfig`
+
+The config `wire()` takes over a base `B`: tree-sitter's grammar options with the list callbacks typed over `B`'s symbols (`ShapedSymbols`) and `rules:` callbacks whose `previous` is `Previous[K]`, `B`'s own body unless the caller passes another map (`dsl/layer.ts::LayerConfig` passes `IntakePrevious`), plus the sittir blocks: `groups`, `edits`, `options`, `layout`, `renderAs`, `expectDiagnostics`, `expectTestFailures` and `reparseHosts`.
 
 ### `packages/codegen/src/dsl/wire/options-block.ts::RunDeclaration`
 

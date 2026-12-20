@@ -59,7 +59,7 @@ import { extrasClosure } from '../extras.ts';
 import { collectSymbolRefs } from '../../util/reachable-rules.ts';
 import type { GrammarJson, GrammarRule, SymbolRule } from '@sittir/model/grammar-json';
 import type { AuthoringRule } from '../../grammar-shapes/authoring-rule.ts';
-import type { IsPath, TransformPatchMap, WithUnseenRules } from '../../grammar-shapes/path-type.ts';
+import type { IsPath, TransformPatchMap } from '../../grammar-shapes/path-type.ts';
 import { ruleCauseOf, type RuleCauseDeclaration } from '../primitives/rule-cause.ts';
 import { baseRulesOf, VERIFIED_TREE_SITTER } from '../shared.ts';
 import { STRING, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
@@ -1086,7 +1086,7 @@ export type EditsCheck<B, P, Reauthored extends PropertyKey = never> = IsShaped<
 			readonly [K in keyof P]: K extends Reauthored
 				? P[K]
 				: K extends keyof RulesOf<B>
-					? PatchEntryCheck<RulesOf<B>[K], P[K], WithUnseenRules<RulesOf<B>, keyof P | Reauthored>>
+					? PatchEntryCheck<RulesOf<B>[K], P[K], RulesOf<B>>
 					: P[K];
 		};
 
@@ -1136,7 +1136,7 @@ export type ShapedSymbols<B extends GrammarJson> = {
 	readonly [name: string]: SymbolRule<string>;
 };
 
-export type WireConfig<B extends GrammarJson, NewRules extends string = string> = Omit<
+export type WireConfig<B extends GrammarJson, NewRules extends string = string, Previous extends { readonly [K in keyof B['rules']]: unknown } = B['rules']> = Omit<
 	Grammar<NewRules, keyof B['rules'] & string>,
 	'rules' | 'conflicts' | 'extras'
 > & {
@@ -1146,7 +1146,7 @@ export type WireConfig<B extends GrammarJson, NewRules extends string = string> 
 		previous: readonly (readonly AuthoringRule[])[]
 	) => readonly (readonly AuthoringRule[])[];
 	readonly rules?: {
-		readonly [K in keyof B['rules'] & string]?: ($: ShapedSymbols<B>, previous: B['rules'][K]) => unknown;
+		readonly [K in keyof B['rules'] & string]?: ($: ShapedSymbols<B>, previous: Previous[K]) => unknown;
 	} & {
 		readonly [name: string]: ($: ShapedSymbols<B>, previous?: any) => unknown;
 	};
@@ -1181,8 +1181,12 @@ export interface WiredOpts {
 type RuleFn = SittirRuleFn;
 type DollarFn<T> = (this: unknown, $: unknown, previous?: T) => T;
 
-export function wire<B extends GrammarJson = any, const P = EditsConfig<B>, const O = OptionsConfig>(
-	config: WireConfig<B> & { readonly edits?: P & NoInfer<EditsCheck<B, P>>; readonly options?: O & OptionsCheck<B, O> },
+export function wire<B extends GrammarJson = any, const P = EditsConfig<B>, const O = OptionsConfig, const Reauthored extends string = never>(
+	config: WireConfig<B> & {
+		readonly rules?: { readonly [K in Reauthored]: unknown };
+		readonly edits?: P & NoInfer<EditsCheck<B, P, Reauthored>>;
+		readonly options?: O & OptionsCheck<B, O>;
+	},
 	base: B,
 	source: unknown = base
 ): WiredOpts {

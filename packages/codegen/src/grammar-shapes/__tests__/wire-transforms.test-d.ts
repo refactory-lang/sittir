@@ -2,7 +2,7 @@ import { describe, it, expectTypeOf } from 'vitest';
 import type rustBase from 'tree-sitter-rust/grammar.js';
 import type pythonBase from 'tree-sitter-python/grammar.js';
 import type { EnrichedGrammar } from '../../dsl/enrich.ts';
-import type { IsPath, WithUnseenRules } from '../path-type.ts';
+import type { IsPath } from '../path-type.ts';
 import type { IsPreferencePath } from '../../dsl/primitives/preference-path.ts';
 import { wire } from '../../dsl/wire/wire.ts';
 import { field, variant, preference } from '../../dsl/index.ts';
@@ -101,12 +101,6 @@ describe('IsPath accepts what applyPath walks and rejects what it throws on', ()
 		expectTypeOf<IsPath<Py<'import_statement'>, '(names)/name:/(identifier)', never, PythonEnriched>>().toEqualTypeOf<false>();
 		expectTypeOf<IsPath<Py<'import_statement'>, '(names)/nope:', never, PythonEnriched>>().toEqualTypeOf<false>();
 		expectTypeOf<IsPath<Py<'import_statement'>, '(_import_list)/name:/(aliased_import)', never, PythonEnriched>>().toEqualTypeOf<false>();
-	});
-
-	it('a path accepts past a rule the layer re-authors or edits, whose body the shape does not hold', () => {
-		expectTypeOf<IsPath<R<'trait_item'>, 'body:/(declaration_list)/(block)', never, RustEnriched>>().toEqualTypeOf<false>();
-		expectTypeOf<IsPath<R<'trait_item'>, 'body:/(declaration_list)/(block)', never, WithUnseenRules<RustEnriched, 'declaration_list'>>>().toEqualTypeOf<true>();
-		expectTypeOf<IsPath<R<'trait_item'>, 'body:/(block)/0', never, WithUnseenRules<RustEnriched, 'declaration_list'>>>().toEqualTypeOf<false>();
 	});
 
 	it('the root path is always a path', () => {
