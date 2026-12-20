@@ -180,12 +180,9 @@ export function textCheckOf(kind: string, node: AssembledNode, nodeMap: NodeMap,
 export function rankedTextChecks(nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): readonly TextKindCheck[] {
 	const ranked = [...nodeMap.nodes].flatMap(([kind, node]) => {
 		const check = textCheckOf(kind, node, nodeMap, kindEntries);
-		if (check === undefined) return [];
-		const rank = findKindEntry(kindEntries, kind)?.lexicalRank;
-		if (rank === undefined) throw new Error(`from: text kind '${kind}' has no lexical rank in the catalog`);
-		return [{ check, rank }];
+		return check === undefined ? [] : [{ check, rank: findKindEntry(kindEntries, kind)?.lexicalRank ?? Number.POSITIVE_INFINITY }];
 	});
-	return ranked.sort((a, b) => a.rank - b.rank).map(({ check }) => check);
+	return ranked.sort((a, b) => (a.rank === b.rank ? 0 : a.rank < b.rank ? -1 : 1)).map(({ check }) => check);
 }
 
 export interface BareTextTables {

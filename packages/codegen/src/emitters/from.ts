@@ -1251,7 +1251,11 @@ function buildLeafRegistryEntries(nodeMap: NodeMap, kindEntries: readonly KindEn
 				break;
 		}
 	}
-	return { entries: registryEntries, textChecks: rankedTextChecks(nodeMap, kindEntries) };
+	const textChecks = rankedTextChecks(nodeMap, kindEntries);
+	for (const { kind } of textChecks) {
+		if (findKindEntry(kindEntries, kind)?.lexicalRank === undefined) throw new Error(`from: text kind '${kind}' has no lexical rank in the catalog`);
+	}
+	return { entries: registryEntries, textChecks };
 }
 
 function emitResolveByKindHelper(lines: string[]): void {

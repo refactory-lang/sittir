@@ -8354,7 +8354,7 @@ The `TextKindCheck` a text leaf is tried with: its fixed text for a `fixed` form
 
 ### `packages/codegen/src/compiler/model/bare-text.ts::rankedTextChecks`
 
-Every text leaf's check in the grammar's lexical rank order, the order the run-time router tries them in. `_TEXT_KINDS_BY_RANK`, `leafTextChecks` and the stamp of a slot's bare routes all read it. A text kind with no rank is an error: every factory-bearing text kind has a parser row, so a missing rank means the catalog and the registry disagree. 
+Every text leaf's check in the grammar's lexical rank order, the order the run-time router tries them in. `_TEXT_KINDS_BY_RANK`, `leafTextChecks` and the stamp of a slot's bare routes all read it. A text kind with no rank sorts after every ranked one; the from emitter refuses it, because every factory-bearing text kind has a parser row and a missing rank means the catalog and the registry disagree. 
 
 ### `packages/codegen/src/compiler/model/bare-text.ts::BareTextTables`
 
