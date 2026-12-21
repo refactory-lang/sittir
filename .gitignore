@@ -18,8 +18,11 @@ Thumbs.db
 .pnpm-debug.log*
 *.tsbuildinfo
 .claude/settings.local.json
-# infigraph's local code-graph cache/index (embeddings, kuzu db, session logs)
-.infigraph/
+# infigraph's local code-graph cache/index (embeddings, kuzu db, session logs);
+# its config.toml (indexing scope) is tracked. The directory's contents, not the
+# directory, are ignored, so the negation below can take effect.
+.infigraph/*
+!.infigraph/config.toml
 .claude/scheduled_tasks.lock
 .archive/
 # `.sittir/` is the per-grammar generated-output staging area. Its CONTENTS
