@@ -20,7 +20,7 @@ import type { KindsEmitInput } from './inputs/kinds.ts';
 import type { TypesEmitInput } from './inputs/types.ts';
 import { TypesLines, printItem } from './type-items.ts';
 import type { PropertyName, TypeExpression } from './inputs/type-expression.ts';
-import type { EnumMemberItem } from './inputs/types.ts';
+import type { EnumMemberItem, TypeAliasItem } from './inputs/types.ts';
 import { computedPropertyName, genericType, intersectionType, literalType, objectType, predefinedType, printTypeExpression, stringUnionType, typeIdentifier } from './type-expression.ts';
 import { buildTriviaNodeType, resolveTriviaTypeNames } from './client-utils.ts';
 export { collectCatalogKinds, kindDiscriminantExpr } from './kind-discriminant.ts';
@@ -779,15 +779,13 @@ function emitOptionsHints(
 
 function emitSupertypeNamespaces(lines: TypesLines, internalLines: TypesLines, emitted: readonly EmittedSupertype[]): void {
 	for (const st of emitted) {
-		const out = st.internal ? internalLines : lines;
-		out.push(`export namespace ${st.typeName} {`);
-		out.push(`  export type Kind = '${st.kind}';`);
-		if (!st.internal) {
-			out.push(`  export type Bound = SupertypeSurface<${st.typeName}, BoundByKindId>;`);
-			out.push(`  export type Parsed = SupertypeSurface<${st.typeName}, ParsedByKindId>;`);
-		}
-		out.push('}');
-		out.push('');
+		const surface = (byKindId: string): TypeExpression => genericType('SupertypeSurface', typeIdentifier(st.typeName), typeIdentifier(byKindId));
+		const alias = (name: string, type: TypeExpression): TypeAliasItem => ({ kind: 'typeAlias', name, exported: true, type });
+		(st.internal ? internalLines : lines).item({
+			kind: 'namespace',
+			name: st.typeName,
+			members: [alias('Kind', literalType(st.kind)), ...(st.internal ? [] : [alias('Bound', surface('BoundByKindId')), alias('Parsed', surface('ParsedByKindId'))])]
+		});
 	}
 }
 
