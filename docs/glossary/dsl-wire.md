@@ -1277,6 +1277,13 @@ One patch map with each written key judged by `IsPath` against the rule.
 A key the walker would throw on maps to an object demanding the property
 `edits: no such path in this rule`, so the error lands on that key and
 names it. A non-literal key (`string`) passes: there is nothing to judge.
+So does a key under a member an earlier map in the list replaced with a
+function, a rule or a literal (`Replaced`), which walks the replacement no
+type holds, and every key once an earlier map replaced the whole rule (`.`).
+A map that runs flat (`RunsFlat`) is judged the same way on a rule that is
+a SEQ after PREC, where a flat index and a path index name the same member,
+and passes whole on a CHOICE or a wrapper, where flat keys index inside
+every arm or through the wrapper and the walk of a path does neither.
 
 ### `packages/codegen/src/dsl/wire/wire.ts::PatchEntryCheck`
 
@@ -2455,6 +2462,14 @@ The rule a queued edit entry (a `narrow`, a `lead`, a `rename`) applies to: the 
 ### `packages/codegen/src/dsl/wire/wire.ts::WireConfig`
 
 The config `wire()` takes over a base `B`: tree-sitter's grammar options with the list callbacks typed over `B`'s symbols (`ShapedSymbols`) and `rules:` callbacks whose `previous` is `B`'s own body, plus the sittir blocks: `groups`, `edits`, `options`, `layout`, `renderAs`, `expectDiagnostics`, `expectTestFailures` and `reparseHosts`.
+
+### `packages/codegen/src/dsl/wire/wire.ts::RunsFlat`
+
+`true` when the run time applies patch map `M` flat (`transform/transform.ts::applyPatchSet`): every key a non-negative index and no value a `PathModeValue`. A `field()` edit keyed by index runs flat, which is the common form.
+
+### `packages/codegen/src/dsl/wire/wire.ts::PathModeValue`
+
+A patch value that puts its map in path mode: a function, or a placeholder whose form is in `transform/transform.ts::PATH_MODE_PLACEHOLDERS`, the list `applyPatchSet` reads.
 
 ### `packages/codegen/src/dsl/wire/options-block.ts::RunDeclaration`
 

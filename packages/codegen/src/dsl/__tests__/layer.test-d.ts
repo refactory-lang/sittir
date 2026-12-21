@@ -76,6 +76,29 @@ describe('wire() leaves an edit on a rule its rules: block writes to the run tim
 	});
 });
 
+declare const wrapped: {
+	readonly name: 'fixture';
+	readonly rules: {
+		readonly program: SeqRule<[StringRule<'let'>, SymbolRule<'tok'>]>;
+		readonly tok: TokenRule<SeqRule<[StringRule<'a'>, StringRule<'b'>, StringRule<'c'>]>>;
+	};
+};
+
+describe('wire() judges a map that runs flat by what flat keys index', () => {
+	it('passes a flat map on a rule that is no SEQ, whose keys index the SEQ inside it', () => {
+		grammar(enrich(wrapped), wire({ edits: { tok: { 2: 'x' } } }));
+	});
+
+	it('still checks a flat map on a SEQ, where flat and path keys index the same members', () => {
+		// @ts-expect-error — program has no member 5
+		grammar(enrich(wrapped), wire({ edits: { program: { 5: 'x' } } }));
+	});
+
+	it('walks a later map under a member an earlier map replaced with a rule', () => {
+		grammar(enrich(wrapped), wire({ edits: { program: [{ 1: seq('a', 'b', 'c') }, { '1/2': field('x') }] } }));
+	});
+});
+
 declare const shaped: {
 	readonly name: 'fixture';
 	readonly rules: {

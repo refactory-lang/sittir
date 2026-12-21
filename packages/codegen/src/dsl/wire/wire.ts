@@ -8,6 +8,7 @@ import type { AnyRule } from '@sittir/model/rule';
 import type { GrammarDiagnostic } from '@sittir/model/diagnostics';
 import { RuleWalker } from '../rule-walker.ts';
 import { transform as transformFn, withDirectVariants } from '../transform/transform.ts';
+import type { PATH_MODE_PLACEHOLDERS } from '../transform/transform.ts';
 import { isPreference, type PreferencePlaceholder } from '../primitives/preference.ts';
 import { INDENT_KEY, LABELS_KEY, type OptionsConfig, type LayoutConfig } from './options-block.ts';
 import type { ReparseHostsConfig } from '@sittir/model/reparse-hosts';
@@ -59,7 +60,7 @@ import { extrasClosure } from '../extras.ts';
 import { collectSymbolRefs } from '../../util/reachable-rules.ts';
 import type { GrammarJson, GrammarRule, SymbolRule } from '@sittir/model/grammar-json';
 import type { AuthoringRule } from '../../grammar-shapes/authoring-rule.ts';
-import type { IsPath, TransformPatchMap } from '../../grammar-shapes/path-type.ts';
+import type { IsPath, PeelPrec, TransformPatchMap } from '../../grammar-shapes/path-type.ts';
 import { ruleCauseOf, type RuleCauseDeclaration } from '../primitives/rule-cause.ts';
 import { baseRulesOf, VERIFIED_TREE_SITTER } from '../shared.ts';
 import { STRING, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
@@ -1039,22 +1040,43 @@ export type PatchMap = Record<string, unknown>;
 
 type RulesOf<B> = B extends { readonly rules: infer R } ? R : never;
 
-type PatchKeyCheck<Rule, M, Minted extends string, Rules, Replaced extends string = never> = {
-	readonly [Path in keyof M]: Path extends string | number
-		? string extends Path
-			? M[Path]
-			: `${Path}` extends typeof EVERY_ARM_KEY
-				? M[Path]
-				: `${Path}` extends `${Replaced}/${string}`
-				? M[Path]
-				: IsPath<Rule, `${Path}`, Minted, Rules> extends true
+type PathModeValue = ((...args: never[]) => unknown) | { readonly __sittirPlaceholder: (typeof PATH_MODE_PLACEHOLDERS)[number] };
+
+type RunsFlat<M> = true extends {
+	readonly [K in keyof M]: `${K & (string | number)}` extends `-${string}`
+		? true
+		: `${K & (string | number)}` extends `${bigint}`
+			? [Extract<M[K], PathModeValue>] extends [never]
+				? false
+				: true
+			: true;
+}[keyof M]
+	? false
+	: true;
+
+type PatchKeyCheck<Rule, M, Minted extends string, Rules, Replaced extends string = never> = [RunsFlat<M>, PeelPrec<Rule>] extends [
+	true,
+	{ readonly type: 'CHOICE' } | { readonly content: unknown }
+]
+	? M
+	: {
+			readonly [Path in keyof M]: Path extends string | number
+				? string extends Path
 					? M[Path]
-					: { readonly 'edits: no such path in this rule': `${Path}` }
-		: M[Path];
-};
+					: `${Path}` extends typeof EVERY_ARM_KEY
+						? M[Path]
+						: '.' extends Replaced
+							? M[Path]
+							: `${Path}` extends `${Replaced}/${string}`
+								? M[Path]
+								: IsPath<Rule, `${Path}`, Minted, Rules> extends true
+									? M[Path]
+									: { readonly 'edits: no such path in this rule': `${Path}` }
+				: M[Path];
+		};
 
 type ReplacedKeys<M> = {
-	readonly [K in keyof M]: M[K] extends (...args: never[]) => unknown ? `${K & (string | number)}` : never;
+	readonly [K in keyof M]: M[K] extends ((...args: never[]) => unknown) | { readonly type: string } | string ? `${K & (string | number)}` : never;
 }[keyof M];
 
 type MintedLabels<M> = {

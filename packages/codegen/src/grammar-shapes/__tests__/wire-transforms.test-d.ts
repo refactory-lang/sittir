@@ -178,6 +178,10 @@ describe('wire() checks patch keys per rule, from the base it is given', () => {
 		wire({ name: 'rust', edits: { or_pattern: [{ '1/9': variant('x'), '1': ($) => $._pattern }] } }, enriched);
 	});
 
+	it('a later map may walk anywhere in a rule an earlier map replaced whole with a function', () => {
+		wire({ name: 'rust', edits: { or_pattern: [{ '.': ($, rule) => rule }, { '1/9': variant('x') }] } }, enriched);
+	});
+
 	it('accepts a key whose path enters a visible group, and still rejects one that names no member there', () => {
 		wire({ name: 'python', edits: { import_statement: { '(names)/name:/(aliased_import)': alias('dotted_as_name') } } }, pythonEnriched);
 		// @ts-expect-error — the name fields of the list python's import_statement shows as names hold no identifier

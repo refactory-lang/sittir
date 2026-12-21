@@ -28,7 +28,7 @@ type ShownAlias = { readonly type: 'ALIAS'; readonly named: true; readonly value
 
 type NoRules = Record<never, never>;
 
-type PeelPrec<N> = N extends Prec ? PeelPrec<N['content']> : N;
+export type PeelPrec<N> = N extends Prec ? PeelPrec<N['content']> : N;
 
 type RuleOf<K, Rules> = K extends keyof Rules ? Rules[K] : never;
 
