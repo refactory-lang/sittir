@@ -2637,3 +2637,7 @@ The first code point of a set, the pick that makes `shortestPathFrom` answer the
 ### `packages/model/src/pattern-automaton.ts::shortestPathFrom`
 
 A shortest string that leads from `start` to an accepting state, found breadth first, or `undefined` when none is reachable. `pick` chooses the character written for each edge, so a caller can ask for the lowest code point or for a printable one.
+
+### `packages/model/src/path-facts.ts::pathHasFacts`
+
+Whether a read path names every fact in a guard path, given the vocabulary's namespaces: the guard's kind matches, that is its root segment, any namespaces after the root and the segment that names the kind, and each remaining whole segment occurs in order, allowing other refinement facts between them. So `declaration.member.signature` does not read `declaration.member.method.signature`, a namespace guard such as `declaration.member` reads every kind beneath it, and a path with several modifiers has the facts of each path holding some of them in order. An absent read path matches nothing. Common's run time asks it over the generated `vocabularyNamespaces` (`portablePathHasFacts`); codegen's bindings ask it over `Vocabulary.namespaces` for a kind's read entries' `refines` stamp (`stampRefinements`) and a claim's base (`basePathOf`). It imports nothing, so the pinned reader and the pinned type program read it from the checkout.
