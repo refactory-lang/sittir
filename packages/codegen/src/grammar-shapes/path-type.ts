@@ -32,9 +32,9 @@ type PeelPrec<N> = N extends Prec ? PeelPrec<N['content']> : N;
 
 type RuleOf<K, Rules> = K extends keyof Rules ? Rules[K] : never;
 
-type AllPass<R> = [R] extends [never] ? false : false extends R ? false : true;
+type AllPass<R> = [R] extends [never] ? false : 'error' extends R ? 'error' : false extends R ? false : true;
 
-type AnyPasses<R> = true extends R ? true : false;
+type AnyPasses<R> = 'error' extends R ? 'error' : true extends R ? true : false;
 
 type FromEnd<M extends readonly unknown[], K extends number, Acc extends unknown[] = [0]> = M extends readonly [...infer Init, infer Last]
 	? Acc['length'] extends K
@@ -59,7 +59,9 @@ type ApplyAt<N, Segs extends readonly string[], Minted extends string, Rules> = 
 		: N extends VisibleGroupAlias
 			? Apply<N['content'], Segs, Minted, Rules>
 			: Segs extends readonly [infer S extends string, ...infer Rest extends string[]]
-				? AnyPasses<Step<N, S, Rest, Minted, Rules> | MintedLabel<N, S, Rest, Minted, Rules>>
+				? true extends MintedLabel<N, S, Rest, Minted, Rules>
+					? true
+					: Step<N, S, Rest, Minted, Rules>
 				: never;
 
 type Step<N, S extends string, Rest extends readonly string[], Minted extends string, Rules> = S extends `"${string}"`
@@ -91,7 +93,7 @@ type PositionalStep<N, S extends string, Rest extends readonly string[], Minted 
 type FieldStep<N, L extends string, Rest extends readonly string[], Minted extends string, Rules> = N extends Field
 	? N['name'] extends L
 		? Apply<N['content'], Rest, Minted, Rules>
-		: false
+		: 'error'
 	: AllPass<FieldMatches<N, L, Rest, Minted, Rules, never>>;
 
 type FieldMatches<N, L extends string, Rest extends readonly string[], Minted extends string, Rules, Seen extends string> = N extends Prec

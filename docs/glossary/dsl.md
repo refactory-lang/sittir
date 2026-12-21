@@ -7012,7 +7012,7 @@ A layer's `contexts:` callback: a function of the layer's `$` that returns named
 
 ### `packages/codegen/src/dsl/layer.ts::LayerConfig`
 
-What `wire(config)` takes in a grammar file: wire's config over the enriched base, its `rules:` callbacks given the body the run time passes them (`IntakePrevious`), with an optional `name` (the base's by default), `resolutions` (the conflict resolutions file, which only the first layer gives), `contexts`, and `generated`, which a layer's generator writes into the layer it prints (`bindings/module.ts::printBindingsModule`), so its fixpoint is checked by the generator rather than on every compile (`completeLayer`).
+What `wire(config)` takes in a grammar file: wire's config over the enriched base, so a `rules:` callback's `previous` is the enriched body the layer pass hands it. A callback passed through `reauthored()` or `vocabulary()` is typed before `B` is inferred, so its `$` and `previous` fall back to the loose grammar's; that covers the one callback the run time hands another body, a first-layer re-authored token, which `refinedTokens` calls with the upstream token before enrich runs. With an optional `name` (the base's by default), `resolutions` (the conflict resolutions file, which only the first layer gives), `contexts`, and `generated`, which a layer's generator writes into the layer it prints (`bindings/module.ts::printBindingsModule`), so its fixpoint is checked by the generator rather than on every compile (`completeLayer`).
 
 ### `packages/codegen/src/dsl/layer.ts::LayerCallback`
 
@@ -8741,10 +8741,6 @@ The empty choices within each unreachable enrich mint a layer blanks (`annotatio
 ### `packages/codegen/src/dsl/layer.ts::withoutDeadSources`
 
 The projections without the split of a copy the layer reaches whose source is a rule of the layer that it no longer reaches. That copy becomes its own base (`automatic-variants.ts::copyBaseOf`), for the labels the layer stamps and for every later reader of `splitFrom`, so nothing names a rule the grammar drops. A copy the layer does not reach keeps its split, since nothing reads it, and so does a source the layer's rules do not hold, a name a rename moved. A clone stays in `clones` only while its split stays.
-
-### `packages/codegen/src/dsl/layer.ts::IntakePrevious`
-
-The body each `rules:` callback receives as `previous`: the enriched base body, except for a rule whose upstream body is a token wrapper. The first layer refines such a token before enrich runs (`refinedTokens`), calling its re-authored callback with the upstream body, so that is the body this type gives. A callback passed through `reauthored()` or `vocabulary()` sees neither: the wrapper's call is typed before `B` is inferred, so its `$` and `previous` fall back to the loose grammar's.
 
 ### `packages/codegen/src/dsl/layer-record.ts::LayerFixpoint::checked`
 

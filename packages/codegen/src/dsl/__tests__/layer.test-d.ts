@@ -2,6 +2,7 @@ import { describe, expectTypeOf, it } from 'vitest';
 import type { FieldRule, PatternRule, SeqRule, StringRule, SymbolRule, TokenRule } from '@sittir/model/grammar-json';
 import { enrich, field, wire } from '../dsl-authoring.ts';
 import type { WithEnrichedShape } from '../enrich.ts';
+import type { LayerConfig } from '../layer.ts';
 
 declare const base: {
 	readonly name: 'fixture';
@@ -46,6 +47,12 @@ describe('wire() leaves an edit on a rule its rules: block writes to the run tim
 		grammar(enrich(nested), wire({ rules: { pair: ($) => seq($.item) }, edits: { program: { 5: field('x') } } }));
 	});
 
+	it('checks every edit when the rules: block is typed as a wide map, which names no rule it writes', () => {
+		const rules: NonNullable<LayerConfig<typeof nested>['rules']> = { pair: ($) => seq($.item) };
+		// @ts-expect-error — program has no member 5
+		grammar(enrich(nested), wire({ rules, edits: { program: { 5: field('x') } } }));
+	});
+
 	it('walks the base body of an edited rule a path enters', () => {
 		grammar(enrich(nested), wire({ edits: { pair: { 0: field('left') }, program: { '(pair)/2': field('right') } } }));
 		// @ts-expect-error — pair has no member 3, edited or not
@@ -59,7 +66,7 @@ describe('wire() leaves an edit on a rule its rules: block writes to the run tim
 				rules: {
 					pair: ($) => {
 						// @ts-expect-error — $.item is a symbol, not a number
-						const wrong: number = $.item;
+						const _wrong: number = $.item;
 						return seq($.item);
 					}
 				},
@@ -98,13 +105,13 @@ describe("a rules: callback's previous is the body the run time passes it", () =
 		);
 	});
 
-	it('is the upstream body for a token rule the first layer refines before enrich runs', () => {
+	it('is the enriched body for a token rule too, as only a reauthored() callback gets the upstream token', () => {
 		grammar(
 			enrich(shaped),
 			wire({
 				rules: {
 					item: ($, previous) => {
-						expectTypeOf(previous).toEqualTypeOf<TokenRule<PatternRule<'[a-z]+'>>>();
+						expectTypeOf(previous).toEqualTypeOf<TokenRule<SeqRule<[PatternRule<'[a-z]+'>]>>>();
 						return previous;
 					}
 				}

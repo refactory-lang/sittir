@@ -24,7 +24,6 @@ import {
 	type DisplayFamilies
 } from './rule-transforms.ts';
 import { isLexedBoundary, RuleWalker, SyntacticRuleWalker } from './rule-walker.ts';
-import type { GrammarJson } from '@sittir/model/grammar-json';
 import {
 	isSeqType,
 	isStringType,

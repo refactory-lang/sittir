@@ -1083,7 +1083,7 @@ export type IsShaped<B> = 0 extends 1 & B ? false : [GrammarRule] extends [Rules
 export type EditsCheck<B, P, Reauthored extends PropertyKey = never> = IsShaped<B> extends false
 	? unknown
 	: {
-			readonly [K in keyof P]: K extends Reauthored
+			readonly [K in keyof P]: K extends (string extends Reauthored ? never : Reauthored)
 				? P[K]
 				: K extends keyof RulesOf<B>
 					? PatchEntryCheck<RulesOf<B>[K], P[K], RulesOf<B>>
@@ -1136,7 +1136,7 @@ export type ShapedSymbols<B extends GrammarJson> = {
 	readonly [name: string]: SymbolRule<string>;
 };
 
-export type WireConfig<B extends GrammarJson, NewRules extends string = string, Previous extends { readonly [K in keyof B['rules']]: unknown } = B['rules']> = Omit<
+export type WireConfig<B extends GrammarJson, NewRules extends string = string> = Omit<
 	Grammar<NewRules, keyof B['rules'] & string>,
 	'rules' | 'conflicts' | 'extras'
 > & {
@@ -1146,7 +1146,7 @@ export type WireConfig<B extends GrammarJson, NewRules extends string = string, 
 		previous: readonly (readonly AuthoringRule[])[]
 	) => readonly (readonly AuthoringRule[])[];
 	readonly rules?: {
-		readonly [K in keyof B['rules'] & string]?: ($: ShapedSymbols<B>, previous: Previous[K]) => unknown;
+		readonly [K in keyof B['rules'] & string]?: ($: ShapedSymbols<B>, previous: B['rules'][K]) => unknown;
 	} & {
 		readonly [name: string]: ($: ShapedSymbols<B>, previous?: any) => unknown;
 	};

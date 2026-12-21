@@ -57,6 +57,20 @@ describe('IsPath accepts what applyPath walks and rejects what it throws on', ()
 		expectTypeOf<IsPath<Nested, 'outer:/value:'>>().toEqualTypeOf<true>();
 	});
 
+	it('a wildcard skips a member that skips, but no wildcard skips the error a field of another name raises', () => {
+		type Sym<N extends string> = { readonly type: 'SYMBOL'; readonly name: N };
+		type Fld<N extends string, C> = { readonly type: 'FIELD'; readonly name: N; readonly content: C };
+		type FieldOrText = { readonly type: 'CHOICE'; readonly members: readonly [Fld<'a', Sym<'x'>>, { readonly type: 'STRING'; readonly value: ';' }] };
+		type TwoFields = { readonly type: 'CHOICE'; readonly members: readonly [Fld<'a', Sym<'x'>>, Fld<'b', Sym<'y'>>] };
+		type OneMatchErrs = {
+			readonly type: 'CHOICE';
+			readonly members: readonly [{ readonly type: 'SEQ'; readonly members: readonly [Fld<'a', Fld<'b', Sym<'x'>>>, Fld<'a', Fld<'c', Sym<'y'>>>] }, Fld<'a', Fld<'b', Sym<'w'>>>];
+		};
+		expectTypeOf<IsPath<FieldOrText, '_/a:'>>().toEqualTypeOf<true>();
+		expectTypeOf<IsPath<TwoFields, '_/a:'>>().toEqualTypeOf<false>();
+		expectTypeOf<IsPath<OneMatchErrs, '_/a:/b:'>>().toEqualTypeOf<false>();
+	});
+
 	it('a label an earlier map minted names a field on a bare node, or the new name of the field it sits on', () => {
 		expectTypeOf<IsPath<R<'await_expression'>, 'expression:/0', 'expression'>>().toEqualTypeOf<true>();
 		expectTypeOf<IsPath<R<'await_expression'>, 'expression:/0', never, RustEnriched>>().toEqualTypeOf<false>();

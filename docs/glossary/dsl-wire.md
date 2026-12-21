@@ -1289,7 +1289,8 @@ against that rule's enriched shape by `IsPath`, with the base's rules as the
 map a path enters, so a path the rule lacks fails assignability at its own
 line. Two kinds of key pass unjudged: one the layer's `rules:` block writes
 (`Reauthored`), whose edits walk the body the callback returns, which no type
-holds; and one the typed base lacks, which may name a rule only the layer
+holds, unless the block is typed as a wide map, whose keys name no rule, and
+then every key is judged against its base body; and one the typed base lacks, which may name a rule only the layer
 defines or a kind enrich or the layer mints. The run time checks both: a key
 that names no rule is `edit-site-missing` (`refuseEditSite`), and the walk
 refuses a path the body lacks. A path that enters a rule the layer writes or
@@ -1530,7 +1531,7 @@ The body patterns (`GroupsConfig`), with the same `$` typing as `rules`: each en
 
 ### `packages/codegen/src/dsl/wire/wire.ts::WireConfig::rules`
 
-The per-rule `Rule<'evaluate'>` bodies, built with clean `$` builders. `previous` and `original` are typed per rule as `Previous[K]`, by default `B['rules'][K]`, the input rule's exact shape, preserved rather than flattened. A grammar file's `B` is the enriched shape (`dsl/enrich.ts::EnrichedGrammar`) and its `Previous` is `dsl/layer.ts::IntakePrevious`. The keys range over the schema's concrete rule names: mapping over `NewRules` would widen to `string` and lose per-key precision. The return is loose (`unknown`) so it accepts sittir DSL outputs.
+The per-rule `Rule<'evaluate'>` bodies, built with clean `$` builders. `previous` and `original` are typed per rule as `B['rules'][K]`, the input rule's exact shape, preserved rather than flattened. A grammar file's `B` is the enriched shape (`dsl/enrich.ts::EnrichedGrammar`). The keys range over the schema's concrete rule names: mapping over `NewRules` would widen to `string` and lose per-key precision. The return is loose (`unknown`) so it accepts sittir DSL outputs.
 
 #### body
 
@@ -2451,7 +2452,7 @@ The rule a queued edit entry (a `narrow`, a `lead`, a `rename`) applies to: the 
 
 ### `packages/codegen/src/dsl/wire/wire.ts::WireConfig`
 
-The config `wire()` takes over a base `B`: tree-sitter's grammar options with the list callbacks typed over `B`'s symbols (`ShapedSymbols`) and `rules:` callbacks whose `previous` is `Previous[K]`, `B`'s own body unless the caller passes another map (`dsl/layer.ts::LayerConfig` passes `IntakePrevious`), plus the sittir blocks: `groups`, `edits`, `options`, `layout`, `renderAs`, `expectDiagnostics`, `expectTestFailures` and `reparseHosts`.
+The config `wire()` takes over a base `B`: tree-sitter's grammar options with the list callbacks typed over `B`'s symbols (`ShapedSymbols`) and `rules:` callbacks whose `previous` is `B`'s own body, plus the sittir blocks: `groups`, `edits`, `options`, `layout`, `renderAs`, `expectDiagnostics`, `expectTestFailures` and `reparseHosts`.
 
 ### `packages/codegen/src/dsl/wire/options-block.ts::RunDeclaration`
 

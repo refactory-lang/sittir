@@ -63,7 +63,9 @@ Shared with `IsPreferencePath` (`dsl/primitives/preference-path.ts`), the way
 ### `packages/codegen/src/grammar-shapes/path-type.ts::IsPath`
 
 `true` when `applyPath` would accept path `P` on rule `N`, `false` when it
-would refuse or throw. `Minted` (default `never`) is the set of labels earlier
+would refuse or throw. Inside, a step's outcome is `true`, `false` for a skip
+(`ApplyPathSkip`), which a `_` above passes over, or `'error'` for any other
+throw, which nothing passes over. `Minted` (default `never`) is the set of labels earlier
 maps in a patch list minted, threaded by `EditsCheck`; `Rules` is the rule map
 in which `(kind)` segments, hidden rules and group lifts are entered. The path
 `.` is the rule itself. What `EditsCheck` consults per written key.
@@ -80,7 +82,7 @@ grammar hands `wire()`.
 
 ### `packages/codegen/src/grammar-shapes/path-type.ts::MintedLabel`
 
-A `label:` segment whose label an earlier map in the patch list minted with `field(...)`: the walk stays on the node that map wrapped, or on a FIELD's content. `never` when the segment is no minted label, so `ApplyAt` takes it beside `Step` and the path holds when either does.
+A `label:` segment whose label an earlier map in the patch list minted with `field(...)`: the walk stays on the node that map wrapped, or on a FIELD's content. `never` when the segment is no minted label. `ApplyAt` takes it before `Step`: when it holds, the segment holds, even where the `Step` meets the FIELD under its old name.
 
 ### `packages/codegen/src/grammar-shapes/path-type.ts::LiftSymbol`
 
@@ -104,11 +106,11 @@ The rule a name resolves to in `Rules`, or `never` when the map lacks it, which 
 
 ### `packages/codegen/src/grammar-shapes/path-type.ts::AllPass`
 
-`true` when every outcome in the union `R` is `true`, and `false` for an empty union: a `label:` or `(kind)` segment holds only when it matched at least once and the rest held at every match, since the walker applies the edit at each one.
+`true` when every outcome in the union `R` is `true`, `false` for an empty union, and otherwise the failure: a `label:` or `(kind)` segment holds only when it matched at least once and the rest held at every match, since the walker applies the edit at each one. The walker stops at the first match that fails, in member order, and passes on that match's skip or error; a union has no order, so an `'error'` at any match is the outcome even where a skip comes first.
 
 ### `packages/codegen/src/grammar-shapes/path-type.ts::AnyPasses`
 
-`true` when any outcome in the union `R` is `true`: alternatives the walker tries in turn, `_` over a container's members and a minted label beside a field step, hold when one does.
+The outcome of `_` over a container's members, `R` the union of each member's outcome: `'error'` when any member's is, as the walker lets through every throw but a skip (`applyWildcardToMembers`); otherwise `true` when any member's is `true`, as the walker skips the members that skip; otherwise `false`.
 
 ### `packages/codegen/src/grammar-shapes/path-type.ts::MemberAt`
 
@@ -124,15 +126,15 @@ Applies the remaining segments to a node: `false` for `never`, a step that lande
 
 ### `packages/codegen/src/grammar-shapes/path-type.ts::ApplyAt`
 
-One node and its remaining segments. No segment left holds. A group-lift symbol (`LiftSymbol`) and a visible-group alias (`VisibleGroupAlias`) pass every segment through, into the lifted body or the alias's content. Otherwise the first segment takes a `Step`, or for a minted label a `MintedLabel` walk, and the path holds when either does.
+One node and its remaining segments. No segment left holds. A group-lift symbol (`LiftSymbol`) and a visible-group alias (`VisibleGroupAlias`) pass every segment through, into the lifted body or the alias's content. Otherwise the first segment holds through a `MintedLabel` walk when that walk holds, and else its outcome is the `Step`'s: `true`, `false` where the walker skips, or `'error'` where it throws past every wildcard.
 
 ### `packages/codegen/src/grammar-shapes/path-type.ts::PositionalStep`
 
-An index, `-k`, `_` or quoted-literal segment. On a SEQ or CHOICE it selects a member (`MemberAt`, `FirstLiteral`), and `_` holds when the rest holds for any member. On a wrapper or an ALIAS only `0`, `-1`, `_` and a literal of its STRING content step to the content. Any other node refuses it.
+An index, `-k`, `_` or quoted-literal segment. On a SEQ or CHOICE it selects a member (`MemberAt`, `FirstLiteral`), and `_` holds when the rest holds for any member and errs at none (`AnyPasses`). On a wrapper or an ALIAS only `0`, `-1`, `_` and a literal of its STRING content step to the content. Any other node refuses it.
 
 ### `packages/codegen/src/grammar-shapes/path-type.ts::FieldStep`
 
-A `label:` segment. On a FIELD the name must match, as the walker throws on another; elsewhere it steps into every field of that name below the node (`FieldMatches`), and every one must accept the rest (`AllPass`).
+A `label:` segment. On a FIELD the name must match; another name is the outcome `'error'`, as the walker throws there rather than skip, so no `_` above passes over it. Elsewhere it steps into every field of that name below the node (`FieldMatches`), and every one must accept the rest (`AllPass`).
 
 ### `packages/codegen/src/grammar-shapes/path-type.ts::FieldMatches`
 

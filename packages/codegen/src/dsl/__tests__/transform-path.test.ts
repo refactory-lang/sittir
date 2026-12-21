@@ -243,6 +243,20 @@ describe('applyPath()', () => {
 				/wildcard matched zero/
 			);
 		});
+
+		it('skips a member a field segment finds no field in, but lets through the error from a field of another name', () => {
+			expect(applyPath(choice(fld('a', sym('x')), str(';')), parsePath('_/a:'), sym('z'))).toEqual(choice(fld('a', sym('z')), str(';')));
+			expect(() => applyPath(choice(fld('a', sym('x')), fld('b', sym('y'))), parsePath('_/a:'), sym('z'))).toThrow(
+				/path segment 'a:' doesn't match field name 'b' at this position/
+			);
+		});
+
+		it('lets through the error a field segment meets at one of several fields it names', () => {
+			const twoFields = seq(fld('a', fld('b', sym('x'))), fld('a', fld('c', sym('y'))));
+			expect(() => applyPath(choice(twoFields, fld('a', fld('b', sym('w')))), parsePath('_/a:/b:'), sym('z'))).toThrow(
+				/path segment 'b:' doesn't match field name 'c' at this position/
+			);
+		});
 	});
 
 	describe('field traversal (fieldName segment)', () => {
