@@ -272,3 +272,41 @@ fn an_aliased_keyword_walks_by_its_slots_as_its_build_does() {
         assert_eq!(read_walk, built_walk, "{name}: the read walks otherwise than its build");
     }
 }
+
+/// Each of `sources` read by the grammar `name` with no parse error whose
+/// read walks otherwise by its slots than its build (`read_and_built_walks`),
+/// with the first line the two differ at, and how many were compared.
+fn reads_against_builds<G: RecordGrammar + Copy, N: ReadNode + HydrateNode + RecordCells + WriteCell<G::Trivia>, S: AsRef<str>>(name: &str, grammar: G, options: fn() -> ResolvedOptions, sources: &[S]) -> (Vec<String>, usize) {
+    let (mut found, mut compared) = (Vec::new(), 0);
+    for source in sources {
+        let source = source.as_ref();
+        if parsed(grammar, options(), source).tree().root_node().has_error() {
+            continue;
+        }
+        compared += 1;
+        let (read_walk, built_walk) = read_and_built_walks::<G, N>(grammar, options, source);
+        if let Some(at) = (0..read_walk.len().max(built_walk.len())).find(|&at| read_walk.get(at) != built_walk.get(at)) {
+            found.push(format!("{name}: line {at} reads {:?} and builds {:?}, in {:?}", read_walk.get(at), built_walk.get(at), source.chars().take(60).collect::<String>()));
+        }
+    }
+    (found, compared)
+}
+
+#[test]
+fn a_read_fills_each_slot_as_its_build_does() {
+    let mut found = Vec::new();
+    let mut compared = Vec::new();
+    for (name, (more, count)) in [
+        ("rust", reads_against_builds::<_, sittir_rust::render::AnyNode, _>("rust", sittir_rust::RustGrammar, sittir_rust::render::options::defaults, &edge_and_malformed_sources("rust"))),
+        ("typescript", reads_against_builds::<_, sittir_typescript::render::AnyNode, _>("typescript", sittir_typescript::TypeScriptGrammar, sittir_typescript::render::options::defaults, &edge_and_malformed_sources("typescript"))),
+        ("python", reads_against_builds::<_, sittir_python::render::AnyNode, _>("python", sittir_python::PythonGrammar, sittir_python::render::options::defaults, &edge_and_malformed_sources("python"))),
+        ("regex", reads_against_builds::<_, sittir_regex::render::AnyNode, _>("regex", sittir_regex::RegexGrammar, sittir_regex::render::options::defaults, &edge_and_malformed_sources("regex"))),
+        ("scm", reads_against_builds::<_, sittir_scm::render::AnyNode, _>("scm", sittir_scm::ScmGrammar, sittir_scm::render::options::defaults, &edge_and_malformed_sources("scm"))),
+        ("java", reads_against_builds::<_, sittir_java::render::AnyNode, _>("java", sittir_java::JavaGrammar, sittir_java::render::options::defaults, &JAVA_CREATIONS)),
+    ] {
+        found.extend(more);
+        compared.push((name, count));
+    }
+    println!("sources compared by grammar: {compared:?}");
+    assert!(found.is_empty(), "{} reads fill their slots otherwise than their builds, of {compared:?}:\n  {}", found.len(), found.iter().take(30).cloned().collect::<Vec<_>>().join("\n  "));
+}
