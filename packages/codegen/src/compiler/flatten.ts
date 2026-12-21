@@ -72,8 +72,10 @@ function construct(node: Input): Output {
 			return buildOptional(rebuild(node.content));
 		case REPEAT:
 			return b.repeat(withSeparator(rebuild(node.content), node.separator));
-		case REPEAT1:
-			return b.repeat1(withSeparator(rebuild(node.content), node.separator));
+		case REPEAT1: {
+			const built = b.repeat1(withSeparator(rebuild(node.content), node.separator));
+			return node.minimum === undefined ? built : { ...built, minimum: node.minimum };
+		}
 		case FIELD:
 			return b.field(node.name, rebuild(node.content));
 		case ALIAS: {

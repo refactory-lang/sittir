@@ -22,6 +22,7 @@ import type { Diagnostic, GrammarDiagnostic } from '@sittir/model/diagnostics';
 import { diagnoseDistributedAliases, diagnoseInlineTokenAliases, diagnoseMixedDisplayUnions } from './alias-distributed.ts';
 import { emptyChoiceRecords } from './empty-choice.ts';
 import { flaggedPatternRecords } from './flagged-pattern.ts';
+import { listMinimumShapeRecords } from './list-minimum-shapes.ts';
 import { patternBacktrackingRecords } from './pattern-backtracking.ts';
 import { isTerminalRootRule, ruleListParts, symbolFactsOf } from '../../dsl/rule-patterns.ts';
 import { isParserHiddenName } from '@sittir/model/rule-patterns';
@@ -505,6 +506,7 @@ const UNEXPECTABLE_CODES: ReadonlySet<string> = new Set([
 	'eof-in-token',
 	'empty-choice',
 	'flagged-pattern',
+	'list-minimum-unsupported',
 	'compile-phase-failed',
 	EXPECT_DIAGNOSTICS_STALE,
 	'storagename-collision',
@@ -762,6 +764,7 @@ export function evaluateRecords(raw: RawGrammar): GrammarDiagnostic[] {
 		...(raw.desugarDivergences ?? []).map((event) => fromDesugarDivergence(raw.name, event)),
 		...emptyChoiceRecords(raw),
 		...flaggedPatternRecords(raw),
+		...listMinimumShapeRecords(raw),
 		...(raw.layerDiagnostics ?? [])
 	]);
 }

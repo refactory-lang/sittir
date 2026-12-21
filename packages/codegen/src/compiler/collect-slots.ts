@@ -290,7 +290,8 @@ function buildSlot(
 	const values: readonly NodeOrTerminal[] = stampListFactsOnValues(sep?.finalKinds === undefined ? [...dedupedValues] : finalSeatValuesOf({ values: dedupedValues, finalKinds: sep.finalKinds }), {
 		separator: separatorStr,
 		separatorKindId: isMultiSlot ? extractSeparatorKindId(sep) : undefined,
-		optionalElement: (rule as { optionalElement?: boolean }).optionalElement
+		optionalElement: (rule as { optionalElement?: boolean }).optionalElement,
+		minimum: (rule as { minimum?: number }).minimum
 	});
 
 	const memberIds = rule.type === CHOICE ? rule.members.flatMap(ownRuleIds) : [];
