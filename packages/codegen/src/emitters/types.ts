@@ -21,7 +21,7 @@ import type { TypesEmitInput } from './inputs/types.ts';
 import { TypesLines, printItem } from './type-items.ts';
 import type { PropertyName, PropertySignature, TypeExpression } from './inputs/type-expression.ts';
 import type { EnumMemberItem, KindNameCaseItem, TypeAliasItem } from './inputs/types.ts';
-import { computedPropertyName, functionType, genericType, intersectionType, literalType, objectType, predefinedType, printTypeExpression, propertyName, qualifiedIdentifier, stringUnionType, typeIdentifier, unionType, uniqueTypes, verbatimType } from './type-expression.ts';
+import { arrayType, computedPropertyName, functionType, genericType, lookupType, readonlyType, tupleType, intersectionType, literalType, objectType, predefinedType, printTypeExpression, propertyName, qualifiedIdentifier, stringUnionType, typeIdentifier, unionType, uniqueTypes, verbatimType } from './type-expression.ts';
 import { buildTriviaNodeType, resolveTriviaTypeNames } from './client-utils.ts';
 export { collectCatalogKinds, kindDiscriminantExpr } from './kind-discriminant.ts';
 export { collectKindEntries, kindIdMemberName, type KindEnumEntry } from '../compiler/model/kind-discriminant.ts';
@@ -1158,38 +1158,42 @@ function slotHintMembers(node: StructuralNode, nodeMap: NodeMap, kindEntries: re
 	for (const setter of setters) {
 		const slot = storage.slots.find((candidate) => candidate.propertyName === setter.name);
 		const chain = slot === undefined || setter.rest ? undefined : wrapperChainFor(nodeMap, node.kind, slot.name);
-		const input = chain !== undefined && hoistedReadNarrowsInput(chain, slot!, nodeMap) ? `Exclude<${setter.input}, readonly unknown[]> | ReturnType<T.${node.typeName}[${asciiJson(setter.name)}]>` : setter.input;
+		const input = chain !== undefined && hoistedReadNarrowsInput(chain, slot!, nodeMap)
+			? unionType([
+					genericType('Exclude', verbatimType(setter.input), readonlyType(arrayType(predefinedType('unknown')))),
+					genericType('ReturnType', lookupType(qualifiedIdentifier('T', node.typeName), literalType(setter.name)))
+				])
+			: verbatimType(setter.input);
 		const configs = elementConfigs.filter((fact) => fact.slot === setter.name).map((fact) => fact.config);
-		const config = configs.length === 0 ? undefined : configs.join(' | ');
+		const config = configs.length === 0 ? undefined : unionType(configs.map(verbatimType));
 		const flags =
 			config !== undefined
-				? `, ${setter.optional}, ${setter.rest}, ${config}`
+				? [literalType(setter.optional), literalType(setter.rest), config]
 				: setter.rest
-					? `, ${setter.optional}, true`
+					? [literalType(setter.optional), literalType(true)]
 					: setter.optional
-						? ', true'
-						: '';
-		entries.push({ name: propertyName(setter.name), readonly: true, type: verbatimType(`SlotHint<${input}${flags}>`) });
+						? [literalType(true)]
+						: [];
+		entries.push({ name: propertyName(setter.name), readonly: true, type: genericType('SlotHint', input, ...flags) });
 	}
-	if (view !== undefined) entries.push({ name: '$listView', readonly: true, type: verbatimType(`ListViewHint<${view.element}, ${view.options}>`) });
+	if (view !== undefined) entries.push({ name: '$listView', readonly: true, type: genericType('ListViewHint', verbatimType(view.element), verbatimType(view.options)) });
 	if (groupSeats.length > 0) {
 		const flat = groupSeats.map((seat) => {
-			const keys = seat.keys.map((key) => `readonly ${asciiJson(key.name)}: ${asciiJson(key.field)}`).join('; ');
-			return `FlatHint<${asciiJson(seat.slot)}, T.${seat.group}, { ${keys} }, ${seat.optional}>`;
+			const keys = objectType(seat.keys.map((key) => ({ name: { kind: 'stringPropertyName', value: key.name }, readonly: true, type: literalType(key.field) })));
+			return genericType('FlatHint', literalType(seat.slot), qualifiedIdentifier('T', seat.group), keys, literalType(seat.optional));
 		});
-		entries.push({ name: '$flat', readonly: true, type: verbatimType(flat.join(' | ')) });
+		entries.push({ name: '$flat', readonly: true, type: unionType(flat) });
 	}
 	const branch = coOptionalBranchOfNode(node);
 	if (branch !== undefined) {
-		const union = (names: readonly string[]): string => names.map((name) => asciiJson(name)).join(' | ');
-		entries.push({ name: '$branch', readonly: true, type: verbatimType(`BranchHint<${union([...branch.keys, ...branch.options])}, ${union(branch.required)}, ${union(branch.needed)}>`) });
+		entries.push({ name: '$branch', readonly: true, type: genericType('BranchHint', stringUnionType([...branch.keys, ...branch.options]), stringUnionType(branch.required), stringUnionType(branch.needed)) });
 	}
 	const clears = armClearsOfNode(node);
 	if (clears.size > 0) {
-		entries.push({ name: '$clears', readonly: true, type: objectType([...clears].map(([slot, cleared]) => ({ name: propertyName(slot), readonly: true, type: verbatimType(cleared.map((name) => asciiJson(name)).join(' | ')) }))) });
+		entries.push({ name: '$clears', readonly: true, type: objectType([...clears].map(([slot, cleared]) => ({ name: propertyName(slot), readonly: true, type: stringUnionType(cleared) }))) });
 	}
 	if (listSlots.length > 0) {
-		entries.push({ name: '$listSlots', readonly: true, type: objectType(listSlots.map((hint) => ({ name: propertyName(hint.slot), readonly: true, type: verbatimType(`ListSlotHint<T.${hint.kind.typeName}.BuildArgs${hint.empty ? ' | []' : ''}>`) }))) });
+		entries.push({ name: '$listSlots', readonly: true, type: objectType(listSlots.map((hint) => ({ name: propertyName(hint.slot), readonly: true, type: genericType('ListSlotHint', unionType([qualifiedIdentifier(`T.${hint.kind.typeName}`, 'BuildArgs'), ...(hint.empty ? [tupleType([])] : [])])) }))) });
 	}
 	return [{ name: '__slotHints__', readonly: true, optional: true, type: objectType(entries) }];
 }

@@ -7016,7 +7016,7 @@ The names of the built-in types a type expression can be: `string`, `number`, `b
 
 ### `packages/codegen/src/emitters/inputs/type-expression.ts::TypeExpression`
 
-A TypeScript type as plain data, named by the words of the TypeScript syntax tree: a predefined type, a type identifier, a qualified identifier, a generic type with its type arguments, a literal type, a union, an intersection, an object type, a function type, an array, a tuple, a rest element or a readonly array or tuple. It is what a types module's declarations carry in place of type text; `printTypeExpression` and the pinned renderer each read it and agree on what it says.
+A TypeScript type as plain data, named by the words of the TypeScript syntax tree: a predefined type, a type identifier, a qualified identifier, a generic type with its type arguments, a literal type, a union, an intersection, an object type, a function type, a lookup type, an array, a tuple, a rest element or a readonly array or tuple. It is what a types module's declarations carry in place of type text; `printTypeExpression` and the pinned renderer each read it and agree on what it says.
 
 ### `packages/codegen/src/emitters/inputs/type-expression.ts::ComputedKey`
 
@@ -7069,6 +7069,10 @@ A type kept in parentheses. The kind-name producers write them around a union of
 ### `packages/codegen/src/emitters/type-expression.ts::uniqueTypes`
 
 The types with each printed form kept once, in first-seen order: two expressions that print alike say the same thing.
+
+### `packages/codegen/src/emitters/type-expression.ts::lookupType`
+
+The type expression of one member of a type, read by an index type, as in `T.Node['name']`.
 
 ### `packages/codegen/src/emitters/type-expression.ts::functionType`
 

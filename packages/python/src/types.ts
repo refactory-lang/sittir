@@ -4286,7 +4286,14 @@ export interface Slice {
 		readonly start: SlotHint<NonNullable<T.Slice.Config>['start'], true>;
 		readonly stop: SlotHint<NonNullable<T.Slice.Config>['stop'], true>;
 		readonly step: SlotHint<T.SliceGroup, true>;
-		readonly $flat: FlatHint<'step', T.SliceGroup, { readonly expression: 'expression' }, true>;
+		readonly $flat: FlatHint<
+			'step',
+			T.SliceGroup,
+			{
+				readonly expression: 'expression';
+			},
+			true
+		>;
 	};
 	readonly start: () => Expression | undefined;
 	readonly stop: () => Expression | undefined;
@@ -4987,7 +4994,14 @@ export interface String {
 		readonly contents: SlotHint<(T.Interpolation | T.StringContent)[], true, true>;
 		readonly stringEnd: SlotHint<T.StringEnd>;
 		readonly $flat:
-			| FlatHint<'stringStart', T.StringStart, { readonly prefix: 'prefix' }, false>
+			| FlatHint<
+					'stringStart',
+					T.StringStart,
+					{
+						readonly prefix: 'prefix';
+					},
+					false
+			  >
 			| FlatHint<'stringEnd', T.StringEnd, {}, false>;
 	};
 	readonly stringStart: () => StringStart;

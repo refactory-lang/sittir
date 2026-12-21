@@ -37,6 +37,8 @@ export function uniqueTypes(types: readonly TypeExpression[]): TypeExpression[] 
 	return [...new Map(types.map((type) => [printTypeExpression(type), type])).values()];
 }
 
+export const lookupType = (type: TypeExpression, indexType: TypeExpression): TypeExpression => ({ kind: 'lookupType', type, indexType });
+
 export const functionType = (returnType: TypeExpression): TypeExpression => ({ kind: 'functionType', returnType });
 
 export const arrayType = (element: TypeExpression): TypeExpression => ({ kind: 'arrayType', element });
@@ -89,6 +91,8 @@ export function verbatimTypeTexts(type: TypeExpression): string[] {
 			return verbatimTypeTexts(type.type);
 		case 'functionType':
 			return verbatimTypeTexts(type.returnType);
+		case 'lookupType':
+			return [type.type, type.indexType].flatMap(verbatimTypeTexts);
 		case 'unionType':
 		case 'intersectionType':
 			return type.members.flatMap(verbatimTypeTexts);
@@ -116,6 +120,8 @@ export function printTypeExpression(type: TypeExpression): string {
 			return type.members.map(operand).join(' & ');
 		case 'verbatimType':
 			return type.text;
+		case 'lookupType':
+			return `${printTypeExpression(type.type)}[${printTypeExpression(type.indexType)}]`;
 		case 'parenthesizedType':
 			return `(${printTypeExpression(type.type)})`;
 		case 'functionType':

@@ -10,6 +10,7 @@ export type TypeExpression =
 	| { readonly kind: 'intersectionType'; readonly members: readonly [TypeExpression, TypeExpression, ...TypeExpression[]] }
 	| { readonly kind: 'objectType'; readonly members: readonly PropertySignature[] }
 	| { readonly kind: 'parenthesizedType'; readonly type: TypeExpression }
+	| { readonly kind: 'lookupType'; readonly type: TypeExpression; readonly indexType: TypeExpression }
 	| { readonly kind: 'functionType'; readonly returnType: TypeExpression }
 	| { readonly kind: 'arrayType'; readonly element: TypeExpression }
 	| { readonly kind: 'tupleType'; readonly elements: readonly TypeExpression[] }

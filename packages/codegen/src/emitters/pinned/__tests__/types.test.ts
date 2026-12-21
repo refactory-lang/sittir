@@ -3,7 +3,7 @@ import { bootstrapDir, isBootstrapped } from '../../../bootstrap/bootstrap.ts';
 import { formatSource } from '../../../run-codegen.ts';
 import type { TypeExpression } from '../../inputs/type-expression.ts';
 import type { TypesEmitInput } from '../../inputs/types.ts';
-import { computedPropertyName, genericType, intersectionType, literalType, objectType, propertyName, qualifiedIdentifier, typeIdentifier, unionType, verbatimType, printTypeExpression, arrayType, readonlyType, tupleType, restType, verbatimTypeTexts, functionType, predefinedType, parenthesizedType } from '../../type-expression.ts';
+import { computedPropertyName, genericType, intersectionType, literalType, objectType, propertyName, qualifiedIdentifier, typeIdentifier, unionType, verbatimType, printTypeExpression, arrayType, readonlyType, tupleType, restType, verbatimTypeTexts, functionType, predefinedType, parenthesizedType, lookupType } from '../../type-expression.ts';
 import { TypesLines } from '../../type-items.ts';
 import { emitThroughPin } from './support.ts';
 
@@ -134,6 +134,8 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the types modules through the 
 			['Readers', unionType([functionType(typeIdentifier('A')), typeIdentifier('B')]), '(() => A) | B'],
 			['ReaderList', arrayType(functionType(typeIdentifier('A'))), '(() => A)[]'],
 			['Grouped', arrayType(parenthesizedType(union)), '(A | B)[]'],
+			['Looked', lookupType(qualifiedIdentifier('T', 'Node'), literalType('name')), 'T.Node["name"]', "T.Node['name']"],
+			['Nested', qualifiedIdentifier('T.Node', 'BuildArgs'), 'T.Node.BuildArgs'],
 			['Seated',tupleType([restType(arrayType(union)), typeIdentifier('C')]), '[...(A | B)[], C]']
 		];
 	};

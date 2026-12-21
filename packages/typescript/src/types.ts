@@ -4110,7 +4110,10 @@ export interface CatchClause {
 		readonly $flat: FlatHint<
 			'catchClauseGroup',
 			T.CatchClauseGroup,
-			{ readonly parameter: 'parameter'; readonly type: 'type' },
+			{
+				readonly parameter: 'parameter';
+				readonly type: 'type';
+			},
 			true
 		>;
 		readonly $listSlots: {

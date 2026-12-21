@@ -1771,7 +1771,10 @@ export interface ImportSpecList {
 		readonly $flat: FlatHint<
 			'importSpecListGroup',
 			T.ImportSpecListGroup,
-			{ readonly importSpecs: 'importSpecs'; readonly importSpecListArm: 'importSpecListArm' },
+			{
+				readonly importSpecs: 'importSpecs';
+				readonly importSpecListArm: 'importSpecListArm';
+			},
 			true
 		>;
 	};
@@ -1807,7 +1810,10 @@ export interface ConstSpec {
 		readonly $flat: FlatHint<
 			'constSpecGroup',
 			T.ConstSpecGroup,
-			{ readonly type: 'type'; readonly value: 'value' },
+			{
+				readonly type: 'type';
+				readonly value: 'value';
+			},
 			true
 		>;
 	};
@@ -2400,7 +2406,10 @@ export interface FieldDeclarationList {
 		readonly $flat: FlatHint<
 			'fieldDeclarationListGroup',
 			T.FieldDeclarationListGroup,
-			{ readonly fieldDeclarations: 'fieldDeclarations'; readonly importSpecListArm: 'importSpecListArm' },
+			{
+				readonly fieldDeclarations: 'fieldDeclarations';
+				readonly importSpecListArm: 'importSpecListArm';
+			},
 			true
 		>;
 	};
@@ -2475,7 +2484,10 @@ export interface InterfaceType {
 		readonly $flat: FlatHint<
 			'interfaceTypeGroup',
 			T.InterfaceTypeGroup,
-			{ readonly interfaceElems: 'interfaceElems'; readonly importSpecListArm: 'importSpecListArm' },
+			{
+				readonly interfaceElems: 'interfaceElems';
+				readonly importSpecListArm: 'importSpecListArm';
+			},
 			true
 		>;
 	};
@@ -3363,7 +3375,11 @@ export interface SpecialArgumentList {
 		readonly $flat: FlatHint<
 			'specialArgumentListGroup',
 			T.SpecialArgumentListGroup,
-			{ readonly type: 'type'; readonly expressions: 'expressions'; readonly trailingComma: 'trailingComma' },
+			{
+				readonly type: 'type';
+				readonly expressions: 'expressions';
+				readonly trailingComma: 'trailingComma';
+			},
 			true
 		>;
 	};
@@ -4726,7 +4742,10 @@ export interface TypeDeclarationArm {
 		readonly $flat: FlatHint<
 			'typeDeclarationGroup',
 			T.TypeDeclarationGroup,
-			{ readonly elements: 'elements'; readonly importSpecListArm: 'importSpecListArm' },
+			{
+				readonly elements: 'elements';
+				readonly importSpecListArm: 'importSpecListArm';
+			},
 			true
 		>;
 	};

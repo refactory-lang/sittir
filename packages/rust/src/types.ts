@@ -5637,7 +5637,14 @@ export interface UseWildcard {
 	};
 	readonly __slotHints__?: {
 		readonly useWildcardGroup: SlotHint<T.UseWildcardGroup, true>;
-		readonly $flat: FlatHint<'useWildcardGroup', T.UseWildcardGroup, { readonly path: 'path' }, true>;
+		readonly $flat: FlatHint<
+			'useWildcardGroup',
+			T.UseWildcardGroup,
+			{
+				readonly path: 'path';
+			},
+			true
+		>;
 	};
 	readonly useWildcardGroup: () => UseWildcardGroup | undefined;
 }
@@ -7531,7 +7538,10 @@ export interface LastMatchArm {
 		readonly $flat: FlatHint<
 			'match',
 			T.MatchPattern,
-			{ readonly pattern: 'pattern'; readonly condition: 'condition' },
+			{
+				readonly pattern: 'pattern';
+				readonly condition: 'condition';
+			},
 			false
 		>;
 	};
@@ -8192,7 +8202,14 @@ export interface RawStringLiteral {
 		readonly stringContent: SlotHint<T.RawStringLiteralContent>;
 		readonly rawStringLiteralEnd: SlotHint<T.RawStringLiteralEnd>;
 		readonly $flat:
-			| FlatHint<'rawStringLiteralStart', T.RawStringLiteralStart, { readonly prefix: 'prefix' }, false>
+			| FlatHint<
+					'rawStringLiteralStart',
+					T.RawStringLiteralStart,
+					{
+						readonly prefix: 'prefix';
+					},
+					false
+			  >
 			| FlatHint<'rawStringLiteralEnd', T.RawStringLiteralEnd, {}, false>;
 	};
 	readonly rawStringLiteralStart: () => RawStringLiteralStart;
@@ -10281,7 +10298,10 @@ export interface MatchArmWithComma {
 		readonly $flat: FlatHint<
 			'match',
 			T.MatchPattern,
-			{ readonly pattern: 'pattern'; readonly condition: 'condition' },
+			{
+				readonly pattern: 'pattern';
+				readonly condition: 'condition';
+			},
 			false
 		>;
 	};
@@ -10333,7 +10353,10 @@ export interface MatchArmBlockEnding {
 		readonly $flat: FlatHint<
 			'match',
 			T.MatchPattern,
-			{ readonly pattern: 'pattern'; readonly condition: 'condition' },
+			{
+				readonly pattern: 'pattern';
+				readonly condition: 'condition';
+			},
 			false
 		>;
 	};
@@ -11701,7 +11724,10 @@ export interface ParametersElementsReceiver {
 		readonly $flat: FlatHint<
 			'receiver',
 			T.AttributedParameterReceiver,
-			{ readonly attributeItem: 'attributeItem'; readonly content: 'content' },
+			{
+				readonly attributeItem: 'attributeItem';
+				readonly content: 'content';
+			},
 			false
 		>;
 		readonly $listSlots: {

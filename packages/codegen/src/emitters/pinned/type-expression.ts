@@ -12,6 +12,11 @@ const propertyNameOf = (t: B, name: PropertyName) => {
 	return t.computedPropertyName(typeof key.value === 'string' ? stringOf(t, key.value) : t.number.decimal(String(key.value)));
 };
 
+const qualifiedNameOf = (t: B, qualifier: string, name: string): ReturnType<B['qualifiedIdentifier']> => {
+	const dot = qualifier.lastIndexOf('.');
+	return t.qualifiedIdentifier({ qualifier: dot === -1 ? qualifier : qualifiedNameOf(t, qualifier.slice(0, dot), qualifier.slice(dot + 1)), name });
+};
+
 export const signatureOf = (t: B, member: PropertySignature, verbatim?: VerbatimTypes) =>
 	t.propertySignature({
 		...(member.readonly === true ? { readonly: true as const } : {}),
@@ -26,7 +31,7 @@ export function typeNodeOf(t: B, type: TypeExpression, verbatim?: VerbatimTypes)
 		case 'typeIdentifier':
 			return type.name;
 		case 'qualifiedIdentifier':
-			return t.qualifiedIdentifier({ qualifier: type.qualifier, name: type.name });
+			return qualifiedNameOf(t, type.qualifier, type.name);
 		case 'genericType': {
 			const [first, ...rest] = type.typeArguments.map((argument) => typeNodeOf(t, argument, verbatim));
 			return t.genericType({ name: type.name, typeArguments: t.typeArguments(first!, ...rest) });
@@ -43,6 +48,8 @@ export function typeNodeOf(t: B, type: TypeExpression, verbatim?: VerbatimTypes)
 		case 'verbatimType':
 			if (verbatim === undefined) throw new Error('a verbatim type needs the verbatim reader');
 			return verbatim(type.text);
+		case 'lookupType':
+			return t.lookupType({ type: typeNodeOf(t, type.type, verbatim), indexType: typeNodeOf(t, type.indexType, verbatim) });
 		case 'parenthesizedType':
 			return t.parenthesizedType(typeNodeOf(t, type.type, verbatim));
 		case 'functionType':
