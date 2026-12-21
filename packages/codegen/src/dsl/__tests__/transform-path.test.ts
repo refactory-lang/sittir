@@ -257,6 +257,11 @@ describe('applyPath()', () => {
 				/path segment 'b:' doesn't match field name 'c' at this position/
 			);
 		});
+
+		it('skips a member whose first match skips, before a later match could err', () => {
+			const skipThenErr = seq(fld('a', str(';')), fld('a', fld('c', sym('x'))));
+			expect(applyPath(choice(skipThenErr, fld('a', seq(fld('b', sym('w'))))), parsePath('_/a:/b:'), sym('z'))).toEqual(choice(skipThenErr, fld('a', seq(fld('b', sym('z'))))));
+		});
 	});
 
 	describe('field traversal (fieldName segment)', () => {

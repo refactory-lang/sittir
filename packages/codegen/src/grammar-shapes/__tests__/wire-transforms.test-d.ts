@@ -71,6 +71,19 @@ describe('IsPath accepts what applyPath walks and rejects what it throws on', ()
 		expectTypeOf<IsPath<OneMatchErrs, '_/a:/b:'>>().toEqualTypeOf<false>();
 	});
 
+	it('a match that skips before one that errs leaves the member skipped, as the walker stops at the skip', () => {
+		type Sym<N extends string> = { readonly type: 'SYMBOL'; readonly name: N };
+		type Fld<N extends string, C> = { readonly type: 'FIELD'; readonly name: N; readonly content: C };
+		type SkipThenErr = {
+			readonly type: 'CHOICE';
+			readonly members: readonly [
+				{ readonly type: 'SEQ'; readonly members: readonly [Fld<'a', { readonly type: 'STRING'; readonly value: ';' }>, Fld<'a', Fld<'c', Sym<'x'>>>] },
+				Fld<'a', { readonly type: 'SEQ'; readonly members: readonly [Fld<'b', Sym<'w'>>] }>
+			];
+		};
+		expectTypeOf<IsPath<SkipThenErr, '_/a:/b:'>>().toEqualTypeOf<true>();
+	});
+
 	it('a label an earlier map minted names a field on a bare node, or the new name of the field it sits on', () => {
 		expectTypeOf<IsPath<R<'await_expression'>, 'expression:/0', 'expression'>>().toEqualTypeOf<true>();
 		expectTypeOf<IsPath<R<'await_expression'>, 'expression:/0', never, RustEnriched>>().toEqualTypeOf<false>();

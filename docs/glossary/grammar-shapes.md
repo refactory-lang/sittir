@@ -82,7 +82,7 @@ grammar hands `wire()`.
 
 ### `packages/codegen/src/grammar-shapes/path-type.ts::MintedLabel`
 
-A `label:` segment whose label an earlier map in the patch list minted with `field(...)`: the walk stays on the node that map wrapped, or on a FIELD's content. `never` when the segment is no minted label. `ApplyAt` takes it before `Step`: when it holds, the segment holds, even where the `Step` meets the FIELD under its old name.
+A `label:` segment whose label an earlier map in the patch list minted with `field(...)`: the walk stays on the node that map wrapped, or on a FIELD's content. `never` when the segment is no minted label. `ApplyAt` takes it before `Step`: when it holds, the segment holds, even where the `Step` meets the FIELD under its old name. `Minted` holds label names, not the sites the earlier map wrapped, so the walk takes a minted label at every node: under a `_`, a member that map never wrapped passes too, including a FIELD of another name the walker throws on, and the type accepts an edit gen then refuses.
 
 ### `packages/codegen/src/grammar-shapes/path-type.ts::LiftSymbol`
 
@@ -106,7 +106,7 @@ The rule a name resolves to in `Rules`, or `never` when the map lacks it, which 
 
 ### `packages/codegen/src/grammar-shapes/path-type.ts::AllPass`
 
-`true` when every outcome in the union `R` is `true`, `false` for an empty union, and otherwise the failure: a `label:` or `(kind)` segment holds only when it matched at least once and the rest held at every match, since the walker applies the edit at each one. The walker stops at the first match that fails, in member order, and passes on that match's skip or error; a union has no order, so an `'error'` at any match is the outcome even where a skip comes first.
+`true` when every outcome in the union `R` is `true`, `false` for an empty union, and otherwise the failure: a `label:` or `(kind)` segment holds only when it matched at least once and the rest held at every match, since the walker applies the edit at each one. The walker stops at the first match that fails, in member order, and passes on that match's skip or error. A union has no order, so where some matches skip and others err, the skip is the outcome: a `_` above passes over the member, which the walker does when the skip comes first. Where the error comes first the walker aborts, and the type accepts an edit gen then refuses.
 
 ### `packages/codegen/src/grammar-shapes/path-type.ts::AnyPasses`
 

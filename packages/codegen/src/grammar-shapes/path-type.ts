@@ -32,7 +32,7 @@ type PeelPrec<N> = N extends Prec ? PeelPrec<N['content']> : N;
 
 type RuleOf<K, Rules> = K extends keyof Rules ? Rules[K] : never;
 
-type AllPass<R> = [R] extends [never] ? false : 'error' extends R ? 'error' : false extends R ? false : true;
+type AllPass<R> = [R] extends [never] ? false : false extends R ? false : 'error' extends R ? 'error' : true;
 
 type AnyPasses<R> = 'error' extends R ? 'error' : true extends R ? true : false;
 

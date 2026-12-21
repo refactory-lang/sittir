@@ -1290,7 +1290,9 @@ map a path enters, so a path the rule lacks fails assignability at its own
 line. Two kinds of key pass unjudged: one the layer's `rules:` block writes
 (`Reauthored`), whose edits walk the body the callback returns, which no type
 holds, unless the block is typed as a wide map, whose keys name no rule, and
-then every key is judged against its base body; and one the typed base lacks, which may name a rule only the layer
+then every key is judged against its base body (a wide map intersected with
+named callbacks is wide too, so its named rules' edits are judged against
+their base bodies); and one the typed base lacks, which may name a rule only the layer
 defines or a kind enrich or the layer mints. The run time checks both: a key
 that names no rule is `edit-site-missing` (`refuseEditSite`), and the walk
 refuses a path the body lacks. A path that enters a rule the layer writes or
