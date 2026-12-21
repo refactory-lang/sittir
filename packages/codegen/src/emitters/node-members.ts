@@ -233,9 +233,11 @@ export function nodeMemberParts(spec: NodeMemberSpec): NodeMemberParts {
 		...(spec.parsed && spec.text !== true ? ['    [READ_TREE]: tree,'] : []),
 		...(sets ? setters.held.filter((field) => !(spec.parsed && field.key === 'READ_TREE')).map((field) => `    [${field.key}]: ${field.local},`) : []),
 		...(sets ? [`    [WITH]: ${setters.prefix}$with,`] : []),
+		'    [SELF]: undefined as unknown as object,',
 		'    [Symbol.dispose]: releaseNothing'
 	);
 	const after = [
+		'  node[SELF] = node;',
 		...(setters === undefined ? [] : [receivedMembers('$with', setters.entries.map((entry) => `${entry.name}: ${sharedSetterName(spec.members, entry)}`))]),
 		...(spec.trivia === undefined ? [] : [receivedMembers('$trivia', triviaSides(spec.trivia).map((side) => `${side}: ${OBJECT_TRIVIA[side]}`))])
 	];

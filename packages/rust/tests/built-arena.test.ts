@@ -1,6 +1,15 @@
 import { describe, expect, it } from 'vitest';
 import { Arena, builtCell, cellFormatOf, chunkOf, decodeCell, unitCell, wordOf } from '@sittir/common/engine';
-import { builtRecordOf, childSlot, handleDispose, leafLiteral, positionWords, storeCell, storeList, storeListOptions } from '@sittir/common/utils';
+import {
+	builtRecordOf,
+	childSlot,
+	handleDispose,
+	leafLiteral,
+	positionWords,
+	storeCell,
+	storeList,
+	storeListOptions
+} from '@sittir/common/utils';
 import { grantBuilderBytes, patchCell, sideEntryOf, type ArenaChunk } from '../../common/src/built-arena.ts';
 import type { RecordHandle } from '../../common/src/handle.ts';
 import { packSite, siteOf } from '../../common/src/built-ref.ts';
@@ -15,7 +24,10 @@ type Records = ConstructorParameters<typeof Arena>[0];
 const noRead = (): never => {
 	throw new Error('no read wrote into this arena');
 };
-const NO_READS: Pick<Records, 'read' | 'parse' | 'unitSpan' | 'query' | 'snapshotLayouts' | 'slotLayouts' | 'slotSeparator' | 'isEmpty'> = {
+const NO_READS: Pick<
+	Records,
+	'read' | 'parse' | 'unitSpan' | 'query' | 'snapshotLayouts' | 'slotLayouts' | 'slotSeparator' | 'isEmpty'
+> = {
 	read: () => undefined,
 	parse: noRead,
 	unitSpan: noRead,
@@ -36,9 +48,24 @@ const metaBytes = (words: number): number => {
 function chunksOf() {
 	let made = 0;
 	return {
-		words: (length: number) => ({ chunk: ++made, data: new Uint32Array(length), meta: new Uint8Array(metaBytes(length)), freed: [] }),
-		bytes: (least: number) => ({ chunk: ++made, data: new Uint8Array(Math.max(least, 1024)), meta: new Uint8Array(8), freed: [] }),
-		textRefs: (least: number) => ({ chunk: ++made, data: new Uint32Array(Math.max(least, 256)), meta: new Uint8Array(8), freed: [] })
+		words: (length: number) => ({
+			chunk: ++made,
+			data: new Uint32Array(length),
+			meta: new Uint8Array(metaBytes(length)),
+			freed: []
+		}),
+		bytes: (least: number) => ({
+			chunk: ++made,
+			data: new Uint8Array(Math.max(least, 1024)),
+			meta: new Uint8Array(8),
+			freed: []
+		}),
+		textRefs: (least: number) => ({
+			chunk: ++made,
+			data: new Uint32Array(Math.max(least, 256)),
+			meta: new Uint8Array(8),
+			freed: []
+		})
 	};
 }
 
@@ -61,17 +88,38 @@ function granted(records: Builder): Records {
 	});
 }
 
-const engineHandle = (current: object = {}): never => ({ current, settle: <T>(node: T): T => node, hydrate: () => undefined, querySlots: {}, structure: {} }) as never;
+const engineHandle = (current: object = {}): never =>
+	({ current, settle: <T>(node: T): T => node, hydrate: () => undefined, querySlots: {}, structure: {} }) as never;
 
-const arenaOf = (views: Views = NO_VIEWS, chunks: Pick<Builder, 'words' | 'bytes' | 'textRefs'> = chunksOf(), read: Records['read'] = NO_READS.read): Arena =>
+const arenaOf = (
+	views: Views = NO_VIEWS,
+	chunks: Pick<Builder, 'words' | 'bytes' | 'textRefs'> = chunksOf(),
+	read: Records['read'] = NO_READS.read
+): Arena =>
 	new Arena(
-		granted({ format: format!, owner: {}, kinds: PLAIN_KINDS, ...chunks, bump: () => undefined, release: () => [], cross: () => undefined, onFreed: () => undefined, ...NO_READS, read }),
+		granted({
+			format: format!,
+			owner: {},
+			kinds: PLAIN_KINDS,
+			...chunks,
+			bump: () => undefined,
+			release: () => [],
+			cross: () => undefined,
+			crossKeepingFailure: () => undefined,
+			onFreed: () => undefined,
+			...NO_READS,
+			read
+		}),
 		(data) => ({ ...data, $words: positionWords(data as never), [Symbol.dispose]: handleDispose }),
 		engineHandle(),
 		views
 	);
 
-function readRecordIn(chunk: number): { readonly at: number; readonly counts: Uint8Array; readonly read: Records['read'] } {
+function readRecordIn(chunk: number): {
+	readonly at: number;
+	readonly counts: Uint8Array;
+	readonly read: Records['read'];
+} {
 	const data = new Uint32Array(2 ** format!.chunkShift);
 	const meta = new Uint8Array(metaBytes(data.length));
 	const blocks = Math.ceil(data.length / 64);
@@ -81,7 +129,11 @@ function readRecordIn(chunk: number): { readonly at: number; readonly counts: Ui
 	new Uint32Array(meta.buffer, 8, blocks * 2)[0] = 1;
 	const counts = new Uint8Array(meta.buffer, 8 + blocks * 8 + Math.ceil(blocks / 2) * 4);
 	counts[0] = 1;
-	return { at: chunk * 2 ** format!.chunkShift, counts, read: (asked) => (asked === chunk ? { data, meta } : undefined) };
+	return {
+		at: chunk * 2 ** format!.chunkShift,
+		counts,
+		read: (asked) => (asked === chunk ? { data, meta } : undefined)
+	};
 }
 
 const placed = (arena: Arena, node: object, words: number): number[] => {
@@ -144,11 +196,29 @@ describe('a built arena', () => {
 
 	it("reads a read's records in a chunk number a freed builder chunk had", () => {
 		let made = 0;
-		const words = (length: number) => ({ chunk: ++made, data: new Uint32Array(length), meta: new Uint8Array(metaBytes(length)), freed: made === 2 ? [1] : [] });
+		const words = (length: number) => ({
+			chunk: ++made,
+			data: new Uint32Array(length),
+			meta: new Uint8Array(metaBytes(length)),
+			freed: made === 2 ? [1] : []
+		});
 		const record = new Uint32Array(2 ** format!.chunkShift);
 		const read = { data: record, meta: new Uint8Array(metaBytes(record.length)) };
 		const arena = new Arena(
-			granted({ format: format!, owner: {}, kinds: PLAIN_KINDS, ...chunksOf(), words, bump: () => undefined, release: () => [], cross: () => undefined, onFreed: () => undefined, ...NO_READS, read: (chunk: number) => (made === 2 && chunk === 1 ? read : undefined) }),
+			granted({
+				format: format!,
+				owner: {},
+				kinds: PLAIN_KINDS,
+				...chunksOf(),
+				words,
+				bump: () => undefined,
+				release: () => [],
+				cross: () => undefined,
+				crossKeepingFailure: () => undefined,
+				onFreed: () => undefined,
+				...NO_READS,
+				read: (chunk: number) => (made === 2 && chunk === 1 ? read : undefined)
+			}),
 			(data) => ({ ...data, $words: positionWords(data as never), [Symbol.dispose]: handleDispose }),
 			engineHandle(),
 			NO_VIEWS
@@ -173,7 +243,19 @@ describe('a built arena', () => {
 			return { chunk: 1, data, meta: new Uint8Array(metaBytes(length)), freed };
 		};
 		const arena = new Arena(
-			granted({ format: format!, owner: {}, kinds: PLAIN_KINDS, ...chunksOf(), words, bump: () => undefined, release: (at: number) => (released.push(at), []), cross: () => undefined, onFreed: () => undefined, ...NO_READS }),
+			granted({
+				format: format!,
+				owner: {},
+				kinds: PLAIN_KINDS,
+				...chunksOf(),
+				words,
+				bump: () => undefined,
+				release: (at: number) => (released.push(at), []),
+				cross: () => undefined,
+				crossKeepingFailure: () => undefined,
+				onFreed: () => undefined,
+				...NO_READS
+			}),
 			(data) => ({ ...data, $words: positionWords(data as never), [Symbol.dispose]: handleDispose }),
 			engineHandle({ render: () => '' }),
 			NO_VIEWS
@@ -242,7 +324,12 @@ describe('a built arena', () => {
 
 	it('answers a text interned before its chunk filled with its one entry, from a later chunk too', () => {
 		let made = 40;
-		const bytes = (least: number) => ({ chunk: ++made, data: new Uint8Array(Math.max(least, 32)), meta: new Uint8Array(8), freed: [] });
+		const bytes = (least: number) => ({
+			chunk: ++made,
+			data: new Uint8Array(Math.max(least, 32)),
+			meta: new Uint8Array(8),
+			freed: []
+		});
 		const arena = arenaOf(NO_VIEWS, { ...chunksOf(), bytes });
 		const first = arena.entry('name');
 		const later = ['aaaaaaaa', 'bbbbbbbb', 'cccccccc', 'dddddddd'].map((text) => arena.entry(text));
@@ -267,7 +354,12 @@ describe('a built arena', () => {
 	it('writes a text past a chunk of its own in place at the open chunk when that one has the room', () => {
 		const limit = 2 ** format!.chunkShift;
 		let made = 30;
-		const bytes = (least: number) => ({ chunk: ++made, data: new Uint8Array(Math.max(least, 2 * limit + 64)), meta: new Uint8Array(8), freed: [] });
+		const bytes = (least: number) => ({
+			chunk: ++made,
+			data: new Uint8Array(Math.max(least, 2 * limit + 64)),
+			meta: new Uint8Array(8),
+			freed: []
+		});
 		const arena = arenaOf(NO_VIEWS, { ...chunksOf(), bytes });
 		arena.entry('a');
 		const wide = 'x'.repeat(limit + 8);
@@ -279,7 +371,9 @@ describe('a built arena', () => {
 	it('asks for a string chunk with the room an entry needs, and appends to it while it has room', () => {
 		let made = 20;
 		const asked: number[] = [];
-		const bytes = (least: number) => (asked.push(least), { chunk: ++made, data: new Uint8Array(32), meta: new Uint8Array(8), freed: [] });
+		const bytes = (least: number) => (
+			asked.push(least), { chunk: ++made, data: new Uint8Array(32), meta: new Uint8Array(8), freed: [] }
+		);
 		const arena = arenaOf(NO_VIEWS, { ...chunksOf(), bytes });
 		const placed = ['aaaa', 'bbbbbbbb', 'c'.repeat(16)].map((text) => arena.entry(text));
 		expect(asked).toEqual([8, 20]);
@@ -293,7 +387,20 @@ describe('a built arena', () => {
 	it("surfaces its engine's stored crossing failure at the first check that crosses, with no release of its own queued", () => {
 		const stored = new Error('a stored crossing failure');
 		const arena = new Arena(
-			granted({ format: format!, owner: {}, kinds: PLAIN_KINDS, ...chunksOf(), bump: () => undefined, release: () => [], cross: () => { throw stored; }, onFreed: () => undefined, ...NO_READS }),
+			granted({
+				format: format!,
+				owner: {},
+				kinds: PLAIN_KINDS,
+				...chunksOf(),
+				bump: () => undefined,
+				release: () => [],
+				cross: () => {
+					throw stored;
+				},
+				crossKeepingFailure: () => undefined,
+				onFreed: () => undefined,
+				...NO_READS
+			}),
 			(data) => data,
 			engineHandle({ render: () => '' }),
 			NO_VIEWS
@@ -329,7 +436,11 @@ describe('a built arena', () => {
 	it('reads the edges a cell marks its site changed from the cell word', () => {
 		const arena = arenaOf();
 		const child = builtRecordOf(arena.view(arena.draft(4, 2)), arena)!;
-		expect(decodeCell(arena, builtCell(child, 1))).toMatchObject({ form: 'child', at: child, changed: { leading: true, trailing: false } });
+		expect(decodeCell(arena, builtCell(child, 1))).toMatchObject({
+			form: 'child',
+			at: child,
+			changed: { leading: true, trailing: false }
+		});
 		expect(decodeCell(arena, builtCell(child, 3))).toMatchObject({ changed: { leading: true, trailing: true } });
 		expect(() => decodeCell(arena, unitCell(12, format!) | 1)).toThrow(/marks changed edges/);
 	});
@@ -343,7 +454,11 @@ describe('a built arena', () => {
 		const cell = decodeCell(arena, record.data[record.base + 2]!);
 		expect(cell.form).toBe('leaf');
 		if (cell.form !== 'leaf') return;
-		expect([cell.kind, arena.textOf(cell.text), cell.changed]).toEqual([4, 'name', { leading: false, trailing: false }]);
+		expect([cell.kind, arena.textOf(cell.text), cell.changed]).toEqual([
+			4,
+			'name',
+			{ leading: false, trailing: false }
+		]);
 	});
 
 	it('packs a leaf site into a number, and keeps a site too wide to pack as its triple', () => {
@@ -381,7 +496,12 @@ describe('a built arena', () => {
 		const at = builtRecordOf(node, arena)!;
 		arena.writeLeafSide(at, 11, 0, 'leading', [3]);
 		const { itemBits, wordBits } = format!.nodeId;
-		const copy = arena.rebuiltFromParsed(node, -(holder.at * 2 ** (itemBits + wordBits) + 3 * 2 ** wordBits + 21), { start: 40, end: 52 }, false);
+		const copy = arena.rebuiltFromParsed(
+			node,
+			-(holder.at * 2 ** (itemBits + wordBits) + 3 * 2 ** wordBits + 21),
+			{ start: 40, end: 52 },
+			false
+		);
 		const copiedAt = builtRecordOf(copy, arena)!;
 		expect(copiedAt).not.toBe(at);
 		const [kind, side, ...cells] = placed(arena, copy, 13);
@@ -390,8 +510,13 @@ describe('a built arena', () => {
 		expect(under).not.toBe(side);
 		expect(Array.from(arena.words(under, 8).subarray(wordOf(under, format!), wordOf(under, format!) + 8))).toEqual([
 			format!.sideSides.bit | format!.sideDelimiter | format!.sideSeparatorKind,
-			holder.at, 3 * 2 ** wordBits + 21, 0, 40, 52,
-			3, 6
+			holder.at,
+			3 * 2 ** wordBits + 21,
+			0,
+			40,
+			52,
+			3,
+			6
 		]);
 		expect(holder.counts[0]).toBe(2);
 		expect([arena.leafSide(at, 11, 0, 'leading'), arena.leafSide(copiedAt, 11, 0, 'leading')]).toEqual([[3], [3]]);
@@ -427,7 +552,14 @@ describe('a built arena', () => {
 	it('compares a copy of a parsed node against the read cache the node fills, when nothing read the node before the copy', () => {
 		const read = readRecordIn(50);
 		const arena = arenaOf({ ...NO_VIEWS, words: { 9: 3 } }, chunksOf(), read.read);
-		const source: RecordHandle = { $type: 9, $tree: arena.tree, $at: read.at, $_layout: undefined, $words: arena.words(read.at, 2), $cache: undefined };
+		const source: RecordHandle = {
+			$type: 9,
+			$tree: arena.tree,
+			$at: read.at,
+			$_layout: undefined,
+			$words: arena.words(read.at, 2),
+			$cache: undefined
+		};
 		const copy = arena.copy(source, 9);
 		expect(source.$cache).toBeDefined();
 		expect(copy.kept).toBe(source.$cache);

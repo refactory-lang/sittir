@@ -425,19 +425,20 @@ describe.each([
 	});
 
 	if (storage === 'arena') {
-		it('$equals answers for a released node without reading it', () => {
+		it('$equals of a released node equals only itself, and asking never throws', () => {
 			const child = statement();
 			const root = rs.build.sourceFile({ statements: [child] });
 			const read = asNode(root.statements()[0]);
+			expect(read.$equals(child)).toBe(true);
 			rs.release(root);
 			rs.release(child);
-			expect(read.$equals(child)).toBe(true);
-			expect(read.$equals(root)).toBe(false);
+			expect([read.$equals(read), read.$equals(child), read.$equals(root)]).toEqual([true, false, false]);
 			const tree = parse();
 			const viaQuery = [...tree.$query().$descendants.ofType(rs.kinds.FunctionItem)][0]!;
 			const viaAccessor = tree.statements()[0]!;
-			dispose(tree);
 			expect(viaQuery.$equals(viaAccessor)).toBe(true);
+			dispose(tree);
+			expect([viaQuery.$equals(viaQuery), viaQuery.$equals(viaAccessor)]).toEqual([true, false]);
 		});
 	}
 

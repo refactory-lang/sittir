@@ -39,6 +39,7 @@ import {
 	TREE,
 	treeTokenOf,
 	HANDLE,
+	SELF,
 	INPUT,
 	READ_TREE,
 	WITH,
@@ -126,8 +127,10 @@ export function wrapProgram(data: T.Program, tree: TreeHandle): T.Program.Parsed
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapProgram$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { toplevelStatements: O.objectProgram$with$toplevelStatements, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, inner: objectInner, [RECEIVER]: node };
 	return node as unknown as T.Program.Parsed;
@@ -176,8 +179,10 @@ export function wrapOctalIntegerLiteral(data: T.OctalIntegerLiteral, tree: TreeH
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapOctalIntegerLiteral$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		prefix: O.objectOctalIntegerLiteral$with$prefix,
 		content: O.objectOctalIntegerLiteral$with$content,
@@ -249,8 +254,10 @@ export function wrapBinaryIntegerLiteral(
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapBinaryIntegerLiteral$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		prefix: O.objectBinaryIntegerLiteral$with$prefix,
 		content: O.objectBinaryIntegerLiteral$with$content,
@@ -317,8 +324,10 @@ export function wrapCharacterLiteral(data: T.CharacterLiteral, tree: TreeHandle)
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapCharacterLiteral$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { content: O.objectCharacterLiteral$with$content, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.CharacterLiteral.Parsed;
@@ -362,8 +371,10 @@ export function wrapStringInterpolation(data: T.StringInterpolation, tree: TreeH
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapStringInterpolation$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { expression: O.objectStringInterpolation$with$expression, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.StringInterpolation.Parsed;
@@ -410,8 +421,10 @@ export function wrapMultilineStringLiteralArm1(
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapMultilineStringLiteralArm1$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { content: O.objectMultilineStringLiteralArm1$with$content, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.MultilineStringLiteralArm1.Parsed;
@@ -455,8 +468,10 @@ export function wrapEscapeSequenceText(data: T.EscapeSequenceText, tree: TreeHan
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapEscapeSequenceText$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { content: O.objectEscapeSequenceText$with$content, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.EscapeSequenceText.Parsed;
@@ -502,8 +517,10 @@ export function wrapCastExpression(data: T.CastExpression, tree: TreeHandle): T.
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapCastExpression$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		types: O.objectCastExpression$with$types,
 		value: O.objectCastExpression$with$value,
@@ -601,8 +618,10 @@ export function wrapAssignmentExpression(
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapAssignmentExpression$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		left: O.objectAssignmentExpression$with$left,
 		operator: O.objectAssignmentExpression$with$operator,
@@ -671,8 +690,10 @@ export function wrapBinaryExpression(data: T.BinaryExpression, tree: TreeHandle)
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapBinaryExpression$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		left: O.objectBinaryExpression$with$left,
 		operator: O.objectBinaryExpression$with$operator,
@@ -743,8 +764,10 @@ export function wrapInstanceofExpression(
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapInstanceofExpression$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		left: O.objectInstanceofExpression$with$left,
 		right: O.objectInstanceofExpression$with$right,
@@ -802,8 +825,10 @@ export function wrapLambdaExpression(data: T.LambdaExpression, tree: TreeHandle)
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapLambdaExpression$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		parameters: O.objectLambdaExpression$with$parameters,
 		body: O.objectLambdaExpression$with$body,
@@ -860,8 +885,10 @@ export function wrapInferredParameters(data: T.InferredParameters, tree: TreeHan
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapInferredParameters$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { elements: O.objectInferredParameters$with$elements, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.InferredParameters.Parsed;
@@ -907,8 +934,10 @@ export function wrapTernaryExpression(data: T.TernaryExpression, tree: TreeHandl
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapTernaryExpression$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		condition: O.objectTernaryExpression$with$condition,
 		consequence: O.objectTernaryExpression$with$consequence,
@@ -976,8 +1005,10 @@ export function wrapUnaryExpression(data: T.UnaryExpression, tree: TreeHandle): 
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapUnaryExpression$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		operator: O.objectUnaryExpression$with$operator,
 		operand: O.objectUnaryExpression$with$operand,
@@ -1039,8 +1070,10 @@ export function wrapArrayCreationExpression(
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapArrayCreationExpression$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		annotations: O.objectArrayCreationExpression$with$annotations,
 		type: O.objectArrayCreationExpression$with$type,
@@ -1111,8 +1144,10 @@ export function wrapDimensionsExpr(data: T.DimensionsExpr, tree: TreeHandle): T.
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapDimensionsExpr$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		annotations: O.objectDimensionsExpr$with$annotations,
 		expression: O.objectDimensionsExpr$with$expression,
@@ -1172,8 +1207,10 @@ export function wrapParenthesizedExpression(
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapParenthesizedExpression$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { expression: O.objectParenthesizedExpression$with$expression, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.ParenthesizedExpression.Parsed;
@@ -1217,8 +1254,10 @@ export function wrapClassLiteral(data: T.ClassLiteral, tree: TreeHandle): T.Clas
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapClassLiteral$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { content: O.objectClassLiteral$with$content, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.ClassLiteral.Parsed;
@@ -1262,8 +1301,10 @@ export function wrapObjectCreationExpression(
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapObjectCreationExpression$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { content: O.objectObjectCreationExpression$with$content, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.ObjectCreationExpression.Parsed;
@@ -1314,8 +1355,10 @@ export function wrapUnqualifiedObjectCreationExpression(
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapUnqualifiedObjectCreationExpression$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		typeArguments: O.objectUnqualifiedObjectCreationExpression$with$typeArguments,
 		annotations: O.objectUnqualifiedObjectCreationExpression$with$annotations,
@@ -1430,8 +1473,10 @@ export function wrapFieldAccess(data: T.FieldAccess, tree: TreeHandle): T.FieldA
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapFieldAccess$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		object: O.objectFieldAccess$with$object,
 		property: O.objectFieldAccess$with$property,
@@ -1483,8 +1528,10 @@ export function wrapTemplateExpression(data: T.TemplateExpression, tree: TreeHan
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapTemplateExpression$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		templateProcessor: O.objectTemplateExpression$with$templateProcessor,
 		templateArgument: O.objectTemplateExpression$with$templateArgument,
@@ -1548,8 +1595,10 @@ export function wrapArrayAccess(data: T.ArrayAccess, tree: TreeHandle): T.ArrayA
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapArrayAccess$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { array: O.objectArrayAccess$with$array, index: O.objectArrayAccess$with$index, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.ArrayAccess.Parsed;
@@ -1597,8 +1646,10 @@ export function wrapMethodInvocation(data: T.MethodInvocation, tree: TreeHandle)
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapMethodInvocation$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		content: O.objectMethodInvocation$with$content,
 		arguments: O.objectMethodInvocation$with$arguments,
@@ -1684,8 +1735,10 @@ export function wrapArgumentList(data: T.ArgumentList, tree: TreeHandle): T.Argu
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapArgumentList$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { expressions: O.objectArgumentList$with$expressions, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, inner: objectInner, [RECEIVER]: node };
 	return node as unknown as T.ArgumentList.Parsed;
@@ -1731,8 +1784,10 @@ export function wrapMethodReference(data: T.MethodReference, tree: TreeHandle): 
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapMethodReference$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		content: O.objectMethodReference$with$content,
 		typeArguments: O.objectMethodReference$with$typeArguments,
@@ -1801,8 +1856,10 @@ export function wrapTypeArguments(data: T.TypeArguments, tree: TreeHandle): T.Ty
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapTypeArguments$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { elements: O.objectTypeArguments$with$elements, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, inner: objectInner, [RECEIVER]: node };
 	return node as unknown as T.TypeArguments.Parsed;
@@ -1847,8 +1904,10 @@ export function wrapWildcard(data: T.Wildcard, tree: TreeHandle): T.Wildcard.Par
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapWildcard$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		annotations: O.objectWildcard$with$annotations,
 		wildcardBounds: O.objectWildcard$with$wildcardBounds,
@@ -1925,8 +1984,10 @@ export function wrapWildcardBounds(data: T.WildcardBounds, tree: TreeHandle): T.
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapWildcardBounds$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { content: O.objectWildcardBounds$with$content, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.WildcardBounds.Parsed;
@@ -1970,8 +2031,10 @@ export function wrapDimensions(data: T.Dimensions, tree: TreeHandle): T.Dimensio
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapDimensions$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { annotations: O.objectDimensions$with$annotations, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.Dimensions.Parsed;
@@ -2016,8 +2079,10 @@ export function wrapSwitchExpression(data: T.SwitchExpression, tree: TreeHandle)
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapSwitchExpression$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		condition: O.objectSwitchExpression$with$condition,
 		body: O.objectSwitchExpression$with$body,
@@ -2125,8 +2190,10 @@ export function wrapSwitchBlock(data: T.SwitchBlock, tree: TreeHandle): T.Switch
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapSwitchBlock$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { contents: O.objectSwitchBlock$with$contents, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.SwitchBlock.Parsed;
@@ -2174,8 +2241,10 @@ export function wrapSwitchBlockStatementGroup(
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapSwitchBlockStatementGroup$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		switchLabels: O.objectSwitchBlockStatementGroup$with$switchLabels,
 		statements: O.objectSwitchBlockStatementGroup$with$statements,
@@ -2241,8 +2310,10 @@ export function wrapSwitchRule(data: T.SwitchRule, tree: TreeHandle): T.SwitchRu
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapSwitchRule$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		switchLabel: O.objectSwitchRule$with$switchLabel,
 		content: O.objectSwitchRule$with$content,
@@ -2296,8 +2367,10 @@ export function wrapSwitchLabel(data: T.SwitchLabel, tree: TreeHandle): T.Switch
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapSwitchLabel$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { switchLabelArm: O.objectSwitchLabel$with$switchLabelArm, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.SwitchLabel.Parsed;
@@ -2341,8 +2414,10 @@ export function wrapPattern(data: T.Pattern, tree: TreeHandle): T.Pattern.Parsed
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapPattern$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { content: O.objectPattern$with$content, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.Pattern.Parsed;
@@ -2385,8 +2460,10 @@ export function wrapTypePattern(data: T.TypePattern, tree: TreeHandle): T.TypePa
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapTypePattern$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		final: O.objectTypePattern$with$final,
 		type: O.objectTypePattern$with$type,
@@ -2445,8 +2522,10 @@ export function wrapRecordPattern(data: T.RecordPattern, tree: TreeHandle): T.Re
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapRecordPattern$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		content: O.objectRecordPattern$with$content,
 		recordPatternBody: O.objectRecordPattern$with$recordPatternBody,
@@ -2535,8 +2614,10 @@ export function wrapRecordPatternBody(data: T.RecordPatternBody, tree: TreeHandl
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapRecordPatternBody$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { elements: O.objectRecordPatternBody$with$elements, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, inner: objectInner, [RECEIVER]: node };
 	return node as unknown as T.RecordPatternBody.Parsed;
@@ -2583,8 +2664,10 @@ export function wrapRecordPatternComponent(
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapRecordPatternComponent$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { content: O.objectRecordPatternComponent$with$content, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.RecordPatternComponent.Parsed;
@@ -2628,8 +2711,10 @@ export function wrapGuard(data: T.Guard, tree: TreeHandle): T.Guard.Parsed {
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapGuard$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { expression: O.objectGuard$with$expression, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.Guard.Parsed;
@@ -2670,8 +2755,10 @@ export function wrapBlock(data: T.Block, tree: TreeHandle): T.Block.Parsed {
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapBlock$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { statements: O.objectBlock$with$statements, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, inner: objectInner, [RECEIVER]: node };
 	return node as unknown as T.Block.Parsed;
@@ -2715,8 +2802,10 @@ export function wrapExpressionStatement(data: T.ExpressionStatement, tree: TreeH
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapExpressionStatement$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { expression: O.objectExpressionStatement$with$expression, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.ExpressionStatement.Parsed;
@@ -2761,8 +2850,10 @@ export function wrapLabeledStatement(data: T.LabeledStatement, tree: TreeHandle)
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapLabeledStatement$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		identifier: O.objectLabeledStatement$with$identifier,
 		statement: O.objectLabeledStatement$with$statement,
@@ -2819,8 +2910,10 @@ export function wrapAssertStatement(data: T.AssertStatement, tree: TreeHandle): 
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapAssertStatement$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { content: O.objectAssertStatement$with$content, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.AssertStatement.Parsed;
@@ -2865,8 +2958,10 @@ export function wrapDoStatement(data: T.DoStatement, tree: TreeHandle): T.DoStat
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapDoStatement$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { body: O.objectDoStatement$with$body, condition: O.objectDoStatement$with$condition, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.DoStatement.Parsed;
@@ -2938,8 +3033,10 @@ export function wrapBreakStatement(data: T.BreakStatement, tree: TreeHandle): T.
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapBreakStatement$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { label: O.objectBreakStatement$with$label, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, inner: objectInner, [RECEIVER]: node };
 	return node as unknown as T.BreakStatement.Parsed;
@@ -2980,8 +3077,10 @@ export function wrapContinueStatement(data: T.ContinueStatement, tree: TreeHandl
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapContinueStatement$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { label: O.objectContinueStatement$with$label, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, inner: objectInner, [RECEIVER]: node };
 	return node as unknown as T.ContinueStatement.Parsed;
@@ -3025,8 +3124,10 @@ export function wrapReturnStatement(data: T.ReturnStatement, tree: TreeHandle): 
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapReturnStatement$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { expression: O.objectReturnStatement$with$expression, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, inner: objectInner, [RECEIVER]: node };
 	return node as unknown as T.ReturnStatement.Parsed;
@@ -3070,8 +3171,10 @@ export function wrapYieldStatement(data: T.YieldStatement, tree: TreeHandle): T.
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapYieldStatement$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { expression: O.objectYieldStatement$with$expression, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.YieldStatement.Parsed;
@@ -3119,8 +3222,10 @@ export function wrapSynchronizedStatement(
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapSynchronizedStatement$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		parenthesizedExpression: O.objectSynchronizedStatement$with$parenthesizedExpression,
 		body: O.objectSynchronizedStatement$with$body,
@@ -3236,8 +3341,10 @@ export function wrapThrowStatement(data: T.ThrowStatement, tree: TreeHandle): T.
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapThrowStatement$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { expression: O.objectThrowStatement$with$expression, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.ThrowStatement.Parsed;
@@ -3282,8 +3389,10 @@ export function wrapCatchClause(data: T.CatchClause, tree: TreeHandle): T.CatchC
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapCatchClause$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		catchFormalParameter: O.objectCatchClause$with$catchFormalParameter,
 		body: O.objectCatchClause$with$body,
@@ -3375,8 +3484,10 @@ export function wrapCatchFormalParameter(
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapCatchFormalParameter$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		modifiers: O.objectCatchFormalParameter$with$modifiers,
 		catchType: O.objectCatchFormalParameter$with$catchType,
@@ -3491,8 +3602,10 @@ export function wrapCatchType(data: T.CatchType, tree: TreeHandle): T.CatchType.
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapCatchType$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { unannotatedTypes: O.objectCatchType$with$unannotatedTypes, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.CatchType.Parsed;
@@ -3539,8 +3652,10 @@ export function wrapFinallyClause(data: T.FinallyClause, tree: TreeHandle): T.Fi
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapFinallyClause$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { block: O.objectFinallyClause$with$block, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.FinallyClause.Parsed;
@@ -3619,8 +3734,10 @@ export function wrapTryWithResourcesStatement(
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapTryWithResourcesStatement$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		resources: O.objectTryWithResourcesStatement$with$resources,
 		body: O.objectTryWithResourcesStatement$with$body,
@@ -3799,8 +3916,10 @@ export function wrapResourceSpecification(
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapResourceSpecification$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { resources: O.objectResourceSpecification$with$resources, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	holdReadItems(
@@ -3872,8 +3991,10 @@ export function wrapResource(data: T.Resource, tree: TreeHandle): T.Resource.Par
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapResource$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { content: O.objectResource$with$content, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.Resource.Parsed;
@@ -3916,8 +4037,10 @@ export function wrapIfStatement(data: T.IfStatement, tree: TreeHandle): T.IfStat
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapIfStatement$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		condition: O.objectIfStatement$with$condition,
 		consequence: O.objectIfStatement$with$consequence,
@@ -4007,8 +4130,10 @@ export function wrapWhileStatement(data: T.WhileStatement, tree: TreeHandle): T.
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapWhileStatement$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		condition: O.objectWhileStatement$with$condition,
 		body: O.objectWhileStatement$with$body,
@@ -4087,8 +4212,10 @@ export function wrapForStatement(data: T.ForStatement, tree: TreeHandle): T.ForS
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapForStatement$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		content: O.objectForStatement$with$content,
 		condition: O.objectForStatement$with$condition,
@@ -4167,8 +4294,10 @@ export function wrapEnhancedForStatement(
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapEnhancedForStatement$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		modifiers: O.objectEnhancedForStatement$with$modifiers,
 		type: O.objectEnhancedForStatement$with$type,
@@ -4275,8 +4404,10 @@ export function wrapMarkerAnnotation(data: T.MarkerAnnotation, tree: TreeHandle)
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapMarkerAnnotation$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { name: O.objectMarkerAnnotation$with$name, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.MarkerAnnotation.Parsed;
@@ -4321,8 +4452,10 @@ export function wrapAnnotation(data: T.Annotation, tree: TreeHandle): T.Annotati
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapAnnotation$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { name: O.objectAnnotation$with$name, arguments: O.objectAnnotation$with$arguments, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.Annotation.Parsed;
@@ -4408,8 +4541,10 @@ export function wrapAnnotationArgumentList(
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapAnnotationArgumentList$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { contents: O.objectAnnotationArgumentList$with$contents, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.AnnotationArgumentList.Parsed;
@@ -4457,8 +4592,10 @@ export function wrapElementValuePair(data: T.ElementValuePair, tree: TreeHandle)
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapElementValuePair$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { key: O.objectElementValuePair$with$key, value: O.objectElementValuePair$with$value, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.ElementValuePair.Parsed;
@@ -4551,8 +4688,10 @@ export function wrapElementValueArrayInitializer(
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapElementValueArrayInitializer$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { elementValues: O.objectElementValueArrayInitializer$with$elementValues, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, inner: objectInner, [RECEIVER]: node };
 	holdReadItems(
@@ -4635,8 +4774,10 @@ export function wrapModuleDeclaration(data: T.ModuleDeclaration, tree: TreeHandl
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapModuleDeclaration$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		annotations: O.objectModuleDeclaration$with$annotations,
 		reflective: O.objectModuleDeclaration$with$reflective,
@@ -4745,8 +4886,10 @@ export function wrapModuleBody(data: T.ModuleBody, tree: TreeHandle): T.ModuleBo
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapModuleBody$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { moduleDirectives: O.objectModuleBody$with$moduleDirectives, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, inner: objectInner, [RECEIVER]: node };
 	return node as unknown as T.ModuleBody.Parsed;
@@ -4797,8 +4940,10 @@ export function wrapRequiresModuleDirective(
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapRequiresModuleDirective$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		modifiers: O.objectRequiresModuleDirective$with$modifiers,
 		module: O.objectRequiresModuleDirective$with$module,
@@ -4862,8 +5007,10 @@ export function wrapExportsModuleDirective(
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapExportsModuleDirective$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		package: O.objectExportsModuleDirective$with$package,
 		modules: O.objectExportsModuleDirective$with$modules,
@@ -4924,8 +5071,10 @@ export function wrapOpensModuleDirective(
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapOpensModuleDirective$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		package: O.objectOpensModuleDirective$with$package,
 		modules: O.objectOpensModuleDirective$with$modules,
@@ -4982,8 +5131,10 @@ export function wrapUsesModuleDirective(data: T.UsesModuleDirective, tree: TreeH
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapUsesModuleDirective$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { type: O.objectUsesModuleDirective$with$type, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.UsesModuleDirective.Parsed;
@@ -5031,8 +5182,10 @@ export function wrapProvidesModuleDirective(
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapProvidesModuleDirective$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		provided: O.objectProvidesModuleDirective$with$provided,
 		providers: O.objectProvidesModuleDirective$with$providers,
@@ -5093,8 +5246,10 @@ export function wrapPackageDeclaration(data: T.PackageDeclaration, tree: TreeHan
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapPackageDeclaration$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		annotations: O.objectPackageDeclaration$with$annotations,
 		name: O.objectPackageDeclaration$with$name,
@@ -5155,8 +5310,10 @@ export function wrapImportDeclaration(data: T.ImportDeclaration, tree: TreeHandl
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapImportDeclaration$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		static: O.objectImportDeclaration$with$static,
 		argument: O.objectImportDeclaration$with$argument,
@@ -5213,8 +5370,10 @@ export function wrapAsterisk(data: T.Asterisk, tree: TreeHandle): T.Asterisk.Par
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapAsterisk$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { path: O.objectAsterisk$with$path, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.Asterisk.Parsed;
@@ -5258,8 +5417,10 @@ export function wrapEnumDeclaration(data: T.EnumDeclaration, tree: TreeHandle): 
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapEnumDeclaration$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		modifiers: O.objectEnumDeclaration$with$modifiers,
 		name: O.objectEnumDeclaration$with$name,
@@ -5373,8 +5534,10 @@ export function wrapEnumBody(data: T.EnumBody, tree: TreeHandle): T.EnumBody.Par
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapEnumBody$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		enumConstants: O.objectEnumBody$with$enumConstants,
 		enumBodyDeclarations: O.objectEnumBody$with$enumBodyDeclarations,
@@ -5476,8 +5639,10 @@ export function wrapEnumBodyDeclarations(
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapEnumBodyDeclarations$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { classBodyDeclarations: O.objectEnumBodyDeclarations$with$classBodyDeclarations, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.EnumBodyDeclarations.Parsed;
@@ -5532,8 +5697,10 @@ export function wrapEnumConstant(data: T.EnumConstant, tree: TreeHandle): T.Enum
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapEnumConstant$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		modifiers: O.objectEnumConstant$with$modifiers,
 		name: O.objectEnumConstant$with$name,
@@ -5625,8 +5792,10 @@ export function wrapClassDeclaration(data: T.ClassDeclaration, tree: TreeHandle)
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapClassDeclaration$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		modifiers: O.objectClassDeclaration$with$modifiers,
 		name: O.objectClassDeclaration$with$name,
@@ -5869,8 +6038,10 @@ export function wrapModifiers(data: T.Modifiers, tree: TreeHandle): T.Modifiers.
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapModifiers$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { elements: O.objectModifiers$with$elements, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.Modifiers.Parsed;
@@ -5914,8 +6085,10 @@ export function wrapTypeParameters(data: T.TypeParameters, tree: TreeHandle): T.
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapTypeParameters$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { typeParameters: O.objectTypeParameters$with$typeParameters, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.TypeParameters.Parsed;
@@ -5964,8 +6137,10 @@ export function wrapTypeParameter(data: T.TypeParameter, tree: TreeHandle): T.Ty
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapTypeParameter$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		annotations: O.objectTypeParameter$with$annotations,
 		identifier: O.objectTypeParameter$with$identifier,
@@ -6061,8 +6236,10 @@ export function wrapTypeBound(data: T.TypeBound, tree: TreeHandle): T.TypeBound.
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapTypeBound$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { types: O.objectTypeBound$with$types, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.TypeBound.Parsed;
@@ -6103,8 +6280,10 @@ export function wrapSuperclass(data: T.Superclass, tree: TreeHandle): T.Supercla
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapSuperclass$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { type: O.objectSuperclass$with$type, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.Superclass.Parsed;
@@ -6145,8 +6324,10 @@ export function wrapSuperInterfaces(data: T.SuperInterfaces, tree: TreeHandle): 
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapSuperInterfaces$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { typeList: O.objectSuperInterfaces$with$typeList, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.SuperInterfaces.Parsed;
@@ -6218,8 +6399,10 @@ export function wrapTypeList(data: T.TypeList, tree: TreeHandle): T.TypeList.Par
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapTypeList$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { types: O.objectTypeList$with$types, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.TypeList.Parsed;
@@ -6260,8 +6443,10 @@ export function wrapPermits(data: T.Permits, tree: TreeHandle): T.Permits.Parsed
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapPermits$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { typeList: O.objectPermits$with$typeList, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.Permits.Parsed;
@@ -6333,8 +6518,10 @@ export function wrapClassBody(data: T.ClassBody, tree: TreeHandle): T.ClassBody.
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapClassBody$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { classBodyDeclarations: O.objectClassBody$with$classBodyDeclarations, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, inner: objectInner, [RECEIVER]: node };
 	return node as unknown as T.ClassBody.Parsed;
@@ -6381,8 +6568,10 @@ export function wrapStaticInitializer(data: T.StaticInitializer, tree: TreeHandl
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapStaticInitializer$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { block: O.objectStaticInitializer$with$block, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.StaticInitializer.Parsed;
@@ -6463,8 +6652,10 @@ export function wrapConstructorDeclaration(
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapConstructorDeclaration$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		modifiers: O.objectConstructorDeclaration$with$modifiers,
 		typeParameters: O.objectConstructorDeclaration$with$typeParameters,
@@ -6628,8 +6819,10 @@ export function wrapConstructorBody(data: T.ConstructorBody, tree: TreeHandle): 
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapConstructorBody$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		explicitConstructorInvocation: O.objectConstructorBody$with$explicitConstructorInvocation,
 		statements: O.objectConstructorBody$with$statements,
@@ -6698,8 +6891,10 @@ export function wrapExplicitConstructorInvocation(
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapExplicitConstructorInvocation$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		content: O.objectExplicitConstructorInvocation$with$content,
 		arguments: O.objectExplicitConstructorInvocation$with$arguments,
@@ -6789,8 +6984,10 @@ export function wrapScopedIdentifier(data: T.ScopedIdentifier, tree: TreeHandle)
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapScopedIdentifier$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		scope: O.objectScopedIdentifier$with$scope,
 		name: O.objectScopedIdentifier$with$name,
@@ -6849,8 +7046,10 @@ export function wrapFieldDeclaration(data: T.FieldDeclaration, tree: TreeHandle)
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapFieldDeclaration$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		modifiers: O.objectFieldDeclaration$with$modifiers,
 		type: O.objectFieldDeclaration$with$type,
@@ -6930,8 +7129,10 @@ export function wrapRecordDeclaration(data: T.RecordDeclaration, tree: TreeHandl
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapRecordDeclaration$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		modifiers: O.objectRecordDeclaration$with$modifiers,
 		name: O.objectRecordDeclaration$with$name,
@@ -7112,8 +7313,10 @@ export function wrapAnnotationTypeDeclaration(
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapAnnotationTypeDeclaration$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		modifiers: O.objectAnnotationTypeDeclaration$with$modifiers,
 		name: O.objectAnnotationTypeDeclaration$with$name,
@@ -7190,8 +7393,10 @@ export function wrapAnnotationTypeBody(data: T.AnnotationTypeBody, tree: TreeHan
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapAnnotationTypeBody$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { elements: O.objectAnnotationTypeBody$with$elements, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, inner: objectInner, [RECEIVER]: node };
 	return node as unknown as T.AnnotationTypeBody.Parsed;
@@ -7242,8 +7447,10 @@ export function wrapAnnotationTypeElementDeclaration(
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapAnnotationTypeElementDeclaration$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		modifiers: O.objectAnnotationTypeElementDeclaration$with$modifiers,
 		type: O.objectAnnotationTypeElementDeclaration$with$type,
@@ -7354,8 +7561,10 @@ export function wrapInterfaceDeclaration(
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapInterfaceDeclaration$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		modifiers: O.objectInterfaceDeclaration$with$modifiers,
 		name: O.objectInterfaceDeclaration$with$name,
@@ -7577,8 +7786,10 @@ export function wrapExtendsInterfaces(data: T.ExtendsInterfaces, tree: TreeHandl
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapExtendsInterfaces$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { typeList: O.objectExtendsInterfaces$with$typeList, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.ExtendsInterfaces.Parsed;
@@ -7650,8 +7861,10 @@ export function wrapInterfaceBody(data: T.InterfaceBody, tree: TreeHandle): T.In
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapInterfaceBody$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { elements: O.objectInterfaceBody$with$elements, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, inner: objectInner, [RECEIVER]: node };
 	return node as unknown as T.InterfaceBody.Parsed;
@@ -7697,8 +7910,10 @@ export function wrapConstantDeclaration(data: T.ConstantDeclaration, tree: TreeH
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapConstantDeclaration$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		modifiers: O.objectConstantDeclaration$with$modifiers,
 		type: O.objectConstantDeclaration$with$type,
@@ -7775,8 +7990,10 @@ export function wrapVariableDeclarator(data: T.VariableDeclarator, tree: TreeHan
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapVariableDeclarator$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		name: O.objectVariableDeclarator$with$name,
 		dimensions: O.objectVariableDeclarator$with$dimensions,
@@ -7886,8 +8103,10 @@ export function wrapArrayInitializer(data: T.ArrayInitializer, tree: TreeHandle)
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapArrayInitializer$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { variableInitializers: O.objectArrayInitializer$with$variableInitializers, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, inner: objectInner, [RECEIVER]: node };
 	holdReadItems(
@@ -7968,8 +8187,10 @@ export function wrapAnnotatedType(data: T.AnnotatedType, tree: TreeHandle): T.An
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapAnnotatedType$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		annotations: O.objectAnnotatedType$with$annotations,
 		unannotatedType: O.objectAnnotatedType$with$unannotatedType,
@@ -8031,8 +8252,10 @@ export function wrapScopedTypeIdentifier(
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapScopedTypeIdentifier$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		qualifier: O.objectScopedTypeIdentifier$with$qualifier,
 		annotations: O.objectScopedTypeIdentifier$with$annotations,
@@ -8103,8 +8326,10 @@ export function wrapGenericType(data: T.GenericType, tree: TreeHandle): T.Generi
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapGenericType$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		content: O.objectGenericType$with$content,
 		typeArguments: O.objectGenericType$with$typeArguments,
@@ -8188,8 +8413,10 @@ export function wrapArrayType(data: T.ArrayType, tree: TreeHandle): T.ArrayType.
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapArrayType$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		element: O.objectArrayType$with$element,
 		dimensions: O.objectArrayType$with$dimensions,
@@ -8251,8 +8478,10 @@ export function wrapFormalParameter(data: T.FormalParameter, tree: TreeHandle): 
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapFormalParameter$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		modifiers: O.objectFormalParameter$with$modifiers,
 		type: O.objectFormalParameter$with$type,
@@ -8335,8 +8564,10 @@ export function wrapReceiverParameter(data: T.ReceiverParameter, tree: TreeHandl
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapReceiverParameter$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		annotations: O.objectReceiverParameter$with$annotations,
 		unannotatedType: O.objectReceiverParameter$with$unannotatedType,
@@ -8415,8 +8646,10 @@ export function wrapSpreadParameter(data: T.SpreadParameter, tree: TreeHandle): 
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapSpreadParameter$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		modifiers: O.objectSpreadParameter$with$modifiers,
 		unannotatedType: O.objectSpreadParameter$with$unannotatedType,
@@ -8504,8 +8737,10 @@ export function wrapThrows(data: T.Throws, tree: TreeHandle): T.Throws.Parsed {
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapThrows$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { types: O.objectThrows$with$types, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.Throws.Parsed;
@@ -8551,8 +8786,10 @@ export function wrapLocalVariableDeclaration(
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapLocalVariableDeclaration$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		modifiers: O.objectLocalVariableDeclaration$with$modifiers,
 		type: O.objectLocalVariableDeclaration$with$type,
@@ -8635,8 +8872,10 @@ export function wrapMethodDeclaration(data: T.MethodDeclaration, tree: TreeHandl
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapMethodDeclaration$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		modifiers: O.objectMethodDeclaration$with$modifiers,
 		typeParameters: O.objectMethodDeclaration$with$typeParameters,
@@ -8847,8 +9086,10 @@ export function wrapCompactConstructorDeclaration(
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapCompactConstructorDeclaration$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		modifiers: O.objectCompactConstructorDeclaration$with$modifiers,
 		name: O.objectCompactConstructorDeclaration$with$name,
@@ -8951,8 +9192,10 @@ export function wrapLineComment(data: T.LineComment, tree: TreeHandle): T.LineCo
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapLineComment$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { content: O.objectLineComment$with$content, [RECEIVER]: node };
 	return node as unknown as T.LineComment.Parsed;
 }
@@ -8991,8 +9234,10 @@ export function wrapBlockComment(data: T.BlockComment, tree: TreeHandle): T.Bloc
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapBlockComment$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { content: O.objectBlockComment$with$content, [RECEIVER]: node };
 	return node as unknown as T.BlockComment.Parsed;
 }
@@ -9041,8 +9286,10 @@ export function wrapDecimalFloatingPointLiteralArm1(
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapDecimalFloatingPointLiteralArm1$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		content: O.objectDecimalFloatingPointLiteralArm1$with$content,
 		content2: O.objectDecimalFloatingPointLiteralArm1$with$content2,
@@ -9102,8 +9349,10 @@ export function wrapDecimalFloatingPointLiteralArm2(
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapDecimalFloatingPointLiteralArm2$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { content: O.objectDecimalFloatingPointLiteralArm2$with$content, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.DecimalFloatingPointLiteralArm2.Parsed;
@@ -9152,8 +9401,10 @@ export function wrapDecimalFloatingPointLiteralArm3Arm1(
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapDecimalFloatingPointLiteralArm3Arm1$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		content: O.objectDecimalFloatingPointLiteralArm3Arm1$with$content,
 		suffix: O.objectDecimalFloatingPointLiteralArm3Arm1$with$suffix,
@@ -9231,8 +9482,10 @@ export function wrapDecimalFloatingPointLiteralArm3Arm2(
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapDecimalFloatingPointLiteralArm3Arm2$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		content: O.objectDecimalFloatingPointLiteralArm3Arm2$with$content,
 		suffix: O.objectDecimalFloatingPointLiteralArm3Arm2$with$suffix,
@@ -9310,8 +9563,10 @@ export function wrapHexFloatingPointLiteralArm2(
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapHexFloatingPointLiteralArm2$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		prefix: O.objectHexFloatingPointLiteralArm2$with$prefix,
 		content: O.objectHexFloatingPointLiteralArm2$with$content,
@@ -9378,8 +9633,10 @@ export function wrapEscapeSequenceArm1(data: T.EscapeSequenceArm1, tree: TreeHan
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapEscapeSequenceArm1$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { content: O.objectEscapeSequenceArm1$with$content, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.EscapeSequenceArm1.Parsed;
@@ -9423,8 +9680,10 @@ export function wrapEscapeSequenceArm2(data: T.EscapeSequenceArm2, tree: TreeHan
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapEscapeSequenceArm2$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { content: O.objectEscapeSequenceArm2$with$content, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.EscapeSequenceArm2.Parsed;
@@ -9468,8 +9727,10 @@ export function wrapEscapeSequenceArm3(data: T.EscapeSequenceArm3, tree: TreeHan
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapEscapeSequenceArm3$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { content: O.objectEscapeSequenceArm3$with$content, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.EscapeSequenceArm3.Parsed;
@@ -9513,8 +9774,10 @@ export function wrapEscapeSequenceArm4(data: T.EscapeSequenceArm4, tree: TreeHan
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapEscapeSequenceArm4$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { content: O.objectEscapeSequenceArm4$with$content, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.EscapeSequenceArm4.Parsed;
@@ -9558,8 +9821,10 @@ export function wrapEscapeSequenceArm5(data: T.EscapeSequenceArm5, tree: TreeHan
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapEscapeSequenceArm5$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { content: O.objectEscapeSequenceArm5$with$content, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.EscapeSequenceArm5.Parsed;
@@ -9606,8 +9871,10 @@ export function wrapArrayCreationExpressionArm1(
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapArrayCreationExpressionArm1$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { dimensions: O.objectArrayCreationExpressionArm1$with$dimensions, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.ArrayCreationExpressionArm1.Parsed;
@@ -9660,8 +9927,10 @@ export function wrapArrayCreationExpressionArm2(
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapArrayCreationExpressionArm2$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		dimensions: O.objectArrayCreationExpressionArm2$with$dimensions,
 		value: O.objectArrayCreationExpressionArm2$with$value,
@@ -9793,8 +10062,10 @@ export function wrapResources(data: T.Resources, tree: TreeHandle): T.Resources.
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapResources$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { items: O.objectResources$with$items, delimiter: O.objectResources$with$delimiter, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	holdReadItems(node, wrapResources$listRead);
@@ -9922,8 +10193,10 @@ export function wrapElementValues(data: T.ElementValues, tree: TreeHandle): T.El
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapElementValues$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		items: O.objectElementValues$with$items,
 		delimiter: O.objectElementValues$with$delimiter,
@@ -10044,8 +10317,10 @@ export function wrapEnumConstants(data: T.EnumConstants, tree: TreeHandle): T.En
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapEnumConstants$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		items: O.objectEnumConstants$with$items,
 		delimiter: O.objectEnumConstants$with$delimiter,
@@ -10130,8 +10405,10 @@ export function wrapExplicitConstructorInvocationArm1(
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapExplicitConstructorInvocationArm1$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		typeArguments: O.objectExplicitConstructorInvocationArm1$with$typeArguments,
 		constructor_: O.objectExplicitConstructorInvocationArm1$with$constructor_,
@@ -10203,8 +10480,10 @@ export function wrapExplicitConstructorInvocationArm2(
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapExplicitConstructorInvocationArm2$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		object: O.objectExplicitConstructorInvocationArm2$with$object,
 		typeArguments: O.objectExplicitConstructorInvocationArm2$with$typeArguments,
@@ -10308,8 +10587,10 @@ export function wrapVariableInitializers(
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapVariableInitializers$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		items: O.objectVariableInitializers$with$items,
 		delimiter: O.objectVariableInitializers$with$delimiter,
@@ -10386,8 +10667,10 @@ export function wrapCastExpressionArm(data: T.CastExpressionArm, tree: TreeHandl
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapCastExpressionArm$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		type: O.objectCastExpressionArm$with$type,
 		value: O.objectCastExpressionArm$with$value,
@@ -10452,8 +10735,10 @@ export function wrapObjectCreationExpressionArm(
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapObjectCreationExpressionArm$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		primaryExpression: O.objectObjectCreationExpressionArm$with$primaryExpression,
 		typeArguments: O.objectObjectCreationExpressionArm$with$typeArguments,
@@ -10606,8 +10891,10 @@ export function wrapMethodInvocationArm(data: T.MethodInvocationArm, tree: TreeH
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapMethodInvocationArm$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		object: O.objectMethodInvocationArm$with$object,
 		typeArguments: O.objectMethodInvocationArm$with$typeArguments,
@@ -10682,8 +10969,10 @@ export function wrapWildcardBoundsArm(data: T.WildcardBoundsArm, tree: TreeHandl
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapWildcardBoundsArm$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { type: O.objectWildcardBoundsArm$with$type, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.WildcardBoundsArm.Parsed;
@@ -10728,8 +11017,10 @@ export function wrapSwitchLabelArm(data: T.SwitchLabelArm, tree: TreeHandle): T.
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapSwitchLabelArm$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		contents: O.objectSwitchLabelArm$with$contents,
 		guard: O.objectSwitchLabelArm$with$guard,
@@ -10809,8 +11100,10 @@ export function wrapRecordPatternComponentArm(
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapRecordPatternComponentArm$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		unannotatedType: O.objectRecordPatternComponentArm$with$unannotatedType,
 		identifier: O.objectRecordPatternComponentArm$with$identifier,
@@ -10871,8 +11164,10 @@ export function wrapAssertStatementArm(data: T.AssertStatementArm, tree: TreeHan
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapAssertStatementArm$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		condition: O.objectAssertStatementArm$with$condition,
 		message: O.objectAssertStatementArm$with$message,
@@ -10933,8 +11228,10 @@ export function wrapResourceArm(data: T.ResourceArm, tree: TreeHandle): T.Resour
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapResourceArm$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		modifiers: O.objectResourceArm$with$modifiers,
 		type: O.objectResourceArm$with$type,
@@ -11022,8 +11319,10 @@ export function wrapForStatementArm(data: T.ForStatementArm, tree: TreeHandle): 
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapForStatementArm$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { inits: O.objectForStatementArm$with$inits, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.ForStatementArm.Parsed;
@@ -11067,8 +11366,10 @@ export function wrapQualifiedSuper(data: T.QualifiedSuper, tree: TreeHandle): T.
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapQualifiedSuper$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { object: O.objectQualifiedSuper$with$object, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.QualifiedSuper.Parsed;
@@ -11112,8 +11413,10 @@ export function wrapQualifiedThis(data: T.QualifiedThis, tree: TreeHandle): T.Qu
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapQualifiedThis$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { object: O.objectQualifiedThis$with$object, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.QualifiedThis.Parsed;
@@ -11157,8 +11460,10 @@ export function wrapFormalParametersReceiver(
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapFormalParametersReceiver$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { receiverParameter: O.objectFormalParametersReceiver$with$receiverParameter, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.FormalParametersReceiver.Parsed;
@@ -11209,8 +11514,10 @@ export function wrapFormalParametersList(
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapFormalParametersList$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		receiverParameter: O.objectFormalParametersList$with$receiverParameter,
 		elements: O.objectFormalParametersList$with$elements,
@@ -11270,8 +11577,10 @@ export function wrapStringLiteralLine(data: T.StringLiteralLine, tree: TreeHandl
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapStringLiteralLine$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { elements: O.objectStringLiteralLine$with$elements, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.StringLiteralLine.Parsed;
@@ -11319,8 +11628,10 @@ export function wrapStringLiteralTextBlock(
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapStringLiteralTextBlock$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		whiteSpace: O.objectStringLiteralTextBlock$with$whiteSpace,
 		elements: O.objectStringLiteralTextBlock$with$elements,
@@ -11391,8 +11702,10 @@ export function wrapTryStatementCatches(data: T.TryStatementCatches, tree: TreeH
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapTryStatementCatches$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		body: O.objectTryStatementCatches$with$body,
 		catchClauses: O.objectTryStatementCatches$with$catchClauses,
@@ -11483,8 +11796,10 @@ export function wrapTryStatementFinally(data: T.TryStatementFinally, tree: TreeH
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapTryStatementFinally$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		body: O.objectTryStatementFinally$with$body,
 		catchClauses: O.objectTryStatementFinally$with$catchClauses,
@@ -11633,8 +11948,10 @@ export function wrapUpdateExpressionPostfix(
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapUpdateExpressionPostfix$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		expression: O.objectUpdateExpressionPostfix$with$expression,
 		operator: O.objectUpdateExpressionPostfix$with$operator,
@@ -11695,8 +12012,10 @@ export function wrapUpdateExpressionPrefix(
 		[READ_TREE]: tree,
 		[INPUT]: data,
 		[WITH]: wrapUpdateExpressionPrefix$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		operator: O.objectUpdateExpressionPrefix$with$operator,
 		expression: O.objectUpdateExpressionPrefix$with$expression,
@@ -11755,8 +12074,10 @@ function viewProgram(data: RecordPosition, tree: TreeHandle): T.Program.Parsed {
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { toplevelStatements: $with$toplevelStatements, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, inner: $trivia$inner, [RECEIVER]: node };
 	return node as unknown as T.Program.Parsed;
@@ -11792,8 +12113,10 @@ function viewOctalIntegerLiteral(data: RecordPosition, tree: TreeHandle): T.Octa
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { prefix: $with$prefix, content: $with$content, suffix: $with$suffix, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	node.$verbatim = viewSlot<string | undefined>(node, 5);
@@ -11830,8 +12153,10 @@ function viewBinaryIntegerLiteral(data: RecordPosition, tree: TreeHandle): T.Bin
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { prefix: $with$prefix, content: $with$content, suffix: $with$suffix, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	node.$verbatim = viewSlot<string | undefined>(node, 5);
@@ -11860,8 +12185,10 @@ function viewCharacterLiteral(data: RecordPosition, tree: TreeHandle): T.Charact
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { content: $with$content, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	node.$verbatim = viewSlot<string | undefined>(node, 3);
@@ -11889,8 +12216,10 @@ function viewStringInterpolation(data: RecordPosition, tree: TreeHandle): T.Stri
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { expression: $with$expression, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.StringInterpolation.Parsed;
@@ -11917,8 +12246,10 @@ function viewMultilineStringLiteralArm1(data: RecordPosition, tree: TreeHandle):
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { content: $with$content, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.MultilineStringLiteralArm1.Parsed;
@@ -11946,8 +12277,10 @@ function viewEscapeSequenceText(data: RecordPosition, tree: TreeHandle): T.Escap
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { content: $with$content, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	node.$verbatim = viewSlot<string | undefined>(node, 3);
@@ -11983,8 +12316,10 @@ function viewCastExpression(data: RecordPosition, tree: TreeHandle): T.CastExpre
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { types: $with$types, value: $with$value, castExpressionArm: $with$castExpressionArm, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.CastExpression.Parsed;
@@ -12019,8 +12354,10 @@ function viewAssignmentExpression(data: RecordPosition, tree: TreeHandle): T.Ass
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { left: $with$left, operator: $with$operator, right: $with$right, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.AssignmentExpression.Parsed;
@@ -12055,8 +12392,10 @@ function viewBinaryExpression(data: RecordPosition, tree: TreeHandle): T.BinaryE
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { left: $with$left, operator: $with$operator, right: $with$right, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.BinaryExpression.Parsed;
@@ -12087,8 +12426,10 @@ function viewInstanceofExpression(data: RecordPosition, tree: TreeHandle): T.Ins
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { left: $with$left, right: $with$right, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.InstanceofExpression.Parsed;
@@ -12119,8 +12460,10 @@ function viewLambdaExpression(data: RecordPosition, tree: TreeHandle): T.LambdaE
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { parameters: $with$parameters, body: $with$body, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.LambdaExpression.Parsed;
@@ -12147,8 +12490,10 @@ function viewInferredParameters(data: RecordPosition, tree: TreeHandle): T.Infer
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { elements: $with$elements, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.InferredParameters.Parsed;
@@ -12183,8 +12528,10 @@ function viewTernaryExpression(data: RecordPosition, tree: TreeHandle): T.Ternar
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = {
 		condition: $with$condition,
 		consequence: $with$consequence,
@@ -12220,8 +12567,10 @@ function viewUnaryExpression(data: RecordPosition, tree: TreeHandle): T.UnaryExp
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { operator: $with$operator, operand: $with$operand, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.UnaryExpression.Parsed;
@@ -12256,8 +12605,10 @@ function viewArrayCreationExpression(data: RecordPosition, tree: TreeHandle): T.
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { annotations: $with$annotations, type: $with$type, content: $with$content, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.ArrayCreationExpression.Parsed;
@@ -12288,8 +12639,10 @@ function viewDimensionsExpr(data: RecordPosition, tree: TreeHandle): T.Dimension
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { annotations: $with$annotations, expression: $with$expression, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.DimensionsExpr.Parsed;
@@ -12316,8 +12669,10 @@ function viewParenthesizedExpression(data: RecordPosition, tree: TreeHandle): T.
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { expression: $with$expression, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.ParenthesizedExpression.Parsed;
@@ -12344,8 +12699,10 @@ function viewClassLiteral(data: RecordPosition, tree: TreeHandle): T.ClassLitera
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { content: $with$content, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.ClassLiteral.Parsed;
@@ -12372,8 +12729,10 @@ function viewObjectCreationExpression(data: RecordPosition, tree: TreeHandle): T
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { content: $with$content, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.ObjectCreationExpression.Parsed;
@@ -12419,8 +12778,10 @@ function viewUnqualifiedObjectCreationExpression(
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = {
 		typeArguments: $with$typeArguments,
 		annotations: $with$annotations,
@@ -12458,8 +12819,10 @@ function viewFieldAccess(data: RecordPosition, tree: TreeHandle): T.FieldAccess.
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { object: $with$object, property: $with$property, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.FieldAccess.Parsed;
@@ -12490,8 +12853,10 @@ function viewTemplateExpression(data: RecordPosition, tree: TreeHandle): T.Templ
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = {
 		templateProcessor: $with$templateProcessor,
 		templateArgument: $with$templateArgument,
@@ -12526,8 +12891,10 @@ function viewArrayAccess(data: RecordPosition, tree: TreeHandle): T.ArrayAccess.
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { array: $with$array, index: $with$index, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.ArrayAccess.Parsed;
@@ -12569,8 +12936,10 @@ function viewMethodInvocation(data: RecordPosition, tree: TreeHandle): T.MethodI
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { content: $with$content, arguments: $with$arguments, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.MethodInvocation.Parsed;
@@ -12597,8 +12966,10 @@ function viewArgumentList(data: RecordPosition, tree: TreeHandle): T.ArgumentLis
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { expressions: $with$expressions, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, inner: $trivia$inner, [RECEIVER]: node };
 	return node as unknown as T.ArgumentList.Parsed;
@@ -12633,8 +13004,10 @@ function viewMethodReference(data: RecordPosition, tree: TreeHandle): T.MethodRe
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { content: $with$content, typeArguments: $with$typeArguments, name: $with$name, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.MethodReference.Parsed;
@@ -12661,8 +13034,10 @@ function viewTypeArguments(data: RecordPosition, tree: TreeHandle): T.TypeArgume
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { elements: $with$elements, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, inner: $trivia$inner, [RECEIVER]: node };
 	return node as unknown as T.TypeArguments.Parsed;
@@ -12704,8 +13079,10 @@ function viewWildcard(data: RecordPosition, tree: TreeHandle): T.Wildcard.Parsed
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { annotations: $with$annotations, wildcardBounds: $with$wildcardBounds, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.Wildcard.Parsed;
@@ -12732,8 +13109,10 @@ function viewWildcardBounds(data: RecordPosition, tree: TreeHandle): T.WildcardB
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { content: $with$content, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.WildcardBounds.Parsed;
@@ -12760,8 +13139,10 @@ function viewDimensions(data: RecordPosition, tree: TreeHandle): T.Dimensions.Pa
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { annotations: $with$annotations, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.Dimensions.Parsed;
@@ -12814,8 +13195,10 @@ function viewSwitchExpression(data: RecordPosition, tree: TreeHandle): T.SwitchE
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { condition: $with$condition, body: $with$body, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.SwitchExpression.Parsed;
@@ -12842,8 +13225,10 @@ function viewSwitchBlock(data: RecordPosition, tree: TreeHandle): T.SwitchBlock.
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { contents: $with$contents, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.SwitchBlock.Parsed;
@@ -12874,8 +13259,10 @@ function viewSwitchBlockStatementGroup(data: RecordPosition, tree: TreeHandle): 
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { switchLabels: $with$switchLabels, statements: $with$statements, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.SwitchBlockStatementGroup.Parsed;
@@ -12906,8 +13293,10 @@ function viewSwitchRule(data: RecordPosition, tree: TreeHandle): T.SwitchRule.Pa
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { switchLabel: $with$switchLabel, content: $with$content, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.SwitchRule.Parsed;
@@ -12934,8 +13323,10 @@ function viewSwitchLabel(data: RecordPosition, tree: TreeHandle): T.SwitchLabel.
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { switchLabelArm: $with$switchLabelArm, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.SwitchLabel.Parsed;
@@ -12962,8 +13353,10 @@ function viewPattern(data: RecordPosition, tree: TreeHandle): T.Pattern.Parsed {
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { content: $with$content, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.Pattern.Parsed;
@@ -12998,8 +13391,10 @@ function viewTypePattern(data: RecordPosition, tree: TreeHandle): T.TypePattern.
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { final: $with$final, type: $with$type, name: $with$name, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.TypePattern.Parsed;
@@ -13041,8 +13436,10 @@ function viewRecordPattern(data: RecordPosition, tree: TreeHandle): T.RecordPatt
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { content: $with$content, recordPatternBody: $with$recordPatternBody, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.RecordPattern.Parsed;
@@ -13069,8 +13466,10 @@ function viewRecordPatternBody(data: RecordPosition, tree: TreeHandle): T.Record
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { elements: $with$elements, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, inner: $trivia$inner, [RECEIVER]: node };
 	return node as unknown as T.RecordPatternBody.Parsed;
@@ -13097,8 +13496,10 @@ function viewRecordPatternComponent(data: RecordPosition, tree: TreeHandle): T.R
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { content: $with$content, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.RecordPatternComponent.Parsed;
@@ -13125,8 +13526,10 @@ function viewGuard(data: RecordPosition, tree: TreeHandle): T.Guard.Parsed {
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { expression: $with$expression, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.Guard.Parsed;
@@ -13153,8 +13556,10 @@ function viewBlock(data: RecordPosition, tree: TreeHandle): T.Block.Parsed {
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { statements: $with$statements, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, inner: $trivia$inner, [RECEIVER]: node };
 	return node as unknown as T.Block.Parsed;
@@ -13181,8 +13586,10 @@ function viewExpressionStatement(data: RecordPosition, tree: TreeHandle): T.Expr
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { expression: $with$expression, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.ExpressionStatement.Parsed;
@@ -13213,8 +13620,10 @@ function viewLabeledStatement(data: RecordPosition, tree: TreeHandle): T.Labeled
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { identifier: $with$identifier, statement: $with$statement, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.LabeledStatement.Parsed;
@@ -13241,8 +13650,10 @@ function viewAssertStatement(data: RecordPosition, tree: TreeHandle): T.AssertSt
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { content: $with$content, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.AssertStatement.Parsed;
@@ -13284,8 +13695,10 @@ function viewDoStatement(data: RecordPosition, tree: TreeHandle): T.DoStatement.
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { body: $with$body, condition: $with$condition, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.DoStatement.Parsed;
@@ -13312,8 +13725,10 @@ function viewBreakStatement(data: RecordPosition, tree: TreeHandle): T.BreakStat
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { label: $with$label, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, inner: $trivia$inner, [RECEIVER]: node };
 	return node as unknown as T.BreakStatement.Parsed;
@@ -13340,8 +13755,10 @@ function viewContinueStatement(data: RecordPosition, tree: TreeHandle): T.Contin
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { label: $with$label, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, inner: $trivia$inner, [RECEIVER]: node };
 	return node as unknown as T.ContinueStatement.Parsed;
@@ -13368,8 +13785,10 @@ function viewReturnStatement(data: RecordPosition, tree: TreeHandle): T.ReturnSt
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { expression: $with$expression, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, inner: $trivia$inner, [RECEIVER]: node };
 	return node as unknown as T.ReturnStatement.Parsed;
@@ -13396,8 +13815,10 @@ function viewYieldStatement(data: RecordPosition, tree: TreeHandle): T.YieldStat
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { expression: $with$expression, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.YieldStatement.Parsed;
@@ -13450,8 +13871,10 @@ function viewSynchronizedStatement(data: RecordPosition, tree: TreeHandle): T.Sy
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { parenthesizedExpression: $with$parenthesizedExpression, body: $with$body, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.SynchronizedStatement.Parsed;
@@ -13478,8 +13901,10 @@ function viewThrowStatement(data: RecordPosition, tree: TreeHandle): T.ThrowStat
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { expression: $with$expression, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.ThrowStatement.Parsed;
@@ -13521,8 +13946,10 @@ function viewCatchClause(data: RecordPosition, tree: TreeHandle): T.CatchClause.
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { catchFormalParameter: $with$catchFormalParameter, body: $with$body, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.CatchClause.Parsed;
@@ -13572,8 +13999,10 @@ function viewCatchFormalParameter(data: RecordPosition, tree: TreeHandle): T.Cat
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = {
 		modifiers: $with$modifiers,
 		catchType: $with$catchType,
@@ -13606,8 +14035,10 @@ function viewCatchType(data: RecordPosition, tree: TreeHandle): T.CatchType.Pars
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { unannotatedTypes: $with$unannotatedTypes, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.CatchType.Parsed;
@@ -13645,8 +14076,10 @@ function viewFinallyClause(data: RecordPosition, tree: TreeHandle): T.FinallyCla
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { block: $with$block, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.FinallyClause.Parsed;
@@ -13713,8 +14146,10 @@ function viewTryWithResourcesStatement(data: RecordPosition, tree: TreeHandle): 
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = {
 		resources: $with$resources,
 		body: $with$body,
@@ -13796,8 +14231,10 @@ function viewResourceSpecification(data: RecordPosition, tree: TreeHandle): T.Re
 		$engine: handleEngine,
 		[Symbol.iterator]: listIterator,
 		[Symbol.isConcatSpreadable]: true,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { resources: $with$resources, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	const listView = ownerView(childSlot(node, 2, _wrap), '_item', (list) => hydrate(list, tree));
@@ -13828,8 +14265,10 @@ function viewResource(data: RecordPosition, tree: TreeHandle): T.Resource.Parsed
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { content: $with$content, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.Resource.Parsed;
@@ -13875,8 +14314,10 @@ function viewIfStatement(data: RecordPosition, tree: TreeHandle): T.IfStatement.
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = {
 		condition: $with$condition,
 		consequence: $with$consequence,
@@ -13923,8 +14364,10 @@ function viewWhileStatement(data: RecordPosition, tree: TreeHandle): T.WhileStat
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { condition: $with$condition, body: $with$body, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.WhileStatement.Parsed;
@@ -13963,8 +14406,10 @@ function viewForStatement(data: RecordPosition, tree: TreeHandle): T.ForStatemen
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = {
 		content: $with$content,
 		condition: $with$condition,
@@ -14017,8 +14462,10 @@ function viewEnhancedForStatement(data: RecordPosition, tree: TreeHandle): T.Enh
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = {
 		modifiers: $with$modifiers,
 		type: $with$type,
@@ -14053,8 +14500,10 @@ function viewMarkerAnnotation(data: RecordPosition, tree: TreeHandle): T.MarkerA
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { name: $with$name, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.MarkerAnnotation.Parsed;
@@ -14098,8 +14547,10 @@ function viewAnnotation(data: RecordPosition, tree: TreeHandle): T.Annotation.Pa
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { name: $with$name, arguments: $with$arguments, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.Annotation.Parsed;
@@ -14128,8 +14579,10 @@ function viewAnnotationArgumentList(data: RecordPosition, tree: TreeHandle): T.A
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { contents: $with$contents, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.AnnotationArgumentList.Parsed;
@@ -14160,8 +14613,10 @@ function viewElementValuePair(data: RecordPosition, tree: TreeHandle): T.Element
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { key: $with$key, value: $with$value, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.ElementValuePair.Parsed;
@@ -14231,8 +14686,10 @@ function viewElementValueArrayInitializer(
 		$engine: handleEngine,
 		[Symbol.iterator]: listIterator,
 		[Symbol.isConcatSpreadable]: true,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { elementValues: $with$elementValues, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, inner: $trivia$inner, [RECEIVER]: node };
 	const listView = ownerView(childSlot(node, 2, _wrap), '_item', (list) => hydrate(list, tree));
@@ -14286,8 +14743,10 @@ function viewModuleDeclaration(data: RecordPosition, tree: TreeHandle): T.Module
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = {
 		annotations: $with$annotations,
 		reflective: $with$reflective,
@@ -14320,8 +14779,10 @@ function viewModuleBody(data: RecordPosition, tree: TreeHandle): T.ModuleBody.Pa
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { moduleDirectives: $with$moduleDirectives, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, inner: $trivia$inner, [RECEIVER]: node };
 	return node as unknown as T.ModuleBody.Parsed;
@@ -14352,8 +14813,10 @@ function viewRequiresModuleDirective(data: RecordPosition, tree: TreeHandle): T.
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { modifiers: $with$modifiers, module: $with$module, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.RequiresModuleDirective.Parsed;
@@ -14384,8 +14847,10 @@ function viewExportsModuleDirective(data: RecordPosition, tree: TreeHandle): T.E
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { package: $with$package, modules: $with$modules, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.ExportsModuleDirective.Parsed;
@@ -14416,8 +14881,10 @@ function viewOpensModuleDirective(data: RecordPosition, tree: TreeHandle): T.Ope
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { package: $with$package, modules: $with$modules, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.OpensModuleDirective.Parsed;
@@ -14444,8 +14911,10 @@ function viewUsesModuleDirective(data: RecordPosition, tree: TreeHandle): T.Uses
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { type: $with$type, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.UsesModuleDirective.Parsed;
@@ -14476,8 +14945,10 @@ function viewProvidesModuleDirective(data: RecordPosition, tree: TreeHandle): T.
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { provided: $with$provided, providers: $with$providers, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.ProvidesModuleDirective.Parsed;
@@ -14508,8 +14979,10 @@ function viewPackageDeclaration(data: RecordPosition, tree: TreeHandle): T.Packa
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { annotations: $with$annotations, name: $with$name, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.PackageDeclaration.Parsed;
@@ -14540,8 +15013,10 @@ function viewImportDeclaration(data: RecordPosition, tree: TreeHandle): T.Import
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { static: $with$static, argument: $with$argument, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.ImportDeclaration.Parsed;
@@ -14568,8 +15043,10 @@ function viewAsterisk(data: RecordPosition, tree: TreeHandle): T.Asterisk.Parsed
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { path: $with$path, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.Asterisk.Parsed;
@@ -14622,8 +15099,10 @@ function viewEnumDeclaration(data: RecordPosition, tree: TreeHandle): T.EnumDecl
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = {
 		modifiers: $with$modifiers,
 		name: $with$name,
@@ -14663,8 +15142,10 @@ function viewEnumBody(data: RecordPosition, tree: TreeHandle): T.EnumBody.Parsed
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = {
 		enumConstants: $with$enumConstants,
 		enumBodyDeclarations: $with$enumBodyDeclarations,
@@ -14708,8 +15189,10 @@ function viewEnumBodyDeclarations(data: RecordPosition, tree: TreeHandle): T.Enu
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { classBodyDeclarations: $with$classBodyDeclarations, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.EnumBodyDeclarations.Parsed;
@@ -14748,8 +15231,10 @@ function viewEnumConstant(data: RecordPosition, tree: TreeHandle): T.EnumConstan
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = {
 		modifiers: $with$modifiers,
 		name: $with$name,
@@ -14856,8 +15341,10 @@ function viewClassDeclaration(data: RecordPosition, tree: TreeHandle): T.ClassDe
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = {
 		modifiers: $with$modifiers,
 		name: $with$name,
@@ -14910,8 +15397,10 @@ function viewModifiers(data: RecordPosition, tree: TreeHandle): T.Modifiers.Pars
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { elements: $with$elements, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.Modifiers.Parsed;
@@ -14938,8 +15427,10 @@ function viewTypeParameters(data: RecordPosition, tree: TreeHandle): T.TypeParam
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { typeParameters: $with$typeParameters, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.TypeParameters.Parsed;
@@ -14985,8 +15476,10 @@ function viewTypeParameter(data: RecordPosition, tree: TreeHandle): T.TypeParame
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { annotations: $with$annotations, identifier: $with$identifier, bounds: $with$bounds, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.TypeParameter.Parsed;
@@ -15013,8 +15506,10 @@ function viewTypeBound(data: RecordPosition, tree: TreeHandle): T.TypeBound.Pars
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { types: $with$types, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.TypeBound.Parsed;
@@ -15041,8 +15536,10 @@ function viewSuperclass(data: RecordPosition, tree: TreeHandle): T.Superclass.Pa
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { type: $with$type, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.Superclass.Parsed;
@@ -15080,8 +15577,10 @@ function viewSuperInterfaces(data: RecordPosition, tree: TreeHandle): T.SuperInt
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { typeList: $with$typeList, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.SuperInterfaces.Parsed;
@@ -15108,8 +15607,10 @@ function viewTypeList(data: RecordPosition, tree: TreeHandle): T.TypeList.Parsed
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { types: $with$types, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.TypeList.Parsed;
@@ -15147,8 +15648,10 @@ function viewPermits(data: RecordPosition, tree: TreeHandle): T.Permits.Parsed {
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { typeList: $with$typeList, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.Permits.Parsed;
@@ -15188,8 +15691,10 @@ function viewClassBody(data: RecordPosition, tree: TreeHandle): T.ClassBody.Pars
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { classBodyDeclarations: $with$classBodyDeclarations, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, inner: $trivia$inner, [RECEIVER]: node };
 	return node as unknown as T.ClassBody.Parsed;
@@ -15227,8 +15732,10 @@ function viewStaticInitializer(data: RecordPosition, tree: TreeHandle): T.Static
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { block: $with$block, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.StaticInitializer.Parsed;
@@ -15297,8 +15804,10 @@ function viewConstructorDeclaration(data: RecordPosition, tree: TreeHandle): T.C
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = {
 		modifiers: $with$modifiers,
 		typeParameters: $with$typeParameters,
@@ -15337,8 +15846,10 @@ function viewConstructorBody(data: RecordPosition, tree: TreeHandle): T.Construc
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = {
 		explicitConstructorInvocation: $with$explicitConstructorInvocation,
 		statements: $with$statements,
@@ -15387,8 +15898,10 @@ function viewExplicitConstructorInvocation(
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { content: $with$content, arguments: $with$arguments, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.ExplicitConstructorInvocation.Parsed;
@@ -15419,8 +15932,10 @@ function viewScopedIdentifier(data: RecordPosition, tree: TreeHandle): T.ScopedI
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { scope: $with$scope, name: $with$name, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.ScopedIdentifier.Parsed;
@@ -15455,8 +15970,10 @@ function viewFieldDeclaration(data: RecordPosition, tree: TreeHandle): T.FieldDe
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { modifiers: $with$modifiers, type: $with$type, declarators: $with$declarators, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.FieldDeclaration.Parsed;
@@ -15528,8 +16045,10 @@ function viewRecordDeclaration(data: RecordPosition, tree: TreeHandle): T.Record
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = {
 		modifiers: $with$modifiers,
 		name: $with$name,
@@ -15572,8 +16091,10 @@ function viewAnnotationTypeDeclaration(data: RecordPosition, tree: TreeHandle): 
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { modifiers: $with$modifiers, name: $with$name, body: $with$body, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.AnnotationTypeDeclaration.Parsed;
@@ -15608,8 +16129,10 @@ function viewAnnotationTypeBody(data: RecordPosition, tree: TreeHandle): T.Annot
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { elements: $with$elements, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, inner: $trivia$inner, [RECEIVER]: node };
 	return node as unknown as T.AnnotationTypeBody.Parsed;
@@ -15658,8 +16181,10 @@ function viewAnnotationTypeElementDeclaration(
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = {
 		modifiers: $with$modifiers,
 		type: $with$type,
@@ -15752,8 +16277,10 @@ function viewInterfaceDeclaration(data: RecordPosition, tree: TreeHandle): T.Int
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = {
 		modifiers: $with$modifiers,
 		name: $with$name,
@@ -15799,8 +16326,10 @@ function viewExtendsInterfaces(data: RecordPosition, tree: TreeHandle): T.Extend
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { typeList: $with$typeList, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.ExtendsInterfaces.Parsed;
@@ -15836,8 +16365,10 @@ function viewInterfaceBody(data: RecordPosition, tree: TreeHandle): T.InterfaceB
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { elements: $with$elements, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, inner: $trivia$inner, [RECEIVER]: node };
 	return node as unknown as T.InterfaceBody.Parsed;
@@ -15872,8 +16403,10 @@ function viewConstantDeclaration(data: RecordPosition, tree: TreeHandle): T.Cons
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { modifiers: $with$modifiers, type: $with$type, declarators: $with$declarators, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.ConstantDeclaration.Parsed;
@@ -15908,8 +16441,10 @@ function viewVariableDeclarator(data: RecordPosition, tree: TreeHandle): T.Varia
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { name: $with$name, dimensions: $with$dimensions, value: $with$value, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.VariableDeclarator.Parsed;
@@ -15974,8 +16509,10 @@ function viewArrayInitializer(data: RecordPosition, tree: TreeHandle): T.ArrayIn
 		$engine: handleEngine,
 		[Symbol.iterator]: listIterator,
 		[Symbol.isConcatSpreadable]: true,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { variableInitializers: $with$variableInitializers, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, inner: $trivia$inner, [RECEIVER]: node };
 	const listView = ownerView(childSlot(node, 2, _wrap), '_item', (list) => hydrate(list, tree));
@@ -16010,8 +16547,10 @@ function viewAnnotatedType(data: RecordPosition, tree: TreeHandle): T.AnnotatedT
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { annotations: $with$annotations, unannotatedType: $with$unannotatedType, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.AnnotatedType.Parsed;
@@ -16046,8 +16585,10 @@ function viewScopedTypeIdentifier(data: RecordPosition, tree: TreeHandle): T.Sco
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { qualifier: $with$qualifier, annotations: $with$annotations, name: $with$name, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.ScopedTypeIdentifier.Parsed;
@@ -16089,8 +16630,10 @@ function viewGenericType(data: RecordPosition, tree: TreeHandle): T.GenericType.
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { content: $with$content, typeArguments: $with$typeArguments, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.GenericType.Parsed;
@@ -16121,8 +16664,10 @@ function viewArrayType(data: RecordPosition, tree: TreeHandle): T.ArrayType.Pars
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { element: $with$element, dimensions: $with$dimensions, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.ArrayType.Parsed;
@@ -16161,8 +16706,10 @@ function viewFormalParameter(data: RecordPosition, tree: TreeHandle): T.FormalPa
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = {
 		modifiers: $with$modifiers,
 		type: $with$type,
@@ -16203,8 +16750,10 @@ function viewReceiverParameter(data: RecordPosition, tree: TreeHandle): T.Receiv
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = {
 		annotations: $with$annotations,
 		unannotatedType: $with$unannotatedType,
@@ -16248,8 +16797,10 @@ function viewSpreadParameter(data: RecordPosition, tree: TreeHandle): T.SpreadPa
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = {
 		modifiers: $with$modifiers,
 		unannotatedType: $with$unannotatedType,
@@ -16282,8 +16833,10 @@ function viewThrows(data: RecordPosition, tree: TreeHandle): T.Throws.Parsed {
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { types: $with$types, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.Throws.Parsed;
@@ -16318,8 +16871,10 @@ function viewLocalVariableDeclaration(data: RecordPosition, tree: TreeHandle): T
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { modifiers: $with$modifiers, type: $with$type, declarators: $with$declarators, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.LocalVariableDeclaration.Parsed;
@@ -16400,8 +16955,10 @@ function viewMethodDeclaration(data: RecordPosition, tree: TreeHandle): T.Method
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = {
 		modifiers: $with$modifiers,
 		typeParameters: $with$typeParameters,
@@ -16461,8 +17018,10 @@ function viewCompactConstructorDeclaration(
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { modifiers: $with$modifiers, name: $with$name, body: $with$body, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.CompactConstructorDeclaration.Parsed;
@@ -16489,8 +17048,10 @@ function viewLineComment(data: RecordPosition, tree: TreeHandle): T.LineComment.
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { content: $with$content, [RECEIVER]: node };
 	node.$verbatim = viewSlot<string | undefined>(node, 3);
 	return node as unknown as T.LineComment.Parsed;
@@ -16517,8 +17078,10 @@ function viewBlockComment(data: RecordPosition, tree: TreeHandle): T.BlockCommen
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { content: $with$content, [RECEIVER]: node };
 	node.$verbatim = viewSlot<string | undefined>(node, 3);
 	return node as unknown as T.BlockComment.Parsed;
@@ -16553,8 +17116,10 @@ function viewDecimalFloatingPointLiteralArm1(
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { content: $with$content, content2: $with$content2, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	node.$verbatim = viewSlot<string | undefined>(node, 4);
@@ -16586,8 +17151,10 @@ function viewDecimalFloatingPointLiteralArm2(
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { content: $with$content, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	node.$verbatim = viewSlot<string | undefined>(node, 3);
@@ -16627,8 +17194,10 @@ function viewDecimalFloatingPointLiteralArm3Arm1(
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { content: $with$content, suffix: $with$suffix, content2: $with$content2, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	node.$verbatim = viewSlot<string | undefined>(node, 5);
@@ -16668,8 +17237,10 @@ function viewDecimalFloatingPointLiteralArm3Arm2(
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { content: $with$content, suffix: $with$suffix, content2: $with$content2, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	node.$verbatim = viewSlot<string | undefined>(node, 5);
@@ -16706,8 +17277,10 @@ function viewHexFloatingPointLiteralArm2(data: RecordPosition, tree: TreeHandle)
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { prefix: $with$prefix, content: $with$content, content3: $with$content3, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	node.$verbatim = viewSlot<string | undefined>(node, 5);
@@ -16736,8 +17309,10 @@ function viewEscapeSequenceArm1(data: RecordPosition, tree: TreeHandle): T.Escap
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { content: $with$content, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	node.$verbatim = viewSlot<string | undefined>(node, 3);
@@ -16766,8 +17341,10 @@ function viewEscapeSequenceArm2(data: RecordPosition, tree: TreeHandle): T.Escap
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { content: $with$content, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	node.$verbatim = viewSlot<string | undefined>(node, 3);
@@ -16796,8 +17373,10 @@ function viewEscapeSequenceArm3(data: RecordPosition, tree: TreeHandle): T.Escap
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { content: $with$content, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	node.$verbatim = viewSlot<string | undefined>(node, 3);
@@ -16826,8 +17405,10 @@ function viewEscapeSequenceArm4(data: RecordPosition, tree: TreeHandle): T.Escap
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { content: $with$content, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	node.$verbatim = viewSlot<string | undefined>(node, 3);
@@ -16856,8 +17437,10 @@ function viewEscapeSequenceArm5(data: RecordPosition, tree: TreeHandle): T.Escap
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { content: $with$content, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	node.$verbatim = viewSlot<string | undefined>(node, 3);
@@ -16885,8 +17468,10 @@ function viewArrayCreationExpressionArm1(data: RecordPosition, tree: TreeHandle)
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { dimensions: $with$dimensions, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.ArrayCreationExpressionArm1.Parsed;
@@ -16920,8 +17505,10 @@ function viewArrayCreationExpressionArm2(data: RecordPosition, tree: TreeHandle)
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { dimensions: $with$dimensions, value: $with$value, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.ArrayCreationExpressionArm2.Parsed;
@@ -16994,8 +17581,10 @@ function viewResources(data: RecordPosition, tree: TreeHandle): T.Resources.Pars
 		$engine: handleEngine,
 		[Symbol.iterator]: listIterator,
 		[Symbol.isConcatSpreadable]: true,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { items: $with$items, delimiter: $with$delimiter, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	node.length = recordLength(node, 2, true);
@@ -17060,8 +17649,10 @@ function viewElementValues(data: RecordPosition, tree: TreeHandle): T.ElementVal
 		$engine: handleEngine,
 		[Symbol.iterator]: listIterator,
 		[Symbol.isConcatSpreadable]: true,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { items: $with$items, delimiter: $with$delimiter, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	node.length = recordLength(node, 2, true);
@@ -17135,8 +17726,10 @@ function viewEnumConstants(data: RecordPosition, tree: TreeHandle): T.EnumConsta
 		$engine: handleEngine,
 		[Symbol.iterator]: listIterator,
 		[Symbol.isConcatSpreadable]: true,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { items: $with$items, delimiter: $with$delimiter, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	node.length = recordLength(node, 2, true);
@@ -17173,8 +17766,10 @@ function viewExplicitConstructorInvocationArm1(
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { typeArguments: $with$typeArguments, constructor_: $with$constructor_, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.ExplicitConstructorInvocationArm1.Parsed;
@@ -17208,8 +17803,10 @@ function viewExplicitConstructorInvocationArm2(
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { object: $with$object, typeArguments: $with$typeArguments, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.ExplicitConstructorInvocationArm2.Parsed;
@@ -17271,8 +17868,10 @@ function viewVariableInitializers(data: RecordPosition, tree: TreeHandle): T.Var
 		$engine: handleEngine,
 		[Symbol.iterator]: listIterator,
 		[Symbol.isConcatSpreadable]: true,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { items: $with$items, delimiter: $with$delimiter, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	node.length = recordLength(node, 2, true);
@@ -17306,8 +17905,10 @@ function viewCastExpressionArm(data: RecordPosition, tree: TreeHandle): T.CastEx
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { type: $with$type, value: $with$value, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.CastExpressionArm.Parsed;
@@ -17365,8 +17966,10 @@ function viewObjectCreationExpressionArm(data: RecordPosition, tree: TreeHandle)
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = {
 		primaryExpression: $with$primaryExpression,
 		typeArguments: $with$typeArguments,
@@ -17409,8 +18012,10 @@ function viewMethodInvocationArm(data: RecordPosition, tree: TreeHandle): T.Meth
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { object: $with$object, typeArguments: $with$typeArguments, property: $with$property, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.MethodInvocationArm.Parsed;
@@ -17437,8 +18042,10 @@ function viewWildcardBoundsArm(data: RecordPosition, tree: TreeHandle): T.Wildca
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { type: $with$type, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.WildcardBoundsArm.Parsed;
@@ -17480,8 +18087,10 @@ function viewSwitchLabelArm(data: RecordPosition, tree: TreeHandle): T.SwitchLab
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { contents: $with$contents, guard: $with$guard, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.SwitchLabelArm.Parsed;
@@ -17512,8 +18121,10 @@ function viewRecordPatternComponentArm(data: RecordPosition, tree: TreeHandle): 
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { unannotatedType: $with$unannotatedType, identifier: $with$identifier, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.RecordPatternComponentArm.Parsed;
@@ -17544,8 +18155,10 @@ function viewAssertStatementArm(data: RecordPosition, tree: TreeHandle): T.Asser
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { condition: $with$condition, message: $with$message, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.AssertStatementArm.Parsed;
@@ -17588,8 +18201,10 @@ function viewResourceArm(data: RecordPosition, tree: TreeHandle): T.ResourceArm.
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = {
 		modifiers: $with$modifiers,
 		type: $with$type,
@@ -17623,8 +18238,10 @@ function viewForStatementArm(data: RecordPosition, tree: TreeHandle): T.ForState
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { inits: $with$inits, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.ForStatementArm.Parsed;
@@ -17651,8 +18268,10 @@ function viewQualifiedSuper(data: RecordPosition, tree: TreeHandle): T.Qualified
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { object: $with$object, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.QualifiedSuper.Parsed;
@@ -17679,8 +18298,10 @@ function viewQualifiedThis(data: RecordPosition, tree: TreeHandle): T.QualifiedT
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { object: $with$object, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.QualifiedThis.Parsed;
@@ -17707,8 +18328,10 @@ function viewFormalParametersReceiver(data: RecordPosition, tree: TreeHandle): T
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { receiverParameter: $with$receiverParameter, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.FormalParametersReceiver.Parsed;
@@ -17739,8 +18362,10 @@ function viewFormalParametersList(data: RecordPosition, tree: TreeHandle): T.For
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { receiverParameter: $with$receiverParameter, elements: $with$elements, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, inner: $trivia$inner, [RECEIVER]: node };
 	return node as unknown as T.FormalParametersList.Parsed;
@@ -17767,8 +18392,10 @@ function viewStringLiteralLine(data: RecordPosition, tree: TreeHandle): T.String
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { elements: $with$elements, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.StringLiteralLine.Parsed;
@@ -17799,8 +18426,10 @@ function viewStringLiteralTextBlock(data: RecordPosition, tree: TreeHandle): T.S
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { whiteSpace: $with$whiteSpace, elements: $with$elements, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.StringLiteralTextBlock.Parsed;
@@ -17842,8 +18471,10 @@ function viewTryStatementCatches(data: RecordPosition, tree: TreeHandle): T.TryS
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { body: $with$body, catchClauses: $with$catchClauses, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.TryStatementCatches.Parsed;
@@ -17903,8 +18534,10 @@ function viewTryStatementFinally(data: RecordPosition, tree: TreeHandle): T.TryS
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = {
 		body: $with$body,
 		catchClauses: $with$catchClauses,
@@ -17940,8 +18573,10 @@ function viewUpdateExpressionPostfix(data: RecordPosition, tree: TreeHandle): T.
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { expression: $with$expression, operator: $with$operator, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.UpdateExpressionPostfix.Parsed;
@@ -17972,8 +18607,10 @@ function viewUpdateExpressionPrefix(data: RecordPosition, tree: TreeHandle): T.U
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$with = { operator: $with$operator, expression: $with$expression, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.UpdateExpressionPrefix.Parsed;
@@ -18298,8 +18935,10 @@ function wrapLeaf(data: _UntypedNode, _tree: TreeHandle): object {
 		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node;
 }
@@ -18321,8 +18960,10 @@ function wrapError(data: _UntypedNode, _tree: TreeHandle): object {
 		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node;
 }

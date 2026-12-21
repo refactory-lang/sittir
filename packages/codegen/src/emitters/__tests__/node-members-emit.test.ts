@@ -86,7 +86,7 @@ describe('nodeMemberParts', () => {
 		];
 		const parts = nodeMemberParts({ members: 'objectPair', memberLines: [], setters: { kind: 'pair', prefix: 'buildPair', entries: [entry], held, readers: ['  const readGroup_left = () => undefined;'] }, accessors: [], trivia: undefined });
 		expect(parts.members).toEqual(expect.arrayContaining(['    [HANDLE]: handle,', '    [INPUT]: config,', '    [OPTIONS]: options,', '    [WITH]: buildPair$with,']));
-		expect(parts.after).toEqual(['  node.$with = { left: objectPair$with$left, [RECEIVER]: node };']);
+		expect(parts.after).toEqual(['  node[SELF] = node;', '  node.$with = { left: objectPair$with$left, [RECEIVER]: node };']);
 		expect(parts.hoisted).toEqual([
 			'function buildPair$with(node: Held, setter: string, args: readonly unknown[]): unknown {',
 			'  const handle = node[HANDLE];',
@@ -110,14 +110,14 @@ describe('nodeMemberParts', () => {
 		const parts = nodeMemberParts({ members: 'objectPair', setters: { kind: 'pair', prefix: 'buildPairForm', entries: [entry], held: [{ local: 'config', type: 'T.Pair.Config', key: 'INPUT' }] }, accessors: ['left'], trivia: undefined });
 		expect(parts.members).toContain('    left: objectPair$left,');
 		expect(parts.members).toContain('    [WITH]: buildPairForm$with,');
-		expect(parts.after).toEqual(['  node.$with = { left: objectPair$with$left, [RECEIVER]: node };']);
+		expect(parts.after).toEqual(['  node[SELF] = node;', '  node.$with = { left: objectPair$with$left, [RECEIVER]: node };']);
 		expect(parts.hoisted.join('\n')).not.toContain('objectPair$');
 	});
 
 	it('holds nothing for a $with with no setters', () => {
 		const parts = nodeMemberParts({ members: 'objectEmpty', setters: { kind: 'empty', prefix: 'buildEmpty', entries: [], held: [{ local: 'config', type: 'object', key: 'INPUT' }] }, accessors: [], trivia: undefined });
 		expect(parts.members.join('\n')).not.toMatch(/\[INPUT\]/);
-		expect(parts.after).toEqual(['  node.$with = { [RECEIVER]: node };']);
+		expect(parts.after).toEqual(['  node[SELF] = node;', '  node.$with = { [RECEIVER]: node };']);
 		expect(parts.hoisted).toEqual([]);
 	});
 });
@@ -131,7 +131,7 @@ describe('a wrapped node writes its members in its literal', () => {
 		expect(body).toContain('$render: objectRender,');
 		expect(body).toContain('callee: O.objectCallExpression$callee,');
 		expect(body).toMatch(/node\.\$with = \{ callee: O\.objectCallExpression\$with\$callee, [^;]*\[RECEIVER\]: node \};/);
-		expect(body).toContain('[HANDLE]: handle,\n    [READ_TREE]: tree,\n    [INPUT]: data,\n    [WITH]: wrapCallExpression$with,\n    [Symbol.dispose]: releaseNothing');
+		expect(body).toContain('[HANDLE]: handle,\n    [READ_TREE]: tree,\n    [INPUT]: data,\n    [WITH]: wrapCallExpression$with,\n    [SELF]: undefined as unknown as object,\n    [Symbol.dispose]: releaseNothing');
 		const setter = functionBody(wrap, 'wrapCallExpression$with');
 		expect(setter).toContain('const data = node[INPUT] as T.CallExpression;');
 		expect(setter).toContain('const tree = node[READ_TREE] as TreeHandle;');

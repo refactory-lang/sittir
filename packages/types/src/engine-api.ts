@@ -126,8 +126,10 @@ export interface NodeMethods {
 	toJSON(): never;
 	/**
 	 * Whether `other` is this node, by address: a node a query returns and the node an accessor returns for the same
-	 * position are `$equals` though they may be two objects. A built node of object construction, and a node built
-	 * but not yet placed, equal only themselves. Reads no record, so it answers after the node is released.
+	 * position are `$equals` though they may be two objects, and two placements of one spelling are not. A built node of
+	 * object construction, and a node built but not yet placed, equal only themselves, and so does a copy of a node (a
+	 * spread or `Object.assign` of it). In arena storage a node whose owner was released or whose engine was disposed
+	 * equals only itself; in object storage it still equals the other views of its site. Never throws.
 	 *
 	 * @param other - Any value.
 	 * @returns `true` when `other` names the same node of the same engine, of the same kind.

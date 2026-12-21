@@ -1245,6 +1245,10 @@ Names the function each crossing of releases hands the chunks it freed to. The b
 
 Bound as `ArenaRecords.entryText`. The addon's `read_entry_text` reads the entry's bytes in place and makes the string from them in one call (`boundary::js_string`): a one-byte string when every byte is ASCII, which V8 copies without decoding, and otherwise the string V8 decodes, so no bytes of a source are ever lent to JavaScript to decode there. Refuses an address naming no entry the arena holds.
 
+### `packages/common/src/engine.ts::NativeEngineLike::crossKeepingFailure`
+
+Crosses the releases and holds waiting in JavaScript to native now, keeping a refusal one of them met for the next engine function to throw instead of throwing it: the crossing the end of the microtask runs, for a caller that must not throw (`Arena::holdsView`). Present when the addon carries the record codec.
+
 ### `packages/common/src/built-arena.ts::Arena::node`
 
 The view of the record at `at` that a child cell names, minted on each call: a read's record's through its parsed position, a built record's with its chunk's words view, as every built view is minted, so the views a slot read returns are the one record-view shape `Arena::liveAt` tests. It is not the handle the record's builder returned; the two are `$equals`.
@@ -1547,6 +1551,14 @@ Whether a read's node, placed as a value of some kind, is placed as its record: 
 
 Whether a value placed in a built record is named there by a `TextRef`: a leaf literal, a built leaf, or a read's node of the same arena that is not placed as its record (`placesReadRecord`). `storeList` asks it of each item a node's name cannot hold, so a leaf there is refused before the list is written; a node of another engine is left to `parsedCell`'s refusal, which names the engine.
 
+### `packages/common/src/built-arena.ts::Arena::holdsView`
+
+Whether the record at `at`, in the chunk `words` is the words view of, is still held: false once the engine is disposed, the chunk freed (its words detached) or the record released. It crosses the releases waiting in JavaScript first, keeping a refusal for the next read to throw (`ArenaRecords::crossKeepingFailure`), so it never throws. Equality asks it (`liveView`, `leafIsLive`), so an arena view of an ended owner equals only itself; reads ask `refuseReleasedRead`.
+
+### `packages/common/src/built-arena.ts::ArenaRecords::crossKeepingFailure`
+
+`cross` that never throws: a refusal a release or hold meets is kept for the next engine function to throw, as the crossing at the end of the microtask keeps it (`NativeEngineLike::crossKeepingFailure`).
+
 ### `packages/common/src/create-engine.ts::storedVerifierOf`
 
 The writer check a record builder runs before it writes (`EngineHandle.verifyStored`): the stored values checked against the kind's structure row, as `verifyStructure` checks an object node's, with the table, where a fold stored at a narrowed slot finds the fold's row (`checkRow`). Only an engine in `verifyStructure: 'runtime'` mode has one. A built record's node is checked here, as it is written, so the walk after a build leaves it alone (`isArenaNode`).
@@ -1590,6 +1602,10 @@ Whether two leaf sites name one place: the same holder, word and item, whether e
 ### `packages/common/src/built-ref.ts::refuseReleasedLeaf`
 
 Refuses a placed arena leaf whose holder record is released, or whose holder's chunk was freed: the holder is the record its site names, tested in the words view the leaf keeps (`Arena::refuseReleasedRead`). A placed leaf's side read (`sideEntries`, `writtenSides`) and its side write (`writeTrivia`) each ask it first, a built leaf's text read (`leafText`) asks it once its own count test misses, and placing a placed leaf under a built record (`cellOf`) or rendering it alone asks it before its `TextRef` is placed (`Arena::placeTextRef`), so a leaf kept past its holder never reads, writes or places what a reused address names. A leaf that names no site or no words view is not tested. It tests only when the arena's release count (`Arena::releaseCount`) differs from the leaf's (`RELEASE_COUNT`), which its maker stamps with the count its holder was read live at (`Arena::leafAt`) and each pass restamps: with no release since, the holder it last found live still is.
+
+### `packages/common/src/built-ref.ts::leafIsLive`
+
+Whether a placed arena leaf's holder record is still held (`Arena::holdsView`): the holder is the record its site names, tested in the chunk `words` is the words view of. The never-throwing twin of `refuseReleasedLeaf`, for equality.
 
 ### `packages/common/src/node-data.ts::SideEntries`
 
@@ -2079,7 +2095,11 @@ One read of a fold's narrowing as the structure table holds it, `[accessor, kind
 
 ### `packages/common/src/equals.ts::nodeEquals`
 
-Every node literal names it as `$equals`, the one test of whether two views are one node: each route makes a new view, and only a holder's cache keeps one. It compares what each view already carries, and reads nothing: the tree (the token every read object holds, `treeTokenOf`, which for arena storage is the engine's arena token; else a built arena node's `$tree`), the kind, and the chunk words view an arena view carries (`$words`: a record view's own chunk, a leaf's holder's; absent off an arena) first, then the address: a record view's `$at`; a placed arena leaf's site (`$site`, `sameLeafSite`; a leaf builder's literal has no address); a read node's coordinate (`$node`, with `$site` for a node a cell names, or the tree handle for an object read). An alias envelope and its content differ by kind, so they are never equal. A node with no tree (an object built node) or no address (a `$with` draft, which drops its coordinate) equals only itself, and no node equals a value of another engine, or a value that is not a node (one whose `$equals` is not this function), an object carrying a node's address fields included. Because nothing is read, it answers for a released node as it did before the release. A chunk number comes back once its chunk is freed, and a freed chunk's words view is never a later chunk's, so a view kept past the free never equals the node a later chunk holds at its address.
+Every node literal names it as `$equals`, the one test of whether two views are one node: each route makes a new view, and only a holder's cache keeps one. A copy of a node (a spread, `Object.assign`) carries the original's self-pointer (`SELF`), so it equals nothing but itself, and a node does not equal it. It compares what each view already carries: the tree (the token every read object holds, `treeTokenOf`, which for arena storage is the engine's arena token; else a built arena node's `$tree`), the kind, and the chunk words view an arena view carries (`$words`: a record view's own chunk, a leaf's holder's; absent off an arena) first, then the address: a record view's `$at`; a placed arena leaf's site (`$site`, `sameLeafSite`; a leaf builder's literal has no address); a read node's coordinate (`$node`, with `$site` for a node a cell names, or the tree handle for an object read). An alias envelope and its content differ by kind, so they are never equal. A node with no tree (an object built node) or no address (a `$with` draft, which drops its coordinate) equals only itself, and no node equals a value of another engine, or a value that is not a node (one whose `$equals` is not this function), an object carrying a node's address fields included. In arena storage a matched address must also still be held (`liveView`, `leafIsLive`, `Arena::holdsView`), so a view of a released record, a freed chunk or a disposed engine equals only itself; it never throws. Object-storage equality ignores expiry: two views of one released site still agree. A chunk number comes back once its chunk is freed, and a freed chunk's words view is never a later chunk's, so a view kept past the free never equals the node a later chunk holds at its address.
+
+### `packages/common/src/equals.ts::liveView`
+
+Whether an addressed view `nodeEquals` matched is still live in arena storage: the record at `at` in the chunk of `words`, asked of the view's arena (`Arena::holdsView`), found through its tree or, for a parsed leaf that keeps its place on a coordinate, through its tree token. A view with no arena, an object-storage view, is live: object-storage equality ignores expiry.
 
 ### `packages/common/src/leaf-literal.ts::leafLiteral`
 
@@ -2148,6 +2168,10 @@ Runs one setter of a `$with` object: its receiving node (`receiverOf`, which ref
 ### `packages/common/src/handle.ts::LeafMaker`
 
 A grammar's maker of one kind's leaf views, which codegen emits per kind (`leafMakerLines`). Given the tree handle, the built text of the leaf's `TextRef`, the leaf's site in its holder, its holder's words and the arena's release count, it makes the view, whose `$textRef` is that built text. The arena calls it for a leaf a cell names (`Arena::leafAt`).
+
+### `packages/common/src/handle.ts::SELF`
+
+The member every generated node holds itself under, set right after its literal is built (`node[SELF] = node`), in object, built and arena views alike. A copy of a node (a spread, `Object.assign`) carries the original's pointer, so `nodeEquals` tells a node from its copy by `node[SELF] === node`: one load at equality, nothing on a read.
 
 ### `packages/common/src/record-cell.ts::TextRefFormat`
 

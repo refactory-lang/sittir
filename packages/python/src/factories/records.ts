@@ -36,6 +36,7 @@ import {
 	refuseJSON,
 	nodeEquals,
 	RECEIVER,
+	SELF,
 	applySetter,
 	handleToString,
 	leafLiteral,
@@ -10950,8 +10951,10 @@ function leafFormatSpecifierText(
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
 	return node;
 }
@@ -10988,8 +10991,10 @@ function leafTypeConversion(
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
 	return node;
 }
@@ -11030,8 +11035,10 @@ function leafIdentifier(
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
 	return node;
 }
@@ -15316,8 +15323,10 @@ function leafIntegerDecimalImaginary(
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
 	return node;
 }
@@ -15362,8 +15371,10 @@ function leafIntegerDecimalPlain(
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
 	return node;
 }
@@ -16730,8 +16741,10 @@ function leafLineContinuationNewline(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	return node;
 }
 
@@ -18556,8 +18569,10 @@ function leafStringFragment(
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
 	return node;
 }
@@ -18596,8 +18611,10 @@ function leafEscapeInterpolation(
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handleEngine,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
+	node[SELF] = node;
 	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
 	return node;
 }

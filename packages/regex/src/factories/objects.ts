@@ -28,6 +28,7 @@ import {
 	SOURCE,
 	Source,
 	HANDLE,
+	SELF,
 	INPUT,
 	WITH,
 	callSetter,
@@ -93,8 +94,10 @@ export function buildPattern(value: Admit<T.Alternation | T.Term>): T.Pattern.Bo
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
 		[WITH]: buildPattern$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { content: objectPattern$with$content, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.Pattern.Bound;
@@ -144,8 +147,10 @@ export function buildAlternation(...args: unknown[]): T.Alternation.Bound {
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
 		[WITH]: buildAlternation$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { terms: objectAlternation$with$terms, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.Alternation.Bound;
@@ -195,8 +200,10 @@ export function buildTerm(...args: unknown[]): T.Term.Bound {
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
 		[WITH]: buildTerm$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { termGroups: objectTerm$with$termGroups, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.Term.Bound;
@@ -259,8 +266,10 @@ export function buildLookaroundAssertion(
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
 		[WITH]: buildLookaroundAssertion$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { content: objectLookaroundAssertion$with$content, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.LookaroundAssertion.Bound;
@@ -310,8 +319,10 @@ export function buildLookaheadAssertion(config: T.LookaheadAssertion.Config): T.
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildLookaheadAssertion$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		operator: objectLookaheadAssertion$with$operator,
 		pattern: objectLookaheadAssertion$with$pattern,
@@ -391,8 +402,10 @@ export function buildLookbehindAssertion(config: T.LookbehindAssertion.Config): 
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildLookbehindAssertion$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		operator: objectLookbehindAssertion$with$operator,
 		pattern: objectLookbehindAssertion$with$pattern,
@@ -471,8 +484,10 @@ export function objectPatternCharacter$view(literal: Held, holder: Held): T.Patt
 		$engine: handle && objectEngine,
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.PatternCharacter.Bound;
 }
@@ -516,8 +531,10 @@ export function buildCharacterClass(config: Partial<T.CharacterClass.Config> = {
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildCharacterClass$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		negation: objectCharacterClass$with$negation,
 		leading: objectCharacterClass$with$leading,
@@ -612,8 +629,10 @@ export function buildPosixCharacterClass(value: Admit<T.PosixClassName>): T.Posi
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
 		[WITH]: buildPosixCharacterClass$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { posixClassName: objectPosixCharacterClass$with$posixClassName, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.PosixCharacterClass.Bound;
@@ -662,8 +681,10 @@ export function objectPosixClassName$view(literal: Held, holder: Held): T.PosixC
 		$engine: handle && objectEngine,
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.PosixClassName.Bound;
 }
@@ -696,8 +717,10 @@ export function buildClassRange(config: T.ClassRange.Config): T.ClassRange.Bound
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildClassRange$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { start: objectClassRange$with$start, end: objectClassRange$with$end, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.ClassRange.Bound;
@@ -757,8 +780,10 @@ export function objectClassCharacter$view(literal: Held, holder: Held): T.ClassC
 		$engine: handle && objectEngine,
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.ClassCharacter.Bound;
 }
@@ -816,8 +841,10 @@ function _buildAnonymousCapturingGroup(value: Admit<T.Pattern>): T.AnonymousCapt
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
 		[WITH]: buildAnonymousCapturingGroup$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { pattern: objectAnonymousCapturingGroup$with$pattern, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.AnonymousCapturingGroup.Bound;
@@ -889,8 +916,10 @@ export function buildNamedCapturingGroup(config: T.NamedCapturingGroup.Config): 
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildNamedCapturingGroup$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		operator: objectNamedCapturingGroup$with$operator,
 		groupName: objectNamedCapturingGroup$with$groupName,
@@ -1005,8 +1034,10 @@ function _buildNonCapturingGroup(value: Admit<T.Pattern>): T.NonCapturingGroup.B
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
 		[WITH]: buildNonCapturingGroup$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { pattern: objectNonCapturingGroup$with$pattern, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.NonCapturingGroup.Bound;
@@ -1067,8 +1098,10 @@ export function objectFlags$view(literal: Held, holder: Held): T.Flags.Bound {
 		$engine: handle && objectEngine,
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.Flags.Bound;
 }
@@ -1094,8 +1127,10 @@ export function buildZeroOrMore(config: Partial<T.ZeroOrMore.Config> = {}): T.Ze
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildZeroOrMore$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { lazy: objectZeroOrMore$with$lazy, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.ZeroOrMore.Bound;
@@ -1140,8 +1175,10 @@ export function buildOneOrMore(config: Partial<T.OneOrMore.Config> = {}): T.OneO
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildOneOrMore$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { lazy: objectOneOrMore$with$lazy, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.OneOrMore.Bound;
@@ -1186,8 +1223,10 @@ export function buildOptional(config: Partial<T.Optional.Config> = {}): T.Option
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildOptional$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { lazy: objectOptional$with$lazy, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.Optional.Bound;
@@ -1238,8 +1277,10 @@ export function buildCountQuantifier(config: T.CountQuantifier.Config): T.CountQ
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildCountQuantifier$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { content: objectCountQuantifier$with$content, lazy: objectCountQuantifier$with$lazy, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.CountQuantifier.Bound;
@@ -1295,8 +1336,10 @@ export function buildBackreferenceEscape(value: Admit<T.GroupName>): T.Backrefer
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
 		[WITH]: buildBackreferenceEscape$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { groupName: objectBackreferenceEscape$with$groupName, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.BackreferenceEscape.Bound;
@@ -1341,8 +1384,10 @@ export function buildNamedGroupBackreference(value: Admit<T.GroupName>): T.Named
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
 		[WITH]: buildNamedGroupBackreference$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { groupName: objectNamedGroupBackreference$with$groupName, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.NamedGroupBackreference.Bound;
@@ -1391,8 +1436,10 @@ export function objectDecimalEscape$view(literal: Held, holder: Held): T.Decimal
 		$engine: handle && objectEngine,
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.DecimalEscape.Bound;
 }
@@ -1421,8 +1468,10 @@ export function buildCharacterClassEscape(
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
 		[WITH]: buildCharacterClassEscape$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { content: objectCharacterClassEscape$with$content, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.CharacterClassEscape.Bound;
@@ -1476,8 +1525,10 @@ export function objectCharacterClassEscapeText1$view(literal: Held, holder: Held
 		$engine: handle && objectEngine,
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.CharacterClassEscapeText1.Bound;
 }
@@ -1511,8 +1562,10 @@ export function objectCharacterClassEscapeText2$view(literal: Held, holder: Held
 		$engine: handle && objectEngine,
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.CharacterClassEscapeText2.Bound;
 }
@@ -1546,8 +1599,10 @@ export function objectUnicodeCharacterEscape$view(literal: Held, holder: Held): 
 		$engine: handle && objectEngine,
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.UnicodeCharacterEscape.Bound;
 }
@@ -1595,8 +1650,10 @@ export function buildUnicodePropertyValueExpression(
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildUnicodePropertyValueExpression$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		unicodePropertyValueExpressionGroup: objectUnicodePropertyValueExpression$with$unicodePropertyValueExpressionGroup,
 		unicodePropertyValue: objectUnicodePropertyValueExpression$with$unicodePropertyValue,
@@ -1675,8 +1732,10 @@ export function objectUnicodePropertyValue$view(literal: Held, holder: Held): T.
 		$engine: handle && objectEngine,
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.UnicodePropertyValue.Bound;
 }
@@ -1707,8 +1766,10 @@ export function objectControlEscape$view(literal: Held, holder: Held): T.Control
 		$engine: handle && objectEngine,
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.ControlEscape.Bound;
 }
@@ -1741,8 +1802,10 @@ export function objectControlLetterEscape$view(literal: Held, holder: Held): T.C
 		$engine: handle && objectEngine,
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.ControlLetterEscape.Bound;
 }
@@ -1778,8 +1841,10 @@ export function buildIdentityEscape(input: string, affix: boolean = true): T.Ide
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
 		[WITH]: buildIdentityEscape$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { content: objectIdentityEscape$with$content, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.IdentityEscape.Bound;
@@ -1826,8 +1891,10 @@ export function objectGroupName$view(literal: Held, holder: Held): T.GroupName.B
 		$engine: handle && objectEngine,
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.GroupName.Bound;
 }
@@ -1862,8 +1929,10 @@ export function objectDecimalDigits$view(literal: Held, holder: Held): T.Decimal
 		$engine: handle && objectEngine,
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.DecimalDigits.Bound;
 }
@@ -1898,8 +1967,10 @@ export function buildTermGroup(config: T.TermGroup.Config): T.TermGroup.Bound {
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildTermGroup$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { content: objectTermGroup$with$content, quantifier: objectTermGroup$with$quantifier, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.TermGroup.Bound;
@@ -1955,8 +2026,10 @@ export function buildCountQuantifierGroup(value?: Admit<T.DecimalDigits>): T.Cou
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
 		[WITH]: buildCountQuantifierGroup$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { decimalDigits: objectCountQuantifierGroup$with$decimalDigits, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.CountQuantifierGroup.Bound;
@@ -2016,8 +2089,10 @@ export function buildCountQuantifierArm(config: T.CountQuantifierArm.Config): T.
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildCountQuantifierArm$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		decimalDigits: objectCountQuantifierArm$with$decimalDigits,
 		countQuantifierGroup: objectCountQuantifierArm$with$countQuantifierGroup,
@@ -2097,8 +2172,10 @@ export function buildCharacterClassEscapeArm(
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildCharacterClassEscapeArm$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		characterClassEscapeText2: objectCharacterClassEscapeArm$with$characterClassEscapeText2,
 		unicodePropertyValueExpression: objectCharacterClassEscapeArm$with$unicodePropertyValueExpression,
@@ -2171,8 +2248,10 @@ export function buildUnicodePropertyValueExpressionGroup(
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
 		[WITH]: buildUnicodePropertyValueExpressionGroup$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		unicodePropertyName: objectUnicodePropertyValueExpressionGroup$with$unicodePropertyName,
 		[RECEIVER]: node
@@ -2236,8 +2315,10 @@ export function buildInlineFlagsGroupEnable(config: T.InlineFlagsGroupEnable.Con
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildInlineFlagsGroupEnable$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		enabled: objectInlineFlagsGroupEnable$with$enabled,
 		pattern: objectInlineFlagsGroupEnable$with$pattern,
@@ -2328,8 +2409,10 @@ export function buildInlineFlagsGroupToggle(config: T.InlineFlagsGroupToggle.Con
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildInlineFlagsGroupToggle$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		enabled: objectInlineFlagsGroupToggle$with$enabled,
 		disabled: objectInlineFlagsGroupToggle$with$disabled,
@@ -2426,8 +2509,10 @@ export function buildInlineFlagsGroupDisable(
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildInlineFlagsGroupDisable$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		disabled: objectInlineFlagsGroupDisable$with$disabled,
 		pattern: objectInlineFlagsGroupDisable$with$pattern,
@@ -2516,8 +2601,10 @@ export function objectUnicodePropertyName$view(literal: Held, holder: Held): T.U
 		$engine: handle && objectEngine,
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.UnicodePropertyName.Bound;
 }

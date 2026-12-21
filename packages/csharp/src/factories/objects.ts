@@ -50,6 +50,7 @@ import {
 	SOURCE,
 	Source,
 	HANDLE,
+	SELF,
 	INPUT,
 	OPTIONS,
 	WITH,
@@ -269,8 +270,10 @@ export function buildCompilationUnit(config: Partial<T.CompilationUnit.Config> =
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildCompilationUnit$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		shebangDirective: objectCompilationUnit$with$shebangDirective,
 		topLevelItems: objectCompilationUnit$with$topLevelItems,
@@ -344,8 +347,10 @@ export function buildGlobalStatement(value: Admit<T.Statement>): T.GlobalStateme
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
 		[WITH]: buildGlobalStatement$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { statement: objectGlobalStatement$with$statement, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.GlobalStatement.Bound;
@@ -390,8 +395,10 @@ export function buildExternAliasDirective(value: Admit<T.Identifier>): T.ExternA
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
 		[WITH]: buildExternAliasDirective$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { name: objectExternAliasDirective$with$name, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.ExternAliasDirective.Bound;
@@ -448,8 +455,10 @@ export function buildUsingDirective(config: T.UsingDirective.Config): T.UsingDir
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildUsingDirective$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		global: objectUsingDirective$with$global,
 		static: objectUsingDirective$with$static,
@@ -542,8 +551,10 @@ export function buildGlobalAttribute(config: T.GlobalAttribute.Config): T.Global
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildGlobalAttribute$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		operator: objectGlobalAttribute$with$operator,
 		attributes: objectGlobalAttribute$with$attributes,
@@ -647,8 +658,10 @@ export function buildAttribute(config: T.Attribute.Config): T.Attribute.Bound {
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildAttribute$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		name: objectAttribute$with$name,
 		attributeArgumentList: objectAttribute$with$attributeArgumentList,
@@ -725,8 +738,10 @@ export function buildAttributeArgumentList(...args: unknown[]): T.AttributeArgum
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
 		[WITH]: buildAttributeArgumentList$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { attributeArguments: objectAttributeArgumentList$with$attributeArguments, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, inner: objectInner, [RECEIVER]: node };
 	return node as unknown as T.AttributeArgumentList.Bound;
@@ -789,8 +804,10 @@ export function buildAttributeArgument(config: T.AttributeArgument.Config): T.At
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildAttributeArgument$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		attributeArgumentArm: objectAttributeArgument$with$attributeArgumentArm,
 		expression: objectAttributeArgument$with$expression,
@@ -869,8 +886,10 @@ export function buildAttributeList(config: T.AttributeList.Config): T.AttributeL
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildAttributeList$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		attributeTargetSpecifier: objectAttributeList$with$attributeTargetSpecifier,
 		attributes: objectAttributeList$with$attributes,
@@ -968,8 +987,10 @@ export function objectAttributeTargetSpecifier$view(literal: Held, holder: Held)
 		$engine: handle && objectEngine,
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.AttributeTargetSpecifier.Bound;
 }
@@ -1014,8 +1035,10 @@ export function buildNamespaceDeclaration(config: T.NamespaceDeclaration.Config)
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildNamespaceDeclaration$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		name: objectNamespaceDeclaration$with$name,
 		body: objectNamespaceDeclaration$with$body,
@@ -1106,8 +1129,10 @@ export function buildFileScopedNamespaceDeclaration(
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
 		[WITH]: buildFileScopedNamespaceDeclaration$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { name: objectFileScopedNamespaceDeclaration$with$name, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.FileScopedNamespaceDeclaration.Bound;
@@ -1199,8 +1224,10 @@ export function buildClassDeclaration(config: T.ClassDeclaration.Config): T.Clas
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildClassDeclaration$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		attributeLists: objectClassDeclaration$with$attributeLists,
 		modifiers: objectClassDeclaration$with$modifiers,
@@ -1367,8 +1394,10 @@ export function buildStructDeclaration(config: T.StructDeclaration.Config): T.St
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildStructDeclaration$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		attributeLists: objectStructDeclaration$with$attributeLists,
 		modifiers: objectStructDeclaration$with$modifiers,
@@ -1580,8 +1609,10 @@ function _buildEnumMemberDeclarationList(
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
 		[WITH]: buildEnumMemberDeclarationList$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { elements: objectEnumMemberDeclarationList$with$elements, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, inner: objectInner, [RECEIVER]: node };
 	holdListItems(node, heldItems(listView.list));
@@ -1679,8 +1710,10 @@ export function buildEnumMemberDeclaration(config: T.EnumMemberDeclaration.Confi
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildEnumMemberDeclaration$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		attributeLists: objectEnumMemberDeclaration$with$attributeLists,
 		name: objectEnumMemberDeclaration$with$name,
@@ -1814,8 +1847,10 @@ export function buildInterfaceDeclaration(config: T.InterfaceDeclaration.Config)
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildInterfaceDeclaration$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		attributeLists: objectInterfaceDeclaration$with$attributeLists,
 		modifiers: objectInterfaceDeclaration$with$modifiers,
@@ -2041,8 +2076,10 @@ export function buildDelegateDeclaration(config: T.DelegateDeclaration.Config): 
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildDelegateDeclaration$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		attributeLists: objectDelegateDeclaration$with$attributeLists,
 		modifiers: objectDelegateDeclaration$with$modifiers,
@@ -2282,8 +2319,10 @@ export function buildRecordDeclaration(config: T.RecordDeclaration.Config): T.Re
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildRecordDeclaration$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		attributeLists: objectRecordDeclaration$with$attributeLists,
 		modifiers: objectRecordDeclaration$with$modifiers,
@@ -2446,8 +2485,10 @@ export function buildPrimaryConstructorBaseType(
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildPrimaryConstructorBaseType$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		type: objectPrimaryConstructorBaseType$with$type,
 		argumentList: objectPrimaryConstructorBaseType$with$argumentList,
@@ -2541,8 +2582,10 @@ export function buildTypeParameterList(...args: unknown[]): T.TypeParameterList.
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
 		[WITH]: buildTypeParameterList$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { typeParameters: objectTypeParameterList$with$typeParameters, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.TypeParameterList.Bound;
@@ -2603,8 +2646,10 @@ export function buildTypeParameter(config: T.TypeParameter.Config): T.TypeParame
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildTypeParameter$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		attributeLists: objectTypeParameter$with$attributeLists,
 		operator: objectTypeParameter$with$operator,
@@ -2684,8 +2729,10 @@ export function buildBaseList(config: Partial<T.BaseList.Config> = {}): T.BaseLi
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildBaseList$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { types: objectBaseList$with$types, argumentList: objectBaseList$with$argumentList, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, inner: objectInner, [RECEIVER]: node };
 	return node as unknown as T.BaseList.Bound;
@@ -2764,8 +2811,10 @@ export function buildTypeParameterConstraintsClause(
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildTypeParameterConstraintsClause$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		identifier: objectTypeParameterConstraintsClause$with$identifier,
 		typeParameterConstraints: objectTypeParameterConstraintsClause$with$typeParameterConstraints,
@@ -2912,8 +2961,10 @@ export function buildOperatorDeclaration(config: T.OperatorDeclaration.Config): 
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildOperatorDeclaration$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		attributeLists: objectOperatorDeclaration$with$attributeLists,
 		modifiers: objectOperatorDeclaration$with$modifiers,
@@ -3165,8 +3216,10 @@ export function buildConversionOperatorDeclaration(
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildConversionOperatorDeclaration$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		attributeLists: objectConversionOperatorDeclaration$with$attributeLists,
 		modifiers: objectConversionOperatorDeclaration$with$modifiers,
@@ -3344,8 +3397,10 @@ export function buildDeclarationList(...args: unknown[]): T.DeclarationList.Boun
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
 		[WITH]: buildDeclarationList$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { declarations: objectDeclarationList$with$declarations, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, inner: objectInner, [RECEIVER]: node };
 	return node as unknown as T.DeclarationList.Bound;
@@ -3411,8 +3466,10 @@ export function buildFieldDeclaration(config: T.FieldDeclaration.Config): T.Fiel
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildFieldDeclaration$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		attributeLists: objectFieldDeclaration$with$attributeLists,
 		modifiers: objectFieldDeclaration$with$modifiers,
@@ -3544,8 +3601,10 @@ export function buildConstructorDeclaration(config: T.ConstructorDeclaration.Con
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildConstructorDeclaration$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		attributeLists: objectConstructorDeclaration$with$attributeLists,
 		modifiers: objectConstructorDeclaration$with$modifiers,
@@ -3731,8 +3790,10 @@ export function buildDestructorDeclaration(config: T.DestructorDeclaration.Confi
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildDestructorDeclaration$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		attributeLists: objectDestructorDeclaration$with$attributeLists,
 		extern: objectDestructorDeclaration$with$extern,
@@ -3936,8 +3997,10 @@ export function buildMethodDeclaration(config: T.MethodDeclaration.Config): T.Me
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildMethodDeclaration$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		attributeLists: objectMethodDeclaration$with$attributeLists,
 		modifiers: objectMethodDeclaration$with$modifiers,
@@ -4218,8 +4281,10 @@ export function buildEventDeclaration(config: T.EventDeclaration.Config): T.Even
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildEventDeclaration$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		attributeLists: objectEventDeclaration$with$attributeLists,
 		modifiers: objectEventDeclaration$with$modifiers,
@@ -4382,8 +4447,10 @@ export function buildEventFieldDeclaration(config: T.EventFieldDeclaration.Confi
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildEventFieldDeclaration$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		attributeLists: objectEventFieldDeclaration$with$attributeLists,
 		modifiers: objectEventFieldDeclaration$with$modifiers,
@@ -4471,8 +4538,10 @@ export function buildAccessorList(...args: unknown[]): T.AccessorList.Bound {
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
 		[WITH]: buildAccessorList$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { accessorDeclarations: objectAccessorList$with$accessorDeclarations, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, inner: objectInner, [RECEIVER]: node };
 	return node as unknown as T.AccessorList.Bound;
@@ -4544,8 +4613,10 @@ export function buildAccessorDeclaration(config: T.AccessorDeclaration.Config): 
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildAccessorDeclaration$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		attributeLists: objectAccessorDeclaration$with$attributeLists,
 		modifiers: objectAccessorDeclaration$with$modifiers,
@@ -4695,8 +4766,10 @@ export function buildIndexerDeclaration(config: T.IndexerDeclaration.Config): T.
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildIndexerDeclaration$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		attributeLists: objectIndexerDeclaration$with$attributeLists,
 		modifiers: objectIndexerDeclaration$with$modifiers,
@@ -4907,8 +4980,10 @@ export function buildBracketedParameterList(...args: unknown[]): T.BracketedPara
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
 		[WITH]: buildBracketedParameterList$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { elements: objectBracketedParameterList$with$elements, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, inner: objectInner, [RECEIVER]: node };
 	return node as unknown as T.BracketedParameterList.Bound;
@@ -5000,8 +5075,10 @@ export function buildPropertyDeclaration(config: T.PropertyDeclaration.Config): 
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildPropertyDeclaration$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		attributeLists: objectPropertyDeclaration$with$attributeLists,
 		modifiers: objectPropertyDeclaration$with$modifiers,
@@ -5143,8 +5220,10 @@ export function buildExplicitInterfaceSpecifier(
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
 		[WITH]: buildExplicitInterfaceSpecifier$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { name: objectExplicitInterfaceSpecifier$with$name, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.ExplicitInterfaceSpecifier.Bound;
@@ -5195,8 +5274,10 @@ export function buildParameterList(...args: unknown[]): T.ParameterList.Bound {
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
 		[WITH]: buildParameterList$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { elements: objectParameterList$with$elements, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, inner: objectInner, [RECEIVER]: node };
 	return node as unknown as T.ParameterList.Bound;
@@ -5279,8 +5360,10 @@ export function buildParameter(config: T.Parameter.Config): T.Parameter.Bound {
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildParameter$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		attributeLists: objectParameter$with$attributeLists,
 		this: objectParameter$with$this,
@@ -5412,8 +5495,10 @@ export function buildParameterArray(config: T.ParameterArray.Config): T.Paramete
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildParameterArray$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		attributeLists: objectParameterArray$with$attributeLists,
 		type: objectParameterArray$with$type,
@@ -5500,8 +5585,10 @@ export function buildConstructorInitializer(config: T.ConstructorInitializer.Con
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildConstructorInitializer$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		operator: objectConstructorInitializer$with$operator,
 		argumentList: objectConstructorInitializer$with$argumentList,
@@ -5594,8 +5681,10 @@ export function buildArgumentList(...args: unknown[]): T.ArgumentList.Bound {
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
 		[WITH]: buildArgumentList$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { arguments: objectArgumentList$with$arguments, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, inner: objectInner, [RECEIVER]: node };
 	return node as unknown as T.ArgumentList.Bound;
@@ -5645,8 +5734,10 @@ export function buildTuplePattern(...args: unknown[]): T.TuplePattern.Bound {
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
 		[WITH]: buildTuplePattern$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { elements: objectTuplePattern$with$elements, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.TuplePattern.Bound;
@@ -5700,8 +5791,10 @@ export function buildArgument(config: T.Argument.Config): T.Argument.Bound {
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildArgument$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		name: objectArgument$with$name,
 		modifier: objectArgument$with$modifier,
@@ -5774,8 +5867,10 @@ export function buildBlock(...args: unknown[]): T.Block.Bound {
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
 		[WITH]: buildBlock$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { statements: objectBlock$with$statements, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, inner: objectInner, [RECEIVER]: node };
 	return node as unknown as T.Block.Bound;
@@ -5820,8 +5915,10 @@ export function buildArrowExpressionClause(value: Admit<T.Expression>): T.ArrowE
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
 		[WITH]: buildArrowExpressionClause$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { expression: objectArrowExpressionClause$with$expression, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.ArrowExpressionClause.Bound;
@@ -5881,8 +5978,10 @@ export function buildVariableDeclaration(config: T.VariableDeclaration.Config): 
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildVariableDeclaration$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		type: objectVariableDeclaration$with$type,
 		variableDeclarators: objectVariableDeclaration$with$variableDeclarators,
@@ -5962,8 +6061,10 @@ export function buildUsingVariableDeclaration(
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildUsingVariableDeclaration$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		type: objectUsingVariableDeclaration$with$type,
 		usingVariableDeclarators: objectUsingVariableDeclaration$with$usingVariableDeclarators,
@@ -6058,8 +6159,10 @@ export function buildVariableDeclarator(config: T.VariableDeclarator.Config): T.
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildVariableDeclarator$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		content: objectVariableDeclarator$with$content,
 		bracketedArgumentList: objectVariableDeclarator$with$bracketedArgumentList,
@@ -6187,8 +6290,10 @@ export function buildUsingVariableDeclarator(
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildUsingVariableDeclarator$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		name: objectUsingVariableDeclarator$with$name,
 		expression: objectUsingVariableDeclarator$with$expression,
@@ -6328,8 +6433,10 @@ function _buildBracketedArgumentList(value: Admit<T.Arguments>): T.BracketedArgu
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
 		[WITH]: buildBracketedArgumentList$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { arguments: objectBracketedArgumentList$with$arguments, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	holdListItems(node, heldItems(listView.list));
@@ -6413,8 +6520,10 @@ export function buildAliasQualifiedName(config: T.AliasQualifiedName.Config): T.
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildAliasQualifiedName$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		alias: objectAliasQualifiedName$with$alias,
 		name: objectAliasQualifiedName$with$name,
@@ -6482,8 +6591,10 @@ export function buildQualifiedName(config: T.QualifiedName.Config): T.QualifiedN
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildQualifiedName$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { qualifier: objectQualifiedName$with$qualifier, name: objectQualifiedName$with$name, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.QualifiedName.Bound;
@@ -6552,8 +6663,10 @@ export function buildGenericName(config: T.GenericName.Config): T.GenericName.Bo
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildGenericName$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		identifier: objectGenericName$with$identifier,
 		typeArgumentList: objectGenericName$with$typeArgumentList,
@@ -6631,8 +6744,10 @@ export function buildArrayType(config: T.ArrayType.Config): T.ArrayType.Bound {
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildArrayType$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { type: objectArrayType$with$type, rank: objectArrayType$with$rank, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.ArrayType.Bound;
@@ -6723,8 +6838,10 @@ export function buildArrayRankSpecifier(...args: unknown[]): T.ArrayRankSpecifie
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
 		[WITH]: buildArrayRankSpecifier$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { expressions: objectArrayRankSpecifier$with$expressions, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, inner: objectInner, [RECEIVER]: node };
 	return node as unknown as T.ArrayRankSpecifier.Bound;
@@ -6821,8 +6938,10 @@ export function buildNullableType(
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
 		[WITH]: buildNullableType$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { type: objectNullableType$with$type, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.NullableType.Bound;
@@ -6953,8 +7072,10 @@ export function buildPointerType(
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
 		[WITH]: buildPointerType$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { type: objectPointerType$with$type, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.PointerType.Bound;
@@ -7058,8 +7179,10 @@ export function buildFunctionPointerType(config: T.FunctionPointerType.Config): 
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildFunctionPointerType$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		callingConvention: objectFunctionPointerType$with$callingConvention,
 		functionPointerParameters: objectFunctionPointerType$with$functionPointerParameters,
@@ -7140,8 +7263,10 @@ export function buildCallingConvention(
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
 		[WITH]: buildCallingConvention$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { callingConventionArm: objectCallingConvention$with$callingConventionArm, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.CallingConvention.Bound;
@@ -7200,8 +7325,10 @@ export function buildFunctionPointerParameter(
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildFunctionPointerParameter$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		operator: objectFunctionPointerParameter$with$operator,
 		type: objectFunctionPointerParameter$with$type,
@@ -7266,8 +7393,10 @@ export function buildRefType(config: T.RefType.Config): T.RefType.Bound {
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildRefType$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { readonly: objectRefType$with$readonly, type: objectRefType$with$type, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.RefType.Bound;
@@ -7325,8 +7454,10 @@ export function buildScopedType(
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
 		[WITH]: buildScopedType$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { type: objectScopedType$with$type, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.ScopedType.Bound;
@@ -7378,8 +7509,10 @@ export function buildTupleType(...args: unknown[]): T.TupleType.Bound {
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
 		[WITH]: buildTupleType$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { tupleElements: objectTupleType$with$tupleElements, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.TupleType.Bound;
@@ -7432,8 +7565,10 @@ export function buildTupleElement(config: T.TupleElement.Config): T.TupleElement
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildTupleElement$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { type: objectTupleElement$with$type, name: objectTupleElement$with$name, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.TupleElement.Bound;
@@ -7504,8 +7639,10 @@ export function buildCheckedStatement(config: T.CheckedStatement.Config): T.Chec
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildCheckedStatement$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		operator: objectCheckedStatement$with$operator,
 		block: objectCheckedStatement$with$block,
@@ -7602,8 +7739,10 @@ export function buildDoStatement(config: T.DoStatement.Config): T.DoStatement.Bo
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildDoStatement$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { body: objectDoStatement$with$body, condition: objectDoStatement$with$condition, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.DoStatement.Bound;
@@ -7680,8 +7819,10 @@ export function buildExpressionStatement(
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
 		[WITH]: buildExpressionStatement$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		expressionStatementExpression: objectExpressionStatement$with$expressionStatementExpression,
 		[RECEIVER]: node
@@ -7757,8 +7898,10 @@ export function buildFixedStatement(config: T.FixedStatement.Config): T.FixedSta
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildFixedStatement$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		variableDeclaration: objectFixedStatement$with$variableDeclaration,
 		statement: objectFixedStatement$with$statement,
@@ -7851,8 +7994,10 @@ export function buildForStatement(config: T.ForStatement.Config): T.ForStatement
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildForStatement$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		initializer: objectForStatement$with$initializer,
 		condition: objectForStatement$with$condition,
@@ -7973,8 +8118,10 @@ export function buildReturnStatement(value?: Admit<T.Expression>): T.ReturnState
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
 		[WITH]: buildReturnStatement$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { expression: objectReturnStatement$with$expression, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, inner: objectInner, [RECEIVER]: node };
 	return node as unknown as T.ReturnStatement.Bound;
@@ -8031,8 +8178,10 @@ export function buildLockStatement(config: T.LockStatement.Config): T.LockStatem
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildLockStatement$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		expression: objectLockStatement$with$expression,
 		statement: objectLockStatement$with$statement,
@@ -8093,8 +8242,10 @@ export function buildYieldStatement(value?: Admit<T.Expression>): T.YieldStateme
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
 		[WITH]: buildYieldStatement$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { expression: objectYieldStatement$with$expression, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, inner: objectInner, [RECEIVER]: node };
 	return node as unknown as T.YieldStatement.Bound;
@@ -8145,8 +8296,10 @@ export function buildSwitchBody(...args: unknown[]): T.SwitchBody.Bound {
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
 		[WITH]: buildSwitchBody$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { switchSections: objectSwitchBody$with$switchSections, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, inner: objectInner, [RECEIVER]: node };
 	return node as unknown as T.SwitchBody.Bound;
@@ -8205,8 +8358,10 @@ export function buildSwitchSection(config: T.SwitchSection.Config): T.SwitchSect
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildSwitchSection$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		switchSectionArm2: objectSwitchSection$with$switchSectionArm2,
 		statements: objectSwitchSection$with$statements,
@@ -8272,8 +8427,10 @@ export function buildThrowStatement(value?: Admit<T.Expression>): T.ThrowStateme
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
 		[WITH]: buildThrowStatement$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { expression: objectThrowStatement$with$expression, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, inner: objectInner, [RECEIVER]: node };
 	return node as unknown as T.ThrowStatement.Bound;
@@ -8346,8 +8503,10 @@ export function buildTryStatement(config: Partial<T.TryStatement.Config> = {}): 
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildTryStatement$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		body: objectTryStatement$with$body,
 		catchClauses: objectTryStatement$with$catchClauses,
@@ -8461,8 +8620,10 @@ export function buildCatchClause(config: Partial<T.CatchClause.Config> = {}): T.
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildCatchClause$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { elements: objectCatchClause$with$elements, body: objectCatchClause$with$body, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.CatchClause.Bound;
@@ -8553,8 +8714,10 @@ export function buildCatchDeclaration(config: T.CatchDeclaration.Config): T.Catc
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildCatchDeclaration$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { type: objectCatchDeclaration$with$type, name: objectCatchDeclaration$with$name, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.CatchDeclaration.Bound;
@@ -8610,8 +8773,10 @@ export function buildCatchFilterClause(value: Admit<T.Expression>): T.CatchFilte
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
 		[WITH]: buildCatchFilterClause$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { expression: objectCatchFilterClause$with$expression, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.CatchFilterClause.Bound;
@@ -8693,8 +8858,10 @@ function _buildFinallyClause(value?: Admit<T.Block>): T.FinallyClause.Bound {
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
 		[WITH]: buildFinallyClause$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { block: objectFinallyClause$with$block, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.FinallyClause.Bound;
@@ -8802,8 +8969,10 @@ function _buildUnsafeStatement(value?: Admit<T.Block>): T.UnsafeStatement.Bound 
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
 		[WITH]: buildUnsafeStatement$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { block: objectUnsafeStatement$with$block, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.UnsafeStatement.Bound;
@@ -8885,8 +9054,10 @@ export function buildUsingStatement(config: T.UsingStatement.Config): T.UsingSta
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildUsingStatement$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		await: objectUsingStatement$with$await,
 		content: objectUsingStatement$with$content,
@@ -8977,8 +9148,10 @@ export function buildForeachStatement(config: T.ForeachStatement.Config): T.Fore
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildForeachStatement$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		await: objectForeachStatement$with$await,
 		content: objectForeachStatement$with$content,
@@ -9066,8 +9239,10 @@ export function buildGotoStatement(config: Partial<T.GotoStatement.Config> = {})
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildGotoStatement$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		operator: objectGotoStatement$with$operator,
 		expression: objectGotoStatement$with$expression,
@@ -9140,8 +9315,10 @@ export function buildLabeledStatement(config: T.LabeledStatement.Config): T.Labe
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildLabeledStatement$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		identifier: objectLabeledStatement$with$identifier,
 		statement: objectLabeledStatement$with$statement,
@@ -9222,8 +9399,10 @@ export function buildIfStatement(config: T.IfStatement.Config): T.IfStatement.Bo
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildIfStatement$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		condition: objectIfStatement$with$condition,
 		consequence: objectIfStatement$with$consequence,
@@ -9302,8 +9481,10 @@ export function buildWhileStatement(config: T.WhileStatement.Config): T.WhileSta
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildWhileStatement$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		condition: objectWhileStatement$with$condition,
 		body: objectWhileStatement$with$body,
@@ -9387,8 +9568,10 @@ export function buildLocalDeclarationStatement(
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildLocalDeclarationStatement$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		await: objectLocalDeclarationStatement$with$await,
 		using: objectLocalDeclarationStatement$with$using,
@@ -9560,8 +9743,10 @@ export function buildLocalFunctionStatement(config: T.LocalFunctionStatement.Con
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildLocalFunctionStatement$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		attributeLists: objectLocalFunctionStatement$with$attributeLists,
 		modifiers: objectLocalFunctionStatement$with$modifiers,
@@ -9787,8 +9972,10 @@ export function buildParenthesizedPatternWithDesignation(
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildParenthesizedPatternWithDesignation$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		pattern: objectParenthesizedPatternWithDesignation$with$pattern,
 		variableDesignation: objectParenthesizedPatternWithDesignation$with$variableDesignation,
@@ -9895,8 +10082,10 @@ export function buildConstantPattern(
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
 		[WITH]: buildConstantPattern$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { content: objectConstantPattern$with$content, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.ConstantPattern.Bound;
@@ -9986,8 +10175,10 @@ export function buildNameInvocationPattern(config: T.NameInvocationPattern.Confi
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildNameInvocationPattern$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		function: objectNameInvocationPattern$with$function,
 		arguments: objectNameInvocationPattern$with$arguments,
@@ -10095,8 +10286,10 @@ export function buildComplexInvocationExpression(
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildComplexInvocationExpression$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		function: objectComplexInvocationExpression$with$function,
 		arguments: objectComplexInvocationExpression$with$arguments,
@@ -10197,8 +10390,10 @@ export function buildParenthesizedPattern(value: Admit<T.Pattern>): T.Parenthesi
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
 		[WITH]: buildParenthesizedPattern$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { pattern: objectParenthesizedPattern$with$pattern, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.ParenthesizedPattern.Bound;
@@ -10249,8 +10444,10 @@ export function buildVarPattern(
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
 		[WITH]: buildVarPattern$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { variableDesignation: objectVarPattern$with$variableDesignation, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.VarPattern.Bound;
@@ -10302,8 +10499,10 @@ export function buildTypePattern(value: Admit<T.Type>): T.TypePattern.Bound {
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
 		[WITH]: buildTypePattern$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { type: objectTypePattern$with$type, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.TypePattern.Bound;
@@ -10365,8 +10564,10 @@ export function buildListPattern(config: Partial<T.ListPattern.Config> = {}): T.
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildListPattern$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		elements: objectListPattern$with$elements,
 		variableDesignation: objectListPattern$with$variableDesignation,
@@ -10501,8 +10702,10 @@ export function buildRecursivePattern(
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildRecursivePattern$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		type: objectRecursivePattern$with$type,
 		positionalPatternClause: objectRecursivePattern$with$positionalPatternClause,
@@ -10611,8 +10814,10 @@ export function buildPositionalPatternClause(...args: unknown[]): T.PositionalPa
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
 		[WITH]: buildPositionalPatternClause$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { subpatterns: objectPositionalPatternClause$with$subpatterns, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, inner: objectInner, [RECEIVER]: node };
 	return node as unknown as T.PositionalPatternClause.Bound;
@@ -10734,8 +10939,10 @@ function _buildPropertyPatternClause(value?: Admit<T.Subpatterns>): T.PropertyPa
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
 		[WITH]: buildPropertyPatternClause$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { subpatterns: objectPropertyPatternClause$with$subpatterns, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, inner: objectInner, [RECEIVER]: node };
 	holdListItems(node, heldItems(listView.list));
@@ -10820,8 +11027,10 @@ export function buildSubpattern(config: T.Subpattern.Config): T.Subpattern.Bound
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildSubpattern$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		subpatternArm: objectSubpattern$with$subpatternArm,
 		pattern: objectSubpattern$with$pattern,
@@ -10887,8 +11096,10 @@ export function buildRelationalPattern(config: T.RelationalPattern.Config): T.Re
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildRelationalPattern$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		operator: objectRelationalPattern$with$operator,
 		expression: objectRelationalPattern$with$expression,
@@ -10946,8 +11157,10 @@ export function buildNegatedPattern(value: Admit<T.Pattern>): T.NegatedPattern.B
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
 		[WITH]: buildNegatedPattern$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { pattern: objectNegatedPattern$with$pattern, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.NegatedPattern.Bound;
@@ -10998,8 +11211,10 @@ export function buildAndPattern(config: T.AndPattern.Config): T.AndPattern.Bound
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildAndPattern$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { left: objectAndPattern$with$left, right: objectAndPattern$with$right, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.AndPattern.Bound;
@@ -11061,8 +11276,10 @@ export function buildOrPattern(config: T.OrPattern.Config): T.OrPattern.Bound {
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildOrPattern$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { left: objectOrPattern$with$left, right: objectOrPattern$with$right, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.OrPattern.Bound;
@@ -11137,8 +11354,10 @@ export function buildDeclarationPattern(
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildDeclarationPattern$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		type: objectDeclarationPattern$with$type,
 		variableDesignation: objectDeclarationPattern$with$variableDesignation,
@@ -11200,8 +11419,10 @@ export function buildVariableDesignation(
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
 		[WITH]: buildVariableDesignation$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { content: objectVariableDesignation$with$content, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.VariableDesignation.Bound;
@@ -11271,8 +11492,10 @@ export function buildParenthesizedVariableDesignation(...args: unknown[]): T.Par
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
 		[WITH]: buildParenthesizedVariableDesignation$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		variableDesignations: objectParenthesizedVariableDesignation$with$variableDesignations,
 		[RECEIVER]: node
@@ -11342,8 +11565,10 @@ export function buildAssignmentExpression(config: T.AssignmentExpression.Config)
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildAssignmentExpression$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		left: objectAssignmentExpression$with$left,
 		operator: objectAssignmentExpression$with$operator,
@@ -11426,8 +11651,10 @@ export function buildBinaryExpression(config: T.BinaryExpression.Config): T.Bina
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildBinaryExpression$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		left: objectBinaryExpression$with$left,
 		operator: objectBinaryExpression$with$operator,
@@ -11504,8 +11731,10 @@ export function buildPostfixUnaryExpression(config: T.PostfixUnaryExpression.Con
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildPostfixUnaryExpression$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		expression: objectPostfixUnaryExpression$with$expression,
 		operator: objectPostfixUnaryExpression$with$operator,
@@ -11571,8 +11800,10 @@ export function buildPrefixUnaryExpression(config: T.PrefixUnaryExpression.Confi
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildPrefixUnaryExpression$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		operator: objectPrefixUnaryExpression$with$operator,
 		expression: objectPrefixUnaryExpression$with$expression,
@@ -11635,8 +11866,10 @@ export function buildPointerIndirectionExpression(
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
 		[WITH]: buildPointerIndirectionExpression$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { lvalueExpression: objectPointerIndirectionExpression$with$lvalueExpression, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.PointerIndirectionExpression.Bound;
@@ -11718,8 +11951,10 @@ export function buildQueryExpression(config: T.QueryExpression.Config): T.QueryE
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildQueryExpression$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		fromClause: objectQueryExpression$with$fromClause,
 		queryClauses: objectQueryExpression$with$queryClauses,
@@ -11830,8 +12065,10 @@ export function buildFromClause(config: T.FromClause.Config): T.FromClause.Bound
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildFromClause$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		type: objectFromClause$with$type,
 		name: objectFromClause$with$name,
@@ -11945,8 +12182,10 @@ export function buildJoinClause(config: T.JoinClause.Config): T.JoinClause.Bound
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildJoinClause$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		type: objectJoinClause$with$type,
 		name: objectJoinClause$with$name,
@@ -12050,8 +12289,10 @@ export function buildJoinIntoClause(value: Admit<T.Identifier>): T.JoinIntoClaus
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
 		[WITH]: buildJoinIntoClause$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { identifier: objectJoinIntoClause$with$identifier, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.JoinIntoClause.Bound;
@@ -12102,8 +12343,10 @@ export function buildLetClause(config: T.LetClause.Config): T.LetClause.Bound {
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildLetClause$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		identifier: objectLetClause$with$identifier,
 		expression: objectLetClause$with$expression,
@@ -12168,8 +12411,10 @@ export function buildOrderByClause(...args: unknown[]): T.OrderByClause.Bound {
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
 		[WITH]: buildOrderByClause$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { orderings: objectOrderByClause$with$orderings, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.OrderByClause.Bound;
@@ -12214,8 +12459,10 @@ export function buildWhereClause(value: Admit<T.Expression>): T.WhereClause.Boun
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
 		[WITH]: buildWhereClause$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { expression: objectWhereClause$with$expression, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.WhereClause.Bound;
@@ -12273,8 +12520,10 @@ export function buildGroupClause(config: T.GroupClause.Config): T.GroupClause.Bo
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildGroupClause$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		expression1: objectGroupClause$with$expression1,
 		expression2: objectGroupClause$with$expression2,
@@ -12334,8 +12583,10 @@ export function buildSelectClause(value: Admit<T.Expression>): T.SelectClause.Bo
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
 		[WITH]: buildSelectClause$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { expression: objectSelectClause$with$expression, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.SelectClause.Bound;
@@ -12401,8 +12652,10 @@ export function buildConditionalExpression(config: T.ConditionalExpression.Confi
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildConditionalExpression$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		condition: objectConditionalExpression$with$condition,
 		consequence: objectConditionalExpression$with$consequence,
@@ -12488,8 +12741,10 @@ export function buildConditionalAccessExpression(
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildConditionalAccessExpression$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		condition: objectConditionalAccessExpression$with$condition,
 		content: objectConditionalAccessExpression$with$content,
@@ -12557,8 +12812,10 @@ export function buildAsExpression(config: T.AsExpression.Config): T.AsExpression
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildAsExpression$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { left: objectAsExpression$with$left, right: objectAsExpression$with$right, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.AsExpression.Bound;
@@ -12622,8 +12879,10 @@ export function buildIsExpression(config: T.IsExpression.Config): T.IsExpression
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildIsExpression$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { left: objectIsExpression$with$left, right: objectIsExpression$with$right, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.IsExpression.Bound;
@@ -12692,8 +12951,10 @@ export function buildIsPatternExpression(config: T.IsPatternExpression.Config): 
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildIsPatternExpression$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		expression: objectIsPatternExpression$with$expression,
 		pattern: objectIsPatternExpression$with$pattern,
@@ -12761,8 +13022,10 @@ export function buildCastExpression(config: T.CastExpression.Config): T.CastExpr
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildCastExpression$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { type: objectCastExpression$with$type, value: objectCastExpression$with$value, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.CastExpression.Bound;
@@ -12824,8 +13087,10 @@ export function buildCheckedExpression(config: T.CheckedExpression.Config): T.Ch
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildCheckedExpression$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		operator: objectCheckedExpression$with$operator,
 		expression: objectCheckedExpression$with$expression,
@@ -12908,8 +13173,10 @@ export function buildInvocationExpression(config: T.InvocationExpression.Config)
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildInvocationExpression$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		function: objectInvocationExpression$with$function,
 		arguments: objectInvocationExpression$with$arguments,
@@ -13019,8 +13286,10 @@ export function buildSwitchExpression(config: T.SwitchExpression.Config): T.Swit
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildSwitchExpression$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		expression: objectSwitchExpression$with$expression,
 		switchExpressionArms: objectSwitchExpression$with$switchExpressionArms,
@@ -13128,8 +13397,10 @@ export function buildSwitchExpressionArm(config: T.SwitchExpressionArm.Config): 
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildSwitchExpressionArm$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		pattern: objectSwitchExpressionArm$with$pattern,
 		whenClause: objectSwitchExpressionArm$with$whenClause,
@@ -13216,8 +13487,10 @@ export function buildWhenClause(value: Admit<T.Expression>): T.WhenClause.Bound 
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
 		[WITH]: buildWhenClause$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { expression: objectWhenClause$with$expression, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.WhenClause.Bound;
@@ -13262,8 +13535,10 @@ export function buildAwaitExpression(value: Admit<T.Expression>): T.AwaitExpress
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
 		[WITH]: buildAwaitExpression$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { expression: objectAwaitExpression$with$expression, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.AwaitExpression.Bound;
@@ -13308,8 +13583,10 @@ export function buildThrowExpression(value: Admit<T.Expression>): T.ThrowExpress
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
 		[WITH]: buildThrowExpression$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { expression: objectThrowExpression$with$expression, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.ThrowExpression.Bound;
@@ -13374,8 +13651,10 @@ export function buildElementAccessExpression(
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildElementAccessExpression$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		expression: objectElementAccessExpression$with$expression,
 		subscript: objectElementAccessExpression$with$subscript,
@@ -13530,8 +13809,10 @@ export function buildInterpolatedStringExpression(
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildInterpolatedStringExpression$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		interpolatedStringContents: objectInterpolatedStringExpression$with$interpolatedStringContents,
 		interpolatedVerbatimStringContents: objectInterpolatedStringExpression$with$interpolatedVerbatimStringContents,
@@ -13834,8 +14115,10 @@ export function buildInterpolation(config: T.Interpolation.Config): T.Interpolat
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildInterpolation$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		interpolationOpenBrace: objectInterpolation$with$interpolationOpenBrace,
 		expression: objectInterpolation$with$expression,
@@ -13954,8 +14237,10 @@ export function buildInterpolationAlignmentClause(value: Admit<T.Expression>): T
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
 		[WITH]: buildInterpolationAlignmentClause$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { expression: objectInterpolationAlignmentClause$with$expression, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.InterpolationAlignmentClause.Bound;
@@ -14007,8 +14292,10 @@ export function objectInterpolationFormatClause$view(literal: Held, holder: Held
 		$engine: handle && objectEngine,
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.InterpolationFormatClause.Bound;
 }
@@ -14051,8 +14338,10 @@ export function buildMemberAccessExpression(config: T.MemberAccessExpression.Con
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildMemberAccessExpression$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		expression: objectMemberAccessExpression$with$expression,
 		operator: objectMemberAccessExpression$with$operator,
@@ -14125,8 +14414,10 @@ export function buildMemberBindingExpression(
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
 		[WITH]: buildMemberBindingExpression$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { name: objectMemberBindingExpression$with$name, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.MemberBindingExpression.Bound;
@@ -14194,8 +14485,10 @@ export function buildObjectCreationExpression(
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildObjectCreationExpression$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		type: objectObjectCreationExpression$with$type,
 		arguments: objectObjectCreationExpression$with$arguments,
@@ -14279,8 +14572,10 @@ export function buildParenthesizedExpression(value: Admit<T.NonLvalueExpression>
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
 		[WITH]: buildParenthesizedExpression$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { nonLvalueExpression: objectParenthesizedExpression$with$nonLvalueExpression, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.ParenthesizedExpression.Bound;
@@ -14330,8 +14625,10 @@ export function buildParenthesizedLvalueExpression(
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
 		[WITH]: buildParenthesizedLvalueExpression$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { lvalueExpression: objectParenthesizedLvalueExpression$with$lvalueExpression, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.ParenthesizedLvalueExpression.Bound;
@@ -14417,8 +14714,10 @@ export function buildLambdaExpression(config: T.LambdaExpression.Config): T.Lamb
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildLambdaExpression$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		attributeLists: objectLambdaExpression$with$attributeLists,
 		static: objectLambdaExpression$with$static,
@@ -14536,8 +14835,10 @@ export function buildArrayCreationExpression(
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildArrayCreationExpression$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		type: objectArrayCreationExpression$with$type,
 		initializerExpression: objectArrayCreationExpression$with$initializerExpression,
@@ -14639,8 +14940,10 @@ export function buildAnonymousMethodExpression(
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildAnonymousMethodExpression$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		static: objectAnonymousMethodExpression$with$static,
 		async: objectAnonymousMethodExpression$with$async,
@@ -14849,8 +15152,10 @@ function _buildAnonymousObjectCreationExpression(
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
 		[WITH]: buildAnonymousObjectCreationExpression$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		anonymousObjectMemberDeclarators: objectAnonymousObjectCreationExpression$with$anonymousObjectMemberDeclarators,
 		[RECEIVER]: node
@@ -14972,8 +15277,10 @@ export function buildImplicitArrayCreationExpression(
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildImplicitArrayCreationExpression$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		commas: objectImplicitArrayCreationExpression$with$commas,
 		initializerExpression: objectImplicitArrayCreationExpression$with$initializerExpression,
@@ -15100,8 +15407,10 @@ export function buildImplicitObjectCreationExpression(
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildImplicitObjectCreationExpression$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		argumentList: objectImplicitObjectCreationExpression$with$argumentList,
 		initializerExpression: objectImplicitObjectCreationExpression$with$initializerExpression,
@@ -15264,8 +15573,10 @@ function _buildImplicitStackallocExpression(
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
 		[WITH]: buildImplicitStackallocExpression$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		initializerExpression: objectImplicitStackallocExpression$with$initializerExpression,
 		[RECEIVER]: node
@@ -15430,8 +15741,10 @@ function _buildCollectionExpression(value?: Admit<T.CollectionElements>): T.Coll
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
 		[WITH]: buildCollectionExpression$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { collectionElements: objectCollectionExpression$with$collectionElements, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, inner: objectInner, [RECEIVER]: node };
 	holdListItems(node, heldItems(listView.list));
@@ -15502,8 +15815,10 @@ export function buildCollectionElement(value: Admit<T.ExpressionElement | T.Spre
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
 		[WITH]: buildCollectionElement$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { content: objectCollectionElement$with$content, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.CollectionElement.Bound;
@@ -15548,8 +15863,10 @@ export function buildExpressionElement(value: Admit<T.Expression>): T.Expression
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
 		[WITH]: buildExpressionElement$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { expression: objectExpressionElement$with$expression, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.ExpressionElement.Bound;
@@ -15594,8 +15911,10 @@ export function buildSpreadElement(value: Admit<T.Expression>): T.SpreadElement.
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
 		[WITH]: buildSpreadElement$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { expression: objectSpreadElement$with$expression, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.SpreadElement.Bound;
@@ -15717,8 +16036,10 @@ function _buildInitializerExpression(value?: Admit<T.Expressions>): T.Initialize
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
 		[WITH]: buildInitializerExpression$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { expressions: objectInitializerExpression$with$expressions, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, inner: objectInner, [RECEIVER]: node };
 	holdListItems(node, heldItems(listView.list));
@@ -15798,8 +16119,10 @@ export function buildDeclarationExpression(config: T.DeclarationExpression.Confi
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildDeclarationExpression$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		type: objectDeclarationExpression$with$type,
 		name: objectDeclarationExpression$with$name,
@@ -15859,8 +16182,10 @@ export function buildDefaultExpression(value?: Admit<T.Type>): T.DefaultExpressi
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
 		[WITH]: buildDefaultExpression$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { type: objectDefaultExpression$with$type, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.DefaultExpression.Bound;
@@ -15925,8 +16250,10 @@ export function buildWithExpression(config: T.WithExpression.Config): T.WithExpr
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildWithExpression$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		expression: objectWithExpression$with$expression,
 		withInitializers: objectWithExpression$with$withInitializers,
@@ -16026,8 +16353,10 @@ export function buildWithInitializer(config: T.WithInitializer.Config): T.WithIn
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildWithInitializer$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		identifier: objectWithInitializer$with$identifier,
 		expression: objectWithInitializer$with$expression,
@@ -16087,8 +16416,10 @@ export function buildSizeofExpression(value: Admit<T.Type>): T.SizeofExpression.
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
 		[WITH]: buildSizeofExpression$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { type: objectSizeofExpression$with$type, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.SizeofExpression.Bound;
@@ -16133,8 +16464,10 @@ export function buildTypeofExpression(value: Admit<T.Type>): T.TypeofExpression.
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
 		[WITH]: buildTypeofExpression$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { type: objectTypeofExpression$with$type, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.TypeofExpression.Bound;
@@ -16179,8 +16512,10 @@ export function buildMakerefExpression(value: Admit<T.Expression>): T.MakerefExp
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
 		[WITH]: buildMakerefExpression$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { expression: objectMakerefExpression$with$expression, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.MakerefExpression.Bound;
@@ -16225,8 +16560,10 @@ export function buildRefExpression(value: Admit<T.Expression>): T.RefExpression.
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
 		[WITH]: buildRefExpression$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { expression: objectRefExpression$with$expression, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.RefExpression.Bound;
@@ -16271,8 +16608,10 @@ export function buildReftypeExpression(value: Admit<T.Expression>): T.ReftypeExp
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
 		[WITH]: buildReftypeExpression$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { expression: objectReftypeExpression$with$expression, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.ReftypeExpression.Bound;
@@ -16325,8 +16664,10 @@ export function buildRefvalueExpression(config: T.RefvalueExpression.Config): T.
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildRefvalueExpression$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		value: objectRefvalueExpression$with$value,
 		type: objectRefvalueExpression$with$type,
@@ -16398,8 +16739,10 @@ export function buildStackallocExpression(config: T.StackallocExpression.Config)
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildStackallocExpression$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		type: objectStackallocExpression$with$type,
 		initializerExpression: objectStackallocExpression$with$initializerExpression,
@@ -16481,8 +16824,10 @@ export function buildRangeExpression(config: Partial<T.RangeExpression.Config> =
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildRangeExpression$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		expression1: objectRangeExpression$with$expression1,
 		expression2: objectRangeExpression$with$expression2,
@@ -16547,8 +16892,10 @@ export function buildTupleExpression(...args: unknown[]): T.TupleExpression.Boun
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
 		[WITH]: buildTupleExpression$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { arguments: objectTupleExpression$with$arguments, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.TupleExpression.Bound;
@@ -16597,8 +16944,10 @@ export function buildCharacterLiteral(
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
 		[WITH]: buildCharacterLiteral$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { content: objectCharacterLiteral$with$content, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.CharacterLiteral.Bound;
@@ -16650,8 +16999,10 @@ export function objectCharacterLiteralContent$view(literal: Held, holder: Held):
 		$engine: handle && objectEngine,
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.CharacterLiteralContent.Bound;
 }
@@ -16689,8 +17040,10 @@ export function buildStringLiteral(config: Partial<T.StringLiteral.Config> = {})
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildStringLiteral$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		elements: objectStringLiteral$with$elements,
 		stringLiteralEncoding: objectStringLiteral$with$stringLiteralEncoding,
@@ -16755,8 +17108,10 @@ export function objectStringLiteralContent$view(literal: Held, holder: Held): T.
 		$engine: handle && objectEngine,
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	return node as unknown as T.StringLiteralContent.Bound;
 }
 
@@ -16788,8 +17143,10 @@ export function objectStringLiteralEncoding$view(literal: Held, holder: Held): T
 		$engine: handle && objectEngine,
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	return node as unknown as T.StringLiteralEncoding.Bound;
 }
 
@@ -16832,8 +17189,10 @@ export function buildVerbatimStringLiteral(config: T.VerbatimStringLiteral.Confi
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildVerbatimStringLiteral$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		content: objectVerbatimStringLiteral$with$content,
 		content3: objectVerbatimStringLiteral$with$content3,
@@ -16923,8 +17282,10 @@ export function buildRawStringLiteral(config: T.RawStringLiteral.Config): T.RawS
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildRawStringLiteral$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		rawStringStart: objectRawStringLiteral$with$rawStringStart,
 		rawStringContent: objectRawStringLiteral$with$rawStringContent,
@@ -17013,8 +17374,10 @@ export function objectRawStringLiteralText$view(literal: Held, holder: Held): T.
 		$engine: handle && objectEngine,
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.RawStringLiteralText.Bound;
 }
@@ -17049,8 +17412,10 @@ export function objectIdentifier$view(literal: Held, holder: Held): T.Identifier
 		$engine: handle && objectEngine,
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.Identifier.Bound;
 }
@@ -17118,8 +17483,10 @@ export function buildPreprocIf(config: T.PreprocIf.Config): T.PreprocIf.Bound {
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildPreprocIf$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		condition: objectPreprocIf$with$condition,
 		preprocIfText2: objectPreprocIf$with$preprocIfText2,
@@ -17205,8 +17572,10 @@ export function objectPreprocIfText2$view(literal: Held, holder: Held): T.Prepro
 		$engine: handle && objectEngine,
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.PreprocIfText2.Bound;
 }
@@ -17238,8 +17607,10 @@ export function buildPreprocElse(...args: unknown[]): T.PreprocElse.Bound {
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
 		[WITH]: buildPreprocElse$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { declarations: objectPreprocElse$with$declarations, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.PreprocElse.Bound;
@@ -17315,8 +17686,10 @@ export function buildPreprocElif(config: T.PreprocElif.Config): T.PreprocElif.Bo
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildPreprocElif$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		condition: objectPreprocElif$with$condition,
 		preprocIfText2: objectPreprocElif$with$preprocIfText2,
@@ -17429,8 +17802,10 @@ export function buildPreprocIfInTopLevel(config: T.PreprocIfInTopLevel.Config): 
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildPreprocIfInTopLevel$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		condition: objectPreprocIfInTopLevel$with$condition,
 		preprocIfText2: objectPreprocIfInTopLevel$with$preprocIfText2,
@@ -17561,8 +17936,10 @@ export function buildPreprocElseInTopLevel(...args: unknown[]): T.PreprocElseInT
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
 		[WITH]: buildPreprocElseInTopLevel$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { elements: objectPreprocElseInTopLevel$with$elements, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.PreprocElseInTopLevel.Bound;
@@ -17653,8 +18030,10 @@ export function buildPreprocElifInTopLevel(config: T.PreprocElifInTopLevel.Confi
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildPreprocElifInTopLevel$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		condition: objectPreprocElifInTopLevel$with$condition,
 		preprocIfText2: objectPreprocElifInTopLevel$with$preprocIfText2,
@@ -17772,8 +18151,10 @@ export function buildPreprocIfInExpression(config: T.PreprocIfInExpression.Confi
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildPreprocIfInExpression$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		condition: objectPreprocIfInExpression$with$condition,
 		preprocIfText2: objectPreprocIfInExpression$with$preprocIfText2,
@@ -17855,8 +18236,10 @@ export function buildPreprocElseInExpression(value?: Admit<T.Expression>): T.Pre
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
 		[WITH]: buildPreprocElseInExpression$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { expression: objectPreprocElseInExpression$with$expression, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.PreprocElseInExpression.Bound;
@@ -17934,8 +18317,10 @@ export function buildPreprocElifInExpression(
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildPreprocElifInExpression$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		condition: objectPreprocElifInExpression$with$condition,
 		preprocIfText2: objectPreprocElifInExpression$with$preprocIfText2,
@@ -18050,8 +18435,10 @@ export function buildPreprocIfInEnumMemberDeclaration(
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildPreprocIfInEnumMemberDeclaration$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		condition: objectPreprocIfInEnumMemberDeclaration$with$condition,
 		preprocIfText2: objectPreprocIfInEnumMemberDeclaration$with$preprocIfText2,
@@ -18202,8 +18589,10 @@ function _buildPreprocElseInEnumMemberDeclaration(
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
 		[WITH]: buildPreprocElseInEnumMemberDeclaration$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		enumMemberDeclaration: objectPreprocElseInEnumMemberDeclaration$with$enumMemberDeclaration,
 		[RECEIVER]: node
@@ -18289,8 +18678,10 @@ export function buildPreprocElifInEnumMemberDeclaration(
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildPreprocElifInEnumMemberDeclaration$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		condition: objectPreprocElifInEnumMemberDeclaration$with$condition,
 		preprocIfText2: objectPreprocElifInEnumMemberDeclaration$with$preprocIfText2,
@@ -18429,8 +18820,10 @@ export function buildPreprocIfInAttributeList(
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildPreprocIfInAttributeList$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		condition: objectPreprocIfInAttributeList$with$condition,
 		preprocIfText2: objectPreprocIfInAttributeList$with$preprocIfText2,
@@ -18551,8 +18944,10 @@ function _buildPreprocElseInAttributeList(value?: Admit<T.AttributeList>): T.Pre
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
 		[WITH]: buildPreprocElseInAttributeList$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { attributeList: objectPreprocElseInAttributeList$with$attributeList, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.PreprocElseInAttributeList.Bound;
@@ -18632,8 +19027,10 @@ export function buildPreprocElifInAttributeList(
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildPreprocElifInAttributeList$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		condition: objectPreprocElifInAttributeList$with$condition,
 		preprocIfText2: objectPreprocElifInAttributeList$with$preprocIfText2,
@@ -18722,8 +19119,10 @@ export function objectPreprocArg$view(literal: Held, holder: Held): T.PreprocArg
 		$engine: handle && objectEngine,
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	return node as unknown as T.PreprocArg.Bound;
 }
 
@@ -18773,8 +19172,10 @@ export function buildPreprocParenthesizedExpression(
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
 		[WITH]: buildPreprocParenthesizedExpression$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { preprocExpression: objectPreprocParenthesizedExpression$with$preprocExpression, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.PreprocParenthesizedExpression.Bound;
@@ -18858,8 +19259,10 @@ export function buildUnaryExpression(
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
 		[WITH]: buildUnaryExpression$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { argument: objectUnaryExpression$with$argument, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.UnaryExpression.Bound;
@@ -18936,8 +19339,10 @@ export function buildPreprocBinaryExpression(
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildPreprocBinaryExpression$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		left: objectPreprocBinaryExpression$with$left,
 		operator: objectPreprocBinaryExpression$with$operator,
@@ -19016,8 +19421,10 @@ export function buildPreprocRegion(config: T.PreprocRegion.Config): T.PreprocReg
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildPreprocRegion$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		content: objectPreprocRegion$with$content,
 		preprocIfText2: objectPreprocRegion$with$preprocIfText2,
@@ -19084,8 +19491,10 @@ export function buildPreprocEndregion(config: T.PreprocEndregion.Config): T.Prep
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildPreprocEndregion$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		content: objectPreprocEndregion$with$content,
 		preprocIfText2: objectPreprocEndregion$with$preprocIfText2,
@@ -19152,8 +19561,10 @@ export function buildPreprocLine(config: T.PreprocLine.Config): T.PreprocLine.Bo
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildPreprocLine$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		content: objectPreprocLine$with$content,
 		preprocIfText2: objectPreprocLine$with$preprocIfText2,
@@ -19220,8 +19631,10 @@ export function buildPreprocPragma(config: T.PreprocPragma.Config): T.PreprocPra
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildPreprocPragma$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		content: objectPreprocPragma$with$content,
 		preprocIfText2: objectPreprocPragma$with$preprocIfText2,
@@ -19292,8 +19705,10 @@ export function buildPreprocNullable(config: T.PreprocNullable.Config): T.Prepro
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildPreprocNullable$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		setting: objectPreprocNullable$with$setting,
 		target: objectPreprocNullable$with$target,
@@ -19371,8 +19786,10 @@ export function buildPreprocError(config: T.PreprocError.Config): T.PreprocError
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildPreprocError$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		preprocArg: objectPreprocError$with$preprocArg,
 		preprocIfText2: objectPreprocError$with$preprocIfText2,
@@ -19439,8 +19856,10 @@ export function buildPreprocWarning(config: T.PreprocWarning.Config): T.PreprocW
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildPreprocWarning$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		preprocArg: objectPreprocWarning$with$preprocArg,
 		preprocIfText2: objectPreprocWarning$with$preprocIfText2,
@@ -19507,8 +19926,10 @@ export function buildPreprocDefine(config: T.PreprocDefine.Config): T.PreprocDef
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildPreprocDefine$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		preprocArg: objectPreprocDefine$with$preprocArg,
 		preprocIfText2: objectPreprocDefine$with$preprocIfText2,
@@ -19575,8 +19996,10 @@ export function buildPreprocUndef(config: T.PreprocUndef.Config): T.PreprocUndef
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildPreprocUndef$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		preprocArg: objectPreprocUndef$with$preprocArg,
 		preprocIfText2: objectPreprocUndef$with$preprocIfText2,
@@ -19644,8 +20067,10 @@ export function buildShebangDirective(input: string, affix: boolean = true): T.S
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
 		[WITH]: buildShebangDirective$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { content: objectShebangDirective$with$content, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.ShebangDirective.Bound;
@@ -19700,8 +20125,10 @@ export function objectIntegerLiteralArm1$view(literal: Held, holder: Held): T.In
 		$engine: handle && objectEngine,
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.IntegerLiteralArm1.Bound;
 }
@@ -19740,8 +20167,10 @@ export function objectIntegerLiteralArm2$view(literal: Held, holder: Held): T.In
 		$engine: handle && objectEngine,
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.IntegerLiteralArm2.Bound;
 }
@@ -19780,8 +20209,10 @@ export function objectIntegerLiteralArm3$view(literal: Held, holder: Held): T.In
 		$engine: handle && objectEngine,
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.IntegerLiteralArm3.Bound;
 }
@@ -19896,8 +20327,10 @@ export function buildRealLiteralArm1(
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildRealLiteralArm1$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		integer: objectRealLiteralArm1$with$integer,
 		fraction: objectRealLiteralArm1$with$fraction,
@@ -20075,8 +20508,10 @@ export function buildRealLiteralArm2(
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildRealLiteralArm2$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		fraction: objectRealLiteralArm2$with$fraction,
 		marker: objectRealLiteralArm2$with$marker,
@@ -20239,8 +20674,10 @@ export function buildRealLiteralArm3(
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildRealLiteralArm3$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		integer: objectRealLiteralArm3$with$integer,
 		marker: objectRealLiteralArm3$with$marker,
@@ -20358,8 +20795,10 @@ export function buildRealLiteralArm4(
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildRealLiteralArm4$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		integer: objectRealLiteralArm4$with$integer,
 		content: objectRealLiteralArm4$with$content,
@@ -20425,8 +20864,10 @@ export function objectEscapeSequenceArm1$view(literal: Held, holder: Held): T.Es
 		$engine: handle && objectEngine,
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.EscapeSequenceArm1.Bound;
 }
@@ -20459,8 +20900,10 @@ export function objectEscapeSequenceArm2$view(literal: Held, holder: Held): T.Es
 		$engine: handle && objectEngine,
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.EscapeSequenceArm2.Bound;
 }
@@ -20493,8 +20936,10 @@ export function objectEscapeSequenceArm3$view(literal: Held, holder: Held): T.Es
 		$engine: handle && objectEngine,
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.EscapeSequenceArm3.Bound;
 }
@@ -20527,8 +20972,10 @@ export function objectEscapeSequenceArm4$view(literal: Held, holder: Held): T.Es
 		$engine: handle && objectEngine,
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.EscapeSequenceArm4.Bound;
 }
@@ -20563,8 +21010,10 @@ export function buildCommentArm1(input: string, affix: boolean = true): T.Commen
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
 		[WITH]: buildCommentArm1$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { content: objectCommentArm1$with$content, [RECEIVER]: node };
 	return node as unknown as T.CommentArm1.Bound;
 }
@@ -20614,8 +21063,10 @@ export function buildCommentArm2(input: string, affix: boolean = true): T.Commen
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
 		[WITH]: buildCommentArm2$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { content: objectCommentArm2$with$content, [RECEIVER]: node };
 	checkDelimited(handle, node, _delimited_buildCommentArm2, [_content]);
 	return node as unknown as T.CommentArm2.Bound;
@@ -20743,8 +21194,10 @@ function _buildAttributes(
 		[INPUT]: elements,
 		[OPTIONS]: options,
 		[WITH]: buildAttributes$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { items: objectAttributes$with$items, delimiter: objectAttributes$with$delimiter, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	holdBuiltItems(node, '_item', buildAttributes$wrapper);
@@ -20897,8 +21350,10 @@ function _buildEnumMemberDeclarationListElements(
 		[INPUT]: elements,
 		[OPTIONS]: options,
 		[WITH]: buildEnumMemberDeclarationListElements$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		items: objectEnumMemberDeclarationListElements$with$items,
 		delimiter: objectEnumMemberDeclarationListElements$with$delimiter,
@@ -21052,8 +21507,10 @@ function _buildArguments(
 		[INPUT]: elements,
 		[OPTIONS]: options,
 		[WITH]: buildArguments$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { items: objectArguments$with$items, delimiter: objectArguments$with$delimiter, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	holdBuiltItems(node, '_item', buildArguments$wrapper);
@@ -21137,8 +21594,10 @@ export function buildForStatementConditionsInitializer(...args: unknown[]): T.Fo
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
 		[WITH]: buildForStatementConditionsInitializer$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { contents: objectForStatementConditionsInitializer$with$contents, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.ForStatementConditionsInitializer.Bound;
@@ -21194,8 +21653,10 @@ export function buildSwitchSectionArm1(config: T.SwitchSectionArm1.Config): T.Sw
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildSwitchSectionArm1$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		pattern: objectSwitchSectionArm1$with$pattern,
 		whenClause: objectSwitchSectionArm1$with$whenClause,
@@ -21271,8 +21732,10 @@ export function buildSwitchSectionArm2(value: Admit<T.Expression | T.SwitchSecti
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
 		[WITH]: buildSwitchSectionArm2$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { content: objectSwitchSectionArm2$with$content, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.SwitchSectionArm2.Bound;
@@ -21383,8 +21846,10 @@ function _buildListPatternElements(
 		[INPUT]: elements,
 		[OPTIONS]: options,
 		[WITH]: buildListPatternElements$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		items: objectListPatternElements$with$items,
 		delimiter: objectListPatternElements$with$delimiter,
@@ -21532,8 +21997,10 @@ function _buildSubpatterns(
 		[INPUT]: elements,
 		[OPTIONS]: options,
 		[WITH]: buildSubpatterns$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { items: objectSubpatterns$with$items, delimiter: objectSubpatterns$with$delimiter, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	holdBuiltItems(node, '_item', buildSubpatterns$wrapper);
@@ -21670,8 +22137,10 @@ function _buildSwitchExpressionArms(
 		[INPUT]: elements,
 		[OPTIONS]: options,
 		[WITH]: buildSwitchExpressionArms$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		items: objectSwitchExpressionArms$with$items,
 		delimiter: objectSwitchExpressionArms$with$delimiter,
@@ -21821,8 +22290,10 @@ function _buildAnonymousObjectMemberDeclarators(
 		[INPUT]: elements,
 		[OPTIONS]: options,
 		[WITH]: buildAnonymousObjectMemberDeclarators$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		items: objectAnonymousObjectMemberDeclarators$with$items,
 		delimiter: objectAnonymousObjectMemberDeclarators$with$delimiter,
@@ -21963,8 +22434,10 @@ function _buildCollectionElements(
 		[INPUT]: elements,
 		[OPTIONS]: options,
 		[WITH]: buildCollectionElements$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		items: objectCollectionElements$with$items,
 		delimiter: objectCollectionElements$with$delimiter,
@@ -22116,8 +22589,10 @@ function _buildExpressions(
 		[INPUT]: elements,
 		[OPTIONS]: options,
 		[WITH]: buildExpressions$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { items: objectExpressions$with$items, delimiter: objectExpressions$with$delimiter, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	holdBuiltItems(node, '_item');
@@ -22249,8 +22724,10 @@ function _buildWithInitializers(
 		[INPUT]: elements,
 		[OPTIONS]: options,
 		[WITH]: buildWithInitializers$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		items: objectWithInitializers$with$items,
 		delimiter: objectWithInitializers$with$delimiter,
@@ -22331,8 +22808,10 @@ export function buildPreprocLineArm1(config: T.PreprocLineArm1.Config): T.Prepro
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildPreprocLineArm1$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		integerLiteral: objectPreprocLineArm1$with$integerLiteral,
 		stringLiteral: objectPreprocLineArm1$with$stringLiteral,
@@ -22432,8 +22911,10 @@ export function buildPreprocLineArm2(config: T.PreprocLineArm2.Config): T.Prepro
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildPreprocLineArm2$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		startLine: objectPreprocLineArm2$with$startLine,
 		startCharacter: objectPreprocLineArm2$with$startCharacter,
@@ -22540,8 +23021,10 @@ export function buildPreprocPragmaArm1(config: T.PreprocPragmaArm1.Config): T.Pr
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildPreprocPragmaArm1$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		operator: objectPreprocPragmaArm1$with$operator,
 		elements: objectPreprocPragmaArm1$with$elements,
@@ -22615,8 +23098,10 @@ export function buildPreprocPragmaArm2(config: Partial<T.PreprocPragmaArm2.Confi
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildPreprocPragmaArm2$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		fileName: objectPreprocPragmaArm2$with$fileName,
 		guid: objectPreprocPragmaArm2$with$guid,
@@ -22691,8 +23176,10 @@ export function buildAttributeArgumentArm(config: T.AttributeArgumentArm.Config)
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildAttributeArgumentArm$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		name: objectAttributeArgumentArm$with$name,
 		operator: objectAttributeArgumentArm$with$operator,
@@ -22776,8 +23263,10 @@ export function buildPropertyDeclarationArm(
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildPropertyDeclarationArm$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		accessors: objectPropertyDeclarationArm$with$accessors,
 		value: objectPropertyDeclarationArm$with$value,
@@ -22899,8 +23388,10 @@ export function buildCallingConventionArm(...args: unknown[]): T.CallingConventi
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
 		[WITH]: buildCallingConventionArm$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { elements: objectCallingConventionArm$with$elements, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.CallingConventionArm.Bound;
@@ -22968,8 +23459,10 @@ export function buildForeachStatementInitializerArm(
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildForeachStatementInitializerArm$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		type: objectForeachStatementInitializerArm$with$type,
 		left: objectForeachStatementInitializerArm$with$left,
@@ -23042,8 +23535,10 @@ export function buildSubpatternArm(config: Partial<T.SubpatternArm.Config> = {})
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildSubpatternArm$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		expression: objectSubpatternArm$with$expression,
 		identifier: objectSubpatternArm$with$identifier,
@@ -23132,8 +23627,10 @@ export function buildQueryBodyGroup(config: T.QueryBodyGroup.Config): T.QueryBod
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildQueryBodyGroup$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		identifier: objectQueryBodyGroup$with$identifier,
 		queryClauses: objectQueryBodyGroup$with$queryClauses,
@@ -23221,8 +23718,10 @@ export function buildAnonymousObjectMemberDeclaratorArm(
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildAnonymousObjectMemberDeclaratorArm$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		name: objectAnonymousObjectMemberDeclaratorArm$with$name,
 		value: objectAnonymousObjectMemberDeclaratorArm$with$value,
@@ -23291,8 +23790,10 @@ export function buildOrdering(config: ConfigOf<T.Ordering>): T.Ordering.Bound {
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildOrdering$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { expression: objectOrdering$with$expression, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.Ordering.Bound;
@@ -23346,8 +23847,10 @@ export function buildOrderingAscending(config: T.Ordering.Ascending.Config): T.O
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildOrderingAscending$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { expression: objectOrdering$with$expression, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.Ordering.Ascending.Bound;
@@ -23392,8 +23895,10 @@ export function buildOrderingDescending(config: T.Ordering.Descending.Config): T
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildOrderingDescending$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { expression: objectOrdering$with$expression, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.Ordering.Descending.Bound;
@@ -23457,8 +23962,10 @@ export function buildSwitchStatementParenthesized(
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildSwitchStatementParenthesized$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		value: objectSwitchStatementParenthesized$with$value,
 		body: objectSwitchStatementParenthesized$with$body,
@@ -23569,8 +24076,10 @@ export function buildSwitchStatementTuple(config: T.SwitchStatementTuple.Config)
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildSwitchStatementTuple$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		value: objectSwitchStatementTuple$with$value,
 		body: objectSwitchStatementTuple$with$body,
@@ -23696,8 +24205,10 @@ export function objectTypeParameterConstraintClass$view(
 		$engine: handle && objectEngine,
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.TypeParameterConstraintClass.Bound;
 }
@@ -23735,8 +24246,10 @@ export function buildTypeParameterConstraintDefault(
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
 		[WITH]: buildTypeParameterConstraintDefault$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { content: objectTypeParameterConstraintDefault$with$content, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.TypeParameterConstraintDefault.Bound;
@@ -23830,8 +24343,10 @@ export function buildEnumDeclarationWithBody(
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildEnumDeclarationWithBody$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		attributeLists: objectEnumDeclarationWithBody$with$attributeLists,
 		modifiers: objectEnumDeclarationWithBody$with$modifiers,
@@ -23997,8 +24512,10 @@ export function buildEnumDeclarationWithoutBody(
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildEnumDeclarationWithoutBody$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		attributeLists: objectEnumDeclarationWithoutBody$with$attributeLists,
 		modifiers: objectEnumDeclarationWithoutBody$with$modifiers,
@@ -24133,8 +24650,10 @@ function _buildDeclarationListBodyWithBody(value?: Admit<T.DeclarationList>): T.
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
 		[WITH]: buildDeclarationListBodyWithBody$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { body: objectDeclarationListBodyWithBody$with$body, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.DeclarationListBodyWithBody.Bound;
@@ -24215,8 +24734,10 @@ export function buildTypeArgumentListUnbound(
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildTypeArgumentListUnbound$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { commas: objectTypeArgumentListUnbound$with$commas, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, inner: objectInner, [RECEIVER]: node };
 	return node as unknown as T.TypeArgumentListUnbound.Bound;
@@ -24267,8 +24788,10 @@ export function buildTypeArgumentListBound(...args: unknown[]): T.TypeArgumentLi
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
 		[WITH]: buildTypeArgumentListBound$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { types: objectTypeArgumentListBound$with$types, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.TypeArgumentListBound.Bound;
@@ -24320,8 +24843,10 @@ export function buildRecordBaseNames(...args: unknown[]): T.RecordBaseNames.Boun
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
 		[WITH]: buildRecordBaseNames$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { names: objectRecordBaseNames$with$names, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.RecordBaseNames.Bound;
@@ -24386,8 +24911,10 @@ export function buildRecordBasePrimaryConstructor(
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildRecordBasePrimaryConstructor$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		primaryConstructorBaseType: objectRecordBasePrimaryConstructor$with$primaryConstructorBaseType,
 		names: objectRecordBasePrimaryConstructor$with$names,
@@ -24462,8 +24989,10 @@ export function buildUsingDirectiveAlias(config: T.UsingDirectiveAlias.Config): 
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[WITH]: buildUsingDirectiveAlias$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = {
 		name: objectUsingDirectiveAlias$with$name,
 		type: objectUsingDirectiveAlias$with$type,
@@ -24532,8 +25061,10 @@ export function objectInterpolationRegularStart$view(literal: Held, holder: Held
 		$engine: handle && objectEngine,
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.InterpolationRegularStart.Bound;
 }
@@ -24569,8 +25100,10 @@ export function objectInterpolationVerbatimStart$view(literal: Held, holder: Hel
 		$engine: handle && objectEngine,
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.InterpolationVerbatimStart.Bound;
 }
@@ -24604,8 +25137,10 @@ export function objectInterpolationRawStart$view(literal: Held, holder: Held): T
 		$engine: handle && objectEngine,
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.InterpolationRawStart.Bound;
 }
@@ -24639,8 +25174,10 @@ export function objectInterpolationStartQuote$view(literal: Held, holder: Held):
 		$engine: handle && objectEngine,
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.InterpolationStartQuote.Bound;
 }
@@ -24674,8 +25211,10 @@ export function objectInterpolationEndQuote$view(literal: Held, holder: Held): T
 		$engine: handle && objectEngine,
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.InterpolationEndQuote.Bound;
 }
@@ -24709,8 +25248,10 @@ export function objectInterpolationOpenBrace$view(literal: Held, holder: Held): 
 		$engine: handle && objectEngine,
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.InterpolationOpenBrace.Bound;
 }
@@ -24744,8 +25285,10 @@ export function objectInterpolationCloseBrace$view(literal: Held, holder: Held):
 		$engine: handle && objectEngine,
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.InterpolationCloseBrace.Bound;
 }
@@ -24776,8 +25319,10 @@ export function objectStringContent$view(literal: Held, holder: Held): T.StringC
 		$engine: handle && objectEngine,
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.StringContent.Bound;
 }
@@ -24808,8 +25353,10 @@ export function objectRawStringStart$view(literal: Held, holder: Held): T.RawStr
 		$engine: handle && objectEngine,
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.RawStringStart.Bound;
 }
@@ -24840,8 +25387,10 @@ export function objectRawStringEnd$view(literal: Held, holder: Held): T.RawStrin
 		$engine: handle && objectEngine,
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.RawStringEnd.Bound;
 }
@@ -24872,8 +25421,10 @@ export function objectRawStringContent$view(literal: Held, holder: Held): T.RawS
 		$engine: handle && objectEngine,
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.RawStringContent.Bound;
 }
@@ -24964,8 +25515,10 @@ function _buildElementBindingExpression(value: Admit<T.Arguments>): T.ElementBin
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
 		[WITH]: buildElementBindingExpression$with,
+		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: releaseNothing
 	};
+	node[SELF] = node;
 	node.$with = { arguments: objectElementBindingExpression$with$arguments, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.ElementBindingExpression.Bound;

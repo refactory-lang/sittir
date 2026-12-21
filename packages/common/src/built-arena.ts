@@ -77,6 +77,7 @@ export interface ArenaRecords extends Required<Pick<TreeHandle, 'snapshotLayouts
 	bump(at: number): void;
 	release(at: number, held: number): void;
 	cross(): void;
+	crossKeepingFailure(): void;
 	onFreed(freed: (chunks: readonly number[]) => void): void;
 	read(chunk: number): ParsedChunk | undefined;
 	entryText(entry: number): string;
@@ -364,6 +365,7 @@ export class Arena {
 	readonly #bump: ArenaRecords['bump'];
 	readonly #release: (at: number, held: number, movesCount: boolean) => void;
 	readonly #cross: ArenaRecords['cross'];
+	readonly #crossKeepingFailure: ArenaRecords['crossKeepingFailure'];
 	#releaseCount = 0;
 	readonly #wordMask: number;
 	readonly #releasedBit: number;
@@ -398,7 +400,7 @@ export class Arena {
 	#scopes = 0;
 
 	constructor(records: ArenaRecords, wrap: Wrap, handle: TreeEngineHandle, views: BuiltViews) {
-		const { format, owner, kinds, words, textRefs, bump, release, cross, onFreed, read, entryText, parse, unitSpan, query, snapshotLayouts, slotLayouts, slotSeparator, isEmpty } = records;
+		const { format, owner, kinds, words, textRefs, bump, release, cross, crossKeepingFailure, onFreed, read, entryText, parse, unitSpan, query, snapshotLayouts, slotLayouts, slotSeparator, isEmpty } = records;
 		const bytes = builderBytes.get(records);
 		if (bytes === undefined) throw new Error("an arena's records carry no grant of its builder chunks");
 		this.format = format;
@@ -413,6 +415,7 @@ export class Arena {
 			release(at, held);
 		};
 		this.#cross = cross;
+		this.#crossKeepingFailure = crossKeepingFailure;
 		this.#read = read;
 		this.#entryText = entryText;
 		this.#parse = parse;
@@ -908,6 +911,12 @@ export class Arena {
 	engineDisposed(): void {
 		this.#releaseCount++;
 		this.#leafHolder = undefined;
+	}
+
+	holdsView(at: number, words: ChunkWords): boolean {
+		if (!isLive(this.#handle.current)) return false;
+		this.#crossKeepingFailure();
+		return this.#heldIn(at, words);
 	}
 
 	refuseReleasedRead(at: number, words: ChunkWords): void {

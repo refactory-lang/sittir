@@ -5,9 +5,16 @@ import { grantBuilderBytes } from '../src/built-arena.ts';
 import { PLAIN_KINDS } from '../src/node-data.ts';
 import { getActiveBackend } from '../../rust/src/backend.ts';
 
-const fixture = JSON.parse(readFileSync(new URL('../../../rust/crates/sittir-core/src/arena/text-resolution.json', import.meta.url), 'utf8')) as {
+const fixture = JSON.parse(
+	readFileSync(new URL('../../../rust/crates/sittir-core/src/arena/text-resolution.json', import.meta.url), 'utf8')
+) as {
 	readonly sources: readonly string[];
-	readonly refs: readonly { readonly source: number; readonly entry: number; readonly at: number; readonly text: string | null }[];
+	readonly refs: readonly {
+		readonly source: number;
+		readonly entry: number;
+		readonly at: number;
+		readonly text: string | null;
+	}[];
 	readonly words: readonly number[];
 };
 
@@ -45,6 +52,7 @@ const arenaOf = (): Arena =>
 				bump: () => undefined,
 				release: () => [],
 				cross: () => undefined,
+				crossKeepingFailure: () => undefined,
 				onFreed: () => undefined,
 				read: chunks(),
 				entryText,
@@ -64,9 +72,12 @@ const arenaOf = (): Arena =>
 	);
 
 describe('one resolver gives a TextRef its text', () => {
-	it.each(fixture.refs.filter((ref) => ref.text !== null).map((ref) => [JSON.stringify(ref.text), ref] as const))('%s: as the Rust resolver gives it', (_name, ref) => {
-		expect(arenaOf().textOf(ref.at)).toBe(ref.text);
-	});
+	it.each(fixture.refs.filter((ref) => ref.text !== null).map((ref) => [JSON.stringify(ref.text), ref] as const))(
+		'%s: as the Rust resolver gives it',
+		(_name, ref) => {
+			expect(arenaOf().textOf(ref.at)).toBe(ref.text);
+		}
+	);
 
 	it('refuses a slice past its entry', () => {
 		const past = fixture.refs.find((ref) => ref.text === null)!;

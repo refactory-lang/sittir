@@ -70,6 +70,15 @@ describe.each(storages)('what a read lets a view do, in %s storage', (storage) =
 			false
 		]);
 	});
+
+	it('a copy of a node equals nothing, so equality carries no read', () => {
+		const { root, item } = functionOf(storage);
+		for (const node of [item.name(), item, root]) {
+			for (const copy of [{ ...node }, Object.assign({}, node)]) {
+				expect([node.$equals(copy), copy.$equals(node)]).toEqual([false, false]);
+			}
+		}
+	});
 });
 
 async function ownedFunction(storage: Storage) {
@@ -88,7 +97,7 @@ const ends = [
 
 describe.each(storages)("what an owner's end does to its views, in %s storage", (storage) => {
 	it.each(ends)(
-		'after %s, its views read on in object storage and refuse in arena storage, and what they returned by value keeps its data',
+		'after %s, its views read on in object storage and refuse in arena storage, where each equals only itself, and what they returned by value keeps its data',
 		async (_, end) => {
 			const owned = await ownedFunction(storage);
 			const { engine, root, item } = owned;
@@ -117,6 +126,12 @@ describe.each(storages)("what an owner's end does to its views, in %s storage", 
 					expect(() => named.$text()).toThrow();
 					expect(() => String(item)).toThrow();
 					expect(() => root.$query()).toThrow();
+					expect([named.$equals(named), named.$equals(again), again.$equals(named), named.$equals(item)]).toEqual([
+						true,
+						false,
+						false,
+						false
+					]);
 				}
 				expect([snapshot.$type, at?.$span]).toEqual([item.$type, span]);
 			} finally {

@@ -44,6 +44,7 @@ export function receiverOf<T>(members: Received<T> | undefined, member: string):
 }
 
 export const HANDLE: unique symbol = Symbol('handle');
+export const SELF: unique symbol = Symbol('sittir.self');
 export const INPUT: unique symbol = Symbol('input');
 export const OPTIONS: unique symbol = Symbol('options');
 export const READ_TREE: unique symbol = Symbol('read tree');

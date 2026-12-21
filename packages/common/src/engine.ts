@@ -210,6 +210,7 @@ export interface NativeEngineLike<TNode = unknown> {
 	arenaRelease?(address: number, held: number): void;
 	/** Crosses the releases and the holds past a saturated count waiting in JavaScript to native now, as the next engine function would, throwing a refusal one of them met. Present when the addon carries the record codec. */
 	crossReleases?(): void;
+	crossKeepingFailure?(): void;
 	/** Names the function each crossing of releases hands the chunks it freed to. Present when the addon carries the record codec. */
 	onFreed?(freed: (chunks: readonly number[]) => void): void;
 	/** Parses `source` and keeps no tree, adopting its style as the engine's options under `options.adoptStyle`: as JSON `{ root, source, errors }`, the address of the root's record in the built arena, null when its reader writes none, the address of the source's entry, and its error regions. Present when the addon carries the record codec. */
@@ -419,13 +420,16 @@ export function nativeEngineOf<TNode, TEngine extends NativeEngineInstance>(nati
 		const freed = arenaRelease!(handle, batch);
 		if (freed !== null) onFreed?.(freed);
 	};
-	const crossAtTheEnd = (): void => {
-		crossing = false;
+	const crossKeepingFailure = (): void => {
 		try {
 			cross();
 		} catch (error) {
 			refused ??= { error };
 		}
+	};
+	const crossAtTheEnd = (): void => {
+		crossing = false;
+		crossKeepingFailure();
 	};
 	const settled = (): void => {
 		if (heldPast.size !== 0 || released !== 0) cross();
@@ -467,6 +471,7 @@ export function nativeEngineOf<TNode, TEngine extends NativeEngineInstance>(nati
 		holdSaturated: arenaBump && ((address: number) => void heldPast.set(address, (heldPast.get(address) ?? 0) + 1)),
 		arenaRelease: arenaRelease && release,
 		crossReleases: arenaRelease && settled,
+		crossKeepingFailure: arenaRelease && crossKeepingFailure,
 		onFreed:
 			arenaRelease &&
 			((freed: (chunks: readonly number[]) => void) => {
@@ -828,12 +833,13 @@ export function nativeArenaRecords(native: object): ArenaRecords | undefined {
 }
 
 function arenaRecordsOf(engine: NativeEngineLike, format: CellFormat, kinds: KindView): ArenaRecords {
-	const { arenaWords, arenaTextRefs, holdSaturated, arenaRelease, crossReleases, onFreed, parseRecords, readWords, readEntryText, arenaDescendants, arenaPlanHolds, arenaSnapshotLayouts, readUnitSpan, arenaSlotLayouts, arenaSlotSeparator, arenaIsEmpty } = engine;
+	const { arenaWords, arenaTextRefs, holdSaturated, arenaRelease, crossReleases, crossKeepingFailure, onFreed, parseRecords, readWords, readEntryText, arenaDescendants, arenaPlanHolds, arenaSnapshotLayouts, readUnitSpan, arenaSlotLayouts, arenaSlotSeparator, arenaIsEmpty } = engine;
 	const arenaBytes = builderBytes.get(engine);
 	if (
 		holdSaturated === undefined ||
 		arenaRelease === undefined ||
 		crossReleases === undefined ||
+		crossKeepingFailure === undefined ||
 		onFreed === undefined ||
 		arenaWords === undefined ||
 		arenaBytes === undefined ||
@@ -860,6 +866,7 @@ function arenaRecordsOf(engine: NativeEngineLike, format: CellFormat, kinds: Kin
 			bump: (at) => holdSaturated.call(engine, at),
 			release: (at, held) => arenaRelease.call(engine, at, held),
 			cross: () => crossReleases.call(engine),
+			crossKeepingFailure: () => crossKeepingFailure.call(engine),
 			onFreed: (freed) => onFreed.call(engine, freed),
 			read: (chunk) => readWords.call(engine, chunk) ?? undefined,
 			entryText: (entry) => readEntryText.call(engine, entry),

@@ -1,5 +1,6 @@
 import type { Arena, BuiltText } from './built-arena.ts';
 import { isHandle, RELEASE_COUNT, type LeafHandle, type LeafSite } from './handle.ts';
+import type { ChunkWords } from './read.ts';
 import type { TreeHandle } from './read.ts';
 
 export interface ArenaRecordRef {
@@ -51,6 +52,10 @@ export function packSite(holder: number, word: number, item: number): LeafSite {
 
 function holderAt(site: LeafSite): number {
 	return typeof site === 'number' ? site >>> 0 : site[0]!;
+}
+
+export function leafIsLive(site: LeafSite, words: ChunkWords, arena: Arena): boolean {
+	return arena.holdsView(holderAt(site), words);
 }
 
 export function refuseReleasedLeaf(leaf: LeafHandle, arena: Arena): void {
