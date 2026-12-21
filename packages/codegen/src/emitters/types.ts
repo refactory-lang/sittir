@@ -56,7 +56,7 @@ import {
 	fixedTextOfKind,
 	snakeToCamel
 } from '../compiler/model/node-map.ts';
-import { DELIMITER_IMPORT, shadowedSlotTexts, isRequired, isMultiple, isNonEmpty, slotListTypeOf, finalSeatOf, referencedKinds, fieldTypeComponents, nodeTypeText, subtypesThroughCopies, emitsBuildArgsAlias, emitsPlainBuiltAlias, isWrapChildrenKind, scalarLeafKinds, canonicalSeparatedListField, enumMemberDiscriminant, enumMemberDiscriminantType, pruneUnusedImports, importLocalName, needsNonEmptyHoist, quoteKey, spelledReadType, parenthesizeUnion } from './shared.ts';
+import { DELIMITER_IMPORT, shadowedSlotTexts, isRequired, isMultiple, isNonEmpty, slotListTypeOf, finalSeatOf, referencedKinds, fieldTypeComponents, nodeTypeText, subtypesThroughCopies, emitsBuildArgsAlias, emitsPlainBuiltAlias, isWrapChildrenKind, scalarLeafKinds, canonicalSeparatedListField, enumMemberDiscriminantType, pruneUnusedImports, importLocalName, needsNonEmptyHoist, quoteKey, spelledReadType, parenthesizeUnion } from './shared.ts';
 import { fromBareInput, bareValueSlot } from '../compiler/model/shared.ts';
 import { isAffixedLeaf, stringConstructibleTexts } from '../compiler/model/bare-text.ts';
 import { slotLiteralValues, isSlotBearingCompound, isListStorage, classifyFromEmission } from '../compiler/model/shared.ts';
@@ -99,8 +99,6 @@ export interface TypesModules {
 export function printTypesInput(input: TypesEmitInput): string {
 	return input.items.map(printItem).join('\n');
 }
-
-const verbatimInput = (text: string): TypesEmitInput => ({ items: [{ kind: 'verbatim', text }] });
 
 export function emitTypes(config: EmitTypesConfig): string {
 	return printTypesInput(emitTypesModules(config).types);

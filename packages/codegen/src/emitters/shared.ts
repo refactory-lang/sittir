@@ -93,7 +93,7 @@ export function listDelimitersOf(slot: AssembledNonterminal | undefined, node: S
 import type { KindEnumEntry } from '../compiler/model/kind-discriminant.ts';
 import type { TypeExpression } from './inputs/type-expression.ts';
 import { predefinedType, printTypeExpression, unionType } from './type-expression.ts';
-import { kindIdRef, kindIdType, findKindEntryForLiteral, kindDiscriminantExpr, kindDiscriminantExprForId, kindDiscriminantExprForLiteral } from './kind-discriminant.ts';
+import { kindIdType, findKindEntryForLiteral, kindDiscriminantExpr, kindDiscriminantExprForId, kindDiscriminantExprForLiteral } from './kind-discriminant.ts';
 import { findKindEntry, hasCatalogEntry } from '../compiler/model/kind-discriminant.ts';
 import { emptyForms, type InnerSideCtx } from '../compiler/model/trivia.ts';
 import { classifyFactoryEmission, classifyFactoryShape, classifyFromEmission, classifyParserSymbolEmission, forwardedTargetKind, slotLiteralValues, type FactoryDispatchContext, type FromDispatchContext, type ParserSymbolDispatchContext, type ParserSymbolEmission } from '../compiler/model/shared.ts';
