@@ -690,13 +690,13 @@ mod tests {
                 #[height]
                 height: u16,
                 #[wire(key = "_async")]
-                #[slot(presence = kind::ASYNC, word = 2, bit = 3)]
+                #[slot(number = 0, presence = kind::ASYNC, word = 2, bit = 3)]
                 pub r#async: bool,
                 #[wire(key = "_label")]
-                #[slot(field = field::LABEL, word = 3)]
+                #[slot(number = 1, field = field::LABEL, word = 3)]
                 pub label: Option<SlotValue<LabelNode>>,
                 #[wire(key = "_statements")]
-                #[slot(field = field::STATEMENTS, word = 4, run)]
+                #[slot(number = 2, field = field::STATEMENTS, word = 4, run)]
                 pub statements: Vec<SlotValue<StatementNode, true>>,
                 #[wire(key = "_delimiter")]
                 #[flank(trailing = 0)]
@@ -736,7 +736,7 @@ mod tests {
                 #[height]
                 height: u16,
                 #[wire(key = "_statements")]
-                #[slot(field = field::STATEMENTS, word = 2, run)]
+                #[slot(number = 0, field = field::STATEMENTS, word = 2, run)]
                 pub statements: ::sittir_core::NonEmptyVec<SlotValue<StatementNode>>,
             }
         })
@@ -755,7 +755,7 @@ mod tests {
                 #[height]
                 height: u16,
                 #[wire(key = "_content")]
-                #[slot(word = 2)]
+                #[slot(number = 0, word = 2)]
                 pub content: SlotValue<ArgumentsNode>,
             }
         })
@@ -778,7 +778,7 @@ mod tests {
                 #[height]
                 height: u16,
                 #[wire(key = "_item")]
-                #[slot(word = 2, run)]
+                #[slot(number = 0, word = 2, run)]
                 pub item: Vec<SlotValue<ItemNode>>,
             }
         })
@@ -801,7 +801,7 @@ mod tests {
                 #[height]
                 height: u16,
                 #[wire(key = "_item")]
-                #[slot(word = 2, run)]
+                #[slot(number = 0, word = 2, run)]
                 pub item: Vec<SlotValue<ItemNode>>,
             }
         })
@@ -824,10 +824,10 @@ mod tests {
                     #[height]
                     height: u16,
                     #[wire(key = "_exclusive")]
-                    #[slot(field = field::EXCLUSIVE, presence = kind::MUT, word = 2, bit = 0)]
+                    #[slot(number = 0, field = field::EXCLUSIVE, presence = kind::MUT, word = 2, bit = 0)]
                     pub exclusive: bool,
                     #[wire(key = "_target")]
-                    #[slot(field = field::TARGET, word = 3)]
+                    #[slot(number = 1, field = field::TARGET, word = 3)]
                     pub target: SlotValue<TargetNode>,
                 }
             }
@@ -850,7 +850,7 @@ mod tests {
                 #[height]
                 height: u16,
                 #[wire(key = "_target")]
-                #[slot(field = field::TARGET, word = 2)]
+                #[slot(number = 0, field = field::TARGET, word = 2)]
                 pub target: SlotValue<TargetNode>,
             }
         })
@@ -872,7 +872,7 @@ mod tests {
                 #[height]
                 height: u16,
                 #[wire(key = "_name")]
-                #[slot(field = field::NAME, word = 2)]
+                #[slot(number = 0, field = field::NAME, word = 2)]
                 pub name: SlotValue<NameNode>,
             }
         })
@@ -898,7 +898,7 @@ mod tests {
                 #[height]
                 height: u16,
                 #[wire(key = "_name")]
-                #[slot(field = field::NAME, word = 2)]
+                #[slot(number = 0, field = field::NAME, word = 2)]
                 pub name: SlotValue<NameNode>,
             }
         })
@@ -918,10 +918,10 @@ mod tests {
                 #[layout]
                 pub layout: Option<Box<NodeLayout>>,
                 #[wire(key = "_whole")]
-                #[slot(capture = "whole", word = 2)]
+                #[slot(number = 0, capture = "whole", word = 2)]
                 pub whole: String,
                 #[wire(key = "_suffix")]
-                #[slot(capture = "suffix", word = 3)]
+                #[slot(number = 1, capture = "suffix", word = 3)]
                 pub suffix: Option<String>,
                 #[wire(key = "$verbatim")]
                 #[slot(word = 4)]
@@ -1061,7 +1061,7 @@ mod tests {
                 #[height]
                 height: u16,
                 #[wire(key = "_key")]
-                #[slot(field = field::KEY, word = 2)]
+                #[slot(number = 0, field = field::KEY, word = 2)]
                 pub key: SlotValue<KeyNode>,
             }
         })

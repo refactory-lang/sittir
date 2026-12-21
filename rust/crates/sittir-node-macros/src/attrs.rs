@@ -175,6 +175,12 @@ impl CellStamp {
 /// `#[slot]` or `#[slot(…)]` on a field.
 #[derive(Default)]
 pub struct SlotAttrs {
+    /// The slot's number among its node's slots, as codegen numbers them for
+    /// a read and a query alike: what a read routes a child to
+    /// (`Route::Slot`) and what a token interior's capture list is indexed
+    /// by. A token interior's `verbatim` text is no slot of the node, so it
+    /// has none.
+    pub number: Option<u16>,
     pub fields: Vec<Path>,
     pub untagged: bool,
     pub presence: Option<Presence>,
@@ -356,6 +362,7 @@ pub fn slot_attrs(attrs: &[Attribute]) -> syn::Result<Option<SlotAttrs>> {
     }
     attr.parse_nested_meta(|meta| {
         match key(&meta.path).as_str() {
+            "number" => out.number = Some(meta.value()?.parse::<LitInt>()?.base10_parse()?),
             "field" => out.fields.extend(paths(meta.value()?)?),
             "untagged" => out.untagged = true,
             "presence" => out.presence = Some(presence(meta.value()?)?),

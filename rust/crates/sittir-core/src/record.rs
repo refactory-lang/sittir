@@ -21,7 +21,7 @@
 //!     #[slot(word = 3)]
 //!     verbatim: Option<String>,
 //!     #[wire(key = "_value")]
-//!     #[slot(capture = "value", word = 2)]
+//!     #[slot(number = 0, capture = "value", word = 2)]
 //!     value: String,
 //! }
 //! ```
@@ -42,7 +42,7 @@
 //!     #[slot(word = 3)]
 //!     verbatim: Option<String>,
 //!     #[wire(key = "_value")]
-//!     #[slot(capture = "value", word = 2, run)]
+//!     #[slot(number = 0, capture = "value", word = 2, run)]
 //!     value: String,
 //! }
 //! ```
@@ -62,7 +62,7 @@
 //!     #[slot(word = 3)]
 //!     verbatim: Option<String>,
 //!     #[wire(key = "_value")]
-//!     #[slot(capture = "value", word = 1)]
+//!     #[slot(number = 0, capture = "value", word = 1)]
 //!     value: String,
 //! }
 //! ```

@@ -37,7 +37,7 @@ struct Tuple {
     #[height]
     height: u16,
     #[wire(key = "_items")]
-    #[slot(field = field::NAME)]
+    #[slot(number = 0, field = field::NAME)]
     items: Vec<SlotValue<Pat>>,
     #[wire(key = "_delimiter")]
     #[flank(trailing = 0)]

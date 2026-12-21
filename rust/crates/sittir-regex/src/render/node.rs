@@ -1834,7 +1834,7 @@ pub struct PatternNode {
     #[height]
     height: u16,
     #[wire(key = "_content")]
-    #[slot(word = 2)]
+    #[slot(number = 0, word = 2)]
     pub content: ::sittir_core::SlotValue<PatternContentNodeSlot>,
 }
 
@@ -1915,7 +1915,7 @@ pub struct AlternationNode {
     #[height]
     height: u16,
     #[wire(key = "_terms")]
-    #[slot(field = field::TERMS, separator = kind::PIPE, word = 2, run)]
+    #[slot(number = 0, field = field::TERMS, separator = kind::PIPE, word = 2, run)]
     pub terms: ::sittir_core::NonEmptyVec<Option<::sittir_core::SlotValue<TermNode>>>,
 }
 
@@ -1990,7 +1990,7 @@ pub struct TermNode {
     #[height]
     height: u16,
     #[wire(key = "_term_group")]
-    #[slot(word = 2, run)]
+    #[slot(number = 0, word = 2, run)]
     pub term_group: ::sittir_core::NonEmptyVec<::sittir_core::SlotValue<TermGroupNode>>,
 }
 
@@ -2220,7 +2220,7 @@ pub struct LookaroundAssertionNode {
     #[height]
     height: u16,
     #[wire(key = "_content")]
-    #[slot(word = 2)]
+    #[slot(number = 0, word = 2)]
     pub content: ::sittir_core::SlotValue<LookaroundAssertionContentNodeSlot>,
 }
 
@@ -2294,10 +2294,10 @@ pub struct LookaheadAssertionNode {
     #[height]
     height: u16,
     #[wire(key = "_operator")]
-    #[slot(word = 2)]
+    #[slot(number = 0, word = 2)]
     pub operator: ::sittir_core::SlotValue<LookaheadAssertionOperatorNodeSlot>,
     #[wire(key = "_pattern")]
-    #[slot(word = 3)]
+    #[slot(number = 1, word = 3)]
     pub pattern: ::sittir_core::SlotValue<PatternNode>,
 }
 
@@ -2372,10 +2372,10 @@ pub struct LookbehindAssertionNode {
     #[height]
     height: u16,
     #[wire(key = "_operator")]
-    #[slot(word = 2)]
+    #[slot(number = 0, word = 2)]
     pub operator: ::sittir_core::SlotValue<LookaheadAssertionOperatorNodeSlot>,
     #[wire(key = "_pattern")]
-    #[slot(word = 3)]
+    #[slot(number = 1, word = 3)]
     pub pattern: ::sittir_core::SlotValue<PatternNode>,
 }
 
@@ -2521,16 +2521,16 @@ pub struct CharacterClassNode {
     #[height]
     height: u16,
     #[wire(key = "_negation")]
-    #[slot(presence = display(kind::_NEGATION), word = 2, bit = 0)]
+    #[slot(number = 0, presence = display(kind::_NEGATION), word = 2, bit = 0)]
     pub negation: bool,
     #[wire(key = "_leading")]
-    #[slot(field = field::LEADING, presence = display(kind::CLASS_CHARACTER, kind::DASH), word = 2, bit = 1)]
+    #[slot(number = 1, field = field::LEADING, presence = display(kind::CLASS_CHARACTER, kind::DASH), word = 2, bit = 1)]
     pub leading: bool,
     #[wire(key = "_class_atoms")]
-    #[slot(field = field::CLASS_ATOMS, word = 3, run)]
+    #[slot(number = 2, field = field::CLASS_ATOMS, word = 3, run)]
     pub class_atoms: Vec<::sittir_core::SlotValue<CharacterClassClassAtomsNodeSlot>>,
     #[wire(key = "_trailing")]
-    #[slot(field = field::TRAILING, presence = display(kind::CLASS_CHARACTER, kind::DASH), word = 2, bit = 2)]
+    #[slot(number = 3, field = field::TRAILING, presence = display(kind::CLASS_CHARACTER, kind::DASH), word = 2, bit = 2)]
     pub trailing: bool,
 }
 
@@ -2605,7 +2605,7 @@ pub struct PosixCharacterClassNode {
     #[height]
     height: u16,
     #[wire(key = "_posix_class_name")]
-    #[slot(field = field::POSIX_CLASS_NAME, word = 2)]
+    #[slot(number = 0, field = field::POSIX_CLASS_NAME, word = 2)]
     pub posix_class_name: ::sittir_core::SlotValue<PosixClassNameNode>,
 }
 
@@ -2750,10 +2750,10 @@ pub struct ClassRangeNode {
     #[height]
     height: u16,
     #[wire(key = "_start")]
-    #[slot(field = field::START, listed = kind::DASH, word = 2)]
+    #[slot(number = 0, field = field::START, listed = kind::DASH, word = 2)]
     pub start: ::sittir_core::SlotValue<ClassRangeStartNodeSlot>,
     #[wire(key = "_end")]
-    #[slot(field = field::END, listed = kind::DASH, word = 3)]
+    #[slot(number = 1, field = field::END, listed = kind::DASH, word = 3)]
     pub end: ::sittir_core::SlotValue<ClassRangeEndNodeSlot>,
 }
 
@@ -2899,7 +2899,7 @@ pub struct AnonymousCapturingGroupNode {
     #[height]
     height: u16,
     #[wire(key = "_pattern")]
-    #[slot(field = field::PATTERN, word = 2)]
+    #[slot(number = 0, field = field::PATTERN, word = 2)]
     pub pattern: ::sittir_core::SlotValue<PatternNode>,
 }
 
@@ -2973,13 +2973,13 @@ pub struct NamedCapturingGroupNode {
     #[height]
     height: u16,
     #[wire(key = "_operator")]
-    #[slot(word = 2)]
+    #[slot(number = 0, word = 2)]
     pub operator: ::sittir_core::SlotValue<NamedCapturingGroupOperatorNodeSlot>,
     #[wire(key = "_group_name")]
-    #[slot(field = field::GROUP_NAME, word = 3)]
+    #[slot(number = 1, field = field::GROUP_NAME, word = 3)]
     pub group_name: ::sittir_core::SlotValue<GroupNameNode>,
     #[wire(key = "_pattern")]
-    #[slot(field = field::PATTERN, word = 4)]
+    #[slot(number = 2, field = field::PATTERN, word = 4)]
     pub pattern: ::sittir_core::SlotValue<PatternNode>,
 }
 
@@ -3055,7 +3055,7 @@ pub struct NonCapturingGroupNode {
     #[height]
     height: u16,
     #[wire(key = "_pattern")]
-    #[slot(field = field::PATTERN, word = 2)]
+    #[slot(number = 0, field = field::PATTERN, word = 2)]
     pub pattern: ::sittir_core::SlotValue<PatternNode>,
 }
 
@@ -3198,7 +3198,7 @@ pub struct ZeroOrMoreNode {
     #[layout]
     pub layout: Option<Box<NodeLayout>>,
     #[wire(key = "_lazy")]
-    #[slot(presence = display(kind::_LAZY), word = 2, bit = 0)]
+    #[slot(number = 0, presence = display(kind::_LAZY), word = 2, bit = 0)]
     pub lazy: bool,
 }
 
@@ -3269,7 +3269,7 @@ pub struct OneOrMoreNode {
     #[layout]
     pub layout: Option<Box<NodeLayout>>,
     #[wire(key = "_lazy")]
-    #[slot(presence = display(kind::_LAZY), word = 2, bit = 0)]
+    #[slot(number = 0, presence = display(kind::_LAZY), word = 2, bit = 0)]
     pub lazy: bool,
 }
 
@@ -3340,7 +3340,7 @@ pub struct OptionalNode {
     #[layout]
     pub layout: Option<Box<NodeLayout>>,
     #[wire(key = "_lazy")]
-    #[slot(presence = display(kind::_LAZY), word = 2, bit = 0)]
+    #[slot(number = 0, presence = display(kind::_LAZY), word = 2, bit = 0)]
     pub lazy: bool,
 }
 
@@ -3413,10 +3413,10 @@ pub struct CountQuantifierNode {
     #[height]
     height: u16,
     #[wire(key = "_content")]
-    #[slot(word = 3)]
+    #[slot(number = 0, word = 3)]
     pub content: ::sittir_core::SlotValue<CountQuantifierContentNodeSlot>,
     #[wire(key = "_lazy")]
-    #[slot(presence = display(kind::_LAZY), word = 2, bit = 0)]
+    #[slot(number = 1, presence = display(kind::_LAZY), word = 2, bit = 0)]
     pub lazy: bool,
 }
 
@@ -3490,7 +3490,7 @@ pub struct BackreferenceEscapeNode {
     #[height]
     height: u16,
     #[wire(key = "_group_name")]
-    #[slot(field = field::GROUP_NAME, word = 2)]
+    #[slot(number = 0, field = field::GROUP_NAME, word = 2)]
     pub group_name: ::sittir_core::SlotValue<GroupNameNode>,
 }
 
@@ -3564,7 +3564,7 @@ pub struct NamedGroupBackreferenceNode {
     #[height]
     height: u16,
     #[wire(key = "_group_name")]
-    #[slot(field = field::GROUP_NAME, word = 2)]
+    #[slot(number = 0, field = field::GROUP_NAME, word = 2)]
     pub group_name: ::sittir_core::SlotValue<GroupNameNode>,
 }
 
@@ -3709,7 +3709,7 @@ pub struct CharacterClassEscapeNode {
     #[height]
     height: u16,
     #[wire(key = "_content")]
-    #[slot(word = 2)]
+    #[slot(number = 0, word = 2)]
     pub content: ::sittir_core::SlotValue<CharacterClassEscapeContentNodeSlot>,
 }
 
@@ -3996,10 +3996,10 @@ pub struct UnicodePropertyValueExpressionNode {
     #[height]
     height: u16,
     #[wire(key = "_unicode_property_value_expression_group")]
-    #[slot(word = 2)]
+    #[slot(number = 0, word = 2)]
     pub unicode_property_value_expression_group: Option<::sittir_core::SlotValue<UnicodePropertyValueExpressionGroupNode>>,
     #[wire(key = "_unicode_property_value")]
-    #[slot(word = 3)]
+    #[slot(number = 1, word = 3)]
     pub unicode_property_value: ::sittir_core::SlotValue<UnicodePropertyValueNode>,
 }
 
@@ -4291,7 +4291,7 @@ pub struct IdentityEscapeNode {
     #[slot(word = 3)]
     pub verbatim: Option<String>,
     #[wire(key = "_content")]
-    #[slot(capture = "content", word = 2)]
+    #[slot(number = 0, capture = "content", word = 2)]
     pub content: String,
 }
 
@@ -4537,10 +4537,10 @@ pub struct TermGroupNode {
     #[height]
     height: u16,
     #[wire(key = "_content")]
-    #[slot(word = 2)]
+    #[slot(number = 0, word = 2)]
     pub content: ::sittir_core::SlotValue<TermGroupContentNodeSlot>,
     #[wire(key = "_quantifier")]
-    #[slot(field = field::QUANTIFIER, word = 3)]
+    #[slot(number = 1, field = field::QUANTIFIER, word = 3)]
     pub quantifier: Option<::sittir_core::SlotValue<TermGroupQuantifierNodeSlot>>,
 }
 
@@ -4615,7 +4615,7 @@ pub struct CountQuantifierGroupNode {
     #[height]
     height: u16,
     #[wire(key = "_decimal_digits")]
-    #[slot(word = 2)]
+    #[slot(number = 0, word = 2)]
     pub decimal_digits: Option<::sittir_core::SlotValue<DecimalDigitsNode>>,
 }
 
@@ -4690,10 +4690,10 @@ pub struct CountQuantifierArmNode {
     #[height]
     height: u16,
     #[wire(key = "_decimal_digits")]
-    #[slot(word = 2)]
+    #[slot(number = 0, word = 2)]
     pub decimal_digits: ::sittir_core::SlotValue<DecimalDigitsNode>,
     #[wire(key = "_count_quantifier_group")]
-    #[slot(word = 3)]
+    #[slot(number = 1, word = 3)]
     pub count_quantifier_group: Option<::sittir_core::SlotValue<CountQuantifierGroupNode>>,
 }
 
@@ -4769,10 +4769,10 @@ pub struct CharacterClassEscapeArmNode {
     #[height]
     height: u16,
     #[wire(key = "_character_class_escape_text2")]
-    #[slot(word = 2)]
+    #[slot(number = 0, word = 2)]
     pub character_class_escape_text2: ::sittir_core::SlotValue<CharacterClassEscapeText2Node>,
     #[wire(key = "_unicode_property_value_expression")]
-    #[slot(field = field::UNICODE_PROPERTY_VALUE_EXPRESSION, word = 3)]
+    #[slot(number = 1, field = field::UNICODE_PROPERTY_VALUE_EXPRESSION, word = 3)]
     pub unicode_property_value_expression: ::sittir_core::SlotValue<UnicodePropertyValueExpressionNode>,
 }
 
@@ -4847,7 +4847,7 @@ pub struct UnicodePropertyValueExpressionGroupNode {
     #[height]
     height: u16,
     #[wire(key = "_unicode_property_name")]
-    #[slot(word = 2)]
+    #[slot(number = 0, word = 2)]
     pub unicode_property_name: ::sittir_core::SlotValue<UnicodePropertyValueNode>,
 }
 
@@ -4953,10 +4953,10 @@ pub struct InlineFlagsGroupEnableNode {
     #[height]
     height: u16,
     #[wire(key = "_enabled")]
-    #[slot(field = field::ENABLED, word = 2)]
+    #[slot(number = 0, field = field::ENABLED, word = 2)]
     pub enabled: ::sittir_core::SlotValue<FlagsNode>,
     #[wire(key = "_pattern")]
-    #[slot(field = field::PATTERN, word = 3)]
+    #[slot(number = 1, field = field::PATTERN, word = 3)]
     pub pattern: Option<::sittir_core::SlotValue<PatternNode>>,
 }
 
@@ -5032,13 +5032,13 @@ pub struct InlineFlagsGroupToggleNode {
     #[height]
     height: u16,
     #[wire(key = "_enabled")]
-    #[slot(field = field::ENABLED, word = 2)]
+    #[slot(number = 0, field = field::ENABLED, word = 2)]
     pub enabled: ::sittir_core::SlotValue<FlagsNode>,
     #[wire(key = "_disabled")]
-    #[slot(field = field::DISABLED, word = 3)]
+    #[slot(number = 1, field = field::DISABLED, word = 3)]
     pub disabled: ::sittir_core::SlotValue<FlagsNode>,
     #[wire(key = "_pattern")]
-    #[slot(field = field::PATTERN, word = 4)]
+    #[slot(number = 2, field = field::PATTERN, word = 4)]
     pub pattern: Option<::sittir_core::SlotValue<PatternNode>>,
 }
 
@@ -5115,10 +5115,10 @@ pub struct InlineFlagsGroupDisableNode {
     #[height]
     height: u16,
     #[wire(key = "_disabled")]
-    #[slot(field = field::DISABLED, word = 2)]
+    #[slot(number = 0, field = field::DISABLED, word = 2)]
     pub disabled: ::sittir_core::SlotValue<FlagsNode>,
     #[wire(key = "_pattern")]
-    #[slot(field = field::PATTERN, word = 3)]
+    #[slot(number = 1, field = field::PATTERN, word = 3)]
     pub pattern: Option<::sittir_core::SlotValue<PatternNode>>,
 }
 

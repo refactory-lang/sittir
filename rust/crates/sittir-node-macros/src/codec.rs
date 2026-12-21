@@ -1026,10 +1026,10 @@ mod tests {
                 #[height]
                 height: u16,
                 #[wire(key = "_pattern")]
-                #[slot(field = field::PATTERN)]
+                #[slot(number = 0, field = field::PATTERN)]
                 pub pattern: SlotValue<PatternNode>,
                 #[wire(key = "_value")]
-                #[slot(field = field::VALUE)]
+                #[slot(number = 1, field = field::VALUE)]
                 pub value: Option<SlotValue<ExpressionNode>>,
             }
         });
@@ -1082,7 +1082,7 @@ mod tests {
                 #[layout]
                 pub layout: Option<Box<NodeLayout>>,
                 #[wire(key = "_pattern")]
-                #[slot(field = field::PATTERN)]
+                #[slot(number = 0, field = field::PATTERN)]
                 pub pattern: SlotValue<PatternNode>,
             }
         });
@@ -1096,7 +1096,7 @@ mod tests {
                 #[height]
                 height: u16,
                 #[wire(key = "_content")]
-                #[slot(capture = "content")]
+                #[slot(number = 0, capture = "content")]
                 pub content: String,
                 #[wire(key = "$verbatim")]
                 #[slot]
@@ -1262,7 +1262,7 @@ mod tests {
                 #[layout]
                 pub layout: Option<Box<NodeLayout>>,
                 #[wire(key = "_content")]
-                #[slot(capture = "content")]
+                #[slot(number = 0, capture = "content")]
                 pub content: String,
                 #[wire(key = "$verbatim")]
                 #[slot]
@@ -1281,7 +1281,7 @@ mod tests {
         let input: syn::DeriveInput = parse_quote! {
             #[node(kind = kind::X)]
             pub struct XNode {
-                #[slot(field = field::NAME)]
+                #[slot(number = 0, field = field::NAME)]
                 pub name: SlotValue<IdentifierNode>,
             }
         };

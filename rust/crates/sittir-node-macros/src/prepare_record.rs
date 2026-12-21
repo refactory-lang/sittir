@@ -298,7 +298,7 @@ mod tests {
                 #[height]
                 height: u16,
                 #[wire(key = "_content")]
-                #[slot(field = field::CONTENT, word = 2)]
+                #[slot(number = 0, field = field::CONTENT, word = 2)]
                 pub content: SlotValue<ExpressionNode>,
             }
         })
@@ -326,7 +326,7 @@ mod tests {
                 #[height]
                 height: u16,
                 #[wire(key = "_content")]
-                #[slot(field = field::CONTENT, word = 2)]
+                #[slot(number = 0, field = field::CONTENT, word = 2)]
                 pub content: SlotValue<ArgumentsNode>,
             }
         })
@@ -383,7 +383,7 @@ mod tests {
                     #[height]
                     height: u16,
                     #[wire(key = "_items")]
-                    #[slot(field = field::ITEMS, word = 2, run)]
+                    #[slot(number = 0, field = field::ITEMS, word = 2, run)]
                     pub items: Vec<SlotValue<ItemNode>>,
                 }
             }

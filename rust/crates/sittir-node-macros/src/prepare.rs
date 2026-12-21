@@ -200,13 +200,13 @@ mod tests {
                 #[height]
                 height: u16,
                 #[wire(key = "_items")]
-                #[slot(field = field::ITEMS, word = 2, run, seated)]
+                #[slot(number = 0, field = field::ITEMS, word = 2, run, seated)]
                 pub items: Vec<SlotValue<ItemNode>>,
                 #[wire(key = "_terminator")]
-                #[slot(field = field::TERMINATOR, word = 3, defaulted)]
+                #[slot(number = 1, field = field::TERMINATOR, word = 3, defaulted)]
                 pub terminator: Option<SlotValue<Terminator>>,
                 #[wire(key = "_open")]
-                #[slot(word = 4, bit = 0)]
+                #[slot(number = 2, word = 4, bit = 0)]
                 pub open: bool,
                 #[wire(key = "_delimiter")]
                 #[flank(trailing = 0)]
@@ -285,7 +285,7 @@ mod tests {
                 #[layout]
                 pub layout: Option<Box<NodeLayout>>,
                 #[wire(key = "_name")]
-                #[slot(word = 2)]
+                #[slot(number = 0, word = 2)]
                 pub name: SlotValue<NameNode>,
                 #[wire(key = "_name_separator_space")]
                 #[space(slot = 2, side = after, site = options::SITE_X)]
@@ -304,7 +304,7 @@ mod tests {
                 #[layout]
                 pub layout: Option<Box<NodeLayout>>,
                 #[wire(key = "_items")]
-                #[slot(word = 2, run, defaulted)]
+                #[slot(number = 0, word = 2, run, defaulted)]
                 pub items: Vec<SlotValue<ItemNode>>,
             }
         });
@@ -316,7 +316,7 @@ mod tests {
                 #[layout]
                 pub layout: Option<Box<NodeLayout>>,
                 #[wire(key = "_items")]
-                #[slot(field = field::ITEMS)]
+                #[slot(number = 0, field = field::ITEMS)]
                 pub items: Vec<SlotValue<ItemNode>>,
             }
         });

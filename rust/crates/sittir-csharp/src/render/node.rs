@@ -18788,10 +18788,10 @@ pub struct CompilationUnitNode {
     #[height]
     height: u16,
     #[wire(key = "_shebang_directive")]
-    #[slot(field = field::SHEBANG_DIRECTIVE, word = 2)]
+    #[slot(number = 0, field = field::SHEBANG_DIRECTIVE, word = 2)]
     pub shebang_directive: Option<::sittir_core::SlotValue<ShebangDirectiveNode>>,
     #[wire(key = "_top_level_items")]
-    #[slot(field = field::TOP_LEVEL_ITEMS, word = 3, run, seated)]
+    #[slot(number = 1, field = field::TOP_LEVEL_ITEMS, word = 3, run, seated)]
     pub top_level_items: Vec<::sittir_core::SlotValue<CompilationUnitTopLevelItemsNodeSlot>>,
     #[wire(key = "_top_level_items_separator_space")]
     #[space(slot = 3, side = after, site = options::SITE_COMPILATION_UNIT_TOP_LEVEL_ITEMS_SEPARATOR_SPACE)]
@@ -18878,7 +18878,7 @@ pub struct GlobalStatementNode {
     #[height]
     height: u16,
     #[wire(key = "_statement")]
-    #[slot(word = 2)]
+    #[slot(number = 0, word = 2)]
     pub statement: ::sittir_core::SlotValue<StatementNode>,
 }
 
@@ -18952,7 +18952,7 @@ pub struct ExternAliasDirectiveNode {
     #[height]
     height: u16,
     #[wire(key = "_name")]
-    #[slot(field = field::NAME, word = 2)]
+    #[slot(number = 0, field = field::NAME, word = 2)]
     pub name: ::sittir_core::SlotValue<IdentifierNode>,
 }
 
@@ -19027,16 +19027,16 @@ pub struct UsingDirectiveNode {
     #[height]
     height: u16,
     #[wire(key = "_global")]
-    #[slot(field = field::GLOBAL, presence = kind::GLOBAL_KEYWORD, word = 2, bit = 0)]
+    #[slot(number = 0, field = field::GLOBAL, presence = kind::GLOBAL_KEYWORD, word = 2, bit = 0)]
     pub global: bool,
     #[wire(key = "_static")]
-    #[slot(field = field::STATIC, presence = kind::STATIC_KEYWORD, word = 2, bit = 1)]
+    #[slot(number = 1, field = field::STATIC, presence = kind::STATIC_KEYWORD, word = 2, bit = 1)]
     pub static_: bool,
     #[wire(key = "_unsafe")]
-    #[slot(field = field::UNSAFE, presence = kind::UNSAFE_KEYWORD, word = 2, bit = 2)]
+    #[slot(number = 2, field = field::UNSAFE, presence = kind::UNSAFE_KEYWORD, word = 2, bit = 2)]
     pub unsafe_: bool,
     #[wire(key = "_content")]
-    #[slot(word = 3)]
+    #[slot(number = 3, word = 3)]
     pub content: ::sittir_core::SlotValue<UsingDirectiveContentNodeSlot>,
 }
 
@@ -19111,10 +19111,10 @@ pub struct GlobalAttributeNode {
     #[height]
     height: u16,
     #[wire(key = "_operator")]
-    #[slot(word = 2)]
+    #[slot(number = 0, word = 2)]
     pub operator: ::sittir_core::SlotValue<GlobalAttributeOperatorNodeSlot>,
     #[wire(key = "_attributes")]
-    #[slot(word = 3)]
+    #[slot(number = 1, word = 3)]
     pub attributes: ::sittir_core::SlotValue<AttributesNode>,
 }
 
@@ -19190,10 +19190,10 @@ pub struct AttributeNode {
     #[height]
     height: u16,
     #[wire(key = "_name")]
-    #[slot(field = field::NAME, word = 2)]
+    #[slot(number = 0, field = field::NAME, word = 2)]
     pub name: ::sittir_core::SlotValue<AttributeNameNodeSlot>,
     #[wire(key = "_attribute_argument_list")]
-    #[slot(field = field::ATTRIBUTE_ARGUMENT_LIST, word = 3)]
+    #[slot(number = 1, field = field::ATTRIBUTE_ARGUMENT_LIST, word = 3)]
     pub attribute_argument_list: Option<::sittir_core::SlotValue<AttributeArgumentListNode>>,
 }
 
@@ -19269,7 +19269,7 @@ pub struct AttributeArgumentListNode {
     #[height]
     height: u16,
     #[wire(key = "_attribute_argument")]
-    #[slot(field = field::ATTRIBUTE_ARGUMENT, separator = kind::COMMA, word = 2, run, seated)]
+    #[slot(number = 0, field = field::ATTRIBUTE_ARGUMENT, separator = kind::COMMA, word = 2, run, seated)]
     pub attribute_argument: Vec<::sittir_core::SlotValue<AttributeArgumentNode>>,
     #[wire(key = "_attribute_argument_separator_space_before")]
     #[space(slot = 2, side = before, site = options::SITE_ATTRIBUTE_ARGUMENT_LIST_ATTRIBUTE_ARGUMENT_SEPARATOR_SPACE_BEFORE)]
@@ -19352,10 +19352,10 @@ pub struct AttributeArgumentNode {
     #[height]
     height: u16,
     #[wire(key = "_attribute_argument_arm")]
-    #[slot(word = 2)]
+    #[slot(number = 0, word = 2)]
     pub attribute_argument_arm: Option<::sittir_core::SlotValue<AttributeArgumentArmNode>>,
     #[wire(key = "_expression")]
-    #[slot(field = field::EXPRESSION, word = 3)]
+    #[slot(number = 1, field = field::EXPRESSION, word = 3)]
     pub expression: ::sittir_core::SlotValue<ExpressionNode>,
 }
 
@@ -19431,10 +19431,10 @@ pub struct AttributeListNode {
     #[height]
     height: u16,
     #[wire(key = "_attribute_target_specifier")]
-    #[slot(field = field::ATTRIBUTE_TARGET_SPECIFIER, word = 2)]
+    #[slot(number = 0, field = field::ATTRIBUTE_TARGET_SPECIFIER, word = 2)]
     pub attribute_target_specifier: Option<::sittir_core::SlotValue<AttributeTargetSpecifierNode>>,
     #[wire(key = "_attributes")]
-    #[slot(word = 3)]
+    #[slot(number = 1, word = 3)]
     pub attributes: ::sittir_core::SlotValue<AttributesNode>,
 }
 
@@ -19581,10 +19581,10 @@ pub struct NamespaceDeclarationNode {
     #[height]
     height: u16,
     #[wire(key = "_name")]
-    #[slot(field = field::NAME, word = 2)]
+    #[slot(number = 0, field = field::NAME, word = 2)]
     pub name: ::sittir_core::SlotValue<AttributeNameNodeSlot>,
     #[wire(key = "_body")]
-    #[slot(field = field::BODY, word = 3)]
+    #[slot(number = 1, field = field::BODY, word = 3)]
     pub body: ::sittir_core::SlotValue<DeclarationListNode>,
 }
 
@@ -19660,7 +19660,7 @@ pub struct FileScopedNamespaceDeclarationNode {
     #[height]
     height: u16,
     #[wire(key = "_name")]
-    #[slot(field = field::NAME, word = 2)]
+    #[slot(number = 0, field = field::NAME, word = 2)]
     pub name: ::sittir_core::SlotValue<AttributeNameNodeSlot>,
 }
 
@@ -19735,22 +19735,22 @@ pub struct ClassDeclarationNode {
     #[height]
     height: u16,
     #[wire(key = "_attribute_lists")]
-    #[slot(field = field::ATTRIBUTE_LISTS, word = 2, run, seated)]
+    #[slot(number = 0, field = field::ATTRIBUTE_LISTS, word = 2, run, seated)]
     pub attribute_lists: Vec<::sittir_core::SlotValue<ClassDeclarationAttributeListsNodeSlot>>,
     #[wire(key = "_modifier")]
-    #[slot(word = 3, run)]
+    #[slot(number = 1, word = 3, run)]
     pub modifier: Vec<::sittir_core::SlotValue<ModifierEnum>>,
     #[wire(key = "_name")]
-    #[slot(field = field::NAME, word = 4)]
+    #[slot(number = 2, field = field::NAME, word = 4)]
     pub name: ::sittir_core::SlotValue<IdentifierNode>,
     #[wire(key = "_elements")]
-    #[slot(field = field::ELEMENTS, word = 5, run, seated)]
+    #[slot(number = 3, field = field::ELEMENTS, word = 5, run, seated)]
     pub elements: Vec<::sittir_core::SlotValue<ClassDeclarationElementsNodeSlot>>,
     #[wire(key = "_type_parameter_constraints_clause")]
-    #[slot(word = 6, run, seated)]
+    #[slot(number = 4, word = 6, run, seated)]
     pub type_parameter_constraints_clause: Vec<::sittir_core::SlotValue<TypeParameterConstraintsClauseNode>>,
     #[wire(key = "_declaration_list_body")]
-    #[slot(field = field::DECLARATION_LIST_BODY, word = 7)]
+    #[slot(number = 5, field = field::DECLARATION_LIST_BODY, word = 7)]
     pub declaration_list_body: ::sittir_core::SlotValue<DeclarationListBodyNode>,
     #[wire(key = "_attribute_lists_separator_space")]
     #[space(slot = 2, side = after, site = options::SITE_CLASS_DECLARATION_ATTRIBUTE_LISTS_SEPARATOR_SPACE)]
@@ -19849,25 +19849,25 @@ pub struct StructDeclarationNode {
     #[height]
     height: u16,
     #[wire(key = "_attribute_lists")]
-    #[slot(field = field::ATTRIBUTE_LISTS, word = 3, run, seated)]
+    #[slot(number = 0, field = field::ATTRIBUTE_LISTS, word = 3, run, seated)]
     pub attribute_lists: Vec<::sittir_core::SlotValue<ClassDeclarationAttributeListsNodeSlot>>,
     #[wire(key = "_modifier")]
-    #[slot(word = 4, run)]
+    #[slot(number = 1, word = 4, run)]
     pub modifier: Vec<::sittir_core::SlotValue<ModifierEnum>>,
     #[wire(key = "_ref")]
-    #[slot(field = field::REF, presence = kind::REF_KEYWORD, word = 2, bit = 0)]
+    #[slot(number = 2, field = field::REF, presence = kind::REF_KEYWORD, word = 2, bit = 0)]
     pub ref_: bool,
     #[wire(key = "_name")]
-    #[slot(field = field::NAME, word = 5)]
+    #[slot(number = 3, field = field::NAME, word = 5)]
     pub name: ::sittir_core::SlotValue<IdentifierNode>,
     #[wire(key = "_elements")]
-    #[slot(field = field::ELEMENTS, word = 6, run, seated)]
+    #[slot(number = 4, field = field::ELEMENTS, word = 6, run, seated)]
     pub elements: Vec<::sittir_core::SlotValue<ClassDeclarationElementsNodeSlot>>,
     #[wire(key = "_type_parameter_constraints_clause")]
-    #[slot(word = 7, run, seated)]
+    #[slot(number = 5, word = 7, run, seated)]
     pub type_parameter_constraints_clause: Vec<::sittir_core::SlotValue<TypeParameterConstraintsClauseNode>>,
     #[wire(key = "_declaration_list_body")]
-    #[slot(field = field::DECLARATION_LIST_BODY, word = 8)]
+    #[slot(number = 6, field = field::DECLARATION_LIST_BODY, word = 8)]
     pub declaration_list_body: ::sittir_core::SlotValue<DeclarationListBodyNode>,
     #[wire(key = "_attribute_lists_separator_space")]
     #[space(slot = 3, side = after, site = options::SITE_STRUCT_DECLARATION_ATTRIBUTE_LISTS_SEPARATOR_SPACE)]
@@ -19966,7 +19966,7 @@ pub struct EnumMemberDeclarationListNode {
     #[height]
     height: u16,
     #[wire(key = "_elements")]
-    #[slot(field = field::ELEMENTS, word = 2)]
+    #[slot(number = 0, field = field::ELEMENTS, word = 2)]
     pub elements: Option<::sittir_core::SlotValue<EnumMemberDeclarationListElementsNode>>,
 }
 
@@ -20041,13 +20041,13 @@ pub struct EnumMemberDeclarationNode {
     #[height]
     height: u16,
     #[wire(key = "_attribute_lists")]
-    #[slot(field = field::ATTRIBUTE_LISTS, word = 2, run, seated)]
+    #[slot(number = 0, field = field::ATTRIBUTE_LISTS, word = 2, run, seated)]
     pub attribute_lists: Vec<::sittir_core::SlotValue<ClassDeclarationAttributeListsNodeSlot>>,
     #[wire(key = "_name")]
-    #[slot(field = field::NAME, word = 3)]
+    #[slot(number = 1, field = field::NAME, word = 3)]
     pub name: ::sittir_core::SlotValue<IdentifierNode>,
     #[wire(key = "_value")]
-    #[slot(field = field::VALUE, word = 4)]
+    #[slot(number = 2, field = field::VALUE, word = 4)]
     pub value: Option<::sittir_core::SlotValue<ExpressionNode>>,
     #[wire(key = "_attribute_lists_separator_space")]
     #[space(slot = 2, side = after, site = options::SITE_ENUM_MEMBER_DECLARATION_ATTRIBUTE_LISTS_SEPARATOR_SPACE)]
@@ -20129,25 +20129,25 @@ pub struct InterfaceDeclarationNode {
     #[height]
     height: u16,
     #[wire(key = "_attribute_lists")]
-    #[slot(field = field::ATTRIBUTE_LISTS, word = 2, run, seated)]
+    #[slot(number = 0, field = field::ATTRIBUTE_LISTS, word = 2, run, seated)]
     pub attribute_lists: Vec<::sittir_core::SlotValue<ClassDeclarationAttributeListsNodeSlot>>,
     #[wire(key = "_modifier")]
-    #[slot(word = 3, run)]
+    #[slot(number = 1, word = 3, run)]
     pub modifier: Vec<::sittir_core::SlotValue<ModifierEnum>>,
     #[wire(key = "_name")]
-    #[slot(field = field::NAME, word = 4)]
+    #[slot(number = 2, field = field::NAME, word = 4)]
     pub name: ::sittir_core::SlotValue<IdentifierNode>,
     #[wire(key = "_type_parameters")]
-    #[slot(field = field::TYPE_PARAMETERS, word = 5)]
+    #[slot(number = 3, field = field::TYPE_PARAMETERS, word = 5)]
     pub type_parameters: Option<::sittir_core::SlotValue<TypeParameterListNode>>,
     #[wire(key = "_base_list")]
-    #[slot(word = 6)]
+    #[slot(number = 4, word = 6)]
     pub base_list: Option<::sittir_core::SlotValue<BaseListNode>>,
     #[wire(key = "_type_parameter_constraints_clause")]
-    #[slot(word = 7, run, seated)]
+    #[slot(number = 5, word = 7, run, seated)]
     pub type_parameter_constraints_clause: Vec<::sittir_core::SlotValue<TypeParameterConstraintsClauseNode>>,
     #[wire(key = "_declaration_list_body")]
-    #[slot(field = field::DECLARATION_LIST_BODY, word = 8)]
+    #[slot(number = 6, field = field::DECLARATION_LIST_BODY, word = 8)]
     pub declaration_list_body: ::sittir_core::SlotValue<DeclarationListBodyNode>,
     #[wire(key = "_attribute_lists_separator_space")]
     #[space(slot = 2, side = after, site = options::SITE_INTERFACE_DECLARATION_ATTRIBUTE_LISTS_SEPARATOR_SPACE)]
@@ -20242,25 +20242,25 @@ pub struct DelegateDeclarationNode {
     #[height]
     height: u16,
     #[wire(key = "_attribute_lists")]
-    #[slot(field = field::ATTRIBUTE_LISTS, word = 2, run, seated)]
+    #[slot(number = 0, field = field::ATTRIBUTE_LISTS, word = 2, run, seated)]
     pub attribute_lists: Vec<::sittir_core::SlotValue<ClassDeclarationAttributeListsNodeSlot>>,
     #[wire(key = "_modifier")]
-    #[slot(word = 3, run)]
+    #[slot(number = 1, word = 3, run)]
     pub modifier: Vec<::sittir_core::SlotValue<ModifierEnum>>,
     #[wire(key = "_type")]
-    #[slot(field = field::TYPE, word = 4)]
+    #[slot(number = 2, field = field::TYPE, word = 4)]
     pub type_: ::sittir_core::SlotValue<TypeNode>,
     #[wire(key = "_name")]
-    #[slot(field = field::NAME, word = 5)]
+    #[slot(number = 3, field = field::NAME, word = 5)]
     pub name: ::sittir_core::SlotValue<IdentifierNode>,
     #[wire(key = "_type_parameters")]
-    #[slot(field = field::TYPE_PARAMETERS, word = 6)]
+    #[slot(number = 4, field = field::TYPE_PARAMETERS, word = 6)]
     pub type_parameters: Option<::sittir_core::SlotValue<TypeParameterListNode>>,
     #[wire(key = "_parameters")]
-    #[slot(field = field::PARAMETERS, word = 7)]
+    #[slot(number = 5, field = field::PARAMETERS, word = 7)]
     pub parameters: ::sittir_core::SlotValue<ParameterListNode>,
     #[wire(key = "_type_parameter_constraints_clause")]
-    #[slot(word = 8, run, seated)]
+    #[slot(number = 6, word = 8, run, seated)]
     pub type_parameter_constraints_clause: Vec<::sittir_core::SlotValue<TypeParameterConstraintsClauseNode>>,
     #[wire(key = "_attribute_lists_separator_space")]
     #[space(slot = 2, side = after, site = options::SITE_DELEGATE_DECLARATION_ATTRIBUTE_LISTS_SEPARATOR_SPACE)]
@@ -20355,28 +20355,28 @@ pub struct RecordDeclarationNode {
     #[height]
     height: u16,
     #[wire(key = "_attribute_lists")]
-    #[slot(field = field::ATTRIBUTE_LISTS, word = 2, run, seated)]
+    #[slot(number = 0, field = field::ATTRIBUTE_LISTS, word = 2, run, seated)]
     pub attribute_lists: Vec<::sittir_core::SlotValue<ClassDeclarationAttributeListsNodeSlot>>,
     #[wire(key = "_modifier")]
-    #[slot(word = 3, run)]
+    #[slot(number = 1, word = 3, run)]
     pub modifier: Vec<::sittir_core::SlotValue<ModifierEnum>>,
     #[wire(key = "_operator")]
-    #[slot(word = 4)]
+    #[slot(number = 2, word = 4)]
     pub operator: Option<::sittir_core::SlotValue<RecordDeclarationOperatorNodeSlot>>,
     #[wire(key = "_name")]
-    #[slot(field = field::NAME, word = 5)]
+    #[slot(number = 3, field = field::NAME, word = 5)]
     pub name: ::sittir_core::SlotValue<IdentifierNode>,
     #[wire(key = "_elements")]
-    #[slot(field = field::ELEMENTS, word = 6, run, seated)]
+    #[slot(number = 4, field = field::ELEMENTS, word = 6, run, seated)]
     pub elements: Vec<::sittir_core::SlotValue<RecordDeclarationElementsNodeSlot>>,
     #[wire(key = "_record_base")]
-    #[slot(word = 7)]
+    #[slot(number = 5, word = 7)]
     pub record_base: Option<::sittir_core::SlotValue<RecordBaseNode>>,
     #[wire(key = "_type_parameter_constraints_clause")]
-    #[slot(word = 8, run, seated)]
+    #[slot(number = 6, word = 8, run, seated)]
     pub type_parameter_constraints_clause: Vec<::sittir_core::SlotValue<TypeParameterConstraintsClauseNode>>,
     #[wire(key = "_declaration_list_body")]
-    #[slot(field = field::DECLARATION_LIST_BODY, word = 9)]
+    #[slot(number = 7, field = field::DECLARATION_LIST_BODY, word = 9)]
     pub declaration_list_body: ::sittir_core::SlotValue<DeclarationListBodyNode>,
     #[wire(key = "_attribute_lists_separator_space")]
     #[space(slot = 2, side = after, site = options::SITE_RECORD_DECLARATION_ATTRIBUTE_LISTS_SEPARATOR_SPACE)]
@@ -20477,10 +20477,10 @@ pub struct PrimaryConstructorBaseTypeNode {
     #[height]
     height: u16,
     #[wire(key = "_type")]
-    #[slot(field = field::TYPE, word = 2)]
+    #[slot(number = 0, field = field::TYPE, word = 2)]
     pub type_: ::sittir_core::SlotValue<AttributeNameNodeSlot>,
     #[wire(key = "_argument_list")]
-    #[slot(field = field::ARGUMENT_LIST, word = 3)]
+    #[slot(number = 1, field = field::ARGUMENT_LIST, word = 3)]
     pub argument_list: ::sittir_core::SlotValue<ArgumentListNode>,
 }
 
@@ -20667,7 +20667,7 @@ pub struct TypeParameterListNode {
     #[height]
     height: u16,
     #[wire(key = "_type_parameter")]
-    #[slot(field = field::TYPE_PARAMETER, separator = kind::COMMA, word = 2, run, seated)]
+    #[slot(number = 0, field = field::TYPE_PARAMETER, separator = kind::COMMA, word = 2, run, seated)]
     pub type_parameter: ::sittir_core::NonEmptyVec<::sittir_core::SlotValue<TypeParameterNode>>,
     #[wire(key = "_type_parameter_separator_space_before")]
     #[space(slot = 2, side = before, site = options::SITE_TYPE_PARAMETER_LIST_TYPE_PARAMETER_SEPARATOR_SPACE_BEFORE)]
@@ -20750,13 +20750,13 @@ pub struct TypeParameterNode {
     #[height]
     height: u16,
     #[wire(key = "_attribute_lists")]
-    #[slot(field = field::ATTRIBUTE_LISTS, word = 2, run, seated)]
+    #[slot(number = 0, field = field::ATTRIBUTE_LISTS, word = 2, run, seated)]
     pub attribute_lists: Vec<::sittir_core::SlotValue<ClassDeclarationAttributeListsNodeSlot>>,
     #[wire(key = "_operator")]
-    #[slot(word = 3)]
+    #[slot(number = 1, word = 3)]
     pub operator: Option<::sittir_core::SlotValue<TypeParameterOperatorNodeSlot>>,
     #[wire(key = "_name")]
-    #[slot(field = field::NAME, word = 4)]
+    #[slot(number = 2, field = field::NAME, word = 4)]
     pub name: ::sittir_core::SlotValue<IdentifierNode>,
     #[wire(key = "_attribute_lists_separator_space")]
     #[space(slot = 2, side = after, site = options::SITE_TYPE_PARAMETER_ATTRIBUTE_LISTS_SEPARATOR_SPACE)]
@@ -20838,10 +20838,10 @@ pub struct BaseListNode {
     #[height]
     height: u16,
     #[wire(key = "_type")]
-    #[slot(separator = kind::COMMA, word = 2, run, seated)]
+    #[slot(number = 0, separator = kind::COMMA, word = 2, run, seated)]
     pub type_: Vec<::sittir_core::SlotValue<TypeNode>>,
     #[wire(key = "_argument_list")]
-    #[slot(separator = kind::COMMA, word = 3, run, seated)]
+    #[slot(number = 1, separator = kind::COMMA, word = 3, run, seated)]
     pub argument_list: Vec<::sittir_core::SlotValue<ArgumentListNode>>,
     #[wire(key = "_argument_list_separator_space")]
     #[space(slot = 3, side = after, site = options::SITE_BASE_LIST_ARGUMENT_LIST_SEPARATOR_SPACE)]
@@ -20927,10 +20927,10 @@ pub struct TypeParameterConstraintsClauseNode {
     #[height]
     height: u16,
     #[wire(key = "_identifier")]
-    #[slot(field = field::IDENTIFIER, word = 2)]
+    #[slot(number = 0, field = field::IDENTIFIER, word = 2)]
     pub identifier: ::sittir_core::SlotValue<IdentifierNode>,
     #[wire(key = "_type_parameter_constraint")]
-    #[slot(field = field::TYPE_PARAMETER_CONSTRAINT, separator = kind::COMMA, word = 3, run, seated)]
+    #[slot(number = 1, field = field::TYPE_PARAMETER_CONSTRAINT, separator = kind::COMMA, word = 3, run, seated)]
     pub type_parameter_constraint: ::sittir_core::NonEmptyVec<::sittir_core::SlotValue<TypeParameterConstraintNode>>,
     #[wire(key = "_type_parameter_constraint_separator_space_before")]
     #[space(slot = 3, side = before, site = options::SITE_TYPE_PARAMETER_CONSTRAINTS_CLAUSE_TYPE_PARAMETER_CONSTRAINT_SEPARATOR_SPACE_BEFORE)]
@@ -21045,28 +21045,28 @@ pub struct OperatorDeclarationNode {
     #[height]
     height: u16,
     #[wire(key = "_attribute_lists")]
-    #[slot(field = field::ATTRIBUTE_LISTS, word = 3, run, seated)]
+    #[slot(number = 0, field = field::ATTRIBUTE_LISTS, word = 3, run, seated)]
     pub attribute_lists: Vec<::sittir_core::SlotValue<ClassDeclarationAttributeListsNodeSlot>>,
     #[wire(key = "_modifier")]
-    #[slot(word = 4, run)]
+    #[slot(number = 1, word = 4, run)]
     pub modifier: Vec<::sittir_core::SlotValue<ModifierEnum>>,
     #[wire(key = "_type")]
-    #[slot(field = field::TYPE, word = 5)]
+    #[slot(number = 2, field = field::TYPE, word = 5)]
     pub type_: ::sittir_core::SlotValue<TypeNode>,
     #[wire(key = "_explicit_interface_specifier")]
-    #[slot(field = field::EXPLICIT_INTERFACE_SPECIFIER, word = 6)]
+    #[slot(number = 3, field = field::EXPLICIT_INTERFACE_SPECIFIER, word = 6)]
     pub explicit_interface_specifier: Option<::sittir_core::SlotValue<ExplicitInterfaceSpecifierNode>>,
     #[wire(key = "_checked")]
-    #[slot(field = field::CHECKED, presence = kind::CHECKED_KEYWORD, word = 2, bit = 0)]
+    #[slot(number = 4, field = field::CHECKED, presence = kind::CHECKED_KEYWORD, word = 2, bit = 0)]
     pub checked: bool,
     #[wire(key = "_operator")]
-    #[slot(field = field::OPERATOR, word = 7)]
+    #[slot(number = 5, field = field::OPERATOR, word = 7)]
     pub operator: ::sittir_core::SlotValue<OperatorDeclarationOperatorNodeSlot>,
     #[wire(key = "_parameters")]
-    #[slot(field = field::PARAMETERS, word = 8)]
+    #[slot(number = 6, field = field::PARAMETERS, word = 8)]
     pub parameters: ::sittir_core::SlotValue<ParameterListNode>,
     #[wire(key = "_body")]
-    #[slot(field = field::BODY, word = 9)]
+    #[slot(number = 7, field = field::BODY, word = 9)]
     pub body: Option<::sittir_core::SlotValue<OperatorDeclarationBodyNodeSlot>>,
     #[wire(key = "_attribute_lists_separator_space")]
     #[space(slot = 3, side = after, site = options::SITE_OPERATOR_DECLARATION_ATTRIBUTE_LISTS_SEPARATOR_SPACE)]
@@ -21156,25 +21156,25 @@ pub struct ConversionOperatorDeclarationNode {
     #[height]
     height: u16,
     #[wire(key = "_attribute_lists")]
-    #[slot(field = field::ATTRIBUTE_LISTS, word = 2, run, seated)]
+    #[slot(number = 0, field = field::ATTRIBUTE_LISTS, word = 2, run, seated)]
     pub attribute_lists: Vec<::sittir_core::SlotValue<ClassDeclarationAttributeListsNodeSlot>>,
     #[wire(key = "_modifier")]
-    #[slot(word = 3, run)]
+    #[slot(number = 1, word = 3, run)]
     pub modifier: Vec<::sittir_core::SlotValue<ModifierEnum>>,
     #[wire(key = "_operator")]
-    #[slot(word = 4)]
+    #[slot(number = 2, word = 4)]
     pub operator: ::sittir_core::SlotValue<ConversionOperatorDeclarationOperatorNodeSlot>,
     #[wire(key = "_elements")]
-    #[slot(field = field::ELEMENTS, word = 5, run, seated)]
+    #[slot(number = 3, field = field::ELEMENTS, word = 5, run, seated)]
     pub elements: ::sittir_core::NonEmptyVec<::sittir_core::SlotValue<ConversionOperatorDeclarationElementsNodeSlot>>,
     #[wire(key = "_type")]
-    #[slot(field = field::TYPE, word = 6)]
+    #[slot(number = 4, field = field::TYPE, word = 6)]
     pub type_: ::sittir_core::SlotValue<TypeNode>,
     #[wire(key = "_parameters")]
-    #[slot(field = field::PARAMETERS, word = 7)]
+    #[slot(number = 5, field = field::PARAMETERS, word = 7)]
     pub parameters: ::sittir_core::SlotValue<ParameterListNode>,
     #[wire(key = "_body")]
-    #[slot(field = field::BODY, word = 8)]
+    #[slot(number = 6, field = field::BODY, word = 8)]
     pub body: Option<::sittir_core::SlotValue<OperatorDeclarationBodyNodeSlot>>,
     #[wire(key = "_attribute_lists_separator_space")]
     #[space(slot = 2, side = after, site = options::SITE_CONVERSION_OPERATOR_DECLARATION_ATTRIBUTE_LISTS_SEPARATOR_SPACE)]
@@ -21269,7 +21269,7 @@ pub struct DeclarationListNode {
     #[height]
     height: u16,
     #[wire(key = "_declarations")]
-    #[slot(field = field::DECLARATIONS, word = 2, run, seated)]
+    #[slot(number = 0, field = field::DECLARATIONS, word = 2, run, seated)]
     pub declarations: Vec<::sittir_core::SlotValue<DeclarationNode>>,
     #[wire(key = "_declarations_separator_space")]
     #[space(slot = 2, side = after, site = options::SITE_DECLARATION_LIST_DECLARATIONS_SEPARATOR_SPACE)]
@@ -21349,13 +21349,13 @@ pub struct FieldDeclarationNode {
     #[height]
     height: u16,
     #[wire(key = "_attribute_lists")]
-    #[slot(field = field::ATTRIBUTE_LISTS, word = 2, run, seated)]
+    #[slot(number = 0, field = field::ATTRIBUTE_LISTS, word = 2, run, seated)]
     pub attribute_lists: Vec<::sittir_core::SlotValue<ClassDeclarationAttributeListsNodeSlot>>,
     #[wire(key = "_modifier")]
-    #[slot(word = 3, run)]
+    #[slot(number = 1, word = 3, run)]
     pub modifier: Vec<::sittir_core::SlotValue<ModifierEnum>>,
     #[wire(key = "_variable_declaration")]
-    #[slot(field = field::VARIABLE_DECLARATION, word = 4)]
+    #[slot(number = 2, field = field::VARIABLE_DECLARATION, word = 4)]
     pub variable_declaration: ::sittir_core::SlotValue<VariableDeclarationNode>,
     #[wire(key = "_attribute_lists_separator_space")]
     #[space(slot = 2, side = after, site = options::SITE_FIELD_DECLARATION_ATTRIBUTE_LISTS_SEPARATOR_SPACE)]
@@ -21441,22 +21441,22 @@ pub struct ConstructorDeclarationNode {
     #[height]
     height: u16,
     #[wire(key = "_attribute_lists")]
-    #[slot(field = field::ATTRIBUTE_LISTS, word = 2, run, seated)]
+    #[slot(number = 0, field = field::ATTRIBUTE_LISTS, word = 2, run, seated)]
     pub attribute_lists: Vec<::sittir_core::SlotValue<ClassDeclarationAttributeListsNodeSlot>>,
     #[wire(key = "_modifier")]
-    #[slot(word = 3, run)]
+    #[slot(number = 1, word = 3, run)]
     pub modifier: Vec<::sittir_core::SlotValue<ModifierEnum>>,
     #[wire(key = "_name")]
-    #[slot(field = field::NAME, word = 4)]
+    #[slot(number = 2, field = field::NAME, word = 4)]
     pub name: ::sittir_core::SlotValue<IdentifierNode>,
     #[wire(key = "_parameters")]
-    #[slot(field = field::PARAMETERS, word = 5)]
+    #[slot(number = 3, field = field::PARAMETERS, word = 5)]
     pub parameters: ::sittir_core::SlotValue<ParameterListNode>,
     #[wire(key = "_constructor_initializer")]
-    #[slot(word = 6)]
+    #[slot(number = 4, word = 6)]
     pub constructor_initializer: Option<::sittir_core::SlotValue<ConstructorInitializerNode>>,
     #[wire(key = "_body")]
-    #[slot(field = field::BODY, word = 7)]
+    #[slot(number = 5, field = field::BODY, word = 7)]
     pub body: Option<::sittir_core::SlotValue<OperatorDeclarationBodyNodeSlot>>,
     #[wire(key = "_attribute_lists_separator_space")]
     #[space(slot = 2, side = after, site = options::SITE_CONSTRUCTOR_DECLARATION_ATTRIBUTE_LISTS_SEPARATOR_SPACE)]
@@ -21545,19 +21545,19 @@ pub struct DestructorDeclarationNode {
     #[height]
     height: u16,
     #[wire(key = "_attribute_lists")]
-    #[slot(field = field::ATTRIBUTE_LISTS, word = 3, run, seated)]
+    #[slot(number = 0, field = field::ATTRIBUTE_LISTS, word = 3, run, seated)]
     pub attribute_lists: Vec<::sittir_core::SlotValue<ClassDeclarationAttributeListsNodeSlot>>,
     #[wire(key = "_extern")]
-    #[slot(field = field::EXTERN, presence = kind::EXTERN_KEYWORD, word = 2, bit = 0)]
+    #[slot(number = 1, field = field::EXTERN, presence = kind::EXTERN_KEYWORD, word = 2, bit = 0)]
     pub extern_: bool,
     #[wire(key = "_name")]
-    #[slot(field = field::NAME, word = 4)]
+    #[slot(number = 2, field = field::NAME, word = 4)]
     pub name: ::sittir_core::SlotValue<IdentifierNode>,
     #[wire(key = "_parameters")]
-    #[slot(field = field::PARAMETERS, word = 5)]
+    #[slot(number = 3, field = field::PARAMETERS, word = 5)]
     pub parameters: ::sittir_core::SlotValue<ParameterListNode>,
     #[wire(key = "_body")]
-    #[slot(field = field::BODY, word = 6)]
+    #[slot(number = 4, field = field::BODY, word = 6)]
     pub body: Option<::sittir_core::SlotValue<OperatorDeclarationBodyNodeSlot>>,
     #[wire(key = "_attribute_lists_separator_space")]
     #[space(slot = 3, side = after, site = options::SITE_DESTRUCTOR_DECLARATION_ATTRIBUTE_LISTS_SEPARATOR_SPACE)]
@@ -21640,31 +21640,31 @@ pub struct MethodDeclarationNode {
     #[height]
     height: u16,
     #[wire(key = "_attribute_lists")]
-    #[slot(field = field::ATTRIBUTE_LISTS, word = 2, run, seated)]
+    #[slot(number = 0, field = field::ATTRIBUTE_LISTS, word = 2, run, seated)]
     pub attribute_lists: Vec<::sittir_core::SlotValue<ClassDeclarationAttributeListsNodeSlot>>,
     #[wire(key = "_modifier")]
-    #[slot(word = 3, run)]
+    #[slot(number = 1, word = 3, run)]
     pub modifier: Vec<::sittir_core::SlotValue<ModifierEnum>>,
     #[wire(key = "_returns")]
-    #[slot(field = field::RETURNS, word = 4)]
+    #[slot(number = 2, field = field::RETURNS, word = 4)]
     pub returns: ::sittir_core::SlotValue<TypeNode>,
     #[wire(key = "_explicit_interface_specifier")]
-    #[slot(field = field::EXPLICIT_INTERFACE_SPECIFIER, word = 5)]
+    #[slot(number = 3, field = field::EXPLICIT_INTERFACE_SPECIFIER, word = 5)]
     pub explicit_interface_specifier: Option<::sittir_core::SlotValue<ExplicitInterfaceSpecifierNode>>,
     #[wire(key = "_name")]
-    #[slot(field = field::NAME, word = 6)]
+    #[slot(number = 4, field = field::NAME, word = 6)]
     pub name: ::sittir_core::SlotValue<IdentifierNode>,
     #[wire(key = "_type_parameters")]
-    #[slot(field = field::TYPE_PARAMETERS, word = 7)]
+    #[slot(number = 5, field = field::TYPE_PARAMETERS, word = 7)]
     pub type_parameters: Option<::sittir_core::SlotValue<TypeParameterListNode>>,
     #[wire(key = "_parameters")]
-    #[slot(field = field::PARAMETERS, word = 8)]
+    #[slot(number = 6, field = field::PARAMETERS, word = 8)]
     pub parameters: ::sittir_core::SlotValue<ParameterListNode>,
     #[wire(key = "_type_parameter_constraints_clause")]
-    #[slot(word = 9, run, seated)]
+    #[slot(number = 7, word = 9, run, seated)]
     pub type_parameter_constraints_clause: Vec<::sittir_core::SlotValue<TypeParameterConstraintsClauseNode>>,
     #[wire(key = "_body")]
-    #[slot(field = field::BODY, word = 10)]
+    #[slot(number = 8, field = field::BODY, word = 10)]
     pub body: Option<::sittir_core::SlotValue<OperatorDeclarationBodyNodeSlot>>,
     #[wire(key = "_attribute_lists_separator_space")]
     #[space(slot = 2, side = after, site = options::SITE_METHOD_DECLARATION_ATTRIBUTE_LISTS_SEPARATOR_SPACE)]
@@ -21761,22 +21761,22 @@ pub struct EventDeclarationNode {
     #[height]
     height: u16,
     #[wire(key = "_attribute_lists")]
-    #[slot(field = field::ATTRIBUTE_LISTS, word = 2, run, seated)]
+    #[slot(number = 0, field = field::ATTRIBUTE_LISTS, word = 2, run, seated)]
     pub attribute_lists: Vec<::sittir_core::SlotValue<ClassDeclarationAttributeListsNodeSlot>>,
     #[wire(key = "_modifier")]
-    #[slot(word = 3, run)]
+    #[slot(number = 1, word = 3, run)]
     pub modifier: Vec<::sittir_core::SlotValue<ModifierEnum>>,
     #[wire(key = "_type")]
-    #[slot(field = field::TYPE, word = 4)]
+    #[slot(number = 2, field = field::TYPE, word = 4)]
     pub type_: ::sittir_core::SlotValue<TypeNode>,
     #[wire(key = "_explicit_interface_specifier")]
-    #[slot(field = field::EXPLICIT_INTERFACE_SPECIFIER, word = 5)]
+    #[slot(number = 3, field = field::EXPLICIT_INTERFACE_SPECIFIER, word = 5)]
     pub explicit_interface_specifier: Option<::sittir_core::SlotValue<ExplicitInterfaceSpecifierNode>>,
     #[wire(key = "_name")]
-    #[slot(field = field::NAME, word = 6)]
+    #[slot(number = 4, field = field::NAME, word = 6)]
     pub name: ::sittir_core::SlotValue<IdentifierNode>,
     #[wire(key = "_accessors")]
-    #[slot(field = field::ACCESSORS, word = 7)]
+    #[slot(number = 5, field = field::ACCESSORS, word = 7)]
     pub accessors: Option<::sittir_core::SlotValue<AccessorListNode>>,
     #[wire(key = "_attribute_lists_separator_space")]
     #[space(slot = 2, side = after, site = options::SITE_EVENT_DECLARATION_ATTRIBUTE_LISTS_SEPARATOR_SPACE)]
@@ -21865,13 +21865,13 @@ pub struct EventFieldDeclarationNode {
     #[height]
     height: u16,
     #[wire(key = "_attribute_lists")]
-    #[slot(field = field::ATTRIBUTE_LISTS, word = 2, run, seated)]
+    #[slot(number = 0, field = field::ATTRIBUTE_LISTS, word = 2, run, seated)]
     pub attribute_lists: Vec<::sittir_core::SlotValue<ClassDeclarationAttributeListsNodeSlot>>,
     #[wire(key = "_modifier")]
-    #[slot(word = 3, run)]
+    #[slot(number = 1, word = 3, run)]
     pub modifier: Vec<::sittir_core::SlotValue<ModifierEnum>>,
     #[wire(key = "_variable_declaration")]
-    #[slot(field = field::VARIABLE_DECLARATION, word = 4)]
+    #[slot(number = 2, field = field::VARIABLE_DECLARATION, word = 4)]
     pub variable_declaration: ::sittir_core::SlotValue<VariableDeclarationNode>,
     #[wire(key = "_attribute_lists_separator_space")]
     #[space(slot = 2, side = after, site = options::SITE_EVENT_FIELD_DECLARATION_ATTRIBUTE_LISTS_SEPARATOR_SPACE)]
@@ -21957,7 +21957,7 @@ pub struct AccessorListNode {
     #[height]
     height: u16,
     #[wire(key = "_accessor_declaration")]
-    #[slot(word = 2, run, seated)]
+    #[slot(number = 0, word = 2, run, seated)]
     pub accessor_declaration: Vec<::sittir_core::SlotValue<AccessorDeclarationNode>>,
     #[wire(key = "_accessor_declaration_separator_space")]
     #[space(slot = 2, side = after, site = options::SITE_ACCESSOR_LIST_ACCESSOR_DECLARATION_SEPARATOR_SPACE)]
@@ -22037,16 +22037,16 @@ pub struct AccessorDeclarationNode {
     #[height]
     height: u16,
     #[wire(key = "_attribute_lists")]
-    #[slot(field = field::ATTRIBUTE_LISTS, word = 2, run, seated)]
+    #[slot(number = 0, field = field::ATTRIBUTE_LISTS, word = 2, run, seated)]
     pub attribute_lists: Vec<::sittir_core::SlotValue<ClassDeclarationAttributeListsNodeSlot>>,
     #[wire(key = "_modifier")]
-    #[slot(word = 3, run)]
+    #[slot(number = 1, word = 3, run)]
     pub modifier: Vec<::sittir_core::SlotValue<ModifierEnum>>,
     #[wire(key = "_name")]
-    #[slot(field = field::NAME, word = 4)]
+    #[slot(number = 2, field = field::NAME, word = 4)]
     pub name: ::sittir_core::SlotValue<AccessorDeclarationNameNodeSlot>,
     #[wire(key = "_body")]
-    #[slot(field = field::BODY, word = 5)]
+    #[slot(number = 3, field = field::BODY, word = 5)]
     pub body: Option<::sittir_core::SlotValue<OperatorDeclarationBodyNodeSlot>>,
     #[wire(key = "_attribute_lists_separator_space")]
     #[space(slot = 2, side = after, site = options::SITE_ACCESSOR_DECLARATION_ATTRIBUTE_LISTS_SEPARATOR_SPACE)]
@@ -22133,25 +22133,25 @@ pub struct IndexerDeclarationNode {
     #[height]
     height: u16,
     #[wire(key = "_attribute_lists")]
-    #[slot(field = field::ATTRIBUTE_LISTS, word = 2, run, seated)]
+    #[slot(number = 0, field = field::ATTRIBUTE_LISTS, word = 2, run, seated)]
     pub attribute_lists: Vec<::sittir_core::SlotValue<ClassDeclarationAttributeListsNodeSlot>>,
     #[wire(key = "_modifier")]
-    #[slot(word = 3, run)]
+    #[slot(number = 1, word = 3, run)]
     pub modifier: Vec<::sittir_core::SlotValue<ModifierEnum>>,
     #[wire(key = "_type")]
-    #[slot(field = field::TYPE, word = 4)]
+    #[slot(number = 2, field = field::TYPE, word = 4)]
     pub type_: ::sittir_core::SlotValue<TypeNode>,
     #[wire(key = "_explicit_interface_specifier")]
-    #[slot(field = field::EXPLICIT_INTERFACE_SPECIFIER, word = 5)]
+    #[slot(number = 3, field = field::EXPLICIT_INTERFACE_SPECIFIER, word = 5)]
     pub explicit_interface_specifier: Option<::sittir_core::SlotValue<ExplicitInterfaceSpecifierNode>>,
     #[wire(key = "_parameters")]
-    #[slot(field = field::PARAMETERS, word = 6)]
+    #[slot(number = 4, field = field::PARAMETERS, word = 6)]
     pub parameters: ::sittir_core::SlotValue<BracketedParameterListNode>,
     #[wire(key = "_accessors")]
-    #[slot(field = field::ACCESSORS, word = 7)]
+    #[slot(number = 5, field = field::ACCESSORS, word = 7)]
     pub accessors: Option<::sittir_core::SlotValue<AccessorListNode>>,
     #[wire(key = "_value")]
-    #[slot(field = field::VALUE, word = 8)]
+    #[slot(number = 6, field = field::VALUE, word = 8)]
     pub value: Option<::sittir_core::SlotValue<ArrowExpressionClauseNode>>,
     #[wire(key = "_attribute_lists_separator_space")]
     #[space(slot = 2, side = after, site = options::SITE_INDEXER_DECLARATION_ATTRIBUTE_LISTS_SEPARATOR_SPACE)]
@@ -22241,7 +22241,7 @@ pub struct BracketedParameterListNode {
     #[height]
     height: u16,
     #[wire(key = "_element")]
-    #[slot(field = field::ELEMENT, separator = kind::COMMA, word = 2, run, seated)]
+    #[slot(number = 0, field = field::ELEMENT, separator = kind::COMMA, word = 2, run, seated)]
     pub element: Vec<::sittir_core::SlotValue<BracketedParameterListElementNodeSlot>>,
     #[wire(key = "_element_separator_space_before")]
     #[space(slot = 2, side = before, site = options::SITE_BRACKETED_PARAMETER_LIST_ELEMENT_SEPARATOR_SPACE_BEFORE)]
@@ -22324,22 +22324,22 @@ pub struct PropertyDeclarationNode {
     #[height]
     height: u16,
     #[wire(key = "_attribute_lists")]
-    #[slot(field = field::ATTRIBUTE_LISTS, word = 2, run, seated)]
+    #[slot(number = 0, field = field::ATTRIBUTE_LISTS, word = 2, run, seated)]
     pub attribute_lists: Vec<::sittir_core::SlotValue<ClassDeclarationAttributeListsNodeSlot>>,
     #[wire(key = "_modifier")]
-    #[slot(word = 3, run)]
+    #[slot(number = 1, word = 3, run)]
     pub modifier: Vec<::sittir_core::SlotValue<ModifierEnum>>,
     #[wire(key = "_type")]
-    #[slot(field = field::TYPE, word = 4)]
+    #[slot(number = 2, field = field::TYPE, word = 4)]
     pub type_: ::sittir_core::SlotValue<TypeNode>,
     #[wire(key = "_explicit_interface_specifier")]
-    #[slot(field = field::EXPLICIT_INTERFACE_SPECIFIER, word = 5)]
+    #[slot(number = 3, field = field::EXPLICIT_INTERFACE_SPECIFIER, word = 5)]
     pub explicit_interface_specifier: Option<::sittir_core::SlotValue<ExplicitInterfaceSpecifierNode>>,
     #[wire(key = "_name")]
-    #[slot(field = field::NAME, word = 6)]
+    #[slot(number = 4, field = field::NAME, word = 6)]
     pub name: ::sittir_core::SlotValue<IdentifierNode>,
     #[wire(key = "_content")]
-    #[slot(field = field::VALUE, untagged, word = 7)]
+    #[slot(number = 5, field = field::VALUE, untagged, word = 7)]
     pub content: ::sittir_core::SlotValue<PropertyDeclarationContentNodeSlot>,
     #[wire(key = "_attribute_lists_separator_space")]
     #[space(slot = 2, side = after, site = options::SITE_PROPERTY_DECLARATION_ATTRIBUTE_LISTS_SEPARATOR_SPACE)]
@@ -22428,7 +22428,7 @@ pub struct ExplicitInterfaceSpecifierNode {
     #[height]
     height: u16,
     #[wire(key = "_name")]
-    #[slot(word = 2)]
+    #[slot(number = 0, word = 2)]
     pub name: ::sittir_core::SlotValue<AttributeNameNodeSlot>,
 }
 
@@ -22503,7 +22503,7 @@ pub struct ParameterListNode {
     #[height]
     height: u16,
     #[wire(key = "_element")]
-    #[slot(field = field::ELEMENT, separator = kind::COMMA, word = 2, run, seated)]
+    #[slot(number = 0, field = field::ELEMENT, separator = kind::COMMA, word = 2, run, seated)]
     pub element: Vec<::sittir_core::SlotValue<BracketedParameterListElementNodeSlot>>,
     #[wire(key = "_element_separator_space_before")]
     #[space(slot = 2, side = before, site = options::SITE_PARAMETER_LIST_ELEMENT_SEPARATOR_SPACE_BEFORE)]
@@ -22586,25 +22586,25 @@ pub struct ParameterNode {
     #[height]
     height: u16,
     #[wire(key = "_attribute_lists")]
-    #[slot(field = field::ATTRIBUTE_LISTS, word = 3, run, seated)]
+    #[slot(number = 0, field = field::ATTRIBUTE_LISTS, word = 3, run, seated)]
     pub attribute_lists: Vec<::sittir_core::SlotValue<ClassDeclarationAttributeListsNodeSlot>>,
     #[wire(key = "_this")]
-    #[slot(field = field::THIS, presence = kind::THIS_KEYWORD, word = 2, bit = 0)]
+    #[slot(number = 1, field = field::THIS, presence = kind::THIS_KEYWORD, word = 2, bit = 0)]
     pub this: bool,
     #[wire(key = "_scoped")]
-    #[slot(field = field::SCOPED, presence = kind::SCOPED_KEYWORD, word = 2, bit = 1)]
+    #[slot(number = 2, field = field::SCOPED, presence = kind::SCOPED_KEYWORD, word = 2, bit = 1)]
     pub scoped: bool,
     #[wire(key = "_mode")]
-    #[slot(field = field::MODE, word = 4)]
+    #[slot(number = 3, field = field::MODE, word = 4)]
     pub mode: Option<::sittir_core::SlotValue<ParameterModeNodeSlot>>,
     #[wire(key = "_type")]
-    #[slot(field = field::TYPE, word = 5)]
+    #[slot(number = 4, field = field::TYPE, word = 5)]
     pub type_: Option<::sittir_core::SlotValue<TypeNode>>,
     #[wire(key = "_name")]
-    #[slot(field = field::NAME, word = 6)]
+    #[slot(number = 5, field = field::NAME, word = 6)]
     pub name: ::sittir_core::SlotValue<IdentifierNode>,
     #[wire(key = "_expression")]
-    #[slot(field = field::EXPRESSION, word = 7)]
+    #[slot(number = 6, field = field::EXPRESSION, word = 7)]
     pub expression: Option<::sittir_core::SlotValue<ExpressionNode>>,
     #[wire(key = "_attribute_lists_separator_space")]
     #[space(slot = 3, side = after, site = options::SITE_PARAMETER_ATTRIBUTE_LISTS_SEPARATOR_SPACE)]
@@ -22688,13 +22688,13 @@ pub struct ParameterArrayNode {
     #[height]
     height: u16,
     #[wire(key = "_attribute_lists")]
-    #[slot(field = field::ATTRIBUTE_LISTS, word = 2, run, seated)]
+    #[slot(number = 0, field = field::ATTRIBUTE_LISTS, word = 2, run, seated)]
     pub attribute_lists: Vec<::sittir_core::SlotValue<ClassDeclarationAttributeListsNodeSlot>>,
     #[wire(key = "_type")]
-    #[slot(field = field::TYPE, word = 3)]
+    #[slot(number = 1, field = field::TYPE, word = 3)]
     pub type_: ::sittir_core::SlotValue<TypeNode>,
     #[wire(key = "_name")]
-    #[slot(field = field::NAME, word = 4)]
+    #[slot(number = 2, field = field::NAME, word = 4)]
     pub name: ::sittir_core::SlotValue<IdentifierNode>,
     #[wire(key = "_attribute_lists_separator_space")]
     #[space(slot = 2, side = after, site = options::SITE_PARAMETER_ARRAY_ATTRIBUTE_LISTS_SEPARATOR_SPACE)]
@@ -22776,10 +22776,10 @@ pub struct ConstructorInitializerNode {
     #[height]
     height: u16,
     #[wire(key = "_operator")]
-    #[slot(word = 2)]
+    #[slot(number = 0, word = 2)]
     pub operator: ::sittir_core::SlotValue<ConstructorInitializerOperatorNodeSlot>,
     #[wire(key = "_argument_list")]
-    #[slot(field = field::ARGUMENT_LIST, word = 3)]
+    #[slot(number = 1, field = field::ARGUMENT_LIST, word = 3)]
     pub argument_list: ::sittir_core::SlotValue<ArgumentListNode>,
 }
 
@@ -22855,7 +22855,7 @@ pub struct ArgumentListNode {
     #[height]
     height: u16,
     #[wire(key = "_argument")]
-    #[slot(field = field::ARGUMENT, separator = kind::COMMA, word = 2, run, seated)]
+    #[slot(number = 0, field = field::ARGUMENT, separator = kind::COMMA, word = 2, run, seated)]
     pub argument: Vec<::sittir_core::SlotValue<ArgumentNode>>,
     #[wire(key = "_argument_separator_space_before")]
     #[space(slot = 2, side = before, site = options::SITE_ARGUMENT_LIST_ARGUMENT_SEPARATOR_SPACE_BEFORE)]
@@ -22938,7 +22938,7 @@ pub struct TuplePatternNode {
     #[height]
     height: u16,
     #[wire(key = "_element")]
-    #[slot(field = field::ELEMENT, separator = kind::COMMA, word = 2, run, seated)]
+    #[slot(number = 0, field = field::ELEMENT, separator = kind::COMMA, word = 2, run, seated)]
     pub element: ::sittir_core::NonEmptyVec<::sittir_core::SlotValue<TuplePatternElementNode>>,
     #[wire(key = "_element_separator_space_before")]
     #[space(slot = 2, side = before, site = options::SITE_TUPLE_PATTERN_ELEMENT_SEPARATOR_SPACE_BEFORE)]
@@ -23021,13 +23021,13 @@ pub struct ArgumentNode {
     #[height]
     height: u16,
     #[wire(key = "_name")]
-    #[slot(field = field::NAME, word = 2)]
+    #[slot(number = 0, field = field::NAME, word = 2)]
     pub name: Option<::sittir_core::SlotValue<IdentifierNode>>,
     #[wire(key = "_modifier")]
-    #[slot(field = field::MODIFIER, word = 3)]
+    #[slot(number = 1, field = field::MODIFIER, word = 3)]
     pub modifier: Option<::sittir_core::SlotValue<ArgumentModifierNodeSlot>>,
     #[wire(key = "_content")]
-    #[slot(word = 4)]
+    #[slot(number = 2, word = 4)]
     pub content: ::sittir_core::SlotValue<ArgumentContentNodeSlot>,
 }
 
@@ -23104,7 +23104,7 @@ pub struct BlockNode {
     #[height]
     height: u16,
     #[wire(key = "_statements")]
-    #[slot(field = field::STATEMENTS, word = 2, run, seated)]
+    #[slot(number = 0, field = field::STATEMENTS, word = 2, run, seated)]
     pub statements: Vec<::sittir_core::SlotValue<StatementNode>>,
     #[wire(key = "_statements_separator_space")]
     #[space(slot = 2, side = after, site = options::SITE_BLOCK_STATEMENTS_SEPARATOR_SPACE)]
@@ -23184,7 +23184,7 @@ pub struct ArrowExpressionClauseNode {
     #[height]
     height: u16,
     #[wire(key = "_expression")]
-    #[slot(field = field::EXPRESSION, word = 2)]
+    #[slot(number = 0, field = field::EXPRESSION, word = 2)]
     pub expression: ::sittir_core::SlotValue<ExpressionNode>,
 }
 
@@ -23259,10 +23259,10 @@ pub struct VariableDeclarationNode {
     #[height]
     height: u16,
     #[wire(key = "_type")]
-    #[slot(field = field::TYPE, word = 2)]
+    #[slot(number = 0, field = field::TYPE, word = 2)]
     pub type_: ::sittir_core::SlotValue<TypeNode>,
     #[wire(key = "_variable_declarator")]
-    #[slot(field = field::VARIABLE_DECLARATOR, separator = kind::COMMA, word = 3, run, seated)]
+    #[slot(number = 1, field = field::VARIABLE_DECLARATOR, separator = kind::COMMA, word = 3, run, seated)]
     pub variable_declarator: ::sittir_core::NonEmptyVec<::sittir_core::SlotValue<VariableDeclaratorNode>>,
     #[wire(key = "_variable_declarator_separator_space_before")]
     #[space(slot = 3, side = before, site = options::SITE_VARIABLE_DECLARATION_VARIABLE_DECLARATOR_SEPARATOR_SPACE_BEFORE)]
@@ -23346,10 +23346,10 @@ pub struct UsingVariableDeclarationNode {
     #[height]
     height: u16,
     #[wire(key = "_type")]
-    #[slot(field = field::TYPE, word = 2)]
+    #[slot(number = 0, field = field::TYPE, word = 2)]
     pub type_: ::sittir_core::SlotValue<TypeNode>,
     #[wire(key = "_using_variable_declarator")]
-    #[slot(field = field::USING_VARIABLE_DECLARATOR, separator = kind::COMMA, word = 3, run, seated)]
+    #[slot(number = 1, field = field::USING_VARIABLE_DECLARATOR, separator = kind::COMMA, word = 3, run, seated)]
     pub using_variable_declarator: ::sittir_core::NonEmptyVec<::sittir_core::SlotValue<UsingVariableDeclaratorNode>>,
     #[wire(key = "_using_variable_declarator_separator_space_before")]
     #[space(slot = 3, side = before, site = options::SITE_USING_VARIABLE_DECLARATION_USING_VARIABLE_DECLARATOR_SEPARATOR_SPACE_BEFORE)]
@@ -23433,13 +23433,13 @@ pub struct VariableDeclaratorNode {
     #[height]
     height: u16,
     #[wire(key = "_content")]
-    #[slot(field = field::NAME, untagged, word = 2)]
+    #[slot(number = 0, field = field::NAME, untagged, word = 2)]
     pub content: ::sittir_core::SlotValue<VariableDeclaratorContentNodeSlot>,
     #[wire(key = "_bracketed_argument_list")]
-    #[slot(field = field::BRACKETED_ARGUMENT_LIST, word = 3)]
+    #[slot(number = 1, field = field::BRACKETED_ARGUMENT_LIST, word = 3)]
     pub bracketed_argument_list: Option<::sittir_core::SlotValue<BracketedArgumentListNode>>,
     #[wire(key = "_expression")]
-    #[slot(field = field::EXPRESSION, word = 4)]
+    #[slot(number = 2, field = field::EXPRESSION, word = 4)]
     pub expression: Option<::sittir_core::SlotValue<ExpressionNode>>,
 }
 
@@ -23516,10 +23516,10 @@ pub struct UsingVariableDeclaratorNode {
     #[height]
     height: u16,
     #[wire(key = "_name")]
-    #[slot(field = field::NAME, word = 2)]
+    #[slot(number = 0, field = field::NAME, word = 2)]
     pub name: ::sittir_core::SlotValue<IdentifierNode>,
     #[wire(key = "_expression")]
-    #[slot(field = field::EXPRESSION, word = 3)]
+    #[slot(number = 1, field = field::EXPRESSION, word = 3)]
     pub expression: Option<::sittir_core::SlotValue<ExpressionNode>>,
 }
 
@@ -23597,7 +23597,7 @@ pub struct BracketedArgumentListNode {
     #[height]
     height: u16,
     #[wire(key = "_arguments")]
-    #[slot(word = 2)]
+    #[slot(number = 0, word = 2)]
     pub arguments: ::sittir_core::SlotValue<ArgumentsNode>,
 }
 
@@ -23672,10 +23672,10 @@ pub struct AliasQualifiedNameNode {
     #[height]
     height: u16,
     #[wire(key = "_alias")]
-    #[slot(field = field::ALIAS, word = 2)]
+    #[slot(number = 0, field = field::ALIAS, word = 2)]
     pub alias: ::sittir_core::SlotValue<IdentifierNode>,
     #[wire(key = "_name")]
-    #[slot(field = field::NAME, word = 3)]
+    #[slot(number = 1, field = field::NAME, word = 3)]
     pub name: ::sittir_core::SlotValue<AliasQualifiedNameNameNodeSlot>,
 }
 
@@ -23751,10 +23751,10 @@ pub struct QualifiedNameNode {
     #[height]
     height: u16,
     #[wire(key = "_qualifier")]
-    #[slot(field = field::QUALIFIER, word = 2)]
+    #[slot(number = 0, field = field::QUALIFIER, word = 2)]
     pub qualifier: ::sittir_core::SlotValue<Box<AttributeNameNodeSlot>>,
     #[wire(key = "_name")]
-    #[slot(field = field::NAME, word = 3)]
+    #[slot(number = 1, field = field::NAME, word = 3)]
     pub name: ::sittir_core::SlotValue<AliasQualifiedNameNameNodeSlot>,
 }
 
@@ -23830,10 +23830,10 @@ pub struct GenericNameNode {
     #[height]
     height: u16,
     #[wire(key = "_identifier")]
-    #[slot(field = field::IDENTIFIER, word = 2)]
+    #[slot(number = 0, field = field::IDENTIFIER, word = 2)]
     pub identifier: ::sittir_core::SlotValue<IdentifierNode>,
     #[wire(key = "_type_argument_list")]
-    #[slot(field = field::TYPE_ARGUMENT_LIST, word = 3)]
+    #[slot(number = 1, field = field::TYPE_ARGUMENT_LIST, word = 3)]
     pub type_argument_list: ::sittir_core::SlotValue<TypeArgumentListNode>,
 }
 
@@ -23960,10 +23960,10 @@ pub struct ArrayTypeNode {
     #[height]
     height: u16,
     #[wire(key = "_type")]
-    #[slot(field = field::TYPE, word = 2)]
+    #[slot(number = 0, field = field::TYPE, word = 2)]
     pub type_: ::sittir_core::SlotValue<Box<ArrayTypeTypeNodeSlot>>,
     #[wire(key = "_rank")]
-    #[slot(field = field::RANK, word = 3)]
+    #[slot(number = 1, field = field::RANK, word = 3)]
     pub rank: ::sittir_core::SlotValue<ArrayRankSpecifierNode>,
 }
 
@@ -24039,7 +24039,7 @@ pub struct ArrayRankSpecifierNode {
     #[height]
     height: u16,
     #[wire(key = "_expressions")]
-    #[slot(field = field::EXPRESSIONS, separator = kind::COMMA, word = 2, run, seated)]
+    #[slot(number = 0, field = field::EXPRESSIONS, separator = kind::COMMA, word = 2, run, seated)]
     pub expressions: Vec<Option<::sittir_core::SlotValue<ExpressionNode>>>,
     #[wire(key = "_expressions_separator_space_before")]
     #[space(slot = 2, side = before, site = options::SITE_ARRAY_RANK_SPECIFIER_EXPRESSIONS_SEPARATOR_SPACE_BEFORE)]
@@ -24122,7 +24122,7 @@ pub struct NullableTypeNode {
     #[height]
     height: u16,
     #[wire(key = "_type")]
-    #[slot(field = field::TYPE, word = 2)]
+    #[slot(number = 0, field = field::TYPE, word = 2)]
     pub type_: ::sittir_core::SlotValue<Box<NullableTypeTypeNodeSlot>>,
 }
 
@@ -24197,7 +24197,7 @@ pub struct PointerTypeNode {
     #[height]
     height: u16,
     #[wire(key = "_type")]
-    #[slot(field = field::TYPE, word = 2)]
+    #[slot(number = 0, field = field::TYPE, word = 2)]
     pub type_: ::sittir_core::SlotValue<Box<PointerTypeTypeNodeSlot>>,
 }
 
@@ -24272,13 +24272,13 @@ pub struct FunctionPointerTypeNode {
     #[height]
     height: u16,
     #[wire(key = "_calling_convention")]
-    #[slot(field = field::CALLING_CONVENTION, word = 2)]
+    #[slot(number = 0, field = field::CALLING_CONVENTION, word = 2)]
     pub calling_convention: Option<::sittir_core::SlotValue<CallingConventionNode>>,
     #[wire(key = "_function_pointer_parameter")]
-    #[slot(separator = kind::COMMA, word = 3, run, seated)]
+    #[slot(number = 1, separator = kind::COMMA, word = 3, run, seated)]
     pub function_pointer_parameter: Vec<::sittir_core::SlotValue<FunctionPointerParameterNode>>,
     #[wire(key = "_returns")]
-    #[slot(field = field::RETURNS, word = 4)]
+    #[slot(number = 2, field = field::RETURNS, word = 4)]
     pub returns: ::sittir_core::SlotValue<Box<TypeNode>>,
     #[wire(key = "_function_pointer_parameter_separator_space_before")]
     #[space(slot = 3, side = before, site = options::SITE_FUNCTION_POINTER_TYPE_FUNCTION_POINTER_PARAMETER_SEPARATOR_SPACE_BEFORE)]
@@ -24363,7 +24363,7 @@ pub struct CallingConventionNode {
     #[height]
     height: u16,
     #[wire(key = "_calling_convention_arm")]
-    #[slot(word = 2)]
+    #[slot(number = 0, word = 2)]
     pub calling_convention_arm: ::sittir_core::SlotValue<CallingConventionCallingConventionArmNodeSlot>,
 }
 
@@ -24437,10 +24437,10 @@ pub struct FunctionPointerParameterNode {
     #[height]
     height: u16,
     #[wire(key = "_operator")]
-    #[slot(word = 2)]
+    #[slot(number = 0, word = 2)]
     pub operator: Option<::sittir_core::SlotValue<ArgumentModifierNodeSlot>>,
     #[wire(key = "_type")]
-    #[slot(field = field::TYPE, word = 3)]
+    #[slot(number = 1, field = field::TYPE, word = 3)]
     pub type_: ::sittir_core::SlotValue<FunctionPointerParameterTypeNodeSlot>,
 }
 
@@ -24619,10 +24619,10 @@ pub struct RefTypeNode {
     #[height]
     height: u16,
     #[wire(key = "_readonly")]
-    #[slot(field = field::READONLY, presence = kind::READONLY_KEYWORD, word = 2, bit = 0)]
+    #[slot(number = 0, field = field::READONLY, presence = kind::READONLY_KEYWORD, word = 2, bit = 0)]
     pub readonly: bool,
     #[wire(key = "_type")]
-    #[slot(field = field::TYPE, word = 3)]
+    #[slot(number = 1, field = field::TYPE, word = 3)]
     pub type_: ::sittir_core::SlotValue<Box<TypeNode>>,
 }
 
@@ -24697,7 +24697,7 @@ pub struct ScopedTypeNode {
     #[height]
     height: u16,
     #[wire(key = "_type")]
-    #[slot(field = field::TYPE, word = 2)]
+    #[slot(number = 0, field = field::TYPE, word = 2)]
     pub type_: ::sittir_core::SlotValue<Box<ScopedTypeTypeNodeSlot>>,
 }
 
@@ -24772,7 +24772,7 @@ pub struct TupleTypeNode {
     #[height]
     height: u16,
     #[wire(key = "_tuple_element")]
-    #[slot(field = field::TUPLE_ELEMENT, separator = kind::COMMA, word = 2, run, seated)]
+    #[slot(number = 0, field = field::TUPLE_ELEMENT, separator = kind::COMMA, word = 2, run, seated)]
     pub tuple_element: ::sittir_core::NonEmptyVec<::sittir_core::SlotValue<TupleElementNode>>,
     #[wire(key = "_tuple_element_separator_space_before")]
     #[space(slot = 2, side = before, site = options::SITE_TUPLE_TYPE_TUPLE_ELEMENT_SEPARATOR_SPACE_BEFORE)]
@@ -24855,10 +24855,10 @@ pub struct TupleElementNode {
     #[height]
     height: u16,
     #[wire(key = "_type")]
-    #[slot(field = field::TYPE, word = 2)]
+    #[slot(number = 0, field = field::TYPE, word = 2)]
     pub type_: ::sittir_core::SlotValue<TypeNode>,
     #[wire(key = "_name")]
-    #[slot(field = field::NAME, word = 3)]
+    #[slot(number = 1, field = field::NAME, word = 3)]
     pub name: Option<::sittir_core::SlotValue<IdentifierNode>>,
 }
 
@@ -24985,10 +24985,10 @@ pub struct CheckedStatementNode {
     #[height]
     height: u16,
     #[wire(key = "_operator")]
-    #[slot(word = 2)]
+    #[slot(number = 0, word = 2)]
     pub operator: ::sittir_core::SlotValue<CheckedStatementOperatorNodeSlot>,
     #[wire(key = "_block")]
-    #[slot(field = field::BLOCK, word = 3)]
+    #[slot(number = 1, field = field::BLOCK, word = 3)]
     pub block: ::sittir_core::SlotValue<BlockNode>,
 }
 
@@ -25115,10 +25115,10 @@ pub struct DoStatementNode {
     #[height]
     height: u16,
     #[wire(key = "_body")]
-    #[slot(field = field::BODY, word = 2)]
+    #[slot(number = 0, field = field::BODY, word = 2)]
     pub body: ::sittir_core::SlotValue<Box<StatementNode>>,
     #[wire(key = "_condition")]
-    #[slot(field = field::CONDITION, word = 3)]
+    #[slot(number = 1, field = field::CONDITION, word = 3)]
     pub condition: ::sittir_core::SlotValue<ExpressionNode>,
 }
 
@@ -25245,7 +25245,7 @@ pub struct ExpressionStatementNode {
     #[height]
     height: u16,
     #[wire(key = "_expression_statement_expression")]
-    #[slot(word = 2)]
+    #[slot(number = 0, word = 2)]
     pub expression_statement_expression: ::sittir_core::SlotValue<ExpressionStatementExpressionStatementExpressionNodeSlot>,
 }
 
@@ -25320,10 +25320,10 @@ pub struct FixedStatementNode {
     #[height]
     height: u16,
     #[wire(key = "_variable_declaration")]
-    #[slot(field = field::VARIABLE_DECLARATION, word = 2)]
+    #[slot(number = 0, field = field::VARIABLE_DECLARATION, word = 2)]
     pub variable_declaration: ::sittir_core::SlotValue<VariableDeclarationNode>,
     #[wire(key = "_statement")]
-    #[slot(field = field::STATEMENT, word = 3)]
+    #[slot(number = 1, field = field::STATEMENT, word = 3)]
     pub statement: ::sittir_core::SlotValue<Box<StatementNode>>,
 }
 
@@ -25399,16 +25399,16 @@ pub struct ForStatementNode {
     #[height]
     height: u16,
     #[wire(key = "_initializer")]
-    #[slot(field = field::INITIALIZER, word = 2)]
+    #[slot(number = 0, field = field::INITIALIZER, word = 2)]
     pub initializer: Option<::sittir_core::SlotValue<ForStatementConditionsInitializerNode>>,
     #[wire(key = "_condition")]
-    #[slot(field = field::CONDITION, word = 3)]
+    #[slot(number = 1, field = field::CONDITION, word = 3)]
     pub condition: Option<::sittir_core::SlotValue<ExpressionNode>>,
     #[wire(key = "_update")]
-    #[slot(field = field::UPDATE, separator = kind::COMMA, word = 4, run, seated)]
+    #[slot(number = 2, field = field::UPDATE, separator = kind::COMMA, word = 4, run, seated)]
     pub update: Vec<::sittir_core::SlotValue<ExpressionNode>>,
     #[wire(key = "_body")]
-    #[slot(field = field::BODY, word = 5)]
+    #[slot(number = 3, field = field::BODY, word = 5)]
     pub body: ::sittir_core::SlotValue<Box<StatementNode>>,
     #[wire(key = "_update_separator_space_before")]
     #[space(slot = 4, side = before, site = options::SITE_FOR_STATEMENT_UPDATE_SEPARATOR_SPACE_BEFORE)]
@@ -25494,7 +25494,7 @@ pub struct ReturnStatementNode {
     #[height]
     height: u16,
     #[wire(key = "_expression")]
-    #[slot(field = field::EXPRESSION, word = 2)]
+    #[slot(number = 0, field = field::EXPRESSION, word = 2)]
     pub expression: Option<::sittir_core::SlotValue<ExpressionNode>>,
 }
 
@@ -25569,10 +25569,10 @@ pub struct LockStatementNode {
     #[height]
     height: u16,
     #[wire(key = "_expression")]
-    #[slot(field = field::EXPRESSION, word = 2)]
+    #[slot(number = 0, field = field::EXPRESSION, word = 2)]
     pub expression: ::sittir_core::SlotValue<ExpressionNode>,
     #[wire(key = "_statement")]
-    #[slot(field = field::STATEMENT, word = 3)]
+    #[slot(number = 1, field = field::STATEMENT, word = 3)]
     pub statement: ::sittir_core::SlotValue<Box<StatementNode>>,
 }
 
@@ -25648,7 +25648,7 @@ pub struct YieldStatementNode {
     #[height]
     height: u16,
     #[wire(key = "_expression")]
-    #[slot(word = 2)]
+    #[slot(number = 0, word = 2)]
     pub expression: Option<::sittir_core::SlotValue<ExpressionNode>>,
 }
 
@@ -25723,7 +25723,7 @@ pub struct SwitchBodyNode {
     #[height]
     height: u16,
     #[wire(key = "_switch_section")]
-    #[slot(word = 2, run, seated)]
+    #[slot(number = 0, word = 2, run, seated)]
     pub switch_section: Vec<::sittir_core::SlotValue<SwitchSectionNode>>,
     #[wire(key = "_switch_section_separator_space")]
     #[space(slot = 2, side = after, site = options::SITE_SWITCH_BODY_SWITCH_SECTION_SEPARATOR_SPACE)]
@@ -25803,10 +25803,10 @@ pub struct SwitchSectionNode {
     #[height]
     height: u16,
     #[wire(key = "_switch_section_arm2")]
-    #[slot(word = 2)]
+    #[slot(number = 0, word = 2)]
     pub switch_section_arm2: ::sittir_core::SlotValue<SwitchSectionSwitchSectionArm2NodeSlot>,
     #[wire(key = "_statements")]
-    #[slot(field = field::STATEMENTS, word = 3, run, seated)]
+    #[slot(number = 1, field = field::STATEMENTS, word = 3, run, seated)]
     pub statements: Vec<::sittir_core::SlotValue<StatementNode>>,
     #[wire(key = "_statements_separator_space")]
     #[space(slot = 3, side = after, site = options::SITE_SWITCH_SECTION_STATEMENTS_SEPARATOR_SPACE)]
@@ -25887,7 +25887,7 @@ pub struct ThrowStatementNode {
     #[height]
     height: u16,
     #[wire(key = "_expression")]
-    #[slot(field = field::EXPRESSION, word = 2)]
+    #[slot(number = 0, field = field::EXPRESSION, word = 2)]
     pub expression: Option<::sittir_core::SlotValue<ExpressionNode>>,
 }
 
@@ -25962,13 +25962,13 @@ pub struct TryStatementNode {
     #[height]
     height: u16,
     #[wire(key = "_body")]
-    #[slot(field = field::BODY, word = 2)]
+    #[slot(number = 0, field = field::BODY, word = 2)]
     pub body: ::sittir_core::SlotValue<BlockNode>,
     #[wire(key = "_catch_clause")]
-    #[slot(word = 3, run, seated)]
+    #[slot(number = 1, word = 3, run, seated)]
     pub catch_clause: Vec<::sittir_core::SlotValue<CatchClauseNode>>,
     #[wire(key = "_finally_clause")]
-    #[slot(field = field::FINALLY_CLAUSE, word = 4)]
+    #[slot(number = 2, field = field::FINALLY_CLAUSE, word = 4)]
     pub finally_clause: Option<::sittir_core::SlotValue<FinallyClauseNode>>,
     #[wire(key = "_catch_clause_separator_space")]
     #[space(slot = 3, side = after, site = options::SITE_TRY_STATEMENT_CATCH_CLAUSE_SEPARATOR_SPACE)]
@@ -26050,10 +26050,10 @@ pub struct CatchClauseNode {
     #[height]
     height: u16,
     #[wire(key = "_elements")]
-    #[slot(field = field::ELEMENTS, word = 2, run, seated)]
+    #[slot(number = 0, field = field::ELEMENTS, word = 2, run, seated)]
     pub elements: Vec<::sittir_core::SlotValue<CatchClauseElementsNodeSlot>>,
     #[wire(key = "_body")]
-    #[slot(field = field::BODY, word = 3)]
+    #[slot(number = 1, field = field::BODY, word = 3)]
     pub body: ::sittir_core::SlotValue<BlockNode>,
     #[wire(key = "_elements_separator_space")]
     #[space(slot = 2, side = after, site = options::SITE_CATCH_CLAUSE_ELEMENTS_SEPARATOR_SPACE)]
@@ -26134,10 +26134,10 @@ pub struct CatchDeclarationNode {
     #[height]
     height: u16,
     #[wire(key = "_type")]
-    #[slot(field = field::TYPE, word = 2)]
+    #[slot(number = 0, field = field::TYPE, word = 2)]
     pub type_: ::sittir_core::SlotValue<TypeNode>,
     #[wire(key = "_name")]
-    #[slot(field = field::NAME, word = 3)]
+    #[slot(number = 1, field = field::NAME, word = 3)]
     pub name: Option<::sittir_core::SlotValue<IdentifierNode>>,
 }
 
@@ -26213,7 +26213,7 @@ pub struct CatchFilterClauseNode {
     #[height]
     height: u16,
     #[wire(key = "_expression")]
-    #[slot(field = field::EXPRESSION, word = 2)]
+    #[slot(number = 0, field = field::EXPRESSION, word = 2)]
     pub expression: ::sittir_core::SlotValue<ExpressionNode>,
 }
 
@@ -26288,7 +26288,7 @@ pub struct FinallyClauseNode {
     #[height]
     height: u16,
     #[wire(key = "_block")]
-    #[slot(field = field::BLOCK, word = 2)]
+    #[slot(number = 0, field = field::BLOCK, word = 2)]
     pub block: ::sittir_core::SlotValue<BlockNode>,
 }
 
@@ -26363,7 +26363,7 @@ pub struct UnsafeStatementNode {
     #[height]
     height: u16,
     #[wire(key = "_block")]
-    #[slot(field = field::BLOCK, word = 2)]
+    #[slot(number = 0, field = field::BLOCK, word = 2)]
     pub block: ::sittir_core::SlotValue<BlockNode>,
 }
 
@@ -26438,13 +26438,13 @@ pub struct UsingStatementNode {
     #[height]
     height: u16,
     #[wire(key = "_await")]
-    #[slot(field = field::AWAIT, presence = kind::AWAIT_KEYWORD, word = 2, bit = 0)]
+    #[slot(number = 0, field = field::AWAIT, presence = kind::AWAIT_KEYWORD, word = 2, bit = 0)]
     pub await_: bool,
     #[wire(key = "_content")]
-    #[slot(word = 3)]
+    #[slot(number = 1, word = 3)]
     pub content: ::sittir_core::SlotValue<UsingStatementContentNodeSlot>,
     #[wire(key = "_body")]
-    #[slot(field = field::BODY, word = 4)]
+    #[slot(number = 2, field = field::BODY, word = 4)]
     pub body: ::sittir_core::SlotValue<Box<StatementNode>>,
 }
 
@@ -26520,16 +26520,16 @@ pub struct ForeachStatementNode {
     #[height]
     height: u16,
     #[wire(key = "_await")]
-    #[slot(field = field::AWAIT, presence = kind::AWAIT_KEYWORD, word = 2, bit = 0)]
+    #[slot(number = 0, field = field::AWAIT, presence = kind::AWAIT_KEYWORD, word = 2, bit = 0)]
     pub await_: bool,
     #[wire(key = "_content")]
-    #[slot(field = field::LEFT, untagged, word = 3)]
+    #[slot(number = 1, field = field::LEFT, untagged, word = 3)]
     pub content: ::sittir_core::SlotValue<ForeachStatementContentNodeSlot>,
     #[wire(key = "_right")]
-    #[slot(field = field::RIGHT, word = 4)]
+    #[slot(number = 2, field = field::RIGHT, word = 4)]
     pub right: ::sittir_core::SlotValue<ExpressionNode>,
     #[wire(key = "_body")]
-    #[slot(field = field::BODY, word = 5)]
+    #[slot(number = 3, field = field::BODY, word = 5)]
     pub body: ::sittir_core::SlotValue<Box<StatementNode>>,
 }
 
@@ -26606,10 +26606,10 @@ pub struct GotoStatementNode {
     #[height]
     height: u16,
     #[wire(key = "_operator")]
-    #[slot(word = 2)]
+    #[slot(number = 0, word = 2)]
     pub operator: Option<::sittir_core::SlotValue<GotoStatementOperatorNodeSlot>>,
     #[wire(key = "_expression")]
-    #[slot(field = field::EXPRESSION, word = 3)]
+    #[slot(number = 1, field = field::EXPRESSION, word = 3)]
     pub expression: Option<::sittir_core::SlotValue<ExpressionNode>>,
 }
 
@@ -26685,10 +26685,10 @@ pub struct LabeledStatementNode {
     #[height]
     height: u16,
     #[wire(key = "_identifier")]
-    #[slot(field = field::IDENTIFIER, word = 2)]
+    #[slot(number = 0, field = field::IDENTIFIER, word = 2)]
     pub identifier: ::sittir_core::SlotValue<IdentifierNode>,
     #[wire(key = "_statement")]
-    #[slot(field = field::STATEMENT, word = 3)]
+    #[slot(number = 1, field = field::STATEMENT, word = 3)]
     pub statement: ::sittir_core::SlotValue<Box<StatementNode>>,
 }
 
@@ -26764,13 +26764,13 @@ pub struct IfStatementNode {
     #[height]
     height: u16,
     #[wire(key = "_condition")]
-    #[slot(field = field::CONDITION, word = 2)]
+    #[slot(number = 0, field = field::CONDITION, word = 2)]
     pub condition: ::sittir_core::SlotValue<ExpressionNode>,
     #[wire(key = "_consequence")]
-    #[slot(field = field::CONSEQUENCE, word = 3)]
+    #[slot(number = 1, field = field::CONSEQUENCE, word = 3)]
     pub consequence: ::sittir_core::SlotValue<Box<StatementNode>>,
     #[wire(key = "_alternative")]
-    #[slot(field = field::ALTERNATIVE, word = 4)]
+    #[slot(number = 2, field = field::ALTERNATIVE, word = 4)]
     pub alternative: Option<::sittir_core::SlotValue<Box<StatementNode>>>,
 }
 
@@ -26847,10 +26847,10 @@ pub struct WhileStatementNode {
     #[height]
     height: u16,
     #[wire(key = "_condition")]
-    #[slot(field = field::CONDITION, word = 2)]
+    #[slot(number = 0, field = field::CONDITION, word = 2)]
     pub condition: ::sittir_core::SlotValue<ExpressionNode>,
     #[wire(key = "_body")]
-    #[slot(field = field::BODY, word = 3)]
+    #[slot(number = 1, field = field::BODY, word = 3)]
     pub body: ::sittir_core::SlotValue<Box<StatementNode>>,
 }
 
@@ -26926,16 +26926,16 @@ pub struct LocalDeclarationStatementNode {
     #[height]
     height: u16,
     #[wire(key = "_await")]
-    #[slot(field = field::AWAIT, presence = kind::AWAIT_KEYWORD, word = 2, bit = 0)]
+    #[slot(number = 0, field = field::AWAIT, presence = kind::AWAIT_KEYWORD, word = 2, bit = 0)]
     pub await_: bool,
     #[wire(key = "_using")]
-    #[slot(field = field::USING, presence = kind::USING_KEYWORD, word = 2, bit = 1)]
+    #[slot(number = 1, field = field::USING, presence = kind::USING_KEYWORD, word = 2, bit = 1)]
     pub using: bool,
     #[wire(key = "_modifier")]
-    #[slot(word = 3, run)]
+    #[slot(number = 2, word = 3, run)]
     pub modifier: Vec<::sittir_core::SlotValue<ModifierEnum>>,
     #[wire(key = "_variable_declaration")]
-    #[slot(field = field::VARIABLE_DECLARATION, word = 4)]
+    #[slot(number = 3, field = field::VARIABLE_DECLARATION, word = 4)]
     pub variable_declaration: ::sittir_core::SlotValue<VariableDeclarationNode>,
     #[wire(key = "_modifier_separator_space")]
     #[space(slot = 3, side = after, site = options::SITE_LOCAL_DECLARATION_STATEMENT_MODIFIER_SEPARATOR_SPACE)]
@@ -27015,28 +27015,28 @@ pub struct LocalFunctionStatementNode {
     #[height]
     height: u16,
     #[wire(key = "_attribute_lists")]
-    #[slot(field = field::ATTRIBUTE_LISTS, word = 2, run, seated)]
+    #[slot(number = 0, field = field::ATTRIBUTE_LISTS, word = 2, run, seated)]
     pub attribute_lists: Vec<::sittir_core::SlotValue<ClassDeclarationAttributeListsNodeSlot>>,
     #[wire(key = "_modifier")]
-    #[slot(word = 3, run)]
+    #[slot(number = 1, word = 3, run)]
     pub modifier: Vec<::sittir_core::SlotValue<ModifierEnum>>,
     #[wire(key = "_type")]
-    #[slot(field = field::TYPE, word = 4)]
+    #[slot(number = 2, field = field::TYPE, word = 4)]
     pub type_: ::sittir_core::SlotValue<TypeNode>,
     #[wire(key = "_name")]
-    #[slot(field = field::NAME, word = 5)]
+    #[slot(number = 3, field = field::NAME, word = 5)]
     pub name: ::sittir_core::SlotValue<IdentifierNode>,
     #[wire(key = "_type_parameters")]
-    #[slot(field = field::TYPE_PARAMETERS, word = 6)]
+    #[slot(number = 4, field = field::TYPE_PARAMETERS, word = 6)]
     pub type_parameters: Option<::sittir_core::SlotValue<TypeParameterListNode>>,
     #[wire(key = "_parameters")]
-    #[slot(field = field::PARAMETERS, word = 7)]
+    #[slot(number = 5, field = field::PARAMETERS, word = 7)]
     pub parameters: ::sittir_core::SlotValue<ParameterListNode>,
     #[wire(key = "_type_parameter_constraints_clause")]
-    #[slot(word = 8, run, seated)]
+    #[slot(number = 6, word = 8, run, seated)]
     pub type_parameter_constraints_clause: Vec<::sittir_core::SlotValue<TypeParameterConstraintsClauseNode>>,
     #[wire(key = "_body")]
-    #[slot(field = field::BODY, word = 9)]
+    #[slot(number = 7, field = field::BODY, word = 9)]
     pub body: Option<::sittir_core::SlotValue<OperatorDeclarationBodyNodeSlot>>,
     #[wire(key = "_attribute_lists_separator_space")]
     #[space(slot = 2, side = after, site = options::SITE_LOCAL_FUNCTION_STATEMENT_ATTRIBUTE_LISTS_SEPARATOR_SPACE)]
@@ -27132,10 +27132,10 @@ pub struct ParenthesizedPatternWithDesignationNode {
     #[height]
     height: u16,
     #[wire(key = "_pattern")]
-    #[slot(field = field::PATTERN, word = 2)]
+    #[slot(number = 0, field = field::PATTERN, word = 2)]
     pub pattern: ::sittir_core::SlotValue<Box<PatternNode>>,
     #[wire(key = "_variable_designation")]
-    #[slot(field = field::NAME, untagged, word = 3)]
+    #[slot(number = 1, field = field::NAME, untagged, word = 3)]
     pub variable_designation: ::sittir_core::SlotValue<ParenthesizedPatternWithDesignationVariableDesignationNodeSlot>,
 }
 
@@ -27211,7 +27211,7 @@ pub struct ConstantPatternNode {
     #[height]
     height: u16,
     #[wire(key = "_content")]
-    #[slot(word = 2)]
+    #[slot(number = 0, word = 2)]
     pub content: ::sittir_core::SlotValue<Box<ConstantPatternContentNodeSlot>>,
 }
 
@@ -27285,10 +27285,10 @@ pub struct NameInvocationPatternNode {
     #[height]
     height: u16,
     #[wire(key = "_function")]
-    #[slot(field = field::FUNCTION, word = 2)]
+    #[slot(number = 0, field = field::FUNCTION, word = 2)]
     pub function: ::sittir_core::SlotValue<AttributeNameNodeSlot>,
     #[wire(key = "_arguments")]
-    #[slot(field = field::ARGUMENTS, word = 3)]
+    #[slot(number = 1, field = field::ARGUMENTS, word = 3)]
     pub arguments: ::sittir_core::SlotValue<ArgumentListNode>,
 }
 
@@ -27364,10 +27364,10 @@ pub struct ComplexInvocationExpressionNode {
     #[height]
     height: u16,
     #[wire(key = "_function")]
-    #[slot(field = field::FUNCTION, word = 2)]
+    #[slot(number = 0, field = field::FUNCTION, word = 2)]
     pub function: ::sittir_core::SlotValue<Box<ComplexInvocationExpressionFunctionNodeSlot>>,
     #[wire(key = "_arguments")]
-    #[slot(field = field::ARGUMENTS, word = 3)]
+    #[slot(number = 1, field = field::ARGUMENTS, word = 3)]
     pub arguments: ::sittir_core::SlotValue<ArgumentListNode>,
 }
 
@@ -27494,7 +27494,7 @@ pub struct ParenthesizedPatternNode {
     #[height]
     height: u16,
     #[wire(key = "_pattern")]
-    #[slot(field = field::PATTERN, word = 2)]
+    #[slot(number = 0, field = field::PATTERN, word = 2)]
     pub pattern: ::sittir_core::SlotValue<Box<PatternNode>>,
 }
 
@@ -27569,7 +27569,7 @@ pub struct VarPatternNode {
     #[height]
     height: u16,
     #[wire(key = "_variable_designation")]
-    #[slot(field = field::NAME, untagged, word = 2)]
+    #[slot(number = 0, field = field::NAME, untagged, word = 2)]
     pub variable_designation: ::sittir_core::SlotValue<ParenthesizedPatternWithDesignationVariableDesignationNodeSlot>,
 }
 
@@ -27644,7 +27644,7 @@ pub struct TypePatternNode {
     #[height]
     height: u16,
     #[wire(key = "_type")]
-    #[slot(field = field::TYPE, word = 2)]
+    #[slot(number = 0, field = field::TYPE, word = 2)]
     pub type_: ::sittir_core::SlotValue<TypeNode>,
 }
 
@@ -27718,10 +27718,10 @@ pub struct ListPatternNode {
     #[height]
     height: u16,
     #[wire(key = "_elements")]
-    #[slot(field = field::ELEMENTS, word = 2)]
+    #[slot(number = 0, field = field::ELEMENTS, word = 2)]
     pub elements: Option<::sittir_core::SlotValue<ListPatternElementsNode>>,
     #[wire(key = "_variable_designation")]
-    #[slot(word = 3)]
+    #[slot(number = 1, word = 3)]
     pub variable_designation: Option<::sittir_core::SlotValue<VariableDesignationNode>>,
 }
 
@@ -27797,16 +27797,16 @@ pub struct RecursivePatternNode {
     #[height]
     height: u16,
     #[wire(key = "_type")]
-    #[slot(field = field::TYPE, word = 2)]
+    #[slot(number = 0, field = field::TYPE, word = 2)]
     pub type_: Option<::sittir_core::SlotValue<RecursivePatternTypeNodeSlot>>,
     #[wire(key = "_positional_pattern_clause")]
-    #[slot(field = field::POSITIONAL_PATTERN_CLAUSE, word = 3)]
+    #[slot(number = 1, field = field::POSITIONAL_PATTERN_CLAUSE, word = 3)]
     pub positional_pattern_clause: Option<::sittir_core::SlotValue<PositionalPatternClauseNode>>,
     #[wire(key = "_property_pattern_clause")]
-    #[slot(field = field::PROPERTY_PATTERN_CLAUSE, word = 4)]
+    #[slot(number = 2, field = field::PROPERTY_PATTERN_CLAUSE, word = 4)]
     pub property_pattern_clause: Option<::sittir_core::SlotValue<PropertyPatternClauseNode>>,
     #[wire(key = "_variable_designation")]
-    #[slot(field = field::NAME, untagged, word = 5)]
+    #[slot(number = 3, field = field::NAME, untagged, word = 5)]
     pub variable_designation: Option<::sittir_core::SlotValue<ParenthesizedPatternWithDesignationVariableDesignationNodeSlot>>,
 }
 
@@ -27883,7 +27883,7 @@ pub struct PositionalPatternClauseNode {
     #[height]
     height: u16,
     #[wire(key = "_subpattern")]
-    #[slot(field = field::SUBPATTERN, separator = kind::COMMA, word = 2, run, seated)]
+    #[slot(number = 0, field = field::SUBPATTERN, separator = kind::COMMA, word = 2, run, seated)]
     pub subpattern: Vec<::sittir_core::SlotValue<SubpatternNode>>,
     #[wire(key = "_subpattern_separator_space_before")]
     #[space(slot = 2, side = before, site = options::SITE_POSITIONAL_PATTERN_CLAUSE_SUBPATTERN_SEPARATOR_SPACE_BEFORE)]
@@ -27966,7 +27966,7 @@ pub struct PropertyPatternClauseNode {
     #[height]
     height: u16,
     #[wire(key = "_subpatterns")]
-    #[slot(word = 2)]
+    #[slot(number = 0, word = 2)]
     pub subpatterns: Option<::sittir_core::SlotValue<SubpatternsNode>>,
 }
 
@@ -28041,10 +28041,10 @@ pub struct SubpatternNode {
     #[height]
     height: u16,
     #[wire(key = "_subpattern_arm")]
-    #[slot(word = 2)]
+    #[slot(number = 0, word = 2)]
     pub subpattern_arm: Option<::sittir_core::SlotValue<SubpatternArmNode>>,
     #[wire(key = "_pattern")]
-    #[slot(field = field::PATTERN, word = 3)]
+    #[slot(number = 1, field = field::PATTERN, word = 3)]
     pub pattern: ::sittir_core::SlotValue<PatternNode>,
 }
 
@@ -28120,10 +28120,10 @@ pub struct RelationalPatternNode {
     #[height]
     height: u16,
     #[wire(key = "_operator")]
-    #[slot(word = 2)]
+    #[slot(number = 0, word = 2)]
     pub operator: ::sittir_core::SlotValue<RelationalPatternOperatorNodeSlot>,
     #[wire(key = "_expression")]
-    #[slot(field = field::EXPRESSION, word = 3)]
+    #[slot(number = 1, field = field::EXPRESSION, word = 3)]
     pub expression: ::sittir_core::SlotValue<Box<ExpressionNode>>,
 }
 
@@ -28199,7 +28199,7 @@ pub struct NegatedPatternNode {
     #[height]
     height: u16,
     #[wire(key = "_pattern")]
-    #[slot(field = field::PATTERN, word = 2)]
+    #[slot(number = 0, field = field::PATTERN, word = 2)]
     pub pattern: ::sittir_core::SlotValue<Box<PatternNode>>,
 }
 
@@ -28274,10 +28274,10 @@ pub struct AndPatternNode {
     #[height]
     height: u16,
     #[wire(key = "_left")]
-    #[slot(field = field::LEFT, word = 2)]
+    #[slot(number = 0, field = field::LEFT, word = 2)]
     pub left: ::sittir_core::SlotValue<Box<PatternNode>>,
     #[wire(key = "_right")]
-    #[slot(field = field::RIGHT, word = 3)]
+    #[slot(number = 1, field = field::RIGHT, word = 3)]
     pub right: ::sittir_core::SlotValue<Box<PatternNode>>,
 }
 
@@ -28353,10 +28353,10 @@ pub struct OrPatternNode {
     #[height]
     height: u16,
     #[wire(key = "_left")]
-    #[slot(field = field::LEFT, word = 2)]
+    #[slot(number = 0, field = field::LEFT, word = 2)]
     pub left: ::sittir_core::SlotValue<Box<PatternNode>>,
     #[wire(key = "_right")]
-    #[slot(field = field::RIGHT, word = 3)]
+    #[slot(number = 1, field = field::RIGHT, word = 3)]
     pub right: ::sittir_core::SlotValue<Box<PatternNode>>,
 }
 
@@ -28432,10 +28432,10 @@ pub struct DeclarationPatternNode {
     #[height]
     height: u16,
     #[wire(key = "_type")]
-    #[slot(field = field::TYPE, word = 2)]
+    #[slot(number = 0, field = field::TYPE, word = 2)]
     pub type_: ::sittir_core::SlotValue<TypeNode>,
     #[wire(key = "_variable_designation")]
-    #[slot(field = field::NAME, untagged, word = 3)]
+    #[slot(number = 1, field = field::NAME, untagged, word = 3)]
     pub variable_designation: ::sittir_core::SlotValue<ParenthesizedPatternWithDesignationVariableDesignationNodeSlot>,
 }
 
@@ -28511,7 +28511,7 @@ pub struct VariableDesignationNode {
     #[height]
     height: u16,
     #[wire(key = "_content")]
-    #[slot(field = field::NAME, untagged, word = 2)]
+    #[slot(number = 0, field = field::NAME, untagged, word = 2)]
     pub content: ::sittir_core::SlotValue<ParenthesizedPatternWithDesignationVariableDesignationNodeSlot>,
 }
 
@@ -28585,7 +28585,7 @@ pub struct ParenthesizedVariableDesignationNode {
     #[height]
     height: u16,
     #[wire(key = "_variable_designation")]
-    #[slot(field = field::VARIABLE_DESIGNATION, separator = kind::COMMA, word = 2, run, seated)]
+    #[slot(number = 0, field = field::VARIABLE_DESIGNATION, separator = kind::COMMA, word = 2, run, seated)]
     pub variable_designation: Vec<::sittir_core::SlotValue<ParenthesizedPatternWithDesignationVariableDesignationNodeSlot>>,
     #[wire(key = "_variable_designation_separator_space_before")]
     #[space(slot = 2, side = before, site = options::SITE_PARENTHESIZED_VARIABLE_DESIGNATION_VARIABLE_DESIGNATION_SEPARATOR_SPACE_BEFORE)]
@@ -28668,13 +28668,13 @@ pub struct AssignmentExpressionNode {
     #[height]
     height: u16,
     #[wire(key = "_left")]
-    #[slot(field = field::LEFT, word = 2)]
+    #[slot(number = 0, field = field::LEFT, word = 2)]
     pub left: ::sittir_core::SlotValue<Box<LvalueExpressionNode>>,
     #[wire(key = "_operator")]
-    #[slot(field = field::OPERATOR, word = 3)]
+    #[slot(number = 1, field = field::OPERATOR, word = 3)]
     pub operator: ::sittir_core::SlotValue<AssignmentExpressionOperatorNodeSlot>,
     #[wire(key = "_right")]
-    #[slot(field = field::RIGHT, word = 4)]
+    #[slot(number = 2, field = field::RIGHT, word = 4)]
     pub right: ::sittir_core::SlotValue<Box<ExpressionNode>>,
 }
 
@@ -28751,13 +28751,13 @@ pub struct BinaryExpressionNode {
     #[height]
     height: u16,
     #[wire(key = "_left")]
-    #[slot(field = field::LEFT, word = 2)]
+    #[slot(number = 0, field = field::LEFT, word = 2)]
     pub left: ::sittir_core::SlotValue<Box<ExpressionNode>>,
     #[wire(key = "_operator")]
-    #[slot(field = field::OPERATOR, word = 3)]
+    #[slot(number = 1, field = field::OPERATOR, word = 3)]
     pub operator: ::sittir_core::SlotValue<BinaryExpressionOperatorNodeSlot>,
     #[wire(key = "_right")]
-    #[slot(field = field::RIGHT, word = 4)]
+    #[slot(number = 2, field = field::RIGHT, word = 4)]
     pub right: ::sittir_core::SlotValue<Box<ExpressionNode>>,
 }
 
@@ -28834,10 +28834,10 @@ pub struct PostfixUnaryExpressionNode {
     #[height]
     height: u16,
     #[wire(key = "_expression")]
-    #[slot(field = field::EXPRESSION, word = 2)]
+    #[slot(number = 0, field = field::EXPRESSION, word = 2)]
     pub expression: ::sittir_core::SlotValue<Box<ExpressionNode>>,
     #[wire(key = "_operator")]
-    #[slot(word = 3)]
+    #[slot(number = 1, word = 3)]
     pub operator: ::sittir_core::SlotValue<PostfixUnaryExpressionOperatorNodeSlot>,
 }
 
@@ -28913,10 +28913,10 @@ pub struct PrefixUnaryExpressionNode {
     #[height]
     height: u16,
     #[wire(key = "_operator")]
-    #[slot(word = 2)]
+    #[slot(number = 0, word = 2)]
     pub operator: ::sittir_core::SlotValue<PrefixUnaryExpressionOperatorNodeSlot>,
     #[wire(key = "_expression")]
-    #[slot(field = field::EXPRESSION, word = 3)]
+    #[slot(number = 1, field = field::EXPRESSION, word = 3)]
     pub expression: ::sittir_core::SlotValue<Box<ExpressionNode>>,
 }
 
@@ -28992,7 +28992,7 @@ pub struct PointerIndirectionExpressionNode {
     #[height]
     height: u16,
     #[wire(key = "_lvalue_expression")]
-    #[slot(word = 2)]
+    #[slot(number = 0, word = 2)]
     pub lvalue_expression: ::sittir_core::SlotValue<Box<LvalueExpressionNode>>,
 }
 
@@ -29067,16 +29067,16 @@ pub struct QueryExpressionNode {
     #[height]
     height: u16,
     #[wire(key = "_from_clause")]
-    #[slot(field = field::FROM_CLAUSE, word = 2)]
+    #[slot(number = 0, field = field::FROM_CLAUSE, word = 2)]
     pub from_clause: ::sittir_core::SlotValue<Box<FromClauseNode>>,
     #[wire(key = "_query_clauses")]
-    #[slot(field = field::QUERY_CLAUSES, word = 3, run, seated)]
+    #[slot(number = 1, field = field::QUERY_CLAUSES, word = 3, run, seated)]
     pub query_clauses: Vec<::sittir_core::SlotValue<QueryExpressionQueryClausesNodeSlot>>,
     #[wire(key = "_select_or_group_clause")]
-    #[slot(word = 4)]
+    #[slot(number = 2, word = 4)]
     pub select_or_group_clause: ::sittir_core::SlotValue<Box<QueryExpressionSelectOrGroupClauseNodeSlot>>,
     #[wire(key = "_query_body_group")]
-    #[slot(word = 5, run, seated)]
+    #[slot(number = 3, word = 5, run, seated)]
     pub query_body_group: Vec<::sittir_core::SlotValue<QueryBodyGroupNode>>,
     #[wire(key = "_query_body_group_separator_space")]
     #[space(slot = 5, side = after, site = options::SITE_QUERY_EXPRESSION_QUERY_BODY_GROUP_SEPARATOR_SPACE)]
@@ -29164,13 +29164,13 @@ pub struct FromClauseNode {
     #[height]
     height: u16,
     #[wire(key = "_type")]
-    #[slot(field = field::TYPE, word = 2)]
+    #[slot(number = 0, field = field::TYPE, word = 2)]
     pub type_: Option<::sittir_core::SlotValue<TypeNode>>,
     #[wire(key = "_name")]
-    #[slot(field = field::NAME, word = 3)]
+    #[slot(number = 1, field = field::NAME, word = 3)]
     pub name: ::sittir_core::SlotValue<IdentifierNode>,
     #[wire(key = "_expression")]
-    #[slot(field = field::EXPRESSION, word = 4)]
+    #[slot(number = 2, field = field::EXPRESSION, word = 4)]
     pub expression: ::sittir_core::SlotValue<Box<ExpressionNode>>,
 }
 
@@ -29247,22 +29247,22 @@ pub struct JoinClauseNode {
     #[height]
     height: u16,
     #[wire(key = "_type")]
-    #[slot(field = field::TYPE, word = 2)]
+    #[slot(number = 0, field = field::TYPE, word = 2)]
     pub type_: Option<::sittir_core::SlotValue<TypeNode>>,
     #[wire(key = "_name")]
-    #[slot(field = field::NAME, word = 3)]
+    #[slot(number = 1, field = field::NAME, word = 3)]
     pub name: ::sittir_core::SlotValue<IdentifierNode>,
     #[wire(key = "_source")]
-    #[slot(field = field::SOURCE, word = 4)]
+    #[slot(number = 2, field = field::SOURCE, word = 4)]
     pub source: ::sittir_core::SlotValue<ExpressionNode>,
     #[wire(key = "_left")]
-    #[slot(field = field::LEFT, word = 5)]
+    #[slot(number = 3, field = field::LEFT, word = 5)]
     pub left: ::sittir_core::SlotValue<ExpressionNode>,
     #[wire(key = "_right")]
-    #[slot(field = field::RIGHT, word = 6)]
+    #[slot(number = 4, field = field::RIGHT, word = 6)]
     pub right: ::sittir_core::SlotValue<ExpressionNode>,
     #[wire(key = "_join_into_clause")]
-    #[slot(field = field::JOIN_INTO_CLAUSE, word = 7)]
+    #[slot(number = 5, field = field::JOIN_INTO_CLAUSE, word = 7)]
     pub join_into_clause: Option<::sittir_core::SlotValue<JoinIntoClauseNode>>,
 }
 
@@ -29342,7 +29342,7 @@ pub struct JoinIntoClauseNode {
     #[height]
     height: u16,
     #[wire(key = "_identifier")]
-    #[slot(field = field::IDENTIFIER, word = 2)]
+    #[slot(number = 0, field = field::IDENTIFIER, word = 2)]
     pub identifier: ::sittir_core::SlotValue<IdentifierNode>,
 }
 
@@ -29417,10 +29417,10 @@ pub struct LetClauseNode {
     #[height]
     height: u16,
     #[wire(key = "_identifier")]
-    #[slot(field = field::IDENTIFIER, word = 2)]
+    #[slot(number = 0, field = field::IDENTIFIER, word = 2)]
     pub identifier: ::sittir_core::SlotValue<IdentifierNode>,
     #[wire(key = "_expression")]
-    #[slot(field = field::EXPRESSION, word = 3)]
+    #[slot(number = 1, field = field::EXPRESSION, word = 3)]
     pub expression: ::sittir_core::SlotValue<ExpressionNode>,
 }
 
@@ -29496,7 +29496,7 @@ pub struct OrderByClauseNode {
     #[height]
     height: u16,
     #[wire(key = "_orderings")]
-    #[slot(field = field::ORDERINGS, separator = kind::COMMA, word = 2, run, seated)]
+    #[slot(number = 0, field = field::ORDERINGS, separator = kind::COMMA, word = 2, run, seated)]
     pub orderings: ::sittir_core::NonEmptyVec<::sittir_core::SlotValue<OrderingNode>>,
     #[wire(key = "_orderings_separator_space_before")]
     #[space(slot = 2, side = before, site = options::SITE_ORDER_BY_CLAUSE_ORDERINGS_SEPARATOR_SPACE_BEFORE)]
@@ -29579,7 +29579,7 @@ pub struct WhereClauseNode {
     #[height]
     height: u16,
     #[wire(key = "_expression")]
-    #[slot(field = field::EXPRESSION, word = 2)]
+    #[slot(number = 0, field = field::EXPRESSION, word = 2)]
     pub expression: ::sittir_core::SlotValue<ExpressionNode>,
 }
 
@@ -29654,10 +29654,10 @@ pub struct GroupClauseNode {
     #[height]
     height: u16,
     #[wire(key = "_expression1")]
-    #[slot(field = field::EXPRESSION1, word = 2)]
+    #[slot(number = 0, field = field::EXPRESSION1, word = 2)]
     pub expression1: ::sittir_core::SlotValue<Box<ExpressionNode>>,
     #[wire(key = "_expression2")]
-    #[slot(field = field::EXPRESSION2, word = 3)]
+    #[slot(number = 1, field = field::EXPRESSION2, word = 3)]
     pub expression2: ::sittir_core::SlotValue<Box<ExpressionNode>>,
 }
 
@@ -29733,7 +29733,7 @@ pub struct SelectClauseNode {
     #[height]
     height: u16,
     #[wire(key = "_expression")]
-    #[slot(field = field::EXPRESSION, word = 2)]
+    #[slot(number = 0, field = field::EXPRESSION, word = 2)]
     pub expression: ::sittir_core::SlotValue<Box<ExpressionNode>>,
 }
 
@@ -29808,13 +29808,13 @@ pub struct ConditionalExpressionNode {
     #[height]
     height: u16,
     #[wire(key = "_condition")]
-    #[slot(field = field::CONDITION, word = 2)]
+    #[slot(number = 0, field = field::CONDITION, word = 2)]
     pub condition: ::sittir_core::SlotValue<Box<ExpressionNode>>,
     #[wire(key = "_consequence")]
-    #[slot(field = field::CONSEQUENCE, word = 3)]
+    #[slot(number = 1, field = field::CONSEQUENCE, word = 3)]
     pub consequence: ::sittir_core::SlotValue<Box<ExpressionNode>>,
     #[wire(key = "_alternative")]
-    #[slot(field = field::ALTERNATIVE, word = 4)]
+    #[slot(number = 2, field = field::ALTERNATIVE, word = 4)]
     pub alternative: ::sittir_core::SlotValue<Box<ExpressionNode>>,
 }
 
@@ -29891,10 +29891,10 @@ pub struct ConditionalAccessExpressionNode {
     #[height]
     height: u16,
     #[wire(key = "_condition")]
-    #[slot(field = field::CONDITION, word = 2)]
+    #[slot(number = 0, field = field::CONDITION, word = 2)]
     pub condition: ::sittir_core::SlotValue<Box<ExpressionNode>>,
     #[wire(key = "_content")]
-    #[slot(word = 3)]
+    #[slot(number = 1, word = 3)]
     pub content: ::sittir_core::SlotValue<ConditionalAccessExpressionContentNodeSlot>,
 }
 
@@ -29970,10 +29970,10 @@ pub struct AsExpressionNode {
     #[height]
     height: u16,
     #[wire(key = "_left")]
-    #[slot(field = field::LEFT, word = 2)]
+    #[slot(number = 0, field = field::LEFT, word = 2)]
     pub left: ::sittir_core::SlotValue<Box<ExpressionNode>>,
     #[wire(key = "_right")]
-    #[slot(field = field::RIGHT, word = 3)]
+    #[slot(number = 1, field = field::RIGHT, word = 3)]
     pub right: ::sittir_core::SlotValue<TypeNode>,
 }
 
@@ -30049,10 +30049,10 @@ pub struct IsExpressionNode {
     #[height]
     height: u16,
     #[wire(key = "_left")]
-    #[slot(field = field::LEFT, word = 2)]
+    #[slot(number = 0, field = field::LEFT, word = 2)]
     pub left: ::sittir_core::SlotValue<Box<ExpressionNode>>,
     #[wire(key = "_right")]
-    #[slot(field = field::RIGHT, word = 3)]
+    #[slot(number = 1, field = field::RIGHT, word = 3)]
     pub right: ::sittir_core::SlotValue<TypeNode>,
 }
 
@@ -30128,10 +30128,10 @@ pub struct IsPatternExpressionNode {
     #[height]
     height: u16,
     #[wire(key = "_expression")]
-    #[slot(field = field::EXPRESSION, word = 2)]
+    #[slot(number = 0, field = field::EXPRESSION, word = 2)]
     pub expression: ::sittir_core::SlotValue<Box<ExpressionNode>>,
     #[wire(key = "_pattern")]
-    #[slot(field = field::PATTERN, word = 3)]
+    #[slot(number = 1, field = field::PATTERN, word = 3)]
     pub pattern: ::sittir_core::SlotValue<Box<PatternNode>>,
 }
 
@@ -30207,10 +30207,10 @@ pub struct CastExpressionNode {
     #[height]
     height: u16,
     #[wire(key = "_type")]
-    #[slot(field = field::TYPE, word = 2)]
+    #[slot(number = 0, field = field::TYPE, word = 2)]
     pub type_: ::sittir_core::SlotValue<TypeNode>,
     #[wire(key = "_value")]
-    #[slot(field = field::VALUE, word = 3)]
+    #[slot(number = 1, field = field::VALUE, word = 3)]
     pub value: ::sittir_core::SlotValue<Box<ExpressionNode>>,
 }
 
@@ -30286,10 +30286,10 @@ pub struct CheckedExpressionNode {
     #[height]
     height: u16,
     #[wire(key = "_operator")]
-    #[slot(word = 2)]
+    #[slot(number = 0, word = 2)]
     pub operator: ::sittir_core::SlotValue<CheckedStatementOperatorNodeSlot>,
     #[wire(key = "_expression")]
-    #[slot(field = field::EXPRESSION, word = 3)]
+    #[slot(number = 1, field = field::EXPRESSION, word = 3)]
     pub expression: ::sittir_core::SlotValue<Box<ExpressionNode>>,
 }
 
@@ -30365,10 +30365,10 @@ pub struct InvocationExpressionNode {
     #[height]
     height: u16,
     #[wire(key = "_function")]
-    #[slot(field = field::FUNCTION, word = 2)]
+    #[slot(number = 0, field = field::FUNCTION, word = 2)]
     pub function: ::sittir_core::SlotValue<Box<ExpressionNode>>,
     #[wire(key = "_arguments")]
-    #[slot(field = field::ARGUMENTS, word = 3)]
+    #[slot(number = 1, field = field::ARGUMENTS, word = 3)]
     pub arguments: ::sittir_core::SlotValue<ArgumentListNode>,
 }
 
@@ -30444,10 +30444,10 @@ pub struct SwitchExpressionNode {
     #[height]
     height: u16,
     #[wire(key = "_expression")]
-    #[slot(field = field::EXPRESSION, word = 2)]
+    #[slot(number = 0, field = field::EXPRESSION, word = 2)]
     pub expression: ::sittir_core::SlotValue<Box<ExpressionNode>>,
     #[wire(key = "_switch_expression_arms")]
-    #[slot(word = 3)]
+    #[slot(number = 1, word = 3)]
     pub switch_expression_arms: Option<::sittir_core::SlotValue<SwitchExpressionArmsNode>>,
 }
 
@@ -30523,13 +30523,13 @@ pub struct SwitchExpressionArmNode {
     #[height]
     height: u16,
     #[wire(key = "_pattern")]
-    #[slot(field = field::PATTERN, word = 2)]
+    #[slot(number = 0, field = field::PATTERN, word = 2)]
     pub pattern: ::sittir_core::SlotValue<PatternNode>,
     #[wire(key = "_when_clause")]
-    #[slot(field = field::WHEN_CLAUSE, word = 3)]
+    #[slot(number = 1, field = field::WHEN_CLAUSE, word = 3)]
     pub when_clause: Option<::sittir_core::SlotValue<WhenClauseNode>>,
     #[wire(key = "_expression")]
-    #[slot(field = field::EXPRESSION, word = 4)]
+    #[slot(number = 2, field = field::EXPRESSION, word = 4)]
     pub expression: ::sittir_core::SlotValue<ExpressionNode>,
 }
 
@@ -30606,7 +30606,7 @@ pub struct WhenClauseNode {
     #[height]
     height: u16,
     #[wire(key = "_expression")]
-    #[slot(field = field::EXPRESSION, word = 2)]
+    #[slot(number = 0, field = field::EXPRESSION, word = 2)]
     pub expression: ::sittir_core::SlotValue<ExpressionNode>,
 }
 
@@ -30681,7 +30681,7 @@ pub struct AwaitExpressionNode {
     #[height]
     height: u16,
     #[wire(key = "_expression")]
-    #[slot(field = field::EXPRESSION, word = 2)]
+    #[slot(number = 0, field = field::EXPRESSION, word = 2)]
     pub expression: ::sittir_core::SlotValue<Box<ExpressionNode>>,
 }
 
@@ -30756,7 +30756,7 @@ pub struct ThrowExpressionNode {
     #[height]
     height: u16,
     #[wire(key = "_expression")]
-    #[slot(field = field::EXPRESSION, word = 2)]
+    #[slot(number = 0, field = field::EXPRESSION, word = 2)]
     pub expression: ::sittir_core::SlotValue<Box<ExpressionNode>>,
 }
 
@@ -30831,10 +30831,10 @@ pub struct ElementAccessExpressionNode {
     #[height]
     height: u16,
     #[wire(key = "_expression")]
-    #[slot(field = field::EXPRESSION, word = 2)]
+    #[slot(number = 0, field = field::EXPRESSION, word = 2)]
     pub expression: ::sittir_core::SlotValue<Box<ExpressionNode>>,
     #[wire(key = "_subscript")]
-    #[slot(field = field::SUBSCRIPT, word = 3)]
+    #[slot(number = 1, field = field::SUBSCRIPT, word = 3)]
     pub subscript: ::sittir_core::SlotValue<BracketedArgumentListNode>,
 }
 
@@ -30910,28 +30910,28 @@ pub struct InterpolatedStringExpressionNode {
     #[height]
     height: u16,
     #[wire(key = "_interpolated_string_contents")]
-    #[slot(field = field::INTERPOLATED_STRING_CONTENTS, word = 2, run)]
+    #[slot(number = 0, field = field::INTERPOLATED_STRING_CONTENTS, word = 2, run)]
     pub interpolated_string_contents: Vec<::sittir_core::SlotValue<InterpolatedStringExpressionInterpolatedStringContentsNodeSlot>>,
     #[wire(key = "_interpolated_verbatim_string_contents")]
-    #[slot(field = field::INTERPOLATED_VERBATIM_STRING_CONTENTS, word = 3, run)]
+    #[slot(number = 1, field = field::INTERPOLATED_VERBATIM_STRING_CONTENTS, word = 3, run)]
     pub interpolated_verbatim_string_contents: Vec<::sittir_core::SlotValue<InterpolatedStringExpressionInterpolatedVerbatimStringContentsNodeSlot>>,
     #[wire(key = "_interpolated_raw_string_contents")]
-    #[slot(field = field::INTERPOLATED_RAW_STRING_CONTENTS, word = 4, run)]
+    #[slot(number = 2, field = field::INTERPOLATED_RAW_STRING_CONTENTS, word = 4, run)]
     pub interpolated_raw_string_contents: Vec<::sittir_core::SlotValue<InterpolatedStringExpressionInterpolatedRawStringContentsNodeSlot>>,
     #[wire(key = "_interpolation_regular_start")]
-    #[slot(word = 5)]
+    #[slot(number = 3, word = 5)]
     pub interpolation_regular_start: Option<::sittir_core::SlotValue<InterpolationRegularStartNode>>,
     #[wire(key = "_interpolation_verbatim_start")]
-    #[slot(word = 6)]
+    #[slot(number = 4, word = 6)]
     pub interpolation_verbatim_start: Option<::sittir_core::SlotValue<InterpolationVerbatimStartNode>>,
     #[wire(key = "_interpolation_raw_start")]
-    #[slot(word = 7)]
+    #[slot(number = 5, word = 7)]
     pub interpolation_raw_start: Option<::sittir_core::SlotValue<InterpolationRawStartNode>>,
     #[wire(key = "_interpolation_start_quote")]
-    #[slot(word = 8)]
+    #[slot(number = 6, word = 8)]
     pub interpolation_start_quote: Option<::sittir_core::SlotValue<InterpolationStartQuoteNode>>,
     #[wire(key = "_interpolation_end_quote")]
-    #[slot(word = 9)]
+    #[slot(number = 7, word = 9)]
     pub interpolation_end_quote: Option<::sittir_core::SlotValue<InterpolationEndQuoteNode>>,
 }
 
@@ -31015,19 +31015,19 @@ pub struct InterpolationNode {
     #[height]
     height: u16,
     #[wire(key = "_interpolation_open_brace")]
-    #[slot(word = 2)]
+    #[slot(number = 0, word = 2)]
     pub interpolation_open_brace: ::sittir_core::SlotValue<InterpolationOpenBraceNode>,
     #[wire(key = "_expression")]
-    #[slot(field = field::EXPRESSION, word = 3)]
+    #[slot(number = 1, field = field::EXPRESSION, word = 3)]
     pub expression: ::sittir_core::SlotValue<ExpressionNode>,
     #[wire(key = "_interpolation_alignment_clause")]
-    #[slot(field = field::INTERPOLATION_ALIGNMENT_CLAUSE, word = 4)]
+    #[slot(number = 2, field = field::INTERPOLATION_ALIGNMENT_CLAUSE, word = 4)]
     pub interpolation_alignment_clause: Option<::sittir_core::SlotValue<InterpolationAlignmentClauseNode>>,
     #[wire(key = "_interpolation_format_clause")]
-    #[slot(field = field::INTERPOLATION_FORMAT_CLAUSE, word = 5)]
+    #[slot(number = 3, field = field::INTERPOLATION_FORMAT_CLAUSE, word = 5)]
     pub interpolation_format_clause: Option<::sittir_core::SlotValue<InterpolationFormatClauseNode>>,
     #[wire(key = "_interpolation_close_brace")]
-    #[slot(word = 6)]
+    #[slot(number = 4, word = 6)]
     pub interpolation_close_brace: ::sittir_core::SlotValue<InterpolationCloseBraceNode>,
 }
 
@@ -31105,7 +31105,7 @@ pub struct InterpolationAlignmentClauseNode {
     #[height]
     height: u16,
     #[wire(key = "_expression")]
-    #[slot(field = field::EXPRESSION, word = 2)]
+    #[slot(number = 0, field = field::EXPRESSION, word = 2)]
     pub expression: ::sittir_core::SlotValue<ExpressionNode>,
 }
 
@@ -31251,13 +31251,13 @@ pub struct MemberAccessExpressionNode {
     #[height]
     height: u16,
     #[wire(key = "_expression")]
-    #[slot(field = field::EXPRESSION, word = 2)]
+    #[slot(number = 0, field = field::EXPRESSION, word = 2)]
     pub expression: ::sittir_core::SlotValue<Box<MemberAccessExpressionExpressionNodeSlot>>,
     #[wire(key = "_operator")]
-    #[slot(word = 3)]
+    #[slot(number = 1, word = 3)]
     pub operator: ::sittir_core::SlotValue<MemberAccessExpressionOperatorNodeSlot>,
     #[wire(key = "_name")]
-    #[slot(field = field::NAME, word = 4)]
+    #[slot(number = 2, field = field::NAME, word = 4)]
     pub name: ::sittir_core::SlotValue<AliasQualifiedNameNameNodeSlot>,
 }
 
@@ -31334,7 +31334,7 @@ pub struct MemberBindingExpressionNode {
     #[height]
     height: u16,
     #[wire(key = "_name")]
-    #[slot(field = field::NAME, word = 2)]
+    #[slot(number = 0, field = field::NAME, word = 2)]
     pub name: ::sittir_core::SlotValue<AliasQualifiedNameNameNodeSlot>,
 }
 
@@ -31409,13 +31409,13 @@ pub struct ObjectCreationExpressionNode {
     #[height]
     height: u16,
     #[wire(key = "_type")]
-    #[slot(field = field::TYPE, word = 2)]
+    #[slot(number = 0, field = field::TYPE, word = 2)]
     pub type_: ::sittir_core::SlotValue<TypeNode>,
     #[wire(key = "_arguments")]
-    #[slot(field = field::ARGUMENTS, word = 3)]
+    #[slot(number = 1, field = field::ARGUMENTS, word = 3)]
     pub arguments: Option<::sittir_core::SlotValue<ArgumentListNode>>,
     #[wire(key = "_initializer")]
-    #[slot(field = field::INITIALIZER, word = 4)]
+    #[slot(number = 2, field = field::INITIALIZER, word = 4)]
     pub initializer: Option<::sittir_core::SlotValue<InitializerExpressionNode>>,
 }
 
@@ -31492,7 +31492,7 @@ pub struct ParenthesizedExpressionNode {
     #[height]
     height: u16,
     #[wire(key = "_non_lvalue_expression")]
-    #[slot(field = field::NON_LVALUE_EXPRESSION, word = 2)]
+    #[slot(number = 0, field = field::NON_LVALUE_EXPRESSION, word = 2)]
     pub non_lvalue_expression: ::sittir_core::SlotValue<Box<NonLvalueExpressionNode>>,
 }
 
@@ -31567,7 +31567,7 @@ pub struct ParenthesizedLvalueExpressionNode {
     #[height]
     height: u16,
     #[wire(key = "_lvalue_expression")]
-    #[slot(word = 2)]
+    #[slot(number = 0, word = 2)]
     pub lvalue_expression: ::sittir_core::SlotValue<Box<LvalueExpressionNode>>,
 }
 
@@ -31642,22 +31642,22 @@ pub struct LambdaExpressionNode {
     #[height]
     height: u16,
     #[wire(key = "_attribute_lists")]
-    #[slot(field = field::ATTRIBUTE_LISTS, word = 3, run, seated)]
+    #[slot(number = 0, field = field::ATTRIBUTE_LISTS, word = 3, run, seated)]
     pub attribute_lists: Vec<::sittir_core::SlotValue<ClassDeclarationAttributeListsNodeSlot>>,
     #[wire(key = "_static")]
-    #[slot(field = field::STATIC, presence = kind::STATIC_KEYWORD, word = 2, bit = 0)]
+    #[slot(number = 1, field = field::STATIC, presence = kind::STATIC_KEYWORD, word = 2, bit = 0)]
     pub static_: bool,
     #[wire(key = "_async")]
-    #[slot(field = field::ASYNC, presence = kind::ASYNC_KEYWORD, word = 2, bit = 1)]
+    #[slot(number = 2, field = field::ASYNC, presence = kind::ASYNC_KEYWORD, word = 2, bit = 1)]
     pub async_: bool,
     #[wire(key = "_type")]
-    #[slot(field = field::TYPE, word = 4)]
+    #[slot(number = 3, field = field::TYPE, word = 4)]
     pub type_: Option<::sittir_core::SlotValue<TypeNode>>,
     #[wire(key = "_parameters")]
-    #[slot(field = field::PARAMETERS, word = 5)]
+    #[slot(number = 4, field = field::PARAMETERS, word = 5)]
     pub parameters: ::sittir_core::SlotValue<LambdaExpressionParametersNodeSlot>,
     #[wire(key = "_body")]
-    #[slot(field = field::BODY, word = 6)]
+    #[slot(number = 5, field = field::BODY, word = 6)]
     pub body: ::sittir_core::SlotValue<Box<LambdaExpressionBodyNodeSlot>>,
     #[wire(key = "_attribute_lists_separator_space")]
     #[space(slot = 3, side = after, site = options::SITE_LAMBDA_EXPRESSION_ATTRIBUTE_LISTS_SEPARATOR_SPACE)]
@@ -31740,10 +31740,10 @@ pub struct ArrayCreationExpressionNode {
     #[height]
     height: u16,
     #[wire(key = "_type")]
-    #[slot(field = field::TYPE, word = 2)]
+    #[slot(number = 0, field = field::TYPE, word = 2)]
     pub type_: ::sittir_core::SlotValue<ArrayTypeNode>,
     #[wire(key = "_initializer_expression")]
-    #[slot(field = field::INITIALIZER_EXPRESSION, word = 3)]
+    #[slot(number = 1, field = field::INITIALIZER_EXPRESSION, word = 3)]
     pub initializer_expression: Option<::sittir_core::SlotValue<InitializerExpressionNode>>,
 }
 
@@ -31819,16 +31819,16 @@ pub struct AnonymousMethodExpressionNode {
     #[height]
     height: u16,
     #[wire(key = "_static")]
-    #[slot(field = field::STATIC, presence = kind::STATIC_KEYWORD, word = 2, bit = 0)]
+    #[slot(number = 0, field = field::STATIC, presence = kind::STATIC_KEYWORD, word = 2, bit = 0)]
     pub static_: bool,
     #[wire(key = "_async")]
-    #[slot(field = field::ASYNC, presence = kind::ASYNC_KEYWORD, word = 2, bit = 1)]
+    #[slot(number = 1, field = field::ASYNC, presence = kind::ASYNC_KEYWORD, word = 2, bit = 1)]
     pub async_: bool,
     #[wire(key = "_parameters")]
-    #[slot(field = field::PARAMETERS, word = 3)]
+    #[slot(number = 2, field = field::PARAMETERS, word = 3)]
     pub parameters: Option<::sittir_core::SlotValue<ParameterListNode>>,
     #[wire(key = "_block")]
-    #[slot(field = field::BLOCK, word = 4)]
+    #[slot(number = 3, field = field::BLOCK, word = 4)]
     pub block: ::sittir_core::SlotValue<BlockNode>,
 }
 
@@ -31904,7 +31904,7 @@ pub struct AnonymousObjectCreationExpressionNode {
     #[height]
     height: u16,
     #[wire(key = "_anonymous_object_member_declarators")]
-    #[slot(word = 2)]
+    #[slot(number = 0, word = 2)]
     pub anonymous_object_member_declarators: Option<::sittir_core::SlotValue<AnonymousObjectMemberDeclaratorsNode>>,
 }
 
@@ -31979,10 +31979,10 @@ pub struct ImplicitArrayCreationExpressionNode {
     #[height]
     height: u16,
     #[wire(key = "_comma")]
-    #[slot(presence = kind::COMMA, word = 2, count)]
+    #[slot(number = 0, presence = kind::COMMA, word = 2, count)]
     pub comma: u32,
     #[wire(key = "_initializer_expression")]
-    #[slot(field = field::INITIALIZER_EXPRESSION, word = 3)]
+    #[slot(number = 1, field = field::INITIALIZER_EXPRESSION, word = 3)]
     pub initializer_expression: ::sittir_core::SlotValue<InitializerExpressionNode>,
 }
 
@@ -32057,10 +32057,10 @@ pub struct ImplicitObjectCreationExpressionNode {
     #[height]
     height: u16,
     #[wire(key = "_argument_list")]
-    #[slot(field = field::ARGUMENT_LIST, word = 2)]
+    #[slot(number = 0, field = field::ARGUMENT_LIST, word = 2)]
     pub argument_list: ::sittir_core::SlotValue<ArgumentListNode>,
     #[wire(key = "_initializer_expression")]
-    #[slot(field = field::INITIALIZER_EXPRESSION, word = 3)]
+    #[slot(number = 1, field = field::INITIALIZER_EXPRESSION, word = 3)]
     pub initializer_expression: Option<::sittir_core::SlotValue<InitializerExpressionNode>>,
 }
 
@@ -32136,7 +32136,7 @@ pub struct ImplicitStackallocExpressionNode {
     #[height]
     height: u16,
     #[wire(key = "_initializer_expression")]
-    #[slot(field = field::INITIALIZER_EXPRESSION, word = 2)]
+    #[slot(number = 0, field = field::INITIALIZER_EXPRESSION, word = 2)]
     pub initializer_expression: ::sittir_core::SlotValue<InitializerExpressionNode>,
 }
 
@@ -32211,7 +32211,7 @@ pub struct CollectionExpressionNode {
     #[height]
     height: u16,
     #[wire(key = "_collection_elements")]
-    #[slot(word = 2)]
+    #[slot(number = 0, word = 2)]
     pub collection_elements: Option<::sittir_core::SlotValue<CollectionElementsNode>>,
 }
 
@@ -32286,7 +32286,7 @@ pub struct CollectionElementNode {
     #[height]
     height: u16,
     #[wire(key = "_content")]
-    #[slot(word = 2)]
+    #[slot(number = 0, word = 2)]
     pub content: ::sittir_core::SlotValue<CollectionElementContentNodeSlot>,
 }
 
@@ -32360,7 +32360,7 @@ pub struct ExpressionElementNode {
     #[height]
     height: u16,
     #[wire(key = "_expression")]
-    #[slot(word = 2)]
+    #[slot(number = 0, word = 2)]
     pub expression: ::sittir_core::SlotValue<ExpressionNode>,
 }
 
@@ -32434,7 +32434,7 @@ pub struct SpreadElementNode {
     #[height]
     height: u16,
     #[wire(key = "_expression")]
-    #[slot(field = field::EXPRESSION, word = 2)]
+    #[slot(number = 0, field = field::EXPRESSION, word = 2)]
     pub expression: ::sittir_core::SlotValue<ExpressionNode>,
 }
 
@@ -32509,7 +32509,7 @@ pub struct InitializerExpressionNode {
     #[height]
     height: u16,
     #[wire(key = "_expressions")]
-    #[slot(word = 2)]
+    #[slot(number = 0, word = 2)]
     pub expressions: Option<::sittir_core::SlotValue<ExpressionsNode>>,
 }
 
@@ -32584,10 +32584,10 @@ pub struct DeclarationExpressionNode {
     #[height]
     height: u16,
     #[wire(key = "_type")]
-    #[slot(field = field::TYPE, word = 2)]
+    #[slot(number = 0, field = field::TYPE, word = 2)]
     pub type_: ::sittir_core::SlotValue<TypeNode>,
     #[wire(key = "_name")]
-    #[slot(field = field::NAME, word = 3)]
+    #[slot(number = 1, field = field::NAME, word = 3)]
     pub name: ::sittir_core::SlotValue<IdentifierNode>,
 }
 
@@ -32663,7 +32663,7 @@ pub struct DefaultExpressionNode {
     #[height]
     height: u16,
     #[wire(key = "_type")]
-    #[slot(field = field::TYPE, word = 2)]
+    #[slot(number = 0, field = field::TYPE, word = 2)]
     pub type_: Option<::sittir_core::SlotValue<TypeNode>>,
 }
 
@@ -32738,10 +32738,10 @@ pub struct WithExpressionNode {
     #[height]
     height: u16,
     #[wire(key = "_expression")]
-    #[slot(field = field::EXPRESSION, word = 2)]
+    #[slot(number = 0, field = field::EXPRESSION, word = 2)]
     pub expression: ::sittir_core::SlotValue<Box<ExpressionNode>>,
     #[wire(key = "_with_initializers")]
-    #[slot(word = 3)]
+    #[slot(number = 1, word = 3)]
     pub with_initializers: Option<::sittir_core::SlotValue<WithInitializersNode>>,
 }
 
@@ -32817,10 +32817,10 @@ pub struct WithInitializerNode {
     #[height]
     height: u16,
     #[wire(key = "_identifier")]
-    #[slot(field = field::IDENTIFIER, word = 2)]
+    #[slot(number = 0, field = field::IDENTIFIER, word = 2)]
     pub identifier: ::sittir_core::SlotValue<IdentifierNode>,
     #[wire(key = "_expression")]
-    #[slot(field = field::EXPRESSION, word = 3)]
+    #[slot(number = 1, field = field::EXPRESSION, word = 3)]
     pub expression: ::sittir_core::SlotValue<ExpressionNode>,
 }
 
@@ -32896,7 +32896,7 @@ pub struct SizeofExpressionNode {
     #[height]
     height: u16,
     #[wire(key = "_type")]
-    #[slot(field = field::TYPE, word = 2)]
+    #[slot(number = 0, field = field::TYPE, word = 2)]
     pub type_: ::sittir_core::SlotValue<TypeNode>,
 }
 
@@ -32971,7 +32971,7 @@ pub struct TypeofExpressionNode {
     #[height]
     height: u16,
     #[wire(key = "_type")]
-    #[slot(field = field::TYPE, word = 2)]
+    #[slot(number = 0, field = field::TYPE, word = 2)]
     pub type_: ::sittir_core::SlotValue<TypeNode>,
 }
 
@@ -33046,7 +33046,7 @@ pub struct MakerefExpressionNode {
     #[height]
     height: u16,
     #[wire(key = "_expression")]
-    #[slot(field = field::EXPRESSION, word = 2)]
+    #[slot(number = 0, field = field::EXPRESSION, word = 2)]
     pub expression: ::sittir_core::SlotValue<Box<ExpressionNode>>,
 }
 
@@ -33121,7 +33121,7 @@ pub struct RefExpressionNode {
     #[height]
     height: u16,
     #[wire(key = "_expression")]
-    #[slot(field = field::EXPRESSION, word = 2)]
+    #[slot(number = 0, field = field::EXPRESSION, word = 2)]
     pub expression: ::sittir_core::SlotValue<Box<ExpressionNode>>,
 }
 
@@ -33196,7 +33196,7 @@ pub struct ReftypeExpressionNode {
     #[height]
     height: u16,
     #[wire(key = "_expression")]
-    #[slot(field = field::EXPRESSION, word = 2)]
+    #[slot(number = 0, field = field::EXPRESSION, word = 2)]
     pub expression: ::sittir_core::SlotValue<Box<ExpressionNode>>,
 }
 
@@ -33271,10 +33271,10 @@ pub struct RefvalueExpressionNode {
     #[height]
     height: u16,
     #[wire(key = "_value")]
-    #[slot(field = field::VALUE, word = 2)]
+    #[slot(number = 0, field = field::VALUE, word = 2)]
     pub value: ::sittir_core::SlotValue<Box<ExpressionNode>>,
     #[wire(key = "_type")]
-    #[slot(field = field::TYPE, word = 3)]
+    #[slot(number = 1, field = field::TYPE, word = 3)]
     pub type_: ::sittir_core::SlotValue<TypeNode>,
 }
 
@@ -33350,10 +33350,10 @@ pub struct StackallocExpressionNode {
     #[height]
     height: u16,
     #[wire(key = "_type")]
-    #[slot(field = field::TYPE, word = 2)]
+    #[slot(number = 0, field = field::TYPE, word = 2)]
     pub type_: ::sittir_core::SlotValue<ArrayTypeNode>,
     #[wire(key = "_initializer_expression")]
-    #[slot(field = field::INITIALIZER_EXPRESSION, word = 3)]
+    #[slot(number = 1, field = field::INITIALIZER_EXPRESSION, word = 3)]
     pub initializer_expression: Option<::sittir_core::SlotValue<InitializerExpressionNode>>,
 }
 
@@ -33429,10 +33429,10 @@ pub struct RangeExpressionNode {
     #[height]
     height: u16,
     #[wire(key = "_expression1")]
-    #[slot(field = field::EXPRESSION1, word = 2)]
+    #[slot(number = 0, field = field::EXPRESSION1, word = 2)]
     pub expression1: Option<::sittir_core::SlotValue<Box<ExpressionNode>>>,
     #[wire(key = "_expression2")]
-    #[slot(field = field::EXPRESSION2, word = 3)]
+    #[slot(number = 1, field = field::EXPRESSION2, word = 3)]
     pub expression2: Option<::sittir_core::SlotValue<Box<ExpressionNode>>>,
 }
 
@@ -33508,7 +33508,7 @@ pub struct TupleExpressionNode {
     #[height]
     height: u16,
     #[wire(key = "_argument")]
-    #[slot(field = field::ARGUMENT, separator = kind::COMMA, word = 2, run, seated)]
+    #[slot(number = 0, field = field::ARGUMENT, separator = kind::COMMA, word = 2, run, seated)]
     pub argument: ::sittir_core::NonEmptyVec<::sittir_core::SlotValue<ArgumentNode>>,
     #[wire(key = "_argument_separator_space_before")]
     #[space(slot = 2, side = before, site = options::SITE_TUPLE_EXPRESSION_ARGUMENT_SEPARATOR_SPACE_BEFORE)]
@@ -33642,7 +33642,7 @@ pub struct CharacterLiteralNode {
     #[height]
     height: u16,
     #[wire(key = "_content")]
-    #[slot(word = 2)]
+    #[slot(number = 0, word = 2)]
     pub content: ::sittir_core::SlotValue<CharacterLiteralContentNodeSlot, true>,
 }
 
@@ -33788,10 +33788,10 @@ pub struct StringLiteralNode {
     #[height]
     height: u16,
     #[wire(key = "_elements")]
-    #[slot(field = field::ELEMENTS, word = 2, run)]
+    #[slot(number = 0, field = field::ELEMENTS, word = 2, run)]
     pub elements: Vec<::sittir_core::SlotValue<StringLiteralElementsNodeSlot, true>>,
     #[wire(key = "_string_literal_encoding")]
-    #[slot(field = field::STRING_LITERAL_ENCODING, word = 3)]
+    #[slot(number = 1, field = field::STRING_LITERAL_ENCODING, word = 3)]
     pub string_literal_encoding: Option<::sittir_core::SlotValue<StringLiteralEncodingNode, true>>,
 }
 
@@ -34010,10 +34010,10 @@ pub struct VerbatimStringLiteralNode {
     #[slot(word = 4)]
     pub verbatim: Option<String>,
     #[wire(key = "_content")]
-    #[slot(capture = "content", word = 2)]
+    #[slot(number = 0, capture = "content", word = 2)]
     pub content: String,
     #[wire(key = "_content3")]
-    #[slot(capture = "content3", word = 3)]
+    #[slot(number = 1, capture = "content3", word = 3)]
     pub content3: String,
 }
 
@@ -34086,16 +34086,16 @@ pub struct RawStringLiteralNode {
     #[height]
     height: u16,
     #[wire(key = "_raw_string_start")]
-    #[slot(field = field::RAW_STRING_START, word = 2)]
+    #[slot(number = 0, field = field::RAW_STRING_START, word = 2)]
     pub raw_string_start: ::sittir_core::SlotValue<RawStringStartNode>,
     #[wire(key = "_raw_string_content")]
-    #[slot(field = field::RAW_STRING_CONTENT, word = 3)]
+    #[slot(number = 1, field = field::RAW_STRING_CONTENT, word = 3)]
     pub raw_string_content: ::sittir_core::SlotValue<RawStringContentNode>,
     #[wire(key = "_raw_string_end")]
-    #[slot(field = field::RAW_STRING_END, word = 4)]
+    #[slot(number = 2, field = field::RAW_STRING_END, word = 4)]
     pub raw_string_end: ::sittir_core::SlotValue<RawStringEndNode>,
     #[wire(key = "_raw_string_literal_text")]
-    #[slot(word = 5)]
+    #[slot(number = 3, word = 5)]
     pub raw_string_literal_text: Option<::sittir_core::SlotValue<RawStringLiteralTextNode>>,
 }
 
@@ -34354,16 +34354,16 @@ pub struct PreprocIfNode {
     #[height]
     height: u16,
     #[wire(key = "_condition")]
-    #[slot(field = field::CONDITION, word = 2)]
+    #[slot(number = 0, field = field::CONDITION, word = 2)]
     pub condition: ::sittir_core::SlotValue<PreprocIfConditionNodeSlot>,
     #[wire(key = "_preproc_if_text2")]
-    #[slot(word = 3)]
+    #[slot(number = 1, word = 3)]
     pub preproc_if_text2: ::sittir_core::SlotValue<PreprocIfText2Node>,
     #[wire(key = "_declarations")]
-    #[slot(field = field::DECLARATIONS, word = 4, run, seated)]
+    #[slot(number = 2, field = field::DECLARATIONS, word = 4, run, seated)]
     pub declarations: Vec<::sittir_core::SlotValue<DeclarationNode>>,
     #[wire(key = "_alternative")]
-    #[slot(field = field::ALTERNATIVE, word = 5)]
+    #[slot(number = 3, field = field::ALTERNATIVE, word = 5)]
     pub alternative: Option<::sittir_core::SlotValue<PreprocIfAlternativeNodeSlot>>,
     #[wire(key = "_declarations_separator_space")]
     #[space(slot = 4, side = after, site = options::SITE_PREPROC_IF_DECLARATIONS_SEPARATOR_SPACE)]
@@ -34517,7 +34517,7 @@ pub struct PreprocElseNode {
     #[height]
     height: u16,
     #[wire(key = "_declarations")]
-    #[slot(field = field::DECLARATIONS, word = 2, run, seated)]
+    #[slot(number = 0, field = field::DECLARATIONS, word = 2, run, seated)]
     pub declarations: Vec<::sittir_core::SlotValue<DeclarationNode>>,
     #[wire(key = "_declarations_separator_space")]
     #[space(slot = 2, side = after, site = options::SITE_PREPROC_ELSE_DECLARATIONS_SEPARATOR_SPACE)]
@@ -34597,16 +34597,16 @@ pub struct PreprocElifNode {
     #[height]
     height: u16,
     #[wire(key = "_condition")]
-    #[slot(field = field::CONDITION, word = 2)]
+    #[slot(number = 0, field = field::CONDITION, word = 2)]
     pub condition: ::sittir_core::SlotValue<PreprocIfConditionNodeSlot>,
     #[wire(key = "_preproc_if_text2")]
-    #[slot(word = 3)]
+    #[slot(number = 1, word = 3)]
     pub preproc_if_text2: ::sittir_core::SlotValue<PreprocIfText2Node>,
     #[wire(key = "_declarations")]
-    #[slot(field = field::DECLARATIONS, word = 4, run, seated)]
+    #[slot(number = 2, field = field::DECLARATIONS, word = 4, run, seated)]
     pub declarations: Vec<::sittir_core::SlotValue<DeclarationNode>>,
     #[wire(key = "_alternative")]
-    #[slot(field = field::ALTERNATIVE, word = 5)]
+    #[slot(number = 3, field = field::ALTERNATIVE, word = 5)]
     pub alternative: Option<::sittir_core::SlotValue<Box<PreprocIfAlternativeNodeSlot>>>,
     #[wire(key = "_declarations_separator_space")]
     #[space(slot = 4, side = after, site = options::SITE_PREPROC_ELIF_DECLARATIONS_SEPARATOR_SPACE)]
@@ -34689,16 +34689,16 @@ pub struct PreprocIfInTopLevelNode {
     #[height]
     height: u16,
     #[wire(key = "_condition")]
-    #[slot(field = field::CONDITION, word = 2)]
+    #[slot(number = 0, field = field::CONDITION, word = 2)]
     pub condition: ::sittir_core::SlotValue<PreprocIfConditionNodeSlot>,
     #[wire(key = "_preproc_if_text2")]
-    #[slot(word = 3)]
+    #[slot(number = 1, word = 3)]
     pub preproc_if_text2: ::sittir_core::SlotValue<PreprocIfText2Node>,
     #[wire(key = "_elements")]
-    #[slot(field = field::ELEMENTS, word = 4, run, seated)]
+    #[slot(number = 2, field = field::ELEMENTS, word = 4, run, seated)]
     pub elements: Vec<::sittir_core::SlotValue<PreprocIfInTopLevelElementsNodeSlot>>,
     #[wire(key = "_alternative")]
-    #[slot(field = field::ALTERNATIVE, word = 5)]
+    #[slot(number = 3, field = field::ALTERNATIVE, word = 5)]
     pub alternative: Option<::sittir_core::SlotValue<PreprocIfInTopLevelAlternativeNodeSlot>>,
     #[wire(key = "_elements_separator_space")]
     #[space(slot = 4, side = after, site = options::SITE_PREPROC_IF_IN_TOP_LEVEL_ELEMENTS_SEPARATOR_SPACE)]
@@ -34781,7 +34781,7 @@ pub struct PreprocElseInTopLevelNode {
     #[height]
     height: u16,
     #[wire(key = "_elements")]
-    #[slot(field = field::ELEMENTS, word = 2, run, seated)]
+    #[slot(number = 0, field = field::ELEMENTS, word = 2, run, seated)]
     pub elements: Vec<::sittir_core::SlotValue<PreprocIfInTopLevelElementsNodeSlot>>,
     #[wire(key = "_elements_separator_space")]
     #[space(slot = 2, side = after, site = options::SITE_PREPROC_ELSE_IN_TOP_LEVEL_ELEMENTS_SEPARATOR_SPACE)]
@@ -34861,16 +34861,16 @@ pub struct PreprocElifInTopLevelNode {
     #[height]
     height: u16,
     #[wire(key = "_condition")]
-    #[slot(field = field::CONDITION, word = 2)]
+    #[slot(number = 0, field = field::CONDITION, word = 2)]
     pub condition: ::sittir_core::SlotValue<PreprocIfConditionNodeSlot>,
     #[wire(key = "_preproc_if_text2")]
-    #[slot(word = 3)]
+    #[slot(number = 1, word = 3)]
     pub preproc_if_text2: ::sittir_core::SlotValue<PreprocIfText2Node>,
     #[wire(key = "_elements")]
-    #[slot(field = field::ELEMENTS, word = 4, run, seated)]
+    #[slot(number = 2, field = field::ELEMENTS, word = 4, run, seated)]
     pub elements: Vec<::sittir_core::SlotValue<PreprocIfInTopLevelElementsNodeSlot>>,
     #[wire(key = "_alternative")]
-    #[slot(field = field::ALTERNATIVE, word = 5)]
+    #[slot(number = 3, field = field::ALTERNATIVE, word = 5)]
     pub alternative: Option<::sittir_core::SlotValue<Box<PreprocIfInTopLevelAlternativeNodeSlot>>>,
     #[wire(key = "_elements_separator_space")]
     #[space(slot = 4, side = after, site = options::SITE_PREPROC_ELIF_IN_TOP_LEVEL_ELEMENTS_SEPARATOR_SPACE)]
@@ -34953,16 +34953,16 @@ pub struct PreprocIfInExpressionNode {
     #[height]
     height: u16,
     #[wire(key = "_condition")]
-    #[slot(field = field::CONDITION, word = 2)]
+    #[slot(number = 0, field = field::CONDITION, word = 2)]
     pub condition: ::sittir_core::SlotValue<PreprocIfConditionNodeSlot>,
     #[wire(key = "_preproc_if_text2")]
-    #[slot(word = 3)]
+    #[slot(number = 1, word = 3)]
     pub preproc_if_text2: ::sittir_core::SlotValue<PreprocIfText2Node>,
     #[wire(key = "_expression")]
-    #[slot(field = field::EXPRESSION, word = 4)]
+    #[slot(number = 2, field = field::EXPRESSION, word = 4)]
     pub expression: Option<::sittir_core::SlotValue<Box<ExpressionNode>>>,
     #[wire(key = "_alternative")]
-    #[slot(field = field::ALTERNATIVE, word = 5)]
+    #[slot(number = 3, field = field::ALTERNATIVE, word = 5)]
     pub alternative: Option<::sittir_core::SlotValue<Box<PreprocIfInExpressionAlternativeNodeSlot>>>,
 }
 
@@ -35040,7 +35040,7 @@ pub struct PreprocElseInExpressionNode {
     #[height]
     height: u16,
     #[wire(key = "_expression")]
-    #[slot(field = field::EXPRESSION, word = 2)]
+    #[slot(number = 0, field = field::EXPRESSION, word = 2)]
     pub expression: Option<::sittir_core::SlotValue<Box<ExpressionNode>>>,
 }
 
@@ -35115,16 +35115,16 @@ pub struct PreprocElifInExpressionNode {
     #[height]
     height: u16,
     #[wire(key = "_condition")]
-    #[slot(field = field::CONDITION, word = 2)]
+    #[slot(number = 0, field = field::CONDITION, word = 2)]
     pub condition: ::sittir_core::SlotValue<PreprocIfConditionNodeSlot>,
     #[wire(key = "_preproc_if_text2")]
-    #[slot(word = 3)]
+    #[slot(number = 1, word = 3)]
     pub preproc_if_text2: ::sittir_core::SlotValue<PreprocIfText2Node>,
     #[wire(key = "_expression")]
-    #[slot(field = field::EXPRESSION, word = 4)]
+    #[slot(number = 2, field = field::EXPRESSION, word = 4)]
     pub expression: Option<::sittir_core::SlotValue<Box<ExpressionNode>>>,
     #[wire(key = "_alternative")]
-    #[slot(field = field::ALTERNATIVE, word = 5)]
+    #[slot(number = 3, field = field::ALTERNATIVE, word = 5)]
     pub alternative: Option<::sittir_core::SlotValue<Box<PreprocIfInExpressionAlternativeNodeSlot>>>,
 }
 
@@ -35202,16 +35202,16 @@ pub struct PreprocIfInEnumMemberDeclarationNode {
     #[height]
     height: u16,
     #[wire(key = "_condition")]
-    #[slot(field = field::CONDITION, word = 2)]
+    #[slot(number = 0, field = field::CONDITION, word = 2)]
     pub condition: ::sittir_core::SlotValue<PreprocIfConditionNodeSlot>,
     #[wire(key = "_preproc_if_text2")]
-    #[slot(word = 3)]
+    #[slot(number = 1, word = 3)]
     pub preproc_if_text2: ::sittir_core::SlotValue<PreprocIfText2Node>,
     #[wire(key = "_enum_member_declaration")]
-    #[slot(field = field::ENUM_MEMBER_DECLARATION, word = 4)]
+    #[slot(number = 2, field = field::ENUM_MEMBER_DECLARATION, word = 4)]
     pub enum_member_declaration: Option<::sittir_core::SlotValue<EnumMemberDeclarationNode>>,
     #[wire(key = "_alternative")]
-    #[slot(field = field::ALTERNATIVE, word = 5)]
+    #[slot(number = 3, field = field::ALTERNATIVE, word = 5)]
     pub alternative: Option<::sittir_core::SlotValue<PreprocIfInEnumMemberDeclarationAlternativeNodeSlot>>,
 }
 
@@ -35289,7 +35289,7 @@ pub struct PreprocElseInEnumMemberDeclarationNode {
     #[height]
     height: u16,
     #[wire(key = "_enum_member_declaration")]
-    #[slot(field = field::ENUM_MEMBER_DECLARATION, word = 2)]
+    #[slot(number = 0, field = field::ENUM_MEMBER_DECLARATION, word = 2)]
     pub enum_member_declaration: Option<::sittir_core::SlotValue<EnumMemberDeclarationNode>>,
 }
 
@@ -35364,16 +35364,16 @@ pub struct PreprocElifInEnumMemberDeclarationNode {
     #[height]
     height: u16,
     #[wire(key = "_condition")]
-    #[slot(field = field::CONDITION, word = 2)]
+    #[slot(number = 0, field = field::CONDITION, word = 2)]
     pub condition: ::sittir_core::SlotValue<PreprocIfConditionNodeSlot>,
     #[wire(key = "_preproc_if_text2")]
-    #[slot(word = 3)]
+    #[slot(number = 1, word = 3)]
     pub preproc_if_text2: ::sittir_core::SlotValue<PreprocIfText2Node>,
     #[wire(key = "_enum_member_declaration")]
-    #[slot(field = field::ENUM_MEMBER_DECLARATION, word = 4)]
+    #[slot(number = 2, field = field::ENUM_MEMBER_DECLARATION, word = 4)]
     pub enum_member_declaration: Option<::sittir_core::SlotValue<EnumMemberDeclarationNode>>,
     #[wire(key = "_alternative")]
-    #[slot(field = field::ALTERNATIVE, word = 5)]
+    #[slot(number = 3, field = field::ALTERNATIVE, word = 5)]
     pub alternative: Option<::sittir_core::SlotValue<Box<PreprocIfInEnumMemberDeclarationAlternativeNodeSlot>>>,
 }
 
@@ -35451,16 +35451,16 @@ pub struct PreprocIfInAttributeListNode {
     #[height]
     height: u16,
     #[wire(key = "_condition")]
-    #[slot(field = field::CONDITION, word = 2)]
+    #[slot(number = 0, field = field::CONDITION, word = 2)]
     pub condition: ::sittir_core::SlotValue<PreprocIfConditionNodeSlot>,
     #[wire(key = "_preproc_if_text2")]
-    #[slot(word = 3)]
+    #[slot(number = 1, word = 3)]
     pub preproc_if_text2: ::sittir_core::SlotValue<PreprocIfText2Node>,
     #[wire(key = "_attribute_list")]
-    #[slot(field = field::ATTRIBUTE_LIST, word = 4)]
+    #[slot(number = 2, field = field::ATTRIBUTE_LIST, word = 4)]
     pub attribute_list: Option<::sittir_core::SlotValue<AttributeListNode>>,
     #[wire(key = "_alternative")]
-    #[slot(field = field::ALTERNATIVE, word = 5)]
+    #[slot(number = 3, field = field::ALTERNATIVE, word = 5)]
     pub alternative: Option<::sittir_core::SlotValue<PreprocIfInAttributeListAlternativeNodeSlot>>,
 }
 
@@ -35538,7 +35538,7 @@ pub struct PreprocElseInAttributeListNode {
     #[height]
     height: u16,
     #[wire(key = "_attribute_list")]
-    #[slot(field = field::ATTRIBUTE_LIST, word = 2)]
+    #[slot(number = 0, field = field::ATTRIBUTE_LIST, word = 2)]
     pub attribute_list: Option<::sittir_core::SlotValue<AttributeListNode>>,
 }
 
@@ -35613,16 +35613,16 @@ pub struct PreprocElifInAttributeListNode {
     #[height]
     height: u16,
     #[wire(key = "_condition")]
-    #[slot(field = field::CONDITION, word = 2)]
+    #[slot(number = 0, field = field::CONDITION, word = 2)]
     pub condition: ::sittir_core::SlotValue<PreprocIfConditionNodeSlot>,
     #[wire(key = "_preproc_if_text2")]
-    #[slot(word = 3)]
+    #[slot(number = 1, word = 3)]
     pub preproc_if_text2: ::sittir_core::SlotValue<PreprocIfText2Node>,
     #[wire(key = "_attribute_list")]
-    #[slot(field = field::ATTRIBUTE_LIST, word = 4)]
+    #[slot(number = 2, field = field::ATTRIBUTE_LIST, word = 4)]
     pub attribute_list: Option<::sittir_core::SlotValue<AttributeListNode>>,
     #[wire(key = "_alternative")]
-    #[slot(field = field::ALTERNATIVE, word = 5)]
+    #[slot(number = 3, field = field::ALTERNATIVE, word = 5)]
     pub alternative: Option<::sittir_core::SlotValue<Box<PreprocIfInAttributeListAlternativeNodeSlot>>>,
 }
 
@@ -35771,7 +35771,7 @@ pub struct PreprocParenthesizedExpressionNode {
     #[height]
     height: u16,
     #[wire(key = "_preproc_expression")]
-    #[slot(word = 2)]
+    #[slot(number = 0, word = 2)]
     pub preproc_expression: ::sittir_core::SlotValue<Box<PreprocIfConditionNodeSlot>>,
 }
 
@@ -35846,7 +35846,7 @@ pub struct UnaryExpressionNode {
     #[height]
     height: u16,
     #[wire(key = "_argument")]
-    #[slot(field = field::ARGUMENT, word = 2)]
+    #[slot(number = 0, field = field::ARGUMENT, word = 2)]
     pub argument: ::sittir_core::SlotValue<Box<PreprocIfConditionNodeSlot>>,
 }
 
@@ -35921,13 +35921,13 @@ pub struct PreprocBinaryExpressionNode {
     #[height]
     height: u16,
     #[wire(key = "_left")]
-    #[slot(field = field::LEFT, word = 2)]
+    #[slot(number = 0, field = field::LEFT, word = 2)]
     pub left: ::sittir_core::SlotValue<Box<PreprocIfConditionNodeSlot>>,
     #[wire(key = "_operator")]
-    #[slot(field = field::OPERATOR, word = 3)]
+    #[slot(number = 1, field = field::OPERATOR, word = 3)]
     pub operator: ::sittir_core::SlotValue<PreprocBinaryExpressionOperatorNodeSlot>,
     #[wire(key = "_right")]
-    #[slot(field = field::RIGHT, word = 4)]
+    #[slot(number = 2, field = field::RIGHT, word = 4)]
     pub right: ::sittir_core::SlotValue<Box<PreprocIfConditionNodeSlot>>,
 }
 
@@ -36004,10 +36004,10 @@ pub struct PreprocRegionNode {
     #[height]
     height: u16,
     #[wire(key = "_content")]
-    #[slot(field = field::CONTENT, word = 2)]
+    #[slot(number = 0, field = field::CONTENT, word = 2)]
     pub content: Option<::sittir_core::SlotValue<PreprocArgNode>>,
     #[wire(key = "_preproc_if_text2")]
-    #[slot(word = 3)]
+    #[slot(number = 1, word = 3)]
     pub preproc_if_text2: ::sittir_core::SlotValue<PreprocIfText2Node>,
 }
 
@@ -36083,10 +36083,10 @@ pub struct PreprocEndregionNode {
     #[height]
     height: u16,
     #[wire(key = "_content")]
-    #[slot(field = field::CONTENT, word = 2)]
+    #[slot(number = 0, field = field::CONTENT, word = 2)]
     pub content: Option<::sittir_core::SlotValue<PreprocArgNode>>,
     #[wire(key = "_preproc_if_text2")]
-    #[slot(word = 3)]
+    #[slot(number = 1, word = 3)]
     pub preproc_if_text2: ::sittir_core::SlotValue<PreprocIfText2Node>,
 }
 
@@ -36162,10 +36162,10 @@ pub struct PreprocLineNode {
     #[height]
     height: u16,
     #[wire(key = "_content")]
-    #[slot(word = 2)]
+    #[slot(number = 0, word = 2)]
     pub content: ::sittir_core::SlotValue<PreprocLineContentNodeSlot>,
     #[wire(key = "_preproc_if_text2")]
-    #[slot(word = 3)]
+    #[slot(number = 1, word = 3)]
     pub preproc_if_text2: ::sittir_core::SlotValue<PreprocIfText2Node>,
 }
 
@@ -36241,10 +36241,10 @@ pub struct PreprocPragmaNode {
     #[height]
     height: u16,
     #[wire(key = "_content")]
-    #[slot(word = 2)]
+    #[slot(number = 0, word = 2)]
     pub content: ::sittir_core::SlotValue<PreprocPragmaContentNodeSlot>,
     #[wire(key = "_preproc_if_text2")]
-    #[slot(word = 3)]
+    #[slot(number = 1, word = 3)]
     pub preproc_if_text2: ::sittir_core::SlotValue<PreprocIfText2Node>,
 }
 
@@ -36320,13 +36320,13 @@ pub struct PreprocNullableNode {
     #[height]
     height: u16,
     #[wire(key = "_setting")]
-    #[slot(field = field::SETTING, word = 2)]
+    #[slot(number = 0, field = field::SETTING, word = 2)]
     pub setting: ::sittir_core::SlotValue<PreprocNullableSettingNodeSlot>,
     #[wire(key = "_target")]
-    #[slot(field = field::TARGET, word = 3)]
+    #[slot(number = 1, field = field::TARGET, word = 3)]
     pub target: Option<::sittir_core::SlotValue<PreprocNullableTargetNodeSlot>>,
     #[wire(key = "_preproc_if_text2")]
-    #[slot(word = 4)]
+    #[slot(number = 2, word = 4)]
     pub preproc_if_text2: ::sittir_core::SlotValue<PreprocIfText2Node>,
 }
 
@@ -36403,10 +36403,10 @@ pub struct PreprocErrorNode {
     #[height]
     height: u16,
     #[wire(key = "_preproc_arg")]
-    #[slot(field = field::PREPROC_ARG, word = 2)]
+    #[slot(number = 0, field = field::PREPROC_ARG, word = 2)]
     pub preproc_arg: ::sittir_core::SlotValue<PreprocArgNode>,
     #[wire(key = "_preproc_if_text2")]
-    #[slot(word = 3)]
+    #[slot(number = 1, word = 3)]
     pub preproc_if_text2: ::sittir_core::SlotValue<PreprocIfText2Node>,
 }
 
@@ -36482,10 +36482,10 @@ pub struct PreprocWarningNode {
     #[height]
     height: u16,
     #[wire(key = "_preproc_arg")]
-    #[slot(field = field::PREPROC_ARG, word = 2)]
+    #[slot(number = 0, field = field::PREPROC_ARG, word = 2)]
     pub preproc_arg: ::sittir_core::SlotValue<PreprocArgNode>,
     #[wire(key = "_preproc_if_text2")]
-    #[slot(word = 3)]
+    #[slot(number = 1, word = 3)]
     pub preproc_if_text2: ::sittir_core::SlotValue<PreprocIfText2Node>,
 }
 
@@ -36561,10 +36561,10 @@ pub struct PreprocDefineNode {
     #[height]
     height: u16,
     #[wire(key = "_preproc_arg")]
-    #[slot(field = field::PREPROC_ARG, word = 2)]
+    #[slot(number = 0, field = field::PREPROC_ARG, word = 2)]
     pub preproc_arg: ::sittir_core::SlotValue<PreprocArgNode>,
     #[wire(key = "_preproc_if_text2")]
-    #[slot(word = 3)]
+    #[slot(number = 1, word = 3)]
     pub preproc_if_text2: ::sittir_core::SlotValue<PreprocIfText2Node>,
 }
 
@@ -36640,10 +36640,10 @@ pub struct PreprocUndefNode {
     #[height]
     height: u16,
     #[wire(key = "_preproc_arg")]
-    #[slot(field = field::PREPROC_ARG, word = 2)]
+    #[slot(number = 0, field = field::PREPROC_ARG, word = 2)]
     pub preproc_arg: ::sittir_core::SlotValue<PreprocArgNode>,
     #[wire(key = "_preproc_if_text2")]
-    #[slot(word = 3)]
+    #[slot(number = 1, word = 3)]
     pub preproc_if_text2: ::sittir_core::SlotValue<PreprocIfText2Node>,
 }
 
@@ -36720,7 +36720,7 @@ pub struct ShebangDirectiveNode {
     #[slot(word = 3)]
     pub verbatim: Option<String>,
     #[wire(key = "_content")]
-    #[slot(capture = "content", word = 2)]
+    #[slot(number = 0, capture = "content", word = 2)]
     pub content: String,
 }
 
@@ -37007,22 +37007,22 @@ pub struct RealLiteralArm1Node {
     #[slot(word = 8)]
     pub verbatim: Option<String>,
     #[wire(key = "_integer")]
-    #[slot(capture = "integer", word = 2)]
+    #[slot(number = 0, capture = "integer", word = 2)]
     pub integer: String,
     #[wire(key = "_fraction")]
-    #[slot(capture = "fraction", word = 3)]
+    #[slot(number = 1, capture = "fraction", word = 3)]
     pub fraction: String,
     #[wire(key = "_marker")]
-    #[slot(capture = "marker", word = 4)]
+    #[slot(number = 2, capture = "marker", word = 4)]
     pub marker: Option<String>,
     #[wire(key = "_exponent_sign")]
-    #[slot(capture = "exponent_sign", word = 5)]
+    #[slot(number = 3, capture = "exponent_sign", word = 5)]
     pub exponent_sign: Option<String>,
     #[wire(key = "_exponent")]
-    #[slot(capture = "exponent", word = 6)]
+    #[slot(number = 4, capture = "exponent", word = 6)]
     pub exponent: Option<String>,
     #[wire(key = "_content")]
-    #[slot(capture = "content", word = 7)]
+    #[slot(number = 5, capture = "content", word = 7)]
     pub content: String,
 }
 
@@ -37096,19 +37096,19 @@ pub struct RealLiteralArm2Node {
     #[slot(word = 7)]
     pub verbatim: Option<String>,
     #[wire(key = "_fraction")]
-    #[slot(capture = "fraction", word = 2)]
+    #[slot(number = 0, capture = "fraction", word = 2)]
     pub fraction: String,
     #[wire(key = "_marker")]
-    #[slot(capture = "marker", word = 3)]
+    #[slot(number = 1, capture = "marker", word = 3)]
     pub marker: Option<String>,
     #[wire(key = "_exponent_sign")]
-    #[slot(capture = "exponent_sign", word = 4)]
+    #[slot(number = 2, capture = "exponent_sign", word = 4)]
     pub exponent_sign: Option<String>,
     #[wire(key = "_exponent")]
-    #[slot(capture = "exponent", word = 5)]
+    #[slot(number = 3, capture = "exponent", word = 5)]
     pub exponent: Option<String>,
     #[wire(key = "_content")]
-    #[slot(capture = "content", word = 6)]
+    #[slot(number = 4, capture = "content", word = 6)]
     pub content: String,
 }
 
@@ -37182,19 +37182,19 @@ pub struct RealLiteralArm3Node {
     #[slot(word = 7)]
     pub verbatim: Option<String>,
     #[wire(key = "_integer")]
-    #[slot(capture = "integer", word = 2)]
+    #[slot(number = 0, capture = "integer", word = 2)]
     pub integer: String,
     #[wire(key = "_marker")]
-    #[slot(capture = "marker", word = 3)]
+    #[slot(number = 1, capture = "marker", word = 3)]
     pub marker: String,
     #[wire(key = "_exponent_sign")]
-    #[slot(capture = "exponent_sign", word = 4)]
+    #[slot(number = 2, capture = "exponent_sign", word = 4)]
     pub exponent_sign: Option<String>,
     #[wire(key = "_exponent")]
-    #[slot(capture = "exponent", word = 5)]
+    #[slot(number = 3, capture = "exponent", word = 5)]
     pub exponent: String,
     #[wire(key = "_content")]
-    #[slot(capture = "content", word = 6)]
+    #[slot(number = 4, capture = "content", word = 6)]
     pub content: String,
 }
 
@@ -37268,10 +37268,10 @@ pub struct RealLiteralArm4Node {
     #[slot(word = 4)]
     pub verbatim: Option<String>,
     #[wire(key = "_integer")]
-    #[slot(capture = "integer", word = 2)]
+    #[slot(number = 0, capture = "integer", word = 2)]
     pub integer: String,
     #[wire(key = "_content")]
-    #[slot(capture = "content", word = 3)]
+    #[slot(number = 1, capture = "content", word = 3)]
     pub content: String,
 }
 
@@ -37629,7 +37629,7 @@ pub struct CommentArm1Node {
     #[slot(word = 3)]
     pub verbatim: Option<String>,
     #[wire(key = "_content")]
-    #[slot(capture = "content", word = 2)]
+    #[slot(number = 0, capture = "content", word = 2)]
     pub content: String,
 }
 
@@ -37703,7 +37703,7 @@ pub struct CommentArm2Node {
     #[slot(word = 3)]
     pub verbatim: Option<String>,
     #[wire(key = "_content")]
-    #[slot(capture = "content", word = 2)]
+    #[slot(number = 0, capture = "content", word = 2)]
     pub content: String,
 }
 
@@ -37776,7 +37776,7 @@ pub struct AttributesNode {
     #[height]
     height: u16,
     #[wire(key = "_item")]
-    #[slot(field = field::ITEM, separator = kind::COMMA, word = 2, run, seated)]
+    #[slot(number = 0, field = field::ITEM, separator = kind::COMMA, word = 2, run, seated)]
     pub item: ::sittir_core::NonEmptyVec<::sittir_core::SlotValue<AttributeNode>>,
     #[wire(key = "_delimiter")]
     #[flank(trailing = 0)]
@@ -37864,7 +37864,7 @@ pub struct EnumMemberDeclarationListElementsNode {
     #[height]
     height: u16,
     #[wire(key = "_item")]
-    #[slot(field = field::ITEM, separator = kind::COMMA, word = 2, run, seated)]
+    #[slot(number = 0, field = field::ITEM, separator = kind::COMMA, word = 2, run, seated)]
     pub item: ::sittir_core::NonEmptyVec<::sittir_core::SlotValue<EnumMemberDeclarationListElementsItemNodeSlot>>,
     #[wire(key = "_delimiter")]
     #[flank(trailing = 0)]
@@ -37952,7 +37952,7 @@ pub struct ArgumentsNode {
     #[height]
     height: u16,
     #[wire(key = "_item")]
-    #[slot(field = field::ITEM, separator = kind::COMMA, word = 2, run, seated)]
+    #[slot(number = 0, field = field::ITEM, separator = kind::COMMA, word = 2, run, seated)]
     pub item: ::sittir_core::NonEmptyVec<::sittir_core::SlotValue<ArgumentNode>>,
     #[wire(key = "_delimiter")]
     #[flank(trailing = 0)]
@@ -38040,7 +38040,7 @@ pub struct ForStatementConditionsInitializerNode {
     #[height]
     height: u16,
     #[wire(key = "_content")]
-    #[slot(field = field::EXPRESSION, untagged, separator = kind::COMMA, word = 2, run, seated)]
+    #[slot(number = 0, field = field::EXPRESSION, untagged, separator = kind::COMMA, word = 2, run, seated)]
     pub content: ::sittir_core::NonEmptyVec<::sittir_core::SlotValue<ForStatementConditionsInitializerContentNodeSlot>>,
     #[wire(key = "_content_separator_space_before")]
     #[space(slot = 2, side = before, site = options::SITE_FOR_STATEMENT_CONDITIONS_INITIALIZER_CONTENT_SEPARATOR_SPACE_BEFORE)]
@@ -38122,10 +38122,10 @@ pub struct SwitchSectionArm1Node {
     #[height]
     height: u16,
     #[wire(key = "_pattern")]
-    #[slot(word = 2)]
+    #[slot(number = 0, word = 2)]
     pub pattern: ::sittir_core::SlotValue<PatternNode>,
     #[wire(key = "_when_clause")]
-    #[slot(word = 3)]
+    #[slot(number = 1, word = 3)]
     pub when_clause: Option<::sittir_core::SlotValue<WhenClauseNode>>,
 }
 
@@ -38201,7 +38201,7 @@ pub struct SwitchSectionArm2Node {
     #[height]
     height: u16,
     #[wire(key = "_content")]
-    #[slot(word = 2)]
+    #[slot(number = 0, word = 2)]
     pub content: ::sittir_core::SlotValue<SwitchSectionArm2ContentNodeSlot>,
 }
 
@@ -38276,7 +38276,7 @@ pub struct ListPatternElementsNode {
     #[height]
     height: u16,
     #[wire(key = "_item")]
-    #[slot(field = field::ITEM, separator = kind::COMMA, word = 2, run, seated)]
+    #[slot(number = 0, field = field::ITEM, separator = kind::COMMA, word = 2, run, seated)]
     pub item: ::sittir_core::NonEmptyVec<::sittir_core::SlotValue<ListPatternElementsItemNodeSlot>>,
     #[wire(key = "_delimiter")]
     #[flank(trailing = 0)]
@@ -38364,7 +38364,7 @@ pub struct SubpatternsNode {
     #[height]
     height: u16,
     #[wire(key = "_item")]
-    #[slot(field = field::ITEM, separator = kind::COMMA, word = 2, run, seated)]
+    #[slot(number = 0, field = field::ITEM, separator = kind::COMMA, word = 2, run, seated)]
     pub item: ::sittir_core::NonEmptyVec<::sittir_core::SlotValue<SubpatternNode>>,
     #[wire(key = "_delimiter")]
     #[flank(trailing = 0)]
@@ -38452,7 +38452,7 @@ pub struct SwitchExpressionArmsNode {
     #[height]
     height: u16,
     #[wire(key = "_item")]
-    #[slot(field = field::ITEM, separator = kind::COMMA, word = 2, run, seated)]
+    #[slot(number = 0, field = field::ITEM, separator = kind::COMMA, word = 2, run, seated)]
     pub item: ::sittir_core::NonEmptyVec<::sittir_core::SlotValue<SwitchExpressionArmNode>>,
     #[wire(key = "_delimiter")]
     #[flank(trailing = 0)]
@@ -38540,7 +38540,7 @@ pub struct AnonymousObjectMemberDeclaratorsNode {
     #[height]
     height: u16,
     #[wire(key = "_item")]
-    #[slot(field = field::ITEM, separator = kind::COMMA, word = 2, run, seated)]
+    #[slot(number = 0, field = field::ITEM, separator = kind::COMMA, word = 2, run, seated)]
     pub item: ::sittir_core::NonEmptyVec<::sittir_core::SlotValue<AnonymousObjectMemberDeclaratorsItemNodeSlot>>,
     #[wire(key = "_delimiter")]
     #[flank(trailing = 0)]
@@ -38628,7 +38628,7 @@ pub struct CollectionElementsNode {
     #[height]
     height: u16,
     #[wire(key = "_item")]
-    #[slot(field = field::ITEM, separator = kind::COMMA, word = 2, run, seated)]
+    #[slot(number = 0, field = field::ITEM, separator = kind::COMMA, word = 2, run, seated)]
     pub item: ::sittir_core::NonEmptyVec<::sittir_core::SlotValue<CollectionElementNode>>,
     #[wire(key = "_delimiter")]
     #[flank(trailing = 0)]
@@ -38716,7 +38716,7 @@ pub struct ExpressionsNode {
     #[height]
     height: u16,
     #[wire(key = "_item")]
-    #[slot(field = field::ITEM, separator = kind::COMMA, word = 2, run, seated)]
+    #[slot(number = 0, field = field::ITEM, separator = kind::COMMA, word = 2, run, seated)]
     pub item: ::sittir_core::NonEmptyVec<::sittir_core::SlotValue<ExpressionNode>>,
     #[wire(key = "_delimiter")]
     #[flank(trailing = 0)]
@@ -38804,7 +38804,7 @@ pub struct WithInitializersNode {
     #[height]
     height: u16,
     #[wire(key = "_item")]
-    #[slot(field = field::ITEM, separator = kind::COMMA, word = 2, run, seated)]
+    #[slot(number = 0, field = field::ITEM, separator = kind::COMMA, word = 2, run, seated)]
     pub item: ::sittir_core::NonEmptyVec<::sittir_core::SlotValue<WithInitializerNode>>,
     #[wire(key = "_delimiter")]
     #[flank(trailing = 0)]
@@ -38892,10 +38892,10 @@ pub struct PreprocLineArm1Node {
     #[height]
     height: u16,
     #[wire(key = "_integer_literal")]
-    #[slot(word = 2)]
+    #[slot(number = 0, word = 2)]
     pub integer_literal: ::sittir_core::SlotValue<IntegerLiteralNode>,
     #[wire(key = "_string_literal")]
-    #[slot(word = 3)]
+    #[slot(number = 1, word = 3)]
     pub string_literal: Option<::sittir_core::SlotValue<StringLiteralNode>>,
 }
 
@@ -38970,22 +38970,22 @@ pub struct PreprocLineArm2Node {
     #[height]
     height: u16,
     #[wire(key = "_start_line")]
-    #[slot(field = field::START_LINE, word = 2)]
+    #[slot(number = 0, field = field::START_LINE, word = 2)]
     pub start_line: ::sittir_core::SlotValue<IntegerLiteralNode>,
     #[wire(key = "_start_character")]
-    #[slot(field = field::START_CHARACTER, word = 3)]
+    #[slot(number = 1, field = field::START_CHARACTER, word = 3)]
     pub start_character: ::sittir_core::SlotValue<IntegerLiteralNode>,
     #[wire(key = "_end_line")]
-    #[slot(field = field::END_LINE, word = 4)]
+    #[slot(number = 2, field = field::END_LINE, word = 4)]
     pub end_line: ::sittir_core::SlotValue<IntegerLiteralNode>,
     #[wire(key = "_end_character")]
-    #[slot(field = field::END_CHARACTER, word = 5)]
+    #[slot(number = 3, field = field::END_CHARACTER, word = 5)]
     pub end_character: ::sittir_core::SlotValue<IntegerLiteralNode>,
     #[wire(key = "_character_offset")]
-    #[slot(field = field::CHARACTER_OFFSET, word = 6)]
+    #[slot(number = 4, field = field::CHARACTER_OFFSET, word = 6)]
     pub character_offset: Option<::sittir_core::SlotValue<IntegerLiteralNode>>,
     #[wire(key = "_string_literal")]
-    #[slot(word = 7)]
+    #[slot(number = 5, word = 7)]
     pub string_literal: ::sittir_core::SlotValue<StringLiteralNode>,
 }
 
@@ -39064,10 +39064,10 @@ pub struct PreprocPragmaArm1Node {
     #[height]
     height: u16,
     #[wire(key = "_operator")]
-    #[slot(word = 2)]
+    #[slot(number = 0, word = 2)]
     pub operator: ::sittir_core::SlotValue<PreprocPragmaArm1OperatorNodeSlot>,
     #[wire(key = "_element")]
-    #[slot(field = field::ELEMENT, separator = kind::COMMA, word = 3, run)]
+    #[slot(number = 1, field = field::ELEMENT, separator = kind::COMMA, word = 3, run)]
     pub element: Vec<::sittir_core::SlotValue<PreprocPragmaArm1ElementNodeSlot>>,
     #[wire(key = "_element_separator_space_before")]
     #[space(slot = 3, side = before, site = options::SITE_PREPROC_PRAGMA_ARM1_ELEMENT_SEPARATOR_SPACE_BEFORE)]
@@ -39149,13 +39149,13 @@ pub struct PreprocPragmaArm2Node {
     #[height]
     height: u16,
     #[wire(key = "_file_name")]
-    #[slot(field = field::FILE_NAME, word = 2)]
+    #[slot(number = 0, field = field::FILE_NAME, word = 2)]
     pub file_name: ::sittir_core::SlotValue<StringLiteralNode>,
     #[wire(key = "_guid")]
-    #[slot(field = field::GUID, word = 3)]
+    #[slot(number = 1, field = field::GUID, word = 3)]
     pub guid: ::sittir_core::SlotValue<StringLiteralNode>,
     #[wire(key = "_checksum")]
-    #[slot(field = field::CHECKSUM, word = 4)]
+    #[slot(number = 2, field = field::CHECKSUM, word = 4)]
     pub checksum: ::sittir_core::SlotValue<StringLiteralNode>,
 }
 
@@ -39231,10 +39231,10 @@ pub struct AttributeArgumentArmNode {
     #[height]
     height: u16,
     #[wire(key = "_name")]
-    #[slot(field = field::NAME, word = 2)]
+    #[slot(number = 0, field = field::NAME, word = 2)]
     pub name: ::sittir_core::SlotValue<IdentifierNode>,
     #[wire(key = "_operator")]
-    #[slot(word = 3)]
+    #[slot(number = 1, word = 3)]
     pub operator: ::sittir_core::SlotValue<AttributeArgumentArmOperatorNodeSlot>,
 }
 
@@ -39310,10 +39310,10 @@ pub struct PropertyDeclarationArmNode {
     #[height]
     height: u16,
     #[wire(key = "_accessors")]
-    #[slot(field = field::ACCESSORS, word = 2)]
+    #[slot(number = 0, field = field::ACCESSORS, word = 2)]
     pub accessors: ::sittir_core::SlotValue<AccessorListNode>,
     #[wire(key = "_value")]
-    #[slot(field = field::VALUE, word = 3)]
+    #[slot(number = 1, field = field::VALUE, word = 3)]
     pub value: Option<::sittir_core::SlotValue<ExpressionNode>>,
 }
 
@@ -39389,7 +39389,7 @@ pub struct CallingConventionArmNode {
     #[height]
     height: u16,
     #[wire(key = "_element")]
-    #[slot(field = field::ELEMENT, separator = kind::COMMA, word = 2, run)]
+    #[slot(number = 0, field = field::ELEMENT, separator = kind::COMMA, word = 2, run)]
     pub element: Vec<::sittir_core::SlotValue<CallingConventionArmElementNodeSlot>>,
     #[wire(key = "_element_separator_space_before")]
     #[space(slot = 2, side = before, site = options::SITE_CALLING_CONVENTION_ARM_ELEMENT_SEPARATOR_SPACE_BEFORE)]
@@ -39471,10 +39471,10 @@ pub struct ForeachStatementInitializerArmNode {
     #[height]
     height: u16,
     #[wire(key = "_type")]
-    #[slot(field = field::TYPE, word = 2)]
+    #[slot(number = 0, field = field::TYPE, word = 2)]
     pub type_: ::sittir_core::SlotValue<TypeNode>,
     #[wire(key = "_left")]
-    #[slot(field = field::LEFT, word = 3)]
+    #[slot(number = 1, field = field::LEFT, word = 3)]
     pub left: ::sittir_core::SlotValue<ForeachStatementInitializerArmLeftNodeSlot>,
 }
 
@@ -39550,10 +39550,10 @@ pub struct SubpatternArmNode {
     #[height]
     height: u16,
     #[wire(key = "_expression")]
-    #[slot(field = field::EXPRESSION, word = 2)]
+    #[slot(number = 0, field = field::EXPRESSION, word = 2)]
     pub expression: Option<::sittir_core::SlotValue<ExpressionNode>>,
     #[wire(key = "_identifier")]
-    #[slot(field = field::IDENTIFIER, word = 3)]
+    #[slot(number = 1, field = field::IDENTIFIER, word = 3)]
     pub identifier: Option<::sittir_core::SlotValue<IdentifierNode>>,
 }
 
@@ -39629,13 +39629,13 @@ pub struct QueryBodyGroupNode {
     #[height]
     height: u16,
     #[wire(key = "_identifier")]
-    #[slot(word = 2)]
+    #[slot(number = 0, word = 2)]
     pub identifier: ::sittir_core::SlotValue<IdentifierNode>,
     #[wire(key = "_query_clauses")]
-    #[slot(field = field::QUERY_CLAUSES, word = 3, run, seated)]
+    #[slot(number = 1, field = field::QUERY_CLAUSES, word = 3, run, seated)]
     pub query_clauses: Vec<::sittir_core::SlotValue<QueryExpressionQueryClausesNodeSlot>>,
     #[wire(key = "_select_or_group_clause")]
-    #[slot(word = 4)]
+    #[slot(number = 2, word = 4)]
     pub select_or_group_clause: ::sittir_core::SlotValue<QueryExpressionSelectOrGroupClauseNodeSlot>,
     #[wire(key = "_query_clauses_separator_space")]
     #[space(slot = 3, side = after, site = options::SITE_QUERY_BODY_GROUP_QUERY_CLAUSES_SEPARATOR_SPACE)]
@@ -39717,10 +39717,10 @@ pub struct AnonymousObjectMemberDeclaratorArmNode {
     #[height]
     height: u16,
     #[wire(key = "_name")]
-    #[slot(field = field::NAME, word = 2)]
+    #[slot(number = 0, field = field::NAME, word = 2)]
     pub name: ::sittir_core::SlotValue<IdentifierNode>,
     #[wire(key = "_value")]
-    #[slot(field = field::VALUE, word = 3)]
+    #[slot(number = 1, field = field::VALUE, word = 3)]
     pub value: ::sittir_core::SlotValue<ExpressionNode>,
 }
 
@@ -39827,10 +39827,10 @@ pub struct OrderingNode {
     #[height]
     height: u16,
     #[wire(key = "_expression")]
-    #[slot(field = field::EXPRESSION, word = 2)]
+    #[slot(number = 0, field = field::EXPRESSION, word = 2)]
     pub expression: ::sittir_core::SlotValue<ExpressionNode>,
     #[wire(key = "_direction")]
-    #[slot(field = field::DIRECTION, word = 3)]
+    #[slot(number = 1, field = field::DIRECTION, word = 3)]
     pub direction: Option<::sittir_core::SlotValue<OrderingDirectionNodeSlot>>,
 }
 
@@ -39906,10 +39906,10 @@ pub struct SwitchStatementParenthesizedNode {
     #[height]
     height: u16,
     #[wire(key = "_value")]
-    #[slot(field = field::VALUE, word = 2)]
+    #[slot(number = 0, field = field::VALUE, word = 2)]
     pub value: ::sittir_core::SlotValue<ExpressionNode>,
     #[wire(key = "_body")]
-    #[slot(field = field::BODY, word = 3)]
+    #[slot(number = 1, field = field::BODY, word = 3)]
     pub body: ::sittir_core::SlotValue<SwitchBodyNode>,
 }
 
@@ -39985,10 +39985,10 @@ pub struct SwitchStatementTupleNode {
     #[height]
     height: u16,
     #[wire(key = "_value")]
-    #[slot(field = field::VALUE, word = 2)]
+    #[slot(number = 0, field = field::VALUE, word = 2)]
     pub value: ::sittir_core::SlotValue<TupleExpressionNode>,
     #[wire(key = "_body")]
-    #[slot(field = field::BODY, word = 3)]
+    #[slot(number = 1, field = field::BODY, word = 3)]
     pub body: ::sittir_core::SlotValue<SwitchBodyNode>,
 }
 
@@ -40288,7 +40288,7 @@ pub struct TypeParameterConstraintDefaultNode {
     #[height]
     height: u16,
     #[wire(key = "_content")]
-    #[slot(field = field::TYPE, untagged, word = 2)]
+    #[slot(number = 0, field = field::TYPE, untagged, word = 2)]
     pub content: ::sittir_core::SlotValue<TypeParameterConstraintDefaultContentNodeSlot>,
 }
 
@@ -40362,19 +40362,19 @@ pub struct EnumDeclarationWithBodyNode {
     #[height]
     height: u16,
     #[wire(key = "_attribute_lists")]
-    #[slot(field = field::ATTRIBUTE_LISTS, word = 2, run, seated)]
+    #[slot(number = 0, field = field::ATTRIBUTE_LISTS, word = 2, run, seated)]
     pub attribute_lists: Vec<::sittir_core::SlotValue<ClassDeclarationAttributeListsNodeSlot>>,
     #[wire(key = "_modifier")]
-    #[slot(word = 3, run)]
+    #[slot(number = 1, word = 3, run)]
     pub modifier: Vec<::sittir_core::SlotValue<ModifierEnum>>,
     #[wire(key = "_name")]
-    #[slot(field = field::NAME, word = 4)]
+    #[slot(number = 2, field = field::NAME, word = 4)]
     pub name: ::sittir_core::SlotValue<IdentifierNode>,
     #[wire(key = "_base_list")]
-    #[slot(word = 5)]
+    #[slot(number = 3, word = 5)]
     pub base_list: Option<::sittir_core::SlotValue<BaseListNode>>,
     #[wire(key = "_body")]
-    #[slot(field = field::BODY, word = 6)]
+    #[slot(number = 4, field = field::BODY, word = 6)]
     pub body: ::sittir_core::SlotValue<EnumMemberDeclarationListNode>,
     #[wire(key = "_attribute_lists_separator_space")]
     #[space(slot = 2, side = after, site = options::SITE_ENUM_DECLARATION_WITH_BODY_ATTRIBUTE_LISTS_SEPARATOR_SPACE)]
@@ -40462,16 +40462,16 @@ pub struct EnumDeclarationWithoutBodyNode {
     #[height]
     height: u16,
     #[wire(key = "_attribute_lists")]
-    #[slot(field = field::ATTRIBUTE_LISTS, word = 2, run, seated)]
+    #[slot(number = 0, field = field::ATTRIBUTE_LISTS, word = 2, run, seated)]
     pub attribute_lists: Vec<::sittir_core::SlotValue<ClassDeclarationAttributeListsNodeSlot>>,
     #[wire(key = "_modifier")]
-    #[slot(word = 3, run)]
+    #[slot(number = 1, word = 3, run)]
     pub modifier: Vec<::sittir_core::SlotValue<ModifierEnum>>,
     #[wire(key = "_name")]
-    #[slot(field = field::NAME, word = 4)]
+    #[slot(number = 2, field = field::NAME, word = 4)]
     pub name: ::sittir_core::SlotValue<IdentifierNode>,
     #[wire(key = "_base_list")]
-    #[slot(word = 5)]
+    #[slot(number = 3, word = 5)]
     pub base_list: Option<::sittir_core::SlotValue<BaseListNode>>,
     #[wire(key = "_attribute_lists_separator_space")]
     #[space(slot = 2, side = after, site = options::SITE_ENUM_DECLARATION_WITHOUT_BODY_ATTRIBUTE_LISTS_SEPARATOR_SPACE)]
@@ -40558,7 +40558,7 @@ pub struct DeclarationListBodyWithBodyNode {
     #[height]
     height: u16,
     #[wire(key = "_body")]
-    #[slot(field = field::BODY, word = 2)]
+    #[slot(number = 0, field = field::BODY, word = 2)]
     pub body: ::sittir_core::SlotValue<DeclarationListNode>,
 }
 
@@ -40662,7 +40662,7 @@ pub struct TypeArgumentListUnboundNode {
     #[layout]
     pub layout: Option<Box<NodeLayout>>,
     #[wire(key = "_comma")]
-    #[slot(presence = kind::COMMA, word = 2, count)]
+    #[slot(number = 0, presence = kind::COMMA, word = 2, count)]
     pub comma: u32,
 }
 
@@ -40736,7 +40736,7 @@ pub struct TypeArgumentListBoundNode {
     #[height]
     height: u16,
     #[wire(key = "_type")]
-    #[slot(field = field::TYPE, separator = kind::COMMA, word = 2, run, seated)]
+    #[slot(number = 0, field = field::TYPE, separator = kind::COMMA, word = 2, run, seated)]
     pub type_: ::sittir_core::NonEmptyVec<::sittir_core::SlotValue<TypeNode>>,
     #[wire(key = "_type_separator_space_before")]
     #[space(slot = 2, side = before, site = options::SITE_TYPE_ARGUMENT_LIST_BOUND_TYPE_SEPARATOR_SPACE_BEFORE)]
@@ -40819,7 +40819,7 @@ pub struct RecordBaseNamesNode {
     #[height]
     height: u16,
     #[wire(key = "_name")]
-    #[slot(field = field::NAME, separator = kind::COMMA, word = 2, run, seated)]
+    #[slot(number = 0, field = field::NAME, separator = kind::COMMA, word = 2, run, seated)]
     pub name: ::sittir_core::NonEmptyVec<::sittir_core::SlotValue<AttributeNameNodeSlot>>,
     #[wire(key = "_name_separator_space_before")]
     #[space(slot = 2, side = before, site = options::SITE_RECORD_BASE_NAMES_NAME_SEPARATOR_SPACE_BEFORE)]
@@ -40902,10 +40902,10 @@ pub struct RecordBasePrimaryConstructorNode {
     #[height]
     height: u16,
     #[wire(key = "_primary_constructor_base_type")]
-    #[slot(field = field::PRIMARY_CONSTRUCTOR_BASE_TYPE, word = 2)]
+    #[slot(number = 0, field = field::PRIMARY_CONSTRUCTOR_BASE_TYPE, word = 2)]
     pub primary_constructor_base_type: ::sittir_core::SlotValue<PrimaryConstructorBaseTypeNode>,
     #[wire(key = "_name")]
-    #[slot(field = field::NAME, separator = kind::COMMA, word = 3, run, seated)]
+    #[slot(number = 1, field = field::NAME, separator = kind::COMMA, word = 3, run, seated)]
     pub name: Vec<::sittir_core::SlotValue<AttributeNameNodeSlot>>,
     #[wire(key = "_name_separator_space_before")]
     #[space(slot = 3, side = before, site = options::SITE_RECORD_BASE_PRIMARY_CONSTRUCTOR_NAME_SEPARATOR_SPACE_BEFORE)]
@@ -40989,10 +40989,10 @@ pub struct UsingDirectiveAliasNode {
     #[height]
     height: u16,
     #[wire(key = "_name")]
-    #[slot(field = field::NAME, word = 2)]
+    #[slot(number = 0, field = field::NAME, word = 2)]
     pub name: ::sittir_core::SlotValue<IdentifierNode>,
     #[wire(key = "_type")]
-    #[slot(word = 3)]
+    #[slot(number = 1, word = 3)]
     pub type_: ::sittir_core::SlotValue<TypeNode>,
 }
 

@@ -10731,7 +10731,7 @@ keeps that id on the `Identifier` member, where a read identifier belongs.
 
 ### `packages/codegen/src/emitters/render-module.ts::renderNodeDataStruct`
 
-Emits a concrete native node struct and its typed render/prepare implementations. Its ordered fields come from the canonical struct slots; their record places and total word count come from nodeRecordLayout, shared with TypeScript metadata and literal accessors. Each slot carries that place beside its read facts in one attribute. Print settings remain in side metadata, and text leaves have only a record header. Fields and prepare traits let native structs and borrowed record views use the same render and prepare bodies.
+Emits a concrete native node struct and its typed render/prepare implementations. Its ordered fields come from the canonical struct slots; their record places and total word count come from nodeRecordLayout, shared with TypeScript metadata and literal accessors. Each slot carries its number (`nodeSlotNumbers`) and that place beside its read facts in one attribute; a slot with no number is refused, since neither a read nor a query could name it. Print settings remain in side metadata, and text leaves have only a record header. Fields and prepare traits let native structs and borrowed record views use the same render and prepare bodies.
 
 #### body
 
@@ -12732,11 +12732,11 @@ The slots a struct has fields for, in order: the slot model's named and unnamed 
 
 ### `packages/codegen/src/emitters/render-module.ts::nodeSlotNumbers`
 
-Each slot's number by storage name: its position in `structSlotsOf`, which is the position of its field among the native node's slot fields, the number the native read routes a child to (`Route::Slot`) and an envelope's one slot, its content, takes as 0. A node with no struct (not compound) numbers none. The query slot table and the portable read tests take their numbers here, so a plan names a slot exactly as the read does.
+Each slot's number by storage name: its position in `structSlotsOf`. Codegen stamps it on the slot's field (`slotAttr`), and the derive reads it there: the number the native read routes a child to (`Route::Slot`), an interior's capture takes, and an envelope's one slot, its content, takes as 0. A node with no struct (not compound) numbers none. The query slot table and the portable read tests take their numbers here, so a plan names a slot exactly as the read does.
 
 ### `packages/codegen/src/emitters/render-module.ts::slotAttr`
 
-The `#[slot]` attribute of one slot, its one attribute: its read facts, then its record place (`recordArgs`) and, for a count slot whose least is above 0, its `least` (`countLeastOf`), below which the derive's decode refuses a count, then its prepare capabilities (`PrepareFlags`). The read facts are a capture for each slot of a token interior, else the routes, presence keyword, separators and scalar mark `slotArgs` computes. An alias envelope's content has no read facts, only its place: it is not a parser field but the aliased node itself, which the derive's envelope mode reads as the slot `content = …` names. `seated` marks a slot whose gaps its seat table fills (`seatedSlots`), `defaulted` one its option site fills when unset (`defaultedSlots`); the derive bounds the slot's prepare handle by them.
+The `#[slot]` attribute of one slot, its one attribute: first its `number`, the slot's number among its node's slots as `nodeSlotNumbers` gives it, which the read's routes, an interior's captures and the query's slots all use and which the derive reads here and never counts; then its read facts, then its record place (`recordArgs`) and, for a count slot whose least is above 0, its `least` (`countLeastOf`), below which the derive's decode refuses a count, then its prepare capabilities (`PrepareFlags`). The read facts are a capture for each slot of a token interior, else the routes, presence keyword, separators and scalar mark `slotArgs` computes. An alias envelope's content has no read facts, only its place: it is not a parser field but the aliased node itself, which the derive's envelope mode reads as the slot `content = …` names. `seated` marks a slot whose gaps its seat table fills (`seatedSlots`), `defaulted` one its option site fills when unset (`defaultedSlots`); the derive bounds the slot's prepare handle by them.
 
 ### `packages/codegen/src/emitters/render-module.ts::readsItsSlots`
 

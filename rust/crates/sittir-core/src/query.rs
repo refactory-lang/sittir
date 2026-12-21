@@ -132,8 +132,8 @@ pub struct NamedCoordinate {
 
 /// A slot by its number in each kind that has it, keyed by the kind a
 /// coordinate of the node carries (`ReadCtx::node_kind`). The number is the
-/// slot field's position among the kind's node slots, the numbering
-/// `Route::Slot` uses. A node of a kind the map lacks holds nothing there.
+/// one codegen stamps on the slot's field (`SlotId`), which `Route::Slot`
+/// uses too. A node of a kind the map lacks holds nothing there.
 #[derive(serde::Deserialize, Debug, Clone, Default)]
 pub struct Slots {
     #[serde(deserialize_with = "numbered_by_kind")]

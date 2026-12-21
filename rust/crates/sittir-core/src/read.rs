@@ -937,8 +937,8 @@ impl<'s> Nodes<'s> for LentCursor<'_, '_, 's> {
 pub enum Route {
     /// An extra or an `ERROR`: trivia, skipped by the read.
     Trivia,
-    /// Stored in slot `slot`. `scalar` when the slot stores it as a unit
-    /// variant.
+    /// Stored in slot `slot`, by the number codegen stamps on the slot's
+    /// field (`SlotId`). `scalar` when the slot stores it as a unit variant.
     Slot { slot: crate::types::SlotId, scalar: bool },
     /// A separator of slot `slot`, stored nowhere. `tagged` when it carries
     /// the slot's own field: only those mark an elided slot's holes.
@@ -1144,8 +1144,8 @@ pub type UnitId = fn(&mut dyn Nodes<'_>, &Kid) -> Option<KindId>;
 /// routes them.
 pub type KindRoutes = fn(&mut dyn Nodes<'_>, &Kid) -> Option<Routed>;
 
-/// How a kind finds its slots on a node, each slot by its number: the
-/// position of its field among the node's slot fields.
+/// How a kind finds its slots on a node, each slot by its number: the one
+/// codegen stamps on its field (`SlotId`).
 #[derive(Clone, Copy)]
 pub enum Router {
     /// Each child is routed by the kind's read, one child at a time; the
@@ -1154,7 +1154,7 @@ pub enum Router {
     /// every child with its route and the slots' keys (`ReadNode::routes`).
     Children(ChildRoute, SlotUnit, KindRoutes),
     /// The node is one token, and each slot is a named group of its text,
-    /// the names in slot order.
+    /// the names in the order of the slots' numbers.
     Interior(&'static Interior, &'static [&'static str]),
     /// The one slot is the node's one child that is not trivia, the hidden
     /// rule the envelope wraps; `unit` gives the id its content stores when

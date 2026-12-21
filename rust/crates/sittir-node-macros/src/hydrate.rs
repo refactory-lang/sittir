@@ -13,9 +13,9 @@
 //! `HydrateNode` sits inside `::sittir_core::records_codec!`, beside the read
 //! it mirrors.
 
-use crate::attrs::{KindAttrs, SlotAttrs};
+use crate::attrs::KindAttrs;
 use crate::codec::WireVariant;
-use crate::expand::{capture_fields, inner_of, Field, Role};
+use crate::expand::{capture_fields, inner_of, numbered_slots, Field, Role};
 use proc_macro2::TokenStream;
 use quote::{format_ident, quote};
 use syn::{Ident, LitStr, Type};
@@ -99,13 +99,7 @@ fn site(label: &LitStr) -> TokenStream {
 
 fn routed(ident: &Ident, attrs: &KindAttrs, fields: &[Field<'_>]) -> syn::Result<TokenStream> {
     let words = words_of(ident, attrs)?;
-    let slots: Vec<(u16, &Field<'_>, &SlotAttrs)> = (0..=u16::MAX)
-        .zip(fields.iter().filter_map(|field| match &field.role {
-            Role::Slot(slot) => Some((field, slot)),
-            _ => None,
-        }))
-        .map(|(i, (field, slot))| (i, field, slot))
-        .collect();
+    let slots = numbered_slots(fields)?;
     let mut starts = Vec::new();
     let mut takes = Vec::new();
     let mut separators = Vec::new();

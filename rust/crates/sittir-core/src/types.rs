@@ -208,8 +208,9 @@ id_newtype! {
 }
 
 id_newtype! {
-    /// A kind's slot: the slot field's position among the kind's node
-    /// slots, the number a read routes a child to.
+    /// A kind's slot: its number among the kind's node slots, which codegen
+    /// stamps on the slot field (`#[slot(number = …)]`) for a read and a
+    /// query alike, the number a read routes a child to.
     SlotId(u16)
 }
 

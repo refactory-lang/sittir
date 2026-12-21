@@ -277,13 +277,13 @@ mod tests {
                 #[height]
                 height: u16,
                 #[wire(key = "_async")]
-                #[slot(presence = kind::ASYNC, word = 2, bit = 3)]
+                #[slot(number = 0, presence = kind::ASYNC, word = 2, bit = 3)]
                 pub r#async: bool,
                 #[wire(key = "_label")]
-                #[slot(field = field::LABEL, word = 3)]
+                #[slot(number = 1, field = field::LABEL, word = 3)]
                 pub label: Option<SlotValue<LabelNode>>,
                 #[wire(key = "_statements")]
-                #[slot(field = field::STATEMENTS, word = 4, run)]
+                #[slot(number = 2, field = field::STATEMENTS, word = 4, run)]
                 pub statements: Vec<SlotValue<StatementNode>>,
                 #[wire(key = "_delimiter")]
                 #[flank(trailing = 0)]
@@ -317,7 +317,7 @@ mod tests {
                 #[height]
                 height: u16,
                 #[wire(key = "_content")]
-                #[slot(word = 2)]
+                #[slot(number = 0, word = 2)]
                 pub content: SlotValue<ArgumentsNode>,
             }
         })
@@ -354,10 +354,10 @@ mod tests {
                 #[layout]
                 pub layout: Option<Box<NodeLayout>>,
                 #[wire(key = "_whole")]
-                #[slot(capture = "whole", word = 2)]
+                #[slot(number = 0, capture = "whole", word = 2)]
                 pub whole: String,
                 #[wire(key = "_suffix")]
-                #[slot(capture = "suffix", word = 3)]
+                #[slot(number = 1, capture = "suffix", word = 3)]
                 pub suffix: Option<String>,
                 #[wire(key = "$verbatim")]
                 #[slot(word = 4)]
@@ -381,7 +381,7 @@ mod tests {
                 #[height]
                 height: u16,
                 #[wire(key = "_key")]
-                #[slot(field = field::KEY)]
+                #[slot(number = 0, field = field::KEY)]
                 pub key: SlotValue<KeyNode>,
             }
         })

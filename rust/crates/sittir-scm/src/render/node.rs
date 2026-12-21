@@ -1785,7 +1785,7 @@ pub struct ProgramNode {
     #[height]
     height: u16,
     #[wire(key = "_definitions")]
-    #[slot(field = field::DEFINITIONS, word = 2, run, seated)]
+    #[slot(number = 0, field = field::DEFINITIONS, word = 2, run, seated)]
     pub definitions: Vec<::sittir_core::SlotValue<DefinitionNode>>,
     #[wire(key = "_definitions_separator_space")]
     #[space(slot = 2, side = after, site = options::SITE_PROGRAM_DEFINITIONS_SEPARATOR_SPACE)]
@@ -1872,7 +1872,7 @@ pub struct EscapeSequenceNode {
     #[slot(word = 3)]
     pub verbatim: Option<String>,
     #[wire(key = "_content")]
-    #[slot(capture = "content", word = 2)]
+    #[slot(number = 0, capture = "content", word = 2)]
     pub content: String,
 }
 
@@ -2130,7 +2130,7 @@ pub struct CaptureNode {
     #[height]
     height: u16,
     #[wire(key = "_name")]
-    #[slot(field = field::NAME, word = 2)]
+    #[slot(number = 0, field = field::NAME, word = 2)]
     pub name: ::sittir_core::SlotValue<ImmediateIdentifierNode, true>,
 }
 
@@ -2205,7 +2205,7 @@ pub struct StringNode {
     #[height]
     height: u16,
     #[wire(key = "_string_content")]
-    #[slot(field = field::STRING_CONTENT, word = 2)]
+    #[slot(number = 0, field = field::STRING_CONTENT, word = 2)]
     pub string_content: Option<::sittir_core::SlotValue<StringContentNode>>,
 }
 
@@ -2280,7 +2280,7 @@ pub struct ImmediateStringNode {
     #[height]
     height: u16,
     #[wire(key = "_string_content")]
-    #[slot(word = 2)]
+    #[slot(number = 0, word = 2)]
     pub string_content: Option<::sittir_core::SlotValue<StringContentNode>>,
 }
 
@@ -2355,7 +2355,7 @@ pub struct StringContentNode {
     #[height]
     height: u16,
     #[wire(key = "_content")]
-    #[slot(word = 2, run)]
+    #[slot(number = 0, word = 2, run)]
     pub content: ::sittir_core::NonEmptyVec<::sittir_core::SlotValue<StringContentContentNodeSlot, true>>,
 }
 
@@ -2501,7 +2501,7 @@ pub struct ParametersNode {
     #[height]
     height: u16,
     #[wire(key = "_elements")]
-    #[slot(field = field::ELEMENTS, word = 2, run, seated)]
+    #[slot(number = 0, field = field::ELEMENTS, word = 2, run, seated)]
     pub elements: ::sittir_core::NonEmptyVec<::sittir_core::SlotValue<ParametersElementsNodeSlot>>,
     #[wire(key = "_elements_separator_space")]
     #[space(slot = 2, side = after, site = options::SITE_PARAMETERS_ELEMENTS_SEPARATOR_SPACE)]
@@ -2582,7 +2582,7 @@ pub struct CommentNode {
     #[slot(word = 3)]
     pub verbatim: Option<String>,
     #[wire(key = "_content")]
-    #[slot(capture = "content", word = 2)]
+    #[slot(number = 0, capture = "content", word = 2)]
     pub content: String,
 }
 
@@ -2655,10 +2655,10 @@ pub struct ListNode {
     #[height]
     height: u16,
     #[wire(key = "_definitions")]
-    #[slot(field = field::DEFINITIONS, word = 2, run, seated)]
+    #[slot(number = 0, field = field::DEFINITIONS, word = 2, run, seated)]
     pub definitions: ::sittir_core::NonEmptyVec<::sittir_core::SlotValue<DefinitionNode>>,
     #[wire(key = "_elements")]
-    #[slot(field = field::ELEMENTS, word = 3, run, seated)]
+    #[slot(number = 1, field = field::ELEMENTS, word = 3, run, seated)]
     pub elements: Vec<::sittir_core::SlotValue<ListElementNode>>,
     #[wire(key = "_definitions_separator_space")]
     #[space(slot = 2, side = after, site = options::SITE_LIST_DEFINITIONS_SEPARATOR_SPACE)]
@@ -2744,10 +2744,10 @@ pub struct GroupingNode {
     #[height]
     height: u16,
     #[wire(key = "_grouping_group")]
-    #[slot(word = 2, run, seated)]
+    #[slot(number = 0, word = 2, run, seated)]
     pub grouping_group: ::sittir_core::NonEmptyVec<::sittir_core::SlotValue<GroupingGroupNode>>,
     #[wire(key = "_elements")]
-    #[slot(field = field::ELEMENTS, word = 3, run, seated)]
+    #[slot(number = 1, field = field::ELEMENTS, word = 3, run, seated)]
     pub elements: Vec<::sittir_core::SlotValue<ListElementNode>>,
     #[wire(key = "_elements_separator_space")]
     #[space(slot = 3, side = after, site = options::SITE_GROUPING_ELEMENTS_SEPARATOR_SPACE)]
@@ -2833,10 +2833,10 @@ pub struct MissingNodeNode {
     #[height]
     height: u16,
     #[wire(key = "_name")]
-    #[slot(field = field::NAME, word = 2)]
+    #[slot(number = 0, field = field::NAME, word = 2)]
     pub name: Option<::sittir_core::SlotValue<MissingNodeNameNodeSlot>>,
     #[wire(key = "_elements")]
-    #[slot(field = field::ELEMENTS, word = 3, run, seated)]
+    #[slot(number = 1, field = field::ELEMENTS, word = 3, run, seated)]
     pub elements: Vec<::sittir_core::SlotValue<ListElementNode>>,
     #[wire(key = "_elements_separator_space")]
     #[space(slot = 3, side = after, site = options::SITE_MISSING_NODE_ELEMENTS_SEPARATOR_SPACE)]
@@ -2917,10 +2917,10 @@ pub struct AnonymousNodeNode {
     #[height]
     height: u16,
     #[wire(key = "_name")]
-    #[slot(field = field::NAME, word = 2)]
+    #[slot(number = 0, field = field::NAME, word = 2)]
     pub name: ::sittir_core::SlotValue<AnonymousNodeNameNodeSlot>,
     #[wire(key = "_elements")]
-    #[slot(field = field::ELEMENTS, word = 3, run, seated)]
+    #[slot(number = 1, field = field::ELEMENTS, word = 3, run, seated)]
     pub elements: Vec<::sittir_core::SlotValue<ListElementNode>>,
     #[wire(key = "_elements_separator_space")]
     #[space(slot = 3, side = after, site = options::SITE_ANONYMOUS_NODE_ELEMENTS_SEPARATOR_SPACE)]
@@ -3001,10 +3001,10 @@ pub struct FieldDefinitionNode {
     #[height]
     height: u16,
     #[wire(key = "_name")]
-    #[slot(field = field::NAME, separator = kind::COLON, word = 2)]
+    #[slot(number = 0, field = field::NAME, separator = kind::COLON, word = 2)]
     pub name: ::sittir_core::SlotValue<IdentifierNode>,
     #[wire(key = "_definition")]
-    #[slot(field = field::DEFINITION, word = 3)]
+    #[slot(number = 1, field = field::DEFINITION, word = 3)]
     pub definition: ::sittir_core::SlotValue<Box<DefinitionNode>>,
 }
 
@@ -3080,7 +3080,7 @@ pub struct NegatedFieldNode {
     #[height]
     height: u16,
     #[wire(key = "_identifier")]
-    #[slot(field = field::IDENTIFIER, word = 2)]
+    #[slot(number = 0, field = field::IDENTIFIER, word = 2)]
     pub identifier: ::sittir_core::SlotValue<IdentifierNode>,
 }
 
@@ -3155,16 +3155,16 @@ pub struct PredicateNode {
     #[height]
     height: u16,
     #[wire(key = "_prefix")]
-    #[slot(field = field::PREFIX, word = 2)]
+    #[slot(number = 0, field = field::PREFIX, word = 2)]
     pub prefix: ::sittir_core::SlotValue<PredicatePrefixNodeSlot>,
     #[wire(key = "_name")]
-    #[slot(field = field::NAME, word = 3)]
+    #[slot(number = 1, field = field::NAME, word = 3)]
     pub name: ::sittir_core::SlotValue<ImmediateIdentifierNode, true>,
     #[wire(key = "_type")]
-    #[slot(field = field::TYPE, word = 4)]
+    #[slot(number = 2, field = field::TYPE, word = 4)]
     pub type_: ::sittir_core::SlotValue<PredicateTypeEnum, true>,
     #[wire(key = "_parameters")]
-    #[slot(field = field::PARAMETERS, word = 5)]
+    #[slot(number = 3, field = field::PARAMETERS, word = 5)]
     pub parameters: Option<::sittir_core::SlotValue<ParametersNode>>,
 }
 
@@ -3281,7 +3281,7 @@ pub struct ListElementQuantifierNode {
     #[height]
     height: u16,
     #[wire(key = "_quantifier")]
-    #[slot(field = field::QUANTIFIER, word = 2)]
+    #[slot(number = 0, field = field::QUANTIFIER, word = 2)]
     pub quantifier: ::sittir_core::SlotValue<QuantifierEnum>,
 }
 
@@ -3355,10 +3355,10 @@ pub struct GroupExpressionArmNode {
     #[height]
     height: u16,
     #[wire(key = "_left")]
-    #[slot(field = field::LEFT, word = 2)]
+    #[slot(number = 0, field = field::LEFT, word = 2)]
     pub left: ::sittir_core::SlotValue<Box<GroupExpressionArmLeftNodeSlot>>,
     #[wire(key = "_right")]
-    #[slot(field = field::RIGHT, word = 3)]
+    #[slot(number = 1, field = field::RIGHT, word = 3)]
     pub right: ::sittir_core::SlotValue<Box<GroupExpressionArmLeftNodeSlot>>,
 }
 
@@ -3434,10 +3434,10 @@ pub struct NamedNodeExpressionArmNode {
     #[height]
     height: u16,
     #[wire(key = "_left")]
-    #[slot(field = field::LEFT, word = 2)]
+    #[slot(number = 0, field = field::LEFT, word = 2)]
     pub left: ::sittir_core::SlotValue<Box<NamedNodeExpressionArmLeftNodeSlot>>,
     #[wire(key = "_right")]
-    #[slot(field = field::RIGHT, word = 3)]
+    #[slot(number = 1, field = field::RIGHT, word = 3)]
     pub right: ::sittir_core::SlotValue<Box<NamedNodeExpressionArmLeftNodeSlot>>,
 }
 
@@ -3513,10 +3513,10 @@ pub struct GroupingGroupNode {
     #[height]
     height: u16,
     #[wire(key = "_group_expression")]
-    #[slot(word = 3)]
+    #[slot(number = 0, word = 3)]
     pub group_expression: ::sittir_core::SlotValue<GroupExpressionArmLeftNodeSlot>,
     #[wire(key = "_anchor")]
-    #[slot(presence = display(kind::_ANCHOR), word = 2, bit = 0)]
+    #[slot(number = 1, presence = display(kind::_ANCHOR), word = 2, bit = 0)]
     pub anchor: bool,
 }
 
@@ -3622,13 +3622,13 @@ pub struct NamedNodePlainNode {
     #[height]
     height: u16,
     #[wire(key = "_name")]
-    #[slot(field = field::NAME, word = 2)]
+    #[slot(number = 0, field = field::NAME, word = 2)]
     pub name: ::sittir_core::SlotValue<NamedNodePlainNameNodeSlot>,
     #[wire(key = "_named_node_group")]
-    #[slot(word = 3)]
+    #[slot(number = 1, word = 3)]
     pub named_node_group: Option<::sittir_core::SlotValue<Box<NamedNodeGroupNode>>>,
     #[wire(key = "_elements")]
-    #[slot(field = field::ELEMENTS, word = 4, run, seated)]
+    #[slot(number = 2, field = field::ELEMENTS, word = 4, run, seated)]
     pub elements: Vec<::sittir_core::SlotValue<ListElementNode>>,
     #[wire(key = "_elements_separator_space")]
     #[space(slot = 4, side = after, site = options::SITE_NAMED_NODE_PLAIN_ELEMENTS_SEPARATOR_SPACE)]
@@ -3710,16 +3710,16 @@ pub struct NamedNodeSupertypedNode {
     #[height]
     height: u16,
     #[wire(key = "_supertype")]
-    #[slot(field = field::SUPERTYPE, word = 2)]
+    #[slot(number = 0, field = field::SUPERTYPE, word = 2)]
     pub supertype: ::sittir_core::SlotValue<IdentifierNode>,
     #[wire(key = "_name")]
-    #[slot(field = field::NAME, word = 3)]
+    #[slot(number = 1, field = field::NAME, word = 3)]
     pub name: ::sittir_core::SlotValue<NamedNodeSupertypedNameNodeSlot, true>,
     #[wire(key = "_named_node_group")]
-    #[slot(word = 4)]
+    #[slot(number = 2, word = 4)]
     pub named_node_group: Option<::sittir_core::SlotValue<Box<NamedNodeGroupNode>>>,
     #[wire(key = "_elements")]
-    #[slot(field = field::ELEMENTS, word = 5, run, seated)]
+    #[slot(number = 3, field = field::ELEMENTS, word = 5, run, seated)]
     pub elements: Vec<::sittir_core::SlotValue<ListElementNode>>,
     #[wire(key = "_elements_separator_space")]
     #[space(slot = 5, side = after, site = options::SITE_NAMED_NODE_SUPERTYPED_ELEMENTS_SEPARATOR_SPACE)]
@@ -3802,10 +3802,10 @@ pub struct NamedNodeGroupChildrenNode {
     #[height]
     height: u16,
     #[wire(key = "_anchor")]
-    #[slot(presence = display(kind::_ANCHOR), word = 2, bit = 0)]
+    #[slot(number = 0, presence = display(kind::_ANCHOR), word = 2, bit = 0)]
     pub anchor: bool,
     #[wire(key = "_named_node_expressions")]
-    #[slot(field = field::NAMED_NODE_EXPRESSIONS, word = 3, run, seated)]
+    #[slot(number = 1, field = field::NAMED_NODE_EXPRESSIONS, word = 3, run, seated)]
     pub named_node_expressions: ::sittir_core::NonEmptyVec<::sittir_core::SlotValue<NamedNodeExpressionArmLeftNodeSlot>>,
     #[wire(key = "_named_node_expressions_separator_space")]
     #[space(slot = 3, side = after, site = options::SITE_NAMED_NODE_GROUP_CHILDREN_NAMED_NODE_EXPRESSIONS_SEPARATOR_SPACE)]
@@ -3885,13 +3885,13 @@ pub struct NamedNodeGroupAnchoredLastNode {
     #[height]
     height: u16,
     #[wire(key = "_anchor")]
-    #[slot(presence = display(kind::_ANCHOR), word = 2, bit = 0)]
+    #[slot(number = 0, presence = display(kind::_ANCHOR), word = 2, bit = 0)]
     pub anchor: bool,
     #[wire(key = "_named_node_expressions")]
-    #[slot(field = field::NAMED_NODE_EXPRESSIONS, word = 3, run, seated)]
+    #[slot(number = 1, field = field::NAMED_NODE_EXPRESSIONS, word = 3, run, seated)]
     pub named_node_expressions: Vec<::sittir_core::SlotValue<NamedNodeExpressionArmLeftNodeSlot>>,
     #[wire(key = "_last")]
-    #[slot(field = field::LAST, word = 4)]
+    #[slot(number = 2, field = field::LAST, word = 4)]
     pub last: ::sittir_core::SlotValue<Box<NamedNodeExpressionArmLeftNodeSlot>>,
     #[wire(key = "_named_node_expressions_separator_space")]
     #[space(slot = 3, side = after, site = options::SITE_NAMED_NODE_GROUP_ANCHORED_LAST_NAMED_NODE_EXPRESSIONS_SEPARATOR_SPACE)]
