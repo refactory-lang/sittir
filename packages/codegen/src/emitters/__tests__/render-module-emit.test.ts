@@ -560,9 +560,9 @@ describe('the typed sink replaces the mark-based Display path', () => {
 		);
 		expect(nodeRs).toContain('::sittir_core::render::write_root(ctx, &GRAMMAR_WORD_MATCHER, &options::WHITESPACE, document, root)');
 		expect(nodeRs).toContain(
-			'render_root(ctx, |w| ::sittir_core::view::KindTest::kind_in(node, w, kind::ROOT_KINDS), |w| match node {\n        ::sittir_core::SlotValue::Coord(coord) => write_source_root(coord.into(), w),\n        ::sittir_core::SlotValue::Node(node) => write_node_root(node, w),\n    })'
+			'render_root(ctx, |w| ::sittir_core::view::KindTest::kind_in(node, w, kind::ROOT_KINDS), |w| match node {\n        ::sittir_core::SlotValue::Coord(coord) => write_source_root(coord.into(), w),\n        ::sittir_core::SlotValue::Node(node) => node.render(w),\n    })'
 		);
-		expect(nodeRs).toContain('    with_record_node(root, reads, built, store, ctx, |node| render_root(ctx, |_| ::sittir_core::view::KindOf::kind_in(node, kind::ROOT_KINDS), |w| write_node_root(node, w)))\n');
+		expect(nodeRs).toContain('    with_record_node(root, reads, built, store, ctx, |node| render_root(ctx, |_| ::sittir_core::view::KindOf::kind_in(node, kind::ROOT_KINDS), |w| node.render(w)))\n');
 		expect(nodeRs).toContain('    with_record_node(root, reads, built, store, ctx, |node| node.render(w))\n');
 		expect(nodeRs).toContain('let prepared = ::sittir_core::arena::prepare_root::<');
 		expect(nodeRs).not.toContain('STAMPED_TRIVIA_KINDS');
@@ -581,15 +581,19 @@ describe('the typed sink replaces the mark-based Display path', () => {
 		expect(nodeRs).not.toMatch(/pub fn write_source_root/);
 	});
 
-	it('writes a node root through one depth-token check that only the dispatch and a built record root call', async () => {
-		const nodeRs = await getRustTemplatesRs();
-		expect(nodeRs).toContain(
-			'    let depth = [options::WHITESPACE.indent, options::WHITESPACE.dedent];\n    if depth.into_iter().any(|kind| ::sittir_core::view::KindOf::kind_in(node, &[kind]) && w.standalone_depth(kind)) {\n        return Ok(());\n    }\n    ::sittir_core::render::Render::render(node, w)\n}'
-		);
-		expect(nodeRs).toContain('::sittir_core::SlotValue::Node(node) => write_node_root(node, w),');
-		expect(nodeRs).toContain('|w| write_node_root(node, w)))');
-		expect(nodeRs.match(/write_node_root[(<]/g)).toHaveLength(3);
-		expect(nodeRs).not.toMatch(/pub fn write_node_root/);
+	it('writes nothing for a depth token alone from its own render, and tests no other node', async () => {
+		const [nodeRs, optionsRs] = await Promise.all([getRustTemplatesRs(), getRustOptionsRs()]);
+		const ids = ['INDENT_KIND', 'DEDENT_KIND'].map((name) => optionsRs.match(new RegExp(`pub const ${name}: KindId = KindId\\((\\d+)\\);`))?.[1]);
+		expect(ids.every((id) => id !== undefined && id !== '0')).toBe(true);
+		for (const id of ids) {
+			expect(nodeRs).toMatch(
+				new RegExp(
+					`fn render_\\w+\\(w: &mut dyn ::sittir_core::render::RenderSink\\) -> ::sittir_core::render::RenderResult \\{\\n    if w\\.standalone_depth\\(::sittir_core::types::KindId\\(${id}\\)\\) \\{\\n        return Ok\\(\\(\\)\\);\\n    \\}\\n    NodeLayout::render\\(None, Some\\(::sittir_core::types::KindId\\(${id}\\)\\)`
+				)
+			);
+		}
+		expect(nodeRs.match(/w\.standalone_depth\(/g)).toHaveLength(3);
+		expect(nodeRs).not.toContain('write_node_root');
 	});
 
 	it('admits verbatim text only where a slot admits a pattern kind', async () => {

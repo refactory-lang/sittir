@@ -551,7 +551,7 @@ function renderTypedDispatch(
 	for (const node of payloadNodes) {
 		if (layoutNodeOf(node) === node) lines.push(...renderTypedKindFn(node, structsByKind, nodeMap, kindIdByKind, plan, armSeams, joins));
 	}
-	for (const literal of fixed.values()) lines.push(...renderFixedLiteralFn(literal));
+	for (const literal of fixed.values()) lines.push(...renderFixedLiteralFn(literal, plan));
 
 	for (const [, node] of nodeMap.nodes) {
 		const nodeStorage = storageNodeOf(node);
@@ -587,7 +587,7 @@ function renderTypedDispatch(
 	);
 	lines.push(`    render_root(ctx, |w| ::sittir_core::view::KindTest::kind_in(node, w, kind::ROOT_KINDS), |w| match node {`);
 	lines.push(`        ::sittir_core::SlotValue::Coord(coord) => write_source_root(coord.into(), w),`);
-	lines.push(`        ::sittir_core::SlotValue::Node(node) => write_node_root(node, w),`);
+	lines.push(`        ::sittir_core::SlotValue::Node(node) => node.render(w),`);
 	lines.push(`    })`);
 	lines.push(`}`);
 	lines.push('');
@@ -2637,19 +2637,6 @@ function renderRootFn(): string[] {
 		'    }',
 		'    ::sittir_core::slot::write_coordinate(at, false, w)',
 		'}',
-		'',
-		'/// Write `node` as the root `render_root` writes: nothing for a depth',
-		'/// token alone (`RenderSink::standalone_depth`), the node otherwise.',
-		'fn write_node_root<N: ::sittir_core::view::KindOf + ::sittir_core::render::Render>(',
-		'    node: &N,',
-		'    w: &mut dyn ::sittir_core::render::RenderSink,',
-		') -> ::sittir_core::render::RenderResult {',
-		'    let depth = [options::WHITESPACE.indent, options::WHITESPACE.dedent];',
-		'    if depth.into_iter().any(|kind| ::sittir_core::view::KindOf::kind_in(node, &[kind]) && w.standalone_depth(kind)) {',
-		'        return Ok(());',
-		'    }',
-		'    ::sittir_core::render::Render::render(node, w)',
-		'}',
 		''
 	];
 }
@@ -2676,7 +2663,7 @@ function renderRecordFn(): string[] {
 		`    ${sourceRoot}`,
 		'        return render_source_root(at, ctx);',
 		'    }',
-		'    with_record_node(root, reads, built, store, ctx, |node| render_root(ctx, |_| ::sittir_core::view::KindOf::kind_in(node, kind::ROOT_KINDS), |w| write_node_root(node, w)))',
+		'    with_record_node(root, reads, built, store, ctx, |node| render_root(ctx, |_| ::sittir_core::view::KindOf::kind_in(node, kind::ROOT_KINDS), |w| node.render(w)))',
 		'}',
 		'',
 		'/// Render the node a read left that `at` names as a render root: its',
@@ -4043,12 +4030,14 @@ function fixedSeatArm(path: string, fixed: FixedLiteral): string {
 	return `${path}(edges) => ::sittir_core::prepare::seat_site(table, ::sittir_core::types::KindId(${fixed.ownId})).map(|site| (edges, site)),`;
 }
 
-function renderFixedLiteralFn(fixed: FixedLiteral): string[] {
+function renderFixedLiteralFn(fixed: FixedLiteral, plan: RenderPlan): string[] {
 	const write = literalWrite(rustStringLiteral(fixed.text), fixed.text);
 	const body = fixed.immediate ? `{ w.seam(${TIGHT_KINDS}); ${write} }` : write;
 	const ownKind = fixed.ownId === undefined ? 'None' : `Some(::sittir_core::types::KindId(${fixed.ownId}))`;
+	const depth = fixed.ownId !== undefined && fixed.ownId !== 0 && (fixed.ownId === plan.indentId || fixed.ownId === plan.dedentId);
 	return [
 		`fn ${fixed.renderFn}(w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {`,
+		...(depth ? [`    if w.standalone_depth(::sittir_core::types::KindId(${fixed.ownId})) {`, '        return Ok(());', '    }'] : []),
 		`    ${layoutRenderCall('None', ownKind, fixed.owner, body)}`,
 		'}',
 		''

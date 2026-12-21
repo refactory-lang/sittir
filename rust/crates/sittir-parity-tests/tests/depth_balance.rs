@@ -151,6 +151,18 @@ fn a_depth_token_rendered_alone_as_a_node_writes_nothing() {
     assert_eq!(rendered, [(kind_ids::_INDENT, String::new()), (kind_ids::_DEDENT, String::new())]);
 }
 
+/// `render_to_string` hands a node to a fresh writer of its own, past every
+/// generated render entry: a depth token rendered there alone writes nothing
+/// too.
+#[test]
+fn a_depth_token_rendered_alone_through_render_to_string_writes_nothing() {
+    let rendered = depth_nodes_alone(|kind, _| {
+        let node = if kind == kind_ids::_INDENT { AnyNode::Indent } else { AnyNode::Dedent };
+        sittir_core::render::render_to_string(&node, sittir_core::spacing::WordMatcher::default_ident(), &options::WHITESPACE, "    ").expect("a render").into_bytes()
+    });
+    assert_eq!(rendered, [(kind_ids::_INDENT, String::new()), (kind_ids::_DEDENT, String::new())]);
+}
+
 #[cfg(feature = "arena")]
 #[test]
 fn a_depth_token_rendered_alone_as_a_built_unit_writes_nothing() {

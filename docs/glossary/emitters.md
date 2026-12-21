@@ -2380,8 +2380,8 @@ context and builds the writer from it: `.with_table(&options::WHITESPACE)` so
 `w.site(...)` resolves against this grammar's whitespace vocabulary,
 `.with_indent(&ctx.options.indent)`, and `.with_sources(ctx.sources)` so a
 `Coord` slot slices its bytes from the tree the engine still holds. It wraps
-the output `String` once, never per level, and writes a node root through
-`write_node_root` (`renderRootFn`).
+the output `String` once, never per level, and calls
+`node.render(&mut w)`.
 
 The `AnyNode` impl is one match: every kind variant delegates to the
 payload's `Render` (so a struct kind's trivia wrapper fires), a fixed-literal
@@ -2420,15 +2420,6 @@ that holds no owner to close it; anything else writes its bytes through
 `write_coordinate`. Only those two entries call it, once per render, with
 no frame open; a coordinate written inside a render goes through
 `write_coordinate` and keeps its depth move.
-
-The generated `write_node_root` writes a node root the same way: a native
-root's `Node` carrier in `render_node_dispatch`, and a built record's view
-in `render_record`. A node of the whitespace table's indent or dedent kind
-(`WhitespaceTable::indent`, `WhitespaceTable::dedent`) rendered alone
-writes nothing (`RenderSink::standalone_depth`); any other node renders.
-Only those two entries call it, so a node rendered inside a render pays no
-depth test: `render_framed` opens a frame around every node it writes, so a
-depth token inside one is never alone.
 
 ### `packages/codegen/src/emitters/render-module.ts::renderRecordFn`
 
@@ -3197,6 +3188,15 @@ line-terminated kind ends its line (`end_line_after`). The body marks
 `w.adjacent()` for an immediate kind and writes the text with
 `literalWrite` (an indent or dedent marker, a whitespace token as a token
 seam). Every arm that holds the kind calls this function.
+
+For the whitespace table's indent and dedent kinds (`RenderOptionsPlan`'s
+`indentId` and `dedentId`), the function first returns nothing when the
+token is rendered alone (`RenderSink::standalone_depth`), so its depth move
+never reaches a writer that holds no owner to close it. Every path that
+renders the token as a node reaches this check: a root's dispatch, a built
+record, `render_to_string`. No other node makes it, and a template that
+writes a depth move inline (`w.indent()`, `w.dedent(...)`) does not call
+this function.
 
 ### `packages/codegen/src/emitters/render-module.ts::layoutRenderCall`
 
