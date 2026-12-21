@@ -71,3 +71,84 @@ describe.each(storages)('what a read lets a view do, in %s storage', (storage) =
 		]);
 	});
 });
+
+async function ownedFunction(storage: Storage) {
+	const engine = await rust.createEngine({ nodeStorage: storage });
+	const root = engine.parse('fn f(a: i32, b: i32) {}\nfn h() {}\n');
+	const [item, sibling] = root.statements();
+	if (item === undefined || sibling === undefined || !engine.is.functionItem(item) || !engine.is.functionItem(sibling))
+		throw new Error('expected two functions');
+	return { engine, root, item, sibling };
+}
+
+const ends = [
+	['its release', ({ engine, root }: Awaited<ReturnType<typeof ownedFunction>>) => engine.release(root)],
+	["its engine's disposal", ({ engine }: Awaited<ReturnType<typeof ownedFunction>>) => engine.dispose()]
+] as const;
+
+describe.each(storages)("what an owner's end does to its views, in %s storage", (storage) => {
+	it.each(ends)(
+		'after %s, its views read on in object storage and refuse in arena storage, and what they returned by value keeps its data',
+		async (_, end) => {
+			const owned = await ownedFunction(storage);
+			const { engine, root, item } = owned;
+			try {
+				const named = item.name();
+				const again = Array.from(root.$query().$descendants)
+					.filter((node) => engine.is.identifier(node))
+					.find((node) => node.$text() === 'f');
+				if (again === undefined || !engine.is.identifier(named)) throw new Error('expected the identifier f twice');
+				const snapshot = item.$snapshot();
+				const at = (named as unknown as { readonly $_layout?: { readonly at?: { readonly $span?: unknown } } }).$_layout
+					?.at;
+				const span = at?.$span;
+				end(owned);
+				if (storage === 'object') {
+					expect([item.name() === named, root.statements().length, named.$text()]).toEqual([true, 2, 'f']);
+					expect([named.$equals(named), named.$equals(again), again.$equals(named), named.$equals(item)]).toEqual([
+						true,
+						true,
+						true,
+						false
+					]);
+				} else {
+					expect(() => item.name()).toThrow();
+					expect(() => root.statements()).toThrow();
+					expect(() => named.$text()).toThrow();
+					expect(() => String(item)).toThrow();
+					expect(() => root.$query()).toThrow();
+				}
+				expect([snapshot.$type, at?.$span]).toEqual([item.$type, span]);
+			} finally {
+				engine.dispose();
+			}
+		}
+	);
+
+	it('releasing a parsed child leaves its root and siblings readable', async () => {
+		const owned = await ownedFunction(storage);
+		const { engine, root, item, sibling } = owned;
+		try {
+			engine.release(item);
+			expect([String(root), String(sibling.name()), root.statements().length]).toEqual([
+				'fn f(a: i32, b: i32) {}\nfn h() {}\n',
+				'h',
+				2
+			]);
+		} finally {
+			engine.dispose();
+		}
+	});
+
+	it("a $with result is its own owner: its input's release leaves it readable", async () => {
+		const owned = await ownedFunction(storage);
+		const { engine, root, item } = owned;
+		try {
+			const renamed = item.$with.name(engine.build.identifier('g'));
+			engine.release(root);
+			expect([String(renamed), String(renamed.name())]).toEqual(['fn g(a: i32, b: i32) {}', 'g']);
+		} finally {
+			engine.dispose();
+		}
+	});
+});
