@@ -37464,7 +37464,7 @@ static GRAMMAR_WORD_MATCHER: ::sittir_core::spacing::WordMatcher = ::sittir_core
 pub fn render_node_dispatch(node: &RenderRoot, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<Vec<u8>, ::sittir_core::render::RenderError> {
     render_root(ctx, |w| ::sittir_core::view::KindTest::kind_in(node, w, kind::ROOT_KINDS), |w| match node {
         ::sittir_core::SlotValue::Coord(coord) => write_source_root(coord.into(), w),
-        ::sittir_core::SlotValue::Node(node) => node.render(w),
+        ::sittir_core::SlotValue::Node(node) => write_node_root(node, w),
     })
 }
 
@@ -37491,6 +37491,19 @@ fn write_source_root(
     ::sittir_core::slot::write_coordinate(at, false, w)
 }
 
+/// Write `node` as the root `render_root` writes: nothing for a depth
+/// token alone (`RenderSink::standalone_depth`), the node otherwise.
+fn write_node_root<N: ::sittir_core::view::KindOf + ::sittir_core::render::Render>(
+    node: &N,
+    w: &mut dyn ::sittir_core::render::RenderSink,
+) -> ::sittir_core::render::RenderResult {
+    let depth = [options::WHITESPACE.indent, options::WHITESPACE.dedent];
+    if depth.into_iter().any(|kind| ::sittir_core::view::KindOf::kind_in(node, &[kind]) && w.standalone_depth(kind)) {
+        return Ok(());
+    }
+    ::sittir_core::render::Render::render(node, w)
+}
+
 ::sittir_core::records_codec! {
 /// Render the record `root` names: a parsed root its source renders as
 /// the coordinate a native read of its row renders as; any other
@@ -37506,7 +37519,7 @@ pub fn render_record(
     if let Some(at) = ::sittir_core::arena::source_root(root, built, reads, store, ctx.sources).map_err(::sittir_core::render::RenderError::Record)? {
         return render_source_root(at, ctx);
     }
-    with_record_node(root, reads, built, store, ctx, |node| render_root(ctx, |_| ::sittir_core::view::KindOf::kind_in(node, kind::ROOT_KINDS), |w| node.render(w)))
+    with_record_node(root, reads, built, store, ctx, |node| render_root(ctx, |_| ::sittir_core::view::KindOf::kind_in(node, kind::ROOT_KINDS), |w| write_node_root(node, w)))
 }
 
 /// Render the node a read left that `at` names as a render root: its

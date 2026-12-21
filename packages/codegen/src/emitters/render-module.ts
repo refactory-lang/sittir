@@ -587,7 +587,7 @@ function renderTypedDispatch(
 	);
 	lines.push(`    render_root(ctx, |w| ::sittir_core::view::KindTest::kind_in(node, w, kind::ROOT_KINDS), |w| match node {`);
 	lines.push(`        ::sittir_core::SlotValue::Coord(coord) => write_source_root(coord.into(), w),`);
-	lines.push(`        ::sittir_core::SlotValue::Node(node) => node.render(w),`);
+	lines.push(`        ::sittir_core::SlotValue::Node(node) => write_node_root(node, w),`);
 	lines.push(`    })`);
 	lines.push(`}`);
 	lines.push('');
@@ -2637,6 +2637,19 @@ function renderRootFn(): string[] {
 		'    }',
 		'    ::sittir_core::slot::write_coordinate(at, false, w)',
 		'}',
+		'',
+		'/// Write `node` as the root `render_root` writes: nothing for a depth',
+		'/// token alone (`RenderSink::standalone_depth`), the node otherwise.',
+		'fn write_node_root<N: ::sittir_core::view::KindOf + ::sittir_core::render::Render>(',
+		'    node: &N,',
+		'    w: &mut dyn ::sittir_core::render::RenderSink,',
+		') -> ::sittir_core::render::RenderResult {',
+		'    let depth = [options::WHITESPACE.indent, options::WHITESPACE.dedent];',
+		'    if depth.into_iter().any(|kind| ::sittir_core::view::KindOf::kind_in(node, &[kind]) && w.standalone_depth(kind)) {',
+		'        return Ok(());',
+		'    }',
+		'    ::sittir_core::render::Render::render(node, w)',
+		'}',
 		''
 	];
 }
@@ -2663,7 +2676,7 @@ function renderRecordFn(): string[] {
 		`    ${sourceRoot}`,
 		'        return render_source_root(at, ctx);',
 		'    }',
-		'    with_record_node(root, reads, built, store, ctx, |node| render_root(ctx, |_| ::sittir_core::view::KindOf::kind_in(node, kind::ROOT_KINDS), |w| node.render(w)))',
+		'    with_record_node(root, reads, built, store, ctx, |node| render_root(ctx, |_| ::sittir_core::view::KindOf::kind_in(node, kind::ROOT_KINDS), |w| write_node_root(node, w)))',
 		'}',
 		'',
 		'/// Render the node a read left that `at` names as a render root: its',

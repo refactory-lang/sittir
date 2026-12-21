@@ -527,9 +527,6 @@ impl<T: Render + TriviaSeam> NodeLayout<T> {
         w: &mut dyn RenderSink,
         body: impl FnOnce(&mut dyn RenderSink) -> RenderResult,
     ) -> RenderResult {
-        if layout.is_none() && kind.is_some_and(|kind| w.standalone_depth(kind)) {
-            return Ok(());
-        }
         let trivia = layout.and_then(|layout| layout.trivia.as_ref());
         let edges = layout.and_then(|layout| layout.edges).unwrap_or_default();
         let origin = layout.and_then(|layout| layout.at.as_ref().or(layout.sides.as_ref())).map(crate::slot::NodeIdOrCoordinate::from);
@@ -910,7 +907,7 @@ mod tests {
     }
 
     #[test]
-    fn depth_tokens_have_no_text_alone_and_indent_inside_an_owner() {
+    fn depth_tokens_indent_inside_an_owner_and_stand_alone_only_outside_every_frame() {
         use crate::layout_kinds::LayoutKinds;
         use crate::spacing::{SpacingWriter, WordMatcher};
         const TABLE: crate::render::WhitespaceTable = crate::render::WhitespaceTable {
@@ -931,25 +928,20 @@ mod tests {
                 Ok(())
             })
         }
-        let write = |kind| {
-            let mut bytes = Vec::new();
-            let mut w = SpacingWriter::new(&mut bytes, WordMatcher::default_ident()).with_table(&TABLE).with_indent("  ");
-            match kind {
-                Some(arm) => token(&mut w, arm),
-                None => NodeLayout::<MockTrivia>::render(None, Some(KindId(9)), TriviaRole::Owner, &mut w, |w| {
-                    w.text("{")?;
-                    token(w, TABLE.indent)?;
-                    w.text("x")?;
-                    token(w, TABLE.dedent)?;
-                    w.text("}")
-                }),
-            }.unwrap();
-            w.finish().unwrap();
-            String::from_utf8(bytes).unwrap()
-        };
-        assert_eq!(write(Some(TABLE.indent)), "");
-        assert_eq!(write(Some(TABLE.dedent)), "");
-        assert_eq!(write(None), "{\n  x\n}");
+        let mut bytes = Vec::new();
+        let mut w = SpacingWriter::new(&mut bytes, WordMatcher::default_ident()).with_table(&TABLE).with_indent("  ");
+        assert!(w.standalone_depth(TABLE.indent) && w.standalone_depth(TABLE.dedent) && !w.standalone_depth(KindId(9)));
+        NodeLayout::<MockTrivia>::render(None, Some(KindId(9)), TriviaRole::Owner, &mut w, |w| {
+            assert!(!w.standalone_depth(TABLE.indent) && !w.standalone_depth(TABLE.dedent));
+            w.text("{")?;
+            token(w, TABLE.indent)?;
+            w.text("x")?;
+            token(w, TABLE.dedent)?;
+            w.text("}")
+        })
+        .unwrap();
+        w.finish().unwrap();
+        assert_eq!(String::from_utf8(bytes).unwrap(), "{\n  x\n}");
     }
 
     #[test]

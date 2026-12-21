@@ -131,3 +131,34 @@ fn a_depth_token_rendered_alone_as_a_source_root_writes_nothing() {
     let rendered = depth_tokens_alone(|coordinate, ctx| sittir_python::render::node::render_source_root((&coordinate).into(), ctx).expect("a render"));
     assert_eq!(rendered, [(kind_ids::_INDENT, String::new()), (kind_ids::_DEDENT, String::new())]);
 }
+
+/// What `render` writes of each depth token rendered alone, by its kind,
+/// through a table that holds no tree.
+fn depth_nodes_alone(render: impl Fn(KindId, &RenderContext<'_>) -> Vec<u8>) -> Vec<(KindId, String)> {
+    let options = options::defaults();
+    let trees: std::collections::HashMap<_, ParsedTree<PythonGrammar>> = std::collections::HashMap::new();
+    let sources = sittir_core::engine::ReadSources::new(&trees);
+    let ctx = RenderContext::new(&options, &sources);
+    [kind_ids::_INDENT, kind_ids::_DEDENT].into_iter().map(|kind| (kind, String::from_utf8(render(kind, &ctx)).expect("a render writes UTF-8"))).collect()
+}
+
+#[test]
+fn a_depth_token_rendered_alone_as_a_node_writes_nothing() {
+    let rendered = depth_nodes_alone(|kind, ctx| {
+        let node = if kind == kind_ids::_INDENT { AnyNode::Indent } else { AnyNode::Dedent };
+        render_node_parts(sittir_core::SlotValue::Node(node), ctx).expect("a render").1
+    });
+    assert_eq!(rendered, [(kind_ids::_INDENT, String::new()), (kind_ids::_DEDENT, String::new())]);
+}
+
+#[cfg(feature = "arena")]
+#[test]
+fn a_depth_token_rendered_alone_as_a_built_unit_writes_nothing() {
+    use sittir_core::arena::{Cell, CellAt, RecordGrammar as _};
+    let engine = Engine::new(PythonGrammar, options::defaults()).expect("an engine");
+    let rendered = depth_nodes_alone(|kind, ctx| {
+        let built = engine.written().built();
+        PythonGrammar.render_record(CellAt { cell: Cell::Unit { kind }, node: None, site: None }, Some(&*built), &*built, engine.written(), ctx).expect("a render")
+    });
+    assert_eq!(rendered, [(kind_ids::_INDENT, String::new()), (kind_ids::_DEDENT, String::new())]);
+}
