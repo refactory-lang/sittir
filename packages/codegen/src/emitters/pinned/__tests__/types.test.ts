@@ -129,7 +129,8 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the types modules through the 
 			['Union', arrayType(union), '(A | B)[]'],
 			['Verbatim', readonlyType(arrayType(verbatimType('A | null'))), 'readonly (A | null)[]'],
 			['Both', arrayType(intersectionType(typeIdentifier('A'), typeIdentifier('B'))), '(A & B)[]'],
-			['Seated', tupleType([restType(arrayType(union)), typeIdentifier('C')]), '[...(A | B)[], C]']
+			['Holes', arrayType(unionType([typeIdentifier('A'), literalType(null)])), '(A | null)[]'],
+			['Seated',tupleType([restType(arrayType(union)), typeIdentifier('C')]), '[...(A | B)[], C]']
 		];
 	};
 

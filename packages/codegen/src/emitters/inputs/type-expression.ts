@@ -5,7 +5,7 @@ export type TypeExpression =
 	| { readonly kind: 'typeIdentifier'; readonly name: string }
 	| { readonly kind: 'qualifiedIdentifier'; readonly qualifier: string; readonly name: string }
 	| { readonly kind: 'genericType'; readonly name: string; readonly typeArguments: readonly [TypeExpression, ...TypeExpression[]] }
-	| { readonly kind: 'literalType'; readonly value: string | number | boolean }
+	| { readonly kind: 'literalType'; readonly value: string | number | boolean | null }
 	| { readonly kind: 'unionType'; readonly members: readonly [TypeExpression, TypeExpression, ...TypeExpression[]] }
 	| { readonly kind: 'intersectionType'; readonly members: readonly [TypeExpression, TypeExpression, ...TypeExpression[]] }
 	| { readonly kind: 'objectType'; readonly members: readonly PropertySignature[] }

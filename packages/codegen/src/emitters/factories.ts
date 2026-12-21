@@ -22,8 +22,8 @@ import { foldMemberTypeText, foldNarrowingsOf, foldPositionsOf, foldPositionType
 import { interiorSlotGuards, numberInputType, numberTextArgs, numericLiteralSignature, numericConfigSlots, numericSlotKeys, optionalGroupPeers, numericSlotInputs } from './interior.ts';
 import { numericLeafShape, numericSlotShape } from '../compiler/model/interior.ts';
 import type { GeneratedIdTables } from '../dsl/symbol-table.ts';
-import type { PropertySignature } from './inputs/type-expression.ts';
-import { typeIdentifier } from './type-expression.ts';
+import type { PropertySignature, TypeExpression } from './inputs/type-expression.ts';
+import { literalType, printTypeExpression, typeIdentifier, unionType, verbatimType } from './type-expression.ts';
 import { kindIdRef, kindDiscriminantExpr, findKindEntryForLiteral } from './kind-discriminant.ts';
 import { collectKindEntries, findKindEntry, hasCatalogEntry, type KindEnumEntry } from '../compiler/model/kind-discriminant.ts';
 import {
@@ -983,9 +983,11 @@ export interface BuiltTypeSurface {
 	readonly maxArgs: number | undefined;
 }
 
-export function withHoles(f: { values: readonly NodeOrTerminal[] }, elemType: string): string {
-	return hasOptionalElements(f) ? `${elemType} | null` : elemType;
+export function holedType(f: { values: readonly NodeOrTerminal[] }, element: TypeExpression): TypeExpression {
+	return hasOptionalElements(f) ? unionType([element, literalType(null)]) : element;
 }
+
+export const withHoles = (f: { values: readonly NodeOrTerminal[] }, elemType: string): string => printTypeExpression(holedType(f, verbatimType(elemType)));
 
 export function restSetterType(
 	f: AssembledNonterminal,

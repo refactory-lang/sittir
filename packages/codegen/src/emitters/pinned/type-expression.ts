@@ -33,6 +33,7 @@ export function typeNodeOf(t: B, type: TypeExpression, verbatim?: VerbatimTypes)
 		}
 		case 'literalType':
 			if (typeof type.value === 'string') return t.literalType(stringOf(t, type.value));
+			if (type.value === null) return t.literalType(t.null);
 			if (typeof type.value === 'number') return t.literalType(t.number.decimal(String(type.value)));
 			return t.literalType(type.value ? t.true : t.false);
 		case 'unionType':

@@ -12,7 +12,7 @@ export const qualifiedIdentifier = (qualifier: string, name: string): TypeExpres
 
 export const genericType = (name: string, first: TypeExpression, ...rest: TypeExpression[]): TypeExpression => ({ kind: 'genericType', name, typeArguments: [first, ...rest] });
 
-export function literalType(value: string | number | boolean): TypeExpression {
+export function literalType(value: string | number | boolean | null): TypeExpression {
 	if (typeof value === 'number' && !Number.isSafeInteger(value)) throw new Error(`a literal type holds a non-negative integer, not ${value}`);
 	if (typeof value === 'number' && value < 0) throw new Error(`a literal type holds a non-negative integer, not ${value}`);
 	return { kind: 'literalType', value };
@@ -57,7 +57,7 @@ export const printPropertyName = (name: PropertyName): string => (typeof name ==
 
 export function computedPropertyName(key: TypeExpression): PropertyName {
 	if (key.kind !== 'qualifiedIdentifier' && key.kind !== 'literalType') throw new Error(`a computed property name is a qualified identifier or a literal, not a ${key.kind}`);
-	if (key.kind === 'literalType' && typeof key.value === 'boolean') throw new Error('a computed property name is not a boolean literal');
+	if (key.kind === 'literalType' && (typeof key.value === 'boolean' || key.value === null)) throw new Error('a computed property name is not a boolean or null literal');
 	return { kind: 'computedPropertyName', key };
 }
 

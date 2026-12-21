@@ -7112,7 +7112,7 @@ Builds one property signature of an object type or interface through the pinned 
 
 ### `packages/codegen/src/emitters/type-expression.ts::literalType`
 
-The type expression of a string, number or boolean literal. A number is a non-negative integer, since that is all the pinned builders write as a literal type; any other number is refused here.
+The type expression of a string, number, boolean or `null` literal. A number is a non-negative integer, since that is all the pinned builders write as a literal type; any other number is refused here.
 
 ### `packages/codegen/src/emitters/type-expression.ts::unionType`
 
@@ -7516,7 +7516,7 @@ A kind with setters, or that owns a list, stamps `__slotHints__` (`slotHintMembe
 
 Returns the type-only `__slotHints__` member of a kind interface: one `SlotHint` per setter of the kind's built surface (an optional slot whose read is a never-empty list takes that read in place of its input's arrays, `NonEmptyArray<E> | undefined`, so what it reads passes back and an empty array is refused), whose config is the union of the configs of the groups the slot seats (`elementConfigsOf`), keyed by the setter name that its accessor and `$with` share, `$listView` when `listViewHint` is defined, `$flat` (the union of one `FlatHint` per entry of `groupSeatHints`) when the node seats a group, and `$listSlots` with one `ListSlotHint` per slot `listSlotHints` names, carrying the element config only for a list whose element group has one. The node surface types read these hints and never re-derive a slot's input, or whether a kind or a slot holds a list, from storage keys.
 
-### `packages/codegen/src/emitters/types.ts::enumStorageDiscriminantExpr`
+### `packages/codegen/src/emitters/types.ts::enumStorageDiscriminantType`
 
 #### body
 
@@ -9267,6 +9267,10 @@ The construction surface of a separated list. Its `BuildArgs` / `LooseArgs` are 
 ### `packages/codegen/src/emitters/factories.ts::slotSetter`
 
 What one slot's `$with` setter takes, as parts. Every multi-valued slot takes rest arguments (`restSetterType`); any other slot takes one value, typed through `setterElemType`. The factory `$with`, the form `$with` and the wrap `$with` all ask this one derivation whether a setter is rest, so a list setter has the same call shape in every grammar and on parsed and built nodes alike. A slot every arm that holds it needs (`armRequired`, from `armRequiredSlot`) takes a setter that is not optional: one value is `NonNullable`, as for a slot required on its own, and a rest setter takes a non-empty list (`restSetterType`).
+
+### `packages/codegen/src/emitters/factories.ts::holedType`
+
+The type expression behind `withHoles`: the element type, in a union with `null` when the slot's positions may be individually blank. The types module takes the expression; `withHoles` prints it for the setters.
 
 ### `packages/codegen/src/emitters/factories.ts::withHoles`
 
