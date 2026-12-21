@@ -9,7 +9,7 @@ import { evaluateTempGrammar } from '../../__tests__/helpers/temp-grammar.ts';
 import { bootstrapDir, isBootstrapped } from '../../bootstrap/bootstrap.ts';
 import { emitThroughPin } from '../pinned/__tests__/support.ts';
 import { emitTypesModules } from '../types.ts';
-import { emitIs } from '../is.ts';
+import { isEmitInput } from '../is.ts';
 
 const UPSTREAM = {
 	extras: '/\\s/',
@@ -60,7 +60,7 @@ it.skipIf(!isBootstrapped(bootstrapDir()))('a bare word reaches a slot only thro
 		writeFileSync(join(dir, 'kinds.ts'), emitThroughPin('src/kinds.ts', modules.kinds).text!);
 		writeFileSync(join(dir, 'types.ts'), modules.types);
 		writeFileSync(join(dir, 'types-internal.ts'), modules.internal);
-		writeFileSync(join(dir, 'is.ts'), emitIs({ grammar: 'demo', nodeMap, generatedIdTables }));
+		writeFileSync(join(dir, 'is.ts'), emitThroughPin('src/is.ts', isEmitInput({ grammar: 'demo', nodeMap, generatedIdTables })).text!);
 		writeFileSync(join(dir, 'check.ts'), CHECK);
 		writeFileSync(
 			join(dir, 'tsconfig.json'),
