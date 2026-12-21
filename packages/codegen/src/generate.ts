@@ -47,7 +47,7 @@ import { surfaceCompilation } from './emitters/surface/diagnostics.ts';
 export interface GeneratedFiles {
 	types: string;
 	typesInternal: string;
-	kinds: string | undefined;
+	kinds: string;
 	portableTyped: PortableTypedOutput | undefined;
 	descriptor: string;
 	renderEngine: string;
@@ -271,7 +271,7 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 			);
 		}
 
-		const [renderEngine, api, backend, consts, options] = await Promise.all([
+		const [renderEngine, api, backend, consts, options, kinds] = await Promise.all([
 			moduleText('src/render-engine.ts', 'render-engine.ts', renderEngineEmitInput({ grammar: cfg.grammar, rootTypeName, rootTreeTypeName })),
 			moduleText(
 				'src/api.ts',
@@ -288,7 +288,8 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 			),
 			moduleText('src/backend.ts', 'backend.ts', backendEmitInput({ grammar: cfg.grammar })),
 			moduleText('src/consts.ts', 'consts.ts', emitted.consts),
-			moduleText('src/options.ts', 'options.ts', emitted.options)
+			moduleText('src/options.ts', 'options.ts', emitted.options),
+			moduleText('src/kinds.ts', 'kinds.ts', emitted.kinds)
 		]);
 
 		const result: GeneratedFiles = {
@@ -297,7 +298,7 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 			backend,
 			types: emitted.types,
 			typesInternal: emitted.typesInternal,
-			kinds: emitted.kinds,
+			kinds,
 			descriptor,
 			templates: emitted.templates,
 			factories: emitted.factories,

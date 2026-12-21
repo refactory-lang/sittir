@@ -4916,10 +4916,22 @@ A supertype copy (`node-map.ts::isSupertypeCopy`) falls in no category, so no ty
  */
 ```
 
-### `packages/codegen/src/emitters/types.ts::emitKindsModule`
+### `packages/codegen/src/emitters/types.ts::kindsEmitInput`
 
-The grammar's `kinds.ts`: the runtime kind-id enum `TSKindId` alone, frozen, so a module that needs kind ids at run time (the guards, the descriptor) imports a few kilobytes rather than the types module. The `ERROR` kind's member (`TSKindId.Error`) is followed by a `satisfies typeof ERROR_KIND_ID` check, so a grammar whose `TSKindId` holds another value fails its own type-check; `kind_ids.rs`'s const assert is the Rust side of the same check. `types.ts` imports the enum from it and re-exports it, so `TSKindId` has one declaration, and every generated module that reads kind ids at run time imports this module. A nameless entry (`kind-discriminant.ts::KindEnumEntry`) gets no member. `emitKindIdEnumAndLookups` leaves out only the rows no node carries (`kind-discriminant.ts::isHiddenCopyEntry`): a nameless copy a parse carries keeps its `KIND_NAMES` and `KIND_DISPLAY_NAMES` rows, and `kindIdFromName` returns its bare id, which its return type names beside `TSKindId`.
+The emit input of the grammar's `kinds.ts` (`inputs/kinds.ts::KindsEmitInput`, written by `pinned/kinds.ts::emitKinds`): the runtime kind-id enum `TSKindId` alone, frozen, so a module that needs kind ids at run time (the guards, the descriptor) imports a few kilobytes rather than the types module. The `ERROR` kind's member (`TSKindId.Error`) is followed by a `satisfies typeof ERROR_KIND_ID` check, so a grammar whose `TSKindId` holds another value fails its own type-check; `kind_ids.rs`'s const assert is the Rust side of the same check. `types.ts` imports the enum from it and re-exports it, so `TSKindId` has one declaration, and every generated module that reads kind ids at run time imports this module. A nameless entry (`kind-discriminant.ts::KindEnumEntry`) gets no member. `emitKindIdEnumAndLookups` leaves out only the rows no node carries (`kind-discriminant.ts::isHiddenCopyEntry`): a nameless copy a parse carries keeps its `KIND_NAMES` and `KIND_DISPLAY_NAMES` rows, and `kindIdFromName` returns its bare id, which its return type names beside `TSKindId`.
 
+
+### `packages/codegen/src/emitters/inputs/kinds.ts::KindMemberInput`
+
+One member of `TSKindId`: its name and its id.
+
+### `packages/codegen/src/emitters/inputs/kinds.ts::KindsEmitInput`
+
+What `src/kinds.ts` says: the members of `TSKindId` in catalog order, and the name of the `ERROR` member that the module checks against `ERROR_KIND_ID`. Nothing else in the module depends on the grammar.
+
+### `packages/codegen/src/emitters/pinned/kinds.ts::emitKinds`
+
+Builds `src/kinds.ts` through the pinned builders: the type import of `ERROR_KIND_ID`, the exported enum, `Object.freeze(TSKindId)` and the `void (TSKindId.<error> satisfies typeof ERROR_KIND_ID)` check. An input with no member builds an empty enum.
 ### `packages/codegen/src/emitters/types.ts::emitKindIdEnumAndLookups`
 
 ```text
