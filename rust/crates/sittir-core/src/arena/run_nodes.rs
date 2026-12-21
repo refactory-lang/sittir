@@ -215,59 +215,86 @@ pub struct SlotNode {
 
 /// Visits the nodes the slots of the record at `at` hold, in its shape's
 /// order, from its cells and slot words alone, so a parsed record and a
-/// built one are walked alike: a flag or count as the kind its slot holds,
-/// a unit, leaf or record as its cell holds it, each item of a list in
-/// turn, and no cell naming the record's own node. A kind with no record
-/// shape holds no slots. Stops at the first visit answering `false`.
+/// built one are walked alike: each slot as [`slot_into`] reads it. A kind
+/// with no record shape holds no slots. Stops at the first visit answering
+/// `false`.
+///
+/// # Errors
+///
+/// What [`slot_into`] refuses.
+pub fn slots_into(arena: &dyn ArenaRead, shape: super::ReadShape, at: Address, visit: &mut dyn FnMut(SlotNode) -> Result<bool, ArenaError>) -> Result<bool, ArenaError> {
+    let Some(held) = HeldSlots::of(arena, shape, at)? else { return Ok(true) };
+    for &slot in held.record.order {
+        if !held.visit(slot, visit)? {
+            return Ok(false);
+        }
+    }
+    Ok(true)
+}
+
+/// Visits the nodes one slot of the record at `at` holds, `slot` being one
+/// of its shape's (`RecordShape::slots` by number, or `order`): a flag or
+/// count as the kind its slot holds, a unit, leaf or record as its cell
+/// holds it, each item of a list in turn, and no cell naming the record's
+/// own node. An absent optional slot and an empty list visit nothing; a kind
+/// with no record shape holds no slots. Answers `false` when a visit does.
 ///
 /// # Errors
 ///
 /// `ArenaError::Malformed` for a slot word or cell the shape names that
 /// the record lacks, and what reading a cell, list or side record refuses.
-pub fn slots_into(arena: &dyn ArenaRead, shape: super::ReadShape, at: Address, visit: &mut dyn FnMut(SlotNode) -> Result<bool, ArenaError>) -> Result<bool, ArenaError> {
-    let (shape_of, named) = shape;
-    let Some(record) = shape_of(arena.header_kind(at)?) else { return Ok(true) };
-    let own = SideFacts::at_site_at(arena, super::side_of(arena, at)?)?;
-    let words = arena.words(at, record.words)?;
-    let held_by = |cell: CellShape, item: usize, held: Cell| -> Result<Option<SlotNode>, ArenaError> {
-        let item = crate::types::narrow(item);
-        let site = crate::trivia_store::Site { holder: at, word: cell.word, item: crate::types::ItemIndex(item) };
-        let (site, kind) = match held {
-            Cell::Unit { kind } if kind != KindId::BLANK => (NodeSite::Unit(site), kind),
-            Cell::Leaf { kind, .. } if own != Some(CellSite { word: cell.word, item }) => (NodeSite::Leaf(site), kind),
-            Cell::Child { at: child, .. } => (NodeSite::Record(child), arena.header_kind(child)?),
-            _ => return Ok(None),
-        };
-        Ok(Some(SlotNode { site, kind, field: cell.field, named: cell.shows_named(kind, named) }))
-    };
-    for part in record.order {
-        match *part {
-            BodySlot::Flag { word, bit, kind, field, .. } => {
-                let held = *words.get(word as usize).ok_or(malformed("flag word", at))?;
-                if held >> bit & 1 == 1 && !visit(SlotNode { site: NodeSite::Flag { holder: at, word, bit }, kind, field, named: named(kind) })? {
-                    return Ok(false);
+pub fn slot_into(arena: &dyn ArenaRead, shape: super::ReadShape, at: Address, slot: BodySlot, visit: &mut dyn FnMut(SlotNode) -> Result<bool, ArenaError>) -> Result<bool, ArenaError> {
+    match HeldSlots::of(arena, shape, at)? {
+        Some(held) => held.visit(slot, visit),
+        None => Ok(true),
+    }
+}
+
+/// A record as its slots are read: its shape, its own node's site and its
+/// words, read once however many of its slots are visited.
+struct HeldSlots<'a> {
+    arena: &'a dyn ArenaRead,
+    at: Address,
+    record: RecordShape,
+    named: fn(KindId) -> bool,
+    own: Option<CellSite>,
+    words: &'a [u32],
+}
+
+impl<'a> HeldSlots<'a> {
+    fn of(arena: &'a dyn ArenaRead, (shape_of, named): super::ReadShape, at: Address) -> Result<Option<Self>, ArenaError> {
+        let Some(record) = shape_of(arena.header_kind(at)?) else { return Ok(None) };
+        let own = SideFacts::at_site_at(arena, super::side_of(arena, at)?)?;
+        let words = arena.words(at, record.words)?;
+        Ok(Some(Self { arena, at, record, named, own, words }))
+    }
+
+    fn visit(&self, slot: BodySlot, visit: &mut dyn FnMut(SlotNode) -> Result<bool, ArenaError>) -> Result<bool, ArenaError> {
+        let (arena, at) = (self.arena, self.at);
+        let word = |word: u32, what: &'static str| self.words.get(word as usize).copied().ok_or(malformed(what, at));
+        match slot {
+            BodySlot::Flag { word: flag, bit, kind, field, .. } => {
+                if word(flag, "flag word")? >> bit & 1 == 1 {
+                    return visit(SlotNode { site: NodeSite::Flag { holder: at, word: flag, bit }, kind, field, named: (self.named)(kind) });
                 }
             }
-            BodySlot::Count { word, kind, field, .. } => {
-                let held = *words.get(word as usize).ok_or(malformed("count word", at))?;
-                for item in 0..held {
-                    if !visit(SlotNode { site: NodeSite::Count { holder: at, word, item }, kind, field, named: named(kind) })? {
+            BodySlot::Count { word: count, kind, field, .. } => {
+                for item in 0..word(count, "count word")? {
+                    if !visit(SlotNode { site: NodeSite::Count { holder: at, word: count, item }, kind, field, named: (self.named)(kind) })? {
                         return Ok(false);
                     }
                 }
             }
             BodySlot::Cell(cell) => {
-                let cell = *record.cells.get(usize::from(cell)).ok_or(malformed("body slot cell", at))?;
-                let held = *words.get(cell.word as usize).ok_or(malformed("cell word", at))?;
+                let cell = *self.record.cells.get(usize::from(cell)).ok_or(malformed("body slot cell", at))?;
+                let held = word(cell.word, "cell word")?;
                 if !cell.run {
-                    if let Some(node) = held_by(cell, 0, Cell::decode(CellWord(held), arena)?)? {
-                        if !visit(node)? {
-                            return Ok(false);
-                        }
+                    if let Some(node) = self.held_by(cell, 0, Cell::decode(CellWord(held), arena)?)? {
+                        return visit(node);
                     }
                 } else if held != 0 {
                     for (item, value) in ListCell::of_word(CellWord(held), arena)?.cells(arena)?.enumerate() {
-                        if let Some(node) = held_by(cell, item, Cell::decode(value, arena)?)? {
+                        if let Some(node) = self.held_by(cell, item, Cell::decode(value, arena)?)? {
                             if !visit(node)? {
                                 return Ok(false);
                             }
@@ -276,8 +303,20 @@ pub fn slots_into(arena: &dyn ArenaRead, shape: super::ReadShape, at: Address, v
                 }
             }
         }
+        Ok(true)
     }
-    Ok(true)
+
+    fn held_by(&self, cell: CellShape, item: usize, held: Cell) -> Result<Option<SlotNode>, ArenaError> {
+        let item = crate::types::narrow(item);
+        let site = crate::trivia_store::Site { holder: self.at, word: cell.word, item: crate::types::ItemIndex(item) };
+        let (site, kind) = match held {
+            Cell::Unit { kind } if kind != KindId::BLANK => (NodeSite::Unit(site), kind),
+            Cell::Leaf { kind, .. } if self.own != Some(CellSite { word: cell.word, item }) => (NodeSite::Leaf(site), kind),
+            Cell::Child { at: child, .. } => (NodeSite::Record(child), self.arena.header_kind(child)?),
+            _ => return Ok(None),
+        };
+        Ok(Some(SlotNode { site, kind, field: cell.field, named: cell.shows_named(kind, self.named) }))
+    }
 }
 
 impl<'t> RunNodes<'t> {
