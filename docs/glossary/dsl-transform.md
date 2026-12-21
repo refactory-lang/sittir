@@ -1794,7 +1794,7 @@ The arms a forms split gives: each arm, with every arm that is itself a forms ch
 
 ### `packages/codegen/src/dsl/transform/transform.ts::applyPatchSet`
 
-Applies one patch set: records its sites, then applies it in path mode when any key is a path or any value a placeholder of the listed kinds, and flat otherwise. A flat set indexes the members of the first SEQ under the rule; on a CHOICE it indexes inside every arm, so a plain index there never selects an arm. A flat set applies through `appliedAtSite`, keyed by its keys joined with `, `, so a set that no position of the rule takes is `edit-site-missing`.
+Applies one patch set: records its sites, then applies it in path mode when any key is a path or any value a function or a placeholder whose form is in `PATH_MODE_PLACEHOLDERS`, and flat otherwise: a `field()` or `preference()` value, a rule or a literal leaves a set of index keys flat. A flat set indexes the members of the first SEQ under the rule; on a CHOICE it indexes inside every arm, so a plain index there never selects an arm. A flat set applies through `appliedAtSite`, keyed by its keys joined with `, `, so a set that no position of the rule takes is `edit-site-missing`.
 
 ### `packages/codegen/src/dsl/transform/transform.ts::recordFieldEffect`
 
@@ -1855,6 +1855,14 @@ The content of an optional when the path step addresses it: index 0 of an `OPTIO
 ### `packages/codegen/src/dsl/transform/transform.ts::SiblingVariantHoistPlan`
 
 What `planSiblingVariantHoist` hands `buildHoistedVariants`: the prec stack, the body each arm takes, the choice and its arms, the variant paths, the arms an enrich lift carries, and the records of the empty choices the hoist erases: by arm for those the arm's variant takes the place of (`armErased`), the rest for the rebuilt choice (`erased`). `tryHoistSiblingVariants` records those once the hoist is going ahead.
+
+### `packages/codegen/src/dsl/transform/transform.ts::PATH_MODE_PLACEHOLDERS`
+
+The placeholder forms (`__sittirPlaceholder`) whose value puts a patch set in path mode (`applyPatchSet`), with a function value. `field` and `preference` are not among them, so a set of index keys whose values are fields, preferences, rules or literals runs flat. The edits type check reads the same list (`dsl/wire/wire.ts::RunsFlat`), so the type knows which sets run flat.
+
+### `packages/codegen/src/dsl/transform/transform.ts::isPathModePlaceholder`
+
+Whether a patch value is a placeholder whose form is in `PATH_MODE_PLACEHOLDERS`: the value half of `applyPatchSet`'s path-mode test, beside a function value.
 
 ### `packages/codegen/src/dsl/transform/transform-path.ts::reconstructPrec`
 

@@ -1,4 +1,4 @@
-import type { GrammarRule, PrecRuleUnion } from '@sittir/model/grammar-json';
+import type { GrammarRule } from '@sittir/model/grammar-json';
 import type { FieldPlaceholder } from '../dsl/primitives/field.ts';
 import type { VariantPlaceholder } from '../dsl/primitives/variant.ts';
 import type { AliasPlaceholder } from '../dsl/primitives/alias.ts';
@@ -13,104 +13,140 @@ import type { RenamePlaceholder } from '../dsl/primitives/rename.ts';
 import type { RefinePlaceholder } from '../dsl/primitives/refine.ts';
 import type { FieldLike } from '../types/runtime-shapes.ts';
 import type { ReplacingFn } from '@sittir/model/transform';
+import type { ParserHiddenName } from '@sittir/model/rule-patterns';
 
-type PeelPrec<N> = N extends PrecRuleUnion ? PeelPrec<N['content']> : N;
-
+type Prec = { readonly type: 'PREC' | 'PREC_LEFT' | 'PREC_RIGHT' | 'PREC_DYNAMIC'; readonly content: unknown };
 type Container = { readonly type: 'SEQ' | 'CHOICE'; readonly members: readonly unknown[] };
 type Field = { readonly type: 'FIELD'; readonly name: string; readonly content: unknown };
-type Wrapper = {
-	readonly type: 'ALIAS' | 'REPEAT' | 'REPEAT1' | 'TOKEN' | 'IMMEDIATE_TOKEN';
-	readonly content: unknown;
-};
+type Wrapper = { readonly type: 'OPTIONAL' | 'REPEAT' | 'REPEAT1' | 'FIELD' | 'TOKEN' | 'IMMEDIATE_TOKEN'; readonly content: unknown };
+type Alias = { readonly type: 'ALIAS'; readonly content: unknown };
 type Symbol = { readonly type: 'SYMBOL'; readonly name: string };
-type Leaf = { readonly type: 'STRING' };
-type Opaque = { readonly type: '?' };
+type LiftSymbol = Symbol & { readonly annotations: { readonly symbolSource: 'group-lift' } };
+type VisibleGroupAlias = Alias & { readonly annotations: { readonly aliasSource: 'visible-group' } };
+type EnrichedField = Field & { readonly annotations: { readonly fieldSource: 'enriched' } };
+type ShownAlias = { readonly type: 'ALIAS'; readonly named: true; readonly value: string; readonly content: Symbol };
 
-type Literal<N> = N extends { readonly type: 'STRING'; readonly value: infer V extends string } ? `"${V}"` : never;
+type NoRules = Record<never, never>;
 
-type Kinds<N> = N extends PrecRuleUnion
-	? Kinds<N['content']>
-	: N extends Container
-		? Kinds<N['members'][number]>
-		: N extends { readonly type: 'REPEAT' | 'REPEAT1' | 'TOKEN' | 'IMMEDIATE_TOKEN'; readonly content: infer C }
-			? Kinds<C>
-			: N extends Symbol
-				? N['name']
-				: never;
+export type PeelPrec<N> = N extends Prec ? PeelPrec<N['content']> : N;
 
-type MatchKind<N, K extends string> = K extends Kinds<N> ? { readonly type: 'SYMBOL'; readonly name: K } : never;
+type RuleOf<K, Rules> = K extends keyof Rules ? Rules[K] : never;
 
-type NamedFields<N, L extends string> = N extends PrecRuleUnion
-	? NamedFields<N['content'], L>
-	: N extends Field
-		? N extends { readonly name: L }
-			? N['content']
-			: never
-		: N extends Container
-			? NamedFields<N['members'][number], L>
-			: N extends { readonly type: 'REPEAT' | 'REPEAT1' | 'TOKEN' | 'IMMEDIATE_TOKEN'; readonly content: infer C }
-				? NamedFields<C, L>
-				: never;
+type AllPass<R> = [R] extends [never] ? false : false extends R ? false : 'error' extends R ? 'error' : true;
 
-type FieldBelow<P, S extends string> = S extends `${infer L}:` ? NamedFields<P, L> : never;
+type AnyPasses<R> = 'error' extends R ? 'error' : true extends R ? true : false;
 
-type FromEnd<M extends readonly unknown[], K extends number, Acc extends unknown[] = [0]> = M extends readonly [
-	...infer Init,
-	infer Last
-]
+type FromEnd<M extends readonly unknown[], K extends number, Acc extends unknown[] = [0]> = M extends readonly [...infer Init, infer Last]
 	? Acc['length'] extends K
 		? Last
 		: FromEnd<Init, K, [...Acc, 0]>
 	: never;
 
-type StepMembers<M extends readonly unknown[], S extends string, Beyond> = S extends '_'
-	? M[number]
-	: S extends `-${infer K extends number}`
-		? FromEnd<M, K> | Beyond
-		: S extends `${number}`
-			? S extends keyof M
-				? M[S]
-				: Beyond
-			: S extends Literal<M[number]>
-				? Leaf
+type MemberAt<M extends readonly unknown[], S extends string> = S extends `-${infer K extends number}` ? FromEnd<M, K> : S extends `${number}` & keyof M ? M[S] : never;
+
+type FirstLiteral<M extends readonly unknown[], T extends string> = M extends readonly [infer H, ...infer R]
+	? H extends { readonly type: 'STRING'; readonly value: T }
+		? H
+		: FirstLiteral<R, T>
+	: never;
+
+type Apply<N, Segs extends readonly string[], Minted extends string, Rules> = [N] extends [never] ? false : ApplyAt<PeelPrec<N>, Segs, Minted, Rules>;
+
+type ApplyAt<N, Segs extends readonly string[], Minted extends string, Rules> = Segs extends readonly []
+	? true
+	: N extends LiftSymbol
+		? Apply<RuleOf<N['name'], Rules>, Segs, Minted, Rules>
+		: N extends VisibleGroupAlias
+			? Apply<N['content'], Segs, Minted, Rules>
+			: Segs extends readonly [infer S extends string, ...infer Rest extends string[]]
+				? true extends MintedLabel<N, S, Rest, Minted, Rules>
+					? true
+					: Step<N, S, Rest, Minted, Rules>
 				: never;
 
-type Step<P, S extends string> = P extends Opaque
-	? Opaque
-	: P extends Container
-	?
-			| StepMembers<P['members'], S, P extends { readonly type: 'CHOICE' } ? Opaque : never>
-			| (S extends `(${infer K})` ? MatchKind<P, K> : never)
-			| FieldBelow<P, S>
-	: P extends Field
-		? S extends '0' | '-1' | '_' | `${P['name']}:`
-			? P['content']
-			: S extends Literal<P['content']>
-				? Leaf
+type Step<N, S extends string, Rest extends readonly string[], Minted extends string, Rules> = S extends `"${string}"`
+	? PositionalStep<N, S, Rest, Minted, Rules>
+	: S extends `(${infer Body})`
+		? Body extends `${infer K} as ${string}`
+			? AllPass<KindMatches<N, K, true, Rest, Minted, Rules, false, never>>
+			: AllPass<KindMatches<N, Body, false, Rest, Minted, Rules, false, never>>
+		: S extends `${infer L}:`
+			? FieldStep<N, L, Rest, Minted, Rules>
+			: PositionalStep<N, S, Rest, Minted, Rules>;
+
+type PositionalStep<N, S extends string, Rest extends readonly string[], Minted extends string, Rules> = N extends Container
+	? S extends '_'
+		? AnyPasses<Apply<N['members'][number], Rest, Minted, Rules>>
+		: S extends `"${infer T}"`
+			? Apply<FirstLiteral<N['members'], T>, Rest, Minted, Rules>
+			: Apply<MemberAt<N['members'], S>, Rest, Minted, Rules>
+	: N extends Wrapper | Alias
+		? S extends '_' | '0' | '-1'
+			? Apply<N['content'], Rest, Minted, Rules>
+			: S extends `"${infer T}"`
+				? N['content'] extends { readonly type: 'STRING'; readonly value: T }
+					? Apply<N['content'], Rest, Minted, Rules>
+					: false
+				: false
+		: false;
+
+type FieldStep<N, L extends string, Rest extends readonly string[], Minted extends string, Rules> = N extends Field
+	? N['name'] extends L
+		? Apply<N['content'], Rest, Minted, Rules>
+		: 'error'
+	: AllPass<FieldMatches<N, L, Rest, Minted, Rules, never>>;
+
+type FieldMatches<N, L extends string, Rest extends readonly string[], Minted extends string, Rules, Seen extends string> = N extends Prec
+	? FieldMatches<N['content'], L, Rest, Minted, Rules, Seen>
+	: N extends LiftSymbol
+		? N['name'] extends Seen
+			? never
+			: FieldMatches<RuleOf<N['name'], Rules>, L, Rest, Minted, Rules, Seen | N['name']>
+		: N extends Field
+			? N['name'] extends L
+				? Apply<N['content'], Rest, Minted, Rules>
 				: never
-		: P extends { readonly type: 'TOKEN' | 'IMMEDIATE_TOKEN'; readonly content: unknown }
-			? S extends `${number}`
-				? P['content'] | Opaque
-				: S extends '-1' | '_'
-					? P['content']
-					: S extends Literal<P['content']>
-						? Leaf
-						: FieldBelow<P, S>
-		: P extends Wrapper
-			? S extends '0' | '-1' | '_'
-				? P['content']
-				: S extends Literal<P['content']>
-					? Leaf
-					: S extends `(${infer K})`
-						? P extends { readonly type: 'ALIAS' }
-							? never
-							: MatchKind<P, K>
-						: FieldBelow<P, S>
-			: P extends Symbol
-				? S extends `(${P['name']})`
-					? P
+			: N extends Container
+				? FieldMatches<N['members'][number], L, Rest, Minted, Rules, Seen>
+				: N extends Wrapper
+					? FieldMatches<N['content'], L, Rest, Minted, Rules, Seen>
+					: never;
+
+type Entered<K extends string, As extends boolean, Rest extends readonly string[], Minted extends string, Rules> = [Rest, As] extends [readonly [], false]
+	? true
+	: K extends keyof Rules
+		? Apply<Rules[K], Rest, Minted, Rules>
+		: false;
+
+type KindMatches<N, K extends string, As extends boolean, Rest extends readonly string[], Minted extends string, Rules, InField extends boolean, Seen extends string> = N extends Prec
+	? KindMatches<N['content'], K, As, Rest, Minted, Rules, InField, Seen>
+	: N extends LiftSymbol
+		? N['name'] extends Seen
+			? never
+			: KindMatches<RuleOf<N['name'], Rules>, K, As, Rest, Minted, Rules, InField, Seen | N['name']>
+		: N extends Symbol
+			? N['name'] extends K
+				? InField extends true
+					? never
+					: Entered<K, As, Rest, Minted, Rules>
+				: N['name'] extends ParserHiddenName & keyof Rules
+					? N['name'] extends Seen
+						? never
+						: KindMatches<Rules[N['name']], K, As, Rest, Minted, Rules, false, Seen | N['name']>
 					: never
-				: never;
+			: N extends ShownAlias
+				? N['value'] extends K
+					? InField extends true
+						? never
+						: Entered<N['content']['name'], As, Rest, Minted, Rules>
+					: never
+				: N extends Field
+					? KindMatches<N['content'], K, As, Rest, Minted, Rules, InField extends true ? true : N extends EnrichedField ? false : true, Seen>
+					: N extends Wrapper
+						? KindMatches<N['content'], K, As, Rest, Minted, Rules, InField, Seen>
+						: N extends Container
+							? KindMatches<N['members'][number], K, As, Rest, Minted, Rules, InField, Seen>
+							: never;
 
 export type Segments<P extends string> = P extends `"${infer Lit}"/${infer Rest}`
 	? [`"${Lit}"`, ...Segments<Rest>]
@@ -120,21 +156,17 @@ export type Segments<P extends string> = P extends `"${infer Lit}"/${infer Rest}
 			? [Seg, ...Segments<Rest>]
 			: [P];
 
-type MintedLabel<N, S extends string, Rest extends string[], Minted extends string> = S extends `${infer L}:`
+type MintedLabel<N, S extends string, Rest extends readonly string[], Minted extends string, Rules> = S extends `${infer L}:`
 	? [L] extends [Minted]
 		? PeelPrec<N> extends Field
-			? false
-			: Walk<N, Rest, Minted>
-		: false
-	: false;
+			? Apply<PeelPrec<N>['content'], Rest, Minted, Rules>
+			: Apply<N, Rest, Minted, Rules>
+		: never
+	: never;
 
-type Walk<N, Segs extends readonly string[], Minted extends string> = Segs extends readonly [infer S extends string, ...infer Rest extends string[]]
-	? (Step<PeelPrec<N>, S> extends infer C ? ([C] extends [never] ? false : Walk<C, Rest, Minted>) : never) | MintedLabel<N, S, Rest, Minted>
-	: true;
-
-export type IsPath<N, P extends string, Minted extends string = never> = P extends '.'
+export type IsPath<N, P extends string, Minted extends string = never, Rules = NoRules> = P extends '.'
 	? true
-	: true extends Walk<N, Segments<P>, Minted>
+	: true extends Apply<N, Segments<P>, Minted, Rules>
 		? true
 		: false;
 
