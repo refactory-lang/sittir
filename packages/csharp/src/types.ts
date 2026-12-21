@@ -10,6 +10,7 @@ import type {
 	LeafNs,
 	Terminal,
 	NonEmptyArray,
+	TwoOrMoreArray,
 	BooleanKeyword as BaseBooleanKeyword,
 	CountedKeyword as BaseCountedKeyword,
 	KindEnum,
@@ -36,6 +37,7 @@ import type {
 	ListOptions,
 	ListItems,
 	NonEmptyArgs,
+	TwoOrMoreArgs,
 	SupertypeSurface,
 	WithNode,
 	BoundWithNode,
@@ -8130,7 +8132,7 @@ export interface ScopedType {
 
 export interface TupleType {
 	readonly $type: TSKindId.TupleType;
-	readonly _tuple_element: NonEmptyArray<TupleElement>;
+	readonly _tuple_element: TwoOrMoreArray<TupleElement>;
 	readonly __slotNames__?: {
 		readonly _tuple_element: 'tupleElements';
 	};
@@ -8138,9 +8140,9 @@ export interface TupleType {
 		readonly tupleElements: _W2;
 	};
 	readonly __slotHints__?: {
-		readonly tupleElements: SlotHint<NonEmptyArray<T.TupleElement>, false, true>;
+		readonly tupleElements: SlotHint<TwoOrMoreArray<T.TupleElement>, false, true>;
 	};
-	readonly tupleElements: () => NonEmptyArray<TupleElement>;
+	readonly tupleElements: () => TwoOrMoreArray<TupleElement>;
 }
 
 export interface TupleElement {
@@ -12854,7 +12856,7 @@ export interface RangeExpression {
 
 export interface TupleExpression {
 	readonly $type: TSKindId.TupleExpression;
-	readonly _argument: NonEmptyArray<Argument>;
+	readonly _argument: TwoOrMoreArray<Argument>;
 	readonly __slotNames__?: {
 		readonly _argument: 'arguments';
 	};
@@ -12862,9 +12864,9 @@ export interface TupleExpression {
 		readonly arguments: _W1;
 	};
 	readonly __slotHints__?: {
-		readonly arguments: SlotHint<NonEmptyArray<T.Argument>, false, true>;
+		readonly arguments: SlotHint<TwoOrMoreArray<T.Argument>, false, true>;
 	};
-	readonly arguments: () => NonEmptyArray<Argument>;
+	readonly arguments: () => TwoOrMoreArray<Argument>;
 }
 
 export interface CharacterLiteral {
@@ -14932,7 +14934,7 @@ export interface SwitchStatementTuple {
 		readonly _body: 'body';
 	};
 	readonly __inputHints__?: {
-		readonly value: NonEmptyArray<Argument>;
+		readonly value: TwoOrMoreArray<Argument>;
 		readonly body: readonly SwitchSection[];
 	};
 	readonly __wrapperHints__?: {
@@ -14940,7 +14942,7 @@ export interface SwitchStatementTuple {
 		readonly body: SwitchBody;
 	};
 	readonly __looseHints__?: {
-		readonly value: NonEmptyArray<Argument>;
+		readonly value: TwoOrMoreArray<Argument>;
 		readonly body: readonly SwitchSection[];
 	};
 	readonly __shadowedTexts__?: {
@@ -14955,7 +14957,7 @@ export interface SwitchStatementTuple {
 			readonly body: ListSlotHint<T.SwitchBody.BuildArgs>;
 		};
 	};
-	readonly value: () => NonEmptyArray<Argument>;
+	readonly value: () => TwoOrMoreArray<Argument>;
 	readonly body: () => readonly SwitchSection[];
 }
 
@@ -27413,15 +27415,17 @@ export namespace TupleType {
 	export type Loose = LooseFor<TSKindId.TupleType>;
 	export type LooseConfig = LooseConfigFor<TSKindId.TupleType>;
 	export type BuildArgs =
-		| [...children: NonEmptyArgs<Admit<T.TupleElement>>]
-		| [children: ListItems<NonEmptyArgs<Admit<T.TupleElement>>>];
+		| [...children: TwoOrMoreArgs<Admit<T.TupleElement>>]
+		| [children: ListItems<TwoOrMoreArgs<Admit<T.TupleElement>>>];
 	export type LooseArgs =
 		| [
-				...children: NonEmptyArgs<
-					T.TupleType.Loose | LooseValue<T.TupleElement, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
-				>
+				...children:
+					| TwoOrMoreArgs<LooseValue<T.TupleElement, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>>
+					| [T.TupleType.Loose]
 		  ]
-		| [children: ListItems<NonEmptyArgs<LooseValue<T.TupleElement, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>>>];
+		| [
+				children: ListItems<TwoOrMoreArgs<LooseValue<T.TupleElement, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>>>
+		  ];
 	export type Kind = TSKindId.TupleType;
 	type NonEmptySlots = Proven<
 		[
@@ -30448,15 +30452,15 @@ export namespace TupleExpression {
 	export type Loose = LooseFor<TSKindId.TupleExpression>;
 	export type LooseConfig = LooseConfigFor<TSKindId.TupleExpression>;
 	export type BuildArgs =
-		| [...children: NonEmptyArgs<Admit<T.Argument>>]
-		| [children: ListItems<NonEmptyArgs<Admit<T.Argument>>>];
+		| [...children: TwoOrMoreArgs<Admit<T.Argument>>]
+		| [children: ListItems<TwoOrMoreArgs<Admit<T.Argument>>>];
 	export type LooseArgs =
 		| [
-				...children: NonEmptyArgs<
-					T.TupleExpression.Loose | LooseValue<T.Argument, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
-				>
+				...children:
+					| TwoOrMoreArgs<LooseValue<T.Argument, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>>
+					| [T.TupleExpression.Loose]
 		  ]
-		| [children: ListItems<NonEmptyArgs<LooseValue<T.Argument, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>>>];
+		| [children: ListItems<TwoOrMoreArgs<LooseValue<T.Argument, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>>>];
 	export type Kind = TSKindId.TupleExpression;
 	type NonEmptySlots = Proven<
 		[

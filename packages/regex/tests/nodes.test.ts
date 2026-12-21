@@ -27,6 +27,10 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 					{
 						$type: TSKindId.Term,
 						termGroups: [{ $type: TSKindId.TermGroup, content: TSKindId.StartAssertion as never } as never]
+					} as never,
+					{
+						$type: TSKindId.Term,
+						termGroups: [{ $type: TSKindId.TermGroup, content: TSKindId.StartAssertion as never } as never]
 					} as never
 				]
 			} as never);
@@ -37,6 +41,10 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 			const node = ir.pattern({
 				$type: TSKindId.Alternation,
 				terms: [
+					{
+						$type: TSKindId.Term,
+						termGroups: [{ $type: TSKindId.TermGroup, content: TSKindId.StartAssertion as never } as never]
+					} as never,
 					{
 						$type: TSKindId.Term,
 						termGroups: [{ $type: TSKindId.TermGroup, content: TSKindId.StartAssertion as never } as never]
@@ -158,6 +166,10 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 						{
 							$type: TSKindId.Term,
 							termGroups: [{ $type: TSKindId.TermGroup, content: TSKindId.StartAssertion as never } as never]
+						} as never,
+						{
+							$type: TSKindId.Term,
+							termGroups: [{ $type: TSKindId.TermGroup, content: TSKindId.StartAssertion as never } as never]
 						} as never
 					]
 				} as never
@@ -172,6 +184,10 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 				pattern: {
 					$type: TSKindId.Alternation,
 					terms: [
+						{
+							$type: TSKindId.Term,
+							termGroups: [{ $type: TSKindId.TermGroup, content: TSKindId.StartAssertion as never } as never]
+						} as never,
 						{
 							$type: TSKindId.Term,
 							termGroups: [{ $type: TSKindId.TermGroup, content: TSKindId.StartAssertion as never } as never]
@@ -195,6 +211,10 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 						{
 							$type: TSKindId.Term,
 							termGroups: [{ $type: TSKindId.TermGroup, content: TSKindId.StartAssertion as never } as never]
+						} as never,
+						{
+							$type: TSKindId.Term,
+							termGroups: [{ $type: TSKindId.TermGroup, content: TSKindId.StartAssertion as never } as never]
 						} as never
 					]
 				} as never
@@ -209,6 +229,10 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 				pattern: {
 					$type: TSKindId.Alternation,
 					terms: [
+						{
+							$type: TSKindId.Term,
+							termGroups: [{ $type: TSKindId.TermGroup, content: TSKindId.StartAssertion as never } as never]
+						} as never,
 						{
 							$type: TSKindId.Term,
 							termGroups: [{ $type: TSKindId.TermGroup, content: TSKindId.StartAssertion as never } as never]
@@ -228,6 +252,10 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 						{
 							$type: TSKindId.Term,
 							termGroups: [{ $type: TSKindId.TermGroup, content: TSKindId.StartAssertion as never } as never]
+						} as never,
+						{
+							$type: TSKindId.Term,
+							termGroups: [{ $type: TSKindId.TermGroup, content: TSKindId.StartAssertion as never } as never]
 						} as never
 					]
 				} as never
@@ -241,6 +269,10 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 				pattern: {
 					$type: TSKindId.Alternation,
 					terms: [
+						{
+							$type: TSKindId.Term,
+							termGroups: [{ $type: TSKindId.TermGroup, content: TSKindId.StartAssertion as never } as never]
+						} as never,
 						{
 							$type: TSKindId.Term,
 							termGroups: [{ $type: TSKindId.TermGroup, content: TSKindId.StartAssertion as never } as never]
@@ -260,6 +292,10 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 						{
 							$type: TSKindId.Term,
 							termGroups: [{ $type: TSKindId.TermGroup, content: TSKindId.StartAssertion as never } as never]
+						} as never,
+						{
+							$type: TSKindId.Term,
+							termGroups: [{ $type: TSKindId.TermGroup, content: TSKindId.StartAssertion as never } as never]
 						} as never
 					]
 				} as never
@@ -273,6 +309,10 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 				pattern: {
 					$type: TSKindId.Alternation,
 					terms: [
+						{
+							$type: TSKindId.Term,
+							termGroups: [{ $type: TSKindId.TermGroup, content: TSKindId.StartAssertion as never } as never]
+						} as never,
 						{
 							$type: TSKindId.Term,
 							termGroups: [{ $type: TSKindId.TermGroup, content: TSKindId.StartAssertion as never } as never]
@@ -296,6 +336,10 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 						{
 							$type: TSKindId.Term,
 							termGroups: [{ $type: TSKindId.TermGroup, content: TSKindId.StartAssertion as never } as never]
+						} as never,
+						{
+							$type: TSKindId.Term,
+							termGroups: [{ $type: TSKindId.TermGroup, content: TSKindId.StartAssertion as never } as never]
 						} as never
 					]
 				} as never
@@ -309,6 +353,10 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 				pattern: {
 					$type: TSKindId.Alternation,
 					terms: [
+						{
+							$type: TSKindId.Term,
+							termGroups: [{ $type: TSKindId.TermGroup, content: TSKindId.StartAssertion as never } as never]
+						} as never,
 						{
 							$type: TSKindId.Term,
 							termGroups: [{ $type: TSKindId.TermGroup, content: TSKindId.StartAssertion as never } as never]
@@ -330,6 +378,10 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 						{
 							$type: TSKindId.Term,
 							termGroups: [{ $type: TSKindId.TermGroup, content: TSKindId.StartAssertion as never } as never]
+						} as never,
+						{
+							$type: TSKindId.Term,
+							termGroups: [{ $type: TSKindId.TermGroup, content: TSKindId.StartAssertion as never } as never]
 						} as never
 					]
 				} as never
@@ -344,6 +396,10 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 				pattern: {
 					$type: TSKindId.Alternation,
 					terms: [
+						{
+							$type: TSKindId.Term,
+							termGroups: [{ $type: TSKindId.TermGroup, content: TSKindId.StartAssertion as never } as never]
+						} as never,
 						{
 							$type: TSKindId.Term,
 							termGroups: [{ $type: TSKindId.TermGroup, content: TSKindId.StartAssertion as never } as never]
@@ -368,6 +424,10 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 						{
 							$type: TSKindId.Term,
 							termGroups: [{ $type: TSKindId.TermGroup, content: TSKindId.StartAssertion as never } as never]
+						} as never,
+						{
+							$type: TSKindId.Term,
+							termGroups: [{ $type: TSKindId.TermGroup, content: TSKindId.StartAssertion as never } as never]
 						} as never
 					]
 				} as never
@@ -381,6 +441,10 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 				pattern: {
 					$type: TSKindId.Alternation,
 					terms: [
+						{
+							$type: TSKindId.Term,
+							termGroups: [{ $type: TSKindId.TermGroup, content: TSKindId.StartAssertion as never } as never]
+						} as never,
 						{
 							$type: TSKindId.Term,
 							termGroups: [{ $type: TSKindId.TermGroup, content: TSKindId.StartAssertion as never } as never]
@@ -402,6 +466,10 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 						{
 							$type: TSKindId.Term,
 							termGroups: [{ $type: TSKindId.TermGroup, content: TSKindId.StartAssertion as never } as never]
+						} as never,
+						{
+							$type: TSKindId.Term,
+							termGroups: [{ $type: TSKindId.TermGroup, content: TSKindId.StartAssertion as never } as never]
 						} as never
 					]
 				} as never
@@ -416,6 +484,10 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 				pattern: {
 					$type: TSKindId.Alternation,
 					terms: [
+						{
+							$type: TSKindId.Term,
+							termGroups: [{ $type: TSKindId.TermGroup, content: TSKindId.StartAssertion as never } as never]
+						} as never,
 						{
 							$type: TSKindId.Term,
 							termGroups: [{ $type: TSKindId.TermGroup, content: TSKindId.StartAssertion as never } as never]
@@ -512,6 +584,10 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 						{
 							$type: TSKindId.Term,
 							termGroups: [{ $type: TSKindId.TermGroup, content: TSKindId.StartAssertion as never } as never]
+						} as never,
+						{
+							$type: TSKindId.Term,
+							termGroups: [{ $type: TSKindId.TermGroup, content: TSKindId.StartAssertion as never } as never]
 						} as never
 					]
 				} as never
@@ -525,6 +601,10 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 				content: {
 					$type: TSKindId.Alternation,
 					terms: [
+						{
+							$type: TSKindId.Term,
+							termGroups: [{ $type: TSKindId.TermGroup, content: TSKindId.StartAssertion as never } as never]
+						} as never,
 						{
 							$type: TSKindId.Term,
 							termGroups: [{ $type: TSKindId.TermGroup, content: TSKindId.StartAssertion as never } as never]
@@ -549,6 +629,10 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 						{
 							$type: TSKindId.Term,
 							termGroups: [{ $type: TSKindId.TermGroup, content: TSKindId.StartAssertion as never } as never]
+						} as never,
+						{
+							$type: TSKindId.Term,
+							termGroups: [{ $type: TSKindId.TermGroup, content: TSKindId.StartAssertion as never } as never]
 						} as never
 					]
 				} as never
@@ -563,6 +647,10 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 				pattern: {
 					$type: TSKindId.Alternation,
 					terms: [
+						{
+							$type: TSKindId.Term,
+							termGroups: [{ $type: TSKindId.TermGroup, content: TSKindId.StartAssertion as never } as never]
+						} as never,
 						{
 							$type: TSKindId.Term,
 							termGroups: [{ $type: TSKindId.TermGroup, content: TSKindId.StartAssertion as never } as never]
@@ -585,6 +673,10 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 						{
 							$type: TSKindId.Term,
 							termGroups: [{ $type: TSKindId.TermGroup, content: TSKindId.StartAssertion as never } as never]
+						} as never,
+						{
+							$type: TSKindId.Term,
+							termGroups: [{ $type: TSKindId.TermGroup, content: TSKindId.StartAssertion as never } as never]
 						} as never
 					]
 				} as never
@@ -600,6 +692,10 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 				pattern: {
 					$type: TSKindId.Alternation,
 					terms: [
+						{
+							$type: TSKindId.Term,
+							termGroups: [{ $type: TSKindId.TermGroup, content: TSKindId.StartAssertion as never } as never]
+						} as never,
 						{
 							$type: TSKindId.Term,
 							termGroups: [{ $type: TSKindId.TermGroup, content: TSKindId.StartAssertion as never } as never]
@@ -624,6 +720,10 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 						{
 							$type: TSKindId.Term,
 							termGroups: [{ $type: TSKindId.TermGroup, content: TSKindId.StartAssertion as never } as never]
+						} as never,
+						{
+							$type: TSKindId.Term,
+							termGroups: [{ $type: TSKindId.TermGroup, content: TSKindId.StartAssertion as never } as never]
 						} as never
 					]
 				} as never
@@ -637,6 +737,10 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 				content: {
 					$type: TSKindId.Alternation,
 					terms: [
+						{
+							$type: TSKindId.Term,
+							termGroups: [{ $type: TSKindId.TermGroup, content: TSKindId.StartAssertion as never } as never]
+						} as never,
 						{
 							$type: TSKindId.Term,
 							termGroups: [{ $type: TSKindId.TermGroup, content: TSKindId.StartAssertion as never } as never]

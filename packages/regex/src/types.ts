@@ -9,6 +9,7 @@ import type {
 	LeafNs,
 	Terminal,
 	NonEmptyArray,
+	TwoOrMoreArray,
 	BooleanKeyword as BaseBooleanKeyword,
 	KindEnum,
 	NodeOfNamespaces,
@@ -26,6 +27,7 @@ import type {
 	Admit,
 	ListItems,
 	NonEmptyArgs,
+	TwoOrMoreArgs,
 	SupertypeSurface,
 	WithNode,
 	BoundWithNode,
@@ -550,14 +552,14 @@ export interface Pattern {
 
 export interface Alternation {
 	readonly $type: TSKindId.Alternation;
-	readonly _terms: NonEmptyArray<Term | null>;
+	readonly _terms: TwoOrMoreArray<Term | null>;
 	readonly __slotNames__?: {
 		readonly _terms: 'terms';
 	};
 	readonly __slotHints__?: {
-		readonly terms: SlotHint<NonEmptyArray<T.Term | null>, false, true>;
+		readonly terms: SlotHint<TwoOrMoreArray<T.Term | null>, false, true>;
 	};
-	readonly terms: () => NonEmptyArray<Term | null>;
+	readonly terms: () => TwoOrMoreArray<Term | null>;
 }
 
 export interface Term {
@@ -2214,15 +2216,15 @@ export namespace Alternation {
 	export type Loose = LooseFor<TSKindId.Alternation>;
 	export type LooseConfig = LooseConfigFor<TSKindId.Alternation>;
 	export type BuildArgs =
-		| [...children: NonEmptyArgs<Admit<T.Term> | null>]
-		| [children: ListItems<NonEmptyArgs<Admit<T.Term> | null>>];
+		| [...children: TwoOrMoreArgs<Admit<T.Term> | null>]
+		| [children: ListItems<TwoOrMoreArgs<Admit<T.Term> | null>>];
 	export type LooseArgs =
 		| [
-				...children: NonEmptyArgs<
-					T.Alternation.Loose | LooseValue<T.Term, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
-				>
+				...children:
+					| TwoOrMoreArgs<LooseValue<T.Term, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>>
+					| [T.Alternation.Loose]
 		  ]
-		| [children: ListItems<NonEmptyArgs<LooseValue<T.Term, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>>>];
+		| [children: ListItems<TwoOrMoreArgs<LooseValue<T.Term, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>>>];
 	export type Kind = TSKindId.Alternation;
 	type NonEmptySlots = Proven<
 		[KeyRefusesEmpty<Config, 'terms'>, KeyRefusesEmpty<LooseConfig, 'terms'>, SetterRefusesEmpty<Bound, 'terms'>]

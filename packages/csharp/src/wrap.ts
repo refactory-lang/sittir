@@ -76,7 +76,7 @@ import {
 } from '@sittir/common/utils';
 import type { Held, Received, RecordHandle, RecordPosition, TreeHandle } from '@sittir/common/utils';
 import type { ParsedRoot } from '@sittir/common/engine';
-import type { Admit, AnyUntypedNode as _UntypedNode, NativeSlots, NonEmptyArray } from '@sittir/types';
+import type { Admit, AnyUntypedNode as _UntypedNode, NativeSlots, NonEmptyArray, TwoOrMoreArray } from '@sittir/types';
 import { TSKindId } from './kinds.js';
 import type { EmptyCompilationUnit } from './types.js';
 import { Delimiter } from '@sittir/common/utils';
@@ -5656,7 +5656,7 @@ function wrapTupleType$with(node: Held, setter: string, args: readonly unknown[]
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
 		case 'tupleElements':
-			return applySetter(args, (...v: NonEmptyArray<NonNullable<T.TupleType['_tuple_element']>[number]>) =>
+			return applySetter(args, (...v: TwoOrMoreArray<NonNullable<T.TupleType['_tuple_element']>[number]>) =>
 				rebuilt(node, handle, () =>
 					wrapTupleType(
 						{ ...$edited(data), _tuple_element: admitSlot(handle, TSKindId.TupleType, 'tupleElements', restItems(v)) },
@@ -13235,7 +13235,7 @@ function wrapTupleExpression$with(node: Held, setter: string, args: readonly unk
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
 		case 'arguments':
-			return applySetter(args, (...v: NonEmptyArray<NonNullable<T.TupleExpression['_argument']>[number]>) =>
+			return applySetter(args, (...v: TwoOrMoreArray<NonNullable<T.TupleExpression['_argument']>[number]>) =>
 				rebuilt(node, handle, () =>
 					wrapTupleExpression(
 						{ ...$edited(data), _argument: admitSlot(handle, TSKindId.TupleExpression, 'arguments', restItems(v)) },

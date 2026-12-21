@@ -2594,6 +2594,14 @@ The argument tuples of a builder whose rule is a required choice of arms that ho
 
 The config objects among `C`, the members that are objects and not built nodes. It types the config a merging mount takes: the mount partitions its config's own keys between parent and child, so it builds only from a config object. Bare text spreads as character keys (`'0'`), and a built node's own properties become config keys, so the parent receives keys it does not declare. Dropping those members also keeps the checker from comparing the cross product of the parent's config union and the child's whole argument union, which on a choice of arms (`ArmRows`, where every arm's tuple keeps the non-object members) exceeds its comparison budget (TS2859).
 
+### `packages/types/src/index.ts::TwoOrMoreArray`
+
+The list a rule that needs two items holds: two or more, never one (`readonly [T, T, ...T[]]`). A read of such a list and its slot type are this, as a never-empty list's are `NonEmptyArray`.
+
+### `packages/types/src/index.ts::TwoOrMoreArgs`
+
+The arguments of a list whose rule needs two items, as a builder's or setter's rest parameter takes them: two or more, known from either end (`[T, T, ...T[]] | [...T[], T, T]`), as `NonEmptyArgs` is for one. The one-item call and the one-array-of-one call are refused in every form the list takes.
+
 ### `packages/types/src/index.ts::NonEmptyArgs`
 
 The arguments of a never-empty list, as a builder's or setter's rest parameter takes them: one or more items, known to be there from either end (`[T, ...T[]] | [...T[], T]`). The second arm is what lets `(...read, item)` type when `read` is an array of unknown length, and the first types `(item, ...read)`. A bare `(...read)` matches neither and is refused, like the empty call. Unlike the readonly `NonEmptyArray`, it is mutable: a rest parameter constrained by a union of tuples keeps that union as written, so a readonly union would never equal the mutable tuples of a `BuildArgs` row, and `ArgsOf` compares a builder's overloads against that row. Stored lists and reads keep `NonEmptyArray`.

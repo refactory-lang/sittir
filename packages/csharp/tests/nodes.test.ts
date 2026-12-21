@@ -5843,7 +5843,10 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 	describe('switch_statement_tuple', () => {
 		it('factory produces correct type', () => {
 			const node = ir.switchStatementTuple({
-				value: [{ $type: TSKindId.Argument, content: TSKindId.BaseKeyword as never } as never],
+				value: [
+					{ $type: TSKindId.Argument, content: TSKindId.BaseKeyword as never } as never,
+					{ $type: TSKindId.Argument, content: TSKindId.BaseKeyword as never } as never
+				],
 				body: [
 					{
 						$type: TSKindId.SwitchSection,
@@ -5857,7 +5860,10 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 		it('render produces non-empty string', () => {
 			const node = ir.switchStatementTuple({
-				value: [{ $type: TSKindId.Argument, content: TSKindId.BaseKeyword as never } as never],
+				value: [
+					{ $type: TSKindId.Argument, content: TSKindId.BaseKeyword as never } as never,
+					{ $type: TSKindId.Argument, content: TSKindId.BaseKeyword as never } as never
+				],
 				body: [
 					{
 						$type: TSKindId.SwitchSection,
