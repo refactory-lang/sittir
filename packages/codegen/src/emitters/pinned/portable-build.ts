@@ -60,6 +60,93 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 	for (const slots of Object.values(input.tails ?? {}))
 		for (const tails of Object.values(slots)) for (const [path, tail] of Object.entries(tails)) (tailsOfPath.get(path) ?? tailsOfPath.set(path, new Set()).get(path)!).add(tail);
 	const armInputType = (path: string) => pathInputType(path, [...(tailsOfPath.get(path) ?? [])].sort());
+	let settled: ReadonlyMap<string, ReadonlySet<string>> = new Map();
+	let narrowing = new Map<string, Set<string>>();
+	let slotItems = new Map<string, Map<string, Set<string>>>();
+	let groupMembers = new Map<string, Map<string, ReadonlySet<string>>>();
+	let unheld = new Map<string, Map<string, string | undefined>>();
+	const slotsOf = (key: string): string => uses(`${key}$Slots`);
+	const routeNames = (holder: PortableBuildArm): ReadonlySet<string> => new Set([...builtSlotsOf(holder).map((route) => route.name), ...(owning.get(holder.kind)?.keys() ?? [])]);
+	const seatsNamed = (holder: PortableBuildArm, name: string): readonly PortableSeat[] => [...builtSlotsOf(holder).filter((route) => route.name === name), ...[owning.get(holder.kind)?.get(name) ?? []].flat()].flatMap((route) => route.seats);
+	const armsByKind = new Map<number, (readonly [string, PortableBuildArm])[]>();
+	for (const [path, row] of Object.entries(table.paths)) for (const arm of row.arms) (armsByKind.get(arm.kind) ?? armsByKind.set(arm.kind, []).get(arm.kind)!).push([path, arm]);
+	const placedBy = (seats: readonly PortableSeat[]): readonly (readonly PortableBuildArm[])[] => {
+		const placed = new Map<string, Set<PortableBuildArm>>();
+		for (const seat of seats) for (const kind of seat.kinds) for (const [path, arm] of armsByKind.get(kind) ?? []) if (seatsFor(arm, [seat]).length > 0) (placed.get(path) ?? placed.set(path, new Set()).get(path)!).add(arm);
+		return [...placed.values()].map((arms) => [...arms]);
+	};
+	let pickGroups: ReadonlyMap<PortableBuildArm, ReadonlySet<PortableBuildArm>> | undefined;
+	const pickGroupsOf = (): ReadonlyMap<PortableBuildArm, ReadonlySet<PortableBuildArm>> => {
+		if (pickGroups !== undefined) return pickGroups;
+		const groups = new Map<PortableBuildArm, ReadonlySet<PortableBuildArm>>();
+		for (const row of Object.values(table.paths)) {
+			const roots = new Set(row.arms.filter((arm) => arm.holders === undefined));
+			for (const arm of row.arms) groups.set(arm, arm.holders === undefined ? roots : new Set([arm]));
+		}
+		let joining = true;
+		while (joining) {
+			joining = false;
+			for (const row of Object.values(table.paths))
+				for (const group of new Set(row.arms.map((arm) => groups.get(arm)!)))
+					for (const name of new Set([...group].flatMap((arm) => [...routeNames(arm)])))
+						for (const arms of placedBy([...group].flatMap((arm) => seatsNamed(arm, name)))) {
+							const joined = new Set(arms.flatMap((arm) => [...groups.get(arm)!]));
+							if (joined.size === groups.get(arms[0]!)!.size) continue;
+							for (const arm of joined) groups.set(arm, joined);
+							joining = true;
+						}
+		}
+		return (pickGroups = groups);
+	};
+	const ownKeyOf = (path: string, arm: PortableBuildArm): string => (arm.holders === undefined ? identifierOf(path) : armFunctionName(path, arm));
+	const groupKeyOf = (path: string, arm: PortableBuildArm): string => {
+		const members = (rowOf(path)?.arms ?? []).filter((other) => pickGroupsOf().get(arm)?.has(other) ?? other === arm);
+		return new Set(members.map((member) => ownKeyOf(path, member))).size === 1 ? ownKeyOf(path, arm) : `${identifierOf(path)}$${members.map((member) => armFunctionName(path, member).slice(identifierOf(path).length + 1)).join('_')}`;
+	};
+	const narrowedInput = (base: TypeNode, keys: readonly string[]): TypeNode => {
+		const narrowed = keys.filter((key) => settled.has(key));
+		return union([...(narrowed.length < keys.length ? [base] : []), ...narrowed.map((key) => typeRef(uses('ArmInput'), base, slotsOf(key)))]);
+	};
+	const armParamType = (path: string, arm: PortableBuildArm): TypeNode => narrowedInput(armInputType(path), [groupKeyOf(path, arm)]);
+	const heldOf = (owner: string, arm: PortableBuildArm, slotName: string, paths: readonly string[]) => {
+		const own = seatsNamed(arm, slotName);
+		const ownKey = ownKeyOf(owner, arm);
+		const siblings = (rowOf(owner)?.arms ?? []).filter((other) => ownKeyOf(owner, other) === ownKey);
+		const placedOnly = arm.holders !== undefined || settled.get(groupKeyOf(owner, arm))?.has(slotName) === true;
+		const drops = placedOnly ? paths.filter((path) => fittingOf(path, own).length === 0) : [];
+		const holds = new Map(
+			paths
+				.filter((path) => !drops.includes(path))
+				.map((path) => {
+					const keys = [...new Set(siblings.flatMap((other) => fittingOf(path, seatsNamed(other, slotName)).map((fit) => ownKeyOf(path, fit.arm))))].sort();
+					return [path, keys.length === 0 ? [identifierOf(path)] : keys] as const;
+				})
+		);
+		return { drops, holds, narrowed: drops.length > 0 || [...holds.values()].some((keys) => keys.some((key) => settled.has(key))) };
+	};
+	const slotItemType = (owner: string, arm: PortableBuildArm, at: { readonly name: string; readonly narrowed: boolean }, recorded: string): TypeNode => {
+		const group = groupKeyOf(owner, arm);
+		const own = ownKeyOf(owner, arm);
+		const members = groupMembers.get(group) ?? groupMembers.set(group, new Map()).get(group)!;
+		if (!members.has(own)) members.set(own, new Set((rowOf(owner)?.arms ?? []).filter((other) => ownKeyOf(owner, other) === own).flatMap((other) => [...routeNames(other)])));
+		for (const key of new Set([own, group])) {
+			const slots = slotItems.get(key) ?? slotItems.set(key, new Map()).get(key)!;
+			(slots.get(at.name) ?? slots.set(at.name, new Set()).get(at.name)!).add(recorded);
+			if (at.narrowed) (narrowing.get(key) ?? narrowing.set(key, new Set()).get(key)!).add(at.name);
+		}
+		return settled.get(group)?.has(at.name) === true ? t.lookupType({ type: slotsOf(group), indexType: t.literalType(str(at.name)) }) : `${recorded}$Item`;
+	};
+	const slotsDeclaration = (key: string, slots: ReadonlySet<string>): Statement =>
+		t.typeAliasDeclaration({
+			name: `${key}$Slots`,
+			value: objectTypeOf(
+				[...slots].sort().map((slot) => {
+					const held = [...(slotItems.get(key)?.get(slot) ?? [])].sort().map((recorded) => `${recorded}$Item`);
+					const group = unheld.get(key)?.get(slot);
+					return [slot, held.length > 0 ? union(held) : group === undefined ? 'never' : t.lookupType({ type: `${group}$Slots`, indexType: t.literalType(str(slot)) })] as const;
+				})
+			)
+		});
 	const nodesType = (path: string) => t.lookupType({ type: t.lookupType({ type: input.map, indexType: t.literalType(str('nodes')) }), indexType: t.literalType(str(path)) });
 	let refs = new Set<string>();
 	let deps = new Map<string, ReadonlySet<string>>();
@@ -685,7 +772,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 	const caseOf = (owner: string, holder: PortableBuildArm, path: string, slot: PortableSlotRoute, skip: number, value: Expression, every: readonly PortableSeat[], shown: Expression = value): Statement[] => {
 		if (fittingOf(path, slot.seats).length === 0) {
 			if (fittingOf(path, every).length === 0) {
-				const others = (rowOf(owner)?.arms ?? []).flatMap((arm) => arm.slots.filter((route) => route.name === slot.name).flatMap((route) => route.seats));
+				const others = (rowOf(owner)?.arms ?? []).flatMap((arm) => seatsNamed(arm, slot.name));
 				const kinds = (rowOf(path)?.arms ?? []).map((arm) => arm.kind);
 				const picked = holder.when.some((test) => 'kinds' in test && test.slot === slot.name && !kinds.some((kind) => test.kinds.includes(kind)));
 				if (fittingOf(path, others).length === 0) found.push([{ code: 'portable-emit-unplaced-path', path: owner, slot: slot.name, message: `${path} has no arm that fits ${slot.name}'s seats` }, scope]);
@@ -780,13 +867,19 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 
 	const slotFunction = (owner: string, arm: PortableBuildArm, slot: PortableSlotRoute, skip: number, seats = slot.seats): string => {
 		const name = `${slotFunctionStem(owner, arm, slot)}${skip === 0 ? '' : '$item'}`;
-		return uses(slotFunctions.has(name) ? name : tracked(name, () => slotFunctionOf(name, owner, arm, readSeated({ ...slot, seats }), skip, arm.slots.filter((route) => route.name === slot.name).flatMap((route) => route.seats))));
+		return uses(slotFunctions.has(name) ? name : tracked(name, () => slotFunctionOf(name, owner, arm, readSeated({ ...slot, seats }), skip, seatsNamed(arm, slot.name))));
 	};
 
 	const exactSlotOf = (owner: string, arm: PortableBuildArm, slot: PortableSlotRoute) => {
 		const parted = partedOf(owner, slot.name);
 		const exact = exactOf(owner, arm, slot.name) ?? fail(`${slot.name} has no exact set`);
-		const structures = exact.paths.filter((path) => viewed.has(path) && !textKinds.has(path) && !parted.includes(path));
+		const { drops, holds, narrowed } = heldOf(
+			owner,
+			arm,
+			slot.name,
+			exact.paths.filter((path) => viewed.has(path) && !textKinds.has(path) && !parted.includes(path))
+		);
+		const structures = [...holds.keys()];
 		const pathsOf = (takers: readonly (readonly [string, string | undefined])[]): string[] => [...new Set(takers.flatMap(([, path]) => path ?? []))].filter((path) => !structures.includes(path)).sort();
 		const valued = [slot, ...(rowOf(owner)?.arms ?? []).flatMap((other) => other.slots.filter((route) => route.name === slot.name))].flatMap((route) => Object.entries(route.takers ?? {}));
 		const free = exact.string || exact.paths.some(textTyped);
@@ -802,7 +895,10 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 			valued,
 			valuedPaths: pathsOf(valued),
 			free,
-			texted: free || exact.texts.length > 0
+			texted: free || exact.texts.length > 0,
+			drops,
+			holds,
+			narrowed
 		};
 	};
 	type ExactSlot = ReturnType<typeof exactSlotOf>;
@@ -821,7 +917,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		return [t.switchStatement({ value: paren(dot(value, '$path')), body: t.switchBody(...cases, t.switchDefault({ statements: [otherwise()] })) })];
 	};
 
-	const itemTypeOf = (name: string, { owner, name: slotName, exact, parted, structures, decided, tails, valued, valuedPaths, free }: ExactSlot, texts: boolean): Statement => {
+	const itemTypeOf = (name: string, { owner, name: slotName, exact, parted, drops, holds, decided, tails, valued, valuedPaths, free }: ExactSlot, texts: boolean): Statement => {
 		const nodesAt = (path: string): TypeNode =>
 			exact.narrowed.includes(path) ? t.lookupType({ type: t.lookupType({ type: t.lookupType({ type: t.lookupType({ type: input.map, indexType: t.literalType(str('narrowings')) }), indexType: t.literalType(str(owner)) }), indexType: t.literalType(str(slotName)) }), indexType: t.literalType(str(path)) }) : nodesType(path);
 		const scalarType = (scalar: string): TypeNode => (scalar === 'true' ? t.literalType(t.true) : scalar === 'false' ? t.literalType(t.false) : scalar === 'integer' || scalar === 'float' ? 'number' : scalar);
@@ -833,12 +929,13 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 			...exact.paths.filter(textTyped).map((path) => typeRef(uses('Text'), input.map, t.literalType(str(path)))),
 			...exact.scalars.map(scalarType),
 			...exact.paths
-				.filter((path) => viewed.has(path))
+				.filter((path) => viewed.has(path) && !drops.includes(path))
 				.flatMap((path) => {
-					const tail = structures.includes(path) ? tails[path] : undefined;
+					const keys = holds.get(path);
+					const tail = keys === undefined ? undefined : tails[path];
 					return [
-						...(structures.includes(path) ? [path === decided ? pathInputType(path) : pathType(path)] : []),
-						...(tail === undefined ? [] : [tailInputType(path, tail)]),
+						...(keys === undefined ? [] : [narrowedInput(path === decided ? pathInputType(path) : pathType(path), keys)]),
+						...(keys === undefined || tail === undefined ? [] : [narrowedInput(tailInputType(path, tail), keys)]),
 						nodesAt(path)
 					];
 				}),
@@ -864,7 +961,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		const value = id('value');
 		const counted = slot.seats.find((seat) => seat.count === true);
 		if (counted !== undefined) {
-			slotFunctions.set(name, [t.typeAliasDeclaration({ name: `${name}$Item`, value: union(['number']) }), constant(name, arrow('value', `${name}$Item`, block(when(typeIs(value, 'number'), ret(wrapOne(counted.within, value))), unbuilt(`${owner}.${slot.name}`, value))))]);
+			slotFunctions.set(name, [t.typeAliasDeclaration({ name: `${name}$Item`, value: union(['number']) }), constant(name, arrow('value', slotItemType(owner, arm, { name: slot.name, narrowed: false }, name), block(when(typeIs(value, 'number'), ret(wrapOne(counted.within, value))), unbuilt(`${owner}.${slot.name}`, value))))]);
 			return name;
 		}
 		const at = exactSlotOf(owner, arm, slot);
@@ -888,7 +985,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 				() => t.throwStatement(t.newExpression({ function: 'Error', arguments: t.arguments(str(`${owner}.${slot.name} takes no structure`)) }))
 			)
 		);
-		slotFunctions.set(name, [itemTypeOf(name, at, text !== undefined), constant(name, arrow('value', `${name}$Item`, block(...statements)))]);
+		slotFunctions.set(name, [itemTypeOf(name, at, text !== undefined), constant(name, arrow('value', slotItemType(owner, arm, at, name), block(...statements)))]);
 		return name;
 	};
 
@@ -906,7 +1003,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		const none = (): Consequence => ret(id('undefined'));
 		const first = t.subscriptExpression({ object: value, index: num(0) });
 		const single = when(or([not(call(id(uses('listed')), value)), binary(dot(value, 'length'), '!==', num(1))])!, none());
-		const given = t.lookupType({ type: pathInputType(owner), indexType: t.literalType(str(route.name)) });
+		const given = t.lookupType({ type: armParamType(owner, arm), indexType: t.literalType(str(route.name)) });
 		if (arm.owners === undefined) {
 			slotFunctions.set(name, [constant(name, arrow('value', given, block(single, constant('item', first), when(binary(item, '===', id('undefined')), none()), ret(call(id(slotFunction(owner, arm, slot, 0)), item)))))]);
 			return name;
@@ -916,7 +1013,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		const shared = listItemOf(owner, arm, route.name);
 		const statements: Statement[] = [
 			single,
-			t.lexicalDeclaration({ kind: 'const', declarators: [t.variableDeclaratorPlain({ name: 'item', type: t.typeAnnotation(union([`${shared ?? name}$Item`, 'undefined'])), value: first })] }),
+			t.lexicalDeclaration({ kind: 'const', declarators: [t.variableDeclaratorPlain({ name: 'item', type: t.typeAnnotation(union([slotItemType(owner, arm, at, shared ?? name), 'undefined'])), value: first })] }),
 			when(or([binary(item, '===', id('undefined')), binary(t.unaryExpression({ operator: 'typeof', argument: item }), '!==', str('object'))])!, none()),
 			when(call(id(uses('isNode')), item), block(...placedByKind(owner, slot, 0, item, none))),
 			...structureCases(
@@ -987,7 +1084,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		statements.push(when(call(id(uses('isNode')), value), ret(dot(value, '$type'))));
 		const fitting = { ...at, structures: at.structures.filter((path) => fittingOf(path, slot.seats).length > 0) };
 		statements.push(...structureCases(fitting, value, (path) => choiceKinds(path, slot, value), (path) => [...scalarKinds(dot(value, '$value'), path), none()], none, none));
-		slotFunctions.set(name, [itemTypeOf(name, at, texts), constant(name, arrow('value', `${name}$Item`, block(...statements), union(['number', 'undefined'])))]);
+		slotFunctions.set(name, [itemTypeOf(name, at, texts), constant(name, arrow('value', slotItemType(owner, arm, at, name), block(...statements), union(['number', 'undefined'])))]);
 		return name;
 	};
 
@@ -1527,7 +1624,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		if (failed.has(name)) return undefined;
 		armFunctions.set(name, constant(name, id('undefined')));
 		try {
-			const [statements, type, returns] = tracked(name, () => [[...unroutedGuards(path, arm), ...preluded(() => armBody(path, arm, () => id(uses('input'))))], armInputType(path), armReturnType(arm)] as const);
+			const [statements, type, returns] = tracked(name, () => [[...unroutedGuards(path, arm), ...preluded(() => armBody(path, arm, () => id(uses('input'))))], armParamType(path, arm), armReturnType(arm)] as const);
 			const parameter = deps.get(name)!.has('input') ? 'input' : '_input';
 			armFunctions.set(name, constant(name, arrow(parameter, type, block(...statements), returns)));
 			return uses(name);
@@ -1543,10 +1640,26 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 	let pathFunctions: Statement[];
 	let roots: string[];
 	let root: Trie;
+	const settle = (): boolean => {
+		unheld = new Map();
+		for (const [group, members] of groupMembers)
+			for (const slot of narrowing.get(group) ?? [])
+				for (const [own, routed] of members) {
+					if (own === group || slotItems.get(own)?.has(slot) === true) continue;
+					(narrowing.get(own) ?? narrowing.set(own, new Set()).get(own)!).add(slot);
+					(unheld.get(own) ?? unheld.set(own, new Map()).get(own)!).set(slot, routed.has(slot) ? group : undefined);
+				}
+		const changed = narrowing.size !== settled.size || [...narrowing].some(([key, slots]) => settled.get(key)?.size !== slots.size || [...slots].some((slot) => settled.get(key)?.has(slot) !== true));
+		settled = narrowing;
+		return changed;
+	};
 	do {
 		grew = false;
 		found.length = 0;
 		slotFunctions = new Map();
+		narrowing = new Map();
+		slotItems = new Map();
+		groupMembers = new Map();
 		armFunctions = new Map();
 		deps = new Map();
 		pathFunctions = [];
@@ -1562,7 +1675,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 			let returns: TypeNode | undefined;
 			try {
 				tracked(identifierOf(path), () => {
-					type = pathInputType(path);
+					type = narrowedInput(pathInputType(path), [identifierOf(path)]);
 					if (arms.some((arm) => input.narrowings[arm.kind] !== undefined)) {
 						const results = arms.map((arm) => (rootChainsOf(arm).length === 0 ? armReturnType(arm) : undefined));
 						if (results.every((result) => result !== undefined)) returns = union(results as TypeNode[]);
@@ -1612,14 +1725,16 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 			}
 			node.path = path;
 		}
-	} while (grew);
+	} while (settle() || grew);
 	const live = new Set<string>();
 	const reach = (name: string): void => {
 		if (live.has(name)) return;
 		live.add(name);
 		for (const next of deps.get(name) ?? []) reach(next);
 	};
+	for (const [key, slots] of settled) deps.set(`${key}$Slots`, new Set([...slots].flatMap((slot) => [...(slotItems.get(key)?.get(slot) ?? []), ...[unheld.get(key)?.get(slot) ?? []].flat().map((group) => `${group}$Slots`)])));
 	for (const name of roots) reach(name);
+	const slotsDeclarations = sorted([...settled].filter(([key]) => live.has(`${key}$Slots`)), ([key]) => key).map(([key, slots]) => slotsDeclaration(key, slots));
 	const kept = (functions: ReadonlyMap<string, Statement | readonly Statement[]>): Statement[] => sorted([...functions].filter(([name]) => live.has(name)), ([name]) => name).flatMap(([, statements]) => statements);
 	const helpers: readonly (readonly [string, Statement])[] = [
 		['isNode', isNodeHelper],
@@ -1663,7 +1778,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 				? [exported.$trivia.leading(header)]
 				: [
 						t.importStatement.clauseFrom({ importClause: t.importClause(t.namedImports(t.importSpecifier.as({ name: 'ir', alias: 'b' }))), source: str(input.imports.builders) }).$trivia.leading(header),
-						typeImport(['BuildInput', 'PathInput', 'TailInput', 'Text', 'Unmapped'].filter((name) => live.has(name)), input.imports.vocabulary),
+						typeImport(['ArmInput', 'BuildInput', 'PathInput', 'TailInput', 'Text', 'Unmapped'].filter((name) => live.has(name)), input.imports.vocabulary),
 						typeImport([input.map], input.imports.map),
 						...(surfaceNames.length === 0 ? [] : [typeImport(surfaceNames, input.imports.surface)]),
 						...(live.has('SupertypeSurface') ? [typeImport(['BoundByKindId'], input.imports.types)] : []),
@@ -1678,6 +1793,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 								]
 							: []),
 						...helpers.filter(([name]) => live.has(name)).map(([, helper]) => helper),
+						...slotsDeclarations,
 						...kept(slotFunctions),
 						...kept(armFunctions),
 						...pathFunctions,

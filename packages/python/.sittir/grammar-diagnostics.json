@@ -626,54 +626,6 @@
   {
     "scope": "grammar",
     "grammar": "python",
-    "code": "portable-emit-unplaced-arm",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "pattern.rest.pattern: expression.member is a path the slot's type admits that arm 301's seats don't place, though another arm of pattern.rest does"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "python",
-    "code": "portable-emit-unplaced-arm",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "pattern.rest.pattern: expression.subscript is a path the slot's type admits that arm 301's seats don't place, though another arm of pattern.rest does"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "python",
-    "code": "portable-emit-unplaced-arm",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "pattern.rest.map.pattern: expression.member is a path the slot's type admits that arm 302's seats don't place, though another arm of pattern.rest.map does"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "python",
-    "code": "portable-emit-unplaced-arm",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "pattern.rest.map.pattern: expression.subscript is a path the slot's type admits that arm 302's seats don't place, though another arm of pattern.rest.map does"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "python",
-    "code": "portable-emit-unplaced-arm",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.variable.value: declaration.constant is a path the slot's type admits that arm 305's seats don't place, though another arm of declaration.variable does"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "python",
-    "code": "portable-emit-unplaced-arm",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.variable.value: declaration.variable is a path the slot's type admits that arm 305's seats don't place, though another arm of declaration.variable does"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "python",
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
