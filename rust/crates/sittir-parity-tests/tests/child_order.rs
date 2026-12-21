@@ -6,12 +6,17 @@
 //! navigation readers answer over the children is `navigation_parity`'s.
 //!
 //! The slot walk (`slots_into`) gives a record with an empty run the
-//! children and siblings the run-walking reader gives it, a cursor over the
-//! slot walk pages through a tree's descendants as the run walk's
-//! descendant cursor does, and a read fills each slot as its build does.
+//! children and siblings the run-walking reader gives it, and a record with
+//! a run the children its run lists beside extras, `ERROR`s and their
+//! children and `MISSING` tokens; a cursor over the slot walk pages through
+//! a tree's descendants as the run walk's descendant cursor does; each slot
+//! answers a query as `slot_into` reads it; an absent slot and an empty list
+//! hold nothing and are available; and a read fills each slot as its build
+//! does.
 #![cfg(feature = "arena")]
 
 use sittir_core::arena::side::{RunEntry, SideRecord};
+use sittir_core::arena::site::CellSite;
 use sittir_core::arena::{header_of, slot_into, slots_into, text_span, Address, ArenaError, ArenaRead, BodySlot, Cell, HydrateNode, NodeSite, ReadShape, RecordCells, RecordGrammar, RecordSink, SlotNode, WriteCell};
 use sittir_core::engine::{Backing as _, Descendant, Engine, EngineGrammar as _, ParsedTree, Records};
 use sittir_core::query::Plan;
@@ -449,20 +454,18 @@ fn read_and_built_walks<G: RecordGrammar + Copy, N: ReadNode + HydrateNode + Rec
 
 /// A keyword the parser aliases to an identifier is read into the slot a
 /// build of the same value fills, at the kind that build gives it, and the
-/// slot walk finds it there with no row: Python's `match`, TypeScript's
-/// `type` in expression position and Rust's `union!`, beside a list whose
-/// items are written around comments.
+/// slot walk finds it there with no row, as is a list whose items are written
+/// around comments (`RUN_WITNESSES`).
 #[test]
 fn an_aliased_keyword_walks_by_its_slots_as_its_build_does() {
-    let cases = [
-        ("python", read_and_built_walks::<_, sittir_python::render::AnyNode>(sittir_python::PythonGrammar, sittir_python::render::options::defaults, "match = 1\nprint(match)\n")),
-        ("typescript", read_and_built_walks::<_, sittir_typescript::render::AnyNode>(sittir_typescript::TypeScriptGrammar, sittir_typescript::render::options::defaults, "f(type);\n")),
-        ("rust", read_and_built_walks::<_, sittir_rust::render::AnyNode>(sittir_rust::RustGrammar, sittir_rust::render::options::defaults, "fn f() { union!(a); }\n")),
-        ("rust list", read_and_built_walks::<_, sittir_rust::render::AnyNode>(sittir_rust::RustGrammar, sittir_rust::render::options::defaults, "fn f() { g(/* a */ x, y /* b */, z); }\n")),
-    ];
-    for (name, (read_walk, built_walk)) in cases {
-        assert!(read_walk.iter().any(|line| line.contains("leaf") && line.contains("identifier")), "{name}: the read holds an identifier leaf:\n{}", read_walk.join("\n"));
-        assert_eq!(read_walk, built_walk, "{name}: the read walks otherwise than its build");
+    for (name, source) in RUN_WITNESSES {
+        let (read_walk, built_walk) = match name {
+            "python" => read_and_built_walks::<_, sittir_python::render::AnyNode>(sittir_python::PythonGrammar, sittir_python::render::options::defaults, source),
+            "typescript" => read_and_built_walks::<_, sittir_typescript::render::AnyNode>(sittir_typescript::TypeScriptGrammar, sittir_typescript::render::options::defaults, source),
+            _ => read_and_built_walks::<_, sittir_rust::render::AnyNode>(sittir_rust::RustGrammar, sittir_rust::render::options::defaults, source),
+        };
+        assert!(read_walk.iter().any(|line| line.contains("leaf") && line.contains("identifier")), "{source:?}: the read holds an identifier leaf:\n{}", read_walk.join("\n"));
+        assert_eq!(read_walk, built_walk, "{source:?}: the read walks otherwise than its build");
     }
 }
 
@@ -502,6 +505,17 @@ fn a_read_fills_each_slot_as_its_build_does() {
     }
     println!("sources compared by grammar: {compared:?}");
     assert!(found.is_empty(), "{} reads fill their slots otherwise than their builds, of {compared:?}:\n  {}", found.len(), found.iter().take(30).cloned().collect::<Vec<_>>().join("\n  "));
+}
+
+/// Sources whose parse a row of its run describes: a keyword the parser
+/// reads as an identifier (Python's `match`, TypeScript's `type` in
+/// expression position, Rust's `union!`), and a list whose items are written
+/// around comments, by the grammar that reads each.
+const RUN_WITNESSES: [(&str, &str); 4] = [("python", "match = 1\nprint(match)\n"), ("typescript", "f(type);\n"), ("rust", "fn f() { union!(a); }\n"), ("rust", "fn f() { g(/* a */ x, y /* b */, z); }\n")];
+
+/// `sources` and the run witnesses the grammar `name` reads.
+fn with_run_witnesses(name: &str, sources: Vec<String>) -> Vec<String> {
+    sources.into_iter().chain(RUN_WITNESSES.iter().filter(|(grammar, _)| *grammar == name).map(|(_, source)| (*source).to_owned())).collect()
 }
 
 /// The nodes one slot of the record at `at` holds, as `slot_into` reads it.
@@ -699,9 +713,9 @@ fn slot_answers_against_slot_hits<G: RecordGrammar + Copy, N: HydrateNode + Reco
 
 /// Each slot answers a query (`slot_hits`) as `slot_into` reads it, by its
 /// number in its kind's record shape, on the records and on the object tree,
-/// a token interior's captures aside:
-/// every fixture of the eight grammars, malformed sources included where a
-/// grammar has them, and Java's creations.
+/// a token interior's captures aside: every fixture of the eight grammars,
+/// malformed sources included where a grammar has them, Java's creations
+/// and the run witnesses (`RUN_WITNESSES`).
 #[test]
 fn a_query_answers_each_slot_as_slot_into_reads_it() {
     let mut java = fixture_sources("java");
@@ -709,9 +723,9 @@ fn a_query_answers_each_slot_as_slot_into_reads_it() {
     let mut found = Vec::new();
     let mut compared = Vec::new();
     for (name, (more, counts)) in [
-        ("rust", slot_answers_against_slot_hits::<_, sittir_rust::render::AnyNode, _>("rust", sittir_rust::RustGrammar, sittir_rust::render::options::defaults, &edge_and_malformed_sources("rust"))),
-        ("typescript", slot_answers_against_slot_hits::<_, sittir_typescript::render::AnyNode, _>("typescript", sittir_typescript::TypeScriptGrammar, sittir_typescript::render::options::defaults, &edge_and_malformed_sources("typescript"))),
-        ("python", slot_answers_against_slot_hits::<_, sittir_python::render::AnyNode, _>("python", sittir_python::PythonGrammar, sittir_python::render::options::defaults, &edge_and_malformed_sources("python"))),
+        ("rust", slot_answers_against_slot_hits::<_, sittir_rust::render::AnyNode, _>("rust", sittir_rust::RustGrammar, sittir_rust::render::options::defaults, &with_run_witnesses("rust", edge_and_malformed_sources("rust")))),
+        ("typescript", slot_answers_against_slot_hits::<_, sittir_typescript::render::AnyNode, _>("typescript", sittir_typescript::TypeScriptGrammar, sittir_typescript::render::options::defaults, &with_run_witnesses("typescript", edge_and_malformed_sources("typescript")))),
+        ("python", slot_answers_against_slot_hits::<_, sittir_python::render::AnyNode, _>("python", sittir_python::PythonGrammar, sittir_python::render::options::defaults, &with_run_witnesses("python", edge_and_malformed_sources("python")))),
         ("regex", slot_answers_against_slot_hits::<_, sittir_regex::render::AnyNode, _>("regex", sittir_regex::RegexGrammar, sittir_regex::render::options::defaults, &edge_and_malformed_sources("regex"))),
         ("scm", slot_answers_against_slot_hits::<_, sittir_scm::render::AnyNode, _>("scm", sittir_scm::ScmGrammar, sittir_scm::render::options::defaults, &edge_and_malformed_sources("scm"))),
         ("go", slot_answers_against_slot_hits::<_, sittir_go::render::AnyNode, _>("go", sittir_go::GoGrammar, sittir_go::render::options::defaults, &fixture_sources("go"))),
@@ -724,4 +738,213 @@ fn a_query_answers_each_slot_as_slot_into_reads_it() {
     println!("records read, plan answers compared, walk listings compared, nodes with no record, records the object tree holds none for, interior records left out and keywords shown as a display kind, by grammar: {compared:?}");
     assert!(compared.iter().all(|&(_, [records, answers, walks, ..])| records > 0 && answers > 0 && walks > 0), "compared: {compared:?}");
     assert!(found.is_empty(), "{} kinds of slot answer differ, of {compared:?}:\n  {}", found.len(), found.join("\n  "));
+}
+
+/// What the records with a run, on each of `sources` read by the grammar
+/// `name`, list by their run (`Nodes::kids`, the run walk through
+/// `listed_into` and `list_cell`) beside what their slots hold
+/// (`slots_into`). Each child the slot walk gives is found among the run
+/// walk's in the same order: a record or leaf by the index the run walk
+/// gives its site (`Records::index_at`), a leaf or unit a row of the run
+/// describes by that row's index, and another unit, flag or count by its
+/// place among the run walk's units; each pair's kind, field and named flag
+/// is compared. A child the run walk alone lists is set aside as what the
+/// run holds it as: an extra, an `ERROR`, a child of an `ERROR` or a
+/// `MISSING` token. The first map is the findings: a child the run walk does
+/// not list where the slot walk does, another child only the run walk
+/// lists, and a pair whose facts differ but for the parser's facts a row or
+/// a record keeps (`SideRecord::node`). The second counts what was compared
+/// and set aside, and those pairs, the facts that change once the run is
+/// gone. Each line has how many answered so and a source that has one.
+fn run_walk_against_slot_walk<G: RecordGrammar + Copy, N: HydrateNode + RecordCells, S: AsRef<str>>(name: &str, grammar: G, options: fn() -> ResolvedOptions, sources: &[S]) -> [BTreeMap<String, (usize, String)>; 2] {
+    let mut answers: [BTreeMap<String, (usize, String)>; 2] = [BTreeMap::new(), BTreeMap::new()];
+    for source in sources {
+        let source = source.as_ref();
+        let quoted = source.chars().take(60).collect::<String>();
+        let mut answer = |finding: bool, line: String| answers[usize::from(!finding)].entry(line).or_insert_with(|| (0, quoted.clone())).0 += 1;
+        let mut engine = Engine::new(grammar, options()).expect("an engine");
+        let Some(root) = engine.parse_records::<N>(source).ok().and_then(|read| read.root) else { continue };
+        let built = engine.written().built();
+        let arena: &dyn ArenaRead = &*built;
+        let over = Records::over(&engine, &built, root).expect("a tree over the records");
+        let mut nodes = over.nodes();
+        let mut pending = vec![NodeIndex::ROOT];
+        while let Some(index) = pending.pop() {
+            let kids: Vec<Kid> = nodes.kids(index).iter().copied().collect();
+            pending.extend(kids.iter().map(|kid| kid.index));
+            let Some(holder) = over.place(index).and_then(Place::as_record) else { continue };
+            let side = SideRecord::read(arena, Address(arena.words(holder, 2).expect("a header")[1])).expect("a side record");
+            if side.run.is_empty() {
+                continue;
+            }
+            let holder_kind = G::kind_name(arena.header_kind(holder).expect("a header"));
+            answer(false, format!("{name}: records with a run"));
+            let mut row_of = HashMap::new();
+            let mut word = 0;
+            for entry in &side.run {
+                if let RunEntry::Row { site: Some(site), .. } = *entry {
+                    row_of.insert(site, word);
+                }
+                word += entry.words();
+            }
+            let set_aside = |nodes: &mut sittir_core::nodes::Navigation, kid: &Kid| -> (bool, String) {
+                let what = if kid.extra {
+                    "an extra"
+                } else if G::kind_name(kid.grammar) == "ERROR" {
+                    "an ERROR"
+                } else if holder_kind == "ERROR" {
+                    "a child of an ERROR"
+                } else if nodes.missing(kid.index) {
+                    "a MISSING token"
+                } else {
+                    return (true, format!("{name}: the run walk alone lists {} in {holder_kind}", G::kind_name(kid.grammar)));
+                };
+                (false, format!("{name}: the run walk alone lists {what}"))
+            };
+            let mut kid_at = 0;
+            for node in slot_children(arena, G::read_shape(), holder) {
+                let unit = matches!(node.site, NodeSite::Unit(_) | NodeSite::Flag { .. } | NodeSite::Count { .. });
+                let by_row = match node.site {
+                    NodeSite::Leaf(site) | NodeSite::Unit(site) => row_of.get(&CellSite { word: site.word, item: site.item.0 }).and_then(|&word| over.index_at(NodeSite::Row { holder, word })),
+                    _ => None,
+                };
+                let wanted = if unit { None } else { over.index_at(node.site) };
+                let found = kids[kid_at..].iter().position(|kid| match (wanted, by_row) {
+                    (_, Some(row)) if kid.index == row => true,
+                    (Some(index), _) => kid.index == index,
+                    (None, None) => unit && nodes.is_unit(kid.index),
+                    (None, Some(_)) => false,
+                });
+                let Some(found) = found else {
+                    answer(true, format!("{name}: the run walk does not list a {} child of {holder_kind} after the children before it", G::kind_name(node.kind)));
+                    continue;
+                };
+                for kid in &kids[kid_at..kid_at + found] {
+                    let (finding, line) = set_aside(&mut nodes, kid);
+                    answer(finding, line);
+                }
+                let kid = kids[kid_at + found];
+                kid_at += found + 1;
+                let keeps_facts = by_row == Some(kid.index)
+                    || match node.site {
+                        NodeSite::Record(child) => SideRecord::read(arena, Address(arena.words(child, 2).expect("a header")[1])).expect("a side record").node.is_some(),
+                        _ => false,
+                    };
+                let how = if by_row == Some(kid.index) { "a leaf or unit a row describes" } else if keeps_facts { "a record keeping the parser's facts" } else { "a child" };
+                answer(false, format!("{name}: both walks list {how}"));
+                let (run, slot) = (child_text::<G>(kid.display, kid.field, kid.named), child_text::<G>(node.kind, node.field, node.named));
+                if run != slot {
+                    answer(!keeps_facts, format!("{name}: {how} is {run} by the run walk and {slot} by its slot"));
+                }
+            }
+            for kid in &kids[kid_at..] {
+                let (finding, line) = set_aside(&mut nodes, kid);
+                answer(finding, line);
+            }
+        }
+    }
+    answers
+}
+
+/// A record with a run lists, by its run, the children its slots hold, in
+/// the same order and with the same kind, field and named flag but for the
+/// parser's facts a row or record keeps, beside only extras, `ERROR`s and
+/// their children and `MISSING` tokens: on every fixture of the eight
+/// grammars, malformed sources included where a grammar has them, Java's
+/// creations, and the run witnesses (`RUN_WITNESSES`): each keyword read as
+/// an identifier is a leaf a row describes, and the list's comments are its
+/// run's extras.
+#[test]
+fn a_record_with_a_run_lists_the_children_its_slots_hold() {
+    let mut java = fixture_sources("java");
+    java.extend(JAVA_CREATIONS.iter().map(|source| (*source).to_owned()));
+    let mut found = BTreeMap::new();
+    let mut counted = BTreeMap::new();
+    let mut witnessed = BTreeMap::new();
+    for [more, counts] in [
+        run_walk_against_slot_walk::<_, sittir_rust::render::AnyNode, _>("rust", sittir_rust::RustGrammar, sittir_rust::render::options::defaults, &edge_and_malformed_sources("rust")),
+        run_walk_against_slot_walk::<_, sittir_typescript::render::AnyNode, _>("typescript", sittir_typescript::TypeScriptGrammar, sittir_typescript::render::options::defaults, &edge_and_malformed_sources("typescript")),
+        run_walk_against_slot_walk::<_, sittir_python::render::AnyNode, _>("python", sittir_python::PythonGrammar, sittir_python::render::options::defaults, &edge_and_malformed_sources("python")),
+        run_walk_against_slot_walk::<_, sittir_regex::render::AnyNode, _>("regex", sittir_regex::RegexGrammar, sittir_regex::render::options::defaults, &edge_and_malformed_sources("regex")),
+        run_walk_against_slot_walk::<_, sittir_scm::render::AnyNode, _>("scm", sittir_scm::ScmGrammar, sittir_scm::render::options::defaults, &edge_and_malformed_sources("scm")),
+        run_walk_against_slot_walk::<_, sittir_go::render::AnyNode, _>("go", sittir_go::GoGrammar, sittir_go::render::options::defaults, &fixture_sources("go")),
+        run_walk_against_slot_walk::<_, sittir_csharp::render::AnyNode, _>("csharp", sittir_csharp::CsharpGrammar, sittir_csharp::render::options::defaults, &fixture_sources("csharp")),
+        run_walk_against_slot_walk::<_, sittir_java::render::AnyNode, _>("java", sittir_java::JavaGrammar, sittir_java::render::options::defaults, &java),
+    ] {
+        found.extend(more);
+        counted.extend(counts);
+    }
+    for (name, source) in RUN_WITNESSES {
+        let [more, counts] = match name {
+            "python" => run_walk_against_slot_walk::<_, sittir_python::render::AnyNode, _>(name, sittir_python::PythonGrammar, sittir_python::render::options::defaults, &[source]),
+            "typescript" => run_walk_against_slot_walk::<_, sittir_typescript::render::AnyNode, _>(name, sittir_typescript::TypeScriptGrammar, sittir_typescript::render::options::defaults, &[source]),
+            _ => run_walk_against_slot_walk::<_, sittir_rust::render::AnyNode, _>(name, sittir_rust::RustGrammar, sittir_rust::render::options::defaults, &[source]),
+        };
+        found.extend(more);
+        witnessed.insert(source, counts.into_keys().collect::<Vec<_>>());
+    }
+    for (line, (count, source)) in &counted {
+        println!("{count}\t{line}\t{source:?}");
+    }
+    for (source, lines) in &witnessed {
+        println!("{source:?}: {lines:?}");
+        assert!(lines.iter().any(|line| line.ends_with("records with a run")), "{source:?}: a record with a run: {lines:?}");
+    }
+    for (_, source) in &RUN_WITNESSES[..3] {
+        assert!(witnessed[source].iter().any(|line| line.ends_with("both walks list a leaf or unit a row describes")), "{source:?}: a leaf a row describes: {:?}", witnessed[source]);
+    }
+    assert!(witnessed[RUN_WITNESSES[3].1].iter().any(|line| line.ends_with("the run walk alone lists an extra")), "the list's comments are its run's extras");
+    assert!(found.is_empty(), "{} kinds of child the run walk lists otherwise than the slots hold:\n  {}", found.len(), found.iter().map(|(line, (count, source))| format!("{line}: {count}, as in {source:?}")).collect::<Vec<_>>().join("\n  "));
+}
+
+/// An absent optional slot and an empty list are each held as nothing and
+/// answered as available: in Rust's `fn f() {}` the block's `label` cell
+/// decodes to `Cell::Absent` and its `statements` list cell is word 0, no
+/// run; `slot_into` visits nothing in either, the record shape has both by
+/// number and none past its slots, and a query over either slot finds a
+/// count of at least 0 and nothing present, on the records and on the
+/// object tree.
+#[test]
+fn an_absent_slot_and_an_empty_list_hold_nothing_and_are_available() {
+    type G = sittir_rust::RustGrammar;
+    type N = sittir_rust::render::AnyNode;
+    let source = "fn f() {}\n";
+    let options = sittir_rust::render::options::defaults;
+    let mut engine = Engine::new(sittir_rust::RustGrammar, options()).expect("an engine");
+    let root = engine.parse_records::<N>(source).expect("a read").root.expect("a root");
+    let built = engine.written().built();
+    let arena: &dyn ArenaRead = &*built;
+    let over = Records::over(&engine, &built, root).expect("a tree over the records");
+    let ctx = over.read_ctx();
+    let mut nodes = over.nodes();
+    let (mut pending, mut block) = (vec![NodeIndex::ROOT], None);
+    while let Some(index) = pending.pop() {
+        pending.extend(nodes.kids(index).iter().map(|kid| kid.index));
+        let kid = nodes.kid(index);
+        if G::kind_name(ctx.stamped_kind(kid.grammar, kid.display)) == "block" {
+            block = Some((index, ctx.stamped_kind(kid.grammar, kid.display), over.place(index).and_then(Place::as_record).expect("a block's record")));
+        }
+    }
+    let (index, kind, at) = block.expect("a block");
+    let shape = N::shape(arena.header_kind(at).expect("a header")).expect("a block's shape");
+    let words = arena.words(at, shape.words).expect("the block's words");
+    let cell_of = |number: usize| match shape.slots[number] {
+        BodySlot::Cell(cell) => shape.cells[usize::from(cell)],
+        other => panic!("slot {number} is a cell: {other:?}"),
+    };
+    let (label, statements) = (cell_of(0), cell_of(1));
+    assert_eq!((label.key, statements.key), ("_label", "_statements"));
+    assert!(!label.run && matches!(Cell::decode(sittir_core::arena::CellWord(words[label.word as usize]), arena), Ok(Cell::Absent)), "the label is absent");
+    assert!(statements.run && words[statements.word as usize] == 0, "the statements are an empty list, no run");
+    assert!(shape.slots.get(3).is_none(), "the block has three slots");
+    let tree = parsed(sittir_rust::RustGrammar, options(), source);
+    let in_tree = tree_nodes(&tree, &over)[&index];
+    for number in [0, 1] {
+        assert!(one_slot(arena, G::read_shape(), at, shape.slots[number]).is_empty(), "slot {number} visits nothing");
+        for (op, holds) in [(serde_json::json!({ "op": "count", "min": 0 }), true), (serde_json::json!({ "op": "present" }), false)] {
+            let plan = slot_plan(&[kind], number, op.clone());
+            assert_eq!(over.plan_holds_over(&[index], |_, index| Ok(index), &plan).expect("an answer"), [holds], "records: slot {number}, {op}");
+            assert_eq!(tree.plan_holds_over(&[in_tree], |_, index| Ok(index), &plan).expect("an answer"), [holds], "object: slot {number}, {op}");
+        }
+    }
 }
