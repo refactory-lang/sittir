@@ -1,6 +1,8 @@
 import { stripTypeScriptTypes } from 'node:module';
+import { bootstrapDir, isBootstrapped } from '../../bootstrap/bootstrap.ts';
+import { emitThroughPin } from '../pinned/__tests__/support.ts';
 import { join } from 'node:path';
-import { beforeAll, describe, expect, it } from 'vitest';
+import { beforeAll, describe as suite, expect, it } from 'vitest';
 import { assemblePredicted, rawIdTablesOf, withFixtureLexicalRanks } from '../../__tests__/helpers/linked.ts';
 import { evaluateTempGrammar } from '../../__tests__/helpers/temp-grammar.ts';
 import { computeNodeSCC } from '../../compiler/scc.ts';
@@ -13,6 +15,8 @@ import { emitAll, type EmitAllResult } from '../emit.ts';
 import { probeDiagnostics, type TypeCheckDiagnostic } from '../../typecheck.ts';
 import { REPO_ROOT } from '../../grammars.ts';
 import { configFieldOr, isNodeOfKind, isNodeValue, isWrapperConfig } from '@sittir/common/utils';
+
+const describe = suite.skipIf(!isBootstrapped(bootstrapDir()));
 
 const tokens = [
 	"semi: () => ';'",
@@ -158,8 +162,8 @@ async function typeProbe(pkg: EmitAllResult, probe: string): Promise<TypeCheckDi
 			sources: {
 				'types.ts': flatSpecifiers(pkg.types),
 				'types-internal.ts': flatSpecifiers(pkg.typesInternal),
-				'kinds.ts': flatSpecifiers(pkg.kinds ?? ''),
-				'is.ts': flatSpecifiers(pkg.is),
+				'kinds.ts': flatSpecifiers(emitThroughPin('src/kinds.ts', pkg.kinds).text!),
+				'is.ts': flatSpecifiers(emitThroughPin('src/is.ts', pkg.is).text!),
 				'factories.ts': flatSpecifiers(pkg.factories),
 				'from.ts': flatSpecifiers(pkg.from),
 				'raw.ts': flatSpecifiers(pkg.factories),

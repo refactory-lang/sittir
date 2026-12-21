@@ -222,7 +222,7 @@ The read claims that test a node's own text, by path and kind id. A kind's claim
 
 ### `packages/codegen/src/emitters/overlays/portable/read-tests.ts::distinctReadEntries`
 
-The read entries an emitter writes, each read once: the first, in the order given, of the entries that share a vocabulary path, a container list (`claim.within`) and their tested facts (`routes.ts::testedFactsOf`). Two claims can read a kind alike, a claim on the name a kind is shown as beside the kind's own claim; the routes keep both, since each claim's placement is accounted from its entries, and the node model's read list (`emitPortableNodeModel`) and the surface's read records (`emitPortableSurface`) write their read once.
+The read entries an emitter writes, each read once: the first, in the order given, of the entries that share a vocabulary path, a container list (`claim.within`) and their tested facts (`routes.ts::testedFactsOf`), refining every path any of them refines (`ReadEntry.refines`). Two claims can read a kind alike, a claim on the name a kind is shown as beside the kind's own claim; the routes keep both, since each claim's placement is accounted from its entries, and the node model's read list (`emitPortableNodeModel`) and the surface's read records (`emitPortableSurface`) write their read once.
 
 ### `packages/codegen/src/emitters/overlays/portable/flags.ts::flagPlansOf`
 
@@ -521,7 +521,7 @@ The value read a literal arm's declared value stands for: `true` or `false` for 
 
 ### `packages/codegen/src/emitters/overlays/portable/exact.ts::refinedBy`
 
-The kinds a read entry's refinements take at a path: the entries of the same kind, unplaced, under a path that refines the entry's (`portablePathHasFacts`), whose one test is a child test, with no pins, no absent or present slot and no predicate. The reader tries such a refinement first and it holds on every node whose slot holds what its test names, so the entry never reads those kinds there. An entry placed `within` another has none. The exact sets leave them out of a base path's slot (`exactSlotsOf`), and the typed module reads that slot `without` them (`emitPortableTyped`), so the slot's type and its typed read agree. typescript's `declaration.variable.pattern` takes `array_pattern` and `object_pattern` at a declarator's `name`; python's `expression.call.member` takes `attribute` at a call's `function`.
+The kinds a read entry's refinements take at a path: the entries of the same kind, unplaced, that refine it (`ReadEntry.refines`), whose one test is a child test, with no pins, no absent or present slot and no predicate. The reader tries such a refinement first and it holds on every node whose slot holds what its test names, so the entry never reads those kinds there. An entry placed `within` another has none. The exact sets leave them out of a base path's slot (`exactSlotsOf`), and the typed module reads that slot `without` them (`emitPortableTyped`), so the slot's type and its typed read agree. typescript's `declaration.variable.pattern` takes `array_pattern` and `object_pattern` at a declarator's `name`; python's `expression.call.member` takes `attribute` at a call's `function`.
 
 ### `packages/codegen/src/emitters/overlays/portable/exact.ts::exactSlotsOf`
 

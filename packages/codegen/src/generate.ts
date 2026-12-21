@@ -47,7 +47,7 @@ import { surfaceCompilation } from './emitters/surface/diagnostics.ts';
 export interface GeneratedFiles {
 	types: string;
 	typesInternal: string;
-	kinds: string | undefined;
+	kinds: string;
 	portableTyped: PortableTypedOutput | undefined;
 	descriptor: string;
 	renderEngine: string;
@@ -271,7 +271,7 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 			);
 		}
 
-		const [renderEngine, api, backend, consts, options] = await Promise.all([
+		const [renderEngine, api, backend, consts, options, kinds, is] = await Promise.all([
 			moduleText('src/render-engine.ts', 'render-engine.ts', renderEngineEmitInput({ grammar: cfg.grammar, rootTypeName, rootTreeTypeName })),
 			moduleText(
 				'src/api.ts',
@@ -288,7 +288,9 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 			),
 			moduleText('src/backend.ts', 'backend.ts', backendEmitInput({ grammar: cfg.grammar })),
 			moduleText('src/consts.ts', 'consts.ts', emitted.consts),
-			moduleText('src/options.ts', 'options.ts', emitted.options)
+			moduleText('src/options.ts', 'options.ts', emitted.options),
+			moduleText('src/kinds.ts', 'kinds.ts', emitted.kinds),
+			moduleText('src/is.ts', 'is.ts', emitted.is)
 		]);
 
 		const result: GeneratedFiles = {
@@ -297,7 +299,7 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 			backend,
 			types: emitted.types,
 			typesInternal: emitted.typesInternal,
-			kinds: emitted.kinds,
+			kinds,
 			descriptor,
 			templates: emitted.templates,
 			factories: emitted.factories,
@@ -320,7 +322,7 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 			portableBuild: portableModule?.text,
 			portableTyped: portable?.typed,
 			emitDiagnostics: [...accessorClassDiagnostics(nodeMap, cfg.grammar, leadEffectsOf(raw.bindingEffects)), ...vocabularyRecords, ...portableDiagnostics, ...stalePortableExpectations, ...emitDiagnostics],
-			is: emitted.is,
+			is,
 			kindIds: emitKindIdRust({ grammar: cfg.grammar, nodeMap, tight: joins.tight, generatedIdTables }),
 			fieldIds: emitFieldIdRust(cfg.grammar, generatedIdTables),
 			nodeMap,

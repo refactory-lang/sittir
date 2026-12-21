@@ -1,5 +1,6 @@
 import type { PortableBuildArm, PortableBuildTable, PortableCondition, PortablePickTest, PortableSlotRoute, PortableSlotStep, PortableReadEntry, PortableSeat } from '@sittir/types';
 import { setsOn } from '@sittir/model/portable-seats';
+import { pathHasFacts } from '@sittir/model/path-facts';
 import { conditionHolds, type PlanItems } from '../query-holds.ts';
 import { vocabularyNamespaces } from './vocabulary-paths.ts';
 
@@ -15,46 +16,32 @@ export const spelledValueOf = ({ value, list }: Extract<PortablePickTest, { read
 
 export const spelledValueIs = (stated: unknown, value: string, list: boolean): boolean => (list ? Array.isArray(stated) && stated.length === 1 && stated[0] === value : stated === value);
 
-const kindLength = (facts: readonly string[]): number => {
-	let end = 1;
-	while (end < facts.length && namespaces.has(facts.slice(0, end + 1).join('.'))) end++;
-	return Math.min(end + 1, facts.length);
-};
-
-export function portablePathHasFacts(path: string, read: string | undefined): boolean {
-	if (read === undefined) return false;
-	const facts = path.split('.');
-	const segments = read.split('.');
-	const kind = kindLength(facts);
-	for (let i = 0; i < kind; i++) if (facts[i] !== segments[i]) return false;
-	let at = kind;
-	for (let i = kind; i < segments.length && at < facts.length; i++) if (segments[i] === facts[at]) at++;
-	return at === facts.length;
-}
+export const portablePathHasFacts = (path: string, read: string | undefined): boolean => pathHasFacts(namespaces, path, read);
 
 export const portableRowHasFacts = (path: string, targets: readonly string[] | undefined, read: string | undefined): boolean =>
 	portablePathHasFacts(path, read) || (targets ?? []).some((target) => portablePathHasFacts(target, read));
 
-type Placement = Pick<PortableReadEntry, 'path'> & { readonly within: readonly unknown[]; readonly test: readonly Pick<PortableCondition, 'up'>[] };
+type Placement = Pick<PortableReadEntry, 'path' | 'refines'> & { readonly within: readonly unknown[]; readonly test: readonly Pick<PortableCondition, 'up'>[] };
+
+const refinedBy = (by: Pick<PortableReadEntry, 'refines'>, entry: Pick<PortableReadEntry, 'path'>): boolean => by.refines?.includes(entry.path) === true;
 
 export const unplaced = (entry: Placement): boolean => entry.within.length === 0 && entry.test.every((condition) => condition.up === 0);
 
 export function readableEntries<E extends Placement>(entries: readonly E[]): readonly E[] {
 	const candidates = entries.filter(unplaced);
 	const always = (entry: E): boolean => entry.test.length === 0;
-	const refines = (by: E, entry: E): boolean => by.path !== entry.path && portablePathHasFacts(entry.path, by.path);
 	const readable: E[] = [];
 	for (const entry of candidates) {
-		if (candidates.some((other) => always(other) && refines(other, entry))) continue;
+		if (candidates.some((other) => always(other) && refinedBy(other, entry))) continue;
 		readable.push(entry);
-		if (always(entry) && !candidates.some((other) => refines(other, entry))) break;
+		if (always(entry) && !candidates.some((other) => refinedBy(other, entry))) break;
 	}
 	return readable;
 }
 
-export function entriesHolding<E extends Pick<PortableReadEntry, 'path' | 'test'>, N>(entries: readonly E[], value: unknown, items: PlanItems<N>): readonly E[] {
+export function entriesHolding<E extends Pick<PortableReadEntry, 'path' | 'test' | 'refines'>, N>(entries: readonly E[], value: unknown, items: PlanItems<N>): readonly E[] {
 	const holding = entries.filter((entry) => entry.test.every((condition) => conditionHolds(condition, value, items)));
-	return holding.filter((entry) => !holding.some((other) => other.path !== entry.path && portablePathHasFacts(entry.path, other.path)));
+	return holding.filter((entry) => !holding.some((other) => refinedBy(other, entry)));
 }
 
 export const textBuilt = (table: Pick<PortableBuildTable, 'builders'>, arm: Pick<PortableBuildArm, 'slots' | 'builder'>): boolean =>

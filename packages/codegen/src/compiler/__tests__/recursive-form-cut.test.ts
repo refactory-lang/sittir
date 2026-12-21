@@ -2,7 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { evaluateTempGrammar } from '../../__tests__/helpers/temp-grammar.ts';
 import { assemblePredicted } from '../../__tests__/helpers/linked.ts';
 import { armIsForm, armRoutesOf, formRoutesOf } from '../model/ir-surface.ts';
-import { emitIs } from '../../emitters/is.ts';
+import { isEmitInput } from '../../emitters/is.ts';
+import { emitThroughPin } from '../../emitters/pinned/__tests__/support.ts';
 
 const direct = {
 	extras: '/\\s/',
@@ -29,7 +30,7 @@ describe('a recursive form is cut once and still emits', () => {
 		['mutual', mutual]
 	])('%s recursion: emits is.ts without throwing', async (_label, upstream) => {
 		const { nodeMap, generatedIdTables } = await modelOf(upstream);
-		expect(emitIs({ grammar: 'synth', nodeMap, generatedIdTables }).length).toBeGreaterThan(0);
+		expect(emitThroughPin('src/is.ts', isEmitInput({ grammar: 'synth', nodeMap, generatedIdTables })).text!.length).toBeGreaterThan(0);
 	});
 
 	it.each([
