@@ -1348,39 +1348,42 @@ function mixedEnumStorageType(
 	return unionType(slotTypeParts(f, nodeMap, literalPart, narrowing, kindEntries, prefix).parts);
 }
 
-function fieldInputHintTypeExpr(
+function fieldInputHintTypeExpr(...args: Parameters<typeof fieldInputHintType>): string | undefined {
+	const type = fieldInputHintType(...args);
+	return type === undefined ? undefined : printTypeExpression(type);
+}
+
+function fieldInputHintType(
 	f: AssembledNonterminal,
 	kind: string,
 	nodeMap: NodeMap,
 	kindEntries: readonly KindEnumEntry[],
 	narrowing: FoldNarrowing | undefined
-): string | undefined {
+): TypeExpression | undefined {
 	const owner = nodeMap.nodes.get(kind);
 	const ownerStorage = owner === undefined ? undefined : storageNodeOf(owner);
 	if (ownerStorage instanceof AssembledList && f === canonicalSeparatedListField(ownerStorage)) {
 		const surface = separatedListSurface(ownerStorage, nodeMap, kindEntries);
-		return surface.wrapper === undefined ? undefined : surface.elemType;
+		return surface.wrapper === undefined ? undefined : verbatimType(surface.elemType);
 	}
 	const storageInfo = resolveFieldStorageInfo(f, nodeMap);
 	if (storageInfo.kind === 'boolean') {
-		return `BaseBooleanKeyword<${stringUnion(storageInfo.texts)}>`;
+		return genericType('BaseBooleanKeyword', stringUnionType(storageInfo.texts));
 	}
 	if (storageInfo.kind === 'count') {
-		return `BaseCountedKeyword<${stringUnion(storageInfo.texts)}>`;
+		return genericType('BaseCountedKeyword', stringUnionType(storageInfo.texts));
 	}
 	if (storageInfo.kind === 'bitflag') {
 		const constName = resolveBitflagConstName(kind, f, nodeMap) ?? 'number';
 		if (constName !== 'number') referencedBitflagConsts.add(constName);
-		return `Bitflag<${constName}, number>`;
+		return genericType('Bitflag', typeIdentifier(constName), predefinedType('number'));
 	}
 	if (storageInfo.kind === 'mixedEnum') {
 		const nodeParts = slotTypeParts(f, nodeMap, undefined, narrowing, kindEntries, '', false).parts;
-		const mixedHint = `KindEnum<${stringUnion(storageInfo.texts)}, ${printTypeExpression(enumStorageDiscriminantType(storageInfo, nodeMap, kindEntries))}>`;
-		return nodeParts.length > 0 ? `${mixedHint} | ${nodeParts.map(printTypeExpression).join(' | ')}` : mixedHint;
+		return unionType([genericType('KindEnum', stringUnionType(storageInfo.texts), enumStorageDiscriminantType(storageInfo, nodeMap, kindEntries)), ...nodeParts]);
 	}
 	if (storageInfo.kind === 'kindEnum') {
-		const kindEnumExpr = `KindEnum<${stringUnion(storageInfo.texts)}, ${printTypeExpression(enumStorageDiscriminantType(storageInfo, nodeMap, kindEntries))}>`;
-		return kindEnumExpr;
+		return genericType('KindEnum', stringUnionType(storageInfo.texts), enumStorageDiscriminantType(storageInfo, nodeMap, kindEntries));
 	}
 	return undefined;
 }
@@ -1510,30 +1513,30 @@ function fieldInputHintMembers(
 	wordUnionOf: (words: ReadonlyMap<string, string>) => string
 ): PropertySignature[] {
 	const block = (name: string, entries: readonly PropertySignature[]): PropertySignature[] => (entries.length === 0 ? [] : [{ name, readonly: true, optional: true, type: objectType(entries) }]);
-	const entry = (name: string, type: string, optional: boolean): PropertySignature => ({ name: propertyName(name), readonly: true, optional, type: verbatimType(type) });
+	const entry = (name: string, type: TypeExpression, optional: boolean): PropertySignature => ({ name: propertyName(name), readonly: true, optional, type });
 	const inputHints = slots.flatMap((field) => {
 		const chain = wrapperChainFor(nodeMap, kind, field.name);
-		if (chain !== undefined) return [entry(field.name, hoistedReadType(chain, field, nodeMap, storageElementOf, true), !isRequired(field))];
-		const hintType = fieldInputHintTypeExpr(field, kind, nodeMap, kindEntries, narrowing);
+		if (chain !== undefined) return [entry(field.name, verbatimType(hoistedReadType(chain, field, nodeMap, storageElementOf, true)), !isRequired(field))];
+		const hintType = fieldInputHintType(field, kind, nodeMap, kindEntries, narrowing);
 		if (!hintType) return [];
 		if (isListStorage(field, nodeMap)) {
-			const arrType = slotListTypeOf(field, (s) => fieldInputHintTypeExpr(s, kind, nodeMap, kindEntries, narrowing)!, 'readonly');
+			const arrType = slotListType(field, (s) => fieldInputHintType(s, kind, nodeMap, kindEntries, narrowing)!, 'readonly');
 			return [entry(field.name, arrType, !isRequired(field))];
 		}
 		return [entry(field.name, hintType, !isRequired(field))];
 	});
-	const wrapperHints = slots.filter((field) => wrapperChainFor(nodeMap, kind, field.name) !== undefined).map((field) => entry(field.name, storageElementOf(field), false));
+	const wrapperHints = slots.filter((field) => wrapperChainFor(nodeMap, kind, field.name) !== undefined).map((field) => entry(field.name, verbatimType(storageElementOf(field)), false));
 	const looseHints = slots.flatMap((field) => {
 		const hintType = hoistedItemsHint(field, kind, nodeMap, kindEntries, lookupUnion, narrowing) ?? fieldLooseHintTypeExpr(field, nodeMap, kindEntries, lookupUnion, narrowing);
-		return hintType ? [entry(field.name, hintType, !isRequired(field))] : [];
+		return hintType ? [entry(field.name, verbatimType(hintType), !isRequired(field))] : [];
 	});
 	const refusedWords = slots.flatMap((field) => {
 		const words = wordSiteOf(field, nodeMap, kindEntries);
-		return words === undefined ? [] : [entry(field.propertyName, wordUnionOf(words), false)];
+		return words === undefined ? [] : [entry(field.propertyName, verbatimType(wordUnionOf(words)), false)];
 	});
 	const shadowedTexts = slots.flatMap((field) => {
 		const texts = shadowedSlotTexts(kind, field, nodeMap, kindEntries);
-		return texts.length === 0 ? [] : [entry(field.propertyName, wordUnionOf(new Map(texts.map((text) => [text, text]))), false)];
+		return texts.length === 0 ? [] : [entry(field.propertyName, verbatimType(wordUnionOf(new Map(texts.map((text) => [text, text])))), false)];
 	});
 	return [...block('__inputHints__', inputHints), ...block('__wrapperHints__', wrapperHints), ...block('__looseHints__', looseHints), ...block('__refusedWords__', refusedWords), ...block('__shadowedTexts__', shadowedTexts)];
 }
