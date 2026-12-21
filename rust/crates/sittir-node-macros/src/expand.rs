@@ -1339,6 +1339,16 @@ mod tests {
         assert!(has(&plain, "content: ::sittir_core::SlotValue::Node(content),"));
     }
 
+    /// A record's walk resolves the kind it stores from its node once: its
+    /// draft and its finish take the same binding.
+    #[test]
+    fn a_record_s_walk_resolves_the_kind_it_stores_once() {
+        let out = expand(&envelope(false)).replace(' ', "");
+        assert_eq!(out.matches("__stored_kind(&__node)").count(), 1, "{out}");
+        assert!(out.contains("let__kind=__stored_kind(&__node);let__draft=records.draft(__kind,"), "{out}");
+        assert!(out.contains("::sittir_core::arena::parsed_side(::core::option::Option::None,::core::option::Option::None),__kind)"), "{out}");
+    }
+
     #[test]
     fn an_envelope_over_a_list_hydrates_as_the_lists_record_under_its_own_kind() {
         let charged = expand(&envelope(true));

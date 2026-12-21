@@ -579,7 +579,9 @@ struct SlotRead {
 /// the object tree holds none for, token interiors' records, whose captures
 /// are left out here while `slot_into` reads none of them, and keywords
 /// shown as a display kind, which the query sees as their token, so an `is`
-/// tests the token.
+/// tests the token. A number past a kind's slots is not asked: no generated
+/// plan names one, and there the query answers a routed kind's slot as
+/// available, with nothing in it, where its record shape has no entry.
 fn slot_answers_against_slot_hits<G: RecordGrammar + Copy, N: HydrateNode + RecordCells, S: AsRef<str>>(name: &str, grammar: G, options: fn() -> ResolvedOptions, sources: &[S]) -> (Vec<String>, [usize; 7]) {
     let mut differing: BTreeMap<String, (usize, String)> = BTreeMap::new();
     let mut counts = [0; 7];
