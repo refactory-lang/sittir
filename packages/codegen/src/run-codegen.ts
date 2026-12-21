@@ -318,7 +318,7 @@ async function runCodegenInternal(opts: CodegenOptions, read: SourceFingerprint 
 	rmSync(join(outDir, 'boundary.ts'), { force: true });
 	await writeFile(join(outDir, 'types.ts'), result.types);
 	await writeFile(join(outDir, 'types-internal.ts'), result.typesInternal);
-	if (result.kinds !== undefined) await writeFile(join(outDir, 'kinds.ts'), result.kinds);
+	await writeFile(join(outDir, 'kinds.ts'), result.kinds);
 	const factoriesDir = join(outDir, 'factories');
 	rmSync(join(outDir, 'factories.ts'), { force: true });
 	rmSync(join(outDir, 'from.ts'), { force: true });
