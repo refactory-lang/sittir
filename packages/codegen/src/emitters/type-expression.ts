@@ -1,5 +1,5 @@
 import { asciiJson } from '../util/generated-source.ts';
-import { isIdentifierKey } from './shared.ts';
+import { isIdentifierKey, parenthesizeUnion } from './shared.ts';
 import type { PredefinedTypeName, PropertyName, PropertySignature, TypeExpression } from './inputs/type-expression.ts';
 
 const PREDEFINED: ReadonlySet<string> = new Set<PredefinedTypeName>(['string', 'number', 'bigint', 'boolean', 'never', 'undefined', 'unknown']);
@@ -31,6 +31,22 @@ export function intersectionType(first: TypeExpression, second: TypeExpression, 
 
 export const objectType = (members: readonly PropertySignature[]): TypeExpression => ({ kind: 'objectType', members });
 
+export const arrayType = (element: TypeExpression): TypeExpression => ({ kind: 'arrayType', element });
+
+export const tupleType = (elements: readonly TypeExpression[]): TypeExpression => ({ kind: 'tupleType', elements });
+
+export const restType = (type: TypeExpression): TypeExpression => ({ kind: 'restType', type });
+
+export function readonlyType(type: TypeExpression): TypeExpression {
+	if (type.kind !== 'arrayType' && type.kind !== 'tupleType') throw new Error(`a readonly type holds an array or a tuple, not a ${type.kind}`);
+	return { kind: 'readonlyType', type };
+}
+
+export function needsElementParentheses(element: TypeExpression): boolean {
+	if (element.kind === 'unionType' || element.kind === 'intersectionType') return true;
+	return element.kind === 'verbatimType' && parenthesizeUnion(element.text) !== element.text;
+}
+
 export const verbatimType = (text: string): TypeExpression => ({ kind: 'verbatimType', text });
 
 export const propertyName = (key: string): PropertyName => (isIdentifierKey(key) ? key : { kind: 'stringPropertyName', value: key });
@@ -53,6 +69,13 @@ export function verbatimTypeTexts(type: TypeExpression): string[] {
 			return [type.text];
 		case 'genericType':
 			return type.typeArguments.flatMap(verbatimTypeTexts);
+		case 'arrayType':
+			return verbatimTypeTexts(type.element);
+		case 'tupleType':
+			return type.elements.flatMap(verbatimTypeTexts);
+		case 'restType':
+		case 'readonlyType':
+			return verbatimTypeTexts(type.type);
 		case 'unionType':
 		case 'intersectionType':
 			return type.members.flatMap(verbatimTypeTexts);
@@ -80,6 +103,14 @@ export function printTypeExpression(type: TypeExpression): string {
 			return type.members.map(operand).join(' & ');
 		case 'verbatimType':
 			return type.text;
+		case 'arrayType':
+			return needsElementParentheses(type.element) ? `(${printTypeExpression(type.element)})[]` : `${printTypeExpression(type.element)}[]`;
+		case 'tupleType':
+			return `[${type.elements.map(printTypeExpression).join(', ')}]`;
+		case 'restType':
+			return `...${printTypeExpression(type.type)}`;
+		case 'readonlyType':
+			return type.type.kind === 'arrayType' ? `readonly (${printTypeExpression(type.type.element)})[]` : `readonly ${printTypeExpression(type.type)}`;
 		case 'objectType':
 			return type.members.length === 0 ? '{}' : `{ ${type.members.map((member) => `${member.readonly === true ? 'readonly ' : ''}${printPropertyName(member.name)}${member.optional === true ? '?' : ''}: ${printTypeExpression(member.type)}`).join('; ')}; }`;
 	}

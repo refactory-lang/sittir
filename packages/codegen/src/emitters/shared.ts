@@ -93,7 +93,7 @@ export function listDelimitersOf(slot: AssembledNonterminal | undefined, node: S
 }
 import type { KindEnumEntry } from '../compiler/model/kind-discriminant.ts';
 import type { TypeExpression } from './inputs/type-expression.ts';
-import { predefinedType, printTypeExpression, unionType } from './type-expression.ts';
+import { arrayType, genericType, predefinedType, printTypeExpression, readonlyType, restType, tupleType, unionType, verbatimType } from './type-expression.ts';
 import { kindIdType, findKindEntryForLiteral, kindDiscriminantExpr, kindDiscriminantExprForId, kindDiscriminantExprForLiteral } from './kind-discriminant.ts';
 import { findKindEntry, hasCatalogEntry } from '../compiler/model/kind-discriminant.ts';
 import { emptyForms, type InnerSideCtx } from '../compiler/model/trivia.ts';
@@ -380,11 +380,13 @@ export function parenthesizeUnion(elemType: string): string {
 	return hasTopLevelUnion(elemType) ? `(${elemType})` : elemType;
 }
 
-export function arrayTypeOf(minimum: 0 | 1 | 2, element: string, form: 'readonly' | 'mutable'): string {
-	if (minimum === 2) return `TwoOrMoreArray<${element}>`;
-	if (minimum === 1) return `NonEmptyArray<${element}>`;
-	return form === 'readonly' ? `readonly (${element})[]` : `${parenthesizeUnion(element)}[]`;
+export function arrayTypeExpression(minimum: 0 | 1 | 2, element: TypeExpression, form: 'readonly' | 'mutable'): TypeExpression {
+	if (minimum === 2) return genericType('TwoOrMoreArray', element);
+	if (minimum === 1) return genericType('NonEmptyArray', element);
+	return form === 'readonly' ? readonlyType(arrayType(element)) : arrayType(element);
 }
+
+export const arrayTypeOf = (minimum: 0 | 1 | 2, element: string, form: 'readonly' | 'mutable'): string => printTypeExpression(arrayTypeExpression(minimum, verbatimType(element), form));
 
 export function finalSeatOf(slot: AssembledNonterminal): { readonly rest: AssembledNonterminal; readonly last: AssembledNonterminal } | undefined {
 	const last = slot.values.filter((v) => v.final === true);
@@ -401,12 +403,15 @@ export function slotItemsTypeOf(slot: AssembledNonterminal, element: (slot: Asse
 	return finalSeatOf(slot) === undefined ? itemsTypeOf(slotMinimum(slot), element(slot)) : slotListTypeOf(slot, element, 'mutable');
 }
 
-export function slotListTypeOf(slot: AssembledNonterminal, element: (slot: AssembledNonterminal) => string, form: 'readonly' | 'mutable', armRequired: boolean = false): string {
+export function slotListType(slot: AssembledNonterminal, element: (slot: AssembledNonterminal) => TypeExpression, form: 'readonly' | 'mutable', armRequired: boolean = false): TypeExpression {
 	const seat = finalSeatOf(slot);
-	if (seat === undefined) return arrayTypeOf(armRequired ? Math.max(1, slotMinimum(slot)) as 1 | 2 : slotMinimum(slot), element(slot), form);
-	const rest = parenthesizeUnion(element(seat.rest));
-	return `${form === 'readonly' ? 'readonly ' : ''}[...${rest}[], ${element(seat.last)}]`;
+	if (seat === undefined) return arrayTypeExpression(armRequired ? Math.max(1, slotMinimum(slot)) as 1 | 2 : slotMinimum(slot), element(slot), form);
+	const seated = tupleType([restType(arrayType(element(seat.rest))), element(seat.last)]);
+	return form === 'readonly' ? readonlyType(seated) : seated;
 }
+
+export const slotListTypeOf = (slot: AssembledNonterminal, element: (slot: AssembledNonterminal) => string, form: 'readonly' | 'mutable', armRequired: boolean = false): string =>
+	printTypeExpression(slotListType(slot, (s) => verbatimType(element(s)), form, armRequired));
 
 export function listRestParamType(
 	minimum: 0 | 1 | 2,

@@ -1,8 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { bootstrapDir, isBootstrapped } from '../../../bootstrap/bootstrap.ts';
 import { formatSource } from '../../../run-codegen.ts';
+import type { TypeExpression } from '../../inputs/type-expression.ts';
 import type { TypesEmitInput } from '../../inputs/types.ts';
-import { computedPropertyName, genericType, intersectionType, literalType, objectType, propertyName, qualifiedIdentifier, typeIdentifier, unionType, verbatimType, printTypeExpression } from '../../type-expression.ts';
+import { computedPropertyName, genericType, intersectionType, literalType, objectType, propertyName, qualifiedIdentifier, typeIdentifier, unionType, verbatimType, printTypeExpression, arrayType, readonlyType, tupleType, restType, verbatimTypeTexts } from '../../type-expression.ts';
 import { TypesLines } from '../../type-items.ts';
 import { emitThroughPin } from './support.ts';
 
@@ -119,5 +120,31 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the types modules through the 
 
 	it('prints the verbatim type text as written', () => {
 		expect(printTypeExpression(verbatimType('A | B'))).toBe('A | B');
+	});
+
+	const listShapes = (): [string, TypeExpression, string, string?][] => {
+		const union = unionType([typeIdentifier('A'), typeIdentifier('B')]);
+		return [
+			['Plain', readonlyType(arrayType(typeIdentifier('A'))), 'readonly (A)[]', 'readonly A[]'],
+			['Union', arrayType(union), '(A | B)[]'],
+			['Verbatim', readonlyType(arrayType(verbatimType('A | null'))), 'readonly (A | null)[]'],
+			['Both', arrayType(intersectionType(typeIdentifier('A'), typeIdentifier('B'))), '(A & B)[]'],
+			['Seated', tupleType([restType(arrayType(union)), typeIdentifier('C')]), '[...(A | B)[], C]']
+		];
+	};
+
+	it('prints array, tuple, rest and readonly types, with parentheses around a union element', () => {
+		for (const [, type, text] of listShapes()) expect(printTypeExpression(type)).toBe(text);
+		expect(verbatimTypeTexts(tupleType([restType(arrayType(verbatimType('A'))), readonlyType(arrayType(verbatimType('B')))]))).toEqual(['A', 'B']);
+	});
+
+	it('writes array, tuple, rest and readonly types through the pinned builders', async () => {
+		const shapes = listShapes();
+		const text = await written('src/types.ts', { items: shapes.map(([name, type]) => ({ kind: 'typeAlias', name, exported: true, type })) });
+		for (const [name, , printed, formatted] of shapes) expect(text).toContain(`export type ${name} = ${formatted ?? printed};`);
+	});
+
+	it('refuses a readonly type over anything but an array or a tuple', () => {
+		expect(() => readonlyType(typeIdentifier('A'))).toThrow(/array or a tuple/);
 	});
 });

@@ -7016,7 +7016,7 @@ The names of the built-in types a type expression can be: `string`, `number`, `b
 
 ### `packages/codegen/src/emitters/inputs/type-expression.ts::TypeExpression`
 
-A TypeScript type as plain data, named by the words of the TypeScript syntax tree: a predefined type, a type identifier, a qualified identifier, a generic type with its type arguments, a literal type, a union, an intersection or an object type. It is what a types module's declarations carry in place of type text; `printTypeExpression` and the pinned renderer each read it and agree on what it says.
+A TypeScript type as plain data, named by the words of the TypeScript syntax tree: a predefined type, a type identifier, a qualified identifier, a generic type with its type arguments, a literal type, a union, an intersection, an object type, an array, a tuple, a rest element or a readonly array or tuple. It is what a types module's declarations carry in place of type text; `printTypeExpression` and the pinned renderer each read it and agree on what it says.
 
 ### `packages/codegen/src/emitters/inputs/type-expression.ts::ComputedKey`
 
@@ -7062,9 +7062,29 @@ The type expression of a dotted name, such as `TSKindId.Program`.
 
 The type expression of a generic type applied to at least one type argument.
 
+### `packages/codegen/src/emitters/type-expression.ts::arrayType`
+
+The type expression of an array of an element type.
+
+### `packages/codegen/src/emitters/type-expression.ts::tupleType`
+
+The type expression of a tuple of element types, in order.
+
+### `packages/codegen/src/emitters/type-expression.ts::restType`
+
+The type expression of a rest element inside a tuple.
+
+### `packages/codegen/src/emitters/type-expression.ts::readonlyType`
+
+The readonly form of an array or a tuple. Anything else is refused, since TypeScript has no readonly form of it. Printed over an array it keeps the parentheses around the element, which is the text the list producers have always written.
+
+### `packages/codegen/src/emitters/type-expression.ts::needsElementParentheses`
+
+Whether a type takes parentheses as an array element: a union, an intersection, or verbatim text with a union at its top level. The printer and the pinned renderer both read it, so they agree on where parentheses go.
+
 ### `packages/codegen/src/emitters/type-expression.ts::verbatimType`
 
-A type written as source text, which the pinned reader turns into nodes where the types module is emitted. It carries a type that a text producer still writes, so each producer can become a type expression one at a time; no emitter other than the types module builds one.
+A type written as source text, which the pinned reader turns into nodes where the types module is emitted. It carries a type that a text producer still writes, so each producer can become a type expression one at a time. No emitter input other than the types module's carries one: a string producer that wraps another's text in one prints it at once.
 
 ### `packages/codegen/src/emitters/type-expression.ts::propertyName`
 
@@ -14301,6 +14321,10 @@ The read expression for a slot value: `blankArmRead(expr)` when the slot has a b
 
 The array type of a list's elements for its minimum item count: `TwoOrMoreArray` when its rule needs two items, `NonEmptyArray` when it needs one, otherwise a readonly or mutable array of the element, parenthesized when it is a union.
 
+### `packages/codegen/src/emitters/shared.ts::arrayTypeExpression`
+
+The type expression behind `arrayTypeOf`: the same choice by minimum item count and form, over an element that is already a type expression. `arrayTypeOf` is its printer for the producers that hold element text.
+
 ### `packages/codegen/src/emitters/shared.ts::finalSeatOf`
 
 The rest and last seats of a slot whose values end in a final value, or undefined when none is final.
@@ -14308,6 +14332,10 @@ The rest and last seats of a slot whose values end in a final value, or undefine
 ### `packages/codegen/src/emitters/shared.ts::slotListTypeOf`
 
 The type of a list slot: an array of the element type, or, when the slot has a final value, a tuple whose leading rest is an array and whose last element is the final value. The array is non-empty (`NonEmptyArray`) when the slot is, and when the caller passes `armRequired` (`factories.ts::armRequiredSlot`): every arm of the kind's choice that holds the slot needs it, so an empty list would leave a build no arm admits. The factory setters (`factories.ts::restSetterType`) and the wrap's rest setters pass the same fact.
+
+### `packages/codegen/src/emitters/shared.ts::slotListType`
+
+The type expression behind `slotListTypeOf`: the same choice between an array and a tuple with a final value, over elements that are already type expressions. `slotListTypeOf` is its printer for the producers that hold element text.
 
 ### `packages/codegen/src/emitters/shared.ts::spelledReadExpr`
 

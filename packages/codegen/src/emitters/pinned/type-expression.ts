@@ -1,4 +1,5 @@
 import type { PropertyName, PropertySignature, TypeExpression } from '../inputs/type-expression.ts';
+import { needsElementParentheses } from '../type-expression.ts';
 import { stringOf, type B, type TypeArgument } from './code.ts';
 
 export type VerbatimTypes = (text: string) => TypeArgument;
@@ -41,6 +42,16 @@ export function typeNodeOf(t: B, type: TypeExpression, verbatim?: VerbatimTypes)
 		case 'verbatimType':
 			if (verbatim === undefined) throw new Error('a verbatim type needs the verbatim reader');
 			return verbatim(type.text);
+		case 'arrayType': {
+			const element = typeNodeOf(t, type.element, verbatim);
+			return t.arrayType(needsElementParentheses(type.element) ? t.parenthesizedType(element) : element);
+		}
+		case 'tupleType':
+			return t.tupleType(...type.elements.map((element) => typeNodeOf(t, element, verbatim)));
+		case 'restType':
+			return t.restType(typeNodeOf(t, type.type, verbatim));
+		case 'readonlyType':
+			return t.readonlyType(typeNodeOf(t, type.type, verbatim));
 		case 'objectType':
 			return t.objectType({ opening: '{', members: type.members.map((member) => signatureOf(t, member, verbatim)), closing: '}' });
 	}
