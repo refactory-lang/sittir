@@ -17,9 +17,12 @@ export function kindRefOf(entry: KindEnumEntry): KindRefInput {
 	return entry.nameless === true ? { id: entry.id } : { member: entry.member };
 }
 
-export function kindIdType(entry: KindEnumEntry): TypeExpression {
-	const ref = kindRefOf(entry);
+export function kindRefType(ref: KindRefInput): TypeExpression {
 	return 'id' in ref ? literalType(ref.id) : qualifiedIdentifier('TSKindId', ref.member);
+}
+
+export function kindIdType(entry: KindEnumEntry): TypeExpression {
+	return kindRefType(kindRefOf(entry));
 }
 
 export function kindIdRef(entry: KindEnumEntry): string {

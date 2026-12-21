@@ -11,7 +11,7 @@ import type { GeneratedIdTables } from '../dsl/symbol-table.ts';
 import { assertNever } from '../polymorph-variant.ts';
 import { numberInputType, numericLeafInputTypes } from './interior.ts';
 import { bareInteriorText, kindNumberShape, numericLeafShape } from '../compiler/model/interior.ts';
-import { kindDiscriminantExpr, kindDiscriminantType, errorKindEntry, findKindEntryForLiteral, fixedTextKinds, hasKindId, kindIdRef } from './kind-discriminant.ts';
+import { kindDiscriminantExpr, kindDiscriminantType, kindRefOf, errorKindEntry, findKindEntryForLiteral, fixedTextKinds, hasKindId, kindIdRef } from './kind-discriminant.ts';
 import { collectKindEntries, findKindEntry, isUncarriedCopyEntry, type KindEnumEntry } from '../compiler/model/kind-discriminant.ts';
 import { kindTypeName } from '../compiler/model/casing.ts';
 import { grammarNodeTypeName } from '../grammars.ts';
@@ -20,7 +20,7 @@ import type { KindsEmitInput } from './inputs/kinds.ts';
 import type { TypesEmitInput } from './inputs/types.ts';
 import { TypesLines, printItem } from './type-items.ts';
 import type { PropertyName, TypeExpression } from './inputs/type-expression.ts';
-import type { EnumMemberItem, TypeAliasItem } from './inputs/types.ts';
+import type { EnumMemberItem, KindNameCaseItem, TypeAliasItem } from './inputs/types.ts';
 import { computedPropertyName, genericType, intersectionType, literalType, objectType, predefinedType, printTypeExpression, stringUnionType, typeIdentifier } from './type-expression.ts';
 import { buildTriviaNodeType, resolveTriviaTypeNames } from './client-utils.ts';
 export { collectCatalogKinds, kindDiscriminantExpr } from './kind-discriminant.ts';
@@ -589,37 +589,20 @@ function emitKindIdEnumAndLookups(lines: TypesLines, entries: KindEnumEntry[], n
 	const ownIds = new Set(entries.map((entry) => entry.id));
 	const aliasIdOf = (entry: KindEnumEntry): number | undefined =>
 		entry.parseId === undefined || ownIds.has(entry.parseId) ? undefined : entry.parseId;
-	lines.push('export const KIND_NAMES: ReadonlyMap<number, string> = new Map([');
-	for (const entry of entries) {
-		const kind = modelKindOfEntry(entry, entries);
-		lines.push(`  [${entry.id}, ${asciiJson(kind)}],`);
-		const aliasId = aliasIdOf(entry);
-		if (aliasId !== undefined) {
-			lines.push(`  [${aliasId}, ${asciiJson(kind)}],`);
-		}
-	}
-	lines.push(']);');
-	lines.push('');
+	const withAliases = (textOf: (entry: KindEnumEntry) => string, aliasTextOf: (entry: KindEnumEntry) => string): (readonly [number, string])[] =>
+		entries.flatMap((entry) => {
+			const aliasId = aliasIdOf(entry);
+			return [[entry.id, textOf(entry)] as const, ...(aliasId === undefined ? [] : [[aliasId, aliasTextOf(entry)] as const])];
+		});
+	lines.item({ kind: 'lookupTable', name: 'KIND_NAMES', entries: withAliases((entry) => modelKindOfEntry(entry, entries), (entry) => modelKindOfEntry(entry, entries)) });
 
-	lines.push(
-		'/** Parser display label of each kind id: the spelling of an anonymous token the reader sends without text, and the label validator bridging matches. Never use for wrapNode dispatch. */'
-	);
-	lines.push('export const KIND_DISPLAY_NAMES: ReadonlyMap<number, string> = new Map([');
-	for (const entry of entries) {
-		const displayName = treeNameOf(entry);
-		lines.push(`  [${entry.id}, ${asciiJson(displayName)}],`);
-		const aliasId = aliasIdOf(entry);
-		if (aliasId !== undefined) {
-			lines.push(`  [${aliasId}, ${asciiJson(entry.parseName ?? displayName)}],`);
-		}
-	}
-	lines.push(']);');
-	lines.push('');
+	lines.item({
+		kind: 'lookupTable',
+		name: 'KIND_DISPLAY_NAMES',
+		doc: 'Parser display label of each kind id: the spelling of an anonymous token the reader sends without text, and the label validator bridging matches. Never use for wrapNode dispatch.',
+		entries: withAliases(treeNameOf, (entry) => entry.parseName ?? treeNameOf(entry))
+	});
 
-	lines.push(
-		"/** Reverse of a separatedList kind's own separator-candidate resolution (factories.ts's emitSeparatedListFactory): the exact string each candidate resolves to, keyed by its resolved id. NOT a general anonymous-token-to-text map: entry.symbolName (tree-sitter's raw parser production name) is unreliable for that, as it can be shared across many distinct catalog kinds aliased to one token-producing rule (e.g. rust's primitive_type family), so it is deliberately not used here. Built by walking every separatedList's separatorRule with the SAME resolver (findKindEntry) the forward direction (factories.ts) already uses, guaranteeing round-trip correctness by construction. Absent for kinds that never appear as a separator candidate. */"
-	);
-	lines.push('export const KIND_LITERAL_TEXT: ReadonlyMap<number, string> = new Map([');
 	const literalTextById = new Map<number, string>();
 	for (const node of nodeMap.nodes.values()) {
 		const nodeStorage = storageNodeOf(node);
@@ -634,34 +617,30 @@ function emitKindIdEnumAndLookups(lines: TypesLines, entries: KindEnumEntry[], n
 			}
 		}
 	}
-	for (const [id, text] of literalTextById) {
-		lines.push(`  [${id}, ${asciiJson(text)}],`);
-	}
-	lines.push(']);');
-	lines.push('');
+	lines.item({
+		kind: 'lookupTable',
+		name: 'KIND_LITERAL_TEXT',
+		doc: "Reverse of a separatedList kind's own separator-candidate resolution (factories.ts's emitSeparatedListFactory): the exact string each candidate resolves to, keyed by its resolved id. NOT a general anonymous-token-to-text map: entry.symbolName (tree-sitter's raw parser production name) is unreliable for that, as it can be shared across many distinct catalog kinds aliased to one token-producing rule (e.g. rust's primitive_type family), so it is deliberately not used here. Built by walking every separatedList's separatorRule with the SAME resolver (findKindEntry) the forward direction (factories.ts) already uses, guaranteeing round-trip correctness by construction. Absent for kinds that never appear as a separator candidate.",
+		entries: [...literalTextById]
+	});
 
-	const namelessIds = entries.flatMap((entry) => (entry.nameless === true ? [String(entry.id)] : []));
-	lines.push(`export function kindIdFromName(kindName: string): ${['TSKindId', ...namelessIds].join(' | ')} {`);
-	lines.push('  switch (kindName) {');
 	const seenCases = new Set<string>();
+	const cases: KindNameCaseItem[] = [];
 	for (const entry of entries) {
 		const kind = modelKindOfEntry(entry, entries);
 		if (seenCases.has(kind)) continue;
 		seenCases.add(kind);
-		lines.push(`    case ${asciiJson(kind)}: return ${kindIdRef(entry)};`);
+		cases.push({ name: kind, ref: kindRefOf(entry) });
 	}
 	for (const entry of entries) {
 		for (const parserTypeString of [entry.symbolName, entry.parseName]) {
 			if (!parserTypeString) continue;
 			if (seenCases.has(parserTypeString)) continue;
 			seenCases.add(parserTypeString);
-			lines.push(`    case ${asciiJson(parserTypeString)}: return ${kindIdRef(entry)};`);
+			cases.push({ name: parserTypeString, ref: kindRefOf(entry) });
 		}
 	}
-	lines.push('    default: throw new TypeError(`unknown kind name ${kindName}`);');
-	lines.push('  }');
-	lines.push('}');
-	lines.push('');
+	lines.item({ kind: 'kindNameReader', name: 'kindIdFromName', nameless: entries.flatMap((entry) => (entry.nameless === true ? [entry.id] : [])), cases });
 }
 
 function makeInliningLookupUnion(): LookupUnion {

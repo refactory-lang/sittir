@@ -56,5 +56,18 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the types modules through the 
 			`// Leaf maps\nexport type LeafMap = {\n\t[TSKindId.True]: true;\n\t['odd name']: 'a' | 7;\n\t[7]: string;\n};\n\nexport type Term = Terminal<TSKindId.X, string> & Flanks;\n\ntype Hidden = never;\nexport enum Scoped {\n\tA = 'a',\n\tB = 'b c'\n}\n\nexport namespace Scoped {\n\texport type Kind = 'scoped';\n}\n`
 		);
 	});
+
+	it('writes a lookup table with its doc, and the reader of kind names with its nameless ids', async () => {
+		const input: TypesEmitInput = {
+			items: [
+				{ kind: 'lookupTable', name: 'KIND_NAMES', entries: [[1, 'identifier'], [2, 'it\'s']] },
+				{ kind: 'lookupTable', name: 'KIND_LITERAL_TEXT', doc: 'Reverse of the separator candidates.', entries: [] },
+				{ kind: 'kindNameReader', name: 'kindIdFromName', nameless: [9], cases: [{ name: 'identifier', ref: { member: 'Identifier' } }, { name: ';', ref: { id: 9 } }] }
+			]
+		};
+		expect(await written('src/types.ts', input)).toBe(
+			`export const KIND_NAMES: ReadonlyMap<number, string> = new Map([\n\t[1, 'identifier'],\n\t[2, "it's"]\n]);\n\n/** Reverse of the separator candidates. */ export const KIND_LITERAL_TEXT: ReadonlyMap<number, string> = new Map([]);\n\nexport function kindIdFromName(kindName: string): TSKindId | 9 {\n\tswitch (kindName) {\n\t\tcase 'identifier':\n\t\t\treturn TSKindId.Identifier;\n\t\tcase ';':\n\t\t\treturn 9;\n\t\tdefault:\n\t\t\tthrow new TypeError(\`unknown kind name \${kindName}\`);\n\t}\n}\n`
+		);
+	});
 });
 

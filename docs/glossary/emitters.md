@@ -7142,6 +7142,22 @@ The type expression of what a number leaf accepts: `number` for a float, `number
 
 The type expression of an enum leaf's kind ids, or `number` when none resolves.
 
+### `packages/codegen/src/emitters/inputs/types.ts::LookupTableItem`
+
+An exported `ReadonlyMap<number, string>` constant of a types module: its name, its entries in order, and the one-line doc comment that opens it. The pinned emitter writes the map from the entries, so no entry is spelled by the generator.
+
+### `packages/codegen/src/emitters/inputs/types.ts::KindNameCaseItem`
+
+One case of the kind-name reader: the kind name it matches and the kind id it returns.
+
+### `packages/codegen/src/emitters/inputs/types.ts::KindNameReaderItem`
+
+The exported function of a types module that returns the kind id of a kind name: its name, the ids of the nameless kinds its return type adds to `TSKindId`, and its cases in order. A name no case matches throws a `TypeError`.
+
+### `packages/codegen/src/emitters/kind-discriminant.ts::kindRefType`
+
+The type expression of a kind reference: its number for a nameless kind, otherwise its `TSKindId` member.
+
 ### `packages/codegen/src/emitters/types.ts::printTypesInput`
 
 The source text of a types module's input: its items' text, in order. The generator reads it where it scans the module's text for the names it uses, and tests read it for what the module says.

@@ -1,3 +1,4 @@
+import type { KindRefInput } from './guards.ts';
 import type { TypeExpression } from './type-expression.ts';
 
 export interface VerbatimItem {
@@ -32,7 +33,28 @@ export interface NamespaceItem {
 	readonly comment?: readonly string[];
 }
 
-export type TypesItem = VerbatimItem | TypeAliasItem | EnumItem | NamespaceItem;
+export interface LookupTableItem {
+	readonly kind: 'lookupTable';
+	readonly name: string;
+	readonly entries: readonly (readonly [id: number, text: string])[];
+	readonly doc?: string;
+	readonly comment?: readonly string[];
+}
+
+export interface KindNameCaseItem {
+	readonly name: string;
+	readonly ref: KindRefInput;
+}
+
+export interface KindNameReaderItem {
+	readonly kind: 'kindNameReader';
+	readonly name: string;
+	readonly nameless: readonly number[];
+	readonly cases: readonly KindNameCaseItem[];
+	readonly comment?: readonly string[];
+}
+
+export type TypesItem = VerbatimItem | TypeAliasItem | EnumItem | NamespaceItem | LookupTableItem | KindNameReaderItem;
 
 export interface TypesEmitInput {
 	readonly items: readonly TypesItem[];
