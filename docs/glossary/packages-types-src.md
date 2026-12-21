@@ -2358,6 +2358,14 @@ A read type's members other than `$path`, each as its input; `Pathless` and `Tai
 
 The text path `P`'s override reads it as (its `$text`), or `never` for a path with none. `PathInput` takes it at the root and `ReadOf` collects it over every path (`TextReads`), so the text a read gives and the text a build takes have one derivation.
 
+### `packages/types/src/vocabulary/input.ts::ArmInput`
+
+A path's input narrowed slot by slot: each slot `K` that `S` names takes `S[K]`'s items in place of what the vocabulary admits there (`ArmSlot`), and every other slot keeps its type. A built node passes through unchanged. The generated portable build module writes `S` as a `<key>$Slots` alias that holds, for each slot it narrows, the union of the item types of the slot functions reading that slot, so the narrowed input admits what those functions take and nothing a holder arm's seats don't place. A path function's parameter and a seat's item type narrow by the arms that place the path there; only the module's internal arm and slot functions take the union over every arm one value can reach.
+
+### `packages/types/src/vocabulary/input.ts::ArmSlot`
+
+One slot of `ArmInput`: the vocabulary's slot type `V` with its values replaced by the items `E`. A slot that is only a list takes a list of `E`. Any other slot takes `E`, and a list of `E` too when `V` also holds a list of inputs (a slot of one value or a list). A list in `V` that holds only built nodes or kind ids, the node of a list-shaped path, is kept only as far as `E` holds it, so a path the arm drops takes its nodes with it. `undefined` stays wherever `V` has it, and a slot that admits only the empty list keeps `V`.
+
 ### `packages/types/src/vocabulary/map.ts::NodesAt`
 
 The node type the grammar map records for path `P`, or `never` when the grammar has no `nodes` entry for it.

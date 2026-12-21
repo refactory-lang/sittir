@@ -55,6 +55,16 @@ export type TailInput<G extends GrammarMap, P extends keyof Paths<G>, S> = Taile
 
 type TextRead<G extends GrammarMap, P> = P extends keyof G['overrides'] ? (G['overrides'][P] extends { readonly $text: infer T } ? T : never) : never;
 
+type ArmSlot<V, E> = [Exclude<V, undefined>] extends [readonly never[]]
+	? V
+	: [Exclude<V, undefined>] extends [readonly unknown[]]
+		? readonly E[] | Extract<V, undefined>
+		: [Exclude<Extract<V, readonly unknown[]>, readonly ({ readonly $type: unknown } | number)[]>] extends [never]
+			? E | Extract<V, undefined>
+			: E | readonly E[] | Extract<V, undefined>;
+
+export type ArmInput<I, S> = I extends { readonly $type: unknown } ? I : { readonly [K in keyof I]: K extends keyof S ? ArmSlot<I[K], S[K]> : I[K] };
+
 export type PathInput<G extends GrammarMap, P extends keyof Paths<G>, S = never> =
 	| BuildInput<G, P>
 	| Pathless<NamedFlags<G, Formed<G, Paths<G>[P]>>, G>
