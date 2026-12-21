@@ -26,13 +26,13 @@ import { buildTriviaNodeType, resolveTriviaTypeNames } from './client-utils.ts';
 export { collectCatalogKinds, kindDiscriminantExpr } from './kind-discriminant.ts';
 export { collectKindEntries, kindIdMemberName, type KindEnumEntry } from '../compiler/model/kind-discriminant.ts';
 
-function stampedDiscriminant(
+function stampedDiscriminantType(
 	kind: string,
 	nodeMap: NodeMap,
 	kindEntries: readonly KindEnumEntry[]
-): string {
-	if (findKindEntry(kindEntries, kind) === undefined) return asciiJson(kind);
-	return kindDiscriminantExpr(kind, nodeMap, kindEntries);
+): TypeExpression {
+	if (findKindEntry(kindEntries, kind) === undefined) return literalType(kind);
+	return kindDiscriminantType(kind, nodeMap, kindEntries);
 }
 
 function kindIdOrNever(kind: string, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): string {
@@ -194,7 +194,7 @@ export function emitTypesModules(config: EmitTypesConfig): TypesModules {
 			node,
 			nodeMap,
 			lookupUnion,
-			stampedDiscriminant(node.kind, nodeMap, kindEntries),
+			stampedDiscriminantType(node.kind, nodeMap, kindEntries),
 			kindEntries,
 			wordUnionOf
 		);
@@ -1000,7 +1000,7 @@ function emitInterface(
 	node: StructuralNode,
 	nodeMap: NodeMap,
 	lookupUnion: LookupUnion | undefined,
-	kindDiscriminant: string,
+	kindDiscriminant: TypeExpression,
 	kindEntries: readonly KindEnumEntry[],
 	wordUnionOf: (words: ReadonlyMap<string, string>) => string
 ): void {
@@ -1008,7 +1008,7 @@ function emitInterface(
 	const narrowing = foldNarrowingsOf(nodeMap, kindEntries);
 	const storageElementOf = (s: AssembledNonterminal): string =>
 		withHoles(s, storageFieldTypeExpr(s, nodeMap, fieldTypeExpr(s, nodeMap, lookupUnion, narrowing, kindEntries), kindEntries, narrowing));
-	const members: PropertySignature[] = [{ name: '$type', readonly: true, type: verbatimType(kindDiscriminant) }];
+	const members: PropertySignature[] = [{ name: '$type', readonly: true, type: kindDiscriminant }];
 
 	if (slots.length > 0) {
 		for (const f of slots) {
