@@ -1,5 +1,5 @@
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -7,7 +7,8 @@ import { expect, it } from 'vitest';
 import { assemblePredicted, rawIdTablesOf, withFixtureLexicalRanks } from '../../__tests__/helpers/linked.ts';
 import { evaluateTempGrammar } from '../../__tests__/helpers/temp-grammar.ts';
 import { emitTypesModules } from '../types.ts';
-import { emitIs } from '../is.ts';
+import { isEmitInput } from '../is.ts';
+import { emitThroughPin } from '../pinned/__tests__/support.ts';
 
 const UPSTREAM = {
 	extras: '/\\s/',
@@ -74,14 +75,19 @@ async function typeCheck(upstream: typeof UPSTREAM, check: string): Promise<void
 	const raw = await evaluateTempGrammar(upstream, '');
 	const { nodeMap, generatedIdTables } = assemblePredicted(raw, withFixtureLexicalRanks(rawIdTablesOf(raw)));
 	const root = fileURLToPath(new URL('../../../../..', import.meta.url));
-	const dir = mkdtempSync(join(root, '.list-minimum-'));
+	const dir = join(root, '.list-minimum-check');
+	rmSync(dir, { recursive: true, force: true });
+	mkdirSync(dir);
 	try {
 		const modules = emitTypesModules({ grammar: 'demo', nodeMap, generatedIdTables });
-		if (modules.kinds === undefined) throw new Error('the synthetic grammar emitted no kinds module');
-		writeFileSync(join(dir, 'kinds.ts'), modules.kinds);
+		const kinds = emitThroughPin('src/kinds.ts', modules.kinds);
+		const is = emitThroughPin('src/is.ts', isEmitInput({ grammar: 'demo', nodeMap, generatedIdTables }));
+		expect(kinds.diagnostics).toEqual([]);
+		expect(is.diagnostics).toEqual([]);
+		writeFileSync(join(dir, 'kinds.ts'), kinds.text!);
 		writeFileSync(join(dir, 'types.ts'), modules.types);
 		writeFileSync(join(dir, 'types-internal.ts'), modules.internal);
-		writeFileSync(join(dir, 'is.ts'), emitIs({ grammar: 'demo', nodeMap, generatedIdTables }));
+		writeFileSync(join(dir, 'is.ts'), is.text!);
 		writeFileSync(join(dir, 'check.ts'), check);
 		writeFileSync(
 			join(dir, 'tsconfig.json'),
