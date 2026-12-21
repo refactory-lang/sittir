@@ -72,18 +72,30 @@ const ownArmMissing = (table: PortableBuildTable): PortableBuildTable => {
 
 const BOUNDS_PATH = 'declaration.type.type_alias.associated';
 
-const withPredicatesInBounds = (table: PortableBuildTable): PortableBuildTable => {
+const withPredicatesInBounds = (table: PortableBuildTable, listed = true): PortableBuildTable => {
 	const [predicates] = table.paths['clause.where']!.arms[0]!.slots;
 	const seat = predicates!.seats.find((candidate) => candidate.many === true)!;
 	const bounds: PortableSlotRoute = {
 		name: 'bounds',
 		steps: [{ key: 'whereClause', builder: 'whereClause', optional: true }, { ...predicates!.steps[0]!, builder: 'wherePredicates' }, { key: 'items' }],
 		multiple: false,
-		list: true,
+		...(listed ? { list: true } : {}),
 		seats: [{ at: seat.at, kinds: seat.kinds, many: true }]
 	};
 	const row = table.paths[BOUNDS_PATH]!;
 	return { ...table, paths: { ...table.paths, [BOUNDS_PATH]: { ...row, arms: row.arms.map((arm) => ({ ...arm, slots: arm.slots.map((route) => (route.name === 'whereClause' ? bounds : route)) })) } } };
+};
+
+const FUNCTION_PATH = 'declaration.function';
+
+const withJoinedParameters = (table: PortableBuildTable): PortableBuildTable => {
+	const row = table.paths[FUNCTION_PATH]!;
+	const arms = row.arms.map((arm) => {
+		const parameters = arm.slots.find((route) => route.name === 'parameters')!;
+		const beside: PortableSlotRoute = { ...parameters, steps: parameters.steps.map((step, i) => (i === 0 ? { ...step, key: 'typeParameters' } : step)) };
+		return { ...arm, slots: [...arm.slots, beside] };
+	});
+	return { ...table, paths: { ...table.paths, [FUNCTION_PATH]: { ...row, arms } } };
 };
 
 const SPLIT_PATH = 'declaration.type.type_alias';
@@ -154,6 +166,23 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('a generated reader against the
 		expect(await codes('rust', (table) => table)).toEqual([]);
 		const want = await agrees('joined', withPredicatesInBounds, 'trait T { type A: Clone + Send where Self: Sized; }\n');
 		expect(JSON.stringify(want)).toContain('"bounds"');
+	});
+
+	it('joins routes whose lists come from repeated seats, not a list stamp, as the interpreter does', async () => {
+		const unstamped = (table: PortableBuildTable) => withPredicatesInBounds(table, false);
+		const want = await agrees('joined-seats', unstamped, 'trait T { type A: Clone + Send where Self: Sized; }\n');
+		expect(JSON.stringify(want)).toContain('"Clone"');
+		await agrees('joined-seats-none', unstamped, 'trait T { type A; }\n');
+	});
+
+	it('removes the anchored first item beside a joined name, as the interpreter does', async () => {
+		const project = await generated('python', 'joined-anchored', withJoinedParameters);
+		const read = await interpreted('python', withJoinedParameters(await tableOf('python')));
+		using engine = await createEngine(await languageByName('python'), { api: 'strict' });
+		const root = engine.parse('def f(a):\n    """doc"""\n    return a\n');
+		const want = read(root);
+		expect(JSON.stringify(want)).toContain('"doc"');
+		expect(project(root)).toEqual(want);
 	});
 
 	it('reads an empty list when no route of a joined name matches, as the interpreter does', async () => {

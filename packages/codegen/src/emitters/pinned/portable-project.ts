@@ -1,7 +1,7 @@
 import { GENERATED_HEADER_TEXT } from '../../util/generated-source.ts';
 import type { PortableContainer, PortableDecimalParts, PortableSeat, PortableSlotRoute, PortableStep, QueryPlan, QuerySubject, SlotSubject, StepAnchor } from '@sittir/types/portable-build';
 import type { ProjectionArm, ProjectionContainer, ProjectionEmitInput, ProjectionEntry, ProjectionUnwrap } from '../inputs/portable-project.ts';
-import { reachApart } from '@sittir/model/portable-seats';
+import { holdsList, reachApart } from '@sittir/model/portable-seats';
 import type { EmitBuilt } from './index.ts';
 import type { EmitDiagnostic } from '../inputs/index.ts';
 import { codeKit, pinnedGapsOf, regexOf, type B, type Built, type Expression, type Operand, type Primary, type Statement, type TypeNode } from './code.ts';
@@ -849,10 +849,15 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 		const hasFallback = fallbackRoutes.length > 0;
 		const routeMembers: RouteMember[] = [];
 		const absent: Operand[] = [];
+		const afterLeader = (name: string, leader: string | undefined): Expression =>
+			leader === undefined || !allNames.includes(leader)
+				? id(`${name}_seated`)
+				: ternary(and([binary(id(`${leader}_seated`), '!==', id('undefined')), call(dot(id('Array'), 'isArray'), id(`${name}_seated`))]), call(dot(id(`${name}_seated`), 'slice'), num(1)), id(`${name}_seated`));
+		const yieldsArray = (route: PortableSlotRoute): boolean => route.list !== false && (route.list === true || holdsList(route));
 		const joinedNames = new Set(
 			allNames.filter((name) => {
 				const own = [...routes, ...fallbackRoutes].filter((route) => route.name === name);
-				return own.some((route) => route.split !== undefined) || own.some((route, i) => own.slice(i + 1).some((other) => (route.list ?? route.multiple) && (other.list ?? other.multiple) && route.anchored === undefined && other.anchored === undefined && reachApart(route, other) && !exclusive(route, other)));
+				return own.some((route) => route.split !== undefined) || own.some((route, i) => own.slice(i + 1).some((other) => yieldsArray(route) && yieldsArray(other) && route.anchored === undefined && other.anchored === undefined && reachApart(route, other) && !exclusive(route, other)));
 			})
 		);
 		const section = (names: readonly string[], body: Statement[], routeMembers: RouteMember[], absent: Operand[], inlined: boolean) => {
@@ -949,10 +954,11 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 						body.push(constant(`${name}_seated`, own.reduceRight<Expression>((otherwise, route, i) => ternary(binary(id(`${name}_at`), '===', num(i)), seatedOf(route, `${name}_c${i}`), otherwise), id('undefined'))));
 					}
 				} else body.push(constant(`${name}_seated`, seatedOf(own[0]!, `${name}_value`)));
-				const alone = readItem(id(`${name}_seated`), mode, lead);
-				const held = listed && !apart ? ternary(binary(id(`${name}_seated`), '===', id('undefined')), t.array(), alone) : alone;
+				const alone = readItem(afterLeader(name, lead.anchored), mode, lead);
+				const listing = joinedNames.has(name) ? own.some((route) => (route.list ?? route.multiple) === true) : listed;
+				const held = listing && !apart ? ternary(binary(id(`${name}_seated`), '===', id('undefined')), t.array(), alone) : alone;
 				if (!joinedNames.has(name)) {
-					routeMembers.push(listed && !apart ? { name, held } : { name, seated: `${name}_seated`, held });
+					routeMembers.push(listing && !apart ? { name, held } : { name, seated: `${name}_seated`, held });
 					continue;
 				}
 				const stated = collected.get(name)!.map((route) => own.indexOf(route));
@@ -972,7 +978,7 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 				body.push(constant(`${name}_flat`, and([binary(id(`${name}_at`), '!==', id('undefined')), or([binary(sizes.reduce<Expression>((sum, size) => binary(sum, '+', size), num(0)), '>', num(1)), ...splitAt.map((k) => binary(id(`${name}_at`), '===', num(k)))])])));
 				stated.forEach((k) => body.push(constant(`${name}_i${k}`, part(k))));
 				body.push(constant(`${name}_flatItems`, call(dot(t.array(...stated.map((k) => binary(id(`${name}_i${k}`), '??', t.array()))), 'flat'))));
-				routeMembers.push(listed && !apart ? { name, held: ternary(id(`${name}_flat`), id(`${name}_flatItems`), held) } : { name, seated: `${name}_seated`, held: ternary(id(`${name}_flat`), id(`${name}_flatItems`), held) });
+				routeMembers.push(listing && !apart ? { name, held: ternary(id(`${name}_flat`), id(`${name}_flatItems`), held) } : { name, seated: `${name}_seated`, held: ternary(id(`${name}_flat`), id(`${name}_flatItems`), held) });
 				const lengthOf = (k: number): Expression => paren(ternary(binary(id(`${name}_i${k}`), '===', id('undefined')), num(0), ternary(call(dot(id('Array'), 'isArray'), id(`${name}_i${k}`)), dot(id(`${name}_i${k}`), 'length'), num(1))));
 				const counted = stated.filter((k) => own[k]!.split !== undefined);
 				const keys = [...new Set(counted.map((k) => own[k]!.split!))];
@@ -1025,11 +1031,7 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 				const own = heldOwners(name).sort((a, b) => b.steps.length - a.steps.length);
 				const listed = own[0]!.list ?? own[0]!.multiple;
 				const apart = own.some((route) => route.emptyContainer === true);
-				const leader = own[0]!.anchored;
-				const items: Expression =
-					leader === undefined || !allNames.includes(leader)
-						? id(`${name}_seated`)
-						: ternary(and([binary(id(`${leader}_seated`), '!==', id('undefined')), call(dot(id('Array'), 'isArray'), id(`${name}_seated`))]), call(dot(id(`${name}_seated`), 'slice'), num(1)), id(`${name}_seated`));
+				const items = afterLeader(name, own[0]!.anchored);
 				routeMembers.push(listed && !apart ? { name, held: ternary(binary(id(`${name}_seated`), '===', id('undefined')), t.array(), readItem(items, modeOf(own[0]!), own[0])) } : { name, seated: `${name}_seated`, held: readItem(items, modeOf(own[0]!), own[0]) });
 			}
 			if (allNames.length > 0) {
