@@ -2,6 +2,7 @@
 import { ir as b } from '../ir-strict.js';
 import type { BuildInput, PathInput, TailInput, Text, Unmapped } from '@sittir/types/vocabulary';
 import type { TypeScriptMap } from './map.js';
+import type { QualifiedIdentifier } from '../types.js';
 import { decimalSpelling, noFormBuildsError, spelledValueIs } from '@sittir/common/portable/utils';
 import type { TypescriptNode } from '../types.js';
 import { isNode as isAnyNode } from '@sittir/common/utils';
@@ -128543,7 +128544,7 @@ const identifier$9 = (input: PathInput<TypeScriptMap, 'identifier'>) => {
 };
 const identifier_qualified$245 = (
 	input: PathInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
-): ReturnType<typeof b.qualifiedIdentifier> => {
+): QualifiedIdentifier.Bound => {
 	const unroutedSlot = unroutedIn(input, ['name', 'qualifier']);
 	if (unroutedSlot !== undefined) return unrouted('identifier.qualified', unroutedSlot);
 	return b.qualifiedIdentifier({

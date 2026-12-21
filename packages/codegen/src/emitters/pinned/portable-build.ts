@@ -1513,7 +1513,9 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 	const armReturnType = (arm: PortableBuildArm): TypeNode | undefined => {
 		if (arm.builder === undefined) return undefined;
 		const narrowed = input.narrowings[arm.kind];
-		return narrowed === undefined ? builtType(arm.builder) : typeRef(uses('SupertypeSurface'), uses(narrowed), uses('BoundByKindId'));
+		if (narrowed !== undefined) return typeRef(uses('SupertypeSurface'), uses(narrowed), uses('BoundByKindId'));
+		const fold = input.folds?.[arm.kind];
+		return fold === undefined ? builtType(arm.builder) : t.qualifiedIdentifier({ qualifier: uses(fold), name: 'Bound' });
 	};
 
 	const armFunctionName = (path: string, arm: PortableBuildArm): string => {
@@ -1668,6 +1670,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 						...(surfaceNames.length === 0 ? [] : [typeImport(surfaceNames, input.imports.surface)]),
 						...(live.has('SupertypeSurface') ? [typeImport(['BoundByKindId'], input.imports.types)] : []),
 						...(Object.values(input.narrowings).some((name) => live.has(name)) ? [typeImport([...new Set(Object.values(input.narrowings))].filter((name) => live.has(name)).sort(), input.imports.internal)] : []),
+						...(Object.values(input.folds ?? {}).some((name) => live.has(name)) ? [typeImport(Object.values(input.folds ?? {}).filter((name) => live.has(name)).sort(), input.imports.types)] : []),
 						...(['decimalSpelling', 'literalValueIs', 'noFormBuildsError', 'partIs', 'spelledValueIs'].some((name) => live.has(name))
 							? [valueImport(['decimalSpelling', 'literalValueIs', 'noFormBuildsError', 'partIs', 'spelledValueIs'].filter((name) => live.has(name)), input.imports.utils)]
 							: []),

@@ -46,6 +46,35 @@ describe('the pinned child emits a portable build module', () => {
 		expect(text).not.toContain('unbuilt');
 	}, 60_000);
 
+	it("types a fold's build function as the kind's named built type, not the overloaded builder's last return", async () => {
+		const { text, diagnostics } = await emitBuild({
+			grammar: 'python',
+			node: 'PythonNode',
+			map: 'PythonMap',
+			imports: { vocabulary: '@sittir/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: '@sittir/common/utils', types: '../types.js', internal: '../types-internal.js', surface: '@sittir/types' },
+			table: {
+				builders: { andType: 'spread' },
+				paths: { 'type.intersection': { root: true, arms: [{ kind: 9, builder: 'andType', when: [], slots: [], presets: [], flags: {} }] } }
+			},
+			slots: {},
+			viewed: [],
+			textPaths: [],
+			textInputs: [],
+			textValues: [],
+			textKinds: [],
+			flags: {},
+			facts: {},
+			holes: [],
+			decided: {},
+			narrowings: {},
+			folds: { 9: 'AndType' }
+		});
+		expect(diagnostics).toEqual([]);
+		expect(text).toContain('AndType.Bound');
+		expect(text).toContain("import type { AndType } from '../types.js';");
+		expect(text).not.toContain('ReturnType<typeof b.andType>');
+	}, 60_000);
+
 	it('writes only the functions a generated path reaches', async () => {
 		const { text, diagnostics } = await emitBuild({
 			grammar: 'python',

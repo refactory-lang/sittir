@@ -3,6 +3,7 @@ import { ir as b } from '../ir-strict.js';
 import type { BuildInput, PathInput, TailInput, Text, Unmapped } from '@sittir/types/vocabulary';
 import type { GoMap } from './map.js';
 import type { NarrowingMember } from '@sittir/types';
+import type { PointerType } from '../types.js';
 import { literalValueIs, partIs } from '@sittir/common/portable/utils';
 import type { GoNode } from '../types.js';
 import { isNode as isAnyNode } from '@sittir/common/utils';
@@ -2332,7 +2333,7 @@ const type_parenthesized$155 = (
 	if (unroutedSlot !== undefined) return unrouted('type.parenthesized', unroutedSlot);
 	return b.parenthesizedType(type_parenthesized$155_type(input.type));
 };
-const type_pointer$159 = (input: PathInput<GoMap, 'type.pointer', 'pointer'>): ReturnType<typeof b.pointerType> => {
+const type_pointer$159 = (input: PathInput<GoMap, 'type.pointer', 'pointer'>): PointerType.Bound => {
 	const unroutedSlot = unroutedIn(input, ['type']);
 	if (unroutedSlot !== undefined) return unrouted('type.pointer', unroutedSlot);
 	return b.pointerType(type_pointer$159_type(input.type));
