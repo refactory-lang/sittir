@@ -779,7 +779,7 @@ The size of the index field a packed handle holds (`2 ** 32`): the native `encod
 
 ### `packages/common/src/portable/facts.ts::portablePathHasFacts`
 
-Whether a read path names every fact in a guard path: the guard's kind matches, that is its root segment, any vocabulary namespaces after the root (the generated `vocabularyNamespaces`) and the segment that names the kind, and each remaining whole segment occurs in order, allowing other refinement facts between them. So `declaration.member.signature` does not read `declaration.member.method.signature`, and a namespace guard such as `declaration.member` reads every kind beneath it. Shared by namespace kind admission, exact-guard derivation, and the portable guards' matching of a node's reading. An absent read path matches nothing.
+Whether a read path names every fact in a guard path (`pathHasFacts`), over the generated `vocabularyNamespaces`. Shared by namespace kind admission, exact-guard derivation and the portable guards' matching of a node's reading. Codegen's bindings, which the pinned reader loads without common's build, ask `pathHasFacts` over the vocabulary's own namespaces, the source the generated list is written from.
 
 ### `packages/common/src/portable/facts.ts::textBuilt`
 
@@ -791,7 +791,7 @@ Whether a build arm accepts a text value: the arm carries `content`, or the arm 
 
 ### `packages/common/src/portable/facts.ts::entriesHolding`
 
-The read entries that hold for a value, every condition of each (`conditionHolds`), less those another holding entry refines (`portablePathHasFacts`), in entry order. The classifier reads a value as the first one's path. Codegen's family coverage check (`covered.ts::familyCoverageOf`) runs it over each case a kind's slots allow, so a family path it finds covered is one the classifier never returns.
+The read entries that hold for a value, every condition of each (`conditionHolds`), less those another holding entry refines (its `refines` stamp, never path nesting), in entry order. The classifier reads a value as the first one's path. Codegen's family coverage check (`covered.ts::familyCoverageOf`) runs it over each case a kind's slots allow, so a family path it finds covered is one the classifier never returns.
 
 ### `packages/common/src/portable/facts.ts::readsEmptyWhenAbsent`
 
@@ -1701,7 +1701,7 @@ Whether a value holds the given flag.
 
 ### `packages/common/src/portable/classify.ts::RowsReader::builtReadsAs`
 
-Whether a built node is read as the given path.
+Whether a built node reads as the given path: the classifier's read of it has the path's facts (`portablePathHasFacts`). A node no unplaced entry of the path's could read, or one read only where it sits, passes. A node an entry of the path's holds for but another entry wins, one outside the path that refines it, does not: go's `expression.unary` built with `&` reads as `expression.reference`, so the build refuses it.
 
 ### `packages/common/src/portable/language-guard.ts::PortableLanguage::name`
 
@@ -1774,6 +1774,10 @@ Whether a structure states a member as an arm's `spelled` test spells it: the wo
 ### `packages/common/src/portable/facts.ts::seatHolds`
 
 Whether a seat holds a node of kind id `kind`: the seat lists the kind, or the kind is a fold whose members (the build table's `folds`) include one the seat lists. The portable build places a value by `seatTakes` first and falls back to the first seat that holds its kind, so a fold's node finds the seat of the kind it builds as.
+
+### `packages/common/src/portable/facts.ts::readableEntries`
+
+The read entries a kind can read as, in entry order: the unplaced ones, less any an unconditional entry refines (it always holds, so they never read), stopping after the first unconditional entry nothing refines. Refinement is each entry's `refines` stamp, never path nesting. The classifier, the projection's guards and the emitters' exact and coverage checks read from it.
 
 ### `packages/common/src/portable/project-values.ts::PresentKeyword`
 
