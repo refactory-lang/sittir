@@ -17,6 +17,7 @@ import { kindTypeName } from '../compiler/model/casing.ts';
 import { grammarNodeTypeName } from '../grammars.ts';
 import { grammarTypeMapName } from './engine.ts';
 import type { KindsEmitInput } from './inputs/kinds.ts';
+import type { TypesEmitInput } from './inputs/types.ts';
 import { buildTriviaNodeType, resolveTriviaTypeNames } from './client-utils.ts';
 export { collectCatalogKinds, kindDiscriminantExpr } from './kind-discriminant.ts';
 export { collectKindEntries, kindIdMemberName, type KindEnumEntry } from '../compiler/model/kind-discriminant.ts';
@@ -86,13 +87,19 @@ const missingKindTypes = new Map<string, string>();
 const referencedBitflagConsts = new Set<string>();
 
 export interface TypesModules {
-	readonly types: string;
-	readonly internal: string;
+	readonly types: TypesEmitInput;
+	readonly internal: TypesEmitInput;
 	readonly kinds: KindsEmitInput;
 }
 
+export function printTypesInput(input: TypesEmitInput): string {
+	return input.items.map((item) => item.text).join('\n');
+}
+
+const verbatimInput = (text: string): TypesEmitInput => ({ items: [{ kind: 'verbatim', text }] });
+
 export function emitTypes(config: EmitTypesConfig): string {
-	return emitTypesModules(config).types;
+	return printTypesInput(emitTypesModules(config).types);
 }
 
 export function emitTypesModules(config: EmitTypesConfig): TypesModules {
@@ -410,8 +417,8 @@ export function emitTypesModules(config: EmitTypesConfig): TypesModules {
 	const types = pruneUnusedImports(lines, ['Delimiter', ...VOCABULARY_IMPORTS.map(importLocalName)]).join('\n');
 	const internalAliases = new Set(emittedSupertypes.filter((st) => st.internal).map((st) => st.typeName));
 	return {
-		types,
-		internal: internalModule(internalLines, [...generatedTypes].filter((name) => !internalAliases.has(name))),
+		types: verbatimInput(types),
+		internal: verbatimInput(internalModule(internalLines, [...generatedTypes].filter((name) => !internalAliases.has(name)))),
 		kinds: kindsEmitInput(namedKindEntries)
 	};
 }

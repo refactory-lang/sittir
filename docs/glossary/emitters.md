@@ -161,6 +161,26 @@ The grammar's `api.ts`: the implementation a language descriptor loads. It decla
 The trivia hook: the `trivia` member of the language hooks: the generated facts, the default comment kind's coercer as `comment`, and the spelled-trivia rows as `spelled`, in the model's match order. The bare facts object when there is neither. The factory imports are those builders, one line per module.
 
 
+### `packages/codegen/src/emitters/inputs/types.ts::VerbatimItem`
+
+A run of statements the generator has not yet turned into declarations, given as source text. The pinned emitter reads it into nodes through the pinned engine and places them in order, so the module stays one tree from one emitter. It exists while the sections of the types modules move to structured declarations one at a time, and a test pins that none remains once the last section has moved.
+
+### `packages/codegen/src/emitters/inputs/types.ts::TypesItem`
+
+One part of a types module's emit input, in output order.
+
+### `packages/codegen/src/emitters/inputs/types.ts::TypesEmitInput`
+
+What `src/types.ts` and `src/types-internal.ts` say: their items in output order. Both modules take the same input shape and the same emitter.
+
+### `packages/codegen/src/emitters/pinned/types.ts::emitTypes`
+
+Builds a types module through the pinned builders: each item's statements, in order, as one program. Statements go in through the program's `statements` slot, because the variadic form places only its first argument.
+
+### `packages/codegen/src/emitters/pinned/engine.ts::PinnedRead`
+
+Reads source text into the statements of a pinned engine's parse, for an emitter that places text it has not yet modelled. It is the only way a pinned emitter reaches the engine's parser.
+
 ### `packages/codegen/src/emitters/pinned/engine.ts::PinnedKinds`
 
 The kind ids of a pinned TypeScript engine. An emitter takes a keyword kind from here where no builder reaches it by text: `void` in type position is one.
@@ -6923,7 +6943,11 @@ The property names that the refine forms of a kind pin, across all of its forms.
 
 ### `packages/codegen/src/emitters/types.ts::TypesModules`
 
-The two modules `emitTypesModules` produces: `types`, the public type surface the package index re-exports, and `internal`, the module wrap, the coercers and the raw factories import as `T`.
+The inputs of the modules `emitTypesModules` produces: `types`, the public type surface the package index re-exports, `internal`, the module wrap, the coercers and the raw factories import as `T`, and `kinds`.
+
+### `packages/codegen/src/emitters/types.ts::printTypesInput`
+
+The source text of a types module's input: its items' text, in order. The generator reads it where it scans the module's text for the names it uses, and tests read it for what the module says.
 
 ### `packages/codegen/src/emitters/types.ts::emitTypesModules`
 
@@ -6937,7 +6961,7 @@ The internal types module: everything `types` exports (`export type *`) plus the
 
 ### `packages/codegen/src/emitters/types.ts::emitTypes`
 
-The types module of `emitTypesModules`, for callers that need only the public surface.
+The text of the types module's input, for callers that need only the public surface.
 
 `FixedTextKindId` is the union of the kind ids `kindIdText` gives a text, so it holds exactly the kinds whose leaf native node renders a bare kind id. `engine.render` accepts it beside the language's nodes.
 

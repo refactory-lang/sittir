@@ -12,6 +12,7 @@ import { collectKindEntries } from '../../compiler/model/kind-discriminant.ts';
 import { stampStaticSpacing } from '../templates.ts';
 import { NO_JOINS } from '@sittir/model/join-seams';
 import { emitAll, type EmitAllResult } from '../emit.ts';
+import { printTypesInput } from '../types.ts';
 import { probeDiagnostics, type TypeCheckDiagnostic } from '../../typecheck.ts';
 import { REPO_ROOT } from '../../grammars.ts';
 import { configFieldOr, isNodeOfKind, isNodeValue, isWrapperConfig } from '@sittir/common/utils';
@@ -160,8 +161,8 @@ async function typeProbe(pkg: EmitAllResult, probe: string): Promise<TypeCheckDi
 		{
 			extends: join(REPO_ROOT, 'tsconfig.json'),
 			sources: {
-				'types.ts': flatSpecifiers(pkg.types),
-				'types-internal.ts': flatSpecifiers(pkg.typesInternal),
+				'types.ts': flatSpecifiers(printTypesInput(pkg.types)),
+				'types-internal.ts': flatSpecifiers(printTypesInput(pkg.typesInternal)),
 				'kinds.ts': flatSpecifiers(emitThroughPin('src/kinds.ts', pkg.kinds).text!),
 				'is.ts': flatSpecifiers(pkg.is),
 				'factories.ts': flatSpecifiers(pkg.factories),
