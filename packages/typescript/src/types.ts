@@ -54,7 +54,6 @@ export { TSKindId } from './kinds.js';
 import type * as T from './types-internal.js';
 import type { KindMembers } from './is.js';
 import type { PortableQueryIds } from '@sittir/common/portable';
-
 export type LeafScalarMap = {
 	[TSKindId.True]: true;
 	[TSKindId.False]: false;
@@ -12284,7 +12283,6 @@ type _W4 =
 	| 'never'
 	| 'object';
 type _W5 = 'unique symbol';
-
 // Leaf node types
 export type Import = TSKindId.Import;
 
@@ -12738,7 +12736,6 @@ export namespace Layout {
 }
 
 // Token type aliases (only tokens referenced in field/child unions)
-
 export type TypescriptNode = NodeOfNamespaces<NamespaceMap>;
 
 export interface OptionsHintMap {

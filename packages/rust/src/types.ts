@@ -57,7 +57,6 @@ import type {
 import type * as T from './types-internal.js';
 import type { KindMembers } from './is.js';
 import type { PortableQueryIds } from '@sittir/common/portable';
-
 export type LeafScalarMap = {
 	[TSKindId.TrueKeyword]: true;
 	[TSKindId.FalseKeyword]: false;
@@ -12209,7 +12208,6 @@ type _W5 =
 	| 'false';
 type _W6 = 'self';
 type _W7 = 'super';
-
 // Leaf node types
 export type EmptyStatement = TSKindId.EmptyStatement;
 

@@ -1,4 +1,6 @@
 import { asciiJson } from '../util/generated-source.ts';
+import type { TypeExpression } from './inputs/type-expression.ts';
+import { predefinedType, printTypeExpression, unionType } from './type-expression.ts';
  // @rule-type-consts
 import { emitShapeFailure } from '../compiler/diagnostics/emit-diagnostics.ts';
 import {
@@ -193,8 +195,12 @@ export function numberTextArgs(shape: NumberShape): string {
 	return `${asciiJson(shape.base)}, ${asciiJson(shape.base === 'float' ? shape.whole : shape.prefix)}`;
 }
 
+export function numberInputTypeOf(shape: NumberShape): TypeExpression {
+	return shape.base === 'float' ? predefinedType('number') : unionType([predefinedType('number'), predefinedType('bigint')]);
+}
+
 export function numberInputType(shape: NumberShape): string {
-	return shape.base === 'float' ? 'number' : 'number | bigint';
+	return printTypeExpression(numberInputTypeOf(shape));
 }
 
 export function numericLiteralSignature(fn: string, shape: NumberShape, param: string, returns: string): string {
@@ -259,6 +265,6 @@ export function looseRefusal(nodeMap: NodeMap): LooseRefusal {
 	return { signed: [...numericLeafShapes(nodeMap).values()].some((shape) => shape.signed) };
 }
 
-export function numericLeafInputTypes(nodeMap: NodeMap): ReadonlyMap<string, string> {
-	return new Map([...numericLeafShapes(nodeMap)].map(([kind, shape]) => [kind, numberInputType(shape)]));
+export function numericLeafInputTypes(nodeMap: NodeMap): ReadonlyMap<string, TypeExpression> {
+	return new Map([...numericLeafShapes(nodeMap)].map(([kind, shape]) => [kind, numberInputTypeOf(shape)]));
 }

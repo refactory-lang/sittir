@@ -6945,6 +6945,138 @@ The property names that the refine forms of a kind pin, across all of its forms.
 
 The inputs of the modules `emitTypesModules` produces: `types`, the public type surface the package index re-exports, `internal`, the module wrap, the coercers and the raw factories import as `T`, and `kinds`.
 
+### `packages/codegen/src/emitters/inputs/type-expression.ts::PredefinedTypeName`
+
+The names of the built-in types a type expression can be: `string`, `number`, `bigint`, `boolean`, `never`, `undefined` and `unknown`.
+
+### `packages/codegen/src/emitters/inputs/type-expression.ts::TypeExpression`
+
+A TypeScript type as plain data, named by the words of the TypeScript syntax tree: a predefined type, a type identifier, a qualified identifier, a generic type with its type arguments, a literal type, a union, an intersection or an object type. It is what a types module's declarations carry in place of type text; `printTypeExpression` and the pinned renderer each read it and agree on what it says.
+
+### `packages/codegen/src/emitters/inputs/type-expression.ts::ComputedKey`
+
+The key of a computed property name: a qualified identifier such as `TSKindId.Program`, or a string or number literal.
+
+### `packages/codegen/src/emitters/inputs/type-expression.ts::PropertyName`
+
+A property's name in an object type: a plain name, or a computed property name over a `ComputedKey`.
+
+### `packages/codegen/src/emitters/inputs/type-expression.ts::PropertySignature`
+
+One member of an object type: its name, its type, and whether it is `readonly` or optional.
+
+### `packages/codegen/src/emitters/inputs/types.ts::TypeAliasItem`
+
+An `export type` (or, unexported, `type`) declaration of a types module: its name, its type expression, and the line comments that open it.
+
+### `packages/codegen/src/emitters/inputs/types.ts::EnumMemberItem`
+
+One member of an enum item: its name and its string value.
+
+### `packages/codegen/src/emitters/inputs/types.ts::EnumItem`
+
+An exported enum of string members in a types module, with the line comments that open it.
+
+### `packages/codegen/src/emitters/inputs/types.ts::NamespaceItem`
+
+An exported namespace of exported type aliases in a types module, with the line comments that open it.
+
+### `packages/codegen/src/emitters/type-expression.ts::predefinedType`
+
+The type expression of a built-in type name.
+
+### `packages/codegen/src/emitters/type-expression.ts::typeIdentifier`
+
+The type expression of a name. A built-in type's name gives the predefined type, so a name has one spelling in the model.
+
+### `packages/codegen/src/emitters/type-expression.ts::qualifiedIdentifier`
+
+The type expression of a dotted name, such as `TSKindId.Program`.
+
+### `packages/codegen/src/emitters/type-expression.ts::genericType`
+
+The type expression of a generic type applied to at least one type argument.
+
+### `packages/codegen/src/emitters/type-expression.ts::literalType`
+
+The type expression of a string, number or boolean literal.
+
+### `packages/codegen/src/emitters/type-expression.ts::unionType`
+
+The union of the given type expressions in order. No member gives `never` and one member gives itself, so a union never has fewer than two members.
+
+### `packages/codegen/src/emitters/type-expression.ts::intersectionType`
+
+The intersection of two or more type expressions in order.
+
+### `packages/codegen/src/emitters/type-expression.ts::objectType`
+
+The type expression of an object type over the given property signatures.
+
+### `packages/codegen/src/emitters/type-expression.ts::stringUnionType`
+
+The union of string literals for the given values, or `never` for none.
+
+### `packages/codegen/src/emitters/type-expression.ts::computedPropertyName`
+
+A property name computed from a qualified identifier or a string or number literal. Any other type expression, or a boolean literal, is refused.
+
+### `packages/codegen/src/emitters/type-expression.ts::printTypeExpression`
+
+The source text of a type expression. The generator reads it where a type is still spelled as text, and the pinned renderer builds the same type through the pinned builders.
+
+### `packages/codegen/src/emitters/type-items.ts::DeclaredItem`
+
+A types item that is a declaration, as opposed to a verbatim run of statements.
+
+### `packages/codegen/src/emitters/type-items.ts::printItem`
+
+The source text of one types item.
+
+### `packages/codegen/src/emitters/type-items.ts::TypesLines`
+
+What a types module's generator writes into, in output order: lines of text and declarations. A heading waits for the next thing written and becomes the line comments that open it, so a comment never ends a run of text with nothing to attach to. `text` gives the module's source for the scans that still read text, and `items` groups consecutive lines into verbatim items.
+
+### `packages/codegen/src/emitters/type-items.ts::TypesLines::heading`
+
+Holds a section heading for the next thing written.
+
+### `packages/codegen/src/emitters/type-items.ts::TypesLines::push`
+
+Writes lines of text, opened by any heading waiting.
+
+### `packages/codegen/src/emitters/type-items.ts::TypesLines::item`
+
+Writes a declaration, its line comments being any heading waiting and then its own.
+
+### `packages/codegen/src/emitters/type-items.ts::TypesLines::text`
+
+The module's source so far, with each declaration printed.
+
+### `packages/codegen/src/emitters/type-items.ts::TypesLines::items`
+
+The module as items: consecutive lines of text grouped into verbatim items, declarations as they are.
+
+### `packages/codegen/src/emitters/pinned/type-expression.ts::typeNodeOf`
+
+Builds a type expression through the pinned builders.
+
+### `packages/codegen/src/emitters/kind-discriminant.ts::kindIdType`
+
+The type expression of a kind id: its number for a nameless kind, otherwise its `TSKindId` member.
+
+### `packages/codegen/src/emitters/kind-discriminant.ts::kindDiscriminantType`
+
+The type expression of a kind's discriminant, with the refusal `kindDiscriminantExpr` gives a kind that has no parser symbol.
+
+### `packages/codegen/src/emitters/interior.ts::numberInputTypeOf`
+
+The type expression of what a number leaf accepts: `number` for a float, `number | bigint` otherwise.
+
+### `packages/codegen/src/emitters/shared.ts::enumMemberDiscriminantType`
+
+The type expression of an enum leaf's kind ids, or `number` when none resolves.
+
 ### `packages/codegen/src/emitters/types.ts::printTypesInput`
 
 The source text of a types module's input: its items' text, in order. The generator reads it where it scans the module's text for the names it uses, and tests read it for what the module says.

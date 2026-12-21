@@ -21,7 +21,7 @@ export type Statement =
 	| Built<B['expressionStatement']>
 	| Built<B['tryStatement']>;
 export type Consequence = Exclude<Statement, Built<B['lexicalDeclaration']> | Built<B['typeAliasDeclaration']>>;
-export type TypeNode = string | Built<B['genericType']> | Built<B['literalType']> | Built<B['unionType']> | Built<B['lookupType']> | Built<B['typeQuery']> | Built<B['objectType']> | Built<B['readonlyType']> | Built<B['parenthesizedType']>;
+export type TypeNode = string | Built<B['genericType']> | Built<B['literalType']> | Built<B['unionType']> | Built<B['lookupType']> | Built<B['typeQuery']> | Built<B['objectType']> | Built<B['qualifiedIdentifier']> | Built<B['readonlyType']> | Built<B['parenthesizedType']>;
 export type TypeArgument = TypeNode | Built<B['intersectionType']>;
 
 export type Annotated = TypeArgument | Built<B['constructorType']> | Built<B['objectType']['curly']> | PinnedKinds['VoidKeyword'];

@@ -51,7 +51,6 @@ export { TSKindId } from './kinds.js';
 import type * as T from './types-internal.js';
 import type { KindMembers } from './is.js';
 import type { PortableQueryIds } from '@sittir/common/portable';
-
 export type LeafScalarMap = {
 	[TSKindId.TrueKeyword]: true;
 	[TSKindId.FalseKeyword]: false;
@@ -16007,7 +16006,6 @@ type _W7 =
 	| 'Stdcall'
 	| 'Thiscall'
 	| 'Fastcall';
-
 // Leaf node types
 export type AttributeTargetSpecifier = Terminal<TSKindId.AttributeTargetSpecifier, string>;
 
@@ -16464,7 +16462,6 @@ export namespace Layout {
 }
 
 // Token type aliases (only tokens referenced in field/child unions)
-
 export type CsharpNode = NodeOfNamespaces<NamespaceMap>;
 
 export interface OptionsHintMap {

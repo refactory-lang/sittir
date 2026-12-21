@@ -47,7 +47,6 @@ export { TSKindId } from './kinds.js';
 import type * as T from './types-internal.js';
 import type { KindMembers } from './is.js';
 import type { PortableQueryIds } from '@sittir/common/portable';
-
 export type LeafScalarMap = {
 	[TSKindId.True]: true;
 	[TSKindId.False]: false;
@@ -7765,7 +7764,6 @@ type _W2 =
 	| 'false'
 	| 'null'
 	| '_';
-
 // Leaf node types
 export type HexIntegerLiteral = Terminal<TSKindId.HexIntegerLiteral, string>;
 

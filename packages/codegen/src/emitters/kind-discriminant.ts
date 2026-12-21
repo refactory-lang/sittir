@@ -1,4 +1,6 @@
 import type { KindParserMetadata, NodeMap } from '../compiler/types.ts';
+import type { TypeExpression } from './inputs/type-expression.ts';
+import { literalType, printTypeExpression, qualifiedIdentifier } from './type-expression.ts';
 import { emitShapeFailure } from '../compiler/diagnostics/emit-diagnostics.ts';
 import type { GeneratedIdTables, GeneratedKindEntry } from '../dsl/symbol-table.ts';
 import { findEntryForLiteralText, findOwnKindEntry } from '@sittir/model/symbol-table';
@@ -10,8 +12,12 @@ export function collectCatalogKinds(generatedIdTables: GeneratedIdTables): reado
 	return [...toIdMap(generatedIdTables.kindIds).keys()];
 }
 
+export function kindIdType(entry: KindEnumEntry): TypeExpression {
+	return entry.nameless === true ? literalType(entry.id) : qualifiedIdentifier('TSKindId', entry.member);
+}
+
 export function kindIdRef(entry: KindEnumEntry): string {
-	return entry.nameless === true ? String(entry.id) : `TSKindId.${entry.member}`;
+	return printTypeExpression(kindIdType(entry));
 }
 
 export function kindEnumEntryOf(entry: GeneratedKindEntry, kindEntries: readonly KindEnumEntry[]): KindEnumEntry {
@@ -45,6 +51,10 @@ export function fixedTextKinds(nodeMap: NodeMap, kindEntries: readonly KindEnumE
 }
 
 export function kindDiscriminantExpr(kind: string, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): string {
+	return printTypeExpression(kindDiscriminantType(kind, nodeMap, kindEntries));
+}
+
+export function kindDiscriminantType(kind: string, _nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): TypeExpression {
 	const entry = findKindEntry(kindEntries, kind);
 	if (!entry) {
 		throw emitShapeFailure({
@@ -56,7 +66,7 @@ export function kindDiscriminantExpr(kind: string, nodeMap: NodeMap, kindEntries
 				`Either remove the codegen surface that references it, or add a synthetic parser-symbol entry to the catalog.`
 		});
 	}
-	return kindIdRef(entry);
+	return kindIdType(entry);
 }
 
 export function kindDiscriminantExprForId(id: number, kindEntries: readonly KindEnumEntry[]): string | undefined {

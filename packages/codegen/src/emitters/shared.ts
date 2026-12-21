@@ -91,7 +91,9 @@ export function listDelimitersOf(slot: AssembledNonterminal | undefined, node: S
 	return delimiters;
 }
 import type { KindEnumEntry } from '../compiler/model/kind-discriminant.ts';
-import { kindIdRef, findKindEntryForLiteral, kindDiscriminantExpr, kindDiscriminantExprForId, kindDiscriminantExprForLiteral } from './kind-discriminant.ts';
+import type { TypeExpression } from './inputs/type-expression.ts';
+import { predefinedType, printTypeExpression, unionType } from './type-expression.ts';
+import { kindIdRef, kindIdType, findKindEntryForLiteral, kindDiscriminantExpr, kindDiscriminantExprForId, kindDiscriminantExprForLiteral } from './kind-discriminant.ts';
 import { findKindEntry, hasCatalogEntry } from '../compiler/model/kind-discriminant.ts';
 import { emptyForms, type InnerSideCtx } from '../compiler/model/trivia.ts';
 import { classifyFactoryEmission, classifyFactoryShape, classifyFromEmission, classifyParserSymbolEmission, forwardedTargetKind, slotLiteralValues, type FactoryDispatchContext, type FromDispatchContext, type ParserSymbolDispatchContext, type ParserSymbolEmission } from '../compiler/model/shared.ts';
@@ -663,17 +665,20 @@ export function reportSkippedParserSymbol(
 	);
 }
 
-export function enumMemberDiscriminant(node: AssembledEnum, kindEntries: readonly KindEnumEntry[]): string {
-	const members: string[] = [];
+export function enumMemberDiscriminantType(node: AssembledEnum, kindEntries: readonly KindEnumEntry[]): TypeExpression {
+	const members: TypeExpression[] = [];
 	for (const value of node.values) {
 		const rec = node.resolvedByText.get(value);
 		const entry = rec !== undefined ? findKindEntry(kindEntries, rec.kind) : findKindEntry(kindEntries, value);
 		if (entry) {
-			members.push(kindIdRef(entry));
+			members.push(kindIdType(entry));
 		}
 	}
-	if (members.length === 0) return 'number';
-	return members.join(' | ');
+	return members.length === 0 ? predefinedType('number') : unionType(members);
+}
+
+export function enumMemberDiscriminant(node: AssembledEnum, kindEntries: readonly KindEnumEntry[]): string {
+	return printTypeExpression(enumMemberDiscriminantType(node, kindEntries));
 }
 
 export function expandToConcreteParseKinds(names: readonly string[], nodeMap: NodeMap): string[] {

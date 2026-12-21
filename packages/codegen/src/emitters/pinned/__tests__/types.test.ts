@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { bootstrapDir, isBootstrapped } from '../../../bootstrap/bootstrap.ts';
 import { formatSource } from '../../../run-codegen.ts';
 import type { TypesEmitInput } from '../../inputs/types.ts';
+import { computedPropertyName, genericType, intersectionType, literalType, objectType, qualifiedIdentifier, typeIdentifier, unionType } from '../../type-expression.ts';
 import { emitThroughPin } from './support.ts';
 
 const written = async (module: 'src/types.ts' | 'src/types-internal.ts', input: TypesEmitInput): Promise<string> => {
@@ -30,4 +31,30 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the types modules through the 
 	it('writes nothing for an input with no items', async () => {
 		expect(await written('src/types.ts', { items: [] })).toBe('');
 	});
+
+	it('writes aliases, with each type expression kind, an exported namespace and a string enum', async () => {
+		const input: TypesEmitInput = {
+			items: [
+				{
+					kind: 'typeAlias',
+					name: 'LeafMap',
+					exported: true,
+					comment: ['Leaf maps'],
+					type: objectType([
+						{ name: computedPropertyName(qualifiedIdentifier('TSKindId', 'True')), type: literalType(true) },
+						{ name: computedPropertyName(literalType('odd name')), type: unionType([literalType('a'), literalType(7)]) },
+						{ name: computedPropertyName(literalType(7)), type: typeIdentifier('string') }
+					])
+				},
+				{ kind: 'typeAlias', name: 'Term', exported: true, type: intersectionType(genericType('Terminal', qualifiedIdentifier('TSKindId', 'X'), typeIdentifier('string')), typeIdentifier('Flanks')) },
+				{ kind: 'typeAlias', name: 'Hidden', exported: false, type: unionType([]) },
+				{ kind: 'enum', name: 'Scoped', members: [{ name: 'A', value: 'a' }, { name: 'B', value: 'b c' }] },
+				{ kind: 'namespace', name: 'Scoped', members: [{ kind: 'typeAlias', name: 'Kind', exported: true, type: literalType('scoped') }] }
+			]
+		};
+		expect(await written('src/types.ts', input)).toBe(
+			`// Leaf maps\nexport type LeafMap = {\n\t[TSKindId.True]: true;\n\t['odd name']: 'a' | 7;\n\t[7]: string;\n};\n\nexport type Term = Terminal<TSKindId.X, string> & Flanks;\n\ntype Hidden = never;\nexport enum Scoped {\n\tA = 'a',\n\tB = 'b c'\n}\n\nexport namespace Scoped {\n\texport type Kind = 'scoped';\n}\n`
+		);
+	});
 });
+
