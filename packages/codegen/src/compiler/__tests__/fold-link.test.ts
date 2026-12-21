@@ -17,7 +17,7 @@ import { NO_JOINS } from '@sittir/model/join-seams';
 import { collectSitePreferences, registerOptions } from '../model/site-preferences.ts';
 import { AbstractAssembledCompound, foldedKindOf, isNodeRef, storageKindOfRef, storageNodeOf, type AssembledNode, type NodeOrTerminal } from '../model/node-map.ts';
 import { builtTypeSurfaceOf, compoundStructureRow } from '../../emitters/factories.ts';
-import { emitTypesModules } from '../../emitters/types.ts';
+import { emitTypesModules, printTypesInput } from '../../emitters/types.ts';
 import { collectKindEntries } from '../model/kind-discriminant.ts';
 import type { NodeMap, RawGrammar } from '../types.ts';
 
@@ -388,8 +388,8 @@ describe('a copy shown as its source', () => {
 		const keyOf = async (declared: boolean) => {
 			const bindings = `rules: { _mapping_key: ($) => ${KEY}, _key_value_pattern: ($) => seq(field('key', $._mapping_key), ':', field('value', $.case_pattern)) }`;
 			const { nodeMap, generatedIdTables } = assemblePredicted(await evaluateTempGrammar({ ...UPSTREAM, ...(declared ? { supertypes: '$._simple_pattern' } : {}) }, '', { bindings }));
-			const modules = emitTypesModules({ grammar: 'demo', nodeMap, generatedIdTables } as never) as unknown as Record<string, unknown>;
-			const types = Object.values(modules).map((module) => (typeof module === 'string' ? module : JSON.stringify(module))).join('\n');
+			const modules = emitTypesModules({ grammar: 'demo', nodeMap, generatedIdTables } as never);
+			const types = [printTypesInput(modules.types), printTypesInput(modules.internal), JSON.stringify(modules.kinds)].join('\n');
 			const keys = types.split('\n').find((line) => line.trim().startsWith('readonly keys: () =>'))!;
 			return { nodeMap, types, keys, kindEntries: collectKindEntries(nodeMap, generatedIdTables) };
 		};

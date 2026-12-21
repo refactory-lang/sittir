@@ -4981,7 +4981,15 @@ The context of a walk that finds the leftmost node: the normalized rules a symbo
 
 ### `packages/codegen/src/compiler/model/node-map.ts::ListSlotFactsCtx`
 
-The context in which a list slot's facts are read.
+The context in which a list slot's facts are read: its separator and that separator's kind id, whether its last element may be elided, and its minimum item count when its rule needs two.
+
+### `packages/codegen/src/compiler/model/node-map.ts::slotMinimum`
+
+The fewest items a list slot takes: 0 when it may be empty, 1 when it is never empty, 2 when every repeated value of it comes from a rule that needs two items (a head element followed by a `repeat1` run of separator and element). It is read off the values' stamped `minimum` beside `isNonEmpty`, and every low-level type of the list (builder rows, setters, reads, the one-array form) takes the number from here.
+
+### `packages/codegen/src/compiler/model/node-map.ts::AssembledNonterminal::minimum`
+
+The slot's `slotMinimum`.
 
 ### `packages/codegen/src/compiler/model/node-map.ts::NodeRef::copyOf`
 

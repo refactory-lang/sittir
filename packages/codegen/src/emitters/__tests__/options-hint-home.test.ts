@@ -3,7 +3,7 @@ import { displayFamilyNodeMap } from '../../__tests__/helpers/node-map-fixtures.
 import type { SitePreference } from '../../compiler/model/site-preferences.ts';
 import { collectKindEntries } from '../../compiler/model/kind-discriminant.ts';
 import { deriveAddressTables, optionArmOf } from '../options.ts';
-import { emitTypesModules } from '../types.ts';
+import { emitTypesModules, printTypesInput } from '../types.ts';
 
 const SPACING = ['tight', 'space', 'newline'].map((k) => ({ value: k, kind: k }));
 
@@ -43,7 +43,7 @@ describe('an options root', () => {
 	it('gives each declared display-union member the shared root hint', () => {
 		const { nodeMap, generatedIdTables, addresses } = hintHomeFixture(true);
 		const emitted = emitTypesModules({ grammar: 'synth', nodeMap, generatedIdTables, addresses });
-		expect(emitted.types).toContain('export namespace FirstBlock {');
-		expect(emitted.types).toContain('export namespace SecondBlock {');
+		expect(printTypesInput(emitted.types)).toContain('export namespace FirstBlock {');
+		expect(printTypesInput(emitted.types)).toContain('export namespace SecondBlock {');
 	});
 });

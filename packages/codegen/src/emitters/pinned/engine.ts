@@ -17,3 +17,5 @@ export function pinnedRustEngine(common: typeof Common, rust: typeof Rust) {
 export type PinnedRustBuilders = Awaited<ReturnType<typeof pinnedRustEngine>>['build'];
 
 export type PinnedRustKinds = Awaited<ReturnType<typeof pinnedRustEngine>>['kinds'];
+
+export type PinnedRead = (text: string) => ReturnType<Awaited<ReturnType<typeof pinnedEngine>>['parse']>['statements'] extends () => infer R ? R : never;

@@ -2370,4 +2370,4 @@ The slots of a child's bag that its parent reads as accessors of its own, outsid
 
 ### `packages/codegen/src/bindings/read.ts::emitModule`
 
-Runs one module's pinned emitter in the pinned child (`runPinned`'s `emit` mode). The memo keys the entry by the output file the request names, so each emitted file keeps one stored emit, replaced when its input or an emitter changes.
+Runs one module's pinned emitter in the pinned child (`runPinned`'s `emit` mode) for one grammar. The memo keys the entry by the grammar and the module, so each module of each grammar keeps one stored emit, replaced when its input or an emitter changes. The file the request names is part of its input, not of its key: a run that writes to another folder recomputes the entry and does not add one.

@@ -9,6 +9,7 @@ import { emitKindIdRust } from './emitters/kind-id-rust.ts';
 import { emitFieldIdRust } from './emitters/field-id-rust.ts';
 import { configEmitInput } from './emitters/config.ts';
 import { grammarPackage, isStableGrammar, REPO_ROOT, type GrammarPackage } from './grammars.ts';
+import { emitEnrichedShapeSource } from './grammar-shapes/emit-grammar-shape.ts';
 import { descriptorEmitInput, indexEmitInput } from './emitters/index-file.ts';
 import { buildNodeModel, printNodeModel } from './emitters/node-model.ts';
 import { accessorClassDiagnostics } from './compiler/model/accessor-classes.ts';
@@ -69,6 +70,7 @@ export interface GeneratedFiles {
 	config: string;
 	nodeModel: string;
 	portableNodeModel: string | undefined;
+	enrichedShape: string | undefined;
 	portable: string | undefined;
 	portableTable: string | undefined;
 	portableBuild: string | undefined;
@@ -102,7 +104,7 @@ export interface Emitted {
 const emitMessage = ({ module, path, slot, message }: EmitDiagnostic): string => `${path === undefined ? module : `${path}${slot === undefined ? '' : `.${slot}`}`}: ${message}`;
 
 export async function emitGenerated<M extends EmitModule>(grammar: string, request: EmitRequest<M>): Promise<Emitted> {
-	const { text, diagnostics } = await emitModule(request);
+	const { text, diagnostics } = await emitModule(grammar, request);
 	const gaps = diagnostics.filter(({ code }) => code === 'emit-pinned-gap');
 	if (gaps.length > 0) {
 		const blocked = gaps.map((gap): GrammarDiagnostic => ({ scope: 'grammar', grammar, code: gap.code, severity: 'error', canProceed: false, message: emitMessage(gap) }));
@@ -271,7 +273,7 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 			);
 		}
 
-		const [renderEngine, api, backend, consts, options, kinds, is] = await Promise.all([
+		const [renderEngine, api, backend, consts, options, kinds, types, typesInternal, is] = await Promise.all([
 			moduleText('src/render-engine.ts', 'render-engine.ts', renderEngineEmitInput({ grammar: cfg.grammar, rootTypeName, rootTreeTypeName })),
 			moduleText(
 				'src/api.ts',
@@ -290,6 +292,8 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 			moduleText('src/consts.ts', 'consts.ts', emitted.consts),
 			moduleText('src/options.ts', 'options.ts', emitted.options),
 			moduleText('src/kinds.ts', 'kinds.ts', emitted.kinds),
+			moduleText('src/types.ts', 'types.ts', emitted.types),
+			moduleText('src/types-internal.ts', 'types-internal.ts', emitted.typesInternal),
 			moduleText('src/is.ts', 'is.ts', emitted.is)
 		]);
 
@@ -297,8 +301,8 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 			renderEngine,
 			api,
 			backend,
-			types: emitted.types,
-			typesInternal: emitted.typesInternal,
+			types,
+			typesInternal,
 			kinds,
 			descriptor,
 			templates: emitted.templates,
@@ -317,6 +321,7 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 			config,
 			nodeModel,
 			portableNodeModel: portable?.nodeModel,
+			enrichedShape: compilation.evaluated.firstLayerBase === undefined ? undefined : await emitEnrichedShapeSource(pkg, compilation.evaluated.firstLayerBase),
 			portable: portable?.surface,
 			portableTable: portable?.build,
 			portableBuild: portableModule?.text,
