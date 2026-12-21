@@ -1,6 +1,12 @@
 # A token's interior is its slot structure
 
-**Status:** Implemented for every kind in the census. Generalizes item 3 of the minor factory-ergonomics
+**TextRef amendment (2026-12-21).** The [hydration rule](2026-12-16-textref-rendered-text-design.md#model-slots-after-hydration)
+supersedes the coordinate-only read, extraction on wrap and native matcher
+restrictions described below. Hydration projects each structured token once
+into the same scalar fields as a build. Wrappers may still be lazy. The model
+rules, greedy capture order and portable scanner contract continue to apply.
+
+**Original status.** Implemented for every kind in the census. Generalizes item 3 of the minor factory-ergonomics
 page (`2026-09-17-factory-ergonomics-minor.md`), which becomes its first
 application. Builds on the text-content design
 (`2026-08-26-text-content-vs-source-provenance.md`): a read node is a
@@ -248,6 +254,14 @@ portable text is its content (`x`, not `$x`): its affix comes from its
 vocabulary path or from the flag that reads it.
 
 ### The read side does not drill
+
+**Current rule.** A childless token can have scalar slots. Wrapping, queries
+and rebuilding read the hydrated values without matching the token again.
+If projection fails, [opaque token storage](2026-12-16-textref-rendered-text-design.md#opaque-token-storage)
+preserves the spelling and kind. This adds no portable arm for a grammar-owned
+token. Its projection failure still raises a defect at the portable boundary.
+
+**Historical behavior, superseded by the TextRef amendment.**
 
 A token is one parse node with no children; the typescript parser gives
 `// hello` and `/* block */` as childless `comment` nodes spanning the
