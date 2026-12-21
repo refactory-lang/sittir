@@ -41,7 +41,7 @@ import { VerbRefusal } from '../verbs/copy.ts';
 import type { GroupPlaceholder } from '../primitives/group.ts';
 import { clearedEmptyChoices, clearedEmptyChoicesWithin, emptyChoicesAt, emptyChoicesWithin, withAnnotations, withEmptyChoices, withHoistedAnnotation, withOwnAnnotations, withoutEmptyChoices, withoutSourceKeys } from '../annotations.ts';
 import type { RuleAnnotationsShape } from '@sittir/model/annotations';
-import { wireRenameLift, wireWithPatchSites, wireRecordBindingEffect, wireHasAuthoredRule, wireIsBaseSupertype, wireSymbols, wireRegisterSyntheticRule, wireGetCurrentRuleKind, wireGetFieldOwner, wireGetCurrentDollar, wireIsExtraRule, wireRegisterFlattenedParent, wireHasDeposit, wireDeclareRuleBody, wireDepositTextToken, wireApplyingEntries, wireIsApplyingEntries, wireIsInlineWrite, wireIsInsideCopy, wireNoteInlineWrite, wireTextTokenBody, wireTextTokenOf, wireAutomaticVariants, wireRecordPatchSite, wireQueueLead, wireQueueNarrow, wireQueueMerge, wireQueueRename, wireRefuse, wireWarn, wireInfo, wireAliasTargetIssue, wireSiteFlipIssue, wireBindingEffectCount, wireRecordSiteAlias, wireCopyOf, wireAliasSite, wireGetLiftBody, wireRuleBody, wireElementSlotOf, wireLiftRenamedTo, wireSetLiftBody, wireAtomic, wireEntry, makeSimpleDollarProxy, type PatchSite } from '../wire/wire.ts';
+import { wireRenameLift, wireWithPatchSites, wireRecordBindingEffect, wireHasAuthoredRule, wireIsBaseSupertype, wireSymbols, wireRegisterSyntheticRule, wireGetCurrentRuleKind, wireGetFieldOwner, wireGetCurrentDollar, wireIsExtraRule, wireRegisterFlattenedParent, wireHasDeposit, wireDeclareRuleBody, wireDepositTextToken, wireApplyingEntries, wireIsApplyingEntries, wireIsInlineWrite, wireIsInsideCopy, wireNoteInlineWrite, wireTextTokenBody, wireTextTokenOf, wireAutomaticVariants, wireRecordPatchSite, wireQueueLead, wireQueueNarrow, wireQueueMerge, wireQueueRename, wireRefuse, wireWarn, wireInfo, wireAliasTargetIssue, wireSiteFlipIssue, wireBindingEffectCount, wireRecordSiteAlias, wireRecordRenamedField, wireCopyOf, wireAliasSite, wireGetLiftBody, wireRuleBody, wireElementSlotOf, wireLiftRenamedTo, wireSetLiftBody, wireAtomic, wireEntry, makeSimpleDollarProxy, type PatchSite } from '../wire/wire.ts';
 import { polymorphVisibleName } from '../arm-names.ts';
 import {
 	isFieldLike,
@@ -1157,6 +1157,8 @@ function resolveAt(patch: PatchValue, member: RuntimeRule, key: string, enclosin
 		refuseFlippedSite(aliasEdit, key);
 		recordSiteAlias(aliasEdit, since);
 	}
+	const renamed = renamedFieldOf(member, resolved);
+	if (renamed !== undefined) wireRecordRenamedField(renamed);
 	return wireNoteInlineWrite(wireIsInsideCopy() && replacesMember(patch) ? carriedLabel(resolved, member) : resolved);
 }
 
@@ -1170,6 +1172,10 @@ interface SiteShape {
 	readonly named?: unknown;
 	readonly value?: unknown;
 	readonly content?: SiteShape;
+}
+
+function renamedFieldOf(member: RuntimeRule, resolved: RuntimeRule): string | undefined {
+	return isFieldLike(member) && isFieldLike(resolved) && member.name !== resolved.name ? member.name : undefined;
 }
 
 const siteShapeOf = (rule: RuntimeRule): SiteShape => (isEnrichShapedFieldWrapper(rule) ? rule.content : rule) as SiteShape;

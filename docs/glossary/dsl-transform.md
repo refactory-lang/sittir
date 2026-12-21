@@ -436,7 +436,7 @@ Each labelled arm's copy is noted as an inline write (`wire/wire.ts::wireNoteInl
 
 ### `packages/codegen/src/dsl/transform/transform.ts::resolveAt`
 
-Resolves an entry at the member a path reached: first the same-site check (`refuseSameSite`), then `resolvePatch`. Inside a copy, a replacement keeps the label of the arm it replaced (`automatic-variants.ts::carriedLabel`), because a copy keeps its members' `variantOf` stamps. The result is noted as an inline write when a rule callback, not an `edits:` set, applied it. Every route that rewrites one member goes through it: path entries, variant entries and flat positional entries.
+Resolves an entry at the member a path reached: first the same-site check (`refuseSameSite`), then `resolvePatch`. Inside a copy, a replacement keeps the label of the arm it replaced (`automatic-variants.ts::carriedLabel`), because a copy keeps its members' `variantOf` stamps. An entry that renames a field records the field's old name on the active patch sites (`renamedFieldOf`). The result is noted as an inline write when a rule callback, not an `edits:` set, applied it. Every route that rewrites one member goes through it: path entries, variant entries and flat positional entries.
 
 ### `packages/codegen/src/dsl/transform/transform.ts::replacesMember`
 
@@ -1863,6 +1863,10 @@ The placeholder forms (`__sittirPlaceholder`) whose value puts a patch set in pa
 ### `packages/codegen/src/dsl/transform/transform.ts::isPathModePlaceholder`
 
 Whether a patch value is a placeholder whose form is in `PATH_MODE_PLACEHOLDERS`: the value half of `applyPatchSet`'s path-mode test, beside a function value.
+
+### `packages/codegen/src/dsl/transform/transform.ts::renamedFieldOf`
+
+The name of the field an entry renamed: the member's field name when both the member and the entry's result are fields and the names differ, and none otherwise. `resolveAt` records it on the active patch sites (`wireRecordRenamedField`), so a site says which field it renamed wherever the patch landed. That is in the rule's own layout, which may not be upstream's, or in a variant the rule mints. An enrich-inferred field (`a` over `$.a`) is a field too, so a `field()` entry over one records its name.
 
 ### `packages/codegen/src/dsl/transform/transform-path.ts::reconstructPrec`
 

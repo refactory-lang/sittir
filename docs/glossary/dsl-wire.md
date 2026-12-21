@@ -900,7 +900,7 @@ Partitions the config's `reserved:` sets into `reservedCauses` and `undeclaredRe
 One `edits:` entry: the owner kind it patches, its path key, and the form
 of its placeholder (`PatchForm`: `field`, `variant`, `alias`, `rule`,
 `default`, `group`, `flatten`, `regex`, `refine`, `preference`, `narrow`, `lead`, or `literal` for a raw
-rule value), with the placeholder's name where it has one. `lifts` names the enrich lifts the entry rewrote or
+rule value), with the placeholder's name where it has one. `renames` is the field a `field` entry renamed (`WireContext.renamedFields`), the old name beside `name`'s new one, recorded where the entry applied. So the reauthored-field guard reads a rename in a variant the rule mints, or at a position the rule's own layout moved, without matching paths against upstream's rule. `lifts` names the enrich lifts the entry rewrote or
 renamed while it applied (`WireContext.liftClaims`), so the diagnostic records credit it with the records those
 lifts own.
 
@@ -1051,7 +1051,7 @@ Adds a lift to the claims of every active patch site; a no-op outside a wire con
 
 ### `packages/codegen/src/dsl/wire/wire.ts::WireContext::liftClaims`
 
-The lifts each patch site rewrote or renamed, by `patchSiteKey`. `drainPatchSitesMetadata` copies them onto
+The lifts each patch site rewrote or renamed, by `patchSiteKey`. `layer.ts::ownRecordsOf` copies them onto
 `PatchSite.lifts`.
 
 ### `packages/codegen/src/dsl/wire/wire.ts::WireContext::activePatchSites`
@@ -2470,6 +2470,14 @@ The config `wire()` takes over a base `B`: tree-sitter's grammar options with th
 ### `packages/codegen/src/dsl/wire/wire.ts::PathModeValue`
 
 A patch value that puts its map in path mode: a function, or a placeholder whose form is in `transform/transform.ts::PATH_MODE_PLACEHOLDERS`, the list `applyPatchSet` reads.
+
+### `packages/codegen/src/dsl/wire/wire.ts::wireRecordRenamedField`
+
+Records, for each active patch site, the name of the field its entry renamed (`WireContext.renamedFields`); a no-op outside a wire context. `transform.ts::resolveAt` calls it.
+
+### `packages/codegen/src/dsl/wire/wire.ts::WireContext::renamedFields`
+
+The field each patch site renamed, by `patchSiteKey`. `layer.ts::ownRecordsOf` copies it onto `PatchSite.renames`.
 
 ### `packages/codegen/src/dsl/wire/options-block.ts::RunDeclaration`
 

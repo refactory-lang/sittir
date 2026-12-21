@@ -1,6 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { contentKeysOf, fieldContentsOf, judgeFields, recordedRenames, type FieldEditSite } from '../../__tests__/helpers/reauthored-fields.ts';
+import { resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { NO_FILE_TYPES } from '@sittir/model/upstream-file-types';
+import { contentKeysOf, droppedFieldsOf, fieldContentsOf, judgeFields, recordedRenames, type FieldEditSite } from '../../__tests__/helpers/reauthored-fields.ts';
 import { copyBaseOf } from '../../dsl/automatic-variants.ts';
+import { evaluate } from '../../dsl/evaluate.ts';
+
+const fixtures = fileURLToPath(new URL('../../__tests__/fixtures/', import.meta.url));
 
 const sym = (name: string) => ({ type: 'SYMBOL', name });
 const field = (name: string, content: object, id = name) => ({ type: 'FIELD', name, content, id });
@@ -85,5 +91,10 @@ describe('the reauthored-field guard', () => {
 		it('is dropped when the destination holds other content', () => {
 			expect(judgeMoved({ type: 'SEQ', members: [field('left', sym('expression')), field('right', sym('_type'))] }).dropped).toEqual(['pattern']);
 		});
+	});
+
+	it('finds a field renamed on the variants a reauthored rule mints, where the rename sits at another position than upstream\'s', async () => {
+		const raw = await evaluate(resolve(fixtures, 'renamed-variant-fields-grammar.ts'), NO_FILE_TYPES);
+		expect(droppedFieldsOf(raw)).toEqual([]);
 	});
 });

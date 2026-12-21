@@ -7222,7 +7222,7 @@ The records one wire run makes on its own (`layer-record.ts::LayerRecords`), fro
 caller holds (`OwnRecordFacts`): the options, the render bodies its config
 evaluated to (`renderAs`, and `visibleExternals` with enrich's whitespace bodies, each normalized by `rule-patterns.ts::ruleOf`),
 the reparse hosts, refine forms, rule causes, the undeclared rules (sorted), the patch sites (sorted by key, each with
-the lifts it claimed as `lifts`), the external roles, the expectations, the names wire protects
+the field it renamed as `renames` and the lifts it claimed as `lifts`), the external roles, the expectations, the names wire protects
 (`wire/wire.ts::protectedWireRuleNames`) with the supertypes, the whitespace collisions and the unmatched `groups:`
 entries. A record with nothing in it is left out, except the protected names. The layer pass makes its own records
 with it (`completeLayer`), and evaluate a stage's (`dsl/evaluate.ts::evaluatedStage`).

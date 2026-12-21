@@ -1,6 +1,7 @@
 import { isContainerType, isWrapperType } from '../../types/runtime-shapes.ts';
 import { isPrecWrapperType } from '@sittir/model/runtime-shapes';
-import type { CopyBase } from '../../dsl/automatic-variants.ts';
+import { copyBaseOf, type CopyBase } from '../../dsl/automatic-variants.ts';
+import type { RawGrammar } from '../../compiler/types.ts';
 
 export type FieldContents = Map<string, Set<string>>;
 
@@ -119,4 +120,47 @@ export function judgeFields(
 		else dropped.push(name);
 	}
 	return { renamed, dropped, unfielded: accounted };
+}
+
+const symbolsOf = (rule: unknown, out = new Set<string>()): Set<string> => {
+	if (Array.isArray(rule)) rule.forEach((r) => symbolsOf(r, out));
+	else if (rule !== null && typeof rule === 'object') {
+		const r = rule as Record<string, unknown>;
+		if (r.type === 'SYMBOL') out.add(r.name as string);
+		Object.values(r).forEach((v) => symbolsOf(v, out));
+	}
+	return out;
+};
+
+export function droppedFieldsOf(raw: Pick<RawGrammar, 'rules' | 'ruleCauses' | 'patchSites' | 'stages' | 'splitFrom'>): string[] {
+	const upstream = raw.stages?.raw.grammar.rules ?? {};
+	const baseOf = copyBaseOf(raw.splitFrom);
+	return Object.entries(raw.ruleCauses ?? {}).flatMap(([name, declaration]) => {
+		if (declaration.kind !== 'reauthored' || !(name in upstream)) return [];
+		const kept: FieldContents = new Map();
+		const pending = [name];
+		const seen = new Set(pending);
+		for (let rule = pending.pop(); rule !== undefined; rule = pending.pop()) {
+			fieldContentsOf(raw.rules[rule], kept, baseOf);
+			for (const ref of symbolsOf(raw.rules[rule])) {
+				if (seen.has(ref) || !(ref in raw.rules) || (ref in upstream && raw.ruleCauses?.[ref]?.kind !== 'reauthored')) continue;
+				seen.add(ref);
+				pending.push(ref);
+			}
+		}
+		const literalPatched = new Set((raw.patchSites ?? []).filter((site) => site.form === 'literal').map((site) => site.ownerKind));
+		const unfielded = new Set<string>();
+		if ([...seen].some((rule) => literalPatched.has(rule))) for (const rule of seen) contentKeysOf(raw.rules[rule], unfielded, baseOf);
+		const ownOrMinted = (rule: string): boolean => rule === name || (seen.has(rule) && !(rule in upstream));
+		const declared = recordedRenames(
+			upstream[name],
+			Object.entries(declaration.fields ?? {}).map(([path, to]) => ({ path, form: 'field' as const, name: to }))
+		);
+		const renames = new Map([
+			...(raw.patchSites ?? []).flatMap((site) => (site.form === 'field' && site.renames !== undefined && site.name !== undefined && ownOrMinted(site.ownerKind) ? [[site.renames, site.name] as const] : [])),
+			...declared
+		]);
+		const moved = new Set(declared.keys());
+		return judgeFields(fieldContentsOf(upstream[name]), kept, unfielded, renames, moved).dropped.map((field) => `${name}.${field}`);
+	});
 }
