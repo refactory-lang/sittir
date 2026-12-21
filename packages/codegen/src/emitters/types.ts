@@ -21,7 +21,7 @@ import type { TypesEmitInput } from './inputs/types.ts';
 import { TypesLines, printItem } from './type-items.ts';
 import type { PropertyName, PropertySignature, TypeExpression } from './inputs/type-expression.ts';
 import type { EnumMemberItem, KindNameCaseItem, TypeAliasItem } from './inputs/types.ts';
-import { computedPropertyName, functionType, genericType, intersectionType, literalType, objectType, predefinedType, printTypeExpression, propertyName, qualifiedIdentifier, stringUnionType, typeIdentifier, unionType, verbatimType } from './type-expression.ts';
+import { computedPropertyName, functionType, genericType, intersectionType, literalType, objectType, predefinedType, printTypeExpression, propertyName, qualifiedIdentifier, stringUnionType, typeIdentifier, unionType, uniqueTypes, verbatimType } from './type-expression.ts';
 import { buildTriviaNodeType, resolveTriviaTypeNames } from './client-utils.ts';
 export { collectCatalogKinds, kindDiscriminantExpr } from './kind-discriminant.ts';
 export { collectKindEntries, kindIdMemberName, type KindEnumEntry } from '../compiler/model/kind-discriminant.ts';
@@ -56,7 +56,7 @@ import {
 	fixedTextOfKind,
 	snakeToCamel
 } from '../compiler/model/node-map.ts';
-import { DELIMITER_IMPORT, shadowedSlotTexts, isRequired, isMultiple, isNonEmpty, slotListType, slotListTypeOf, finalSeatOf, referencedKinds, fieldTypeComponents, nodeTypeText, subtypesThroughCopies, emitsBuildArgsAlias, emitsPlainBuiltAlias, isWrapChildrenKind, scalarLeafKinds, canonicalSeparatedListField, enumMemberDiscriminantType, pruneUnusedImports, importLocalName, needsNonEmptyHoist, quoteKey, spelledReadType, parenthesizeUnion } from './shared.ts';
+import { DELIMITER_IMPORT, shadowedSlotTexts, isRequired, isMultiple, isNonEmpty, slotListType, slotListTypeOf, finalSeatOf, referencedKinds, fieldTypeComponents, nodeType, nodeTypeText, typeNamed, subtypesThroughCopies, emitsBuildArgsAlias, emitsPlainBuiltAlias, isWrapChildrenKind, scalarLeafKinds, canonicalSeparatedListField, enumMemberDiscriminantType, pruneUnusedImports, importLocalName, needsNonEmptyHoist, quoteKey, spelledReadType, parenthesizeUnion } from './shared.ts';
 import { fromBareInput, bareValueSlot } from '../compiler/model/shared.ts';
 import { isAffixedLeaf, stringConstructibleTexts } from '../compiler/model/bare-text.ts';
 import { slotLiteralValues, isSlotBearingCompound, isListStorage, classifyFromEmission } from '../compiler/model/shared.ts';
@@ -1217,10 +1217,11 @@ function fieldType(
 	if (kinds.length === 0) return predefinedType('string');
 	if (!nodeMap) return predefinedType('string');
 
-	const { plain, parts: deduped } = slotTypeParts(field, nodeMap, (comp) => asciiJson(comp.value), narrowing, kindEntries, prefix);
-	const alias = deduped.length === plain.length && deduped.every((part, i) => part === plain[i]) ? lookupUnion?.(deduped) : undefined;
+	const { plain, parts: deduped } = slotTypeParts(field, nodeMap, (comp) => literalType(comp.value), narrowing, kindEntries, prefix);
+	const texts = deduped.map(printTypeExpression);
+	const alias = texts.length === plain.length && texts.every((text, i) => text === printTypeExpression(plain[i]!)) ? lookupUnion?.(texts) : undefined;
 	if (alias) return verbatimType(alias);
-	return unionType(deduped.map(verbatimType));
+	return unionType(deduped);
 }
 
 type LiteralComponent = Extract<ReturnType<typeof fieldTypeComponents>[number], { readonly kind: 'literal' }>;
@@ -1228,38 +1229,38 @@ type LiteralComponent = Extract<ReturnType<typeof fieldTypeComponents>[number], 
 function slotTypeParts(
 	field: AssembledNonterminal,
 	nodeMap: NodeMap,
-	literalPart: ((comp: LiteralComponent) => string) | undefined,
+	literalPart: ((comp: LiteralComponent) => TypeExpression) | undefined,
 	narrowing: FoldNarrowing | undefined,
 	kindEntries: readonly KindEnumEntry[] | undefined,
 	prefix: string,
 	missing = true
-): { readonly plain: readonly string[]; readonly parts: readonly string[] } {
-	const parts: string[] = [];
+): { readonly plain: readonly TypeExpression[]; readonly parts: readonly TypeExpression[] } {
+	const parts: TypeExpression[] = [];
 	for (const comp of fieldTypeComponents(field, nodeMap)) {
 		if (comp.kind === 'literal') {
 			if (literalPart !== undefined) parts.push(literalPart(comp));
 		} else if (comp.kind === 'nodeKind') {
-			parts.push(nodeTypeText(comp.rawKind, comp.value, nodeMap, prefix, narrowing === undefined || kindEntries === undefined ? undefined : (member) => foldMemberTypeText(member, nodeMap, kindEntries, narrowing, prefix)));
+			parts.push(nodeType(comp.rawKind, comp.value, nodeMap, prefix, narrowing === undefined || kindEntries === undefined ? undefined : (member) => verbatimType(foldMemberTypeText(member, nodeMap, kindEntries, narrowing, prefix))));
 		} else if (missing) {
 			missingKindTypes.set(comp.rawKind, comp.value);
-			parts.push(`${prefix}${comp.value}`);
+			parts.push(typeNamed(prefix, comp.value));
 		}
 	}
-	const plain = [...new Set(parts)];
+	const plain = uniqueTypes(parts);
 	return { plain, parts: narrowedParts(plain, field, narrowing, nodeMap, kindEntries, prefix) };
 }
 
 function narrowedParts(
-	parts: readonly string[],
+	parts: readonly TypeExpression[],
 	field: AssembledNonterminal,
 	narrowing: Pick<ReadonlySet<AssembledNode>, 'has'> | undefined,
 	nodeMap: NodeMap,
 	kindEntries: readonly KindEnumEntry[] | undefined,
 	prefix: string
-): string[] {
+): TypeExpression[] {
 	if (narrowing !== undefined && kindEntries === undefined) throw new Error('types: a slot type narrowed at its fold positions needs the kind entries to write them.');
 	const narrowed = narrowing === undefined ? undefined : foldPositionTypes(field.values, narrowing, nodeMap, kindEntries!, prefix);
-	return [...new Set(parts.flatMap((part) => narrowed?.get(part) ?? [part]))];
+	return uniqueTypes(parts.flatMap((part) => narrowed?.get(printTypeExpression(part))?.map(verbatimType) ?? [part]));
 }
 
 function supertypeRefsOf(node: AssembledNode | undefined): readonly NodeOrTerminal[] {
@@ -1331,11 +1332,11 @@ function mixedEnumStorageType(
 	narrowing?: Pick<ReadonlySet<AssembledNode>, 'has'>,
 	prefix = ''
 ): TypeExpression | undefined {
-	const literalPart = (comp: LiteralComponent): string => {
+	const literalPart = (comp: LiteralComponent): TypeExpression => {
 		const entry = (comp.resolvedKindId !== undefined ? kindEntries.find((e) => e.id === comp.resolvedKindId) : undefined) ?? findKindEntryForLiteral(kindEntries, comp.value);
-		return entry ? kindIdRef(entry) : asciiJson(comp.value);
+		return entry ? kindIdType(entry) : literalType(comp.value);
 	};
-	return unionType(slotTypeParts(f, nodeMap, literalPart, narrowing, kindEntries, prefix).parts.map(verbatimType));
+	return unionType(slotTypeParts(f, nodeMap, literalPart, narrowing, kindEntries, prefix).parts);
 }
 
 function fieldInputHintTypeExpr(
@@ -1366,7 +1367,7 @@ function fieldInputHintTypeExpr(
 	if (storageInfo.kind === 'mixedEnum') {
 		const nodeParts = slotTypeParts(f, nodeMap, undefined, narrowing, kindEntries, '', false).parts;
 		const mixedHint = `KindEnum<${stringUnion(storageInfo.texts)}, ${printTypeExpression(enumStorageDiscriminantType(storageInfo, nodeMap, kindEntries))}>`;
-		return nodeParts.length > 0 ? `${mixedHint} | ${nodeParts.join(' | ')}` : mixedHint;
+		return nodeParts.length > 0 ? `${mixedHint} | ${nodeParts.map(printTypeExpression).join(' | ')}` : mixedHint;
 	}
 	if (storageInfo.kind === 'kindEnum') {
 		const kindEnumExpr = `KindEnum<${stringUnion(storageInfo.texts)}, ${printTypeExpression(enumStorageDiscriminantType(storageInfo, nodeMap, kindEntries))}>`;

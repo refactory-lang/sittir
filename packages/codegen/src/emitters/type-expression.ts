@@ -31,6 +31,12 @@ export function intersectionType(first: TypeExpression, second: TypeExpression, 
 
 export const objectType = (members: readonly PropertySignature[]): TypeExpression => ({ kind: 'objectType', members });
 
+export const parenthesizedType = (type: TypeExpression): TypeExpression => ({ kind: 'parenthesizedType', type });
+
+export function uniqueTypes(types: readonly TypeExpression[]): TypeExpression[] {
+	return [...new Map(types.map((type) => [printTypeExpression(type), type])).values()];
+}
+
 export const functionType = (returnType: TypeExpression): TypeExpression => ({ kind: 'functionType', returnType });
 
 export const arrayType = (element: TypeExpression): TypeExpression => ({ kind: 'arrayType', element });
@@ -79,6 +85,7 @@ export function verbatimTypeTexts(type: TypeExpression): string[] {
 			return type.elements.flatMap(verbatimTypeTexts);
 		case 'restType':
 		case 'readonlyType':
+		case 'parenthesizedType':
 			return verbatimTypeTexts(type.type);
 		case 'functionType':
 			return verbatimTypeTexts(type.returnType);
@@ -109,6 +116,8 @@ export function printTypeExpression(type: TypeExpression): string {
 			return type.members.map(operand).join(' & ');
 		case 'verbatimType':
 			return type.text;
+		case 'parenthesizedType':
+			return `(${printTypeExpression(type.type)})`;
 		case 'functionType':
 			return `() => ${printTypeExpression(type.returnType)}`;
 		case 'arrayType':

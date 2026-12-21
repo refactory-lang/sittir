@@ -7062,6 +7062,14 @@ The type expression of a dotted name, such as `TSKindId.Program`.
 
 The type expression of a generic type applied to at least one type argument.
 
+### `packages/codegen/src/emitters/type-expression.ts::parenthesizedType`
+
+A type kept in parentheses. The kind-name producers write them around a union of kinds, and the string producers that read their text expect them.
+
+### `packages/codegen/src/emitters/type-expression.ts::uniqueTypes`
+
+The types with each printed form kept once, in first-seen order: two expressions that print alike say the same thing.
+
 ### `packages/codegen/src/emitters/type-expression.ts::functionType`
 
 The type expression of a function that takes no parameters and returns the given type, which is the shape of a node accessor. As a union member, an intersection operand or an array element it is parenthesized, since its return type would otherwise take what follows.
@@ -14324,6 +14332,22 @@ The runtime helpers a generated module imports for blank arms: `blankArmRead` an
 ### `packages/codegen/src/emitters/shared.ts::blankForRead`
 
 The read expression for a slot value: `blankArmRead(expr)` when the slot has a blank arm, and the expression unchanged otherwise.
+
+### `packages/codegen/src/emitters/shared.ts::typeNamed`
+
+A type named by a module's type names: a plain identifier, or one qualified by the prefix (`T.`) under which a factory module imports them.
+
+### `packages/codegen/src/emitters/shared.ts::narrowedType`
+
+The type expression behind `narrowedTypeText`: a supertype copy narrowed from its source, or nothing for a kind that is no narrowing.
+
+### `packages/codegen/src/emitters/shared.ts::nodeType`
+
+The type expression behind `nodeTypeText`: a narrowed supertype copy, else the kind's type name under the prefix, else the kind as a literal where it has no type name.
+
+### `packages/codegen/src/emitters/shared.ts::FoldMemberType`
+
+`FoldMemberText` for the producers that hold type expressions.
 
 ### `packages/codegen/src/emitters/shared.ts::arrayTypeOf`
 

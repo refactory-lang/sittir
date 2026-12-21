@@ -43,6 +43,8 @@ export function typeNodeOf(t: B, type: TypeExpression, verbatim?: VerbatimTypes)
 		case 'verbatimType':
 			if (verbatim === undefined) throw new Error('a verbatim type needs the verbatim reader');
 			return verbatim(type.text);
+		case 'parenthesizedType':
+			return t.parenthesizedType(typeNodeOf(t, type.type, verbatim));
 		case 'functionType':
 			return t.functionType({ parameters: t.formalParameters(), returnType: typeNodeOf(t, type.returnType, verbatim) });
 		case 'arrayType': {
