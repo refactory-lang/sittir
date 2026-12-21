@@ -210,6 +210,20 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('a generated reader against the
 		expect(await reported(true)).toEqual(await reported(false));
 	});
 
+	it('reports carried nodes in the interpreter order when a split name sits after other fields', async () => {
+		const reported = async (byProject: boolean) => {
+			const seen: number[] = [];
+			const carried = (node: { $type: number }) => {
+				seen.push(node.$type);
+			};
+			const read = byProject ? await generated('rust', 'split-order', withSplitBounds) : await interpreted('rust', withSplitBounds(await tableOf('rust')));
+			using engine = await createEngine(await languageByName('rust'), { api: 'strict' });
+			read(engine.parse('impl Trait for S { type A<T:> = Vec<T> where T: Copy, T:; }\n'), carried);
+			return seen;
+		};
+		expect(await reported(true)).toEqual(await reported(false));
+	});
+
 	it('reads an empty list when no route of a joined name matches, as the interpreter does', async () => {
 		const want = await agrees('joined-none', withPredicatesInBounds, 'trait T { type A; }\n');
 		expect(JSON.stringify(want)).toContain('"bounds":[]');

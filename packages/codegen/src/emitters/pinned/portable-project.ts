@@ -33,6 +33,7 @@ interface RouteMember {
 	readonly name: string;
 	readonly seated?: string;
 	readonly held: Expression;
+	readonly whole?: true;
 }
 
 const isDecimalParts = (numeric: readonly string[] | PortableDecimalParts): numeric is PortableDecimalParts => !Array.isArray(numeric);
@@ -848,7 +849,6 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 		const fallbackSet = new Set<PortableSlotRoute>(fallbackRoutes);
 		const hasFallback = fallbackRoutes.length > 0;
 		const routeMembers: RouteMember[] = [];
-		const late: Statement[] = [];
 		const absent: Operand[] = [];
 		const afterLeader = (name: string, leader: string | undefined): Expression =>
 			leader === undefined || !allNames.includes(leader)
@@ -977,20 +977,25 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 				const sizes = stated.map((k) => paren(ternary(id(`${name}_p${k}`), num(1), num(0))));
 				const splitAt = own.flatMap((route, k) => (route.split === undefined ? [] : [k]));
 				body.push(constant(`${name}_flat`, and([binary(id(`${name}_at`), '!==', id('undefined')), or([binary(sizes.reduce<Expression>((sum, size) => binary(sum, '+', size), num(0)), '>', num(1)), ...splitAt.map((k) => binary(id(`${name}_at`), '===', num(k)))])])));
-				stated.forEach((k) => late.push(constant(`${name}_i${k}`, part(k))));
-				late.push(constant(`${name}_flatItems`, call(dot(t.array(...stated.map((k) => binary(id(`${name}_i${k}`), '??', t.array()))), 'flat'))));
-				routeMembers.push(listing && !apart ? { name, held: ternary(id(`${name}_flat`), id(`${name}_flatItems`), held) } : { name, seated: `${name}_seated`, held: ternary(id(`${name}_flat`), id(`${name}_flatItems`), held) });
+				const inner: Statement[] = [];
+				stated.forEach((k) => inner.push(constant(`${name}_i${k}`, part(k))));
+				inner.push(constant(`${name}_flatItems`, call(dot(t.array(...stated.map((k) => binary(id(`${name}_i${k}`), '??', t.array()))), 'flat'))));
+				const joinedHeld = ternary(id(`${name}_flat`), id(`${name}_flatItems`), held);
 				const lengthOf = (k: number): Expression => paren(ternary(binary(id(`${name}_i${k}`), '===', id('undefined')), num(0), ternary(call(dot(id('Array'), 'isArray'), id(`${name}_i${k}`)), dot(id(`${name}_i${k}`), 'length'), num(1))));
 				const counted = stated.filter((k) => own[k]!.split !== undefined);
 				const keys = [...new Set(counted.map((k) => own[k]!.split!))];
 				for (const key of keys)
-					late.push(
+					inner.push(
 						constant(
 							`${name}_split_${key}`,
 							stated.reduceRight<Expression>((otherwise, k, at) => (own[k]!.split !== key ? otherwise : ternary(and([id(`${name}_flat`), id(`${name}_p${k}`), ...stated.slice(0, at).flatMap((j) => (own[j]!.split === undefined ? [] : [not(id(`${name}_p${j}`))]))]), stated.slice(0, at).reduce<Expression>((sum, j) => binary(sum, '+', lengthOf(j)), num(0)), otherwise)), id('undefined'))
 						)
 					);
-				for (const key of keys) routeMembers.push({ name: key, seated: `${name}_split_${key}`, held: id(`${name}_split_${key}`) });
+				const unit = t.arrowFunction.callSignature({
+					parameters: t.formalParameters(),
+					body: block(...inner, ret(object(listing && !apart ? pair(name, joinedHeld) : optional(name, `${name}_seated`, joinedHeld), ...keys.map((key) => optional(key, `${name}_split_${key}`, id(`${name}_split_${key}`))))))
+				});
+				routeMembers.push({ name, held: call(paren(unit)), whole: true });
 			}
 			return { touched, opening, holding, lasts };
 		};
@@ -1103,11 +1108,11 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 		if (built.scalar !== undefined) members.push(pair('$value', id('scalar')));
 		for (const name of built.when.flatMap((test) => ('empty' in test ? test.empty : []))) members.push(pair(name, t.array()));
 		for (const member of routeMembers) {
-			if (member.seated === undefined) members.push(pair(member.name, member.held));
+			if (member.whole === true) members.push(spread(member.held));
+			else if (member.seated === undefined) members.push(pair(member.name, member.held));
 			else members.push(optional(member.name, member.seated, member.held));
 		}
 		for (const test of built.when) if ('spelled' in test) members.push(pair(test.spelled, test.list === true ? strings([test.value]) : str(test.value)));
-		body.push(...late);
 		body.push(constant('structure0', object(...members)));
 		const templates = arm.readable.flatMap((flag) => (built.flags[flag]?.template === undefined ? [] : [[flag, built.flags[flag]!.template!] as const]));
 		templates.forEach(([flag, template], i) =>
