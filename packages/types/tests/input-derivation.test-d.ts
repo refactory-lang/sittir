@@ -146,3 +146,19 @@ export const otherNode: PartedBlock = { $path: 'statement.block', statements: [r
 // @ts-expect-error a slot that takes a path as a structure only refuses a built node of it
 export const nestedNode: PartedBlock = { $path: 'statement.block', statements: [blockNode] };
 export const nodeElsewhere: V.InputOf<V.Clause.Catch<Parted>, Parted> = { $path: 'clause.catch', name: 'e', statements: [blockNode] };
+
+type Lists = {
+	readonly one: readonly [string, ...string[]];
+	readonly two: readonly [string, string, ...string[]];
+	readonly any: readonly string[];
+	readonly maybe?: readonly [string, ...string[]];
+};
+type ArmLists = V.ArmInput<Lists, { readonly one: 'a'; readonly two: 'a'; readonly any: 'a'; readonly maybe: 'a' }>;
+
+export type ArmListShapes = [
+	Expect<Equal<ArmLists['one'], readonly ['a', ...'a'[]]>>,
+	Expect<Equal<ArmLists['two'], readonly ['a', 'a', ...'a'[]]>>,
+	Expect<Equal<ArmLists['any'], readonly 'a'[]>>,
+	Expect<Equal<Admits<ArmLists['maybe'], readonly []>, false>>,
+	Expect<Equal<Admits<ArmLists['maybe'], readonly ['a']>, true>>
+];

@@ -8,7 +8,7 @@ Read the [implementation plan](../plans/2026-12-18-textref-rendered-text.md) for
 
 - Removed: `isParsedNode` and `isFactoryNode`; the provenance API (`SOURCE`, `sourceOf`, `Source`, `SourceMember`, `HoldsSource`, `source.ts`, `source-stamp.ts`), which retires the arena handles' `SOURCE` stamp; `scope.keep()` and `CommitScope.keep`; the argument-taking `$trivia` setters and `writeTriviaSide` / `writeUnitSides`; the raw `$words` view on handles.
 - Added: callable `$with(callback)`, returning an independent result; `$update(callback)`, returning `void` and committing to the current owner; the bound draft builders as each callback's second argument; draft lists as ordinary arrays.
-- Changed: equality (a copy or repeated placement compares distinct; views of one live site agree); every borrowed view expires after a changed `$update`. A borrowed view also expires on its owner's explicit release, scope close or engine disposal, in both storages, and in object storage accessors on a released or disposed owner's views then throw; positions and snapshots already returned keep their data (the user, 2026-12-21, "Approve the row").
+- Changed: equality (a copy or repeated placement compares distinct; views of one live site agree); every borrowed view expires after a changed `$update`. A borrowed view also expires on its owner's explicit release, scope close or engine disposal. In arena storage a read through an expired view fails. In object storage reads and equality are unchecked and cost nothing: an expired view keeps reading the data it holds, which the collector keeps alive, and compares as a live view of its site would; an expired arena view equals only itself (the user, 2026-12-21, "Approve the row", then "Drop the check in object storage"). In both storages an expired view cannot commit: `$update` checks the owner token once per call. Positions and snapshots already returned keep their data.
 
 ## Verdict
 
@@ -64,7 +64,7 @@ A successful `$update` with writes changes what every root alias sees. A no-writ
 
 ### Routes on borrowed views
 
-Capture the route **as a view is obtained**. At commit the route is already there. The root has an empty route. Each editable borrow carries the current revocable owner token, its own location and a private route of physical edges from that owner. The token identifies one structural state. Check it before dereferencing a location, before entering the callback and again after the last user hook. Expired views fail even if an address has been reused. A child cannot free its parent.
+Capture the route **as a view is obtained**. At commit the route is already there. The root has an empty route. Each editable borrow carries the current revocable owner token, its own location and a private route of physical edges from that owner. The token identifies one structural state. In arena storage, check it before dereferencing a location; expired views fail even if an address has been reused. Object storage reads do not check it. In both storages, check it before entering the callback and again after the last user hook. A child cannot free its parent.
 
 Each step identifies the enclosing holder and its stored slot ordinal, plus the original item index for a repeated slot or the site, side and entry index for a side placement. Include wrapper and envelope steps hidden by public accessors. Use an arena address with allocation identity in record storage and a weak reference to the owner’s stable holder data in object storage. These locators have no ownership. Reject missing, ambiguous or stale routes before calling user code. Check the holder kind, site and expected edge against each saved location. Do not retain a parent view, raw buffer, text coordinate, parser node or query cursor. Routes are private to views. No parent field on a structural record, reverse index or permanent per-node route table is required.
 
@@ -164,7 +164,7 @@ An owner names one current tree. A changed `$with` creates an owner. A changed `
 
 | Operation | New structure | Lifetime |
 | --- | --- | --- |
-| Read a child or list item | A borrowed view on demand | Expires on owner release, successful `$update` with writes or explicit view invalidation |
+| Read a child or list item | A borrowed view on demand | Expires on owner release, successful `$update` with writes or explicit view invalidation; in object storage an expired view's reads are unchecked and return the data it holds |
 | `$with` without writes | None | The identical receiver keeps its existing lifetime and capabilities |
 | Changed `$with`, direct `$with.slot` or direct `$trivia.with` | All surviving structure of the selected receiver once | Register an independent root. The input keeps its original lifetime |
 | `$update` without writes | None | Keep the same owner, views and read |
