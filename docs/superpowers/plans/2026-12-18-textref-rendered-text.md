@@ -10,7 +10,7 @@
 
 **Status** — Approved by the user on 2026-12-20. Executor: sittir-prototype, in its own worktree, from `master`. It replaces dedup plan Task 16, whose parked branch the experimental base builds on, and runs before the held Rust API. The API rows are the spec's [list](../specs/2026-12-16-textref-rendered-text-design.md#textref-rendering-and-exclusive-tree-ownership), approved the same day. The prototype and models are controls. All production steps and integration checks remain open. Check a step only with evidence from the relevant build. Record the tested revision, commands, failures and final measurements with the change. Step 2's first two items are on `fix/java-constructor-order`, PR 1, gated at its head; the rest of step 2 rides the switch.
 
-**Amendment under review (2026-12-21).** The approval above covers the original API list. [Step 2](#2-resolve-grammar-choices-at-hydration) records the agreed scalar behavior and the additional [Rust and codec proposals](../specs/2026-12-16-textref-rendered-text-design.md#model-slot-api-review). The three independent defect fixes can start on the current codec.
+**Amendment approved by the user on 2026-12-21.** The approval above covers the original API list. The user approved the additional [Rust and codec rows](../specs/2026-12-16-textref-rendered-text-design.md#model-slot-api-review) on 2026-12-21. [Step 2](#2-resolve-grammar-choices-at-hydration) records the agreed scalar behavior and those rows. The three independent defect fixes can start on the current codec.
 
 ## Ownership and edit semantics
 

@@ -4,7 +4,7 @@ Read the [implementation plan](../plans/2026-12-18-textref-rendered-text.md) for
 
 **Status** · Approved by the user on 2026-12-20 for implementation by sittir-prototype, from `master` ("Approve all rows (Recommended)", "Route and base slice (Recommended)", "As proposed (Recommended)"). Copy-returning `$with` and its direct setters leave their input unchanged; only `$update` changes a live tree; there is no public `$edit` namespace. The [validation record](#review-findings) separates the baseline and models from the production checks still required. The measurements name `experiment/root-backing-0c21a95` at `ef805f1`, which has a root cache and mutable trivia and does not implement this design. That branch is a measurement control only; the implementation starts from `master`. The user amended the design the same day so that each TextRef descriptor has one owner and only backing entries are counted ([TextRef ownership and encoding](#textref-ownership-and-encoding)); no API row changed.
 
-**Amendment under review (2026-12-21).** The [model slot API review](#model-slot-api-review) separates the agreed scalar behavior and numbered lookup from the proposed Rust descriptor and codec changes. The [step 2 handoff](../plans/2026-12-18-textref-rendered-text.md#2-resolve-grammar-choices-at-hydration) gives the order for PR 3.
+**Amendment approved by the user on 2026-12-21.** The [model slot API review](#model-slot-api-review) separates the agreed scalar behavior and numbered lookup from the Rust descriptor and codec changes, whose rows the user approved. The [step 2 handoff](../plans/2026-12-18-textref-rendered-text.md#2-resolve-grammar-choices-at-hydration) gives the order for PR 3.
 
 **API rows** (the user, 2026-12-20, "Approve all rows (Recommended)"). Each implementation PR lists the rows it lands.
 
@@ -14,9 +14,9 @@ Read the [implementation plan](../plans/2026-12-18-textref-rendered-text.md) for
 
 ## Model slot API review
 
-The user's 2026-12-21 choice of option (c) covers `RecordShape.slots: &'static [BodySlot]` and `slot_into`. The user also decided, “Keep ordinary scalar fields on both paths.” The following changes are proposed for review with the [TextRef plan](../plans/2026-12-18-textref-rendered-text.md#2-resolve-grammar-choices-at-hydration). They preserve the JavaScript node API, `SlotNode` and the query plan format.
+The user's 2026-12-21 choice of option (c) covers `RecordShape.slots: &'static [BodySlot]` and `slot_into`. The user also decided, “Keep ordinary scalar fields on both paths.” The user approved the following changes on 2026-12-21, with the [TextRef plan](../plans/2026-12-18-textref-rendered-text.md#2-resolve-grammar-choices-at-hydration). They preserve the JavaScript node API, `SlotNode` and the query plan format.
 
-| Proposed change | Contract |
+| Change | Contract |
 | --- | --- |
 | Add `BodySlot::TextFlag { word: u32, bit: u8, spelling: &'static str }` | A kindless boolean has an existing bit and a fixed spelling. Its numbered descriptor supplies the spelling to native queries. |
 | Add `SideRecord.opaque_token: bool` and `arena::side::field::OPAQUE_TOKEN` | Bit 30 of the outer side mask marks the owner's `at` as the token's value. Zero payload words. |
