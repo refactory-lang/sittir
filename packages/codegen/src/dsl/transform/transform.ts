@@ -1386,6 +1386,7 @@ function unifyChoiceArmFieldNames(content: unknown, unifiedName: string): unknow
 	const newMembers = members.map((m) => {
 		if (isFieldLike(m) && m.name !== unifiedName) {
 			anyChanged = true;
+			wireRecordRenamedField(m.name, unifiedName);
 			return withOwnAnnotations({ ...m, name: unifiedName }, { fieldSource: 'override' });
 		}
 		return m;

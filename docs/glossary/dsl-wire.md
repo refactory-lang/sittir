@@ -900,7 +900,7 @@ Partitions the config's `reserved:` sets into `reservedCauses` and `undeclaredRe
 One `edits:` entry: the owner kind it patches, its path key, and the form
 of its placeholder (`PatchForm`: `field`, `variant`, `alias`, `rule`,
 `default`, `group`, `flatten`, `regex`, `refine`, `preference`, `narrow`, `lead`, or `literal` for a raw
-rule value), with the placeholder's name where it has one. `renames` is the field a one-argument `field()` entry relabelled (`WireContext.renamedFields`), the old name beside `name`'s new one, recorded where the entry applied. It is the first name when entries at one site relabel in turn. An entry that replaces the field's content records none. So the reauthored-field guard reads a rename in a variant the rule mints, or at a position the rule's own layout moved, without matching paths against upstream's rule. `lifts` names the enrich lifts the entry rewrote or
+rule value), with the placeholder's name where it has one. `renames` lists the fields a one-argument `field()` entry relabelled (`WireContext.renamedFields`): the old names beside `name`'s new one, several where the entry unifies a choice's arms, recorded where the entry applied. Each is the first name when entries at one site relabel in turn, in one layer or across layers. An entry that replaces the field's content records none. So the reauthored-field guard reads a rename in a variant the rule mints, or at a position the rule's own layout moved, without matching paths against upstream's rule. `lifts` names the enrich lifts the entry rewrote or
 renamed while it applied (`WireContext.liftClaims`), so the diagnostic records credit it with the records those
 lifts own.
 
@@ -2473,11 +2473,19 @@ A patch value that puts its map in path mode: a function, or a placeholder whose
 
 ### `packages/codegen/src/dsl/wire/wire.ts::wireRecordRenamedField`
 
-Records, for each active patch site, that its entry relabelled field `from` as `to` (`WireContext.renamedFields`); a no-op outside a wire context. Where an earlier entry at the same site produced `from`, the site keeps that entry's original name, so edits applied in turn (`left` to `intermediate`, then to `bounded`) record `left`. `transform.ts::resolveFieldPlaceholder` and `transform.ts::relabelUniformFieldSet` call it.
+Records, for each active patch site, that its entry relabelled field `from` as `to` (`WireContext.renamedFields`); a no-op outside a wire context. Where an earlier entry at the same site produced `from`, the site keeps that entry's first name (`continuedRenames`), so edits applied in turn (`left` to `intermediate`, then to `bounded`) record `left`. `transform.ts::resolveFieldPlaceholder`, `transform.ts::relabelUniformFieldSet` and `transform.ts::unifyChoiceArmFieldNames` call it.
 
 ### `packages/codegen/src/dsl/wire/wire.ts::WireContext::renamedFields`
 
-The field each patch site relabelled, by `patchSiteKey`: the first name (`from`) and the latest (`to`). `layer.ts::ownRecordsOf` copies `from` onto `PatchSite.renames`.
+The fields each patch site relabelled, by `patchSiteKey` (`FieldRename`: each one's first name and the latest). `layer.ts::ownRecordsOf` copies the first names onto `PatchSite.renames`.
+
+### `packages/codegen/src/dsl/wire/wire.ts::FieldRename`
+
+One relabel a patch site made: the field's first name (`from`) and the name it carries now (`to`). A site can hold several, one per field an entry relabelled (each arm of a choice `field()` unifies). `continuedRenames` keeps them when entries rename in turn.
+
+### `packages/codegen/src/dsl/wire/wire.ts::continuedRenames`
+
+A site's relabels after one more relabels field `from` as `to`. A relabel whose `to` is `from` produced the field being renamed, so it carries on with its first name and the new `to`. Where none did, `from` itself is the first name. `left` to `intermediate`, then to `bounded`, gives `left` to `bounded`. The one rule for both places a site's renames continue: `wireRecordRenamedField`, within a layer, and `layer-record.ts::continuedSite`, across layers. It matches names only, so a field replaced between two relabels and then renamed under the same name joins the first name. The relabels it reads have no record of field identity to tell them apart.
 
 ### `packages/codegen/src/dsl/wire/options-block.ts::RunDeclaration`
 

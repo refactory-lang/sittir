@@ -102,4 +102,9 @@ describe('the reauthored-field guard', () => {
 		const raw = await evaluate(resolve(fixtures, 'unkept-renames-grammar.ts'), NO_FILE_TYPES);
 		expect(droppedFieldsOf(raw)).toEqual(['host.left', 'swap.left']);
 	});
+
+	it('credits a rename on a rule the reauthored rule mints with no source edge of its own', async () => {
+		const raw = await evaluate(resolve(fixtures, 'minted-rule-renames-grammar.ts'), NO_FILE_TYPES);
+		expect(droppedFieldsOf(raw)).toEqual([]);
+	});
 });

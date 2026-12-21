@@ -152,13 +152,16 @@ export function droppedFieldsOf(raw: Pick<RawGrammar, 'rules' | 'ruleCauses' | '
 		const literalPatched = new Set((raw.patchSites ?? []).filter((site) => site.form === 'literal').map((site) => site.ownerKind));
 		const unfielded = new Set<string>();
 		if ([...seen].some((rule) => literalPatched.has(rule))) for (const rule of seen) contentKeysOf(raw.rules[rule], unfielded, baseOf);
-		const ownOrMinted = (rule: string): boolean => sourceChain(rule, raw.derivationRecords?.sourceEdges ?? {}).includes(name);
+		const ownOrMinted = (rule: string): boolean => {
+			const chain = sourceChain(rule, raw.derivationRecords?.sourceEdges ?? {});
+			return chain.includes(name) || (chain.length === 1 && seen.has(rule) && !(rule in upstream));
+		};
 		const declared = recordedRenames(
 			upstream[name],
 			Object.entries(declaration.fields ?? {}).map(([path, to]) => ({ path, form: 'field' as const, name: to }))
 		);
 		const renames = new Map([
-			...(raw.patchSites ?? []).flatMap((site) => (site.form === 'field' && site.renames !== undefined && site.name !== undefined && ownOrMinted(site.ownerKind) ? [[site.renames, site.name] as const] : [])),
+			...(raw.patchSites ?? []).flatMap((site) => (site.form === 'field' && site.renames !== undefined && site.name !== undefined && ownOrMinted(site.ownerKind) ? site.renames.map((from) => [from, site.name!] as const) : [])),
 			...declared
 		]);
 		const moved = new Set(declared.keys());

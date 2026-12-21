@@ -91,8 +91,13 @@ export interface PatchSite {
 	readonly path: string;
 	readonly form: PatchForm;
 	readonly name?: string;
-	readonly renames?: string;
+	readonly renames?: readonly string[];
 	readonly lifts?: readonly string[];
+}
+
+export interface FieldRename {
+	readonly from: string;
+	readonly to: string;
 }
 
 export interface WireContext {
@@ -148,7 +153,7 @@ export interface WireContext {
 	readonly baseSupertypeNames: ReadonlySet<string>;
 	readonly liftBodies: Map<string, RuntimeRule>;
 	readonly liftClaims: Map<string, Set<string>>;
-	readonly renamedFields: Map<string, { readonly from: string; readonly to: string }>;
+	readonly renamedFields: Map<string, readonly FieldRename[]>;
 	readonly liftEditors: Map<string, Set<string>>;
 	readonly elementSupertypes: ReadonlyMap<string, string>;
 	activePatchSites: readonly string[];
@@ -806,12 +811,14 @@ function copyPartOf(body: RuntimeRule, request: WireCopyRequest, owner: string):
 	return part ?? refuse('edit-site-missing', 'the path names no part of the rule');
 }
 
+export function continuedRenames(earlier: readonly FieldRename[], from: string, to: string): readonly FieldRename[] {
+	const continued = earlier.filter((rename) => rename.to === from);
+	return [...earlier.filter((rename) => rename.to !== from), ...(continued.length === 0 ? [{ from, to }] : continued.map((rename) => ({ from: rename.from, to })))];
+}
+
 export function wireRecordRenamedField(from: string, to: string): void {
 	if (!currentContext) return;
-	for (const key of currentContext.activePatchSites) {
-		const earlier = currentContext.renamedFields.get(key);
-		currentContext.renamedFields.set(key, { from: earlier?.to === from ? earlier.from : from, to });
-	}
+	for (const key of currentContext.activePatchSites) currentContext.renamedFields.set(key, continuedRenames(currentContext.renamedFields.get(key) ?? [], from, to));
 }
 
 function recordLiftClaim(liftName: string): void {

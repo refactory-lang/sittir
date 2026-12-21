@@ -6977,7 +6977,7 @@ The inherited names, then the own ones not already among them.
 
 ### `packages/codegen/src/dsl/layer-record.ts::mergedPatchSites`
 
-The inherited patch sites, then the own; a site at the same owner and path replaces the inherited one in its place.
+The inherited patch sites, then the own; a site at the same owner and path replaces the inherited one in its place, keeping the first names of the fields both renamed in turn (`continuedSite`).
 Undefined when neither layer has one.
 
 ### `packages/codegen/src/dsl/layer-record.ts::RECORD_MERGES`
@@ -8845,6 +8845,10 @@ The enriched upstream the first layer took (`layer.ts::enrichedUpstreamOf`), car
 ### `packages/codegen/src/dsl/layer-record.ts::LayerRecord::firstLayerBase`
 
 The base the first layer edits: enrich's output over upstream with that layer's own inputs (refined tokens, `groups:`, extras, field and variant sites). A layer above carries its base's value on, so gen, which stacks the generated bindings layer on the grammar's, reads the same base `evaluate` does. `evaluate` hands its rules on as `compiler/types.ts::RawGrammar::firstLayerBase`. It differs from `enrichedUpstream` only where the first layer refines a token: this base holds the refined token, which the layer's edits walk, and `enrichedUpstream` the upstream one, which copies address.
+
+### `packages/codegen/src/dsl/layer-record.ts::continuedSite`
+
+A later layer's patch site where an earlier layer's site at the same owner and path stands. The later site wins, as before. Where the earlier site relabelled fields and the later one renames the name it left, the later site keeps the earlier site's first names (`wire/wire.ts::continuedRenames`). So an authoring-layer `left` to `middle` and a bindings-layer `middle` to `bounded` record `left`.
 
 ### `packages/codegen/src/dsl/enrich-shapes.ts::ENRICH_SHAPES_KEY`
 
