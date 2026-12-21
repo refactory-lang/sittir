@@ -2340,8 +2340,8 @@ pub static DELIMITER_SITES: &[(&str, &str, Delimiter, Delimiter)] = &[
     ("with_clause_with_items", "item_delimiter", Delimiter(6), Delimiter(0)),
 ];
 
-pub const INDENT_KIND: KindId = KindId(0);
-pub const DEDENT_KIND: KindId = KindId(0);
+pub const INDENT_KIND: KindId = KindId(122);
+pub const DEDENT_KIND: KindId = KindId(123);
 
 /// (kind, its indent-capable sites in rule order): an indent opened at one site is dedented at a later one of the same kind.
 pub static DEPTH_SITES: &[(&str, &[SiteId])] = &[

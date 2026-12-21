@@ -2432,6 +2432,15 @@ A native root's dispatch and a record's render both call it, each with its
 own document test: a native root's `KindTest` of its carrier, a record's
 view's `KindOf`.
 
+Beside it, the generated `write_source_root` writes a coordinate root: a
+native root's `Coord` carrier in `render_node_dispatch`, and the node
+`render_source_root` names. A depth token rendered alone writes nothing
+(`RenderSink::standalone_depth`), so its depth move never reaches a writer
+that holds no owner to close it; anything else writes its bytes through
+`write_coordinate`. Only those two entries call it, once per render, with
+no frame open; a coordinate written inside a render goes through
+`write_coordinate` and keeps its depth move.
+
 ### `packages/codegen/src/emitters/render-module.ts::renderRecordFn`
 
 The generated `render_record`, under `records_codec!`: renders the record
@@ -3199,6 +3208,15 @@ line-terminated kind ends its line (`end_line_after`). The body marks
 `w.adjacent()` for an immediate kind and writes the text with
 `literalWrite` (an indent or dedent marker, a whitespace token as a token
 seam). Every arm that holds the kind calls this function.
+
+For the whitespace table's indent and dedent kinds (`RenderOptionsPlan`'s
+`indentId` and `dedentId`), the function first returns nothing when the
+token is rendered alone (`RenderSink::standalone_depth`), so its depth move
+never reaches a writer that holds no owner to close it. Every path that
+renders the token as a node reaches this check: a root's dispatch, a built
+record, `render_to_string`. No other node makes it, and a template that
+writes a depth move inline (`w.indent()`, `w.dedent(...)`) does not call
+this function.
 
 ### `packages/codegen/src/emitters/render-module.ts::layoutRenderCall`
 
@@ -11693,8 +11711,14 @@ at the end, the same walk the build runs over the declared defaults
 
 `spacing_text` writes each whitespace kind's literal text: a depth mark
 (`isDepthText`) as it is, anything else behind a SEAM mark. `INDENT_KIND`
-and `DEDENT_KIND` are the ids of the kinds whose text is `INDENT_TEXT` and
-`DEDENT_TEXT`, zero when the grammar declares neither.
+and `DEDENT_KIND` identify the grammar's depth tokens. Each takes its id
+from every declaration of its depth move: the whitespace marker, and each
+node `depthDeclarationsOf` finds. Declarations naming one kind under two
+names count once; with none, the id is zero. External depth tokens can
+render on their own without becoming spacing options. A grammar whose
+declarations of one depth move resolve to more than one kind id is refused
+(`depth-move-declared-twice`), whatever their node order: the table holds
+one kind for each move.
 
 A `source: 'separator'` site becomes a spacing-table row under its kind
 (`SITE_<KIND>_<SLOT>_SEPARATOR`) that fills `separator_kind`. The
