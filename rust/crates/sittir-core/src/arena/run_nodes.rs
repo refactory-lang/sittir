@@ -202,6 +202,84 @@ fn malformed(what: &'static str, at: Address) -> ArenaError {
     ArenaError::Malformed { what, word: at.0 }
 }
 
+/// A slot's node [`slots_into`] visits: where it is kept, the kind its
+/// record's header, its cell or its slot holds, and the field and named
+/// flag its slot gives it (`CellShape::shows_named`).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct SlotNode {
+    pub site: NodeSite,
+    pub kind: KindId,
+    pub field: Option<FieldId>,
+    pub named: bool,
+}
+
+/// Visits the nodes the slots of the record at `at` hold, in its shape's
+/// order, from its cells and slot words alone, so a parsed record and a
+/// built one are walked alike: a flag or count as the kind its slot holds,
+/// a unit, leaf or record as its cell holds it, each item of a list in
+/// turn, and no cell naming the record's own node. A kind with no record
+/// shape holds no slots. Stops at the first visit answering `false`.
+///
+/// # Errors
+///
+/// `ArenaError::Malformed` for a slot word or cell the shape names that
+/// the record lacks, and what reading a cell, list or side record refuses.
+pub fn slots_into(arena: &dyn ArenaRead, shape: super::ReadShape, at: Address, visit: &mut dyn FnMut(SlotNode) -> Result<bool, ArenaError>) -> Result<bool, ArenaError> {
+    let (shape_of, named) = shape;
+    let Some(record) = shape_of(arena.header_kind(at)?) else { return Ok(true) };
+    let own = SideFacts::at_site_at(arena, super::side_of(arena, at)?)?;
+    let words = arena.words(at, record.words)?;
+    let held_by = |cell: CellShape, item: usize, held: Cell| -> Result<Option<SlotNode>, ArenaError> {
+        let item = crate::types::narrow(item);
+        let site = crate::trivia_store::Site { holder: at, word: cell.word, item: crate::types::ItemIndex(item) };
+        let (site, kind) = match held {
+            Cell::Unit { kind } if kind != KindId::BLANK => (NodeSite::Unit(site), kind),
+            Cell::Leaf { kind, .. } if own != Some(CellSite { word: cell.word, item }) => (NodeSite::Leaf(site), kind),
+            Cell::Child { at: child, .. } => (NodeSite::Record(child), arena.header_kind(child)?),
+            _ => return Ok(None),
+        };
+        Ok(Some(SlotNode { site, kind, field: cell.field, named: cell.shows_named(kind, named) }))
+    };
+    for part in record.order {
+        match *part {
+            BodySlot::Flag { word, bit, kind, field, .. } => {
+                let held = *words.get(word as usize).ok_or(malformed("flag word", at))?;
+                if held >> bit & 1 == 1 && !visit(SlotNode { site: NodeSite::Flag { holder: at, word, bit }, kind, field, named: named(kind) })? {
+                    return Ok(false);
+                }
+            }
+            BodySlot::Count { word, kind, field, .. } => {
+                let held = *words.get(word as usize).ok_or(malformed("count word", at))?;
+                for item in 0..held {
+                    if !visit(SlotNode { site: NodeSite::Count { holder: at, word, item }, kind, field, named: named(kind) })? {
+                        return Ok(false);
+                    }
+                }
+            }
+            BodySlot::Cell(cell) => {
+                let cell = *record.cells.get(usize::from(cell)).ok_or(malformed("body slot cell", at))?;
+                let held = *words.get(cell.word as usize).ok_or(malformed("cell word", at))?;
+                if !cell.run {
+                    if let Some(node) = held_by(cell, 0, Cell::decode(CellWord(held), arena)?)? {
+                        if !visit(node)? {
+                            return Ok(false);
+                        }
+                    }
+                } else if held != 0 {
+                    for (item, value) in ListCell::of_word(CellWord(held), arena)?.cells(arena)?.enumerate() {
+                        if let Some(node) = held_by(cell, item, Cell::decode(value, arena)?)? {
+                            if !visit(node)? {
+                                return Ok(false);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    Ok(true)
+}
+
 impl<'t> RunNodes<'t> {
     /// Navigation of the node the record at `record` was read as and the
     /// nodes under it, its bytes indexing `text`, the source it was read
