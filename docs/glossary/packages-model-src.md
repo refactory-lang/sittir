@@ -713,104 +713,6 @@ The `EOF` node tree-sitter's grammar.json holds for `eof()`.
 /** Single-content wrappers that CONSUME a path segment (index 0 / -1). */
 ```
 
-### `packages/model/src/enrich-type.ts::IsPrec`
-
-```text
-// ---------------------------------------------------------------------------
-// PREC transparency — peel/rebuild a single layer at a time.
-// ---------------------------------------------------------------------------
-```
-
-### `packages/model/src/enrich-type.ts::IsBlank`
-
-```text
-// ---------------------------------------------------------------------------
-// optional detection: CHOICE(X, BLANK) (order-insensitive, exactly 2 members)
-// ---------------------------------------------------------------------------
-```
-
-### `packages/model/src/enrich-type.ts::StripUnderscore`
-
-```text
-// ---------------------------------------------------------------------------
-// Field-name decision for a wrapped symbol.
-// ---------------------------------------------------------------------------
-```
-
-```text
-/* Soundness: numbered-duplicate names need cross-tuple counting, which we do
-   NOT attempt structurally. The base name is the symbol name (supertype:
-   strip leading `_`). When the same base name occurs more than once among the
-   seq's wrap-eligible members, the runtime numbers them — so we widen to
-   `string` (degrade NAME, keep STRUCTURE). Uniqueness is decided by
-   CountBaseName over the members tuple. */
-```
-
-### `packages/model/src/enrich-type.ts::ExtractLoneSymbol`
-
-```text
-// >1 SYMBOL -> too complex
-```
-
-```text
-// non-anon, non-symbol -> too complex
-```
-
-### `packages/model/src/enrich-type.ts::CountBase`
-
-```text
-// Count how many members share a given base field name (for uniqueness).
-```
-
-### `packages/model/src/enrich-type.ts::WrapShape1`
-
-```text
-// ---------------------------------------------------------------------------
-// Member rewrite: insert FIELD at the wrap site, preserving structure.
-// ---------------------------------------------------------------------------
-```
-
-### `packages/model/src/enrich-type.ts::EnrichMember.type`
-
-```text
-// Shape 2
-```
-
-### `packages/model/src/enrich-type.ts::EnrichRepeatContent`
-
-```text
-// ---------------------------------------------------------------------------
-// Repeat(seq(...)) one-level descent (mirrors promoteInsideRepeatMembers /
-// tryPromoteInRepeatSeq). We field-promote bare symbols inside a
-// REPEAT/REPEAT1 whose content is a SEQ, at one level only.
-// ---------------------------------------------------------------------------
-```
-
-### `packages/model/src/enrich-type.ts::EnrichRule`
-
-```text
-// ---------------------------------------------------------------------------
-// Top-level entry: Enrich one rule body.
-//   - PREC: peel transparently, enrich inner, rewrap.
-//   - SEQ:  enrich each member.
-//   - REPEAT/REPEAT1 of SEQ: enrich the inner seq members.
-//   - anything else (bare CHOICE of symbols, single SYMBOL, token, etc.):
-//     unchanged (enrich only wraps within a top-level SEQ context).
-// ---------------------------------------------------------------------------
-```
-
-### `packages/model/src/enrich-type.ts::EnrichRule::members`
-
-The enriched members of a `SEQ` arm. Each member is enriched against its own sequence.
-
-### `packages/model/src/enrich-type.ts::EnrichRule::type`
-
-The discriminant of the enriched rule: `SEQ`, `REPEAT` or `REPEAT1` for the three rule arms. Any other rule keeps its own type.
-
-### `packages/model/src/enrich-type.ts::EnrichRule::content`
-
-The enriched content of a `REPEAT` or `REPEAT1` arm. A repeat of a sequence has its members enriched in turn.
-
 ### `packages/model/src/grammar-json.ts::SeqRule`
 
 ```text
@@ -831,12 +733,11 @@ The enriched content of a `REPEAT` or `REPEAT1` arm. A repeat of a sequence has 
  * SINGLE VOCABULARY: these are tree-sitter's discriminants, refined. Leaves
  * mirror tree-sitter's shapes structurally (`SymbolRule<N>`). The `as const`
  * grammar.json emit instantiates these with concrete READONLY tuples; the
- * deriver / Enrich<> / path types operate on that form.
+ * deriver and the path types operate on that form.
  *
  * READONLY, by necessity (documented deviation from "rule MUST extend Rule"):
  * `as const` produces readonly tuples, and positional path indexing
- * (`members[0]`) + `EnrichRule<>`'s `N extends SeqRule<…>` matching both REQUIRE
- * readonly. But a readonly-membered container is NOT assignable to
+ * (`members[0]`) REQUIRES readonly. But a readonly-membered container is NOT assignable to
  * tree-sitter's mutable `Rule` (`{ members: Rule[] }`) — empirically proven.
  * The two requirements (readonly-for-paths vs rule⊑Rule) are mutually
  * exclusive under one variance. Resolution:
@@ -2186,6 +2087,10 @@ A grammar value that is a record (a rule, or a map of rules or names), not an ar
 ### `packages/model/src/rule-patterns.ts::fieldNames`
 
 Every field name a rule uses, at any depth.
+
+### `packages/model/src/rule-patterns.ts::ParserHiddenName`
+
+A rule name the parser hides, as a template-literal type: one that begins with `_`. The type-level twin of `isParserHiddenName`. `grammar-shapes/path-type.ts::KindMatches` enters a rule a path reaches only when its name is one, as the walker enters hidden rules.
 
 ### `packages/model/src/symbol-table.ts::findEntryForKindName`
 

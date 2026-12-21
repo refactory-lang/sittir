@@ -1530,7 +1530,7 @@ The body patterns (`GroupsConfig`), with the same `$` typing as `rules`: each en
 
 ### `packages/codegen/src/dsl/wire/wire.ts::WireConfig::rules`
 
-The per-rule `Rule<'evaluate'>` bodies, built with clean `$` builders. `previous` and `original` are typed per rule as `B['rules'][K]`, the input rule's exact shape, preserved rather than flattened. `B` is the schema already enriched by `enrich()`'s typed return, so `B['rules'][K]` is the post-enrich shape and `EnrichRule` is not applied again. The keys range over the schema's concrete rule names: mapping over `NewRules` would widen to `string` and lose per-key precision. The return is loose (`unknown`) so it accepts sittir DSL outputs.
+The per-rule `Rule<'evaluate'>` bodies, built with clean `$` builders. `previous` and `original` are typed per rule as `Previous[K]`, by default `B['rules'][K]`, the input rule's exact shape, preserved rather than flattened. A grammar file's `B` is the enriched shape (`dsl/enrich.ts::EnrichedGrammar`) and its `Previous` is `dsl/layer.ts::IntakePrevious`. The keys range over the schema's concrete rule names: mapping over `NewRules` would widen to `string` and lose per-key precision. The return is loose (`unknown`) so it accepts sittir DSL outputs.
 
 #### body
 
@@ -1712,6 +1712,8 @@ return what that call computed. The layer pass also passes its handle (`WireLaye
 // precise `WireConfig<B>` (typed `$`, per-rule `previous`/`original`).
 // No explicit `WireConfig` annotation is needed at the call site.
 ```
+
+`Reauthored` is inferred from the keys of `rules:`, and `EditsCheck` leaves edits keyed on those rules unjudged, as `dsl/layer.ts::layerOptions` does.
 
 The `edits` and `options` blocks are inferred on their own (`P`, `O`) so
 their written keys can be judged by `EditsCheck` and `OptionsCheck`. They

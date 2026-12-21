@@ -7012,7 +7012,7 @@ A layer's `contexts:` callback: a function of the layer's `$` that returns named
 
 ### `packages/codegen/src/dsl/layer.ts::LayerConfig`
 
-What `wire(config)` takes in a grammar file: wire's config over the enriched base, with an optional `name` (the base's by default), `resolutions` (the conflict resolutions file, which only the first layer gives), `contexts`, and `generated`, which a layer's generator writes into the layer it prints (`bindings/module.ts::printBindingsModule`), so its fixpoint is checked by the generator rather than on every compile (`completeLayer`).
+What `wire(config)` takes in a grammar file: wire's config over the enriched base, its `rules:` callbacks given the body the run time passes them (`IntakePrevious`), with an optional `name` (the base's by default), `resolutions` (the conflict resolutions file, which only the first layer gives), `contexts`, and `generated`, which a layer's generator writes into the layer it prints (`bindings/module.ts::printBindingsModule`), so its fixpoint is checked by the generator rather than on every compile (`completeLayer`).
 
 ### `packages/codegen/src/dsl/layer.ts::LayerCallback`
 
@@ -7076,7 +7076,7 @@ Fills a pending base from intake's completed result. The guarded keys are cleare
 
 ### `packages/codegen/src/dsl/layer.ts::BaseEditsCheck`
 
-`EditsCheck` against the enriched base when the base type carries concrete rule shapes (`wire/wire.ts::IsShaped`), and `unknown` otherwise. The shape test runs on the base before it is enriched: enriching the loose `GrammarJson` instantiates enrich's rule types over the open rule union, which is excessively deep (TS2589). A layer above the first takes a `grammar()` result as its base, whose type names no kind, so its paths are checked when the layer evaluates, not by the type: a key that names no rule is `edit-site-missing`, and the path walk throws on a member the rule lacks.
+`EditsCheck` against the enriched base (`EnrichedGrammar`) when the base type carries concrete rule shapes (`wire/wire.ts::IsShaped`), with the keys the layer's `rules:` block writes (`Reauthored`) left unjudged, and `unknown` otherwise. A layer above the first takes a `grammar()` result as its base, whose type names no kind, so its paths are checked when the layer evaluates, not by the type: a key that names no rule is `edit-site-missing`, and the path walk refuses a member the rule lacks.
 
 ### `packages/codegen/src/dsl/layer.ts::BaseOptionsCheck`
 
@@ -7090,7 +7090,7 @@ Fills a pending base from intake's completed result. The guarded keys are cleare
 
 `wire(config)` in grammar files: the options the runtime reads. They carry the config's own options (`configOptions`) and the layer's entry as `externals`. The entry takes the handle from the base externals the runtime passes and refuses a missing or consumed one; it runs the pass (`runLayerPass`), fills the options with its results (`fillLayerOptions`) and returns the layer's externals. Reading `rules` before that throws, naming `VERIFIED_TREE_SITTER`. `contexts` never reaches the options.
 
-`B` is inferred from the call's contextual type, the global `grammar(base, options)`, which ties it to the base `enrich()` was given. `edits` and `options` are checked against that base through `BaseEditsCheck` and `BaseOptionsCheck`, and their values against records that do not depend on it.
+`B` is inferred from the call's contextual type, the global `grammar(base, options)`, which ties it to the base `enrich()` was given. `edits` and `options` are checked against that base through `BaseEditsCheck` and `BaseOptionsCheck`, and their values against records that do not depend on it. `Reauthored` is inferred from the keys of `rules:` alone: an edit keyed on one of those rules walks the body its callback returns, and the edits check cannot read a callback's return type, because TypeScript would fix that type before it gives the callback its `$`.
 
 ### `packages/codegen/src/dsl/layer.ts::returning`
 
@@ -8845,6 +8845,10 @@ The synthesized rule names.
 ### `packages/codegen/src/dsl/layer-record.ts::LayerRecord::enrichedUpstream`
 
 The enriched upstream the first layer took (`layer.ts::enrichedUpstreamOf`), carried unchanged by every layer above it. Unlike `stageBases`, which a layer records only when it reauthors a rule or gives edits, it is always present, so a later layer's `copy.base` reads upstream's body whatever the first layer declared. When `stageBases` is recorded, its enriched stage is this same snapshot.
+
+### `packages/codegen/src/dsl/layer-record.ts::LayerRecord::firstLayerBase`
+
+The base the first layer edits: enrich's output over upstream with that layer's own inputs (refined tokens, `groups:`, extras, field and variant sites). A layer above carries its base's value on, so gen, which stacks the generated bindings layer on the grammar's, reads the same base `evaluate` does. `evaluate` hands its rules on as `compiler/types.ts::RawGrammar::firstLayerBase`. It differs from `enrichedUpstream` only where the first layer refines a token: this base holds the refined token, which the layer's edits walk, and `enrichedUpstream` the upstream one, which copies address.
 
 ### `packages/codegen/src/dsl/enrich-shapes.ts::ENRICH_SHAPES_KEY`
 

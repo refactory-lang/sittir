@@ -86,6 +86,66 @@ A `label:` segment whose label an earlier map in the patch list minted with `fie
 
 A SYMBOL enrich minted for a group it lifted out of its parent (`symbolSource: 'group-lift'`). Every segment passes through it into the lifted body, as `applyPath` continues a parent's path into the lift.
 
+### `packages/codegen/src/grammar-shapes/path-type.ts::VisibleGroupAlias`
+
+An ALIAS enrich wraps around a visible group (`aliasSource: 'visible-group'`). Every segment passes through it to its content, as `applyPath` walks into the group it shows.
+
+### `packages/codegen/src/grammar-shapes/path-type.ts::EnrichedField`
+
+A FIELD enrich added (`fieldSource: 'enriched'`). A `(kind)` segment still matches a symbol under it, where it does not under an authored field.
+
+### `packages/codegen/src/grammar-shapes/path-type.ts::ShownAlias`
+
+A named ALIAS over a SYMBOL: a `(kind)` segment naming the alias's value matches it, and `(kind)/rest` enters the aliased symbol's rule.
+
+### `packages/codegen/src/grammar-shapes/path-type.ts::RuleOf`
+
+The rule a name resolves to in `Rules`, or `never` when the map lacks it, which fails the step that entered it.
+
+### `packages/codegen/src/grammar-shapes/path-type.ts::AllPass`
+
+`true` when every outcome in the union `R` is `true`, and `false` for an empty union: a `label:` or `(kind)` segment holds only when it matched at least once and the rest held at every match, since the walker applies the edit at each one.
+
+### `packages/codegen/src/grammar-shapes/path-type.ts::AnyPasses`
+
+`true` when any outcome in the union `R` is `true`: alternatives the walker tries in turn, `_` over a container's members and a minted label beside a field step, hold when one does.
+
+### `packages/codegen/src/grammar-shapes/path-type.ts::MemberAt`
+
+The member an index segment lands on: an index in range, or a negative one counted from the end (`FromEnd`). Past either bound it is `never`, which fails the step, as `applyPath` refuses an index out of bounds.
+
+### `packages/codegen/src/grammar-shapes/path-type.ts::FirstLiteral`
+
+The first STRING member with the quoted value, as `applyPath` resolves a literal segment on a container; `never` when no member has it.
+
+### `packages/codegen/src/grammar-shapes/path-type.ts::Apply`
+
+Applies the remaining segments to a node: `false` for `never`, a step that landed nowhere, and otherwise `ApplyAt` on the node with its PREC wrappers peeled (`PeelPrec`).
+
+### `packages/codegen/src/grammar-shapes/path-type.ts::ApplyAt`
+
+One node and its remaining segments. No segment left holds. A group-lift symbol (`LiftSymbol`) and a visible-group alias (`VisibleGroupAlias`) pass every segment through, into the lifted body or the alias's content. Otherwise the first segment takes a `Step`, or for a minted label a `MintedLabel` walk, and the path holds when either does.
+
+### `packages/codegen/src/grammar-shapes/path-type.ts::PositionalStep`
+
+An index, `-k`, `_` or quoted-literal segment. On a SEQ or CHOICE it selects a member (`MemberAt`, `FirstLiteral`), and `_` holds when the rest holds for any member. On a wrapper or an ALIAS only `0`, `-1`, `_` and a literal of its STRING content step to the content. Any other node refuses it.
+
+### `packages/codegen/src/grammar-shapes/path-type.ts::FieldStep`
+
+A `label:` segment. On a FIELD the name must match, as the walker throws on another; elsewhere it steps into every field of that name below the node (`FieldMatches`), and every one must accept the rest (`AllPass`).
+
+### `packages/codegen/src/grammar-shapes/path-type.ts::FieldMatches`
+
+Each field named `L` below a node, found through PREC, containers, wrappers and group lifts, without entering a field of another name, a symbol or an ALIAS: the stop set of the walker's `descendThroughNamedField`. Each match yields whether the rest holds in its content. `Seen` stops a cycle through lifts.
+
+### `packages/codegen/src/grammar-shapes/path-type.ts::Entered`
+
+What a `(kind)` match does with the rest of the path: `(kind)` alone holds at the match, while `(kind)/rest` and `(kind as name)` enter the kind's rule from `Rules` and apply the rest there, failing when the map lacks the rule.
+
+### `packages/codegen/src/grammar-shapes/path-type.ts::KindMatches`
+
+Every place a `(K)` segment matches below a node, as the walker's `walkMatches` finds them: a SYMBOL named `K` that no authored field holds, and a named ALIAS whose value is `K` (`ShownAlias`), reached through PREC, wrappers, containers and group lifts, and into hidden rules (`ParserHiddenName`) with the field guard reset. An enriched field (`EnrichedField`) does not count as authored. It never looks inside any other ALIAS. Each match is handed to `Entered`; `Seen` stops a cycle through hidden rules and lifts.
+
 ### `packages/codegen/src/grammar-shapes/emit-grammar-shape.ts::module`
 
 Generated, one per registered grammar: the upstream `src/grammar.json` reduced
@@ -107,10 +167,7 @@ declaration; a base that names anything else fails at emit.
 
 ### `packages/codegen/src/grammar-shapes/emit-grammar-shape.ts::emitUpstreamDeclarationSource`
 
-The declaration itself: the module's default export is the grammar's shape type.
-tree-sitter ships no `.d.ts`, and a `@ts-expect-error` on the import would hide
-every later import failure, so the untyped module is given its type at the
-boundary instead. Node ignores `paths` and loads the real `grammar.js`.
+The declaration itself: the module's default export is the grammar's shape type, branded with its enriched shape (`dsl/enrich.ts::WithEnrichedShape`), so `EnrichedGrammar` of the base reads the rules the first layer edits. tree-sitter ships no `.d.ts`, and a `@ts-expect-error` on the import would hide every later import failure, so the untyped module is given its type at the boundary instead. Node ignores `paths` and loads the real `grammar.js`. Its imports are type-only, so the source hash, which follows runtime imports, does not take the generated enriched shape into any module's closure.
 
 ### `packages/codegen/src/grammar-shapes/emit-grammar-shape.ts::grammarShapeFile`
 
@@ -132,3 +189,15 @@ every grammar's shape.
 ### `packages/codegen/src/grammar-shapes/emit-grammar-shape.ts::shapePackages`
 
 The grammars one run of the emit script writes: the ones named on its command line, or every grammar with a base entry when none is named. `bootstrap-grammar` names only the new grammar, so a bootstrap does not write the shape files of grammars that keep theirs uncommitted.
+
+### `packages/codegen/src/grammar-shapes/emit-grammar-shape.ts::enrichedShapeFile`
+
+Where a grammar's enriched shape lives: `ENRICHED_SHAPE_FILE` under the package's `.sittir/`. `run-codegen` writes it when the evaluated grammar carries a first-layer base and removes it otherwise; `.gitignore` keeps it tracked, since the upstream declaration imports it.
+
+### `packages/codegen/src/grammar-shapes/emit-grammar-shape.ts::emitEnrichedShapeSource`
+
+The enriched shape's text for one grammar: the rules of the base the first layer edits (`compiler/types.ts::RawGrammar::firstLayerBase`), with the scalar annotations `IsPath` branches on, emitted `as const` with its type, written by `asciiJson` and formatted like the grammar shape (`formattedSource`). There is no `satisfies GrammarJson`, since `GrammarRule` carries no annotations. `enriched-shape-fresh.test.ts` fails when the committed file is stale.
+
+### `packages/codegen/src/grammar-shapes/emit-grammar-shape.ts::ENRICHED_SHAPE_FILE`
+
+The file name of a grammar's enriched shape under its `.sittir/`: `enriched-shape.ts`.
