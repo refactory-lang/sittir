@@ -140,12 +140,24 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('a generated reader against the
 		expect(() => project(node)).toThrow(want);
 	});
 
-	it('refuses an arm that joins two list routes of one name that can both hold items', async () => {
+	const agrees = async (name: string, change: (table: PortableBuildTable) => PortableBuildTable, source: string) => {
+		const project = await generated('rust', name, change);
+		const read = await interpreted('rust', change(await tableOf('rust')));
+		using engine = await createEngine(await languageByName('rust'), { api: 'strict' });
+		const root = engine.parse(source);
+		const want = read(root);
+		expect(project(root)).toEqual(want);
+		return want;
+	};
+
+	it('reads two list routes of one name that can both hold items in item order, as the interpreter does', async () => {
 		expect(await codes('rust', (table) => table)).toEqual([]);
-		expect(await codes('rust', withPredicatesInBounds)).toEqual(['portable-emit-joined-routes']);
+		const want = await agrees('joined', withPredicatesInBounds, 'trait T { type A: Clone + Send where Self: Sized; }\n');
+		expect(JSON.stringify(want)).toContain('"bounds"');
 	});
 
-	it('refuses a route that counts a split', async () => {
-		expect(await codes('rust', withSplitBounds)).toContain('portable-emit-split-route');
+	it('reads a route that counts a split, as the interpreter does', async () => {
+		const want = await agrees('split', withSplitBounds, 'type A<T> where T: Clone = Vec<T> where T: Copy;\n');
+		expect(JSON.stringify(want)).toContain('"bounds"');
 	});
 });
