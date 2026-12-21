@@ -48,7 +48,10 @@ export class TypesLines {
 	}
 
 	push(...lines: string[]): void {
-		if (lines.length === 0) return;
+		if (lines.every((line) => line === '')) {
+			this.#entries.push(...lines);
+			return;
+		}
 		this.#entries.push(...this.#headings.map((heading) => `// ${heading}`), ...lines);
 		this.#headings = [];
 	}

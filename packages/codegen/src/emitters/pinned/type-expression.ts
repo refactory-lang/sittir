@@ -34,7 +34,7 @@ export function typeNodeOf(t: B, type: TypeExpression): TypeArgument {
 		case 'unionType':
 			return type.members.map((member) => typeNodeOf(t, member)).reduce((left, right) => t.unionType({ left, right }));
 		case 'intersectionType':
-			return type.members.map((member) => typeNodeOf(t, member)).reduce((left, right) => t.intersectionType({ left, right }));
+			return type.members.map((member) => (member.kind === 'unionType' ? t.parenthesizedType(typeNodeOf(t, member)) : typeNodeOf(t, member))).reduce((left, right) => t.intersectionType({ left, right }));
 		case 'objectType':
 			return t.objectType({ opening: '{', members: type.members.map((member) => signatureOf(t, member)), closing: '}' });
 	}

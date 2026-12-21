@@ -3,6 +3,7 @@ import { bootstrapDir, isBootstrapped } from '../../../bootstrap/bootstrap.ts';
 import { formatSource } from '../../../run-codegen.ts';
 import type { TypesEmitInput } from '../../inputs/types.ts';
 import { computedPropertyName, genericType, intersectionType, literalType, objectType, qualifiedIdentifier, typeIdentifier, unionType } from '../../type-expression.ts';
+import { TypesLines } from '../../type-items.ts';
 import { emitThroughPin } from './support.ts';
 
 const written = async (module: 'src/types.ts' | 'src/types-internal.ts', input: TypesEmitInput): Promise<string> => {
@@ -68,6 +69,32 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the types modules through the 
 		expect(await written('src/types.ts', input)).toBe(
 			`export const KIND_NAMES: ReadonlyMap<number, string> = new Map([\n\t[1, 'identifier'],\n\t[2, "it's"]\n]);\n\n/** Reverse of the separator candidates. */ export const KIND_LITERAL_TEXT: ReadonlyMap<number, string> = new Map([]);\n\nexport function kindIdFromName(kindName: string): TSKindId | 9 {\n\tswitch (kindName) {\n\t\tcase 'identifier':\n\t\t\treturn TSKindId.Identifier;\n\t\tcase ';':\n\t\t\treturn 9;\n\t\tdefault:\n\t\t\tthrow new TypeError(\`unknown kind name \${kindName}\`);\n\t}\n}\n`
 		);
+	});
+
+	it('keeps a union inside an intersection as one operand, on either side', async () => {
+		const union = unionType([typeIdentifier('A'), typeIdentifier('B')]);
+		const text = await written('src/types.ts', {
+			items: [
+				{ kind: 'typeAlias', name: 'Left', exported: true, type: intersectionType(union, typeIdentifier('C')) },
+				{ kind: 'typeAlias', name: 'Right', exported: true, type: intersectionType(typeIdentifier('C'), union) }
+			]
+		});
+		expect(text).toContain('export type Left = (A | B) & C;');
+		expect(text).toContain('export type Right = C & (A | B);');
+	});
+
+	it('leaves a heading with the next statement, whatever blank lines come between', async () => {
+		const lines = new TypesLines();
+		lines.heading('Supertype unions');
+		lines.push('');
+		lines.item({ kind: 'typeAlias', name: 'Named', exported: true, type: typeIdentifier('A') });
+		const text = await written('src/types.ts', { items: lines.items() });
+		expect(text).toBe('// Supertype unions\nexport type Named = A;\n');
+	});
+
+	it('refuses, at the model, a number literal the pinned decimal builder cannot write', () => {
+		for (const value of [-1, 1.5, 1e21, Number.NaN]) expect(() => literalType(value)).toThrow(/non-negative integer/);
+		expect(() => literalType(0)).not.toThrow();
 	});
 });
 

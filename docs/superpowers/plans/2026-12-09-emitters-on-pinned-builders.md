@@ -38,7 +38,7 @@
 **Generation**
 - Generated source stays ASCII.
 - No generation step reads facts back out of generated text. The one exception is the bundle hash, over `node.rs` and `options.rs` as written.
-- The `emit` memo keeps one entry per output file.
+- The `emit` memo keeps one entry per grammar and module, replaced when its emit input or its emitter changes. The output file a request names is part of its input, not of its key.
 
 **Repo rules**
 - Hand-written source under `packages/codegen/src/` and `packages/tools/src/` carries no explanatory comments.
@@ -399,7 +399,7 @@ The portable build emitter moves in as its first module. `portable/build.ts` sta
   - `const EMITTERS: { readonly [M in EmitModule]: PinnedEmitter<M> }`
   - `emitInProcess<M extends EmitModule>(request: EmitRequest<M>): Promise<EmitOutput>`. It opens the engine of the key's language for the call and disposes it, as the portable emitter does now. A `PinnedGap` becomes an `emit-pinned-gap` diagnostic, with `text` absent.
 - Produces, in `packages/codegen/src/bindings/read.ts`:
-  - `emitModule<M extends EmitModule>(request: EmitRequest<M>): Promise<EmitOutput>`, which is `runPinned('emit', request)` with memo slot `request.file`.
+  - `emitModule<M extends EmitModule>(grammar: string, request: EmitRequest<M>): Promise<EmitOutput>`, which is `runPinned('emit', request)` with the memo slot of the grammar and the module.
 - Produces, in `packages/codegen/src/bindings/pinned-memo.ts`:
   - `PinnedMemo.read<T>(mode: string, input: string, run: () => Promise<T>, slot?: string): Promise<T>`. With a slot, the entry is `<mode>/<sha256(slot)>.json` and holds `{ reader, input: sha256(input), value }`. A hit needs both to match; a miss overwrites the entry.
 - Produces, in `packages/codegen/src/generate.ts`:

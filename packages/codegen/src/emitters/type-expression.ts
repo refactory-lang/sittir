@@ -11,7 +11,11 @@ export const qualifiedIdentifier = (qualifier: string, name: string): TypeExpres
 
 export const genericType = (name: string, first: TypeExpression, ...rest: TypeExpression[]): TypeExpression => ({ kind: 'genericType', name, typeArguments: [first, ...rest] });
 
-export const literalType = (value: string | number | boolean): TypeExpression => ({ kind: 'literalType', value });
+export function literalType(value: string | number | boolean): TypeExpression {
+	if (typeof value === 'number' && !Number.isSafeInteger(value)) throw new Error(`a literal type holds a non-negative integer, not ${value}`);
+	if (typeof value === 'number' && value < 0) throw new Error(`a literal type holds a non-negative integer, not ${value}`);
+	return { kind: 'literalType', value };
+}
 
 export function unionType(members: readonly TypeExpression[]): TypeExpression {
 	const [first, second, ...rest] = members;

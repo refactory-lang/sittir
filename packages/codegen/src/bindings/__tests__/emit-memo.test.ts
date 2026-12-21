@@ -25,4 +25,13 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the emit memo', () => {
 		expect(stored('memo-probe-sibling src/kinds.ts')).toBe(true);
 		expect(stored('memo-probe src/kinds.ts')).toBe(true);
 	});
+
+	it('returns the output of the changed input, not the stored one', async () => {
+		const file = `${randomUUID()}/kinds.ts`;
+		const first = await emitModule('memo-probe-fresh', { module: 'src/kinds.ts', file, input });
+		const second = await emitModule('memo-probe-fresh', { module: 'src/kinds.ts', file, input: { ...input, members: [...input.members, { member: 'Other', id: 1 }] } });
+		expect(first.text).not.toContain('Other');
+		expect(second.text).toContain('Other');
+	});
 });
+

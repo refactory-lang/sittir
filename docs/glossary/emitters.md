@@ -7064,7 +7064,7 @@ The type expression of a generic type applied to at least one type argument.
 
 ### `packages/codegen/src/emitters/type-expression.ts::literalType`
 
-The type expression of a string, number or boolean literal.
+The type expression of a string, number or boolean literal. A number is a non-negative integer, since that is all the pinned builders write as a literal type; any other number is refused here.
 
 ### `packages/codegen/src/emitters/type-expression.ts::unionType`
 

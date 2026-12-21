@@ -176,7 +176,7 @@ export function emitTypesModules(config: EmitTypesConfig): TypesModules {
 		}
 	}
 
-	lines.push('// Node types: concrete interfaces');
+	lines.heading('Node types: concrete interfaces');
 
 	const lookupUnion: LookupUnion = makeInliningLookupUnion();
 	const wordUnions: string[] = [];
@@ -227,7 +227,7 @@ export function emitTypesModules(config: EmitTypesConfig): TypesModules {
 
 	assertNoCamelCaseCollisions(nodeKinds);
 
-	lines.push('// Per-kind namespace interfaces: one computed base per kind');
+	lines.heading('Per-kind namespace interfaces: one computed base per kind');
 	const namespaceKinds = nodeKinds.filter(
 		(kind) =>
 			generatedTypes.has(nodeMap.nodes.get(kind)!.typeName) &&
@@ -320,8 +320,8 @@ export function emitTypesModules(config: EmitTypesConfig): TypesModules {
 	lines.push("export type LooseArgsFor<K extends keyof NamespaceMap> = NamespaceMap[K]['LooseArgs'];");
 	lines.push('');
 
-	lines.push('// Namespace sugar: merges with each data interface so consumers can write');
-	lines.push('// <TypeName>.Config / .Bound / .Parsed / .Loose alongside using <TypeName> as a type.');
+	lines.heading('Namespace sugar: merges with each data interface so consumers can write');
+	lines.heading('<TypeName>.Config / .Bound / .Parsed / .Loose alongside using <TypeName> as a type.');
 	const refineInfoByKind = new Map<string, RefineKindInfo>();
 	for (const info of refineInfos ?? []) refineInfoByKind.set(info.kind, info);
 	const wires = config.wires ?? collectPolymorphWires(nodeMap, { silent: true });
@@ -777,7 +777,7 @@ function emitSupertypeUnionDeclarations(
 	const narrowing = foldNarrowingsOf(nodeMap, kindEntries);
 	const emitted: EmittedSupertype[] = [];
 	if (supertypes.length === 0) return emitted;
-	lines.push('// Supertype unions');
+	lines.heading('Supertype unions');
 	const pending: { kind: string; subtypes: string[]; typeName: string }[] = [];
 	for (const st of supertypes) {
 		if (st.subtypes.length === 0) {
