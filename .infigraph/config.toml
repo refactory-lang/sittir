@@ -1,0 +1,70 @@
+# Directories indexed despite .gitignore / .infigraphignore / the safety
+# list. See docs/CODE-PARSING.md, "Indexing a directory those rules
+# exclude".
+#
+# Why .pnpm paths for the first four: sittir's own source imports those
+# grammars by that exact path --
+#
+#   packages/python/grammar.sittir.ts:11
+#   packages/typescript/grammar.sittir.ts:11
+#   packages/rust/base.ts:10
+#
+# -- and a File node is keyed by the path it was walked under, so indexing
+# the same package via its top-level node_modules/ symlink would produce a
+# key those imports never name. These paths carry version numbers and will
+# need updating on a grammar upgrade; so do the imports above, so the two
+# churn together rather than drifting apart.
+#
+# Each package appears under ONE spelling only. The same physical directory
+# indexed under two paths is indexed twice, under two unrelated keys.
+[index]
+include = [
+    "node_modules/.pnpm/tree-sitter-python@0.25.0/node_modules/tree-sitter-python",
+    "node_modules/.pnpm/tree-sitter-typescript@0.23.2/node_modules/tree-sitter-typescript",
+    "node_modules/.pnpm/tree-sitter-rust@https+++codeload.github.com+tree-sitter+tree-sitter-rust+tar.gz+77a374_77a359090f5970e9811955e9f95fc64b/node_modules/tree-sitter-rust",
+
+    # tree-sitter-typescript's grammar internally requires tree-sitter-
+    # javascript, which pnpm resolves to 0.23.1 -- a different package from
+    # the 0.25.0 the top-level symlink points at, so both are listed.
+    "node_modules/.pnpm/tree-sitter-javascript@0.23.1/node_modules/tree-sitter-javascript",
+
+    # Not imported by path, so the stable top-level spelling is preferred:
+    # it survives an upgrade without a config edit.
+    "node_modules/tree-sitter-javascript",
+    "node_modules/tree-sitter-cli",
+    "node_modules/web-tree-sitter",
+]
+
+[docs]
+enabled = true
+
+# Throwaway probe scripts: indexed symbols here only produce unresolved keys
+# and clone noise.
+[ignore]
+code = ["docs/superpowers/probes/"]
+docs = [".sittir/", "packages/*/src/", "rust/crates/*/src/", "validation-report.json", "test-fixtures.json"]
+# Language packages are mostly generated; keep their symbols in the graph and
+# text search but out of the vector index. Only each grammar.sittir.ts is
+# hand-written. (Order matters: the `!` re-includes a file after its package.)
+vector = [
+    "packages/csharp/*", "packages/go/*", "packages/java/*", "packages/python/*",
+    "packages/regex/*", "packages/rust/*", "packages/scm/*", "packages/typescript/*",
+    "!packages/*/grammar.sittir.ts",
+]
+
+# Note: this indexes each grammar's generated src/parser.c (2-3MB of parser
+# tables) as well. Deliberate. To drop them, add to .infigraphignore --
+# rules there match relative to each included directory, so this bites
+# inside them while `node_modules/` does not:
+#
+#     src/parser.c
+
+# Have the daemon rebuild compactly when idle (dead row versions from
+# constant watcher re-indexing reach ~5x within days here).
+[graph]
+compaction = true
+
+# SCIP enrichment off for python: sittir's python is probe/census scripts, and
+# scip-python yields no usable output on them. tree-sitter still indexes them.
+[scip]
+disable = ["python", "cpp", "yaml"]

@@ -163,7 +163,7 @@ async function typeProbe(pkg: EmitAllResult, probe: string): Promise<TypeCheckDi
 				'types.ts': flatSpecifiers(pkg.types),
 				'types-internal.ts': flatSpecifiers(pkg.typesInternal),
 				'kinds.ts': flatSpecifiers(emitThroughPin('src/kinds.ts', pkg.kinds).text!),
-				'is.ts': flatSpecifiers(pkg.is),
+				'is.ts': flatSpecifiers(emitThroughPin('src/is.ts', pkg.is).text!),
 				'factories.ts': flatSpecifiers(pkg.factories),
 				'from.ts': flatSpecifiers(pkg.from),
 				'raw.ts': flatSpecifiers(pkg.factories),

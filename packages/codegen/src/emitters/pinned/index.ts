@@ -6,6 +6,7 @@ import type { PinnedBuilders, PinnedKinds, PinnedRustBuilders, PinnedRustKinds }
 import { emitApi, emitBackend, emitRenderEngine } from './engine-modules.ts';
 import { emitConsts } from './consts.ts';
 import { emitKinds } from './kinds.ts';
+import { emitIs } from './guards.ts';
 import { emitOptions } from './options.ts';
 import { emitPortableBuild } from './portable-build.ts';
 import { emitConfig, emitDescriptor, emitIndex, emitReparseHosts } from './small-modules.ts';
@@ -30,6 +31,7 @@ export const EMITTERS: { readonly [M in EmitModule]: PinnedEmitter<M> } = {
 	'src/api.ts': emitApi,
 	'src/consts.ts': emitConsts,
 	'src/options.ts': emitOptions,
+	'src/is.ts': emitIs,
 	'src/kinds.ts': emitKinds
 };
 

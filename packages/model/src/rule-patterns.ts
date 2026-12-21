@@ -1,4 +1,6 @@
-export function isParserHiddenName(name: string): boolean {
+export type ParserHiddenName = `_${string}`;
+
+export function isParserHiddenName(name: string): name is ParserHiddenName {
 	return name.startsWith('_');
 }
 

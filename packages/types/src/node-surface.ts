@@ -1,5 +1,5 @@
 import type { TriviaSetter } from './core-types.ts';
-import type { NonEmptyArray, NonEmptyArgs, RefuseNumeric } from './index.ts';
+import type { NonEmptyArray, NonEmptyArgs, RefuseNumeric, TwoOrMoreArray, TwoOrMoreArgs } from './index.ts';
 import type { KeysOfUnion } from 'type-fest';
 import type { IsExactly } from './type-utils.ts';
 
@@ -646,7 +646,7 @@ type SetResult<Self, K extends PropertyKey, V, ByBound, Reflect extends boolean>
 	? Self
 	: WithSlot<Self, K, V, ByBound>;
 
-type RestItems<A extends readonly unknown[]> = A extends NonEmptyArray<infer E> ? NonEmptyArgs<E> : A;
+type RestItems<A extends readonly unknown[]> = A extends TwoOrMoreArray<infer E> ? TwoOrMoreArgs<E> : A extends NonEmptyArray<infer E> ? NonEmptyArgs<E> : A;
 
 type ValueSetter<Self, Of, K extends keyof SlotHintsOf<Of>, ByBound, Reflect extends boolean> =
 	SlotRest<Of, K> extends true
