@@ -9,6 +9,7 @@ import { emitKindIdRust } from './emitters/kind-id-rust.ts';
 import { emitFieldIdRust } from './emitters/field-id-rust.ts';
 import { configEmitInput } from './emitters/config.ts';
 import { grammarPackage, isStableGrammar, REPO_ROOT, type GrammarPackage } from './grammars.ts';
+import { emitEnrichedShapeSource } from './grammar-shapes/emit-grammar-shape.ts';
 import { descriptorEmitInput, indexEmitInput } from './emitters/index-file.ts';
 import { buildNodeModel, printNodeModel } from './emitters/node-model.ts';
 import { accessorClassDiagnostics } from './compiler/model/accessor-classes.ts';
@@ -69,6 +70,7 @@ export interface GeneratedFiles {
 	config: string;
 	nodeModel: string;
 	portableNodeModel: string | undefined;
+	enrichedShape: string | undefined;
 	portable: string | undefined;
 	portableTable: string | undefined;
 	portableBuild: string | undefined;
@@ -317,6 +319,7 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 			config,
 			nodeModel,
 			portableNodeModel: portable?.nodeModel,
+			enrichedShape: compilation.evaluated.firstLayerBase === undefined ? undefined : await emitEnrichedShapeSource(pkg, compilation.evaluated.firstLayerBase),
 			portable: portable?.surface,
 			portableTable: portable?.build,
 			portableBuild: portableModule?.text,

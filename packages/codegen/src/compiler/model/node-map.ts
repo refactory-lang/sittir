@@ -243,6 +243,7 @@ export interface NodeRef<T extends AssembledNode = AssembledNode> extends ArmFac
 	readonly trailing?: boolean;
 	readonly leading?: boolean;
 	readonly optionalElement?: boolean;
+	readonly minimum?: number;
 	readonly immediate?: boolean;
 	readonly tokenized?: boolean;
 	readonly copyOf?: string;
@@ -352,6 +353,11 @@ export function isMultiple(slot: { values: readonly NodeOrTerminal[] }): boolean
 export function isNonEmpty(slot: { values: readonly NodeOrTerminal[]; readonly declaredRequired?: true }): boolean {
 	const multis = slot.values.filter((v) => isRepeatedMultiplicity(v.multiplicity));
 	return multis.length > 0 && (slot.declaredRequired === true || multis.every((v) => v.multiplicity === 'nonEmptyArray'));
+}
+
+export function slotMinimum(slot: { values: readonly NodeOrTerminal[]; readonly declaredRequired?: true }): 0 | 1 | 2 {
+	if (!isNonEmpty(slot)) return 0;
+	return slot.values.filter((v) => isRepeatedMultiplicity(v.multiplicity)).every((v) => v.minimum === 2) ? 2 : 1;
 }
 
 export function hasOptionalElements(slot: { values: readonly NodeOrTerminal[] }): boolean {
@@ -771,6 +777,7 @@ function structuralSignatureOfValue(value: NodeOrTerminal, ctx: DeriveCtx, stora
 		value.trailing ? 't' : '',
 		value.leading ? 'l' : '',
 		value.optionalElement ? 'oe' : '',
+		value.minimum === undefined ? '' : `min${value.minimum}`,
 		isTerminalValue(value) && value.immediate ? 'i' : '',
 		isTerminalValue(value) && value.tokenized ? 'tok' : ''
 	].join('|');
@@ -821,18 +828,20 @@ export interface ListSlotFactsCtx {
 	readonly separator?: string;
 	readonly separatorKindId?: number;
 	readonly optionalElement?: boolean;
+	readonly minimum?: number;
 }
 
 export function stampListFactsOnValues(values: NodeOrTerminal[], ctx: ListSlotFactsCtx): NodeOrTerminal[] {
-	const { separator, separatorKindId, optionalElement } = ctx;
-	if (!separator && optionalElement !== true) return values;
+	const { separator, separatorKindId, optionalElement, minimum } = ctx;
+	if (!separator && optionalElement !== true && minimum === undefined) return values;
 	return values.map((v) => {
 		if (!isRepeatedMultiplicity(v.multiplicity)) return v;
 		return {
 			...v,
 			...(separator ? { separator } : {}),
 			...(separator && separatorKindId !== undefined ? { separatorKindId } : {}),
-			...(optionalElement === true ? { optionalElement: true } : {})
+			...(optionalElement === true ? { optionalElement: true } : {}),
+			...(minimum === undefined ? {} : { minimum })
 		};
 	});
 }
@@ -1680,6 +1689,9 @@ export class AssembledNonterminal implements SlotShape {
 	}
 	get nonEmpty(): boolean {
 		return isNonEmpty(this);
+	}
+	get minimum(): 0 | 1 | 2 {
+		return slotMinimum(this);
 	}
 	get storageKey(): string {
 		return storageKeyOf(this.storageName);
@@ -3148,6 +3160,7 @@ export class AssembledList extends AssembledEnvelope<SeparatedListElementRule, '
 	readonly separatorCandidates: readonly SeparatorCandidate[];
 	readonly separatorCandidateKindNames: readonly string[];
 	readonly nonEmpty: boolean;
+	readonly minimum: 0 | 1 | 2;
 	readonly terminatedSeparator: boolean;
 	readonly singleElementNoTrailingKinds: readonly string[];
 	readonly separator: string | undefined;
@@ -3187,6 +3200,7 @@ export class AssembledList extends AssembledEnvelope<SeparatedListElementRule, '
 		);
 		this.separatorCandidateKindNames = this.separatorCandidates.map((arm) => (arm.type === STRING ? arm.value : arm.name));
 		this.nonEmpty = rule.multiplicity === 'nonEmptyArray';
+		this.minimum = !this.nonEmpty ? 0 : rule.minimum === 2 ? 2 : 1;
 		this.terminatedSeparator = rule.separator?.terminated === true;
 		this.singleElementNoTrailingKinds = rule.separator?.singleElementNoTrailingKinds ?? [];
 		this.separator = canonicalSeparatedListField(this).separator;

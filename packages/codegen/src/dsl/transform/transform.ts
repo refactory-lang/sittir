@@ -143,13 +143,16 @@ function stripDirectVariants(rule: unknown, path: readonly string[] | undefined,
 	return label !== undefined || wireIsInlineWrite(rule) ? wireNoteInlineWrite(copy) : copy;
 }
 
+export const PATH_MODE_PLACEHOLDERS = ['alias', 'rule', 'variant', 'default', 'group', 'flatten', 'regex', 'narrow', 'lead', 'rename', 'merge', 'refine'] as const;
+
+const isPathModePlaceholder = (value: unknown): boolean =>
+	typeof value === 'object' && value !== null && (PATH_MODE_PLACEHOLDERS as readonly unknown[]).includes((value as { readonly __sittirPlaceholder?: unknown }).__sittirPlaceholder);
+
 function applyPatchSet(rule: RuntimeRule, patches: PatchSet, variantKeys: readonly string[]): RuntimeRule {
 	recordPatchSites(patches);
 	const hasPathKeys = requiresPathMode(patches);
-	const hasPlaceholderAlias = Object.values(patches).some(
-		(v) => typeof v === 'function' || isAliasPlaceholder(v) || isRulePlaceholder(v) || isVariantPlaceholder(v) || isArmDefault(v) || isGroupPlaceholder(v) || isFlattenPlaceholder(v) || isRegexPlaceholder(v) || isNarrowPlaceholder(v) || isLeadPlaceholder(v) || isRenamePlaceholder(v) || isMergePlaceholder(v) || isRefinePlaceholder(v)
-	);
-	if (hasPathKeys || hasPlaceholderAlias) return applyPathPatches(rule, patches, variantKeys);
+	const hasPathModeValue = Object.values(patches).some((v) => typeof v === 'function' || isPathModePlaceholder(v));
+	if (hasPathKeys || hasPathModeValue) return applyPathPatches(rule, patches, variantKeys);
 	return appliedAtSite(Object.keys(patches).join(', '), () => applyFlatPatches(rule, patches as Record<number | string, RuntimeRule>)) ?? rule;
 }
 
