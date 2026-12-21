@@ -461,9 +461,9 @@ The recipe, for `src/types.ts`, `src/types-internal.ts` and `src/kinds.ts` (`emi
 
 **Status:** `src/kinds.ts` is done, in its own PR: its emit input is the enum's members and the `ERROR` member's name, and the generated text changes in layout only. `src/types.ts` and `src/types-internal.ts` are built together by one 1700-line pass whose output is assembled as lines, so they move in four PRs (A to D) that each turn sections into declarations built from a shared plain-data type expression model; the sections not yet moved are verbatim items the pinned emitter reads into nodes, and the last PR deletes that item kind. A is done: the leaf maps, the kind-id lookups, the scoped kind enums, the leaf and token aliases and the supertype namespaces. The remaining parts:
 
-- **B:** the interfaces with all their members, slot and field hints included since a hint is a member of its interface, plus the supertype unions. B carries a transitional `verbatimType` leaf, gone from the interface, hint and union path when B merges. One may exist only transiently, inside a printer called with text, or in the types module's emit input until B and C convert its producers; no other emitter's input ever stores one.
+- **B:** the interfaces with all their members, slot and field hints included since a hint is a member of its interface, plus the supertype unions. B carries a transitional `verbatimType` leaf, gone from the interface, hint and union path when B merges, except the three factory-sourced fields D names. One may exist only transiently, inside a printer called with text, or in the types module's emit input until B and C convert its producers; no other emitter's input ever stores one.
 - **C:** the namespace interfaces and the `Config`, `Bound`, `Loose` and `BuildArgs` sugar, the `*Ns` and surface interfaces.
-- **D:** `src/types-internal.ts`, the imports derived from the model, and deleting the verbatim section kind. D proves that no emit input holds a verbatim section or a `verbatimType`: the none-remains test asserts it over every module's emit input. The leaf itself stays while `factories.ts` and `wrap.ts` pass element text to the shared printers (`arrayTypeOf`, `slotListTypeOf`), and Task 15 deletes it.
+- **D:** `src/types-internal.ts`, the imports derived from the model, and deleting the verbatim section kind. D proves that no emit input holds a verbatim section or a `verbatimType`, except the types module's input at exactly three fields, `SlotSetter.input`, the separated list surface's `elemType` and the list view's `element`, which carry the element text `factories.ts` writes. The none-remains test asserts it over every module's emit input and names those three fields, so a `verbatimType` anywhere else fails it. The leaf itself stays while `factories.ts` and `wrap.ts` pass element text to the shared printers (`arrayTypeOf`, `slotListTypeOf`), and Task 15 deletes it.
 
 ### Task 11: Client utils
 
@@ -486,6 +486,7 @@ The recipe, for:
 - then `src/factories/raw.ts`.
 
 **Facts from text, replaced:**
+- The element chain that writes `SlotSetter.input`, `elemType` and the list view's `element` returns type expressions: about 34 functions (22 in `factories.ts`, 7 in `shared.ts`) from `fieldElementType` to `arrayTypeOf` and `slotListTypeOf`, with about 65 call sites that print them. The types module's three named exceptions to the none-remains test go with it, and the test then asserts none at all.
 - `raw.ts`'s emit input lists the builder names and forms (`function` or `const`) from `objects.ts`'s emit input. `finalizeDispatch` no longer reads `objects`.
 - Each builder's parameters are structured: `{ name, type, optional, default? }`. Whether a body reads `config` is a field, so `renameUnusedConfigParam`, `declarationParams`, `relax` and the signature `.replace` calls are deleted. The same goes for the optional rewrite in `shared.ts`.
 

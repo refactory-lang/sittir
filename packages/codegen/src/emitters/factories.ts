@@ -23,8 +23,8 @@ import { interiorSlotGuards, numberInputType, numberTextArgs, numericLiteralSign
 import { numericLeafShape, numericSlotShape } from '../compiler/model/interior.ts';
 import type { GeneratedIdTables } from '../dsl/symbol-table.ts';
 import type { PropertySignature, TypeExpression } from './inputs/type-expression.ts';
-import { literalType, printTypeExpression, typeIdentifier, unionType, verbatimType } from './type-expression.ts';
-import { kindIdRef, kindDiscriminantExpr, findKindEntryForLiteral } from './kind-discriminant.ts';
+import { literalType, objectType, printTypeExpression, qualifiedIdentifier, typeIdentifier, unionType, verbatimType } from './type-expression.ts';
+import { kindIdRef, kindDiscriminantExpr, kindDiscriminantType as kindDiscriminantTypeExpression, findKindEntryForLiteral } from './kind-discriminant.ts';
 import { collectKindEntries, findKindEntry, hasCatalogEntry, type KindEnumEntry } from '../compiler/model/kind-discriminant.ts';
 import {
 	type AssembledNode,
@@ -1273,12 +1273,19 @@ export function fieldElementType(
 	return [...new Set(parts)].join(' | ');
 }
 
-function delimiterUnionFor(list: {
+function delimiterType(list: {
 	readonly leadingDelimiter: 'mandatory' | 'optional' | 'none';
 	readonly trailingDelimiter: 'mandatory' | 'optional' | 'none';
-}): string {
-	return delimiterMembersFor(list).join(' | ');
+}): TypeExpression {
+	return unionType(
+		delimiterMembersFor(list).map((member) => {
+			const dot = member.lastIndexOf('.');
+			return qualifiedIdentifier(member.slice(0, dot), member.slice(dot + 1));
+		})
+	);
 }
+
+const delimiterUnionFor = (list: Parameters<typeof delimiterType>[0]): string => printTypeExpression(delimiterType(list));
 
 interface FactoryParam {
 	readonly label: string;
@@ -2990,22 +2997,21 @@ function listOptionParts(
 		? node.separatorCandidateKindNames.filter((k) => hasCatalogEntry(kindEntries, k))
 		: [];
 	const hasDelimiterOption = node.leadingDelimiter === 'optional' || node.trailingDelimiter === 'optional';
-	const separatorKindUnion =
-		candidateKindNames.length > 0
-			? candidateKindNames.map((k) => kindDiscriminantExpr(k, nodeMap, kindEntries)).join(' | ')
-			: 'never';
-	const optionsTypeParts: string[] = [];
+	const separatorKind = unionType(candidateKindNames.map((k) => kindDiscriminantTypeExpression(k, nodeMap, kindEntries)));
 	const required = separatorRequired(node);
-	if (hasSeparatorKindOption) optionsTypeParts.push(`separator${required ? '' : '?'}: ${separatorKindUnion}`);
-	if (hasDelimiterOption) optionsTypeParts.push(`delimiter?: ${delimiterUnionFor(node)}`);
-	const optionsType = optionsTypeParts.length > 0 ? `{ ${optionsTypeParts.join('; ')} }` : undefined;
+	const optionMembers: PropertySignature[] = [
+		...(hasSeparatorKindOption ? [{ name: 'separator', optional: !required, type: separatorKind }] : []),
+		...(hasDelimiterOption ? [{ name: 'delimiter', optional: true, type: delimiterType(node) }] : [])
+	];
+	const optionsShape = optionMembers.length > 0 ? objectType(optionMembers) : undefined;
 	return {
-		separatorKindUnion,
+		separatorKindUnion: printTypeExpression(separatorKind),
 		candidateKindNames,
 		hasSeparatorKindOption,
 		separatorRequired: required,
 		hasDelimiterOption,
-		optionsType
+		optionsShape,
+		optionsType: optionsShape === undefined ? undefined : printTypeExpression(optionsShape)
 	};
 }
 
@@ -3112,7 +3118,7 @@ export interface ElementConfigFact {
 	readonly group: string;
 	readonly factory: string;
 	readonly keys: readonly string[];
-	readonly config: string;
+	readonly config: TypeExpression;
 }
 
 export function elementConfigsOf(node: AssembledNode, nodeMap: NodeMap): readonly ElementConfigFact[] {
@@ -3121,7 +3127,7 @@ export function elementConfigsOf(node: AssembledNode, nodeMap: NodeMap): readonl
 		group: seat.group.typeName,
 		factory: seat.group.rawFactoryName!,
 		keys: configKeysOf(seat.group),
-		config: `T.${seat.group.typeName}.Config`
+		config: qualifiedIdentifier(`T.${seat.group.typeName}`, 'Config')
 	}));
 }
 
@@ -3192,7 +3198,7 @@ function elementSeatSpecs(node: AssembledNode, nodeMap: NodeMap, kindEntries: re
 
 export interface ListViewFacts {
 	readonly element: string;
-	readonly options: string;
+	readonly options: TypeExpression;
 	readonly factory: string;
 	readonly accessors: readonly string[];
 }
@@ -3222,7 +3228,7 @@ export function listViewHint(
 	}
 	return {
 		element: surface.elemType,
-		options: surface.optionsType ?? '{}',
+		options: surface.optionsShape ?? objectType([]),
 		factory: target.list.rawFactoryName!,
 		accessors
 	};
@@ -3451,6 +3457,7 @@ export function separatedListSurface(
 	readonly hasSeparatorKindOption: boolean;
 	readonly separatorRequired: boolean;
 	readonly hasDelimiterOption: boolean;
+	readonly optionsShape: TypeExpression | undefined;
 	readonly optionsType: string | undefined;
 	readonly wrapper?: {
 		readonly kindId: string;

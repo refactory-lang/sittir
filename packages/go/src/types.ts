@@ -1864,7 +1864,9 @@ export interface VarSpecList {
 		readonly separator: SlotHint<TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null>;
 		readonly $listView: ListViewHint<
 			T.VarSpec,
-			{ separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null }
+			{
+				separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null;
+			}
 		>;
 	};
 	readonly varSpecs: () => readonly VarSpec[];
@@ -1991,7 +1993,9 @@ export interface TypeParameterList {
 		readonly typeParameterDeclarations: SlotHint<NonNullable<T.TypeParameterDeclarations>>;
 		readonly $listView: ListViewHint<
 			T.TypeParameterDeclaration,
-			{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
+			{
+				delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+			}
 		>;
 		readonly $listSlots: {
 			readonly typeParameterDeclarations: ListSlotHint<T.TypeParameterDeclarations.BuildArgs>;
@@ -2053,7 +2057,9 @@ export interface ParameterList {
 		>;
 		readonly $listView: ListViewHint<
 			T.ParameterDeclaration | T.VariadicParameterDeclaration,
-			{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
+			{
+				delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+			}
 		>;
 		readonly $listSlots: {
 			readonly elements: ListSlotHint<T.ParameterListElements.BuildArgs>;
@@ -2280,7 +2286,9 @@ export interface TypeArguments {
 		readonly typeElems: SlotHint<NonNullable<T.TypeElems>>;
 		readonly $listView: ListViewHint<
 			T.TypeElem,
-			{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
+			{
+				delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+			}
 		>;
 		readonly $listSlots: {
 			readonly typeElems: ListSlotHint<T.TypeElems.BuildArgs>;
@@ -3408,7 +3416,9 @@ export interface ArgumentList {
 		>;
 		readonly $listView: ListViewHint<
 			T.Expression | T.VariadicArgument,
-			{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
+			{
+				delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+			}
 		>;
 		readonly $listSlots: {
 			readonly elements: ListSlotHint<T.ArgumentListElements.BuildArgs>;
@@ -3678,7 +3688,9 @@ export interface LiteralValue {
 		>;
 		readonly $listView: ListViewHint<
 			T.LiteralElement | T.KeyedElement,
-			{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
+			{
+				delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+			}
 		>;
 		readonly $listSlots: {
 			readonly elements: ListSlotHint<T.LiteralValueElements.BuildArgs>;
@@ -4326,7 +4338,9 @@ export interface ImportSpecs {
 		readonly separator: SlotHint<TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null>;
 		readonly $listView: ListViewHint<
 			T.ImportSpec | T.RawStringLiteral | T.InterpretedStringLiteral,
-			{ separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null }
+			{
+				separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null;
+			}
 		>;
 	};
 	readonly items: () => NonEmptyArray<ImportSpec>;
@@ -4344,7 +4358,9 @@ export interface TypeParameterDeclarations {
 		readonly delimiter: SlotHint<Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken, true>;
 		readonly $listView: ListViewHint<
 			T.TypeParameterDeclaration,
-			{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
+			{
+				delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+			}
 		>;
 	};
 	readonly items: () => NonEmptyArray<TypeParameterDeclaration>;
@@ -4362,7 +4378,9 @@ export interface ParameterListElements {
 		readonly delimiter: SlotHint<Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken, true>;
 		readonly $listView: ListViewHint<
 			T.ParameterDeclaration | T.VariadicParameterDeclaration,
-			{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
+			{
+				delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+			}
 		>;
 	};
 	readonly items: () => NonEmptyArray<ParameterDeclaration | VariadicParameterDeclaration>;
@@ -4380,7 +4398,9 @@ export interface TypeDeclarationElements {
 		readonly separator: SlotHint<TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null>;
 		readonly $listView: ListViewHint<
 			T.TypeSpec | T.TypeAlias,
-			{ separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null }
+			{
+				separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null;
+			}
 		>;
 	};
 	readonly items: () => NonEmptyArray<TypeSpec | TypeAlias>;
@@ -4398,7 +4418,9 @@ export interface TypeElems {
 		readonly delimiter: SlotHint<Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken, true>;
 		readonly $listView: ListViewHint<
 			T.TypeElem,
-			{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
+			{
+				delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+			}
 		>;
 	};
 	readonly items: () => NonEmptyArray<TypeElem>;
@@ -4416,7 +4438,9 @@ export interface FieldDeclarations {
 		readonly separator: SlotHint<TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null>;
 		readonly $listView: ListViewHint<
 			T.FieldDeclaration,
-			{ separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null }
+			{
+				separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null;
+			}
 		>;
 	};
 	readonly items: () => NonEmptyArray<FieldDeclaration>;
@@ -4434,7 +4458,9 @@ export interface InterfaceElems {
 		readonly separator: SlotHint<TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null>;
 		readonly $listView: ListViewHint<
 			T.MethodElem | T.TypeElem,
-			{ separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null }
+			{
+				separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null;
+			}
 		>;
 	};
 	readonly items: () => NonEmptyArray<MethodElem | TypeElem>;
@@ -4452,7 +4478,9 @@ export interface Statements {
 		readonly separator: SlotHint<TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null>;
 		readonly $listView: ListViewHint<
 			T.Statement,
-			{ separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null }
+			{
+				separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null;
+			}
 		>;
 	};
 	readonly items: () => NonEmptyArray<Statement>;
@@ -4547,7 +4575,9 @@ export interface ArgumentListElements {
 		readonly delimiter: SlotHint<Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken, true>;
 		readonly $listView: ListViewHint<
 			T.Expression | T.VariadicArgument,
-			{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
+			{
+				delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+			}
 		>;
 	};
 	readonly items: () => NonEmptyArray<Expression | VariadicArgument>;
@@ -4568,7 +4598,9 @@ export interface Types {
 		readonly delimiter: SlotHint<Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken, true>;
 		readonly $listView: ListViewHint<
 			T.Type,
-			{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
+			{
+				delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+			}
 		>;
 	};
 	readonly items: () => NonEmptyArray<Type>;
@@ -4586,7 +4618,9 @@ export interface LiteralValueElements {
 		readonly delimiter: SlotHint<Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken, true>;
 		readonly $listView: ListViewHint<
 			T.LiteralElement | T.KeyedElement,
-			{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
+			{
+				delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+			}
 		>;
 	};
 	readonly items: () => NonEmptyArray<LiteralElement | KeyedElement>;
@@ -4632,7 +4666,9 @@ export interface ConstDeclarationArm {
 		readonly separator: SlotHint<TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null>;
 		readonly $listView: ListViewHint<
 			T.ConstSpec,
-			{ separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null }
+			{
+				separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null;
+			}
 		>;
 	};
 	readonly constSpecs: () => readonly ConstSpec[];

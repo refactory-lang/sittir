@@ -142,6 +142,7 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the types modules through the 
 
 	it('prints array, tuple, rest and readonly types, with parentheses around a union element', () => {
 		for (const [, type, text] of listShapes()) expect(printTypeExpression(type)).toBe(text);
+		expect(printTypeExpression(objectType([{ name: 'separator', optional: true, type: typeIdentifier('A') }, { name: 'delimiter', optional: true, type: qualifiedIdentifier('Delimiter', 'None') }]))).toBe('{ separator?: A; delimiter?: Delimiter.None }');
 		expect(verbatimTypeTexts(tupleType([restType(arrayType(verbatimType('A'))), readonlyType(arrayType(verbatimType('B')))]))).toEqual(['A', 'B']);
 	});
 

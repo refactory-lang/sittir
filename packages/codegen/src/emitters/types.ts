@@ -1165,7 +1165,7 @@ function slotHintMembers(node: StructuralNode, nodeMap: NodeMap, kindEntries: re
 				])
 			: verbatimType(setter.input);
 		const configs = elementConfigs.filter((fact) => fact.slot === setter.name).map((fact) => fact.config);
-		const config = configs.length === 0 ? undefined : unionType(configs.map(verbatimType));
+		const config = configs.length === 0 ? undefined : unionType(configs);
 		const flags =
 			config !== undefined
 				? [literalType(setter.optional), literalType(setter.rest), config]
@@ -1176,7 +1176,7 @@ function slotHintMembers(node: StructuralNode, nodeMap: NodeMap, kindEntries: re
 						: [];
 		entries.push({ name: propertyName(setter.name), readonly: true, type: genericType('SlotHint', input, ...flags) });
 	}
-	if (view !== undefined) entries.push({ name: '$listView', readonly: true, type: genericType('ListViewHint', verbatimType(view.element), verbatimType(view.options)) });
+	if (view !== undefined) entries.push({ name: '$listView', readonly: true, type: genericType('ListViewHint', verbatimType(view.element), view.options) });
 	if (groupSeats.length > 0) {
 		const flat = groupSeats.map((seat) => {
 			const keys = objectType(seat.keys.map((key) => ({ name: { kind: 'stringPropertyName', value: key.name }, readonly: true, type: literalType(key.field) })));
