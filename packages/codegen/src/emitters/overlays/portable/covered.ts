@@ -1,4 +1,4 @@
-import { portablePathHasFacts, readableEntries } from '@sittir/common/engine';
+import { readableEntries } from '@sittir/common/engine';
 import { entriesHolding, type PlanItems } from '@sittir/common/portable/utils';
 import type { PortableCondition, QueryPlan, QuerySubject } from '@sittir/types';
 import type { ReadEntry } from '../../../bindings/routes.ts';
@@ -151,7 +151,7 @@ function casesOf(kind: string, nodeMap: NodeMap, { slots: tested, longest }: Tes
 type Readable = ReturnType<typeof readableOf>[number];
 
 const readableOf = (list: readonly ReadEntry[], readTest: PortableTypedInput['readTest']) =>
-	readableEntries(list.map((entry) => ({ entry, path: entry.vocab, within: entry.claim.within, test: readTest(entry) })));
+	readableEntries(list.map((entry) => ({ entry, path: entry.vocab, refines: entry.refines, within: entry.claim.within, test: readTest(entry) })));
 
 function coverageOf(kind: string, base: Readable, readable: readonly Readable[], nodeMap: NodeMap): Covering {
 	let cases: readonly Case[];
@@ -186,7 +186,7 @@ export function familyCoverageOf({ routes, nodeMap, table, readTest, kindEntries
 			const arms = table.paths[base.path]?.arms ?? [];
 			const id = findKindEntry(kindEntries, kind)?.id;
 			if (arms.some((arm) => arm.kind === id)) continue;
-			const refinements = [...new Set(readable.flatMap(({ path }) => (path !== base.path && portablePathHasFacts(base.path, path) ? [path] : [])))].sort();
+			const refinements = [...new Set(readable.flatMap(({ path, refines }) => (refines.includes(base.path) ? [path] : [])))].sort();
 			if (arms.length > 0 && refinements.length === 0) continue;
 			const { cases, uncovered, overlapping } = coverageOf(kind, base, readable, nodeMap);
 			if (arms.length > 0 && uncovered.length > 0) continue;

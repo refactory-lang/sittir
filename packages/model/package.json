@@ -128,6 +128,11 @@
 			"import": "./src/node-model-read.ts",
 			"default": "./src/node-model-read.ts"
 		},
+		"./path-facts": {
+			"types": "./src/path-facts.ts",
+			"import": "./src/path-facts.ts",
+			"default": "./src/path-facts.ts"
+		},
 		"./pattern-automaton": {
 			"types": "./src/pattern-automaton.ts",
 			"import": "./src/pattern-automaton.ts",
@@ -256,6 +261,11 @@
 				"types": "./dist/multiplicity.d.ts",
 				"import": "./dist/multiplicity.js",
 				"default": "./dist/multiplicity.js"
+			},
+			"./path-facts": {
+				"types": "./dist/path-facts.d.ts",
+				"import": "./dist/path-facts.js",
+				"default": "./dist/path-facts.js"
 			},
 			"./portable-forms": {
 				"types": "./dist/portable-forms.d.ts",
