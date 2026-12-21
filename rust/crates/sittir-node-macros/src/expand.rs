@@ -852,28 +852,21 @@ fn interior_body(ident: &Ident, fields: &[Field<'_>], pattern: &LitStr, affixes:
 /// capture index the read writes its span at (`NodeLayout::captures`), the
 /// record writer reads it from and a query names it by.
 pub(crate) fn capture_fields<'f, 'a>(fields: &'f [Field<'a>]) -> syn::Result<Vec<(&'f Field<'a>, &'f LitStr)>> {
-    let mut captured = fields
-        .iter()
-        .filter(|field| field.ident != "verbatim")
-        .filter_map(|field| match &field.role {
-            Role::Slot(slot) => Some((field, slot)),
-            _ => None,
-        })
-        .map(|(field, slot)| {
-            let capture = slot.capture.as_ref().ok_or_else(|| syn::Error::new_spanned(field.ident, "a token interior's slot names its capture"))?;
-            Ok((stamped_number(field, slot)?, field, capture))
-        })
-        .collect::<syn::Result<Vec<_>>>()?;
-    dense(&captured)?;
+    let mut captured = numbered_slots(fields)?;
     captured.sort_by_key(|&(number, ..)| number);
-    Ok(captured.into_iter().map(|(_, field, capture)| (field, capture)).collect())
+    captured
+        .into_iter()
+        .map(|(_, field, slot)| slot.capture.as_ref().map(|capture| (field, capture)).ok_or_else(|| syn::Error::new_spanned(field.ident, "a token interior's slot names its capture")))
+        .collect()
 }
 
 /// A struct's slot fields in declaration order, each with its number
-/// (`stamped_number`), refused unless the numbers are dense (`dense`).
+/// (`stamped_number`), refused unless the numbers are dense (`dense`). A
+/// token interior's `verbatim` text is no slot of its node.
 pub(crate) fn numbered_slots<'f, 'a>(fields: &'f [Field<'a>]) -> syn::Result<Vec<(u16, &'f Field<'a>, &'f SlotAttrs)>> {
     let slots = fields
         .iter()
+        .filter(|field| field.ident != "verbatim")
         .filter_map(|field| match &field.role {
             Role::Slot(slot) => Some((field, slot)),
             _ => None,

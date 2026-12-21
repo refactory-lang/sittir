@@ -177,9 +177,10 @@ impl CellStamp {
 pub struct SlotAttrs {
     /// The slot's number among its node's slots, as codegen numbers them for
     /// a read and a query alike: what a read routes a child to
-    /// (`Route::Slot`) and what a token interior's capture list is indexed
-    /// by. A token interior's `verbatim` text is no slot of the node, so it
-    /// has none.
+    /// (`Route::Slot`), what a token interior's capture list is indexed by,
+    /// and where the record shape keeps the slot (`RecordShape::slots`). A
+    /// token interior's `verbatim` text is no slot of the node, so it has
+    /// none.
     pub number: Option<u16>,
     pub fields: Vec<Path>,
     pub untagged: bool,

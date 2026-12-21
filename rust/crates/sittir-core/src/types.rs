@@ -210,7 +210,8 @@ id_newtype! {
 id_newtype! {
     /// A kind's slot: its number among the kind's node slots, which codegen
     /// stamps on the slot field (`#[slot(number = …)]`) for a read and a
-    /// query alike, the number a read routes a child to.
+    /// query alike, the number a read routes a child to and a record shape
+    /// keeps the slot at (`RecordShape::slots`).
     SlotId(u16)
 }
 

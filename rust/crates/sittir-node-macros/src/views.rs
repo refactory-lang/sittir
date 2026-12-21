@@ -75,7 +75,9 @@ fn slot_field(slot: &crate::attrs::SlotAttrs) -> TokenStream {
 }
 
 /// A presence slot's stamped word, and bit for a flag, and the kind of its
-/// keyword, as `BodySlot::Flag` or `BodySlot::Count` spells them.
+/// keyword, as `BodySlot::Flag` or `BodySlot::Count` spells them; a token
+/// interior's capture kept as a bit has no keyword, so its flag is of the
+/// blank kind.
 fn presence_slot(field: &Field<'_>, slot: &crate::attrs::SlotAttrs) -> syn::Result<TokenStream> {
     let name = field.ident;
     let word = slot.cell.word.ok_or_else(|| syn::Error::new_spanned(name, format!("`{name}` is a presence slot without its record word (`word = …`)")))?;
@@ -84,7 +86,11 @@ fn presence_slot(field: &Field<'_>, slot: &crate::attrs::SlotAttrs) -> syn::Resu
         Some(crate::attrs::Presence::Display(kind, token)) => (Some(kind), vec![token.as_ref().unwrap_or(kind)]),
         None => (None, Vec::new()),
     };
-    let kind = kind.ok_or_else(|| syn::Error::new_spanned(name, format!("`{name}` is a presence slot without its keyword (`presence = …`)")))?;
+    let kind = match (kind, &slot.capture) {
+        (Some(kind), _) => quote!(#kind),
+        (None, Some(_)) => quote!(::sittir_core::types::KindId::BLANK),
+        (None, None) => return Err(syn::Error::new_spanned(name, format!("`{name}` is a presence slot without its keyword (`presence = …`)"))),
+    };
     let slot_field = slot_field(slot);
     if slot.cell.count {
         return Ok(quote!(::sittir_core::arena::BodySlot::Count { word: #word, kind: #kind, tokens: &[#(#tokens),*], field: #slot_field }));
@@ -406,6 +412,20 @@ pub fn structure(ident: &Ident, attrs: &KindAttrs, fields: &[Field<'_>]) -> syn:
         return Err(syn::Error::new_spanned(ident, format!("`{ident}`'s `order` names each of its cells and presence slots once")));
     }
     let order = listed.iter().map(|name| body_slot(name)).collect::<syn::Result<Vec<_>>>()?;
+    let mut numbered = crate::expand::numbered_slots(fields)?;
+    numbered.sort_by_key(|&(number, ..)| number);
+    let slots = numbered
+        .iter()
+        .map(|&(_, field, slot)| {
+            if celled.iter().chain(&presences).any(|(held, _)| held.ident == field.ident) {
+                body_slot(field.ident)
+            } else if slot.capture.is_some() && slot.cell.bit.is_some() {
+                presence_slot(field, slot)
+            } else {
+                Err(syn::Error::new_spanned(field.ident, format!("`{ident}`'s slot `{}` has no cell, presence or capture bit for its record shape to name", field.ident)))
+            }
+        })
+        .collect::<syn::Result<Vec<_>>>()?;
     let edge = |parts: &[crate::attrs::EdgePartAttr]| -> syn::Result<Vec<TokenStream>> {
         parts
             .iter()
@@ -452,7 +472,7 @@ pub fn structure(ident: &Ident, attrs: &KindAttrs, fields: &[Field<'_>]) -> syn:
         quote!(#accepts.then(|| <#node as ::sittir_core::arena::RecordCells>::shape(kind)).flatten())
     } else {
         quote!(#accepts.then_some({
-            const UNRANKED: ::sittir_core::arena::RecordShape = ::sittir_core::arena::RecordShape { words: #words, cells: &[#(#cells),*], order: &[#(#order),*], edges: [&[#(#before),*], &[#(#after),*]], own_text: #own_text, ranks: &[] };
+            const UNRANKED: ::sittir_core::arena::RecordShape = ::sittir_core::arena::RecordShape { words: #words, cells: &[#(#cells),*], order: &[#(#order),*], slots: &[#(#slots),*], edges: [&[#(#before),*], &[#(#after),*]], own_text: #own_text, ranks: &[] };
             const RANKS: [u32; #words as usize] = {
                 let mut ranks = [0; #words as usize];
                 UNRANKED.rank_words(&mut ranks);
@@ -837,6 +857,60 @@ mod tests {
         assert!(out.contains("edges:[&[::sittir_core::arena::EdgePart::Token(kind::AMP)],&[::sittir_core::arena::EdgePart::Slot(::sittir_core::arena::BodySlot::Cell(0u8))]]"), "{out}");
         let refused = expand(&with(quote::quote!([target]))).expect_err("refused").to_string();
         assert!(refused.contains("names each of its cells and presence slots once"), "{refused}");
+    }
+
+    /// A shape keeps its slots by their stamped numbers, whatever the order
+    /// its render body writes them in or the struct declares them in.
+    #[test]
+    fn a_shape_s_slots_are_its_cells_and_presences_by_their_numbers() {
+        let out = expand(&parse_quote! {
+            #[node(kind = kind::REFERENCE, words = 4, order = [exclusive, target], fields = ReferenceFields, view = ReferenceNodeRecord, prepare_fn = prepare_reference)]
+            pub struct ReferenceNode {
+                #[wire(key = "$_layout")]
+                #[layout]
+                pub layout: Option<Box<NodeLayout>>,
+                #[height]
+                height: u16,
+                #[wire(key = "_exclusive")]
+                #[slot(number = 1, field = field::EXCLUSIVE, presence = kind::MUT, word = 2, bit = 0)]
+                pub exclusive: bool,
+                #[wire(key = "_target")]
+                #[slot(number = 0, field = field::TARGET, word = 3)]
+                pub target: SlotValue<TargetNode>,
+            }
+        })
+        .expect("expands")
+        .replace(' ', "");
+        let flag = "::sittir_core::arena::BodySlot::Flag{word:2u32,bit:0u8,kind:kind::MUT,tokens:&[kind::MUT],field:::core::option::Option::Some(field::EXCLUSIVE)}";
+        let cell = "::sittir_core::arena::BodySlot::Cell(0u8)";
+        assert!(out.contains(&format!("order:&[{flag},{cell}],slots:&[{cell},{flag}],")), "{out}");
+    }
+
+    /// A token interior's slots are its captures by number: a capture kept as
+    /// a bit, which has no keyword, is a flag of the blank kind, and its
+    /// `verbatim` text is no slot.
+    #[test]
+    fn an_interior_s_slots_are_its_captures_a_bit_one_a_flag_of_the_blank_kind() {
+        let out = expand(&parse_quote! {
+            #[node(kind = kind::CHAR_LITERAL, interior = "^(?<byte>b)?'(?<content>.)'$", words = 5, fields = CharLiteralFields, view = CharLiteralNodeRecord, prepare_fn = prepare_char_literal)]
+            pub struct CharLiteralNode {
+                #[wire(key = "$_layout")]
+                #[layout]
+                pub layout: Option<Box<NodeLayout>>,
+                #[wire(key = "$verbatim")]
+                #[slot(word = 4)]
+                pub verbatim: Option<String>,
+                #[wire(key = "_byte")]
+                #[slot(number = 0, capture = "byte", word = 2, bit = 0)]
+                pub byte: bool,
+                #[wire(key = "_content")]
+                #[slot(number = 1, capture = "content", word = 3)]
+                pub content: String,
+            }
+        })
+        .expect("expands")
+        .replace(' ', "");
+        assert!(out.contains("slots:&[::sittir_core::arena::BodySlot::Flag{word:2u32,bit:0u8,kind:::sittir_core::types::KindId::BLANK,tokens:&[],field:::core::option::Option::None},::sittir_core::arena::BodySlot::Cell(1u8)],"), "{out}");
     }
 
     #[test]

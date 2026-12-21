@@ -22,6 +22,11 @@ pub struct RecordShape {
     /// Each cell and presence slot, in the order the kind's render body
     /// writes their slots.
     pub order: &'static [BodySlot],
+    /// Each of the kind's slots by its number (`SlotId`), dense from 0: its
+    /// cell or presence slot, and for a token interior's capture kept as a
+    /// bit, a flag of the blank kind. A slot is available when the kind has
+    /// a shape and this an entry at its number.
+    pub slots: &'static [BodySlot],
     /// What the kind's render body writes at its `Side::Before` and
     /// `Side::After` edges, nearest the edge first.
     pub edges: [&'static [EdgePart]; 2],
@@ -35,7 +40,7 @@ pub struct RecordShape {
 
 impl RecordShape {
     /// No cells and no render-body facts, for a struct update to fill.
-    pub const BARE: Self = Self { words: 0, cells: &[], order: &[], edges: [&[], &[]], own_text: false, ranks: &[] };
+    pub const BARE: Self = Self { words: 0, cells: &[], order: &[], slots: &[], edges: [&[], &[]], own_text: false, ranks: &[] };
 
     /// The rank `rank_words` gives a word no cell of `order` is at, and one
     /// two of its cells are at.
