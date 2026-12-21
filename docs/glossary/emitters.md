@@ -7016,7 +7016,7 @@ The names of the built-in types a type expression can be: `string`, `number`, `b
 
 ### `packages/codegen/src/emitters/inputs/type-expression.ts::TypeExpression`
 
-A TypeScript type as plain data, named by the words of the TypeScript syntax tree: a predefined type, a type identifier, a qualified identifier, a generic type with its type arguments, a literal type, a union, an intersection, an object type, an array, a tuple, a rest element or a readonly array or tuple. It is what a types module's declarations carry in place of type text; `printTypeExpression` and the pinned renderer each read it and agree on what it says.
+A TypeScript type as plain data, named by the words of the TypeScript syntax tree: a predefined type, a type identifier, a qualified identifier, a generic type with its type arguments, a literal type, a union, an intersection, an object type, a function type, an array, a tuple, a rest element or a readonly array or tuple. It is what a types module's declarations carry in place of type text; `printTypeExpression` and the pinned renderer each read it and agree on what it says.
 
 ### `packages/codegen/src/emitters/inputs/type-expression.ts::ComputedKey`
 
@@ -7062,6 +7062,10 @@ The type expression of a dotted name, such as `TSKindId.Program`.
 
 The type expression of a generic type applied to at least one type argument.
 
+### `packages/codegen/src/emitters/type-expression.ts::functionType`
+
+The type expression of a function that takes no parameters and returns the given type, which is the shape of a node accessor. As a union member, an intersection operand or an array element it is parenthesized, since its return type would otherwise take what follows.
+
 ### `packages/codegen/src/emitters/type-expression.ts::arrayType`
 
 The type expression of an array of an element type.
@@ -7080,7 +7084,7 @@ The readonly form of an array or a tuple. Anything else is refused, since TypeSc
 
 ### `packages/codegen/src/emitters/type-expression.ts::needsElementParentheses`
 
-Whether a type takes parentheses as an array element: a union, an intersection, or verbatim text with a union at its top level. The printer and the pinned renderer both read it, so they agree on where parentheses go.
+Whether a type takes parentheses as an array element: a union, an intersection, a function type, or verbatim text with a union at its top level. The printer and the pinned renderer both read it, so they agree on where parentheses go.
 
 ### `packages/codegen/src/emitters/type-expression.ts::verbatimType`
 

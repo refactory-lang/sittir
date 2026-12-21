@@ -31,6 +31,8 @@ export function intersectionType(first: TypeExpression, second: TypeExpression, 
 
 export const objectType = (members: readonly PropertySignature[]): TypeExpression => ({ kind: 'objectType', members });
 
+export const functionType = (returnType: TypeExpression): TypeExpression => ({ kind: 'functionType', returnType });
+
 export const arrayType = (element: TypeExpression): TypeExpression => ({ kind: 'arrayType', element });
 
 export const tupleType = (elements: readonly TypeExpression[]): TypeExpression => ({ kind: 'tupleType', elements });
@@ -43,7 +45,7 @@ export function readonlyType(type: TypeExpression): TypeExpression {
 }
 
 export function needsElementParentheses(element: TypeExpression): boolean {
-	if (element.kind === 'unionType' || element.kind === 'intersectionType') return true;
+	if (element.kind === 'unionType' || element.kind === 'intersectionType' || element.kind === 'functionType') return true;
 	return element.kind === 'verbatimType' && parenthesizeUnion(element.text) !== element.text;
 }
 
@@ -61,7 +63,9 @@ export function computedPropertyName(key: TypeExpression): PropertyName {
 	return { kind: 'computedPropertyName', key };
 }
 
-const operand = (type: TypeExpression): string => (type.kind === 'unionType' ? `(${printTypeExpression(type)})` : printTypeExpression(type));
+const unionMember = (type: TypeExpression): string => (type.kind === 'functionType' ? `(${printTypeExpression(type)})` : printTypeExpression(type));
+
+const operand = (type: TypeExpression): string => (type.kind === 'unionType' || type.kind === 'functionType' ? `(${printTypeExpression(type)})` : printTypeExpression(type));
 
 export function verbatimTypeTexts(type: TypeExpression): string[] {
 	switch (type.kind) {
@@ -76,6 +80,8 @@ export function verbatimTypeTexts(type: TypeExpression): string[] {
 		case 'restType':
 		case 'readonlyType':
 			return verbatimTypeTexts(type.type);
+		case 'functionType':
+			return verbatimTypeTexts(type.returnType);
 		case 'unionType':
 		case 'intersectionType':
 			return type.members.flatMap(verbatimTypeTexts);
@@ -98,11 +104,13 @@ export function printTypeExpression(type: TypeExpression): string {
 		case 'literalType':
 			return typeof type.value === 'string' ? asciiJson(type.value) : String(type.value);
 		case 'unionType':
-			return type.members.map(printTypeExpression).join(' | ');
+			return type.members.map(unionMember).join(' | ');
 		case 'intersectionType':
 			return type.members.map(operand).join(' & ');
 		case 'verbatimType':
 			return type.text;
+		case 'functionType':
+			return `() => ${printTypeExpression(type.returnType)}`;
 		case 'arrayType':
 			return needsElementParentheses(type.element) ? `(${printTypeExpression(type.element)})[]` : `${printTypeExpression(type.element)}[]`;
 		case 'tupleType':

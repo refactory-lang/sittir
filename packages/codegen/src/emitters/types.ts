@@ -21,7 +21,7 @@ import type { TypesEmitInput } from './inputs/types.ts';
 import { TypesLines, printItem } from './type-items.ts';
 import type { PropertyName, PropertySignature, TypeExpression } from './inputs/type-expression.ts';
 import type { EnumMemberItem, KindNameCaseItem, TypeAliasItem } from './inputs/types.ts';
-import { computedPropertyName, genericType, intersectionType, literalType, objectType, predefinedType, printTypeExpression, propertyName, qualifiedIdentifier, stringUnionType, typeIdentifier, unionType, verbatimType } from './type-expression.ts';
+import { computedPropertyName, functionType, genericType, intersectionType, literalType, objectType, predefinedType, printTypeExpression, propertyName, qualifiedIdentifier, stringUnionType, typeIdentifier, unionType, verbatimType } from './type-expression.ts';
 import { buildTriviaNodeType, resolveTriviaTypeNames } from './client-utils.ts';
 export { collectCatalogKinds, kindDiscriminantExpr } from './kind-discriminant.ts';
 export { collectKindEntries, kindIdMemberName, type KindEnumEntry } from '../compiler/model/kind-discriminant.ts';
@@ -1024,14 +1024,16 @@ function emitInterface(
 		if (aliasContentTypeExpr(node, nodeMap, kindEntries) !== undefined) {
 			members.push({ name: '__aliasContent__', readonly: true, optional: true, type: qualifiedIdentifier(node.typeName, 'Types') });
 		}
-		for (const f of slots) members.push({ name: propertyName(f.propertyName), readonly: true, type: verbatimType(`() => ${readTypeOf(node, f, nodeMap, lookupUnion, kindEntries, narrowing)}`) });
+		for (const f of slots) members.push({ name: propertyName(f.propertyName), readonly: true, type: functionType(readType(node, f, nodeMap, lookupUnion, kindEntries, narrowing)) });
 	}
 
 	lines.item({ kind: 'interface', name: node.typeName, members });
 	lines.push('');
 }
 
-function readTypeOf(
+const readTypeOf = (...args: Parameters<typeof readType>): string => printTypeExpression(readType(...args));
+
+function readType(
 	node: StructuralNode,
 	f: AssembledNonterminal,
 	nodeMap: NodeMap,
@@ -1039,16 +1041,18 @@ function readTypeOf(
 	kindEntries: readonly KindEnumEntry[],
 	narrowing: Pick<ReadonlySet<AssembledNode>, 'has'> | undefined,
 	prefix = ''
-): string {
-	const storageTypeOf = (s: AssembledNonterminal): string => printTypeExpression(storageFieldType(s, nodeMap, fieldType(s, nodeMap, lookupUnion, narrowing, kindEntries, prefix), kindEntries, narrowing, prefix));
-	const storageElementOf = (s: AssembledNonterminal): string => withHoles(s, storageTypeOf(s));
+): TypeExpression {
+	const storageTypeOf = (s: AssembledNonterminal): TypeExpression => storageFieldType(s, nodeMap, fieldType(s, nodeMap, lookupUnion, narrowing, kindEntries, prefix), kindEntries, narrowing, prefix);
+	const storageElementType = (s: AssembledNonterminal): TypeExpression => holedType(s, storageTypeOf(s));
+	const storageElementOf = (s: AssembledNonterminal): string => printTypeExpression(storageElementType(s));
 	const storageInfo = resolveFieldStorageInfo(f, nodeMap);
 	const chain = wrapperChainFor(nodeMap, node.kind, f.name);
-	if (chain !== undefined) return hoistedReadItemsType(chain, f, nodeMap, lookupUnion, kindEntries, narrowing, prefix) ?? hoistedReadType(chain, f, nodeMap, storageElementOf, false);
-	if (isListStorage(f, nodeMap)) return slotListTypeOf(f, storageElementOf, 'readonly');
-	if (hasBlankArm(f)) return `${slotSetter(f, `T.${surfaceNodeOf(node).typeName}.Options`, nodeMap, kindEntries, undefined, narrowing).input} | undefined`;
-	const opt = isRequired(f) || storageInfo.kind === 'boolean' || storageInfo.kind === 'count' ? '' : ' | undefined';
-	return `${spelledReadType(f) ?? storageTypeOf(f)}${opt}`;
+	if (chain !== undefined) return verbatimType(hoistedReadItemsType(chain, f, nodeMap, lookupUnion, kindEntries, narrowing, prefix) ?? hoistedReadType(chain, f, nodeMap, storageElementOf, false));
+	if (isListStorage(f, nodeMap)) return slotListType(f, storageElementType, 'readonly');
+	if (hasBlankArm(f)) return unionType([verbatimType(slotSetter(f, `T.${surfaceNodeOf(node).typeName}.Options`, nodeMap, kindEntries, undefined, narrowing).input), predefinedType('undefined')]);
+	const spelled = spelledReadType(f);
+	const read = spelled === undefined ? storageTypeOf(f) : verbatimType(spelled);
+	return isRequired(f) || storageInfo.kind === 'boolean' || storageInfo.kind === 'count' ? read : unionType([read, predefinedType('undefined')]);
 }
 
 export type FoldNarrowing = Pick<ReadonlySet<AssembledNode>, 'has'>;

@@ -3,7 +3,7 @@ import { bootstrapDir, isBootstrapped } from '../../../bootstrap/bootstrap.ts';
 import { formatSource } from '../../../run-codegen.ts';
 import type { TypeExpression } from '../../inputs/type-expression.ts';
 import type { TypesEmitInput } from '../../inputs/types.ts';
-import { computedPropertyName, genericType, intersectionType, literalType, objectType, propertyName, qualifiedIdentifier, typeIdentifier, unionType, verbatimType, printTypeExpression, arrayType, readonlyType, tupleType, restType, verbatimTypeTexts } from '../../type-expression.ts';
+import { computedPropertyName, genericType, intersectionType, literalType, objectType, propertyName, qualifiedIdentifier, typeIdentifier, unionType, verbatimType, printTypeExpression, arrayType, readonlyType, tupleType, restType, verbatimTypeTexts, functionType, predefinedType } from '../../type-expression.ts';
 import { TypesLines } from '../../type-items.ts';
 import { emitThroughPin } from './support.ts';
 
@@ -130,6 +130,9 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the types modules through the 
 			['Verbatim', readonlyType(arrayType(verbatimType('A | null'))), 'readonly (A | null)[]'],
 			['Both', arrayType(intersectionType(typeIdentifier('A'), typeIdentifier('B'))), '(A & B)[]'],
 			['Holes', arrayType(unionType([typeIdentifier('A'), literalType(null)])), '(A | null)[]'],
+			['Reader', functionType(unionType([typeIdentifier('A'), predefinedType('undefined')])), '() => A | undefined'],
+			['Readers', unionType([functionType(typeIdentifier('A')), typeIdentifier('B')]), '(() => A) | B'],
+			['ReaderList', arrayType(functionType(typeIdentifier('A'))), '(() => A)[]'],
 			['Seated',tupleType([restType(arrayType(union)), typeIdentifier('C')]), '[...(A | B)[], C]']
 		];
 	};

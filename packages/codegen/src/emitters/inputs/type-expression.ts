@@ -9,6 +9,7 @@ export type TypeExpression =
 	| { readonly kind: 'unionType'; readonly members: readonly [TypeExpression, TypeExpression, ...TypeExpression[]] }
 	| { readonly kind: 'intersectionType'; readonly members: readonly [TypeExpression, TypeExpression, ...TypeExpression[]] }
 	| { readonly kind: 'objectType'; readonly members: readonly PropertySignature[] }
+	| { readonly kind: 'functionType'; readonly returnType: TypeExpression }
 	| { readonly kind: 'arrayType'; readonly element: TypeExpression }
 	| { readonly kind: 'tupleType'; readonly elements: readonly TypeExpression[] }
 	| { readonly kind: 'restType'; readonly type: TypeExpression }

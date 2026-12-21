@@ -37,12 +37,14 @@ export function typeNodeOf(t: B, type: TypeExpression, verbatim?: VerbatimTypes)
 			if (typeof type.value === 'number') return t.literalType(t.number.decimal(String(type.value)));
 			return t.literalType(type.value ? t.true : t.false);
 		case 'unionType':
-			return type.members.map((member) => typeNodeOf(t, member, verbatim)).reduce((left, right) => t.unionType({ left, right }));
+			return type.members.map((member) => (member.kind === 'functionType' ? t.parenthesizedType(typeNodeOf(t, member, verbatim)) : typeNodeOf(t, member, verbatim))).reduce((left, right) => t.unionType({ left, right }));
 		case 'intersectionType':
-			return type.members.map((member) => (member.kind === 'unionType' ? t.parenthesizedType(typeNodeOf(t, member, verbatim)) : typeNodeOf(t, member, verbatim))).reduce((left, right) => t.intersectionType({ left, right }));
+			return type.members.map((member) => (member.kind === 'unionType' || member.kind === 'functionType' ? t.parenthesizedType(typeNodeOf(t, member, verbatim)) : typeNodeOf(t, member, verbatim))).reduce((left, right) => t.intersectionType({ left, right }));
 		case 'verbatimType':
 			if (verbatim === undefined) throw new Error('a verbatim type needs the verbatim reader');
 			return verbatim(type.text);
+		case 'functionType':
+			return t.functionType({ parameters: t.formalParameters(), returnType: typeNodeOf(t, type.returnType, verbatim) });
 		case 'arrayType': {
 			const element = typeNodeOf(t, type.element, verbatim);
 			return t.arrayType(needsElementParentheses(type.element) ? t.parenthesizedType(element) : element);
