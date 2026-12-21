@@ -803,8 +803,8 @@ function emitSupertypeUnionDeclarations(
 			}
 			return { sub, typeName: n.typeName, token: isBuilderlessPunctuationLeaf(n) };
 		});
-		const narrowed = foldPositionTypes(supertypeRefsOf(nodeMap.nodes.get(st.kind)), narrowing, nodeMap, kindEntries, '');
-		const members = [...new Set(resolvedSubs.filter((r) => r.token || generatedTypes.has(r.typeName)).flatMap((r) => narrowed.get(r.typeName) ?? [r.typeName]))];
+		const narrowed = foldPositionExpressions(supertypeRefsOf(nodeMap.nodes.get(st.kind)), narrowing, nodeMap, kindEntries, '');
+		const members = uniqueTypes(resolvedSubs.filter((r) => r.token || generatedTypes.has(r.typeName)).flatMap((r) => narrowed.get(r.typeName) ?? [typeIdentifier(r.typeName)]));
 		if (members.length === 0) {
 			throw new Error(
 				`types: supertype '${st.kind}' has no resolvable member types after filtering. ` +
@@ -813,9 +813,7 @@ function emitSupertypeUnionDeclarations(
 		}
 		const internal = !isDeclaredSupertype(nodeMap.nodes.get(st.kind));
 		const out = internal ? internalLines : lines;
-		out.push(`export type ${typeName} =`);
-		for (const m of members) out.push(`  | ${m}`);
-		out.push(';');
+		out.item({ kind: 'typeAlias', name: typeName, exported: true, type: unionType(members) });
 		out.push('');
 		emitted.push({ kind: st.kind, typeName, internal });
 	}
