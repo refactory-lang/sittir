@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { containerSlots, portablePathHasFacts, projectionFactsOf, readableEntries, readableFlags, textBuilt } from '@sittir/common/engine';
+import { containerSlots, projectionFactsOf, readableEntries, readableFlags, textBuilt } from '@sittir/common/engine';
 import { NODE_MODEL_FILE, PORTABLE_TABLE_FILE } from '@sittir/model/grammars';
 import type { NodeModelRecord } from '@sittir/model/node-model';
 import type { PortableBuildArm, PortableBuildTable, PortableRows, PortableSeat } from '@sittir/types';
@@ -124,10 +124,10 @@ const inputFrom = (grammar: string, rows: PortableRows, table: PortableBuildTabl
 			const readable = readableEntries(all);
 			return [
 				kind,
-				readable.map((entry, at) => ({
+				readable.map((entry) => ({
 					path: entry.path,
 					test: entry.test.map(({ via, plan }) => ({ via, plan })),
-					refinedBy: readable.flatMap((other, by) => (by !== at && other.path !== entry.path && portablePathHasFacts(entry.path, other.path) ? [by] : [])),
+					refinedBy: readable.flatMap((other, by) => (other.refines?.includes(entry.path) === true ? [by] : [])),
 					kindId: projectionFactsOf(rows).decidesKindId(entry)
 				}))
 			];

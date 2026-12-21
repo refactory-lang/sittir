@@ -19,6 +19,7 @@ import { WrapEmitter } from './wrap.ts';
 import { emitTypesModules } from './types.ts';
 import { constsEmitInput } from './consts.ts';
 import type { ConstsEmitInput, OptionsEmitInput } from './inputs/consts-options.ts';
+import type { KindsEmitInput } from './inputs/kinds.ts';
 import { addressTablesFor, optionsEmitInput } from './options.ts';
 import { collectSitePreferences } from '../compiler/model/site-preferences.ts';
 import { isEmitInput } from './is.ts';
@@ -66,7 +67,7 @@ export interface EmitAllResult {
 	wrap: string;
 	types: string;
 	typesInternal: string;
-	kinds: string | undefined;
+	kinds: KindsEmitInput;
 	consts: ConstsEmitInput;
 	options: OptionsEmitInput;
 	is: IsEmitInput;

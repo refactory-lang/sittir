@@ -5,6 +5,7 @@ import { PinnedGap } from './code.ts';
 import type { PinnedBuilders, PinnedKinds, PinnedRustBuilders, PinnedRustKinds } from './engine.ts';
 import { emitApi, emitBackend, emitRenderEngine } from './engine-modules.ts';
 import { emitConsts } from './consts.ts';
+import { emitKinds } from './kinds.ts';
 import { emitIs } from './guards.ts';
 import { emitOptions } from './options.ts';
 import { emitPortableBuild } from './portable-build.ts';
@@ -30,7 +31,8 @@ export const EMITTERS: { readonly [M in EmitModule]: PinnedEmitter<M> } = {
 	'src/api.ts': emitApi,
 	'src/consts.ts': emitConsts,
 	'src/options.ts': emitOptions,
-	'src/is.ts': emitIs
+	'src/is.ts': emitIs,
+	'src/kinds.ts': emitKinds
 };
 
 export async function emitInProcess<M extends EmitModule>(request: EmitRequest<M>): Promise<EmitOutput> {

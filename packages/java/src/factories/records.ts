@@ -2037,8 +2037,8 @@ function withObjectCreationExpression(node: object, setter: string, args: readon
 }
 
 export function buildUnqualifiedObjectCreationExpression<
-	AnnotationsSlot extends T.UnqualifiedObjectCreationExpression.Config['annotations'],
 	TypeArgumentsSlot extends T.UnqualifiedObjectCreationExpression.Config['typeArguments'],
+	AnnotationsSlot extends T.UnqualifiedObjectCreationExpression.Config['annotations'],
 	TypeSlot extends T.UnqualifiedObjectCreationExpression.Config['type'],
 	ArgumentsSlot extends T.UnqualifiedObjectCreationExpression.Config['arguments'],
 	ClassBodySlot extends T.UnqualifiedObjectCreationExpression.Config['classBody']
@@ -2046,8 +2046,8 @@ export function buildUnqualifiedObjectCreationExpression<
 	config: RefusingConfig<
 		T.UnqualifiedObjectCreationExpression.Config,
 		{
-			annotations: AnnotationsSlot;
 			typeArguments: TypeArgumentsSlot;
+			annotations: AnnotationsSlot;
 			type: TypeSlot;
 			arguments: ArgumentsSlot;
 			classBody: ClassBodySlot;
@@ -2059,34 +2059,34 @@ export function buildUnqualifiedObjectCreationExpression(
 	config: T.UnqualifiedObjectCreationExpression.Config
 ): T.UnqualifiedObjectCreationExpression.Bound {
 	currentHandle()?.admit?.(TSKindId.UnqualifiedObjectCreationExpression, [config]);
+	const _type_arguments = config.typeArguments;
 	const _annotations = listStorage<NonNullable<T.UnqualifiedObjectCreationExpression['_annotations']>>(
 		config.annotations ?? []
 	);
-	const _type_arguments = config.typeArguments;
 	const _type = kindIdStorage<NonNullable<T.UnqualifiedObjectCreationExpression['_type']>>(config.type);
 	const _arguments = orDefault(config.arguments, () => buildArgumentList());
 	const _class_body = config.classBody;
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, '_unqualified_object_creation_expression', {
-			annotations: _annotations,
 			typeArguments: _type_arguments,
+			annotations: _annotations,
 			type: _type,
 			arguments: _arguments,
 			classBody: _class_body
 		});
 	const arena = engineArenaOf(handle);
 	handle?.verifyStored?.(TSKindId.UnqualifiedObjectCreationExpression as const, {
-		_annotations,
 		_type_arguments,
+		_annotations,
 		_type,
 		_arguments,
 		_class_body
 	});
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.UnqualifiedObjectCreationExpression as const);
-		storeList(arena, record, 2, _annotations);
-		storeCell(arena, record, 3, _type_arguments);
+		storeCell(arena, record, 2, _type_arguments);
+		storeList(arena, record, 3, _annotations);
 		storeCell(arena, record, 4, _type);
 		storeCell(arena, record, 5, _arguments);
 		storeCell(arena, record, 6, _class_body);
@@ -2100,34 +2100,34 @@ function buildUnqualifiedObjectCreationExpression$patch(
 	config: T.UnqualifiedObjectCreationExpression.Config
 ): T.UnqualifiedObjectCreationExpression.Bound {
 	currentHandle()?.admit?.(TSKindId.UnqualifiedObjectCreationExpression, [config]);
+	const _type_arguments = config.typeArguments;
 	const _annotations = listStorage<NonNullable<T.UnqualifiedObjectCreationExpression['_annotations']>>(
 		config.annotations ?? []
 	);
-	const _type_arguments = config.typeArguments;
 	const _type = kindIdStorage<NonNullable<T.UnqualifiedObjectCreationExpression['_type']>>(config.type);
 	const _arguments = orDefault(config.arguments, () => buildArgumentList());
 	const _class_body = config.classBody;
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, '_unqualified_object_creation_expression', {
-			annotations: _annotations,
 			typeArguments: _type_arguments,
+			annotations: _annotations,
 			type: _type,
 			arguments: _arguments,
 			classBody: _class_body
 		});
 	const arena = engineArenaOf(handle);
 	handle?.verifyStored?.(TSKindId.UnqualifiedObjectCreationExpression as const, {
-		_annotations,
 		_type_arguments,
+		_annotations,
 		_type,
 		_arguments,
 		_class_body
 	});
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.UnqualifiedObjectCreationExpression as const);
-		patchList(arena, record, 2, _annotations);
-		patchCell(arena, record, 3, carriedSlot(source, 'typeArguments', _type_arguments));
+		patchCell(arena, record, 2, carriedSlot(source, 'typeArguments', _type_arguments));
+		patchList(arena, record, 3, _annotations);
 		patchCell(arena, record, 4, carriedSlot(source, 'type', _type));
 		patchCell(arena, record, 5, carriedSlot(source, 'arguments', _arguments));
 		patchCell(arena, record, 6, carriedSlot(source, 'classBody', _class_body));
@@ -2138,8 +2138,8 @@ function buildUnqualifiedObjectCreationExpression$patch(
 function buildUnqualifiedObjectCreationExpression$set(
 	source: object,
 	...[slot, input]:
-		| ['annotations', Partial<T.UnqualifiedObjectCreationExpression.Config>]
 		| ['typeArguments', Partial<T.UnqualifiedObjectCreationExpression.Config>]
+		| ['annotations', Partial<T.UnqualifiedObjectCreationExpression.Config>]
 		| ['type', Partial<T.UnqualifiedObjectCreationExpression.Config>]
 		| ['arguments', Partial<T.UnqualifiedObjectCreationExpression.Config>]
 		| ['classBody', Partial<T.UnqualifiedObjectCreationExpression.Config>]
@@ -2147,8 +2147,8 @@ function buildUnqualifiedObjectCreationExpression$set(
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
 		switch (slot) {
-			case 'annotations':
 			case 'typeArguments':
+			case 'annotations':
 			case 'type':
 			case 'arguments':
 			case 'classBody':
@@ -2159,6 +2159,18 @@ function buildUnqualifiedObjectCreationExpression$set(
 		}
 	}
 	switch (slot) {
+		case 'typeArguments': {
+			const config = input;
+			const _type_arguments = config.typeArguments;
+			return setSlot(
+				source,
+				TSKindId.UnqualifiedObjectCreationExpression as const,
+				'_unqualified_object_creation_expression',
+				0,
+				'typeArguments',
+				_type_arguments
+			) as unknown as T.UnqualifiedObjectCreationExpression.Bound;
+		}
 		case 'annotations': {
 			const config = input;
 			const _annotations = listStorage<NonNullable<T.UnqualifiedObjectCreationExpression['_annotations']>>(
@@ -2168,21 +2180,9 @@ function buildUnqualifiedObjectCreationExpression$set(
 				source,
 				TSKindId.UnqualifiedObjectCreationExpression as const,
 				'_unqualified_object_creation_expression',
-				0,
+				1,
 				'annotations',
 				_annotations
-			) as unknown as T.UnqualifiedObjectCreationExpression.Bound;
-		}
-		case 'typeArguments': {
-			const config = input;
-			const _type_arguments = config.typeArguments;
-			return setSlot(
-				source,
-				TSKindId.UnqualifiedObjectCreationExpression as const,
-				'_unqualified_object_creation_expression',
-				1,
-				'typeArguments',
-				_type_arguments
 			) as unknown as T.UnqualifiedObjectCreationExpression.Bound;
 		}
 		case 'type': {
@@ -2226,12 +2226,6 @@ function buildUnqualifiedObjectCreationExpression$set(
 function withUnqualifiedObjectCreationExpression(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
-		case 'annotations':
-			return applySetter(args, (...values: Admit<(T.MarkerAnnotation | T.Annotation)[]>) =>
-				rebuilt(node, handle, () =>
-					buildUnqualifiedObjectCreationExpression$set(node, 'annotations', { annotations: restItems(values) })
-				)
-			);
 		case 'typeArguments':
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
@@ -2241,6 +2235,12 @@ function withUnqualifiedObjectCreationExpression(node: object, setter: string, a
 						(value?: Admit<T.TypeArguments>) =>
 							buildUnqualifiedObjectCreationExpression$set(node, 'typeArguments', { typeArguments: value })
 					)
+				)
+			);
+		case 'annotations':
+			return applySetter(args, (...values: Admit<(T.MarkerAnnotation | T.Annotation)[]>) =>
+				rebuilt(node, handle, () =>
+					buildUnqualifiedObjectCreationExpression$set(node, 'annotations', { annotations: restItems(values) })
 				)
 			);
 		case 'type':
@@ -17194,8 +17194,8 @@ function withCastExpressionArm(node: object, setter: string, args: readonly unkn
 
 export function buildObjectCreationExpressionArm<
 	PrimaryExpressionSlot extends T.ObjectCreationExpressionArm.Config['primaryExpression'],
-	AnnotationsSlot extends T.ObjectCreationExpressionArm.Config['annotations'],
 	TypeArgumentsSlot extends T.ObjectCreationExpressionArm.Config['typeArguments'],
+	AnnotationsSlot extends T.ObjectCreationExpressionArm.Config['annotations'],
 	TypeSlot extends T.ObjectCreationExpressionArm.Config['type'],
 	ArgumentsSlot extends T.ObjectCreationExpressionArm.Config['arguments'],
 	ClassBodySlot extends T.ObjectCreationExpressionArm.Config['classBody']
@@ -17204,8 +17204,8 @@ export function buildObjectCreationExpressionArm<
 		T.ObjectCreationExpressionArm.Config,
 		{
 			primaryExpression: PrimaryExpressionSlot;
-			annotations: AnnotationsSlot;
 			typeArguments: TypeArgumentsSlot;
+			annotations: AnnotationsSlot;
 			type: TypeSlot;
 			arguments: ArgumentsSlot;
 			classBody: ClassBodySlot;
@@ -17220,10 +17220,10 @@ export function buildObjectCreationExpressionArm(
 	const _primary_expression = kindIdStorage<NonNullable<T.ObjectCreationExpressionArm['_primary_expression']>>(
 		config.primaryExpression
 	);
+	const _type_arguments = config.typeArguments;
 	const _annotations = listStorage<NonNullable<T.ObjectCreationExpressionArm['_annotations']>>(
 		config.annotations ?? []
 	);
-	const _type_arguments = config.typeArguments;
 	const _type = kindIdStorage<NonNullable<T.ObjectCreationExpressionArm['_type']>>(config.type);
 	const _arguments = orDefault(
 		wrapHoisted(
@@ -17241,8 +17241,8 @@ export function buildObjectCreationExpressionArm(
 	if (handle !== undefined)
 		admitChildren(handle, 'object_creation_expression_arm', {
 			primaryExpression: _primary_expression,
-			annotations: _annotations,
 			typeArguments: _type_arguments,
+			annotations: _annotations,
 			type: _type,
 			arguments: _arguments,
 			classBody: _class_body
@@ -17250,8 +17250,8 @@ export function buildObjectCreationExpressionArm(
 	const arena = engineArenaOf(handle);
 	handle?.verifyStored?.(TSKindId.ObjectCreationExpressionArm as const, {
 		_primary_expression,
-		_annotations,
 		_type_arguments,
+		_annotations,
 		_type,
 		_arguments,
 		_class_body
@@ -17259,8 +17259,8 @@ export function buildObjectCreationExpressionArm(
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ObjectCreationExpressionArm as const);
 		storeCell(arena, record, 2, _primary_expression);
-		storeList(arena, record, 3, _annotations);
-		storeCell(arena, record, 4, _type_arguments);
+		storeCell(arena, record, 3, _type_arguments);
+		storeList(arena, record, 4, _annotations);
 		storeCell(arena, record, 5, _type);
 		storeCell(arena, record, 6, _arguments);
 		storeCell(arena, record, 7, _class_body);
@@ -17277,10 +17277,10 @@ function buildObjectCreationExpressionArm$patch(
 	const _primary_expression = kindIdStorage<NonNullable<T.ObjectCreationExpressionArm['_primary_expression']>>(
 		config.primaryExpression
 	);
+	const _type_arguments = config.typeArguments;
 	const _annotations = listStorage<NonNullable<T.ObjectCreationExpressionArm['_annotations']>>(
 		config.annotations ?? []
 	);
-	const _type_arguments = config.typeArguments;
 	const _type = kindIdStorage<NonNullable<T.ObjectCreationExpressionArm['_type']>>(config.type);
 	const _arguments = orDefault(
 		wrapHoisted(
@@ -17298,8 +17298,8 @@ function buildObjectCreationExpressionArm$patch(
 	if (handle !== undefined)
 		admitChildren(handle, 'object_creation_expression_arm', {
 			primaryExpression: _primary_expression,
-			annotations: _annotations,
 			typeArguments: _type_arguments,
+			annotations: _annotations,
 			type: _type,
 			arguments: _arguments,
 			classBody: _class_body
@@ -17307,8 +17307,8 @@ function buildObjectCreationExpressionArm$patch(
 	const arena = engineArenaOf(handle);
 	handle?.verifyStored?.(TSKindId.ObjectCreationExpressionArm as const, {
 		_primary_expression,
-		_annotations,
 		_type_arguments,
+		_annotations,
 		_type,
 		_arguments,
 		_class_body
@@ -17316,8 +17316,8 @@ function buildObjectCreationExpressionArm$patch(
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ObjectCreationExpressionArm as const);
 		patchCell(arena, record, 2, carriedSlot(source, 'primaryExpression', _primary_expression));
-		patchList(arena, record, 3, _annotations);
-		patchCell(arena, record, 4, carriedSlot(source, 'typeArguments', _type_arguments));
+		patchCell(arena, record, 3, carriedSlot(source, 'typeArguments', _type_arguments));
+		patchList(arena, record, 4, _annotations);
 		patchCell(arena, record, 5, carriedSlot(source, 'type', _type));
 		patchCell(arena, record, 6, carriedSlot(source, 'arguments', _arguments));
 		patchCell(arena, record, 7, carriedSlot(source, 'classBody', _class_body));
@@ -17329,8 +17329,8 @@ function buildObjectCreationExpressionArm$set(
 	source: object,
 	...[slot, input]:
 		| ['primaryExpression', Partial<T.ObjectCreationExpressionArm.Config>]
-		| ['annotations', Partial<T.ObjectCreationExpressionArm.Config>]
 		| ['typeArguments', Partial<T.ObjectCreationExpressionArm.Config>]
+		| ['annotations', Partial<T.ObjectCreationExpressionArm.Config>]
 		| ['type', Partial<T.ObjectCreationExpressionArm.Config>]
 		| ['arguments', Partial<T.ObjectCreationExpressionArm.Config>]
 		| ['classBody', Partial<T.ObjectCreationExpressionArm.Config>]
@@ -17339,8 +17339,8 @@ function buildObjectCreationExpressionArm$set(
 		const inputs = builtInputs(source);
 		switch (slot) {
 			case 'primaryExpression':
-			case 'annotations':
 			case 'typeArguments':
+			case 'annotations':
 			case 'type':
 			case 'arguments':
 			case 'classBody':
@@ -17365,6 +17365,18 @@ function buildObjectCreationExpressionArm$set(
 				_primary_expression
 			) as unknown as T.ObjectCreationExpressionArm.Bound;
 		}
+		case 'typeArguments': {
+			const config = input;
+			const _type_arguments = config.typeArguments;
+			return setSlot(
+				source,
+				TSKindId.ObjectCreationExpressionArm as const,
+				'object_creation_expression_arm',
+				1,
+				'typeArguments',
+				_type_arguments
+			) as unknown as T.ObjectCreationExpressionArm.Bound;
+		}
 		case 'annotations': {
 			const config = input;
 			const _annotations = listStorage<NonNullable<T.ObjectCreationExpressionArm['_annotations']>>(
@@ -17374,21 +17386,9 @@ function buildObjectCreationExpressionArm$set(
 				source,
 				TSKindId.ObjectCreationExpressionArm as const,
 				'object_creation_expression_arm',
-				1,
+				2,
 				'annotations',
 				_annotations
-			) as unknown as T.ObjectCreationExpressionArm.Bound;
-		}
-		case 'typeArguments': {
-			const config = input;
-			const _type_arguments = config.typeArguments;
-			return setSlot(
-				source,
-				TSKindId.ObjectCreationExpressionArm as const,
-				'object_creation_expression_arm',
-				2,
-				'typeArguments',
-				_type_arguments
 			) as unknown as T.ObjectCreationExpressionArm.Bound;
 		}
 		case 'type': {
@@ -17448,12 +17448,6 @@ function withObjectCreationExpressionArm(node: object, setter: string, args: rea
 					buildObjectCreationExpressionArm$set(node, 'primaryExpression', { primaryExpression: value })
 				)
 			);
-		case 'annotations':
-			return applySetter(args, (...values: Admit<(T.MarkerAnnotation | T.Annotation)[]>) =>
-				rebuilt(node, handle, () =>
-					buildObjectCreationExpressionArm$set(node, 'annotations', { annotations: restItems(values) })
-				)
-			);
 		case 'typeArguments':
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
@@ -17463,6 +17457,12 @@ function withObjectCreationExpressionArm(node: object, setter: string, args: rea
 						(value?: Admit<T.TypeArguments>) =>
 							buildObjectCreationExpressionArm$set(node, 'typeArguments', { typeArguments: value })
 					)
+				)
+			);
+		case 'annotations':
+			return applySetter(args, (...values: Admit<(T.MarkerAnnotation | T.Annotation)[]>) =>
+				rebuilt(node, handle, () =>
+					buildObjectCreationExpressionArm$set(node, 'annotations', { annotations: restItems(values) })
 				)
 			);
 		case 'type':
@@ -20295,8 +20295,8 @@ export const builtViews: BuiltViews = Object.freeze({
 		186: [[2, false, '_content']],
 		187: [[2, false, '_content']],
 		188: [
-			[2, true, '_annotations'],
-			[3, false, '_type_arguments'],
+			[2, false, '_type_arguments'],
+			[3, true, '_annotations'],
 			[4, false, '_type'],
 			[5, false, '_arguments'],
 			[6, false, '_class_body']
@@ -20662,8 +20662,8 @@ export const builtViews: BuiltViews = Object.freeze({
 		],
 		318: [
 			[2, false, '_primary_expression'],
-			[3, true, '_annotations'],
-			[4, false, '_type_arguments'],
+			[3, false, '_type_arguments'],
+			[4, true, '_annotations'],
 			[5, false, '_type'],
 			[6, false, '_arguments'],
 			[7, false, '_class_body']

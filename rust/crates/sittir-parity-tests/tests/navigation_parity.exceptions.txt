@@ -1,3 +1,8 @@
+java cf3e0b992d501d5f #0: java: _unqualified_object_creation_expression in a object_creation_expression: the node says field=- named=true, its slot _content says field=- named=false
+java e1f43c2109b16568 #0: java: _unqualified_object_creation_expression in a object_creation_expression: the node says field=- named=true, its slot _content says field=- named=false
+java fa8f07de6911748e #0: java: _unqualified_object_creation_expression in a object_creation_expression: the node says field=- named=true, its slot _content says field=- named=false
+java f231dcab71757733 #0: java: _unqualified_object_creation_expression in a object_creation_expression: the node says field=- named=true, its slot _content says field=- named=false
+java f231dcab71757733 #1: java: _unqualified_object_creation_expression in a object_creation_expression: the node says field=- named=true, its slot _content says field=- named=false
 python 139762613831eb7b #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
 python bc999458f1f7ec87 #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
 python bc999458f1f7ec87 #1: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false

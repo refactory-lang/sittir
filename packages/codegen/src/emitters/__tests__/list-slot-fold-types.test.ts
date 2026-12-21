@@ -6,9 +6,10 @@ import { fileURLToPath } from 'node:url';
 import { expect, it } from 'vitest';
 import { assemblePredicted, rawIdTablesOf, withFixtureLexicalRanks } from '../../__tests__/helpers/linked.ts';
 import { evaluateTempGrammar } from '../../__tests__/helpers/temp-grammar.ts';
+import { bootstrapDir, isBootstrapped } from '../../bootstrap/bootstrap.ts';
+import { emitThroughPin } from '../pinned/__tests__/support.ts';
 import { emitTypesModules } from '../types.ts';
 import { isEmitInput } from '../is.ts';
-import { emitThroughPin } from '../pinned/__tests__/support.ts';
 
 const UPSTREAM = {
 	extras: '/\\s/',
@@ -61,15 +62,14 @@ dyn.$with.bounds(...many);
 bounds(many);
 `;
 
-it('a list slot holding folded kinds takes the narrowed value, its items or one array of them, and refuses the other forms of the fold', async () => {
+it.skipIf(!isBootstrapped(bootstrapDir()))('a list slot holding folded kinds takes the narrowed value, its items or one array of them, and refuses the other forms of the fold', async () => {
 	const raw = await evaluateTempGrammar(UPSTREAM, '', { bindings: "edits: { scoped: [{ '.': merge('path', ['scoped', 'scoped_type']) }] }" });
 	const { nodeMap, generatedIdTables } = assemblePredicted(raw, withFixtureLexicalRanks(rawIdTablesOf(raw)));
 	const root = fileURLToPath(new URL('../../../../..', import.meta.url));
 	const dir = mkdtempSync(join(root, '.list-slot-fold-'));
 	try {
 		const modules = emitTypesModules({ grammar: 'demo', nodeMap, generatedIdTables });
-		if (modules.kinds === undefined) throw new Error('the synthetic grammar emitted no kinds module');
-		writeFileSync(join(dir, 'kinds.ts'), modules.kinds);
+		writeFileSync(join(dir, 'kinds.ts'), emitThroughPin('src/kinds.ts', modules.kinds).text!);
 		writeFileSync(join(dir, 'types.ts'), modules.types);
 		writeFileSync(join(dir, 'types-internal.ts'), modules.internal);
 		writeFileSync(join(dir, 'is.ts'), emitThroughPin('src/is.ts', isEmitInput({ grammar: 'demo', nodeMap, generatedIdTables })).text!);

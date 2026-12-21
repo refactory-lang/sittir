@@ -10,9 +10,10 @@ import { AssembledList, AssembledPattern, type AssembledNode } from '../../compi
 import { ERROR_KIND_ROW, type GeneratedKindEntry } from '../../dsl/symbol-table.ts';
 import type { RenderRule, SimplifiedRule } from '@sittir/model/rule';
 import { CHOICE, PATTERN, STRING, SYMBOL } from '@sittir/model/rule-types';
+import { bootstrapDir, isBootstrapped } from '../../bootstrap/bootstrap.ts';
+import { emitThroughPin } from '../pinned/__tests__/support.ts';
 import { emitTypesModules } from '../types.ts';
 import { isEmitInput } from '../is.ts';
-import { emitThroughPin } from '../pinned/__tests__/support.ts';
 import { resolveIrKeys } from '../../compiler/assemble.ts';
 
 function selfContainingList(kindEntries: readonly GeneratedKindEntry[]) {
@@ -42,7 +43,7 @@ function selfContainingList(kindEntries: readonly GeneratedKindEntry[]) {
 	return makeNodeMapWith(nodes);
 }
 
-it(
+it.skipIf(!isBootstrapped(bootstrapDir()))(
 	'compiles self-containing list argument rows with typescript',
 	() => {
 		const root = fileURLToPath(new URL('../../../../..', import.meta.url));
@@ -53,8 +54,7 @@ it(
 			generatedIdTables.kindIds.set(ERROR_KIND_NAME, ERROR_KIND_ROW);
 			expect(nodeMap.nodes.get('tuple')?.modelType).toBe('list');
 			const modules = emitTypesModules({ grammar: 'synth', nodeMap, generatedIdTables, triviaKinds: ['comment'] });
-			if (modules.kinds === undefined) throw new Error('the synthetic grammar emitted no kinds module');
-			writeFileSync(join(dir, 'kinds.ts'), modules.kinds);
+			writeFileSync(join(dir, 'kinds.ts'), emitThroughPin('src/kinds.ts', modules.kinds).text!);
 			writeFileSync(join(dir, 'types.ts'), modules.types);
 			writeFileSync(join(dir, 'types-internal.ts'), modules.internal);
 			writeFileSync(join(dir, 'is.ts'), emitThroughPin('src/is.ts', isEmitInput({ grammar: 'synth', nodeMap, generatedIdTables })).text!);

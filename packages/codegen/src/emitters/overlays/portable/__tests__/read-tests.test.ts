@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import type { ModelSlot } from '@sittir/model/node-model-portable';
 import type { SlotSubject } from '@sittir/types';
 import { type GrammarInput, type ModelNode, readBindings, resolveRoutes } from '../../../../bindings/index.ts';
-import { readTestOf } from '../read-tests.ts';
+import { distinctReadEntries, readTestOf, tableReadEntries } from '../read-tests.ts';
 import { EMPTY_VOCABULARY } from '../../../../__tests__/helpers/vocabulary.ts';
 
 const slot = (name: string, kinds: readonly string[], extra: Partial<ModelSlot> = {}): ModelSlot => ({
@@ -273,5 +273,32 @@ describe('readTestOf', () => {
 		await expect(testsOf('((boolean) @literal.boolean.x (#not-eq? @literal.boolean.x "x"))', 'boolean')).rejects.toThrow(
 			/literal\.boolean\.x.*not-eq/
 		);
+	});
+});
+
+const routesOf = async (bindings: string) =>
+	resolveRoutes({ grammar: 'g', bindings: await readBindings(bindings), model: MODEL, textTokens: new Set(), layoutSlots: [], vocabulary: EMPTY_VOCABULARY });
+
+describe('tableReadEntries', () => {
+	it('rows each kind\'s read entries under its kind id', async () => {
+		const routes = await routesOf(['(binary) @expression.binary', '(cmp) @expression.compare'].join('\n'));
+		const rows = tableReadEntries(routes.readEntries, () => undefined, (kind) => TYPES[kind] ?? kind.length);
+		expect([...rows.values()].map((read) => read.map(({ vocab }) => vocab))).toEqual([['expression.binary'], ['expression.compare']]);
+	});
+
+	it('refuses two kinds read under one kind id, since a read entry stamps only what it refines among its own kind\'s', async () => {
+		const routes = await routesOf(['(binary) @expression.binary', '(cmp) @expression.binary.compare'].join('\n'));
+		expect(() => tableReadEntries(routes.readEntries, () => undefined, () => 1)).toThrow(/binary and cmp read under one kind id/);
+	});
+});
+
+describe('distinctReadEntries', () => {
+	it('writes a read once, refining every path any entry it stands for refines', async () => {
+		const [entry] = (await routesOf('(binary) @expression.binary')).readEntries.get('binary')!;
+		const read = distinctReadEntries([
+			{ ...entry!, refines: ['expression'] },
+			{ ...entry!, refines: ['expression.operation'] }
+		]);
+		expect(read.map(({ vocab, refines }) => [vocab, refines])).toEqual([['expression.binary', ['expression', 'expression.operation']]]);
 	});
 });

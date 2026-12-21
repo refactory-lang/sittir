@@ -10,6 +10,7 @@ export interface NoiseEntry {
 	readonly grammar: string;
 	readonly row: string;
 	readonly ratio: number;
+	readonly minimum?: number;
 }
 
 export const HISTORY_PAIRS = 20;
@@ -35,7 +36,7 @@ export function appendNoiseHistory(path: string, entries: readonly NoiseEntry[])
 	appendFileSync(path, entries.map((entry) => `${JSON.stringify(entry)}\n`).join(''));
 }
 
-export function rowFloor(history: readonly NoiseEntry[], grammar: string, row: string): number | null {
-	const ratios = history.filter((entry) => entry.grammar === grammar && entry.row === row).map((entry) => entry.ratio);
+export function rowFloor(history: readonly NoiseEntry[], grammar: string, row: string, minimum = 1): number | null {
+	const ratios = history.filter((entry) => entry.grammar === grammar && entry.row === row && (entry.minimum ?? 1) === minimum).map((entry) => entry.ratio);
 	return ratios.length ? noiseFloor(ratios.slice(-HISTORY_PAIRS)) : null;
 }

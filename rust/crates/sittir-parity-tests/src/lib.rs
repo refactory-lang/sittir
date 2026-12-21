@@ -218,6 +218,18 @@ pub fn malformed_sources(name: &str) -> &'static [&'static str] {
     }
 }
 
+/// Java creations that write constructor type arguments before the
+/// annotations on the created type, the order of JLS 15.9: one annotation,
+/// two in each order, an anonymous class body and a qualified creation.
+/// javac accepts each.
+pub const JAVA_CREATIONS: [&str; 5] = [
+    "class A { A(){ new <B> @C D(); } }\n",
+    "class A { A() { new <B> @C @E D(); } }\n",
+    "class A { A() { new <B> @E @C D() {}; } }\n",
+    "class A { void m(A a) { a.new <B> @C Inner(); } }\n",
+    "class A { A() { new <B> D(); new @C D(); } }\n",
+];
+
 /// A grammar's edge sources (`edge_sources`) and its malformed ones
 /// (`malformed_sources`), each once.
 ///
