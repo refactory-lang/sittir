@@ -8,7 +8,7 @@ Read the [implementation plan](../plans/2026-12-18-textref-rendered-text.md) for
 
 - Removed: `isParsedNode` and `isFactoryNode`; the provenance API (`SOURCE`, `sourceOf`, `Source`, `SourceMember`, `HoldsSource`, `source.ts`, `source-stamp.ts`), which retires the arena handles' `SOURCE` stamp; `scope.keep()` and `CommitScope.keep`; the argument-taking `$trivia` setters and `writeTriviaSide` / `writeUnitSides`; the raw `$words` view on handles.
 - Added: callable `$with(callback)`, returning an independent result; `$update(callback)`, returning `void` and committing to the current owner; the bound draft builders as each callback's second argument; draft lists as ordinary arrays.
-- Changed: equality (a copy or repeated placement compares distinct; views of one live site agree); every borrowed view expires after a changed `$update`.
+- Changed: equality (a copy or repeated placement compares distinct; views of one live site agree); every borrowed view expires after a changed `$update`. A borrowed view also expires on its owner's explicit release, scope close or engine disposal, in both storages, and in object storage accessors on a released or disposed owner's views then throw; positions and snapshots already returned keep their data (the user, 2026-12-21, "Approve the row").
 
 ## Verdict
 
