@@ -8,6 +8,7 @@ import { wire } from '../../dsl/wire/wire.ts';
 import { field, variant, preference } from '../../dsl/index.ts';
 import { alias, field as authoringField, role } from '../../dsl/dsl-authoring.ts';
 import type { SymbolRule } from '@sittir/model/grammar-json';
+import type { ReplacingFn } from '@sittir/model/transform';
 import { emptyBase } from '../../__tests__/helpers/empty-base.ts';
 
 type RustEnriched = EnrichedGrammar<typeof rustBase>['rules'];
@@ -180,6 +181,12 @@ describe('wire() checks patch keys per rule, from the base it is given', () => {
 
 	it('a later map may walk anywhere in a rule an earlier map replaced whole with a function', () => {
 		wire({ name: 'rust', edits: { or_pattern: [{ '.': ($, rule) => rule }, { '1/9': variant('x') }] } }, enriched);
+	});
+
+	it('an array of maps, whose order the type cannot see, gives each map the replacements every map makes', () => {
+		const keep: ReplacingFn = (_$, rule) => rule;
+		const maps = [{ '.': keep }, { '1/9': variant('x') }];
+		wire({ name: 'rust', edits: { or_pattern: maps } }, enriched);
 	});
 
 	it('accepts a key whose path enters a visible group, and still rejects one that names no member there', () => {

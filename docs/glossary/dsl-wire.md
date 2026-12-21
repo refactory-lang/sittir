@@ -1287,7 +1287,7 @@ every arm or through the wrapper and the walk of a path does neither.
 
 ### `packages/codegen/src/dsl/wire/wire.ts::PatchEntryCheck`
 
-`PatchKeyCheck` over one map or over each map of the array form.
+`PatchKeyCheck` over one map or over each map of the array form. A tuple of maps threads each map's minted labels and replacements to the maps after it (`CheckMaps`), as the run time applies them in order. An array whose order the type cannot see (one held in a variable without `as const`) gives every map the labels and replacements of all of them, so a key is exempt when any map could have changed what it walks.
 
 ### `packages/codegen/src/dsl/wire/wire.ts::EditsCheck`
 

@@ -1075,17 +1075,21 @@ type PatchKeyCheck<Rule, M, Minted extends string, Rules, Replaced extends strin
 				: M[Path];
 		};
 
-type ReplacedKeys<M> = {
-	readonly [K in keyof M]: M[K] extends ((...args: never[]) => unknown) | { readonly type: string } | string ? `${K & (string | number)}` : never;
-}[keyof M];
+type ReplacedKeys<M> = M extends unknown
+	? {
+			readonly [K in keyof M]: M[K] extends ((...args: never[]) => unknown) | { readonly type: string } | string ? `${K & (string | number)}` : never;
+		}[keyof M]
+	: never;
 
-type MintedLabels<M> = {
-	readonly [K in keyof M]: M[K] extends { readonly name: infer N extends string }
-		? M[K] extends { readonly __sittirPlaceholder: 'field' } | { readonly type: 'FIELD' }
-			? N
-			: never
-		: never;
-}[keyof M];
+type MintedLabels<M> = M extends unknown
+	? {
+			readonly [K in keyof M]: M[K] extends { readonly name: infer N extends string }
+				? M[K] extends { readonly __sittirPlaceholder: 'field' } | { readonly type: 'FIELD' }
+					? N
+					: never
+				: never;
+		}[keyof M]
+	: never;
 
 type CheckMaps<Rule, E extends readonly unknown[], Minted extends string, Rules, Replaced extends string = never> = E extends readonly [
 	infer Head,
@@ -1096,7 +1100,7 @@ type CheckMaps<Rule, E extends readonly unknown[], Minted extends string, Rules,
 
 type PatchEntryCheck<Rule, E, Rules> = E extends readonly unknown[]
 	? number extends E['length']
-		? { readonly [I in keyof E]: PatchKeyCheck<Rule, E[I], never, Rules> }
+		? { readonly [I in keyof E]: PatchKeyCheck<Rule, E[I], MintedLabels<E[number]>, Rules, ReplacedKeys<E[number]>> }
 		: CheckMaps<Rule, E, never, Rules>
 	: PatchKeyCheck<Rule, E, never, Rules>;
 
