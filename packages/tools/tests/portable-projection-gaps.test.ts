@@ -88,6 +88,11 @@ const withPredicatesInBounds = (table: PortableBuildTable, listed = true): Porta
 
 const FUNCTION_PATH = 'declaration.function';
 
+const withUnreadableFlags = (table: PortableBuildTable): PortableBuildTable => {
+	const joined = withJoinedParameters(table);
+	return { ...joined, paths: Object.fromEntries(Object.entries(joined.paths).map(([path, row]) => [path, { ...row, arms: row.arms.map((arm) => ({ ...arm, flags: {} })) }])) };
+};
+
 const withJoinedParameters = (table: PortableBuildTable): PortableBuildTable => {
 	const row = table.paths[FUNCTION_PATH]!;
 	const arms = row.arms.map((arm) => {
@@ -123,12 +128,12 @@ const withSplitBounds = (table: PortableBuildTable): PortableBuildTable => {
 const codes = async (grammar: string, change: (table: PortableBuildTable) => PortableBuildTable): Promise<readonly string[]> =>
 	emitThroughPin('src/portable/project.ts', await inputFor(grammar, change)).diagnostics.map((found) => found.code);
 
-describe.skipIf(!isBootstrapped(bootstrapDir()))('a generated reader against the interpreter, on tables the corpora do not exercise', () => {
+describe.skipIf(!isBootstrapped(bootstrapDir())).each(['object', 'arena'] as const)('a generated reader against the interpreter, on tables the corpora do not exercise, in %s storage', (storage) => {
 	it("reads a node its own arm's seats miss through its fold's other arm, as the interpreter does", async () => {
 		const table = ownArmMissing(await tableOf('python'));
 		const project = await generated('python', 'fold', ownArmMissing);
 		const read = await interpreted('python', table);
-		using engine = await createEngine(await languageByName('python'), { api: 'strict' });
+		using engine = await createEngine(await languageByName('python'), { api: 'strict', nodeStorage: storage });
 		const root = engine.parse('f = lambda a: a\n');
 		const want = read(root);
 		const lambdaOf = (file: unknown): unknown => (file as { statements: readonly { value: unknown }[] }).statements[0]!.value;
@@ -156,7 +161,7 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('a generated reader against the
 	const agrees = async (name: string, change: (table: PortableBuildTable) => PortableBuildTable, source: string) => {
 		const project = await generated('rust', name, change);
 		const read = await interpreted('rust', change(await tableOf('rust')));
-		using engine = await createEngine(await languageByName('rust'), { api: 'strict' });
+		using engine = await createEngine(await languageByName('rust'), { api: 'strict', nodeStorage: storage });
 		const root = engine.parse(source);
 		const want = read(root);
 		expect(project(root)).toEqual(want);
@@ -188,7 +193,7 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('a generated reader against the
 	it('removes the anchored first item beside a joined name, as the interpreter does', async () => {
 		const project = await generated('python', 'joined-anchored', withJoinedParameters);
 		const read = await interpreted('python', withJoinedParameters(await tableOf('python')));
-		using engine = await createEngine(await languageByName('python'), { api: 'strict' });
+		using engine = await createEngine(await languageByName('python'), { api: 'strict', nodeStorage: storage });
 		const root = engine.parse('def f[T](a):\n    """doc"""\n    return a\n');
 		const want = read(root);
 		expect(JSON.stringify(want)).toContain('"doc"');
@@ -196,18 +201,20 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('a generated reader against the
 		expect(project(root)).toEqual(want);
 	});
 
-	it('reports the same carried nodes as the interpreter when a joined arm is kept whole', async () => {
+	it('reports the same carried nodes as the interpreter for a joined arm kept whole by an unreadable flag', async () => {
 		const reported = async (byProject: boolean) => {
 			const seen: number[] = [];
 			const carried = (node: { $type: number }) => {
 				seen.push(node.$type);
 			};
-			const read = byProject ? await generated('python', 'joined-kept', withJoinedParameters) : await interpreted('python', withJoinedParameters(await tableOf('python')));
-			using engine = await createEngine(await languageByName('python'), { api: 'strict' });
-			read(engine.parse('async def f[T](a: int): ...\n'), carried);
+			const read = byProject ? await generated('python', 'joined-kept', withUnreadableFlags) : await interpreted('python', withUnreadableFlags(await tableOf('python')));
+			using engine = await createEngine(await languageByName('python'), { api: 'strict', nodeStorage: storage });
+			read(engine.parse('async def f[T](a: int, *args, **kw): ...\n'), carried);
 			return seen;
 		};
-		expect(await reported(true)).toEqual(await reported(false));
+		const want = await reported(false);
+		expect(want.length).toBeGreaterThan(0);
+		expect(await reported(true)).toEqual(want);
 	});
 
 	it('reports carried nodes in the interpreter order when a split name sits after other fields', async () => {
@@ -217,7 +224,7 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('a generated reader against the
 				seen.push(node.$type);
 			};
 			const read = byProject ? await generated('rust', 'split-order', withSplitBounds) : await interpreted('rust', withSplitBounds(await tableOf('rust')));
-			using engine = await createEngine(await languageByName('rust'), { api: 'strict' });
+			using engine = await createEngine(await languageByName('rust'), { api: 'strict', nodeStorage: storage });
 			read(engine.parse('impl Trait for S { type A<T:> = Vec<T> where T: Copy, T:; }\n'), carried);
 			return seen;
 		};
