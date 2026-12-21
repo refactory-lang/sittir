@@ -1,4 +1,6 @@
 import type { KindParserMetadata, NodeMap } from '../compiler/types.ts';
+import type { TypeExpression } from './inputs/type-expression.ts';
+import { literalType, printTypeExpression, qualifiedIdentifier } from './type-expression.ts';
 import { emitShapeFailure } from '../compiler/diagnostics/emit-diagnostics.ts';
 import type { GeneratedIdTables, GeneratedKindEntry } from '../dsl/symbol-table.ts';
 import { findEntryForLiteralText, findOwnKindEntry } from '@sittir/model/symbol-table';
@@ -15,9 +17,16 @@ export function kindRefOf(entry: KindEnumEntry): KindRefInput {
 	return entry.nameless === true ? { id: entry.id } : { member: entry.member };
 }
 
+export function kindRefType(ref: KindRefInput): TypeExpression {
+	return 'id' in ref ? literalType(ref.id) : qualifiedIdentifier('TSKindId', ref.member);
+}
+
+export function kindIdType(entry: KindEnumEntry): TypeExpression {
+	return kindRefType(kindRefOf(entry));
+}
+
 export function kindIdRef(entry: KindEnumEntry): string {
-	const ref = kindRefOf(entry);
-	return 'id' in ref ? String(ref.id) : `TSKindId.${ref.member}`;
+	return printTypeExpression(kindIdType(entry));
 }
 
 export function kindEnumEntryOf(entry: GeneratedKindEntry, kindEntries: readonly KindEnumEntry[]): KindEnumEntry {
@@ -65,8 +74,12 @@ export function kindDiscriminantEntry(kind: string, kindEntries: readonly KindEn
 	return entry;
 }
 
+export function kindDiscriminantType(kind: string, _nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): TypeExpression {
+	return kindIdType(kindDiscriminantEntry(kind, kindEntries));
+}
+
 export function kindDiscriminantExpr(kind: string, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): string {
-	return kindIdRef(kindDiscriminantEntry(kind, kindEntries));
+	return printTypeExpression(kindDiscriminantType(kind, nodeMap, kindEntries));
 }
 
 export function kindDiscriminantExprForId(id: number, kindEntries: readonly KindEnumEntry[]): string | undefined {

@@ -52,7 +52,6 @@ import type {
 	TSKindId
 } from './types.js';
 export type * from './types.js';
-
 export type TopLevelItem =
 	| ExternAliasDirective
 	| UsingDirective

@@ -23,7 +23,6 @@ import type {
 	TSKindId
 } from './types.js';
 export type * from './types.js';
-
 export type ModuleExportName = Identifier | String | DefaultKeyword;
 
 export type FormalParameter = RequiredParameter | OptionalParameter;

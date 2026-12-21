@@ -104,7 +104,7 @@ export interface Emitted {
 const emitMessage = ({ module, path, slot, message }: EmitDiagnostic): string => `${path === undefined ? module : `${path}${slot === undefined ? '' : `.${slot}`}`}: ${message}`;
 
 export async function emitGenerated<M extends EmitModule>(grammar: string, request: EmitRequest<M>): Promise<Emitted> {
-	const { text, diagnostics } = await emitModule(request);
+	const { text, diagnostics } = await emitModule(grammar, request);
 	const gaps = diagnostics.filter(({ code }) => code === 'emit-pinned-gap');
 	if (gaps.length > 0) {
 		const blocked = gaps.map((gap): GrammarDiagnostic => ({ scope: 'grammar', grammar, code: gap.code, severity: 'error', canProceed: false, message: emitMessage(gap) }));
@@ -273,7 +273,7 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 			);
 		}
 
-		const [renderEngine, api, backend, consts, options, kinds, is] = await Promise.all([
+		const [renderEngine, api, backend, consts, options, kinds, types, typesInternal, is] = await Promise.all([
 			moduleText('src/render-engine.ts', 'render-engine.ts', renderEngineEmitInput({ grammar: cfg.grammar, rootTypeName, rootTreeTypeName })),
 			moduleText(
 				'src/api.ts',
@@ -292,6 +292,8 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 			moduleText('src/consts.ts', 'consts.ts', emitted.consts),
 			moduleText('src/options.ts', 'options.ts', emitted.options),
 			moduleText('src/kinds.ts', 'kinds.ts', emitted.kinds),
+			moduleText('src/types.ts', 'types.ts', emitted.types),
+			moduleText('src/types-internal.ts', 'types-internal.ts', emitted.typesInternal),
 			moduleText('src/is.ts', 'is.ts', emitted.is)
 		]);
 
@@ -299,8 +301,8 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 			renderEngine,
 			api,
 			backend,
-			types: emitted.types,
-			typesInternal: emitted.typesInternal,
+			types,
+			typesInternal,
 			kinds,
 			descriptor,
 			templates: emitted.templates,

@@ -10,7 +10,7 @@ import { buildRuleCatalog } from '../rule-catalog.ts';
 import { assemble, AssembleCtx } from '../assemble.ts';
 import { linkPredicted } from '../../__tests__/helpers/linked.ts';
 import { normalizeGrammar } from '../normalize.ts';
-import { emitTypesModules } from '../../emitters/types.ts';
+import { emitTypesModules, printTypesInput } from '../../emitters/types.ts';
 import { bootstrapDir, isBootstrapped } from '../../bootstrap/bootstrap.ts';
 import { emitThroughPin } from '../../emitters/pinned/__tests__/support.ts';
 import type { RawGrammar } from '../types.ts';
@@ -82,11 +82,12 @@ describe('KindId emission', () => {
 		const nodeMap = assemble(AssembleCtx.from(normalized));
 		stampConfigFacts(nodeMap.nodes.values());
 		deriveSurface({ nodeMap, generatedIdTables });
-		const { types: contents, kinds } = emitTypesModules({
+		const { types, kinds } = emitTypesModules({
 			grammar: 'synth',
 			nodeMap,
 			generatedIdTables
 		});
+		const contents = printTypesInput(types);
 
 		expect(contents).not.toContain('export enum TSKindId {');
 		expect(contents).toContain("import { TSKindId } from './kinds.js';");
@@ -117,5 +118,27 @@ describe('KindId emission', () => {
 		expect(enumText).toContain('export enum TSKindId {');
 		expect(enumText).toMatch(/CallExpression = 17,/);
 		expect(enumText).toMatch(/Identifier = 3,/);
+	});
+
+	it('carries the leaf maps and leaf aliases as declarations, the first alias under its section heading', () => {
+		const { raw, generatedIdTables } = makeMinimalFixture();
+		const linked = linkPredicted(raw);
+		const normalized = normalizeGrammar(linked);
+		const nodeMap = assemble(AssembleCtx.from(normalized));
+		stampConfigFacts(nodeMap.nodes.values());
+		deriveSurface({ nodeMap, generatedIdTables });
+		const { types } = emitTypesModules({ grammar: 'synth', nodeMap, generatedIdTables });
+		const aliases = types.items.filter((item) => item.kind === 'typeAlias');
+		expect(aliases.slice(0, 3)).toEqual([
+			{ kind: 'typeAlias', name: 'LeafScalarMap', exported: true, type: { kind: 'objectType', members: [] } },
+			{ kind: 'typeAlias', name: 'LeafStringMap', exported: true, type: { kind: 'objectType', members: [] } },
+			{
+				kind: 'typeAlias',
+				name: 'Identifier',
+				exported: true,
+				comment: ['Leaf node types'],
+				type: { kind: 'genericType', name: 'Terminal', typeArguments: [{ kind: 'qualifiedIdentifier', qualifier: 'TSKindId', name: 'Identifier' }, { kind: 'predefinedType', name: 'string' }] }
+			}
+		]);
 	});
 });

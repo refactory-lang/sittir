@@ -12,7 +12,7 @@ import type { RenderRule, SimplifiedRule } from '@sittir/model/rule';
 import { CHOICE, PATTERN, STRING, SYMBOL } from '@sittir/model/rule-types';
 import { bootstrapDir, isBootstrapped } from '../../bootstrap/bootstrap.ts';
 import { emitThroughPin } from '../pinned/__tests__/support.ts';
-import { emitTypesModules } from '../types.ts';
+import { emitTypesModules, printTypesInput } from '../types.ts';
 import { isEmitInput } from '../is.ts';
 import { resolveIrKeys } from '../../compiler/assemble.ts';
 
@@ -55,8 +55,8 @@ it.skipIf(!isBootstrapped(bootstrapDir()))(
 			expect(nodeMap.nodes.get('tuple')?.modelType).toBe('list');
 			const modules = emitTypesModules({ grammar: 'synth', nodeMap, generatedIdTables, triviaKinds: ['comment'] });
 			writeFileSync(join(dir, 'kinds.ts'), emitThroughPin('src/kinds.ts', modules.kinds).text!);
-			writeFileSync(join(dir, 'types.ts'), modules.types);
-			writeFileSync(join(dir, 'types-internal.ts'), modules.internal);
+			writeFileSync(join(dir, 'types.ts'), printTypesInput(modules.types));
+			writeFileSync(join(dir, 'types-internal.ts'), printTypesInput(modules.internal));
 			writeFileSync(join(dir, 'is.ts'), emitThroughPin('src/is.ts', isEmitInput({ grammar: 'synth', nodeMap, generatedIdTables })).text!);
 			writeFileSync(
 				join(dir, 'check.ts'),
