@@ -7562,6 +7562,10 @@ the word reads (`diagnostics/rule-causes.ts::derivesForm`). Enrich compiles its 
 word rule and the authored grammar's, which the config may reauthor; the word-matcher pin test holds them equal, so a
 config that changes the word's language fails it.
 
+### `packages/codegen/src/compiler/types.ts::RawGrammar::firstLayerBase`
+
+The rules of the base the first layer edits (`dsl/layer-record.ts::LayerRecord::firstLayerBase`), which gen emits as the grammar's enriched shape (`grammar-shapes/emit-grammar-shape.ts::emitEnrichedShapeSource`). Absent when the evaluated grammar carries no layer record.
+
 ### `packages/codegen/src/compiler/simplify.ts::UniversalShapeCtx`
 
 The simplified rule table `assertUniversalShape` reads a node's body from.

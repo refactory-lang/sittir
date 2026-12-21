@@ -520,6 +520,7 @@ export function evaluatedGrammarOf(result: unknown): ProjectedGrammar<EvaluatedG
 	return {
 		...withRecords(grammarObj, record.records, record.synthesized),
 		automaticVariants: record.automaticVariants,
+		firstLayerBase: baseRulesOf<Rule<'evaluate'>>(record.firstLayerBase) ?? {},
 		...(record.stageBases === undefined ? {} : { stages: evaluatedStages(record.stageBases) }),
 		...record.projections,
 		...(deadMints.size === 0 ? {} : { orphanedSyntheticGroups: [...deadMints] }),

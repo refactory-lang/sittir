@@ -4,16 +4,21 @@ import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { format as oxfmtFormat } from 'oxfmt';
 import { OXFMT_EFFECTIVE_CONFIG } from '../oxfmt-config.ts';
-import { grammarPackages, packageRequire, type GrammarPackage } from '../grammars.ts';
+import { grammarPackages, packageRequire, sittirDirOf, type GrammarPackage } from '../grammars.ts';
 import { BASE_ENTRY } from '@sittir/model/grammars';
 
 const SHAPES_DIR = dirname(fileURLToPath(import.meta.url));
 const BASE_IMPORT = /^import raw from '([^']+)';$/m;
 
+export const ENRICHED_SHAPE_FILE = 'enriched-shape.ts';
+
+const capitalized = (name: string): string => `${name.charAt(0).toUpperCase()}${name.slice(1)}`;
+
 export function grammarShapeFile(name: string): string {
 	return join(SHAPES_DIR, `grammar-shape.${name}.ts`);
 }
 
+const ENRICH_MODULE = join(SHAPES_DIR, '..', 'dsl', 'enrich.ts');
 const UPSTREAM_PREFIX = 'tree-sitter-';
 const UPSTREAM_TYPES_DIR = join(SHAPES_DIR, 'upstream');
 
@@ -31,10 +36,23 @@ export function upstreamDeclarationFile(pkg: GrammarPackage): string {
 	return join(UPSTREAM_TYPES_DIR, `${upstreamSpecifier(pkg).slice(UPSTREAM_PREFIX.length).replace(/\.js$/, '')}.d.ts`);
 }
 
+export function enrichedShapeFile(pkg: Pick<GrammarPackage, 'dir'>): string {
+	return join(sittirDirOf(pkg), ENRICHED_SHAPE_FILE);
+}
+
 export function emitUpstreamDeclarationSource(pkg: GrammarPackage): string {
-	const typeName = `${pkg.name.charAt(0).toUpperCase()}${pkg.name.slice(1)}GrammarShape`;
-	const shape = relative(dirname(upstreamDeclarationFile(pkg)), grammarShapeFile(pkg.name));
-	return `import type { ${typeName} } from '${shape}';\n\ndeclare const base: ${typeName};\nexport default base;\n`;
+	const from = (file: string): string => relative(dirname(upstreamDeclarationFile(pkg)), file);
+	const typeName = `${capitalized(pkg.name)}GrammarShape`;
+	const enrichedName = `${capitalized(pkg.name)}EnrichedShape`;
+	return [
+		`import type { WithEnrichedShape } from '${from(ENRICH_MODULE)}';`,
+		`import type { ${typeName} } from '${from(grammarShapeFile(pkg.name))}';`,
+		`import type { ${enrichedName} } from '${from(enrichedShapeFile(pkg))}';`,
+		'',
+		`declare const base: ${typeName} & WithEnrichedShape<${enrichedName}>;`,
+		'export default base;',
+		''
+	].join('\n');
 }
 
 export function upstreamGrammarJson(pkg: GrammarPackage): string {
@@ -51,9 +69,17 @@ export async function emitGrammarShapeSource(pkg: GrammarPackage): Promise<strin
 	};
 	const slim = { name: gj.name, rules: gj.rules, supertypes: gj.supertypes ?? [] };
 	const constName = `${pkg.name}GrammarShape`;
-	const typeName = `${pkg.name.charAt(0).toUpperCase()}${pkg.name.slice(1)}GrammarShape`;
-	const source = `import type { GrammarJson } from '@sittir/model/grammar-json';\n\nexport const ${constName} = ${asciiJson(slim, 1)} as const satisfies GrammarJson;\n\nexport type ${typeName} = typeof ${constName};\n`;
-	const path = grammarShapeFile(pkg.name);
+	const source = `import type { GrammarJson } from '@sittir/model/grammar-json';\n\nexport const ${constName} = ${asciiJson(slim, 1)} as const satisfies GrammarJson;\n\nexport type ${capitalized(constName)} = typeof ${constName};\n`;
+	return formattedSource(grammarShapeFile(pkg.name), source);
+}
+
+export function emitEnrichedShapeSource(pkg: GrammarPackage, rules: Readonly<Record<string, unknown>>): Promise<string> {
+	const constName = `${pkg.name}EnrichedShape`;
+	const source = `export const ${constName} = ${asciiJson({ name: pkg.name, rules }, 1)} as const;\n\nexport type ${capitalized(constName)} = typeof ${constName};\n`;
+	return formattedSource(enrichedShapeFile(pkg), source);
+}
+
+async function formattedSource(path: string, source: string): Promise<string> {
 	const formatted = await oxfmtFormat(path, source, OXFMT_EFFECTIVE_CONFIG);
 	if (formatted.errors.length > 0) throw new Error(`oxfmt failed to format ${path}`);
 	assertAsciiSource(path, formatted.code);
