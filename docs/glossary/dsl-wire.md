@@ -900,7 +900,7 @@ Partitions the config's `reserved:` sets into `reservedCauses` and `undeclaredRe
 One `edits:` entry: the owner kind it patches, its path key, and the form
 of its placeholder (`PatchForm`: `field`, `variant`, `alias`, `rule`,
 `default`, `group`, `flatten`, `regex`, `refine`, `preference`, `narrow`, `lead`, or `literal` for a raw
-rule value), with the placeholder's name where it has one. `renames` is the field a `field` entry renamed (`WireContext.renamedFields`), the old name beside `name`'s new one, recorded where the entry applied. So the reauthored-field guard reads a rename in a variant the rule mints, or at a position the rule's own layout moved, without matching paths against upstream's rule. `lifts` names the enrich lifts the entry rewrote or
+rule value), with the placeholder's name where it has one. `renames` is the field a one-argument `field()` entry relabelled (`WireContext.renamedFields`), the old name beside `name`'s new one, recorded where the entry applied. It is the first name when entries at one site relabel in turn. An entry that replaces the field's content records none. So the reauthored-field guard reads a rename in a variant the rule mints, or at a position the rule's own layout moved, without matching paths against upstream's rule. `lifts` names the enrich lifts the entry rewrote or
 renamed while it applied (`WireContext.liftClaims`), so the diagnostic records credit it with the records those
 lifts own.
 
@@ -2473,11 +2473,11 @@ A patch value that puts its map in path mode: a function, or a placeholder whose
 
 ### `packages/codegen/src/dsl/wire/wire.ts::wireRecordRenamedField`
 
-Records, for each active patch site, the name of the field its entry renamed (`WireContext.renamedFields`); a no-op outside a wire context. `transform.ts::resolveAt` calls it.
+Records, for each active patch site, that its entry relabelled field `from` as `to` (`WireContext.renamedFields`); a no-op outside a wire context. Where an earlier entry at the same site produced `from`, the site keeps that entry's original name, so edits applied in turn (`left` to `intermediate`, then to `bounded`) record `left`. `transform.ts::resolveFieldPlaceholder` and `transform.ts::relabelUniformFieldSet` call it.
 
 ### `packages/codegen/src/dsl/wire/wire.ts::WireContext::renamedFields`
 
-The field each patch site renamed, by `patchSiteKey`. `layer.ts::ownRecordsOf` copies it onto `PatchSite.renames`.
+The field each patch site relabelled, by `patchSiteKey`: the first name (`from`) and the latest (`to`). `layer.ts::ownRecordsOf` copies `from` onto `PatchSite.renames`.
 
 ### `packages/codegen/src/dsl/wire/options-block.ts::RunDeclaration`
 

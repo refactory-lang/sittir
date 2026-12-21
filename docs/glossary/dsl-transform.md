@@ -436,7 +436,7 @@ Each labelled arm's copy is noted as an inline write (`wire/wire.ts::wireNoteInl
 
 ### `packages/codegen/src/dsl/transform/transform.ts::resolveAt`
 
-Resolves an entry at the member a path reached: first the same-site check (`refuseSameSite`), then `resolvePatch`. Inside a copy, a replacement keeps the label of the arm it replaced (`automatic-variants.ts::carriedLabel`), because a copy keeps its members' `variantOf` stamps. An entry that renames a field records the field's old name on the active patch sites (`renamedFieldOf`). The result is noted as an inline write when a rule callback, not an `edits:` set, applied it. Every route that rewrites one member goes through it: path entries, variant entries and flat positional entries.
+Resolves an entry at the member a path reached: first the same-site check (`refuseSameSite`), then `resolvePatch`. Inside a copy, a replacement keeps the label of the arm it replaced (`automatic-variants.ts::carriedLabel`), because a copy keeps its members' `variantOf` stamps. The result is noted as an inline write when a rule callback, not an `edits:` set, applied it. Every route that rewrites one member goes through it: path entries, variant entries and flat positional entries.
 
 ### `packages/codegen/src/dsl/transform/transform.ts::replacesMember`
 
@@ -1435,6 +1435,8 @@ value is `literal`, and a one-argument or full `field()` is `field`.
 
 ### `packages/codegen/src/dsl/transform/transform.ts::relabelUniformFieldSet`
 
+Where it relabels, it records the one name it replaced on the active patch sites (`wire.ts::wireRecordRenamedField`).
+
 ```text
 /**
  * When the subtree under an override's `field(name)` position carries
@@ -1476,7 +1478,7 @@ Only a HIDDEN group lift (`isHiddenKind`) is looked through. A visible lift is a
 
 ### `packages/codegen/src/dsl/transform/transform.ts::resolveFieldPlaceholder`
 
-A one-arg `field(name)` patch at its site. A `BLANK` site never reaches it (`refuseBlankSite`). Content that is a keyword string (or an optional one) is indirected through a hidden keyword rule so the field survives tree-sitter's normalizer (`primitives/field.ts::maybeKeywordSymbol`), except inside a token (`transform-path.ts::insideLexicalToken`): there the field names an interior part of the lexeme, which the parser ignores, and the string stays, since a token cannot reference a symbol.
+A one-arg `field(name)` patch at its site. A `BLANK` site never reaches it (`refuseBlankSite`). Where it relabels a field the site already holds, it records the old name on the active patch sites (`wire.ts::wireRecordRenamedField`). That holds for the site's own field, for an enrich-shaped field under transparent wrappers, and for a uniform field set (`relabelUniformFieldSet`). A two-argument `field()` entry supplies new content, never comes here, and records no rename. Content that is a keyword string (or an optional one) is indirected through a hidden keyword rule so the field survives tree-sitter's normalizer (`primitives/field.ts::maybeKeywordSymbol`), except inside a token (`transform-path.ts::insideLexicalToken`): there the field names an interior part of the lexeme, which the parser ignores, and the string stays, since a token cannot reference a symbol.
 
 #### body
 
@@ -1863,10 +1865,6 @@ The placeholder forms (`__sittirPlaceholder`) whose value puts a patch set in pa
 ### `packages/codegen/src/dsl/transform/transform.ts::isPathModePlaceholder`
 
 Whether a patch value is a placeholder whose form is in `PATH_MODE_PLACEHOLDERS`: the value half of `applyPatchSet`'s path-mode test, beside a function value.
-
-### `packages/codegen/src/dsl/transform/transform.ts::renamedFieldOf`
-
-The name of the field an entry renamed: the member's field name when both the member and the entry's result are fields and the names differ, and none otherwise. `resolveAt` records it on the active patch sites (`wireRecordRenamedField`), so a site says which field it renamed wherever the patch landed. That is in the rule's own layout, which may not be upstream's, or in a variant the rule mints. An enrich-inferred field (`a` over `$.a`) is a field too, so a `field()` entry over one records its name.
 
 ### `packages/codegen/src/dsl/transform/transform-path.ts::reconstructPrec`
 

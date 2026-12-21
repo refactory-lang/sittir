@@ -29,4 +29,13 @@ describe('patch sites are recorded', () => {
 			{ ownerKind: 'host_short', path: '0', form: 'field', name: 'bounded', renames: 'left' }
 		]);
 	});
+
+	it('records a rename only where a field entry relabels a field, under its wrappers too, with the first name across edits at one site', async () => {
+		const raw = await evaluate(resolve(__dirname, '../../__tests__/fixtures/field-rename-sites-grammar.ts'), NO_FILE_TYPES);
+		expect(raw.patchSites).toEqual([
+			{ ownerKind: 'chained', path: '0', form: 'field', name: 'bounded', renames: 'left' },
+			{ ownerKind: 'replaced', path: '0', form: 'literal' },
+			{ ownerKind: 'wrapped', path: '0', form: 'field', name: 'bounded', renames: 'a' }
+		]);
+	});
 });

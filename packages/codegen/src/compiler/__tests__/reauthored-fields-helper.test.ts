@@ -97,4 +97,9 @@ describe('the reauthored-field guard', () => {
 		const raw = await evaluate(resolve(fixtures, 'renamed-variant-fields-grammar.ts'), NO_FILE_TYPES);
 		expect(droppedFieldsOf(raw)).toEqual([]);
 	});
+
+	it('credits no rename on a variant another rule mints, and none where an entry replaces the field\'s content', async () => {
+		const raw = await evaluate(resolve(fixtures, 'unkept-renames-grammar.ts'), NO_FILE_TYPES);
+		expect(droppedFieldsOf(raw)).toEqual(['host.left', 'swap.left']);
+	});
 });

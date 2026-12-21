@@ -148,7 +148,7 @@ export interface WireContext {
 	readonly baseSupertypeNames: ReadonlySet<string>;
 	readonly liftBodies: Map<string, RuntimeRule>;
 	readonly liftClaims: Map<string, Set<string>>;
-	readonly renamedFields: Map<string, string>;
+	readonly renamedFields: Map<string, { readonly from: string; readonly to: string }>;
 	readonly liftEditors: Map<string, Set<string>>;
 	readonly elementSupertypes: ReadonlyMap<string, string>;
 	activePatchSites: readonly string[];
@@ -806,9 +806,12 @@ function copyPartOf(body: RuntimeRule, request: WireCopyRequest, owner: string):
 	return part ?? refuse('edit-site-missing', 'the path names no part of the rule');
 }
 
-export function wireRecordRenamedField(name: string): void {
+export function wireRecordRenamedField(from: string, to: string): void {
 	if (!currentContext) return;
-	for (const key of currentContext.activePatchSites) currentContext.renamedFields.set(key, name);
+	for (const key of currentContext.activePatchSites) {
+		const earlier = currentContext.renamedFields.get(key);
+		currentContext.renamedFields.set(key, { from: earlier?.to === from ? earlier.from : from, to });
+	}
 }
 
 function recordLiftClaim(liftName: string): void {

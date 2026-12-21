@@ -2,6 +2,7 @@ import { isContainerType, isWrapperType } from '../../types/runtime-shapes.ts';
 import { isPrecWrapperType } from '@sittir/model/runtime-shapes';
 import { copyBaseOf, type CopyBase } from '../../dsl/automatic-variants.ts';
 import type { RawGrammar } from '../../compiler/types.ts';
+import { sourceChain } from '../../dsl/conflict-resolutions.ts';
 
 export type FieldContents = Map<string, Set<string>>;
 
@@ -132,7 +133,7 @@ const symbolsOf = (rule: unknown, out = new Set<string>()): Set<string> => {
 	return out;
 };
 
-export function droppedFieldsOf(raw: Pick<RawGrammar, 'rules' | 'ruleCauses' | 'patchSites' | 'stages' | 'splitFrom'>): string[] {
+export function droppedFieldsOf(raw: Pick<RawGrammar, 'rules' | 'ruleCauses' | 'patchSites' | 'stages' | 'splitFrom' | 'derivationRecords'>): string[] {
 	const upstream = raw.stages?.raw.grammar.rules ?? {};
 	const baseOf = copyBaseOf(raw.splitFrom);
 	return Object.entries(raw.ruleCauses ?? {}).flatMap(([name, declaration]) => {
@@ -151,7 +152,7 @@ export function droppedFieldsOf(raw: Pick<RawGrammar, 'rules' | 'ruleCauses' | '
 		const literalPatched = new Set((raw.patchSites ?? []).filter((site) => site.form === 'literal').map((site) => site.ownerKind));
 		const unfielded = new Set<string>();
 		if ([...seen].some((rule) => literalPatched.has(rule))) for (const rule of seen) contentKeysOf(raw.rules[rule], unfielded, baseOf);
-		const ownOrMinted = (rule: string): boolean => rule === name || (seen.has(rule) && !(rule in upstream));
+		const ownOrMinted = (rule: string): boolean => sourceChain(rule, raw.derivationRecords?.sourceEdges ?? {}).includes(name);
 		const declared = recordedRenames(
 			upstream[name],
 			Object.entries(declaration.fields ?? {}).map(([path, to]) => ({ path, form: 'field' as const, name: to }))

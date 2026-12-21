@@ -1157,8 +1157,6 @@ function resolveAt(patch: PatchValue, member: RuntimeRule, key: string, enclosin
 		refuseFlippedSite(aliasEdit, key);
 		recordSiteAlias(aliasEdit, since);
 	}
-	const renamed = renamedFieldOf(member, resolved);
-	if (renamed !== undefined) wireRecordRenamedField(renamed);
 	return wireNoteInlineWrite(wireIsInsideCopy() && replacesMember(patch) ? carriedLabel(resolved, member) : resolved);
 }
 
@@ -1172,10 +1170,6 @@ interface SiteShape {
 	readonly named?: unknown;
 	readonly value?: unknown;
 	readonly content?: SiteShape;
-}
-
-function renamedFieldOf(member: RuntimeRule, resolved: RuntimeRule): string | undefined {
-	return isFieldLike(member) && isFieldLike(resolved) && member.name !== resolved.name ? member.name : undefined;
 }
 
 const siteShapeOf = (rule: RuntimeRule): SiteShape => (isEnrichShapedFieldWrapper(rule) ? rule.content : rule) as SiteShape;
@@ -1450,6 +1444,7 @@ function relabelUniformFieldSet(content: unknown, newName: string): unknown | nu
 	for (const [liftName, body] of liftBodies) {
 		wireSetLiftBody(liftName, rewrite(body) as RuntimeRule);
 	}
+	wireRecordRenamedField([...names][0]!, newName);
 	return rewrite(content);
 }
 
@@ -1465,6 +1460,7 @@ function resolveFieldPlaceholder(
 		const overrideName = patch.name;
 		const existingName = (content as { name?: string }).name ?? '(unknown)';
 		const isEnrichShaped = isEnrichShapedFieldWrapper(content);
+		if (overrideName !== existingName) wireRecordRenamedField(existingName, overrideName);
 		if (overrideName === existingName && !process.env.SITTIR_QUIET) {
 			const parentKind = wireGetCurrentRuleKind() ?? '(unknown)';
 			const label = isEnrichShaped ? 'an enrich-labeled FIELD' : 'an existing FIELD';
@@ -1479,6 +1475,7 @@ function resolveFieldPlaceholder(
 		const nested = findEnrichShapedFieldThroughTransparentWrappers(originalMember);
 		if (nested !== null) {
 			const overrideName = patch.name;
+			if (nested.found.name !== overrideName) wireRecordRenamedField(nested.found.name, overrideName);
 			const renamedField = {
 				...nested.found,
 				name: overrideName,

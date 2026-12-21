@@ -4,7 +4,7 @@ import { enrich, field, reauthored, variant, wire } from '../../dsl/dsl-authorin
 const base = grammar({
 	name: 'renamed_variant_fields',
 	rules: {
-		source: ($) => repeat($.host),
+		source: ($) => repeat(field('hosts', $.host)),
 		host: ($) => seq(field('left', choice($.a, $.b)), ':', field('bounds', $.b)),
 		a: (_$) => 'a',
 		b: (_$) => 'b'
@@ -16,7 +16,7 @@ export default grammar(
 	wire({
 		rules: {
 			host: reauthored('alias-shape', ($, original) =>
-				choice(seq(field('left', $.b), original.members[1]), seq(optional(seq('for', $.a)), field('left', $.a), ...original.members.slice(1)))
+				choice(seq(field('left', $.b), original.members[1]), seq('for', field('left', $.a), ...original.members.slice(1)))
 			)
 		},
 		edits: {
