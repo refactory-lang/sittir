@@ -53,7 +53,7 @@ import {
 } from '@sittir/common/utils';
 import type { Held, Received, RecordHandle, RecordPosition, TreeHandle } from '@sittir/common/utils';
 import type { ParsedRoot } from '@sittir/common/engine';
-import type { AnyUntypedNode as _UntypedNode, NativeSlots, NonEmptyArray } from '@sittir/types';
+import type { AnyUntypedNode as _UntypedNode, NativeSlots, NonEmptyArray, TwoOrMoreArray } from '@sittir/types';
 import { TSKindId } from './kinds.js';
 import type * as T from './types-internal.js';
 import * as RAW from './factories/raw.js';
@@ -156,7 +156,7 @@ function wrapAlternation$with(node: Held, setter: string, args: readonly unknown
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
 		case 'terms':
-			return applySetter(args, (...v: NonEmptyArray<NonNullable<T.Alternation['_terms']>[number]>) =>
+			return applySetter(args, (...v: TwoOrMoreArray<NonNullable<T.Alternation['_terms']>[number]>) =>
 				rebuilt(node, handle, () =>
 					wrapAlternation(
 						{ ...$edited(data), _terms: admitSlot(handle, TSKindId.Alternation, 'terms', restItems(v)) },

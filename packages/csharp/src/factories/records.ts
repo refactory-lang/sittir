@@ -9,6 +9,7 @@ import type {
 	ListItems,
 	ListOptions,
 	NonEmptyArgs,
+	TwoOrMoreArgs,
 	ConfigOf,
 	NonEmptyArray,
 	NumericConfig,
@@ -9922,14 +9923,14 @@ function withScopedType(node: object, setter: string, args: readonly unknown[]):
 	throw new Error(`scoped_type has no $with.${setter}`);
 }
 
-export function buildTupleType<A extends NonEmptyArgs<Admit<T.TupleElement>>>(
+export function buildTupleType<A extends TwoOrMoreArgs<Admit<T.TupleElement>>>(
 	...children: A & RefuseUndeclared<A>
 ): T.TupleType.Bound;
-export function buildTupleType<V extends ListItems<NonEmptyArgs<Admit<T.TupleElement>>>>(
+export function buildTupleType<V extends ListItems<TwoOrMoreArgs<Admit<T.TupleElement>>>>(
 	children: V & RefuseUndeclared<V>
 ): T.TupleType.Bound;
 export function buildTupleType(...args: unknown[]): T.TupleType.Bound {
-	const children = restItems(args) as unknown as NonEmptyArgs<Admit<T.TupleElement>>;
+	const children = restItems(args) as unknown as TwoOrMoreArgs<Admit<T.TupleElement>>;
 	currentHandle()?.admit?.(TSKindId.TupleType, children);
 	const _tuple_element = rejectBareText(children, 'TupleType.tupleElements', 'a built TupleElement');
 	const handle = currentHandle();
@@ -9945,7 +9946,7 @@ export function buildTupleType(...args: unknown[]): T.TupleType.Bound {
 }
 
 function buildTupleType$patch(source: object, ...args: unknown[]): T.TupleType.Bound {
-	const children = restItems(args) as unknown as NonEmptyArgs<Admit<T.TupleElement>>;
+	const children = restItems(args) as unknown as TwoOrMoreArgs<Admit<T.TupleElement>>;
 	currentHandle()?.admit?.(TSKindId.TupleType, children);
 	const _tuple_element = rejectBareText(children, 'TupleType.tupleElements', 'a built TupleElement');
 	const handle = currentHandle();
@@ -9963,7 +9964,7 @@ function withTupleType(node: object, setter: string, args: readonly unknown[]): 
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'tupleElements':
-			return applySetter(args, (...vs: NonEmptyArgs<Admit<T.TupleElement>>) =>
+			return applySetter(args, (...vs: TwoOrMoreArgs<Admit<T.TupleElement>>) =>
 				rebuilt(node, handle, () => buildTupleType$patch(node, ...restItems(vs)))
 			);
 	}
@@ -21356,14 +21357,14 @@ function withRangeExpression(node: object, setter: string, args: readonly unknow
 	throw new Error(`range_expression has no $with.${setter}`);
 }
 
-export function buildTupleExpression<A extends NonEmptyArgs<Admit<T.Argument>>>(
+export function buildTupleExpression<A extends TwoOrMoreArgs<Admit<T.Argument>>>(
 	...children: A & RefuseUndeclared<A>
 ): T.TupleExpression.Bound;
-export function buildTupleExpression<V extends ListItems<NonEmptyArgs<Admit<T.Argument>>>>(
+export function buildTupleExpression<V extends ListItems<TwoOrMoreArgs<Admit<T.Argument>>>>(
 	children: V & RefuseUndeclared<V>
 ): T.TupleExpression.Bound;
 export function buildTupleExpression(...args: unknown[]): T.TupleExpression.Bound {
-	const children = restItems(args) as unknown as NonEmptyArgs<Admit<T.Argument>>;
+	const children = restItems(args) as unknown as TwoOrMoreArgs<Admit<T.Argument>>;
 	currentHandle()?.admit?.(TSKindId.TupleExpression, children);
 	const _argument = rejectBareText(children, 'TupleExpression.arguments', 'a built Argument');
 	const handle = currentHandle();
@@ -21379,7 +21380,7 @@ export function buildTupleExpression(...args: unknown[]): T.TupleExpression.Boun
 }
 
 function buildTupleExpression$patch(source: object, ...args: unknown[]): T.TupleExpression.Bound {
-	const children = restItems(args) as unknown as NonEmptyArgs<Admit<T.Argument>>;
+	const children = restItems(args) as unknown as TwoOrMoreArgs<Admit<T.Argument>>;
 	currentHandle()?.admit?.(TSKindId.TupleExpression, children);
 	const _argument = rejectBareText(children, 'TupleExpression.arguments', 'a built Argument');
 	const handle = currentHandle();
@@ -21397,7 +21398,7 @@ function withTupleExpression(node: object, setter: string, args: readonly unknow
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'arguments':
-			return applySetter(args, (...vs: NonEmptyArgs<Admit<T.Argument>>) =>
+			return applySetter(args, (...vs: TwoOrMoreArgs<Admit<T.Argument>>) =>
 				rebuilt(node, handle, () => buildTupleExpression$patch(node, ...restItems(vs)))
 			);
 	}
