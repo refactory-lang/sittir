@@ -1,21 +1,30 @@
-import type { EnumItem, KindNameReaderItem, LookupTableItem, NamespaceItem, TypeAliasItem, TypesEmitInput, TypesItem } from '../inputs/types.ts';
+import type { EnumItem, InterfaceItem, KindNameReaderItem, LookupTableItem, NamespaceItem, TypeAliasItem, TypesEmitInput, TypesItem } from '../inputs/types.ts';
 import type { KindRefInput } from '../inputs/guards.ts';
 import { codeKit, pinnedGapsOf, stringOf, type B } from './code.ts';
 import type { PinnedRead } from './engine.ts';
 import type { EmitBuilt } from './index.ts';
-import { literalType, typeIdentifier, unionType } from '../type-expression.ts';
-import { typeNodeOf } from './type-expression.ts';
+import { literalType, objectType, typeIdentifier, unionType, verbatimTypeTexts } from '../type-expression.ts';
+import { signatureOf, typeNodeOf, type VerbatimTypes } from './type-expression.ts';
 
 type Statements = NonNullable<Parameters<B['program']>[0]>['statements'];
 
 export function emitTypes(builders: B, input: TypesEmitInput, pin: string, _kinds: unknown, read: PinnedRead): EmitBuilt {
 	const t = pinnedGapsOf(builders, pin);
+	const pending = new Map<string, unknown[]>();
+	const texts = input.items.flatMap((item) => (item.kind === 'typeAlias' ? verbatimTypeTexts(item.type) : item.kind === 'interface' ? verbatimTypeTexts(objectType(item.members)) : item.kind === 'namespace' ? item.members.flatMap((member) => verbatimTypeTexts(member.type)) : []));
+	if (texts.length > 0) {
+		const declared = read(texts.map((text, index) => `type _${index} = ${text};`).join('\n')) as readonly { value(): unknown }[];
+		texts.forEach((text, index) => pending.set(text, [...(pending.get(text) ?? []), declared[index]!.value()]));
+	}
+	const verbatim: VerbatimTypes = (text) => pending.get(text)!.shift() as ReturnType<VerbatimTypes>;
 	const comment = (node: { readonly $trivia: { leading(...comments: ReturnType<B['comment']['line']>[]): unknown } }, lines: readonly string[] | undefined) =>
 		lines === undefined || lines.length === 0 ? node : (node.$trivia.leading(...lines.map((line) => t.comment.line(` ${line}`))) as typeof node);
 	const alias = (item: TypeAliasItem) => {
-		const declaration = t.typeAliasDeclaration({ name: item.name, value: typeNodeOf(t, item.type) });
+		const declaration = t.typeAliasDeclaration({ name: item.name, value: typeNodeOf(t, item.type, verbatim) });
 		return item.exported ? t.exportStatementDefaultDeclaration({ content: declaration }) : declaration;
 	};
+	const declaredInterface = (item: InterfaceItem) =>
+		t.exportStatementDefaultDeclaration({ content: t.interfaceDeclaration({ name: item.name, body: t.objectType({ opening: '{', members: item.members.map((member) => signatureOf(t, member, verbatim)), closing: '}' }) }) });
 	const enumeration = (item: EnumItem) => {
 		const [first, ...rest] = item.members.map((member) => t.enumAssignment({ name: member.name, value: stringOf(t, member.value) }));
 		return t.exportStatementDefaultDeclaration({ content: t.enumDeclaration({ name: item.name, body: first === undefined ? t.enumBody() : t.enumBody(t.enumBodyElements({ delimiter: 0 }, first, ...rest)) }) });
@@ -50,6 +59,8 @@ export function emitTypes(builders: B, input: TypesEmitInput, pin: string, _kind
 				return [...read(item.text)];
 			case 'typeAlias':
 				return [comment(alias(item) as never, item.comment)];
+			case 'interface':
+				return [comment(declaredInterface(item) as never, item.comment)];
 			case 'enum':
 				return [comment(enumeration(item) as never, item.comment)];
 			case 'namespace':

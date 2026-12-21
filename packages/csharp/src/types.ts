@@ -6477,7 +6477,10 @@ export interface IndexerDeclaration {
 		readonly parameters: SlotHint<NonNullable<T.IndexerDeclaration.Config>['parameters']>;
 		readonly accessors: SlotHint<NonNullable<T.AccessorList>>;
 		readonly value: SlotHint<NonNullable<NonNullable<T.IndexerDeclaration.Config>['value']>>;
-		readonly $clears: { readonly accessors: 'value'; readonly value: 'accessors' };
+		readonly $clears: {
+			readonly accessors: 'value';
+			readonly value: 'accessors';
+		};
 		readonly $listSlots: {
 			readonly parameters: ListSlotHint<T.BracketedParameterList.BuildArgs>;
 			readonly accessors: ListSlotHint<T.AccessorList.BuildArgs>;
@@ -14778,7 +14781,10 @@ export interface SubpatternArm {
 	readonly __slotHints__?: {
 		readonly expression: SlotHint<NonNullable<NonNullable<T.SubpatternArm.Config>['expression']>>;
 		readonly identifier: SlotHint<NonNullable<T.Identifier>>;
-		readonly $clears: { readonly expression: 'identifier'; readonly identifier: 'expression' };
+		readonly $clears: {
+			readonly expression: 'identifier';
+			readonly identifier: 'expression';
+		};
 	};
 	readonly expression: () => Expression | undefined;
 	readonly identifier: () => Identifier | undefined;

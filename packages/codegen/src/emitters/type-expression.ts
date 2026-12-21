@@ -1,4 +1,5 @@
 import { asciiJson } from '../util/generated-source.ts';
+import { isIdentifierKey } from './shared.ts';
 import type { PredefinedTypeName, PropertyName, PropertySignature, TypeExpression } from './inputs/type-expression.ts';
 
 const PREDEFINED: ReadonlySet<string> = new Set<PredefinedTypeName>(['string', 'number', 'bigint', 'boolean', 'never', 'undefined', 'unknown']);
@@ -30,9 +31,13 @@ export function intersectionType(first: TypeExpression, second: TypeExpression, 
 
 export const objectType = (members: readonly PropertySignature[]): TypeExpression => ({ kind: 'objectType', members });
 
+export const verbatimType = (text: string): TypeExpression => ({ kind: 'verbatimType', text });
+
+export const propertyName = (key: string): PropertyName => (isIdentifierKey(key) ? key : { kind: 'stringPropertyName', value: key });
+
 export const stringUnionType = (values: readonly string[]): TypeExpression => unionType(values.map((value) => literalType(value)));
 
-const printPropertyName = (name: PropertyName): string => (typeof name === 'string' ? name : `[${printTypeExpression(name.key)}]`);
+export const printPropertyName = (name: PropertyName): string => (typeof name === 'string' ? name : name.kind === 'stringPropertyName' ? asciiJson(name.value) : `[${printTypeExpression(name.key)}]`);
 
 export function computedPropertyName(key: TypeExpression): PropertyName {
 	if (key.kind !== 'qualifiedIdentifier' && key.kind !== 'literalType') throw new Error(`a computed property name is a qualified identifier or a literal, not a ${key.kind}`);
@@ -41,6 +46,22 @@ export function computedPropertyName(key: TypeExpression): PropertyName {
 }
 
 const operand = (type: TypeExpression): string => (type.kind === 'unionType' ? `(${printTypeExpression(type)})` : printTypeExpression(type));
+
+export function verbatimTypeTexts(type: TypeExpression): string[] {
+	switch (type.kind) {
+		case 'verbatimType':
+			return [type.text];
+		case 'genericType':
+			return type.typeArguments.flatMap(verbatimTypeTexts);
+		case 'unionType':
+		case 'intersectionType':
+			return type.members.flatMap(verbatimTypeTexts);
+		case 'objectType':
+			return type.members.flatMap((member) => verbatimTypeTexts(member.type));
+		default:
+			return [];
+	}
+}
 
 export function printTypeExpression(type: TypeExpression): string {
 	switch (type.kind) {
@@ -57,7 +78,9 @@ export function printTypeExpression(type: TypeExpression): string {
 			return type.members.map(printTypeExpression).join(' | ');
 		case 'intersectionType':
 			return type.members.map(operand).join(' & ');
+		case 'verbatimType':
+			return type.text;
 		case 'objectType':
-			return type.members.length === 0 ? '{}' : `{ ${type.members.map((member) => `${member.readonly === true ? 'readonly ' : ''}${printPropertyName(member.name)}${member.optional === true ? '?' : ''}: ${printTypeExpression(member.type)};`).join(' ')} }`;
+			return type.members.length === 0 ? '{}' : `{ ${type.members.map((member) => `${member.readonly === true ? 'readonly ' : ''}${printPropertyName(member.name)}${member.optional === true ? '?' : ''}: ${printTypeExpression(member.type)}`).join('; ')}; }`;
 	}
 }

@@ -1,22 +1,25 @@
 import type { PropertyName, PropertySignature, TypeExpression } from '../inputs/type-expression.ts';
 import { stringOf, type B, type TypeArgument } from './code.ts';
 
+export type VerbatimTypes = (text: string) => TypeArgument;
+
 const propertyNameOf = (t: B, name: PropertyName) => {
 	if (typeof name === 'string') return name;
+	if (name.kind === 'stringPropertyName') return stringOf(t, name.value);
 	const { key } = name;
 	if (key.kind === 'qualifiedIdentifier') return t.computedPropertyName(t.memberExpression({ object: t.identifier(key.qualifier), operator: '.', property: key.name }));
 	return t.computedPropertyName(typeof key.value === 'string' ? stringOf(t, key.value) : t.number.decimal(String(key.value)));
 };
 
-const signatureOf = (t: B, member: PropertySignature) =>
+export const signatureOf = (t: B, member: PropertySignature, verbatim?: VerbatimTypes) =>
 	t.propertySignature({
 		...(member.readonly === true ? { readonly: true as const } : {}),
 		name: propertyNameOf(t, member.name),
 		...(member.optional === true ? { optional: true as const } : {}),
-		type: t.typeAnnotation(typeNodeOf(t, member.type))
+		type: t.typeAnnotation(typeNodeOf(t, member.type, verbatim))
 	});
 
-export function typeNodeOf(t: B, type: TypeExpression): TypeArgument {
+export function typeNodeOf(t: B, type: TypeExpression, verbatim?: VerbatimTypes): TypeArgument {
 	switch (type.kind) {
 		case 'predefinedType':
 		case 'typeIdentifier':
@@ -24,7 +27,7 @@ export function typeNodeOf(t: B, type: TypeExpression): TypeArgument {
 		case 'qualifiedIdentifier':
 			return t.qualifiedIdentifier({ qualifier: type.qualifier, name: type.name });
 		case 'genericType': {
-			const [first, ...rest] = type.typeArguments.map((argument) => typeNodeOf(t, argument));
+			const [first, ...rest] = type.typeArguments.map((argument) => typeNodeOf(t, argument, verbatim));
 			return t.genericType({ name: type.name, typeArguments: t.typeArguments(first!, ...rest) });
 		}
 		case 'literalType':
@@ -32,10 +35,13 @@ export function typeNodeOf(t: B, type: TypeExpression): TypeArgument {
 			if (typeof type.value === 'number') return t.literalType(t.number.decimal(String(type.value)));
 			return t.literalType(type.value ? t.true : t.false);
 		case 'unionType':
-			return type.members.map((member) => typeNodeOf(t, member)).reduce((left, right) => t.unionType({ left, right }));
+			return type.members.map((member) => typeNodeOf(t, member, verbatim)).reduce((left, right) => t.unionType({ left, right }));
 		case 'intersectionType':
-			return type.members.map((member) => (member.kind === 'unionType' ? t.parenthesizedType(typeNodeOf(t, member)) : typeNodeOf(t, member))).reduce((left, right) => t.intersectionType({ left, right }));
+			return type.members.map((member) => (member.kind === 'unionType' ? t.parenthesizedType(typeNodeOf(t, member, verbatim)) : typeNodeOf(t, member, verbatim))).reduce((left, right) => t.intersectionType({ left, right }));
+		case 'verbatimType':
+			if (verbatim === undefined) throw new Error('a verbatim type needs the verbatim reader');
+			return verbatim(type.text);
 		case 'objectType':
-			return t.objectType({ opening: '{', members: type.members.map((member) => signatureOf(t, member)), closing: '}' });
+			return t.objectType({ opening: '{', members: type.members.map((member) => signatureOf(t, member, verbatim)), closing: '}' });
 	}
 }

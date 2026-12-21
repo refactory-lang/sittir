@@ -7062,6 +7062,34 @@ The type expression of a dotted name, such as `TSKindId.Program`.
 
 The type expression of a generic type applied to at least one type argument.
 
+### `packages/codegen/src/emitters/type-expression.ts::verbatimType`
+
+A type written as source text, which the pinned reader turns into nodes where the types module is emitted. It carries a type that a text producer still writes, so each producer can become a type expression one at a time; no emitter other than the types module builds one.
+
+### `packages/codegen/src/emitters/type-expression.ts::propertyName`
+
+The name of a property signature for a key: the key itself when it is an identifier, a string name when it is not.
+
+### `packages/codegen/src/emitters/type-expression.ts::verbatimTypeTexts`
+
+The source text of every verbatim type inside a type expression, in the order the pinned builder consumes them.
+
+### `packages/codegen/src/emitters/type-expression.ts::printPropertyName`
+
+The text of a property name: an identifier as written, a string name in quotes, a computed name in brackets.
+
+### `packages/codegen/src/emitters/inputs/types.ts::InterfaceItem`
+
+An `export interface` declaration of a types module: its name, its member signatures, and the line comments that open it.
+
+### `packages/codegen/src/emitters/pinned/type-expression.ts::VerbatimTypes`
+
+Takes the source text of a verbatim type and returns the node the pinned reader made for it.
+
+### `packages/codegen/src/emitters/pinned/type-expression.ts::signatureOf`
+
+Builds one property signature of an object type or interface through the pinned builders.
+
 ### `packages/codegen/src/emitters/type-expression.ts::literalType`
 
 The type expression of a string, number or boolean literal. A number is a non-negative integer, since that is all the pinned builders write as a literal type; any other number is refused here.
@@ -7411,7 +7439,7 @@ After the namespaces, one `Empty<TypeName>` interface per empty form. It extends
 
 A storage key is optional exactly when its slot is a single optional value: a list's key never is, a possibly-empty list storing `readonly (X)[]` (`[]` when empty) and a `repeat1` list `NonEmptyArray<X>`. A builder input still omits a possibly-empty list: `ConfigOf` and `LooseConfigOf` take input optionality from `RequiredKeys`, which leaves such a list out, and the factory stores `[]`.
 
-A separated list's interface also declares its option storage (`listOptionStorageMembers`), optional, so a `$with` option setter can write it into the list's data and every surface over the interface inherits it.
+A separated list's interface also declares its option storage (`listOptionStorageSignatures`), optional, so a `$with` option setter can write it into the list's data and every surface over the interface inherits it.
 
 `__slotNames__` maps each storage key to its slot's model name (`propertyName`). It is the only place the type level learns a slot's name: `SlotKey` reads it, and through it `ConfigOf`, `LooseConfigOf` and the accessor keys of `WrappedNode`, so the type level never camel-cases, pluralizes or escapes a storage key itself.
 
@@ -7462,11 +7490,11 @@ Every member of a node interface is `readonly`, its slot getters included: a get
 // Multiple accessor returns the array type (same as storage type).
 ```
 
-A kind with setters, or that owns a list, stamps `__slotHints__` (`emitSlotHints`) after its input hints; the accessors are unchanged.
+A kind with setters, or that owns a list, stamps `__slotHints__` (`slotHintMembers`) after its input hints; the accessors are unchanged.
 
-### `packages/codegen/src/emitters/types.ts::emitSlotHints`
+### `packages/codegen/src/emitters/types.ts::slotHintMembers`
 
-Prints the type-only `__slotHints__` member of a kind interface: one `SlotHint` per setter of the kind's built surface (an optional slot whose read is a never-empty list takes that read in place of its input's arrays, `NonEmptyArray<E> | undefined`, so what it reads passes back and an empty array is refused), whose config is the union of the configs of the groups the slot seats (`elementConfigsOf`), keyed by the setter name that its accessor and `$with` share, `$listView` when `listViewHint` is defined, `$flat` (the union of one `FlatHint` per entry of `groupSeatHints`) when the node seats a group, and `$listSlots` with one `ListSlotHint` per slot `listSlotHints` names, carrying the element config only for a list whose element group has one. The node surface types read these hints and never re-derive a slot's input, or whether a kind or a slot holds a list, from storage keys.
+Returns the type-only `__slotHints__` member of a kind interface: one `SlotHint` per setter of the kind's built surface (an optional slot whose read is a never-empty list takes that read in place of its input's arrays, `NonEmptyArray<E> | undefined`, so what it reads passes back and an empty array is refused), whose config is the union of the configs of the groups the slot seats (`elementConfigsOf`), keyed by the setter name that its accessor and `$with` share, `$listView` when `listViewHint` is defined, `$flat` (the union of one `FlatHint` per entry of `groupSeatHints`) when the node seats a group, and `$listSlots` with one `ListSlotHint` per slot `listSlotHints` names, carrying the element config only for a list whose element group has one. The node surface types read these hints and never re-derive a slot's input, or whether a kind or a slot holds a list, from storage keys.
 
 ### `packages/codegen/src/emitters/types.ts::enumStorageDiscriminantExpr`
 
@@ -12364,7 +12392,7 @@ The keys a list's options object may carry, `separator` and/or `delimiter`,
 derived once from the surface flags. The strict factory's options-first test,
 the coercer's options split, the list's `$with` option setters
 (`listOptionSetters`) and the base list type's option storage
-(`listOptionStorageMembers`) all read it, so they never disagree on what
+(`listOptionStorageSignatures`) all read it, so they never disagree on what
 counts as an option.
 
 ### `packages/codegen/src/emitters/shared.ts::listRestParamType`
@@ -12562,7 +12590,7 @@ The slots of a node that hold a list: each single-valued slot whose one kind bui
 
 ### `packages/codegen/src/emitters/factories.ts::listSlotHints`
 
-The facts of each slot `listSlotTargets` names: the slot's accessor name, the kind its setter builds, and whether the empty call is allowed. `emitSlotHints` stamps them as `$listSlots` (`ListSlotHint` over the kind's `BuildArgs`, adding `| []` when the empty call is allowed), which gives the slot's setter the kind's builder arguments.
+The facts of each slot `listSlotTargets` names: the slot's accessor name, the kind its setter builds, and whether the empty call is allowed. `slotHintMembers` stamps them as `$listSlots` (`ListSlotHint` over the kind's `BuildArgs`, adding `| []` when the empty call is allowed), which gives the slot's setter the kind's builder arguments.
 
 ### `packages/codegen/src/emitters/factories.ts::ListViewFacts`
 
@@ -12958,9 +12986,9 @@ A declared parameter list with the list options leading it, keeping its type par
 
 The one place a text guard's type refusal is worded: `<label>: text must be a string: <value>`, with the value written through `describeValue` so the refusal shows what was passed. The leaf guard (`buildLeafGuards`) and the per-slot interior guard (`emitFieldCarryingFactory`) both emit it ahead of any pattern test, and an own-text builder emits it ahead of removing the affixes of text given with `affix: false` (`ownTextArgs`), so a non-string is refused with this one message wherever it is passed, and the pattern message is left to a string the pattern rejects.
 
-### `packages/codegen/src/emitters/factories.ts::listOptionStorageMembers`
+### `packages/codegen/src/emitters/factories.ts::listOptionStorageSignatures`
 
-The storage members a separated list's interface declares for its options, one optional `_<key>` per `listOptionKeys` key: `_separator` holds the separator's kind id, `_delimiter` the `Delimiter` flags. The key list is the one the builder's options and the `$with` option setters read, so a list stores exactly the options it takes.
+The storage signatures a separated list's interface declares for its options, one optional `_<key>` per `listOptionKeys` key: `_separator` holds the separator's kind id, `_delimiter` the `Delimiter` flags. The key list is the one the builder's options and the `$with` option setters read, so a list stores exactly the options it takes.
 
 ### `packages/codegen/src/emitters/test.ts::delimiterSamples`
 
@@ -13453,9 +13481,9 @@ The type text of one kind under a fold at a position that holds it narrowed, wri
 
 The type of a fold member's narrowing: the fold's kind discriminant as `$type`, and each narrowed accessor returning its read type. `emitFoldNarrowings` writes it as a `merge` member's internal alias; `foldMemberTypeText` writes it inline for a folded copy. `Resolve` maps it to the fold's surface with those accessors replaced.
 
-### `packages/codegen/src/emitters/types.ts::emitFieldInputHints`
+### `packages/codegen/src/emitters/types.ts::fieldInputHintMembers`
 
-Writes an interface's input-hint members, each present only when some slot has one:
+Returns an interface's input-hint members, each present only when some slot has one:
 - `__inputHints__`: the strict config input, keyed by raw field name.
 - `__wrapperHints__`: the wrapper a hoisted slot also admits.
 - `__looseHints__`: the loose widening.

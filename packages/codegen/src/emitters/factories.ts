@@ -22,6 +22,8 @@ import { foldMemberTypeText, foldNarrowingsOf, foldPositionsOf, foldPositionType
 import { interiorSlotGuards, numberInputType, numberTextArgs, numericLiteralSignature, numericConfigSlots, numericSlotKeys, optionalGroupPeers, numericSlotInputs } from './interior.ts';
 import { numericLeafShape, numericSlotShape } from '../compiler/model/interior.ts';
 import type { GeneratedIdTables } from '../dsl/symbol-table.ts';
+import type { PropertySignature } from './inputs/type-expression.ts';
+import { typeIdentifier } from './type-expression.ts';
 import { kindIdRef, kindDiscriminantExpr, findKindEntryForLiteral } from './kind-discriminant.ts';
 import { collectKindEntries, findKindEntry, hasCatalogEntry, type KindEnumEntry } from '../compiler/model/kind-discriminant.ts';
 import {
@@ -2952,8 +2954,8 @@ export function listOptionKeys(surface: {
 
 const LIST_OPTION_STORAGE_TYPE: Readonly<Record<string, string>> = { separator: 'number', delimiter: 'Delimiter' };
 
-export function listOptionStorageMembers(surface: Parameters<typeof listOptionKeys>[0]): readonly string[] {
-	return listOptionKeys(surface).map((key) => `  readonly _${key}?: ${LIST_OPTION_STORAGE_TYPE[key]};`);
+export function listOptionStorageSignatures(surface: Parameters<typeof listOptionKeys>[0]): readonly PropertySignature[] {
+	return listOptionKeys(surface).map((key) => ({ name: `_${key}`, readonly: true, optional: true, type: typeIdentifier(LIST_OPTION_STORAGE_TYPE[key]!) }));
 }
 
 export function listOptionDefaults(

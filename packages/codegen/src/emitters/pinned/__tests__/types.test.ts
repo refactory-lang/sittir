@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { bootstrapDir, isBootstrapped } from '../../../bootstrap/bootstrap.ts';
 import { formatSource } from '../../../run-codegen.ts';
 import type { TypesEmitInput } from '../../inputs/types.ts';
-import { computedPropertyName, genericType, intersectionType, literalType, objectType, qualifiedIdentifier, typeIdentifier, unionType } from '../../type-expression.ts';
+import { computedPropertyName, genericType, intersectionType, literalType, objectType, propertyName, qualifiedIdentifier, typeIdentifier, unionType, verbatimType, printTypeExpression } from '../../type-expression.ts';
 import { TypesLines } from '../../type-items.ts';
 import { emitThroughPin } from './support.ts';
 
@@ -96,5 +96,28 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the types modules through the 
 		for (const value of [-1, 1.5, 1e21, Number.NaN]) expect(() => literalType(value)).toThrow(/non-negative integer/);
 		expect(() => literalType(0)).not.toThrow();
 	});
-});
 
+	it('writes an interface whose members carry typed, verbatim and quoted-name signatures', async () => {
+		const input: TypesEmitInput = {
+			items: [
+				{
+					kind: 'interface',
+					name: 'Node',
+					members: [
+						{ name: '$type', readonly: true, type: qualifiedIdentifier('TSKindId', 'Foo') },
+						{ name: propertyName('a-b'), readonly: true, optional: true, type: verbatimType('readonly A[] | ((x: B) => C)') },
+						{ name: 'clears', readonly: true, type: objectType([{ name: 'a', readonly: true, type: literalType('b') }, { name: 'c', readonly: true, type: literalType('d') }]) },
+						{ name: 'hints', readonly: true, optional: true, type: objectType([{ name: propertyName('c'), readonly: true, type: verbatimType('() => number') }, { name: propertyName('c'), readonly: true, type: verbatimType('() => number') }]) }
+					]
+				}
+			]
+		};
+		expect(await written('src/types.ts', input)).toBe(
+			"export interface Node {\n\treadonly $type: TSKindId.Foo;\n\treadonly 'a-b'?: readonly A[] | ((x: B) => C);\n\treadonly clears: {\n\t\treadonly a: 'b';\n\t\treadonly c: 'd';\n\t};\n\treadonly hints?: {\n\t\treadonly c: () => number;\n\t\treadonly c: () => number;\n\t};\n}\n"
+		);
+	});
+
+	it('prints the verbatim type text as written', () => {
+		expect(printTypeExpression(verbatimType('A | B'))).toBe('A | B');
+	});
+});
