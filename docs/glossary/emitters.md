@@ -5452,39 +5452,6 @@ A slot's type parts, one per distinct component in the order `fieldTypeComponent
 
 The literal component of a slot's type, as `fieldTypeComponents` gives it: its text and the kind id it resolves to, if any.
 
-### `packages/codegen/src/emitters/types.ts::fieldTypeExpr`
-
-```text
-/**
- * Format a field's type expression for the types.ts surface — bare
- * identifiers unless `prefix` names the module's type names (a folded
- * copy's narrowing written inline in a factory module takes `T.`), and
- * missing kinds registered via
- * {@link missingKindTypes} for stub emission.
- *
- * Delegates to the shared {@link fieldTypeComponents} walker so the node-ref /
- * literal / alias-source / hidden-keyword logic lives in one place
- * (factories.ts::fieldElementType is the same walk with a `T.` prefix).
- */
-```
-
-#### body
-
-```text
-// Pure-literal slot (no node refs) — emit as a string-literal union.
-```
-
-```text
-// defensive; current callers always pass nodeMap
-```
-
-#### body
-
-```text
-// missing kind — register for stub emission and use the
-// PascalCase fallback name (bare, no prefix).
-```
-
 ### `packages/codegen/src/emitters/types.ts::stringUnion`
 
 ```text
@@ -7508,30 +7475,6 @@ Returns the type-only `__slotHints__` member of a kind interface: one `SlotHint`
 // covers catalog-less construction (fixtures). Must stay consistent
 // with factories.ts's kindEnumTextMapExpr or the declared Config
 // type and the runtime stamp diverge.
-```
-
-### `packages/codegen/src/emitters/types.ts::fieldInputHintTypeExpr`
-
-#### body
-
-```text
-// A separated list whose element kind is a transparent wrapper (one
-// required slot plus optional extras) is BUILT from the wrapper's content
-// as readily as from the wrapper: the strict builder maps a bare content
-// node into the wrapper (`separatedListSurface().wrapper`). That is an
-// input-side fact about the element slot, so it is stamped as the slot's
-// input hint from the same `elemType` the builder's parameter is spelled
-// from — every projection that reads the slot (Config, Loose, a slot's
-// bare arm) then admits the content without a second derivation.
-```
-
-#### body
-
-```text
-// See storageFieldTypeExpr's matching branch — a single-member
-// kindEnum can also be auto-stamp-eligible; brand its hint the same
-// way so FieldInputType (which prefers this hint over raw storage)
-// stays consistent with the (now-excluded) Config/Loose key.
 ```
 
 ### `packages/codegen/src/emitters/types.ts::wrapChildrenListHint`
@@ -14348,6 +14291,10 @@ The expression that reads a spelled slot: a `spelledMember` call over the expres
 ### `packages/codegen/src/emitters/shared.ts::spelledReadImports`
 
 The imports a file needs for spelled reads: `spelledMember` when any slot of the node map has a spelled read, otherwise none.
+
+### `packages/codegen/src/emitters/shared.ts::spelledReadTypeExpression`
+
+The type expression behind `spelledReadType`: the union of the literals a slot's read is spelled as, or nothing for a slot with no spelled read. `spelledReadType` prints it for the producers that hold text.
 
 ### `packages/codegen/src/emitters/shared.ts::spelledReadType`
 

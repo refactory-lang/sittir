@@ -642,10 +642,14 @@ export function spelledReadExpr(slot: AssembledNonterminal, expr: string): strin
 	return spelled === undefined ? expr : `spelledMember(${expr}, ${asciiJson(spelled.spellings)})`;
 }
 
+export function spelledReadTypeExpression(slot: AssembledNonterminal): TypeExpression | undefined {
+	const spelled = spelledReadOf(slot);
+	return spelled === undefined ? undefined : unionType(spelled.members.map((member) => literalType(member)));
+}
+
 export function spelledReadType(slot: AssembledNonterminal): string | undefined {
-	return spelledReadOf(slot)
-		?.members.map((member) => asciiJson(member))
-		.join(' | ');
+	const type = spelledReadTypeExpression(slot);
+	return type === undefined ? undefined : printTypeExpression(type);
 }
 
 export interface LeadingOptions {

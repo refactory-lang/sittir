@@ -2438,7 +2438,10 @@ export interface FieldDeclaration {
 	};
 	readonly __inputHints__?: {
 		readonly field_declaration_arm?:
-			| { readonly $type: TSKindId.PointerType; readonly type: () => Identifier | QualifiedType | GenericType }
+			| {
+					readonly $type: TSKindId.PointerType;
+					readonly type: () => Identifier | QualifiedType | GenericType;
+			  }
 			| Identifier
 			| QualifiedType
 			| GenericType
@@ -2449,7 +2452,10 @@ export interface FieldDeclaration {
 	};
 	readonly __looseHints__?: {
 		readonly field_declaration_arm?: readonly (
-			| { readonly $type: TSKindId.PointerType; readonly type: () => Identifier | QualifiedType | GenericType }
+			| {
+					readonly $type: TSKindId.PointerType;
+					readonly type: () => Identifier | QualifiedType | GenericType;
+			  }
 			| Identifier
 			| QualifiedType
 			| GenericType
@@ -2473,7 +2479,10 @@ export interface FieldDeclaration {
 	readonly names: () => readonly Identifier[];
 	readonly type: () => Type | undefined;
 	readonly fieldDeclarationArm: () =>
-		| { readonly $type: TSKindId.PointerType; readonly type: () => Identifier | QualifiedType | GenericType }
+		| {
+				readonly $type: TSKindId.PointerType;
+				readonly type: () => Identifier | QualifiedType | GenericType;
+		  }
 		| Identifier
 		| QualifiedType
 		| GenericType
