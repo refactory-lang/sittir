@@ -140,7 +140,7 @@ export function runPinned<M extends PinnedReaderMode>(mode: M, input: PinnedInpu
 	return readsMemo().read(mode, JSON.stringify(input), () => askReader(mode, input), slot);
 }
 
-export const emitModule = <M extends EmitModule>(request: EmitRequest<M>): Promise<EmitOutput> => runPinned('emit', request, request.file);
+export const emitModule = <M extends EmitModule>(grammar: string, request: EmitRequest<M>): Promise<EmitOutput> => runPinned('emit', request, `${grammar} ${request.module}`);
 
 export const rebuildFile = (input: RebuildFileInput): Promise<RebuiltFileItem[]> => runPinned('rebuildFile', input);
 
