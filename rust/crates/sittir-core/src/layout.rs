@@ -907,6 +907,44 @@ mod tests {
     }
 
     #[test]
+    fn depth_tokens_indent_inside_an_owner_and_stand_alone_only_outside_every_frame() {
+        use crate::layout_kinds::LayoutKinds;
+        use crate::spacing::{SpacingWriter, WordMatcher};
+        const TABLE: crate::render::WhitespaceTable = crate::render::WhitespaceTable {
+            text_of: |_| "\n",
+            indent: KindId(5),
+            dedent: KindId(6),
+            leaf_edges: &[],
+            gaps: &[(LayoutKinds::NEWLINE.0, KindId(3))],
+        };
+        fn token(w: &mut dyn RenderSink, kind: KindId) -> RenderResult {
+            NodeLayout::<MockTrivia>::render(None, Some(kind), TriviaRole::Owner, w, |w| {
+                if kind == TABLE.indent {
+                    w.indent();
+                    w.seam(LayoutKinds::BREAKING);
+                } else {
+                    w.dedent(LayoutKinds::NEWLINE);
+                }
+                Ok(())
+            })
+        }
+        let mut bytes = Vec::new();
+        let mut w = SpacingWriter::new(&mut bytes, WordMatcher::default_ident()).with_table(&TABLE).with_indent("  ");
+        assert!(w.standalone_depth(TABLE.indent) && w.standalone_depth(TABLE.dedent) && !w.standalone_depth(KindId(9)));
+        NodeLayout::<MockTrivia>::render(None, Some(KindId(9)), TriviaRole::Owner, &mut w, |w| {
+            assert!(!w.standalone_depth(TABLE.indent) && !w.standalone_depth(TABLE.dedent));
+            w.text("{")?;
+            token(w, TABLE.indent)?;
+            w.text("x")?;
+            token(w, TABLE.dedent)?;
+            w.text("}")
+        })
+        .unwrap();
+        w.finish().unwrap();
+        assert_eq!(String::from_utf8(bytes).unwrap(), "{\n  x\n}");
+    }
+
+    #[test]
     fn a_coordinate_renders_between_its_sides_as_a_node_does() {
         struct Sources(std::sync::Arc<str>);
         impl crate::render::SourceTable for Sources {
