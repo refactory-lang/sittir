@@ -4,18 +4,23 @@
 //! every fixture of every grammar, malformed sources included, and on Java's
 //! creations (`JAVA_CREATIONS`). What the
 //! navigation readers answer over the children is `navigation_parity`'s.
+//!
+//! The slot walk (`slots_into`) gives a record with an empty run the
+//! children and siblings the run-walking reader gives it, a cursor over the
+//! slot walk pages through a tree's descendants as the run walk's
+//! descendant cursor does, and a read fills each slot as its build does.
 #![cfg(feature = "arena")]
 
 use sittir_core::arena::side::{RunEntry, SideRecord};
 use sittir_core::arena::{header_of, slots_into, text_span, Address, ArenaError, ArenaRead, Cell, HydrateNode, NodeSite, ReadShape, RecordCells, RecordGrammar, RecordSink, SlotNode, WriteCell};
-use sittir_core::engine::{Backing as _, Engine, EngineGrammar as _, Records};
+use sittir_core::engine::{Backing as _, Descendant, Engine, EngineGrammar as _, Records};
 use sittir_core::nodes::{Kid, Nodes as _};
-use sittir_core::options::ResolvedOptions;
+use sittir_core::options::{KindFlags, ResolvedOptions};
 use sittir_core::read::ReadNode;
 use sittir_core::slot::{ChangedEdges, NodeCoordinate};
 use sittir_core::trivia_store::Place;
-use sittir_core::types::{FieldId, KindId, NodeIndex};
-use sittir_parity_tests::{cell_children, edge_and_malformed_sources, parsed, plain_read, records_under, rendered_text, JAVA_CREATIONS};
+use sittir_core::types::{narrow, ChildPosition, FieldId, KindId, NodeIndex};
+use sittir_parity_tests::{cell_children, edge_and_malformed_sources, fixture_sources, parsed, plain_read, records_under, rendered_text, JAVA_CREATIONS};
 
 /// Each run entry, on each of `sources` read by the grammar `name`, that
 /// names a child one of its holder's cells names.
@@ -121,6 +126,11 @@ fn child_text<G: RecordGrammar>(kind: KindId, field: Option<FieldId>, named: boo
     format!("{} {field:?} {}", G::kind_name(kind), if named { "named" } else { "anonymous" })
 }
 
+/// A child as a cursor answers it: its kind's name and its field.
+fn cursor_text<G: RecordGrammar>(kind: KindId, field: Option<FieldId>) -> String {
+    format!("{} {field:?}", G::kind_name(kind))
+}
+
 /// The slot walk's children of the record at `at`.
 fn slot_children(arena: &dyn ArenaRead, shape: ReadShape, at: Address) -> Vec<SlotNode> {
     let mut children = Vec::new();
@@ -139,9 +149,12 @@ fn slot_children(arena: &dyn ArenaRead, shape: ReadShape, at: Address) -> Vec<Sl
 /// on its side record is named as the parser said by the one and as its
 /// slot says by the other (`navigation_parity.exceptions.txt`), so its
 /// named flag is not compared; how many such children there were is the
-/// third answer.
-fn slot_walk_against_run_walk<G: RecordGrammar + Copy, N: HydrateNode + RecordCells, S: AsRef<str>>(name: &str, grammar: G, options: fn() -> ResolvedOptions, sources: &[S]) -> (Vec<String>, usize, usize) {
-    let (mut found, mut compared, mut parser_named) = (Vec::new(), 0, 0);
+/// third answer. Where the children agree, each sibling the reader's cursors
+/// give (`Nodes::next`, `Nodes::previous`) that is not the slot walk's child
+/// at that place is listed too, and how many sibling answers were compared
+/// is the fourth answer.
+fn slot_walk_against_run_walk<G: RecordGrammar + Copy, N: HydrateNode + RecordCells, S: AsRef<str>>(name: &str, grammar: G, options: fn() -> ResolvedOptions, sources: &[S]) -> (Vec<String>, usize, usize, usize) {
+    let (mut found, mut compared, mut parser_named, mut cursors_compared) = (Vec::new(), 0, 0, 0);
     for source in sources {
         let source = source.as_ref();
         let mut engine = Engine::new(grammar, options()).expect("an engine");
@@ -177,20 +190,31 @@ fn slot_walk_against_run_walk<G: RecordGrammar + Copy, N: HydrateNode + RecordCe
                 slot_walk.push(child_text::<G>(node.kind, node.field, named));
             }
             run_walk.extend(kids.iter().map(|kid| child_text::<G>(kid.display, kid.field, kid.named)));
+            let kind = G::kind_name(header_of(arena.words(holder, 1).expect("a header")[0]).0);
             if run_walk != slot_walk {
-                let kind = header_of(arena.words(holder, 1).expect("a header")[0]).0;
-                found.push(format!("{name}: a record of {} has children {run_walk:?} by its run and {slot_walk:?} by its slots, in {:?}", G::kind_name(kind), source.chars().take(60).collect::<String>()));
+                found.push(format!("{name}: a record of {kind} has children {run_walk:?} by its run and {slot_walk:?} by its slots, in {:?}", source.chars().take(60).collect::<String>()));
+                continue;
+            }
+            let by_slots = |at: Option<usize>| at.and_then(|at| slot_nodes.get(at)).map(|node| cursor_text::<G>(node.kind, node.field));
+            let by_run = |kid: Option<Kid>| kid.map(|kid| cursor_text::<G>(kid.display, kid.field));
+            for (at, kid) in kids.iter().enumerate() {
+                for (cursor, run, slots) in [("next", by_run(nodes.next(kid.index)), by_slots(Some(at + 1))), ("previous", by_run(nodes.previous(kid.index)), by_slots(at.checked_sub(1)))] {
+                    cursors_compared += 1;
+                    if run != slots {
+                        found.push(format!("{name}: a record of {kind} answers {cursor} from child {at} with {run:?} by its run and {slots:?} by its slots, in {:?}", source.chars().take(60).collect::<String>()));
+                    }
+                }
             }
         }
     }
-    (found, compared, parser_named)
+    (found, compared, parser_named, cursors_compared)
 }
 
 #[test]
-fn a_record_with_an_empty_run_has_the_children_its_slots_hold() {
+fn a_record_with_an_empty_run_has_the_children_and_siblings_its_slots_hold() {
     let mut found = Vec::new();
     let mut compared = Vec::new();
-    for (name, (more, count, parser_named)) in [
+    for (name, (more, count, parser_named, cursors)) in [
         ("rust", slot_walk_against_run_walk::<_, sittir_rust::render::AnyNode, _>("rust", sittir_rust::RustGrammar, sittir_rust::render::options::defaults, &edge_and_malformed_sources("rust"))),
         ("typescript", slot_walk_against_run_walk::<_, sittir_typescript::render::AnyNode, _>("typescript", sittir_typescript::TypeScriptGrammar, sittir_typescript::render::options::defaults, &edge_and_malformed_sources("typescript"))),
         ("python", slot_walk_against_run_walk::<_, sittir_python::render::AnyNode, _>("python", sittir_python::PythonGrammar, sittir_python::render::options::defaults, &edge_and_malformed_sources("python"))),
@@ -199,11 +223,178 @@ fn a_record_with_an_empty_run_has_the_children_its_slots_hold() {
         ("java", slot_walk_against_run_walk::<_, sittir_java::render::AnyNode, _>("java", sittir_java::JavaGrammar, sittir_java::render::options::defaults, &JAVA_CREATIONS)),
     ] {
         found.extend(more);
-        compared.push((name, count, parser_named));
+        compared.push((name, count, parser_named, cursors));
     }
-    println!("records compared and children named by the parser, by grammar: {compared:?}");
-    assert!(compared.iter().all(|&(_, count, _)| count > 0), "records compared: {compared:?}");
+    println!("records compared, children named by the parser and sibling answers compared, by grammar: {compared:?}");
+    assert!(compared.iter().all(|&(_, count, _, siblings)| count > 0 && siblings > 0), "records compared: {compared:?}");
     assert!(found.is_empty(), "{} records walk otherwise by their slots, of {compared:?}:\n  {}", found.len(), found.iter().take(20).cloned().collect::<Vec<_>>().join("\n  "));
+}
+
+/// The slot walk's descendants of the record at `root` in pre-order after
+/// the path `resume`, as a paged cursor over the walk lists them: at most
+/// `limit` that `listed` takes, entering each record child `enters` takes,
+/// with the path of the last when the page filled. A path holds each level's
+/// position among its holder's slot nodes, as a `ChildPosition` holds it
+/// among the run walk's children.
+fn slot_descendants(arena: &dyn ArenaRead, shape: ReadShape, root: Address, enters: &dyn Fn(&SlotNode) -> bool, listed: &dyn Fn(&SlotNode) -> bool, resume: Option<&[ChildPosition]>, limit: usize) -> (Vec<SlotNode>, Option<Vec<ChildPosition>>) {
+    let below = |node: Option<&SlotNode>| match node.map(|node| (node.site, enters(node))) {
+        None => slot_children(arena, shape, root),
+        Some((NodeSite::Record(child), true)) => slot_children(arena, shape, child),
+        Some(_) => Vec::new(),
+    };
+    let mut levels: Vec<(Vec<SlotNode>, usize)> = Vec::new();
+    for &at in resume.unwrap_or_default() {
+        let kids = below(levels.last().map(|(kids, at)| &kids[*at]));
+        levels.push((kids, at.0 as usize));
+    }
+    let mut items = Vec::new();
+    loop {
+        let under = below(levels.last().map(|(kids, at)| &kids[*at]));
+        let node = if let Some(&first) = under.first() {
+            levels.push((under, 0));
+            first
+        } else {
+            let mut next = None;
+            while let Some((kids, at)) = levels.last_mut() {
+                if let Some(&one) = kids.get(*at + 1) {
+                    *at += 1;
+                    next = Some(one);
+                    break;
+                }
+                levels.pop();
+            }
+            let Some(next) = next else { return (items, None) };
+            next
+        };
+        if listed(&node) {
+            items.push(node);
+            if items.len() >= limit {
+                return (items, Some(levels.iter().map(|&(_, at)| ChildPosition(narrow(at))).collect()));
+            }
+        }
+    }
+}
+
+/// A descendant as a page lists it: its kind's name, and whether it is a
+/// unit.
+fn descendant_text<G: RecordGrammar>(kind: KindId, unit: bool) -> String {
+    format!("{}{}", G::kind_name(kind), if unit { " unit" } else { "" })
+}
+
+/// Where two lists first differ, and what each holds there.
+fn first_difference(one: &[String], other: &[String]) -> Option<(usize, Option<String>, Option<String>)> {
+    (0..one.len().max(other.len())).find(|&at| one.get(at) != other.get(at)).map(|at| (at, one.get(at).cloned(), other.get(at).cloned()))
+}
+
+/// Each of `sources` read by the grammar `name` whose records all keep an
+/// empty run, and whose root's descendants the run walk's descendant cursor
+/// (`Backing::descendants_under`) lists otherwise than the slot walk's
+/// cursor (`slot_descendants`), whole or a page of one at a time, or whose
+/// pages of one resume at other paths. The slot walk's cursor enters what
+/// the run walk's enters, every record but one its kind's options make one
+/// token (`KindFlags::OWN_TEXT`), and lists each node named, a child that
+/// keeps the parser's facts on its side record named as the parser said,
+/// and a flag or count as the unit the run walk shows it as. Also how many
+/// sources were compared and how many were left out for a run, and the
+/// sources in which the switch of the runtime will change what is listed:
+/// how many list other descendants when such a child is named as its slot
+/// names it, and how many differ only in a unit's kind, the run walk listing
+/// a held unit by its kind in the grammar and the slot walk by the kind its
+/// slot shows, as its build does.
+fn descendants_against_slot_walk<G: RecordGrammar + Copy, N: HydrateNode + RecordCells, S: AsRef<str>>(name: &str, grammar: G, options: fn() -> ResolvedOptions, sources: &[S]) -> (Vec<String>, [usize; 4]) {
+    let (mut found, mut compared, mut with_runs, mut named_by_slot, mut unit_kinds) = (Vec::new(), 0, 0, 0, 0);
+    for source in sources {
+        let source = source.as_ref();
+        let quoted = source.chars().take(60).collect::<String>();
+        let mut engine = Engine::new(grammar, options()).expect("an engine");
+        let Some(root) = engine.parse_records::<N>(source).ok().and_then(|read| read.root) else { continue };
+        let built = engine.written().built();
+        let arena: &dyn ArenaRead = &*built;
+        let side_of = |at: Address| SideRecord::read(arena, Address(arena.words(at, 2).expect("a header")[1])).expect("a side record");
+        if records_under(arena, root, N::shape).into_iter().any(|at| !side_of(at).run.is_empty()) {
+            with_runs += 1;
+            continue;
+        }
+        compared += 1;
+        let over = Records::over(&engine, &built, root).expect("a tree over the records");
+        let mut nodes = over.nodes();
+        let run_text = |item: &Descendant| match *item {
+            Descendant::Node(kid) => descendant_text::<G>(kid.display, false),
+            Descendant::Unit(kind) => descendant_text::<G>(kind, true),
+        };
+        let run_whole: Vec<String> = over.descendants_under(&mut nodes, NodeIndex::ROOT, &[], None, None, u32::MAX, None).expect("a descendant walk").0.iter().map(run_text).collect();
+        let (mut run_pages, mut run_paths, mut resume) = (Vec::new(), Vec::new(), None);
+        loop {
+            let (page, next) = over.descendants_under(&mut nodes, NodeIndex::ROOT, &[], None, resume.as_deref(), 1, None).expect("a page");
+            run_pages.extend(page.iter().map(run_text));
+            let Some(path) = next else { break };
+            run_paths.push(path.clone());
+            resume = Some(path);
+        }
+        let resolved = engine.options();
+        let enters = |node: &SlotNode| !resolved.kind_has(node.kind, KindFlags::OWN_TEXT);
+        let parser_named = |node: &SlotNode| match node.site {
+            NodeSite::Record(child) => side_of(child).node.map_or(node.named, |facts| facts.named),
+            _ => node.named,
+        };
+        let slot_texts = |nodes: Vec<SlotNode>| nodes.iter().map(|node| descendant_text::<G>(node.kind, matches!(node.site, NodeSite::Unit(_) | NodeSite::Flag { .. } | NodeSite::Count { .. }))).collect::<Vec<_>>();
+        let slot_whole = slot_texts(slot_descendants(arena, G::read_shape(), root, &enters, &parser_named, None, usize::MAX).0);
+        let (mut slot_pages, mut slot_paths, mut resume) = (Vec::new(), Vec::new(), None);
+        loop {
+            let (page, next) = slot_descendants(arena, G::read_shape(), root, &enters, &parser_named, resume.as_deref(), 1);
+            slot_pages.extend(slot_texts(page));
+            let Some(path) = next else { break };
+            slot_paths.push(path.clone());
+            resume = Some(path);
+        }
+        let mut lists = vec![("the run walk's pages and its whole walk", &run_pages, &run_whole), ("the slot walk's pages and its whole walk", &slot_pages, &slot_whole)];
+        if run_whole != slot_whole && run_whole.len() == slot_whole.len() && run_whole.iter().zip(&slot_whole).all(|(run, slot)| run == slot || (run.ends_with(" unit") && slot.ends_with(" unit"))) {
+            unit_kinds += 1;
+        } else {
+            lists.push(("the run walk and the slot walk", &run_whole, &slot_whole));
+        }
+        for (what, one, other) in lists {
+            if let Some((at, one, other)) = first_difference(one, other) {
+                found.push(format!("{name}: {what} list descendant {at} as {one:?} and {other:?}, in {quoted:?}"));
+            }
+        }
+        if run_paths != slot_paths {
+            found.push(format!("{name}: pages of one resume at {:?} by the run walk and {:?} by the slot walk, in {quoted:?}", run_paths.first(), slot_paths.first()));
+        }
+        if slot_texts(slot_descendants(arena, G::read_shape(), root, &enters, &|node| node.named, None, usize::MAX).0) != slot_whole {
+            named_by_slot += 1;
+        }
+    }
+    (found, [compared, with_runs, named_by_slot, unit_kinds])
+}
+
+/// A cursor over the slot walk pages through a tree's named descendants as
+/// the run walk's descendant cursor does, resuming at the same paths, on
+/// every tree whose records keep no run: every fixture of the eight
+/// grammars, malformed sources included where a grammar has them, and
+/// Java's creations.
+#[test]
+fn a_paged_cursor_over_the_slot_walk_lists_the_descendants_the_run_walk_s_lists() {
+    let mut java = fixture_sources("java");
+    java.extend(JAVA_CREATIONS.iter().map(|source| (*source).to_owned()));
+    let mut found = Vec::new();
+    let mut compared = Vec::new();
+    for (name, (more, counts)) in [
+        ("rust", descendants_against_slot_walk::<_, sittir_rust::render::AnyNode, _>("rust", sittir_rust::RustGrammar, sittir_rust::render::options::defaults, &edge_and_malformed_sources("rust"))),
+        ("typescript", descendants_against_slot_walk::<_, sittir_typescript::render::AnyNode, _>("typescript", sittir_typescript::TypeScriptGrammar, sittir_typescript::render::options::defaults, &edge_and_malformed_sources("typescript"))),
+        ("python", descendants_against_slot_walk::<_, sittir_python::render::AnyNode, _>("python", sittir_python::PythonGrammar, sittir_python::render::options::defaults, &edge_and_malformed_sources("python"))),
+        ("regex", descendants_against_slot_walk::<_, sittir_regex::render::AnyNode, _>("regex", sittir_regex::RegexGrammar, sittir_regex::render::options::defaults, &edge_and_malformed_sources("regex"))),
+        ("scm", descendants_against_slot_walk::<_, sittir_scm::render::AnyNode, _>("scm", sittir_scm::ScmGrammar, sittir_scm::render::options::defaults, &edge_and_malformed_sources("scm"))),
+        ("go", descendants_against_slot_walk::<_, sittir_go::render::AnyNode, _>("go", sittir_go::GoGrammar, sittir_go::render::options::defaults, &fixture_sources("go"))),
+        ("csharp", descendants_against_slot_walk::<_, sittir_csharp::render::AnyNode, _>("csharp", sittir_csharp::CsharpGrammar, sittir_csharp::render::options::defaults, &fixture_sources("csharp"))),
+        ("java", descendants_against_slot_walk::<_, sittir_java::render::AnyNode, _>("java", sittir_java::JavaGrammar, sittir_java::render::options::defaults, &java)),
+    ] {
+        found.extend(more);
+        compared.push((name, counts));
+    }
+    println!("sources compared, left out for a run, listing otherwise once named by their slots, and differing in a unit's kind, by grammar: {compared:?}");
+    assert!(compared.iter().all(|&(_, [count, ..])| count > 0), "sources compared: {compared:?}");
+    assert!(found.is_empty(), "{} descendant walks differ, of {compared:?}:\n  {}", found.len(), found.iter().take(30).cloned().collect::<Vec<_>>().join("\n  "));
 }
 
 /// The slot walk from the record at `at` down, a line per node, indented by
