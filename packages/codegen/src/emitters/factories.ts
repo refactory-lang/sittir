@@ -2123,7 +2123,7 @@ function foldHoldingsOf(values: readonly NodeOrTerminal[], narrowing: FoldNarrow
 	return holdings;
 }
 
-function foldReadsUnder(member: AssembledNode, narrowed: readonly (readonly [accessor: string, read: string])[], nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): readonly NarrowingRead[] {
+function foldReadsUnder(member: AssembledNode, narrowed: readonly (readonly [accessor: string, read: unknown])[], nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): readonly NarrowingRead[] {
 	const fold = member.foldedInto;
 	if (fold === undefined) return [];
 	const memberStorage = storageNodeOf(member);

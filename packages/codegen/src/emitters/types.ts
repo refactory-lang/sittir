@@ -1057,10 +1057,10 @@ function readType(
 
 export type FoldNarrowing = Pick<ReadonlySet<AssembledNode>, 'has'>;
 
-const foldNarrowings = new WeakMap<NodeMap, ReadonlyMap<AssembledNode, readonly (readonly [accessor: string, read: string])[]>>();
+const foldNarrowings = new WeakMap<NodeMap, ReadonlyMap<AssembledNode, readonly (readonly [accessor: string, read: TypeExpression])[]>>();
 const settlingFoldNarrowings = new WeakSet<NodeMap>();
 
-export function foldNarrowingsOf(nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): ReadonlyMap<AssembledNode, readonly (readonly [accessor: string, read: string])[]> {
+export function foldNarrowingsOf(nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): ReadonlyMap<AssembledNode, readonly (readonly [accessor: string, read: TypeExpression])[]> {
 	const cached = foldNarrowings.get(nodeMap);
 	if (cached !== undefined) return cached;
 	if (settlingFoldNarrowings.has(nodeMap)) throw new Error('types: a slot type asked for the fold narrowings while they were being settled; pass the narrowing being settled through.');
@@ -1081,7 +1081,7 @@ export function foldNarrowingsOf(nodeMap: NodeMap, kindEntries: readonly KindEnu
 	}
 }
 
-function narrowedSlotsOf(member: AssembledNode, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[], narrowing: FoldNarrowing, prefix = ''): (readonly [accessor: string, read: string])[] {
+function narrowedSlotsOf(member: AssembledNode, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[], narrowing: FoldNarrowing, prefix = ''): (readonly [accessor: string, read: TypeExpression])[] {
 	const fold = member.foldedInto;
 	if (fold === undefined) return [];
 	const foldStorage = storageNodeOf(fold);
@@ -1091,7 +1091,7 @@ function narrowedSlotsOf(member: AssembledNode, nodeMap: NodeMap, kindEntries: r
 		const own = memberStorage.slots.find((held) => held.name === slot.name);
 		const read = own === undefined ? 'undefined' : readTypeOf(foldStorage, own, nodeMap, undefined, kindEntries, narrowing);
 		if (read === readTypeOf(foldStorage, slot, nodeMap, undefined, kindEntries, narrowing)) return [];
-		return [[slot.propertyName, own === undefined || prefix === '' ? read : readTypeOf(foldStorage, own, nodeMap, undefined, kindEntries, narrowing, prefix)] as const];
+		return [[slot.propertyName, own === undefined ? predefinedType('undefined') : readType(foldStorage, own, nodeMap, undefined, kindEntries, narrowing, prefix)] as const];
 	});
 }
 
@@ -1100,7 +1100,7 @@ function emitFoldNarrowings(internalLines: TypesLines, nodeMap: NodeMap, generat
 	for (const [member, slots] of foldNarrowingsOf(nodeMap, kindEntries)) {
 		if (isFoldedCopy(member)) continue;
 		if (generatedTypes.has(member.typeName)) throw new Error(`types: the narrowing of '${member.kind}' under its fold collides with the type '${member.typeName}'.`);
-		internalLines.push(`export type ${member.typeName} = ${narrowingTypeText(member, slots, nodeMap, kindEntries)};`, '');
+		internalLines.push(`export type ${member.typeName} = ${printTypeExpression(narrowingType(member, slots, nodeMap, kindEntries))};`, '');
 		names.push(member.typeName);
 	}
 	return names;
@@ -1119,6 +1119,10 @@ export function foldPositionsOf(values: readonly NodeOrTerminal[], narrowing: Fo
 	return new Map([...byFold].flatMap(([fold, members]) => (members === null ? [] : [[fold, members] as const])));
 }
 
+function foldPositionExpressions(values: readonly NodeOrTerminal[], narrowing: FoldNarrowing, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[], prefix: string): ReadonlyMap<string, readonly TypeExpression[]> {
+	return new Map([...foldPositionsOf(values, narrowing, nodeMap)].map(([fold, members]) => [`${prefix}${fold.typeName}`, members.map((member) => foldMemberType(member, nodeMap, kindEntries, narrowing, prefix))] as const));
+}
+
 export function foldPositionTypes(
 	values: readonly NodeOrTerminal[],
 	narrowing: FoldNarrowing,
@@ -1126,15 +1130,20 @@ export function foldPositionTypes(
 	kindEntries: readonly KindEnumEntry[],
 	prefix: string
 ): ReadonlyMap<string, readonly string[]> {
-	return new Map([...foldPositionsOf(values, narrowing, nodeMap)].map(([fold, members]) => [`${prefix}${fold.typeName}`, members.map((member) => foldMemberTypeText(member, nodeMap, kindEntries, narrowing, prefix))] as const));
+	return new Map([...foldPositionExpressions(values, narrowing, nodeMap, kindEntries, prefix)].map(([fold, members]) => [fold, members.map(printTypeExpression)] as const));
 }
 
-export function foldMemberTypeText(member: AssembledNode, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[], narrowing: FoldNarrowing, prefix: string): string {
-	return isFoldedCopy(member) ? narrowingTypeText(member, narrowedSlotsOf(member, nodeMap, kindEntries, narrowing, prefix), nodeMap, kindEntries) : `${prefix}${member.typeName}`;
+export function foldMemberType(member: AssembledNode, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[], narrowing: FoldNarrowing, prefix: string): TypeExpression {
+	return isFoldedCopy(member) ? narrowingType(member, narrowedSlotsOf(member, nodeMap, kindEntries, narrowing, prefix), nodeMap, kindEntries) : typeNamed(prefix, member.typeName);
 }
 
-function narrowingTypeText(member: AssembledNode, slots: readonly (readonly [accessor: string, read: string])[], nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): string {
-	return `{ readonly $type: ${kindDiscriminantExpr(member.foldedInto!.kind, nodeMap, kindEntries)}; ${slots.map(([accessor, read]) => `readonly ${accessor}: () => ${read}`).join('; ')} }`;
+export const foldMemberTypeText = (...args: Parameters<typeof foldMemberType>): string => printTypeExpression(foldMemberType(...args));
+
+function narrowingType(member: AssembledNode, slots: readonly (readonly [accessor: string, read: TypeExpression])[], nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): TypeExpression {
+	return objectType([
+		{ name: '$type', readonly: true, type: kindDiscriminantType(member.foldedInto!.kind, nodeMap, kindEntries) },
+		...slots.map(([accessor, read]) => ({ name: propertyName(accessor), readonly: true, type: functionType(read) }))
+	]);
 }
 
 function slotHintMembers(node: StructuralNode, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): PropertySignature[] {
@@ -1240,7 +1249,7 @@ function slotTypeParts(
 		if (comp.kind === 'literal') {
 			if (literalPart !== undefined) parts.push(literalPart(comp));
 		} else if (comp.kind === 'nodeKind') {
-			parts.push(nodeType(comp.rawKind, comp.value, nodeMap, prefix, narrowing === undefined || kindEntries === undefined ? undefined : (member) => verbatimType(foldMemberTypeText(member, nodeMap, kindEntries, narrowing, prefix))));
+			parts.push(nodeType(comp.rawKind, comp.value, nodeMap, prefix, narrowing === undefined || kindEntries === undefined ? undefined : (member) => foldMemberType(member, nodeMap, kindEntries, narrowing, prefix)));
 		} else if (missing) {
 			missingKindTypes.set(comp.rawKind, comp.value);
 			parts.push(typeNamed(prefix, comp.value));
@@ -1259,8 +1268,8 @@ function narrowedParts(
 	prefix: string
 ): TypeExpression[] {
 	if (narrowing !== undefined && kindEntries === undefined) throw new Error('types: a slot type narrowed at its fold positions needs the kind entries to write them.');
-	const narrowed = narrowing === undefined ? undefined : foldPositionTypes(field.values, narrowing, nodeMap, kindEntries!, prefix);
-	return uniqueTypes(parts.flatMap((part) => narrowed?.get(printTypeExpression(part))?.map(verbatimType) ?? [part]));
+	const narrowed = narrowing === undefined ? undefined : foldPositionExpressions(field.values, narrowing, nodeMap, kindEntries!, prefix);
+	return uniqueTypes(parts.flatMap((part) => narrowed?.get(printTypeExpression(part)) ?? [part]));
 }
 
 function supertypeRefsOf(node: AssembledNode | undefined): readonly NodeOrTerminal[] {

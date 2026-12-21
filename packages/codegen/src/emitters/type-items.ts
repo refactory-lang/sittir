@@ -9,7 +9,8 @@ export type DeclaredItem = Exclude<TypesItem, { readonly kind: 'verbatim' }>;
 const commentOf = (item: DeclaredItem): string => (item.comment ?? []).map((line) => `// ${line}\n`).join('');
 
 function printAlias(item: TypeAliasItem): string {
-	return `${item.exported ? 'export ' : ''}type ${item.name} = ${printTypeExpression(item.type)};`;
+	const value = item.type.kind === 'objectType' && item.type.members.length > 0 ? `{\n${printMembers(item.type.members, 1)}}` : printTypeExpression(item.type);
+	return `${item.exported ? 'export ' : ''}type ${item.name} = ${value};`;
 }
 
 function printMembers(members: readonly PropertySignature[], depth: number): string {

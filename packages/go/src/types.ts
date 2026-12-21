@@ -4764,7 +4764,10 @@ export interface FieldDeclarationListGroup {
 export interface FieldDeclarationArm {
 	readonly $type: TSKindId.FieldDeclarationArm;
 	readonly _type:
-		| { readonly $type: TSKindId.PointerType; readonly type: () => Identifier | QualifiedType | GenericType }
+		| {
+				readonly $type: TSKindId.PointerType;
+				readonly type: () => Identifier | QualifiedType | GenericType;
+		  }
 		| Identifier
 		| QualifiedType
 		| GenericType;
@@ -4783,7 +4786,10 @@ export interface FieldDeclarationArm {
 		>;
 	};
 	readonly type: () =>
-		| { readonly $type: TSKindId.PointerType; readonly type: () => Identifier | QualifiedType | GenericType }
+		| {
+				readonly $type: TSKindId.PointerType;
+				readonly type: () => Identifier | QualifiedType | GenericType;
+		  }
 		| Identifier
 		| QualifiedType
 		| GenericType;
