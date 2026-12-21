@@ -156,6 +156,20 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('a generated reader against the
 		expect(JSON.stringify(want)).toContain('"bounds"');
 	});
 
+	it('reads an empty list when no route of a joined name matches, as the interpreter does', async () => {
+		const want = await agrees('joined-none', withPredicatesInBounds, 'trait T { type A; }\n');
+		expect(JSON.stringify(want)).toContain('"bounds":[]');
+		await agrees('split-none', withSplitBounds, 'type A<T> = Vec<T>;\n');
+	});
+
+	it('projects the parts of a joined name only when more than one contributes or a split is counted', async () => {
+		const { text, diagnostics } = emitThroughPin('src/portable/project.ts', await inputFor('rust', withPredicatesInBounds));
+		expect(diagnostics).toEqual([]);
+		const reads = text!.match(/const bounds_i\d+ = .*/g) ?? [];
+		expect(reads.length).toBeGreaterThan(1);
+		expect(reads.filter((line) => !line.includes('= bounds_flat && '))).toEqual([]);
+	});
+
 	it('reads a route that counts a split, as the interpreter does', async () => {
 		const want = await agrees('split', withSplitBounds, 'type A<T> where T: Clone = Vec<T> where T: Copy;\n');
 		expect(JSON.stringify(want)).toContain('"bounds"');

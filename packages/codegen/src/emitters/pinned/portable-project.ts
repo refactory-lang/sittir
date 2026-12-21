@@ -963,16 +963,16 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 					body.push(constant(`${name}_t${k}`, route.anchored === undefined ? and(holds) : t.false));
 				});
 				body.push(constant(`${name}_j`, own.reduceRight<Expression>((otherwise, _, k) => ternary(binary(id(`${name}_at`), '===', num(k)), id(`${name}_t${k}`), otherwise), t.false)));
-				const part = (k: number): Expression => ternary(id(`${name}_p${k}`), readItem(id(`${name}_s${k}`), modeOf(own[k]!), own[k]), id('undefined'));
+				const part = (k: number): Expression => ternary(and([id(`${name}_flat`), id(`${name}_p${k}`)]), readItem(id(`${name}_s${k}`), modeOf(own[k]!), own[k]), id('undefined'));
 				stated.forEach((k) => {
 					body.push(constant(`${name}_p${k}`, ternary(id(`${name}_j`), id(`${name}_t${k}`), binary(id(`${name}_at`), '===', num(k)))));
-					body.push(constant(`${name}_i${k}`, part(k)));
 				});
 				const sizes = stated.map((k) => paren(ternary(id(`${name}_p${k}`), num(1), num(0))));
 				const splitAt = own.flatMap((route, k) => (route.split === undefined ? [] : [k]));
 				body.push(constant(`${name}_flat`, and([binary(id(`${name}_at`), '!==', id('undefined')), or([binary(sizes.reduce<Expression>((sum, size) => binary(sum, '+', size), num(0)), '>', num(1)), ...splitAt.map((k) => binary(id(`${name}_at`), '===', num(k)))])])));
+				stated.forEach((k) => body.push(constant(`${name}_i${k}`, part(k))));
 				body.push(constant(`${name}_flatItems`, call(dot(t.array(...stated.map((k) => binary(id(`${name}_i${k}`), '??', t.array()))), 'flat'))));
-				routeMembers.push({ name, seated: `${name}_seated`, held: ternary(id(`${name}_flat`), id(`${name}_flatItems`), held) });
+				routeMembers.push(listed && !apart ? { name, held: ternary(id(`${name}_flat`), id(`${name}_flatItems`), held) } : { name, seated: `${name}_seated`, held: ternary(id(`${name}_flat`), id(`${name}_flatItems`), held) });
 				const lengthOf = (k: number): Expression => paren(ternary(binary(id(`${name}_i${k}`), '===', id('undefined')), num(0), ternary(call(dot(id('Array'), 'isArray'), id(`${name}_i${k}`)), dot(id(`${name}_i${k}`), 'length'), num(1))));
 				const counted = stated.filter((k) => own[k]!.split !== undefined);
 				const keys = [...new Set(counted.map((k) => own[k]!.split!))];
