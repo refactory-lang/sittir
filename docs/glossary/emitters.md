@@ -5119,28 +5119,6 @@ Builds `src/kinds.ts` through the pinned builders: the type import of `ERROR_KIN
 
 `TSKindId` is frozen right after its declaration.
 
-### `packages/codegen/src/emitters/types.ts::makeInliningLookupUnion`
-
-```text
-/**
- * Return a no-op `LookupUnion` that always returns `undefined`, forcing the
- * emitter to inline every field and child union directly.
- *
- * @remarks
- * Field and child unions are always inlined: an alias per union would need
- * an auto-generated name, and inlining makes each field type
- * self-describing.
- *
- * @returns A `LookupUnion` function that unconditionally returns `undefined`.
- */
-```
-
-```text
-// ---------------------------------------------------------------------------
-// LookupUnion factory
-// ---------------------------------------------------------------------------
-```
-
 ### `packages/codegen/src/emitters/types.ts::emitLeafTerminalAliases`
 
 ```text
@@ -7455,20 +7433,6 @@ After the namespaces, one `Empty<TypeName>` interface per empty form. It extends
 // ---------------------------------------------------------------------------
 // Node category collection
 // ---------------------------------------------------------------------------
-```
-
-### `packages/codegen/src/emitters/types.ts::LookupUnion`
-
-```text
-// ---------------------------------------------------------------------------
-// Interface emitters
-// ---------------------------------------------------------------------------
-```
-
-```text
-// `fieldsOf` → `nodeFields(node)` (getter on AssembledNodeBase +
-// subclass overrides). One source: each class owns the semantics for
-// its own interface surface.
 ```
 
 ### `packages/codegen/src/emitters/types.ts::emitInterface`
