@@ -461,9 +461,9 @@ The recipe, for `src/types.ts`, `src/types-internal.ts` and `src/kinds.ts` (`emi
 
 **Status:** `src/kinds.ts` is done, in its own PR: its emit input is the enum's members and the `ERROR` member's name, and the generated text changes in layout only. `src/types.ts` and `src/types-internal.ts` are built together by one 1700-line pass whose output is assembled as lines, so they move in four PRs (A to D) that each turn sections into declarations built from a shared plain-data type expression model; the sections not yet moved are verbatim items the pinned emitter reads into nodes, and the last PR deletes that item kind. A is done: the leaf maps, the kind-id lookups, the scoped kind enums, the leaf and token aliases and the supertype namespaces. The remaining parts:
 
-- **B:** the interfaces with all their members, slot and field hints included since a hint is a member of its interface, plus the supertype unions. B carries a transitional `verbatimType` leaf, built only by the types emitter and gone from the interface, hint and union path when B merges.
+- **B:** the interfaces with all their members, slot and field hints included since a hint is a member of its interface, plus the supertype unions. B carries a transitional `verbatimType` leaf, gone from the interface, hint and union path when B merges. One may exist only transiently, inside a printer called with text, or in the types module's emit input until B and C convert its producers; no other emitter's input ever stores one.
 - **C:** the namespace interfaces and the `Config`, `Bound`, `Loose` and `BuildArgs` sugar, the `*Ns` and surface interfaces.
-- **D:** `src/types-internal.ts`, the imports derived from the model, and deleting the verbatim section kind and the `verbatimType` leaf, under the none-remains test.
+- **D:** `src/types-internal.ts`, the imports derived from the model, and deleting the verbatim section kind. D proves that no emit input holds a verbatim section or a `verbatimType`: the none-remains test asserts it over every module's emit input. The leaf itself stays while `factories.ts` and `wrap.ts` pass element text to the shared printers (`arrayTypeOf`, `slotListTypeOf`), and Task 15 deletes it.
 
 ### Task 11: Client utils
 
@@ -494,6 +494,7 @@ May split into two PRs (objects and records, then raw) if the diff passes review
 ### Task 15: Wrap
 
 The recipe, for `src/wrap.ts` (`emitters/wrap.ts`, `node-members.ts`, `node-projection.ts`, `node-projection-cache.ts`, `node-common.ts`).
+- **The `verbatimType` leaf is deleted here.** Task 14 and this task convert the last callers that pass the shared printers text (`factories.ts`, then `wrap.ts`). The leaf goes with them, and the none-remains test then asserts that the type expression model has no such variant.
 
 ### Task 16: Node tests
 
