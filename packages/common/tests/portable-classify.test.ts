@@ -263,7 +263,7 @@ describe('classifierOf refinements', () => {
 				[METHOD]: [
 					{ path: 'declaration.member.constructor', within: [], test: [{ up: 0, via: [], plan: { op: 'eq', text: 'new', slots: { [METHOD]: 0 } } }] },
 					{ path: 'declaration.member.method', within: [], test: [{ up: 0, via: [], plan: { op: 'present', slots: { [METHOD]: 0 } } }] },
-					{ path: 'declaration.member.method.public', within: [], test: [{ up: 0, via: [], plan: { op: 'present', slots: { [METHOD]: 1 } } }] },
+					{ path: 'declaration.member.method.public', within: [], test: [{ up: 0, via: [], plan: { op: 'present', slots: { [METHOD]: 1 } } }], refines: ['declaration.member.method'] },
 					{ path: 'declaration.member.method', within: [], test: [] }
 				]
 			}

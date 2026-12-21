@@ -16,11 +16,15 @@ export interface PortableCondition {
 	readonly plan: QueryPlan<QuerySubject>;
 }
 
-/** A way a kind reads as a vocabulary path: its placement, nearest enclosing kind first (`null` admits any kind), and the conditions that must all hold. */
+/**
+ * A way a kind reads as a vocabulary path: its placement, nearest enclosing kind first (`null` admits any kind), the conditions that must all
+ * hold, and the paths of the kind's other entries it refines, which it reads in place of whenever both hold.
+ */
 export interface PortableReadEntry {
 	readonly path: string;
 	readonly within: readonly (number | null)[];
 	readonly test: readonly PortableCondition[];
+	readonly refines?: readonly string[];
 }
 
 /**
