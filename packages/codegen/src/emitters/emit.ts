@@ -20,6 +20,7 @@ import { emitTypesModules } from './types.ts';
 import { constsEmitInput } from './consts.ts';
 import type { ConstsEmitInput, OptionsEmitInput } from './inputs/consts-options.ts';
 import type { KindsEmitInput } from './inputs/kinds.ts';
+import type { TypesEmitInput } from './inputs/types.ts';
 import { addressTablesFor, optionsEmitInput } from './options.ts';
 import { collectSitePreferences } from '../compiler/model/site-preferences.ts';
 import { isEmitInput } from './is.ts';
@@ -65,8 +66,8 @@ export interface EmitAllResult {
 	builderNamespaceFiles: Readonly<Record<string, string>>;
 	from: string;
 	wrap: string;
-	types: string;
-	typesInternal: string;
+	types: TypesEmitInput;
+	typesInternal: TypesEmitInput;
 	kinds: KindsEmitInput;
 	consts: ConstsEmitInput;
 	options: OptionsEmitInput;

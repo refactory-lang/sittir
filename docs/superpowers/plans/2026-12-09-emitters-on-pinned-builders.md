@@ -13,7 +13,7 @@
 
 **Spec:** `docs/superpowers/specs/2026-12-09-emitters-on-pinned-builders-design.md` (approved by the user, 2026-12-09).
 
-**Status:** Task 1 done (2026-12-10): its census is in Task 1 notes, and it added Task 22b. Task 22 is out: the vocabulary generator isn't migrated (the user, 2026-12-10, "Leave it out"). Task 5 done: the `emit` mode, with the portable build as its first module. Task 6 done: the four small modules. Task 7 done: the three engine modules. Task 8 done: the consts and options modules. Task 9 done: the type guards. Task 10 in part: `src/kinds.ts` is on the pinned builders; `src/types.ts` and `src/types-internal.ts` remain. The other tasks from 2 on keep their own checkboxes. Executor: sittir-implement, one task per PR unless a task says otherwise. They start once the model package plan's Part 2 merges (the user, 2026-12-11: "After model Part 2"), with that plan's Part 3 fitted in between them. Each PR ticks its task and this line.
+**Status:** Task 1 done (2026-12-10): its census is in Task 1 notes, and it added Task 22b. Task 22 is out: the vocabulary generator isn't migrated (the user, 2026-12-10, "Leave it out"). Task 5 done: the `emit` mode, with the portable build as its first module. Task 6 done: the four small modules. Task 7 done: the three engine modules. Task 8 done: the consts and options modules. Task 9 done: the type guards. Task 10 in part: `src/kinds.ts` is on the pinned builders, and `src/types.ts` and `src/types-internal.ts` are on them with their later sections still verbatim. The other tasks from 2 on keep their own checkboxes. Executor: sittir-implement, one task per PR unless a task says otherwise. They start once the model package plan's Part 2 merges (the user, 2026-12-11: "After model Part 2"), with that plan's Part 3 fitted in between them. Each PR ticks its task and this line.
 
 ## Global Constraints
 
@@ -38,7 +38,7 @@
 **Generation**
 - Generated source stays ASCII.
 - No generation step reads facts back out of generated text. The one exception is the bundle hash, over `node.rs` and `options.rs` as written.
-- The `emit` memo keeps one entry per output file.
+- The `emit` memo keeps one entry per grammar and module, replaced when its emit input or its emitter changes. The output file a request names is part of its input, not of its key.
 
 **Repo rules**
 - Hand-written source under `packages/codegen/src/` and `packages/tools/src/` carries no explanatory comments.
@@ -399,7 +399,7 @@ The portable build emitter moves in as its first module. `portable/build.ts` sta
   - `const EMITTERS: { readonly [M in EmitModule]: PinnedEmitter<M> }`
   - `emitInProcess<M extends EmitModule>(request: EmitRequest<M>): Promise<EmitOutput>`. It opens the engine of the key's language for the call and disposes it, as the portable emitter does now. A `PinnedGap` becomes an `emit-pinned-gap` diagnostic, with `text` absent.
 - Produces, in `packages/codegen/src/bindings/read.ts`:
-  - `emitModule<M extends EmitModule>(request: EmitRequest<M>): Promise<EmitOutput>`, which is `runPinned('emit', request)` with memo slot `request.file`.
+  - `emitModule<M extends EmitModule>(grammar: string, request: EmitRequest<M>): Promise<EmitOutput>`, which is `runPinned('emit', request)` with the memo slot of the grammar and the module.
 - Produces, in `packages/codegen/src/bindings/pinned-memo.ts`:
   - `PinnedMemo.read<T>(mode: string, input: string, run: () => Promise<T>, slot?: string): Promise<T>`. With a slot, the entry is `<mode>/<sha256(slot)>.json` and holds `{ reader, input: sha256(input), value }`. A hit needs both to match; a miss overwrites the entry.
 - Produces, in `packages/codegen/src/generate.ts`:
@@ -459,7 +459,11 @@ The recipe, for `src/is.ts` (`emitters/is.ts`, `emitters/membership.ts`).
 
 The recipe, for `src/types.ts`, `src/types-internal.ts` and `src/kinds.ts` (`emitters/types.ts::emitTypesModules`, `emitters/kind-discriminant.ts`).
 
-**Status:** `src/kinds.ts` is done, in its own PR: its emit input is the enum's members and the `ERROR` member's name, and the generated text changes in layout only. `src/types.ts` and `src/types-internal.ts` are built together by one 1700-line pass whose output is assembled as lines, so they move after it, in their own PR or PRs.
+**Status:** `src/kinds.ts` is done, in its own PR: its emit input is the enum's members and the `ERROR` member's name, and the generated text changes in layout only. `src/types.ts` and `src/types-internal.ts` are built together by one 1700-line pass whose output is assembled as lines, so they move in four PRs (A to D) that each turn sections into declarations built from a shared plain-data type expression model; the sections not yet moved are verbatim items the pinned emitter reads into nodes, and the last PR deletes that item kind. A is done: the leaf maps, the kind-id lookups, the scoped kind enums, the leaf and token aliases and the supertype namespaces. The remaining parts:
+
+- **B:** the interfaces with all their members, slot and field hints included since a hint is a member of its interface, plus the supertype unions. B carries a transitional `verbatimType` leaf, built only by the types emitter and gone from the interface, hint and union path when B merges.
+- **C:** the namespace interfaces and the `Config`, `Bound`, `Loose` and `BuildArgs` sugar, the `*Ns` and surface interfaces.
+- **D:** `src/types-internal.ts`, the imports derived from the model, and deleting the verbatim section kind and the `verbatimType` leaf, under the none-remains test.
 
 ### Task 11: Client utils
 

@@ -2,7 +2,6 @@
 
 import type { ConstDeclaration, VarDeclaration, TypeDeclaration, TSKindId } from './types.js';
 export type * from './types.js';
-
 export type Declaration = ConstDeclaration | TypeDeclaration | VarDeclaration;
 
 export namespace Declaration {

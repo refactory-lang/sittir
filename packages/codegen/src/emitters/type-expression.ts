@@ -1,0 +1,63 @@
+import { asciiJson } from '../util/generated-source.ts';
+import type { PredefinedTypeName, PropertyName, PropertySignature, TypeExpression } from './inputs/type-expression.ts';
+
+const PREDEFINED: ReadonlySet<string> = new Set<PredefinedTypeName>(['string', 'number', 'bigint', 'boolean', 'never', 'undefined', 'unknown']);
+
+export const predefinedType = (name: PredefinedTypeName): TypeExpression => ({ kind: 'predefinedType', name });
+
+export const typeIdentifier = (name: string): TypeExpression => (PREDEFINED.has(name) ? predefinedType(name as PredefinedTypeName) : { kind: 'typeIdentifier', name });
+
+export const qualifiedIdentifier = (qualifier: string, name: string): TypeExpression => ({ kind: 'qualifiedIdentifier', qualifier, name });
+
+export const genericType = (name: string, first: TypeExpression, ...rest: TypeExpression[]): TypeExpression => ({ kind: 'genericType', name, typeArguments: [first, ...rest] });
+
+export function literalType(value: string | number | boolean): TypeExpression {
+	if (typeof value === 'number' && !Number.isSafeInteger(value)) throw new Error(`a literal type holds a non-negative integer, not ${value}`);
+	if (typeof value === 'number' && value < 0) throw new Error(`a literal type holds a non-negative integer, not ${value}`);
+	return { kind: 'literalType', value };
+}
+
+export function unionType(members: readonly TypeExpression[]): TypeExpression {
+	const [first, second, ...rest] = members;
+	if (first === undefined) return predefinedType('never');
+	if (second === undefined) return first;
+	return { kind: 'unionType', members: [first, second, ...rest] };
+}
+
+export function intersectionType(first: TypeExpression, second: TypeExpression, ...rest: TypeExpression[]): TypeExpression {
+	return { kind: 'intersectionType', members: [first, second, ...rest] };
+}
+
+export const objectType = (members: readonly PropertySignature[]): TypeExpression => ({ kind: 'objectType', members });
+
+export const stringUnionType = (values: readonly string[]): TypeExpression => unionType(values.map((value) => literalType(value)));
+
+const printPropertyName = (name: PropertyName): string => (typeof name === 'string' ? name : `[${printTypeExpression(name.key)}]`);
+
+export function computedPropertyName(key: TypeExpression): PropertyName {
+	if (key.kind !== 'qualifiedIdentifier' && key.kind !== 'literalType') throw new Error(`a computed property name is a qualified identifier or a literal, not a ${key.kind}`);
+	if (key.kind === 'literalType' && typeof key.value === 'boolean') throw new Error('a computed property name is not a boolean literal');
+	return { kind: 'computedPropertyName', key };
+}
+
+const operand = (type: TypeExpression): string => (type.kind === 'unionType' ? `(${printTypeExpression(type)})` : printTypeExpression(type));
+
+export function printTypeExpression(type: TypeExpression): string {
+	switch (type.kind) {
+		case 'predefinedType':
+		case 'typeIdentifier':
+			return type.name;
+		case 'qualifiedIdentifier':
+			return `${type.qualifier}.${type.name}`;
+		case 'genericType':
+			return `${type.name}<${type.typeArguments.map(printTypeExpression).join(', ')}>`;
+		case 'literalType':
+			return typeof type.value === 'string' ? asciiJson(type.value) : String(type.value);
+		case 'unionType':
+			return type.members.map(printTypeExpression).join(' | ');
+		case 'intersectionType':
+			return type.members.map(operand).join(' & ');
+		case 'objectType':
+			return type.members.length === 0 ? '{}' : `{ ${type.members.map((member) => `${member.readonly === true ? 'readonly ' : ''}${printPropertyName(member.name)}${member.optional === true ? '?' : ''}: ${printTypeExpression(member.type)};`).join(' ')} }`;
+	}
+}

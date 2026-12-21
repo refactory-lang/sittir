@@ -14,7 +14,6 @@ import type {
 	TSKindId
 } from './types.js';
 export type * from './types.js';
-
 export type ExpressionWithinForInClause = Expression | LambdaExpression;
 
 export type RightHandSide = Expression | ExpressionList | PatternList | Yield;
