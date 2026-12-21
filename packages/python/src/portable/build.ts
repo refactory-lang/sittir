@@ -4594,46 +4594,316 @@ type declaration_function$170_decorators$Item =
 	| false
 	| number
 	| true
-	| {
-			readonly $path: 'literal.boolean.false';
-			readonly $value: false;
-	  }
-	| {
-			readonly $path: 'false';
-			readonly $value: false;
-	  }
-	| {
-			readonly $path: 'literal.boolean.true';
-			readonly $value: true;
-	  }
-	| {
-			readonly $path: 'true';
-			readonly $value: true;
-	  }
-	| {
-			readonly $path: 'literal.number.float';
-			readonly $value: number;
-	  }
-	| {
-			readonly $path: 'float';
-			readonly $value: number;
-	  }
-	| {
-			readonly $path: 'literal.number.integer';
-			readonly $value: number;
-	  }
-	| {
-			readonly $path: 'integer';
-			readonly $value: number;
-	  }
-	| {
-			readonly $path: 'literal.number.integer.big';
-			readonly $value: bigint;
-	  }
-	| {
-			readonly $path: 'big';
-			readonly $value: bigint;
-	  }
+	| ArmInput<BuildInput<PythonMap, 'expression.assignment'>, expression_assignment$Slots>
+	| ArmInput<TailInput<PythonMap, 'expression.assignment', 'assignment'>, expression_assignment$Slots>
+	| PythonMap['nodes']['expression.assignment']
+	| ArmInput<BuildInput<PythonMap, 'expression.await'>, expression_await$Slots>
+	| ArmInput<TailInput<PythonMap, 'expression.await', 'await'>, expression_await$Slots>
+	| PythonMap['nodes']['expression.await']
+	| ArmInput<BuildInput<PythonMap, 'expression.binary.arithmetic.add'>, expression_binary_arithmetic_add$Slots>
+	| ArmInput<TailInput<PythonMap, 'expression.binary.arithmetic.add', 'add'>, expression_binary_arithmetic_add$Slots>
+	| PythonMap['nodes']['expression.binary.arithmetic.add']
+	| ArmInput<BuildInput<PythonMap, 'expression.binary.arithmetic.divide'>, expression_binary_arithmetic_divide$Slots>
+	| ArmInput<
+			TailInput<PythonMap, 'expression.binary.arithmetic.divide', 'divide'>,
+			expression_binary_arithmetic_divide$Slots
+	  >
+	| PythonMap['nodes']['expression.binary.arithmetic.divide']
+	| ArmInput<
+			BuildInput<PythonMap, 'expression.binary.arithmetic.exponent'>,
+			expression_binary_arithmetic_exponent$Slots
+	  >
+	| ArmInput<
+			TailInput<PythonMap, 'expression.binary.arithmetic.exponent', 'exponent'>,
+			expression_binary_arithmetic_exponent$Slots
+	  >
+	| PythonMap['nodes']['expression.binary.arithmetic.exponent']
+	| ArmInput<
+			BuildInput<PythonMap, 'expression.binary.arithmetic.floor_divide'>,
+			expression_binary_arithmetic_floor_divide$Slots
+	  >
+	| ArmInput<
+			TailInput<PythonMap, 'expression.binary.arithmetic.floor_divide', 'floor_divide'>,
+			expression_binary_arithmetic_floor_divide$Slots
+	  >
+	| PythonMap['nodes']['expression.binary.arithmetic.floor_divide']
+	| ArmInput<BuildInput<PythonMap, 'expression.binary.arithmetic.modulo'>, expression_binary_arithmetic_modulo$Slots>
+	| ArmInput<
+			TailInput<PythonMap, 'expression.binary.arithmetic.modulo', 'modulo'>,
+			expression_binary_arithmetic_modulo$Slots
+	  >
+	| PythonMap['nodes']['expression.binary.arithmetic.modulo']
+	| ArmInput<
+			BuildInput<PythonMap, 'expression.binary.arithmetic.multiply'>,
+			expression_binary_arithmetic_multiply$Slots
+	  >
+	| ArmInput<
+			TailInput<PythonMap, 'expression.binary.arithmetic.multiply', 'multiply'>,
+			expression_binary_arithmetic_multiply$Slots
+	  >
+	| PythonMap['nodes']['expression.binary.arithmetic.multiply']
+	| ArmInput<
+			BuildInput<PythonMap, 'expression.binary.arithmetic.subtract'>,
+			expression_binary_arithmetic_subtract$Slots
+	  >
+	| ArmInput<
+			TailInput<PythonMap, 'expression.binary.arithmetic.subtract', 'subtract'>,
+			expression_binary_arithmetic_subtract$Slots
+	  >
+	| PythonMap['nodes']['expression.binary.arithmetic.subtract']
+	| ArmInput<BuildInput<PythonMap, 'expression.binary.bitwise.and'>, expression_binary_bitwise_and$Slots>
+	| ArmInput<TailInput<PythonMap, 'expression.binary.bitwise.and', 'bitwise.and'>, expression_binary_bitwise_and$Slots>
+	| PythonMap['nodes']['expression.binary.bitwise.and']
+	| ArmInput<BuildInput<PythonMap, 'expression.binary.bitwise.or'>, expression_binary_bitwise_or$Slots>
+	| ArmInput<TailInput<PythonMap, 'expression.binary.bitwise.or', 'bitwise.or'>, expression_binary_bitwise_or$Slots>
+	| PythonMap['nodes']['expression.binary.bitwise.or']
+	| ArmInput<BuildInput<PythonMap, 'expression.binary.bitwise.xor'>, expression_binary_bitwise_xor$Slots>
+	| ArmInput<TailInput<PythonMap, 'expression.binary.bitwise.xor', 'xor'>, expression_binary_bitwise_xor$Slots>
+	| PythonMap['nodes']['expression.binary.bitwise.xor']
+	| ArmInput<BuildInput<PythonMap, 'expression.binary.comparison.chain'>, expression_binary_comparison_chain$Slots>
+	| ArmInput<
+			TailInput<PythonMap, 'expression.binary.comparison.chain', 'chain'>,
+			expression_binary_comparison_chain$Slots
+	  >
+	| PythonMap['nodes']['expression.binary.comparison.chain']
+	| BuildInput<PythonMap, 'expression.binary.comparison.equal'>
+	| TailInput<PythonMap, 'expression.binary.comparison.equal', 'equal'>
+	| PythonMap['nodes']['expression.binary.comparison.equal']
+	| BuildInput<PythonMap, 'expression.binary.comparison.greater'>
+	| TailInput<PythonMap, 'expression.binary.comparison.greater', 'greater'>
+	| PythonMap['nodes']['expression.binary.comparison.greater']
+	| BuildInput<PythonMap, 'expression.binary.comparison.greater_equal'>
+	| TailInput<PythonMap, 'expression.binary.comparison.greater_equal', 'greater_equal'>
+	| PythonMap['nodes']['expression.binary.comparison.greater_equal']
+	| BuildInput<PythonMap, 'expression.binary.comparison.less'>
+	| TailInput<PythonMap, 'expression.binary.comparison.less', 'less'>
+	| PythonMap['nodes']['expression.binary.comparison.less']
+	| BuildInput<PythonMap, 'expression.binary.comparison.less_equal'>
+	| TailInput<PythonMap, 'expression.binary.comparison.less_equal', 'less_equal'>
+	| PythonMap['nodes']['expression.binary.comparison.less_equal']
+	| BuildInput<PythonMap, 'expression.binary.comparison.not_equal'>
+	| TailInput<PythonMap, 'expression.binary.comparison.not_equal', 'not_equal'>
+	| PythonMap['nodes']['expression.binary.comparison.not_equal']
+	| BuildInput<PythonMap, 'expression.binary.comparison.not_equal.legacy'>
+	| TailInput<PythonMap, 'expression.binary.comparison.not_equal.legacy', 'legacy'>
+	| PythonMap['nodes']['expression.binary.comparison.not_equal.legacy']
+	| BuildInput<PythonMap, 'expression.binary.identity.is'>
+	| TailInput<PythonMap, 'expression.binary.identity.is', 'is'>
+	| PythonMap['nodes']['expression.binary.identity.is']
+	| BuildInput<PythonMap, 'expression.binary.identity.is_not'>
+	| TailInput<PythonMap, 'expression.binary.identity.is_not', 'is_not'>
+	| PythonMap['nodes']['expression.binary.identity.is_not']
+	| ArmInput<BuildInput<PythonMap, 'expression.binary.logical.and'>, expression_binary_logical_and$Slots>
+	| ArmInput<TailInput<PythonMap, 'expression.binary.logical.and', 'logical.and'>, expression_binary_logical_and$Slots>
+	| PythonMap['nodes']['expression.binary.logical.and']
+	| ArmInput<BuildInput<PythonMap, 'expression.binary.logical.or'>, expression_binary_logical_or$Slots>
+	| ArmInput<TailInput<PythonMap, 'expression.binary.logical.or', 'logical.or'>, expression_binary_logical_or$Slots>
+	| PythonMap['nodes']['expression.binary.logical.or']
+	| ArmInput<BuildInput<PythonMap, 'expression.binary.matrix_multiply'>, expression_binary_matrix_multiply$Slots>
+	| ArmInput<
+			TailInput<PythonMap, 'expression.binary.matrix_multiply', 'matrix_multiply'>,
+			expression_binary_matrix_multiply$Slots
+	  >
+	| PythonMap['nodes']['expression.binary.matrix_multiply']
+	| BuildInput<PythonMap, 'expression.binary.membership.in'>
+	| TailInput<PythonMap, 'expression.binary.membership.in', 'in'>
+	| PythonMap['nodes']['expression.binary.membership.in']
+	| BuildInput<PythonMap, 'expression.binary.membership.not_in'>
+	| TailInput<PythonMap, 'expression.binary.membership.not_in', 'not_in'>
+	| PythonMap['nodes']['expression.binary.membership.not_in']
+	| ArmInput<BuildInput<PythonMap, 'expression.binary.shift.left'>, expression_binary_shift_left$Slots>
+	| ArmInput<TailInput<PythonMap, 'expression.binary.shift.left', 'left'>, expression_binary_shift_left$Slots>
+	| PythonMap['nodes']['expression.binary.shift.left']
+	| ArmInput<BuildInput<PythonMap, 'expression.binary.shift.right'>, expression_binary_shift_right$Slots>
+	| ArmInput<TailInput<PythonMap, 'expression.binary.shift.right', 'right'>, expression_binary_shift_right$Slots>
+	| PythonMap['nodes']['expression.binary.shift.right']
+	| ArmInput<BuildInput<PythonMap, 'expression.call'>, expression_call$Slots>
+	| ArmInput<TailInput<PythonMap, 'expression.call', 'call'>, expression_call$Slots>
+	| PythonMap['nodes']['expression.call']
+	| BuildInput<PythonMap, 'expression.call.member'>
+	| TailInput<PythonMap, 'expression.call.member', 'call.member'>
+	| PythonMap['nodes']['expression.call.member']
+	| ArmInput<BuildInput<PythonMap, 'expression.collection.list'>, expression_collection_list$Slots>
+	| ArmInput<TailInput<PythonMap, 'expression.collection.list', 'collection.list'>, expression_collection_list$Slots>
+	| PythonMap['nodes']['expression.collection.list']
+	| ArmInput<BuildInput<PythonMap, 'expression.collection.map'>, expression_collection_map$Slots>
+	| ArmInput<TailInput<PythonMap, 'expression.collection.map', 'collection.map'>, expression_collection_map$Slots>
+	| PythonMap['nodes']['expression.collection.map']
+	| ArmInput<BuildInput<PythonMap, 'expression.collection.set'>, expression_collection_set$Slots>
+	| ArmInput<TailInput<PythonMap, 'expression.collection.set', 'collection.set'>, expression_collection_set$Slots>
+	| PythonMap['nodes']['expression.collection.set']
+	| ArmInput<BuildInput<PythonMap, 'expression.collection.tuple'>, expression_collection_tuple$Slots>
+	| ArmInput<TailInput<PythonMap, 'expression.collection.tuple', 'tuple'>, expression_collection_tuple$Slots>
+	| PythonMap['nodes']['expression.collection.tuple']
+	| ArmInput<BuildInput<PythonMap, 'expression.comprehension.generator'>, expression_comprehension_generator$Slots>
+	| ArmInput<
+			TailInput<PythonMap, 'expression.comprehension.generator', 'generator'>,
+			expression_comprehension_generator$Slots
+	  >
+	| PythonMap['nodes']['expression.comprehension.generator']
+	| ArmInput<BuildInput<PythonMap, 'expression.comprehension.list'>, expression_comprehension_list$Slots>
+	| ArmInput<
+			TailInput<PythonMap, 'expression.comprehension.list', 'comprehension.list'>,
+			expression_comprehension_list$Slots
+	  >
+	| PythonMap['nodes']['expression.comprehension.list']
+	| ArmInput<BuildInput<PythonMap, 'expression.comprehension.map'>, expression_comprehension_map$Slots>
+	| ArmInput<
+			TailInput<PythonMap, 'expression.comprehension.map', 'comprehension.map'>,
+			expression_comprehension_map$Slots
+	  >
+	| PythonMap['nodes']['expression.comprehension.map']
+	| ArmInput<BuildInput<PythonMap, 'expression.comprehension.set'>, expression_comprehension_set$Slots>
+	| ArmInput<
+			TailInput<PythonMap, 'expression.comprehension.set', 'comprehension.set'>,
+			expression_comprehension_set$Slots
+	  >
+	| PythonMap['nodes']['expression.comprehension.set']
+	| ArmInput<BuildInput<PythonMap, 'expression.conditional'>, expression_conditional$Slots>
+	| ArmInput<TailInput<PythonMap, 'expression.conditional', 'conditional'>, expression_conditional$Slots>
+	| PythonMap['nodes']['expression.conditional']
+	| ArmInput<BuildInput<PythonMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<PythonMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
+	| PythonMap['narrowings']['declaration.function']['decorators']['expression.lambda']
+	| BuildInput<PythonMap, 'expression.member'>
+	| PythonMap['nodes']['expression.member']
+	| ArmInput<BuildInput<PythonMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
+	| ArmInput<TailInput<PythonMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
+	| PythonMap['nodes']['expression.parenthesized']
+	| ArmInput<BuildInput<PythonMap, 'expression.subscript'>, expression_subscript$Slots>
+	| ArmInput<TailInput<PythonMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
+	| PythonMap['nodes']['expression.subscript']
+	| ArmInput<BuildInput<PythonMap, 'expression.unary.bitwise_not'>, expression_unary_bitwise_not$Slots>
+	| ArmInput<TailInput<PythonMap, 'expression.unary.bitwise_not', 'bitwise_not'>, expression_unary_bitwise_not$Slots>
+	| PythonMap['nodes']['expression.unary.bitwise_not']
+	| ArmInput<BuildInput<PythonMap, 'expression.unary.negation'>, expression_unary_negation$Slots>
+	| ArmInput<TailInput<PythonMap, 'expression.unary.negation', 'negation'>, expression_unary_negation$Slots>
+	| PythonMap['nodes']['expression.unary.negation']
+	| ArmInput<BuildInput<PythonMap, 'expression.unary.not'>, expression_unary_not$Slots>
+	| ArmInput<TailInput<PythonMap, 'expression.unary.not', 'not'>, expression_unary_not$Slots>
+	| PythonMap['nodes']['expression.unary.not']
+	| ArmInput<BuildInput<PythonMap, 'expression.unary.plus'>, expression_unary_plus$Slots>
+	| ArmInput<TailInput<PythonMap, 'expression.unary.plus', 'plus'>, expression_unary_plus$Slots>
+	| PythonMap['nodes']['expression.unary.plus']
+	| BuildInput<PythonMap, 'identifier'>
+	| PythonMap['nodes']['identifier']
+	| BuildInput<PythonMap, 'literal.boolean.false'>
+	| TailInput<PythonMap, 'literal.boolean.false', 'false'>
+	| PythonMap['nodes']['literal.boolean.false']
+	| BuildInput<PythonMap, 'literal.boolean.true'>
+	| TailInput<PythonMap, 'literal.boolean.true', 'true'>
+	| PythonMap['nodes']['literal.boolean.true']
+	| BuildInput<PythonMap, 'literal.ellipsis'>
+	| TailInput<PythonMap, 'literal.ellipsis', 'ellipsis'>
+	| PythonMap['nodes']['literal.ellipsis']
+	| BuildInput<PythonMap, 'literal.null'>
+	| TailInput<PythonMap, 'literal.null', 'null'>
+	| PythonMap['nodes']['literal.null']
+	| BuildInput<PythonMap, 'literal.number.float'>
+	| TailInput<PythonMap, 'literal.number.float', 'float'>
+	| PythonMap['nodes']['literal.number.float']
+	| BuildInput<PythonMap, 'literal.number.float.leading_point'>
+	| TailInput<PythonMap, 'literal.number.float.leading_point', 'leading_point'>
+	| PythonMap['nodes']['literal.number.float.leading_point']
+	| BuildInput<PythonMap, 'literal.number.float.scientific'>
+	| TailInput<PythonMap, 'literal.number.float.scientific', 'scientific'>
+	| PythonMap['nodes']['literal.number.float.scientific']
+	| BuildInput<PythonMap, 'literal.number.integer'>
+	| TailInput<PythonMap, 'literal.number.integer', 'integer'>
+	| PythonMap['nodes']['literal.number.integer']
+	| BuildInput<PythonMap, 'literal.number.integer.big'>
+	| TailInput<PythonMap, 'literal.number.integer.big', 'big'>
+	| PythonMap['nodes']['literal.number.integer.big']
+	| BuildInput<PythonMap, 'literal.number.integer.big.binary'>
+	| TailInput<PythonMap, 'literal.number.integer.big.binary', 'big.binary'>
+	| PythonMap['nodes']['literal.number.integer.big.binary']
+	| BuildInput<PythonMap, 'literal.number.integer.big.hex'>
+	| TailInput<PythonMap, 'literal.number.integer.big.hex', 'big.hex'>
+	| PythonMap['nodes']['literal.number.integer.big.hex']
+	| BuildInput<PythonMap, 'literal.number.integer.big.octal'>
+	| TailInput<PythonMap, 'literal.number.integer.big.octal', 'big.octal'>
+	| PythonMap['nodes']['literal.number.integer.big.octal']
+	| BuildInput<PythonMap, 'literal.number.integer.binary'>
+	| TailInput<PythonMap, 'literal.number.integer.binary', 'integer.binary'>
+	| PythonMap['nodes']['literal.number.integer.binary']
+	| BuildInput<PythonMap, 'literal.number.integer.hex'>
+	| TailInput<PythonMap, 'literal.number.integer.hex', 'integer.hex'>
+	| PythonMap['nodes']['literal.number.integer.hex']
+	| BuildInput<PythonMap, 'literal.number.integer.imaginary'>
+	| TailInput<PythonMap, 'literal.number.integer.imaginary', 'imaginary'>
+	| PythonMap['nodes']['literal.number.integer.imaginary']
+	| BuildInput<PythonMap, 'literal.number.integer.octal'>
+	| TailInput<PythonMap, 'literal.number.integer.octal', 'integer.octal'>
+	| PythonMap['nodes']['literal.number.integer.octal']
+	| BuildInput<PythonMap, 'literal.string'>
+	| TailInput<PythonMap, 'literal.string', 'string'>
+	| PythonMap['nodes']['literal.string']
+	| BuildInput<PythonMap, 'literal.string.bytes'>
+	| TailInput<PythonMap, 'literal.string.bytes', 'bytes'>
+	| PythonMap['nodes']['literal.string.bytes']
+	| BuildInput<PythonMap, 'literal.string.bytes.multiline'>
+	| TailInput<PythonMap, 'literal.string.bytes.multiline', 'bytes.multiline'>
+	| PythonMap['nodes']['literal.string.bytes.multiline']
+	| BuildInput<PythonMap, 'literal.string.bytes.raw'>
+	| TailInput<PythonMap, 'literal.string.bytes.raw', 'bytes.raw'>
+	| PythonMap['nodes']['literal.string.bytes.raw']
+	| BuildInput<PythonMap, 'literal.string.bytes.raw.multiline'>
+	| TailInput<PythonMap, 'literal.string.bytes.raw.multiline', 'bytes.raw.multiline'>
+	| PythonMap['nodes']['literal.string.bytes.raw.multiline']
+	| ArmInput<BuildInput<PythonMap, 'literal.string.concatenated'>, literal_string_concatenated$Slots>
+	| ArmInput<TailInput<PythonMap, 'literal.string.concatenated', 'concatenated'>, literal_string_concatenated$Slots>
+	| PythonMap['nodes']['literal.string.concatenated']
+	| ArmInput<BuildInput<PythonMap, 'literal.string.interpolated'>, literal_string_interpolated$Slots>
+	| ArmInput<TailInput<PythonMap, 'literal.string.interpolated', 'interpolated'>, literal_string_interpolated$Slots>
+	| PythonMap['nodes']['literal.string.interpolated']
+	| ArmInput<BuildInput<PythonMap, 'literal.string.interpolated.deferred'>, literal_string_interpolated_deferred$Slots>
+	| ArmInput<
+			TailInput<PythonMap, 'literal.string.interpolated.deferred', 'deferred'>,
+			literal_string_interpolated_deferred$Slots
+	  >
+	| PythonMap['nodes']['literal.string.interpolated.deferred']
+	| BuildInput<PythonMap, 'literal.string.interpolated.deferred.multiline'>
+	| TailInput<PythonMap, 'literal.string.interpolated.deferred.multiline', 'deferred.multiline'>
+	| PythonMap['nodes']['literal.string.interpolated.deferred.multiline']
+	| ArmInput<
+			BuildInput<PythonMap, 'literal.string.interpolated.deferred.raw'>,
+			literal_string_interpolated_deferred_raw$Slots
+	  >
+	| ArmInput<
+			TailInput<PythonMap, 'literal.string.interpolated.deferred.raw', 'deferred.raw'>,
+			literal_string_interpolated_deferred_raw$Slots
+	  >
+	| PythonMap['nodes']['literal.string.interpolated.deferred.raw']
+	| BuildInput<PythonMap, 'literal.string.interpolated.deferred.raw.multiline'>
+	| TailInput<PythonMap, 'literal.string.interpolated.deferred.raw.multiline', 'deferred.raw.multiline'>
+	| PythonMap['nodes']['literal.string.interpolated.deferred.raw.multiline']
+	| BuildInput<PythonMap, 'literal.string.interpolated.multiline'>
+	| TailInput<PythonMap, 'literal.string.interpolated.multiline', 'interpolated.multiline'>
+	| PythonMap['nodes']['literal.string.interpolated.multiline']
+	| ArmInput<BuildInput<PythonMap, 'literal.string.interpolated.raw'>, literal_string_interpolated_raw$Slots>
+	| ArmInput<
+			TailInput<PythonMap, 'literal.string.interpolated.raw', 'interpolated.raw'>,
+			literal_string_interpolated_raw$Slots
+	  >
+	| PythonMap['nodes']['literal.string.interpolated.raw']
+	| BuildInput<PythonMap, 'literal.string.interpolated.raw.multiline'>
+	| TailInput<PythonMap, 'literal.string.interpolated.raw.multiline', 'interpolated.raw.multiline'>
+	| PythonMap['nodes']['literal.string.interpolated.raw.multiline']
+	| BuildInput<PythonMap, 'literal.string.multiline'>
+	| TailInput<PythonMap, 'literal.string.multiline', 'string.multiline'>
+	| PythonMap['nodes']['literal.string.multiline']
+	| BuildInput<PythonMap, 'literal.string.raw'>
+	| TailInput<PythonMap, 'literal.string.raw', 'string.raw'>
+	| PythonMap['nodes']['literal.string.raw']
+	| BuildInput<PythonMap, 'literal.string.raw.multiline'>
+	| TailInput<PythonMap, 'literal.string.raw.multiline', 'string.raw.multiline'>
+	| PythonMap['nodes']['literal.string.raw.multiline']
+	| BuildInput<PythonMap, 'literal.string.unicode'>
+	| TailInput<PythonMap, 'literal.string.unicode', 'unicode'>
+	| PythonMap['nodes']['literal.string.unicode']
+	| ArmInput<BuildInput<PythonMap, 'pattern.rest'>, pattern_rest$206$Slots>
+	| ArmInput<TailInput<PythonMap, 'pattern.rest', 'rest'>, pattern_rest$206$Slots>
+	| PythonMap['narrowings']['declaration.function']['decorators']['pattern.rest']
 	| Unmapped<'python:as_pattern'>;
 const declaration_function$170_decorators = (value: declaration_function$Slots['decorators']) => {
 	if (typeof value === 'string') {
@@ -4669,46 +4939,256 @@ const declaration_function$170_decorators = (value: declaration_function$Slots['
 		return unseated('declaration.function.decorators', value);
 	}
 	switch (value.$path) {
+		case 'assignment':
+		case 'expression.assignment':
+			return b.decorator(expression_assignment$148(value));
+		case 'await':
+		case 'expression.await':
+			return b.decorator(expression_await$262(value));
+		case 'add':
+		case 'expression.binary.arithmetic.add':
+			return b.decorator(expression_binary_arithmetic_add$214(value));
+		case 'divide':
+		case 'expression.binary.arithmetic.divide':
+			return b.decorator(expression_binary_arithmetic_divide$214(value));
+		case 'exponent':
+		case 'expression.binary.arithmetic.exponent':
+			return b.decorator(expression_binary_arithmetic_exponent$214(value));
+		case 'floor_divide':
+		case 'expression.binary.arithmetic.floor_divide':
+			return b.decorator(expression_binary_arithmetic_floor_divide$214(value));
+		case 'modulo':
+		case 'expression.binary.arithmetic.modulo':
+			return b.decorator(expression_binary_arithmetic_modulo$214(value));
+		case 'multiply':
+		case 'expression.binary.arithmetic.multiply':
+			return b.decorator(expression_binary_arithmetic_multiply$214(value));
+		case 'subtract':
+		case 'expression.binary.arithmetic.subtract':
+			return b.decorator(expression_binary_arithmetic_subtract$214(value));
+		case 'bitwise.and':
+		case 'expression.binary.bitwise.and':
+			return b.decorator(expression_binary_bitwise_and$214(value));
+		case 'bitwise.or':
+		case 'expression.binary.bitwise.or':
+			return b.decorator(expression_binary_bitwise_or$214(value));
+		case 'xor':
+		case 'expression.binary.bitwise.xor':
+			return b.decorator(expression_binary_bitwise_xor$214(value));
+		case 'chain':
+		case 'expression.binary.comparison.chain':
+			return b.decorator(expression_binary_comparison_chain$218(value));
+		case 'equal':
+		case 'expression.binary.comparison.equal':
+			return unbuilt('declaration.function.decorators', value);
+		case 'greater':
+		case 'expression.binary.comparison.greater':
+			return unbuilt('declaration.function.decorators', value);
+		case 'greater_equal':
+		case 'expression.binary.comparison.greater_equal':
+			return unbuilt('declaration.function.decorators', value);
+		case 'less':
+		case 'expression.binary.comparison.less':
+			return unbuilt('declaration.function.decorators', value);
+		case 'less_equal':
+		case 'expression.binary.comparison.less_equal':
+			return unbuilt('declaration.function.decorators', value);
+		case 'not_equal':
+		case 'expression.binary.comparison.not_equal':
+			return unbuilt('declaration.function.decorators', value);
+		case 'legacy':
+		case 'expression.binary.comparison.not_equal.legacy':
+			return unbuilt('declaration.function.decorators', value);
+		case 'is':
+		case 'expression.binary.identity.is':
+			return unbuilt('declaration.function.decorators', value);
+		case 'is_not':
+		case 'expression.binary.identity.is_not':
+			return unbuilt('declaration.function.decorators', value);
+		case 'logical.and':
+		case 'expression.binary.logical.and':
+			return b.decorator(expression_binary_logical_and$213(value));
+		case 'logical.or':
+		case 'expression.binary.logical.or':
+			return b.decorator(expression_binary_logical_or$213(value));
+		case 'matrix_multiply':
+		case 'expression.binary.matrix_multiply':
+			return b.decorator(expression_binary_matrix_multiply$214(value));
+		case 'in':
+		case 'expression.binary.membership.in':
+			return unbuilt('declaration.function.decorators', value);
+		case 'not_in':
+		case 'expression.binary.membership.not_in':
+			return unbuilt('declaration.function.decorators', value);
+		case 'left':
+		case 'expression.binary.shift.left':
+			return b.decorator(expression_binary_shift_left$214(value));
+		case 'right':
+		case 'expression.binary.shift.right':
+			return b.decorator(expression_binary_shift_right$214(value));
+		case 'call':
+		case 'expression.call':
+			return b.decorator(expression_call$229(value));
+		case 'call.member':
+		case 'expression.call.member':
+			return unbuilt('declaration.function.decorators', value);
+		case 'collection.list':
+		case 'expression.collection.list':
+			return b.decorator(expression_collection_list$238(value));
+		case 'collection.map':
+		case 'expression.collection.map':
+			return b.decorator(expression_collection_map$241(value));
+		case 'collection.set':
+		case 'expression.collection.set':
+			return b.decorator(expression_collection_set$239(value));
+		case 'tuple':
+		case 'expression.collection.tuple':
+			return b.decorator(expression_collection_tuple$240(value));
+		case 'generator':
+		case 'expression.comprehension.generator':
+			return b.decorator(expression_comprehension_generator$246(value));
+		case 'comprehension.list':
+		case 'expression.comprehension.list':
+			return b.decorator(expression_comprehension_list$243(value));
+		case 'comprehension.map':
+		case 'expression.comprehension.map':
+			return b.decorator(expression_comprehension_map$244(value));
+		case 'comprehension.set':
+		case 'expression.comprehension.set':
+			return b.decorator(expression_comprehension_set$245(value));
+		case 'conditional':
+		case 'expression.conditional':
+			return b.decorator(expression_conditional$251(value));
+		case 'lambda':
+		case 'expression.lambda':
+			return b.decorator(expression_lambda$219(value));
+		case 'expression.member':
+			return unbuilt('declaration.function.decorators', value);
+		case 'parenthesized':
+		case 'expression.parenthesized':
+			return b.decorator(expression_parenthesized$247(value));
+		case 'subscript':
+		case 'expression.subscript':
+			return b.decorator(expression_subscript$227(value));
+		case 'bitwise_not':
+		case 'expression.unary.bitwise_not':
+			return b.decorator(expression_unary_bitwise_not$215(value));
+		case 'negation':
+		case 'expression.unary.negation':
+			return b.decorator(expression_unary_negation$215(value));
+		case 'not':
+		case 'expression.unary.not':
+			return b.decorator(expression_unary_not$212(value));
+		case 'plus':
+		case 'expression.unary.plus':
+			return b.decorator(expression_unary_plus$215(value));
+		case 'identifier':
+			return b.decorator(identifier$1(value));
 		case 'false':
 		case 'literal.boolean.false':
-			if (typeof value.$value === 'boolean') {
-				if (value.$value === false)
-					return b.decorator(literal_boolean_false$69({ $path: 'literal.boolean.false', $value: value.$value }));
-			}
-			return unbuilt('declaration.function.decorators', value);
+			return b.decorator(literal_boolean_false$69(value));
 		case 'true':
 		case 'literal.boolean.true':
-			if (typeof value.$value === 'boolean') {
-				if (value.$value === true)
-					return b.decorator(literal_boolean_true$68({ $path: 'literal.boolean.true', $value: value.$value }));
-			}
-			return unbuilt('declaration.function.decorators', value);
+			return b.decorator(literal_boolean_true$68(value));
+		case 'ellipsis':
+		case 'literal.ellipsis':
+			return b.decorator(literal_ellipsis$63(value));
+		case 'null':
+		case 'literal.null':
+			return b.decorator(literal_null$70(value));
 		case 'float':
 		case 'literal.number.float':
-			if (typeof value.$value === 'number') {
-				if (Number.isSafeInteger(value.$value)) {
-					return b.decorator(literal_number_integer$100({ $path: 'literal.number.integer', $value: value.$value }));
-				}
-				return b.decorator(literal_number_float$101({ $path: 'literal.number.float', $value: value.$value }));
-			}
-			return unbuilt('declaration.function.decorators', value);
+			return b.decorator(literal_number_float$101(value));
+		case 'leading_point':
+		case 'literal.number.float.leading_point':
+			return b.decorator(literal_number_float_leading_point$102(value));
+		case 'scientific':
+		case 'literal.number.float.scientific':
+			return b.decorator(literal_number_float_scientific$103(value));
 		case 'integer':
 		case 'literal.number.integer':
-			if (typeof value.$value === 'number') {
-				if (Number.isSafeInteger(value.$value)) {
-					return b.decorator(literal_number_integer$100({ $path: 'literal.number.integer', $value: value.$value }));
-				}
-				return b.decorator(literal_number_float$101({ $path: 'literal.number.float', $value: value.$value }));
-			}
-			return unbuilt('declaration.function.decorators', value);
+			return b.decorator(literal_number_integer$100(value));
 		case 'big':
 		case 'literal.number.integer.big':
-			if (typeof value.$value === 'bigint') {
-				return b.decorator(
-					literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value.$value })
-				);
-			}
+			return b.decorator(literal_number_integer_big$98(value));
+		case 'big.binary':
+		case 'literal.number.integer.big.binary':
+			return b.decorator(literal_number_integer_big_binary$94(value));
+		case 'big.hex':
+		case 'literal.number.integer.big.hex':
+			return b.decorator(literal_number_integer_big_hex$90(value));
+		case 'big.octal':
+		case 'literal.number.integer.big.octal':
+			return b.decorator(literal_number_integer_big_octal$92(value));
+		case 'integer.binary':
+		case 'literal.number.integer.binary':
+			return b.decorator(literal_number_integer_binary$95(value));
+		case 'integer.hex':
+		case 'literal.number.integer.hex':
+			return b.decorator(literal_number_integer_hex$91(value));
+		case 'imaginary':
+		case 'literal.number.integer.imaginary':
 			return unbuilt('declaration.function.decorators', value);
+		case 'integer.octal':
+		case 'literal.number.integer.octal':
+			return b.decorator(literal_number_integer_octal$93(value));
+		case 'string':
+		case 'literal.string':
+			return b.decorator(literal_string$253(value));
+		case 'bytes':
+		case 'literal.string.bytes':
+			return b.decorator(literal_string_bytes$253(value));
+		case 'bytes.multiline':
+		case 'literal.string.bytes.multiline':
+			return unbuilt('declaration.function.decorators', value);
+		case 'bytes.raw':
+		case 'literal.string.bytes.raw':
+			return unbuilt('declaration.function.decorators', value);
+		case 'bytes.raw.multiline':
+		case 'literal.string.bytes.raw.multiline':
+			return unbuilt('declaration.function.decorators', value);
+		case 'concatenated':
+		case 'literal.string.concatenated':
+			return b.decorator(literal_string_concatenated$252(value));
+		case 'interpolated':
+		case 'literal.string.interpolated':
+			return b.decorator(literal_string_interpolated$253(value));
+		case 'deferred':
+		case 'literal.string.interpolated.deferred':
+			return b.decorator(literal_string_interpolated_deferred$253(value));
+		case 'deferred.multiline':
+		case 'literal.string.interpolated.deferred.multiline':
+			return unbuilt('declaration.function.decorators', value);
+		case 'deferred.raw':
+		case 'literal.string.interpolated.deferred.raw':
+			return b.decorator(literal_string_interpolated_deferred_raw$253(value));
+		case 'deferred.raw.multiline':
+		case 'literal.string.interpolated.deferred.raw.multiline':
+			return unbuilt('declaration.function.decorators', value);
+		case 'interpolated.multiline':
+		case 'literal.string.interpolated.multiline':
+			return unbuilt('declaration.function.decorators', value);
+		case 'interpolated.raw':
+		case 'literal.string.interpolated.raw':
+			return b.decorator(literal_string_interpolated_raw$253(value));
+		case 'interpolated.raw.multiline':
+		case 'literal.string.interpolated.raw.multiline':
+			return unbuilt('declaration.function.decorators', value);
+		case 'string.multiline':
+		case 'literal.string.multiline':
+			return unbuilt('declaration.function.decorators', value);
+		case 'string.raw':
+		case 'literal.string.raw':
+			return unbuilt('declaration.function.decorators', value);
+		case 'string.raw.multiline':
+		case 'literal.string.raw.multiline':
+			return unbuilt('declaration.function.decorators', value);
+		case 'unicode':
+		case 'literal.string.unicode':
+			return b.decorator(literal_string_unicode$253(value));
+		case 'rest':
+		case 'pattern.rest':
+			return b.decorator(pattern_rest$206(value));
 		default:
 			return unbuilt('declaration.function.decorators', value);
 	}
@@ -6806,46 +7286,316 @@ type declaration_member_constructor$317_decorators$Item =
 	| false
 	| number
 	| true
-	| {
-			readonly $path: 'literal.boolean.false';
-			readonly $value: false;
-	  }
-	| {
-			readonly $path: 'false';
-			readonly $value: false;
-	  }
-	| {
-			readonly $path: 'literal.boolean.true';
-			readonly $value: true;
-	  }
-	| {
-			readonly $path: 'true';
-			readonly $value: true;
-	  }
-	| {
-			readonly $path: 'literal.number.float';
-			readonly $value: number;
-	  }
-	| {
-			readonly $path: 'float';
-			readonly $value: number;
-	  }
-	| {
-			readonly $path: 'literal.number.integer';
-			readonly $value: number;
-	  }
-	| {
-			readonly $path: 'integer';
-			readonly $value: number;
-	  }
-	| {
-			readonly $path: 'literal.number.integer.big';
-			readonly $value: bigint;
-	  }
-	| {
-			readonly $path: 'big';
-			readonly $value: bigint;
-	  }
+	| ArmInput<BuildInput<PythonMap, 'expression.assignment'>, expression_assignment$Slots>
+	| ArmInput<TailInput<PythonMap, 'expression.assignment', 'assignment'>, expression_assignment$Slots>
+	| PythonMap['nodes']['expression.assignment']
+	| ArmInput<BuildInput<PythonMap, 'expression.await'>, expression_await$Slots>
+	| ArmInput<TailInput<PythonMap, 'expression.await', 'await'>, expression_await$Slots>
+	| PythonMap['nodes']['expression.await']
+	| ArmInput<BuildInput<PythonMap, 'expression.binary.arithmetic.add'>, expression_binary_arithmetic_add$Slots>
+	| ArmInput<TailInput<PythonMap, 'expression.binary.arithmetic.add', 'add'>, expression_binary_arithmetic_add$Slots>
+	| PythonMap['nodes']['expression.binary.arithmetic.add']
+	| ArmInput<BuildInput<PythonMap, 'expression.binary.arithmetic.divide'>, expression_binary_arithmetic_divide$Slots>
+	| ArmInput<
+			TailInput<PythonMap, 'expression.binary.arithmetic.divide', 'divide'>,
+			expression_binary_arithmetic_divide$Slots
+	  >
+	| PythonMap['nodes']['expression.binary.arithmetic.divide']
+	| ArmInput<
+			BuildInput<PythonMap, 'expression.binary.arithmetic.exponent'>,
+			expression_binary_arithmetic_exponent$Slots
+	  >
+	| ArmInput<
+			TailInput<PythonMap, 'expression.binary.arithmetic.exponent', 'exponent'>,
+			expression_binary_arithmetic_exponent$Slots
+	  >
+	| PythonMap['nodes']['expression.binary.arithmetic.exponent']
+	| ArmInput<
+			BuildInput<PythonMap, 'expression.binary.arithmetic.floor_divide'>,
+			expression_binary_arithmetic_floor_divide$Slots
+	  >
+	| ArmInput<
+			TailInput<PythonMap, 'expression.binary.arithmetic.floor_divide', 'floor_divide'>,
+			expression_binary_arithmetic_floor_divide$Slots
+	  >
+	| PythonMap['nodes']['expression.binary.arithmetic.floor_divide']
+	| ArmInput<BuildInput<PythonMap, 'expression.binary.arithmetic.modulo'>, expression_binary_arithmetic_modulo$Slots>
+	| ArmInput<
+			TailInput<PythonMap, 'expression.binary.arithmetic.modulo', 'modulo'>,
+			expression_binary_arithmetic_modulo$Slots
+	  >
+	| PythonMap['nodes']['expression.binary.arithmetic.modulo']
+	| ArmInput<
+			BuildInput<PythonMap, 'expression.binary.arithmetic.multiply'>,
+			expression_binary_arithmetic_multiply$Slots
+	  >
+	| ArmInput<
+			TailInput<PythonMap, 'expression.binary.arithmetic.multiply', 'multiply'>,
+			expression_binary_arithmetic_multiply$Slots
+	  >
+	| PythonMap['nodes']['expression.binary.arithmetic.multiply']
+	| ArmInput<
+			BuildInput<PythonMap, 'expression.binary.arithmetic.subtract'>,
+			expression_binary_arithmetic_subtract$Slots
+	  >
+	| ArmInput<
+			TailInput<PythonMap, 'expression.binary.arithmetic.subtract', 'subtract'>,
+			expression_binary_arithmetic_subtract$Slots
+	  >
+	| PythonMap['nodes']['expression.binary.arithmetic.subtract']
+	| ArmInput<BuildInput<PythonMap, 'expression.binary.bitwise.and'>, expression_binary_bitwise_and$Slots>
+	| ArmInput<TailInput<PythonMap, 'expression.binary.bitwise.and', 'bitwise.and'>, expression_binary_bitwise_and$Slots>
+	| PythonMap['nodes']['expression.binary.bitwise.and']
+	| ArmInput<BuildInput<PythonMap, 'expression.binary.bitwise.or'>, expression_binary_bitwise_or$Slots>
+	| ArmInput<TailInput<PythonMap, 'expression.binary.bitwise.or', 'bitwise.or'>, expression_binary_bitwise_or$Slots>
+	| PythonMap['nodes']['expression.binary.bitwise.or']
+	| ArmInput<BuildInput<PythonMap, 'expression.binary.bitwise.xor'>, expression_binary_bitwise_xor$Slots>
+	| ArmInput<TailInput<PythonMap, 'expression.binary.bitwise.xor', 'xor'>, expression_binary_bitwise_xor$Slots>
+	| PythonMap['nodes']['expression.binary.bitwise.xor']
+	| ArmInput<BuildInput<PythonMap, 'expression.binary.comparison.chain'>, expression_binary_comparison_chain$Slots>
+	| ArmInput<
+			TailInput<PythonMap, 'expression.binary.comparison.chain', 'chain'>,
+			expression_binary_comparison_chain$Slots
+	  >
+	| PythonMap['nodes']['expression.binary.comparison.chain']
+	| BuildInput<PythonMap, 'expression.binary.comparison.equal'>
+	| TailInput<PythonMap, 'expression.binary.comparison.equal', 'equal'>
+	| PythonMap['nodes']['expression.binary.comparison.equal']
+	| BuildInput<PythonMap, 'expression.binary.comparison.greater'>
+	| TailInput<PythonMap, 'expression.binary.comparison.greater', 'greater'>
+	| PythonMap['nodes']['expression.binary.comparison.greater']
+	| BuildInput<PythonMap, 'expression.binary.comparison.greater_equal'>
+	| TailInput<PythonMap, 'expression.binary.comparison.greater_equal', 'greater_equal'>
+	| PythonMap['nodes']['expression.binary.comparison.greater_equal']
+	| BuildInput<PythonMap, 'expression.binary.comparison.less'>
+	| TailInput<PythonMap, 'expression.binary.comparison.less', 'less'>
+	| PythonMap['nodes']['expression.binary.comparison.less']
+	| BuildInput<PythonMap, 'expression.binary.comparison.less_equal'>
+	| TailInput<PythonMap, 'expression.binary.comparison.less_equal', 'less_equal'>
+	| PythonMap['nodes']['expression.binary.comparison.less_equal']
+	| BuildInput<PythonMap, 'expression.binary.comparison.not_equal'>
+	| TailInput<PythonMap, 'expression.binary.comparison.not_equal', 'not_equal'>
+	| PythonMap['nodes']['expression.binary.comparison.not_equal']
+	| BuildInput<PythonMap, 'expression.binary.comparison.not_equal.legacy'>
+	| TailInput<PythonMap, 'expression.binary.comparison.not_equal.legacy', 'legacy'>
+	| PythonMap['nodes']['expression.binary.comparison.not_equal.legacy']
+	| BuildInput<PythonMap, 'expression.binary.identity.is'>
+	| TailInput<PythonMap, 'expression.binary.identity.is', 'is'>
+	| PythonMap['nodes']['expression.binary.identity.is']
+	| BuildInput<PythonMap, 'expression.binary.identity.is_not'>
+	| TailInput<PythonMap, 'expression.binary.identity.is_not', 'is_not'>
+	| PythonMap['nodes']['expression.binary.identity.is_not']
+	| ArmInput<BuildInput<PythonMap, 'expression.binary.logical.and'>, expression_binary_logical_and$Slots>
+	| ArmInput<TailInput<PythonMap, 'expression.binary.logical.and', 'logical.and'>, expression_binary_logical_and$Slots>
+	| PythonMap['nodes']['expression.binary.logical.and']
+	| ArmInput<BuildInput<PythonMap, 'expression.binary.logical.or'>, expression_binary_logical_or$Slots>
+	| ArmInput<TailInput<PythonMap, 'expression.binary.logical.or', 'logical.or'>, expression_binary_logical_or$Slots>
+	| PythonMap['nodes']['expression.binary.logical.or']
+	| ArmInput<BuildInput<PythonMap, 'expression.binary.matrix_multiply'>, expression_binary_matrix_multiply$Slots>
+	| ArmInput<
+			TailInput<PythonMap, 'expression.binary.matrix_multiply', 'matrix_multiply'>,
+			expression_binary_matrix_multiply$Slots
+	  >
+	| PythonMap['nodes']['expression.binary.matrix_multiply']
+	| BuildInput<PythonMap, 'expression.binary.membership.in'>
+	| TailInput<PythonMap, 'expression.binary.membership.in', 'in'>
+	| PythonMap['nodes']['expression.binary.membership.in']
+	| BuildInput<PythonMap, 'expression.binary.membership.not_in'>
+	| TailInput<PythonMap, 'expression.binary.membership.not_in', 'not_in'>
+	| PythonMap['nodes']['expression.binary.membership.not_in']
+	| ArmInput<BuildInput<PythonMap, 'expression.binary.shift.left'>, expression_binary_shift_left$Slots>
+	| ArmInput<TailInput<PythonMap, 'expression.binary.shift.left', 'left'>, expression_binary_shift_left$Slots>
+	| PythonMap['nodes']['expression.binary.shift.left']
+	| ArmInput<BuildInput<PythonMap, 'expression.binary.shift.right'>, expression_binary_shift_right$Slots>
+	| ArmInput<TailInput<PythonMap, 'expression.binary.shift.right', 'right'>, expression_binary_shift_right$Slots>
+	| PythonMap['nodes']['expression.binary.shift.right']
+	| ArmInput<BuildInput<PythonMap, 'expression.call'>, expression_call$Slots>
+	| ArmInput<TailInput<PythonMap, 'expression.call', 'call'>, expression_call$Slots>
+	| PythonMap['nodes']['expression.call']
+	| BuildInput<PythonMap, 'expression.call.member'>
+	| TailInput<PythonMap, 'expression.call.member', 'call.member'>
+	| PythonMap['nodes']['expression.call.member']
+	| ArmInput<BuildInput<PythonMap, 'expression.collection.list'>, expression_collection_list$Slots>
+	| ArmInput<TailInput<PythonMap, 'expression.collection.list', 'collection.list'>, expression_collection_list$Slots>
+	| PythonMap['nodes']['expression.collection.list']
+	| ArmInput<BuildInput<PythonMap, 'expression.collection.map'>, expression_collection_map$Slots>
+	| ArmInput<TailInput<PythonMap, 'expression.collection.map', 'collection.map'>, expression_collection_map$Slots>
+	| PythonMap['nodes']['expression.collection.map']
+	| ArmInput<BuildInput<PythonMap, 'expression.collection.set'>, expression_collection_set$Slots>
+	| ArmInput<TailInput<PythonMap, 'expression.collection.set', 'collection.set'>, expression_collection_set$Slots>
+	| PythonMap['nodes']['expression.collection.set']
+	| ArmInput<BuildInput<PythonMap, 'expression.collection.tuple'>, expression_collection_tuple$Slots>
+	| ArmInput<TailInput<PythonMap, 'expression.collection.tuple', 'tuple'>, expression_collection_tuple$Slots>
+	| PythonMap['nodes']['expression.collection.tuple']
+	| ArmInput<BuildInput<PythonMap, 'expression.comprehension.generator'>, expression_comprehension_generator$Slots>
+	| ArmInput<
+			TailInput<PythonMap, 'expression.comprehension.generator', 'generator'>,
+			expression_comprehension_generator$Slots
+	  >
+	| PythonMap['nodes']['expression.comprehension.generator']
+	| ArmInput<BuildInput<PythonMap, 'expression.comprehension.list'>, expression_comprehension_list$Slots>
+	| ArmInput<
+			TailInput<PythonMap, 'expression.comprehension.list', 'comprehension.list'>,
+			expression_comprehension_list$Slots
+	  >
+	| PythonMap['nodes']['expression.comprehension.list']
+	| ArmInput<BuildInput<PythonMap, 'expression.comprehension.map'>, expression_comprehension_map$Slots>
+	| ArmInput<
+			TailInput<PythonMap, 'expression.comprehension.map', 'comprehension.map'>,
+			expression_comprehension_map$Slots
+	  >
+	| PythonMap['nodes']['expression.comprehension.map']
+	| ArmInput<BuildInput<PythonMap, 'expression.comprehension.set'>, expression_comprehension_set$Slots>
+	| ArmInput<
+			TailInput<PythonMap, 'expression.comprehension.set', 'comprehension.set'>,
+			expression_comprehension_set$Slots
+	  >
+	| PythonMap['nodes']['expression.comprehension.set']
+	| ArmInput<BuildInput<PythonMap, 'expression.conditional'>, expression_conditional$Slots>
+	| ArmInput<TailInput<PythonMap, 'expression.conditional', 'conditional'>, expression_conditional$Slots>
+	| PythonMap['nodes']['expression.conditional']
+	| ArmInput<BuildInput<PythonMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<PythonMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
+	| PythonMap['narrowings']['declaration.member.constructor']['decorators']['expression.lambda']
+	| BuildInput<PythonMap, 'expression.member'>
+	| PythonMap['nodes']['expression.member']
+	| ArmInput<BuildInput<PythonMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
+	| ArmInput<TailInput<PythonMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
+	| PythonMap['nodes']['expression.parenthesized']
+	| ArmInput<BuildInput<PythonMap, 'expression.subscript'>, expression_subscript$Slots>
+	| ArmInput<TailInput<PythonMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
+	| PythonMap['nodes']['expression.subscript']
+	| ArmInput<BuildInput<PythonMap, 'expression.unary.bitwise_not'>, expression_unary_bitwise_not$Slots>
+	| ArmInput<TailInput<PythonMap, 'expression.unary.bitwise_not', 'bitwise_not'>, expression_unary_bitwise_not$Slots>
+	| PythonMap['nodes']['expression.unary.bitwise_not']
+	| ArmInput<BuildInput<PythonMap, 'expression.unary.negation'>, expression_unary_negation$Slots>
+	| ArmInput<TailInput<PythonMap, 'expression.unary.negation', 'negation'>, expression_unary_negation$Slots>
+	| PythonMap['nodes']['expression.unary.negation']
+	| ArmInput<BuildInput<PythonMap, 'expression.unary.not'>, expression_unary_not$Slots>
+	| ArmInput<TailInput<PythonMap, 'expression.unary.not', 'not'>, expression_unary_not$Slots>
+	| PythonMap['nodes']['expression.unary.not']
+	| ArmInput<BuildInput<PythonMap, 'expression.unary.plus'>, expression_unary_plus$Slots>
+	| ArmInput<TailInput<PythonMap, 'expression.unary.plus', 'plus'>, expression_unary_plus$Slots>
+	| PythonMap['nodes']['expression.unary.plus']
+	| BuildInput<PythonMap, 'identifier'>
+	| PythonMap['nodes']['identifier']
+	| BuildInput<PythonMap, 'literal.boolean.false'>
+	| TailInput<PythonMap, 'literal.boolean.false', 'false'>
+	| PythonMap['nodes']['literal.boolean.false']
+	| BuildInput<PythonMap, 'literal.boolean.true'>
+	| TailInput<PythonMap, 'literal.boolean.true', 'true'>
+	| PythonMap['nodes']['literal.boolean.true']
+	| BuildInput<PythonMap, 'literal.ellipsis'>
+	| TailInput<PythonMap, 'literal.ellipsis', 'ellipsis'>
+	| PythonMap['nodes']['literal.ellipsis']
+	| BuildInput<PythonMap, 'literal.null'>
+	| TailInput<PythonMap, 'literal.null', 'null'>
+	| PythonMap['nodes']['literal.null']
+	| BuildInput<PythonMap, 'literal.number.float'>
+	| TailInput<PythonMap, 'literal.number.float', 'float'>
+	| PythonMap['nodes']['literal.number.float']
+	| BuildInput<PythonMap, 'literal.number.float.leading_point'>
+	| TailInput<PythonMap, 'literal.number.float.leading_point', 'leading_point'>
+	| PythonMap['nodes']['literal.number.float.leading_point']
+	| BuildInput<PythonMap, 'literal.number.float.scientific'>
+	| TailInput<PythonMap, 'literal.number.float.scientific', 'scientific'>
+	| PythonMap['nodes']['literal.number.float.scientific']
+	| BuildInput<PythonMap, 'literal.number.integer'>
+	| TailInput<PythonMap, 'literal.number.integer', 'integer'>
+	| PythonMap['nodes']['literal.number.integer']
+	| BuildInput<PythonMap, 'literal.number.integer.big'>
+	| TailInput<PythonMap, 'literal.number.integer.big', 'big'>
+	| PythonMap['nodes']['literal.number.integer.big']
+	| BuildInput<PythonMap, 'literal.number.integer.big.binary'>
+	| TailInput<PythonMap, 'literal.number.integer.big.binary', 'big.binary'>
+	| PythonMap['nodes']['literal.number.integer.big.binary']
+	| BuildInput<PythonMap, 'literal.number.integer.big.hex'>
+	| TailInput<PythonMap, 'literal.number.integer.big.hex', 'big.hex'>
+	| PythonMap['nodes']['literal.number.integer.big.hex']
+	| BuildInput<PythonMap, 'literal.number.integer.big.octal'>
+	| TailInput<PythonMap, 'literal.number.integer.big.octal', 'big.octal'>
+	| PythonMap['nodes']['literal.number.integer.big.octal']
+	| BuildInput<PythonMap, 'literal.number.integer.binary'>
+	| TailInput<PythonMap, 'literal.number.integer.binary', 'integer.binary'>
+	| PythonMap['nodes']['literal.number.integer.binary']
+	| BuildInput<PythonMap, 'literal.number.integer.hex'>
+	| TailInput<PythonMap, 'literal.number.integer.hex', 'integer.hex'>
+	| PythonMap['nodes']['literal.number.integer.hex']
+	| BuildInput<PythonMap, 'literal.number.integer.imaginary'>
+	| TailInput<PythonMap, 'literal.number.integer.imaginary', 'imaginary'>
+	| PythonMap['nodes']['literal.number.integer.imaginary']
+	| BuildInput<PythonMap, 'literal.number.integer.octal'>
+	| TailInput<PythonMap, 'literal.number.integer.octal', 'integer.octal'>
+	| PythonMap['nodes']['literal.number.integer.octal']
+	| BuildInput<PythonMap, 'literal.string'>
+	| TailInput<PythonMap, 'literal.string', 'string'>
+	| PythonMap['nodes']['literal.string']
+	| BuildInput<PythonMap, 'literal.string.bytes'>
+	| TailInput<PythonMap, 'literal.string.bytes', 'bytes'>
+	| PythonMap['nodes']['literal.string.bytes']
+	| BuildInput<PythonMap, 'literal.string.bytes.multiline'>
+	| TailInput<PythonMap, 'literal.string.bytes.multiline', 'bytes.multiline'>
+	| PythonMap['nodes']['literal.string.bytes.multiline']
+	| BuildInput<PythonMap, 'literal.string.bytes.raw'>
+	| TailInput<PythonMap, 'literal.string.bytes.raw', 'bytes.raw'>
+	| PythonMap['nodes']['literal.string.bytes.raw']
+	| BuildInput<PythonMap, 'literal.string.bytes.raw.multiline'>
+	| TailInput<PythonMap, 'literal.string.bytes.raw.multiline', 'bytes.raw.multiline'>
+	| PythonMap['nodes']['literal.string.bytes.raw.multiline']
+	| ArmInput<BuildInput<PythonMap, 'literal.string.concatenated'>, literal_string_concatenated$Slots>
+	| ArmInput<TailInput<PythonMap, 'literal.string.concatenated', 'concatenated'>, literal_string_concatenated$Slots>
+	| PythonMap['nodes']['literal.string.concatenated']
+	| ArmInput<BuildInput<PythonMap, 'literal.string.interpolated'>, literal_string_interpolated$Slots>
+	| ArmInput<TailInput<PythonMap, 'literal.string.interpolated', 'interpolated'>, literal_string_interpolated$Slots>
+	| PythonMap['nodes']['literal.string.interpolated']
+	| ArmInput<BuildInput<PythonMap, 'literal.string.interpolated.deferred'>, literal_string_interpolated_deferred$Slots>
+	| ArmInput<
+			TailInput<PythonMap, 'literal.string.interpolated.deferred', 'deferred'>,
+			literal_string_interpolated_deferred$Slots
+	  >
+	| PythonMap['nodes']['literal.string.interpolated.deferred']
+	| BuildInput<PythonMap, 'literal.string.interpolated.deferred.multiline'>
+	| TailInput<PythonMap, 'literal.string.interpolated.deferred.multiline', 'deferred.multiline'>
+	| PythonMap['nodes']['literal.string.interpolated.deferred.multiline']
+	| ArmInput<
+			BuildInput<PythonMap, 'literal.string.interpolated.deferred.raw'>,
+			literal_string_interpolated_deferred_raw$Slots
+	  >
+	| ArmInput<
+			TailInput<PythonMap, 'literal.string.interpolated.deferred.raw', 'deferred.raw'>,
+			literal_string_interpolated_deferred_raw$Slots
+	  >
+	| PythonMap['nodes']['literal.string.interpolated.deferred.raw']
+	| BuildInput<PythonMap, 'literal.string.interpolated.deferred.raw.multiline'>
+	| TailInput<PythonMap, 'literal.string.interpolated.deferred.raw.multiline', 'deferred.raw.multiline'>
+	| PythonMap['nodes']['literal.string.interpolated.deferred.raw.multiline']
+	| BuildInput<PythonMap, 'literal.string.interpolated.multiline'>
+	| TailInput<PythonMap, 'literal.string.interpolated.multiline', 'interpolated.multiline'>
+	| PythonMap['nodes']['literal.string.interpolated.multiline']
+	| ArmInput<BuildInput<PythonMap, 'literal.string.interpolated.raw'>, literal_string_interpolated_raw$Slots>
+	| ArmInput<
+			TailInput<PythonMap, 'literal.string.interpolated.raw', 'interpolated.raw'>,
+			literal_string_interpolated_raw$Slots
+	  >
+	| PythonMap['nodes']['literal.string.interpolated.raw']
+	| BuildInput<PythonMap, 'literal.string.interpolated.raw.multiline'>
+	| TailInput<PythonMap, 'literal.string.interpolated.raw.multiline', 'interpolated.raw.multiline'>
+	| PythonMap['nodes']['literal.string.interpolated.raw.multiline']
+	| BuildInput<PythonMap, 'literal.string.multiline'>
+	| TailInput<PythonMap, 'literal.string.multiline', 'string.multiline'>
+	| PythonMap['nodes']['literal.string.multiline']
+	| BuildInput<PythonMap, 'literal.string.raw'>
+	| TailInput<PythonMap, 'literal.string.raw', 'string.raw'>
+	| PythonMap['nodes']['literal.string.raw']
+	| BuildInput<PythonMap, 'literal.string.raw.multiline'>
+	| TailInput<PythonMap, 'literal.string.raw.multiline', 'string.raw.multiline'>
+	| PythonMap['nodes']['literal.string.raw.multiline']
+	| BuildInput<PythonMap, 'literal.string.unicode'>
+	| TailInput<PythonMap, 'literal.string.unicode', 'unicode'>
+	| PythonMap['nodes']['literal.string.unicode']
+	| ArmInput<BuildInput<PythonMap, 'pattern.rest'>, pattern_rest$206$Slots>
+	| ArmInput<TailInput<PythonMap, 'pattern.rest', 'rest'>, pattern_rest$206$Slots>
+	| PythonMap['narrowings']['declaration.member.constructor']['decorators']['pattern.rest']
 	| Unmapped<'python:as_pattern'>;
 const declaration_member_constructor$317_decorators = (value: declaration_member_constructor$Slots['decorators']) => {
 	if (typeof value === 'string') {
@@ -6881,46 +7631,256 @@ const declaration_member_constructor$317_decorators = (value: declaration_member
 		return unseated('declaration.member.constructor.decorators', value);
 	}
 	switch (value.$path) {
+		case 'assignment':
+		case 'expression.assignment':
+			return b.decorator(expression_assignment$148(value));
+		case 'await':
+		case 'expression.await':
+			return b.decorator(expression_await$262(value));
+		case 'add':
+		case 'expression.binary.arithmetic.add':
+			return b.decorator(expression_binary_arithmetic_add$214(value));
+		case 'divide':
+		case 'expression.binary.arithmetic.divide':
+			return b.decorator(expression_binary_arithmetic_divide$214(value));
+		case 'exponent':
+		case 'expression.binary.arithmetic.exponent':
+			return b.decorator(expression_binary_arithmetic_exponent$214(value));
+		case 'floor_divide':
+		case 'expression.binary.arithmetic.floor_divide':
+			return b.decorator(expression_binary_arithmetic_floor_divide$214(value));
+		case 'modulo':
+		case 'expression.binary.arithmetic.modulo':
+			return b.decorator(expression_binary_arithmetic_modulo$214(value));
+		case 'multiply':
+		case 'expression.binary.arithmetic.multiply':
+			return b.decorator(expression_binary_arithmetic_multiply$214(value));
+		case 'subtract':
+		case 'expression.binary.arithmetic.subtract':
+			return b.decorator(expression_binary_arithmetic_subtract$214(value));
+		case 'bitwise.and':
+		case 'expression.binary.bitwise.and':
+			return b.decorator(expression_binary_bitwise_and$214(value));
+		case 'bitwise.or':
+		case 'expression.binary.bitwise.or':
+			return b.decorator(expression_binary_bitwise_or$214(value));
+		case 'xor':
+		case 'expression.binary.bitwise.xor':
+			return b.decorator(expression_binary_bitwise_xor$214(value));
+		case 'chain':
+		case 'expression.binary.comparison.chain':
+			return b.decorator(expression_binary_comparison_chain$218(value));
+		case 'equal':
+		case 'expression.binary.comparison.equal':
+			return unbuilt('declaration.member.constructor.decorators', value);
+		case 'greater':
+		case 'expression.binary.comparison.greater':
+			return unbuilt('declaration.member.constructor.decorators', value);
+		case 'greater_equal':
+		case 'expression.binary.comparison.greater_equal':
+			return unbuilt('declaration.member.constructor.decorators', value);
+		case 'less':
+		case 'expression.binary.comparison.less':
+			return unbuilt('declaration.member.constructor.decorators', value);
+		case 'less_equal':
+		case 'expression.binary.comparison.less_equal':
+			return unbuilt('declaration.member.constructor.decorators', value);
+		case 'not_equal':
+		case 'expression.binary.comparison.not_equal':
+			return unbuilt('declaration.member.constructor.decorators', value);
+		case 'legacy':
+		case 'expression.binary.comparison.not_equal.legacy':
+			return unbuilt('declaration.member.constructor.decorators', value);
+		case 'is':
+		case 'expression.binary.identity.is':
+			return unbuilt('declaration.member.constructor.decorators', value);
+		case 'is_not':
+		case 'expression.binary.identity.is_not':
+			return unbuilt('declaration.member.constructor.decorators', value);
+		case 'logical.and':
+		case 'expression.binary.logical.and':
+			return b.decorator(expression_binary_logical_and$213(value));
+		case 'logical.or':
+		case 'expression.binary.logical.or':
+			return b.decorator(expression_binary_logical_or$213(value));
+		case 'matrix_multiply':
+		case 'expression.binary.matrix_multiply':
+			return b.decorator(expression_binary_matrix_multiply$214(value));
+		case 'in':
+		case 'expression.binary.membership.in':
+			return unbuilt('declaration.member.constructor.decorators', value);
+		case 'not_in':
+		case 'expression.binary.membership.not_in':
+			return unbuilt('declaration.member.constructor.decorators', value);
+		case 'left':
+		case 'expression.binary.shift.left':
+			return b.decorator(expression_binary_shift_left$214(value));
+		case 'right':
+		case 'expression.binary.shift.right':
+			return b.decorator(expression_binary_shift_right$214(value));
+		case 'call':
+		case 'expression.call':
+			return b.decorator(expression_call$229(value));
+		case 'call.member':
+		case 'expression.call.member':
+			return unbuilt('declaration.member.constructor.decorators', value);
+		case 'collection.list':
+		case 'expression.collection.list':
+			return b.decorator(expression_collection_list$238(value));
+		case 'collection.map':
+		case 'expression.collection.map':
+			return b.decorator(expression_collection_map$241(value));
+		case 'collection.set':
+		case 'expression.collection.set':
+			return b.decorator(expression_collection_set$239(value));
+		case 'tuple':
+		case 'expression.collection.tuple':
+			return b.decorator(expression_collection_tuple$240(value));
+		case 'generator':
+		case 'expression.comprehension.generator':
+			return b.decorator(expression_comprehension_generator$246(value));
+		case 'comprehension.list':
+		case 'expression.comprehension.list':
+			return b.decorator(expression_comprehension_list$243(value));
+		case 'comprehension.map':
+		case 'expression.comprehension.map':
+			return b.decorator(expression_comprehension_map$244(value));
+		case 'comprehension.set':
+		case 'expression.comprehension.set':
+			return b.decorator(expression_comprehension_set$245(value));
+		case 'conditional':
+		case 'expression.conditional':
+			return b.decorator(expression_conditional$251(value));
+		case 'lambda':
+		case 'expression.lambda':
+			return b.decorator(expression_lambda$219(value));
+		case 'expression.member':
+			return unbuilt('declaration.member.constructor.decorators', value);
+		case 'parenthesized':
+		case 'expression.parenthesized':
+			return b.decorator(expression_parenthesized$247(value));
+		case 'subscript':
+		case 'expression.subscript':
+			return b.decorator(expression_subscript$227(value));
+		case 'bitwise_not':
+		case 'expression.unary.bitwise_not':
+			return b.decorator(expression_unary_bitwise_not$215(value));
+		case 'negation':
+		case 'expression.unary.negation':
+			return b.decorator(expression_unary_negation$215(value));
+		case 'not':
+		case 'expression.unary.not':
+			return b.decorator(expression_unary_not$212(value));
+		case 'plus':
+		case 'expression.unary.plus':
+			return b.decorator(expression_unary_plus$215(value));
+		case 'identifier':
+			return b.decorator(identifier$1(value));
 		case 'false':
 		case 'literal.boolean.false':
-			if (typeof value.$value === 'boolean') {
-				if (value.$value === false)
-					return b.decorator(literal_boolean_false$69({ $path: 'literal.boolean.false', $value: value.$value }));
-			}
-			return unbuilt('declaration.member.constructor.decorators', value);
+			return b.decorator(literal_boolean_false$69(value));
 		case 'true':
 		case 'literal.boolean.true':
-			if (typeof value.$value === 'boolean') {
-				if (value.$value === true)
-					return b.decorator(literal_boolean_true$68({ $path: 'literal.boolean.true', $value: value.$value }));
-			}
-			return unbuilt('declaration.member.constructor.decorators', value);
+			return b.decorator(literal_boolean_true$68(value));
+		case 'ellipsis':
+		case 'literal.ellipsis':
+			return b.decorator(literal_ellipsis$63(value));
+		case 'null':
+		case 'literal.null':
+			return b.decorator(literal_null$70(value));
 		case 'float':
 		case 'literal.number.float':
-			if (typeof value.$value === 'number') {
-				if (Number.isSafeInteger(value.$value)) {
-					return b.decorator(literal_number_integer$100({ $path: 'literal.number.integer', $value: value.$value }));
-				}
-				return b.decorator(literal_number_float$101({ $path: 'literal.number.float', $value: value.$value }));
-			}
-			return unbuilt('declaration.member.constructor.decorators', value);
+			return b.decorator(literal_number_float$101(value));
+		case 'leading_point':
+		case 'literal.number.float.leading_point':
+			return b.decorator(literal_number_float_leading_point$102(value));
+		case 'scientific':
+		case 'literal.number.float.scientific':
+			return b.decorator(literal_number_float_scientific$103(value));
 		case 'integer':
 		case 'literal.number.integer':
-			if (typeof value.$value === 'number') {
-				if (Number.isSafeInteger(value.$value)) {
-					return b.decorator(literal_number_integer$100({ $path: 'literal.number.integer', $value: value.$value }));
-				}
-				return b.decorator(literal_number_float$101({ $path: 'literal.number.float', $value: value.$value }));
-			}
-			return unbuilt('declaration.member.constructor.decorators', value);
+			return b.decorator(literal_number_integer$100(value));
 		case 'big':
 		case 'literal.number.integer.big':
-			if (typeof value.$value === 'bigint') {
-				return b.decorator(
-					literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value.$value })
-				);
-			}
+			return b.decorator(literal_number_integer_big$98(value));
+		case 'big.binary':
+		case 'literal.number.integer.big.binary':
+			return b.decorator(literal_number_integer_big_binary$94(value));
+		case 'big.hex':
+		case 'literal.number.integer.big.hex':
+			return b.decorator(literal_number_integer_big_hex$90(value));
+		case 'big.octal':
+		case 'literal.number.integer.big.octal':
+			return b.decorator(literal_number_integer_big_octal$92(value));
+		case 'integer.binary':
+		case 'literal.number.integer.binary':
+			return b.decorator(literal_number_integer_binary$95(value));
+		case 'integer.hex':
+		case 'literal.number.integer.hex':
+			return b.decorator(literal_number_integer_hex$91(value));
+		case 'imaginary':
+		case 'literal.number.integer.imaginary':
 			return unbuilt('declaration.member.constructor.decorators', value);
+		case 'integer.octal':
+		case 'literal.number.integer.octal':
+			return b.decorator(literal_number_integer_octal$93(value));
+		case 'string':
+		case 'literal.string':
+			return b.decorator(literal_string$253(value));
+		case 'bytes':
+		case 'literal.string.bytes':
+			return b.decorator(literal_string_bytes$253(value));
+		case 'bytes.multiline':
+		case 'literal.string.bytes.multiline':
+			return unbuilt('declaration.member.constructor.decorators', value);
+		case 'bytes.raw':
+		case 'literal.string.bytes.raw':
+			return unbuilt('declaration.member.constructor.decorators', value);
+		case 'bytes.raw.multiline':
+		case 'literal.string.bytes.raw.multiline':
+			return unbuilt('declaration.member.constructor.decorators', value);
+		case 'concatenated':
+		case 'literal.string.concatenated':
+			return b.decorator(literal_string_concatenated$252(value));
+		case 'interpolated':
+		case 'literal.string.interpolated':
+			return b.decorator(literal_string_interpolated$253(value));
+		case 'deferred':
+		case 'literal.string.interpolated.deferred':
+			return b.decorator(literal_string_interpolated_deferred$253(value));
+		case 'deferred.multiline':
+		case 'literal.string.interpolated.deferred.multiline':
+			return unbuilt('declaration.member.constructor.decorators', value);
+		case 'deferred.raw':
+		case 'literal.string.interpolated.deferred.raw':
+			return b.decorator(literal_string_interpolated_deferred_raw$253(value));
+		case 'deferred.raw.multiline':
+		case 'literal.string.interpolated.deferred.raw.multiline':
+			return unbuilt('declaration.member.constructor.decorators', value);
+		case 'interpolated.multiline':
+		case 'literal.string.interpolated.multiline':
+			return unbuilt('declaration.member.constructor.decorators', value);
+		case 'interpolated.raw':
+		case 'literal.string.interpolated.raw':
+			return b.decorator(literal_string_interpolated_raw$253(value));
+		case 'interpolated.raw.multiline':
+		case 'literal.string.interpolated.raw.multiline':
+			return unbuilt('declaration.member.constructor.decorators', value);
+		case 'string.multiline':
+		case 'literal.string.multiline':
+			return unbuilt('declaration.member.constructor.decorators', value);
+		case 'string.raw':
+		case 'literal.string.raw':
+			return unbuilt('declaration.member.constructor.decorators', value);
+		case 'string.raw.multiline':
+		case 'literal.string.raw.multiline':
+			return unbuilt('declaration.member.constructor.decorators', value);
+		case 'unicode':
+		case 'literal.string.unicode':
+			return b.decorator(literal_string_unicode$253(value));
+		case 'rest':
+		case 'pattern.rest':
+			return b.decorator(pattern_rest$206(value));
 		default:
 			return unbuilt('declaration.member.constructor.decorators', value);
 	}
@@ -16279,46 +17239,316 @@ type declaration_type_class$179_decorators$Item =
 	| false
 	| number
 	| true
-	| {
-			readonly $path: 'literal.boolean.false';
-			readonly $value: false;
-	  }
-	| {
-			readonly $path: 'false';
-			readonly $value: false;
-	  }
-	| {
-			readonly $path: 'literal.boolean.true';
-			readonly $value: true;
-	  }
-	| {
-			readonly $path: 'true';
-			readonly $value: true;
-	  }
-	| {
-			readonly $path: 'literal.number.float';
-			readonly $value: number;
-	  }
-	| {
-			readonly $path: 'float';
-			readonly $value: number;
-	  }
-	| {
-			readonly $path: 'literal.number.integer';
-			readonly $value: number;
-	  }
-	| {
-			readonly $path: 'integer';
-			readonly $value: number;
-	  }
-	| {
-			readonly $path: 'literal.number.integer.big';
-			readonly $value: bigint;
-	  }
-	| {
-			readonly $path: 'big';
-			readonly $value: bigint;
-	  }
+	| ArmInput<BuildInput<PythonMap, 'expression.assignment'>, expression_assignment$Slots>
+	| ArmInput<TailInput<PythonMap, 'expression.assignment', 'assignment'>, expression_assignment$Slots>
+	| PythonMap['nodes']['expression.assignment']
+	| ArmInput<BuildInput<PythonMap, 'expression.await'>, expression_await$Slots>
+	| ArmInput<TailInput<PythonMap, 'expression.await', 'await'>, expression_await$Slots>
+	| PythonMap['nodes']['expression.await']
+	| ArmInput<BuildInput<PythonMap, 'expression.binary.arithmetic.add'>, expression_binary_arithmetic_add$Slots>
+	| ArmInput<TailInput<PythonMap, 'expression.binary.arithmetic.add', 'add'>, expression_binary_arithmetic_add$Slots>
+	| PythonMap['nodes']['expression.binary.arithmetic.add']
+	| ArmInput<BuildInput<PythonMap, 'expression.binary.arithmetic.divide'>, expression_binary_arithmetic_divide$Slots>
+	| ArmInput<
+			TailInput<PythonMap, 'expression.binary.arithmetic.divide', 'divide'>,
+			expression_binary_arithmetic_divide$Slots
+	  >
+	| PythonMap['nodes']['expression.binary.arithmetic.divide']
+	| ArmInput<
+			BuildInput<PythonMap, 'expression.binary.arithmetic.exponent'>,
+			expression_binary_arithmetic_exponent$Slots
+	  >
+	| ArmInput<
+			TailInput<PythonMap, 'expression.binary.arithmetic.exponent', 'exponent'>,
+			expression_binary_arithmetic_exponent$Slots
+	  >
+	| PythonMap['nodes']['expression.binary.arithmetic.exponent']
+	| ArmInput<
+			BuildInput<PythonMap, 'expression.binary.arithmetic.floor_divide'>,
+			expression_binary_arithmetic_floor_divide$Slots
+	  >
+	| ArmInput<
+			TailInput<PythonMap, 'expression.binary.arithmetic.floor_divide', 'floor_divide'>,
+			expression_binary_arithmetic_floor_divide$Slots
+	  >
+	| PythonMap['nodes']['expression.binary.arithmetic.floor_divide']
+	| ArmInput<BuildInput<PythonMap, 'expression.binary.arithmetic.modulo'>, expression_binary_arithmetic_modulo$Slots>
+	| ArmInput<
+			TailInput<PythonMap, 'expression.binary.arithmetic.modulo', 'modulo'>,
+			expression_binary_arithmetic_modulo$Slots
+	  >
+	| PythonMap['nodes']['expression.binary.arithmetic.modulo']
+	| ArmInput<
+			BuildInput<PythonMap, 'expression.binary.arithmetic.multiply'>,
+			expression_binary_arithmetic_multiply$Slots
+	  >
+	| ArmInput<
+			TailInput<PythonMap, 'expression.binary.arithmetic.multiply', 'multiply'>,
+			expression_binary_arithmetic_multiply$Slots
+	  >
+	| PythonMap['nodes']['expression.binary.arithmetic.multiply']
+	| ArmInput<
+			BuildInput<PythonMap, 'expression.binary.arithmetic.subtract'>,
+			expression_binary_arithmetic_subtract$Slots
+	  >
+	| ArmInput<
+			TailInput<PythonMap, 'expression.binary.arithmetic.subtract', 'subtract'>,
+			expression_binary_arithmetic_subtract$Slots
+	  >
+	| PythonMap['nodes']['expression.binary.arithmetic.subtract']
+	| ArmInput<BuildInput<PythonMap, 'expression.binary.bitwise.and'>, expression_binary_bitwise_and$Slots>
+	| ArmInput<TailInput<PythonMap, 'expression.binary.bitwise.and', 'bitwise.and'>, expression_binary_bitwise_and$Slots>
+	| PythonMap['nodes']['expression.binary.bitwise.and']
+	| ArmInput<BuildInput<PythonMap, 'expression.binary.bitwise.or'>, expression_binary_bitwise_or$Slots>
+	| ArmInput<TailInput<PythonMap, 'expression.binary.bitwise.or', 'bitwise.or'>, expression_binary_bitwise_or$Slots>
+	| PythonMap['nodes']['expression.binary.bitwise.or']
+	| ArmInput<BuildInput<PythonMap, 'expression.binary.bitwise.xor'>, expression_binary_bitwise_xor$Slots>
+	| ArmInput<TailInput<PythonMap, 'expression.binary.bitwise.xor', 'xor'>, expression_binary_bitwise_xor$Slots>
+	| PythonMap['nodes']['expression.binary.bitwise.xor']
+	| ArmInput<BuildInput<PythonMap, 'expression.binary.comparison.chain'>, expression_binary_comparison_chain$Slots>
+	| ArmInput<
+			TailInput<PythonMap, 'expression.binary.comparison.chain', 'chain'>,
+			expression_binary_comparison_chain$Slots
+	  >
+	| PythonMap['nodes']['expression.binary.comparison.chain']
+	| BuildInput<PythonMap, 'expression.binary.comparison.equal'>
+	| TailInput<PythonMap, 'expression.binary.comparison.equal', 'equal'>
+	| PythonMap['nodes']['expression.binary.comparison.equal']
+	| BuildInput<PythonMap, 'expression.binary.comparison.greater'>
+	| TailInput<PythonMap, 'expression.binary.comparison.greater', 'greater'>
+	| PythonMap['nodes']['expression.binary.comparison.greater']
+	| BuildInput<PythonMap, 'expression.binary.comparison.greater_equal'>
+	| TailInput<PythonMap, 'expression.binary.comparison.greater_equal', 'greater_equal'>
+	| PythonMap['nodes']['expression.binary.comparison.greater_equal']
+	| BuildInput<PythonMap, 'expression.binary.comparison.less'>
+	| TailInput<PythonMap, 'expression.binary.comparison.less', 'less'>
+	| PythonMap['nodes']['expression.binary.comparison.less']
+	| BuildInput<PythonMap, 'expression.binary.comparison.less_equal'>
+	| TailInput<PythonMap, 'expression.binary.comparison.less_equal', 'less_equal'>
+	| PythonMap['nodes']['expression.binary.comparison.less_equal']
+	| BuildInput<PythonMap, 'expression.binary.comparison.not_equal'>
+	| TailInput<PythonMap, 'expression.binary.comparison.not_equal', 'not_equal'>
+	| PythonMap['nodes']['expression.binary.comparison.not_equal']
+	| BuildInput<PythonMap, 'expression.binary.comparison.not_equal.legacy'>
+	| TailInput<PythonMap, 'expression.binary.comparison.not_equal.legacy', 'legacy'>
+	| PythonMap['nodes']['expression.binary.comparison.not_equal.legacy']
+	| BuildInput<PythonMap, 'expression.binary.identity.is'>
+	| TailInput<PythonMap, 'expression.binary.identity.is', 'is'>
+	| PythonMap['nodes']['expression.binary.identity.is']
+	| BuildInput<PythonMap, 'expression.binary.identity.is_not'>
+	| TailInput<PythonMap, 'expression.binary.identity.is_not', 'is_not'>
+	| PythonMap['nodes']['expression.binary.identity.is_not']
+	| ArmInput<BuildInput<PythonMap, 'expression.binary.logical.and'>, expression_binary_logical_and$Slots>
+	| ArmInput<TailInput<PythonMap, 'expression.binary.logical.and', 'logical.and'>, expression_binary_logical_and$Slots>
+	| PythonMap['nodes']['expression.binary.logical.and']
+	| ArmInput<BuildInput<PythonMap, 'expression.binary.logical.or'>, expression_binary_logical_or$Slots>
+	| ArmInput<TailInput<PythonMap, 'expression.binary.logical.or', 'logical.or'>, expression_binary_logical_or$Slots>
+	| PythonMap['nodes']['expression.binary.logical.or']
+	| ArmInput<BuildInput<PythonMap, 'expression.binary.matrix_multiply'>, expression_binary_matrix_multiply$Slots>
+	| ArmInput<
+			TailInput<PythonMap, 'expression.binary.matrix_multiply', 'matrix_multiply'>,
+			expression_binary_matrix_multiply$Slots
+	  >
+	| PythonMap['nodes']['expression.binary.matrix_multiply']
+	| BuildInput<PythonMap, 'expression.binary.membership.in'>
+	| TailInput<PythonMap, 'expression.binary.membership.in', 'in'>
+	| PythonMap['nodes']['expression.binary.membership.in']
+	| BuildInput<PythonMap, 'expression.binary.membership.not_in'>
+	| TailInput<PythonMap, 'expression.binary.membership.not_in', 'not_in'>
+	| PythonMap['nodes']['expression.binary.membership.not_in']
+	| ArmInput<BuildInput<PythonMap, 'expression.binary.shift.left'>, expression_binary_shift_left$Slots>
+	| ArmInput<TailInput<PythonMap, 'expression.binary.shift.left', 'left'>, expression_binary_shift_left$Slots>
+	| PythonMap['nodes']['expression.binary.shift.left']
+	| ArmInput<BuildInput<PythonMap, 'expression.binary.shift.right'>, expression_binary_shift_right$Slots>
+	| ArmInput<TailInput<PythonMap, 'expression.binary.shift.right', 'right'>, expression_binary_shift_right$Slots>
+	| PythonMap['nodes']['expression.binary.shift.right']
+	| ArmInput<BuildInput<PythonMap, 'expression.call'>, expression_call$Slots>
+	| ArmInput<TailInput<PythonMap, 'expression.call', 'call'>, expression_call$Slots>
+	| PythonMap['nodes']['expression.call']
+	| BuildInput<PythonMap, 'expression.call.member'>
+	| TailInput<PythonMap, 'expression.call.member', 'call.member'>
+	| PythonMap['nodes']['expression.call.member']
+	| ArmInput<BuildInput<PythonMap, 'expression.collection.list'>, expression_collection_list$Slots>
+	| ArmInput<TailInput<PythonMap, 'expression.collection.list', 'collection.list'>, expression_collection_list$Slots>
+	| PythonMap['nodes']['expression.collection.list']
+	| ArmInput<BuildInput<PythonMap, 'expression.collection.map'>, expression_collection_map$Slots>
+	| ArmInput<TailInput<PythonMap, 'expression.collection.map', 'collection.map'>, expression_collection_map$Slots>
+	| PythonMap['nodes']['expression.collection.map']
+	| ArmInput<BuildInput<PythonMap, 'expression.collection.set'>, expression_collection_set$Slots>
+	| ArmInput<TailInput<PythonMap, 'expression.collection.set', 'collection.set'>, expression_collection_set$Slots>
+	| PythonMap['nodes']['expression.collection.set']
+	| ArmInput<BuildInput<PythonMap, 'expression.collection.tuple'>, expression_collection_tuple$Slots>
+	| ArmInput<TailInput<PythonMap, 'expression.collection.tuple', 'tuple'>, expression_collection_tuple$Slots>
+	| PythonMap['nodes']['expression.collection.tuple']
+	| ArmInput<BuildInput<PythonMap, 'expression.comprehension.generator'>, expression_comprehension_generator$Slots>
+	| ArmInput<
+			TailInput<PythonMap, 'expression.comprehension.generator', 'generator'>,
+			expression_comprehension_generator$Slots
+	  >
+	| PythonMap['nodes']['expression.comprehension.generator']
+	| ArmInput<BuildInput<PythonMap, 'expression.comprehension.list'>, expression_comprehension_list$Slots>
+	| ArmInput<
+			TailInput<PythonMap, 'expression.comprehension.list', 'comprehension.list'>,
+			expression_comprehension_list$Slots
+	  >
+	| PythonMap['nodes']['expression.comprehension.list']
+	| ArmInput<BuildInput<PythonMap, 'expression.comprehension.map'>, expression_comprehension_map$Slots>
+	| ArmInput<
+			TailInput<PythonMap, 'expression.comprehension.map', 'comprehension.map'>,
+			expression_comprehension_map$Slots
+	  >
+	| PythonMap['nodes']['expression.comprehension.map']
+	| ArmInput<BuildInput<PythonMap, 'expression.comprehension.set'>, expression_comprehension_set$Slots>
+	| ArmInput<
+			TailInput<PythonMap, 'expression.comprehension.set', 'comprehension.set'>,
+			expression_comprehension_set$Slots
+	  >
+	| PythonMap['nodes']['expression.comprehension.set']
+	| ArmInput<BuildInput<PythonMap, 'expression.conditional'>, expression_conditional$Slots>
+	| ArmInput<TailInput<PythonMap, 'expression.conditional', 'conditional'>, expression_conditional$Slots>
+	| PythonMap['nodes']['expression.conditional']
+	| ArmInput<BuildInput<PythonMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<PythonMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
+	| PythonMap['narrowings']['declaration.type.class']['decorators']['expression.lambda']
+	| BuildInput<PythonMap, 'expression.member'>
+	| PythonMap['nodes']['expression.member']
+	| ArmInput<BuildInput<PythonMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
+	| ArmInput<TailInput<PythonMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
+	| PythonMap['nodes']['expression.parenthesized']
+	| ArmInput<BuildInput<PythonMap, 'expression.subscript'>, expression_subscript$Slots>
+	| ArmInput<TailInput<PythonMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
+	| PythonMap['nodes']['expression.subscript']
+	| ArmInput<BuildInput<PythonMap, 'expression.unary.bitwise_not'>, expression_unary_bitwise_not$Slots>
+	| ArmInput<TailInput<PythonMap, 'expression.unary.bitwise_not', 'bitwise_not'>, expression_unary_bitwise_not$Slots>
+	| PythonMap['nodes']['expression.unary.bitwise_not']
+	| ArmInput<BuildInput<PythonMap, 'expression.unary.negation'>, expression_unary_negation$Slots>
+	| ArmInput<TailInput<PythonMap, 'expression.unary.negation', 'negation'>, expression_unary_negation$Slots>
+	| PythonMap['nodes']['expression.unary.negation']
+	| ArmInput<BuildInput<PythonMap, 'expression.unary.not'>, expression_unary_not$Slots>
+	| ArmInput<TailInput<PythonMap, 'expression.unary.not', 'not'>, expression_unary_not$Slots>
+	| PythonMap['nodes']['expression.unary.not']
+	| ArmInput<BuildInput<PythonMap, 'expression.unary.plus'>, expression_unary_plus$Slots>
+	| ArmInput<TailInput<PythonMap, 'expression.unary.plus', 'plus'>, expression_unary_plus$Slots>
+	| PythonMap['nodes']['expression.unary.plus']
+	| BuildInput<PythonMap, 'identifier'>
+	| PythonMap['nodes']['identifier']
+	| BuildInput<PythonMap, 'literal.boolean.false'>
+	| TailInput<PythonMap, 'literal.boolean.false', 'false'>
+	| PythonMap['nodes']['literal.boolean.false']
+	| BuildInput<PythonMap, 'literal.boolean.true'>
+	| TailInput<PythonMap, 'literal.boolean.true', 'true'>
+	| PythonMap['nodes']['literal.boolean.true']
+	| BuildInput<PythonMap, 'literal.ellipsis'>
+	| TailInput<PythonMap, 'literal.ellipsis', 'ellipsis'>
+	| PythonMap['nodes']['literal.ellipsis']
+	| BuildInput<PythonMap, 'literal.null'>
+	| TailInput<PythonMap, 'literal.null', 'null'>
+	| PythonMap['nodes']['literal.null']
+	| BuildInput<PythonMap, 'literal.number.float'>
+	| TailInput<PythonMap, 'literal.number.float', 'float'>
+	| PythonMap['nodes']['literal.number.float']
+	| BuildInput<PythonMap, 'literal.number.float.leading_point'>
+	| TailInput<PythonMap, 'literal.number.float.leading_point', 'leading_point'>
+	| PythonMap['nodes']['literal.number.float.leading_point']
+	| BuildInput<PythonMap, 'literal.number.float.scientific'>
+	| TailInput<PythonMap, 'literal.number.float.scientific', 'scientific'>
+	| PythonMap['nodes']['literal.number.float.scientific']
+	| BuildInput<PythonMap, 'literal.number.integer'>
+	| TailInput<PythonMap, 'literal.number.integer', 'integer'>
+	| PythonMap['nodes']['literal.number.integer']
+	| BuildInput<PythonMap, 'literal.number.integer.big'>
+	| TailInput<PythonMap, 'literal.number.integer.big', 'big'>
+	| PythonMap['nodes']['literal.number.integer.big']
+	| BuildInput<PythonMap, 'literal.number.integer.big.binary'>
+	| TailInput<PythonMap, 'literal.number.integer.big.binary', 'big.binary'>
+	| PythonMap['nodes']['literal.number.integer.big.binary']
+	| BuildInput<PythonMap, 'literal.number.integer.big.hex'>
+	| TailInput<PythonMap, 'literal.number.integer.big.hex', 'big.hex'>
+	| PythonMap['nodes']['literal.number.integer.big.hex']
+	| BuildInput<PythonMap, 'literal.number.integer.big.octal'>
+	| TailInput<PythonMap, 'literal.number.integer.big.octal', 'big.octal'>
+	| PythonMap['nodes']['literal.number.integer.big.octal']
+	| BuildInput<PythonMap, 'literal.number.integer.binary'>
+	| TailInput<PythonMap, 'literal.number.integer.binary', 'integer.binary'>
+	| PythonMap['nodes']['literal.number.integer.binary']
+	| BuildInput<PythonMap, 'literal.number.integer.hex'>
+	| TailInput<PythonMap, 'literal.number.integer.hex', 'integer.hex'>
+	| PythonMap['nodes']['literal.number.integer.hex']
+	| BuildInput<PythonMap, 'literal.number.integer.imaginary'>
+	| TailInput<PythonMap, 'literal.number.integer.imaginary', 'imaginary'>
+	| PythonMap['nodes']['literal.number.integer.imaginary']
+	| BuildInput<PythonMap, 'literal.number.integer.octal'>
+	| TailInput<PythonMap, 'literal.number.integer.octal', 'integer.octal'>
+	| PythonMap['nodes']['literal.number.integer.octal']
+	| BuildInput<PythonMap, 'literal.string'>
+	| TailInput<PythonMap, 'literal.string', 'string'>
+	| PythonMap['nodes']['literal.string']
+	| BuildInput<PythonMap, 'literal.string.bytes'>
+	| TailInput<PythonMap, 'literal.string.bytes', 'bytes'>
+	| PythonMap['nodes']['literal.string.bytes']
+	| BuildInput<PythonMap, 'literal.string.bytes.multiline'>
+	| TailInput<PythonMap, 'literal.string.bytes.multiline', 'bytes.multiline'>
+	| PythonMap['nodes']['literal.string.bytes.multiline']
+	| BuildInput<PythonMap, 'literal.string.bytes.raw'>
+	| TailInput<PythonMap, 'literal.string.bytes.raw', 'bytes.raw'>
+	| PythonMap['nodes']['literal.string.bytes.raw']
+	| BuildInput<PythonMap, 'literal.string.bytes.raw.multiline'>
+	| TailInput<PythonMap, 'literal.string.bytes.raw.multiline', 'bytes.raw.multiline'>
+	| PythonMap['nodes']['literal.string.bytes.raw.multiline']
+	| ArmInput<BuildInput<PythonMap, 'literal.string.concatenated'>, literal_string_concatenated$Slots>
+	| ArmInput<TailInput<PythonMap, 'literal.string.concatenated', 'concatenated'>, literal_string_concatenated$Slots>
+	| PythonMap['nodes']['literal.string.concatenated']
+	| ArmInput<BuildInput<PythonMap, 'literal.string.interpolated'>, literal_string_interpolated$Slots>
+	| ArmInput<TailInput<PythonMap, 'literal.string.interpolated', 'interpolated'>, literal_string_interpolated$Slots>
+	| PythonMap['nodes']['literal.string.interpolated']
+	| ArmInput<BuildInput<PythonMap, 'literal.string.interpolated.deferred'>, literal_string_interpolated_deferred$Slots>
+	| ArmInput<
+			TailInput<PythonMap, 'literal.string.interpolated.deferred', 'deferred'>,
+			literal_string_interpolated_deferred$Slots
+	  >
+	| PythonMap['nodes']['literal.string.interpolated.deferred']
+	| BuildInput<PythonMap, 'literal.string.interpolated.deferred.multiline'>
+	| TailInput<PythonMap, 'literal.string.interpolated.deferred.multiline', 'deferred.multiline'>
+	| PythonMap['nodes']['literal.string.interpolated.deferred.multiline']
+	| ArmInput<
+			BuildInput<PythonMap, 'literal.string.interpolated.deferred.raw'>,
+			literal_string_interpolated_deferred_raw$Slots
+	  >
+	| ArmInput<
+			TailInput<PythonMap, 'literal.string.interpolated.deferred.raw', 'deferred.raw'>,
+			literal_string_interpolated_deferred_raw$Slots
+	  >
+	| PythonMap['nodes']['literal.string.interpolated.deferred.raw']
+	| BuildInput<PythonMap, 'literal.string.interpolated.deferred.raw.multiline'>
+	| TailInput<PythonMap, 'literal.string.interpolated.deferred.raw.multiline', 'deferred.raw.multiline'>
+	| PythonMap['nodes']['literal.string.interpolated.deferred.raw.multiline']
+	| BuildInput<PythonMap, 'literal.string.interpolated.multiline'>
+	| TailInput<PythonMap, 'literal.string.interpolated.multiline', 'interpolated.multiline'>
+	| PythonMap['nodes']['literal.string.interpolated.multiline']
+	| ArmInput<BuildInput<PythonMap, 'literal.string.interpolated.raw'>, literal_string_interpolated_raw$Slots>
+	| ArmInput<
+			TailInput<PythonMap, 'literal.string.interpolated.raw', 'interpolated.raw'>,
+			literal_string_interpolated_raw$Slots
+	  >
+	| PythonMap['nodes']['literal.string.interpolated.raw']
+	| BuildInput<PythonMap, 'literal.string.interpolated.raw.multiline'>
+	| TailInput<PythonMap, 'literal.string.interpolated.raw.multiline', 'interpolated.raw.multiline'>
+	| PythonMap['nodes']['literal.string.interpolated.raw.multiline']
+	| BuildInput<PythonMap, 'literal.string.multiline'>
+	| TailInput<PythonMap, 'literal.string.multiline', 'string.multiline'>
+	| PythonMap['nodes']['literal.string.multiline']
+	| BuildInput<PythonMap, 'literal.string.raw'>
+	| TailInput<PythonMap, 'literal.string.raw', 'string.raw'>
+	| PythonMap['nodes']['literal.string.raw']
+	| BuildInput<PythonMap, 'literal.string.raw.multiline'>
+	| TailInput<PythonMap, 'literal.string.raw.multiline', 'string.raw.multiline'>
+	| PythonMap['nodes']['literal.string.raw.multiline']
+	| BuildInput<PythonMap, 'literal.string.unicode'>
+	| TailInput<PythonMap, 'literal.string.unicode', 'unicode'>
+	| PythonMap['nodes']['literal.string.unicode']
+	| ArmInput<BuildInput<PythonMap, 'pattern.rest'>, pattern_rest$206$Slots>
+	| ArmInput<TailInput<PythonMap, 'pattern.rest', 'rest'>, pattern_rest$206$Slots>
+	| PythonMap['narrowings']['declaration.type.class']['decorators']['pattern.rest']
 	| Unmapped<'python:as_pattern'>;
 const declaration_type_class$179_decorators = (value: declaration_type_class$Slots['decorators']) => {
 	if (typeof value === 'string') {
@@ -16354,46 +17584,256 @@ const declaration_type_class$179_decorators = (value: declaration_type_class$Slo
 		return unseated('declaration.type.class.decorators', value);
 	}
 	switch (value.$path) {
+		case 'assignment':
+		case 'expression.assignment':
+			return b.decorator(expression_assignment$148(value));
+		case 'await':
+		case 'expression.await':
+			return b.decorator(expression_await$262(value));
+		case 'add':
+		case 'expression.binary.arithmetic.add':
+			return b.decorator(expression_binary_arithmetic_add$214(value));
+		case 'divide':
+		case 'expression.binary.arithmetic.divide':
+			return b.decorator(expression_binary_arithmetic_divide$214(value));
+		case 'exponent':
+		case 'expression.binary.arithmetic.exponent':
+			return b.decorator(expression_binary_arithmetic_exponent$214(value));
+		case 'floor_divide':
+		case 'expression.binary.arithmetic.floor_divide':
+			return b.decorator(expression_binary_arithmetic_floor_divide$214(value));
+		case 'modulo':
+		case 'expression.binary.arithmetic.modulo':
+			return b.decorator(expression_binary_arithmetic_modulo$214(value));
+		case 'multiply':
+		case 'expression.binary.arithmetic.multiply':
+			return b.decorator(expression_binary_arithmetic_multiply$214(value));
+		case 'subtract':
+		case 'expression.binary.arithmetic.subtract':
+			return b.decorator(expression_binary_arithmetic_subtract$214(value));
+		case 'bitwise.and':
+		case 'expression.binary.bitwise.and':
+			return b.decorator(expression_binary_bitwise_and$214(value));
+		case 'bitwise.or':
+		case 'expression.binary.bitwise.or':
+			return b.decorator(expression_binary_bitwise_or$214(value));
+		case 'xor':
+		case 'expression.binary.bitwise.xor':
+			return b.decorator(expression_binary_bitwise_xor$214(value));
+		case 'chain':
+		case 'expression.binary.comparison.chain':
+			return b.decorator(expression_binary_comparison_chain$218(value));
+		case 'equal':
+		case 'expression.binary.comparison.equal':
+			return unbuilt('declaration.type.class.decorators', value);
+		case 'greater':
+		case 'expression.binary.comparison.greater':
+			return unbuilt('declaration.type.class.decorators', value);
+		case 'greater_equal':
+		case 'expression.binary.comparison.greater_equal':
+			return unbuilt('declaration.type.class.decorators', value);
+		case 'less':
+		case 'expression.binary.comparison.less':
+			return unbuilt('declaration.type.class.decorators', value);
+		case 'less_equal':
+		case 'expression.binary.comparison.less_equal':
+			return unbuilt('declaration.type.class.decorators', value);
+		case 'not_equal':
+		case 'expression.binary.comparison.not_equal':
+			return unbuilt('declaration.type.class.decorators', value);
+		case 'legacy':
+		case 'expression.binary.comparison.not_equal.legacy':
+			return unbuilt('declaration.type.class.decorators', value);
+		case 'is':
+		case 'expression.binary.identity.is':
+			return unbuilt('declaration.type.class.decorators', value);
+		case 'is_not':
+		case 'expression.binary.identity.is_not':
+			return unbuilt('declaration.type.class.decorators', value);
+		case 'logical.and':
+		case 'expression.binary.logical.and':
+			return b.decorator(expression_binary_logical_and$213(value));
+		case 'logical.or':
+		case 'expression.binary.logical.or':
+			return b.decorator(expression_binary_logical_or$213(value));
+		case 'matrix_multiply':
+		case 'expression.binary.matrix_multiply':
+			return b.decorator(expression_binary_matrix_multiply$214(value));
+		case 'in':
+		case 'expression.binary.membership.in':
+			return unbuilt('declaration.type.class.decorators', value);
+		case 'not_in':
+		case 'expression.binary.membership.not_in':
+			return unbuilt('declaration.type.class.decorators', value);
+		case 'left':
+		case 'expression.binary.shift.left':
+			return b.decorator(expression_binary_shift_left$214(value));
+		case 'right':
+		case 'expression.binary.shift.right':
+			return b.decorator(expression_binary_shift_right$214(value));
+		case 'call':
+		case 'expression.call':
+			return b.decorator(expression_call$229(value));
+		case 'call.member':
+		case 'expression.call.member':
+			return unbuilt('declaration.type.class.decorators', value);
+		case 'collection.list':
+		case 'expression.collection.list':
+			return b.decorator(expression_collection_list$238(value));
+		case 'collection.map':
+		case 'expression.collection.map':
+			return b.decorator(expression_collection_map$241(value));
+		case 'collection.set':
+		case 'expression.collection.set':
+			return b.decorator(expression_collection_set$239(value));
+		case 'tuple':
+		case 'expression.collection.tuple':
+			return b.decorator(expression_collection_tuple$240(value));
+		case 'generator':
+		case 'expression.comprehension.generator':
+			return b.decorator(expression_comprehension_generator$246(value));
+		case 'comprehension.list':
+		case 'expression.comprehension.list':
+			return b.decorator(expression_comprehension_list$243(value));
+		case 'comprehension.map':
+		case 'expression.comprehension.map':
+			return b.decorator(expression_comprehension_map$244(value));
+		case 'comprehension.set':
+		case 'expression.comprehension.set':
+			return b.decorator(expression_comprehension_set$245(value));
+		case 'conditional':
+		case 'expression.conditional':
+			return b.decorator(expression_conditional$251(value));
+		case 'lambda':
+		case 'expression.lambda':
+			return b.decorator(expression_lambda$219(value));
+		case 'expression.member':
+			return unbuilt('declaration.type.class.decorators', value);
+		case 'parenthesized':
+		case 'expression.parenthesized':
+			return b.decorator(expression_parenthesized$247(value));
+		case 'subscript':
+		case 'expression.subscript':
+			return b.decorator(expression_subscript$227(value));
+		case 'bitwise_not':
+		case 'expression.unary.bitwise_not':
+			return b.decorator(expression_unary_bitwise_not$215(value));
+		case 'negation':
+		case 'expression.unary.negation':
+			return b.decorator(expression_unary_negation$215(value));
+		case 'not':
+		case 'expression.unary.not':
+			return b.decorator(expression_unary_not$212(value));
+		case 'plus':
+		case 'expression.unary.plus':
+			return b.decorator(expression_unary_plus$215(value));
+		case 'identifier':
+			return b.decorator(identifier$1(value));
 		case 'false':
 		case 'literal.boolean.false':
-			if (typeof value.$value === 'boolean') {
-				if (value.$value === false)
-					return b.decorator(literal_boolean_false$69({ $path: 'literal.boolean.false', $value: value.$value }));
-			}
-			return unbuilt('declaration.type.class.decorators', value);
+			return b.decorator(literal_boolean_false$69(value));
 		case 'true':
 		case 'literal.boolean.true':
-			if (typeof value.$value === 'boolean') {
-				if (value.$value === true)
-					return b.decorator(literal_boolean_true$68({ $path: 'literal.boolean.true', $value: value.$value }));
-			}
-			return unbuilt('declaration.type.class.decorators', value);
+			return b.decorator(literal_boolean_true$68(value));
+		case 'ellipsis':
+		case 'literal.ellipsis':
+			return b.decorator(literal_ellipsis$63(value));
+		case 'null':
+		case 'literal.null':
+			return b.decorator(literal_null$70(value));
 		case 'float':
 		case 'literal.number.float':
-			if (typeof value.$value === 'number') {
-				if (Number.isSafeInteger(value.$value)) {
-					return b.decorator(literal_number_integer$100({ $path: 'literal.number.integer', $value: value.$value }));
-				}
-				return b.decorator(literal_number_float$101({ $path: 'literal.number.float', $value: value.$value }));
-			}
-			return unbuilt('declaration.type.class.decorators', value);
+			return b.decorator(literal_number_float$101(value));
+		case 'leading_point':
+		case 'literal.number.float.leading_point':
+			return b.decorator(literal_number_float_leading_point$102(value));
+		case 'scientific':
+		case 'literal.number.float.scientific':
+			return b.decorator(literal_number_float_scientific$103(value));
 		case 'integer':
 		case 'literal.number.integer':
-			if (typeof value.$value === 'number') {
-				if (Number.isSafeInteger(value.$value)) {
-					return b.decorator(literal_number_integer$100({ $path: 'literal.number.integer', $value: value.$value }));
-				}
-				return b.decorator(literal_number_float$101({ $path: 'literal.number.float', $value: value.$value }));
-			}
-			return unbuilt('declaration.type.class.decorators', value);
+			return b.decorator(literal_number_integer$100(value));
 		case 'big':
 		case 'literal.number.integer.big':
-			if (typeof value.$value === 'bigint') {
-				return b.decorator(
-					literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value.$value })
-				);
-			}
+			return b.decorator(literal_number_integer_big$98(value));
+		case 'big.binary':
+		case 'literal.number.integer.big.binary':
+			return b.decorator(literal_number_integer_big_binary$94(value));
+		case 'big.hex':
+		case 'literal.number.integer.big.hex':
+			return b.decorator(literal_number_integer_big_hex$90(value));
+		case 'big.octal':
+		case 'literal.number.integer.big.octal':
+			return b.decorator(literal_number_integer_big_octal$92(value));
+		case 'integer.binary':
+		case 'literal.number.integer.binary':
+			return b.decorator(literal_number_integer_binary$95(value));
+		case 'integer.hex':
+		case 'literal.number.integer.hex':
+			return b.decorator(literal_number_integer_hex$91(value));
+		case 'imaginary':
+		case 'literal.number.integer.imaginary':
 			return unbuilt('declaration.type.class.decorators', value);
+		case 'integer.octal':
+		case 'literal.number.integer.octal':
+			return b.decorator(literal_number_integer_octal$93(value));
+		case 'string':
+		case 'literal.string':
+			return b.decorator(literal_string$253(value));
+		case 'bytes':
+		case 'literal.string.bytes':
+			return b.decorator(literal_string_bytes$253(value));
+		case 'bytes.multiline':
+		case 'literal.string.bytes.multiline':
+			return unbuilt('declaration.type.class.decorators', value);
+		case 'bytes.raw':
+		case 'literal.string.bytes.raw':
+			return unbuilt('declaration.type.class.decorators', value);
+		case 'bytes.raw.multiline':
+		case 'literal.string.bytes.raw.multiline':
+			return unbuilt('declaration.type.class.decorators', value);
+		case 'concatenated':
+		case 'literal.string.concatenated':
+			return b.decorator(literal_string_concatenated$252(value));
+		case 'interpolated':
+		case 'literal.string.interpolated':
+			return b.decorator(literal_string_interpolated$253(value));
+		case 'deferred':
+		case 'literal.string.interpolated.deferred':
+			return b.decorator(literal_string_interpolated_deferred$253(value));
+		case 'deferred.multiline':
+		case 'literal.string.interpolated.deferred.multiline':
+			return unbuilt('declaration.type.class.decorators', value);
+		case 'deferred.raw':
+		case 'literal.string.interpolated.deferred.raw':
+			return b.decorator(literal_string_interpolated_deferred_raw$253(value));
+		case 'deferred.raw.multiline':
+		case 'literal.string.interpolated.deferred.raw.multiline':
+			return unbuilt('declaration.type.class.decorators', value);
+		case 'interpolated.multiline':
+		case 'literal.string.interpolated.multiline':
+			return unbuilt('declaration.type.class.decorators', value);
+		case 'interpolated.raw':
+		case 'literal.string.interpolated.raw':
+			return b.decorator(literal_string_interpolated_raw$253(value));
+		case 'interpolated.raw.multiline':
+		case 'literal.string.interpolated.raw.multiline':
+			return unbuilt('declaration.type.class.decorators', value);
+		case 'string.multiline':
+		case 'literal.string.multiline':
+			return unbuilt('declaration.type.class.decorators', value);
+		case 'string.raw':
+		case 'literal.string.raw':
+			return unbuilt('declaration.type.class.decorators', value);
+		case 'string.raw.multiline':
+		case 'literal.string.raw.multiline':
+			return unbuilt('declaration.type.class.decorators', value);
+		case 'unicode':
+		case 'literal.string.unicode':
+			return b.decorator(literal_string_unicode$253(value));
+		case 'rest':
+		case 'pattern.rest':
+			return b.decorator(pattern_rest$206(value));
 		default:
 			return unbuilt('declaration.type.class.decorators', value);
 	}

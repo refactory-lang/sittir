@@ -66,7 +66,8 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 	let groupMembers = new Map<string, Map<string, ReadonlySet<string>>>();
 	let unheld = new Map<string, Map<string, string | undefined>>();
 	const slotsOf = (key: string): string => uses(`${key}$Slots`);
-	const seatsNamed = (holder: PortableBuildArm, name: string): readonly PortableSeat[] => holder.slots.filter((route) => route.name === name).flatMap((route) => route.seats);
+	const routeNames = (holder: PortableBuildArm): ReadonlySet<string> => new Set([...builtSlotsOf(holder).map((route) => route.name), ...(owning.get(holder.kind)?.keys() ?? [])]);
+	const seatsNamed = (holder: PortableBuildArm, name: string): readonly PortableSeat[] => [...builtSlotsOf(holder).filter((route) => route.name === name), ...[owning.get(holder.kind)?.get(name) ?? []].flat()].flatMap((route) => route.seats);
 	const armsByKind = new Map<number, (readonly [string, PortableBuildArm])[]>();
 	for (const [path, row] of Object.entries(table.paths)) for (const arm of row.arms) (armsByKind.get(arm.kind) ?? armsByKind.set(arm.kind, []).get(arm.kind)!).push([path, arm]);
 	const placedBy = (seats: readonly PortableSeat[]): readonly (readonly PortableBuildArm[])[] => {
@@ -87,7 +88,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 			joining = false;
 			for (const row of Object.values(table.paths))
 				for (const group of new Set(row.arms.map((arm) => groups.get(arm)!)))
-					for (const name of new Set([...group].flatMap((arm) => arm.slots.map((route) => route.name))))
+					for (const name of new Set([...group].flatMap((arm) => [...routeNames(arm)])))
 						for (const arms of placedBy([...group].flatMap((arm) => seatsNamed(arm, name)))) {
 							const joined = new Set(arms.flatMap((arm) => [...groups.get(arm)!]));
 							if (joined.size === groups.get(arms[0]!)!.size) continue;
@@ -127,7 +128,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		const group = groupKeyOf(owner, arm);
 		const own = ownKeyOf(owner, arm);
 		const members = groupMembers.get(group) ?? groupMembers.set(group, new Map()).get(group)!;
-		if (!members.has(own)) members.set(own, new Set((rowOf(owner)?.arms ?? []).filter((other) => ownKeyOf(owner, other) === own).flatMap((other) => other.slots.map((route) => route.name))));
+		if (!members.has(own)) members.set(own, new Set((rowOf(owner)?.arms ?? []).filter((other) => ownKeyOf(owner, other) === own).flatMap((other) => [...routeNames(other)])));
 		for (const key of new Set([own, group])) {
 			const slots = slotItems.get(key) ?? slotItems.set(key, new Map()).get(key)!;
 			(slots.get(at.name) ?? slots.set(at.name, new Set()).get(at.name)!).add(recorded);
