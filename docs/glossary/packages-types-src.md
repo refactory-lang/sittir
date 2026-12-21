@@ -2364,7 +2364,15 @@ A path's input narrowed slot by slot: each slot `K` that `S` names takes `S[K]`'
 
 ### `packages/types/src/vocabulary/input.ts::ArmSlot`
 
-One slot of `ArmInput`: the vocabulary's slot type `V` with its values replaced by the items `E`. A slot that is only a list takes a list of `E`. Any other slot takes `E`, and a list of `E` too when `V` also holds a list of inputs (a slot of one value or a list). A list in `V` that holds only built nodes or kind ids, the node of a list-shaped path, is kept only as far as `E` holds it, so a path the arm drops takes its nodes with it. `undefined` stays wherever `V` has it, and a slot that admits only the empty list keeps `V`.
+One slot of `ArmInput`: the vocabulary's slot type `V` with its values replaced by the items `E`. A slot that is only a list keeps the list's shape with each item `E` (`ArmItems`), so a list the vocabulary takes non-empty, or two or more long, stays so: python's `expression.collection.set` refuses `elements: []` in a narrowed input as it does in the vocabulary's. Any other slot takes `E`, and its lists of inputs too (`InputLists`), each item `E`, when `V` also holds them (a slot of one value or a list). A list in `V` that holds only built nodes or kind ids, the node of a list-shaped path, is kept only as far as `E` holds it, so a path the arm drops takes its nodes with it. `undefined` stays wherever `V` has it, and a slot that admits only the empty list keeps `V`.
+
+### `packages/types/src/vocabulary/input.ts::ArmItems`
+
+A list type `A` with each item replaced by `E`, its shape kept: a mapped type over the list's own keys, so `readonly [X, ...X[]]` becomes `readonly [E, ...E[]]` and `readonly X[]` becomes `readonly E[]`, distributing over a union of lists. `ArmSlot` narrows a list slot through it, which keeps the length a vocabulary list requires (`NonEmptyArray`, `TwoOrMoreArray`). The vocabulary's lists hold one item type throughout, so replacing every position with `E` loses no positional distinction.
+
+### `packages/types/src/vocabulary/input.ts::InputLists`
+
+The lists of inputs in a slot type `V`: its list members, less those that hold only built nodes or kind ids (a list whose items are all `{ $type }` or numbers). `ArmSlot` reads it to tell a slot of one value or a list, whose list it narrows item by item, from a slot whose only list is the node of a list-shaped path, which it keeps only as far as the narrowed items hold it.
 
 ### `packages/types/src/vocabulary/map.ts::NodesAt`
 
