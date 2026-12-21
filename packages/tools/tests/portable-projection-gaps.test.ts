@@ -92,7 +92,8 @@ const withJoinedParameters = (table: PortableBuildTable): PortableBuildTable => 
 	const row = table.paths[FUNCTION_PATH]!;
 	const arms = row.arms.map((arm) => {
 		const parameters = arm.slots.find((route) => route.name === 'parameters')!;
-		const beside: PortableSlotRoute = { ...parameters, steps: parameters.steps.map((step, i) => (i === 0 ? { ...step, key: 'typeParameters' } : step)) };
+		const generics = arm.slots.find((route) => route.name === 'typeParameters')!;
+		const beside: PortableSlotRoute = { ...generics, name: parameters.name };
 		return { ...arm, slots: [...arm.slots, beside] };
 	});
 	return { ...table, paths: { ...table.paths, [FUNCTION_PATH]: { ...row, arms } } };
@@ -188,10 +189,25 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('a generated reader against the
 		const project = await generated('python', 'joined-anchored', withJoinedParameters);
 		const read = await interpreted('python', withJoinedParameters(await tableOf('python')));
 		using engine = await createEngine(await languageByName('python'), { api: 'strict' });
-		const root = engine.parse('def f(a):\n    """doc"""\n    return a\n');
+		const root = engine.parse('def f[T](a):\n    """doc"""\n    return a\n');
 		const want = read(root);
 		expect(JSON.stringify(want)).toContain('"doc"');
+		expect(JSON.stringify(want)).toContain('"T"');
 		expect(project(root)).toEqual(want);
+	});
+
+	it('reports the same carried nodes as the interpreter when a joined arm is kept whole', async () => {
+		const reported = async (byProject: boolean) => {
+			const seen: number[] = [];
+			const carried = (node: { $type: number }) => {
+				seen.push(node.$type);
+			};
+			const read = byProject ? await generated('python', 'joined-kept', withJoinedParameters) : await interpreted('python', withJoinedParameters(await tableOf('python')));
+			using engine = await createEngine(await languageByName('python'), { api: 'strict' });
+			read(engine.parse('async def f[T](a: int): ...\n'), carried);
+			return seen;
+		};
+		expect(await reported(true)).toEqual(await reported(false));
 	});
 
 	it('reads an empty list when no route of a joined name matches, as the interpreter does', async () => {
