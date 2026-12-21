@@ -937,7 +937,6 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 			for (const name of names) {
 				const own = owned.get(name)!;
 				const lead = own.find((route) => !fallbackSet.has(route)) ?? own[0]!;
-				const mode = modeOf(lead);
 				if (inlined || own.length === 1) absent.push(binary(id(`${name}_value`), '===', id('undefined')));
 				const listed = lead.list ?? lead.multiple;
 				const apart = own.some((route) => route.emptyContainer === true);
@@ -954,7 +953,8 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 						body.push(constant(`${name}_seated`, own.reduceRight<Expression>((otherwise, route, i) => ternary(binary(id(`${name}_at`), '===', num(i)), seatedOf(route, `${name}_c${i}`), otherwise), id('undefined'))));
 					}
 				} else body.push(constant(`${name}_seated`, seatedOf(own[0]!, `${name}_value`)));
-				const alone = readItem(afterLeader(name, lead.anchored), mode, lead);
+				const picked = (route: PortableSlotRoute): Expression => readItem(afterLeader(name, route.anchored), modeOf(route), route);
+				const alone = joinedNames.has(name) ? own.reduceRight<Expression>((otherwise, route, k) => ternary(binary(id(`${name}_at`), '===', num(k)), picked(route), otherwise), id('undefined')) : picked(lead);
 				const listing = joinedNames.has(name) ? own.some((route) => (route.list ?? route.multiple) === true) : listed;
 				const held = listing && !apart ? ternary(binary(id(`${name}_seated`), '===', id('undefined')), t.array(), alone) : alone;
 				if (!joinedNames.has(name)) {

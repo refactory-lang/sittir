@@ -175,6 +175,15 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('a generated reader against the
 		await agrees('joined-seats-none', unstamped, 'trait T { type A; }\n');
 	});
 
+	it('reads a single contributing route of a joined name with its own seats and mode, as the interpreter does', async () => {
+		const textOnInline = (table: PortableBuildTable): PortableBuildTable => {
+			const joined = withPredicatesInBounds(table);
+			const row = joined.paths[BOUNDS_PATH]!;
+			return { ...joined, paths: { ...joined.paths, [BOUNDS_PATH]: { ...row, arms: row.arms.map((arm) => ({ ...arm, slots: arm.slots.map((route) => (route.name === 'bounds' && route.steps.length === 1 ? { ...route, seats: route.seats.map((seat) => ({ ...seat, text: true })) } : route)) })) } } };
+		};
+		await agrees('joined-mode', textOnInline, 'trait T { type A: Clone + Send; }\n');
+	});
+
 	it('removes the anchored first item beside a joined name, as the interpreter does', async () => {
 		const project = await generated('python', 'joined-anchored', withJoinedParameters);
 		const read = await interpreted('python', withJoinedParameters(await tableOf('python')));
