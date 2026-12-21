@@ -466,12 +466,12 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 		const picks: Statement[] = [];
 		let settled = false;
 		for (const [i, entry] of entries.entries()) {
-			let terms = termsOf(entry, i);
-			if (terms === undefined || contradicts([...ruledOut, ...terms.map((term) => [term])])) continue;
-			for (const term of [...terms]) {
-				const others = terms.filter((other) => other !== term);
-				if (contradicts([...ruledOut, ...others.map((other) => [other]), [[term[0], !term[1]]]])) terms = others;
-			}
+			const found = termsOf(entry, i);
+			if (found === undefined || contradicts([...ruledOut, ...found.map((term) => [term])])) continue;
+			const terms = found.reduce<HoldTerm[]>(
+				(kept, term, at) => (contradicts([...ruledOut, ...[...kept, ...found.slice(at + 1)].map((other) => [other]), [[term[0], !term[1]]]]) ? kept : [...kept, term]),
+				[]
+			);
 			if (terms.length === 0) {
 				picks.push(ret(str(entry.path)));
 				settled = true;
