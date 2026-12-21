@@ -3999,13 +3999,21 @@ The whitespace kinds: `layoutKindsOf` less the depth movers (`DEPTH_KINDS`),
 the members that write a whitespace run. They are what a separator gap
 admits, where moving depth has no meaning.
 
+### `packages/codegen/src/compiler/model/layout-kinds.ts::DepthDeclarations`
+
+Every node that declares each depth move, `indent` and `dedent`, in node-map order; empty where the grammar declares none.
+
+### `packages/codegen/src/compiler/model/layout-kinds.ts::depthDeclarationsOf`
+
+Each depth move's declarations, found by the stamped fact, never by spelling: a kind an external's declared role names (`externalRole`, python's scanner tokens), and a fixed-text kind whose text is the depth mark (`INDENT_TEXT`/`DEDENT_TEXT`, the members `enrichWhitespace` mints). It keeps every match, so a check over them (`planRenderOptions`) sees a conflicting declaration whatever the node order.
+
 ### `packages/codegen/src/compiler/model/layout-kinds.ts::DepthMembers`
 
 The kinds that move indentation depth by one level, `indent` and `dedent`, each absent where the grammar has none.
 
 ### `packages/codegen/src/compiler/model/layout-kinds.ts::depthMembersOf`
 
-The grammar's depth pair, found by the stamped fact, never by spelling: the kind an external's declared role names (`externalRole`, python's scanner tokens) or the fixed-text kind whose text is the depth mark (`INDENT_TEXT`/`DEDENT_TEXT`, the members `enrichWhitespace` mints). The template's structural depth and a layout run's excess both use this one pair.
+The grammar's depth pair: the first declaration of each depth move that `depthDeclarationsOf` finds. The template's structural depth and a layout run's excess both use this one pair. A grammar whose declarations of one move name more than one kind never reaches them: `planRenderOptions` refuses it (`depth-move-declared-twice`).
 
 ### `packages/codegen/src/compiler/model/layout-kinds.ts::RootEdgeKinds`
 

@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { expect, it } from 'vitest';
 import { assemblePredicted, rawIdTablesOf, withFixtureLexicalRanks } from '../../__tests__/helpers/linked.ts';
 import { evaluateTempGrammar } from '../../__tests__/helpers/temp-grammar.ts';
-import { emitTypesModules } from '../types.ts';
+import { emitTypesModules, printTypesInput } from '../types.ts';
 import { isEmitInput } from '../is.ts';
 import { emitThroughPin } from '../pinned/__tests__/support.ts';
 
@@ -85,8 +85,8 @@ async function typeCheck(upstream: typeof UPSTREAM, check: string): Promise<void
 		expect(kinds.diagnostics).toEqual([]);
 		expect(is.diagnostics).toEqual([]);
 		writeFileSync(join(dir, 'kinds.ts'), kinds.text!);
-		writeFileSync(join(dir, 'types.ts'), modules.types);
-		writeFileSync(join(dir, 'types-internal.ts'), modules.internal);
+		writeFileSync(join(dir, 'types.ts'), printTypesInput(modules.types));
+		writeFileSync(join(dir, 'types-internal.ts'), printTypesInput(modules.internal));
 		writeFileSync(join(dir, 'is.ts'), is.text!);
 		writeFileSync(join(dir, 'check.ts'), check);
 		writeFileSync(

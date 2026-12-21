@@ -226,6 +226,26 @@ The grammar's `api.ts`: the implementation a language descriptor loads. It decla
 The trivia hook: the `trivia` member of the language hooks: the generated facts, the default comment kind's coercer as `comment`, and the spelled-trivia rows as `spelled`, in the model's match order. The bare facts object when there is neither. The factory imports are those builders, one line per module.
 
 
+### `packages/codegen/src/emitters/inputs/types.ts::VerbatimItem`
+
+A run of statements the generator has not yet turned into declarations, given as source text. The pinned emitter reads it into nodes through the pinned engine and places them in order, so the module stays one tree from one emitter. It exists while the sections of the types modules move to structured declarations one at a time, and a test pins that none remains once the last section has moved.
+
+### `packages/codegen/src/emitters/inputs/types.ts::TypesItem`
+
+One part of a types module's emit input, in output order.
+
+### `packages/codegen/src/emitters/inputs/types.ts::TypesEmitInput`
+
+What `src/types.ts` and `src/types-internal.ts` say: their items in output order. Both modules take the same input shape and the same emitter.
+
+### `packages/codegen/src/emitters/pinned/types.ts::emitTypes`
+
+Builds a types module through the pinned builders: each item's statements, in order, as one program. Statements go in through the program's `statements` slot, because the variadic form places only its first argument.
+
+### `packages/codegen/src/emitters/pinned/engine.ts::PinnedRead`
+
+Reads source text into the statements of a pinned engine's parse, for an emitter that places text it has not yet modelled. It is the only way a pinned emitter reaches the engine's parser.
+
 ### `packages/codegen/src/emitters/pinned/engine.ts::PinnedKinds`
 
 The kind ids of a pinned TypeScript engine. An emitter takes a keyword kind from here where no builder reaches it by text: `void` in type position is one.
@@ -2412,6 +2432,15 @@ A native root's dispatch and a record's render both call it, each with its
 own document test: a native root's `KindTest` of its carrier, a record's
 view's `KindOf`.
 
+Beside it, the generated `write_source_root` writes a coordinate root: a
+native root's `Coord` carrier in `render_node_dispatch`, and the node
+`render_source_root` names. A depth token rendered alone writes nothing
+(`RenderSink::standalone_depth`), so its depth move never reaches a writer
+that holds no owner to close it; anything else writes its bytes through
+`write_coordinate`. Only those two entries call it, once per render, with
+no frame open; a coordinate written inside a render goes through
+`write_coordinate` and keeps its depth move.
+
 ### `packages/codegen/src/emitters/render-module.ts::renderRecordFn`
 
 The generated `render_record`, under `records_codec!`: renders the record
@@ -3179,6 +3208,15 @@ line-terminated kind ends its line (`end_line_after`). The body marks
 `w.adjacent()` for an immediate kind and writes the text with
 `literalWrite` (an indent or dedent marker, a whitespace token as a token
 seam). Every arm that holds the kind calls this function.
+
+For the whitespace table's indent and dedent kinds (`RenderOptionsPlan`'s
+`indentId` and `dedentId`), the function first returns nothing when the
+token is rendered alone (`RenderSink::standalone_depth`), so its depth move
+never reaches a writer that holds no owner to close it. Every path that
+renders the token as a node reaches this check: a root's dispatch, a built
+record, `render_to_string`. No other node makes it, and a template that
+writes a depth move inline (`w.indent()`, `w.dedent(...)`) does not call
+this function.
 
 ### `packages/codegen/src/emitters/render-module.ts::layoutRenderCall`
 
@@ -6988,7 +7026,159 @@ The property names that the refine forms of a kind pin, across all of its forms.
 
 ### `packages/codegen/src/emitters/types.ts::TypesModules`
 
-The two modules `emitTypesModules` produces: `types`, the public type surface the package index re-exports, and `internal`, the module wrap, the coercers and the raw factories import as `T`.
+The inputs of the modules `emitTypesModules` produces: `types`, the public type surface the package index re-exports, `internal`, the module wrap, the coercers and the raw factories import as `T`, and `kinds`.
+
+### `packages/codegen/src/emitters/inputs/type-expression.ts::PredefinedTypeName`
+
+The names of the built-in types a type expression can be: `string`, `number`, `bigint`, `boolean`, `never`, `undefined` and `unknown`.
+
+### `packages/codegen/src/emitters/inputs/type-expression.ts::TypeExpression`
+
+A TypeScript type as plain data, named by the words of the TypeScript syntax tree: a predefined type, a type identifier, a qualified identifier, a generic type with its type arguments, a literal type, a union, an intersection or an object type. It is what a types module's declarations carry in place of type text; `printTypeExpression` and the pinned renderer each read it and agree on what it says.
+
+### `packages/codegen/src/emitters/inputs/type-expression.ts::ComputedKey`
+
+The key of a computed property name: a qualified identifier such as `TSKindId.Program`, or a string or number literal.
+
+### `packages/codegen/src/emitters/inputs/type-expression.ts::PropertyName`
+
+A property's name in an object type: a plain name, or a computed property name over a `ComputedKey`.
+
+### `packages/codegen/src/emitters/inputs/type-expression.ts::PropertySignature`
+
+One member of an object type: its name, its type, and whether it is `readonly` or optional.
+
+### `packages/codegen/src/emitters/inputs/types.ts::TypeAliasItem`
+
+An `export type` (or, unexported, `type`) declaration of a types module: its name, its type expression, and the line comments that open it.
+
+### `packages/codegen/src/emitters/inputs/types.ts::EnumMemberItem`
+
+One member of an enum item: its name and its string value.
+
+### `packages/codegen/src/emitters/inputs/types.ts::EnumItem`
+
+An exported enum of string members in a types module, with the line comments that open it.
+
+### `packages/codegen/src/emitters/inputs/types.ts::NamespaceItem`
+
+An exported namespace of exported type aliases in a types module, with the line comments that open it.
+
+### `packages/codegen/src/emitters/type-expression.ts::predefinedType`
+
+The type expression of a built-in type name.
+
+### `packages/codegen/src/emitters/type-expression.ts::typeIdentifier`
+
+The type expression of a name. A built-in type's name gives the predefined type, so a name has one spelling in the model.
+
+### `packages/codegen/src/emitters/type-expression.ts::qualifiedIdentifier`
+
+The type expression of a dotted name, such as `TSKindId.Program`.
+
+### `packages/codegen/src/emitters/type-expression.ts::genericType`
+
+The type expression of a generic type applied to at least one type argument.
+
+### `packages/codegen/src/emitters/type-expression.ts::literalType`
+
+The type expression of a string, number or boolean literal. A number is a non-negative integer, since that is all the pinned builders write as a literal type; any other number is refused here.
+
+### `packages/codegen/src/emitters/type-expression.ts::unionType`
+
+The union of the given type expressions in order. No member gives `never` and one member gives itself, so a union never has fewer than two members.
+
+### `packages/codegen/src/emitters/type-expression.ts::intersectionType`
+
+The intersection of two or more type expressions in order.
+
+### `packages/codegen/src/emitters/type-expression.ts::objectType`
+
+The type expression of an object type over the given property signatures.
+
+### `packages/codegen/src/emitters/type-expression.ts::stringUnionType`
+
+The union of string literals for the given values, or `never` for none.
+
+### `packages/codegen/src/emitters/type-expression.ts::computedPropertyName`
+
+A property name computed from a qualified identifier or a string or number literal. Any other type expression, or a boolean literal, is refused.
+
+### `packages/codegen/src/emitters/type-expression.ts::printTypeExpression`
+
+The source text of a type expression. The generator reads it where a type is still spelled as text, and the pinned renderer builds the same type through the pinned builders.
+
+### `packages/codegen/src/emitters/type-items.ts::DeclaredItem`
+
+A types item that is a declaration, as opposed to a verbatim run of statements.
+
+### `packages/codegen/src/emitters/type-items.ts::printItem`
+
+The source text of one types item.
+
+### `packages/codegen/src/emitters/type-items.ts::TypesLines`
+
+What a types module's generator writes into, in output order: lines of text and declarations. A heading waits for the next thing written and becomes the line comments that open it, so a comment never ends a run of text with nothing to attach to. `text` gives the module's source for the scans that still read text, and `items` groups consecutive lines into verbatim items.
+
+### `packages/codegen/src/emitters/type-items.ts::TypesLines::heading`
+
+Holds a section heading for the next thing written.
+
+### `packages/codegen/src/emitters/type-items.ts::TypesLines::push`
+
+Writes lines of text, opened by any heading waiting.
+
+### `packages/codegen/src/emitters/type-items.ts::TypesLines::item`
+
+Writes a declaration, its line comments being any heading waiting and then its own.
+
+### `packages/codegen/src/emitters/type-items.ts::TypesLines::text`
+
+The module's source so far, with each declaration printed.
+
+### `packages/codegen/src/emitters/type-items.ts::TypesLines::items`
+
+The module as items: consecutive lines of text grouped into verbatim items, declarations as they are.
+
+### `packages/codegen/src/emitters/pinned/type-expression.ts::typeNodeOf`
+
+Builds a type expression through the pinned builders.
+
+### `packages/codegen/src/emitters/kind-discriminant.ts::kindIdType`
+
+The type expression of a kind id: its number for a nameless kind, otherwise its `TSKindId` member.
+
+### `packages/codegen/src/emitters/kind-discriminant.ts::kindDiscriminantType`
+
+The type expression of a kind's discriminant, with the refusal `kindDiscriminantExpr` gives a kind that has no parser symbol.
+
+### `packages/codegen/src/emitters/interior.ts::numberInputTypeOf`
+
+The type expression of what a number leaf accepts: `number` for a float, `number | bigint` otherwise.
+
+### `packages/codegen/src/emitters/shared.ts::enumMemberDiscriminantType`
+
+The type expression of an enum leaf's kind ids, or `number` when none resolves.
+
+### `packages/codegen/src/emitters/inputs/types.ts::LookupTableItem`
+
+An exported `ReadonlyMap<number, string>` constant of a types module: its name, its entries in order, and the one-line doc comment that opens it. The pinned emitter writes the map from the entries, so no entry is spelled by the generator.
+
+### `packages/codegen/src/emitters/inputs/types.ts::KindNameCaseItem`
+
+One case of the kind-name reader: the kind name it matches and the kind id it returns.
+
+### `packages/codegen/src/emitters/inputs/types.ts::KindNameReaderItem`
+
+The exported function of a types module that returns the kind id of a kind name: its name, the ids of the nameless kinds its return type adds to `TSKindId`, and its cases in order. A name no case matches throws a `TypeError`.
+
+### `packages/codegen/src/emitters/kind-discriminant.ts::kindRefType`
+
+The type expression of a kind reference: its number for a nameless kind, otherwise its `TSKindId` member.
+
+### `packages/codegen/src/emitters/types.ts::printTypesInput`
+
+The source text of a types module's input: its items' text, in order. The generator reads it where it scans the module's text for the names it uses, and tests read it for what the module says.
 
 ### `packages/codegen/src/emitters/types.ts::emitTypesModules`
 
@@ -7002,7 +7192,7 @@ The internal types module: everything `types` exports (`export type *`) plus the
 
 ### `packages/codegen/src/emitters/types.ts::emitTypes`
 
-The types module of `emitTypesModules`, for callers that need only the public surface.
+The text of the types module's input, for callers that need only the public surface.
 
 `FixedTextKindId` is the union of the kind ids `kindIdText` gives a text, so it holds exactly the kinds whose leaf native node renders a bare kind id. `engine.render` accepts it beside the language's nodes.
 
@@ -11521,8 +11711,14 @@ at the end, the same walk the build runs over the declared defaults
 
 `spacing_text` writes each whitespace kind's literal text: a depth mark
 (`isDepthText`) as it is, anything else behind a SEAM mark. `INDENT_KIND`
-and `DEDENT_KIND` are the ids of the kinds whose text is `INDENT_TEXT` and
-`DEDENT_TEXT`, zero when the grammar declares neither.
+and `DEDENT_KIND` identify the grammar's depth tokens. Each takes its id
+from every declaration of its depth move: the whitespace marker, and each
+node `depthDeclarationsOf` finds. Declarations naming one kind under two
+names count once; with none, the id is zero. External depth tokens can
+render on their own without becoming spacing options. A grammar whose
+declarations of one depth move resolve to more than one kind id is refused
+(`depth-move-declared-twice`), whatever their node order: the table holds
+one kind for each move.
 
 A `source: 'separator'` site becomes a spacing-table row under its kind
 (`SITE_<KIND>_<SLOT>_SEPARATOR`) that fills `separator_kind`. The

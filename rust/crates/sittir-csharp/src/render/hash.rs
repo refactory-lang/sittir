@@ -7,4 +7,4 @@
 // (packages/csharp/src/backend.ts) compares it against the TS-side copy to
 // detect a native binary built from older generated code.
 
-pub const RENDER_MODULE_HASH: &str = "9cd61e757ee6a2ad643a9a1d691c070b2ad0697fc43b2a2ebcced887102cfb3a";
+pub const RENDER_MODULE_HASH: &str = "2e3a827b7928018808cda4e9fb2c123267680a53e7a7efd4e65b562b7c4d4a6e";

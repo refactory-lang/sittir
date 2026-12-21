@@ -10,7 +10,6 @@ import type {
 	TSKindId
 } from './types.js';
 export type * from './types.js';
-
 export type GroupExpression = Definition | GroupExpressionArm;
 
 export type NamedNodeExpression = Definition | NegatedField | NamedNodeExpressionArm;

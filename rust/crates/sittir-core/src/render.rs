@@ -688,6 +688,11 @@ pub trait RenderSink {
     fn unit_seam(&mut self, kind: KindId) {
         let _ = kind;
     }
+    /// Whether this kind is an indent or dedent rendered on its own.
+    /// A depth move has no spelling outside an enclosing layout.
+    fn standalone_depth(&self, _kind: KindId) -> bool {
+        false
+    }
     /// A node of `kind` begins its body; `exit_kind` ends the one begun last.
     fn enter_kind(&mut self, kind: KindId) {
         let _ = kind;

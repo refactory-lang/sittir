@@ -6683,9 +6683,12 @@ static GRAMMAR_WORD_MATCHER: ::sittir_core::spacing::WordMatcher = ::sittir_core
 /// carrier, so the root renders through the SAME single `SpacingWriter`
 /// wrap; a second entry point would be a second place the root seam
 /// policy could drift. A root of the grammar's root kind renders as a
-/// document.
+/// document; a coordinate root writes as a source root does.
 pub fn render_node_dispatch(node: &RenderRoot, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<Vec<u8>, ::sittir_core::render::RenderError> {
-    render_root(ctx, |w| ::sittir_core::view::KindTest::kind_in(node, w, kind::ROOT_KINDS), |w| node.render(w))
+    render_root(ctx, |w| ::sittir_core::view::KindTest::kind_in(node, w, kind::ROOT_KINDS), |w| match node {
+        ::sittir_core::SlotValue::Coord(coord) => write_source_root(coord.into(), w),
+        ::sittir_core::SlotValue::Node(node) => node.render(w),
+    })
 }
 
 /// Write one root through `sittir_core`'s writer under this grammar's
@@ -6696,6 +6699,19 @@ fn render_root(
     root: impl FnOnce(&mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult,
 ) -> Result<Vec<u8>, ::sittir_core::render::RenderError> {
     ::sittir_core::render::write_root(ctx, &GRAMMAR_WORD_MATCHER, &options::WHITESPACE, document, root)
+}
+
+/// Write the node `at` names as the root `render_root` writes: nothing
+/// for a depth token alone (`RenderSink::standalone_depth`), its bytes
+/// otherwise.
+fn write_source_root(
+    at: ::sittir_core::slot::NodeIdOrCoordinate<'_>,
+    w: &mut dyn ::sittir_core::render::RenderSink,
+) -> ::sittir_core::render::RenderResult {
+    if w.kind_of(at).is_some_and(|kind| w.standalone_depth(kind)) {
+        return Ok(());
+    }
+    ::sittir_core::slot::write_coordinate(at, false, w)
 }
 
 ::sittir_core::records_codec! {
@@ -6724,7 +6740,7 @@ pub fn render_source_root(
     ctx: &::sittir_core::prepare::RenderContext<'_>,
 ) -> Result<Vec<u8>, ::sittir_core::render::RenderError> {
     let at = ::sittir_core::prepare::prepared_source(at, ctx)?;
-    render_root(ctx, |w| w.kind_of(at).is_some_and(|kind| kind::ROOT_KINDS.contains(&kind)), |w| ::sittir_core::slot::write_coordinate(at, false, w))
+    render_root(ctx, |w| w.kind_of(at).is_some_and(|kind| kind::ROOT_KINDS.contains(&kind)), |w| write_source_root(at, w))
 }
 
 /// Write the built record `root` names into `w` as a trivia entry in
