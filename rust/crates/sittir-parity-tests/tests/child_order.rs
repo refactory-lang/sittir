@@ -579,12 +579,17 @@ struct SlotRead {
 /// the object tree holds none for, token interiors' records, whose captures
 /// are left out here while `slot_into` reads none of them, and keywords
 /// shown as a display kind, which the query sees as their token, so an `is`
-/// tests the token. A number past a kind's slots is not asked: no generated
-/// plan names one, and there the query answers a routed kind's slot as
-/// available, with nothing in it, where its record shape has no entry.
-fn slot_answers_against_slot_hits<G: RecordGrammar + Copy, N: HydrateNode + RecordCells, S: AsRef<str>>(name: &str, grammar: G, options: fn() -> ResolvedOptions, sources: &[S]) -> (Vec<String>, [usize; 7]) {
+/// tests the token. A slot's first and last node, by a child step anchored
+/// there, are asked only of a record or leaf: a child step tests its node's
+/// own stamp, which for a unit, flag or count is its grammar kind, not the
+/// unit kind its slot stores, so those ends are counted. A number past a
+/// kind's slots is not asked: no generated plan names one, and there the
+/// query answers a routed kind's slot as available, with nothing in it,
+/// where its record shape has no entry. Text predicates (`eq`, `match`) are
+/// not asked.
+fn slot_answers_against_slot_hits<G: RecordGrammar + Copy, N: HydrateNode + RecordCells, S: AsRef<str>>(name: &str, grammar: G, options: fn() -> ResolvedOptions, sources: &[S]) -> (Vec<String>, [usize; 8]) {
     let mut differing: BTreeMap<String, (usize, String)> = BTreeMap::new();
-    let mut counts = [0; 7];
+    let mut counts = [0; 8];
     for source in sources {
         let source = source.as_ref();
         let quoted = source.chars().take(60).collect::<String>();
@@ -666,6 +671,20 @@ fn slot_answers_against_slot_hits<G: RecordGrammar + Copy, N: HydrateNode + Reco
             for (&kind, at) in &by_kind {
                 checks.push((format!("is {}", G::kind_name(kind)), slot_plan(&kinds, number, serde_json::json!({ "op": "is", "types": [kind.index()] })), at.clone(), true));
             }
+            let mut by_end: BTreeMap<(&str, KindId), Vec<NodeIndex>> = BTreeMap::new();
+            for read in reads {
+                for (anchor, end) in [("first", read.held.first()), ("last", read.held.last())] {
+                    match end {
+                        Some(node) if matches!(node.site, NodeSite::Record(_) | NodeSite::Leaf(_)) => by_end.entry((anchor, node.kind)).or_default().push(read.index),
+                        Some(_) => counts[7] += 1,
+                        None => {}
+                    }
+                }
+            }
+            for (&(anchor, kind), at) in &by_end {
+                let of = serde_json::json!({ "op": "is", "self": true, "types": [kind.index()] });
+                checks.push((format!("its {anchor} child is {}", G::kind_name(kind)), slot_plan(&kinds, number, serde_json::json!({ "op": "child", "anchor": anchor, "of": of })), at.clone(), true));
+            }
             for (what, plan, at, expected) in &checks {
                 let on_tree: Vec<(NodeIndex, NodeIndex)> = at.iter().filter_map(|index| Some((*index, *in_tree.get(index)?))).collect();
                 let answers = [
@@ -737,7 +756,7 @@ fn a_query_answers_each_slot_as_slot_into_reads_it() {
         found.extend(more);
         compared.push((name, counts));
     }
-    println!("records read, plan answers compared, walk listings compared, nodes with no record, records the object tree holds none for, interior records left out and keywords shown as a display kind, by grammar: {compared:?}");
+    println!("records read, plan answers compared, walk listings compared, nodes with no record, records the object tree holds none for, interior records left out, keywords shown as a display kind and slot ends that are a unit, flag or count, by grammar: {compared:?}");
     assert!(compared.iter().all(|&(_, [records, answers, walks, ..])| records > 0 && answers > 0 && walks > 0), "compared: {compared:?}");
     assert!(found.is_empty(), "{} kinds of slot answer differ, of {compared:?}:\n  {}", found.len(), found.join("\n  "));
 }
