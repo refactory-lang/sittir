@@ -31608,7 +31608,7 @@ pub struct CharLiteralPlainNode {
     #[slot(word = 4)]
     pub verbatim: Option<String>,
     #[wire(key = "_byte")]
-    #[slot(number = 0, capture = "byte", word = 2, bit = 0)]
+    #[slot(number = 0, capture = "byte", spelling = "b", word = 2, bit = 0)]
     pub byte: bool,
     #[wire(key = "_content")]
     #[slot(number = 1, capture = "content", word = 3)]
@@ -31756,7 +31756,7 @@ pub struct CharLiteralEscapedSimpleNode {
     #[slot(word = 4)]
     pub verbatim: Option<String>,
     #[wire(key = "_byte")]
-    #[slot(number = 0, capture = "byte", word = 2, bit = 0)]
+    #[slot(number = 0, capture = "byte", spelling = "b", word = 2, bit = 0)]
     pub byte: bool,
     #[wire(key = "_content")]
     #[slot(number = 1, capture = "content", word = 3)]
@@ -31833,7 +31833,7 @@ pub struct CharLiteralEscapedUnicodeFixedNode {
     #[slot(word = 4)]
     pub verbatim: Option<String>,
     #[wire(key = "_byte")]
-    #[slot(number = 0, capture = "byte", word = 2, bit = 0)]
+    #[slot(number = 0, capture = "byte", spelling = "b", word = 2, bit = 0)]
     pub byte: bool,
     #[wire(key = "_content")]
     #[slot(number = 1, capture = "content", word = 3)]
@@ -31910,7 +31910,7 @@ pub struct CharLiteralEscapedUnicodeBracedNode {
     #[slot(word = 4)]
     pub verbatim: Option<String>,
     #[wire(key = "_byte")]
-    #[slot(number = 0, capture = "byte", word = 2, bit = 0)]
+    #[slot(number = 0, capture = "byte", spelling = "b", word = 2, bit = 0)]
     pub byte: bool,
     #[wire(key = "_content")]
     #[slot(number = 1, capture = "content", word = 3)]
@@ -31987,7 +31987,7 @@ pub struct CharLiteralEscapedHexNode {
     #[slot(word = 4)]
     pub verbatim: Option<String>,
     #[wire(key = "_byte")]
-    #[slot(number = 0, capture = "byte", word = 2, bit = 0)]
+    #[slot(number = 0, capture = "byte", spelling = "b", word = 2, bit = 0)]
     pub byte: bool,
     #[wire(key = "_content")]
     #[slot(number = 1, capture = "content", word = 3)]

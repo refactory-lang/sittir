@@ -190,6 +190,8 @@ pub struct SlotAttrs {
     /// query lists as named.
     pub listed: Vec<Path>,
     pub capture: Option<LitStr>,
+    /// The fixed text a capture kept as a bit spells when it is set.
+    pub spelling: Option<LitStr>,
     pub scalar: bool,
     pub cell: CellStamp,
     /// The slot's gaps take its seat table's arms at prepare (`SeatSlot`).
@@ -370,6 +372,7 @@ pub fn slot_attrs(attrs: &[Attribute]) -> syn::Result<Option<SlotAttrs>> {
             "separator" => out.separators.extend(token_groups(meta.value()?)?),
             "listed" => out.listed.extend(paths(meta.value()?)?),
             "capture" => out.capture = Some(meta.value()?.parse()?),
+            "spelling" => out.spelling = Some(meta.value()?.parse()?),
             "scalar" => out.scalar = true,
             "word" => out.cell.word = Some(meta.value()?.parse::<LitInt>()?.base10_parse()?),
             "run" => out.cell.run = true,

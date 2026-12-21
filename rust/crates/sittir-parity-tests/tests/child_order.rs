@@ -630,6 +630,7 @@ fn slot_answers_against_slot_hits<G: RecordGrammar + Copy, N: HydrateNode + Reco
                     BodySlot::Cell(cell) => (format!("cell {}", shape.cells[usize::from(cell)].key), None),
                     BodySlot::Flag { kind, tokens, .. } => (format!("flag {}", G::kind_name(kind)), tokens.first().filter(|&&token| token != kind).map(|&token| (kind, token))),
                     BodySlot::Count { kind, tokens, .. } => (format!("count {}", G::kind_name(kind)), tokens.first().filter(|&&token| token != kind).map(|&token| (kind, token))),
+                    BodySlot::TextFlag { spelling, .. } => (format!("text flag {spelling}"), None),
                 };
                 rounds[number].push(SlotRead { index, kind, slot: described, held: one_slot(arena, G::read_shape(), at, slot), shown });
             }

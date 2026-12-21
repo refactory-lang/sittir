@@ -93,6 +93,7 @@ fn record_shapes_order_cells_as_their_bodies_write_them() {
                 "flag".to_owned()
             }
             BodySlot::Count { .. } => "count".to_owned(),
+            BodySlot::TextFlag { .. } => panic!("an order names no text flag"),
         })
         .collect();
     assert_eq!(written, ["_lifetime", "flag", "_type"]);

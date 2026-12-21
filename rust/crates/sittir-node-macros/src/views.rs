@@ -75,9 +75,7 @@ fn slot_field(slot: &crate::attrs::SlotAttrs) -> TokenStream {
 }
 
 /// A presence slot's stamped word, and bit for a flag, and the kind of its
-/// keyword, as `BodySlot::Flag` or `BodySlot::Count` spells them; a token
-/// interior's capture kept as a bit has no keyword, so its flag is of the
-/// blank kind.
+/// keyword, as `BodySlot::Flag` or `BodySlot::Count` spells them.
 fn presence_slot(field: &Field<'_>, slot: &crate::attrs::SlotAttrs) -> syn::Result<TokenStream> {
     let name = field.ident;
     let word = slot.cell.word.ok_or_else(|| syn::Error::new_spanned(name, format!("`{name}` is a presence slot without its record word (`word = …`)")))?;
@@ -86,10 +84,9 @@ fn presence_slot(field: &Field<'_>, slot: &crate::attrs::SlotAttrs) -> syn::Resu
         Some(crate::attrs::Presence::Display(kind, token)) => (Some(kind), vec![token.as_ref().unwrap_or(kind)]),
         None => (None, Vec::new()),
     };
-    let kind = match (kind, &slot.capture) {
-        (Some(kind), _) => quote!(#kind),
-        (None, Some(_)) => quote!(::sittir_core::types::KindId::BLANK),
-        (None, None) => return Err(syn::Error::new_spanned(name, format!("`{name}` is a presence slot without its keyword (`presence = …`)"))),
+    let kind = match kind {
+        Some(kind) => quote!(#kind),
+        None => return Err(syn::Error::new_spanned(name, format!("`{name}` is a presence slot without its keyword (`presence = …`)"))),
     };
     let slot_field = slot_field(slot);
     if slot.cell.count {
@@ -98,6 +95,17 @@ fn presence_slot(field: &Field<'_>, slot: &crate::attrs::SlotAttrs) -> syn::Resu
     let bit = slot.cell.bit.ok_or_else(|| syn::Error::new_spanned(name, format!("`{name}` is a presence slot without its bit (`bit = …`) or `count`")))?;
     let bit = u8::try_from(bit).map_err(|_| syn::Error::new_spanned(name, format!("`{name}`'s bit does not fit a `u8`")))?;
     Ok(quote!(::sittir_core::arena::BodySlot::Flag { word: #word, bit: #bit, kind: #kind, tokens: &[#(#tokens),*], field: #slot_field }))
+}
+
+/// A token interior's capture kept as a bit: its stamped word and bit, and
+/// the fixed text it spells when set, as `BodySlot::TextFlag` spells them.
+fn text_flag(field: &Field<'_>, slot: &crate::attrs::SlotAttrs) -> syn::Result<TokenStream> {
+    let name = field.ident;
+    let word = slot.cell.word.ok_or_else(|| syn::Error::new_spanned(name, format!("`{name}` is a capture kept as a bit without its record word (`word = …`)")))?;
+    let bit = slot.cell.bit.ok_or_else(|| syn::Error::new_spanned(name, format!("`{name}` is a capture kept as a bit without its bit (`bit = …`)")))?;
+    let bit = u8::try_from(bit).map_err(|_| syn::Error::new_spanned(name, format!("`{name}`'s bit does not fit a `u8`")))?;
+    let spelling = slot.spelling.as_ref().ok_or_else(|| syn::Error::new_spanned(name, format!("`{name}` is a capture kept as a bit without its spelling (`spelling = …`)")))?;
+    Ok(quote!(::sittir_core::arena::BodySlot::TextFlag { word: #word, bit: #bit, spelling: #spelling }))
 }
 
 fn view_of(node: &Type) -> TokenStream {
@@ -420,7 +428,7 @@ pub fn structure(ident: &Ident, attrs: &KindAttrs, fields: &[Field<'_>]) -> syn:
             if celled.iter().chain(&presences).any(|(held, _)| held.ident == field.ident) {
                 body_slot(field.ident)
             } else if slot.capture.is_some() && slot.cell.bit.is_some() {
-                presence_slot(field, slot)
+                text_flag(field, slot)
             } else {
                 Err(syn::Error::new_spanned(field.ident, format!("`{ident}`'s slot `{}` has no cell, presence or capture bit for its record shape to name", field.ident)))
             }
@@ -886,14 +894,12 @@ mod tests {
         assert!(out.contains(&format!("order:&[{flag},{cell}],slots:&[{cell},{flag}],")), "{out}");
     }
 
-    /// A token interior's slots are its captures by number: a capture kept as
-    /// a bit, which has no keyword, is a flag of the blank kind, and its
-    /// `verbatim` text is no slot.
-    #[test]
-    fn an_interior_s_slots_are_its_captures_a_bit_one_a_flag_of_the_blank_kind() {
-        let out = expand(&parse_quote! {
-            #[node(kind = kind::CHAR_LITERAL, interior = "^(?<byte>b)?'(?<content>.)'$", words = 5, fields = CharLiteralFields, view = CharLiteralNodeRecord, prepare_fn = prepare_char_literal)]
-            pub struct CharLiteralNode {
+    /// Rust's `char_literal`, whose `byte` capture carries the slot
+    /// arguments `byte`.
+    fn char_literal(byte: &str) -> syn::DeriveInput {
+        syn::parse_str(&format!(
+            r#"#[node(kind = kind::CHAR_LITERAL, interior = "^(?<byte>b)?'(?<content>.)'$", words = 5, fields = CharLiteralFields, view = CharLiteralNodeRecord, prepare_fn = prepare_char_literal)]
+            pub struct CharLiteralNode {{
                 #[wire(key = "$_layout")]
                 #[layout]
                 pub layout: Option<Box<NodeLayout>>,
@@ -901,16 +907,34 @@ mod tests {
                 #[slot(word = 4)]
                 pub verbatim: Option<String>,
                 #[wire(key = "_byte")]
-                #[slot(number = 0, capture = "byte", word = 2, bit = 0)]
+                #[slot({byte})]
                 pub byte: bool,
                 #[wire(key = "_content")]
                 #[slot(number = 1, capture = "content", word = 3)]
                 pub content: String,
-            }
-        })
-        .expect("expands")
-        .replace(' ', "");
-        assert!(out.contains("slots:&[::sittir_core::arena::BodySlot::Flag{word:2u32,bit:0u8,kind:::sittir_core::types::KindId::BLANK,tokens:&[],field:::core::option::Option::None},::sittir_core::arena::BodySlot::Cell(1u8)],"), "{out}");
+            }}"#
+        ))
+        .expect("a struct")
+    }
+
+    /// A token interior's slots are its captures by number: a capture kept as
+    /// a bit, which has no keyword and no kind, is a text flag with the text
+    /// it spells, and its `verbatim` text is no slot.
+    #[test]
+    fn an_interior_s_slots_are_its_captures_a_bit_one_a_text_flag_with_its_spelling() {
+        let out = expand(&char_literal(r#"number = 0, capture = "byte", spelling = "b", word = 2, bit = 0"#)).expect("expands").replace(' ', "");
+        assert!(out.contains(r#"slots:&[::sittir_core::arena::BodySlot::TextFlag{word:2u32,bit:0u8,spelling:"b"},::sittir_core::arena::BodySlot::Cell(1u8)],"#), "{out}");
+        assert!(!out.contains("KindId::BLANK"), "{out}");
+    }
+
+    /// The derive refuses a capture kept as a bit that names no spelling, or
+    /// a bit past its 32-bit word.
+    #[test]
+    fn a_capture_kept_as_a_bit_without_its_spelling_or_past_its_word_is_refused() {
+        let unspelled = expand(&char_literal(r#"number = 0, capture = "byte", word = 2, bit = 0"#)).expect_err("refused").to_string();
+        assert!(unspelled.contains("without its spelling"), "{unspelled}");
+        let past = expand(&char_literal(r#"number = 0, capture = "byte", spelling = "b", word = 2, bit = 32"#)).expect_err("refused").to_string();
+        assert!(past.contains("a `bit` below 32"), "{past}");
     }
 
     #[test]

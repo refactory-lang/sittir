@@ -75,12 +75,15 @@ impl RecordShape {
 /// hold it, or a count, the word that holds how many times its keyword
 /// occurs; with the kind its keyword shows as, and the tokens its keyword
 /// is, the stored one first and then each raw symbol the grammar folds
-/// into it.
+/// into it. A token interior's capture kept as a bit has no keyword and no
+/// kind: a text flag, the word and bit that hold it and the fixed text it
+/// spells when set, named in `RecordShape::slots` only.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum BodySlot {
     Cell(u8),
     Flag { word: u32, bit: u8, kind: KindId, tokens: &'static [KindId], field: Option<FieldId> },
     Count { word: u32, kind: KindId, tokens: &'static [KindId], field: Option<FieldId> },
+    TextFlag { word: u32, bit: u8, spelling: &'static str },
 }
 
 /// One part of a kind's render body at an edge.

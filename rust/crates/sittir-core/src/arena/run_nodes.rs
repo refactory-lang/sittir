@@ -273,6 +273,7 @@ impl<'a> HeldSlots<'a> {
         let (arena, at) = (self.arena, self.at);
         let word = |word: u32, what: &'static str| self.words.get(word as usize).copied().ok_or(malformed(what, at));
         match slot {
+            BodySlot::TextFlag { .. } => {}
             BodySlot::Flag { word: flag, bit, kind, field, .. } => {
                 if word(flag, "flag word")? >> bit & 1 == 1 {
                     return visit(SlotNode { site: NodeSite::Flag { holder: at, word: flag, bit }, kind, field, named: (self.named)(kind) });
@@ -702,6 +703,7 @@ impl<'a> Walk<'a> {
         };
         for part in shape.order {
             let found = match *part {
+                BodySlot::TextFlag { .. } => false,
                 BodySlot::Flag { word, bit, .. } => words.get(word as usize).ok_or(malformed("flag word", at))? >> bit & 1 == 1,
                 BodySlot::Count { word, .. } => *words.get(word as usize).ok_or(malformed("count word", at))? > 0,
                 BodySlot::Cell(cell) => {
@@ -822,6 +824,7 @@ impl<'a> Walk<'a> {
             let words = arena.words(at, shape.words)?;
             for part in shape.order {
                 match *part {
+                    BodySlot::TextFlag { .. } => {}
                     BodySlot::Flag { word, bit, kind, tokens, field } => {
                         let held = *words.get(word as usize).ok_or(malformed("flag word", at))?;
                         if held >> bit & 1 == 1 {
@@ -1218,6 +1221,7 @@ impl<'a> Walk<'a> {
         let arena = self.arena;
         let words = arena.words(at, shape.words)?;
         let cell = match slot {
+            BodySlot::TextFlag { .. } => return Ok(SlotEdge::Absent),
             BodySlot::Flag { word, bit, kind, .. } => {
                 let held = *words.get(word as usize).ok_or(malformed("flag word", at))?;
                 return Ok(if held >> bit & 1 == 1 && picked(kind) { SlotEdge::Unit(kind) } else { SlotEdge::Absent });

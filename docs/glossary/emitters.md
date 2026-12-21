@@ -12834,7 +12834,7 @@ The `#[slot(…)]` arguments of one slot: its field routes, `untagged` when it a
 
 ### `packages/codegen/src/emitters/node-projection.ts::captureArgs`
 
-The `capture` argument of a token interior's slot: the named group of the interior's pattern it reads.
+The `capture` argument of a token interior's slot: the named group of the interior's pattern it reads. A capture kept as a bit (a presence slot with no kind, per `nodeSlotShapeOf`) also carries `spelling`, the fixed text the bit spells when set, so the derive names the slot a text flag in its record shape.
 
 ### `packages/codegen/src/emitters/node-projection.ts::flankArgs`
 

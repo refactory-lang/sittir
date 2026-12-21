@@ -519,8 +519,9 @@ export function slotArgs(slot: AssembledNonterminal, owner: AssembledNode, shape
 	return args.join(', ');
 }
 
-export function captureArgs(slot: AssembledNonterminal): string {
-	return `capture = ${rustStringLiteral(slot.name)}`;
+export function captureArgs(slot: AssembledNonterminal, shape: NodeSlotShape): string {
+	const spelling = shape.tag === 'presence' && shape.kind === undefined ? `, spelling = ${rustStringLiteral(shape.text)}` : '';
+	return `capture = ${rustStringLiteral(slot.name)}${spelling}`;
 }
 
 export function flankArgs(list: AssembledList): string | undefined {
