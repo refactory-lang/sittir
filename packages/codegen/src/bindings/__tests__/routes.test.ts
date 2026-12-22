@@ -3,6 +3,7 @@ import type { ModelSlot } from '@sittir/model/node-model-portable';
 import { type GrammarInput, type ModelNode, type Vocabulary, type VocabularySlot, canonicalFacts, derive, envelopeTargets, formsOf, readBindings, resolveFlags, resolveRoutes, unenteredForms, vocabularyDiagnostics } from '../index.ts';
 import { type ReadEntry, guardedOf, guaranteedBy, writesText } from '../routes.ts';
 import { isNamedSlot } from '../facts.ts';
+import { flagSegment } from '../vocabulary.ts';
 import { EMPTY_VOCABULARY, flagVocabulary } from '../../__tests__/helpers/vocabulary.ts';
 
 const slot = (name: string, kinds: readonly string[], extra: Partial<ModelSlot> = {}): ModelSlot => ({
@@ -703,7 +704,8 @@ describe('guaranteedBy', () => {
 			{ owner: 'method', slot: 'parameters' },
 			{ owner: 'mixed_list', slot: 'items', anchor: 'rest' }
 		]);
-		expect(entries.find((entry) => entry.vocab === 'declaration.function')!.slots.map((slot) => slot.name)).not.toContain('parameters');
+		const base = entries.find((entry) => entry.vocab === 'declaration.function')!;
+		expect(base.slots.filter((slot) => slot.name === 'parameters').map((slot) => slot.path ?? [])).toEqual([[{ owner: 'method', slot: 'parameters' }]]);
 	});
 
 	it.each([
@@ -732,10 +734,15 @@ describe('guaranteedBy', () => {
 			vocabulary: {
 				...EMPTY_VOCABULARY,
 				kinds: new Map(['', '.private', '.special'].map((suffix) => [`declaration.function.receiver${suffix}`, {} as never])),
-				slots: () => new Map([['parameters', {} as never]])
+				flags: new Set(['bound']),
+				slots: () => new Map([['parameters', {} as never], ['bound', { optional: true, flag: true }]])
 			}
 		};
-		return resolveRoutes(input).readEntries.get('method') ?? [];
+		const claims = input.bindings.claims.map((claim) => {
+			const segment = flagSegment(input.vocabulary, claim.vocab);
+			return segment === undefined ? claim : { ...claim, vocab: segment.parent, flag: segment.flag };
+		});
+		return resolveRoutes({ ...input, bindings: { ...input.bindings, claims } }).readEntries.get('method') ?? [];
 	};
 	const selfTests = (entry: ReadEntry) => guardedOf(entry).claim.predicates.filter((predicate) => predicate.operator === 'eq' && predicate.capture === '_self').length;
 
@@ -770,6 +777,27 @@ describe('guaranteedBy', () => {
 			[0, ['parameters']],
 			[1, ['items']]
 		]);
+	});
+
+	it('gives a refinement that captures the rest after its own first item that test alone', async () => {
+		const entries = await receiverEntries('((method name: (identifier) @name parameters: (mixed_list . (identifier) @_cls . (_) @parameters)) @declaration.function.receiver.special (#eq? @_cls "cls"))');
+		const own = entries.find((entry) => entry.vocab === 'declaration.function.receiver.special')!;
+		expect(own.slots.find((slot) => slot.name === 'parameters')?.path?.at(-1)).toEqual({ owner: 'mixed_list', slot: 'items', anchor: 'rest' });
+		expect(guardedOf(own).claim.predicates.map((predicate) => predicate.capture)).toEqual(['_cls']);
+	});
+
+	it("keeps a flag's own capture to the flag, so a refinement under the flag's path reads the rest route and its test", async () => {
+		const entries = await receiverEntries(
+			[
+				'((method name: (identifier) @name parameters: (_) @parameters) @declaration.function.receiver.bound (#eq? @name "make"))',
+				'((method name: (identifier) @name) @declaration.function.receiver.private (#match? @name "^__"))'
+			].join('\n')
+		);
+		const flagged = entries.find((entry) => entry.claim.flag === 'bound')!;
+		expect(flagged.slots.find((slot) => slot.name === 'parameters')?.path).toEqual([{ owner: 'method', slot: 'parameters' }]);
+		const refined = entries.find((entry) => entry.vocab === 'declaration.function.receiver.private')!;
+		expect(refined.slots.find((slot) => slot.name === 'parameters')?.path?.at(-1)).toEqual({ owner: 'mixed_list', slot: 'items', anchor: 'rest' });
+		expect(selfTests(refined)).toBe(1);
 	});
 
 	it('still refuses the items after a tested item that no anchor puts first', async () => {

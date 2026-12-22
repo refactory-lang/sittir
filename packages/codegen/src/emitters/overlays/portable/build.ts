@@ -123,6 +123,7 @@ interface Arm {
 	readonly required: ReadonlySet<string>;
 	readonly tested: ReadonlySet<string>;
 	readonly spelled: readonly Extract<PortablePickTest, { readonly spelled: string }>[];
+	readonly picked?: TextPick;
 	readonly text: string | undefined;
 	readonly value: boolean | number | undefined;
 	readonly scalar: ArmScalar | undefined;
@@ -131,6 +132,11 @@ interface Arm {
 	readonly chosen: boolean;
 	readonly site?: readonly [holder: number, key: string];
 }
+
+type TextPick = Extract<PortablePickTest, { readonly texts: readonly string[] }>;
+
+const widenedPick = (a: TextPick | undefined, b: TextPick | undefined): TextPick | undefined =>
+	a === undefined || b === undefined ? undefined : { slot: a.slot, texts: [...new Set([...a.texts, ...b.texts])].sort() };
 
 const portableTemplate = (template: TemplateFact): PortableTemplate => ({ slot: template.target, pattern: template.template, holes: template.holes, match: template.match });
 
@@ -1194,6 +1200,15 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, flagPl
 			const path = held(kind, predicate.subject ?? { up: 0, down: [] });
 			return path === undefined ? [] : [JSON.stringify(path)];
 		});
+		const routedTexts = guarded.claim.predicates.flatMap((predicate) => {
+			const [value, ...more] = predicate.arguments;
+			if (predicate.operator !== 'eq' || value === undefined || more.length > 0 || !('text' in value)) return [];
+			const route = entryRoutes(entry).find((candidate) => candidate.flag !== true && candidate.name === predicate.capture);
+			return route === undefined ? [] : [{ predicate, pick: { slot: route.name, texts: [value.text] } }];
+		});
+		if (routedTexts.length > 1)
+			throw emitShapeFailure({ code: 'portable-vocabulary-mismatch', message: `${kind} as ${entry.vocab} compares ${routedTexts.map(({ pick }) => pick.slot).join(' and ')} with texts, and an arm is picked by one slot` });
+		const picking = new Set(routedTexts.map(({ predicate }) => predicate));
 		const claimed = [
 			...delimiterPresets(kind, entry),
 			...entry.pins.flatMap((pin) => {
@@ -1216,7 +1231,7 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, flagPl
 			}),
 			...guarded.claim.predicates.flatMap((predicate) => {
 				const [value, ...more] = predicate.arguments;
-				if (predicate.operator !== 'eq' || value === undefined || more.length > 0 || !('text' in value)) return [];
+				if (picking.has(predicate) || predicate.operator !== 'eq' || value === undefined || more.length > 0 || !('text' in value)) return [];
 				const site = predicate.subject ?? { up: 0, down: [] };
 				if (site.down.length === 0 && fixedText.get(node.kind) === value.text) return [];
 				const path = held(kind, site);
@@ -1432,6 +1447,7 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, flagPl
 					required,
 					tested: new Set([...tested].filter((name) => survivors.some((fill) => fill.name === name))),
 					spelled: spelledMembers,
+					...(routedTexts[0] === undefined ? {} : { picked: routedTexts[0].pick }),
 					builds,
 					chosen: deepest.some((preset) => !claimedPresets.has(preset)),
 					text: fixedText.get(kind),
@@ -1476,15 +1492,22 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, flagPl
 	};
 	const byPath = new Map<string, Arm[]>();
 	const builtSlotNames = (arm: Arm): string => [...new Set(builtSlots(arm.arm).map((slot) => slot.name))].sort().join(' ');
+	const buildsAlike = (a: Arm, b: Arm): boolean =>
+		builtSlotNames(a) === builtSlotNames(b) &&
+		((a.picked === undefined && b.picked === undefined) ||
+			((a.picked === undefined || b.picked === undefined || a.picked.slot === b.picked.slot) && JSON.stringify(a.arm.presets) === JSON.stringify(b.arm.presets)));
 	for (const [kind, entries] of routes.readEntries) {
 		const node = modelNode(model, kind);
 		if (node === undefined || node.modelType === 'supertype' || typeOf(kind) === undefined) continue;
 		for (const entry of entries) {
 			const arms = byPath.get(entry.vocab) ?? byPath.set(entry.vocab, []).get(entry.vocab)!;
-			const earlier = new Set(arms.filter((arm) => arm.kind === kind).map(builtSlotNames));
+			const held = arms.length;
 			const noted = formDiagnostics.length;
-			const built = armsOf(kind, entry);
-			const fresh = earlier.size === 0 ? built : built.filter((arm) => !earlier.has(builtSlotNames(arm)));
+			const fresh = armsOf(kind, entry).filter((arm) => {
+				const alike = arms.slice(0, held).flatMap((other, at) => (other.kind === kind && buildsAlike(other, arm) ? [at] : []));
+				for (const at of alike) arms[at] = { ...arms[at]!, picked: widenedPick(arms[at]!.picked, arm.picked) };
+				return alike.length === 0;
+			});
 			if (fresh.length === 0) formDiagnostics.length = noted;
 			arms.push(...fresh);
 		}
@@ -1604,6 +1627,7 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, flagPl
 		};
 	const listSlotsOf = (arm: Arm): readonly string[] => arm.arm.slots.filter((slot) => slot.list ?? slot.multiple).map((slot) => slot.name);
 	const splitters: readonly ((group: readonly Arm[]) => readonly Part[] | undefined)[] = [
+		literalSplit((arm) => arm.picked),
 		literalSplit((arm) => (arm.value === undefined ? undefined : { literal: arm.value })),
 		literalSplit((arm) => (arm.text === undefined ? undefined : { text: arm.text })),
 		(group) => {

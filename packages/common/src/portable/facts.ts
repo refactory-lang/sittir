@@ -16,6 +16,29 @@ export const spelledValueOf = ({ value, list }: Extract<PortablePickTest, { read
 
 export const spelledValueIs = (stated: unknown, value: string, list: boolean): boolean => (list ? Array.isArray(stated) && stated.length === 1 && stated[0] === value : stated === value);
 
+const statedTextOf = (value: unknown): unknown => {
+	if (typeof value !== 'object' || value === null) return value;
+	if ('$value' in value) return value.$value;
+	const text = '$text' in value ? value.$text : undefined;
+	return typeof text === 'function' ? text.call(value) : text;
+};
+
+export const textIsOneOf = (value: unknown, texts: readonly string[]): boolean => (texts as readonly unknown[]).includes(statedTextOf(value));
+
+export type TextPick = Extract<PortablePickTest, { readonly texts: readonly string[] }>;
+
+export const textPickOf = (arm: PortableBuildArm): TextPick | undefined => arm.when.find((test): test is TextPick => 'texts' in test);
+
+export const armsHeld = (arms: readonly PortableBuildArm[], holds: (arm: PortableBuildArm, pick: TextPick) => boolean): readonly PortableBuildArm[] => {
+	const unpicked = arms.filter((arm) => textPickOf(arm) === undefined);
+	if (unpicked.length === 0 || unpicked.length === arms.length) return arms;
+	const held = arms.filter((arm) => {
+		const pick = textPickOf(arm);
+		return pick !== undefined && holds(arm, pick);
+	});
+	return held.length > 0 ? held : unpicked;
+};
+
 export const portablePathHasFacts = (path: string, read: string | undefined): boolean => pathHasFacts(namespaces, path, read);
 
 export const portableRowHasFacts = (path: string, targets: readonly string[] | undefined, read: string | undefined): boolean =>

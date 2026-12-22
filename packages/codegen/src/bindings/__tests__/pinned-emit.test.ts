@@ -12,6 +12,14 @@ const emitBuild = async (input: EmitInputs['src/portable/build.ts']) => {
 	return { text: text!, diagnostics: diagnostics.map(({ module: _module, ...diagnostic }) => diagnostic) };
 };
 
+const imported = async (module: string): Promise<Record<string, unknown>> => {
+	const dir = mkdtempSync(join(tmpdir(), 'portable-module-'));
+	writeFileSync(join(dir, 'builders.js'), 'export const ir = new Proxy({}, { get: (_, name) => (...args) => ({ [name]: args.length === 1 ? args[0] : args }) });\n');
+	writeFileSync(join(dir, 'nodes.js'), 'export const isNode = () => false;\n');
+	writeFileSync(join(dir, 'build.ts'), module);
+	return ((await import(join(dir, 'build.ts'))) as { readonly portableBuild: Record<string, unknown> }).portableBuild;
+};
+
 describe('the pinned child emits a portable build module', () => {
 	it('writes the module through the pinned builders and returns its text and diagnostics', async () => {
 		const { text, diagnostics } = await emitBuild({
@@ -1166,14 +1174,6 @@ describe('the pinned child emits a portable build module', () => {
 		expect(text).toContain('if (seated(value, [5])) return value;');
 	}, 60_000);
 
-	const imported = async (module: string): Promise<Record<string, unknown>> => {
-		const dir = mkdtempSync(join(tmpdir(), 'portable-module-'));
-		writeFileSync(join(dir, 'builders.js'), 'export const ir = new Proxy({}, { get: (_, name) => (...args) => ({ [name]: args.length === 1 ? args[0] : args }) });\n');
-		writeFileSync(join(dir, 'nodes.js'), 'export const isNode = () => false;\n');
-		writeFileSync(join(dir, 'build.ts'), module);
-		return ((await import(join(dir, 'build.ts'))) as { readonly portableBuild: Record<string, unknown> }).portableBuild;
-	};
-
 	const heldBuild = (owner: PortableBuildArm, held: readonly PortableBuildArm[], ownerSlots: readonly string[]) => {
 		const set = (paths: readonly string[]) => ({ paths: [...paths], texts: [], unmapped: [], string: false, scalars: [], optional: false, narrowed: [] });
 		const leaf = (kind: number, builder: string): PortableBuildArm => ({ kind, builder, when: [], slots: [], presets: [], flags: {} });
@@ -1708,5 +1708,43 @@ describe('the generated build of an arm whose slot a merge mount fills', () => {
 		expect(builder).toContain('return b.call.arm({ object: ');
 		for (const read of ['expression_member$20$10_object(function$given.object)', 'expression_member$20$10_property(function$given.property)', 'expression_call_member$10_typeArguments(input.typeArguments)'])
 			expect(builder).toContain(read);
+	}, 60_000);
+});
+
+describe('the generated build of arms picked by the texts of a slot', () => {
+	const name: PortableSlotRoute = { name: 'name', steps: [{ key: 'name' }], multiple: false, seats: [{ at: [1, 'name'], kinds: [2], leaf: 'identifier' }] };
+	const arm = (builder: string, when: PortableBuildArm['when']): PortableBuildArm => ({ kind: 1, builder, when, slots: [name], presets: [], flags: {} });
+	const exact = { paths: ['identifier'], texts: [], unmapped: [], string: true, scalars: [], optional: false, narrowed: [] };
+	const input: EmitInputs['src/portable/build.ts'] = {
+		grammar: 'g',
+		map: 'GMap',
+		node: 'GNode',
+		imports: { vocabulary: '@sittir/types/vocabulary', builders: './builders.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: './nodes.js', types: '../types.js', internal: '../types-internal.js', surface: '@sittir/types' },
+		table: {
+			builders: { special: 'config', method: 'config', identifier: 'text' },
+			paths: {
+				'declaration.method': { root: true, arms: [arm('special', [{ slot: 'name', texts: ['init', 'new'] }]), arm('method', [])] },
+				identifier: { root: true, arms: [{ kind: 2, builder: 'identifier', when: [], slots: [], presets: [], flags: {} }] }
+			}
+		},
+		slots: { 'declaration.method': { name: exact } },
+		viewed: ['declaration.method', 'identifier'],
+		textPaths: ['identifier'],
+		textInputs: [],
+		textValues: ['identifier'],
+		textKinds: [],
+		flags: {},
+		facts: {},
+		holes: [],
+		decided: {},
+		narrowings: {}
+	};
+
+	it('reads the name given as text or as a structure', async () => {
+		const { text, diagnostics } = await emitBuild(input);
+		expect(diagnostics).toEqual([]);
+		const { declaration } = (await imported(text)) as { readonly declaration: { readonly method: (input: object) => unknown } };
+		for (const given of ['new', { $path: 'identifier', $value: 'init' }]) expect(declaration.method({ $path: 'declaration.method', name: given })).toHaveProperty('special');
+		for (const given of ['len', { $path: 'identifier', $value: 'len' }]) expect(declaration.method({ $path: 'declaration.method', name: given })).toHaveProperty('method');
 	}, 60_000);
 });

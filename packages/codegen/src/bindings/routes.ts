@@ -666,20 +666,22 @@ const attaches = (slot: SlotFact, inherited: ReadonlySet<number>): boolean => sl
 const afterFirst = (slot: SlotFact): slot is Extract<SlotFact, { readonly route: 'nested' }> => slot.route === 'nested' && slot.after?.anchor === 'first';
 
 function firstItemRoutesFor(facts: readonly SlotFact[], entries: readonly ReadEntry[], entry: ReadEntry): (slot: SlotFact) => boolean {
-	const rest = new Set(facts.flatMap((slot) => (afterFirst(slot) ? [slot.name] : [])));
+	const inherited = inheritedClaims(entry, entries);
+	const rest = new Set(facts.flatMap((slot) => (afterFirst(slot) && attaches(slot, inherited) ? [slot.name] : [])));
 	const competes = (slot: SlotFact): boolean => slot.route !== 'dropped' && !afterFirst(slot) && rest.has(slot.name);
 	const ownHere = (slot: SlotFact): boolean =>
-		slot.claims?.some((index) => index === entry.index || entries.some((other) => other.index === index && other.vocab !== entry.vocab && atOrUnder(entry.vocab, other.vocab))) === true;
+		slot.claims?.some((index) => index === entry.index || entries.some((other) => other.index === index && other.claim.flag === undefined && other.vocab !== entry.vocab && atOrUnder(entry.vocab, other.vocab))) === true;
 	const replaced = new Set(facts.flatMap((slot) => (competes(slot) && slot.route !== 'dropped' && ownHere(slot) ? [slot.name] : [])));
-	return (slot) => (afterFirst(slot) ? !replaced.has(slot.name) : !competes(slot) || ownHere(slot));
+	return (slot) => (afterFirst(slot) ? attaches(slot, inherited) && !replaced.has(slot.name) : !competes(slot) || ownHere(slot));
 }
 
 function guardedByBase(input: GrammarInput, kind: string, entries: readonly ReadEntry[]): ReadEntry[] {
 	return entries.map((entry) => {
 		const inherited = inheritedClaims(entry, entries);
 		const routed = firstItemRoutesFor(input.bindings.slots, entries, entry);
+		const captured = new Set(input.bindings.slots.flatMap((m) => (m.route !== 'dropped' && m.claims?.includes(entry.index) === true ? [m.name] : [])));
 		const bases = input.bindings.slots.flatMap((m) =>
-			afterFirst(m) && routed(m) && m.claims !== undefined && !m.claims.includes(entry.index) && attaches(m, inherited) ? m.claims : []
+			afterFirst(m) && routed(m) && !captured.has(m.name) && m.claims !== undefined && attaches(m, inherited) ? m.claims : []
 		);
 		const guards = [...new Set(bases)]
 			.flatMap((index) => input.bindings.claims[index]?.predicates ?? [])

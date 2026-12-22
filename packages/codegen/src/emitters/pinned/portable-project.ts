@@ -819,7 +819,13 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 	};
 
 	const armFunctions: Statement[] = [];
-	const armNameOf = (arm: ProjectionArm): string => `${arm.path.replaceAll('.', '_')}$${arm.kind}`;
+	const armNameOf = (arm: ProjectionArm): string => `${arm.path.replaceAll('.', '_')}$${arm.kind}${arm.pick === undefined ? '' : `$picked${input.arms.filter((other) => other.path === arm.path && other.kind === arm.kind && other.pick !== undefined).indexOf(arm)}`}`;
+	const picksArm = (found: ProjectionArm): Expression => {
+		const { slot, texts } = found.pick!;
+		const steps = found.arm.slots.find((route) => route.name === slot)?.steps;
+		if (steps?.length !== 1) throw new Error(`portable projection: ${found.path} picks kind ${found.kind}'s arm by ${slot}, which no one slot of that kind holds`);
+		return call(value('textIsOneOf'), call(value('valueText'), slotRead('node', found.kind, steps[0]!.key), fixed()), t.array(...texts.map(str)));
+	};
 	const written = new Set<string>();
 	for (const arm of input.arms) {
 		if (written.has(armNameOf(arm))) continue;
@@ -1292,9 +1298,12 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 		);
 		const own = input.entries[kind]?.length ? call(id(`pathOf${kind}`), id('node')) : id('undefined');
 		const cases = [...new Set([...arms, ...folded(kind)].map((arm) => arm.path))].map((path) => {
-			const arm = arms.find((candidate) => candidate.path === path);
+			const ofPath = arms.filter((candidate) => candidate.path === path);
+			const arm = ofPath.find((candidate) => candidate.pick === undefined) ?? ofPath[0];
 			const member = folded(kind).find((candidate) => candidate.path === path);
-			const armCall = (found: ProjectionArm) => call(id(armNameOf(found)), id('node'), id('held'), id('placed'), id('carried'), id('mode'), id('extra'));
+			const callOf = (found: ProjectionArm) => call(id(armNameOf(found)), id('node'), id('held'), id('placed'), id('carried'), id('mode'), id('extra'));
+			const armCall = (found: ProjectionArm): Expression =>
+				found !== arm ? callOf(found) : ofPath.filter((other) => other !== arm).reduceRight<Expression>((otherwise, picked) => ternary(picksArm(picked), callOf(picked), otherwise), callOf(found));
 			const viaMember = member === undefined ? undefined : binary(binary(id('fold'), '!==', id('undefined')), '&&', binary(call(id('fold'), num(kind)), '===', num(member.kind)));
 			const chosen = member === undefined ? armCall(arm!) : arm === undefined ? ternary(viaMember!, armCall(member), call(value('unclaimed'), id('node'), id('carried'), binary(id('mode'), '===', num(2)))) : ternary(viaMember!, armCall(member), armCall(arm));
 			return t.switchCase({ labels: str(path), statements: [ret(chosen)] });
